@@ -26,7 +26,10 @@
  "grammarLanguages": {
   "fr-grammar": {
    "de": "fr-grammar-de",
-   "hr": "fr-grammar-hr"
+   "es": "fr-grammar-es",
+   "hr": "fr-grammar-hr",
+   "it": "fr-grammar-it",
+   "pt": "fr-grammar-pt"
   }
  },
  "sections": [

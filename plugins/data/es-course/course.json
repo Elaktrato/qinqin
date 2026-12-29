@@ -2073,7 +2073,10 @@
  "grammarLanguages": {
   "es-grammar": {
    "de": "es-grammar-de",
-   "hr": "es-grammar-hr"
+   "fr": "es-grammar-fr",
+   "hr": "es-grammar-hr",
+   "it": "es-grammar-it",
+   "pt": "es-grammar-pt"
   }
  },
  "skip": [

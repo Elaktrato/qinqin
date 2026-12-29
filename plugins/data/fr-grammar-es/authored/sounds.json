@@ -1,0 +1,1738 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Las vocales orales",
+			"lesson": {
+				"id": "sounds-vowels",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Las vocales orales: «u» y «ou», «é» cerrada y «è» abierta, «o» y «eu», y la e muda",
+				"summary": "El francés tiene muchas más vocales que el español: «u» /y/ no es «ou» /u/, «é» /e/ no es «è» /ɛ/, y «o» y «eu» tienen cada una un sonido cerrado y otro abierto. Como en español, las vocales son puras, y la e sin tilde a final de sílaba es una /ə/ breve o no se pronuncia.",
+				"pattern": [
+					"i /i/ lit, u /y/ tu, ou /u/ tout; é /e/ été; è, ê, ai /ɛ/ mère, tête, lait",
+					"o: cerrada /o/ (mot, eau, au, ô) o abierta /ɔ/ (porte); eu, œu: /ø/ (deux) o /œ/ (peur, sœur)",
+					"e sin tilde: /ə/ (le, petit) o muda (table, porte); sin diptongos: beau /bo/, au /o/, ai /ɛ/"
+				],
+				"body": [
+					"La ortografía francesa usa grupos de letras para una sola vocal, y las transcripciones de esta aplicación dan la pronunciación estándar en AFI entre barras. Cuidado con leer esos grupos como en español: «ou» no es «o» más «u», sino /u/; «au» y «eau» son /o/; «ai» es /ɛ/; «eu» es una vocal propia. /i/ es como la i española, breve y tensa: lit (cama) /li/. /u/, escrita ou, es la u española: tout (todo) /tu/. /y/, escrita u, no existe en español: di /i/ y redondea los labios como para /u/ sin mover la lengua. Los pares «tu» /ty/ (tú) y tout /tu/, rue (calle) /ʁy/ y roue (rueda) /ʁu/, dessus (encima) y dessous (debajo) se distinguen solo por ella, así que merece la pena el esfuerzo: la tendencia del hispanohablante es decir /u/ y confundir las palabras.",
+					"En la familia de la e es donde más ayuda la ortografía. El español tiene una sola e, de abertura media; el francés distingue dos. La é es siempre cerrada /e/, algo más cerrada que la e española, con los labios estirados: été (verano) /ete/, café /kafe/. La è y la ê son abiertas /ɛ/, más abiertas que la e española: mère (madre) /mɛʁ/, tête (cabeza) /tɛt/; también lo son ai y ei (lait /lɛ/, neige /nɛʒ/) y una e ante consonante pronunciada en la misma sílaba (mer /mɛʁ/, sept /sɛt/). La terminación de infinitivo -er y la terminación -ez son /e/ (parler, nez). En el sur de Francia y entre muchos hablantes jóvenes las dos e se confunden a final de palabra (j'ai y j'aimais); las transcripciones siguen el estándar.",
+					"La o es cerrada /o/, más cerrada y redondeada que la o española, cuando termina la palabra o se escribe au, eau u ô: mot (palabra) /mo/, beau (bonito) /bo/, chaud (caliente) /ʃo/, côte /kot/. Ante consonante pronunciada suele ser abierta /ɔ/, más abierta que la o española: porte (puerta) /pɔʁt/, robe /ʁɔb/; ante un sonido /z/ sigue cerrada: rose /ʁoz/. Los grupos eu y œu funcionan igual y no tienen equivalente en español; nunca se leen «e» más «u». La cerrada /ø/ es una /e/ con los labios redondeados, a final de sílaba (deux /dø/, bleu /blø/); la abierta /œ/ es una /ɛ/ con los labios redondeados, ante consonante pronunciada (peur /pœʁ/, sœur /sœʁ/), salvo ante /z/: heureuse /œʁøz/. La a de patte /pat/ es una a anterior, muy cercana a la a española; los diccionarios todavía escriben una /ɑ/ posterior en algunas palabras como pâte /pɑt/, pero la mayoría de los hablantes de Francia dice ahí también /a/.",
+					"La e sin tilde es la e muda (e muet o e caduc). A final de palabra no se pronuncia: table /tabl/, porte /pɔʁt/. Dentro de la palabra o en monosílabos como «le», «je», «de», «ce» es una /ə/ breve y redondeada, cercana a la /œ/ de peur: petit (pequeño) /pəti/, le /lə/; en el habla se cae a menudo (la lección del ritmo explica cuándo). En dos cosas el español te ayuda: como en español, las vocales francesas son puras, sin deslizarse hacia otra (beau es /bo/, y café termina en una /e/ limpia), y las sílabas átonas no se debilitan: salvo la e muda, todas las vocales se pronuncian claras. Lo que el español no tiene es la propia e muda: no la conviertas en una e española plena y no pronuncies la e final de table o de porte."
+				],
+				"examples": [
+					{
+						"id": "sounds-vowels-1",
+						"text": "La rue est calme.",
+						"reading": "/la ʁy ɛ kalm/",
+						"translation": "La calle está tranquila.",
+						"focus": "rue",
+						"distractors": [
+							"rou",
+							"reu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-2",
+						"text": "Je vais tout droit.",
+						"reading": "/ʒə vɛ tu dʁwa/",
+						"translation": "Voy todo recto.",
+						"focus": "tout",
+						"distractors": [
+							"tut",
+							"tu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-3",
+						"text": "J'ai vu ma mère.",
+						"reading": "/ʒe vy ma mɛʁ/",
+						"translation": "He visto a mi madre.",
+						"focus": "mère",
+						"distractors": [
+							"mére",
+							"mere"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-4",
+						"text": "Il fait beau en été.",
+						"reading": "/il fɛ bo ɑ̃n‿ete/",
+						"translation": "En verano hace buen tiempo.",
+						"focus": "été",
+						"distractors": [
+							"èté",
+							"ete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-5",
+						"text": "Le café est chaud.",
+						"reading": "/lə kafe ɛ ʃo/",
+						"translation": "El café está caliente.",
+						"focus": "chaud",
+						"distractors": [
+							"cho",
+							"chôd"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-6",
+						"text": "Ferme la porte.",
+						"reading": "/fɛʁm la pɔʁt/",
+						"translation": "Cierra la puerta.",
+						"focus": "porte",
+						"distractors": [
+							"paurte",
+							"pôrte"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-7",
+						"text": "J'ai deux sœurs.",
+						"reading": "/ʒe dø sœʁ/",
+						"translation": "Tengo dos hermanas.",
+						"focus": "deux",
+						"distractors": [
+							"deu",
+							"doux"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-8",
+						"text": "Il a peur du noir.",
+						"reading": "/il a pœʁ dy nwaʁ/",
+						"translation": "Le da miedo la oscuridad.",
+						"focus": "peur",
+						"distractors": [
+							"pœur",
+							"peure"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"rue",
+					"tout",
+					"mère",
+					"été",
+					"beau",
+					"chaud",
+					"porte",
+					"deux",
+					"peur",
+					"sœur"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Las vocales nasales",
+			"lesson": {
+				"id": "sounds-nasal-vowels",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Las cuatro vocales nasales: an/en, in/ain/un, on",
+				"summary": "Una vocal seguida de n o m en la misma sílaba se vuelve nasal: el aire sale por la nariz y la n no se pronuncia. «an» y «en» son /ɑ̃/, «on» es /ɔ̃/, «in», «ain» y «ein» son /ɛ̃/, y «un» es /œ̃/ (hoy /ɛ̃/ para la mayoría). Ante vocal o ante otra n o m no hay nasal: bon /bɔ̃/, pero bonne /bɔn/.",
+				"pattern": [
+					"an, am, en, em /ɑ̃/ (enfant); on, om /ɔ̃/ (bon); in, im, ain, ein /ɛ̃/ (vin, pain, plein); un /œ̃/ (brun)",
+					"nasal solo ante consonante o a final de palabra: bon /bɔ̃/, pero bonne /bɔn/, une /yn/, fine /fin/",
+					"m, no n, ante p y b: chambre, impossible, nombre; un /œ̃/ es /ɛ̃/ para la mayoría"
+				],
+				"body": [
+					"El español no tiene vocales nasales, así que este es uno de los sonidos nuevos más importantes. La vocal se pronuncia con el velo del paladar bajado, de modo que el aire sale a la vez por la nariz y por la boca, y después no suena ninguna n ni m: la n o la m de la ortografía solo marcan la nasal. /ɑ̃/, escrita «an», «am», «en» o «em», es una a posterior dicha por la nariz: enfant (niño) /ɑ̃fɑ̃/, chambre (dormitorio) /ʃɑ̃bʁ/, temps /tɑ̃/. /ɔ̃/, escrita on u om, es una o redondeada dicha por la nariz: bon (bueno) /bɔ̃/, nom /nɔ̃/. /ɛ̃/, escrita in, im, ain, aim, ein o yn, es una e abierta dicha por la nariz: vin (vino) /vɛ̃/, pain (pan) /pɛ̃/, plein /plɛ̃/. La terminación -ien es /jɛ̃/ (bien, chien) y -éen es /eɛ̃/ (européen); la grafía «en» se lee /ɛ̃/ también en algunas otras palabras (examen /ɛɡzamɛ̃/). Ojo: en francés «en» casi nunca suena como la preposición española en.",
+					"La cuarta nasal, /œ̃/, escrita «un» o «um», es una /ɛ̃/ con los labios redondeados: un /œ̃/, brun, parfum. Los diccionarios la mantienen, y las transcripciones de aquí la escriben, pero la mayoría de los hablantes de Francia dice /ɛ̃/ en su lugar, de modo que brin y brun suenan igual; en el sur y en Bélgica todavía se distinguen. Lo importante es separar las otras tres: vent /vɑ̃/ (viento), vont /vɔ̃/ (van) y vin /vɛ̃/ (vino) son tres palabras distintas. El error típico del hispanohablante es pronunciar la vocal oral seguida de una n, o de la n velar de «tango» (bon dicho como «bon» con n, «un» dicho como el artículo español «un»): corta el sonido antes de que la lengua toque el paladar.",
+					"Una vocal solo es nasal cuando la n o la m está en la misma sílaba, es decir, ante otra consonante o a final de palabra. Cuando a la n o la m le sigue una vocal, o cuando va doble, la vocal es oral y la n sí se pronuncia: bon /bɔ̃/ pero bonne /bɔn/, an /ɑ̃/ pero âne /ɑn/, fin /fɛ̃/ pero fine /fin/, un /œ̃/ pero une /yn/. Las excepciones son unas pocas palabras que empiezan por emm- o enn-, que mantienen la nasal: emmener /ɑ̃mne/, ennui /ɑ̃nɥi/. Por eso muchos femeninos pierden la nasal: italien /italjɛ̃/, italienne /italjɛn/. Como en español, se escribe m en lugar de n ante p y b: chambre, impossible, nombre (que en francés significa número), ensemble. En la liaison se oye la n y la vocal suele seguir nasal: un‿ami /œ̃n‿ami/, mon‿enfant /mɔ̃n‿ɑ̃fɑ̃/; algunos adjetivos la pierden, como en el femenino: bon‿ami /bɔn‿ami/, prochain‿arrêt /pʁɔʃɛn‿aʁɛ/."
+				],
+				"examples": [
+					{
+						"id": "sounds-nasal-vowels-1",
+						"text": "J'ai un enfant.",
+						"reading": "/ʒe œ̃n‿ɑ̃fɑ̃/",
+						"translation": "Tengo un hijo.",
+						"focus": "enfant",
+						"distractors": [
+							"anfant",
+							"enfent"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-2",
+						"text": "Le vin est bon.",
+						"reading": "/lə vɛ̃ ɛ bɔ̃/",
+						"translation": "El vino está bueno.",
+						"focus": "vin",
+						"distractors": [
+							"vun",
+							"vinn"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-3",
+						"text": "C'est une bonne idée.",
+						"reading": "/sɛt‿yn bɔn ide/",
+						"translation": "Es una buena idea.",
+						"focus": "bonne",
+						"distractors": [
+							"bon",
+							"bone"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-4",
+						"text": "Le gâteau est bon.",
+						"reading": "/lə ɡɑto ɛ bɔ̃/",
+						"translation": "El pastel está bueno.",
+						"focus": "bon",
+						"distractors": [
+							"bonne",
+							"bonn"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-5",
+						"text": "Je prends du pain.",
+						"reading": "/ʒə pʁɑ̃ dy pɛ̃/",
+						"translation": "Voy a tomar pan.",
+						"focus": "pain",
+						"distractors": [
+							"pein",
+							"paim"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-6",
+						"text": "Ma chambre est grande.",
+						"reading": "/ma ʃɑ̃bʁ ɛ ɡʁɑ̃d/",
+						"translation": "Mi habitación es grande.",
+						"focus": "chambre",
+						"distractors": [
+							"chanbre",
+							"chambe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-7",
+						"text": "C'est impossible.",
+						"reading": "/sɛt‿ɛ̃pɔsibl/",
+						"translation": "Es imposible.",
+						"focus": "impossible",
+						"distractors": [
+							"inpossible",
+							"impossibe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-8",
+						"text": "Il a un frère.",
+						"reading": "/il a œ̃ fʁɛʁ/",
+						"translation": "Tiene un hermano.",
+						"focus": "un",
+						"distractors": [
+							"une",
+							"um"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"enfant",
+					"vin",
+					"bon",
+					"pain",
+					"chambre",
+					"impossible",
+					"un",
+					"grand",
+					"temps"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Letras mudas",
+			"lesson": {
+				"id": "sounds-silent-letters",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Letras mudas: consonantes finales, la e final y CaReFuL",
+				"summary": "La mayoría de las consonantes finales no se pronuncian: petit /pəti/, trois /tʁwa/, chez /ʃe/; la -s del plural y la terminación verbal -ent tampoco. La c, la r, la f y la l finales (CaReFuL) suelen pronunciarse. La e final es muda, pero hace oír la consonante anterior: petite /pətit/.",
+				"pattern": [
+					"consonante final casi siempre muda: petit /pəti/, grand, trois, chez; también la -s del plural y -ent verbal",
+					"CaReFuL: c, r, f, l finales suelen sonar: sac, mer, neuf, sel (no en los verbos en -er, clef, gentil)",
+					"la -e final es muda y deja oír la consonante anterior: petit /pəti/, petite /pətit/"
+				],
+				"body": [
+					"El francés escribe muchas letras que no pronuncia, y este es el gran cambio para un hispanohablante, acostumbrado a leer todo lo que ve. Una consonante a final de palabra suele ser muda: petit (pequeño) /pəti/, grand /ɡʁɑ̃/, trois (tres) /tʁwa/, chez /ʃe/, nez /ne/, Paris /paʁi/, beaucoup /boku/. La -s y la -x del plural no se pronuncian, así que en el habla le livre y les livres solo se distinguen por el artículo: /lə livʁ/, /le livʁ/. Es lo contrario del español, donde la -s marca el plural en la propia palabra. También es muda la terminación -ent de la tercera persona del plural de los verbos: ils parlent (hablan) suena exactamente igual que il parle, /il paʁl/. Quien pronuncia la -ent se hace entender, pero suena extranjero al instante; la -ent de sustantivos y adverbios (le vent, souvent) es una nasal /ɑ̃/ y no entra en esta regla.",
+					"Las principales excepciones son las cuatro letras de la palabra inglesa careful, que sirve de truco para recordarlas: la c, la r, la f y la l suelen pronunciarse a final de palabra. Sac (bolso) /sak/, avec /avɛk/, mer (mar) /mɛʁ/, pour /puʁ/, neuf (nueve, nuevo) /nœf/, chef /ʃɛf/, sel (sal) /sɛl/, il /il/. La regla de la r tiene una gran excepción: la terminación de infinitivo -er y la mayoría de los sustantivos y adjetivos en -ier y -er se pronuncian /e/: parler (hablar) /paʁle/, premier /pʁəmje/, boulanger; unas pocas palabras breves mantienen /ɛʁ/: mer, fer, hiver, cher, fier. Algunas palabras tienen muda una letra de CaReFuL (blanc /blɑ̃/, clef /kle/, gentil /ʒɑ̃ti/), y otras pronuncian una consonante que debería ser muda (bus /bys/, ouest, sept /sɛt/, os). Apréndelas junto con la palabra.",
+					"Una e final sin tilde tampoco se pronuncia, pero cambia lo que va delante: la consonante anterior pasa a oírse. Petit /pəti/ se convierte en petite /pətit/, grand /ɡʁɑ̃/ en grande /ɡʁɑ̃d/, vert /vɛʁ/ en verte /vɛʁt/. Así marcan la mayoría de los adjetivos el femenino en el habla, y así se oye la diferencia entre il sort /il sɔʁ/ e ils sortent /il sɔʁt/. No añadas una vocal final, como te pediría el español: petite termina en la /t/, y el francés grande no se pronuncia como el adjetivo español, sino /ɡʁɑ̃d/. Otras letras mudas que conviene recordar: la h inicial no se pronuncia nunca, igual que en español (l'homme /lɔm/), y la p de sept y la g de vingt son mudas (/sɛt/, /vɛ̃/). Una consonante final muda puede volver a oírse en la liaison ante vocal; eso es otra lección."
+				],
+				"examples": [
+					{
+						"id": "sounds-silent-letters-1",
+						"text": "Le chat est petit.",
+						"reading": "/lə ʃa ɛ pəti/",
+						"translation": "El gato es pequeño.",
+						"focus": "petit",
+						"distractors": [
+							"petite",
+							"petits"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-2",
+						"text": "La maison est petite.",
+						"reading": "/la mɛzɔ̃ ɛ pətit/",
+						"translation": "La casa es pequeña.",
+						"focus": "petite",
+						"distractors": [
+							"petit",
+							"pettite"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-3",
+						"text": "Ils parlent français.",
+						"reading": "/il paʁl fʁɑ̃sɛ/",
+						"translation": "Hablan francés.",
+						"focus": "parlent",
+						"distractors": [
+							"parle",
+							"parlons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-4",
+						"text": "J'ai perdu mon sac.",
+						"reading": "/ʒe pɛʁdy mɔ̃ sak/",
+						"translation": "He perdido el bolso.",
+						"focus": "sac",
+						"distractors": [
+							"saque",
+							"sak"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-5",
+						"text": "J'aime la mer.",
+						"reading": "/ʒɛm la mɛʁ/",
+						"translation": "Me encanta el mar.",
+						"focus": "mer",
+						"distractors": [
+							"mere",
+							"merre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-6",
+						"text": "Le bus est neuf.",
+						"reading": "/lə bys ɛ nœf/",
+						"translation": "El autobús es nuevo.",
+						"focus": "neuf",
+						"distractors": [
+							"neuve",
+							"neu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-7",
+						"text": "Je vais parler.",
+						"reading": "/ʒə vɛ paʁle/",
+						"translation": "Voy a hablar.",
+						"focus": "parler",
+						"distractors": [
+							"parlé",
+							"parlez"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-8",
+						"text": "Il habite à Paris.",
+						"reading": "/il abit a paʁi/",
+						"translation": "Vive en París.",
+						"focus": "Paris",
+						"distractors": [
+							"Pari",
+							"Parie"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"petit",
+					"grand",
+					"trois",
+					"parler",
+					"sac",
+					"mer",
+					"neuf",
+					"sel",
+					"chez",
+					"beaucoup"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "La r francesa y otras consonantes",
+			"lesson": {
+				"id": "sounds-consonants",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "La r francesa y otras consonantes: r, j y g suave, ch, gn, ill",
+				"summary": "La r francesa /ʁ/ se articula al fondo de la boca, junto a la úvula. La j y la g ante e o i son /ʒ/, un sonido que el español no tiene; ch es /ʃ/, nunca la ch española; gn es /ɲ/, como la ñ, e ill tras vocal o i suele ser /j/. La h nunca se pronuncia; qu es /k/, ph /f/ y th /t/.",
+				"pattern": [
+					"r /ʁ/ al fondo de la boca: rue, Paris, merci; j y ge, gi /ʒ/: je, rouge, gilet",
+					"ch /ʃ/ (chat, nunca la ch de chico); gn /ɲ/ (montagne); ill /j/ (fille, travailler), pero ville, mille /il/",
+					"la h nunca se pronuncia: l'homme, l'hôtel; qu /k/ (qui), ph /f/ (photo), th /t/ (thé)"
+				],
+				"body": [
+					"La r francesa, escrita /ʁ/ en las transcripciones, se articula al fondo de la boca: la parte posterior de la lengua se acerca a la úvula y el aire roza al pasar. Se parece a una jota española suave, hecha un poco más atrás y con vibración de las cuerdas vocales; a muchos hispanohablantes les resulta más fácil partir de la g de «agua» o de una jota y relajarla: rue (calle) /ʁy/, Paris /paʁi/, merci /mɛʁsi/. No es la r ni la rr española, que se hacen con la punta de la lengua: en francés la punta se queda abajo, detrás de los dientes. Como en español, la r se pronuncia plenamente tras vocal y a final de palabra: mer /mɛʁ/, pour /puʁ/, porte /pɔʁt/. La r vibrada con la punta de la lengua se oye en algunas regiones y en canciones antiguas; se entiende, pero no es la norma.",
+					"La j es /ʒ/, y también lo es la g ante «e», «i» e «y»: je /ʒə/, jus (zumo) /ʒy/, rouge /ʁuʒ/, gilet /ʒilɛ/. El español de España no tiene este sonido: es como el sonido con que pedimos silencio, pero con voz, parecido a la y de «yo» en el español de Buenos Aires. Nunca es la jota española (jus no suena como el comienzo de «jugo») ni lleva una d delante. La ch es /ʃ/, ese mismo sonido de pedir silencio, sin voz: chat (gato) /ʃa/, chercher /ʃɛʁʃe/; no es la ch española de «chico» (ese sonido se escribe tch en francés, como en Tchèque). En algunas palabras de origen griego es /k/: chœur, orchestre.",
+					"El grupo gn es /ɲ/, prácticamente la ñ española, y aquí puedes fiarte de ella: montagne (montaña) /mɔ̃taɲ/, champagne, Espagne. El grupo ill suele representar la semivocal /j/, como la i de «bien» o «tiene»: tras vocal (travailler /tʁavaje/, feuille; y también una il final tras vocal: travail, soleil) y en i más ll (fille /fij/, famille, juillet). No es ni una l ni la ll española. Las excepciones habituales mantienen /il/: ville (ciudad) /vil/, mille, tranquille, y sus familias (village, million). Confundir fille y ville es un error clásico.",
+					"La h no se pronuncia nunca, igual que en español: homme /ɔm/, hôtel /otɛl/, thé /te/; en ph y th solo indica una palabra de origen griego: photo /foto/, théâtre /teatʁ/. Algunas palabras con h impiden la elisión y la liaison (le héros, les haricots); lo trata la lección de la liaison. El grupo qu es /k/, sin sonido de u en las palabras corrientes, también ante a y o, donde el español escribe cu: qui /ki/, quatre /katʁ/, quand /kɑ̃/. Las consonantes p, t y k se pronuncian sin aspiración, como en español: en esto puedes fiarte de tu pronunciación. Lo que sí debes vigilar es la v: en francés es labiodental /v/, con el labio inferior contra los dientes superiores, y es distinta de la /b/: vin /vɛ̃/ (vino) y bain /bɛ̃/ (baño) son dos palabras diferentes."
+				],
+				"examples": [
+					{
+						"id": "sounds-consonants-1",
+						"text": "Merci beaucoup.",
+						"reading": "/mɛʁsi boku/",
+						"translation": "Muchas gracias.",
+						"focus": "Merci",
+						"distractors": [
+							"Mersi",
+							"Merçi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-2",
+						"text": "Je bois un jus d'orange.",
+						"reading": "/ʒə bwa œ̃ ʒy dɔʁɑ̃ʒ/",
+						"translation": "Me estoy tomando un zumo de naranja.",
+						"focus": "jus",
+						"distractors": [
+							"ju",
+							"jût"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-3",
+						"text": "Le chat dort.",
+						"reading": "/lə ʃa dɔʁ/",
+						"translation": "El gato está durmiendo.",
+						"focus": "chat",
+						"distractors": [
+							"shat",
+							"cha"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-4",
+						"text": "La montagne est belle.",
+						"reading": "/la mɔ̃taɲ ɛ bɛl/",
+						"translation": "La montaña es bonita.",
+						"focus": "montagne",
+						"distractors": [
+							"montanye",
+							"montaigne"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-5",
+						"text": "Ma fille a dix ans.",
+						"reading": "/ma fij a diz‿ɑ̃/",
+						"translation": "Mi hija tiene diez años.",
+						"focus": "fille",
+						"distractors": [
+							"fil",
+							"fiye"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-6",
+						"text": "La ville est grande.",
+						"reading": "/la vil ɛ ɡʁɑ̃d/",
+						"translation": "La ciudad es grande.",
+						"focus": "ville",
+						"distractors": [
+							"vile",
+							"viye"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-7",
+						"text": "J'ai réservé un hôtel.",
+						"reading": "/ʒe ʁezɛʁve œ̃n‿otɛl/",
+						"translation": "He reservado un hotel.",
+						"focus": "hôtel",
+						"distractors": [
+							"otel",
+							"hotêl"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-8",
+						"text": "Il travaille ici.",
+						"reading": "/il tʁavaj isi/",
+						"translation": "Trabaja aquí.",
+						"focus": "travaille",
+						"distractors": [
+							"travaye",
+							"travail"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"merci",
+					"rouge",
+					"jus",
+					"chat",
+					"montagne",
+					"fille",
+					"ville",
+					"travailler",
+					"hôtel",
+					"homme"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "c y g: fuerte y suave",
+			"lesson": {
+				"id": "sounds-c-g",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "c y g: sonido fuerte y suave, la cedilla ç, ge y gu",
+				"summary": "La c es fuerte /k/ ante a, o, u y consonante, y suave /s/ ante e, i, «y»; la g es fuerte /ɡ/ o suave /ʒ/ con la misma regla. Para mantener el sonido suave ante a, o, u, el francés escribe ç y ge (ça, garçon, mangeons); para mantener la g fuerte ante e, i, escribe gu (guerre, guide).",
+				"pattern": [
+					"c ante a, o, u o consonante = /k/ (café, cours, classe); ante e, i, y = /s/ (ce, merci, cycle)",
+					"ç mantiene /s/ ante a, o, u: ça, garçon, reçu; g ante e, i, y = /ʒ/ (gilet), si no /ɡ/ (gare)",
+					"ge mantiene /ʒ/ ante a, o: mangeons; gu mantiene /ɡ/ ante e, i: guerre, guide; qu = /k/"
+				],
+				"body": [
+					"Las letras c y g tienen dos sonidos cada una, y decide la letra siguiente, con el mismo reparto que en español. Ante a, o, u o consonante son fuertes: la c es /k/ (café /kafe/, cours /kuʁ/, classe /klas/) y la g es /ɡ/ (gare /ɡaʁ/, goût /ɡu/, grand /ɡʁɑ̃/). Ante e, i e «y» son suaves, pero no como en español: la c es /s/ (ce /sə/, merci /mɛʁsi/, cinéma /sinema/) y la g es /ʒ/ (gilet /ʒilɛ/, âge /ɑʒ/, gymnase). Una c francesa ante e o i es siempre /s/, nunca la z del español de España en «cine»: merci no se dice con z. Y la g suave es /ʒ/, nunca la jota de «gente».",
+					"La ortografía tiene recursos para conservar un sonido cuando la letra siguiente lo cambiaría. La cedilla convierte la c en /s/ ante a, o y u: ça /sa/, garçon (chico) /ɡaʁsɔ̃/, leçon, reçu. Sin ella, garcon se leería /ɡaʁkɔ̃/. Una e muda tras la g la mantiene suave ante a y o: nous mangeons /mɑ̃ʒɔ̃/, je mangeais, Georges /ʒɔʁʒ/. Una u muda tras la g la mantiene fuerte ante e e i, igual que en español (guerra, guía): guerre /ɡɛʁ/, guide /ɡid/, langue /lɑ̃ɡ/. Sin la u, gide se leería /ʒid/.",
+					"Esto importa sobre todo en los verbos, donde la terminación cambia la vocal siguiente. Los verbos en -cer escriben ç ante a y o: commencer, nous commençons, je commençais. Los verbos en -ger mantienen la e ante a y o: manger, nous mangeons, il mangeait. Los verbos en -guer conservan la u en todas las formas: nous fatiguons. Es la misma lógica que el español resuelve con otros medios (empezar, empecé; coger, cojo; llegar, llegué). La regla funciona también en sentido inverso: en una palabra como cœur la c es fuerte porque la letra siguiente es o. El grupo qu es siempre /k/ (qui, quand) y la k solo aparece en palabras extranjeras (kilo); por eso un sonido /k/ ante e o i se escribe qu: Afrique, musique."
+				],
+				"examples": [
+					{
+						"id": "sounds-c-g-1",
+						"text": "Le garçon est là.",
+						"reading": "/lə ɡaʁsɔ̃ ɛ la/",
+						"translation": "El chico está ahí.",
+						"focus": "garçon",
+						"distractors": [
+							"garcon",
+							"garsson"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-2",
+						"text": "Ça va bien ?",
+						"reading": "/sa va bjɛ̃/",
+						"translation": "¿Va todo bien?",
+						"focus": "Ça",
+						"distractors": [
+							"Ca",
+							"Sa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-3",
+						"text": "Nous mangeons à midi.",
+						"reading": "/nu mɑ̃ʒɔ̃ a midi/",
+						"translation": "Comemos a mediodía.",
+						"focus": "mangeons",
+						"distractors": [
+							"mangons",
+							"mangeont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-4",
+						"text": "Nous commençons demain.",
+						"reading": "/nu kɔmɑ̃sɔ̃ dəmɛ̃/",
+						"translation": "Empezamos mañana.",
+						"focus": "commençons",
+						"distractors": [
+							"commencons",
+							"commenssons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-5",
+						"text": "J'ai acheté un guide.",
+						"reading": "/ʒe aʃte œ̃ ɡid/",
+						"translation": "He comprado una guía.",
+						"focus": "guide",
+						"distractors": [
+							"gide",
+							"guid"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-6",
+						"text": "Le gilet est rouge.",
+						"reading": "/lə ʒilɛ ɛ ʁuʒ/",
+						"translation": "La rebeca es roja.",
+						"focus": "gilet",
+						"distractors": [
+							"jilet",
+							"guilet"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-7",
+						"text": "Le cinéma est fermé.",
+						"reading": "/lə sinema ɛ fɛʁme/",
+						"translation": "El cine está cerrado.",
+						"focus": "cinéma",
+						"distractors": [
+							"sinéma",
+							"kinéma"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-8",
+						"text": "Le cours commence.",
+						"reading": "/lə kuʁ kɔmɑ̃s/",
+						"translation": "La clase empieza.",
+						"focus": "cours",
+						"distractors": [
+							"çours",
+							"kours"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"garçon",
+					"ça",
+					"manger",
+					"commencer",
+					"guide",
+					"gilet",
+					"cinéma",
+					"cours",
+					"gare",
+					"merci"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Acentos y cedilla",
+			"lesson": {
+				"id": "sounds-accents",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Acentos y cedilla: é è ê à ù ë ï ô ç, y lo que indican",
+				"summary": "Los acentos franceses son ortográficos y nunca marcan la sílaba tónica. Sobre la e indican el sonido: é /e/, è y ê /ɛ/. En otras letras sobre todo distinguen palabras («a» y «à», «ou» y «où», «sur» y «sûr») o recuerdan una s perdida (fête). La diéresis separa dos vocales; la cedilla hace /s/ la c.",
+				"pattern": [
+					"é /e/ (été); è /ɛ/ (mère); ê /ɛ/ (fête); sobre a, i, o, u el acento rara vez cambia el sonido",
+					"a (tiene) ≠ à (a, en); ou (o) ≠ où (donde); la ≠ là (ahí); sur (sobre) ≠ sûr (seguro)",
+					"ë, ï: las vocales se separan (Noël, maïs); ç: c dicha /s/ (français); las mayúsculas llevan acento: À, É"
+				],
+				"body": [
+					"El francés tiene cinco signos, y ninguno marca la sílaba tónica: es la gran diferencia con la tilde española. En el español café la tilde dice dónde cae el acento; en el francés café solo dice que la e es cerrada. El acento agudo solo aparece sobre la e, y é es siempre cerrada /e/: été (verano) /ete/, café, répéter. El acento grave sobre la e da la abierta /ɛ/: mère /mɛʁ/, père /pɛʁ/, très /tʁɛ/; es el acento de una e ante consonante más e muda (mère, achète). El circunflejo sobre la e también da /ɛ/: fête /fɛt/, tête, forêt. Una e sin acento sigue la lección de las vocales: /ə/ o muda a final de sílaba, /ɛ/ o /e/ ante consonante en la misma sílaba.",
+					"Sobre a, i, o y u los signos cambian poco o nada el sonido, pero no son opcionales: una palabra sin su acento está mal escrita, y algunos pares solo se distinguen por él, como en español «el» y «él». Los pares «a» (tiene) y «à» (a, en), «ou» (o) y «où» (donde), «la» (la) y «là» (ahí), «du» (del) y «dû» (debido), «sur» (sobre) y «sûr» (seguro) suenan igual y solo se distinguen por escrito. El acento grave solo aparece sobre la a y la u en palabras de este tipo (à, là, déjà, où). El circunflejo marca a menudo una s que ha desaparecido y que el español conserva: fête (fiesta), forêt (floresta, bosque), hôpital (hospital), île (isla). Hace cerrada la ô (côte /kot/, hôtel) y, según el diccionario, posterior la â (pâte /pɑt/), una diferencia que la mayoría de los hablantes ya no hace.",
+					"La diéresis, escrita sobre la segunda de dos vocales, indica que se pronuncian por separado: Noël /nɔɛl/, maïs (maíz) /mais/ frente a mais (pero) /mɛ/, naïf. Su función recuerda a la de la diéresis española de pingüino, que también obliga a pronunciar una vocal que de otro modo no se leería así. La cedilla sobre la c (ç) la mantiene /s/ ante a, o y u: ça, français, leçon; el español actual ya no la usa, pero quien conozca el catalán la reconocerá. En la escritura cuidada se mantienen los acentos en las mayúsculas: À bientôt, État, Égypte; omitirlos es frecuente con teclados antiguos, pero no es la norma. Las letras ë e ï nunca cambian la vocal misma, solo la separan de la anterior.",
+					"Cuando aprendas una palabra, aprende también sus acentos, como hacen los niños franceses. La regla práctica más útil: una e final que oyes como /e/ se escribe é (o -er, -ez), y una e que oyes como /ɛ/ ante una e final muda se escribe è (mère, problème), salvo que la consonante sea doble (belle, terre). Las palabras con ê se aprenden mejor una a una."
+				],
+				"examples": [
+					{
+						"id": "sounds-accents-1",
+						"text": "Il a une voiture.",
+						"reading": "/il a yn vwatyʁ/",
+						"translation": "Tiene coche.",
+						"focus": "a",
+						"distractors": [
+							"à",
+							"as"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-2",
+						"text": "Je vais à Lyon.",
+						"reading": "/ʒə vɛ a ljɔ̃/",
+						"translation": "Voy a Lyon.",
+						"focus": "à",
+						"distractors": [
+							"a",
+							"á"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-3",
+						"text": "Où est la gare ?",
+						"reading": "/u ɛ la ɡaʁ/",
+						"translation": "¿Dónde está la estación?",
+						"focus": "Où",
+						"distractors": [
+							"Ou",
+							"Oú"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-4",
+						"text": "C'est une fête.",
+						"reading": "/sɛt‿yn fɛt/",
+						"translation": "Es una fiesta.",
+						"focus": "fête",
+						"distractors": [
+							"fète",
+							"fete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-5",
+						"text": "Mon père est là.",
+						"reading": "/mɔ̃ pɛʁ ɛ la/",
+						"translation": "Mi padre está aquí.",
+						"focus": "père",
+						"distractors": [
+							"pére",
+							"pêre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-6",
+						"text": "Joyeux Noël !",
+						"reading": "/ʒwajø nɔɛl/",
+						"translation": "¡Feliz Navidad!",
+						"focus": "Noël",
+						"distractors": [
+							"Noel",
+							"Noèl"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-7",
+						"text": "Tu es sûr ?",
+						"reading": "/ty ɛ syʁ/",
+						"translation": "¿Estás seguro?",
+						"focus": "sûr",
+						"distractors": [
+							"sur",
+							"sùr"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-8",
+						"text": "Je parle français.",
+						"reading": "/ʒə paʁl fʁɑ̃sɛ/",
+						"translation": "Hablo francés.",
+						"focus": "français",
+						"distractors": [
+							"francais",
+							"fransais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avoir",
+					"à",
+					"où",
+					"là",
+					"fête",
+					"père",
+					"Noël",
+					"sûr",
+					"français",
+					"été"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "La liaison",
+			"lesson": {
+				"id": "sounds-liaison",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "La liaison: obligatoria, prohibida y opcional",
+				"summary": "En la liaison, una consonante final que normalmente es muda se pronuncia ante una palabra que empieza por vocal o h muda y se une a ella: les amis /lez‿ami/. La s y la x suenan /z/, la d suena /t/. Algunas liaisons son obligatorias, otras están prohibidas y muchas son opcionales.",
+				"pattern": [
+					"les‿amis /lez‿ami/: una consonante final muda suena ante vocal; s, x como /z/, d como /t/, n como /n/",
+					"obligatoria: determinante + sustantivo, pronombre + verbo, adjetivo corto + sustantivo: un‿ami, ils‿ont, petit‿enfant",
+					"prohibida tras et, ante h aspirada (les héros), tras un sustantivo en singular; si no, a menudo opcional"
+				],
+				"body": [
+					"Una consonante final muda puede volver a la vida ante vocal. En la liaison se pronuncia y se une a la palabra siguiente, como si la empezara: les amis (los amigos) es /lez‿ami/, dicho le-sa-mi con una s sonora. El español hace algo parecido con las consonantes que sí pronuncia («los amigos» se dice lo-sa-mi-gos), pero en francés vuelve a sonar una letra que antes era muda. Las transcripciones lo marcan con ‿. La s, la x y la z se pronuncian /z/, una s sonora que zumba como una abeja y que el español no tiene como sonido propio (deux‿enfants /døz‿ɑ̃fɑ̃/); no la digas como la s española ni como la z de España. La t y la d se pronuncian /t/ (petit‿hôtel /pətit‿otɛl/, grand‿homme /ɡʁɑ̃t‿ɔm/), la n se pronuncia /n/ y la vocal sigue nasal (un‿ami /œ̃n‿ami/, mon‿enfant), y la f es /v/ en neuf‿ans /nœv‿ɑ̃/ y neuf‿heures. La liaison también tiene valor gramatical: ils‿ont (tienen) /ilz‿ɔ̃/ se distingue de ils sont (son, están) /il sɔ̃/ solo por la /z/.",
+					"La liaison es obligatoria dentro de grupos muy unidos: tras un determinante (les, des, un, mon, ces, deux, trois: les‿enfants, mes‿amis), entre un pronombre y su verbo y a la inversa (nous‿avons, vous‿êtes, ils‿arrivent, ont-ils, allez-y), tras un adjetivo antepuesto al sustantivo (petit‿enfant, grand‿arbre), tras adverbios y preposiciones breves (très‿utile, chez‿elle, dans‿un, en‿été) y en expresiones fijas (tout‿à fait, de temps‿en temps, les États-Unis). Saltarse una de ellas suena mal a un oído francés.",
+					"La liaison está prohibida tras «et» (grand et intelligent, nunca con t), tras un sustantivo en singular (en «un enfant intelligent» no hay liaison entre enfant e intelligent), tras un nombre propio y ante la llamada h aspirada de palabras como héros, haricot, huit y hors: les haricots /le aʁiko/, les héros /le eʁo/. Esa h tampoco se pronuncia, pero impide la liaison y la elisión, y los diccionarios la señalan. Ante oui, onze y algunas palabras que empiezan por la letra «y» no hay liaison: les onze joueurs, les yaourts; pero sí en les‿yeux /lez‿jø/.",
+					"Todo lo demás es opcional, y aquí decide el registro. Tras est, sont y las formas de avoir y être, tras pas, tras sustantivos en plural y tras palabras más largas, el habla cuidada y la lectura en voz alta hacen más liaisons (ils sont‿arrivés, pas‿encore), y el habla cotidiana, menos. Quien hace todas las obligatorias y pocas de las opcionales suena natural. No separes la vocal con un pequeño golpe de garganta: deja que la consonante pase directamente a la vocal."
+				],
+				"examples": [
+					{
+						"id": "sounds-liaison-1",
+						"text": "Les enfants jouent.",
+						"reading": "/lez‿ɑ̃fɑ̃ ʒu/",
+						"translation": "Los niños están jugando.",
+						"focus": "Les",
+						"distractors": [
+							"Lez",
+							"Le"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-2",
+						"text": "Ils ont faim.",
+						"reading": "/ilz‿ɔ̃ fɛ̃/",
+						"translation": "Tienen hambre.",
+						"focus": "ont",
+						"distractors": [
+							"sont",
+							"on"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-3",
+						"text": "Ils sont là.",
+						"reading": "/il sɔ̃ la/",
+						"translation": "Están aquí.",
+						"focus": "sont",
+						"distractors": [
+							"ont",
+							"son"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-4",
+						"text": "C'est un petit hôtel.",
+						"reading": "/sɛt‿œ̃ pətit‿otɛl/",
+						"translation": "Es un hotel pequeño.",
+						"focus": "petit",
+						"distractors": [
+							"petite",
+							"petits"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-5",
+						"text": "Nous avons deux enfants.",
+						"reading": "/nuz‿avɔ̃ døz‿ɑ̃fɑ̃/",
+						"translation": "Tenemos dos hijos.",
+						"focus": "deux",
+						"distractors": [
+							"deus",
+							"deu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-6",
+						"text": "Il est grand et intelligent.",
+						"reading": "/il ɛ ɡʁɑ̃ e ɛ̃teliʒɑ̃/",
+						"translation": "Es alto e inteligente.",
+						"focus": "et",
+						"distractors": [
+							"est",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-7",
+						"text": "Les haricots sont verts.",
+						"reading": "/le aʁiko sɔ̃ vɛʁ/",
+						"translation": "Las judías son verdes.",
+						"focus": "haricots",
+						"distractors": [
+							"aricots",
+							"harricots"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-8",
+						"text": "Vous êtes français ?",
+						"reading": "/vuz‿ɛt fʁɑ̃sɛ/",
+						"translation": "¿Es usted francés?",
+						"focus": "êtes",
+						"distractors": [
+							"etes",
+							"ête"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"les",
+					"avoir",
+					"être",
+					"petit",
+					"deux",
+					"et",
+					"haricot",
+					"enfant",
+					"nous",
+					"vous"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "La elisión",
+			"lesson": {
+				"id": "sounds-elision",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "La elisión: l', j', d', qu', n', s'il",
+				"summary": "Ante vocal o h muda, palabras breves como «le», «la», «je», «de», «ne» y «que» pierden su vocal y llevan apóstrofo: l'ami, j'aime, d'eau, qu'il, n'est. La conjunción «si» pasa a s' solo ante il e ils. La elisión es obligatoria, también por escrito, no una opción, y la impide la h aspirada.",
+				"pattern": [
+					"«le», «la», «je», «me», «te», «se», «de», «ne», «que» pierden la vocal ante vocal o h muda: l'ami, j'aime, d'eau",
+					"«si» pasa a s' solo ante il, ils: s'il te plaît, pero si elle; ante consonante no hay elisión",
+					"sin elisión ante h aspirada, oui, onze: le héros, le onze; «tu» se escribe entero (tu as)"
+				],
+				"body": [
+					"El francés evita que dos vocales se encuentren tras una palabra breve. Las palabras «le», «la», «je», «me», «te», «se», «de», «ne» y «que», y «ce» ante el verbo être, pierden su vocal ante una palabra que empieza por vocal o h muda, y el apóstrofo lo indica: l'ami /lami/, l'école /lekɔl/, l'homme, j'aime /ʒɛm/, j'habite, il m'appelle, d'eau, je n'ai pas, qu'il, c'est. No es opcional ni coloquial, igual que en español las contracciones al y del son obligatorias (nadie escribe «a el cine»): «la école» o «je aime» son simplemente incorrectos, al hablar y al escribir. Las dos palabras se pronuncian como una sola, sin pausa: l'ami tiene dos sílabas, la-mi.",
+					"Lo mismo vale para lorsque, puisque (lorsqu'il, puisqu'on) y jusque (jusqu'à). La conjunción «si» es especial: solo se elide ante il e ils, así que s'il vous plaît, s'ils viennent, pero si elle vient, si on part. Presque y quelque solo se eliden en algunas palabras fijas (presqu'île, quelqu'un). El pronombre «tu» se escribe entero (tu as, tu es), aunque en el habla relajada se dice a menudo t'as, t'es; esa grafía es propia solo de textos informales.",
+					"Dos tipos de palabras impiden la elisión. Las palabras con h aspirada, que no se pronuncia pero se comporta como una consonante, mantienen el artículo completo: le héros /lə eʁo/, la Hollande, le haricot, le huit. Los diccionarios las señalan, a menudo con un asterisco o un apóstrofo delante de la h; vale la pena aprender las frecuentes a medida que aparecen. Algunas palabras que empiezan por la letra «y», y también oui y onze, lo mantienen: le yaourt, le oui, le onze. Fíjate además en que los pronombres «le» y «la» tras un verbo en imperativo no se eliden (fais-le entrer).",
+					"En francés la elisión es gramática, no habla descuidada, así que la comprobación es fácil: siempre que «le», «la», «je», «de», «ne» o «que» vaya ante vocal, debe ser l', j', d', n', qu'. Para un hispanohablante el riesgo está sobre todo en la escritura, porque el español no usa el apóstrofo: no lo olvides ni lo sustituyas por un espacio. Y en francés el apóstrofo tampoco marca la posesión: la casa del amigo es la maison de l'ami."
+				],
+				"examples": [
+					{
+						"id": "sounds-elision-1",
+						"text": "J'aime l'école.",
+						"reading": "/ʒɛm lekɔl/",
+						"translation": "Me gusta el colegio.",
+						"focus": "l'école",
+						"distractors": [
+							"la école",
+							"le école"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-2",
+						"text": "J'habite à Lille.",
+						"reading": "/ʒabit a lil/",
+						"translation": "Vivo en Lille.",
+						"focus": "J'habite",
+						"distractors": [
+							"Je habite",
+							"Jhabite"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-3",
+						"text": "Je n'ai pas faim.",
+						"reading": "/ʒə ne pa fɛ̃/",
+						"translation": "No tengo hambre.",
+						"focus": "n'ai",
+						"distractors": [
+							"ne ai",
+							"nai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-4",
+						"text": "Un verre d'eau, s'il vous plaît.",
+						"reading": "/œ̃ vɛʁ do sil vu plɛ/",
+						"translation": "Un vaso de agua, por favor.",
+						"focus": "s'il",
+						"distractors": [
+							"si il",
+							"sil"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-5",
+						"text": "Si elle vient, je reste.",
+						"reading": "/si ɛl vjɛ̃ ʒə ʁɛst/",
+						"translation": "Si ella viene, me quedo.",
+						"focus": "Si elle",
+						"distractors": [
+							"S'elle",
+							"Si'elle"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-6",
+						"text": "Il dit qu'il est fatigué.",
+						"reading": "/il di kil ɛ fatiɡe/",
+						"translation": "Dice que está cansado.",
+						"focus": "qu'il",
+						"distractors": [
+							"que il",
+							"quil"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-7",
+						"text": "C'est le héros du film.",
+						"reading": "/sɛ lə eʁo dy film/",
+						"translation": "Es el héroe de la película.",
+						"focus": "le héros",
+						"distractors": [
+							"l'héros",
+							"la héros"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-8",
+						"text": "Il s'appelle Marc.",
+						"reading": "/il sapɛl maʁk/",
+						"translation": "Se llama Marc.",
+						"focus": "s'appelle",
+						"distractors": [
+							"se appelle",
+							"sappelle"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"le",
+					"je",
+					"de",
+					"ne",
+					"que",
+					"si",
+					"école",
+					"eau",
+					"héros",
+					"habiter"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Enchaînement, e caída y ritmo",
+			"lesson": {
+				"id": "sounds-rhythm",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "El enchaînement, la e muda que se cae al hablar y el ritmo",
+				"summary": "El francés se habla por grupos, no por palabras: una consonante final se une a la vocal siguiente (elle arrive se dice e-la-rive), la e muda se cae a menudo (samedi /samdi/) y no hay acento de palabra. Las sílabas son regulares y solo la última de cada grupo es un poco más larga.",
+				"pattern": [
+					"enchaînement: una consonante final pronunciada abre la sílaba siguiente: elle arrive /ɛ.la.ʁiv/",
+					"la e muda se cae a menudo: samedi /samdi/, je ne sais pas /ʒən sɛ pa/; nunca dos seguidas",
+					"sin acento de palabra: sílabas regulares, la última de cada grupo un poco más larga: un.pro.blème"
+				],
+				"body": [
+					"El francés une las palabras al hablar, y en esto se parece mucho al español. En el enchaînement, una consonante que siempre se pronuncia a final de palabra pasa al comienzo de la sílaba siguiente cuando sigue una vocal: elle arrive (llega) se dice /ɛ.la.ʁiv/, e-la-rive, y une amie es /y.na.mi/, igual que en español «los otros» se dice lo-so-tros. En esta lección algunas transcripciones marcan las sílabas con un punto para mostrarlo. A diferencia de la liaison, no vuelve a sonar nada mudo; un sonido simplemente cambia de sitio. Como resultado, las sílabas francesas terminan casi siempre en vocal y quien escucha oye un flujo continuo más que palabras sueltas; por eso el francés hablado parece rápido al principio.",
+					"La e muda (/ə/) a menudo no se pronuncia. Dentro de una palabra, tras una sola consonante, suele caerse: samedi /samdi/, appartement /apaʁtmɑ̃/, maintenant, tellement. En una cadena de palabras breves se cae una de cada dos: je ne sais pas es /ʒən sɛ pa/ en el habla normal, je te le dis /ʒət lə di/. La regla práctica es que se mantiene cuando su caída juntaría tres consonantes (vendredi /vɑ̃dʁədi/, une petite table) y que nunca se caen dos seguidas. En el habla rápida e informal se cae todavía más (/ʃɛ pa/ por je sais pas, donde también falta «ne»). Las transcripciones de esta lección muestran las caídas habituales del día a día; el francés escrito conserva todas las e. El español no conoce este fenómeno: no pronuncies cada e como una e española plena.",
+					"El francés no tiene acento de palabra como el español. Todas las sílabas tienen más o menos la misma duración y fuerza, y solo la última sílaba plena de un grupo rítmico (unas pocas palabras que van juntas) es algo más larga y lleva la subida o la bajada de la melodía: un pro-blème, mon ap-par-te-ment, mon ap-par-te-ment est pe-tit. Así, el acento de una palabra se desplaza con su grupo: en petit la segunda sílaba es larga; en petit-déjeuner, no. La regularidad de las sílabas te resultará familiar, porque el ritmo del español también es silábico; lo nuevo es que cada palabra no tiene su propia sílaba tónica. No traslades el acento de la palabra española parecida: téléphone no se acentúa como «teléfono», ni appartement como «apartamento». Da a cada sílaba su vocal completa, mantén el ritmo regular, como una máquina de escribir, y alarga solo la última."
+				],
+				"examples": [
+					{
+						"id": "sounds-rhythm-1",
+						"text": "Elle arrive demain.",
+						"reading": "/ɛ.la.ʁiv də.mɛ̃/",
+						"translation": "Llega mañana.",
+						"focus": "arrive",
+						"distractors": [
+							"arive",
+							"arrivent"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-2",
+						"text": "On se voit samedi.",
+						"reading": "/ɔ̃s vwa samdi/",
+						"translation": "Nos vemos el sábado.",
+						"focus": "samedi",
+						"distractors": [
+							"samdi",
+							"samedie"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-3",
+						"text": "Je ne sais pas.",
+						"reading": "/ʒən sɛ pa/",
+						"translation": "No lo sé.",
+						"focus": "sais",
+						"distractors": [
+							"sait",
+							"sai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-4",
+						"text": "Une amie arrive.",
+						"reading": "/y.na.mi.a.ʁiv/",
+						"translation": "Llega una amiga.",
+						"focus": "amie",
+						"distractors": [
+							"ami",
+							"amis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-5",
+						"text": "Tu as le temps ?",
+						"reading": "/ty a l tɑ̃/",
+						"translation": "¿Tienes tiempo?",
+						"focus": "temps",
+						"distractors": [
+							"tant",
+							"temp"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-6",
+						"text": "Mon appartement est petit.",
+						"reading": "/mɔ̃n‿apaʁtmɑ̃ ɛ pəti/",
+						"translation": "Mi piso es pequeño.",
+						"focus": "appartement",
+						"distractors": [
+							"appartment",
+							"apartement"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-7",
+						"text": "Je te le dis.",
+						"reading": "/ʒət lə di/",
+						"translation": "Te lo digo.",
+						"focus": "dis",
+						"distractors": [
+							"dit",
+							"di"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-8",
+						"text": "C'est un problème.",
+						"reading": "/sɛ.tœ̃.pʁɔ.blɛm/",
+						"translation": "Es un problema.",
+						"focus": "problème",
+						"distractors": [
+							"problême",
+							"probléme"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"arriver",
+					"samedi",
+					"savoir",
+					"ami",
+					"temps",
+					"appartement",
+					"dire",
+					"problème",
+					"petit"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "La entonación",
+			"lesson": {
+				"id": "sounds-intonation",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "La entonación: afirmaciones, preguntas y enumeraciones",
+				"summary": "La melodía marca grupos y tipos de oración. Una afirmación sube al final de cada grupo y baja al final. Una pregunta de sí o no puede usar las palabras de la afirmación y subir al final: Tu viens ? Con interrogativo, empieza alta y baja. En una enumeración, cada elemento sube hasta el último.",
+				"pattern": [
+					"afirmación: sube al final de cada grupo y baja al final: Demain, je pars à Paris.",
+					"pregunta de sí o no: mismas palabras, final ascendente (Tu viens ?); est-ce que y la inversión también suben",
+					"con interrogativo: empieza alta y baja (Où habites-tu ?); enumeración: sube, sube, sube, baja"
+				],
+				"body": [
+					"En francés, la melodía organiza la frase. Una afirmación se compone de grupos rítmicos; la voz sube un poco en la última sílaba de cada grupo que no es el último, para indicar que la frase continúa, y baja en la última sílaba de la oración: Demain soir, je vais au cinéma (sube en soir, baja en -ma). Como el final del grupo lleva la melodía y la duración, el francés suena llano dentro del grupo y solo se mueve en sus bordes.",
+					"Una pregunta de sí o no puede hacerse con las mismas palabras que la afirmación y un final ascendente: Tu viens demain ? frente a Tu viens demain. Es la pregunta más frecuente en el habla y la lleva solo la voz, como en español (¿Vienes mañana? frente a Vienes mañana.): aquí puedes fiarte de tu entonación. La misma pregunta puede empezar también con est-ce que (Est-ce que tu viens ?), que es neutra y frecuente, o invertir verbo y pronombre con un guion (Viens-tu ?, Parlez-vous anglais ?), lo que es más formal y sobre todo escrito; las dos suelen subir también al final. Una coletilla como non ? o n'est-ce pas ? sube: Il fait beau, non ? Fíjate en la ortografía: el francés no usa signo de apertura, y en Francia se deja un espacio antes del signo de interrogación.",
+					"Una pregunta con interrogativo (où, quand, comment, pourquoi, qui) suele empezar alta en esa palabra y bajar hasta el final: Où habites-tu ?, Quand est-ce que tu pars ? En el habla, el interrogativo va a menudo al final (Tu habites où ?), y entonces lleva un tono alto o ascendente. Una enumeración sube en cada elemento y baja en el último, lo que indica al oyente que la lista ha terminado: du pain, du lait et des œufs. También esto funciona como en español. Evita, en cambio, subir la voz al final de una afirmación: en francés suena a pregunta."
+				],
+				"examples": [
+					{
+						"id": "sounds-intonation-1",
+						"text": "Tu viens demain ?",
+						"reading": "/ty vjɛ̃ dəmɛ̃/",
+						"translation": "¿Vienes mañana?",
+						"focus": "viens",
+						"distractors": [
+							"vient",
+							"venir"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-2",
+						"text": "Tu viens demain.",
+						"reading": "/ty vjɛ̃ dəmɛ̃/",
+						"translation": "Vienes mañana.",
+						"focus": "viens",
+						"distractors": [
+							"vient",
+							"venir"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-3",
+						"text": "Est-ce que tu as faim ?",
+						"reading": "/ɛs kə ty a fɛ̃/",
+						"translation": "¿Tienes hambre?",
+						"focus": "Est-ce que",
+						"distractors": [
+							"Est-ce",
+							"Est que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-4",
+						"text": "Parlez-vous anglais ?",
+						"reading": "/paʁle vuz‿ɑ̃ɡlɛ/",
+						"translation": "¿Habla usted inglés?",
+						"focus": "Parlez-vous",
+						"distractors": [
+							"Parlez vous",
+							"Parlé-vous"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-5",
+						"text": "Où habites-tu ?",
+						"reading": "/u abit ty/",
+						"translation": "¿Dónde vives?",
+						"focus": "habites-tu",
+						"distractors": [
+							"habite-tu",
+							"habites tu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-6",
+						"text": "J'achète du pain, du lait et des œufs.",
+						"reading": "/ʒaʃɛt dy pɛ̃ dy lɛ e dez‿ø/",
+						"translation": "Compro pan, leche y huevos.",
+						"focus": "et",
+						"distractors": [
+							"est",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-7",
+						"text": "Il fait beau, non ?",
+						"reading": "/il fɛ bo nɔ̃/",
+						"translation": "Hace buen tiempo, ¿no?",
+						"focus": "non",
+						"distractors": [
+							"nom",
+							"no"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-8",
+						"text": "Quand est-ce que tu pars ?",
+						"reading": "/kɑ̃t‿ɛs kə ty paʁ/",
+						"translation": "¿Cuándo te vas?",
+						"focus": "Quand",
+						"distractors": [
+							"Quant",
+							"Qand"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"venir",
+					"parler",
+					"habiter",
+					"où",
+					"quand",
+					"non",
+					"et",
+					"demain"
+				]
+			}
+		}
+	]
+}

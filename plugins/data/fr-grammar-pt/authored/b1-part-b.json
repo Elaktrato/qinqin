@@ -1,0 +1,2311 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 15,
+			"label": "Ce qui, ce que, ce dont",
+			"lesson": {
+				"id": "b1-ce-qui-ce-que",
+				"level": "b1",
+				"title": "Ce qui, ce que, ce dont: o que, aquilo que",
+				"summary": "Quando «o que» significa «aquilo que», o francês usa ce + pronome relativo: ce qui quando é sujeito do verbo seguinte, ce que quando é complemento direto, ce dont quando o verbo pede «de» (avoir besoin de, parler de).",
+				"pattern": [
+					"ce qui + verbo: Ce qui compte, c'est la santé. (sujeito)",
+					"ce que + sujeito + verbo: Je fais ce que je veux. (complemento direto)",
+					"ce dont + verbo com «de»: ce dont j'ai besoin, ce dont on parle"
+				],
+				"body": [
+					"O «o que» de frases como «sei o que queres» ou «o que importa é a saúde» não é uma palavra interrogativa, e o francês não usa aí quoi nem qu'est-ce que. Usa ce, «aquilo, a coisa», seguido do pronome relativo de que a oração seguinte precisa. O português diz sempre «o que» ou «aquilo que»; o francês escolhe a forma exatamente como depois de um nome (la chose qui, la chose que, la chose dont): ce qui é o sujeito do verbo seguinte (ce qui m'intéresse: é a coisa que interessa), ce que é o complemento direto e leva o seu próprio sujeito (ce que tu dis: tu dizes isso), e ce dont substitui «de» + coisa com verbos e expressões construídos com «de» (avoir besoin de, parler de, se souvenir de, avoir envie de), tal como «aquilo de que» no português cuidado: ce dont j'ai besoin, «aquilo de que preciso». «Que» passa a qu' antes de vogal: ce qu'il veut, ce qu'elle pense.",
+					"Estas formas são muito frequentes no início da frase para pôr algo em destaque: Ce qui me plaît, c'est le calme. Ce que je ne comprends pas, c'est pourquoi il est parti. Repare-se na vírgula e no «c'est», que retoma a ideia, onde o português diz simplesmente «o que me agrada é a calma». Depois de tout significam «tudo o que», «seja o que for»: tout ce qui brille, tout ce que tu veux. E, depois de uma vírgula, ce qui e ce que podem resumir toda a oração anterior, como o «o que» português: Il est parti sans rien dire, ce qui m'a surpris («o que me surpreendeu»). Um simples qui referir-se-ia a um único nome, por isso aqui ce é obrigatório.",
+					"Na fala, ce qu'il e ce qui soam quase igual (/skil/ e /ski/), por isso é preciso estar atento ao sujeito: ce qu'il veut (ele quer isso), mas ce qui va arriver (isso vai acontecer). Um erro frequente é pôr quoi ou qu'est-ce que nestes lugares: Je ne sais pas quoi tu veux e Dis-moi qu'est-ce que tu veux ouvem-se na fala descontraída, mas não são francês padrão; escreve-se ce que. Também não se deve decalcar o «o que» português em le que, que não existe nesta função. Para o falante de português, a regra é decidir em cada caso a função de «o que»: sujeito (ce qui), complemento direto (ce que) ou complemento com «de» (ce dont)."
+				],
+				"examples": [
+					{
+						"id": "b1-ce-qui-ce-que-1",
+						"text": "Ce qui m'intéresse, c'est l'histoire.",
+						"translation": "O que me interessa é a história.",
+						"focus": "Ce qui",
+						"distractors": [
+							"Ce que",
+							"Ce dont",
+							"Qu'est-ce qui"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-2",
+						"text": "Je ne comprends pas ce que tu dis.",
+						"translation": "Não percebo o que estás a dizer.",
+						"focus": "ce que",
+						"distractors": [
+							"ce qui",
+							"ce dont",
+							"quoi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-3",
+						"text": "Dis-moi ce dont tu as besoin.",
+						"translation": "Diz-me aquilo de que precisas.",
+						"focus": "ce dont",
+						"distractors": [
+							"ce que",
+							"ce qui",
+							"dont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-4",
+						"text": "Tout ce qui brille n'est pas or.",
+						"translation": "Nem tudo o que reluz é ouro.",
+						"focus": "ce qui",
+						"distractors": [
+							"ce que",
+							"ce dont",
+							"qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-5",
+						"text": "Prends tout ce que tu veux.",
+						"translation": "Leva tudo o que quiseres.",
+						"focus": "ce que",
+						"distractors": [
+							"ce qui",
+							"ce dont",
+							"que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-6",
+						"text": "Il est parti sans prévenir, ce qui m'a beaucoup surpris.",
+						"translation": "Ele foi-se embora sem avisar, o que me surpreendeu muito.",
+						"focus": "ce qui",
+						"distractors": [
+							"qui",
+							"ce que",
+							"lequel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-7",
+						"text": "Ce dont je me souviens, c'est son sourire.",
+						"translation": "Aquilo de que me lembro é o sorriso dela.",
+						"focus": "Ce dont",
+						"distractors": [
+							"Ce que",
+							"Ce qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ce-qui-ce-que-8",
+						"text": "Je sais exactement ce qu'il veut.",
+						"translation": "Sei exatamente o que ele quer.",
+						"focus": "ce qu'il",
+						"distractors": [
+							"ce qui",
+							"qu'il",
+							"ce dont il"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ce",
+					"qui",
+					"que",
+					"dont",
+					"tout",
+					"besoin",
+					"souvenir"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Verbos pronominais: sentido recíproco e passivo",
+			"lesson": {
+				"id": "b1-pronominal-verbs",
+				"level": "b1",
+				"title": "Verbos pronominais: ils se parlent, ça se dit",
+				"summary": "Um verbo pronominal nem sempre é reflexo. Com sujeito no plural, «se» pode significar «um ao outro» (ils se parlent) e, com uma coisa como sujeito, tem muitas vezes sentido passivo: ça se dit, ce vin se boit frais, les billets se vendent en ligne.",
+				"pattern": [
+					"recíproco: nous nous voyons, ils s'écrivent, elles se sont rencontrées",
+					"sentido passivo: Ça se dit. Ce plat se mange chaud. Ça ne se fait pas.",
+					"passé composé com être; o particípio só concorda quando «se» é complemento direto"
+				],
+				"body": [
+					"Já se conhecem os verbos reflexos como «se laver» e «se lever», em que a ação recai sobre o próprio sujeito. Com sujeito no plural, a mesma forma pode exprimir uma ação que as pessoas fazem umas às outras: Ils se téléphonent tous les soirs (telefonam um ao outro), Nous nous voyons le samedi, Marc et Julie s'aiment. Funciona como em português (encontram-se, escrevem-se, amam-se), por isso aqui pode confiar-se na intuição. Se o sentido puder ficar ambíguo, o francês acrescenta l'un l'autre ou mutuellement, como «um ao outro» ou «mutuamente»: Ils se regardent l'un l'autre. Muitos verbos que têm uma pessoa como complemento, direto ou com «à», admitem este uso: s'aider, se comprendre, se quitter, se rencontrer, se téléphoner.",
+					"Com uma coisa como sujeito, a forma pronominal funciona muitas vezes como uma passiva sem agente, para o que se faz ou é verdade em geral: Ce mot ne se dit plus (já não se diz), Ce vin se boit frais, Les billets se vendent en ligne, Ça ne se fait pas (isso não se faz). É a passiva pronominal do português («vendem-se bilhetes»), e também aqui o verbo concorda com a coisa: les billets se vendent, e não «se vend». A diferença está na ordem: o francês põe a coisa antes do verbo (Les billets se vendent en ligne), onde o português prefere muitas vezes o sujeito depois («vendem-se bilhetes na internet»). Esta construção é muito frequente em instruções, regras e descrições de hábitos, e soa muitas vezes mais natural do que être + particípio (Ce vin est bu frais soa estranho).",
+					"No passé composé todos os verbos pronominais levam être: Nous nous sommes rencontrés à Lyon, nunca nous nous avons rencontrés. Aqui o português não ajuda, porque diz «conhecemo-nos» ou «encontrámo-nos», sem auxiliar, e os tempos compostos portugueses usam sempre ter, nunca ser. O particípio só concorda com «se» quando este é complemento direto. «Se rencontrer», «se voir» e «s'aimer» têm complemento direto (rencontrer quelqu'un), portanto: elles se sont rencontrées, ils se sont vus. Mas écrire, parler, téléphoner e dire constroem-se com «à» + pessoa; aí «se» é complemento indireto e não há concordância: Elles se sont écrit, Ils se sont parlé, Nous nous sommes téléphoné."
+				],
+				"examples": [
+					{
+						"id": "b1-pronominal-verbs-1",
+						"text": "Ils se téléphonent tous les soirs.",
+						"translation": "Telefonam um ao outro todas as noites.",
+						"focus": "se téléphonent",
+						"distractors": [
+							"se téléphone",
+							"se téléphonons",
+							"nous téléphonent"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-2",
+						"text": "Nous nous sommes rencontrés à Lyon.",
+						"translation": "Conhecemo-nos em Lyon.",
+						"focus": "sommes rencontrés",
+						"distractors": [
+							"avons rencontrés",
+							"avons rencontré"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-3",
+						"text": "Ce mot ne se dit plus.",
+						"translation": "Essa palavra já não se diz.",
+						"focus": "se dit",
+						"distractors": [
+							"se disent",
+							"se dis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-4",
+						"text": "Ce vin se boit frais.",
+						"translation": "Este vinho bebe-se fresco.",
+						"focus": "se boit",
+						"distractors": [
+							"se boivent",
+							"boit",
+							"se bois"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-5",
+						"text": "Les billets se vendent en ligne.",
+						"translation": "Os bilhetes vendem-se na internet.",
+						"focus": "se vendent",
+						"distractors": [
+							"se vend",
+							"vendent",
+							"se vendant"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-6",
+						"text": "Ça ne se fait pas !",
+						"translation": "Isso não se faz!",
+						"focus": "se fait",
+						"distractors": [
+							"se font",
+							"se faire"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-7",
+						"text": "Elles se sont écrit pendant toute la guerre.",
+						"translation": "Escreveram uma à outra durante toda a guerra.",
+						"focus": "écrit",
+						"distractors": [
+							"écrites",
+							"écrite"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pronominal-verbs-8",
+						"text": "Marc et Julie s'aiment depuis le lycée.",
+						"translation": "O Marc e a Julie amam-se desde o secundário.",
+						"focus": "s'aiment",
+						"distractors": [
+							"s'aime",
+							"se aiment",
+							"aiment"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"se",
+					"parler",
+					"téléphoner",
+					"rencontrer",
+					"écrire",
+					"dire",
+					"vendre",
+					"boire",
+					"aimer"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Conectores de causa e consequência",
+			"lesson": {
+				"id": "b1-cause-consequence",
+				"level": "b1",
+				"title": "Causa e consequência: car, puisque, comme, grâce à, donc",
+				"summary": "Para indicar a causa, o francês tem parce que, car, puisque e comme antes de uma oração, e «grâce à» e «à cause de» antes de um nome. Para indicar o resultado, tem donc, alors e c'est pourquoi. Comme abre a frase; car nunca.",
+				"pattern": [
+					"causa + oração: parce que, car (escrita), puisque (causa conhecida), Comme... (no início)",
+					"causa + nome: grâce à (resultado bom), à cause de (resultado mau)",
+					"resultado: donc, alors, c'est pourquoi"
+				],
+				"body": [
+					"Parce que é a resposta corrente a pourquoi e pode aparecer sozinha: Pourquoi tu ris ? – Parce que c'est drôle. Car significa o mesmo, mas pertence à escrita e à fala cuidada; vem sempre depois da oração principal, a seguir a uma vírgula, e não pode abrir uma frase nem responder a uma pergunta: Je prends un parapluie, car il va pleuvoir. Corresponde ao «pois» explicativo português («levo o guarda-chuva, pois vai chover»), que também não abre a frase. Puisque apresenta uma causa que o interlocutor já conhece ou não pode negar, como «já que, visto que»: Puisque tu es là, aide-moi. Comme significa «como, uma vez que» e, tal como o «como» causal português, vem primeiro, antes da oração principal: Comme il pleuvait, nous sommes restés à la maison. Car nunca é possível nesse lugar, e parce que no início é mais raro e dá muito peso à causa. Parce que e puisque elidem-se antes de vogal: parce qu'il, puisqu'elle.",
+					"Antes de um nome ou pronome é precisa uma preposição, não uma conjunção: «grâce à» para uma causa com resultado bom (Grâce à toi, j'ai réussi), «à cause de» para uma causa com resultado mau (Le match a été annulé à cause de la pluie). Correspondem a «graças a» e «por causa de», mas em francês a diferença entre bom e mau é mais marcada. Convém lembrar as contrações: à cause du bruit, grâce au soleil, à cause des grèves. Usar «grâce à» para algo mau soa irónico, e «à cause de» para um bom resultado soa a queixa. Parce que + nome (parce que la pluie) está errado, tal como «porque a chuva»; diz-se à cause de la pluie.",
+					"Para a consequência, donc é neutro, como «portanto, por isso», e vem depois da vírgula ou depois do verbo (Il était malade, donc il n'est pas venu; Il n'est donc pas venu; Je pense, donc je suis). Alors é o preferido na fala, «então, por isso»: J'avais faim, alors j'ai mangé une pomme. Não se deve confundir com alors que, que exprime contraste. C'est pourquoi («é por isso que») é um pouco mais formal e fica bem na escrita. Não se devem trocar as duas direções: car introduz a causa, donc o resultado, e trocá-los inverte o sentido da frase. Em resumo: car equivale a «pois» (nunca no início), parce que a «porque» e comme ao «como» causal no início da frase: Comme il pleuvait... (Como estava a chover...)."
+				],
+				"examples": [
+					{
+						"id": "b1-cause-consequence-1",
+						"text": "Comme il pleuvait, nous sommes restés à la maison.",
+						"translation": "Como estava a chover, ficámos em casa.",
+						"focus": "Comme",
+						"distractors": [
+							"Car",
+							"Donc",
+							"Alors"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-2",
+						"text": "Je prends un parapluie, car il va pleuvoir.",
+						"translation": "Vou levar um guarda-chuva, pois vai chover.",
+						"focus": "car",
+						"distractors": [
+							"à cause",
+							"grâce",
+							"pourquoi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-3",
+						"text": "Puisque tu es là, aide-moi un peu.",
+						"translation": "Já que estás aqui, dá-me uma ajuda.",
+						"focus": "Puisque",
+						"distractors": [
+							"Car",
+							"À cause",
+							"Grâce"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-4",
+						"text": "Grâce à toi, j'ai réussi mon examen.",
+						"translation": "Graças a ti, passei no exame.",
+						"focus": "Grâce à",
+						"distractors": [
+							"Car",
+							"Puisque",
+							"Parce que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-5",
+						"text": "Le match a été annulé à cause de la pluie.",
+						"translation": "O jogo foi cancelado por causa da chuva.",
+						"focus": "à cause de",
+						"distractors": [
+							"car",
+							"parce que",
+							"puisque"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-6",
+						"text": "Il était malade, donc il n'est pas venu.",
+						"translation": "Ele estava doente, por isso não veio.",
+						"focus": "donc",
+						"distractors": [
+							"à cause",
+							"grâce",
+							"comme"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-7",
+						"text": "Le train avait du retard, c'est pourquoi je suis arrivé tard.",
+						"translation": "O comboio vinha atrasado, e é por isso que cheguei tarde.",
+						"focus": "pourquoi",
+						"distractors": [
+							"pour",
+							"parce",
+							"car"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-consequence-8",
+						"text": "J'avais faim, alors j'ai mangé une pomme.",
+						"translation": "Tinha fome, então comi uma maçã.",
+						"focus": "alors",
+						"distractors": [
+							"à cause",
+							"parce",
+							"grâce"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"parce que",
+					"car",
+					"puisque",
+					"comme",
+					"grâce",
+					"cause",
+					"donc",
+					"alors",
+					"pourquoi"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Conectores de contraste e concessão",
+			"lesson": {
+				"id": "b1-contrast",
+				"level": "b1",
+				"title": "Contraste e concessão: pourtant, cependant, bien que, même si",
+				"summary": "Pourtant e cependant («no entanto, contudo») ligam duas frases. Bien que («embora») pede o conjuntivo, même si («mesmo que, mesmo se») pede o indicativo, alors que («ao passo que») opõe dois factos e malgré («apesar de») vem antes de um nome.",
+				"pattern": [
+					"..., pourtant / cependant + oração (no entanto, contudo)",
+					"bien que + subjonctif · même si + indicatif (nunca futuro nem condicional depois de «si»)",
+					"alors que + indicatif (ao passo que) · malgré + nome (apesar de)"
+				],
+				"body": [
+					"Pourtant e cependant são advérbios: ligam uma segunda afirmação à primeira e indicam que ela surpreende, dado o que se disse antes. Pourtant é a palavra corrente (Il a beaucoup travaillé, pourtant il a raté son examen); cependant é mais formal e aparece muitas vezes depois de ponto e vírgula ou de ponto final, entre vírgulas: Le projet est intéressant ; cependant, il coûte trop cher. Correspondem a «no entanto, contudo, todavia». «Mais» é a ligação mais simples; pourtant acrescenta a ideia de «e, no entanto». Alors que opõe dois factos, como «ao passo que, enquanto»: Elle adore la mer, alors que son mari préfère la montagne. Leva o indicativo. Alors que também pode ter sentido temporal, «quando, no momento em que»: Il est arrivé alors que je partais.",
+					"Bien que (ou quoique, mais formal) significa «embora» e é seguido do conjuntivo, tal como em português: Bien qu'il soit fatigué, il continue. Bien que nous ayons réservé, il n'y avait plus de table. Aqui pode confiar-se no português («embora esteja cansado»). Même si significa «mesmo que, mesmo se» e é seguido do indicativo, com as mesmas regras de tempo que «si»: presente para o futuro (Même s'il pleut, nous sortirons), nunca futuro nem condicional logo depois de «si». É aqui que o falante de português tropeça: «mesmo que chova» leva conjuntivo, mas em francês diz-se même s'il pleut, com indicativo. Como os dois sentidos são próximos, a armadilha é o modo: bien qu'il est fatigué e même s'il soit fatigué estão ambos errados.",
+					"Antes de um nome nada disto serve; usa-se malgré, «apesar de»: Malgré la pluie, nous sommes allés à la plage. Malgré que + conjuntivo existe na fala, mas continua a ser mal visto no francês cuidado; é preferível bien que. Em resumo: pourtant é «no entanto», bien que «embora», même si «mesmo que» (mas com indicativo) e malgré «apesar de». Bien que é um bom lugar para praticar as formas do subjonctif: soit, ait, fasse, puisse."
+				],
+				"examples": [
+					{
+						"id": "b1-contrast-1",
+						"text": "Bien qu'il soit fatigué, il continue à travailler.",
+						"translation": "Embora esteja cansado, continua a trabalhar.",
+						"focus": "soit",
+						"distractors": [
+							"est",
+							"était",
+							"serait"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-2",
+						"text": "Même s'il pleut, nous sortirons.",
+						"translation": "Mesmo que chova, vamos sair.",
+						"focus": "pleut",
+						"distractors": [
+							"pleuve",
+							"pleuvra"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-3",
+						"text": "Il a beaucoup travaillé, pourtant il a raté son examen.",
+						"translation": "Ele trabalhou muito e, no entanto, chumbou no exame.",
+						"focus": "pourtant",
+						"distractors": [
+							"malgré",
+							"à cause",
+							"bien que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-4",
+						"text": "Le projet est intéressant ; cependant, il coûte trop cher.",
+						"translation": "O projeto é interessante; no entanto, é demasiado caro.",
+						"focus": "cependant",
+						"distractors": [
+							"malgré",
+							"bien que",
+							"puisque"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-5",
+						"text": "Elle adore la mer, alors que son mari préfère la montagne.",
+						"translation": "Ela adora o mar, ao passo que o marido prefere a montanha.",
+						"focus": "alors que",
+						"distractors": [
+							"malgré",
+							"pourtant que",
+							"donc que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-6",
+						"text": "Malgré la pluie, nous sommes allés à la plage.",
+						"translation": "Apesar da chuva, fomos à praia.",
+						"focus": "Malgré",
+						"distractors": [
+							"Bien que",
+							"Même si",
+							"Pourtant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-7",
+						"text": "Nous partirons demain, même si le temps est mauvais.",
+						"translation": "Partimos amanhã, mesmo que o tempo esteja mau.",
+						"focus": "même si",
+						"distractors": [
+							"bien que",
+							"malgré",
+							"quoique"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-contrast-8",
+						"text": "Bien que nous ayons réservé, il n'y avait plus de table.",
+						"translation": "Embora tivéssemos reservado, já não havia mesa.",
+						"focus": "ayons",
+						"distractors": [
+							"avons",
+							"avions",
+							"aurions"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"pourtant",
+					"cependant",
+					"bien que",
+					"même",
+					"si",
+					"alors que",
+					"malgré",
+					"quoique"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Exprimir a finalidade: pour, afin de, pour que, afin que",
+			"lesson": {
+				"id": "b1-purpose",
+				"level": "b1",
+				"title": "Finalidade: pour + infinitivo, pour que + conjuntivo",
+				"summary": "Para dizer com que fim se faz algo, usa-se pour ou afin de + infinitivo quando o sujeito é o mesmo (Je travaille pour gagner ma vie), e pour que ou afin que + conjuntivo quando muda (Je t'explique pour que tu comprennes).",
+				"pattern": [
+					"mesmo sujeito: pour / afin de + infinitif (pour ne pas + infinitif)",
+					"sujeito diferente: pour que / afin que + subjonctif",
+					"Je parle fort pour que tu m'entendes. · Je me dépêche pour arriver à l'heure."
+				],
+				"body": [
+					"O francês exprime a finalidade de duas maneiras, e a escolha depende de quem faz a segunda ação. Se for a mesma pessoa da oração principal, usa-se pour + infinitivo: Je travaille pour gagner ma vie, Je me dépêche pour arriver à l'heure. Afin de significa o mesmo e é mais formal, como «a fim de»: Elle économise afin de partir en voyage (afin d' antes de vogal). Na negativa diz-se pour ne pas + infinitivo, com as duas partes da negação antes do verbo: pour ne pas avoir froid, afin de ne pas déranger. Até aqui funciona como «para» + infinitivo em português («para não ter frio»), e pour nunca se omite: Je travaille pour gagner, e não Je travaille gagner.",
+					"Se a segunda ação for feita por outra pessoa, o francês precisa de uma oração completa com pour que ou afin que, e o verbo vai sempre para o conjuntivo, porque a finalidade ainda não é um facto: Je t'explique pour que tu comprennes, Parle plus fort pour que tout le monde t'entende, Je te prête ma voiture pour que tu puisses venir. É como «para que» + conjuntivo. Atenção, porém, ao infinitivo pessoal: o português diz com toda a naturalidade «explico-te para perceberes», mas o francês não tem infinitivo pessoal, e pour comprendre só pode referir-se ao sujeito da oração principal. «Que» passa a qu' antes de il, elle, on: pour qu'il m'appelle. Muitos verbos em -er têm a mesma forma no indicativo e no conjuntivo (qu'il appelle, qu'il réveille), por isso convém praticar com verbos em que as formas diferem: comprennes, puisses, fasse, aille, soit.",
+					"Não se usa pour que quando o sujeito é o mesmo: Je me dépêche pour que j'arrive à l'heure está errado; diz-se pour arriver. E não se usa pour + infinitivo para a ação de outra pessoa: Je t'explique pour comprendre quer dizer que sou eu quem quer perceber. Na escrita formal aparecem também de peur que e de crainte que («com medo de que, receando que»), com conjuntivo e muitas vezes um ne que não é negação: de peur qu'il ne se perde. Em resumo: pour + infinitivo para o mesmo sujeito, pour que + conjuntivo para um sujeito novo: pour partir, pour qu'il parte."
+				],
+				"examples": [
+					{
+						"id": "b1-purpose-1",
+						"text": "Nous avons fermé la fenêtre pour ne pas avoir froid.",
+						"translation": "Fechámos a janela para não termos frio.",
+						"focus": "ne pas avoir",
+						"distractors": [
+							"n'avons pas",
+							"ne avoir pas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-2",
+						"text": "Je t'explique pour que tu comprennes.",
+						"translation": "Estou a explicar-te para que percebas.",
+						"focus": "comprennes",
+						"distractors": [
+							"comprends",
+							"comprendras",
+							"comprendre"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-3",
+						"text": "Parle plus fort pour que tout le monde t'entende.",
+						"translation": "Fala mais alto para que toda a gente te ouça.",
+						"focus": "entende",
+						"distractors": [
+							"entend",
+							"entendra",
+							"entendre"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-4",
+						"text": "Elle économise afin de partir en voyage.",
+						"translation": "Ela está a poupar para ir viajar.",
+						"focus": "afin de",
+						"distractors": [
+							"afin que",
+							"pour que",
+							"afin"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-5",
+						"text": "Nous parlons bas afin que le bébé ne se réveille pas.",
+						"translation": "Estamos a falar baixo para que o bebé não acorde.",
+						"focus": "afin que",
+						"distractors": [
+							"afin de",
+							"pour",
+							"de peur"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-6",
+						"text": "Je te prête ma voiture pour que tu puisses venir.",
+						"translation": "Empresto-te o meu carro para que possas vir.",
+						"focus": "puisses",
+						"distractors": [
+							"peux",
+							"pourras",
+							"pouvoir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-7",
+						"text": "Je me dépêche pour arriver à l'heure.",
+						"translation": "Estou a despachar-me para chegar a horas.",
+						"focus": "pour",
+						"distractors": [
+							"pour que",
+							"afin que",
+							"afin"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-purpose-8",
+						"text": "Je lui ai donné mon numéro pour qu'il m'appelle.",
+						"translation": "Dei-lhe o meu número para que ele me ligasse.",
+						"focus": "pour qu'il",
+						"distractors": [
+							"pour il",
+							"pour lui",
+							"afin d'il"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"pour",
+					"afin",
+					"que",
+					"comprendre",
+					"pouvoir",
+					"entendre",
+					"gagner"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Orações temporais: quand, lorsque, dès que, avant que, après que",
+			"lesson": {
+				"id": "b1-time-clauses",
+				"level": "b1",
+				"title": "Orações temporais: quand, dès que, avant que, après que",
+				"summary": "Quand, lorsque e dès que levam o futuro quando a ação é futura (Quand tu arriveras, appelle-moi). Avant que e jusqu'à ce que levam o conjuntivo; après que leva o indicativo. Com um só sujeito, usa-se «avant de» e «après» + infinitivo.",
+				"pattern": [
+					"quand / lorsque / dès que / aussitôt que + futur para o futuro",
+					"avant que, jusqu'à ce que, en attendant que + subjonctif",
+					"après que + indicatif · avant de + infinitif · après avoir / être + particípio"
+				],
+				"body": [
+					"Quand e lorsque (mais formal) significam «quando»; dès que e aussitôt que, «logo que, assim que». A grande diferença em relação ao português está no tempo verbal: quando a ação é futura, o português usa o futuro do conjuntivo («quando chegares»), e o francês, que não tem esse tempo, usa o futuro simples do indicativo: Quand tu arriveras, appelle-moi, Je t'écrirai dès que j'aurai des nouvelles. Não se deve pôr aqui um subjonctif. Se uma ação futura estiver concluída antes da outra, usa-se o futur antérieur, onde o português usa o futuro composto do conjuntivo («logo que tiver acabado»): Dès que j'aurai fini, je t'appellerai. No passado, lorsque e quand levam o passé composé para um acontecimento e o imparfait para o pano de fundo: Lorsque nous sommes entrés, tout le monde s'est tu.",
+					"Avant que («antes que»), jusqu'à ce que («até que») e en attendant que («enquanto não, à espera de que») referem-se a algo que ainda não aconteceu e por isso levam o conjuntivo, como em português: Rentrons avant qu'il ne pleuve, Attendez jusqu'à ce que le feu soit vert, Lis un livre en attendant que je revienne. Depois de avant que, o francês cuidado acrescenta muitas vezes um ne que não é negação (o ne explétif): avant qu'il ne pleuve significa «antes que chova», e não «antes que não chova». Après que («depois que») olha para um facto e por isso leva o indicativo, tal como «depois que ele saiu»: Après qu'il est parti, nous avons rangé la cuisine. Après qu'il soit parti está muito espalhado na fala, por analogia com avant que, mas as gramáticas continuam a considerá-lo erro.",
+					"Quando o sujeito é o mesmo nas duas orações, o francês prefere o infinitivo: avant de partir (e não avant que je parte quando je é também o sujeito), après avoir mangé, après être sortis. Après exige o infinitivo passado (avoir ou être + particípio), e não o infinitivo simples: Après avoir mangé, ils sont sortis, onde o português admite «depois de comerem» ou «depois de terem comido». Na fala ouve-se muitas vezes quand tu arrives, mas na escrita a regra é o futuro: arriveras. Pendant que significa «enquanto» e leva o indicativo: pendant que tu dors."
+				],
+				"examples": [
+					{
+						"id": "b1-time-clauses-1",
+						"text": "Quand tu arriveras, appelle-moi.",
+						"translation": "Quando chegares, liga-me.",
+						"focus": "arriveras",
+						"distractors": [
+							"arriverais",
+							"arrivais",
+							"arriverez"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-2",
+						"text": "Lorsque nous sommes entrés, tout le monde s'est tu.",
+						"translation": "Quando entrámos, toda a gente se calou.",
+						"focus": "Lorsque",
+						"distractors": [
+							"Pendant",
+							"Dès",
+							"Avant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-3",
+						"text": "Je t'écrirai dès que j'aurai des nouvelles.",
+						"translation": "Escrevo-te assim que tiver notícias.",
+						"focus": "aurai",
+						"distractors": [
+							"aurais",
+							"aie",
+							"avais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-4",
+						"text": "Rentrons avant qu'il ne pleuve.",
+						"translation": "Vamos para casa antes que chova.",
+						"focus": "pleuve",
+						"distractors": [
+							"pleut",
+							"pleuvra",
+							"pleuvait"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-5",
+						"text": "Après qu'il est parti, nous avons rangé la cuisine.",
+						"translation": "Depois de ele sair, arrumámos a cozinha.",
+						"focus": "est",
+						"distractors": [
+							"a",
+							"sera"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-6",
+						"text": "Lis un livre en attendant que je revienne.",
+						"translation": "Lê um livro enquanto esperas que eu volte.",
+						"focus": "revienne",
+						"distractors": [
+							"reviens",
+							"reviendrai",
+							"revenir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-7",
+						"text": "Après avoir mangé, ils sont sortis.",
+						"translation": "Depois de comerem, saíram.",
+						"focus": "avoir mangé",
+						"distractors": [
+							"mangeant",
+							"avoir manger",
+							"mangé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-time-clauses-8",
+						"text": "Attendez jusqu'à ce que le feu soit vert.",
+						"translation": "Esperem até que o semáforo fique verde.",
+						"focus": "soit",
+						"distractors": [
+							"est",
+							"sera"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"quand",
+					"lorsque",
+					"dès",
+					"avant",
+					"après",
+					"attendre",
+					"jusque",
+					"pendant"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Faire + infinitivo: construção causativa",
+			"lesson": {
+				"id": "b1-faire-causatif",
+				"level": "b1",
+				"title": "Faire + infinitivo: je fais réparer ma voiture",
+				"summary": "Faire + infinitivo significa mandar fazer algo ou fazer alguém fazer algo: Je fais réparer ma voiture (mando arranjar o carro), Ce film m'a fait pleurer. O infinitivo segue imediatamente faire, e fait não concorda no passé composé.",
+				"pattern": [
+					"faire + infinitif: Je fais réparer ma voiture. Il fait lire les élèves.",
+					"se faire + infinitif: Elle s'est fait couper les cheveux.",
+					"pronomes antes de faire: Je les fais entrer. Je leur ai fait visiter la ville."
+				],
+				"body": [
+					"Onde o português diz «mandar arranjar o carro», o francês usa faire + infinitivo: Je fais réparer ma voiture. Nous allons faire construire une maison, Tu devrais faire vérifier tes freins. Não se procure em francês um equivalente de «mandar»: diz-se faire. A mesma estrutura quer dizer «fazer alguém fazer algo», como em português: Ce film m'a fait pleurer («fez-me chorar»), Le professeur fait lire les élèves. Faire e o infinitivo ficam juntos, como um bloco, e o nome vem depois dos dois: je fais réparer ma voiture, nunca je fais ma voiture réparer. Faire faire é perfeitamente correto: Je fais faire une robe («mando fazer um vestido»).",
+					"Para algo que é feito à própria pessoa, usa-se «se faire»: Elle s'est fait couper les cheveux («foi cortar o cabelo»), Je me suis fait voler mon portable («roubaram-me o telemóvel»). Os pronomes complemento vão antes de faire, e não antes do infinitivo: Je les fais entrer, Je l'ai fait réparer, como no português «mandei-os entrar», com o pronome junto ao primeiro verbo. Se o infinitivo já tiver o seu próprio complemento, a pessoa que faz a ação passa a complemento indireto, com «à» ou com um pronome como lui ou leur: J'ai fait visiter la ville à mes parents → Je leur ai fait visiter la ville.",
+					"O particípio fait seguido de infinitivo nunca concorda: elle s'est fait couper, les fleurs que j'ai fait pousser, je les ai fait entrer. É um erro frequente na escrita, mesmo entre os próprios franceses (s'est faite couper). Laisser + infinitivo constrói-se da mesma maneira, como «deixar»: Laisse-moi parler, Je les ai laissé partir (ao contrário de fait, laissé também pode concordar aqui: laissés é a grafia tradicional, laissé a recomendada desde 1990). Em resumo, faire corresponde a «fazer» ou «mandar» e laisser a «deixar»: Ce film m'a fait pleurer («esse filme fez-me chorar»), Je fais réparer ma voiture («mando arranjar o carro»), Laisse-moi parler («deixa-me falar»)."
+				],
+				"examples": [
+					{
+						"id": "b1-faire-causatif-1",
+						"text": "Je fais réparer ma voiture.",
+						"translation": "Mando arranjar o meu carro.",
+						"focus": "réparer",
+						"distractors": [
+							"réparé",
+							"réparée",
+							"répare"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-2",
+						"text": "Elle s'est fait couper les cheveux.",
+						"translation": "Ela foi cortar o cabelo.",
+						"focus": "fait",
+						"distractors": [
+							"faite",
+							"faits"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-3",
+						"text": "Le professeur fait lire les élèves.",
+						"translation": "O professor põe os alunos a ler.",
+						"focus": "lire",
+						"distractors": [
+							"lu",
+							"lisent",
+							"lit"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-4",
+						"text": "Je les ai fait entrer.",
+						"translation": "Mandei-os entrar.",
+						"focus": "les",
+						"distractors": [
+							"leur",
+							"lui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-5",
+						"text": "Je leur ai fait visiter la ville.",
+						"translation": "Mostrei-lhes a cidade.",
+						"focus": "leur",
+						"distractors": [
+							"les",
+							"leurs"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-6",
+						"text": "Ce film m'a fait pleurer.",
+						"translation": "Esse filme fez-me chorar.",
+						"focus": "pleurer",
+						"distractors": [
+							"pleuré",
+							"pleure",
+							"pleurant"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-7",
+						"text": "Tu devrais faire vérifier tes freins.",
+						"translation": "Devias mandar verificar os travões.",
+						"focus": "faire vérifier",
+						"distractors": [
+							"faire vérifié",
+							"fais vérifier",
+							"faire vérifiés"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-faire-causatif-8",
+						"text": "Nous allons faire construire une maison.",
+						"translation": "Vamos mandar construir uma casa.",
+						"focus": "construire",
+						"distractors": [
+							"construite",
+							"construit"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"faire",
+					"laisser",
+					"réparer",
+					"couper",
+					"entrer",
+					"visiter",
+					"pleurer",
+					"construire",
+					"vérifier"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Ênfase: c'est... qui, c'est... que; deslocação",
+			"lesson": {
+				"id": "b1-mise-en-relief",
+				"level": "b1",
+				"title": "Ênfase: c'est moi qui..., moi, je...",
+				"summary": "O francês realça uma palavra não com a voz, mas com a frase: c'est... qui para o sujeito (C'est moi qui ai payé), c'est... que para o resto (C'est demain que je pars), ou deslocando-a para o início ou o fim e retomando-a com um pronome (Ce film, je l'ai vu).",
+				"pattern": [
+					"c'est + sujeito + qui + verbo que concorda com ele: C'est nous qui avons gagné.",
+					"c'est + outro elemento + que: C'est à Paris qu'ils se sont rencontrés.",
+					"deslocação: Moi, je... · Ce film, je l'ai déjà vu. · Je l'ai vu, ce film."
+				],
+				"body": [
+					"Em português pode realçar-se uma palavra com a voz ou com a ordem das palavras («paguei eu»). O acento francês cai no fim do grupo e não permite isso, por isso muda-se a construção da frase. A frase clivada c'est... qui destaca o sujeito: C'est moi qui ai payé («fui eu que paguei»). O verbo depois de qui concorda com a pessoa destacada, não com c'est: c'est moi qui ai, c'est toi qui as, c'est nous qui avons, c'est vous qui êtes; c'est moi qui a payé está errado. Repare-se também que c'est fica normalmente no presente, mesmo quando se fala do passado, onde o português diz «fui eu». Com eux e elles, o francês cuidado usa ce sont: Ce sont eux qui ont raison (c'est eux é normal na fala).",
+					"Tudo o que não é sujeito destaca-se com c'est... que: um complemento (C'est ce livre que je veux), um tempo (C'est demain que je pars), um lugar (C'est à Paris qu'ils se sont rencontrés), uma causa (C'est pour toi que je le fais). A preposição fica na parte destacada, como em português («foi em Paris que se conheceram»). Usar où depois de um lugar ou de um tempo (c'est demain où...) ouve-se, mas não é padrão; escreve-se «que». Ce qui e ce que no início da frase têm uma função semelhante: Ce qui me plaît, c'est le calme.",
+					"A deslocação é a outra grande ferramenta, sobretudo na fala: põe-se o elemento no início ou no fim e retoma-se dentro da frase com um pronome. Moi, je préfère le thé. Lui, il ne dit jamais rien. Ce film, je l'ai déjà vu. Je l'ai déjà vu, ce film. Os pronomes tónicos são moi, toi, lui, elle, nous, vous, eux, elles; je, il e le não podem aparecer sozinhos. A deslocação não é francês descuidado: é natural na conversa e na escrita informal. O português também põe o tema à frente («esse filme, já o vi»), mas muitas vezes dispensa o pronome («esse filme já vi»); em francês o pronome l' é obrigatório. E onde o português se contenta com «eu prefiro chá», dito com ênfase, o francês, que não pode acentuar je, diz Moi, je préfère le thé."
+				],
+				"examples": [
+					{
+						"id": "b1-mise-en-relief-1",
+						"text": "C'est moi qui ai payé.",
+						"translation": "Fui eu que paguei.",
+						"focus": "ai",
+						"distractors": [
+							"a",
+							"as"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-2",
+						"text": "C'est nous qui avons gagné.",
+						"translation": "Fomos nós que ganhámos.",
+						"focus": "avons",
+						"distractors": [
+							"ont",
+							"a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-3",
+						"text": "C'est demain que je pars.",
+						"translation": "É amanhã que parto.",
+						"focus": "que",
+						"distractors": [
+							"qui",
+							"dont"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-4",
+						"text": "C'est à Paris qu'ils se sont rencontrés.",
+						"translation": "Foi em Paris que eles se conheceram.",
+						"focus": "qu'ils",
+						"distractors": [
+							"qui",
+							"dont ils"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-5",
+						"text": "Moi, je préfère le thé.",
+						"translation": "Eu cá prefiro chá.",
+						"focus": "Moi",
+						"distractors": [
+							"Je",
+							"Me"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-6",
+						"text": "Ce film, je l'ai déjà vu.",
+						"translation": "Esse filme, já o vi.",
+						"focus": "l'ai",
+						"distractors": [
+							"ai",
+							"lui ai"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-7",
+						"text": "Ce qui me plaît, c'est le calme.",
+						"translation": "O que me agrada é o sossego.",
+						"focus": "c'est",
+						"distractors": [
+							"il est",
+							"elle est"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mise-en-relief-8",
+						"text": "Lui, il ne dit jamais rien.",
+						"translation": "Quanto a ele, nunca diz nada.",
+						"focus": "Lui",
+						"distractors": [
+							"Il",
+							"Le"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ce",
+					"être",
+					"qui",
+					"que",
+					"moi",
+					"toi",
+					"lui",
+					"eux"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Passé simple: reconhecê-lo na narração escrita",
+			"lesson": {
+				"id": "b1-passe-simple",
+				"level": "b1",
+				"title": "Passé simple: il fut, elle vint, ils prirent",
+				"summary": "O passé simple é o passado da narração escrita: romances, contos, livros de história. É preciso reconhecê-lo, não usá-lo na fala, onde o passé composé o substitui. A maior parte das formas aparece na terceira pessoa: il parla, elle vint, ils prirent.",
+				"pattern": [
+					"-er: il parla, ils parlèrent · -ir / -re: il finit, il prit, ils prirent",
+					"être: il fut, ils furent · avoir: il eut, ils eurent · faire: il fit",
+					"venir: il vint, ils vinrent · voir: il vit · mourir: il mourut"
+				],
+				"body": [
+					"Num romance ou num livro de história em francês, os acontecimentos são contados no passé simple, com o imparfait para o pano de fundo: Il faisait nuit. Elle ouvrit la porte et sortit. Numa conversa ou numa carta, o mesmo acontecimento estaria no passé composé (elle a ouvert la porte). O passé simple corresponde em sentido ao pretérito perfeito simples português («abriu a porta»), mas em francês pertence sobretudo à escrita; na fala, o seu lugar é ocupado pelo passé composé, que não equivale ao pretérito perfeito composto português («tenho aberto»). No nível B1 o objetivo é reconhecer as formas e saber de que verbo vêm; raramente será preciso escrevê-las. Como a narração fala sobretudo de «ele», «ela» e «eles», as formas da terceira pessoa são as mais importantes: il, elle -a / -it / -ut / -int e ils, elles -èrent / -irent / -urent / -inrent. As formas de nous e vous (nous eûmes, vous fûtes) são raras e hoje soam literárias ou cómicas.",
+					"Há três tipos principais. Os verbos em -er, incluindo aller, levam -a no singular e -èrent no plural: il parla, il alla, ils arrivèrent. A maioria dos verbos em -ir e -re leva -it, -irent: il finit, il sortit, il prit, il fit, il dit, ils prirent; voir também: il vit. Muitos verbos cujo particípio termina em -u levam -ut, -urent: il eut (avoir), il put, il voulut, il lut; être e mourir juntam-se a este grupo: il fut, il mourut. Venir, tenir e os seus compostos têm um tipo próprio: il vint, ils vinrent, il tint, il devint. Note-se que fut é être e eut é avoir, que se confundem muitas vezes porque as duas formas se parecem, ao passo que os particípios «été» e «eu» não. E, ao contrário do «foi» português, que serve a ser e a ir, il fut é só de être; o «foi» de ir é il alla.",
+					"Algumas formas do passé simple parecem-se com outros tempos. Il finit e il dit são também presente; o contexto de uma narrativa no passado indica qual é. Il vit pode ser «viu» (voir, passé simple) ou «vive» (vivre, presente). Com acento circunflexo, fût, eût, vînt, fît são imperfeito do conjuntivo, uma forma literária depois de «que»: «antes que ele viesse» é avant qu'il vînt nos textos clássicos. Sem acento, são passé simple. Ao contrário do português, em que o imperfeito do conjuntivo é de uso diário, o francês falado praticamente o abandonou."
+				],
+				"examples": [
+					{
+						"id": "b1-passe-simple-1",
+						"text": "Le roi mourut en 1715.",
+						"translation": "O rei morreu em 1715.",
+						"focus": "mourut",
+						"distractors": [
+							"mourit",
+							"mourrut",
+							"mourat"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-2",
+						"text": "Elle ouvrit la porte et sortit.",
+						"translation": "Ela abriu a porta e saiu.",
+						"focus": "ouvrit",
+						"distractors": [
+							"ouvra",
+							"ouvrut"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-3",
+						"text": "Ils arrivèrent au village à la tombée de la nuit.",
+						"translation": "Chegaram à aldeia ao cair da noite.",
+						"focus": "arrivèrent",
+						"distractors": [
+							"arrivirent",
+							"arrivâmes",
+							"arriva"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-4",
+						"text": "Il fut très surpris.",
+						"translation": "Ele ficou muito surpreendido.",
+						"focus": "fut",
+						"distractors": [
+							"eut",
+							"fit",
+							"fût"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-5",
+						"text": "Nous eûmes peur.",
+						"translation": "Tivemos medo.",
+						"focus": "eûmes",
+						"distractors": [
+							"fûmes",
+							"avâmes",
+							"eurent"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-6",
+						"text": "Il fit un grand sourire.",
+						"translation": "Ele abriu um grande sorriso.",
+						"focus": "fit",
+						"distractors": [
+							"faisa",
+							"fut",
+							"fît"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-7",
+						"text": "Elle vint me voir le lendemain.",
+						"translation": "Ela veio ver-me no dia seguinte.",
+						"focus": "vint",
+						"distractors": [
+							"venit",
+							"vina",
+							"vînt"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passe-simple-8",
+						"text": "Ils prirent le premier train.",
+						"translation": "Apanharam o primeiro comboio.",
+						"focus": "prirent",
+						"distractors": [
+							"prenèrent",
+							"prendirent",
+							"prit"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"être",
+					"avoir",
+					"faire",
+					"venir",
+					"prendre",
+					"ouvrir",
+					"arriver",
+					"mourir"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Nomes e adjetivos: femininos e plurais irregulares",
+			"lesson": {
+				"id": "b1-irregular-forms",
+				"level": "b1",
+				"title": "Formas irregulares: gentille, blanche, vieil, journaux, yeux",
+				"summary": "Além de juntar -e e -s, muitos femininos e plurais seguem modelos: gentil → gentille, blanc → blanche, actif → active, acteur → actrice; journal → journaux, mas festival → festivals; œil → yeux. Beau, nouveau e vieux têm uma forma especial antes de vogal: un vieil ami.",
+				"pattern": [
+					"fem.: -el → -elle, gentil → gentille, -f → -ve, -c → -che, -teur → -trice, -eux → -euse",
+					"plural: -al → -aux (mas festivals, bals, carnavals), -eau → -eaux, œil → yeux",
+					"antes de vogal: un bel homme, un nouvel ami, un vieil ami"
+				],
+				"body": [
+					"No feminino, os adjetivos duplicam muitas vezes a consoante final: gentil → gentille, bon → bonne, cruel → cruelle, ancien → ancienne, gros → grosse. Outros mudam-na: actif → active, neuf → neuve, heureux → heureuse, blanc → blanche, frais → fraîche, long → longue. Muitos nomes em -teur passam a -trice (acteur → actrice, directeur → directrice), como ator → atriz em português, mas outros levam -euse, como a maioria dos nomes em -eur (chanteur → chanteuse, vendeur → vendeuse). Estas mudanças ouvem-se muitas vezes: gentil /ʒɑ̃ti/ mas gentille /ʒɑ̃tij/, actif /aktif/ mas active /aktiv/, blanc /blɑ̃/ mas blanche /blɑ̃ʃ/. Atenção a gentil: em francês quer dizer sobretudo «simpático, amável» e, ao contrário do «gentil» português, que não varia, tem feminino próprio: gentille.",
+					"A maioria dos nomes e adjetivos em -al faz o plural em -aux: un journal, des journaux; un animal, des animaux; social, sociaux. Onde o português tem -ais (jornais, animais, sociais), o francês tem -aux. Algumas palavras correntes mantêm -als: festivals, bals, carnavals, récitals, e os adjetivos banals, fatals, navals. As palavras em -eau e -eu levam -x: des bateaux, de beaux jeux, des cheveux (mas pneus, bleus). Sete nomes em -ou levam -x (bijoux, cailloux, choux, genoux, hiboux, joujoux, poux). Un œil tem o plural irregular des yeux, que se diz /jø/, com ligação: les‿yeux /lez‿jø/.",
+					"Beau, nouveau e vieux têm uma segunda forma masculina, bel, nouvel e vieil, usada antes de um nome masculino singular que comece por vogal ou por h mudo: un bel homme, un nouvel appartement, un vieil ami. Soa exatamente como o feminino (vieil e vieille dizem-se ambos /vjɛj/), por isso un vieux ami está errado, embora seja um deslize natural. No plural voltam as formas normais: de vieux amis, de beaux arbres. O português não tem nada de semelhante, por isso convém fixar bem estas três formas."
+				],
+				"examples": [
+					{
+						"id": "b1-irregular-forms-1",
+						"text": "Ma voisine est très gentille.",
+						"translation": "A minha vizinha é muito simpática.",
+						"focus": "gentille",
+						"distractors": [
+							"gentile",
+							"gentil"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-2",
+						"text": "Elle porte une robe blanche.",
+						"translation": "Ela traz um vestido branco.",
+						"focus": "blanche",
+						"distractors": [
+							"blanc",
+							"blance",
+							"blanque"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-3",
+						"text": "Je dîne ce soir avec un vieil ami.",
+						"translation": "Esta noite janto com um velho amigo.",
+						"focus": "vieil",
+						"distractors": [
+							"vieux",
+							"vieille"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-4",
+						"text": "Les journaux parlent de cette affaire.",
+						"translation": "Os jornais falam deste caso.",
+						"focus": "journaux",
+						"distractors": [
+							"journals",
+							"journeaux"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-5",
+						"text": "Il a de beaux yeux bleus.",
+						"translation": "Ele tem uns olhos azuis muito bonitos.",
+						"focus": "yeux",
+						"distractors": [
+							"œils",
+							"yeuxs"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-6",
+						"text": "Les festivals d'été attirent beaucoup de monde.",
+						"translation": "Os festivais de verão atraem muita gente.",
+						"focus": "festivals",
+						"distractors": [
+							"festivaux",
+							"festivales"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-7",
+						"text": "C'est une nouvelle actrice.",
+						"translation": "É uma nova atriz.",
+						"focus": "actrice",
+						"distractors": [
+							"acteuse",
+							"actrise",
+							"acteure"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-irregular-forms-8",
+						"text": "Ma grand-mère est encore très active.",
+						"translation": "A minha avó ainda é muito ativa.",
+						"focus": "active",
+						"distractors": [
+							"actif",
+							"actife"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"gentil",
+					"blanc",
+					"vieux",
+					"journal",
+					"œil",
+					"festival",
+					"acteur",
+					"actif",
+					"beau",
+					"nouveau"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Indefinidos e negativos: aucun, nul, n'importe qui/quoi/où",
+			"lesson": {
+				"id": "b1-indefinites-more",
+				"level": "b1",
+				"title": "Aucun, nul, n'importe qui, n'importe quoi",
+				"summary": "Aucun(e) significa «nenhum» e vai com ne: Je n'ai aucune idée. Nul é o seu parente formal: Nul ne sait. N'importe qui, quoi, où, quand, comment significam «qualquer pessoa, qualquer coisa, em qualquer lado, a qualquer hora, de qualquer maneira», com a ideia de «tanto faz».",
+				"pattern": [
+					"ne... aucun(e) + nome: Je n'ai aucune idée. · Aucun élève n'a répondu.",
+					"nul ne + verbo (formal) · ne... nulle part (em lado nenhum)",
+					"n'importe qui / quoi / où / quand / comment / lequel"
+				],
+				"body": [
+					"Aucun é um «nenhum» enfático, normalmente no singular e concordando com o nome: Je n'ai aucune idée, Il n'y a aucun problème. Tal como personne e rien, precisa de ne antes do verbo e substitui pas: nunca ne... pas aucun. Como sujeito vem no início e continua a levar ne: Aucun élève n'a répondu (nenhum aluno respondeu). Aqui o francês afasta-se do português, que dispensa o «não» quando «nenhum» vem antes do verbo: o francês mantém ne em qualquer posição. Sem nome, aucun pode aparecer sozinho como pronome: Aucun de mes amis n'est venu. – Tu as des questions ? – Aucune. O plural aucuns limita-se aos poucos nomes que só se usam no plural (aucuns frais), por isso quase nunca será necessário.",
+					"Nul significa o mesmo que aucun, mas é formal ou literário: nul ne sait (ninguém sabe), sans nul doute. Na linguagem corrente, nul é um adjetivo que quer dizer «fraco, péssimo»: Ce film est nul («este filme é péssimo»), Je suis nul en maths («sou uma nulidade a matemática»). Nulle part significa «em lado nenhum» e também precisa de ne: Je ne l'ai vu nulle part. No francês falado o ne desaparece (J'ai aucune idée), mas na escrita é obrigatório, e omiti-lo num texto de exame conta como erro.",
+					"N'importe + palavra interrogativa significa «qualquer... que seja, tanto faz qual»: n'importe qui (qualquer pessoa), n'importe quoi (qualquer coisa), n'importe où (em qualquer lado), n'importe quand (a qualquer hora), n'importe comment (de qualquer maneira), n'importe lequel (qualquer um). Muitas vezes trazem um juízo de valor: Il dit n'importe quoi («diz disparates»), Ne parle pas à n'importe qui («não fales com qualquer um»), C'est fait n'importe comment («está feito em cima do joelho»). Usam-se sem ne; não são negativos."
+				],
+				"examples": [
+					{
+						"id": "b1-indefinites-more-1",
+						"text": "Je n'ai aucune idée.",
+						"translation": "Não faço ideia nenhuma.",
+						"focus": "aucune",
+						"distractors": [
+							"aucun",
+							"aucunes",
+							"rien"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-2",
+						"text": "Aucun élève n'a répondu.",
+						"translation": "Nenhum aluno respondeu.",
+						"focus": "n'a",
+						"distractors": [
+							"n'a pas",
+							"n'ont"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-3",
+						"text": "Tu peux m'appeler n'importe quand.",
+						"translation": "Podes ligar-me a qualquer hora.",
+						"focus": "n'importe quand",
+						"distractors": [
+							"importe quand",
+							"n'importe qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-4",
+						"text": "Il dit n'importe quoi.",
+						"translation": "Ele diz disparates.",
+						"focus": "n'importe quoi",
+						"distractors": [
+							"n'importe qui",
+							"n'importe où"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-5",
+						"text": "Ne parle pas à n'importe qui.",
+						"translation": "Não fales com qualquer um.",
+						"focus": "n'importe qui",
+						"distractors": [
+							"n'importe où",
+							"n'importe quand"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-6",
+						"text": "On peut s'asseoir n'importe où.",
+						"translation": "Podemos sentar-nos em qualquer lado.",
+						"focus": "n'importe où",
+						"distractors": [
+							"n'importe qui",
+							"n'importe quoi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-7",
+						"text": "Nul ne sait ce qui va se passer.",
+						"translation": "Ninguém sabe o que vai acontecer.",
+						"focus": "Nul",
+						"distractors": [
+							"Non",
+							"Pas",
+							"Jamais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indefinites-more-8",
+						"text": "Je ne l'ai vu nulle part.",
+						"translation": "Não o vi em lado nenhum.",
+						"focus": "nulle part",
+						"distractors": [
+							"nul part",
+							"nulles parts",
+							"n'importe où"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"aucun",
+					"nul",
+					"importer",
+					"qui",
+					"quoi",
+					"où",
+					"quand",
+					"part"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Advérbios e locuções adverbiais",
+			"lesson": {
+				"id": "b1-adverbs-nuance",
+				"level": "b1",
+				"title": "Palavras de matiz: tout à fait, plutôt, à peine, d'ailleurs",
+				"summary": "Pequenos advérbios dão o tom à frase: tout à fait (completamente), plutôt (bastante, antes), à peine (mal), d'ailleurs (aliás), quand même (mesmo assim), en fait (na verdade). Não se deve confundir plutôt com plus tôt, nem en fait com actuellement.",
+				"pattern": [
+					"tout à fait (absolutamente; pas tout à fait = não totalmente) · plutôt (antes) ≠ plus tôt (mais cedo)",
+					"à peine (mal; à peine... que = mal... quando) · d'ailleurs (aliás, de resto)",
+					"quand même (mesmo assim) · en fait (na verdade) ≠ actuellement (atualmente)"
+				],
+				"body": [
+					"Tout à fait significa «completamente, absolutamente» e é também um sim forte e cortês: Vous avez tout à fait raison. – Tout à fait. Na negativa, atenua: Ce n'est pas tout à fait fini («ainda não está bem acabado»). Plutôt significa «bastante, um tanto» (Il fait plutôt froid) ou «em vez disso, antes» (Prends plutôt le train); plutôt que significa «em vez de, antes do que». Pronuncia-se exatamente como plus tôt, «mais cedo» (/plyto/), por isso é a ortografia que os distingue: Je préfère partir plus tôt. Um teste rápido: se se puder dizer plus tard no mesmo lugar, escreve-se plus tôt.",
+					"À peine significa «mal, quase não»: Il parle à peine français. Com um tempo passado e «que», significa «mal... quando», tal como o português «mal tinha fechado os olhos quando...»: J'avais à peine fermé les yeux que le téléphone a sonné. D'ailleurs acrescenta mais um argumento, «aliás, de resto»: Je n'ai pas envie de sortir ; d'ailleurs, il pleut. Par ailleurs é mais formal, «além disso, por outro lado». Ailleurs sozinho significa «noutro lado». Quand même significa «mesmo assim, apesar disso, na mesma»: Il était malade, mais il est venu quand même. Também exprime surpresa ou indignação, como «francamente!»: Tu exagères quand même ! A grafia comme même é um erro frequente.",
+					"En fait (/ɑ̃ fɛt/, com o t pronunciado) significa «na verdade, afinal» e corrige ou acrescenta algo: En fait, je ne suis pas d'accord. Actuellement significa «atualmente, neste momento», exatamente como o português «atualmente»: Actuellement, il vit à Lyon. Aqui o português ajuda, mas convém não traduzir «na verdade» por actuellement, nem por en effet, que quer dizer «com efeito, efetivamente» e confirma o que se disse. Estas pequenas palavras ficam normalmente depois do verbo conjugado num tempo composto (j'ai à peine dormi, il est quand même venu) ou no início da frase; quand même também é muito frequente no fim (il est venu quand même)."
+				],
+				"examples": [
+					{
+						"id": "b1-adverbs-nuance-1",
+						"text": "Vous avez tout à fait raison.",
+						"translation": "Tem toda a razão.",
+						"focus": "tout à fait",
+						"distractors": [
+							"tout fait",
+							"toute à fait",
+							"à tout fait"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-2",
+						"text": "Il fait plutôt froid aujourd'hui.",
+						"translation": "Hoje está bastante frio.",
+						"focus": "plutôt",
+						"distractors": [
+							"plus tôt",
+							"plu tôt"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-3",
+						"text": "J'avais à peine fermé les yeux que le téléphone a sonné.",
+						"translation": "Mal tinha fechado os olhos quando o telefone tocou.",
+						"focus": "à peine",
+						"distractors": [
+							"à pein",
+							"de peine",
+							"peine"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-4",
+						"text": "Il parle à peine français.",
+						"translation": "Ele mal fala francês.",
+						"focus": "à peine",
+						"distractors": [
+							"de peine",
+							"en peine"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-5",
+						"text": "Je n'ai pas envie de sortir ; d'ailleurs, il pleut.",
+						"translation": "Não me apetece sair; aliás, está a chover.",
+						"focus": "d'ailleurs",
+						"distractors": [
+							"à ailleurs",
+							"de ailleurs",
+							"d'ailleur"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-6",
+						"text": "Il était malade, mais il est venu quand même.",
+						"translation": "Ele estava doente, mas veio na mesma.",
+						"focus": "quand même",
+						"distractors": [
+							"comme même",
+							"même quand",
+							"quand"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-7",
+						"text": "En fait, je ne suis pas d'accord.",
+						"translation": "Na verdade, não concordo.",
+						"focus": "En fait",
+						"distractors": [
+							"En fais",
+							"En faite"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-adverbs-nuance-8",
+						"text": "Ce n'est pas tout à fait fini.",
+						"translation": "Ainda não está totalmente acabado.",
+						"focus": "tout à fait",
+						"distractors": [
+							"tout fait",
+							"toute à fait"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tout",
+					"fait",
+					"plutôt",
+					"peine",
+					"ailleurs",
+					"quand",
+					"même",
+					"actuellement"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Preposições com verbos e adjetivos",
+			"lesson": {
+				"id": "b1-prepositions-verbs",
+				"level": "b1",
+				"title": "Verbos e adjetivos com «à» ou «de»: penser à, content de",
+				"summary": "Muitos verbos e adjetivos exigem «à» ou «de» antes de um nome ou de um infinitivo, e a escolha aprende-se com a palavra: penser à (pensar em), penser de (ter uma opinião), content de, prêt à, décider de, réussir à, oublier de, se souvenir de.",
+				"pattern": [
+					"penser à qqn / qqch (pensar em) · penser qqch de (opinião): Qu'est-ce que tu penses de... ?",
+					"+ à: prêt à, réussir à, commencer à, s'intéresser à, ressembler à",
+					"+ de: content de, décider de, oublier de, essayer de, se souvenir de, avoir besoin de"
+				],
+				"body": [
+					"O português usa muitas vezes outra preposição, ou nenhuma, onde o francês pede «à» ou «de», por isso convém aprender cada verbo com a sua preposição, como um bloco: penser à, décider de, réussir à. Penser tem dois sentidos. Penser à significa «pensar em, ter em mente»: Je pense souvent à mes grands-parents, Pense à acheter du pain («lembra-te de comprar pão»). Atenção: «pensar em» não é penser en, mas penser à. Penser de só se usa para pedir ou dar uma opinião, como «achar de»: Qu'est-ce que tu penses de ce film ? – J'en pense du bien. Penser sur não existe neste sentido, por isso «penso nisso» é j'y pense, e «o que achas disso?» é qu'est-ce que tu en penses ?",
+					"Com infinitivo, muitos verbos levam «de»: décider de, essayer de, oublier de, refuser de, finir de, arrêter de, avoir envie de. Repare-se que o português diz «decidir mudar», «tentar perceber», «recusar-se a», sem a mesma preposição: o francês exige «de». Outros levam «à»: réussir à, commencer à, apprendre à, hésiter à, s'habituer à, continuer à, muitas vezes como o «a» português (começar a, aprender a, continuar a). Os adjetivos seguem a mesma lógica: content de, fier de, triste de, sûr de, mas prêt à, habitué à, difficile à (c'est difficile à dire, mas il est difficile de dire la vérité). As preposições «de» e «à» contraem-se como habitualmente (content du résultat, penser aux vacances) e «de» elide-se antes de vogal: N'oublie pas d'acheter du pain.",
+					"A preposição decide o pronome: «à» + coisa passa a y (J'y pense), «de» + coisa passa a en (Je m'en souviens, J'en ai besoin), e «à» + pessoa passa normalmente a lui ou leur (Il lui ressemble), mas fica «à lui», «à elle» depois de penser (Je pense à elle). «Se souvenir de» e «se rappeler» significam o mesmo, mas «se rappeler» leva complemento direto no francês padrão: Je me souviens de cette soirée, Je me rappelle cette soirée. Funciona como «lembrar-se de» e «recordar» em português; «se rappeler de cette soirée», decalcado de «lembrar-se de», ouve-se, mas não é padrão."
+				],
+				"examples": [
+					{
+						"id": "b1-prepositions-verbs-1",
+						"text": "Je pense souvent à mes grands-parents.",
+						"translation": "Penso muitas vezes nos meus avós.",
+						"focus": "à",
+						"distractors": [
+							"de",
+							"sur"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-2",
+						"text": "Qu'est-ce que tu penses de ce film ?",
+						"translation": "O que achas deste filme?",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"sur"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-3",
+						"text": "Je suis très content de te voir.",
+						"translation": "Estou muito contente por te ver.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-4",
+						"text": "Nous sommes prêts à partir.",
+						"translation": "Estamos prontos para partir.",
+						"focus": "à",
+						"distractors": [
+							"de",
+							"en"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-5",
+						"text": "Elle a décidé de changer de travail.",
+						"translation": "Ela decidiu mudar de emprego.",
+						"focus": "décidé de",
+						"distractors": [
+							"décidé à",
+							"décidé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-6",
+						"text": "J'ai réussi à trouver un appartement.",
+						"translation": "Consegui encontrar um apartamento.",
+						"focus": "à",
+						"distractors": [
+							"de",
+							"pour"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-7",
+						"text": "N'oublie pas d'acheter du pain.",
+						"translation": "Não te esqueças de comprar pão.",
+						"focus": "d'acheter",
+						"distractors": [
+							"à acheter",
+							"acheter"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-prepositions-verbs-8",
+						"text": "Je me souviens de cette soirée.",
+						"translation": "Lembro-me dessa noite.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"sur"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"penser",
+					"content",
+					"prêt",
+					"décider",
+					"réussir",
+					"oublier",
+					"souvenir",
+					"de",
+					"à"
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Registo: francês falado e escrito",
+			"lesson": {
+				"id": "b1-register",
+				"level": "b1",
+				"title": "Registo: on por nous, ne omitido, tu e vous, ça e cela",
+				"summary": "O francês falado difere do escrito em alguns pontos regulares: on substitui nous (on va), ne desaparece (je sais pas), ça substitui cela e as perguntas usam a entoação em vez da inversão. Tu e vous marcam a relação. Convém conhecer os dois registos e mantê-los separados.",
+				"pattern": [
+					"fala: on va, je sais pas, ça, Tu viens ?",
+					"escrita / fala cuidada: nous allons, je ne sais pas, cela, Venez-vous ?",
+					"tu (família, amigos, crianças) · vous (desconhecidos, trabalho, cortesia, plural)"
+				],
+				"body": [
+					"Na conversa, on substitui quase sempre nous: On va au cinéma ce soir ? On est allés au marché. É como «a gente» no português coloquial, que também leva o verbo na terceira pessoa do singular (on va, on est); os adjetivos e particípios, porém, concordam normalmente com as pessoas reais (on est allés, on est contentes). Na escrita espera-se nous, embora on seja aceitável em e-mails informais. O ne da negação cai muitíssimas vezes na fala: je sais pas, c'est pas grave, il y a pas de problème, muitas vezes ainda mais encurtados em j'sais pas /ʃepa/ e y a pas. Isto é normal, não é calão, mas na escrita e na fala formal ne é obrigatório: Je ne sais pas où il habite.",
+					"Ça é a forma falada de cela (e de ceci): Ça me paraît difficile na fala, Cela me paraît difficile na escrita. As perguntas seguem a mesma divisão. A fala corrente usa a entoação, como o português (Tu viens avec nous ?), ou est-ce que (Est-ce que tu viens ?), enquanto a inversão (Viens-tu ? Avez-vous réservé une table ?) soa escrita ou formal; com il e elle depois de vogal, insere-se um -t-: A-t-il compris ? Parle-t-elle anglais ? Na fala, os pronomes tónicos combinam-se com on: Nous, on préfère rester ici.",
+					"Tu e vous são uma questão de relação, não só de gramática. Usa-se tu com a família, os amigos, as crianças e, em geral, com pessoas da mesma idade em contextos informais; usa-se vous com desconhecidos, no trabalho (a menos que se seja convidado a tratar por tu), com pessoas mais velhas e nas lojas. Vous cobre assim o tratamento formal português («o senhor», «a senhora»), mas com uma só forma, sempre com o verbo na segunda pessoa do plural. Vous é também sempre o plural, como «vocês». Convém ser coerente: com vous diz-se s'il vous plaît, com tu s'il te plaît. A passagem de vous a tu é muitas vezes proposta explicitamente: On se tutoie ?"
+				],
+				"examples": [
+					{
+						"id": "b1-register-1",
+						"text": "On va au cinéma ce soir ?",
+						"translation": "Vamos ao cinema esta noite?",
+						"focus": "va",
+						"distractors": [
+							"allons",
+							"vont"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-2",
+						"text": "On est allés au marché ce matin.",
+						"translation": "Fomos ao mercado esta manhã.",
+						"focus": "est",
+						"distractors": [
+							"sommes",
+							"a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-3",
+						"text": "Je ne sais pas où il habite.",
+						"translation": "Não sei onde ele mora.",
+						"focus": "ne",
+						"distractors": [
+							"pas",
+							"non"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-4",
+						"text": "Vous pouvez m'aider, s'il vous plaît ?",
+						"translation": "Pode ajudar-me, por favor?",
+						"focus": "s'il vous plaît",
+						"distractors": [
+							"s'il te plaît",
+							"s'il vous plaisez"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-5",
+						"text": "Cela me paraît difficile.",
+						"translation": "Isso parece-me difícil.",
+						"focus": "Cela",
+						"distractors": [
+							"Celle",
+							"Ce"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-6",
+						"text": "Avez-vous réservé une table ?",
+						"translation": "Reservou uma mesa?",
+						"focus": "Avez-vous",
+						"distractors": [
+							"Avez-tu",
+							"Vous-avez"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-7",
+						"text": "A-t-il compris ?",
+						"translation": "Ele percebeu?",
+						"focus": "A-t-il",
+						"distractors": [
+							"A-il",
+							"Il a-t-il"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-register-8",
+						"text": "Nous, on préfère rester ici.",
+						"translation": "Nós cá preferimos ficar aqui.",
+						"focus": "on",
+						"distractors": [
+							"nous",
+							"ils"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"on",
+					"nous",
+					"ne",
+					"ça",
+					"cela",
+					"tu",
+					"vous",
+					"tutoyer",
+					"vouvoyer"
+				]
+			}
+		}
+	]
+}

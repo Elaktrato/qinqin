@@ -1,0 +1,1847 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 16,
+			"label": "Deux participes : aceitado et aceite",
+			"lesson": {
+				"id": "b1-double-participles",
+				"level": "b1",
+				"title": "Deux participes : tinha aceitado, foi aceite",
+				"summary": "Certains verbes ont deux participes passés : un régulier avec ter (tinha aceitado, tinha acendido) et un court avec ser, estar et ficar (foi aceite, está entregue). Au Portugal, ganho, gasto et pago s'emploient aussi avec ter.",
+				"pattern": [
+					"ter + forme régulière : tinha aceitado, tinha acendido, tinha prendido, tinha morrido",
+					"ser, estar, ficar + forme courte : foi aceite, está entregue, ficou acesa, está morto",
+					"ganho, gasto, pago aussi avec ter : Já tinha pago. A conta está paga."
+				],
+				"body": [
+					"La plupart des verbes n'ont qu'un participe passé, mais certains en ont deux : un régulier en -ado ou -ido et un court. La règle au Portugal : la forme régulière avec ter, la forme courte avec ser, estar et ficar (Ficou preso no trânsito, il est resté coincé dans les embouteillages). Aceitar : tinha aceitado, foi aceite. Entregar (remettre, livrer) : tinha entregado, está entregue. Acender (allumer) : tinha acendido, está aceso. Eleger : tinha elegido, foi eleito. Prender (arrêter, attacher) : tinha prendido, foi preso. Limpar : tinha limpado, está limpo. Morrer : tinha morrido, está morto. Morto sert aussi de passif à matar (tuer) : foi morto veut dire « il a été tué ». Les formes courtes se comportent comme des adjectifs et s'accordent, comme le participe passé français avec être : as luzes estão acesas, os trabalhos estão entregues, a proposta foi aceite (aceite et entregue sont identiques au masculin et au féminin).",
+					"Trois verbes font exception : ganhar, gastar et pagar. Au Portugal, leurs formes courtes ganho, gasto et pago sont normales aussi avec ter : Já tinha pago a conta, Tenho gasto muito dinheiro, Ele tinha ganho o prémio. Les formes régulières y sont rares : pagado ne s'emploie pratiquement jamais, et ganhado et gastado, bien que correctes, sont beaucoup moins fréquentes que les formes courtes. Notez la forme européenne aceite : au Brésil, le participe court est aceito (aceita, aceitos), à éviter au Portugal. Au Portugal, aceito n'est que la forme verbale eu aceito (j'accepte).",
+					"Le piège consiste à choisir la forme d'après le verbe en oubliant l'auxiliaire. Avec ter, le participe est la forme régulière et reste toujours invariable, même quand le complément d'objet est placé avant : contrairement au français avec avoir, il n'y a jamais d'accord. O diretor tinha aceitado a proposta antes da reunião. Avec ser, estar ou ficar, la forme courte s'accorde avec le sujet : A proposta foi aceite. N'écrivez donc pas foi aceitado, está entregado, ficou prendido ou foi elegido. Au Portugal, vous entendrez et lirez aussi tinha entregue, tinha aceite, tinha limpo et tinha eleito ; avec entregar, la forme courte est même la plus courante, y compris à l'écrit. Tout cela est admis, et avec ces verbes la forme régulière après ter n'est jamais fautive. Avec ganhar, gastar et pagar, en revanche, employez les formes courtes : tinha pago, et non tinha pagado. N'étendez pas les formes courtes à d'autres verbes : vous entendrez tinha chegue et tinha trago, mais ce n'est pas la norme ; dites tinha chegado et tinha trazido."
+				],
+				"examples": [
+					{
+						"id": "b1-double-participles-1",
+						"text": "A tua proposta foi aceite pela direção.",
+						"translation": "Ta proposition a été acceptée par la direction.",
+						"focus": "foi aceite",
+						"distractors": [
+							"foi aceitado",
+							"foi aceito",
+							"foi aceita"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-double-participles-2",
+						"text": "Os trabalhos já estão todos entregues.",
+						"translation": "Les travaux ont déjà tous été rendus.",
+						"focus": "entregues",
+						"distractors": [
+							"entregados",
+							"entregue",
+							"entregas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-double-participles-3",
+						"text": "O Tiago tinha acendido a lareira antes de chegarmos.",
+						"translation": "Tiago avait allumé un feu dans la cheminée avant notre arrivée.",
+						"focus": "tinha acendido",
+						"distractors": [
+							"tinha acendida",
+							"estava acendido",
+							"tinha acender"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-double-participles-4",
+						"text": "Quando chegámos, as luzes da sala estavam acesas.",
+						"translation": "Quand nous sommes arrivés, les lumières du salon étaient allumées.",
+						"focus": "acesas",
+						"distractors": [
+							"acendidas",
+							"aceso",
+							"acesos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-double-participles-5",
+						"text": "Eu já tinha pago a conta quando a Inês chegou.",
+						"translation": "J'avais déjà payé l'addition quand Inês est arrivée.",
+						"focus": "pago",
+						"distractors": [
+							"paga",
+							"pagos",
+							"pagar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-double-participles-6",
+						"text": "Ultimamente tenho gasto demasiado dinheiro em restaurantes.",
+						"translation": "Ces derniers temps, je dépense trop d'argent au restaurant.",
+						"focus": "gasto",
+						"distractors": [
+							"gasta",
+							"gastos",
+							"gastar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-double-participles-7",
+						"text": "O presidente da Câmara foi eleito em outubro.",
+						"translation": "Le maire a été élu en octobre.",
+						"focus": "foi eleito",
+						"distractors": [
+							"foi elegido",
+							"foi eleita",
+							"foram eleito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-double-participles-8",
+						"text": "O diretor tinha aceitado a proposta antes da reunião.",
+						"translation": "Le directeur avait accepté la proposition avant la réunion.",
+						"focus": "tinha aceitado",
+						"distractors": [
+							"tinha aceitada",
+							"foi aceite"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Le discours indirect",
+			"lesson": {
+				"id": "b1-reported-speech",
+				"level": "b1",
+				"title": "Le discours indirect : disse que estava, perguntou se",
+				"summary": "Pour rapporter ce que quelqu'un a dit ou demandé avec un verbe au passé comme disse ou perguntou, on recule les temps d'un cran et on change des mots comme aqui et amanhã. Les questions sont rapportées avec « se » ou avec leur mot interrogatif.",
+				"pattern": [
+					"disse que : estou → estava, fiz → tinha feito, farei → faria",
+					"imperativo → imperfeito do conjuntivo : 'Espere aqui.' → Disse-me que esperasse ali.",
+					"perguntou se + question fermée ; perguntou onde, quando, quem, o que + question ouverte"
+				],
+				"body": [
+					"Quand vous rapportez des paroles avec un verbe au passé (disse, contou, explicou, prometeu), les verbes de la partie rapportée reculent en général d'un cran, exactement comme dans la concordance des temps en français. Le presente devient le pretérito imperfeito (l'imparfait) : 'Estou cansado.' → O Pedro disse que estava cansado. Le pretérito perfeito (le passé simple portugais, qui correspond le plus souvent à notre passé composé) devient le mais-que-perfeito composto (le plus-que-parfait), tinha + participe passé : 'Perdi as chaves.' → Contou-me que tinha perdido as chaves. À l'oral, le perfeito reste souvent (Contou-me que perdeu as chaves), et la forme simple perdera appartient à la langue littéraire. Le futuro devient le condicional (le conditionnel) : 'Ligarei amanhã.' → Disse que ligaria no dia seguinte. À l'oral, on entend souvent l'imperfeito à la place du condicional : Disse que ligava no dia seguinte. Les deux sont corrects. Un projet avec ir + infinitif passe à l'imperfeito de ir, comme « il a dit qu'il allait sortir » : 'Vou sair.' → Disse que ia sair. Si le verbe introducteur est au presente (diz que), rien ne change : A Rita diz que está cansada. Si ce qui a été dit est encore vrai, vous pouvez aussi garder le presente après disse : O Pedro disse que mora no Porto. L'imperfeito, le mais-que-perfeito et le condicional ne changent pas : 'Estava a chover.' → Disse que estava a chover. Le presente do conjuntivo (le subjonctif présent) devient l'imperfeito do conjuntivo : 'Espero que gostes.' → Disse que esperava que eu gostasse.",
+					"Un ordre à l'imperativo (l'impératif) devient un pretérito imperfeito do conjuntivo (subjonctif imparfait) après « que » : 'Espere aqui, por favor.' → A rececionista disse-me que esperasse ali. Dans la langue courante, on entend très souvent « para » + infinitif, un peu comme notre « de » + infinitif (elle m'a dit d'attendre) : A rececionista disse-me para esperar ali. Avec pedir, les deux sont courants : Pediu-me que esperasse / Pediu-me para esperar. Attention : le français « demander » correspond à deux verbes portugais. Pedir, c'est demander quelque chose ou demander à quelqu'un de faire quelque chose (Pediu-me que esperasse) ; perguntar, c'est poser une question (Perguntou-me se eu vinha). Pediu-me se eu vinha est faux. Les mots liés au lieu et au moment de la parole changent aussi, comme en français : aqui (ici) → ali ou lá (là), hoje (aujourd'hui) → naquele dia (ce jour-là), amanhã → no dia seguinte (le lendemain), ontem → no dia anterior ou na véspera (la veille), este → aquele. Ne gardez pas amanhã dans un récit du mois dernier. Les personnes changent naturellement : eu → ele ou ela, meu → dele ou dela.",
+					"Les questions rapportées n'ont pas de point d'interrogation, et le verbe recule comme dans les déclarations. Le mot interrogatif reste : 'Onde mora?' → O polícia perguntou-me onde eu morava. Avec un sujet nominal, le verbe vient souvent en premier, comme dans la question directe : 'Onde mora o Pedro?' → Perguntou-me onde morava o Pedro (ou onde o Pedro morava). Une question fermée est introduite par « se », qui correspond à notre « si » : 'Vens ao jantar?' → A Sofia perguntou-me se eu vinha ao jantar. C'est là que les apprenants se trompent (l'exemple de contraste) : après dizer on emploie « que », mais une question fermée rapportée exige « se », et « que » ou « o que » rendent alors la phrase fausse. « O que » est juste quand la question directe portait sur « quoi », comme notre « ce que » (O que queres? ou Que queres? → Perguntou-me o que eu queria) ; devant un nom, « que » reste : 'Que horas são?' → Perguntou-me que horas eram. Retenez les débuts de phrase : disse que, perguntou se, perguntou onde (ou quando, quem, como, o que)."
+				],
+				"examples": [
+					{
+						"id": "b1-reported-speech-1",
+						"text": "O Pedro disse que estava cansado.",
+						"translation": "Pedro a dit qu'il était fatigué.",
+						"focus": "estava",
+						"distractors": [
+							"estivesse",
+							"estavam",
+							"estávamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-2",
+						"text": "A Ana contou-me que tinha perdido as chaves no comboio.",
+						"translation": "Ana m'a raconté qu'elle avait perdu ses clés dans le train.",
+						"focus": "tinha perdido",
+						"distractors": [
+							"tenha perdido",
+							"tinha perdida",
+							"tinha perder"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-3",
+						"text": "O Rui disse que ligaria no dia seguinte.",
+						"translation": "Rui a dit qu'il appellerait le lendemain.",
+						"focus": "ligaria",
+						"distractors": [
+							"ligar",
+							"ligares",
+							"ligado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-4",
+						"text": "Quando cheguei, a rececionista disse-me que esperasse ali.",
+						"translation": "Quand je suis arrivé, la réceptionniste m'a dit d'attendre là.",
+						"focus": "esperasse",
+						"distractors": [
+							"esperares",
+							"esperar",
+							"esperado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-5",
+						"text": "A Sofia perguntou-me se eu vinha ao jantar.",
+						"translation": "Sofia m'a demandé si je venais au dîner.",
+						"focus": "se",
+						"distractors": [
+							"que",
+							"o que",
+							"onde"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-6",
+						"text": "O polícia perguntou-me onde eu morava.",
+						"translation": "Le policier m'a demandé où j'habitais.",
+						"focus": "onde",
+						"distractors": [
+							"qual",
+							"que",
+							"o que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Relatifs : o qual, cujo",
+			"lesson": {
+				"id": "b1-relatives-2",
+				"level": "b1",
+				"title": "Relatifs : o qual, a qual, cujo",
+				"summary": "Après une préposition autre que « a », « de », « em » et « com » (para, por, sem, sobre), les choses prennent souvent o qual, a qual, os quais ou as quais ; après une préposition, les personnes prennent en général quem. Cujo (dont) s'accorde avec la chose possédée ; pour les lieux, em que ou onde.",
+				"pattern": [
+					"préposition + o qual, a qual, os quais, as quais : a empresa para a qual trabalho",
+					"cujo, cuja, cujos, cujas + nom possédé : o senhor cuja filha conheço",
+					"lieux : a rua em que / onde cresci ; personnes : o colega com quem almocei"
+				],
+				"body": [
+					"« Que » est le relatif de tous les jours, et après les prépositions « a », « de », « em » et « com », il convient pour les choses : o livro de que te falei, a casa em que vivo. Après les autres prépositions (para, por, sobre, sem, entre, contra, durante) et après des locutions comme perto de ou por causa de, on choisit en général o qual, l'équivalent de « lequel ». Il s'accorde en genre et en nombre avec le nom qu'il reprend, et l'article se contracte avec la préposition chaque fois que c'est normalement le cas, un peu comme dans « auquel » ou « duquel » (por + a qual → pela qual, por causa de + o qual → por causa do qual) ; para, sem, sobre, entre, contra et durante ne se contractent pas : a empresa para a qual trabalho (l'entreprise pour laquelle je travaille), a razão pela qual saí (la raison pour laquelle je suis parti), os óculos sem os quais não vejo nada, o problema por causa do qual cheguei tarde. Avec razão et motivo, vous rencontrerez aussi por que : a razão por que saí est correct également. O qual est correct aussi après « a », « de », « em » et « com » (o livro do qual te falei), mais il sonne plus soutenu. Comme en français, la préposition ne se déplace jamais en fin de phrase : elle se place toujours juste devant le relatif.",
+					"Pour les lieux, vous pouvez employer em que ou onde (où) ; les deux sont corrects et courants : a rua em que cresci, a cidade onde nasci. Avec « de » et « para », onde prend la préposition devant : a cidade de onde venho (d'où je viens), o sítio para onde vamos. Avec les verbes de mouvement qui se construisent avec « a » (ir, chegar), a + onde s'écrit en un mot, aonde : o sítio aonde vamos todos os verões ; c'est courant aussi dans les questions : Aonde vais? Vous entendrez et lirez aussi la contraction donde : a cidade donde venho. Pour les personnes après une préposition, le mot naturel est quem, comme notre « qui » : o colega com quem almocei, a amiga a quem dei o livro. O qual est correct ici aussi (o colega com o qual almocei), mais plus soutenu. Après « entre » et « segundo », et dans des expressions comme dois dos quais (deux d'entre eux), o qual est le choix normal même pour des personnes : os amigos entre os quais estava o Rui. Attention, piège typique pour un francophone : sans préposition, le portugais emploie « que » pour les personnes même quand elles sont sujet, là où le français dit « qui » (o homem que fala, l'homme qui parle), et jamais quem : o homem que conheci, et jamais o homem quem conheci. Quem seul s'emploie quand il n'y a pas de nom à reprendre (Quem espera sempre alcança, Não sei quem fez isto) et dans les phrases avec ser qui mettent une personne en relief : Foi o Pedro quem fez isto (ou Foi o Pedro que fez isto).",
+					"Cujo correspond à « dont » au sens de possession, mais il se construit autrement. Il se place entre le possesseur et la chose possédée, sans article, et s'accorde en genre et en nombre avec la chose possédée, pas avec le possesseur : o senhor cuja filha conheço (le monsieur dont je connais la fille), uma aldeia cujas casas são brancas, a senhora cujo filho trabalha comigo. C'est l'exemple de contraste : on regarde le possesseur (o senhor) et on écrit cujo, mais c'est filha qui décide, donc cuja. Et comme le français dit « dont la fille », on est tenté d'ajouter l'article : cuja a filha est faux. Une préposition se place devant cujo, jamais après : a casa em cujo jardim brincávamos (la maison dans le jardin de laquelle nous jouions), o escritor de cujo livro te falei. Cujo n'est qu'un relatif, jamais un interrogatif : « À qui est ce manteau ? » se dit De quem é este casaco? Cujo appartient à la langue soignée et écrite. À l'oral, on l'évite souvent : o senhor de quem conheço a filha. Vous entendrez aussi o senhor que eu conheço a filha, mais ce n'est pas la norme. Il faut comprendre cujo et savoir l'employer à l'écrit."
+				],
+				"examples": [
+					{
+						"id": "b1-relatives-2-1",
+						"text": "A empresa para a qual trabalho fica no Porto.",
+						"translation": "L'entreprise pour laquelle je travaille se trouve à Porto.",
+						"focus": "a qual",
+						"distractors": [
+							"o qual",
+							"os quais",
+							"as quais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-2-2",
+						"text": "Não sei a razão pela qual a Inês saiu mais cedo.",
+						"translation": "Je ne sais pas pour quelle raison Inês est partie plus tôt.",
+						"focus": "pela qual",
+						"distractors": [
+							"pelo qual",
+							"pela que",
+							"por a qual"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-2-3",
+						"text": "Esta é a rua em que cresci.",
+						"translation": "C'est la rue où j'ai grandi.",
+						"focus": "em que",
+						"distractors": [
+							"onde que",
+							"que",
+							"em qual"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-2-4",
+						"text": "O colega com quem almocei é de Braga.",
+						"translation": "Le collègue avec qui j'ai déjeuné est de Braga.",
+						"focus": "quem",
+						"distractors": [
+							"qual",
+							"cujo",
+							"onde"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-2-5",
+						"text": "Visitámos uma aldeia cujas casas são brancas.",
+						"translation": "Nous avons visité un village dont les maisons sont blanches.",
+						"focus": "cujas",
+						"distractors": [
+							"cujos",
+							"cuja",
+							"cujas as"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-2-6",
+						"text": "O senhor cuja filha conheço vive em Sintra.",
+						"translation": "Le monsieur dont je connais la fille habite à Sintra.",
+						"focus": "cuja",
+						"distractors": [
+							"cujo",
+							"cujas",
+							"que"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"qual",
+					"cujo"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Haver de + infinitif",
+			"lesson": {
+				"id": "b1-haver-de",
+				"level": "b1",
+				"title": "Haver de + infinitif : hei de ir, hás de gostar",
+				"summary": "Hei de, hás de, há de + infinitif exprime une ferme intention, une promesse ou une prédiction assurée : Hei de ir ao Japão. Dans une question, il marque le doute ou l'impatience : O que hei de fazer? Quem há de ser a esta hora?",
+				"pattern": [
+					"eu hei de, tu hás de, ele há de, nós havemos de, eles hão de + infinitif",
+					"Ainda hei de ir ao Japão. (un jour, j'y suis décidé) Hás de gostar. (tu verras)",
+					"Quem há de ser? (qui ça peut bien être ?) O que hei de fazer? (que dois-je faire ?)"
+				],
+				"body": [
+					"Haver de + infinitif se forme avec haver, puis « de », puis l'infinitif. On l'emploie surtout au presente : eu hei de, tu hás de, ele, ela, você ou o senhor há de, nós havemos de, eles, elas ou vocês hão de. Depuis l'accord orthographique de 1990, il s'écrit sans trait d'union : hei de, et non plus l'ancien hei-de, que vous verrez encore dans des livres et des panneaux anciens. L'infinitif ne change pas selon la personne : Hei de ir, Havemos de ir. Ne supprimez jamais « de » : hei ir est faux.",
+					"Au Portugal, haver de est bien vivant dans la langue de tous les jours. Il regarde l'avenir avec volonté et émotion : une ferme intention (Ainda hei de ir ao Japão, j'irai au Japon un jour, c'est décidé), une promesse (Havemos de resolver isto, on va régler ça) ou une prédiction assurée adressée à quelqu'un (Vais ver que hás de gostar, tu verras, ça va te plaire). Il s'accompagne souvent de ainda ou um dia. Sans moment précis, il peut aussi exprimer une intention vague et amicale : Havemos de combinar um café (il faudra qu'on prenne un café un de ces jours) se dit souvent sans aucun projet réel. Dans une question, haver de marque le doute ou la surprise, souvent avec une pointe d'impatience : Quem há de ser a esta hora? (qui ça peut bien être à cette heure-ci ?), O que hei de fazer? (qu'est-ce que je dois faire ?). Pour une simple supposition, employez plutôt le futuro : Quem será? (qui est-ce que ça peut être ?). En réponse, Quem há de ser? peut aussi vouloir dire « qui veux-tu que ce soit ? » : — Quem é? — Quem há de ser? Sou eu! Vous entendrez aussi l'imperfeito, havia de, surtout dans des exclamations : Havias de ver a cara dele! (tu aurais dû voir sa tête).",
+					"Comparez avec les autres façons de parler de l'avenir. Ir + infinitif est le futur neutre de tous les jours, pour les projets et les rendez-vous, comme notre futur proche : Vou jantar com a Rita. Le futuro simples (faremos, irei) est plus soutenu ou exprime une supposition (Serão umas dez horas, il doit être dix heures environ). Haver de regarde l'avenir avec volonté ou émotion, pas comme un simple projet, et ne convient donc pas à un horaire. Il peut accompagner une date quand on insiste sur la détermination (Amanhã hei de falar com ele, demain je lui parlerai, coûte que coûte), mais pour un rendez-vous ordinaire il sonne beaucoup trop emphatique. L'exemple de contraste le montre : pour un train demain à huit heures, on dit Amanhã às oito vou apanhar o comboio, ou simplement Amanhã às oito apanho o comboio (le presente est très courant pour les horaires, comme en français). Hei seul est toujours faux ; hei de apanhar serait grammatical, mais donnerait l'impression que vous êtes décidé à prendre ce train contre vents et marées. Pour un simple rendez-vous, employez ir + infinitif ou le presente. Ne lisez pas non plus haver de comme une obligation, malgré la ressemblance avec « avoir à » : l'obligation, c'est ter de. Tenho de ir veut dire « je dois y aller » ; Hei de ir veut dire « j'irai, c'est décidé »."
+				],
+				"examples": [
+					{
+						"id": "b1-haver-de-1",
+						"text": "Eu ainda hei de ir ao Japão.",
+						"translation": "J'irai au Japon un jour, c'est décidé.",
+						"focus": "hei de",
+						"distractors": [
+							"há de",
+							"hás de",
+							"hei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-haver-de-2",
+						"text": "Vais ver que hás de gostar deste restaurante.",
+						"translation": "Tu vas voir, ce restaurant va te plaire.",
+						"focus": "hás de",
+						"distractors": [
+							"hás",
+							"hás a",
+							"havemos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-haver-de-3",
+						"text": "Nós havemos de resolver este problema, prometo.",
+						"translation": "On va régler ce problème, je te le promets.",
+						"focus": "havemos de",
+						"distractors": [
+							"havermos de",
+							"havemos",
+							"hão de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-haver-de-4",
+						"text": "Quem há de ser a esta hora da noite?",
+						"translation": "Qui ça peut bien être à cette heure de la nuit ?",
+						"focus": "há de",
+						"distractors": [
+							"há",
+							"há a",
+							"haver de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-haver-de-5",
+						"text": "Não sei o que hei de dizer à minha mãe.",
+						"translation": "Je ne sais pas quoi dire à ma mère.",
+						"focus": "hei de",
+						"distractors": [
+							"hei",
+							"hei a",
+							"havia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-haver-de-6",
+						"text": "Amanhã às oito vou apanhar o comboio para Faro.",
+						"translation": "Demain à huit heures, je prends le train pour Faro.",
+						"focus": "vou",
+						"distractors": [
+							"hei",
+							"ir",
+							"vou de"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"haver"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Le gérondif en portugais européen",
+			"lesson": {
+				"id": "b1-gerund",
+				"level": "b1",
+				"title": "Le gérondif en portugais européen : chegando et ao chegar",
+				"summary": "Au Portugal, le gerúndio (falando, saindo) s'emploie surtout à l'écrit ; à l'oral, il survit dans ir + gerúndio, les indications de chemin (passando a ponte) et des locutions (pensando bem). En conversation : ao + infinitif pour « en faisant », estar a + infinitif pour l'action en cours.",
+				"pattern": [
+					"ao + infinitif = en faisant, au moment de : Ao sair, fecha a porta.",
+					"-ando, -endo, -indo (pôr → pondo), surtout à l'écrit : Chegando a Lisboa, telefonou à mãe.",
+					"ir + gerúndio = changement progressif : A situação vai melhorando."
+				],
+				"body": [
+					"Le gerúndio se termine en -ando, -endo ou -indo (et en -ondo pour pôr et ses composés : pondo, compondo) : falando, fazendo, saindo. Il est régulier même pour les verbes irréguliers (tendo, vindo, pondo ; notez que vindo est aussi le participe passé de vir : tenho vindo). Au Brésil, on l'emploie constamment, mais au Portugal il est beaucoup plus rare, et l'essentiel est de savoir quand ne pas l'employer. Pour une action en cours, là où le français dit « être en train de », le portugais européen dit estar a + infinitif : O bebé está a dormir. Au Brésil, et dans certaines régions de l'Alentejo et de l'Algarve, on entend está dormindo, mais ce n'est pas la norme que vous apprenez. Ce même « a » + infinitif indique aussi la manière, surtout après les verbes de mouvement : O Rui saiu de casa a correr (Rui est sorti de chez lui en courant) ; au Brésil, saiu correndo.",
+					"Le Portugal emploie le gerúndio surtout à l'écrit et dans la langue soignée, pour indiquer le moment ou la cause de l'action principale, en général dans une partie de phrase séparée par une virgule : Chegando a Lisboa, o Tiago telefonou à mãe (en arrivant à Lisbonne). Sabendo que ia chover, a Rita levou o guarda-chuva (sachant qu'il allait pleuvoir). À l'écrit, il indique aussi la manière : Respondeu sorrindo (il a répondu en souriant) ; à l'oral, on dirait respondeu a sorrir. Il peut aussi exprimer une condition : Havendo tempo, passamos lá (s'il y a le temps, on passera). L'oral garde aussi quelques locutions, comme pensando bem (à la réflexion), et le gerúndio est normal dans les indications de chemin : Passando a ponte, é a primeira à direita. Ir + gerúndio, pour un changement lent et progressif, est courant aussi à l'oral au Portugal : A situação vai melhorando aos poucos (s'améliore peu à peu), Os dias vão ficando maiores.",
+					"En conversation, la façon courte et habituelle de dire « en faisant, au moment de faire » est ao + infinitif : Ao sair, não te esqueças de fechar a porta (en sortant, n'oublie pas de fermer la porte). Caí ao descer as escadas (je suis tombé en descendant l'escalier). Quand on tutoie quelqu'un, on entend souvent l'infinitivo pessoal : Ao saíres, não te esqueças de fechar a porta. Les deux sont corrects. Quando + verbe conjugué est tout aussi courant à l'oral, ne l'évitez donc pas : Quando saíres, não te esqueças de fechar a porta. Ao + infinitif est le pendant oral des formes écrites Chegando a Lisboa ou Saindo de casa. Le piège pour un francophone est le gérondif français : « en sortant », « en descendant » poussent vers saindo ou descendo, alors qu'à l'oral on dit ao sair, ao descer. Et pour une action en cours (l'exemple de contraste), c'est O bebé está a dormir, avec « a » et l'infinitif, jamais le gerúndio. Pour une cause ou une condition, la conversation emploie « como » et « se » : Como sabia que ia chover, a Rita levou o guarda-chuva ; se houver tempo, passamos lá. Réservez le gerúndio au moment, à la manière, à la cause et à la condition à l'écrit (à l'oral, la manière se dit avec « a » + infinitif : saiu a correr), aux indications de chemin (passando a ponte), à ir + gerúndio et à quelques locutions."
+				],
+				"examples": [
+					{
+						"id": "b1-gerund-1",
+						"text": "Ao sair, não te esqueças de fechar a porta.",
+						"translation": "En sortant, n'oublie pas de fermer la porte.",
+						"focus": "Ao sair",
+						"distractors": [
+							"Ao saindo",
+							"Ao saído",
+							"Ao saio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-2",
+						"text": "Chegando a Lisboa, o Tiago telefonou à mãe.",
+						"translation": "En arrivant à Lisbonne, Tiago a téléphoné à sa mère.",
+						"focus": "Chegando",
+						"distractors": [
+							"Chegar",
+							"Chega",
+							"Chegam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-3",
+						"text": "Sabendo que ia chover, a Rita levou o guarda-chuva.",
+						"translation": "Sachant qu'il allait pleuvoir, Rita a pris son parapluie.",
+						"focus": "Sabendo",
+						"distractors": [
+							"Saber",
+							"Sabe",
+							"Sabem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-4",
+						"text": "A situação económica vai melhorando aos poucos.",
+						"translation": "La situation économique s'améliore peu à peu.",
+						"focus": "melhorando",
+						"distractors": [
+							"melhorado",
+							"melhorou",
+							"melhora"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-5",
+						"text": "Caí ao descer as escadas do metro.",
+						"translation": "Je suis tombé en descendant l'escalier du métro.",
+						"focus": "ao descer",
+						"distractors": [
+							"ao descendo",
+							"ao desci",
+							"ao descido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-6",
+						"text": "O Rui saiu de casa a correr.",
+						"translation": "Rui est sorti de chez lui en courant.",
+						"focus": "a correr",
+						"distractors": [
+							"a correndo",
+							"de correr",
+							"ao correr"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-7",
+						"text": "Não faças barulho, o bebé está a dormir.",
+						"translation": "Ne fais pas de bruit, le bébé dort.",
+						"focus": "a dormir",
+						"distractors": [
+							"a dormindo",
+							"de dormir",
+							"ao dormir"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Andar a, ficar a, pôr-se a",
+			"lesson": {
+				"id": "b1-andar-ficar",
+				"level": "b1",
+				"title": "Andar a, ficar a, pôr-se a, vir a, chegar a : ces temps-ci, rester à, se mettre à, par la suite, aller jusqu'à",
+				"summary": "Andar a + infinitif : ce qu'on fait ces derniers temps ou de temps en temps ; ficar a : on est resté à faire quelque chose ; pôr-se a : on s'est mis à faire quelque chose, souvent soudain. Vir a : faire plus tard, par la suite ; chegar a : aller jusqu'à faire.",
+				"pattern": [
+					"andar a + infinitif (ces temps-ci, par moments) : Ando a estudar alemão.",
+					"ficar a + infinitif (rester à) : Ficámos a conversar. / pôr-se a + infinitif (se mettre à, soudain) : Pôs-se a rir.",
+					"vir a + infinitif (par la suite) : Veio a ser médica. / chegar a + infinitif (aller jusqu'à) : Cheguei a pensar nisso."
+				],
+				"body": [
+					"Ces tournures se construisent exactement comme estar a : on conjugue le premier verbe et on ajoute « a » et un infinitif. « Andar a » décrit ce qui se passe ces derniers temps, sur des jours ou des semaines, souvent par intermittence : Ando a estudar alemão (j'étudie l'allemand ces temps-ci), A Rita anda a dormir mal (Rita dort mal ces derniers temps). Ici, andar n'a rien à voir avec la marche. Des mots comme ultimamente et nos últimos tempos l'accompagnent bien. Dans une question, il peut sonner comme un léger reproche : Andas a fumar outra vez? (Tu t'es remis à fumer ?) Ficar a + infinitif veut dire qu'on est resté à faire quelque chose, souvent après le départ des autres ou après la fin de quelque chose : Ficámos a conversar até tarde (nous sommes restés à bavarder jusque tard). Cela veut dire aussi rester pour quelque chose : Ficas a jantar? (Tu restes dîner ?) Notez l'expression figée très courante ficar a saber, apprendre une nouvelle : Fiquei a saber que ela vai casar (j'ai appris qu'elle allait se marier).",
+					"Pôr-se a correspond à « se mettre à », très souvent de façon soudaine ou en réaction : O bebé pôs-se a chorar (le bébé s'est mis à pleurer). Attention à la place du pronom, que le français met toujours devant le verbe : dans une simple affirmation, il suit le verbe avec un trait d'union : pus-me, pôs-se, pusemo-nos (le -s de -mos tombe devant nos). Comme toujours en portugais européen, il passe devant le verbe après não, nunca, já, também, só, ainda et des mots semblables, après des sujets comme todos, ninguém et alguém, et dans une proposition introduite par « quando », « que », « se », « porque » et des mots semblables : Não se pôs a chorar. Nunca me pus a pensar nisso. Todos se puseram a rir. Quando se pôs a rir, todos olharam para ela. Mais le pronom reste après le verbe avec un sujet ordinaire comme « a Sofia » ou « ela », après « e » ou « mas », et dans la principale qui suit une proposition avec quando : A Sofia pôs-se a rir (A Sofia se pôs a rir est l'ordre brésilien). Olhou para mim e pôs-se a rir. Quando chegou a casa, pôs-se a cozinhar.",
+					"Vir a + infinitif veut dire en venir à faire quelque chose plus tard ; c'est un peu soutenu et fréquent dans les récits : Ela veio a ser médica (elle est devenue médecin par la suite). C'est très courant aussi pour ce qui pourrait arriver plus tard : Isso ainda pode vir a acontecer (cela pourrait encore arriver un jour). Pour le « finir par » de tous les jours, employez acabar por : Acabei por ficar em casa (j'ai fini par rester à la maison). Chegar a veut dire aller jusqu'à faire réellement quelque chose : Cheguei a pensar em mudar de casa (j'ai même pensé à déménager). Avec não ou nunca, cela veut dire qu'on n'est finalement pas allé jusque-là : Não cheguei a ver o jogo (finalement, je n'ai pas vu le match) ; Nunca cheguei a ver esse filme (je n'ai jamais trouvé le temps de voir ce film).",
+					"Deux points font trébucher. D'abord, andar a n'est pas estar a. « Estar a » décrit ce qui est en cours, en ce moment ou dans la période actuelle, comme « être en train de » ; andar a insiste sur une action répétée ou étalée dans le temps, pas sur une action unique en plein déroulement. Estou a estudar alemão et Ando a estudar alemão sont tous deux corrects (le second insiste sur « ces derniers temps »), mais quand vous expliquez pourquoi vous ne pouvez pas faire quelque chose à l'instant, vous dites Estou a conduzir, et non Ando a conduzir. Ensuite, en portugais européen standard, andar a et ficar a (comme estar a) se construisent avec « a » + infinitif. Au Brésil, et dans des parlers régionaux du sud du Portugal et des Açores, on entend le gerúndio (ando estudando, ficamos conversando), mais ce n'est pas la norme que vous apprenez. Vir a, chegar a et pôr-se a se construisent partout avec « a » + infinitif."
+				],
+				"examples": [
+					{
+						"id": "b1-andar-ficar-1",
+						"text": "A Rita anda a estudar alemão à noite.",
+						"translation": "Ces temps-ci, Rita étudie l'allemand le soir.",
+						"focus": "a estudar",
+						"distractors": [
+							"em estudar",
+							"estudar",
+							"de estudar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-andar-ficar-2",
+						"text": "Ontem a Inês e eu ficámos a conversar até à meia-noite.",
+						"translation": "Hier, Inês et moi sommes restés à bavarder jusqu'à minuit.",
+						"focus": "a conversar",
+						"distractors": [
+							"conversar",
+							"conversámos",
+							"em conversar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-andar-ficar-3",
+						"text": "Quando ouviu a notícia, a Sofia pôs-se a chorar.",
+						"translation": "Quand elle a appris la nouvelle, Sofia s'est mise à pleurer.",
+						"focus": "pôs-se",
+						"distractors": [
+							"se pôs",
+							"põe-se",
+							"pôr-se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-andar-ficar-4",
+						"text": "A Beatriz veio a ser diretora da escola onde estudou.",
+						"translation": "Beatriz est devenue par la suite directrice de l'école où elle avait fait ses études.",
+						"focus": "veio",
+						"distractors": [
+							"pôs-se",
+							"põe-se",
+							"vieram"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-andar-ficar-5",
+						"text": "Nunca cheguei a ver esse filme; não tive tempo.",
+						"translation": "Finalement, je n'ai jamais vu ce film ; je n'ai pas eu le temps.",
+						"focus": "cheguei",
+						"distractors": [
+							"chego",
+							"pus-me",
+							"chegar"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-andar-ficar-6",
+						"text": "Agora não posso atender: estou a conduzir.",
+						"translation": "Je ne peux pas répondre maintenant : je conduis.",
+						"focus": "estou",
+						"distractors": [
+							"ando",
+							"cheguei"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"andar",
+					"ficar",
+					"pôr",
+					"vir",
+					"chegar"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Cause et concession : como, já que, apesar de, embora",
+			"lesson": {
+				"id": "b1-cause-concession",
+				"level": "b1",
+				"title": "Cause et concession : porque, como, já que, apesar de, embora",
+				"summary": "Pour la cause : porque (après l'idée principale), como (avant), já que et visto que (avant ou après). Pour la concession : apesar de avec un nom ou un infinitif (« malgré »), et embora ou ainda que (« bien que ») ou mesmo que (« même si ») avec le conjuntivo.",
+				"pattern": [
+					"idée principale + porque + cause / Como + cause, idée principale : Como estava a chover, ficámos em casa.",
+					"apesar de + nom ou infinitif : apesar da chuva, apesar de estar cansada",
+					"embora / mesmo que / ainda que + conjuntivo : Embora seja tarde, ..."
+				],
+				"body": [
+					"Pour donner une cause, le mot courant est porque (parce que), qui vient en général après l'idée principale : Fiquei em casa porque estava com febre. Si vous voulez placer la cause en tête, employez como, exactement comme le « comme » français : la proposition avec como doit précéder la principale, normalement en début de phrase : Como estava a chover, ficámos em casa. Já que et visto que (puisque, vu que) peuvent venir avant ou après et donnent une cause que l'interlocuteur connaît ou admet déjà : Já que estás aqui, ajuda-me. Visto que est un peu plus soutenu. Tous ces mots se construisent avec l'indicatif. Devant un nom, employez por causa de (à cause de), jamais porque : Ficámos em casa por causa da chuva.",
+					"Pour dire qu'une chose se produit malgré une autre, vous disposez de deux sortes d'outils. Apesar de (malgré, en dépit de) est une préposition : il se construit avec un nom ou un infinitif, jamais avec un verbe conjugué. « De » se contracte avec l'article : apesar da chuva, apesar do frio. Avec un infinitif, tournure impossible avec le français « malgré » : Apesar de estar cansada, a Inês foi ao ginásio. L'infinitif prend des terminaisons personnelles selon son sujet (l'infinitivo pessoal, qui n'existe pas en français), que ce sujet soit ou non celui du verbe principal : Apesar de estarmos atrasados, parámos para tomar café ; apesar de estares doente. Avec eu, ele, ela et você, il a la même forme que l'infinitif simple. Si le sujet est un nom, placez-le avant l'infinitif : Apesar de os bilhetes serem caros, fomos ao concerto. Dans la langue écrite soignée, « de » ne se contracte pas avec l'article de ce sujet (apesar de os bilhetes), même si apesar dos bilhetes serem est courant à l'oral.",
+					"Embora (bien que) est une conjonction : il introduit une proposition complète, et son verbe est toujours au conjuntivo, comme le subjonctif après « bien que » en français : Embora o hotel seja caro, vale a pena. Pour le passé, employez le pretérito imperfeito do conjuntivo : embora estivesse cansada. Pour une action achevée avant un événement passé, employez le pretérito mais-que-perfeito composto do conjuntivo : Embora tivesse estudado muito, chumbou (bien qu'il ait beaucoup étudié, il a échoué ; chumbar = échouer à un examen). Vous rencontrerez aussi le pretérito perfeito composto do conjuntivo : Embora tenha estudado muito, chumbou. Mesmo que (même si) se construit lui aussi avec le conjuntivo, contrairement au français « même si », suivi de l'indicatif : Mesmo que chova, vamos à praia. « Ainda que » a à peu près le sens de « embora » ou de « mesmo que » et sonne plus soutenu.",
+					"Retenez deux contrastes. Como de cause ne fonctionne qu'avant l'idée principale, comme en français : vous pouvez dire Como estava com febre, fiquei em casa, mais après l'idée principale il faut porque, et non como. Ensuite, apesar de et embora se construisent différemment : apesar de + infinitif (apesar de estar), mais embora + conjuntivo (embora esteja). Ne mettez jamais un verbe conjugué juste après apesar de, ni l'indicatif après embora ou mesmo que. Ne vous laissez pas troubler par vou-me embora (je m'en vais) : ici embora marque le départ, comme « en » dans « s'en aller », et non « bien que »."
+				],
+				"examples": [
+					{
+						"id": "b1-cause-concession-1",
+						"text": "Como estava a chover, ficámos em casa a ver filmes.",
+						"translation": "Comme il pleuvait, nous sommes restés à la maison à regarder des films.",
+						"focus": "Como",
+						"distractors": [
+							"Embora",
+							"Apesar de",
+							"Mesmo que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-2",
+						"text": "Fiquei em casa porque estava com febre.",
+						"translation": "Je suis resté à la maison parce que j'avais de la fièvre.",
+						"focus": "porque",
+						"distractors": [
+							"como",
+							"apesar de",
+							"embora"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-3",
+						"text": "Já que estás em Lisboa, vem jantar connosco amanhã.",
+						"translation": "Puisque tu es à Lisbonne, viens dîner avec nous demain.",
+						"focus": "Já que",
+						"distractors": [
+							"Embora",
+							"Apesar de",
+							"Mesmo que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-4",
+						"text": "Apesar da chuva, fomos a Sintra no domingo.",
+						"translation": "Malgré la pluie, nous sommes allés à Sintra dimanche.",
+						"focus": "Apesar da",
+						"distractors": [
+							"Apesar a",
+							"Embora",
+							"Mesmo que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-5",
+						"text": "Apesar de estar cansada, a Inês foi ao ginásio.",
+						"translation": "Malgré sa fatigue, Inês est allée à la salle de sport.",
+						"focus": "estar",
+						"distractors": [
+							"esteja",
+							"está",
+							"estava"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-6",
+						"text": "Embora o hotel seja caro, vale a pena.",
+						"translation": "Bien que l'hôtel soit cher, il vaut le coup.",
+						"focus": "seja",
+						"distractors": [
+							"é",
+							"ser",
+							"era"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-cause-concession-7",
+						"text": "Mesmo que chova, vamos à praia amanhã.",
+						"translation": "Même s'il pleut, nous allons à la plage demain.",
+						"focus": "chova",
+						"distractors": [
+							"chove",
+							"choveu",
+							"chover"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"já que",
+					"visto que",
+					"apesar de",
+					"embora",
+					"mesmo que",
+					"ainda que"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Relier les idées : no entanto, portanto, aliás, ou seja",
+			"lesson": {
+				"id": "b1-connectors",
+				"level": "b1",
+				"title": "Relier les idées : no entanto, portanto, aliás, ou seja",
+				"summary": "Les connecteurs montrent le lien entre les idées : no entanto, contudo et porém (cependant), portanto et por isso (donc), aliás (d'ailleurs ; ou plutôt), ou seja et isto é (c'est-à-dire), além disso (de plus) et pois (car) à l'écrit.",
+				"pattern": [
+					"opposition : no entanto, contudo, porém / conséquence : por isso, portanto",
+					"ajout : além disso / d'ailleurs, ou plutôt : aliás / explication : ou seja, isto é / cause (écrit) : pois",
+					"Phrase. No entanto, ... / ..., por isso ... / ..., ou seja, ..."
+				],
+				"body": [
+					"Les connecteurs montrent comment une phrase se rattache à la suivante. À l'intérieur d'une phrase, la langue courante emploie mas (mais) pour l'opposition. Quand vous commencez une nouvelle phrase ou que vous écrivez de façon plus soignée, employez no entanto, contudo ou porém (cependant, toutefois). Ils viennent en général en tête, suivis d'une virgule, mais ils peuvent aussi se placer à l'intérieur de la phrase entre virgules : O plano é bom. É, no entanto, muito caro. Contudo et porém sonnent plus écrits que no entanto. Attention à entretanto : au Portugal, il veut d'ordinaire dire « entre-temps », comme son sosie français (Entretanto, a Rita chegou) ; le sens « cependant » est bien plus courant au Brésil. Pour introduire une conséquence, employez por isso (c'est pourquoi, donc) ou portanto (par conséquent, donc). À l'oral, então (alors) est très courant aussi : Estava a chover, então fiquei em casa. Au Portugal, on emploie aussi portanto à l'oral comme mot de remplissage, un peu comme « bon, donc ».",
+					"Aliás est très fréquent au Portugal. Il ajoute un argument plus fort, comme « d'ailleurs » ou « en fait » : Gosto do Porto ; aliás, é a minha cidade preferida. Il peut aussi corriger ce qu'on vient de dire (ou plutôt, enfin) : Vemo-nos na terça, aliás, na quarta. Ne le confondez pas avec le français « alias » (autrement appelé). Ou seja et isto é (c'est-à-dire, autrement dit) expliquent ou reformulent : daqui a dois dias, ou seja, na sexta. Além disso (en plus, de plus) ajoute un autre argument. À l'écrit, pois veut dire « car » : Não saí, pois estava a chover. Dans ce sens, comme « car » en français, il vient toujours après l'idée principale, jamais en début de phrase : on ne peut pas dire Pois estava a chover, não saí. À l'oral, pois tout seul veut en général dire « oui, c'est ça » ou « exactement » (Pois é!) ; réservez donc pois au sens de « car » à l'écrit.",
+					"La paire que les apprenants confondent le plus est por isso et porque. Por isso introduit la conséquence, porque la cause : Estava doente, por isso não fui trabalhar (j'étais malade, donc je ne suis pas allé travailler), mais Não fui trabalhar porque estava doente. Si vous mettez porque à la place de por isso (Estava doente porque não fui trabalhar), vous dites que c'est le fait de ne pas aller travailler qui vous a rendu malade. Et surtout, méfiez-vous de portanto, faux ami du français « pourtant » : portanto veut dire « donc, par conséquent », presque le contraire. « Pourtant » se dit no entanto, contudo ou porém. No entanto et portanto se ressemblent aussi entre eux, mais l'un marque l'opposition et l'autre la conséquence."
+				],
+				"examples": [
+					{
+						"id": "b1-connectors-1",
+						"text": "O hotel é bonito. No entanto, os quartos são pequenos.",
+						"translation": "L'hôtel est joli. Cependant, les chambres sont petites.",
+						"focus": "No entanto",
+						"distractors": [
+							"Portanto",
+							"Por isso",
+							"Ou seja"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-2",
+						"text": "O museu fecha às seis, portanto temos de sair já.",
+						"translation": "Le musée ferme à six heures, donc nous devons partir tout de suite.",
+						"focus": "portanto",
+						"distractors": [
+							"porque",
+							"pois",
+							"embora"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-3",
+						"text": "Estava doente, por isso não fui trabalhar.",
+						"translation": "J'étais malade, c'est pourquoi je ne suis pas allé travailler.",
+						"focus": "por isso",
+						"distractors": [
+							"porque",
+							"no entanto",
+							"embora"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-4",
+						"text": "Gosto muito do Porto; aliás, é a minha cidade preferida.",
+						"translation": "J'aime beaucoup Porto ; d'ailleurs, c'est ma ville préférée.",
+						"focus": "aliás",
+						"distractors": [
+							"porém",
+							"contudo",
+							"no entanto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-5",
+						"text": "A reunião é na terça, ou seja, daqui a dois dias.",
+						"translation": "La réunion est mardi, c'est-à-dire dans deux jours.",
+						"focus": "ou seja",
+						"distractors": [
+							"porém",
+							"contudo",
+							"no entanto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-6",
+						"text": "O passeio é barato. Além disso, inclui o almoço.",
+						"translation": "L'excursion est bon marché. En plus, le déjeuner est compris.",
+						"focus": "Além disso",
+						"distractors": [
+							"Portanto",
+							"Por isso",
+							"Ou seja"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-7",
+						"text": "Não fui à festa, pois tinha um exame no dia seguinte.",
+						"translation": "Je ne suis pas allé à la fête, car j'avais un examen le lendemain.",
+						"focus": "pois",
+						"distractors": [
+							"portanto",
+							"no entanto",
+							"por isso"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"no entanto",
+					"contudo",
+					"porém",
+					"portanto",
+					"por isso",
+					"aliás",
+					"ou seja",
+					"isto é",
+					"além disso",
+					"pois"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Qualquer, cada, ambos",
+			"lesson": {
+				"id": "b1-qualquer-cada",
+				"level": "b1",
+				"title": "Qualquer, cada, todo, ambos : n'importe quel, chaque, tout, les deux",
+				"summary": "Qualquer veut dire n'importe quel (pluriel quaisquer), cada veut dire chaque et ne change jamais, todo o veut dire tout le et todos os veut dire tous les, et ambos veut dire les deux. Pour « je ne veux rien », dites Não quero nada.",
+				"pattern": [
+					"qualquer + nom singulier (quaisquer + pluriel) : qualquer pessoa, a qualquer hora",
+					"cada + nom singulier, invariable : cada dia, cada aluno, cada um, cada uma / tous les deux jours : de dois em dois dias",
+					"todo o dia (toute la journée) / todos os dias (tous les jours) / ambos os, ambas as + nom pluriel"
+				],
+				"body": [
+					"Qualquer veut dire n'importe quel, peu importe lequel. Il se place devant un nom singulier et a la même forme au masculin et au féminin : qualquer livro, qualquer pessoa, a qualquer hora. Son pluriel est quaisquer (le -quer reste à la fin), mais vous en aurez rarement besoin. Qualquer coisa veut dire n'importe quoi, et qualquer um ou qualquer uma n'importe qui, n'importe lequel. Après le nom, avec um ou uma, il veut dire « quelconque », sans rien de spécial, exactement comme en français : Dá-me um livro qualquer (donne-moi un livre quelconque, n'importe lequel).",
+					"Cada (chaque) ne change jamais, et le nom qui suit est au singulier, comme en français : cada dia, cada aluno, cada pessoa. Avec un nombre, cada prend le sens de « tous les » et le nom est au pluriel : « cada dois dias » ou « a cada dois dias » (tous les deux jours). En portugais européen courant, cependant, la façon la plus habituelle de le dire est « de dois em dois dias » : Tomo o comprimido de oito em oito horas (je prends le comprimé toutes les huit heures). Employé seul, on dit cada um ou cada uma (chacun, chacune). Todo fonctionne comme le français « tout ». Todo o ou toda a + nom singulier veut dire « tout le, toute la » : todo o dia (toute la journée), toda a cidade (toute la ville). À l'oral, on entend souvent le nom en premier : o dia todo, a cidade toda. Attention au faux ami : toda a gente veut dire « tout le monde » (au Brésil : todo mundo) ; au Portugal, todo o mundo veut en général dire « le monde entier ». Dans des expressions figées et des énoncés formels, todo o + singulier peut aussi vouloir dire « tout, n'importe quel » : todo o tipo de (toutes sortes de), em todo o caso (en tout cas). Todos os ou todas as + nom pluriel veut dire « tous les, toutes les » : todos os dias (tous les jours), todas as semanas. Au Portugal, l'article après todo est obligatoire (mais pas devant este, esse, aquele : todo este tempo, toda essa gente) ; au Brésil, vous verrez todo dia pour « tous les jours », mais ce n'est pas la forme européenne. Le français « tout » recouvre aussi todo et tudo, que le portugais distingue : tudo (tout, toutes les choses) s'emploie seul et ne varie jamais : Comi tudo, mais Comi o bolo todo. Ambos et ambas (les deux) s'accordent avec le nom et sont suivis de l'article : ambos os pais, ambas as mãos. À l'oral, os dois et as duas sont plus courants.",
+					"Quelques contrastes. Todo o dia ne veut pas dire « tous les jours » : Choveu todo o dia veut dire qu'il a plu toute la journée ; pour « tous les jours », dites todos os dias. Pour « je ne veux rien », le portugais emploie nada après não : Não quero nada. N'employez pas qualquer coisa ici : dans la langue courante, Não quero qualquer coisa veut dire « je ne veux pas n'importe quoi » ; pour le dire clairement, dites Não quero uma coisa qualquer. Dans les questions, « des » ou « quelque » ne se traduisent pas par qualquer : Tens alguma pergunta? ou simplement Tens perguntas? (Tu as des questions ?). Pour « aucun » avec un nom, employez nenhum ou nenhuma, avant ou après le nom ; après le nom, c'est plus emphatique : Não há nenhum problema / Não há problema nenhum. Dans une langue plus soutenue, au Portugal, vous rencontrerez aussi qualquer devant un nom après não, avec le même sens : Não há qualquer problema (il n'y a aucun problème). On l'emploie avec des noms comme problema, dúvida ou razão ; dans la langue courante, nenhum est plus habituel. Avec qualquer coisa, en revanche, on entend le sens « n'importe quoi », et cet emploi soutenu n'aide donc pas."
+				],
+				"examples": [
+					{
+						"id": "b1-qualquer-cada-1",
+						"text": "Podes ligar-me a qualquer hora.",
+						"translation": "Tu peux m'appeler à n'importe quelle heure.",
+						"focus": "qualquer",
+						"distractors": [
+							"quaisquer",
+							"ambas",
+							"todos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-qualquer-cada-2",
+						"text": "Cada aluno tem de trazer um dicionário.",
+						"translation": "Chaque élève doit apporter un dictionnaire.",
+						"focus": "Cada",
+						"distractors": [
+							"Cadas",
+							"Todos",
+							"Ambos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-qualquer-cada-3",
+						"text": "Comprei duas camisolas e cada uma custou vinte euros.",
+						"translation": "J'ai acheté deux pulls, et chacun a coûté vingt euros.",
+						"focus": "cada uma",
+						"distractors": [
+							"cada um",
+							"cada umas",
+							"cadas uma"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-qualquer-cada-4",
+						"text": "Ontem choveu todo o dia, por isso ficámos em casa.",
+						"translation": "Hier, il a plu toute la journée, alors nous sommes restés à la maison.",
+						"focus": "todo o dia",
+						"distractors": [
+							"todos os dias",
+							"cada dia",
+							"qualquer dia"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-qualquer-cada-5",
+						"text": "Vou ao ginásio todos os dias de manhã.",
+						"translation": "Je vais à la salle de sport tous les matins.",
+						"focus": "todos os dias",
+						"distractors": [
+							"todo o dia",
+							"todas as dias",
+							"quaisquer dias"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-qualquer-cada-6",
+						"text": "Ambas as irmãs da Rita vivem em Braga.",
+						"translation": "Les deux sœurs de Rita habitent à Braga.",
+						"focus": "Ambas as",
+						"distractors": [
+							"Ambos os",
+							"Ambas",
+							"Ambos as"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-qualquer-cada-7",
+						"text": "Não quero nada, obrigado.",
+						"translation": "Je ne veux rien, merci.",
+						"focus": "nada",
+						"distractors": [
+							"qualquer",
+							"cada coisa",
+							"alguma coisa"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"qualquer",
+					"cada",
+					"todo",
+					"ambos"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Verbes et prépositions",
+			"lesson": {
+				"id": "b1-verb-prepositions",
+				"level": "b1",
+				"title": "Verbes et prépositions : pensar em, gostar de, sonhar com, chegar a",
+				"summary": "Beaucoup de verbes exigent une préposition : pensar em, sonhar com, precisar de, chegar a. « Em », « de » et « a » se contractent avec l'article (no, ao), « em » et « de » aussi avec isso ou ele (nisso, dele), mais pas « com » (com o mar) ; en question, la préposition reste avec le mot interrogatif.",
+				"pattern": [
+					"em : pensar em, acreditar em | de : gostar de, precisar de, depender de, lembrar-se de, esquecer-se de",
+					"com : sonhar com, casar com, concordar com | mouvement : chegar a, ir a, ir para",
+					"em + isso = nisso ; de + ele = dele ; em + o = no ; de + a = da ; mais com + o = com o"
+				],
+				"body": [
+					"Beaucoup de verbes portugais exigent une préposition fixe devant la personne ou la chose dont il est question. Vous ne pouvez pas l'omettre, même quand le français n'en met pas ou en met une autre. Avec « em » : pensar em (penser à, et non « pensar a ») et acreditar em (croire, croire en) : Acredito em ti (je te crois, ou je crois en toi). Pour une opinion, employez pensar de ou, plus souvent, achar : O que pensas disso? ou O que achas disso? (Qu'est-ce que tu en penses ?) Pensar em, c'est ce qui vous occupe l'esprit : Penso muito nisso (j'y pense beaucoup). Avec « de » : gostar de (aimer, sans préposition en français : Gosto de café), precisar de (avoir besoin de), depender de (dépendre de), lembrar-se de (se souvenir de, construit comme en français) et esquecer-se de (oublier). Esquecer peut aussi s'employer sans -se et sans « de » : Esqueci a chave veut dire la même chose que Esqueci-me da chave. Mais Esqueci da chave, qui mélange les deux, est du brésilien familier et fautif au Portugal. De même, Lembro de ti sans -se est brésilien ; au Portugal, dites Lembro-me de ti. Sans -se, lembrar veut en général dire « rappeler » : Lembra-me de ligar à Ana (rappelle-moi d'appeler Ana). Ici, « me » est la personne à qui l'on rappelle quelque chose : Lembra-me (rappelle-moi) n'est pas Lembro-me (je me souviens). Avec « com » : sonhar com (rêver de), casar com (épouser, se marier avec) et concordar com (être d'accord avec). On dit donc Casou com a Rita (il a épousé Rita) ; casar-se com est tout aussi courant : Casou-se com a Rita. Apprenez chaque verbe avec sa préposition, comme un tout.",
+					"« Em », « de » et « a » se contractent avec l'article qui suit (no, do, ao, à), comme « au » et « du » en français, et por aussi (pelo, pela). « Em » et « de » se contractent aussi avec les démonstratifs (neste, desse, nisso, daquela), mais « a » ne se contracte qu'avec aquele, aquela et aquilo (àquele, àquilo) ; « a este » et « a isso » restent séparés. « Em » et « de » se contractent aussi avec « ele » et « ela » (dele, nela). Quelques exemples : Penso no exame (em + o), Preciso da chave (de + a), Gosto daquela praia (de + aquela), Lembro-me dele (de + ele), Vou pensar nisso (em + isso). Com ne se contracte ni avec l'article ni avec ele et ela (com o, com a, com ele), mais com + mim, ti, « si » et nós donnent comigo, contigo, consigo et connosco. Consigo est aussi le « avec vous » de politesse au Portugal (Posso falar consigo?), et avec vocês on entend com vocês comme convosco. Devant un nom sans article ou un infinitif, la préposition reste seule : Gosto de café, Esqueci-me de fechar a porta, Preciso de sair cedo.",
+					"Devant « que » + proposition, certains de ces verbes laissent d'ordinaire tomber la préposition : Preciso que me ajudes, Gosto que me telefonem, Concordo que é caro. La langue écrite soignée peut la garder : Preciso de que me ajudes. Avec lembrar-se et esquecer-se, la forme standard garde « de » : Lembro-me de que ele disse isso, Esqueci-me de que hoje é feriado ; « lembro-me que », sans « de », est familier. Quand ele ou ela, ou un nom avec son article, est le sujet d'un infinitif, l'écrit soigné garde « de » séparé : antes de ele chegar, antes de o comboio chegar. « De » ne se contracte jamais avec les pronoms compléments « o » et « a » : Esqueci-me de o trazer (j'ai oublié de l'apporter). Dans une question, la préposition reste toujours avec le mot interrogatif, en général en tête, comme en français : Em que estás a pensar? (À quoi penses-tu ?), De quem gostas mais? (Qui préfères-tu ?) À l'oral, tout le groupe peut aussi venir à la fin, et « que » devient alors « quê », comme dans « tu penses à quoi ? » : Estás a pensar em quê? Mais la préposition ne reste jamais seule en fin de phrase : Que estás a pensar em? est faux.",
+					"C'est avec les verbes de mouvement que les apprenants trébuchent le plus. Au Portugal, on arrive dans un lieu avec « a », comme « arriver à » : Chegámos ao Porto às dez, Cheguei a casa tarde. Casa au sens de « chez soi » ne prend pas d'article : chegar a casa, ir a casa, ir para casa, estar em casa (et non à casa, na casa). Pour « chez quelqu'un », le portugais européen omet aussi l'article : Estou em casa da Ana (je suis chez Ana), Fomos a casa dos meus pais, Jantámos em casa da Ana. L'article revient quand on parle de la maison en tant que bâtiment, en général avec une précision : Passámos o verão na casa de férias da Ana, Fomos à casa nova dos meus pais. Au Brésil, on entend souvent chegar em (chegou no Porto), mais en portugais européen on emploie « a » : Chegámos no Porto est donc faux. Avec ir, « a » et « para » traduisent tous deux « à ». Ir a s'emploie typiquement pour une visite ou une course : Vou ao médico, Vamos a Sintra no domingo, Vou a casa buscar o casaco. Ir para s'emploie pour le lieu où l'on va rester ou s'installer et, dans la langue courante, pour ses destinations habituelles : Vou para casa, Vou para o trabalho, O Tiago foi para Londres trabalhar."
+				],
+				"examples": [
+					{
+						"id": "b1-verb-prepositions-1",
+						"text": "O Pedro pensa sempre no trabalho.",
+						"translation": "Pedro pense toujours au travail.",
+						"focus": "no",
+						"distractors": [
+							"do",
+							"com o",
+							"ao"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-prepositions-2",
+						"text": "Esta noite sonhei com o mar.",
+						"translation": "Cette nuit, j'ai rêvé de la mer. (esta noite avec un verbe au passé = la nuit qui vient de passer)",
+						"focus": "com o",
+						"distractors": [
+							"do",
+							"ao",
+							"em o"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-prepositions-3",
+						"text": "Lembras-te dele? Estudou connosco em Coimbra.",
+						"translation": "Tu te souviens de lui ? Il a fait ses études avec nous à Coimbra.",
+						"focus": "dele",
+						"distractors": [
+							"de ele",
+							"nele",
+							"com ele"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-prepositions-4",
+						"text": "Esqueci-me de comprar pão.",
+						"translation": "J'ai oublié d'acheter du pain.",
+						"focus": "de",
+						"distractors": [
+							"em",
+							"a",
+							"com"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-prepositions-5",
+						"text": "Vou pensar nisso e depois digo-te.",
+						"translation": "Je vais y réfléchir et je te dirai.",
+						"focus": "nisso",
+						"distractors": [
+							"em isso",
+							"com isso",
+							"a isso"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-prepositions-6",
+						"text": "Não concordo nada com isso.",
+						"translation": "Je ne suis pas du tout d'accord avec ça.",
+						"focus": "com isso",
+						"distractors": [
+							"disso",
+							"a isso",
+							"para isso"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-prepositions-7",
+						"text": "Chegámos ao Porto às dez da noite.",
+						"translation": "Nous sommes arrivés à Porto à dix heures du soir.",
+						"focus": "ao",
+						"distractors": [
+							"no",
+							"à",
+							"na"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-verb-prepositions-8",
+						"text": "Amanhã vou ao médico às nove.",
+						"translation": "Demain, je vais chez le médecin à neuf heures.",
+						"focus": "ao",
+						"distractors": [
+							"no",
+							"do",
+							"à"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Ser, estar et ficar : autres emplois",
+			"lesson": {
+				"id": "b1-ser-estar-3",
+				"level": "b1",
+				"title": "Ser para, estar para, estar com, ficar de, ficar por",
+				"summary": "Ser, estar et ficar forment des tournures fixes avec « para », « com », « de » et « por » : à quoi sert une chose, ce qui est sur le point d'arriver, ce qu'on ressent (estar com fome), ce que quelqu'un a promis de faire et ce qui reste à faire.",
+				"pattern": [
+					"ser para + nom ou infinitif : Isto é para comer? | estar para + infinitif : O comboio está para chegar.",
+					"estar com + nom : estar com fome, com sede, com sono, com frio, com pressa, com medo",
+					"ficar de + infinitif (promettre de) : Ficou de me ligar. | ficar por + infinitif (rester à faire) : Ficou por fazer."
+				],
+				"body": [
+					"Avec para, ser et estar ont des sens très différents. Ser para indique à quoi ou à qui une chose est destinée : Este bolo é para a festa (ce gâteau est pour la fête), Isto é para comer? (C'est pour manger ?), É para levar? (C'est à emporter ?). É para + infinitif donne aussi une consigne : É para entregar amanhã (c'est à rendre demain). Estar para + infinitif veut dire « être sur le point de » : O comboio está para chegar (le train est sur le point d'arriver). Avec une personne, cela veut souvent dire « avoir l'intention de » : Estava para te ligar (j'allais t'appeler). À l'oral, vous entendrez plus souvent estar quase a : O comboio está quase a chegar. Estar prestes a veut dire la même chose et sonne un peu plus soutenu. À la forme négative, não estar para + nom ou infinitif veut dire « ne pas être d'humeur à » : Hoje não estou para festas (aujourd'hui, je n'ai pas le cœur à faire la fête).",
+					"Estar com + nom dit ce qu'on ressent en ce moment. Le français emploie ici avoir + nom, et le portugais ter aussi : estar com fome (avoir faim), com sede (soif), com sono (sommeil), com frio (froid), com calor (chaud), com pressa (être pressé), com medo (avoir peur). Il n'y a pas d'article : Estou com fome, et non com a fome. Pour dire « très », employez muito ou muita, accordé avec le nom : muita fome, muita sede, muito frio, muito sono. Comparez Estou com frio (j'ai froid) et Está frio (il fait froid, en parlant du temps). Ter + les mêmes noms veut dire la même chose, exactement comme en français, et est tout aussi courant au Portugal pour ce qu'on ressent sur le moment : Tenho fome, Tenho frio, Tenho sono. Pour un sentiment général ou durable, ter est le choix normal : Tenho medo de cães. Estar com est aussi très courant pour une maladie ou une douleur passagère : Estou com febre, Ela está com gripe, Estou com dores de cabeça ; ter est tout aussi normal ici : Tenho febre, Tenho dores de cabeça. Faux ami : estar constipado veut dire être enrhumé, et non être constipé (cela se dit ter prisão de ventre). Ne supprimez jamais com après estar : Estou fome est faux.",
+					"Avec ficar, il existe deux tournures que les apprenants confondent. Ficar de + infinitif veut dire que quelqu'un a convenu ou promis de faire quelque chose plus tard, un peu comme « devoir » dans « il devait m'appeler » : O Miguel ficou de me ligar (Miguel a dit qu'il m'appellerait), Ficámos de jantar juntos na sexta. Le sujet est la personne qui a promis. Ficar por + infinitif veut dire qu'une chose n'a pas été faite et reste à faire, comme « rester à » en français : A louça ficou por lavar (la vaisselle est restée à faire), Ficaram muitas perguntas por responder. Ici, le sujet est la chose en attente. Une chose ne peut rien promettre : A louça ficou de lavar est donc faux. Estar por fonctionne de la même façon pour l'état présent : A louça ainda está por lavar (la vaisselle n'est toujours pas faite)."
+				],
+				"examples": [
+					{
+						"id": "b1-ser-estar-3-1",
+						"text": "Este bolo é para a festa da Sofia.",
+						"translation": "Ce gâteau est pour la fête de Sofia.",
+						"focus": "é para",
+						"distractors": [
+							"está para",
+							"está com",
+							"fica de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-3-2",
+						"text": "O comboio está para chegar.",
+						"translation": "Le train est sur le point d'arriver.",
+						"focus": "está para",
+						"distractors": [
+							"está de",
+							"fica de",
+							"está com"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-3-3",
+						"text": "Estamos com muita fome, vamos jantar?",
+						"translation": "Nous avons très faim, on va dîner ?",
+						"focus": "Estamos com",
+						"distractors": [
+							"Somos com",
+							"Temos com",
+							"Estamos de"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-3-4",
+						"text": "A Beatriz está com medo de conduzir com esta chuva.",
+						"translation": "Beatriz a peur de conduire sous cette pluie.",
+						"focus": "está com",
+						"distractors": [
+							"é com",
+							"tem com",
+							"está de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-3-5",
+						"text": "O Miguel ficou de me ligar ao fim do dia.",
+						"translation": "Miguel a dit qu'il m'appellerait en fin de journée.",
+						"focus": "ficou de",
+						"distractors": [
+							"ficou por",
+							"ficou com",
+							"está com"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-3-6",
+						"text": "A louça ficou por lavar.",
+						"translation": "La vaisselle est restée à faire.",
+						"focus": "por",
+						"distractors": [
+							"de",
+							"em",
+							"com"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ser",
+					"estar",
+					"ficar"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Comparaison : cada vez mais, quanto mais",
+			"lesson": {
+				"id": "b1-comparison-2",
+				"level": "b1",
+				"title": "Comparaison : cada vez mais, quanto mais ..., mais ..., tão ... que",
+				"summary": "Cada vez mais ou cada vez menos exprime une évolution dans le temps, et quanto mais ..., mais ... deux choses qui augmentent ensemble. O mais ... possível veut dire le plus ... possible, tão ... que veut dire si ... que, et avec un nombre on dit « mais de », et non « mais do que ».",
+				"pattern": [
+					"cada vez mais / menos + adjectif, adverbe ou nom : Está cada vez mais frio.",
+					"quanto mais ..., mais ... : Quanto mais estudas, mais aprendes. | o mais cedo possível",
+					"tão + adjectif ou adverbe + que | verbe + tanto que | tanto(s), tanta(s) + nom + que | mais de cem / mais do que eu"
+				],
+				"body": [
+					"Pour dire qu'une chose ne cesse d'augmenter ou de diminuer, placez cada vez mais ou cada vez menos (de plus en plus, de moins en moins) devant un adjectif, un adverbe ou un nom : Os preços estão cada vez mais altos, Há cada vez menos gente nas aldeias. C'est la façon naturelle de le dire en portugais ; « mais e mais » sonne comme une traduction de l'anglais. Avec bom et bem, mau et mal, employez melhor et pior, comme « meilleur, mieux, pire » : Falas cada vez melhor, O tempo está cada vez pior (et non cada vez mais bom, ni Falas cada vez mais bem ; « mais bem » ne s'emploie que devant un participe passé : Está cada vez mais bem pago). Grande devient maior (cada vez maior, jamais « mais grande »). Au Portugal, la forme courante pour pequeno est « mais pequeno » (cada vez mais pequeno), comme « plus petit » ; menor est plus soutenu ou abstrait. Avec un verbe, cada vez peut aussi venir en tête et « mais » après le verbe : Cada vez gosto mais de Lisboa. Pour dire que deux choses augmentent ensemble, employez quanto mais ..., mais ... (plus ..., plus ...). Comme en français, il n'y a pas d'article : Quanto mais leio, mais quero ler. Vous pouvez combiner « mais » et « menos » : Quanto mais trabalho, menos durmo. Quand on parle de l'avenir, le verbe après « quanto mais » se met au futuro do conjuntivo, là où le français emploie le futur : Quanto mais cedo chegares, melhor (plus tôt tu arriveras, mieux ce sera). Il existe aussi une forme courte figée : Quanto mais cedo, melhor (le plus tôt sera le mieux).",
+					"O mais ... possível veut dire le plus ... possible : Liga-me o mais depressa possível, Chega o mais cedo possível. Le o ne change jamais, pas plus que possível, même quand on parle d'une femme : Ela chegou o mais cedo possível. Un adjectif placé au milieu, lui, s'accorde : Quero uma casa o mais barata possível, Tenta ficar o mais calma possível (dit à une femme). Quand l'article appartient à un nom, il s'accorde normalement, et possível se met alors aussi au pluriel : a casa mais barata possível, os preços mais baixos possíveis. Pour « si ... que », employez tão devant un adjectif ou un adverbe : Estava tão cansada que adormeci no sofá. Après un verbe, employez tanto, comme « tellement » : Choveu tanto que a rua ficou cheia de água. Devant un nom, tanto s'accorde avec le nom, alors que le français dit « tant de » sans accord : tanta gente, tantos livros. Par exemple : Havia tanta gente que não consegui entrar.",
+					"Le portugais distingue deux constructions de « plus que », comme le français avec « plus de » et « plus que ». Avec un nombre ou une quantité, dites « mais de » ou « menos de », comme « plus de, moins de » : mais de cem pessoas (plus de cent personnes), menos de dez euros, há mais de três anos. Pour comparer deux personnes ou deux choses, dites « mais do que » (ou « mais que »), avec le « do » en plus par rapport au français : O meu irmão ganha mais do que eu, Gosto mais de praia do que de campo. Na festa havia mais do que cem pessoas sonne donc faux : « mais de » avec un nombre, et « mais do que » seulement pour comparer."
+				],
+				"examples": [
+					{
+						"id": "b1-comparison-2-1",
+						"text": "Os preços estão cada vez mais altos.",
+						"translation": "Les prix sont de plus en plus élevés.",
+						"focus": "cada vez mais",
+						"distractors": [
+							"cada vez muito",
+							"cada vezes mais",
+							"toda a vez mais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-2",
+						"text": "Quanto mais leio, mais quero ler.",
+						"translation": "Plus je lis, plus j'ai envie de lire.",
+						"focus": "Quanto mais",
+						"distractors": [
+							"O mais",
+							"Tão mais",
+							"Cada mais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-3",
+						"text": "Liga-me o mais depressa possível, por favor.",
+						"translation": "Appelle-moi le plus vite possible, s'il te plaît.",
+						"focus": "o mais",
+						"distractors": [
+							"a mais",
+							"o tão",
+							"o muito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-4",
+						"text": "Estava tão cansada que adormeci no sofá.",
+						"translation": "J'étais si fatiguée que je me suis endormie sur le canapé. (dit par une femme : cansada)",
+						"focus": "tão",
+						"distractors": [
+							"tanto",
+							"tanta",
+							"muito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-5",
+						"text": "Choveu tanto que a rua ficou cheia de água.",
+						"translation": "Il a tellement plu que la rue était pleine d'eau.",
+						"focus": "tanto",
+						"distractors": [
+							"tão",
+							"tanta",
+							"tantos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-6",
+						"text": "Na festa havia mais de cem pessoas.",
+						"translation": "Il y avait plus de cent personnes à la fête.",
+						"focus": "mais de",
+						"distractors": [
+							"mais do que",
+							"mais como",
+							"tantas de"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-comparison-2-7",
+						"text": "O meu irmão ganha mais do que eu.",
+						"translation": "Mon frère gagne plus que moi.",
+						"focus": "do que",
+						"distractors": [
+							"de",
+							"como",
+							"que de"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"cada",
+					"quanto"
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Écrire et parler formellement",
+			"lesson": {
+				"id": "b1-formal-address",
+				"level": "b1",
+				"title": "Écrire et parler formellement : o senhor doutor, Exmo. Senhor, tratar por tu",
+				"summary": "En portugais formel, on emploie des titres avec l'article et le verbe à la troisième personne (O senhor doutor já almoçou?), et les lettres et courriels ont des formules d'ouverture et de clôture fixes. Au Portugal, on attend souvent d'y être invité pour passer au tu.",
+				"pattern": [
+					"o senhor / a senhora (+ titre) + verbe à la 3e personne : A senhora engenheira precisa de mais alguma coisa?",
+					"Exmo. Senhor / Exma. Senhora / Exmos. Senhores | Caro João, Cara Rita | Com os melhores cumprimentos",
+					"vocês / os senhores + 3e personne du pluriel : Os senhores querem a conta? | tratar alguém por tu"
+				],
+				"body": [
+					"Au Portugal, on emploie souvent des titres quand on s'adresse formellement à quelqu'un. Une personne diplômée de l'université est o senhor doutor ou a senhora doutora, qu'elle soit médecin ou non. Un ingénieur est o senhor engenheiro ou a senhora engenheira, et un enseignant o professor ou a professora. Le titre prend l'article, un peu comme dans « Monsieur le Directeur » ; le verbe se met à la troisième personne, comme avec o senhor, là où le français emploierait « vous » : O senhor doutor pode assinar aqui? A doutora Marta quer um café? Quand on appelle ou salue quelqu'un, il n'y a pas d'article : Bom dia, senhor doutor! Senhora engenheira, tem um minuto? Avec o senhor, a senhora et les titres, « votre » se dit o seu ou a sua (Aguardo a sua resposta), « vous » après une préposition se dit « si » (Isto é para si), com + si donne consigo, et les pronoms compléments sont « o », « a » et « lhe » : Posso ajudá-lo? Já lhe telefono. À l'écrit, les titres s'abrègent : o Dr. Rui Lopes, a Dr.ª Marta Silva (aussi écrit Dra.), a Eng.ª Sofia Reis. Évitez de dire você directement à un inconnu : contrairement au « vous » français, il peut sonner brusque. Employez plutôt o senhor, a senhora ou le titre, ou omettez le sujet : Deseja mais alguma coisa? Avec des collègues ou des connaissances que vous ne tutoyez pas encore, on emploie souvent le prénom avec l'article et la troisième personne : A Ana quer um café? O Rui já viu o e-mail?",
+					"Les lettres et courriels formels commencent par Exmo. Senhor (à un homme) ou Exma. Senhora (à une femme), l'équivalent de « Monsieur » ou « Madame ». Exmo. est l'abréviation de Excelentíssimo et Exma. de Excelentíssima, souvent suivis du titre et du nom : Exma. Senhora Dr.ª Marta Silva. À une entreprise ou un service, on écrit Exmos. Senhores (Madame, Monsieur). Une formule plus chaleureuse mais encore polie est Caro João ou Cara Rita (Cher João, Chère Rita). Pour clore un message formel : Com os melhores cumprimentos, Cumprimentos ou, dans les lettres, Atentamente, l'équivalent de « Cordialement » ou « Veuillez agréer… ». À des amis, on écrit Um abraço ou Beijinhos. Dans les lettres et courriels très formels (des banques, des avocats ou des administrations, et à de hauts responsables), vous verrez Vossa Excelência (écrit V. Ex.ª) avec un verbe à la troisième personne. Il suffit de savoir le reconnaître.",
+					"Au pluriel, vocês est le « vous » normal pour un groupe d'amis ou de collègues ; contrairement au singulier você, le pluriel vocês n'a rien de brusque, comme le « vous » pluriel en français. Os senhores ou as senhoras est la forme polie dans un magasin ou au restaurant : Os senhores já escolheram? Les deux prennent le verbe à la troisième personne du pluriel. Les pronoms et les possessifs, en revanche, sont de deuxième personne du pluriel : au Portugal, vocês va avec « vos », vosso/vossa et convosco (Vejo-vos amanhã, a vossa casa, Vou convosco). Avec os senhores, les formes soignées sont dos senhores ou o seu (Este carro é dos senhores?) et les pronoms compléments « os », « as » et « lhes » : Posso ajudá-los? Já lhes trago a conta. Dans la langue courante, « vos » et « vosso » sont aussi fréquents avec os senhores : Os senhores podem deixar aqui os vossos casacos. Quand passe-t-on au tu ? Entre jeunes et entre collègues, cela va vite. Avec des personnes plus âgées ou avec votre supérieur, attendez qu'on vous le propose. La formule habituelle est tratar por tu (tutoyer) : Podemos tratar-nos por tu? ou Trata-me por tu! Notez qu'on dit ici por tu, et non por ti, bien que por se construise normalement avec ti (Fiz isto por ti). Por tu est une expression figée : Trata-me por ti est donc faux."
+				],
+				"examples": [
+					{
+						"id": "b1-formal-address-1",
+						"text": "O senhor doutor pode assinar aqui, por favor?",
+						"translation": "Pourriez-vous signer ici, s'il vous plaît ? (dit à un homme diplômé de l'université : « o senhor doutor »)",
+						"focus": "pode",
+						"distractors": [
+							"podes",
+							"posso",
+							"podem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-formal-address-2",
+						"text": "A senhora engenheira já tem os documentos?",
+						"translation": "Avez-vous déjà les documents ? (dit à une femme ingénieure : « a senhora engenheira »)",
+						"focus": "tem",
+						"distractors": [
+							"tens",
+							"tenho",
+							"têm"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-formal-address-3",
+						"text": "Exmos. Senhores, venho por este meio pedir informações sobre o curso.",
+						"translation": "Madame, Monsieur, je me permets de vous écrire pour vous demander des renseignements sur la formation.",
+						"focus": "Exmos",
+						"distractors": [
+							"Exmo",
+							"Exma",
+							"Exmas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-formal-address-4",
+						"text": "Caro João, obrigado pela mensagem.",
+						"translation": "Cher João, merci pour le message. (écrit par un homme : obrigado)",
+						"focus": "Caro",
+						"distractors": [
+							"Cara",
+							"Caros",
+							"Exma"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-formal-address-5",
+						"text": "Aguardo a sua resposta. Com os melhores cumprimentos.",
+						"translation": "J'attends votre réponse. Bien cordialement.",
+						"focus": "sua",
+						"distractors": [
+							"seu",
+							"si",
+							"lhe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-formal-address-6",
+						"text": "Os senhores já escolheram ou precisam de mais tempo?",
+						"translation": "Avez-vous choisi, ou vous faut-il encore un peu de temps ?",
+						"focus": "escolheram",
+						"distractors": [
+							"escolheste",
+							"escolhemos",
+							"escolheu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-formal-address-7",
+						"text": "Conhecemo-nos há anos, trata-me por tu!",
+						"translation": "On se connaît depuis des années, tutoie-moi !",
+						"focus": "por tu",
+						"distractors": [
+							"por ti",
+							"de tu",
+							"com tu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"senhor",
+					"doutor",
+					"engenheiro",
+					"excelentíssimo",
+					"caro",
+					"cumprimento",
+					"tratar"
+				]
+			}
+		}
+	]
+}
