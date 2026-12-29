@@ -171,7 +171,7 @@ the server's natural voice or the device's) and stops at the end of the chapter 
 usual way), brings it back or hides it again; another chapter or book shows its text.
 
 Every graded reader has **Questions about this chapter** at the end of each chapter: three multiple-choice questions
-in the text's language, written at the text's level, with **Show in English** for the question and its answers. They
+in the text's language, written at the text's level, with **Show in English** for the question and its answers (not in an English text, whose questions are already in English). They
 are checked on your device as you pick, show the right answer when you miss it and your score when all are answered;
 **Try again** clears them. When a listen-first reading reaches the end, the page moves to the questions. Nothing is
 sent or saved, and no AI key is needed. Your own books keep [Check my understanding](#check-my-understanding) with

@@ -314,7 +314,7 @@ Made as the others: drafted against the level check, then **two independent teac
 an Alliance française teacher from Lyon and a Paris university FLE lecturer; Italian: a language-school teacher from
 Bologna and a Florence university lecturer of Italiano L2; English: a Manchester EFL teacher and an Edinburgh teacher
 trainer), and a **fresh teacher alone in each of rounds 2–4** (Bordeaux, Strasbourg, Nantes; Rome, Turin, Padua;
-Bristol, York, Brighton), the builder deciding every finding (`/mnt/project-files/graded-readers/fr-it-en/r*/`). Musts
+Bristol, York, Brighton), the builder deciding every finding (the round notes are not kept in the repository). Musts
 per round: French 13, 1, 2, 0; Italian 26, 0, 1, 0; English 23, 1, 1, 0.
 
 What the review changed (the main points): French: the purse is forgotten at the last stall; no subjunctive at A2; the

@@ -54,7 +54,7 @@ func elidedPieces(w string) []string {
 			rest = rest[:end+1]
 		}
 		out = append(out, string(rest))
-		if i > 0 && (runes[i-1] == 'n' || runes[i-1] == 'N') {
+		if i-1 > from && (runes[i-1] == 'n' || runes[i-1] == 'N') {
 			out = append(out, string(runes[from:i-1]), string(runes[i-1:]))
 		}
 		from = i + 1
@@ -305,7 +305,8 @@ func registerRules(t *testing.T, language string) {
 // elidedForms are the elided and cut-short words and the clitics of French, Italian and English (lowercase,
 // typewriter apostrophe) with the full word they are cut from: the dictionaries keep l', dell', bel and 's as entries
 // of their own that no level list names, so the level check counts each at its full word's level (l' at le, dell' at
-// di, bel at bello, n't at not, don't at do).
+// di, bel at bello, n't at not, don't at do). en-words has no n't, 're or 'd yet, nor didn't or wasn't: those entries
+// wait for it.
 var elidedForms = map[string]map[string]string{
 	"fr": {"l'": "le", "j'": "je", "m'": "me", "t'": "te", "s'": "se", "n'": "ne", "qu'": "que", "c'": "ce",
 		"d'": "de", "jusqu'": "jusque", "lorsqu'": "lorsque", "puisqu'": "puisque", "quelqu'": "quelque",

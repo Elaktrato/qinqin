@@ -3201,7 +3201,7 @@ text was copied. They are checked against the word level lists (`hsk-words`, `jl
 pt-words with pt-forms, English Wiktionary's Malay and ms-en-ai with ms-forms, es-words with es-forms,
 lt-words and lt-words-ai with lt-forms and lt-forms-ai, fr-words with fr-forms, it-words with it-forms, en-words with en-forms, ko-words with the ko-lemma rules), which are not part of the files. They were **reviewed by agents acting as teachers,
 not yet by a person** (two teachers and an adjudicator per language, a third teacher for the German, Russian,
-Portuguese, Malay, Spanish, Lithuanian and Korean texts after the fixes; notes: `texts/REVIEW.md`); `humanReviewed` stays
+Portuguese, Malay, Spanish, Lithuanian and Korean texts after the fixes; for French, Italian and English two teachers, then a fresh teacher in each of three more rounds, the builder deciding; notes: `texts/REVIEW.md`); `humanReviewed` stays
 `false`. A text added to a library keeps the credit as the book's attribution and licence note; the Sources page credits
 them under "Built into the app" (`apps/web/src/lib/sources/coreCredits.ts`). Format: `docs/contracts/graded/README.md`. No pack type (record 0008; plan Ruling 2).
 
