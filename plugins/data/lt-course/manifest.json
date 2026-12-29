@@ -1,7 +1,7 @@
 {
   "id": "lt-course",
   "name": "Lithuanian course (≈ A1–B1)",
-  "version": "1.4",
+  "version": "1.5",
   "type": "course",
   "language": "lt",
   "license": "CC-BY-SA-4.0",
