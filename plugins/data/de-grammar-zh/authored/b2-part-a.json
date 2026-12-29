@@ -1,0 +1,1444 @@
+{
+  "level": {
+    "id": "b2"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "状态被动态（Die Tür ist geöffnet.）与 werden 过程被动态",
+      "lesson": {
+        "id": "b2-zustandspassiv",
+        "level": "b2",
+        "title": "状态被动态：Die Tür ist geöffnet",
+        "summary": "状态被动态（Zustandspassiv）由 sein 加第二分词构成，描述一个动作留下的结果。用 werden 构成的过程被动态则描述动作本身。",
+        "pattern": [
+          "主语 + sein + ... + 第二分词",
+          "Die Tür ist geöffnet. / Die Tür wird geöffnet."
+        ],
+        "body": [
+          "德语有两种被动态。过程被动态（Vorgangspassiv）用 werden 构成，描述正在发生的事：Die Tür wird geöffnet 意思是有人正在开门。状态被动态（Zustandspassiv）用 sein 加第二分词（Partizip II，即过去分词）构成：Die Tür ist geöffnet 意思是门开着，这是之前某个动作留下的结果。sein 的变位形式放在第二位，分词放在句末，和德语里所有由两部分组成的谓语一样（框形结构）。",
+          "状态被动态主要用于两个时态：现在时（ist geöffnet）和过去时（war geöffnet）。schon（已经）、noch（还）、seit acht Uhr（从八点起）这类词很常见，因为它们描述的是一种状态。只有动作能留下持久结果的动词才能这样用：öffnen（打开）、schließen（关上）、reparieren（修理）、reservieren（预订）、putzen（擦洗）、kochen（煮）。这里的分词没有词尾，因为它是谓语的一部分，就像 Die Tür ist offen（门开着）里的形容词一样。",
+          "汉语也分得清楚：“门开着”说的是状态，“门正在被打开”说的是过程。德语用两个不同的助动词来区分：说结果用 sein，说过程用 werden。注意，汉语的“被”并不对应其中某一种：Die Fenster sind schon geputzt 译成汉语是“窗户已经擦好了”，根本不用“被”。所以要问自己：我描述的是过程还是结果？如果事情正在进行，就用 werden。用 von 引出的动作执行者几乎只和 werden 被动态连用，比如对比例句 Die Straße wird von einer Baufirma repariert：工程还在进行中。",
+          "第二个对比例句 Das Auto ist gestern repariert worden 是 werden 被动态的现在完成时（Perfekt，用 haben 或 sein 构成的过去时态）：ist ... repariert worden。这里的 ist 属于现在完成时，worden 表明这是昨天发生的一个动作。没有 worden，句子就只描述一种状态。注意：被动态里写 worden，不写 geworden。"
+        ],
+        "examples": [
+          {
+            "id": "b2-zustandspassiv-1",
+            "text": "Das Geschäft ist seit acht Uhr geöffnet.",
+            "translation": "这家店从八点起就开着门。",
+            "focus": "ist",
+            "distractors": [
+              "sind",
+              "werden",
+              "bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-zustandspassiv-2",
+            "text": "Die Fenster sind schon geputzt.",
+            "translation": "窗户已经擦好了。",
+            "focus": "sind",
+            "distractors": [
+              "haben",
+              "ist",
+              "seid"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-zustandspassiv-3",
+            "text": "Der Tisch ist für zwei Personen reserviert.",
+            "translation": "这张桌子已经有人订了，是两个人的位子。",
+            "focus": "reserviert",
+            "distractors": [
+              "reservieren",
+              "reservierte",
+              "reservierst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-zustandspassiv-4",
+            "text": "Die Straße wird von einer Baufirma repariert.",
+            "translation": "这条路正由一家建筑公司维修。",
+            "focus": "wird",
+            "distractors": [
+              "werden",
+              "hat",
+              "wirst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-zustandspassiv-5",
+            "text": "Als wir ankamen, war das Essen schon gekocht.",
+            "translation": "我们到的时候，饭已经做好了。",
+            "focus": "war",
+            "distractors": [
+              "wart",
+              "waren",
+              "ist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-zustandspassiv-6",
+            "text": "Das Auto ist gestern repariert worden.",
+            "translation": "这辆车是昨天修的。",
+            "focus": "worden",
+            "distractors": [
+              "geworden",
+              "wurde",
+              "werden"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sein",
+          "werden"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "被动态的替代形式：man、sich lassen、-bar、sein + zu",
+      "lesson": {
+        "id": "b2-passive-alternatives",
+        "level": "b2",
+        "title": "被动态的替代形式：man、sich lassen、-bar、sein + zu",
+        "summary": "德语常常不用 werden 被动态，而用 man、sich lassen 加不定式、以 -bar 结尾的形容词，或者 sein + zu + 不定式。",
+        "pattern": [
+          "man + 动词（第三人称单数）",
+          "主语 + lässt sich + ... + 不定式",
+          "主语 + ist + ... + zu + 不定式"
+        ],
+        "body": [
+          "werden 被动态听起来常常比较正式，所以德语在口语和书面语里都爱用替代形式。最简单的是 man 加主动形式的动词：Hier spricht man Deutsch（这里说德语）。man 泛指“人们、大家”，汉语常常干脆不说主语，比如“这里说德语”，德语却必须有主语，这时就用 man。它总是第一格（主格），动词用第三人称单数。",
+          "想说某事“能被做”，有三种办法。第一，sich lassen + 不定式：Das Fenster lässt sich leicht öffnen（这扇窗很容易打开）。第二，以 -bar 结尾的形容词，由及物动词（带第四格宾语的动词，第四格又叫宾格）构成：lesbar（可读的）、trinkbar（可以喝的）、machbar（可行的），比如 Diese Schrift ist kaum lesbar。它和汉语的“可……”很像：可读、可行。第三，sein + zu + 不定式：Das Problem ist leicht zu lösen（这个问题很容易解决）。这三种说法的意思都大致相当于 kann ... werden。",
+          "sein + zu + 不定式还有第二个意思：某事必须做。Der Antrag ist bis Freitag abzugeben 意思是申请必须在周五前交上。用哪个意思要看上下文；说明、规定和通知里通常表示义务，和汉语公文里“须于周五前提交”的语气相似。遇到可分动词时，zu 放在前缀和词干之间，连成一个词：abzugeben、anzumelden。常见错误是写成 zu abgeben。",
+          "对比例句 Ich lasse das Fahrrad reparieren 里没有 sich。这里的 lassen 意思是让别人做某事：我把自行车送去修，而不是自己修，就像汉语的“找人修车”。lässt sich 则没有“让别人做”的意思，只说某事是可能的：Das Fahrrad lässt sich reparieren（这辆自行车还能修）。"
+        ],
+        "examples": [
+          {
+            "id": "b2-passive-alternatives-1",
+            "text": "Hier spricht man Deutsch.",
+            "translation": "这里说德语。",
+            "focus": "man",
+            "distractors": [
+              "es",
+              "sich",
+              "wird"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-alternatives-2",
+            "text": "Das Fenster lässt sich leicht öffnen.",
+            "translation": "这扇窗很容易打开。",
+            "focus": "lässt sich",
+            "distractors": [
+              "lässt es",
+              "wird sich",
+              "ist sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-alternatives-3",
+            "text": "Diese Schrift ist kaum lesbar.",
+            "translation": "这字迹几乎无法辨认。",
+            "focus": "lesbar",
+            "distractors": [
+              "lesend",
+              "lesbaren",
+              "lesen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-alternatives-4",
+            "text": "Der Antrag ist bis Freitag abzugeben.",
+            "translation": "申请须在周五前提交。",
+            "focus": "abzugeben",
+            "distractors": [
+              "zu abgeben",
+              "abgeben",
+              "abgibt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-alternatives-5",
+            "text": "Die Rechnung ist sofort zu bezahlen.",
+            "translation": "账单须立即支付。",
+            "focus": "zu bezahlen",
+            "distractors": [
+              "bezahlen",
+              "zu bezahlt",
+              "bezahlt zu"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-alternatives-6",
+            "text": "Ich lasse das Fahrrad reparieren.",
+            "translation": "我把自行车送去修理。",
+            "focus": "lasse",
+            "distractors": [
+              "lässt",
+              "lassen",
+              "lasst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "man",
+          "lassen",
+          "sich",
+          "sein",
+          "zu"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "间接引语中的第一虚拟式（Er sagt, er sei krank / habe keine Zeit）",
+      "lesson": {
+        "id": "b2-konjunktiv-i",
+        "level": "b2",
+        "title": "间接引语中的第一虚拟式：er sei, er habe",
+        "summary": "用第一虚拟式（Konjunktiv I）可以转述别人说的话，而不为其真实性担保。它常见于新闻和官方文本，比如 Er sagt, er sei krank（他说自己病了）。",
+        "pattern": [
+          "Er sagt, er sei / habe / komme ...",
+          "Er sagt, dass er krank sei.",
+          "Sie sagen, sie hätten ...（第一虚拟式和直陈式相同时）"
+        ],
+        "body": [
+          "第一虚拟式用于间接引语（indirekte Rede）：用它可以转述别人的话，而不表示自己认为这是真的。你会在新闻、报纸和官方文本中见到它。Er sagt, er sei krank 意思是他说自己病了，但转述的人并不担保这一点。汉语没有专门的动词形式来表达这一点，而是用“据说”“据他说”“他声称”这类词。",
+          "第一虚拟式由不定式词干加词尾 -e、-est、-e、-en、-et、-en 构成。实际上最常用的是第三人称单数：er habe、er komme、er könne、er werde。sein 是不规则的：ich sei、du seist、er sei、wir seien、ihr seiet、sie seien。连词 dass 可以省略，这时动词放在第二位（Er sagt, er sei krank）；用 dass 时动词放在句末（Er sagt, dass er krank sei）。",
+          "如果第一虚拟式和普通现在时的形式一样（复数里经常这样，比如 sie haben、wir kommen），就改用第二虚拟式：Die Nachbarn behaupten, sie hätten nichts gehört。表示过去，用 sei 或 habe 加第二分词：Der Fahrer sei zu schnell gefahren。现在完成时用 sein 构成的动词仍用 sei，不用 habe。表示将来，用 werde：Die Firma werde neue Stellen schaffen。还要注意：即使引导动词是过去时，引语里的时态也不往前推，这一点和汉语一样。“他说他病了”是 er sagte, er sei krank，不是 er war。",
+          "对比例句是直接引语：Er sagte: „Ich bin heute krank.“ 原话一字不差地放在引号里，所以用普通形式 bin。只有转述这句话时才用第一虚拟式：Er sagte, er sei heute krank。日常对话中，德国人转述别人的话时常用直陈式（Indikativ，即普通的陈述形式）或第二虚拟式，但在书面语和新闻里，人们期待的是第一虚拟式。"
+        ],
+        "examples": [
+          {
+            "id": "b2-konjunktiv-i-1",
+            "text": "Er sagt, er sei krank.",
+            "translation": "他说自己病了。",
+            "focus": "sei",
+            "distractors": [
+              "seie",
+              "sein",
+              "seist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-konjunktiv-i-2",
+            "text": "Die Ministerin erklärte, sie habe keine Zeit für Interviews.",
+            "translation": "部长表示，她没有时间接受采访。",
+            "focus": "habe",
+            "distractors": [
+              "habest",
+              "habt",
+              "hättest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-konjunktiv-i-3",
+            "text": "Der Sprecher sagte, die Firma werde bald neue Stellen schaffen.",
+            "translation": "发言人说，公司很快将创造新的工作岗位。",
+            "focus": "werde",
+            "distractors": [
+              "werden",
+              "wirst",
+              "würden"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-konjunktiv-i-4",
+            "text": "Die Nachbarn behaupten, sie hätten nichts gehört.",
+            "translation": "邻居们声称他们什么也没听见。",
+            "focus": "hätten",
+            "distractors": [
+              "hättest",
+              "hättet",
+              "habt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-konjunktiv-i-5",
+            "text": "Marko meint, er könne morgen nicht kommen.",
+            "translation": "Marko 说他明天来不了。",
+            "focus": "könne",
+            "distractors": [
+              "können",
+              "könnest",
+              "konnte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-konjunktiv-i-6",
+            "text": "Die Polizei teilte mit, der Fahrer sei zu schnell gefahren.",
+            "translation": "警方通报称，司机当时车速过快。",
+            "focus": "sei",
+            "distractors": [
+              "habe",
+              "seien",
+              "sein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-konjunktiv-i-7",
+            "text": "Er sagte: „Ich bin heute krank.“",
+            "translation": "他说：“我今天病了。”",
+            "focus": "bin",
+            "distractors": [
+              "sei",
+              "ist",
+              "bist"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sein",
+          "haben",
+          "werden",
+          "können"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "分词作形容词（das schlafende Kind、das gekochte Ei）",
+      "lesson": {
+        "id": "b2-participle-adjectives",
+        "level": "b2",
+        "title": "分词作形容词：das schlafende Kind、das gekochte Ei",
+        "summary": "第一分词（schlafend）表示主动意义，第二分词（gekocht）通常表示被动意义。两者放在名词前面时，都要加形容词词尾。",
+        "pattern": [
+          "冠词 + 不定式 + d + 词尾 + 名词（das schlafende Kind）",
+          "冠词 + 第二分词 + 词尾 + 名词（das gekochte Ei）"
+        ],
+        "body": [
+          "第一分词（Partizip I）由不定式加 -d 构成：schlafen 变成 schlafend，lachen 变成 lachend。它有主动意义，描述同时在进行的事：das schlafende Kind 是正在睡觉的孩子。汉语用“正在……的”来表达，德语则把这个意思装进一个形容词里。它就是一个普通形容词，要加通常的词尾。",
+          "第二分词（Partizip II）作形容词时，通常表示被动、已完成的意义：das gekochte Ei 是煮好的鸡蛋，das gestohlene Fahrrad 是被偷的自行车。如果动词的现在完成时用 sein 构成，而且表示状态变化或已完成的移动，第二分词就有主动意义：der angekommene Zug 是已经到站的火车。",
+          "分词放在名词前面时，和所有形容词一样要加词尾：das schlafende Kind、ein schlafendes Kind、mit dem schlafenden Kind、die steigenden Preise。汉语的形容词从不变形，只加一个“的”，所以最常见的错误是漏掉词尾或用错词尾。还要记住，第一分词一定有 d：schlafende，不是 schlafene。",
+          "对比例句 Das Ei ist schon gekocht 里，分词放在 sein 后面，是谓语的一部分。这时它没有词尾，就像 Das Ei ist weich（鸡蛋是软的）里的形容词一样。只有放在名词前面的分词才加词尾：das gekochte Ei。"
+        ],
+        "examples": [
+          {
+            "id": "b2-participle-adjectives-1",
+            "text": "Weck das schlafende Kind nicht auf!",
+            "translation": "别把睡着的孩子吵醒！",
+            "focus": "schlafende",
+            "distractors": [
+              "geschlafene",
+              "schlafenden",
+              "schlafend"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-adjectives-2",
+            "text": "Zum Frühstück esse ich gern ein gekochtes Ei.",
+            "translation": "早饭我喜欢吃一个煮鸡蛋。",
+            "focus": "gekochtes",
+            "distractors": [
+              "gekochte",
+              "gekochten",
+              "kochen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-adjectives-3",
+            "text": "Die steigenden Preise machen vielen Familien Sorgen.",
+            "translation": "不断上涨的物价让许多家庭忧心忡忡。",
+            "focus": "steigenden",
+            "distractors": [
+              "gestiegene",
+              "steigende",
+              "steigend"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-adjectives-4",
+            "text": "Das gestohlene Fahrrad wurde im Park gefunden.",
+            "translation": "被偷的自行车在公园里找到了。",
+            "focus": "gestohlene",
+            "distractors": [
+              "stehlende",
+              "gestohlenen",
+              "gestohlen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-adjectives-5",
+            "text": "Das Ei ist schon gekocht.",
+            "translation": "鸡蛋已经煮好了。",
+            "focus": "gekocht",
+            "distractors": [
+              "gekochte",
+              "gekochtes",
+              "gekochten"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-adjectives-6",
+            "text": "Wir sprachen mit den streikenden Arbeitern.",
+            "translation": "我们和罢工的工人们谈了话。",
+            "focus": "streikenden",
+            "distractors": [
+              "gestreikten",
+              "streikende",
+              "streikend"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "扩展分词定语（der seit Jahren geplante Bau）",
+      "lesson": {
+        "id": "b2-extended-attribute",
+        "level": "b2",
+        "title": "扩展分词定语：der seit Jahren geplante Bau",
+        "summary": "在书面德语中，一整组以分词结尾的词可以放在名词前面。最容易的读法是把它看成一个缩短了的关系从句。",
+        "pattern": [
+          "冠词 +（补充成分）+ 分词 + 词尾 + 名词",
+          "der seit Jahren geplante Bau = der Bau, der seit Jahren geplant ist"
+        ],
+        "body": [
+          "在书面德语中，特别是报纸和专业文本里，一整组修饰名词的词可以放在名词前面：der seit Jahren geplante Bau。这叫扩展分词定语（erweitertes Partizipialattribut）。冠词和名词之间是补充信息，最后紧挨着名词的是带形容词词尾的分词。这一点其实和汉语很像：汉语的定语本来就放在名词前面，比如“计划了多年的工程”。不同的是，德语的冠词在最前面，和它的名词隔得很远。",
+          "理解这种结构最简单的办法，是把它改成关系从句：der seit Jahren geplante Bau 等于 der Bau, der seit Jahren geplant ist（计划了多年的工程）。第二分词通常表示被动意义（die von der Regierung beschlossenen Maßnahmen，政府决定的措施），第一分词表示主动意义（der seit einer Stunde wartende Kunde，已经等了一个小时的顾客）。一条实用的阅读规则：如果冠词后面跟的不是形容词或名词，而是别的词（seit Jahren、von der Regierung），就往后找分词和名词，先把它们和冠词连起来。",
+          "译成汉语时，往往可以保留原来的顺序，用“……的”结构来译，比如“政府决定的措施”。定语太长时，汉语也会显得累赘，这时可以拆成两句。要注意分词的词尾：它取决于冠词、格和数，和形容词完全一样：der geplante Bau、mit dem wartenden Kunden、die beschlossenen Maßnahmen。",
+          "对比例句用关系从句表达同样的意思：Der Bau, der seit Jahren geplant ist, beginnt im Mai。在关系从句里，分词和 sein 一起作谓语，没有词尾。口语中关系从句要常见得多；扩展分词定语是书面德语的典型特征。"
+        ],
+        "examples": [
+          {
+            "id": "b2-extended-attribute-1",
+            "text": "Der seit Jahren geplante Bau beginnt im Mai.",
+            "translation": "计划了多年的工程五月开工。",
+            "focus": "geplante",
+            "distractors": [
+              "planende",
+              "geplanten",
+              "geplant"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-extended-attribute-2",
+            "text": "Die von der Regierung beschlossenen Maßnahmen gelten ab Montag.",
+            "translation": "政府决定的措施从周一起生效。",
+            "focus": "beschlossenen",
+            "distractors": [
+              "beschlossene",
+              "beschließenden",
+              "beschlossen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-extended-attribute-3",
+            "text": "Wir sprechen mit dem seit einer Stunde wartenden Kunden.",
+            "translation": "我们正在和那位已经等了一个小时的顾客谈话。",
+            "focus": "wartenden",
+            "distractors": [
+              "gewarteten",
+              "wartende",
+              "wartend"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-extended-attribute-4",
+            "text": "Das gestern im Bundestag diskutierte Gesetz ist umstritten.",
+            "translation": "昨天在联邦议院讨论的那部法律颇有争议。",
+            "focus": "diskutierte",
+            "distractors": [
+              "diskutierende",
+              "diskutierten",
+              "diskutiert"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-extended-attribute-5",
+            "text": "Die immer stärker steigenden Mieten sind ein großes Problem.",
+            "translation": "越涨越快的房租是个大问题。",
+            "focus": "steigenden",
+            "distractors": [
+              "gestiegene",
+              "steigende",
+              "steigend"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-extended-attribute-6",
+            "text": "Der Bau, der seit Jahren geplant ist, beginnt im Mai.",
+            "translation": "这项工程已经计划了多年，五月开工。",
+            "focus": "geplant",
+            "distractors": [
+              "geplante",
+              "geplanten",
+              "planende"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "名词化文体：把动词变成名词（bei der Ankunft = als wir ankamen）",
+      "lesson": {
+        "id": "b2-nominalisation",
+        "level": "b2",
+        "title": "名词化文体：用 bei der Ankunft 代替 als wir ankamen",
+        "summary": "在正式和书面德语中，从句常常变成介词加名词：als wir ankamen 变成 bei der Ankunft。",
+        "pattern": [
+          "als / wenn ... → bei + 第三格",
+          "nachdem ... → nach + 第三格；während ... → während + 第二格",
+          "动词 + 主语 → 名词 + 第二格（die Ankunft des Zuges）"
+        ],
+        "body": [
+          "在正式和书面德语中，常常用介词加名词来代替从句，这叫名词化文体（Nominalstil）：Als wir ankamen, war es dunkel 变成 Bei der Ankunft war es dunkel。句子更短，但信息更密集，所以常见于新闻、公函和专业文本。汉语书面语也有类似的说法，比如用“抵达时”代替“我们到的时候”，但德语用得多得多。",
+          "动词变名词有几种方法。不定式当名词用时，总是中性，首字母大写：das Essen、das Lesen。词尾 -ung 构成阴性名词：erhöhen 变成 die Erhöhung，entscheiden 变成 die Entscheidung。其他名词的构成方式各不相同，只能逐个记：ankommen 变成 die Ankunft，abfahren 变成 die Abfahrt，beginnen 变成 der Beginn。动词的主语或宾语通常变成第二格（属格）：der Zug kommt an 变成 die Ankunft des Zuges（火车的到达）。汉语用“的”放在前面，德语的第二格却放在名词后面。",
+          "连词换成介词：als 和 wenn 变成 bei，nachdem 变成 nach，bevor 变成 vor，während 不变但要求第二格，weil 变成 wegen。注意每个介词要求的格：nach dem Essen（第三格，又叫与格），während des Studiums（第二格；口语中能听到 während dem Studium，但这不是标准用法）。",
+          "对比例句 Als wir ankamen, war es schon dunkel 是带从句的动词性文体。als 是连词，把动词推到从句末尾；bei 是介词，后面只跟名词。不要混用：als der Ankunft 和 bei wir ankamen 都不对。"
+        ],
+        "examples": [
+          {
+            "id": "b2-nominalisation-1",
+            "text": "Bei der Ankunft des Zuges war es schon dunkel.",
+            "translation": "火车到站时，天已经黑了。",
+            "focus": "der Ankunft",
+            "distractors": [
+              "die Ankunft",
+              "dem Ankunft",
+              "der Ankommen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-nominalisation-2",
+            "text": "Nach dem Essen machen wir einen Spaziergang.",
+            "translation": "吃完饭我们去散步。",
+            "focus": "dem Essen",
+            "distractors": [
+              "der Essen",
+              "das Essen",
+              "den Essen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-nominalisation-3",
+            "text": "Wegen der Erhöhung der Preise kaufen viele Leute weniger.",
+            "translation": "由于涨价，很多人买得少了。",
+            "focus": "Erhöhung",
+            "distractors": [
+              "Erhöhen",
+              "Erhöhte",
+              "Erhöhheit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-nominalisation-4",
+            "text": "Die Entscheidung des Gerichts wird morgen erwartet.",
+            "translation": "法院的判决预计明天公布。",
+            "focus": "Entscheidung",
+            "distractors": [
+              "Entscheiden",
+              "Entschied",
+              "Entscheidungen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-nominalisation-5",
+            "text": "Während des Studiums arbeitete Ivana in einem Café.",
+            "translation": "上大学期间，Ivana 在一家咖啡馆打工。",
+            "focus": "des Studiums",
+            "distractors": [
+              "der Studium",
+              "das Studium",
+              "des Studium"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-nominalisation-6",
+            "text": "Als wir ankamen, war es schon dunkel.",
+            "translation": "我们到的时候，天已经黑了。",
+            "focus": "Als",
+            "distractors": [
+              "Wann",
+              "Bei",
+              "Nach"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "bei",
+          "nach",
+          "Ankunft",
+          "Entscheidung",
+          "Erhöhung"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "第二将来时与表示推测的 werden（Er wird schon angekommen sein.）",
+      "lesson": {
+        "id": "b2-futur-ii",
+        "level": "b2",
+        "title": "第二将来时与表示推测的 werden：Er wird schon angekommen sein",
+        "summary": "第二将来时（werden + 第二分词 + haben/sein）通常表示对过去的推测，较少表示到将来某一时刻将会完成的动作。",
+        "pattern": [
+          "werden（第二位）+ ... + 第二分词 + haben/sein",
+          "Er wird schon angekommen sein.",
+          "Sie wird wohl zu Hause sein.（第一将来时）"
+        ],
+        "body": [
+          "第二将来时（Futur II）由 werden 的变位形式、第二分词和不定式 haben 或 sein 构成：Er wird angekommen sein，Ich werde den Bericht geschrieben haben。werden 放在第二位，分词和 haben 或 sein 放在句末。用 haben 还是 sein，和现在完成时的选择完全一样：angekommen sein，geschrieben haben。",
+          "实际上，第二将来时最常用来推测过去发生的事：Er wird schon angekommen sein 意思是他现在应该已经到了，或者他大概已经到了。它常和 wohl、schon、sicher 或 bestimmt 连用。汉语靠“应该已经……了”“大概……了”这类词来表达，德语则用这个动词形式。第二将来时较少用来表示到将来某一时刻将会完成的动作：Bis Freitag werde ich den Bericht geschrieben haben（到周五我就会把报告写完）。口语中德国人常用更简单的说法：Bis Freitag habe ich den Bericht geschrieben。",
+          "常见错误是句末的助动词用错：把 angekommen sein 说成 angekommen haben。用现在完成时检验一下：ist angekommen，所以是 angekommen sein；hat gelesen，所以是 gelesen haben。汉语里没有这种助动词的选择，所以每个动词都要和它的现在完成时一起记。",
+          "对比例句 Sie wird jetzt wohl zu Hause sein 是第一将来时（Futur I），同样表示推测，但推测的是现在：她现在大概在家。第一将来时只有不定式（sein）；第二将来时是分词加不定式（gewesen sein、gelesen haben）。问问自己：我是在推测现在，还是在推测已经发生的事？"
+        ],
+        "examples": [
+          {
+            "id": "b2-futur-ii-1",
+            "text": "Er wird schon angekommen sein.",
+            "translation": "他现在应该已经到了。",
+            "focus": "angekommen sein",
+            "distractors": [
+              "angekommen haben",
+              "ankommen sein",
+              "angekommen werden"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-futur-ii-2",
+            "text": "Bis Freitag werde ich den Bericht geschrieben haben.",
+            "translation": "到周五我就会把报告写完。",
+            "focus": "geschrieben haben",
+            "distractors": [
+              "geschrieben sein",
+              "schreiben haben",
+              "geschrieben werden"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-futur-ii-3",
+            "text": "Ana wird den Zug verpasst haben.",
+            "translation": "Ana 大概是没赶上火车。",
+            "focus": "haben",
+            "distractors": [
+              "sein",
+              "werden",
+              "hat"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-futur-ii-4",
+            "text": "In zwei Jahren werden wir das Haus abbezahlt haben.",
+            "translation": "再过两年我们就会还清房贷了。",
+            "focus": "werden",
+            "distractors": [
+              "werde",
+              "wird",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-futur-ii-5",
+            "text": "Sie wird jetzt wohl zu Hause sein.",
+            "translation": "她现在大概在家。",
+            "focus": "sein",
+            "distractors": [
+              "ist",
+              "seien",
+              "sind"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-futur-ii-6",
+            "text": "Der Chef wird die E-Mail wohl schon gelesen haben.",
+            "translation": "老板大概已经看过那封邮件了。",
+            "focus": "gelesen haben",
+            "distractors": [
+              "gelesen sein",
+              "lesen haben",
+              "gelesen hat"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "werden",
+          "haben",
+          "sein",
+          "wohl"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "表示推测和转述说法的情态动词（Er muss krank sein. Sie soll reich sein.）",
+      "lesson": {
+        "id": "b2-subjective-modals",
+        "level": "b2",
+        "title": "表示推测和转述说法的情态动词：Er muss krank sein",
+        "summary": "用情态动词，说话人可以表明自己有多确定（muss、dürfte、kann），或者转述别人的说法（soll、will）。",
+        "pattern": [
+          "muss / dürfte / kann / könnte + ... + 不定式",
+          "soll / will + ... + 不定式（转述说法）",
+          "muss + ... + 第二分词 + haben/sein（过去）"
+        ],
+        "body": [
+          "情态动词除了基本意义之外，还有第二种主观用法：说话人用它表明自己对某事有多确定，或者转述别人的说法。Er muss krank sein 意思不是他必须生病，而是他一定是病了。汉语的“一定”也有这两种意思：“你一定要去”是必须，“他一定是病了”是推测。句子结构和平常一样：情态动词放在第二位，不定式放在句末。",
+          "确定的程度依次是：muss（我几乎可以肯定），dürfte（大概，这是第二虚拟式形式），kann（有可能），kann nicht（不可能：Das kann nicht stimmen，这不可能是对的），könnte（也许）。sollen 和 wollen 用来转述说法：Sie soll reich sein 意思是据说她很有钱；Der Minister will nichts gewusst haben 意思是部长声称自己当时什么都不知道，但说话人并不完全相信他。用 wollen 时，提出说法的是主语本人；用 sollen 时，是别人这么说。注意：这里的 will 不是“想要”，而是“自称”。",
+          "推测过去的事，情态动词后面跟过去不定式，即第二分词加 haben 或 sein：Petra muss den Schlüssel verloren haben（Petra 一定是把钥匙弄丢了）。情态动词保持现在时，因为推测是现在做出的；过去由不定式来表达。",
+          "对比例句 Ich muss heute länger arbeiten 里，müssen 是基本意义：这是义务，不是推测。用的是哪种意思要看上下文。主观意义常和 sein 或过去不定式连用；基本意义则用于某人必须、可以或想要做的动作。"
+        ],
+        "examples": [
+          {
+            "id": "b2-subjective-modals-1",
+            "text": "Er muss krank sein, er hustet die ganze Zeit.",
+            "translation": "他一定是病了，一直在咳嗽。",
+            "focus": "muss",
+            "distractors": [
+              "müsst",
+              "müssen",
+              "sollt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjective-modals-2",
+            "text": "Sie soll sehr reich sein.",
+            "translation": "据说她非常有钱。",
+            "focus": "soll",
+            "distractors": [
+              "sollt",
+              "sollst",
+              "solltest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjective-modals-3",
+            "text": "Das kann nicht stimmen.",
+            "translation": "这不可能是真的。",
+            "focus": "kann",
+            "distractors": [
+              "könnt",
+              "können",
+              "kannst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjective-modals-4",
+            "text": "Er dürfte etwa vierzig Jahre alt sein.",
+            "translation": "他大概四十岁左右。",
+            "focus": "dürfte",
+            "distractors": [
+              "dürftet",
+              "dürften",
+              "durfte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjective-modals-5",
+            "text": "Der Minister will vom Skandal nichts gewusst haben.",
+            "translation": "部长声称对这桩丑闻一无所知。",
+            "focus": "will",
+            "distractors": [
+              "willst",
+              "wollen",
+              "wollt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-subjective-modals-6",
+            "text": "Petra muss den Schlüssel verloren haben.",
+            "translation": "Petra 一定是把钥匙弄丢了。",
+            "focus": "verloren haben",
+            "distractors": [
+              "verloren sein",
+              "verlieren haben",
+              "verloren hat"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjective-modals-7",
+            "text": "Ich muss heute länger arbeiten.",
+            "translation": "我今天得加班。",
+            "focus": "muss",
+            "distractors": [
+              "müsst",
+              "müssen",
+              "musst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "müssen",
+          "sollen",
+          "können",
+          "dürfen",
+          "wollen"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "als ob / als wenn 加第二虚拟式",
+      "lesson": {
+        "id": "b2-als-ob",
+        "level": "b2",
+        "title": "als ob 和 als wenn 加第二虚拟式：好像",
+        "summary": "als ob 和 als wenn 引导非真实的比较，用第二虚拟式，动词放在句末；简短形式 als 则把动词直接放在 als 后面。",
+        "pattern": [
+          "..., als ob / als wenn + ... + 动词（第二虚拟式，放在句末）",
+          "..., als + 动词（第二虚拟式）+ 主语 + ..."
+        ],
+        "body": [
+          "als ob 和 als wenn 意思是“好像、仿佛”，引导非真实的比较：看起来是这样，但事实并非如此，或者说话人不知道是不是这样。Er tut so, als ob er nichts wüsste 意思是他装作什么都不知道。和所有从句一样，动词放在句末，而且通常用第二虚拟式：wüsste、wäre、hätte、ginge 或 würde + 不定式。",
+          "还有一种只用 als 的简短形式：这时动词紧跟在 als 后面，然后才是主语。Sie spricht Deutsch, als wäre sie in Berlin aufgewachsen 和 als ob sie in Berlin aufgewachsen wäre 意思相同。如果说的是更早发生的事，就用第二虚拟式的过去形式：als hättest du nicht geschlafen。主句中常用的动词有 so tun（装作）、aussehen（看起来）、sich fühlen（觉得）、klingen（听起来）和 es scheint（似乎）。",
+          "汉语说“好像”“仿佛”时，动词不变形，是真是假要靠上下文判断。德语则用第二虚拟式表明这个比较不是真的。在随意的口语中，有时也能听到直陈式，但标准德语要求用第二虚拟式。注意语序：用 als ob 时动词在句末，只用 als 时动词紧跟在 als 后面。书面语中也可以用第一虚拟式（als ob er nichts wisse）。",
+          "对比例句 Er arbeitet so schnell wie sein Kollege 里的比较是真实的：两个人确实都干得快。这时用 wie，不用从句，也不用虚拟式。只有当比较是想象的、不真实的时候，才用 als ob。"
+        ],
+        "examples": [
+          {
+            "id": "b2-als-ob-1",
+            "text": "Er tut so, als ob er nichts wüsste.",
+            "translation": "他装作什么都不知道。",
+            "focus": "wüsste",
+            "distractors": [
+              "wüsstest",
+              "wissen",
+              "weißt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-als-ob-2",
+            "text": "Sie spricht Deutsch, als wäre sie in Berlin aufgewachsen.",
+            "translation": "她说起德语来，就好像是在柏林长大的一样。",
+            "focus": "wäre",
+            "distractors": [
+              "hätte",
+              "würde",
+              "ist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-als-ob-3",
+            "text": "Du siehst aus, als hättest du nicht geschlafen.",
+            "translation": "你看起来好像没睡觉似的。",
+            "focus": "hättest",
+            "distractors": [
+              "hast",
+              "wärst",
+              "hätte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-als-ob-4",
+            "text": "Marko lief, als ob es um sein Leben ginge.",
+            "translation": "Marko 拼命地跑，好像在逃命一样。",
+            "focus": "ginge",
+            "distractors": [
+              "gingen",
+              "gingest",
+              "gegangen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-als-ob-5",
+            "text": "Es sieht so aus, als würde es gleich regnen.",
+            "translation": "看样子马上就要下雨了。",
+            "focus": "würde",
+            "distractors": [
+              "wird",
+              "würden",
+              "wurde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-als-ob-6",
+            "text": "Lena tut so, als wenn sie krank wäre.",
+            "translation": "Lena 装作生病的样子。",
+            "focus": "als wenn",
+            "distractors": [
+              "als dass",
+              "ob als",
+              "als wann"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-als-ob-7",
+            "text": "Er arbeitet so schnell wie sein Kollege.",
+            "translation": "他干活和他同事一样快。",
+            "focus": "wie",
+            "distractors": [
+              "als ob",
+              "wenn",
+              "dass"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "als",
+          "ob",
+          "wenn"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "更多支配第二格的介词（aufgrund、innerhalb、außerhalb、statt、anhand、bezüglich）",
+      "lesson": {
+        "id": "b2-genitive-prepositions",
+        "level": "b2",
+        "title": "更多支配第二格的介词：aufgrund、innerhalb、außerhalb、statt",
+        "summary": "aufgrund、innerhalb、außerhalb、statt、anhand 和 bezüglich 支配第二格，是书面和正式德语的典型用法。",
+        "pattern": [
+          "aufgrund / innerhalb / außerhalb + 第二格",
+          "statt / anhand / bezüglich + 第二格",
+          "außer + 第三格"
+        ],
+        "body": [
+          "除了 wegen、trotz 和 während 之外，还有一些介词支配第二格（属格），它们是书面和正式德语的典型用法。aufgrund 意思是由于、基于（aufgrund des Regens，由于下雨）。innerhalb 和 außerhalb 意思是在……之内和在……之外，既可以指地点，也可以指时间（innerhalb einer Woche，一周之内；außerhalb der Stadt，城外）。statt 或 anstatt 意思是代替、而不是，anhand 意思是根据、借助（anhand der Daten，根据数据），bezüglich 意思是关于、就……而言（bezüglich Ihrer Anfrage，关于您的询问）。",
+          "这些介词后面的冠词和形容词都用第二格：des starken Regens、einer Woche、der Stadt、eines Autos。大多数阳性和中性名词单数还要加 -s 或 -es：des Regens、eines Autos。汉语名词没有格的变化，所以这些词尾要专门记住。",
+          "在日常口语中，德国人有时在某些第二格介词后面用第三格（与格），特别是 statt 和 wegen，但书面语中正确的是第二格。复数里如果没有冠词或形容词，第二格就看不出来，这时用 von 加第三格：innerhalb von zwei Wochen。",
+          "对比例句 Außer meinem Bruder waren alle da 用的是介词 außer。它的意思是除了，支配第三格，虽然看起来和 außerhalb 很像。außerhalb（在……之外）支配第二格：außerhalb der Stadt；außer（除了）支配第三格：außer meinem Bruder。"
+        ],
+        "examples": [
+          {
+            "id": "b2-genitive-prepositions-1",
+            "text": "Aufgrund des starken Regens wurde das Spiel abgesagt.",
+            "translation": "由于大雨，比赛取消了。",
+            "focus": "des starken Regens",
+            "distractors": [
+              "dem starken Regen",
+              "der starke Regen",
+              "des starken Regen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-genitive-prepositions-2",
+            "text": "Bitte bezahlen Sie die Rechnung innerhalb einer Woche.",
+            "translation": "请您在一周内付清账单。",
+            "focus": "einer Woche",
+            "distractors": [
+              "eine Woche",
+              "einem Woche",
+              "einen Woche"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-genitive-prepositions-3",
+            "text": "Außerhalb der Stadt sind die Mieten niedriger.",
+            "translation": "城外的房租比较低。",
+            "focus": "der Stadt",
+            "distractors": [
+              "die Stadt",
+              "den Stadt",
+              "dem Stadt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-genitive-prepositions-4",
+            "text": "Statt eines Autos kaufte Luka ein Fahrrad.",
+            "translation": "Luka 没买汽车，而是买了一辆自行车。",
+            "focus": "eines Autos",
+            "distractors": [
+              "eines Auto",
+              "einen Autos",
+              "ein Autos"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-genitive-prepositions-5",
+            "text": "Anhand der Daten kann man den Trend gut erkennen.",
+            "translation": "根据这些数据可以清楚地看出趋势。",
+            "focus": "der Daten",
+            "distractors": [
+              "den Daten",
+              "die Daten",
+              "dem Daten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-genitive-prepositions-6",
+            "text": "Bezüglich Ihrer Anfrage melden wir uns morgen.",
+            "translation": "关于您的询问，我们明天会回复您。",
+            "focus": "Ihrer Anfrage",
+            "distractors": [
+              "Ihre Anfrage",
+              "Ihren Anfrage",
+              "Ihrem Anfrage"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-genitive-prepositions-7",
+            "text": "Außer meinem Bruder waren alle da.",
+            "translation": "除了我哥哥，大家都到了。",
+            "focus": "meinem Bruder",
+            "distractors": [
+              "meines Bruders",
+              "meinen Bruder",
+              "meines Bruder"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "aufgrund",
+          "innerhalb",
+          "außerhalb",
+          "statt",
+          "anhand",
+          "bezüglich",
+          "außer"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "表示条件和时间的连词：falls、sofern、solange、sobald、sooft",
+      "lesson": {
+        "id": "b2-falls-sobald",
+        "level": "b2",
+        "title": "表示条件和时间的连词：falls、sofern、solange、sobald、sooft",
+        "summary": "falls 和 sofern 引导条件；sobald（一……就）、solange（只要还、在……期间）和 sooft（每当）引导时间。它们都是从属连词，动词放在句末。",
+        "pattern": [
+          "falls / sofern / sobald / solange / sooft + ... + 动词（放在句末）",
+          "Falls es regnet, bleiben wir zu Hause."
+        ],
+        "body": [
+          "falls 和 sofern 引导条件，和 wenn 很像。falls 强调条件只是一种可能，相当于汉语的“如果、万一”：Falls es regnet, bleiben wir zu Hause（如果下雨，我们就待在家里）。sofern 更正式，意思是只要、在……的前提下：Sofern das Wetter mitspielt, findet das Konzert draußen statt。",
+          "sobald、solange 和 sooft 是时间连词。sobald 意思是一……就：Ruf mich an, sobald du in Zagreb bist。solange 意思是只要还、在……期间：Solange du Fieber hast, solltest du nicht arbeiten。sooft 意思是每当、每次：Sooft ich in Wien bin, besuche ich meine Tante。它们都是从属连词，所以动词放在从句末尾，可分动词也不分开：sofern das Wetter mitspielt。",
+          "从句放在前面时，它就占了第一位，所以主句以动词开头：Falls es regnet, bleiben wir zu Hause。汉语说“如果下雨，我们就待在家里”，主句里主语在前，所以中国学生常常误写成 wir bleiben。记住：从句，逗号，动词，主语。",
+          "对比例句 Ich rufe dich sofort an 用的是副词 sofort（马上），不是连词 sobald。sofort 不引导从句，也不改变语序；sobald 则引导一个动词在句末的从句。分开写的 so oft 也是类似情况：它是副词（这么经常），而连写的 sooft 是连词。"
+        ],
+        "examples": [
+          {
+            "id": "b2-falls-sobald-1",
+            "text": "Falls es regnet, bleiben wir zu Hause.",
+            "translation": "如果下雨，我们就待在家里。",
+            "focus": "bleiben wir",
+            "distractors": [
+              "wir bleiben",
+              "bleiben uns",
+              "wir bleibt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-falls-sobald-2",
+            "text": "Ruf mich an, sobald du in Zagreb bist.",
+            "translation": "你一到萨格勒布就给我打电话。",
+            "focus": "du in Zagreb bist",
+            "distractors": [
+              "bist du in Zagreb",
+              "du bist in Zagreb",
+              "in Zagreb du bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-falls-sobald-3",
+            "text": "Solange du Fieber hast, solltest du nicht arbeiten.",
+            "translation": "只要你还在发烧，就不应该上班。",
+            "focus": "solltest du",
+            "distractors": [
+              "du solltest",
+              "du sollst",
+              "sollt du"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-falls-sobald-4",
+            "text": "Sooft ich in Wien bin, besuche ich meine Tante.",
+            "translation": "我每次去维也纳，都会去看我姑姑。",
+            "focus": "Sooft",
+            "distractors": [
+              "Sofort",
+              "Wie oft",
+              "Oft"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-falls-sobald-5",
+            "text": "Sofern das Wetter mitspielt, findet das Konzert draußen statt.",
+            "translation": "只要天气允许，音乐会就在户外举行。",
+            "focus": "mitspielt",
+            "distractors": [
+              "spielt mit",
+              "mitspielen",
+              "mit spielt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-falls-sobald-6",
+            "text": "Ich rufe dich sofort an.",
+            "translation": "我马上给你打电话。",
+            "focus": "sofort",
+            "distractors": [
+              "sobald",
+              "sofern",
+              "falls"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "falls",
+          "sofern",
+          "solange",
+          "sobald",
+          "sooft"
+        ]
+      }
+    }
+  ]
+}

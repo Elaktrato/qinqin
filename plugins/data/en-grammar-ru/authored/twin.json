@@ -1,0 +1,12 @@
+{
+  "of": "en-de",
+  "heading": "# English grammar explained in Russian — coverage",
+  "source": "English grammar explained in Russian, for Russian speakers: the lessons of en-grammar-de under the same ids, with the same English examples. The CEFR describes what a learner can do, not which grammar to teach: the selection and order of grammar points per level are qinqin’s own, and the levels are estimates. Explanations, translations and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents acting as Russian-speaking teachers of English, not yet by a person (REVIEW.md).",
+  "levels": {
+    "sounds": "Звуки и произношение",
+    "a1": "Уровень A1 · Первые фразы",
+    "a2": "Уровень A2 · Английский на каждый день",
+    "b1": "Уровень B1 · Свободная речь",
+    "b2": "Уровень B2 · Тонкости"
+  }
+}

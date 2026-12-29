@@ -1,0 +1,12 @@
+{
+  "of": "en-de",
+  "heading": "# English grammar explained in Japanese — coverage",
+  "source": "English grammar explained in Japanese, for Japanese speakers: the lessons of en-grammar-de under the same ids, with the same English examples. The CEFR describes what a learner can do, not which grammar to teach: the selection and order of grammar points per level are qinqin’s own, and the levels are estimates. Explanations, translations and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents acting as Japanese-speaking teachers of English, not yet by a person (REVIEW.md).",
+  "levels": {
+    "sounds": "音と発音",
+    "a1": "レベル A1 · はじめての文",
+    "a2": "レベル A2 · 毎日の英語",
+    "b1": "レベル B1 · なめらかに話す",
+    "b2": "レベル B2 · ニュアンス"
+  }
+}

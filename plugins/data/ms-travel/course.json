@@ -21,6 +21,13 @@
    "questions": 0
   }
  },
+ "grammarLanguages": {
+  "ms-grammar": {
+   "de": "ms-grammar-de",
+   "hr": "ms-grammar-hr",
+   "zh": "ms-grammar-zh"
+  }
+ },
  "sections": [
   {
    "id": "tr-arrive",

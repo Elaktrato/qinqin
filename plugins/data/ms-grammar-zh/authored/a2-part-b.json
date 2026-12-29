@@ -1,0 +1,2104 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 14,
+      "label": "原因和结果：kerana、sebab、jadi、oleh itu",
+      "lesson": {
+        "id": "a2-reason-result",
+        "level": "a2",
+        "title": "原因和结果：kerana、sebab、jadi、oleh itu",
+        "summary": "Kerana 和 sebab（因为）引出原因，disebabkan 和 oleh sebab 是它们比较正式的说法。Jadi（所以）、oleh itu（因此）、maka（于是）和 akibatnya（结果）引出由此产生的结果。",
+        "pattern": [
+          "Saya tidak datang kerana / sebab saya demam.",
+          "Jalan sesak, jadi kami lewat. / Hujan lebat. Oleh itu, ...",
+          "Disebabkan hujan, ... / Oleh sebab dia rajin, maka ..."
+        ],
+        "body": [
+          "原因用 kerana（因为）或 sebab（因为）引出。Kerana 是中性的词，口语和书面语都适用；sebab 也完全正确，是日常对话里最常听到的。两者后面都可以接一个完整的分句，例如 Saya tidak datang kerana saya demam（我没来，因为我发烧了），也可以只接一个名词：kerana hujan（因为下雨）。原因放在句首时，规范的书面语更喜欢用 oleh sebab（因为，由于）或 oleh kerana（因为）：Oleh sebab harga minyak naik, tambang bas pun naik（因为油价上涨，巴士票价也涨了）。Disebabkan（由于，因为）又更正式一点，后面常接名词：Disebabkan kemalangan itu, jalan ditutup（由于那起车祸，道路被封闭了）。口语里回答 kenapa（为什么）时，简短的回答通常以 sebab 开头：Sebab bas rosak（因为巴士坏了）。",
+          "结果用另一组词引出，方向正好相反。Jadi（所以）是日常用词，用逗号连接两个分句：Jalan sesak, jadi kami sampai lewat（路上堵车，所以我们到晚了）。Oleh itu（因此）和 oleh sebab itu（由于这个原因，因此）用于书面语、新闻和演讲，通常放在新句子的开头，后面加逗号。Akibatnya（结果）表示结果是前面的事造成的后果，而且常常是不好的后果：Dia tidak belajar. Akibatnya, dia gagal（他没有学习。结果，他没及格）。Maka（于是，那么）正式而带文学色彩，今天主要出现在正式书面语里，作为成对连词的后半部分：Oleh sebab dia rajin, maka dia berjaya（因为他勤奋，所以他成功了）。",
+          "方向一定要分清：kerana、sebab、oleh sebab 和 disebabkan 放在原因前面；jadi、oleh itu、akibatnya 和 maka 放在结果前面。原因分句可以放在主句前面，也可以放在后面，所以 Saya tidak datang kerana saya demam 和 Oleh sebab saya demam, saya tidak datang 意思一样。中国学习者最容易犯的错误是照搬汉语的“因为……所以……”：不要前半句用 kerana，后半句又用 jadi，一个连接词就够了。只有正式的成对说法 oleh sebab ... maka 是公认的例外，它正好对应汉语的“因为……所以……”。"
+        ],
+        "examples": [
+          {
+            "id": "a2-reason-result-1",
+            "text": "Saya tidak pergi bekerja hari ini kerana saya demam.",
+            "translation": "我今天没去上班，因为我发烧了。",
+            "focus": "kerana",
+            "distractors": [
+              "jadi",
+              "maka",
+              "oleh itu"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reason-result-2",
+            "text": "Hujan sangat lebat. Oleh itu, perlawanan bola sepak dibatalkan.",
+            "translation": "雨下得很大。因此，足球比赛取消了。",
+            "focus": "Oleh itu",
+            "distractors": [
+              "Kerana",
+              "Disebabkan",
+              "Oleh sebab"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reason-result-3",
+            "text": "Jalan sesak, jadi kami sampai lewat.",
+            "translation": "路上堵车，所以我们到晚了。",
+            "focus": "jadi",
+            "distractors": [
+              "kerana",
+              "sebab",
+              "disebabkan"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reason-result-4",
+            "text": "Disebabkan kemalangan itu, jalan raya ditutup selama dua jam.",
+            "translation": "由于那起车祸，道路被封闭了两个小时。",
+            "focus": "Disebabkan",
+            "distractors": [
+              "Jadi",
+              "Oleh itu",
+              "Akibatnya"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reason-result-5",
+            "text": "Dia tidak belajar langsung. Akibatnya, dia gagal dalam peperiksaan.",
+            "translation": "他一点也没学习。结果，他考试不及格。",
+            "focus": "Akibatnya",
+            "distractors": [
+              "Kerana",
+              "Disebabkan",
+              "Oleh sebab"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reason-result-6",
+            "text": "Oleh sebab harga minyak naik, tambang bas juga dinaikkan.",
+            "translation": "由于油价上涨，巴士票价也上调了。",
+            "focus": "Oleh sebab",
+            "distractors": [
+              "Oleh itu",
+              "Jadi",
+              "Akibatnya"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reason-result-7",
+            "text": "Oleh sebab dia rajin, maka dia berjaya mendapat biasiswa.",
+            "translation": "因为她很勤奋，所以她获得了奖学金。",
+            "focus": "maka",
+            "distractors": [
+              "kerana",
+              "sebab",
+              "disebabkan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reason-result-8",
+            "text": "Kenapa awak lambat? Sebab bas rosak tadi.",
+            "translation": "你为什么迟到？因为刚才巴士坏了。",
+            "focus": "Sebab",
+            "distractors": [
+              "Jadi",
+              "Oleh itu",
+              "Maka"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "kerana",
+          "sebab",
+          "jadi",
+          "maka",
+          "oleh",
+          "akibat"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "如果：kalau、jika、sekiranya",
+      "lesson": {
+        "id": "a2-if",
+        "level": "a2",
+        "title": "如果：kalau、jika、sekiranya",
+        "summary": "Kalau 是日常的“如果”，jika 是它的书面说法，sekiranya 和 seandainya 表示假设。表示不真实的条件时，动词也从不变化。Kalau tidak 意思是“不然”，tak kira 意思是“不管”。",
+        "pattern": [
+          "Kalau / Jika awak lapar, ada nasi di dapur.",
+          "Sekiranya berlaku kecemasan, ... / Seandainya saya kaya, ...",
+          "Cepat, kalau tidak kita terlepas bas. / Tak kira hujan atau panas, ..."
+        ],
+        "body": [
+          "Kalau（如果，要是）是对话里说“如果”的词，在一般书面语里也可以用：Kalau awak lapar, ada nasi di dapur（你要是饿了，厨房里有饭）。Jika（如果）意思相同，但听起来更正式，常见于通知、信件、课本和新闻：Jika anda mempunyai sebarang pertanyaan, sila hubungi kami（如有任何疑问，请与我们联系）。条件分句通常放在前面，但也可以跟在主句后面：Ada nasi di dapur kalau awak lapar。",
+          "Sekiranya（如果，假如，万一）比较正式，把条件当作一种可能提出来：Sekiranya berlaku kecemasan, tekan butang merah ini（如遇紧急情况，请按这个红色按钮）。Seandainya（假如，要是……就好了）是这组词里假设意味最强的，适合用于愿望以及不太可能或不可能的事：Seandainya saya ada sayap, saya akan terbang pulang（假如我有翅膀，我就会飞回家）。",
+          "汉语的动词不会因为条件不真实而变化，马来语也一样，这一点对你来说很容易。意思靠上下文和 akan（将，会）、tentu（一定）、mungkin（也许）这样的词来表达：Kalau awak datang semalam, awak tentu dapat berjumpa dengan dia（你昨天要是来了，就一定能见到她了）。告诉你这是过去的事的，是 semalam（昨天）这个词。Kalau saya kaya 可以是对现实的假设“如果我有钱”（我可能真有钱），也可以是与事实相反的假设“假如我是有钱人”（其实我没钱），由句子的其余部分决定。",
+          "有两个固定说法非常有用。Kalau tidak（不然，否则），口语说 kalau tak，引出不做某事的后果：Cepat sikit, kalau tidak kita terlepas bas（快一点，不然我们就赶不上巴士了）。Tak kira（不管，无论），正式说法是 tidak kira，表示条件不影响结果：Tak kira hujan atau panas, dia tetap berbasikal ke tempat kerja（不管下雨还是天晴，他都照样骑自行车上班）。它后面常接用 atau（或者，还是）连接的两个选择，或者接疑问词：tak kira siapa（不管是谁）。这和汉语“不管……还是……”“不管谁”的用法很像。"
+        ],
+        "examples": [
+          {
+            "id": "a2-if-1",
+            "text": "Kalau awak lapar, ada nasi di dapur.",
+            "translation": "你要是饿了，厨房里有饭。",
+            "focus": "Kalau",
+            "distractors": [
+              "Oleh itu",
+              "Walaupun",
+              "Supaya"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-if-2",
+            "text": "Jika anda mempunyai sebarang pertanyaan, sila hubungi kami.",
+            "translation": "如有任何疑问，请与我们联系。",
+            "focus": "Jika",
+            "distractors": [
+              "Oleh itu",
+              "Walaupun",
+              "Akibatnya"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-if-3",
+            "text": "Sekiranya berlaku kecemasan, tekan butang merah ini.",
+            "translation": "如遇紧急情况，请按这个红色按钮。",
+            "focus": "Sekiranya",
+            "distractors": [
+              "Akibatnya",
+              "Jadi",
+              "Supaya"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-if-4",
+            "text": "Seandainya saya ada sayap, saya akan terbang pulang ke kampung.",
+            "translation": "假如我有翅膀，我就会飞回老家。",
+            "focus": "Seandainya",
+            "distractors": [
+              "Akibatnya",
+              "Oleh itu",
+              "Walaupun"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-if-5",
+            "text": "Kalau awak datang semalam, awak tentu dapat berjumpa dengan dia.",
+            "translation": "你昨天要是来了，就一定能见到她了。",
+            "focus": "Kalau",
+            "distractors": [
+              "Jadi",
+              "Oleh itu",
+              "Akibatnya"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-if-6",
+            "text": "Cepat sikit, kalau tidak kita terlepas bas.",
+            "translation": "快一点，不然我们就赶不上巴士了。",
+            "focus": "kalau tidak",
+            "distractors": [
+              "kerana",
+              "jadi",
+              "kalau"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-if-7",
+            "text": "Tak kira hujan atau panas, dia tetap berbasikal ke tempat kerja.",
+            "translation": "不管下雨还是天晴，他都照样骑自行车上班。",
+            "focus": "Tak kira",
+            "distractors": [
+              "Supaya",
+              "Kerana",
+              "Jadi"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "kalau",
+          "jika",
+          "sekiranya",
+          "seandainya",
+          "kira"
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "pernah、baru、masih、lagi 和 belum",
+      "lesson": {
+        "id": "a2-experience",
+        "level": "a2",
+        "title": "曾经、刚、还、再：pernah、baru、masih、lagi 和 belum",
+        "summary": "Pernah 表示你曾经做过某事，baru 表示刚刚做了，masih 表示某事还在持续。Lagi 放在词后，意思是“再”“又”或“还”。Tadi 指今天早些时候，nanti 指待会儿。",
+        "pattern": [
+          "Saya pernah ke Melaka. / Saya belum pernah naik kapal terbang.",
+          "Saya baru sampai. / Dia masih tidur. / Dia belum balik lagi.",
+          "pagi tadi（今天早上，已过去）；petang nanti（今天下午，还没到）"
+        ],
+        "body": [
+          "Pernah（曾经，……过）放在动词前面，说的是经历：Saya pernah tinggal di Pulau Pinang（我在槟城住过）；Awak pernah makan durian?（你吃过榴莲吗？）。汉语的“过”跟在动词后面，pernah 却和“曾经”一样放在动词前面。简短的回答是 Pernah（有过），以及 Belum pernah（还没有过）或 Tidak pernah（从来没有）。Tidak pernah（从来没有）把话说死了，belum pernah（还没……过）则暗示以后还可能发生，听起来更开放：Saya belum pernah naik kapal terbang（我还没坐过飞机）。",
+          "Baru（刚，刚刚）放在动词前面，表示事情刚刚发生：Saya baru sampai（我刚到）。同一个词放在名词后面意思是“新的”：kereta baru（新车），所以要看它的位置来判断意思。注意词序和汉语相反：汉语说“新车”，马来语说 kereta baru。Masih（还，仍然）表示状态或动作还在持续：Dia masih tidur（她还在睡），Saya masih ingat（我还记得）。",
+          "Lagi 放在它所属的词后面，有三种常见用法。和数量连用时意思是“再，还要”：satu lagi（再来一个），Nak lagi?（还要吗？）。和动作连用时意思是“再”：Datang lagi!（再来啊！）；想请人重复时说 sekali lagi，口语也说 lagi sekali（再一次）。口语里它还可以表示“还”，和 masih 差不多：Dia ada lagi di pejabat（他还在办公室），所以是“再”还是“还”要看上下文。在否定句里它相当于“还”或“再也”：Dia belum balik lagi（他还没回来），Dia sudah tidak bekerja di situ lagi（她已经不在那里工作了）。最后这个句型 sudah tidak ... lagi 是表达“不再”的常用说法，和汉语“已经不……了”很像。",
+          "Tadi（刚才，早些时候）指今天早些时候或刚过去的那个晚上，放在时间词后面：pagi tadi（今天早上，已经过去），malam tadi（昨天晚上）。Nanti（待会儿，以后）指向将来：petang nanti（今天下午，还没到），Nanti saya telefon（我待会儿打电话）。汉语的“今天下午”可能已经过去，也可能还没到，要看上下文；马来语的 pagi tadi 和 petang nanti 却一看就知道。这很重要，因为马来语的动词和汉语一样，本身不表示时间。"
+        ],
+        "examples": [
+          {
+            "id": "a2-experience-1",
+            "text": "Saya belum pernah naik kapal terbang, jadi saya agak takut.",
+            "translation": "我还没坐过飞机，所以有点害怕。",
+            "focus": "pernah",
+            "distractors": [
+              "baru",
+              "masih",
+              "nanti"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-experience-2",
+            "text": "Maaf, saya baru bangun tidur.",
+            "translation": "不好意思，我刚睡醒。",
+            "focus": "baru",
+            "distractors": [
+              "pernah",
+              "nanti",
+              "lagi"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-experience-3",
+            "text": "Sudah pukul sepuluh pagi, tetapi dia masih tidur.",
+            "translation": "已经上午十点了，她还在睡。",
+            "focus": "masih",
+            "distractors": [
+              "pernah",
+              "nanti",
+              "belum pernah"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-experience-4",
+            "text": "Ayah belum balik dari pejabat lagi.",
+            "translation": "爸爸还没从办公室回来。",
+            "focus": "lagi",
+            "distractors": [
+              "pernah",
+              "masih",
+              "baru"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-experience-5",
+            "text": "Tolong ulang lagi sekali, saya tak dengar.",
+            "translation": "请再说一遍，我没听到。",
+            "focus": "lagi sekali",
+            "distractors": [
+              "pernah sekali",
+              "baru sekali",
+              "masih sekali"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-experience-6",
+            "text": "Dia sudah tidak bekerja di bank itu lagi.",
+            "translation": "她已经不在那家银行工作了。",
+            "focus": "sudah tidak",
+            "distractors": [
+              "belum pernah",
+              "pernah",
+              "nanti"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-experience-7",
+            "text": "Pagi tadi saya terserempak dengan Cikgu Aminah di pasar.",
+            "translation": "今天早上我在菜市场碰到了阿米娜老师。",
+            "focus": "tadi",
+            "distractors": [
+              "nanti",
+              "pernah",
+              "baru"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-experience-8",
+            "text": "Saya sibuk sekarang. Nanti saya telefon awak balik.",
+            "translation": "我现在很忙。待会儿给你回电话。",
+            "focus": "Nanti",
+            "distractors": [
+              "Tadi",
+              "Pernah",
+              "Masih"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "pernah",
+          "baru",
+          "masih",
+          "lagi",
+          "belum",
+          "tadi",
+          "nanti",
+          "sudah"
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "也、只、连：juga、pun、hanya、sahaja",
+      "lesson": {
+        "id": "a2-juga-pun",
+        "level": "a2",
+        "title": "也、只、连：juga、pun、hanya、sahaja",
+        "summary": "Juga（也）和 pun（也，连……都）放在它们补充的那个词后面。Hanya 和 cuma（只）放在它们限制的词前面，sahaja 放在后面。否定句里名词加 pun 表示“连……都没有”。",
+        "pattern": [
+          "Adik saya juga suka badminton. / Saya pun nak ikut.",
+          "Budak kecil pun tahu. / Dia tidak makan sesuap pun.",
+          "hanya / cuma lima ringgit = lima ringgit sahaja（口语 saja、je）"
+        ],
+        "body": [
+          "Juga（也，还）紧跟在它所补充的词后面：Adik saya juga suka bermain badminton（我弟弟也喜欢打羽毛球，不只是别人喜欢）。在这个句子里 juga 的位置碰巧和汉语的“也”一样，但汉语的“也”总是放在谓语（动词或形容词）前面，juga 却跟着它补充的词走，位置一变，意思也跟着变：放在句末的 Saya suka nasi lemak juga 通常把补充的重点放在 nasi lemak 上（我也喜欢椰浆饭，不只是别的食物）。放在动词后面时，juga 还可以表示“终究，还是”：Dia datang juga（他还是来了）。",
+          "Pun（也，连……都）同样跟在它的词后面，但语气比 juga 更随意，口语里很常见：Saya pun nak ikut（我也想一起去）。它的第二个意思是“连……都”：Budak kecil pun tahu（连小孩子都知道）。在否定句里，一个很小的数量加 pun 表示“连……也没有”，这和汉语“一口也没吃”的结构非常像：Dia tidak makan sesuap pun（他一口也没吃），Satu sen pun saya tidak ada（我连一分钱都没有）。Pun 要分开写，只有一组固定的连接词例外，要连写。最常见的有 walaupun 和 meskipun（虽然），sekalipun（即使），ataupun（或者），mahupun（以及，或者；用在否定句里表示“也不”），lagipun（再说），bagaimanapun（然而），以及正式文章里会遇到的文学用词 adapun（至于）。",
+          "表示“只”，马来语在词的两边都有词可用。Hanya（只，仅）和它的日常说法 cuma（只，只是）放在所限制的词前面，和汉语的“只”一样：Harganya cuma lima ringgit（只要五林吉特）。Sahaja（只，而已）放在后面，有点像汉语的“而已”：Saya ada sepuluh ringgit sahaja（我只有十林吉特）。口语里 sahaja 说成 saja，随意的场合说 je：Air kosong je（白开水就好）。你会常听到 hanya 和 sahaja 连用：Hanya dia sahaja yang datang（只有他来了）。这在口语里很常见，但学校语法和马来西亚国家语文出版局（Dewan Bahasa dan Pustaka）认为这是重复，所以书面语里只用其中一个；汉语可以说“只……而已”，马来语书面语却不这样用。绝对不能做的是调换位置：sahaja 从不放在词前面，hanya 也从不放在词后面。"
+        ],
+        "examples": [
+          {
+            "id": "a2-juga-pun-1",
+            "text": "Adik saya juga suka bermain badminton, sama seperti saya.",
+            "translation": "我弟弟也喜欢打羽毛球，和我一样。",
+            "focus": "juga",
+            "distractors": [
+              "sahaja",
+              "walaupun",
+              "apatah"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-juga-pun-2",
+            "text": "Budak kecil pun tahu jawapannya.",
+            "translation": "连小孩子都知道答案。",
+            "focus": "pun",
+            "distractors": [
+              "ataupun",
+              "walaupun",
+              "kerana"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-juga-pun-3",
+            "text": "Dia tidak makan sesuap pun sejak pagi.",
+            "translation": "他从早上到现在一口也没吃。",
+            "focus": "pun",
+            "distractors": [
+              "juga",
+              "hanya",
+              "cuma"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-juga-pun-4",
+            "text": "Walaupun hujan lebat, mereka tetap bermain bola.",
+            "translation": "虽然雨下得很大，他们还是照样踢球。",
+            "focus": "Walaupun",
+            "distractors": [
+              "Juga",
+              "Hanya",
+              "Kerana"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-juga-pun-5",
+            "text": "Harga tiket ini cuma lima ringgit.",
+            "translation": "这张票只要五林吉特。",
+            "focus": "cuma",
+            "distractors": [
+              "lagipun",
+              "walaupun",
+              "ataupun"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-juga-pun-6",
+            "text": "Saya ada sepuluh ringgit sahaja dalam dompet.",
+            "translation": "我钱包里只有十林吉特。",
+            "focus": "sahaja",
+            "distractors": [
+              "hanya",
+              "cuma",
+              "walaupun"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-juga-pun-7",
+            "text": "Tak apa, saya minum air kosong je.",
+            "translation": "没关系，我喝白开水就好。",
+            "focus": "je",
+            "distractors": [
+              "cuma",
+              "hanya",
+              "walaupun"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "juga",
+          "pun",
+          "hanya",
+          "cuma",
+          "sahaja",
+          "saja",
+          "walaupun"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "语气词 -lah、-kah 和 -tah",
+      "lesson": {
+        "id": "a2-particles",
+        "level": "a2",
+        "title": "语气词 -lah、-kah 和 -tah",
+        "summary": "这些语气词连写在它们强调的词后面。-lah 让命令变得委婉，或者把某个词变成焦点（Dialah yang ...），-kah 标出正式问句问的是什么（Siapakah?），-tah 今天基本上只出现在 apatah lagi（更不用说）里。",
+        "pattern": [
+          "Duduklah. / Makanlah dulu. / Dialah yang memecahkan pinggan itu.",
+          "Siapakah nama anda? / Adakah anda faham? / Betulkah begitu?",
+          "apatah lagi（更不用说）；词 + -nya + -lah：rumahnyalah"
+        ],
+        "body": [
+          "语气词 -lah 要和它强调的词连写。加在动词上，它把命令变成客气的邀请，有点像汉语句末的“吧”：Duduklah（坐吧），Makanlah dulu（先吃吧）。加在别的词上，它把这个词变成焦点，后面常跟 yang（……的那个）：Dialah yang memecahkan pinggan itu（就是他打破了那个盘子），相当于汉语的“就是……”。Inilah（这就是）和 itulah（那就是）这样用得非常多：Inilah rumah saya（这就是我家），Itulah sebabnya（原因就是这个）。马来西亚人很多句子末尾的口语 lah，比如 OK lah，是同一个词作语气词用，在日常口语那一课里讲。",
+          "语气词 -kah 标出问句的焦点，连写在被问的词后面，这个词通常移到句首。和疑问词连用，构成正式的 Siapakah（谁）、Apakah（什么）、Bilakah（什么时候）和 Di manakah（在哪里）：Siapakah nama penuh anda?（您的全名是什么？）。是非问句在正式马来语里用 adakah（是否）开头：Adakah anda faham?（您明白吗？）。也可以把 -kah 加在要确认的词上：Betulkah dia sudah berpindah?（他真的搬家了吗？）。汉语的“吗”放在句末，-kah 却贴在被问的那个词上。对话里 -kah 通常省略，或者换成口语的 ke，所以你主要会在书面语、表格和新闻里见到它。",
+          "语气词 -tah 很古老，带文学色彩。旧文献里它给问句添加惊叹的语气，但今天你大概只会在 apatah lagi（更不用说，何况）里遇到它：Dia tidak suka sayur, apatah lagi peria（他不喜欢吃蔬菜，更不用说苦瓜了）。",
+          "每个语气词都加在词的末尾，如果有 -nya，就放在 -nya 后面：rumahnyalah（就是他的家）。一个词上只能加 -lah、-kah、-tah 中的一个，而且都要连写，不加连字符，也不留空格。语气词加在承载焦点的词上，这个词常常移到句首。"
+        ],
+        "examples": [
+          {
+            "id": "a2-particles-1",
+            "text": "Dialah yang memecahkan pinggan itu.",
+            "translation": "就是他打破了那个盘子。",
+            "focus": "Dialah",
+            "distractors": [
+              "Diakah",
+              "Diatah",
+              "Dianya"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-particles-2",
+            "text": "Makanlah dulu, nanti sejuk.",
+            "translation": "先吃吧，不然要凉了。",
+            "focus": "Makanlah",
+            "distractors": [
+              "Makankah",
+              "Makantah",
+              "Makannya"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-particles-3",
+            "text": "Siapakah nama penuh anda?",
+            "translation": "您的全名是什么？",
+            "focus": "Siapakah",
+            "distractors": [
+              "Siapalah",
+              "Siapatah",
+              "Siapanya"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-particles-4",
+            "text": "Adakah anda pernah melawat Sabah?",
+            "translation": "您去过沙巴吗？",
+            "focus": "Adakah",
+            "distractors": [
+              "Adalah",
+              "Adatah",
+              "Adanya"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-particles-5",
+            "text": "Inilah rumah tempat saya dibesarkan.",
+            "translation": "这就是我长大的房子。",
+            "focus": "Inilah",
+            "distractors": [
+              "Inikah",
+              "Initah",
+              "Ininya"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-particles-6",
+            "text": "Betulkah dia sudah berpindah ke Johor?",
+            "translation": "他真的搬到柔佛去了吗？",
+            "focus": "Betulkah",
+            "distractors": [
+              "Betullah",
+              "Betultah",
+              "Betulnya"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-particles-7",
+            "text": "Dia tidak suka sayur, apatah lagi peria.",
+            "translation": "他不喜欢吃蔬菜，更不用说苦瓜了。",
+            "focus": "apatah",
+            "distractors": [
+              "apakah",
+              "apabila",
+              "apanya"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "-lah",
+          "-kah",
+          "-tah",
+          "apatah"
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "日常马来语口语：tak、nak、dah、kat、je",
+      "lesson": {
+        "id": "a2-colloquial",
+        "level": "a2",
+        "title": "日常马来语口语：tak、nak、dah、kat、je",
+        "summary": "马来西亚人日常说的马来语很随意，有很多简短形式：tak、nak、dah、kat、je、ni、tu、camne，还有 lah 和 kan 这样的语气词。要学会听懂，并在对话中使用它们；写作和正式场合则用标准形式。",
+        "pattern": [
+          "tak = tidak, nak = hendak, dah = sudah, kat = di / ke, je = sahaja",
+          "ni = ini, tu = itu, camne = bagaimana / macam mana",
+          "Sedap, kan? / Jomlah! / aku 和 kau 只用于好朋友之间"
+        ],
+        "body": [
+          "日常马来语口语把很多常用词说得更短。Tak 是 tidak（不），nak 是 hendak（想要，打算），dah 是 sudah（已经），kat 是 di（在）或 ke（到），je 是 sahaja（只，就），ni 是 ini（这），tu 是 itu（那）。Camne 是 macam mana（怎么）的缩略，相当于标准语的 bagaimana（怎么，如何）。所以 Saya tidak tahu dia di mana（我不知道他在哪儿）在朋友之间就变成 Aku tak tahu dia kat mana，而 Awak hendak minum apa? 会说成 Awak nak minum apa?（你想喝什么？）。问句末尾常用 ke 代替 -kah：Buku ni awak punya ke?（这本书是你的吗？）。这有点像汉语书面语和口语的差别，只是马来语的差别更大。",
+          "口语马来语还用一些小语气词，它们表达的是语气，而不是具体意思。Lah 让话变得委婉或者表示坚持：Jomlah!（走吧！），Tak apalah（算了，没关系）。Kan（对吧，是不是）用来寻求对方同意：Sedap, kan?（好吃吧？）。Pun 常常只是标出故事的下一步：Dia pun cakap ...（于是他就说……）。这些词在友好的交谈中很正常，社会各阶层的人都用。",
+          "Aku（我）和 kau（你）是亲密的人称代词。年龄相仿的好朋友之间这样说，有些年龄相近的兄弟姐妹之间也这样说：Kau nak ikut aku?（你要跟我一起去吗？）。但对长辈、陌生人或顾客用它们就很不礼貌。汉语的“你”用得很广，对陌生人也常说，马来语却要小心选择。Saya（我）任何时候都不会错。Awak（你）适合同辈和比你年轻的人；对长辈或陌生人，要用称呼，比如 encik（先生）、puan（女士，太太）、pak cik（叔叔，大伯）或 mak cik（阿姨，大妈）。这和中国人称呼陌生人“叔叔”“阿姨”的习惯很像。",
+          "写作、工作、给不认识的人发邮件或消息、考试以及任何正式讲话，都要用标准形式。Saya tidak dapat hadir（我无法出席）适合工作邮件，而 Saya tak dapat datang（我来不了）在和同事聊天时就没问题。马来西亚人在两种风格之间自由切换，甚至在同一次谈话中也是这样，所以要学会认出这些简短形式，但写的时候用完整形式。"
+        ],
+        "examples": [
+          {
+            "id": "a2-colloquial-1",
+            "text": "Aku tak tahu dia kat mana.",
+            "translation": "我不知道他在哪儿。",
+            "focus": "kat",
+            "distractors": [
+              "camne",
+              "dah",
+              "je"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-colloquial-2",
+            "text": "Awak nak minum apa?",
+            "translation": "你想喝什么？",
+            "focus": "nak",
+            "distractors": [
+              "kat",
+              "je",
+              "camne"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-colloquial-3",
+            "text": "Saya dah makan tadi.",
+            "translation": "我刚才已经吃过了。",
+            "focus": "dah",
+            "distractors": [
+              "kat",
+              "tu",
+              "camne"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-colloquial-4",
+            "text": "Buku ni awak punya ke?",
+            "translation": "这本书是你的吗？",
+            "focus": "ni",
+            "distractors": [
+              "kat",
+              "dah",
+              "nak"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-colloquial-5",
+            "text": "Camne nak pergi ke stesen LRT dari sini?",
+            "translation": "从这里怎么去轻轨（LRT）站？",
+            "focus": "Camne",
+            "distractors": [
+              "Je",
+              "Tu",
+              "Kat"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-colloquial-6",
+            "text": "Nasi lemak ni sedap, kan?",
+            "translation": "这椰浆饭真好吃，对吧？",
+            "focus": "kan",
+            "distractors": [
+              "nak",
+              "kat",
+              "je"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-colloquial-7",
+            "text": "Saya mohon maaf kerana tidak dapat menghadiri mesyuarat esok.",
+            "translation": "很抱歉，我无法出席明天的会议（用于正式邮件）。",
+            "focus": "tidak",
+            "distractors": [
+              "tak",
+              "tu",
+              "kat"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-colloquial-8",
+            "text": "Kau nak ikut aku pergi pasar malam?",
+            "translation": "你要跟我去夜市吗？（对好朋友说）",
+            "focus": "aku",
+            "distractors": [
+              "kau",
+              "tu",
+              "ni"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "tak",
+          "nak",
+          "dah",
+          "kat",
+          "je",
+          "ni",
+          "tu",
+          "camne",
+          "aku",
+          "kau"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "互相：saling 和 ber-...-an",
+      "lesson": {
+        "id": "a2-reciprocal",
+        "level": "a2",
+        "title": "互相：saling 和 ber-...-an",
+        "summary": "马来语表达“互相”有三种方式：动词前加 saling（saling membantu），ber-...-an 框式结构（bersalaman、berkenalan），以及重叠动词（tolong-menolong）。每次只用其中一种。",
+        "pattern": [
+          "saling + 动词：saling membantu、saling menghormati",
+          "ber- + 词根 + -an：bersalaman、berpelukan、berkenalan",
+          "词根 + meN- 词根：tolong-menolong、kejar-mengejar"
+        ],
+        "body": [
+          "汉语用“互相”或“相互”，马来语最简单的对应方法是在动词前加 saling（互相），位置和汉语的“互相”一样，后面通常是 meN- 动词：Adik-beradik itu saling membantu（那几个兄弟姐妹互相帮助），Kita mesti saling menghormati（我们必须互相尊重）。主语是复数，或者是用 dan（和）连接的两个人。",
+          "一些日常动作使用 ber- + 词根 + -an 的框式结构。Bersalaman（互相握手）来自 salam（问候），berpelukan（互相拥抱）来自 peluk（拥抱），berkenalan（互相认识）来自 kenal（认识）。你还会遇到 berjauhan（相隔很远）和 bersebelahan（并排，相邻）。主语是复数时，意思是相互的：Pasangan itu berpelukan（那对情侣互相拥抱）。主语是单数时，用 dengan（和）引出另一个人：Saya berkenalan dengan Aishah（我认识了阿伊莎），这和汉语“跟……认识”“跟……握手”的说法很像。",
+          "第三种方式是重叠动词：先是词根，然后是连字符，再接同一个词根的 meN- 形式。Tolong-menolong（互相帮助）来自 tolong（帮助），kejar-mengejar（互相追逐）来自 kejar（追），pukul-memukul（互相打）来自 pukul（打）。要加 -i 的动词保留 -i：hormat-menghormati（互相尊重）。这些重叠形式描写一种习惯或一个场面，有点像汉语的“互帮互助”“你追我赶”：Penduduk kampung itu suka tolong-menolong（那个村子的村民喜欢互相帮助），很多固定说法里也有它们。",
+          "这三种方式本身都已经表示“互相”，所以不要叠加使用。Saling membantu 和 bantu-membantu 都正确，但 saling bantu-membantu 把同一个意思说了两遍，马来语老师会把它判为重复。你也会听到 saling berpelukan，但用词严谨的人在这里也会去掉 saling。"
+        ],
+        "examples": [
+          {
+            "id": "a2-reciprocal-1",
+            "text": "Kita mesti saling menghormati walaupun berbeza pendapat.",
+            "translation": "即使意见不同，我们也必须互相尊重。",
+            "focus": "saling",
+            "distractors": [
+              "sendiri",
+              "paling",
+              "masing-masing"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reciprocal-2",
+            "text": "Kedua-dua pemimpin itu bersalaman di hadapan wartawan.",
+            "translation": "两位领导人在记者面前握手。",
+            "focus": "bersalaman",
+            "distractors": [
+              "salaman",
+              "menyalam",
+              "disalam"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reciprocal-3",
+            "text": "Kami berkenalan semasa belajar di universiti.",
+            "translation": "我们是在大学读书时认识的。",
+            "focus": "berkenalan",
+            "distractors": [
+              "kenalan",
+              "mengenalkan",
+              "berkenal"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reciprocal-4",
+            "text": "Penduduk kampung itu suka tolong-menolong.",
+            "translation": "那个村子的村民喜欢互相帮助。",
+            "focus": "tolong-menolong",
+            "distractors": [
+              "pertolongan",
+              "menolong-menolong",
+              "bertolong"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reciprocal-5",
+            "text": "Dua ekor kucing itu kejar-mengejar di halaman rumah.",
+            "translation": "两只猫在院子里互相追逐。",
+            "focus": "kejar-mengejar",
+            "distractors": [
+              "mengejar-mengejar",
+              "terkejar",
+              "pengejar"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reciprocal-6",
+            "text": "Adik-beradik itu saling membantu ketika susah.",
+            "translation": "那几个兄弟姐妹在困难时互相帮助。",
+            "focus": "membantu",
+            "distractors": [
+              "bantu-membantu",
+              "dibantu",
+              "pembantu"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reciprocal-7",
+            "text": "Pasangan itu berpelukan di lapangan terbang sebelum berpisah.",
+            "translation": "那对情侣在机场分别前互相拥抱。",
+            "focus": "berpelukan",
+            "distractors": [
+              "pelukan",
+              "memeluk",
+              "terpeluk"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reciprocal-8",
+            "text": "Saya berkenalan dengan Aishah di majlis kahwin kawan saya.",
+            "translation": "我在朋友的婚礼上认识了阿伊莎。",
+            "focus": "dengan",
+            "distractors": [
+              "kepada",
+              "oleh",
+              "untuk"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "saling",
+          "salam",
+          "peluk",
+          "kenal",
+          "tolong",
+          "kejar",
+          "bantu",
+          "hormat"
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "怎样做：用 dengan 和 secara 构成的副词",
+      "lesson": {
+        "id": "a2-adverbs",
+        "level": "a2",
+        "title": "怎样做：用 dengan 和 secara 构成的副词",
+        "summary": "要说怎样做某事，可以在形容词前加 dengan（dengan cepat），用 secara 表示方式或途径（secara rasmi），或者重叠形容词（perlahan-lahan）。带 dengan 的短语放在动词和宾语后面；重叠形容词也可以放在动词前面。",
+        "pattern": [
+          "动词（+ 宾语）+ dengan + 形容词：menjawab dengan betul",
+          "secara + 形容词：secara rasmi、secara langsung、secara percuma",
+          "重叠：perlahan-lahan、cepat-cepat、baik-baik"
+        ],
+        "body": [
+          "马来语表示动作的方式，是在形容词前面加 dengan（用，以）：dengan cepat（快速地），dengan baik（好好地，很好），dengan teliti（仔细地）。这个短语放在动词后面，有宾语时还要放在宾语后面：Dia menjawab soalan itu dengan betul（她正确地回答了那个问题），Pelajar itu membaca arahan dengan teliti（那个学生仔细地阅读了说明）。这和汉语正好相反：汉语的“仔细地”放在动词前面，马来语的 dengan teliti 却放在动词和宾语的后面。在书面语里这是最稳妥的句型。很多形容词也可以单独放在动词后面，尤其在口语里：Cakap kuat sikit（说大声一点），Dia lari laju（他跑得很快），这有点像汉语“跑得很快”里放在动词后面的补语。",
+          "Secara（以……方式，通过）描述的是动作的方法或正式性质，而不是速度或质量。它在正式马来语、新闻和工作场合很常见：secara rasmi（正式地），secara langsung（直播，直接），secara percuma（免费），secara sukarela（自愿）。Pameran itu dibuka secara rasmi oleh menteri（展览由部长正式宣布开幕）。大致可以这样记：dengan 回答“做得多好、多快”，secara 回答“用什么方式、通过什么途径”。",
+          "重叠形容词是第三种副词，语气常常更柔和或更生动，这和汉语的“慢慢”“好好”很像：perlahan-lahan（慢慢地，轻轻地），cepat-cepat（赶紧，急忙），baik-baik（好好地，小心地），diam-diam（悄悄地，偷偷地）。Jaga diri baik-baik（好好照顾自己）：汉语的“好好”放在动词前面，这里的 baik-baik 却放在后面。这些重叠形式也可以放在动词前面：Dia cepat-cepat menutup pintu（她赶紧关上了门），或者为了效果放在句首：Perlahan-lahan, dia membuka pintu（他慢慢地打开了门）。带 dengan 的短语通常留在动词后面。Secara 短语大多也是这样，但新闻里常把它放在动词前面：Menteri itu secara rasmi membuka pameran（部长正式为展览开幕）。"
+        ],
+        "examples": [
+          {
+            "id": "a2-adverbs-1",
+            "text": "Dia menjawab soalan itu dengan betul.",
+            "translation": "她正确地回答了那个问题。",
+            "focus": "dengan",
+            "distractors": [
+              "oleh",
+              "kepada",
+              "untuk"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-2",
+            "text": "Pameran itu dibuka secara rasmi oleh menteri.",
+            "translation": "展览由部长正式宣布开幕。",
+            "focus": "secara",
+            "distractors": [
+              "oleh",
+              "sangat",
+              "paling"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-3",
+            "text": "Perlawanan akhir itu disiarkan secara langsung di televisyen.",
+            "translation": "决赛在电视上现场直播。",
+            "focus": "langsung",
+            "distractors": [
+              "sedih",
+              "kuat",
+              "melangsungkan"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-4",
+            "text": "Tolong pandu perlahan-lahan, jalan ini licin.",
+            "translation": "请开慢一点，这条路很滑。",
+            "focus": "perlahan-lahan",
+            "distractors": [
+              "perlahan-perlahan",
+              "lahan-lahan",
+              "berlahan"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-5",
+            "text": "Dia cepat-cepat menutup pintu apabila hujan turun.",
+            "translation": "开始下雨时，她赶紧关上了门。",
+            "focus": "cepat-cepat",
+            "distractors": [
+              "cepat-cepatan",
+              "dicepatkan",
+              "kecepatan"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-6",
+            "text": "Pelajar itu membaca arahan dengan teliti.",
+            "translation": "那个学生仔细地阅读了说明。",
+            "focus": "dengan teliti",
+            "distractors": [
+              "teliti dengan",
+              "menteliti"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-7",
+            "text": "Cakap kuat sikit, saya tak dengar.",
+            "translation": "说大声一点，我听不见。",
+            "focus": "kuat",
+            "distractors": [
+              "kekuatan",
+              "menguatkan",
+              "berkuat"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-8",
+            "text": "Jaga diri baik-baik di sana.",
+            "translation": "在那边要好好照顾自己。",
+            "focus": "baik-baik",
+            "distractors": [
+              "kebaikan",
+              "berbaik",
+              "terbaik"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "dengan",
+          "secara",
+          "cepat",
+          "perlahan",
+          "baik",
+          "rasmi",
+          "langsung",
+          "teliti"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "一些、每、大约：beberapa、setiap、kira-kira",
+      "lesson": {
+        "id": "a2-quantity",
+        "level": "a2",
+        "title": "一些、每、大约：beberapa、setiap、kira-kira",
+        "summary": "表示数量的词放在名词前面，名词不重叠：beberapa buku、semua pelajar、setiap hari。Masing-masing 表示“各自”，seluruh 表示“整个”，kira-kira 和 lebih kurang 表示“大约”；separuh、setengah、suku 和 peratus 表示部分。",
+        "pattern": [
+          "beberapa / banyak / semua + 名词（不重叠）：beberapa buku",
+          "setiap hari、masing-masing、seluruh negara",
+          "kira-kira / lebih kurang dua jam；separuh、setengah kilo、suku、30 peratus"
+        ],
+        "body": [
+          "数量词放在名词前面：beberapa（几个，一些），banyak（很多），sedikit（一点，少数；口语说 sikit），semua（所有）和 segala（一切，各种；比较正式）。因为数量词已经表示不止一个，名词就不再重叠：说 beberapa buku（几本书），不说 beberapa buku-buku；说 semua pelajar（所有学生）。这和汉语一样：汉语说“几个学生”，不说“几个学生们”。中间还可以加量词：beberapa orang pelajar（几个学生）。汉语的量词非用不可，马来语的量词在这里可加可不加，beberapa pelajar 也正确。Semua 也可以放在代词后面：mereka semua（他们大家）。Segala 适合正式和抽象的事物：segala usaha（一切努力）。",
+          "Setiap（每，每个）和同样规范的 tiap-tiap（每）后面接单个名词：setiap hari（每天），tiap-tiap pagi（每天早上）。Masing-masing（各自，分别）通常放在名词后面或单独使用：Mereka membawa beg masing-masing（他们各自带了自己的包）。注意位置：汉语的“各自”放在动词前面，masing-masing 却常放在名词后面。Seluruh（整个，全）涵盖一件事物的全部：seluruh negara（全国），seluruh keluarga（全家）。",
+          "表示大约的数字用 kira-kira（大约），lebih kurang（差不多，大约；口语里很常用），或者比较正式的 sekitar（左右）：kira-kira dua jam（大约两个小时）。表示部分时，separuh（一半）用于一个群体或一件东西的一部分：separuh daripada pelajar（一半的学生）。Setengah（半）用于度量和钟点：setengah kilo（半公斤），pukul dua setengah（两点半），词序和汉语的“两点半”一样。不要和 sesetengah（有些）混淆：sesetengah orang（有些人）。Suku（四分之一，一刻）构成 suku jam（一刻钟）和 pukul lapan suku（八点一刻），也和汉语的说法一致。百分比用 peratus（百分之）：30 peratus（百分之三十），数字放在前面，和汉语“百分之三十”的顺序相反。Persen 是印度尼西亚语的说法。"
+        ],
+        "examples": [
+          {
+            "id": "a2-quantity-1",
+            "text": "Saya membeli beberapa buku cerita semalam.",
+            "translation": "我昨天买了几本故事书。",
+            "focus": "buku",
+            "distractors": [
+              "buku-buku",
+              "bukuan"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-quantity-2",
+            "text": "Setiap pagi, ayah berjoging di taman.",
+            "translation": "每天早上，爸爸都在公园里慢跑。",
+            "focus": "Setiap",
+            "distractors": [
+              "Semua",
+              "Masing-masing",
+              "Segala"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-quantity-3",
+            "text": "Para pelajar diminta membawa bekal masing-masing.",
+            "translation": "学生们被要求各自带饭。",
+            "focus": "masing-masing",
+            "distractors": [
+              "setiap",
+              "seluruh",
+              "beberapa"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-quantity-4",
+            "text": "Berita itu tersebar ke seluruh negara.",
+            "translation": "这个消息传遍了全国。",
+            "focus": "seluruh",
+            "distractors": [
+              "masing-masing",
+              "sedikit",
+              "kira-kira"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-quantity-5",
+            "text": "Perjalanan dari Kuala Lumpur ke Ipoh mengambil masa kira-kira dua jam.",
+            "translation": "从吉隆坡到怡保大约要两个小时。",
+            "focus": "kira-kira",
+            "distractors": [
+              "kira",
+              "berkira",
+              "sekira-kira"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-quantity-6",
+            "text": "Saya nak setengah kilo udang, ya.",
+            "translation": "我要半公斤虾，谢谢。",
+            "focus": "setengah",
+            "distractors": [
+              "peratus",
+              "seluruh",
+              "masing-masing"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-quantity-7",
+            "text": "Lebih kurang 30 peratus pekerja syarikat itu bekerja dari rumah.",
+            "translation": "那家公司大约百分之三十的员工在家工作。",
+            "focus": "peratus",
+            "distractors": [
+              "persen",
+              "suku",
+              "separuh"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-quantity-8",
+            "text": "Kelas bermula pada pukul lapan suku.",
+            "translation": "八点一刻上课。",
+            "focus": "suku",
+            "distractors": [
+              "separuh",
+              "peratus",
+              "sukuan"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "beberapa",
+          "sedikit",
+          "banyak",
+          "semua",
+          "segala",
+          "setiap",
+          "masing-masing",
+          "seluruh",
+          "separuh",
+          "setengah",
+          "suku",
+          "peratus"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "前缀 se-：一、和……一样、整个",
+      "lesson": {
+        "id": "a2-se",
+        "level": "a2",
+        "title": "前缀 se-：一、和……一样、整个",
+        "summary": "前缀 se- 是 satu（一）的缩略形式：seorang、sebuah、sehari。加在形容词上表示“和……一样”（setinggi ayah）。加在名词上可以表示“整个”或“同一个”（sekampung、sekelas），se-...-nya 表示“尽可能……”。",
+        "pattern": [
+          "se- + 量词或单位：seorang abang、sebuah kereta、sehari",
+          "se- + 形容词：setinggi ayah、tidak seberat yang saya sangka",
+          "sekampung、sekelas、serumah；sebaik-baiknya、secepat mungkin"
+        ],
+        "body": [
+          "前缀 se- 是缩短了的 satu（一）。它加在量词和时间、度量单位上：seorang abang（一个哥哥），sebuah kereta（一辆车），sehari（一天），seminggu（一个星期），sekali（一次）。这就像汉语的“一个”“一辆”：se- 相当于“一”，后面的 orang、buah 相当于量词。带量词时这是说“一”的正常方法；satu orang abang 听起来很别扭。只有数数或者强调数目时才单独用 satu：satu, dua, tiga。",
+          "加在形容词上，se- 表示“和……一样”，比较的对象直接跟在后面，不需要别的词：Adik saya sudah setinggi ayah（我弟弟已经和爸爸一样高了），Beg ini tidak seberat yang saya sangka（这个包没有我想的那么重）。汉语要说“和……一样高”，马来语只用一个 setinggi。同样的意思也可以用 sama（一样）和 dengan（和）来说：sama besar dengan（和……一样大）。注意词序和汉语相反：汉语把比较对象放在前面（和我的一样大），马来语把它放在后面（sama besar dengan rumah saya）。两种句型只能选一种；sama sebesar 把两种混在一起，是错误的。",
+          "加在名词上，se- 可以表示“整个”，也可以表示“同一个”。Seluruh（整个，遍及）就是这一类的老词：seluruh negara（全国）。Orang sekampung（全村的人，同村人）来自 kampung（村子）。更常见的是表示共有同一个东西，像汉语的“同”：sekelas（同班），serumah（同住一屋），sebaya（同龄）。Kami sekelas dulu（我们以前是同班同学）。",
+          "Se- + 重叠形容词 + -nya 表示“尽可能……”：sebaik-baiknya（尽可能好，以最好的方式），secepat-cepatnya（尽快），selewat-lewatnya（最迟）。另一种常见说法是 se- + 形容词 + mungkin（可能）：secepat mungkin（尽快）。这两种说法在说明和正式请求中都很常见。"
+        ],
+        "examples": [
+          {
+            "id": "a2-se-1",
+            "text": "Saya ada seorang abang dan dua orang kakak.",
+            "translation": "我有一个哥哥和两个姐姐。",
+            "focus": "seorang",
+            "distractors": [
+              "satu",
+              "seekor",
+              "sebuah"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-se-2",
+            "text": "Adik saya sudah setinggi ayah.",
+            "translation": "我弟弟已经和爸爸一样高了。",
+            "focus": "setinggi",
+            "distractors": [
+              "tinggi",
+              "tertinggi",
+              "ketinggian"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-se-3",
+            "text": "Beg ini tidak seberat yang saya sangka.",
+            "translation": "这个包没有我想的那么重。",
+            "focus": "seberat",
+            "distractors": [
+              "berat",
+              "terberat",
+              "keberatan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-se-4",
+            "text": "Kami sekelas semasa di sekolah rendah.",
+            "translation": "我们读小学时是同班同学。",
+            "focus": "sekelas",
+            "distractors": [
+              "kelas",
+              "berkelas",
+              "sekelasnya"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-se-5",
+            "text": "Orang sekampung datang membantu menyediakan majlis perkahwinan itu.",
+            "translation": "全村的人都来帮忙筹备那场婚礼。",
+            "focus": "sekampung",
+            "distractors": [
+              "berkampung",
+              "perkampungan",
+              "pekampung"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-se-6",
+            "text": "Sila hantar borang ini secepat mungkin.",
+            "translation": "请尽快提交这份表格。",
+            "focus": "secepat",
+            "distractors": [
+              "cepat",
+              "tercepat",
+              "kecepatan"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-se-7",
+            "text": "Gunakan masa cuti anda sebaik-baiknya.",
+            "translation": "尽可能充分地利用你的假期。",
+            "focus": "sebaik-baiknya",
+            "distractors": [
+              "kebaikan",
+              "baiknya",
+              "sebaiknya-baik"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-se-8",
+            "text": "Rumah Ali sebesar rumah saya.",
+            "translation": "阿里的房子和我的一样大。",
+            "focus": "sebesar",
+            "distractors": [
+              "sama sebesar",
+              "besar",
+              "terbesar"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "seorang",
+          "sehari",
+          "seluruh",
+          "satu",
+          "sama",
+          "mungkin"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "多久、从什么时候起：selama、sejak、sudah ... lama",
+      "lesson": {
+        "id": "a2-duration",
+        "level": "a2",
+        "title": "多久、从什么时候起：selama、sejak、sudah ... lama",
+        "summary": "Berapa lama? 问“多久”。Selama 表示一段时间（selama dua jam），sejak 表示起点（sejak 2020），sudah + 时间段表示某事已经持续了多久。Lagi dua hari 意思是“再过两天”，... yang lalu 意思是“……以前”。",
+        "pattern": [
+          "Berapa lama? / selama seminggu / sejak tahun 2020",
+          "Saya sudah lima tahun belajar bahasa Jepun.",
+          "lagi dua hari = dua hari lagi（再过两天）；tiga tahun yang lalu（三年前）"
+        ],
+        "body": [
+          "问“多久”说 berapa lama（多久；字面意思是“多少长”）：Berapa lama awak tinggal di Kuching?（你在古晋住了多久？）。回答用 selama（……期间，共……）+ 一段时间：selama dua jam（两个小时），selama seminggu（一个星期）。因为马来语动词没有时态，它可以用于过去、现在，也可以用于计划。汉语也把时长放在动词后面（住了两年），马来语的 selama 短语同样放在后面：Kami bercuti di Sabah selama seminggu（我们在沙巴度假了一个星期）。",
+          "Sejak（自从，从……起）后面要接时间点，不能接一段时间：sejak tahun 2020（从 2020 年起），sejak kecil（从小），sejak pagi（从早上起）。它常和 sudah（已经）连用：Dia sudah bekerja di syarikat itu sejak tahun 2020（她从 2020 年起就在那家公司工作了）。Sejak tiga tahun 是错的，因为三年是一段时间；要说 selama tiga tahun 或 sejak tiga tahun yang lalu。汉语也是这样：说“从三年前起”，不说“从三年起”。",
+          "表示“已经……了多久”，通常用 sudah + 时间段，放在动词前面或后面都可以：Saya sudah lima tahun belajar bahasa Jepun 或 Saya sudah belajar bahasa Jepun selama lima tahun（我已经学了五年日语）。这和汉语“已经学了五年”很像。Sudah lama（很久了）是比较笼统的说法：Saya sudah lama tinggal di sini（我在这里住了很久了）。",
+          "要把事情放在将来，用 lagi（再，还有）加时间段，放在前面或后面都行：Lagi dua hari 或 Dua hari lagi（再过两天），和汉语“再过两天”的“再”一样。表示过去，在时间段后面加 yang lalu（以前）：tiga tahun yang lalu（三年前）。口语里常用 lepas（之后，过去）：dua hari lepas（两天前）；minggu lalu 或 minggu lepas 意思是“上个星期”。"
+        ],
+        "examples": [
+          {
+            "id": "a2-duration-1",
+            "text": "Berapa lama awak tinggal di Kuching?",
+            "translation": "你在古晋住了多久？",
+            "focus": "lama",
+            "distractors": [
+              "sejak",
+              "selama",
+              "bila"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-duration-2",
+            "text": "Kami bercuti di Sabah selama seminggu.",
+            "translation": "我们在沙巴度假了一个星期。",
+            "focus": "selama",
+            "distractors": [
+              "sejak",
+              "semasa",
+              "ketika"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-duration-3",
+            "text": "Dia sudah bekerja di syarikat itu sejak tahun 2020.",
+            "translation": "她从 2020 年起就在那家公司工作了。",
+            "focus": "sejak",
+            "distractors": [
+              "lagi",
+              "lama",
+              "berapa"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-duration-4",
+            "text": "Saya sudah lima tahun belajar bahasa Jepun.",
+            "translation": "我已经学了五年日语。",
+            "focus": "sudah",
+            "distractors": [
+              "sejak",
+              "berapa",
+              "lalu"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-duration-5",
+            "text": "Lagi dua hari, kita akan bercuti ke Pulau Redang.",
+            "translation": "再过两天，我们就要去热浪岛度假了。",
+            "focus": "Lagi",
+            "distractors": [
+              "Sejak",
+              "Lama",
+              "Lalu"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-duration-6",
+            "text": "Kami berpindah ke Shah Alam tiga tahun yang lalu.",
+            "translation": "我们三年前搬到了莎阿南。",
+            "focus": "lalu",
+            "distractors": [
+              "lagi",
+              "lama",
+              "sejak"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "lama",
+          "selama",
+          "sejak",
+          "sudah",
+          "lagi",
+          "lalu",
+          "lepas",
+          "berapa"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "-nya 的多种用法",
+      "lesson": {
+        "id": "a2-nya",
+        "level": "a2",
+        "title": "-nya 的多种用法",
+        "summary": "词尾 -nya 表示“他的、她的、它的”（bukunya），起到类似“这个、那个”的指代作用（Harganya mahal），在动词或介词后面代替“他、她”（melihatnya、untuknya），还构成常用副词，如 rupanya、nampaknya、sebenarnya 和 biasanya。",
+        "pattern": [
+          "bukunya（他或她的书）；Harganya mahal.（价钱很贵。）",
+          "Saya melihatnya. / Hadiah ini untuknya.",
+          "rupanya, nampaknya, sebenarnya, biasanya / Apa namanya?"
+        ],
+        "body": [
+          "词尾 -nya 是 dia（他，她）的连写形式，第一个用法是表示所属：bukunya（他的书，她的书），rumahnya（他的家，她的家）。注意它放在名词后面，和汉语“他的书”的顺序正好相反。它也用于事物和动物，相当于“它的”：Kucing itu, ekornya panjang（那只猫，尾巴很长）。和汉语口语里的“tā”一样，-nya 不区分男女，指谁要看上下文；口语里想说清楚时，buku dia（她的书）也同样常用。",
+          "第二个用法有点像汉语里的“这个”“那个”，或者干脆不用翻译出来。名词加 -nya 可以指对话中已经提到的东西：Baju itu cantik, tetapi harganya mahal（那件衣服很漂亮，但是价格很贵）。在问句里这种用法到处都是：Berapa harganya?（多少钱？），Apa namanya?（这个叫什么？或者：他叫什么名字？）。在口语里，-nya 加在形容词上构成感叹：Comelnya!（好可爱啊！）。",
+          "第三，-nya 作宾语，代替“他、她、它”。它连写在动词后面：Saya melihatnya（我看见了他），或者连写在介词后面：untuknya（给她），kepadanya（对他，给他），dengannya（和它，用它）。这是 saya melihat dia 的书面说法，大多数人口头上说的是后者。在介词 di（在）、ke（到）和 dari（从）后面不能直接加 -nya，而要说 padanya（对他，在他身上），kepadanya（给他），daripadanya（从他那里）或 di dalamnya（在里面）。",
+          "最后，-nya 构成一组你会经常听到的句子副词：rupanya（原来），nampaknya（看来，看样子），sebenarnya（其实），biasanya（通常，平时），agaknya（大概，我想）。它们通常放在句首：Rupanya, dia orang Korea（原来她是韩国人），Biasanya saya bangun pukul enam（我通常六点起床）。"
+        ],
+        "examples": [
+          {
+            "id": "a2-nya-1",
+            "text": "Ali tertinggal begnya di dalam bas.",
+            "translation": "阿里把他的包落在巴士上了。",
+            "focus": "begnya",
+            "distractors": [
+              "beg-nya",
+              "nyabeg",
+              "begdia"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-nya-2",
+            "text": "Baju itu cantik, tetapi harganya sangat mahal.",
+            "translation": "那件衣服很漂亮，但价格非常贵。",
+            "focus": "harganya",
+            "distractors": [
+              "harga-nya",
+              "dia harga",
+              "harganyakah"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-nya-3",
+            "text": "Saya sudah lama tidak melihatnya.",
+            "translation": "我已经很久没见到他了。",
+            "focus": "melihatnya",
+            "distractors": [
+              "melihat-nya",
+              "nyamelihat",
+              "melihatdia"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-nya-4",
+            "text": "Saya membeli hadiah ini untuknya.",
+            "translation": "这份礼物是我给她买的。",
+            "focus": "untuknya",
+            "distractors": [
+              "untuk-nya",
+              "nya untuk",
+              "untukdia"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-nya-5",
+            "text": "Saya ingatkan dia orang Jepun. Rupanya, dia orang Korea.",
+            "translation": "我以为她是日本人。原来她是韩国人。",
+            "focus": "Rupanya",
+            "distractors": [
+              "Rupa",
+              "Merupakan",
+              "Berupa"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-nya-6",
+            "text": "Biasanya saya bangun pukul enam pagi.",
+            "translation": "我通常早上六点起床。",
+            "focus": "Biasanya",
+            "distractors": [
+              "Membiasakan",
+              "Biasakah",
+              "Dibiasakan"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-nya-7",
+            "text": "Nampaknya hujan akan turun petang ini.",
+            "translation": "看样子今天下午要下雨。",
+            "focus": "Nampaknya",
+            "distractors": [
+              "Kenampakan",
+              "Dinampak",
+              "Nampakkah"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-nya-8",
+            "text": "Comelnya kucing ini! Apa namanya?",
+            "translation": "这只猫好可爱！它叫什么名字？",
+            "focus": "namanya",
+            "distractors": [
+              "nama-nya",
+              "dia nama",
+              "namakah"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "-nya",
+          "rupanya",
+          "nampaknya",
+          "sebenarnya",
+          "biasanya",
+          "agaknya"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "请求、邀请、提议：jemput、mari、boleh tak",
+      "lesson": {
+        "id": "a2-want-to-do",
+        "level": "a2",
+        "title": "请求、邀请、提议：jemput、mari、boleh tak",
+        "summary": "Jemput 表示邀请（Jemput masuk），mari 和 jom 意思是“我们……吧”，boleh tak 用来请人帮忙，apa kata 提出建议，nak tak 或 mahu tak 用来问对方要不要。婉拒用 tak apa，说“不用”用 tak payah 或 tak usah。",
+        "pattern": [
+          "Jemput masuk. / Mari kita pergi. / Jom makan!",
+          "Boleh tak awak tolong saya? / Apa kata kita ...? / Awak nak tak ...?",
+          "Tak apa, terima kasih. / Tak payah. / Tak usah."
+        ],
+        "body": [
+          "Jemput（请，邀请）是欢迎或招待别人时热情又礼貌的说法，相当于汉语的“请”：Jemput masuk（请进），Jemput makan（请吃，别客气），Jemput datang ke rumah terbuka kami（欢迎来我们家参加 rumah terbuka；这是节日期间敞开家门、招待亲友邻里的聚会，不是汉语说的“开放日”）。Mari（来，我们……吧）邀请别人和你一起做某事，什么场合都适用：Mari kita mulakan（我们开始吧）。Jom（走吧，来吧）是它在日常口语里的说法，全马来西亚都听得到：Jom makan!（去吃饭吧！）。",
+          "请别人做某事，在 boleh（可以，能）后面加 tak（不）：Boleh tak awak tolong saya?（你能不能帮帮我？）。这和汉语“能不能”“可不可以”的正反问结构几乎一样。书面语里则用 Bolehkah 开头。提出计划时，用 apa kata（不如，要不；字面意思是“说什么”）开头：Apa kata kita tengok wayang malam ini?（不如我们今晚去看电影吧？）。要提供东西或问对方想要什么，用 nak tak 或 mahu tak（要不要）：Awak nak tak teh tarik?（你要不要来杯拉茶？），Awak mahu tak saya hantar balik?（要不要我送你回家？）。",
+          "马来西亚人出于礼貌，常常会先推辞一次，所以主人可能会问两遍，这和中国人做客时的客气推辞有点像。最委婉的拒绝是 tak apa（没关系，不用了）加 terima kasih（谢谢）：Tak apa, terima kasih. Saya sudah kenyang（不用了，谢谢。我已经饱了）。Tak payah（不用）和 tak usah（不用，不必麻烦）告诉别人不必做某事：Tak payah bawa apa-apa（什么都不用带）。正式马来语说 tidak perlu（没有必要）。加上 lah 语气更委婉：Tak payahlah。"
+        ],
+        "examples": [
+          {
+            "id": "a2-want-to-do-1",
+            "text": "Jemput masuk, jangan malu-malu.",
+            "translation": "请进，别拘束。",
+            "focus": "Jemput",
+            "distractors": [
+              "Mahu",
+              "Kata",
+              "Payah"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-want-to-do-2",
+            "text": "Jom kita pergi makan nasi kandar!",
+            "translation": "我们去吃扁担饭（nasi kandar）吧！",
+            "focus": "Jom",
+            "distractors": [
+              "Jemput",
+              "Payah",
+              "Kata"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-want-to-do-3",
+            "text": "Boleh tak awak tolong angkat barang-barang ini?",
+            "translation": "你能不能帮忙搬一下这些东西？",
+            "focus": "tak",
+            "distractors": [
+              "mari",
+              "jom",
+              "usah"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-want-to-do-4",
+            "text": "Apa kata kita tengok wayang malam ini?",
+            "translation": "不如我们今晚去看电影吧？",
+            "focus": "kata",
+            "distractors": [
+              "cakap",
+              "bilang",
+              "sebut"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-want-to-do-5",
+            "text": "Awak mahu tak saya hantar balik?",
+            "translation": "要不要我送你回家？",
+            "focus": "mahu",
+            "distractors": [
+              "jemput",
+              "payah",
+              "usah"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-want-to-do-6",
+            "text": "Tak apa, terima kasih. Saya sudah kenyang.",
+            "translation": "不用了，谢谢。我已经饱了。",
+            "focus": "Tak apa",
+            "distractors": [
+              "Apa kata",
+              "Jemput",
+              "Jom"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-want-to-do-7",
+            "text": "Tak payah bawa apa-apa, kami dah sediakan semuanya.",
+            "translation": "什么都不用带，我们都准备好了。",
+            "focus": "payah",
+            "distractors": [
+              "kata",
+              "jemput",
+              "mari"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-want-to-do-8",
+            "text": "Mari kita mulakan mesyuarat ini.",
+            "translation": "我们开始这次会议吧。",
+            "focus": "Mari",
+            "distractors": [
+              "Jemput",
+              "Payah",
+              "Kata"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "jemput",
+          "mari",
+          "jom",
+          "boleh",
+          "kata",
+          "mahu",
+          "payah",
+          "usah"
+        ]
+      }
+    }
+  ]
+}

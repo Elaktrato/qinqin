@@ -1,0 +1,1528 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 21,
+      "label": "제1조건문: If it rains, we will stay at home",
+      "lesson": {
+        "id": "a2-first-conditional",
+        "level": "a2",
+        "title": "제1조건문(First Conditional): If it rains, we'll stay at home",
+        "summary": "미래에 실제로 일어날 수 있는 일에 써요: if + 현재시제, 결과를 나타내는 주절에는 will + 동사원형. if절에는 will을 쓰지 않아요. unless는 ‘~하지 않으면’이에요. 반드시 일어날 일에는 when, 일어날 수도 있는 일에는 if를 써요.",
+        "pattern": [
+          "If + 현재시제, will + 동사원형: If it rains, we'll stay at home.",
+          "will + 동사원형 + if + 현재시제: We'll stay at home if it rains.",
+          "unless = if not (~하지 않으면): You won't pass unless you study."
+        ],
+        "body": [
+          "제1조건문(First Conditional)은 미래에 정말 일어날 수 있는 일과 그 결과를 말할 때 써요: If it rains tomorrow, we'll stay at home (내일 비가 오면 우리는 집에 있을 거예요). 문장은 두 부분으로 되어 있어요. 조건을 나타내는 if절에는 현재시제(Present Simple)를 써요: if it rains, if I see him, if you don't hurry. 결과를 나타내는 주절에는 will + 동사원형을 쓰고, 보통 'll로 줄여요: we'll stay, I'll tell him (그에게 말해 줄게요), you'll miss the bus (버스를 놓칠 거예요). 부정은 won't예요: If you don't hurry, you won't catch the train (서두르지 않으면 기차를 못 탈 거예요).",
+          "가장 흔한 실수는 if절에 will을 넣는 거예요. 조건이 미래의 일이라도 if절에는 will을 쓰지 않아요. If I see Tom, I'll tell him (톰을 보면 말해 줄게요)이 맞고, If I will see Tom은 틀려요. 한국어도 사실 같아요. ‘톰을 보면’이라고 하지 ‘톰을 볼 거면’이라고 하지 않잖아요. 반대로 주절에는 will이 꼭 필요해요. 한국어에서는 ‘보면 말해요’처럼 현재형으로 미래를 말하기도 하지만, 영어에서는 I'll tell him이라고 해요. would도 이 문장에는 맞지 않아요. would는 가능성이 낮거나 상상하는 상황에 쓰고, 나중 과에서 배워요.",
+          "두 부분의 순서는 바꿔도 돼요. if절이 앞에 오면 쉼표를 찍어요: If the shop is closed, I'll go to the supermarket (가게가 문을 닫았으면 슈퍼마켓에 갈 거예요). if절이 뒤에 오면 보통 쉼표를 쓰지 않아요: I'll go to the supermarket if the shop is closed. 한국어에서는 조건이 거의 항상 앞에 오지만, 영어에서는 뒤에 오는 경우도 아주 많아요. 의문문도 가능해요: What will you do if the shop is closed? (가게가 문을 닫았으면 어떻게 할 거예요?)",
+          "unless는 if not, 즉 ‘~하지 않으면’이라는 뜻이에요: You won't pass the exam unless you study harder (더 열심히 공부하지 않으면 시험에 통과하지 못할 거예요). unless 뒤의 문장은 긍정으로 써요. unless you study가 맞고 unless you don't study는 틀려요. 또 하나 주의할 점이 있어요. 한국어의 ‘-면’은 영어의 두 단어에 해당해요. 일어날 수도 있고 안 일어날 수도 있는 일에는 if를 써요 (If I have time, I'll come, 시간이 있으면 갈게요). 반드시 일어나고 시점만 정해지지 않은 일에는 when을 써요: When I get home, I'll call you (집에 도착하면 전화할게요). when 뒤에도 will을 쓰지 않아요."
+        ],
+        "examples": [
+          {
+            "id": "a2-first-conditional-1",
+            "text": "If it rains tomorrow, we'll stay at home.",
+            "translation": "내일 비가 오면 우리는 집에 있을 거예요.",
+            "focus": "rains",
+            "distractors": [
+              "will rain",
+              "rained",
+              "rain"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-first-conditional-2",
+            "text": "If I see Tom, I'll tell him.",
+            "translation": "톰을 보면 말해 줄게요.",
+            "focus": "see",
+            "distractors": [
+              "will see",
+              "saw",
+              "sees"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-first-conditional-3",
+            "text": "If you don't hurry, you'll miss the bus.",
+            "translation": "서두르지 않으면 버스를 놓칠 거예요.",
+            "focus": "you'll miss",
+            "distractors": [
+              "you would miss",
+              "you missed",
+              "you will missed"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-first-conditional-4",
+            "text": "You won't pass the exam unless you study harder.",
+            "translation": "더 열심히 공부하지 않으면 시험에 통과하지 못할 거예요.",
+            "focus": "unless",
+            "distractors": [
+              "except",
+              "without",
+              "if not"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-first-conditional-5",
+            "text": "What will you do if the shop is closed?",
+            "translation": "가게가 문을 닫았으면 어떻게 할 거예요?",
+            "focus": "is",
+            "distractors": [
+              "will be",
+              "would be",
+              "be"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-first-conditional-6",
+            "text": "She'll be really happy if you send her a card.",
+            "translation": "카드를 보내 주면 그녀가 정말 기뻐할 거예요.",
+            "focus": "send",
+            "distractors": [
+              "will send",
+              "sent",
+              "sends"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-first-conditional-7",
+            "text": "I'll call you when I get home.",
+            "translation": "집에 도착하면 전화할게요.",
+            "focus": "get",
+            "distractors": [
+              "will get",
+              "got",
+              "gets"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "if",
+          "unless",
+          "will",
+          "rain"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "관계절: The man who lives next door",
+      "lesson": {
+        "id": "a2-relative-clauses",
+        "level": "a2",
+        "title": "관계절: the man who lives next door, the book I bought",
+        "summary": "제한적 관계절은 어떤 사람이나 사물을 말하는지 알려 줘요: 사람은 who, 사물은 which, 둘 다 that, 장소는 where, 소유는 whose. 관계대명사가 목적어이면 생략할 수 있어요 (the book I bought). 쉼표도, 대명사 반복도 없어요.",
+        "pattern": [
+          "사람 + who / that: the man who lives next door; 사물 + which / that: the bus that goes to the station",
+          "장소 + where: the café where we met; 소유 + whose: a friend whose sister is a pilot",
+          "목적어: the book (that) I bought, the book I bought it은 틀림"
+        ],
+        "body": [
+          "관계절은 명사를 더 자세히 설명하는 절이에요. 이 과에서는 제한적 관계절(defining relative clause)을 배워요. 어떤 사람이나 사물을 말하는지 정해 주는 절이라서, 없으면 문장의 뜻이 분명하지 않아요. 한국어에서는 꾸미는 말이 명사 앞에 오고 관계대명사가 없어요: ‘옆집에 사는 남자’. 영어에서는 명사가 먼저 오고, 그 뒤에 관계대명사와 절이 와요: The man who lives next door is a doctor (옆집에 사는 남자는 의사예요). who는 사람, which는 사물과 동물에 쓰고, that은 둘 다에 쓸 수 있으며 말할 때 아주 많이 써요: the bus that goes to the station (역으로 가는 버스). 장소에는 where를 써요: the café where we first met (우리가 처음 만난 카페). whose는 소유를 나타내요: a friend whose sister is a pilot (여자 형제가 조종사인 친구). whose를 who is의 줄임말인 who's와 헷갈리지 마세요.",
+          "what을 관계대명사로 쓰는 것도 흔한 실수예요. ‘우리가 본 것’의 ‘것’ 때문에 what을 떠올리기 쉽지만, 앞에 명사가 있으면 what을 쓸 수 없어요. the film what we saw는 틀리고, the film that we saw나 the film which we saw가 맞아요. what은 앞에 명사가 없을 때만 쓰고 ‘~하는 것’이라는 뜻이에요: What you said is true (말씀하신 게 사실이에요).",
+          "관계대명사가 관계절의 주어이면 반드시 있어야 해요: Do you know anyone who speaks Japanese? (일본어 할 줄 아는 사람 알아요?) 한국어에는 관계대명사가 없어서 anyone speaks Japanese처럼 who를 빼먹기 쉬우니 조심하세요. 관계대명사가 목적어이면, 즉 뒤에 I나 we 같은 다른 주어가 오면 생략할 수 있고, 영국 사람들은 대화에서 아주 자주 생략해요: the book I bought yesterday (내가 어제 산 책), the film we saw (우리가 본 영화). 중요한 점: 관계대명사가 이미 목적어 역할을 하므로 it이나 him으로 목적어를 다시 쓰면 안 돼요. the man who I met이 맞고 the man who I met him은 틀려요. the film we saw가 맞고 the film we saw it은 틀려요.",
+          "제한적 관계절 앞에는 쉼표를 쓰지 않아요: The woman who lives upstairs is a nurse (위층에 사는 여자는 간호사예요). 영어에서 쉼표를 쓰면 그 절이 덧붙이는 정보일 뿐이라는 뜻이 되고, 그때는 that을 쓸 수 없어요. 그러니 이런 문장에서는 쉼표를 빼세요."
+        ],
+        "examples": [
+          {
+            "id": "a2-relative-clauses-1",
+            "text": "The man who lives next door is a doctor.",
+            "translation": "옆집에 사는 남자는 의사예요.",
+            "focus": "who",
+            "distractors": [
+              "which",
+              "what",
+              "whose"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-relative-clauses-2",
+            "text": "Is this the bus that goes to the station?",
+            "translation": "이게 역으로 가는 버스예요?",
+            "focus": "that",
+            "distractors": [
+              "what",
+              "who",
+              "where"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-relative-clauses-3",
+            "text": "That's the café where we first met.",
+            "translation": "저기가 우리가 처음 만난 카페예요.",
+            "focus": "where",
+            "distractors": [
+              "which",
+              "who",
+              "what"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-relative-clauses-4",
+            "text": "I've got a friend whose sister is a pilot.",
+            "translation": "저는 여자 형제가 조종사인 친구가 있어요.",
+            "focus": "whose",
+            "distractors": [
+              "who's",
+              "who",
+              "which"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-relative-clauses-5",
+            "text": "The film we saw last night was brilliant.",
+            "translation": "어젯밤에 우리가 본 영화는 정말 멋졌어요.",
+            "focus": "we saw",
+            "distractors": [
+              "we saw it",
+              "what we saw",
+              "which we saw it"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-relative-clauses-6",
+            "text": "Do you know anyone who speaks Japanese?",
+            "translation": "일본어 할 줄 아는 사람 알아요?",
+            "focus": "who speaks",
+            "distractors": [
+              "speaks",
+              "who speak",
+              "which speaks"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-relative-clauses-7",
+            "text": "Here's the key which opens the back door.",
+            "translation": "뒷문을 여는 열쇠 여기 있어요.",
+            "focus": "which",
+            "distractors": [
+              "who",
+              "where",
+              "what"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "who",
+          "which",
+          "that",
+          "where",
+          "whose"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "used to: I used to play football",
+      "lesson": {
+        "id": "a2-used-to",
+        "level": "a2",
+        "title": "used to: I used to play football (예전에는 ~했어요)",
+        "summary": "used to + 동사원형은 지금은 더 이상 그렇지 않은 과거의 습관과 상태를 나타내요: I used to smoke. 의문문과 부정문은 did로 만들어요: Did you use to...? I didn't use to... 현재에는 used to가 없어요. 현재시제를 쓰고, 흔히 usually와 함께 써요.",
+        "pattern": [
+          "used to + 동사원형: I used to smoke. There used to be a cinema here.",
+          "의문문과 부정문: Did you use to live here? We didn't use to have a car.",
+          "현재: I usually get up at seven (I use to는 틀림)"
+        ],
+        "body": [
+          "used to + 동사원형은 예전에는 규칙적으로 그랬지만 지금은 아니라는 뜻이에요: I used to smoke, but I stopped five years ago (예전에는 담배를 피웠는데 5년 전에 끊었어요). 한국어로는 ‘예전에는 ~했어요’, ‘~하곤 했어요’나 ‘피웠었어요’의 ‘-었었-’처럼 지금은 끊어진 과거를 나타내는 표현에 가까워요. 영어에서는 used to 자체에 이 뜻이 들어 있어요. 반복된 행동에도 쓰고 (I used to play football, 예전에는 축구를 했어요), 상태에도 써요 (She used to be very shy, 그녀는 예전에 무척 수줍음이 많았어요). there와 함께: There used to be a cinema in our street (예전에는 우리가 사는 거리에 영화관이 있었어요). 발음은 /ˈjuːs tə/예요. 동사 use처럼 z 소리가 아니라 s 소리로 내고, ‘유즈드 투’처럼 끝에 모음을 붙이지 마세요.",
+          "의문문과 부정문은 did로 만들어요. did가 이미 과거를 나타내므로 그 뒤에는 d 없이 use를 써요: Did you use to live in Manchester? (예전에 맨체스터에 살았어요?), We didn't use to have a car (예전에는 우리 집에 차가 없었어요). Did you used to라고 쓴 것도 자주 보이지만, 수업과 정확한 영어에서는 use가 맞아요. 이런 문장은 모두 과거시제(Past Simple)로도 말할 수 있어요: I played football when I was young. used to는 지금은 끝난 습관이라는 점을 더 강조할 뿐이에요.",
+          "used to는 과거에만 있어요. 현재의 습관에는 현재시제를 쓰고, 흔히 usually (보통)와 함께 써요: These days I usually get up at seven (요즘은 보통 7시에 일어나요). I use to get up at seven은 틀려요. 또 used to를 be used to + -ing (~에 익숙하다, I'm used to getting up early)와 헷갈리지 마세요. 이건 다른 구조이고 나중 과에서 배워요. 그래서 I was used to smoke는 두 가지 면에서 틀려요."
+        ],
+        "examples": [
+          {
+            "id": "a2-used-to-1",
+            "text": "I used to smoke, but I stopped five years ago.",
+            "translation": "예전에는 담배를 피웠는데 5년 전에 끊었어요.",
+            "focus": "used to",
+            "distractors": [
+              "use to",
+              "was used to",
+              "usually"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-used-to-2",
+            "text": "Did you use to live in Manchester?",
+            "translation": "예전에 맨체스터에 살았어요?",
+            "focus": "use",
+            "distractors": [
+              "used",
+              "using",
+              "uses"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-used-to-3",
+            "text": "We didn't use to have a car.",
+            "translation": "예전에는 우리 집에 차가 없었어요.",
+            "focus": "use",
+            "distractors": [
+              "used",
+              "uses",
+              "using"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-used-to-4",
+            "text": "There used to be a cinema in our street.",
+            "translation": "예전에는 우리가 사는 거리에 영화관이 있었어요.",
+            "focus": "used to be",
+            "distractors": [
+              "was used to be",
+              "use to be",
+              "used to being"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-used-to-5",
+            "text": "When I was a child, I used to spend every summer on my grandparents' farm.",
+            "translation": "어렸을 때 저는 여름마다 할아버지 할머니의 농장에서 지냈어요.",
+            "focus": "used to spend",
+            "distractors": [
+              "use to spend",
+              "was used to spend",
+              "used to spending"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-used-to-6",
+            "text": "These days I usually get up at seven.",
+            "translation": "요즘은 보통 7시에 일어나요.",
+            "focus": "usually",
+            "distractors": [
+              "use to",
+              "used to",
+              "am used to"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-used-to-7",
+            "text": "She used to be very shy, but now she loves parties.",
+            "translation": "그녀는 예전에는 무척 수줍음이 많았는데, 지금은 파티를 정말 좋아해요.",
+            "focus": "used to be",
+            "distractors": [
+              "was used to be",
+              "use to be",
+              "is used to be"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "use",
+          "usually",
+          "smoke"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "구동사: get up, turn on",
+      "lesson": {
+        "id": "a2-phrasal-verbs",
+        "level": "a2",
+        "title": "구동사(Phrasal Verbs): get up, turn on, look after",
+        "summary": "구동사는 동사에 up, on, off 같은 조사(particle)가 붙어 새로운 뜻이 되는 표현이에요: get up, look for, give up. 많은 구동사는 명사를 조사 앞이나 뒤에 둘 수 있지만, 대명사는 항상 가운데에 와요: turn it on. 떼어 쓸 수 없는 것도 있어요: look after the children.",
+        "pattern": [
+          "동사 + 조사: get up, give up, find out, look for, look after",
+          "떼어 쓸 수 있음: turn the light on / turn on the light, 하지만 turn it on만 가능",
+          "떼어 쓸 수 없음: look after the children, look for them"
+        ],
+        "body": [
+          "구동사(phrasal verb)는 동사와 up, down, on, off, out, for 같은 조사(particle)로 이루어져요. 여기서 조사는 부사나 전치사를 말하고, 한국어 조사처럼 명사 뒤에 붙는 것이 아니라 동사 뒤에 와요. 합쳐지면 각 단어만 보고는 짐작하기 어려운 뜻이 되는 경우가 많아요: give up (포기하다, 끊다), find out (알아내다), look after (돌보다), pick up (데리러 가다). 구동사는 영국의 일상 영어 어디에나 있고, 더 격식 있는 한 단어 동사보다 훨씬 자주 써요: He gave up smoking (그는 담배를 끊었어요), Can you find out when the train leaves? (기차가 언제 출발하는지 알아봐 줄래요?) 구동사는 한 단어처럼 통째로, 항상 예문과 함께 외우세요. 자주 쓰는 것으로 get up (일어나다), turn on (켜다), put on (입다), take off (벗다)가 있어요.",
+          "목적어를 갖는 구동사 중 많은 것은 떼어 쓸 수 있어요. 명사 목적어는 조사 앞에도 뒤에도 올 수 있어요. Turn the light on과 turn on the light (불 켜 주세요)는 둘 다 맞고, Take your shoes off와 Take off your shoes (신발 벗으세요)도 둘 다 맞아요. 하지만 목적어가 it, them, him, you 같은 대명사이면 반드시 동사와 조사 사이에 와야 해요: Turn it on이 맞고 turn on it은 틀려요. Put it on (그거 입으세요)이 맞고 put on it은 틀려요. I'll pick you up (데리러 갈게요)이 맞고 I'll pick up you는 틀려요. 이게 구동사에서 가장 흔한 실수예요.",
+          "떼어 쓸 수 없는 구동사도 있어요. 이때는 목적어가 대명사여도 항상 조사 뒤에 와요. look after (돌보다)와 look for (찾다)가 여기에 속해요: My grandmother looks after the children (할머니가 아이들을 돌봐 주세요), I'm looking for my glasses (안경을 찾고 있어요), Can you help me look for them? 이 경우 조사는 사실 전치사예요. 떼어 쓸 수 있는지는 사전에 나와 있어요. for, after, into가 붙은 것은 대부분 떼어 쓸 수 없어요. 목적어 없이 주로 쓰는 구동사도 있어요: get up (일어나다), wake up (잠에서 깨다), go out (외출하다)."
+        ],
+        "examples": [
+          {
+            "id": "a2-phrasal-verbs-1",
+            "text": "The TV is too loud. Can you turn it down?",
+            "translation": "TV 소리가 너무 커요. 좀 줄여 줄래요?",
+            "focus": "turn it down",
+            "distractors": [
+              "turn down it",
+              "it turn down",
+              "turn it under"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-phrasal-verbs-2",
+            "text": "I've lost my glasses. Can you help me look for them?",
+            "translation": "안경을 잃어버렸어요. 찾는 것 좀 도와줄래요?",
+            "focus": "for",
+            "distractors": [
+              "up",
+              "out",
+              "on"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-phrasal-verbs-3",
+            "text": "Here's your coat. Put it on, it's freezing outside.",
+            "translation": "여기 코트요. 입으세요, 밖이 엄청 추워요.",
+            "focus": "Put it on",
+            "distractors": [
+              "Put on it",
+              "Puts it on",
+              "On put it"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-phrasal-verbs-4",
+            "text": "My grandmother looks after the children on Fridays.",
+            "translation": "금요일마다 할머니가 아이들을 돌봐 주세요.",
+            "focus": "looks after the children",
+            "distractors": [
+              "looks the children after",
+              "looks after of the children"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-phrasal-verbs-5",
+            "text": "He gave up smoking last year.",
+            "translation": "그는 작년에 담배를 끊었어요.",
+            "focus": "gave up",
+            "distractors": [
+              "gave off",
+              "gave out",
+              "gave in"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-phrasal-verbs-6",
+            "text": "Can you find out when the next train leaves?",
+            "translation": "다음 기차가 언제 출발하는지 알아봐 줄래요?",
+            "focus": "find out",
+            "distractors": [
+              "find up",
+              "found out",
+              "find off"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-phrasal-verbs-7",
+            "text": "I'll pick you up at the station at eight.",
+            "translation": "8시에 역으로 데리러 갈게요.",
+            "focus": "pick you up",
+            "distractors": [
+              "pick up you",
+              "you pick up",
+              "pick you on"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-phrasal-verbs-8",
+            "text": "Take your shoes off before you come in, please.",
+            "translation": "들어오기 전에 신발을 벗어 주세요.",
+            "focus": "off",
+            "distractors": [
+              "of",
+              "out",
+              "down"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "get",
+          "turn",
+          "put",
+          "look",
+          "give",
+          "find",
+          "pick",
+          "take"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "into, out of, across: 이동",
+      "lesson": {
+        "id": "a2-prepositions-movement",
+        "level": "a2",
+        "title": "이동을 나타내는 전치사: into, out of, across, through, past",
+        "summary": "이동을 나타내는 전치사는 방향을 보여 줘요: to, into, out of, onto, across, through, along, past, up, down, over, towards. go home과 come home에는 to가 없어요. 도시와 나라에는 arrive in, 건물과 장소에는 arrive at을 쓰고, arrive to는 쓰지 않아요.",
+        "pattern": [
+          "to (~로, ~에), into (~ 안으로), out of (~ 밖으로), onto (~ 위로)",
+          "across (가로질러), through (~을 통과해), along (~을 따라), past (~을 지나), towards (~ 쪽으로)",
+          "go home (to 없음); arrive in London, arrive at the hotel; get on / off the bus, get in / out of the car"
+        ],
+        "body": [
+          "이동을 나타내는 전치사는 어디로, 어떤 길로 움직이는지를 말해요. to는 ‘~로, ~에’예요: go to school (학교에 가다), fly to Spain (비행기로 스페인에 가다). into는 ‘~ 안으로’예요: He jumped into the pool (그는 수영장에 뛰어들었어요). out of는 그 반대인 ‘~ 밖으로’예요: She took her phone out of her bag (그녀는 가방에서 휴대폰을 꺼냈어요). onto는 ‘~ 위로’예요: The cat jumped onto the sofa (고양이가 소파 위로 뛰어올랐어요). across는 한쪽에서 다른 쪽으로 ‘가로질러’예요: walk across the bridge (다리를 건너다). through는 무언가의 ‘안을 통과해’예요: The train goes through a tunnel (기차가 터널을 통과해요). along은 ‘~을 따라’예요: walk along the river (강을 따라 걷다). past는 ‘~을 지나서’예요: go past the church (교회를 지나가다). pass의 과거형인 passed와 철자를 헷갈리지 마세요. 그 밖에 up (위로), down (아래로), over (~ 너머로), towards (~ 쪽으로)가 있어요.",
+          "한국어에서는 ‘에’, ‘로’ 같은 조사와 ‘들어가다, 나오다, 건너다, 지나가다’ 같은 동사가 방향을 나타내요. 영어에서는 동사는 go, walk, jump처럼 간단하고, 방향은 전치사가 맡아요. 또 장소에는 in, on을 쓰고, 안으로 들어가거나 위로 올라가는 움직임에는 into, onto를 써요. 다만 get, put, jump 같은 동사 뒤에서는 일상적으로 in이나 on으로도 움직임을 나타내요: get in the car (차에 타다), put it in the fridge (냉장고에 넣다). home은 특별해요. go, come, get 뒤에서 home에는 전치사를 쓰지 않아요. 한국어로는 ‘집에 가요’라고 하지만 I'm going home (집에 가요)이고, What time did you get home? (몇 시에 집에 왔어요?)이에요. 방향으로 I'm going to home이나 at home이라고 하면 틀려요. at home은 ‘집에서, 집에 있는’, 즉 있는 곳을 나타내요.",
+          "arrive (도착하다)에는 go to처럼 방향을 생각하더라도 to를 쓰지 않아요. 한국어의 ‘에 도착하다’를 그대로 옮기면 안 돼요. 도시와 나라에는 arrive in을 써요: What time did you arrive in London? (런던에 몇 시에 도착했어요?) 건물, 역, 공항 같은 장소에는 arrive at을 써요: We arrived at the hotel just before midnight (우리는 자정 직전에 호텔에 도착했어요). 탈것은 한국어에서는 모두 ‘타다, 내리다’지만, 영어에서는 탈것에 따라 달라요. 안에서 서거나 걸어 다닐 수 있는 버스, 기차, 비행기, 배와, 위에 올라타는 자전거에는 get on과 get off를 써요: Get off the bus at the next stop (다음 정류장에서 버스에서 내리세요). 승용차와 택시는 안에 앉아 있으므로 get in과 get out of를 써요: Get in the car, we're late! (차에 타요, 늦었어요!)"
+        ],
+        "examples": [
+          {
+            "id": "a2-prepositions-movement-1",
+            "text": "He jumped into the pool.",
+            "translation": "그는 수영장에 뛰어들었어요.",
+            "focus": "into",
+            "distractors": [
+              "onto",
+              "to",
+              "in to"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositions-movement-2",
+            "text": "She took her phone out of her bag.",
+            "translation": "그녀는 가방에서 휴대폰을 꺼냈어요.",
+            "focus": "out of",
+            "distractors": [
+              "out",
+              "off",
+              "from out"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositions-movement-3",
+            "text": "I'm tired. I'm going home.",
+            "translation": "피곤해요. 집에 갈게요.",
+            "focus": "going home",
+            "distractors": [
+              "going to home",
+              "going at home",
+              "going in home"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositions-movement-4",
+            "text": "What time did you arrive in London?",
+            "translation": "런던에 몇 시에 도착했어요?",
+            "focus": "in",
+            "distractors": [
+              "to",
+              "on",
+              "onto"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositions-movement-5",
+            "text": "We arrived at the hotel just before midnight.",
+            "translation": "우리는 자정 직전에 호텔에 도착했어요.",
+            "focus": "at",
+            "distractors": [
+              "to",
+              "on",
+              "into"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositions-movement-6",
+            "text": "Get off the bus at the next stop.",
+            "translation": "다음 정류장에서 버스에서 내리세요.",
+            "focus": "off",
+            "distractors": [
+              "out",
+              "down",
+              "away"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositions-movement-7",
+            "text": "Get in the car, we're late!",
+            "translation": "차에 타요, 늦었어요!",
+            "focus": "in",
+            "distractors": [
+              "on",
+              "onto",
+              "up"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositions-movement-8",
+            "text": "Walk across the bridge and go past the church.",
+            "translation": "다리를 건너서 교회를 지나가세요.",
+            "focus": "past",
+            "distractors": [
+              "passed",
+              "pass",
+              "over"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "into",
+          "across",
+          "through",
+          "along",
+          "past",
+          "arrive",
+          "home"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "all, every, each와 both",
+      "lesson": {
+        "id": "a2-all-every-each",
+        "level": "a2",
+        "title": "all, every, each와 both: 모든, 각각의, 둘 다",
+        "summary": "every는 단수와 함께 써요 (every day, every child). all은 복수나 셀 수 없는 명사와 함께 써요 (all children, all day = 하루 종일). each는 하나하나를 강조해요 (each of them). both는 ‘둘 다’예요. all과 both는 be동사 뒤, 일반동사 앞에 와요: They are all here, We both like jazz.",
+        "pattern": [
+          "every / each + 단수: every child, each room has; all + 복수: all the shops are",
+          "each of / both of / all of + the, my, them: each of the students, both of them",
+          "위치: They are all here. We both like jazz."
+        ],
+        "body": [
+          "every와 all은 둘 다 ‘모든’이라는 뜻이지만 함께 쓰는 형태가 달라요. every는 단수 명사, 단수 동사와 함께 써요 (every two weeks, 2주마다처럼 숫자와 쓸 때만 복수가 와요): Every child in the class has got a tablet (반의 모든 아이가 태블릿을 가지고 있어요). 한국어의 ‘모든 아이’는 복수 표시가 없어서 all children과 every child 중 무엇이든 될 수 있지만, 영어에서는 every 뒤에 꼭 단수를 써요. all은 복수 명사나 셀 수 없는 명사와 함께 써요: All the shops are closed on Sunday (일요일에는 모든 가게가 문을 닫아요). every children이나 all child라는 말은 없어요. 시간 표현에서 조심하세요. every day는 ‘매일’, all day는 ‘하루 종일’이에요: Yesterday I was in bed all day with a cold (어제는 감기 때문에 하루 종일 침대에 누워 있었어요). all morning (오전 내내), all week (일주일 내내)도 마찬가지예요.",
+          "each (각각의)는 every와 비슷하지만, 무리의 구성원 하나하나를 강조하고, 흔히 작은 무리에 써요: Each room has its own bathroom (방마다 전용 욕실이 있어요). each도 단수와 함께 써요. the, my, these나 대명사 앞에서는 of가 필요해요: each of the students, each of them (그들 각자). every는 이렇게 쓸 수 없어요. every of them은 틀리고, every one of them이나 그냥 each of them이라고 해요.",
+          "both는 ‘둘 다’이고 언제나 정확히 둘을 가리켜요: I've got two sisters, and both of them live in Leeds (저는 여자 형제가 둘 있는데, 둘 다 리즈에 살아요). both of는 them, us, the, my 앞에 오고, the와 my 앞에서는 of를 빼도 돼요: both my sisters. 셋 이상이면 all을 써요. all과 both는 주어 뒤에 올 수도 있어요. 이때는 be동사와 조동사 뒤, 일반동사 앞에 와요: They are all here (모두 여기 있어요), We both like jazz (우리는 둘 다 재즈를 좋아해요). 일반동사만 있는 문장에서는 한국어의 ‘우리는 둘 다 재즈를 좋아해요’처럼 주어 바로 뒤에 두면 돼요. Both we like jazz처럼 대명사 주어 앞에 두거나 We like both jazz처럼 동사 뒤에 두면 틀려요."
+        ],
+        "examples": [
+          {
+            "id": "a2-all-every-each-1",
+            "text": "Every child in the class has got a tablet.",
+            "translation": "반의 모든 아이가 태블릿을 가지고 있어요.",
+            "focus": "Every child",
+            "distractors": [
+              "All child",
+              "Every children",
+              "All the child"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-all-every-each-2",
+            "text": "All the shops are closed on Sunday.",
+            "translation": "일요일에는 모든 가게가 문을 닫아요.",
+            "focus": "All",
+            "distractors": [
+              "Every",
+              "Each"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-all-every-each-3",
+            "text": "Yesterday I was in bed all day with a cold.",
+            "translation": "어제는 감기 때문에 하루 종일 침대에 누워 있었어요.",
+            "focus": "all day",
+            "distractors": [
+              "every day",
+              "all the days",
+              "whole day"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-all-every-each-4",
+            "text": "The teacher spoke to each of the students.",
+            "translation": "선생님은 학생 한 명 한 명과 이야기했어요.",
+            "focus": "each of",
+            "distractors": [
+              "every of",
+              "each",
+              "every"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-all-every-each-5",
+            "text": "We both like jazz.",
+            "translation": "우리는 둘 다 재즈를 좋아해요.",
+            "focus": "We both like",
+            "distractors": [
+              "Both we like",
+              "We like both"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-all-every-each-6",
+            "text": "They are all here now, so we can start.",
+            "translation": "이제 모두 왔으니까 시작해도 돼요.",
+            "focus": "all",
+            "distractors": [
+              "every",
+              "each of",
+              "whole"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-all-every-each-7",
+            "text": "I've got two sisters, and both of them live in Leeds.",
+            "translation": "저는 여자 형제가 둘 있는데, 둘 다 리즈에 살아요.",
+            "focus": "both of them",
+            "distractors": [
+              "both them",
+              "all of them",
+              "them both of"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-all-every-each-8",
+            "text": "Each room has its own bathroom.",
+            "translation": "방마다 전용 욕실이 있어요.",
+            "focus": "has",
+            "distractors": [
+              "have",
+              "are having"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "all",
+          "every",
+          "each",
+          "both"
+        ]
+      }
+    },
+    {
+      "row": 27,
+      "label": "before, after, when, until, while",
+      "lesson": {
+        "id": "a2-time-clauses",
+        "level": "a2",
+        "title": "시간을 나타내는 절: before, after, when, until, while, as soon as",
+        "summary": "before, after, when, while, until, as soon as 뒤에서는 미래의 일이라도 will이 아니라 현재시제를 써요: after I finish. until은 ‘~까지 계속’, by는 ‘늦어도 ~까지’예요. during 뒤에는 명사, while 뒤에는 절이 와요.",
+        "pattern": [
+          "when / before / after / until / as soon as + 현재시제, will은 주절에",
+          "until five (5시까지 계속) / by five (늦어도 5시까지)",
+          "during + 명사: during the film; while + 절: while you were out"
+        ],
+        "body": [
+          "시간을 나타내는 절은 before (~하기 전에), after (~한 후에), when (~할 때, ~하면), while (~하는 동안), until이나 till (~할 때까지), as soon as (~하자마자)로 시작해요. 미래의 일을 말할 때도 이 절에는 will이 아니라 현재시제를 써요. if와 똑같아요: I'll call you as soon as I get to the airport (공항에 도착하자마자 전화할게요), After we finish dinner, we'll watch a film (저녁을 다 먹고 나서 영화를 볼 거예요), Brush your teeth before you go to bed (자기 전에 이를 닦으세요). 한국어도 ‘도착하자마자’, ‘자기 전에’처럼 이런 절에 미래 표현을 넣지 않으니 같은 감각으로 생각하면 돼요. will은 주절에만 와요. if절처럼 시간을 나타내는 절도 앞이나 뒤에 올 수 있고, 앞에 오면 쉼표를 찍어요.",
+          "한국어로는 until과 by가 둘 다 ‘까지’지만 뜻이 달라요. until (또는 till)은 어떤 시점까지 계속 이어진다는 뜻이에요: I'll be here until five (5시까지 여기 있을게요), Wait here until I come back (제가 돌아올 때까지 여기서 기다리세요). by는 ‘늦어도 ~까지’, 그 시점보다 늦지 않게라는 뜻이에요: Please send me the report by Friday (금요일까지 보고서를 보내 주세요). 한국어로 ‘늦어도 ~까지’라고 바꿔 말할 수 있으면 by가 맞아요. Send it until Friday는 한국어 ‘까지’ 때문에 자주 하는 실수예요.",
+          "during과 while도 둘 다 ‘~ 동안’이지만, during은 전치사라서 명사와 함께 써요: I fell asleep during the film (영화 보다가 잠들었어요). while은 접속사라서 주어와 동사가 있는 절을 이끌어요: Somebody called while you were out (외출하신 동안 누가 전화했어요). 그래서 while the film이나 during you were out은 틀려요."
+        ],
+        "examples": [
+          {
+            "id": "a2-time-clauses-1",
+            "text": "I'll call you as soon as I get to the airport.",
+            "translation": "공항에 도착하자마자 전화할게요.",
+            "focus": "get",
+            "distractors": [
+              "will get",
+              "got",
+              "am getting"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-clauses-2",
+            "text": "Wait here until I come back.",
+            "translation": "제가 돌아올 때까지 여기서 기다리세요.",
+            "focus": "until",
+            "distractors": [
+              "by",
+              "during",
+              "while"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-clauses-3",
+            "text": "Please send me the report by Friday.",
+            "translation": "금요일까지 보고서를 보내 주세요.",
+            "focus": "by",
+            "distractors": [
+              "until",
+              "till",
+              "during"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-clauses-4",
+            "text": "I fell asleep during the film.",
+            "translation": "영화 보다가 잠들었어요.",
+            "focus": "during",
+            "distractors": [
+              "while",
+              "for",
+              "when"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-clauses-5",
+            "text": "Somebody called while you were out.",
+            "translation": "외출하신 동안 누가 전화했어요.",
+            "focus": "while",
+            "distractors": [
+              "during",
+              "until",
+              "by"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-clauses-6",
+            "text": "Brush your teeth before you go to bed.",
+            "translation": "자기 전에 이를 닦으세요.",
+            "focus": "go",
+            "distractors": [
+              "will go",
+              "went",
+              "goes"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-clauses-7",
+            "text": "After we finish dinner, we'll watch a film.",
+            "translation": "저녁을 다 먹고 나서 영화를 볼 거예요.",
+            "focus": "finish",
+            "distractors": [
+              "will finish",
+              "finished",
+              "finishes"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "before",
+          "after",
+          "until",
+          "while",
+          "during",
+          "soon"
+        ]
+      }
+    },
+    {
+      "row": 28,
+      "label": "a few, a little, few, little",
+      "lesson": {
+        "id": "a2-few-little",
+        "level": "a2",
+        "title": "a few, a little, few, little: 몇몇, 조금, 거의 없는",
+        "summary": "a few는 복수와, a little은 셀 수 없는 명사와 함께 써요. 둘 다 ‘몇몇, 조금’이고 긍정적으로 들려요. a 없이 few와 little만 쓰면 ‘거의 없는, 부족한’이라는 부정적인 뜻이에요. 대화에서는 a bit of를 많이 써요. quite a few는 ‘꽤 많은’이에요.",
+        "pattern": [
+          "a few + 복수 (몇몇): a few questions; a little + 셀 수 없는 명사 (조금): a little milk",
+          "a 없는 few / little = 거의 없는, 부족한: very few people, very little time",
+          "a bit of + 셀 수 없는 명사 (구어): a bit of Spanish; quite a few = 꽤 많은"
+        ],
+        "body": [
+          "few와 little은 둘 다 적은 양을 나타내요. few는 셀 수 있는 명사의 복수와, little은 셀 수 없는 명사와 함께 써요: a few questions (질문 몇 개), a few minutes (몇 분), 하지만 a little milk (우유 조금), a little time (시간 조금). many와 much를 구별하는 것과 같은 원리예요. 한국어로 ‘몇 개, 몇 분, 몇 명’처럼 ‘몇’을 붙일 수 있으면 대개 a few이고, ‘조금, 약간’이 어울리면 a little이에요. 한국어의 ‘조금’은 ‘사과 조금’처럼 셀 수 있는 것에도 쓰지만, 영어에서는 셀 수 있는 것에 a little을 쓰지 않아요.",
+          "관사 a 하나가 뜻을 바꿔요. a few와 a little은 긍정적이에요. 많지는 않지만 그래도 있다는 뜻이에요: Don't worry, we've still got a few minutes (걱정 마세요, 아직 몇 분 있어요). a 없는 few와 little은 부정적이에요. 거의 없다, 부족하다는 뜻으로 한국어의 ‘거의 없다’에 가까워요: Very few people came to the party (파티에 온 사람이 거의 없었어요), We've got very little time, so let's hurry (시간이 거의 없으니까 서둘러요). few와 little만 쓰면 조금 격식 있게 들려서, 대화에서는 보통 very와 함께 쓰거나 not many, not much라고 해요.",
+          "영국 사람들은 말할 때 a little 대신 a bit of를 아주 자주 써요: I speak a bit of Spanish (저는 스페인어를 조금 해요), Can I have a bit of cake? (케이크 조금 먹어도 돼요?) 이때 of가 꼭 있어야 하고, a bit Spanish는 틀려요. quite a few는 생각과 달리 ‘꽤 많은’이라는 뜻이에요: There are quite a few good restaurants near here (이 근처에 괜찮은 식당이 꽤 많아요)."
+        ],
+        "examples": [
+          {
+            "id": "a2-few-little-1",
+            "text": "Can I ask you a few questions?",
+            "translation": "몇 가지 질문해도 될까요?",
+            "focus": "a few",
+            "distractors": [
+              "a little",
+              "few",
+              "a bit"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-few-little-2",
+            "text": "Would you like a little milk in your tea?",
+            "translation": "차에 우유 조금 넣어 드릴까요?",
+            "focus": "a little",
+            "distractors": [
+              "a few",
+              "little",
+              "few"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-few-little-3",
+            "text": "Very few people came to the party.",
+            "translation": "파티에 온 사람이 거의 없었어요.",
+            "focus": "few",
+            "distractors": [
+              "little",
+              "a few",
+              "less"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-few-little-4",
+            "text": "We've got very little time, so let's hurry.",
+            "translation": "시간이 거의 없으니까 서둘러요.",
+            "focus": "little",
+            "distractors": [
+              "few",
+              "a little",
+              "less"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-few-little-5",
+            "text": "I speak a bit of Spanish.",
+            "translation": "저는 스페인어를 조금 해요.",
+            "focus": "a bit of",
+            "distractors": [
+              "a bit",
+              "a few",
+              "few"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-few-little-6",
+            "text": "There are quite a few good restaurants near here.",
+            "translation": "이 근처에 괜찮은 식당이 꽤 많아요.",
+            "focus": "quite a few",
+            "distractors": [
+              "quite a little",
+              "quite few",
+              "quite little"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-few-little-7",
+            "text": "Don't worry, we've still got a few minutes before the train leaves.",
+            "translation": "걱정 마세요, 기차가 출발하기 전까지 아직 몇 분 있어요.",
+            "focus": "a few",
+            "distractors": [
+              "few",
+              "a little",
+              "little"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "few",
+          "little",
+          "bit",
+          "quite"
+        ]
+      }
+    },
+    {
+      "row": 29,
+      "label": "the red one, the new ones",
+      "lesson": {
+        "id": "a2-one-ones",
+        "level": "a2",
+        "title": "one과 ones: the red one, the brown ones",
+        "summary": "one과 ones는 셀 수 있는 명사를 반복하지 않으려고 그 자리에 쓰는 말이에요. 특히 형용사나 this, that, which 뒤에 써요: I prefer the brown ones. 셀 수 없는 명사에는 one을 쓰지 않아요: I like white wine more than red.",
+        "pattern": [
+          "the / a + 형용사 + one (단수) / ones (복수): a new one, the brown ones",
+          "this one, that one, which one: Which one is yours?",
+          "셀 수 없는 명사에는 one 없음: white wine or red, red one은 틀림"
+        ],
+        "body": [
+          "한국어에서는 ‘검은 신발은 별로예요. 갈색 게 더 좋아요’처럼 ‘것(거)’을 써서 명사를 반복하지 않아요. 영어의 one과 ones가 바로 이 ‘것’ 역할을 해요. 셀 수 있는 명사라면 the, a, this 뒤에 형용사만 혼자 둘 수 없어서, 명사를 반복하지 않으려면 one (단수)이나 ones (복수)를 넣어요: I don't like the black shoes. I prefer the brown ones (검은 신발은 마음에 안 들어요. 갈색 게 더 좋아요). My old phone was slow, so I bought a new one (예전 휴대폰이 느려서 새 걸 샀어요). ‘새 거’는 a new one이고 a new는 틀려요. 복수 명사를 가리킬 때는 one이 아니라 ones를 쓰는 것도 잊지 마세요.",
+          "one은 this, that, which 뒤에도 와요: Do you want this cake or that one? (이 케이크 먹을래요, 아니면 저거 먹을래요?), There are three bags here. Which one is yours? (여기 가방이 세 개 있어요. 어느 게 본인 거예요?) 복수에서는 보통 these, those를 ones 없이 쓰지만, which ones는 흔히 써요. a 뒤에서는 형용사가 있을 때 one을 써요 (a clean one, 깨끗한 것). 형용사가 없으면 그냥 one이라고 해요: Have you got a pen? Yes, I've got one (펜 있어요? 네, 하나 있어요).",
+          "one은 셀 수 있는 명사만 대신해요. 한국어의 ‘것’은 무엇에나 쓸 수 있지만, wine, milk, bread, music 같은 셀 수 없는 명사에는 one을 쓰지 않고 형용사만 둬요: I like white wine more than red (저는 레드 와인보다 화이트 와인이 더 좋아요). 와인은 셀 수 없으니 red one은 틀려요. 형용사 없이 숫자 뒤에서도 보통 one을 쓰지 않아요: I've got two (두 개 있어요). my one 대신 보통 mine이라고 해요: It's mine (그건 제 거예요)."
+        ],
+        "examples": [
+          {
+            "id": "a2-one-ones-1",
+            "text": "I don't like the black shoes. I prefer the brown ones.",
+            "translation": "검은 신발은 마음에 안 들어요. 갈색 게 더 좋아요.",
+            "focus": "brown ones",
+            "distractors": [
+              "brown",
+              "brown one",
+              "brown them"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-one-ones-2",
+            "text": "These cups are dirty. Can you get me a clean one?",
+            "translation": "이 컵들은 더러워요. 깨끗한 걸로 하나 갖다줄래요?",
+            "focus": "a clean one",
+            "distractors": [
+              "a clean",
+              "clean one",
+              "a clean it"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-one-ones-3",
+            "text": "There are three bags here. Which one is yours?",
+            "translation": "여기 가방이 세 개 있어요. 어느 게 본인 거예요?",
+            "focus": "one",
+            "distractors": [
+              "ones",
+              "it",
+              "this"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-one-ones-4",
+            "text": "I like white wine more than red.",
+            "translation": "저는 레드 와인보다 화이트 와인이 더 좋아요.",
+            "focus": "than red",
+            "distractors": [
+              "than red one",
+              "than red ones"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-one-ones-5",
+            "text": "My old phone was slow, so I bought a new one.",
+            "translation": "예전 휴대폰이 느려서 새 걸 샀어요.",
+            "focus": "a new one",
+            "distractors": [
+              "a new",
+              "new one",
+              "a new ones"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-one-ones-6",
+            "text": "Do you want this cake or that one?",
+            "translation": "이 케이크 먹을래요, 아니면 저거 먹을래요?",
+            "focus": "that one",
+            "distractors": [
+              "that ones",
+              "those one",
+              "that it"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-one-ones-7",
+            "text": "These apples are nice, but the green ones are sweeter.",
+            "translation": "이 사과들도 맛있지만, 초록색 게 더 달아요.",
+            "focus": "green ones",
+            "distractors": [
+              "green",
+              "green one",
+              "green apple"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "one"
+        ]
+      }
+    },
+    {
+      "row": 30,
+      "label": "bored일까 boring일까?",
+      "lesson": {
+        "id": "a2-adjectives-ed-ing",
+        "level": "a2",
+        "title": "-ed와 -ing로 끝나는 형용사: bored일까 boring일까?",
+        "summary": "-ed로 끝나는 형용사는 사람이 어떻게 느끼는지 (I'm bored, 심심해요), -ing로 끝나는 형용사는 그 느낌을 일으키는 것을 나타내요 (The film is boring, 영화가 지루해요). 형용사 여러 개는 정해진 순서로 써요: 의견, 크기, 나이, 색깔, 재료.",
+        "pattern": [
+          "-ed: 사람이 느끼는 감정: bored, interested, tired, excited, surprised",
+          "-ing: 그 감정을 일으키는 것: boring, interesting, tiring, exciting, surprising",
+          "순서: 의견, 크기, 나이, 색깔, 재료: a nice little old wooden box"
+        ],
+        "body": [
+          "감정을 나타내는 많은 동사에는 형용사가 두 개 있어요. -ed로 끝나는 형용사는 사람이 어떻게 느끼는지를 나타내요: I'm bored (심심해요, 지루해요), We were very surprised (우리는 무척 놀랐어요), The kids are so excited (아이들이 잔뜩 들떠 있어요). -ing로 끝나는 형용사는 그 감정을 일으키는 사물이나 사람을 나타내요: The film was boring (영화가 지루했어요), It was a long, tiring journey (길고 피곤한 여행이었어요). 다른 짝으로 interested와 interesting (관심 있는, 흥미로운), tired와 tiring (피곤한, 피곤하게 하는), excited와 exciting (들뜬, 신나는)이 있어요.",
+          "한국어의 ‘지루하다’는 ‘영화가 지루해요’와 ‘저 지루해요’에 똑같이 쓰여서, 한국어 화자는 I'm bored를 말하려다 I'm boring이라고 하기 쉬워요. 하지만 I'm boring은 ‘저는 지루한 사람이에요’라는 뜻이라서, 자기 자신에 대해 하고 싶은 말은 아닐 거예요. 마찬가지로 Are you interested in history? (역사에 관심 있어요?)가 맞고 Are you interesting in history는 틀려요. 기억하는 방법: 사람의 감정에는 -ed를 써요. 사람에게 -ing를 쓰면 그 사람이 다른 사람에게 어떤 느낌을 주는지를 말하는 거예요.",
+          "명사 앞에 형용사가 여러 개 오면 영어에서는 정해진 순서를 따라요. 먼저 의견 (nice, beautiful, lovely), 그다음 크기 (big, little), 나이 (old, new), 색깔 (red, black), 재료 (wooden, glass) 순이에요. 그래서 a nice little old wooden box (멋지고 작은 오래된 나무 상자), He bought a beautiful old wooden table (그는 아름다운 오래된 나무 탁자를 샀어요)이라고 해요. 원어민은 이 순서를 따로 생각하지 않지만, 순서가 다르면 바로 어색하게 들려요. 일상에서는 형용사를 두세 개보다 많이 쓰는 일이 드물어요."
+        ],
+        "examples": [
+          {
+            "id": "a2-adjectives-ed-ing-1",
+            "text": "The film was so boring that I fell asleep.",
+            "translation": "영화가 너무 지루해서 잠이 들었어요.",
+            "focus": "boring",
+            "distractors": [
+              "bored",
+              "boredom"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adjectives-ed-ing-2",
+            "text": "I'm so bored. Shall we go for a walk?",
+            "translation": "너무 심심해요. 우리 산책 갈래요?",
+            "focus": "bored",
+            "distractors": [
+              "boring",
+              "boredom"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adjectives-ed-ing-3",
+            "text": "Are you interested in history?",
+            "translation": "역사에 관심 있어요?",
+            "focus": "interested",
+            "distractors": [
+              "interesting",
+              "interest"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adjectives-ed-ing-4",
+            "text": "It was a long, tiring journey.",
+            "translation": "길고 피곤한 여행이었어요.",
+            "focus": "tiring",
+            "distractors": [
+              "tired",
+              "tiredly"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adjectives-ed-ing-5",
+            "text": "We were very surprised to see him.",
+            "translation": "그를 보고 우리는 무척 놀랐어요.",
+            "focus": "surprised",
+            "distractors": [
+              "surprising",
+              "surprise"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adjectives-ed-ing-6",
+            "text": "The kids are so excited about the holiday.",
+            "translation": "아이들은 휴가 생각에 잔뜩 들떠 있어요.",
+            "focus": "excited",
+            "distractors": [
+              "exciting",
+              "excite"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adjectives-ed-ing-7",
+            "text": "He bought a beautiful old wooden table.",
+            "translation": "그는 아름다운 오래된 나무 탁자를 샀어요.",
+            "focus": "beautiful old wooden",
+            "distractors": [
+              "wooden old beautiful",
+              "old beautiful wooden",
+              "beautiful wooden old"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "bored",
+          "boring",
+          "interested",
+          "interesting",
+          "tired",
+          "excited",
+          "surprised"
+        ]
+      }
+    }
+  ]
+}

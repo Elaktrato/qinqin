@@ -1,0 +1,1528 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 21,
+      "label": "第一条件句：If it rains, we will stay at home",
+      "lesson": {
+        "id": "a2-first-conditional",
+        "level": "a2",
+        "title": "第一条件句：If it rains, we'll stay at home",
+        "summary": "用于将来真实可能发生的情况：if 从句用一般现在时，另一部分用 will + 动词原形。if 从句里不用 will。unless 的意思是“如果不，除非”。肯定会发生的事用 when，只是可能发生的事用 if。",
+        "pattern": [
+          "If + 一般现在时，will + 动词原形：If it rains, we'll stay at home.",
+          "will + 动词原形 + if + 一般现在时：We'll stay at home if it rains.",
+          "unless = if not（如果不，除非）：You won't pass unless you study."
+        ],
+        "body": [
+          "第一条件句（first conditional）用来说将来真的可能发生的事，以及它带来的结果：If it rains tomorrow, we'll stay at home（如果明天下雨，我们就待在家里）。句子分两部分。if 从句表示条件，用一般现在时（Present Simple）：if it rains、if I see him（如果我见到他）、if you don't hurry（如果你不快点）。注意第三人称单数要加 -s：if it rains，不是 if it rain。主句表示结果，用 will + 动词原形，通常缩写成 'll：we'll stay、I'll tell him（我会告诉他）、you'll miss the bus（你会错过公交车）。否定用 won't：If you don't hurry, you won't catch the train（如果你不快点，就赶不上火车了）。中文说“下雨”不需要主语，英语一定要有 it：if it rains，不能说 if rains。",
+          "最重要的错误：if 从句里不用 will，即使条件是将来的事。要说 If I see Tom, I'll tell him（如果我见到汤姆，我就告诉他），不说 If I will see Tom。中文动词没有时态变化，“如果我见到他”看不出是现在还是将来，所以很多人觉得英语里既然是将来，就该加 will。但英语的规则是：将来的意思只放在主句里，if 从句用一般现在时。反过来，主句一定要有 will：中文说“我就告诉他”，英语要说 I'll tell him，不能只说 I tell him。would 也不用在这种句子里；would 用于不太可能或想象中的情况，后面的课再讲。",
+          "两部分的顺序可以互换。if 从句在前时，中间加逗号：If the shop is closed, I'll go to the supermarket（如果那家店关门了，我就去超市）。if 从句在后时，一般不加逗号：I'll go to the supermarket if the shop is closed。中文的“如果”通常放在句首，英语则常把 if 从句放在后面，这两种顺序你都要会。也可以用来提问：What will you do if the shop is closed?（如果那家店关门了，你怎么办？）",
+          "unless 的意思是 if not，也就是“如果不”或“除非”：You won't pass the exam unless you study harder（除非你更加努力地学习，否则考试通不过）。unless 后面的句子用肯定形式：unless you study，不说 unless you don't study。和中文“除非你更加努力”一样，否定的意思已经包含在 unless 里了。还要分清 if（如果）和 when（等……，……的时候）。只是可能发生的事用 if（If I have time, I'll come：如果我有时间，我就来）。肯定会发生、只是时间不确定的事用 when：When I get home, I'll call you（等我到家了，就给你打电话）。when 后面也不用 will。"
+        ],
+        "examples": [
+          {
+            "id": "a2-first-conditional-1",
+            "text": "If it rains tomorrow, we'll stay at home.",
+            "translation": "如果明天下雨，我们就待在家里。",
+            "focus": "rains",
+            "distractors": [
+              "will rain",
+              "rained",
+              "rain"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-first-conditional-2",
+            "text": "If I see Tom, I'll tell him.",
+            "translation": "如果我见到汤姆，我就告诉他。",
+            "focus": "see",
+            "distractors": [
+              "will see",
+              "saw",
+              "sees"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-first-conditional-3",
+            "text": "If you don't hurry, you'll miss the bus.",
+            "translation": "如果你不快点，就赶不上公交车了。",
+            "focus": "you'll miss",
+            "distractors": [
+              "you would miss",
+              "you missed",
+              "you will missed"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-first-conditional-4",
+            "text": "You won't pass the exam unless you study harder.",
+            "translation": "除非你更加努力地学习，否则考试通不过。",
+            "focus": "unless",
+            "distractors": [
+              "except",
+              "without",
+              "if not"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-first-conditional-5",
+            "text": "What will you do if the shop is closed?",
+            "translation": "如果那家店关门了，你怎么办？",
+            "focus": "is",
+            "distractors": [
+              "will be",
+              "would be",
+              "be"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-first-conditional-6",
+            "text": "She'll be really happy if you send her a card.",
+            "translation": "如果你给她寄一张卡片，她一定会非常高兴。",
+            "focus": "send",
+            "distractors": [
+              "will send",
+              "sent",
+              "sends"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-first-conditional-7",
+            "text": "I'll call you when I get home.",
+            "translation": "等我到家了，就给你打电话。",
+            "focus": "get",
+            "distractors": [
+              "will get",
+              "got",
+              "gets"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "if",
+          "unless",
+          "will",
+          "rain"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "定语从句：The man who lives next door",
+      "lesson": {
+        "id": "a2-relative-clauses",
+        "level": "a2",
+        "title": "定语从句：the man who lives next door, the book I bought",
+        "summary": "限制性定语从句说明指的是哪个人或哪样东西：人用 who，物用 which，两者都可用 that，地点用 where，所属关系用 whose。关系代词作宾语时可以省略（the book I bought）。不加逗号，也不重复代词。",
+        "pattern": [
+          "人 + who / that：the man who lives next door；物 + which / that：the bus that goes to the station",
+          "地点 + where：the café where we met；所属 + whose：a friend whose sister is a pilot",
+          "作宾语：the book (that) I bought，不说 the book I bought it"
+        ],
+        "body": [
+          "定语从句用来进一步说明一个名词。本课讲限制性定语从句（defining relative clauses）：它说明指的是哪个人或哪样东西，没有它句子就不清楚。The man who lives next door is a doctor（住在隔壁的那个人是医生）。最大的区别是位置：中文的修饰语放在名词前面，用“的”连接（住在隔壁的那个人）；英语的定语从句放在名词后面（the man who lives next door）。从句由关系代词引导：who 用于人，which 用于物和动物，that 人和物都可以用，在口语里非常常见：the bus that goes to the station（去车站的那辆公交车）。地点用 where：the café where we first met（我们第一次见面的那家咖啡馆）。whose（……的）表示所属：a friend whose sister is a pilot（一个姐姐是飞行员的朋友）。不要把 whose 和 who's 弄混，两者读音相同，但 who's 是 who is 的缩写。",
+          "what 不能用作关系代词。The film what we saw 是错的，正确的是 the film that we saw 或 the film which we saw。what 前面不能有名词，它本身的意思是“……的东西，……的事”：What you said is true（你说的是对的）。",
+          "关系代词在从句里作主语时，一定不能省略：Do you know anyone who speaks Japanese?（你认识会说日语的人吗？）不能说 anyone speaks Japanese。关系代词作宾语时，也就是后面跟着从句自己的主语（如 I、we），可以省略，英国人在口语里经常省略：the book I bought yesterday（我昨天买的书）、the film we saw（我们看的那部电影）。这种结构和中文“我买的书”很像，只是英语放在名词后面。注意：关系代词已经代替了宾语，所以不能再用 it 或 him 重复一次。要说 the man who I met，不说 the man who I met him；要说 the film we saw，不说 the film we saw it。",
+          "限制性定语从句在英语里不加逗号：The woman who lives upstairs is a nurse（住在楼上的那位女士是护士）。如果加了逗号，从句就只是补充说明，这时也不能再用 that。所以这类句子不要加逗号。"
+        ],
+        "examples": [
+          {
+            "id": "a2-relative-clauses-1",
+            "text": "The man who lives next door is a doctor.",
+            "translation": "住在隔壁的那个人是医生。",
+            "focus": "who",
+            "distractors": [
+              "which",
+              "what",
+              "whose"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-relative-clauses-2",
+            "text": "Is this the bus that goes to the station?",
+            "translation": "这是去车站的那辆公交车吗？",
+            "focus": "that",
+            "distractors": [
+              "what",
+              "who",
+              "where"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-relative-clauses-3",
+            "text": "That's the café where we first met.",
+            "translation": "那就是我们第一次见面的那家咖啡馆。",
+            "focus": "where",
+            "distractors": [
+              "which",
+              "who",
+              "what"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-relative-clauses-4",
+            "text": "I've got a friend whose sister is a pilot.",
+            "translation": "我有个朋友，姐姐是飞行员。",
+            "focus": "whose",
+            "distractors": [
+              "who's",
+              "who",
+              "which"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-relative-clauses-5",
+            "text": "The film we saw last night was brilliant.",
+            "translation": "我们昨晚看的那部电影棒极了。",
+            "focus": "we saw",
+            "distractors": [
+              "we saw it",
+              "what we saw",
+              "which we saw it"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-relative-clauses-6",
+            "text": "Do you know anyone who speaks Japanese?",
+            "translation": "你认识会说日语的人吗？",
+            "focus": "who speaks",
+            "distractors": [
+              "speaks",
+              "who speak",
+              "which speaks"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-relative-clauses-7",
+            "text": "Here's the key which opens the back door.",
+            "translation": "这是开后门的钥匙。",
+            "focus": "which",
+            "distractors": [
+              "who",
+              "where",
+              "what"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "who",
+          "which",
+          "that",
+          "where",
+          "whose"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "used to：I used to play football",
+      "lesson": {
+        "id": "a2-used-to",
+        "level": "a2",
+        "title": "used to：I used to play football（我以前常踢足球）",
+        "summary": "used to + 动词原形表示过去的习惯或状态，现在已经不再如此：I used to smoke。疑问句和否定句用 did：Did you use to...? I didn't use to... 现在的习惯没有 used to，要用一般现在时，常和 usually 连用。",
+        "pattern": [
+          "used to + 动词原形：I used to smoke. There used to be a cinema here.",
+          "疑问句和否定句：Did you use to live here? We didn't use to have a car.",
+          "现在：I usually get up at seven（不说 I use to）"
+        ],
+        "body": [
+          "used to + 动词原形表示过去经常这样，但现在不再这样了：I used to smoke, but I stopped five years ago（我以前抽烟，但五年前戒了）。中文用“以前”“过去常常”来表达，动词本身不变；英语里 used to 本身就带有“以前是这样，现在不是了”的意思。used to 可以表示反复的动作（I used to play football，我以前常踢足球），也可以表示状态（She used to be very shy，她以前很害羞）。和 there 连用：There used to be a cinema in our street（我们这条街上以前有一家电影院）。读音是 /ˈjuːs tə/，s 发清音 /s/，不像动词 use 那样读 /z/。",
+          "疑问句和否定句用 did。因为 did 已经表示过去，后面的 use 不加 d：Did you use to live in Manchester?（你以前住在曼彻斯特吗？）、We didn't use to have a car（我们以前没有车）。口语里 used to 和 use to 听起来一样，所以区别只体现在书写上。你会经常看到有人写 Did you used to，但在课堂和规范的英语里用 use。这些句子也都可以用一般过去时（Past Simple）：I played football when I was young（我年轻的时候踢足球）。used to 只是更强调这是一个已经结束的习惯。",
+          "used to 只用于过去。现在的习惯用一般现在时，常加 usually（通常）：These days I usually get up at seven（现在我一般七点起床）。I use to get up at seven 是错的。也不要把 used to 和 be used to + -ing（习惯于某事，I'm used to getting up early，我习惯早起）混淆；那是另一个结构，后面的课再讲。中文的“习惯”容易让人想到 used to，但“我习惯早起”是 I'm used to getting up early，不是 I used to get up early。I was used to smoke 把这两个结构混在了一起，所以是双重错误。"
+        ],
+        "examples": [
+          {
+            "id": "a2-used-to-1",
+            "text": "I used to smoke, but I stopped five years ago.",
+            "translation": "我以前抽烟，但五年前戒了。",
+            "focus": "used to",
+            "distractors": [
+              "use to",
+              "was used to",
+              "usually"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-used-to-2",
+            "text": "Did you use to live in Manchester?",
+            "translation": "你以前住在曼彻斯特吗？",
+            "focus": "use",
+            "distractors": [
+              "used",
+              "using",
+              "uses"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-used-to-3",
+            "text": "We didn't use to have a car.",
+            "translation": "我们以前没有车。",
+            "focus": "use",
+            "distractors": [
+              "used",
+              "uses",
+              "using"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-used-to-4",
+            "text": "There used to be a cinema in our street.",
+            "translation": "我们这条街上以前有一家电影院。",
+            "focus": "used to be",
+            "distractors": [
+              "was used to be",
+              "use to be",
+              "used to being"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-used-to-5",
+            "text": "When I was a child, I used to spend every summer on my grandparents' farm.",
+            "translation": "我小时候每年夏天都是在爷爷奶奶的农场度过的。",
+            "focus": "used to spend",
+            "distractors": [
+              "use to spend",
+              "was used to spend",
+              "used to spending"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-used-to-6",
+            "text": "These days I usually get up at seven.",
+            "translation": "现在我一般七点起床。",
+            "focus": "usually",
+            "distractors": [
+              "use to",
+              "used to",
+              "am used to"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-used-to-7",
+            "text": "She used to be very shy, but now she loves parties.",
+            "translation": "她以前很害羞，但现在很喜欢参加聚会。",
+            "focus": "used to be",
+            "distractors": [
+              "was used to be",
+              "use to be",
+              "is used to be"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "use",
+          "usually",
+          "smoke"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "短语动词：get up, turn on",
+      "lesson": {
+        "id": "a2-phrasal-verbs",
+        "level": "a2",
+        "title": "短语动词：get up, turn on, look after",
+        "summary": "短语动词由动词加 up、on、off 等小品词构成，合在一起有新的意思：get up、look for、give up。很多短语动词的名词宾语可以放在小品词前或后，代词宾语必须放在中间：turn it on。有些不能拆开：look after the children。",
+        "pattern": [
+          "动词 + 小品词：get up, give up, find out, look for, look after",
+          "可分：turn the light on / turn on the light，但只能说 turn it on",
+          "不可分：look after the children, look for them"
+        ],
+        "body": [
+          "短语动词（phrasal verb）由一个动词和一个小品词组成，如 up、down、on、off、out 或 for。合在一起的意思常常无法从单个词猜出来：give up（放弃，戒掉）、find out（查明，了解到）、look after（照顾）、pick up（接人）。短语动词在英国日常英语里随处可见，比意思相同的正式单词常用得多：人们说 He gave up smoking（他戒烟了），也说 Can you find out when the train leaves?（你能查一下火车什么时候开吗？）。要像记单词一样记住它们，每个都配一个例句。有些和中文“动词 + 补语”的说法很像：get up（起来）、turn on（打开）、put on（穿上）、take off（脱掉）。",
+          "很多带宾语的短语动词是可分的：名词宾语可以放在小品词前面，也可以放在后面。Turn the light on 和 turn on the light（把灯打开）都对，Take your shoes off 和 Take off your shoes（把鞋脱了）也都对。但如果宾语是代词，如 it、them、him 或 you，就必须放在动词和小品词中间：要说 Turn it on，不说 turn on it；Put it on（穿上吧），不说 put on it；I'll pick you up（我去接你），不说 I'll pick up you。这是短语动词最常见的错误。还要注意不能省略 it：中文可以只说“穿上！”，英语要说 Put it on。",
+          "有些短语动词不能拆开，宾语总是放在小品词后面，即使是代词也一样。look after（照顾）和 look for（寻找）就是这样：My grandmother looks after the children（我奶奶照顾孩子们）、I'm looking for my glasses（我在找我的眼镜）、Can you help me look for them?（你能帮我找找吗？）这里的小品词其实是介词。一个短语动词能不能拆开，可以查词典；带 for、after 和 into 的大多不能拆。有些短语动词通常不带宾语：get up（起床）、wake up（醒来）、go out（出去）。"
+        ],
+        "examples": [
+          {
+            "id": "a2-phrasal-verbs-1",
+            "text": "The TV is too loud. Can you turn it down?",
+            "translation": "电视太吵了。你能把声音调小一点吗？",
+            "focus": "turn it down",
+            "distractors": [
+              "turn down it",
+              "it turn down",
+              "turn it under"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-phrasal-verbs-2",
+            "text": "I've lost my glasses. Can you help me look for them?",
+            "translation": "我的眼镜丢了。你能帮我找找吗？",
+            "focus": "for",
+            "distractors": [
+              "up",
+              "out",
+              "on"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-phrasal-verbs-3",
+            "text": "Here's your coat. Put it on, it's freezing outside.",
+            "translation": "这是你的外套。穿上吧，外面冷极了。",
+            "focus": "Put it on",
+            "distractors": [
+              "Put on it",
+              "Puts it on",
+              "On put it"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-phrasal-verbs-4",
+            "text": "My grandmother looks after the children on Fridays.",
+            "translation": "每周五我奶奶照顾孩子们。",
+            "focus": "looks after the children",
+            "distractors": [
+              "looks the children after",
+              "looks after of the children"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-phrasal-verbs-5",
+            "text": "He gave up smoking last year.",
+            "translation": "他去年戒烟了。",
+            "focus": "gave up",
+            "distractors": [
+              "gave off",
+              "gave out",
+              "gave in"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-phrasal-verbs-6",
+            "text": "Can you find out when the next train leaves?",
+            "translation": "你能查一下下一班火车什么时候开吗？",
+            "focus": "find out",
+            "distractors": [
+              "find up",
+              "found out",
+              "find off"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-phrasal-verbs-7",
+            "text": "I'll pick you up at the station at eight.",
+            "translation": "我八点去车站接你。",
+            "focus": "pick you up",
+            "distractors": [
+              "pick up you",
+              "you pick up",
+              "pick you on"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-phrasal-verbs-8",
+            "text": "Take your shoes off before you come in, please.",
+            "translation": "进来之前请把鞋脱了。",
+            "focus": "off",
+            "distractors": [
+              "of",
+              "out",
+              "down"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "get",
+          "turn",
+          "put",
+          "look",
+          "give",
+          "find",
+          "pick",
+          "take"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "into, out of, across：表示移动",
+      "lesson": {
+        "id": "a2-prepositions-movement",
+        "level": "a2",
+        "title": "表示移动的介词：into, out of, across, through, past",
+        "summary": "表示移动的介词说明方向：to、into、out of、onto、across、through、along、past、up、down、over、towards。go home 和 come home 不加 to。到达城市和国家用 arrive in，到达建筑物和地点用 arrive at，从不说 arrive to。",
+        "pattern": [
+          "to（到，去），into（进入），out of（从……出来），onto（到……上面）",
+          "across（横穿），through（穿过），along（沿着），past（经过），towards（朝着）",
+          "go home（不加 to）；arrive in London, arrive at the hotel；get on / off the bus, get in / out of the car"
+        ],
+        "body": [
+          "表示移动的介词说明人往哪里去，或者走哪条路线。to 表示“到，去”：go to school（去上学）、fly to Spain（飞往西班牙）。into 表示“进入……里面”：He jumped into the pool（他跳进了游泳池）。out of 正好相反，表示“从……里面出来”：She took her phone out of her bag（她从包里拿出手机）。onto 表示“到……上面”：The cat jumped onto the sofa（猫跳到了沙发上）。across 表示从一边到另一边，“横穿，越过”：walk across the bridge（走过桥）。through 表示“从……中间穿过”：The train goes through a tunnel（火车穿过隧道）。along 表示“沿着”：walk along the river（沿着河边走）。past 表示“从……旁边经过”：go past the church（经过教堂）；不要写成 passed，那是 pass 的过去式，虽然读音一样。另外还有 up（向上）、down（向下）、over（越过）和 towards（朝着）。",
+          "中文常用动词后面的趋向补语表示方向：跳进、拿出来、走过去。英语则把方向放在介词上：in 和 on 表示位置，into 和 onto 表示移动。不过在 get、put、jump 等动词后面，日常口语中表示移动也常用 in 或 on：get in the car（上车）、put it in the fridge（把它放进冰箱）。home 比较特殊：在 go、come 和 get 后面，home 前面不加介词。I'm going home（我要回家了）、What time did you get home?（你几点到家的？）。和中文的“回家”一样，中间不加别的词。I'm going to home 或用 at home 表示方向都是错的；at home 的意思是“在家”，表示你所在的地方。",
+          "arrive（到达）从不和 to 连用，虽然中文说“到伦敦”“到酒店”，好像应该用 to。到达城市和国家用 arrive in：What time did you arrive in London?（你几点到的伦敦？）到达建筑物、车站、机场等地点用 arrive at：We arrived at the hotel just before midnight（我们快到午夜时才到酒店）。交通工具的用法和中文不同：中文“上车”“下车”什么车都能用，英语要看你能不能在里面站着走动，或者是不是骑在上面。公交车、火车、飞机、船，还有自行车，都用 get on 和 get off（上车，下车；上、下自行车）：Get off the bus at the next stop（在下一站下车）。在小汽车和出租车里你是坐着的，所以用 get in 和 get out of：Get in the car, we're late!（快上车，我们要迟到了！）"
+        ],
+        "examples": [
+          {
+            "id": "a2-prepositions-movement-1",
+            "text": "He jumped into the pool.",
+            "translation": "他跳进了游泳池。",
+            "focus": "into",
+            "distractors": [
+              "onto",
+              "to",
+              "in to"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositions-movement-2",
+            "text": "She took her phone out of her bag.",
+            "translation": "她从包里拿出了手机。",
+            "focus": "out of",
+            "distractors": [
+              "out",
+              "off",
+              "from out"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositions-movement-3",
+            "text": "I'm tired. I'm going home.",
+            "translation": "我累了。我要回家了。",
+            "focus": "going home",
+            "distractors": [
+              "going to home",
+              "going at home",
+              "going in home"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositions-movement-4",
+            "text": "What time did you arrive in London?",
+            "translation": "你几点到的伦敦？",
+            "focus": "in",
+            "distractors": [
+              "to",
+              "on",
+              "onto"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositions-movement-5",
+            "text": "We arrived at the hotel just before midnight.",
+            "translation": "我们快到午夜时才到酒店。",
+            "focus": "at",
+            "distractors": [
+              "to",
+              "on",
+              "into"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositions-movement-6",
+            "text": "Get off the bus at the next stop.",
+            "translation": "在下一站下车。",
+            "focus": "off",
+            "distractors": [
+              "out",
+              "down",
+              "away"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositions-movement-7",
+            "text": "Get in the car, we're late!",
+            "translation": "快上车，我们要迟到了！",
+            "focus": "in",
+            "distractors": [
+              "on",
+              "onto",
+              "up"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositions-movement-8",
+            "text": "Walk across the bridge and go past the church.",
+            "translation": "走过那座桥，再经过教堂。",
+            "focus": "past",
+            "distractors": [
+              "passed",
+              "pass",
+              "over"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "into",
+          "across",
+          "through",
+          "along",
+          "past",
+          "arrive",
+          "home"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "all, every, each 和 both",
+      "lesson": {
+        "id": "a2-all-every-each",
+        "level": "a2",
+        "title": "all, every, each 和 both：所有，每个，两个都",
+        "summary": "every 后接单数（every day、every child），all 后接复数或不可数名词（all children，all day = 一整天）。each 强调其中的每一个（each of them）。both 表示“两个都”。all 和 both 放在 be 后面、实义动词前面：They are all here, We both like jazz。",
+        "pattern": [
+          "every / each + 单数：every child, each room has；all + 复数：all the shops are",
+          "each of / both of / all of + the, my, them：each of the students, both of them",
+          "位置：They are all here. We both like jazz."
+        ],
+        "body": [
+          "every 和 all 都有“每个，所有”的意思，但后面跟的形式不同。every 后接单数名词，动词也用单数（只有和数字连用时才接复数，如 every two weeks，每两周）：Every child in the class has got a tablet（班上每个孩子都有一台平板电脑）。中文说“每个孩子都有”，英语只用 every，动词用单数 has，不用 have。all 后接复数名词或不可数名词：All the shops are closed on Sunday（星期天所有商店都关门）。没有 every children 或 all child 这样的说法。表示时间时要小心：every day 是“每天”，all day 是“一整天”：Yesterday I was in bed all day with a cold（我昨天感冒了，在床上躺了一整天）。同样还有 all morning（一整个上午）、all week（一整个星期）。如果要用 whole（整个），前面必须有 the 或 a：the whole day，不能只说 whole day。",
+          "each（每一个）和 every 相近，但更强调一个群体（常常是小群体）中的每个成员：Each room has its own bathroom（每个房间都有独立的卫生间）。each 也接单数。在 the、my、these 或代词前面要加 of：each of the students（每个学生）、each of them（他们每个人）。every 不能这样用；every of them 是错的，要说 every one of them 或者直接说 each of them。",
+          "both 表示“两个都”，只用于正好两个：I've got two sisters, and both of them live in Leeds（我有两个姐妹，她们俩都住在利兹）。both of 用在 them、us、the 和 my 前面，在 the 和 my 前面 of 也可以省略：both my sisters。三个或以上用 all。all 和 both 也可以放在主语后面。这时它们放在 be 和助动词后面，但在实义动词前面：They are all here（他们都到了）、We both like jazz（我们俩都喜欢爵士乐）。这和中文“都”的位置很像：“我们都喜欢”，“都”放在动词前面。所以不要说 We like both jazz。但注意 be 的情况：中文说“他们都在”，英语是 They are all here，all 在 are 后面。"
+        ],
+        "examples": [
+          {
+            "id": "a2-all-every-each-1",
+            "text": "Every child in the class has got a tablet.",
+            "translation": "班上每个孩子都有一台平板电脑。",
+            "focus": "Every child",
+            "distractors": [
+              "All child",
+              "Every children",
+              "All the child"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-all-every-each-2",
+            "text": "All the shops are closed on Sunday.",
+            "translation": "星期天所有商店都关门。",
+            "focus": "All",
+            "distractors": [
+              "Every",
+              "Each"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-all-every-each-3",
+            "text": "Yesterday I was in bed all day with a cold.",
+            "translation": "我昨天感冒了，在床上躺了一整天。",
+            "focus": "all day",
+            "distractors": [
+              "every day",
+              "all the days",
+              "whole day"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-all-every-each-4",
+            "text": "The teacher spoke to each of the students.",
+            "translation": "老师和每个学生都谈了话。",
+            "focus": "each of",
+            "distractors": [
+              "every of",
+              "each",
+              "every"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-all-every-each-5",
+            "text": "We both like jazz.",
+            "translation": "我们俩都喜欢爵士乐。",
+            "focus": "We both like",
+            "distractors": [
+              "Both we like",
+              "We like both"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-all-every-each-6",
+            "text": "They are all here now, so we can start.",
+            "translation": "他们现在都到了，我们可以开始了。",
+            "focus": "all",
+            "distractors": [
+              "every",
+              "each of",
+              "whole"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-all-every-each-7",
+            "text": "I've got two sisters, and both of them live in Leeds.",
+            "translation": "我有两个姐妹，她们俩都住在利兹。",
+            "focus": "both of them",
+            "distractors": [
+              "both them",
+              "all of them",
+              "them both of"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-all-every-each-8",
+            "text": "Each room has its own bathroom.",
+            "translation": "每个房间都有独立的卫生间。",
+            "focus": "has",
+            "distractors": [
+              "have",
+              "are having"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "all",
+          "every",
+          "each",
+          "both"
+        ]
+      }
+    },
+    {
+      "row": 27,
+      "label": "before, after, when, until, while：时间状语从句",
+      "lesson": {
+        "id": "a2-time-clauses",
+        "level": "a2",
+        "title": "时间状语从句：before, after, when, until, while, as soon as",
+        "summary": "在 before、after、when、while、until 和 as soon as 后面，表示将来时用一般现在时，不用 will：after I finish。until 表示“一直到”，by 表示“最迟在……，不晚于……”。during 后接名词，while 后接句子。",
+        "pattern": [
+          "when / before / after / until / as soon as + 一般现在时，主句用 will",
+          "until five（一直到五点）/ by five（最迟五点，不晚于五点）",
+          "during + 名词：during the film；while + 句子：while you were out"
+        ],
+        "body": [
+          "时间状语从句由这些词引导：before（在……之前）、after（在……之后）、when（当……时，等……）、while（在……的时候）、until 或 till（直到）和 as soon as（一……就）。说将来的事时，时间状语从句里用一般现在时，不用 will，和 if 一样：I'll call you as soon as I get to the airport（我一到机场就给你打电话）、After we finish dinner, we'll watch a film（我们吃完晚饭就看电影）、Brush your teeth before you go to bed（睡觉前要刷牙）。中文“我一到机场就打电话”里的动词没有变化，英语则要注意：从句用一般现在时，will 只放在主句里。和 if 一样，时间状语从句可以放在前面或后面；放在前面时加逗号。",
+          "until 和 by 在中文里常常都可以说成“到……”，但意思不同。until（或 till）表示某件事一直持续到某个时间点：I'll be here until five（我在这儿待到五点）、Wait here until I come back（在这儿等着，等我回来）。by 表示“最迟在……，不晚于……”：Please send me the report by Friday（请最迟在星期五把报告发给我）。如果中文可以说成“最迟……”或“不晚于……”，就用 by。Send it until Friday 是常见错误。",
+          "during 和 while 都可以对应中文的“在……期间，……的时候”，但 during 是介词，后面接名词：I fell asleep during the film（我看电影的时候睡着了）。while 是连词，后面接一个有主语和谓语的完整句子：Somebody called while you were out（你出去的时候有人打电话来）。中文“……的时候”两种情况都能用，所以要特别注意。While the film 或 during you were out 都是错的。"
+        ],
+        "examples": [
+          {
+            "id": "a2-time-clauses-1",
+            "text": "I'll call you as soon as I get to the airport.",
+            "translation": "我一到机场就给你打电话。",
+            "focus": "get",
+            "distractors": [
+              "will get",
+              "got",
+              "am getting"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-clauses-2",
+            "text": "Wait here until I come back.",
+            "translation": "在这儿等着，等我回来。",
+            "focus": "until",
+            "distractors": [
+              "by",
+              "during",
+              "while"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-clauses-3",
+            "text": "Please send me the report by Friday.",
+            "translation": "请最迟在星期五把报告发给我。",
+            "focus": "by",
+            "distractors": [
+              "until",
+              "till",
+              "during"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-clauses-4",
+            "text": "I fell asleep during the film.",
+            "translation": "我看电影的时候睡着了。",
+            "focus": "during",
+            "distractors": [
+              "while",
+              "for",
+              "when"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-clauses-5",
+            "text": "Somebody called while you were out.",
+            "translation": "你出去的时候有人打电话来。",
+            "focus": "while",
+            "distractors": [
+              "during",
+              "until",
+              "by"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-clauses-6",
+            "text": "Brush your teeth before you go to bed.",
+            "translation": "睡觉前要刷牙。",
+            "focus": "go",
+            "distractors": [
+              "will go",
+              "went",
+              "goes"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-clauses-7",
+            "text": "After we finish dinner, we'll watch a film.",
+            "translation": "我们吃完晚饭就看电影。",
+            "focus": "finish",
+            "distractors": [
+              "will finish",
+              "finished",
+              "finishes"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "before",
+          "after",
+          "until",
+          "while",
+          "during",
+          "soon"
+        ]
+      }
+    },
+    {
+      "row": 28,
+      "label": "a few, a little, few, little：几个，一点儿，很少",
+      "lesson": {
+        "id": "a2-few-little",
+        "level": "a2",
+        "title": "a few, a little, few, little：几个，一点儿，很少",
+        "summary": "a few 接复数可数名词，a little 接不可数名词；两者都表示“几个，一点儿”，语气是肯定的。去掉 a 后，few 和 little 表示“很少，不够”，语气是否定的。口语里常说 a bit of。quite a few 的意思是“相当多”。",
+        "pattern": [
+          "a few + 复数（几个）：a few questions；a little + 不可数名词（一点儿）：a little milk",
+          "不带 a 的 few / little = 很少，太少：very few people, very little time",
+          "a bit of + 不可数名词（口语）：a bit of Spanish；quite a few = 相当多"
+        ],
+        "body": [
+          "few 和 little 都表示数量少。few 接可数名词复数，little 接不可数名词：a few questions（几个问题）、a few minutes（几分钟），而 a little milk（一点儿牛奶）、a little time（一点儿时间）。这和 many 与 much 的区别一样。中文可以帮你判断：能说“几个”“几分钟”的，一般用 a few；只能说“一点儿”的，一般用 a little。注意 a few 后面的名词要用复数：a few questions，不说 a few question。",
+          "小小的冠词 a 会改变意思。a few 和 a little 是肯定的：有一些，不多，但还是有。Don't worry, we've still got a few minutes（别担心，我们还有几分钟）。不带 a 的 few 和 little 是否定的：几乎没有，不够，相当于中文的“很少”“没几个”。Very few people came to the party（来参加聚会的人很少）、We've got very little time, so let's hurry（我们时间很少了，快点吧）。中文没有冠词，很容易漏掉 a，但在这里有没有 a，意思完全不同。单独用的 few 和 little 听起来有点正式；口语里通常加 very，或者说 not many 和 not much。",
+          "在口语里，英国人经常用 a bit of 代替 a little：I speak a bit of Spanish（我会说一点儿西班牙语）、Can I have a bit of cake?（我能吃一点儿蛋糕吗？）这里的 of 不能省略，a bit Spanish 是错的。quite a few 和字面意思不同，表示“相当多，不少”：There are quite a few good restaurants near here（这附近有不少好餐馆）。"
+        ],
+        "examples": [
+          {
+            "id": "a2-few-little-1",
+            "text": "Can I ask you a few questions?",
+            "translation": "我能问你几个问题吗？",
+            "focus": "a few",
+            "distractors": [
+              "a little",
+              "few",
+              "a bit"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-few-little-2",
+            "text": "Would you like a little milk in your tea?",
+            "translation": "你的茶里要加一点儿牛奶吗？",
+            "focus": "a little",
+            "distractors": [
+              "a few",
+              "little",
+              "few"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-few-little-3",
+            "text": "Very few people came to the party.",
+            "translation": "来参加聚会的人很少。",
+            "focus": "few",
+            "distractors": [
+              "little",
+              "a few",
+              "less"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-few-little-4",
+            "text": "We've got very little time, so let's hurry.",
+            "translation": "我们时间很少了，快点吧。",
+            "focus": "little",
+            "distractors": [
+              "few",
+              "a little",
+              "less"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-few-little-5",
+            "text": "I speak a bit of Spanish.",
+            "translation": "我会说一点儿西班牙语。",
+            "focus": "a bit of",
+            "distractors": [
+              "a bit",
+              "a few",
+              "few"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-few-little-6",
+            "text": "There are quite a few good restaurants near here.",
+            "translation": "这附近有不少好餐馆。",
+            "focus": "quite a few",
+            "distractors": [
+              "quite a little",
+              "quite few",
+              "quite little"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-few-little-7",
+            "text": "Don't worry, we've still got a few minutes before the train leaves.",
+            "translation": "别担心，火车开之前我们还有几分钟。",
+            "focus": "a few",
+            "distractors": [
+              "few",
+              "a little",
+              "little"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "few",
+          "little",
+          "bit",
+          "quite"
+        ]
+      }
+    },
+    {
+      "row": 29,
+      "label": "the red one, the new ones：代替名词的 one",
+      "lesson": {
+        "id": "a2-one-ones",
+        "level": "a2",
+        "title": "one 和 ones：the red one, the brown ones",
+        "summary": "one 和 ones 代替可数名词，避免重复，尤其用在形容词或 this、that、which 后面：I prefer the brown ones。不可数名词不用 one：I like white wine more than red。",
+        "pattern": [
+          "the / a + 形容词 + one（单数）/ ones（复数）：a new one, the brown ones",
+          "this one, that one, which one：Which one is yours?",
+          "不可数名词不用 one：white wine or red，不说 red one"
+        ],
+        "body": [
+          "中文可以用“的”把形容词变成名词来用：我不喜欢黑色的鞋，我更喜欢棕色的。英语里可数名词一般不能这样；在 the、a 或 this 后面，形容词不能单独出现。为了不重复名词，要用 one（单数）或 ones（复数）来代替：I don't like the black shoes. I prefer the brown ones（我不喜欢那双黑鞋，我更喜欢那双棕色的）。My old phone was slow, so I bought a new one（我的旧手机很慢，所以我买了个新的）。所以“一个新的”是 a new one，不是 a new。英语的 one / ones 在这里的作用就像中文的“的”。",
+          "one 也用在 this、that 和 which 后面：Do you want this cake or that one?（你要这块蛋糕还是那块？）、There are three bags here. Which one is yours?（这里有三个包，哪个是你的？）。中文说“那块”“哪个”，英语要说 that one、which one。复数时一般只说 these 和 those，不加 ones，但 which ones 很常用。a 后面的 one 要带形容词（a clean one，一个干净的）；没有形容词时只说 one，不加 a：Have you got a pen? Yes, I've got one（你有笔吗？有，我有一支）。",
+          "one 只代替可数名词。不可数名词如 wine、milk、bread 或 music，形容词可以单独出现：I like white wine more than red（比起红葡萄酒，我更喜欢白葡萄酒）。这里说 red one 是错的，因为葡萄酒是不可数的。数字后面如果没有形容词，一般也不用 one：I've got two（我有两个）。一般不说 my one，而是直接说 mine：It's mine（那是我的）。"
+        ],
+        "examples": [
+          {
+            "id": "a2-one-ones-1",
+            "text": "I don't like the black shoes. I prefer the brown ones.",
+            "translation": "我不喜欢那双黑鞋，我更喜欢那双棕色的。",
+            "focus": "brown ones",
+            "distractors": [
+              "brown",
+              "brown one",
+              "brown them"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-one-ones-2",
+            "text": "These cups are dirty. Can you get me a clean one?",
+            "translation": "这些杯子很脏。你能给我拿个干净的吗？",
+            "focus": "a clean one",
+            "distractors": [
+              "a clean",
+              "clean one",
+              "a clean it"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-one-ones-3",
+            "text": "There are three bags here. Which one is yours?",
+            "translation": "这里有三个包。哪个是你的？",
+            "focus": "one",
+            "distractors": [
+              "ones",
+              "it",
+              "this"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-one-ones-4",
+            "text": "I like white wine more than red.",
+            "translation": "比起红葡萄酒，我更喜欢白葡萄酒。",
+            "focus": "than red",
+            "distractors": [
+              "than red one",
+              "than red ones"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-one-ones-5",
+            "text": "My old phone was slow, so I bought a new one.",
+            "translation": "我的旧手机很慢，所以我买了个新的。",
+            "focus": "a new one",
+            "distractors": [
+              "a new",
+              "new one",
+              "a new ones"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-one-ones-6",
+            "text": "Do you want this cake or that one?",
+            "translation": "你要这块蛋糕还是那块？",
+            "focus": "that one",
+            "distractors": [
+              "that ones",
+              "those one",
+              "that it"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-one-ones-7",
+            "text": "These apples are nice, but the green ones are sweeter.",
+            "translation": "这些苹果不错，但绿的更甜。",
+            "focus": "green ones",
+            "distractors": [
+              "green",
+              "green one",
+              "green apple"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "one"
+        ]
+      }
+    },
+    {
+      "row": 30,
+      "label": "bored 还是 boring？",
+      "lesson": {
+        "id": "a2-adjectives-ed-ing",
+        "level": "a2",
+        "title": "以 -ed 和 -ing 结尾的形容词：bored 还是 boring？",
+        "summary": "以 -ed 结尾的形容词说明人的感受（I'm bored，我觉得无聊），以 -ing 结尾的形容词说明引起这种感受的事物（The film is boring，这部电影很无聊）。几个形容词连用时有固定顺序：观点、大小、新旧、颜色、材料。",
+        "pattern": [
+          "-ed：人的感受：bored, interested, tired, excited, surprised",
+          "-ing：引起感受的事物：boring, interesting, tiring, exciting, surprising",
+          "顺序：观点、大小、新旧、颜色、材料：a nice little old wooden box"
+        ],
+        "body": [
+          "很多表示感情的动词都有两个对应的形容词。以 -ed 结尾的形容词描写人的感受：I'm bored（我觉得无聊）、We were very surprised（我们非常惊讶）、The kids are so excited（孩子们特别兴奋）。以 -ing 结尾的形容词描写引起这种感受的事物或人：The film was boring（那部电影很无聊）、It was a long, tiring journey（那是一次漫长而累人的旅行）。其他成对的词还有 interested 和 interesting（感兴趣的，有趣的）、tired 和 tiring（累的，累人的）、excited 和 exciting（兴奋的，令人兴奋的）。",
+          "中文的“无聊”两种意思都能表达：“我很无聊”和“这部电影很无聊”用的是同一个词。所以中国学习者很容易在想说 I'm bored 时说成 I'm boring。但 I'm boring 的意思是“我这个人很无趣”，你大概不想这样说自己。同样：Are you interested in history?（你对历史感兴趣吗？），不说 Are you interesting in history。还要记住形容词前面要有 be 动词：中文说“我很无聊”，英语要说 I'm bored，不能说 I very bored。记忆方法：说人的感受用 -ed；用 -ing 形容一个人，说的是这个人给别人的感觉。",
+          "名词前面有几个形容词时，英语按固定顺序排列：先是观点（nice、beautiful、lovely），然后是大小（big、little）、新旧（old、new）、颜色（red、black）和材料（wooden、glass）。所以说 a nice little old wooden box（一个漂亮的旧小木盒）和 He bought a beautiful old wooden table（他买了一张漂亮的旧木桌）。英语母语者不会去想这个规则，但顺序一换，他们马上就觉得别扭。日常口语中很少连用两三个以上的形容词。"
+        ],
+        "examples": [
+          {
+            "id": "a2-adjectives-ed-ing-1",
+            "text": "The film was so boring that I fell asleep.",
+            "translation": "那部电影太无聊了，我都睡着了。",
+            "focus": "boring",
+            "distractors": [
+              "bored",
+              "boredom"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adjectives-ed-ing-2",
+            "text": "I'm so bored. Shall we go for a walk?",
+            "translation": "我好无聊啊。我们去散散步吧？",
+            "focus": "bored",
+            "distractors": [
+              "boring",
+              "boredom"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adjectives-ed-ing-3",
+            "text": "Are you interested in history?",
+            "translation": "你对历史感兴趣吗？",
+            "focus": "interested",
+            "distractors": [
+              "interesting",
+              "interest"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adjectives-ed-ing-4",
+            "text": "It was a long, tiring journey.",
+            "translation": "那是一次漫长而累人的旅行。",
+            "focus": "tiring",
+            "distractors": [
+              "tired",
+              "tiredly"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adjectives-ed-ing-5",
+            "text": "We were very surprised to see him.",
+            "translation": "见到他，我们非常惊讶。",
+            "focus": "surprised",
+            "distractors": [
+              "surprising",
+              "surprise"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adjectives-ed-ing-6",
+            "text": "The kids are so excited about the holiday.",
+            "translation": "孩子们一想到度假就兴奋得不得了。",
+            "focus": "excited",
+            "distractors": [
+              "exciting",
+              "excite"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adjectives-ed-ing-7",
+            "text": "He bought a beautiful old wooden table.",
+            "translation": "他买了一张漂亮的旧木桌。",
+            "focus": "beautiful old wooden",
+            "distractors": [
+              "wooden old beautiful",
+              "old beautiful wooden",
+              "beautiful wooden old"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "bored",
+          "boring",
+          "interested",
+          "interesting",
+          "tired",
+          "excited",
+          "surprised"
+        ]
+      }
+    }
+  ]
+}

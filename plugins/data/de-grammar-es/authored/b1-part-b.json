@@ -1,0 +1,1674 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 14,
+      "label": "Konjunktiv II en pasado (hätte gemacht, wäre gegangen)",
+      "lesson": {
+        "id": "b1-konjunktiv-past",
+        "level": "b1",
+        "title": "Konjunktiv II en pasado: hätte gemacht, wäre gegangen",
+        "summary": "El Konjunktiv II de pasado (hätte o wäre + participio) habla de lo que pudo pasar y no pasó: lamentos, ocasiones perdidas y condiciones irreales en el pasado. Equivale al español «habría hecho» o «hubiera hecho».",
+        "pattern": [
+          "hätte + ... + Partizip II: Ich hätte das gemacht.",
+          "wäre + ... + Partizip II: Ich wäre gegangen.",
+          "Wenn ... Partizip II + wäre/hätte, hätte/wäre ... Partizip II"
+        ],
+        "body": [
+          "La forma de pasado del Konjunktiv II (el subjuntivo alemán) sirve para acciones que eran posibles pero no llegaron a ocurrir. El español usa aquí el condicional compuesto o el pluscuamperfecto de subjuntivo: «te habría ayudado», «te hubiera ayudado». En alemán se dice Ich hätte dir gern geholfen (Me habría gustado ayudarte), y el sentido es el mismo: la ayuda no llegó, aunque la persona quería darla. Las situaciones típicas son los lamentos, las ocasiones perdidas, los consejos a posteriori (Was hättest du an meiner Stelle gemacht? ¿Qué habrías hecho tú en mi lugar?) y las condiciones irreales en el pasado.",
+          "Se forma como el Perfekt (haben o sein + participio), pero el verbo auxiliar va en Konjunktiv II: hätte en lugar de habe o hat, wäre en lugar de bin o ist. Aquí hay una diferencia importante con el español, que siempre usa «haber» («habría ido», «habría comprado»): en alemán eliges entre haben y sein igual que en el Perfekt. Los verbos de movimiento y de cambio de estado (gehen, kommen, fahren, einschlafen), además de bleiben, sein y werden, llevan wäre; la mayoría de los demás, hätte. Así, «habría ido» es wäre gegangen, no hätte gegangen. Las formas son ich hätte, du hättest, er hätte, wir hätten, ihr hättet, sie hätten y ich wäre, du wärst, er wäre, wir wären, ihr wärt, sie wären. El participio va al final de la oración, como en el Perfekt. Aquí no necesitas würde: Ich würde geholfen haben existe, pero es raro y forzado; en el alemán de todos los días se dice Ich hätte geholfen.",
+          "En una condición irreal sobre el pasado, las dos partes de la frase llevan esta forma: Wenn du früher gekommen wärst, hättest du ihn gesehen (Si hubieras venido antes, lo habrías visto). El español usa dos tiempos distintos («hubieras venido», «habrías visto»); el alemán, el mismo Konjunktiv II en ambas. En la oración con wenn el auxiliar va al final del todo, detrás del participio. Los deseos y lamentos empiezan a menudo por el verbo y llevan doch: Wärst du doch mitgekommen! equivale a «¡Ojalá hubieras venido con nosotros!».",
+          "El ejemplo de contraste está en Perfekt normal, en indicativo: Leider habe ich den Zug verpasst (Por desgracia, he perdido el tren). Eso pasó de verdad, así que no hay Konjunktiv. Compara Ich habe den Zug verpasst (he perdido el tren: es un hecho) con Ich hätte den Zug fast verpasst (casi pierdo el tren, pero no lo perdí). Ojo: en español «casi pierdo» va en presente de indicativo, mientras que el alemán necesita aquí el Konjunktiv II. Recuerda: habe y bin cuentan lo que pasó; hätte y wäre, lo que no pasó."
+        ],
+        "examples": [
+          {
+            "id": "b1-konjunktiv-past-1",
+            "text": "Ich hätte dir gern geholfen.",
+            "translation": "Me habría gustado ayudarte.",
+            "focus": "hätte",
+            "distractors": [
+              "wäre",
+              "würde",
+              "hättest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-konjunktiv-past-2",
+            "text": "Wenn du früher gekommen wärst, hättest du ihn gesehen.",
+            "translation": "Si hubieras venido antes, lo habrías visto.",
+            "focus": "wärst",
+            "distractors": [
+              "hättest",
+              "warst",
+              "würdest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-konjunktiv-past-3",
+            "text": "Wir wären gern länger am Meer geblieben.",
+            "translation": "Nos habría gustado quedarnos más tiempo junto al mar.",
+            "focus": "wären",
+            "distractors": [
+              "hätten",
+              "würden",
+              "wärt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-konjunktiv-past-4",
+            "text": "Wärst du doch mitgekommen!",
+            "translation": "¡Ojalá hubieras venido con nosotros!",
+            "focus": "Wärst",
+            "distractors": [
+              "Hättest",
+              "Würdest",
+              "Wäre"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-konjunktiv-past-5",
+            "text": "Was hättest du an meiner Stelle gemacht?",
+            "translation": "¿Qué habrías hecho tú en mi lugar?",
+            "focus": "hättest",
+            "distractors": [
+              "wärst",
+              "würdest",
+              "hätte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-konjunktiv-past-6",
+            "text": "Leider habe ich den Zug verpasst.",
+            "translation": "Por desgracia, he perdido el tren.",
+            "focus": "habe",
+            "distractors": [
+              "bin",
+              "hat",
+              "haben"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "haben",
+          "sein"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "Condiciones irreales: Wenn ich Zeit hätte, würde ich ...",
+      "lesson": {
+        "id": "b1-irreal-condition",
+        "level": "b1",
+        "title": "Condiciones irreales: Wenn ich Zeit hätte, würde ich ...",
+        "summary": "Una condición irreal en presente se forma con el Konjunktiv II: wenn + hätte, wäre o könnte, y en la oración principal würde + infinitivo. Equivale al español «si tuviera tiempo, leería».",
+        "pattern": [
+          "Wenn + Subjekt + ... + hätte/wäre, würde + Subjekt + ... + Infinitiv",
+          "Hätte ich ..., würde ich ... (sin wenn)",
+          "Ich würde ..., wenn ich ... hätte."
+        ],
+        "body": [
+          "Una condición irreal habla de una situación que no se da en este momento: Wenn ich mehr Zeit hätte, würde ich öfter lesen quiere decir que no tengo tiempo. El español usa si + imperfecto de subjuntivo y condicional: «Si tuviera más tiempo, leería más a menudo». El alemán usa el Konjunktiv II en las dos partes. Haben, sein, los verbos modales y algunos verbos frecuentes tienen forma propia (hätte, wäre, könnte, müsste, wüsste); con los demás verbos se usa würde + infinitivo al final, que hace el papel del condicional español: ich würde lesen (leería), wir würden essen (comeríamos).",
+          "Orden de las palabras: la oración con wenn lleva el verbo al final (wenn ich ein Auto hätte). Si va delante, toda ella ocupa el primer lugar, así que justo después de la coma viene el verbo de la oración principal y luego el sujeto: Wenn Luka hier wäre, könnte er uns helfen. Fíjate en er: en español basta con «podría ayudarnos», pero en alemán el pronombre sujeto no se puede omitir. Si la oración principal va delante, el orden es el normal: Ich würde dich abholen, wenn ich ein Auto hätte. También se puede quitar wenn y empezar por el verbo: Hätte ich Geld, würde ich eine Weltreise machen. Es una forma frecuente y natural, sobre todo por escrito, parecida en el sentido al español «de tener dinero, ...».",
+          "Los errores típicos son el indicativo en una de las dos partes (Wenn ich Zeit habe, würde ich ...) y würde en las dos partes (Wenn ich Zeit haben würde ...). Lo segundo se oye en la lengua hablada, pero en alemán estándar, en la oración con wenn van hätte y wäre, no würde haben ni würde sein. Es lo mismo que en español: se dice «si tuviera», no «si tendría». Fíjate también en la diferencia entre wurde (pretérito de werden, «se convirtió», «fue») y würde: solo würde, con diéresis, corresponde al condicional.",
+          "En el ejemplo de contraste la condición es real: Wenn ich morgen Zeit habe, komme ich vorbei (Si mañana tengo tiempo, me paso). La situación es posible y está abierta, así que el alemán usa el presente normal, igual que el español «si tengo». Compara con Wenn ich Zeit hätte, würde ich vorbeikommen (si tuviera tiempo, me pasaría, pero no lo tengo). El español «si tengo ..., me paso» corresponde al indicativo alemán; «si tuviera ..., me pasaría», al Konjunktiv II."
+        ],
+        "examples": [
+          {
+            "id": "b1-irreal-condition-1",
+            "text": "Wenn ich mehr Zeit hätte, würde ich öfter lesen.",
+            "translation": "Si tuviera más tiempo, leería más a menudo.",
+            "focus": "hätte",
+            "distractors": [
+              "habe",
+              "hatte",
+              "wäre"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-irreal-condition-2",
+            "text": "Wenn es nicht so kalt wäre, würden wir im Garten essen.",
+            "translation": "Si no hiciera tanto frío, comeríamos en el jardín.",
+            "focus": "würden",
+            "distractors": [
+              "werden",
+              "wurden",
+              "würde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-irreal-condition-3",
+            "text": "Ich würde dich abholen, wenn ich ein Auto hätte.",
+            "translation": "Te recogería si tuviera coche.",
+            "focus": "würde",
+            "distractors": [
+              "werde",
+              "wurde",
+              "wäre"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-irreal-condition-4",
+            "text": "Wenn Luka hier wäre, könnte er uns helfen.",
+            "translation": "Si Luka estuviera aquí, podría ayudarnos.",
+            "focus": "wäre",
+            "distractors": [
+              "war",
+              "hätte",
+              "würde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-irreal-condition-5",
+            "text": "Hätte ich Geld, würde ich eine Weltreise machen.",
+            "translation": "Si tuviera dinero, daría la vuelta al mundo.",
+            "focus": "Hätte",
+            "distractors": [
+              "Habe",
+              "Wäre",
+              "Würde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-irreal-condition-6",
+            "text": "Wenn ich morgen Zeit habe, komme ich vorbei.",
+            "translation": "Si mañana tengo tiempo, me paso.",
+            "focus": "habe",
+            "distractors": [
+              "hätte",
+              "hat",
+              "bin"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "wenn",
+          "haben",
+          "sein",
+          "werden"
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "Verbos con preposición fija (warten auf, denken an, sich freuen auf/über)",
+      "lesson": {
+        "id": "b1-verbs-prepositions",
+        "level": "b1",
+        "title": "Verbos con preposición fija: warten auf, denken an, sich freuen auf/über",
+        "summary": "Muchos verbos alemanes exigen una preposición concreta y un caso concreto. La preposición a menudo no es la del español, así que apréndela junto con el verbo.",
+        "pattern": [
+          "warten auf + Akk., denken an + Akk., sich ärgern über + Akk.",
+          "sich freuen auf + Akk. (algo que va a llegar) / über + Akk. (algo que ya ha pasado o ya está aquí)",
+          "träumen von + Dat., teilnehmen an + Dat."
+        ],
+        "body": [
+          "Algunos verbos van con una preposición fija, y esa preposición pierde su significado básico: en warten auf den Bus, auf no significa «sobre», sino que forma parte de «esperar». El español conoce bien este fenómeno («pensar en», «soñar con», «participar en»), pero las preposiciones casi nunca coinciden: pensar en = denken an, soñar con = träumen von, participar en = teilnehmen an, interesarse por = sich interessieren für, enfadarse por = sich ärgern über. Y esperar no lleva preposición en español («esperar el autobús»), pero en alemán sí: warten auf. Por eso, aprende siempre el verbo con su preposición y su caso: warten auf + acusativo, denken an + acusativo, träumen von + dativo, teilnehmen an + dativo.",
+          "El caso depende de la preposición y del verbo. Von, mit, bei y zu siempre llevan dativo; für, siempre acusativo. Con las preposiciones que admiten los dos casos (an, auf, über, in), en estas combinaciones no preguntas wo o wohin, sino que aprendes el caso con el verbo: con verbos, auf y über casi siempre llevan acusativo (warten auf den Bus, sprechen über das Wetter); con an depende del verbo: denken an + acusativo, pero teilnehmen an + dativo. El grupo con preposición suele ir hacia el final de la parte central de la oración, delante de un participio, un infinitivo o la parte separada de un verbo: Wir nehmen morgen an einem Deutschkurs teil.",
+          "Los errores típicos de los hispanohablantes vienen de traducir la preposición española palabra por palabra: Ich denke in dich (de «pensar en») en lugar de an dich, Ich träume mit ... (de «soñar con») en lugar de von, Ich nehme in einem Kurs teil (de «participar en») en lugar de an, o Ich warte den Bus sin preposición. Cuidado también con denken über: significa opinar sobre algo, no pensar en una persona. Lo mejor es hacer una lista y aprender expresiones completas: auf den Bus warten, an den Urlaub denken, von einem Haus träumen.",
+          "En el ejemplo de contraste el mismo verbo, sich freuen, lleva otra preposición. Sich freuen auf es tener ganas de algo que todavía está por llegar: Die Kinder freuen sich schon auf Weihnachten. Sich freuen über es alegrarse de algo que ya ha pasado o que ya está aquí: Ana hat sich sehr über dein Geschenk gefreut. El español también lo separa con dos expresiones distintas («tener ganas de», «estar deseando» frente a «alegrarse de»), así que piensa en auf como «tener ganas» y en über como «alegrarse»."
+        ],
+        "examples": [
+          {
+            "id": "b1-verbs-prepositions-1",
+            "text": "Ich warte seit einer Stunde auf den Bus.",
+            "translation": "Llevo una hora esperando el autobús.",
+            "focus": "auf",
+            "distractors": [
+              "für",
+              "an",
+              "nach"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-verbs-prepositions-2",
+            "text": "Denkst du noch an unseren Urlaub?",
+            "translation": "¿Todavía piensas en nuestras vacaciones?",
+            "focus": "an",
+            "distractors": [
+              "auf",
+              "über",
+              "von"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verbs-prepositions-3",
+            "text": "Die Kinder freuen sich schon auf Weihnachten.",
+            "translation": "Los niños ya están deseando que llegue la Navidad.",
+            "focus": "auf",
+            "distractors": [
+              "von",
+              "für",
+              "mit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verbs-prepositions-4",
+            "text": "Wir nehmen morgen an einem Deutschkurs teil.",
+            "translation": "Mañana participamos en un curso de alemán.",
+            "focus": "an",
+            "distractors": [
+              "in",
+              "auf",
+              "zu"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-verbs-prepositions-5",
+            "text": "Ich träume von einem eigenen Haus.",
+            "translation": "Sueño con tener una casa propia.",
+            "focus": "von",
+            "distractors": [
+              "über",
+              "auf",
+              "an"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verbs-prepositions-6",
+            "text": "Ana hat sich sehr über dein Geschenk gefreut.",
+            "translation": "Ana se ha alegrado mucho de tu regalo.",
+            "focus": "über",
+            "distractors": [
+              "an",
+              "für",
+              "von"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "warten",
+          "denken",
+          "freuen",
+          "teilnehmen",
+          "träumen",
+          "auf",
+          "an",
+          "über",
+          "von"
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "Adverbios pronominales: darauf, daran, worauf, woran",
+      "lesson": {
+        "id": "b1-da-wo-compounds",
+        "level": "b1",
+        "title": "Adverbios pronominales: darauf, daran, worauf, woran",
+        "summary": "Cuando un verbo con preposición fija se refiere a una cosa, en lugar de preposición + pronombre usas da(r) + preposición (darauf, daran), y en las preguntas wo(r) + preposición (worauf, woran).",
+        "pattern": [
+          "da + preposición: damit, dafür, davon; dar + vocal: darauf, daran, darüber",
+          "wo(r) + preposición en preguntas: womit, worauf, woran, worüber",
+          "persona: an ihn, auf sie; An wen? Auf wen?"
+        ],
+        "body": [
+          "Cuando un verbo exige una preposición fija (warten auf, denken an, sprechen über) y no quieres repetir la cosa, el alemán no dice auf es ni an es, sino que une la preposición a da: darauf, daran, darüber, damit, dafür, davon. Si la preposición empieza por vocal, se añade una r: dar-auf, dar-an, dar-über. El español usa preposición + pronombre («pienso en ello», «hemos hablado de eso»); el alemán, una sola palabra: Ich freue mich darauf. También funciona con preposiciones normales: Kannst du damit das Brot schneiden? (¿puedes cortar el pan con él?).",
+          "Las preguntas sobre una cosa se forman igual, con wo(r) + preposición: Worauf wartet ihr? Woran denkst du? Worüber sprecht ihr? Womit schreibst du? Como en español («¿En qué piensas?», «¿Con qué escribes?»), la preposición va delante, pero en alemán se une a wo- en una sola palabra. La palabra interrogativa va en primer lugar y el verbo justo detrás. En la lengua hablada también oirás Auf was wartest du?, pero en el alemán estándar y escrito usa worauf. Asegúrate de que la preposición sea la misma que la del verbo: denken an da daran y woran; warten auf da darauf y worauf.",
+          "El adverbio pronominal suele ir hacia el final de la parte central de la oración, como el grupo con preposición al que sustituye: Wir haben lange darüber gesprochen. Para dar énfasis, también puede ir en primer lugar: Darauf freue ich mich. Un error frecuente es equivocarse de preposición (daran en lugar de darauf), así que comprueba siempre qué preposición pide el verbo.",
+          "El ejemplo de contraste habla de una persona, y las formas con da- y wo- no se usan para personas. En ese caso se mantiene la preposición con un pronombre: Mein Bruder wohnt in Kanada. Ich denke oft an ihn. La pregunta es An wen denkst du? o Auf wen wartest du? Ojo: en español «pienso en él» sirve tanto para una persona como para una cosa (el viaje, el examen); en alemán an ihn es solo para personas, y para una cosa se dice daran. Recuerda: una cosa da daran y woran; una persona, an ihn y an wen."
+        ],
+        "examples": [
+          {
+            "id": "b1-da-wo-compounds-1",
+            "text": "Der Urlaub? Ich freue mich schon sehr darauf.",
+            "translation": "¿Las vacaciones? Ya tengo muchísimas ganas.",
+            "focus": "darauf",
+            "distractors": [
+              "davon",
+              "dafür",
+              "damit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-da-wo-compounds-2",
+            "text": "Woran denkst du gerade?",
+            "translation": "¿En qué estás pensando ahora?",
+            "focus": "Woran",
+            "distractors": [
+              "Worauf",
+              "Wovon",
+              "Womit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-da-wo-compounds-3",
+            "text": "Worauf wartet ihr noch?",
+            "translation": "¿A qué estáis esperando?",
+            "focus": "Worauf",
+            "distractors": [
+              "Woran",
+              "Wofür",
+              "Worüber"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-da-wo-compounds-4",
+            "text": "Wir haben lange darüber gesprochen.",
+            "translation": "Hemos estado hablando de ello mucho rato.",
+            "focus": "darüber",
+            "distractors": [
+              "daran",
+              "darauf",
+              "damit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-da-wo-compounds-5",
+            "text": "Hier ist ein Messer. Kannst du damit das Brot schneiden?",
+            "translation": "Aquí tienes un cuchillo. ¿Puedes cortar el pan con él?",
+            "focus": "damit",
+            "distractors": [
+              "darauf",
+              "daran",
+              "davon"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-da-wo-compounds-6",
+            "text": "Mein Bruder wohnt in Kanada. Ich denke oft an ihn.",
+            "translation": "Mi hermano vive en Canadá. Pienso a menudo en él.",
+            "focus": "an ihn",
+            "distractors": [
+              "an ihm",
+              "an er",
+              "woran"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "darauf",
+          "daran",
+          "darüber",
+          "damit",
+          "worauf",
+          "woran"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "lassen (mandar hacer, dejar)",
+      "lesson": {
+        "id": "b1-lassen",
+        "level": "b1",
+        "title": "El verbo lassen: mandar hacer algo, dejar",
+        "summary": "Lassen con infinitivo significa que otra persona hace algo por ti (Ich lasse mein Auto reparieren: llevo el coche a reparar) o que dejas a alguien hacer algo. Sin un segundo verbo, lassen significa dejar algo en un sitio.",
+        "pattern": [
+          "lassen + ... + Infinitiv (al final): Ich lasse mein Auto reparieren.",
+          "jemanden etwas tun lassen: Sie lassen mich allein reisen.",
+          "lassen = dejar: Ich lasse den Hund zu Hause."
+        ],
+        "body": [
+          "El verbo lassen tiene tres significados principales. Primero: hacer que otra persona haga algo. Ich lasse mein Auto reparieren quiere decir que el coche lo repara un mecánico, no quien habla; en español diríamos «llevo el coche a reparar» o «mando reparar el coche». Segundo: dejar, permitir: Meine Eltern lassen mich nicht allein reisen (Mis padres no me dejan viajar solo). Tercero, sin otro verbo, lassen significa dejar algo o a alguien en un sitio: Heute lasse ich den Hund zu Hause. Los significados segundo y tercero coinciden con el español «dejar».",
+          "Lassen es irregular: ich lasse, du lässt, er lässt, wir lassen, ihr lasst, sie lassen; el imperativo es lass! (tú), lasst! (vosotros) y lassen Sie! (usted). En los dos primeros significados, lassen se comporta como un verbo modal: el segundo verbo va en infinitivo sin zu al final de la oración. La persona que hace algo o a la que se deja hacerlo va en acusativo (lassen mich), y con el cuerpo y la ropa suele aparecer un pronombre reflexivo en dativo: Lässt du dir die Haare schneiden?",
+          "En español es normal decir «me corto el pelo» cuando vas a la peluquería, o «arreglo el coche» cuando lo arregla el taller. Si lo traduces tal cual (Ich schneide mir die Haare, Ich repariere mein Auto), un alemán lo entenderá al pie de la letra: que te cortas el pelo tú o que arreglas el coche con tus propias manos. Si el trabajo lo hace otra persona, usa lassen. Las expresiones Lass mich in Ruhe! (¡Déjame en paz!) y Lass das! (¡Para ya!, ¡Deja eso!) son muy frecuentes en el día a día.",
+          "En el ejemplo de contraste no hay lassen porque es la propia persona quien hace el trabajo: Ich repariere mein Fahrrad selbst. La palabra selbst (yo mismo) lo subraya. Compara Ich lasse mein Fahrrad reparieren (me lo arregla otra persona) con Ich repariere mein Fahrrad selbst (lo arregla quien habla, en persona)."
+        ],
+        "examples": [
+          {
+            "id": "b1-lassen-1",
+            "text": "Ich lasse mein Auto in der Werkstatt reparieren.",
+            "translation": "Llevo el coche al taller para que me lo reparen.",
+            "focus": "lasse",
+            "distractors": [
+              "lässt",
+              "habe",
+              "bin"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-lassen-2",
+            "text": "Lässt du dir die Haare schneiden?",
+            "translation": "¿Vas a la peluquería a cortarte el pelo?",
+            "focus": "Lässt",
+            "distractors": [
+              "Lasst",
+              "Lasse",
+              "Hast"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-lassen-3",
+            "text": "Meine Eltern lassen mich nicht allein reisen.",
+            "translation": "Mis padres no me dejan viajar solo.",
+            "focus": "lassen",
+            "distractors": [
+              "lässt",
+              "lasst",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-lassen-4",
+            "text": "Lass mich in Ruhe!",
+            "translation": "¡Déjame en paz!",
+            "focus": "Lass",
+            "distractors": [
+              "Lässt",
+              "Lassen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-lassen-5",
+            "text": "Heute lasse ich den Hund zu Hause.",
+            "translation": "Hoy dejo al perro en casa.",
+            "focus": "lasse",
+            "distractors": [
+              "lässt",
+              "lassen",
+              "bleibe"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-lassen-6",
+            "text": "Ich repariere mein Fahrrad selbst.",
+            "translation": "La bici la arreglo yo mismo.",
+            "focus": "repariere",
+            "distractors": [
+              "lasse",
+              "reparierst",
+              "reparieren"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "lassen"
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "La declinación en -n (der Junge, den Jungen, dem Kunden)",
+      "lesson": {
+        "id": "b1-n-declension",
+        "level": "b1",
+        "title": "La declinación en -n: der Junge, den Jungen, dem Kunden",
+        "summary": "Un grupo pequeño de sustantivos masculinos añade -n o -en en todos los casos salvo el nominativo singular: der Junge, den Jungen, dem Jungen, des Jungen.",
+        "pattern": [
+          "der Junge – den Jungen – dem Jungen – des Jungen",
+          "der Student – den Studenten – dem Studenten – des Studenten",
+          "der Herr – den Herrn – dem Herrn – des Herrn"
+        ],
+        "body": [
+          "Con la mayoría de los sustantivos masculinos en singular, en acusativo y dativo solo cambia el artículo, y en genitivo se añade -s o -es: der Mann, den Mann, dem Mann, des Mannes. Pero hay un grupo de sustantivos masculinos que añaden -n o -en en acusativo, dativo y genitivo singular. Es la declinación en -n (n-Deklination). En español los sustantivos no cambian según el caso, así que esta terminación se olvida con facilidad; la buena noticia es que es la misma en los tres casos.",
+          "¿Qué sustantivos pertenecen a este grupo? Primero, los masculinos terminados en -e que designan personas y animales: der Junge, der Kunde, der Kollege, der Neffe, der Löwe, y muchas nacionalidades: der Franzose, der Brite. Ojo: der Spanier no pertenece a este grupo (den Spanier, des Spaniers). Segundo, los masculinos de origen extranjero para personas (y algún animal) terminados en -ent, -ant, -ist, -at y -oge: der Student, der Präsident, der Polizist, der Soldat, der Biologe. Tercero, unos pocos sustantivos cortos: der Mensch, der Herr, der Nachbar, der Bauer. Herr solo añade -n en singular (den Herrn, dem Herrn), pero el plural es die Herren. El plural de todos estos sustantivos termina en -n o -en: die Jungen, die Kunden, die Studenten.",
+          "Algunos sustantivos añaden además -s en genitivo: der Name, den Namen, dem Namen, des Namens; der Gedanke y der Glaube funcionan igual. En cartas y direcciones, cuidado con Herrn: Sehr geehrter Herr Müller (Estimado señor Müller), pero Ich habe mit Herrn Müller gesprochen. Errores típicos son Ich kenne den neuen Kollege o mit dem Student; los alemanes te entenderán, pero suena mal.",
+          "En el ejemplo de contraste el sustantivo está en nominativo singular, y no lleva terminación: Der Junge spielt im Garten. La -n solo aparece cuando el sustantivo está en otro caso: Ich sehe den Jungen, Ich gebe dem Jungen den Ball. Así que primero averigua el caso y luego la terminación."
+        ],
+        "examples": [
+          {
+            "id": "b1-n-declension-1",
+            "text": "Kennst du den neuen Kollegen?",
+            "translation": "¿Conoces al nuevo compañero?",
+            "focus": "Kollegen",
+            "distractors": [
+              "Kollege",
+              "Kolleges",
+              "Kollegens"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-n-declension-2",
+            "text": "Die Verkäuferin hilft dem Kunden.",
+            "translation": "La dependienta atiende al cliente.",
+            "focus": "Kunden",
+            "distractors": [
+              "Kunde",
+              "Kundes",
+              "Kundem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-n-declension-3",
+            "text": "Ich habe gestern einen Studenten aus Zagreb kennengelernt.",
+            "translation": "Ayer conocí a un estudiante de Zagreb.",
+            "focus": "Studenten",
+            "distractors": [
+              "Student",
+              "Studentes",
+              "Studentem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-n-declension-4",
+            "text": "Das ist das Fahrrad des Jungen.",
+            "translation": "Es la bici del chico.",
+            "focus": "Jungen",
+            "distractors": [
+              "Junge",
+              "Junges",
+              "Jungens"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-n-declension-5",
+            "text": "Wir haben mit Herrn Müller gesprochen.",
+            "translation": "Hemos hablado con el señor Müller.",
+            "focus": "Herrn",
+            "distractors": [
+              "Herr",
+              "Herren",
+              "Herrem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-n-declension-6",
+            "text": "Der Junge spielt im Garten.",
+            "translation": "El chico está jugando en el jardín.",
+            "focus": "Junge",
+            "distractors": [
+              "Jungen",
+              "Junges",
+              "Jung"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "Junge",
+          "Kunde",
+          "Kollege",
+          "Student",
+          "Herr",
+          "Mensch"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "Adjetivos sustantivados (der Deutsche, ein Deutscher, die Bekannte)",
+      "lesson": {
+        "id": "b1-adjective-nouns",
+        "level": "b1",
+        "title": "Adjetivos como sustantivos: der Deutsche, ein Deutscher, die Bekannte",
+        "summary": "Algunos adjetivos y participios se usan como sustantivos (der Kranke, die Bekannte, die Erwachsenen). Se escriben con mayúscula, pero llevan las terminaciones del adjetivo, según el artículo que tengan delante.",
+        "pattern": [
+          "der Deutsche / ein Deutscher; die Deutsche / eine Deutsche",
+          "die Deutschen / Deutsche (sin artículo)",
+          "dem Bekannten, einem Bekannten, mit Bekannten"
+        ],
+        "body": [
+          "Los adjetivos y participios pueden convertirse en sustantivos para personas: de deutsch sale der Deutsche (el alemán), de krank der Kranke (el enfermo), de bekannt der Bekannte y die Bekannte (el conocido, la conocida), de verwandt der Verwandte (el pariente), de erwachsen der Erwachsene (el adulto). El español hace exactamente lo mismo («el enfermo», «una conocida», «los adultos»), así que la idea no te resultará nueva. En alemán la palabra se escribe con mayúscula porque ahora es un sustantivo, pero conserva las terminaciones del adjetivo. El masculino designa a un hombre, el femenino a una mujer, y el neutro algo abstracto, como el «lo» español: das Gute (lo bueno), das Neue (lo nuevo).",
+          "Las terminaciones son las mismas que las de un adjetivo delante de un sustantivo. Con artículo determinado: der Deutsche, die Deutsche, den Deutschen, dem Deutschen, en plural die Deutschen. Con artículo indeterminado: ein Deutscher, eine Deutsche, einen Deutschen, einem Deutschen. Sin artículo: Deutscher, Deutsche, en plural Deutsche. Por eso la misma palabra tiene formas distintas: Er ist Deutscher (es alemán, sin artículo, como en español), pero Er ist der Deutsche aus dem Kurs. Detrás de alle la terminación es -en: alle Erwachsenen.",
+          "El error más frecuente es usar siempre la misma terminación, sea cual sea el artículo, por ejemplo ein Deutsche en lugar de ein Deutscher, o eine Bekannter en lugar de eine Bekannte. En español solo cambian el género y el número («un alemán», «una alemana»); en alemán la terminación depende además del artículo y del caso. Ayuda añadir mentalmente un sustantivo: ein deutscher Mann, eine bekannte Frau, einem verwandten Menschen; la terminación es la misma cuando lo quitas. Der Beamte (el funcionario) funciona igual: ein Beamter; el femenino die Beamtin es una excepción, con la terminación -in.",
+          "En el ejemplo de contraste krank es un adjetivo normal delante del sustantivo Mann, por eso va en minúscula: Der kranke Mann wartet beim Arzt. Cuando desaparece el sustantivo, el adjetivo se convierte en sustantivo y lleva mayúscula: Der Kranke wartet beim Arzt. La terminación es la misma en los dos casos; solo cambia la mayúscula. Recuerda que en español las nacionalidades van siempre en minúscula («un alemán»), pero en alemán el sustantivo der Deutsche lleva mayúscula."
+        ],
+        "examples": [
+          {
+            "id": "b1-adjective-nouns-1",
+            "text": "Im Zug habe ich einen Deutschen kennengelernt.",
+            "translation": "En el tren conocí a un alemán.",
+            "focus": "Deutschen",
+            "distractors": [
+              "Deutscher",
+              "Deutsche",
+              "Deutsches"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-adjective-nouns-2",
+            "text": "Der Kranke muss im Bett bleiben.",
+            "translation": "El enfermo tiene que guardar cama.",
+            "focus": "Kranke",
+            "distractors": [
+              "Kranker",
+              "Kranken",
+              "Krankes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-adjective-nouns-3",
+            "text": "Ivana ist eine Bekannte von mir.",
+            "translation": "Ivana es una conocida mía.",
+            "focus": "Bekannte",
+            "distractors": [
+              "Bekannter",
+              "Bekannten",
+              "Bekanntes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-adjective-nouns-4",
+            "text": "Ich habe gestern mit einem Verwandten telefoniert.",
+            "translation": "Ayer hablé por teléfono con un pariente.",
+            "focus": "Verwandten",
+            "distractors": [
+              "Verwandter",
+              "Verwandte",
+              "Verwandtem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-adjective-nouns-5",
+            "text": "Alle Erwachsenen zahlen zehn Euro.",
+            "translation": "Todos los adultos pagan diez euros.",
+            "focus": "Erwachsenen",
+            "distractors": [
+              "Erwachsene",
+              "Erwachsener",
+              "Erwachsenes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-adjective-nouns-6",
+            "text": "Der kranke Mann wartet beim Arzt.",
+            "translation": "El hombre enfermo está esperando en la consulta del médico.",
+            "focus": "kranke",
+            "distractors": [
+              "Kranke",
+              "kranken",
+              "kranker"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "Deutsche",
+          "Kranke",
+          "Bekannte",
+          "Verwandte",
+          "Erwachsene"
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "je ... desto/umso",
+      "lesson": {
+        "id": "b1-je-desto",
+        "level": "b1",
+        "title": "je ... desto/umso: cuanto más ..., mejor",
+        "summary": "Je ... desto (o umso) une dos cambios: cuando una cosa aumenta, la otra también aumenta o disminuye. Equivale al español «cuanto más ..., mejor», con un comparativo en las dos partes.",
+        "pattern": [
+          "Je + Komparativ + ... + Verb (al final),",
+          "desto/umso + Komparativ + Verb + Subjekt ...",
+          "Je mehr du übst, desto besser sprichst du."
+        ],
+        "body": [
+          "La construcción je ... desto dice que dos cosas cambian a la vez: Je mehr du übst, desto besser sprichst du (Cuanto más practicas, mejor hablas). La construcción española «cuanto más ..., más/mejor ...» es casi igual y también lleva un comparativo en las dos partes. En lugar de desto puedes decir umso; el significado es el mismo.",
+          "Fíjate en el orden de las palabras, porque aquí es donde hay que tener cuidado. La primera parte, con je, es una oración subordinada: el comparativo (con las palabras que lo acompañan) va justo detrás de je, y el verbo va al final: je mehr du übst, je länger ich in Berlin lebe. La segunda parte es una oración principal: desto o umso con el comparativo ocupa el primer lugar, justo después viene el verbo y solo entonces el sujeto: desto besser sprichst du, umso ruhiger ist er. Los errores típicos son poner el verbo al final también en la segunda parte (desto besser du sprichst), ponerlo en segunda posición en la primera parte (je mehr übst du) u olvidar el pronombre, que en español se omite («mejor hablas») pero en alemán es obligatorio: desto besser sprichst du.",
+          "El comparativo se forma como siempre: mehr, weniger, besser, älter, früher, teurer (teuer pierde una e), höher (hoch pierde la c). No lo formes con mehr como en español («más caro»): se dice je teurer, no je mehr teuer. El comparativo también puede ir con un sustantivo: desto weniger Verkehr. Asegúrate de que las dos partes lleven comparativo, no la forma básica ni el superlativo.",
+          "En el ejemplo de contraste no hay un cambio paralelo, sino una condición normal: Wenn ich viel übe, spreche ich besser (Si practico mucho, hablo mejor). La frase no dice que cada hora más traiga todavía más progreso. Je solo va con comparativo y siempre necesita desto o umso en la segunda parte, mientras que wenn introduce cualquier tipo de condición."
+        ],
+        "examples": [
+          {
+            "id": "b1-je-desto-1",
+            "text": "Je mehr du übst, desto besser sprichst du.",
+            "translation": "Cuanto más practicas, mejor hablas.",
+            "focus": "desto",
+            "distractors": [
+              "dann",
+              "so",
+              "als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-je-desto-2",
+            "text": "Je älter er wird, umso ruhiger ist er.",
+            "translation": "Cuanto mayor se hace, más tranquilo es.",
+            "focus": "umso",
+            "distractors": [
+              "als",
+              "dann",
+              "wie"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-je-desto-3",
+            "text": "Je früher wir losfahren, desto weniger Verkehr gibt es.",
+            "translation": "Cuanto antes salgamos, menos tráfico habrá.",
+            "focus": "Je",
+            "distractors": [
+              "Wenn",
+              "Als",
+              "Wie"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-je-desto-4",
+            "text": "Je länger ich in Berlin lebe, desto besser gefällt mir die Stadt.",
+            "translation": "Cuanto más tiempo vivo en Berlín, más me gusta la ciudad.",
+            "focus": "besser",
+            "distractors": [
+              "gut",
+              "am besten",
+              "gute"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-je-desto-5",
+            "text": "Je teurer das Hotel ist, desto höher sind die Erwartungen.",
+            "translation": "Cuanto más caro es el hotel, más altas son las expectativas.",
+            "focus": "teurer",
+            "distractors": [
+              "teuer",
+              "teuerste",
+              "am teuersten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-je-desto-6",
+            "text": "Wenn ich viel übe, spreche ich besser.",
+            "translation": "Si practico mucho, hablo mejor.",
+            "focus": "Wenn",
+            "distractors": [
+              "Je",
+              "Als",
+              "Desto"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "je",
+          "desto",
+          "umso"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "nicht brauchen ... zu (no hace falta) y nur brauchen ... zu",
+      "lesson": {
+        "id": "b1-brauchen-zu",
+        "level": "b1",
+        "title": "nicht brauchen ... zu y nur brauchen ... zu",
+        "summary": "Nicht brauchen + zu + infinitivo significa que algo no es necesario (no tienes que, no hace falta que), y nur brauchen + zu, que solo hace falta eso (solo tienes que). Puede sustituir a nicht müssen y nur müssen.",
+        "pattern": [
+          "nicht/kein ... brauchen + zu + Infinitiv = no tienes que, no hace falta",
+          "nur ... brauchen + zu + Infinitiv = solo tienes que",
+          "Du brauchst nicht zu kommen. = Du musst nicht kommen."
+        ],
+        "body": [
+          "Cuando algo no es necesario, el alemán puede decir nicht müssen o nicht brauchen zu: Du brauchst morgen nicht zu kommen significa lo mismo que Du musst morgen nicht kommen (Mañana no hace falta que vengas). Es muy parecido al español «no necesitas venir». Con nur se obtiene «solo tienes que»: Du brauchst mich nur anzurufen (Solo tienes que llamarme). Sin nicht, kein, nur o una palabra parecida (erst, bloß, kaum), esta construcción no se usa en alemán estándar; para una obligación, usa müssen: Du musst kommen.",
+          "Brauchen es un verbo regular (ich brauche, du brauchst, er braucht, wir brauchen, ihr braucht), y el segundo verbo va al final en infinitivo con zu. Con los verbos separables, zu va en medio: anzurufen, mitzubringen, aufzuräumen. La negación también puede ser kein: Ihr braucht keine Angst zu haben. Cuidado: detrás de müssen nunca va zu (Du musst nicht kommen), pero detrás de brauchen, con este significado, sí.",
+          "En la lengua hablada los alemanes a menudo omiten el zu (Du brauchst nicht kommen), y entonces brauchen suena como un verbo modal. Por escrito y en alemán estándar, mantén el zu. Un error frecuente es mezclar los dos verbos: Du musst nicht zu kommen. Recuerda la pareja: musst sin zu, brauchst con zu. Y recuerda también que müssen + nicht significa «no tener que», no «no deber»: igual que en español, «no tienes que venir» no es lo mismo que «no debes venir». Para una prohibición, el alemán usa nicht dürfen.",
+          "En el ejemplo de contraste brauchen tiene su significado básico, «necesitar algo», y va seguido de un sustantivo en acusativo, sin zu y sin infinitivo: Ich brauche einen neuen Laptop. Este significado funciona también en frases afirmativas, sin nicht ni nur, mientras que brauchen con zu necesita una negación o nur."
+        ],
+        "examples": [
+          {
+            "id": "b1-brauchen-zu-1",
+            "text": "Du brauchst morgen nicht zu kommen.",
+            "translation": "Mañana no hace falta que vengas.",
+            "focus": "brauchst",
+            "distractors": [
+              "musst",
+              "brauchen",
+              "braucht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-brauchen-zu-2",
+            "text": "Ihr braucht keine Angst zu haben.",
+            "translation": "No tenéis por qué tener miedo.",
+            "focus": "zu",
+            "distractors": [
+              "um",
+              "zum",
+              "für"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-brauchen-zu-3",
+            "text": "Sie brauchen hier nur zu unterschreiben.",
+            "translation": "Solo tiene que firmar aquí. (de usted)",
+            "focus": "brauchen",
+            "distractors": [
+              "müssen",
+              "brauchst",
+              "sollen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-brauchen-zu-4",
+            "text": "Du brauchst mich nur anzurufen.",
+            "translation": "Solo tienes que llamarme.",
+            "focus": "anzurufen",
+            "distractors": [
+              "zu anrufen",
+              "angerufen",
+              "anrufst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-brauchen-zu-5",
+            "text": "Wir brauchen heute nicht zu arbeiten.",
+            "translation": "Hoy no tenemos que trabajar.",
+            "focus": "brauchen",
+            "distractors": [
+              "müssen",
+              "braucht",
+              "brauche"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-brauchen-zu-6",
+            "text": "Ich brauche einen neuen Laptop.",
+            "translation": "Necesito un portátil nuevo.",
+            "focus": "brauche",
+            "distractors": [
+              "brauchst",
+              "muss",
+              "brauchen"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "brauchen",
+          "zu",
+          "nicht",
+          "nur"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "sondern o aber después de una negación",
+      "lesson": {
+        "id": "b1-sondern-aber",
+        "level": "b1",
+        "title": "sondern o aber después de una negación",
+        "summary": "Después de nicht o kein, sondern corrige lo que se ha negado (no esto, sino aquello), mientras que aber añade algo que es cierto a pesar de la negación (no esto, pero sí aquello). Es la misma diferencia que entre «sino» y «pero».",
+        "pattern": [
+          "nicht/kein ..., sondern ... = no ..., sino ...",
+          "nicht/kein ..., aber ... = no ..., pero ...",
+          "sondern, aber: no cambian el orden de las palabras que les siguen"
+        ],
+        "body": [
+          "El español distingue entre «sino» y «pero», y el alemán tiene exactamente la misma pareja. Sondern solo aparece después de una negación (nicht, kein, nie) y sustituye la parte negada por otra cosa: Das ist kein Tee, sondern Kaffee (No es té, sino café). Marko kommt nicht heute, sondern morgen (Marko no viene hoy, sino mañana). Lo que va detrás de sondern ocupa el lugar de lo que se ha negado.",
+          "Aber no corrige, sino que añade un contraste: la primera afirmación sigue siendo cierta, y la segunda se le opone. Una prueba rápida: si en español puedes decir «sino», en alemán es sondern; si solo vale «pero», es aber. Como «pero» es mucho más frecuente, a veces se cuela donde no toca, y así sale el error Das ist kein Tee, aber Kaffee. Ojo también con «sino que» delante de un verbo: en alemán es solo sondern, sin dass: Wir fahren nicht mit dem Auto, sondern nehmen den Zug (No vamos en coche, sino que cogemos el tren).",
+          "Como conjunciones, sondern y aber van delante de la oración, igual que und y oder, así que no cambian el orden de las palabras que les siguen: ..., aber ich bin glücklich. Aber también puede ir dentro de la oración (Ich bin aber glücklich: sin embargo, soy feliz), sondern no. Si el sujeto es el mismo, se puede omitir, como en el ejemplo del tren. A menudo se omite todo lo que se repite: Sie wohnt nicht in Zagreb, sondern in Split. Delante de sondern y aber siempre hay coma. La expresión nicht nur ..., sondern auch (no solo ..., sino también) tiene su propia lección.",
+          "En el ejemplo de contraste no se corrige nada, así que va aber: Ich habe nicht viel Geld, aber ich bin glücklich (No tengo mucho dinero, pero soy feliz). El dinero y la felicidad no se sustituyen entre sí; las dos afirmaciones son ciertas, así que sondern estaría mal aquí, igual que «sino» en español."
+        ],
+        "examples": [
+          {
+            "id": "b1-sondern-aber-1",
+            "text": "Das ist kein Tee, sondern Kaffee.",
+            "translation": "No es té, sino café.",
+            "focus": "sondern",
+            "distractors": [
+              "aber",
+              "oder",
+              "denn"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sondern-aber-2",
+            "text": "Marko kommt nicht heute, sondern morgen.",
+            "translation": "Marko no viene hoy, sino mañana.",
+            "focus": "sondern",
+            "distractors": [
+              "denn",
+              "und",
+              "oder"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sondern-aber-3",
+            "text": "Wir fahren nicht mit dem Auto, sondern nehmen den Zug.",
+            "translation": "No vamos en coche, sino que cogemos el tren.",
+            "focus": "sondern",
+            "distractors": [
+              "aber",
+              "denn",
+              "oder"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sondern-aber-4",
+            "text": "Ich trinke keinen Alkohol, sondern nur Wasser.",
+            "translation": "No bebo alcohol, solo agua.",
+            "focus": "sondern",
+            "distractors": [
+              "aber",
+              "denn",
+              "als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sondern-aber-5",
+            "text": "Sie wohnt nicht in Zagreb, sondern in Split.",
+            "translation": "No vive en Zagreb, sino en Split.",
+            "focus": "sondern",
+            "distractors": [
+              "aber",
+              "oder",
+              "als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sondern-aber-6",
+            "text": "Ich habe nicht viel Geld, aber ich bin glücklich.",
+            "translation": "No tengo mucho dinero, pero soy feliz.",
+            "focus": "aber",
+            "distractors": [
+              "sondern",
+              "als",
+              "wie"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "sondern",
+          "aber"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "indem (modo) y sodass / so ..., dass (consecuencia)",
+      "lesson": {
+        "id": "b1-indem-sodass",
+        "level": "b1",
+        "title": "indem (modo) y sodass / so ..., dass (consecuencia)",
+        "summary": "Indem dice cómo se consigue algo (equivale a menudo al gerundio español). Sodass y so ..., dass dicen cuál es la consecuencia de algo (así que, tan ... que). Los dos introducen oraciones subordinadas con el verbo al final.",
+        "pattern": [
+          "..., indem + Subjekt + ... + Verb (al final)",
+          "..., sodass + Subjekt + ... + Verb (al final)",
+          "so + Adjektiv ..., dass + ... + Verb (al final)"
+        ],
+        "body": [
+          "Indem responde a la pregunta cómo, de qué manera: Man lernt eine Sprache am besten, indem man viel spricht (La mejor forma de aprender un idioma es hablando mucho). El español usa aquí el gerundio («hablando»); el alemán no tiene ese atajo y necesita una oración completa con su propio sujeto y su verbo. El sujeto de las dos oraciones suele ser el mismo. Indem es una conjunción subordinante, así que el verbo va al final, y en Perfekt el auxiliar va al final del todo: indem er jeden Tag Podcasts gehört hat.",
+          "Sodass (también se escribe so dass) expresa una consecuencia: Es hat stark geregnet, sodass das Spiel abgesagt wurde (Ha llovido muchísimo, así que se ha suspendido el partido). La oración con sodass siempre va detrás de la principal. Si quieres subrayar lo intenso que era algo, so va en la oración principal delante del adjetivo o el adverbio, y dass abre la subordinada: Der Kaffee war so heiß, dass ich ihn nicht trinken konnte. Es exactamente el español «tan caliente que».",
+          "Los errores típicos son weil en lugar de indem al describir el modo, y sehr en lugar de so: Der Kaffee war sehr heiß, dass ... está mal; dass necesita so, igual que en español se dice «tan caliente que» y no «muy caliente que». En los dos tipos de subordinada el verbo va al final: dass ich sofort eingeschlafen bin.",
+          "El ejemplo de contraste lleva damit, que expresa finalidad, no consecuencia: Sprich bitte lauter, damit dich alle hören (Habla más alto, por favor, para que te oigan todos). Damit equivale a «para que»: dice lo que alguien quiere conseguir. Sodass equivale a «así que» o «de modo que» con indicativo: dice lo que pasó de verdad como consecuencia. Ojo: detrás de damit el verbo va en indicativo, aunque en español «para que» pida subjuntivo. Compara Er sprach laut, damit ihn alle hörten (quería que todos lo oyeran) con Er sprach laut, sodass ihn alle hörten (todos lo oyeron)."
+        ],
+        "examples": [
+          {
+            "id": "b1-indem-sodass-1",
+            "text": "Man lernt eine Sprache am besten, indem man viel spricht.",
+            "translation": "La mejor forma de aprender un idioma es hablando mucho.",
+            "focus": "indem",
+            "distractors": [
+              "ohne",
+              "um",
+              "als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-indem-sodass-2",
+            "text": "Er hat sein Deutsch verbessert, indem er jeden Tag Podcasts gehört hat.",
+            "translation": "Ha mejorado su alemán escuchando pódcasts todos los días.",
+            "focus": "indem",
+            "distractors": [
+              "um",
+              "ohne",
+              "statt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-indem-sodass-3",
+            "text": "Es hat stark geregnet, sodass das Spiel abgesagt wurde.",
+            "translation": "Ha llovido muchísimo, así que se ha suspendido el partido.",
+            "focus": "sodass",
+            "distractors": [
+              "indem",
+              "um",
+              "ohne"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indem-sodass-4",
+            "text": "Der Kaffee war so heiß, dass ich ihn nicht trinken konnte.",
+            "translation": "El café estaba tan caliente que no pude bebérmelo.",
+            "focus": "so",
+            "distractors": [
+              "zu",
+              "sehr",
+              "als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indem-sodass-5",
+            "text": "Ich war so müde, dass ich sofort eingeschlafen bin.",
+            "translation": "Estaba tan cansado que me quedé dormido enseguida.",
+            "focus": "dass",
+            "distractors": [
+              "damit",
+              "als",
+              "indem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indem-sodass-6",
+            "text": "Sprich bitte lauter, damit dich alle hören.",
+            "translation": "Habla más alto, por favor, para que te oigan todos.",
+            "focus": "damit",
+            "distractors": [
+              "indem",
+              "ohne",
+              "um"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "indem",
+          "sodass",
+          "so",
+          "dass"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "Recíprocos: sich y einander (Wir treffen uns. Sie helfen einander.)",
+      "lesson": {
+        "id": "b1-reciprocal",
+        "level": "b1",
+        "title": "El uno al otro: sich y einander (Wir treffen uns. Sie helfen einander.)",
+        "summary": "Cuando dos o más personas se hacen algo mutuamente, el alemán usa el pronombre reflexivo en plural (uns, euch, sich) o la palabra einander, como el español «nos», «os», «se» o «el uno al otro».",
+        "pattern": [
+          "wir ... uns / ihr ... euch / sie ... sich: Wir treffen uns.",
+          "einander = el uno al otro: Sie helfen einander.",
+          "preposición + einander: miteinander, voneinander, aufeinander"
+        ],
+        "body": [
+          "Una acción recíproca significa que las personas del sujeto se hacen algo unas a otras: Ana und Marko kennen sich (Ana y Marko se conocen). El alemán usa para ello el pronombre reflexivo en plural: uns con wir, euch con ihr, sich con sie y con Sie. Es igual que en español: «nos vemos», «os conocéis», «se conocen». El pronombre tiene que concordar con el sujeto: Wir treffen uns, Habt ihr euch gestritten? Ojo con verbos como «quedar»: en español decimos «quedamos los viernes» sin pronombre, pero en alemán es Wir treffen uns, nunca Wir treffen.",
+          "En lugar del pronombre reflexivo se puede usar einander (el uno al otro, mutuamente). Einander nunca cambia y es igual para todas las personas: Die Geschwister helfen einander. Suena un poco formal, así que en la lengua hablada es más frecuente sich o uns. Pero cuando el verbo lleva preposición, se usa einander, unido a la preposición en una sola palabra: miteinander sprechen (hablar entre sí), voneinander lernen (aprender unos de otros), sich aufeinander verlassen (confiar el uno en el otro). El español pone la preposición en medio («unos de otros»); el alemán la pega delante de einander.",
+          "Cuidado: sich einander está mal, usa o sich o einander. Es un error típico de hispanohablantes, porque en español se combinan las dos cosas («se ayudan el uno al otro»). Tampoco digas mit uns cuando quieres decir «entre nosotros, unos con otros»; di miteinander: Wir haben lange miteinander gesprochen. En plural, sich puede significar a veces tanto «a sí mismos» como «el uno al otro» (Sie waschen sich); si tiene que quedar claro que la acción es mutua, usa einander o añade gegenseitig (mutuamente).",
+          "En el ejemplo de contraste el sujeto es una sola persona, así que sich no es recíproco, sino reflexivo normal: Luka freut sich auf die Ferien. El verbo sich freuen siempre lleva pronombre reflexivo, y aquí einander no es posible. Solo puede haber sentido recíproco cuando el sujeto tiene al menos dos personas."
+        ],
+        "examples": [
+          {
+            "id": "b1-reciprocal-1",
+            "text": "Wir treffen uns jeden Freitag im Café.",
+            "translation": "Quedamos todos los viernes en la cafetería.",
+            "focus": "uns",
+            "distractors": [
+              "sich",
+              "euch",
+              "unser"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-reciprocal-2",
+            "text": "Ana und Marko kennen sich seit der Schule.",
+            "translation": "Ana y Marko se conocen desde el colegio.",
+            "focus": "sich",
+            "distractors": [
+              "uns",
+              "euch",
+              "ihnen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-reciprocal-3",
+            "text": "Die Geschwister helfen einander bei den Hausaufgaben.",
+            "translation": "Los hermanos se ayudan unos a otros con los deberes.",
+            "focus": "einander",
+            "distractors": [
+              "sich einander",
+              "aufeinander",
+              "voneinander"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-reciprocal-4",
+            "text": "Wir haben lange miteinander gesprochen.",
+            "translation": "Hemos estado hablando mucho rato.",
+            "focus": "miteinander",
+            "distractors": [
+              "mit sich",
+              "aufeinander"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-reciprocal-5",
+            "text": "Habt ihr euch gestern gestritten?",
+            "translation": "¿Os peleasteis ayer?",
+            "focus": "euch",
+            "distractors": [
+              "sich",
+              "uns",
+              "einander"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reciprocal-6",
+            "text": "Luka freut sich auf die Ferien.",
+            "translation": "Luka está deseando que lleguen las vacaciones.",
+            "focus": "sich",
+            "distractors": [
+              "einander",
+              "ihn",
+              "mich"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sich",
+          "einander",
+          "miteinander"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "ohne ... zu y (an)statt ... zu",
+      "lesson": {
+        "id": "b1-statt-ohne-zu",
+        "level": "b1",
+        "title": "ohne ... zu y (an)statt ... zu",
+        "summary": "Ohne ... zu significa «sin + infinitivo» (Er ging, ohne sich zu verabschieden: se fue sin despedirse). (An)statt ... zu significa «en lugar de + infinitivo» (Statt zu lernen, hat er gespielt). En los dos, el infinitivo con zu va al final.",
+        "pattern": [
+          "..., ohne + ... + zu + Infinitiv = sin + infinitivo",
+          "(An)statt + ... + zu + Infinitiv, ... = en lugar de + infinitivo",
+          "ohne dass / statt dass + oración (otro sujeto)"
+        ],
+        "body": [
+          "Ohne ... zu dice que algo esperable no ocurrió: Er ist gegangen, ohne sich zu verabschieden (Se fue sin despedirse). Anstatt ... zu, o la forma más corta statt ... zu, dice que alguien hizo otra cosa en lugar de lo esperado: Statt zu lernen, hat Jonas den ganzen Abend gespielt (En lugar de estudiar, Jonas estuvo jugando toda la tarde). Anstatt y statt significan lo mismo; statt es más corto y más frecuente. El español usa «sin» y «en lugar de» (o «en vez de») + infinitivo, así que la idea es la misma; el alemán usa un infinitivo con zu.",
+          "La estructura es como la de um ... zu: ohne o statt abre el grupo, las demás palabras van en medio y el infinitivo con zu va al final. Con los verbos separables, zu va dentro del verbo: ohne den Fernseher auszuschalten. El grupo no tiene sujeto propio: la acción la hace el sujeto de la oración principal. Puede ir detrás o delante de la oración principal; cuando va delante, ocupa el primer lugar y justo después de la coma viene el verbo: Anstatt den Bus zu nehmen, gehen wir zu Fuß.",
+          "Los errores típicos son olvidar el zu (ohne sich verabschieden está mal) o poner el complemento detrás del infinitivo, como en español («sin cometer errores»). El orden correcto es ohne + complemento + zu + infinitivo: ohne Fehler zu machen, no ohne zu machen Fehler. Recuerda también que ohne + un simple sustantivo es solo una preposición con acusativo: ohne Fehler, ohne meinen Bruder.",
+          "En el ejemplo de contraste las dos oraciones tienen sujetos distintos: Ivana salió de la habitación, y nadie se dio cuenta. Entonces no es posible el infinitivo con zu; hace falta una oración subordinada con ohne dass (o statt dass) y el verbo al final: Ivana hat das Zimmer verlassen, ohne dass es jemand bemerkt hat. Es lo mismo que en español, que pasa de «sin + infinitivo» a «sin que + subjuntivo» («sin que nadie se diera cuenta»); pero detrás de ohne dass el verbo va en indicativo."
+        ],
+        "examples": [
+          {
+            "id": "b1-statt-ohne-zu-1",
+            "text": "Er ist gegangen, ohne sich zu verabschieden.",
+            "translation": "Se fue sin despedirse.",
+            "focus": "ohne",
+            "distractors": [
+              "damit",
+              "dass",
+              "sondern"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-statt-ohne-zu-2",
+            "text": "Statt zu lernen, hat Jonas den ganzen Abend gespielt.",
+            "translation": "En lugar de estudiar, Jonas estuvo jugando toda la tarde.",
+            "focus": "Statt",
+            "distractors": [
+              "Damit",
+              "Sondern",
+              "Dass"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-statt-ohne-zu-3",
+            "text": "Sie hat den Vertrag unterschrieben, ohne ihn zu lesen.",
+            "translation": "Firmó el contrato sin leerlo.",
+            "focus": "zu",
+            "distractors": [
+              "um",
+              "für",
+              "zum"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-statt-ohne-zu-4",
+            "text": "Anstatt den Bus zu nehmen, gehen wir zu Fuß.",
+            "translation": "En lugar de coger el autobús, vamos a pie.",
+            "focus": "Anstatt",
+            "distractors": [
+              "Damit",
+              "Dass",
+              "Sondern"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-statt-ohne-zu-5",
+            "text": "Man kann keine Sprache lernen, ohne Fehler zu machen.",
+            "translation": "No se puede aprender un idioma sin cometer errores.",
+            "focus": "zu",
+            "distractors": [
+              "um",
+              "zum",
+              "für"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-statt-ohne-zu-6",
+            "text": "Er ist eingeschlafen, ohne den Fernseher auszuschalten.",
+            "translation": "Se quedó dormido sin apagar la tele.",
+            "focus": "auszuschalten",
+            "distractors": [
+              "zu ausschalten",
+              "ausschalten",
+              "ausgeschaltet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-statt-ohne-zu-7",
+            "text": "Ivana hat das Zimmer verlassen, ohne dass es jemand bemerkt hat.",
+            "translation": "Ivana salió de la habitación sin que nadie se diera cuenta.",
+            "focus": "dass",
+            "distractors": [
+              "zu",
+              "um",
+              "damit"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "ohne",
+          "statt",
+          "anstatt",
+          "zu"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1163 @@
+{
+  "level": {
+    "id": "sounds"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Lire l’anglais : orthographe et API",
+      "lesson": {
+        "id": "sounds-reading-ipa",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "Lire l’anglais : orthographe et transcription phonétique (API)",
+        "summary": "L’orthographe anglaise reflète souvent mal la prononciation : though, through et cough sonnent très différemment. Les leçons de prononciation donnent donc pour chaque exemple la prononciation britannique en API entre barres obliques, avec ː pour une voyelle longue et ˈ avant la syllabe accentuée.",
+        "pattern": [
+          "though /ðəʊ/, through /θɹuː/, cough /kɒf/ : mêmes lettres, sons très différents",
+          "ː = voyelle longue : sheep /ʃiːp/ ; ˈ se place avant la syllabe accentuée : mother /ˈmʌðə/",
+          "nouveaux pour vous : æ ʌ ɒ ə ɜː θ ð ŋ w ɹ ; la prononciation américaine porte l’étiquette US"
+        ],
+        "body": [
+          "L’orthographe française a beaucoup de lettres muettes, mais ses règles de lecture sont assez fiables : un mot que vous n’avez jamais vu, vous savez en général le lire à voix haute. En anglais, ce n’est souvent pas le cas, parce que l’orthographe reflète la langue d’il y a plus de 500 ans et que la prononciation a beaucoup changé depuis. Les lettres ough se prononcent /əʊ/ dans though (pourtant, bien que), /uː/ dans through (à travers), /ɒf/ dans cough (toux) et /ʌf/ dans enough (assez). À l’inverse, un même son s’écrit de bien des façons : le /ʌ/ se trouve dans cup (tasse), dans mother (mère) et dans country (pays). L’erreur la plus courante des francophones est de lire l’anglais avec les règles du français. Apprenez donc la prononciation de chaque mot nouveau et ne vous fiez pas aux lettres.",
+          "C’est pourquoi, dans les leçons de prononciation, l’application vous montre pour chaque exemple la prononciation en API, l’alphabet phonétique international (en anglais IPA), entre deux barres obliques, comme l’écrit le dictionnaire de l’application. C’est l’anglais britannique standard qui est donné (souvent appelé RP, Received Pronunciation, la prononciation neutre du sud de l’Angleterre). Deux signes vous serviront tout le temps. Les deux points ː rendent une voyelle longue : ship (bateau) /ʃɪp/ a un i bref, sheep (mouton) /ʃiːp/ un i long. En français, la durée d’une voyelle ne change pas le sens d’un mot, en anglais si. Le petit trait vertical ˈ se place avant la syllabe accentuée : mother /ˈmʌðə/ est accentué au début, weekend (week-end) /ˌwiːkˈɛnd/ à la fin en anglais britannique ; le trait du bas ˌ marque un accent secondaire. Dans la phrase, les mots courts d’une seule syllabe ne reçoivent en général un ˈ que s’ils sont accentués.",
+          "Certains signes sont nouveaux pour vous. /æ/ est un è très ouvert, presque un a, comme dans cat (chat) /kæt/. /ʌ/ est un a bref, proche du a de « patte », comme dans cup /kʌp/. /ɒ/ est un o bref et ouvert, proche du o de « porte », comme dans hot (chaud) /hɒt/. /ə/, le schwa, est le son faible et neutre proche du e de « le » ou de « petit » ; c’est la voyelle la plus fréquente de l’anglais. /ɜː/ est un son long qui ressemble au eu de « peur », mais sans arrondir les lèvres, comme dans bird (oiseau) /bɜːd/. /θ/ et /ð/ sont les deux sons du th, prononcés la langue entre les dents : think (penser) /θɪŋk/, this (ceci) /ðɪs/. /ŋ/ est le son final de « parking » ou de « camping », sans g audible après. /w/ est le son du début de « oui » et de « ouest ». Enfin, /ɹ/ est le r anglais, ni roulé, ni formé au fond de la gorge comme le r français. La plupart de ces sons ont leur propre leçon à ce niveau.",
+          "L’anglais américain se prononce autrement dans beaucoup de mots, et vous l’entendrez souvent dans les films et sur Internet. Quand l’application montre une prononciation américaine, elle porte l’étiquette US. En anglais britannique, glass (verre) a un /ɑː/ long, /ɡlɑːs/, en américain un /æ/. Et les Britanniques ne prononcent pas un r qui suit une voyelle, tant qu’aucune voyelle ne vient après : water (eau) se dit /ˈwɔːtə/, sans r final. La transcription de cette application est toujours britannique, sauf mention US."
+        ],
+        "words": [
+          "through",
+          "though",
+          "cough",
+          "enough",
+          "mother",
+          "glass",
+          "water"
+        ],
+        "examples": [
+          {
+            "id": "sounds-reading-ipa-1",
+            "text": "We walked through the park.",
+            "reading": "/wiː ˈwɔːkt θɹuː ðə ˈpɑːk/",
+            "translation": "Nous avons traversé le parc à pied.",
+            "focus": "through",
+            "distractors": [
+              "throw",
+              "threw"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-2",
+            "text": "I've got a bad cough.",
+            "reading": "/aɪv ˈɡɒt ə ˈbæd ˈkɒf/",
+            "translation": "J’ai une grosse toux.",
+            "focus": "cough",
+            "distractors": [
+              "coff",
+              "cought"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-3",
+            "text": "It was cold, though.",
+            "reading": "/ɪt wəz ˈkəʊld ðəʊ/",
+            "translation": "Il faisait froid, cela dit.",
+            "focus": "though",
+            "distractors": [
+              "through",
+              "thought"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-4",
+            "text": "My mother comes on Sundays.",
+            "reading": "/maɪ ˈmʌðə ˈkʌmz ɒn ˈsʌndeɪz/",
+            "translation": "Ma mère vient le dimanche.",
+            "focus": "mother",
+            "distractors": [
+              "muther",
+              "mather"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-5",
+            "text": "Thank you for the photos.",
+            "reading": "/ˈθæŋk juː fə ðə ˈfəʊtəʊz/",
+            "translation": "Merci pour les photos.",
+            "focus": "Thank",
+            "distractors": [
+              "Sank",
+              "Tank"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-6",
+            "text": "She's learning German.",
+            "reading": "/ʃiːz ˈlɜːnɪŋ ˈd͡ʒɜːmən/",
+            "translation": "Elle apprend l’allemand.",
+            "focus": "learning",
+            "distractors": [
+              "lerning",
+              "leaning"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-7",
+            "text": "We had a lovely weekend.",
+            "reading": "/wiː ˈhæd ə ˈlʌvli ˌwiːkˈɛnd/",
+            "translation": "Nous avons passé un très bon week-end.",
+            "focus": "weekend",
+            "distractors": [
+              "weakend",
+              "wiikend"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-8",
+            "text": "Can I have a glass of water?",
+            "reading": "/kən aɪ hæv ə ˈɡlɑːs əv ˈwɔːtə/",
+            "translation": "Je peux avoir un verre d’eau ?",
+            "focus": "glass",
+            "distractors": [
+              "grass",
+              "glas"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Les deux sons du th",
+      "lesson": {
+        "id": "sounds-th",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "Les deux sons du th : /θ/ dans think et /ð/ dans this",
+        "summary": "Le th anglais a deux sons : /θ/ sourd, comme dans think, three, bath, et /ð/ sonore, comme dans this, the, mother. Pour les deux, la pointe de la langue se place entre les dents. Si vous les remplacez par s, z, f, t ou d, vous dites souvent un autre mot : think devient sink, then devient zen.",
+        "pattern": [
+          "/θ/ sourd : think, three, bath ; /ð/ sonore : this, the, mother, then",
+          "pointe de la langue légèrement entre les dents, l’air passe par-dessus",
+          "pas de s, z, f, t ni d : think/sink, three/tree, then/den, thin/fin"
+        ],
+        "body": [
+          "Le th est la difficulté la plus célèbre pour les francophones, car le français n’a pas ces sons. Pourtant, on les forme facilement : posez la pointe de la langue, sans la crisper, entre les incisives du haut et du bas, ou contre l’arrière des dents du haut, et laissez l’air passer entre la langue et les dents. On peut voir un petit bout de langue, c’est normal. Sans vibration de la voix, vous obtenez /θ/, comme dans think (penser) /θɪŋk/, three (trois) /θɹiː/ et bath (baignoire) /bɑːθ/. Si vous ajoutez la voix, de sorte que le son bourdonne, vous obtenez /ð/, comme dans this (ceci) /ðɪs/, the (le, la, les) /ðə/ et mother (mère) /ˈmʌðə/. Posez les doigts sur la gorge : avec /ð/, vous sentez une vibration, avec /θ/, non.",
+          "L’orthographe ne montre pas quel th un mot contient, mais il existe une règle pratique. Les petits mots grammaticaux très fréquents ont /ð/ : the, this, that (cela), they (ils, elles), then (ensuite, alors), there (là), with (avec). Entre deux voyelles, on a aussi le plus souvent /ð/ : mother, father (père), brother (frère), weather (temps qu’il fait). La plupart des autres mots ont /θ/, surtout en début de mot : think, three, thin (mince, fin), thank (remercier), et en fin de mot : bath, month (mois), north (nord). En cas de doute, regardez la transcription de l’application.",
+          "Les francophones remplacent volontiers le th par un son connu, et c’est justement ce qui rend beaucoup de mots incompréhensibles. Le plus souvent, /θ/ devient s et /ð/ devient z : think devient sink (couler ; évier), thin devient sin (péché), the devient « ze » et then devient zen. Une phrase comme I sink so au lieu de I think so (je crois bien) est l’exemple classique. D’autres disent t et d : tree (arbre) au lieu de three, den (tanière) au lieu de then ; plus rarement f, comme fin (nageoire) au lieu de thin. Évitez tous ces remplacements. Entraînez-vous lentement sur les paires think et sink, three et tree, then et den, thin et fin, et vérifiez que la langue touche vraiment les dents pour le th.",
+          "Dans certaines régions d’Angleterre, des locuteurs natifs disent f et v au lieu de th, par exemple fink pour think. Mais c’est considéré comme régional, et ce n’est pas un modèle pour vous. Avec un /θ/ et un /ð/ bien nets, votre anglais sonnera tout de suite plus naturel, et personne n’aura à deviner si vous pensez ou si vous coulez."
+        ],
+        "words": [
+          "think",
+          "three",
+          "thin",
+          "bath",
+          "this",
+          "mother",
+          "then"
+        ],
+        "examples": [
+          {
+            "id": "sounds-th-1",
+            "text": "I think it's going to rain.",
+            "reading": "/aɪ ˈθɪŋk ɪts ˈɡəʊɪŋ tə ˈɹeɪn/",
+            "translation": "Je crois qu’il va pleuvoir.",
+            "focus": "think",
+            "distractors": [
+              "sink",
+              "fink",
+              "tink"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-th-2",
+            "text": "We've got three children.",
+            "reading": "/wiːv ɡɒt ˈθɹiː ˈt͡ʃɪldɹən/",
+            "translation": "Nous avons trois enfants.",
+            "focus": "three",
+            "distractors": [
+              "tree",
+              "sree"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-th-3",
+            "text": "This is my mother.",
+            "reading": "/ˈðɪs ɪz maɪ ˈmʌðə/",
+            "translation": "Voici ma mère.",
+            "focus": "mother",
+            "distractors": [
+              "mudder",
+              "muzzer"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-th-4",
+            "text": "The bath is full of water.",
+            "reading": "/ðə ˈbɑːθ ɪz ˈfʊl əv ˈwɔːtə/",
+            "translation": "La baignoire est pleine d’eau.",
+            "focus": "bath",
+            "distractors": [
+              "bass",
+              "baff"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-th-5",
+            "text": "We had dinner, and then we watched a film.",
+            "reading": "/wiː hæd ˈdɪnəɹ ən ˈðɛn wiː ˈwɒt͡ʃt ə ˈfɪlm/",
+            "translation": "Nous avons dîné, puis nous avons regardé un film.",
+            "focus": "then",
+            "distractors": [
+              "den",
+              "zen"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-th-6",
+            "text": "The soup is too thin.",
+            "reading": "/ðə ˈsuːp ɪz tuː ˈθɪn/",
+            "translation": "La soupe est trop liquide.",
+            "focus": "thin",
+            "distractors": [
+              "fin",
+              "sin",
+              "tin"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-th-7",
+            "text": "I think the sink is blocked.",
+            "reading": "/aɪ ˈθɪŋk ðə ˈsɪŋk ɪz ˈblɒkt/",
+            "translation": "Je crois que l’évier est bouché.",
+            "focus": "think",
+            "distractors": [
+              "sink",
+              "fink"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "w, v et le r anglais",
+      "lesson": {
+        "id": "sounds-w-v-r",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "w, v et le r anglais",
+        "summary": "Le /w/ anglais se dit les lèvres arrondies, comme le ou de « oui » (wine, we), le /v/, les dents du haut sur la lèvre, comme le v français (vine, very). Le r /ɹ/ n’est ni roulé ni dans la gorge, et en anglais britannique il disparaît après une voyelle (car, hard), sauf si une voyelle suit.",
+        "pattern": [
+          "/w/ lèvres arrondies, sans les dents : wine, we, west ; /v/ dents sur la lèvre : vine, very, vest",
+          "/ɹ/ : la pointe de la langue se lève sans rien toucher ; ni roulé, ni dans la gorge",
+          "pas de r après voyelle : car /kɑː/, hard /hɑːd/ ; r devant voyelle : far away /ˈfɑːɹ əˈweɪ/"
+        ],
+        "body": [
+          "Ces deux sons existent en français, mais l’orthographe anglaise peut vous tromper. Le /w/ anglais est un ou bref qui glisse tout de suite vers la voyelle suivante, comme dans « oui », « ouest » ou « moi » : arrondissez les lèvres comme pour un baiser, puis ouvrez-les. Les dents ne touchent pas la lèvre. Ainsi sonnent we (nous) /wiː/, wine (vin) /waɪn/ et west (ouest) /wɛst/, presque comme le mot français « ouest ». Le /v/ anglais est exactement le v français : les dents du haut se posent légèrement sur la lèvre inférieure, comme dans very (très) /ˈvɛɹi/, vine (vigne) /vaɪn/ et vest (maillot de corps) /vɛst/. Si vous lisez le w comme dans « wagon », qui se dit avec un v en français, vous dites vine au lieu de wine et vest au lieu de west. Entraînez-vous devant un miroir sur les paires wine et vine, west et vest : pour le w, on ne voit pas les dents, pour le v, on les voit sur la lèvre.",
+          "Le r anglais, /ɹ/ dans la transcription, n’est ni le r roulé de la pointe de la langue, ni le r français qui se forme au fond de la gorge. Levez la pointe de la langue vers le palais, derrière les dents du haut, sans rien toucher, et arrondissez un peu les lèvres. Vous obtenez un son doux, presque une voyelle, comme dans red (rouge) /ɹɛd/, rain (pluie) /ɹeɪn/ et very /ˈvɛɹi/. La langue ne doit pas vibrer, et rien ne doit racler au fond de la gorge.",
+          "En anglais britannique, on ne prononce un r que si une voyelle suit. Après une voyelle, devant une consonne ou une pause, il reste muet, mais il allonge souvent la voyelle d’avant : car (voiture) /kɑː/, hard (dur, difficile) /hɑːd/, more (plus) /mɔː/, work (travail) /wɜːk/. Attention, le mot français « car » se prononce avec un r, l’anglais car non. Mais si le mot suivant commence par une voyelle, le r revient et relie les deux mots, un peu comme une liaison en français : far (loin) seul se dit /fɑː/, mais far away (loin d’ici) se dit /ˈfɑːɹ əˈweɪ/. C’est ce qu’on appelle le linking r (r de liaison). En anglais américain, en revanche, le r se prononce partout, aussi dans car et hard. C’est correct là-bas, mais cela ne fait pas partie de la prononciation britannique que montre cette application."
+        ],
+        "words": [
+          "wine",
+          "vine",
+          "west",
+          "very",
+          "car",
+          "far",
+          "more",
+          "hard"
+        ],
+        "examples": [
+          {
+            "id": "sounds-w-v-r-1",
+            "text": "Would you like a glass of wine?",
+            "reading": "/wʊd juː ˈlaɪk ə ˈɡlɑːs əv ˈwaɪn/",
+            "translation": "Voulez-vous un verre de vin ?",
+            "focus": "wine",
+            "distractors": [
+              "vine",
+              "vain"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-2",
+            "text": "We were very tired.",
+            "reading": "/wiː wə ˈvɛɹi ˈtaɪəd/",
+            "translation": "Nous étions très fatigués.",
+            "focus": "very",
+            "distractors": [
+              "wery",
+              "fery"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-3",
+            "text": "She lives in the west of England.",
+            "reading": "/ʃiː ˈlɪvz ɪn ðə ˈwɛst əv ˈɪŋɡlənd/",
+            "translation": "Elle habite dans l’ouest de l’Angleterre.",
+            "focus": "west",
+            "distractors": [
+              "vest",
+              "vets"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-4",
+            "text": "We went for a walk in the rain.",
+            "reading": "/wiː ˈwɛnt fəɹ ə ˈwɔːk ɪn ðə ˈɹeɪn/",
+            "translation": "Nous sommes allés nous promener sous la pluie.",
+            "focus": "went",
+            "distractors": [
+              "vent",
+              "want"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-5",
+            "text": "It was a hard day at work.",
+            "reading": "/ɪt wəz ə ˈhɑːd ˈdeɪ ət ˈwɜːk/",
+            "translation": "Ça a été une dure journée au travail.",
+            "focus": "hard",
+            "distractors": [
+              "had",
+              "heart"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-6",
+            "text": "I'll have a bit more.",
+            "reading": "/aɪl ˈhæv ə ˈbɪt ˈmɔː/",
+            "translation": "J’en reprendrai un peu.",
+            "focus": "more",
+            "distractors": [
+              "mow",
+              "mower"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-7",
+            "text": "Is it far away?",
+            "reading": "/ɪz ɪt ˈfɑːɹ əˈweɪ/",
+            "translation": "C’est loin d’ici ?",
+            "focus": "far",
+            "distractors": [
+              "for",
+              "fur"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-8",
+            "text": "My brother's car is red.",
+            "reading": "/maɪ ˈbɹʌðəz ˈkɑːɹ ɪz ˈɹɛd/",
+            "translation": "La voiture de mon frère est rouge.",
+            "focus": "red",
+            "distractors": [
+              "led",
+              "wed"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "Voyelles brèves et longues",
+      "lesson": {
+        "id": "sounds-vowels",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "Voyelles brèves et longues : ship et sheep",
+        "summary": "L’anglais a beaucoup de paires de voyelles qui se distinguent par leur timbre et souvent aussi par leur durée : ship/sheep, full/fool, cat/cut/cart, bed/bad, hot/heart, et le /ɜː/ long de bird. Si vous les confondez, vous dites un autre mot. L’orthographe ne montre pas la voyelle de façon fiable.",
+        "pattern": [
+          "ship /ɪ/ – sheep /iː/ ; full /ʊ/ – fool /uː/ ; bed /ɛ/ – bad /æ/",
+          "cat /æ/ – cut /ʌ/ – cart /ɑː/ ; hot /ɒ/ – heart /ɑː/ ; bird /ɜː/",
+          "durée et timbre changent ensemble : /ɪ/ est plus ouvert que /iː/"
+        ],
+        "body": [
+          "En français, la durée d’une voyelle ne distingue pas les mots, et le i comme le ou sont toujours tendus. En anglais, la différence entre voyelle brève et longue est essentielle, et le timbre change en même temps que la durée. Le /ɪ/ bref de ship (bateau) /ʃɪp/ est ouvert et relâché, entre le i et le é français ; le /iː/ long de sheep (mouton) /ʃiːp/ est tendu comme le i français, mais plus long. De même, le /ʊ/ de full (plein) /fʊl/ est bref et relâché, un peu vers le o, et le /uː/ de fool (idiot) /fuːl/ est long, comme un ou français allongé. Si vous dites ship avec votre i français, on entend plutôt sheep, et full avec votre ou ressemble à fool. Faites donc le /ɪ/ et le /ʊ/ vraiment brefs et relâchés, et le /iː/ et le /uː/ longs.",
+          "Les sons proches du a sont encore plus difficiles. Le /æ/ de cat (chat) /kæt/ et de bad (mauvais) /bæd/ est très ouvert : dites un è et ouvrez grand la bouche, presque jusqu’au a. Le /ʌ/ de cut (couper) /kʌt/ et de cup (tasse) /kʌp/ est un a bref, proche du a de « patte », la mâchoire détendue. Le /ɑː/ de cart (charrette) /kɑːt/ et de heart (cœur) /hɑːt/ est un a long et grave, formé au fond de la bouche. À côté, il y a le /ɒ/ de hot (chaud) /hɒt/, un o bref et ouvert, proche de celui de « porte ». N’oubliez pas le h de hot et de heart : en anglais, il s’entend, c’est un léger souffle. Les francophones font souvent un è français du /æ/ : bad devient alors bed (lit) /bɛd/. Ne lisez pas non plus le u de cut ou de cup comme le u français ou comme le eu de « peur » : c’est le /ʌ/, un a bref.",
+          "La voyelle longue /ɜː/ de bird (oiseau) /bɜːd/, work (travail) et learn (apprendre) n’existe pas en français. Elle ressemble au eu de « peur », mais les lèvres restent plates, sans s’arrondir. On ne prononce pas de r, même s’il est écrit : ne dites pas bird comme « beurd » avec un r français.",
+          "Ne vous fiez pas à l’orthographe pour ces voyelles. Le /iː/ se trouve dans sheep, sea (mer), people (gens) et machine (machine) ; le /ʌ/ dans cut, son (fils) et blood (sang) ; le /ɜː/ dans bird, word (mot), heard (entendu) et turn (tourner). Regardez la transcription des mots nouveaux et prononcez les paires à voix haute l’une après l’autre : ship et sheep, full et fool, cat, cut et cart. Quand vous saurez les distinguer en parlant, vous les entendrez aussi mieux."
+        ],
+        "words": [
+          "ship",
+          "sheep",
+          "full",
+          "fool",
+          "cat",
+          "cut",
+          "cart",
+          "bad",
+          "hot",
+          "heart",
+          "bird"
+        ],
+        "examples": [
+          {
+            "id": "sounds-vowels-1",
+            "text": "I said ship, not sheep.",
+            "reading": "/aɪ ˈsɛd ˈʃɪp nɒt ˈʃiːp/",
+            "translation": "J’ai dit bateau, pas mouton.",
+            "focus": "ship",
+            "distractors": [
+              "sheep",
+              "shep"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-2",
+            "text": "The sheep are in the field.",
+            "reading": "/ðə ˈʃiːp əɹ ɪn ðə ˈfiːld/",
+            "translation": "Les moutons sont dans le pré.",
+            "focus": "sheep",
+            "distractors": [
+              "ship",
+              "shape"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-3",
+            "text": "This bottle is full.",
+            "reading": "/ðɪs ˈbɒtl̩ ɪz ˈfʊl/",
+            "translation": "Cette bouteille est pleine.",
+            "focus": "full",
+            "distractors": [
+              "fool",
+              "fall"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-4",
+            "text": "Don't be a fool!",
+            "reading": "/ˈdəʊnt bi ə ˈfuːl/",
+            "translation": "Ne sois pas idiot !",
+            "focus": "fool",
+            "distractors": [
+              "full",
+              "fall"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-5",
+            "text": "Can you cut the bread?",
+            "reading": "/kən juː ˈkʌt ðə ˈbɹɛd/",
+            "translation": "Tu peux couper le pain ?",
+            "focus": "cut",
+            "distractors": [
+              "cat",
+              "curt"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-6",
+            "text": "I had a bad day.",
+            "reading": "/aɪ hæd ə ˈbæd ˈdeɪ/",
+            "translation": "J’ai passé une mauvaise journée.",
+            "focus": "bad",
+            "distractors": [
+              "bed",
+              "bud"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-7",
+            "text": "It's too hot in here.",
+            "reading": "/ɪts tuː ˈhɒt ɪn ˈhɪə/",
+            "translation": "Il fait trop chaud ici.",
+            "focus": "hot",
+            "distractors": [
+              "heart",
+              "hat",
+              "hut"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-8",
+            "text": "The birds are singing.",
+            "reading": "/ðə ˈbɜːdz ə ˈsɪŋɪŋ/",
+            "translation": "Les oiseaux chantent.",
+            "focus": "birds",
+            "distractors": [
+              "boards",
+              "buds"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Consonnes sonores en fin de mot",
+      "lesson": {
+        "id": "sounds-final-voicing",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "Consonnes sonores en fin de mot : dog n’est pas dock",
+        "summary": "En anglais, b, d, g, v et z restent sonores en fin de mot : dog n’est pas dock, eyes n’est pas ice, prize n’est pas price. La voyelle d’avant est alors plus longue. Si vous assourdissez la fin ou si vous la laissez muette, vous dites souvent un autre mot.",
+        "pattern": [
+          "sonores en fin de mot : dog /dɒɡ/ – dock /dɒk/, bad /bæd/ – bat /bæt/",
+          "eyes /aɪz/ – ice /aɪs/, prize /pɹaɪz/ – price /pɹaɪs/, of /ɒv/ – off /ɒf/",
+          "devant une consonne sonore, la voyelle est plus longue : bad dure plus que bat"
+        ],
+        "body": [
+          "Bonne nouvelle : en français aussi, une consonne finale reste sonore, comme dans « rose », « vide » ou « bague ». Vous n’avez donc pas à lutter contre un réflexe d’assourdissement. En anglais, beaucoup de mots ne se distinguent que par le dernier son : dog (chien) /dɒɡ/ et dock (bassin d’un port) /dɒk/, bad (mauvais) /bæd/ et bat (chauve-souris, batte) /bæt/, eyes (yeux) /aɪz/ et ice (glace) /aɪs/, prize (prix gagné) /pɹaɪz/ et price (prix à payer) /pɹaɪs/, leave (partir, quitter) /liːv/ et leaf (feuille) /liːf/. Si vous dites t au lieu de d ou s au lieu de z à la fin, on entend l’autre mot.",
+          "Le vrai piège pour un francophone, c’est la lettre finale muette. En français, le s final ne se prononce pas (« les yeux »), et quand vous le prononcez en anglais, vous avez tendance à dire /s/. Or le s écrit anglais se prononce très souvent /z/ : eyes, is (est), was (était), has (a) et please (s’il vous plaît) se terminent par /z/, pas par /s/. Le mot is se termine comme « rose », pas comme « bis ». Ne laissez pas non plus tomber la consonne finale : red (rouge) doit finir par un d bien audible.",
+          "Pour l’oreille, l’indice le plus important n’est d’ailleurs pas la consonne elle-même, mais la voyelle qui précède : devant un son sonore, elle est nettement plus longue. Le a de bad dure plus longtemps que celui de bat, le /aɪ/ de eyes plus longtemps que celui de ice. La consonne finale est douce et sonore, sans exagération : n’ajoutez pas de petit e après la consonne. Entraînez-vous ainsi : dites la voyelle calmement et longtemps, gardez la voix jusqu’au bout et terminez doucement par b, d, g, v ou z. Comparez ensuite avec le mot court et dur de la paire.",
+          "De même, of (de) /ɒv/ devient off (éteint, parti) /ɒf/ si vous assourdissez la fin, et c’est un autre mot. Le pluriel se termine lui aussi souvent par /z/, comme dans bags (sacs) /bæɡz/ et eyes ; vous en saurez plus dans la leçon sur les terminaisons -s et -ed. Faites surtout attention au dernier mot de la phrase : devant une pause, on assourdit ou on avale facilement la fin."
+        ],
+        "words": [
+          "dog",
+          "dock",
+          "bad",
+          "bat",
+          "eye",
+          "ice",
+          "prize",
+          "price",
+          "leave",
+          "leaf"
+        ],
+        "examples": [
+          {
+            "id": "sounds-final-voicing-1",
+            "text": "The dog is barking.",
+            "reading": "/ðə ˈdɒɡ ɪz ˈbɑːkɪŋ/",
+            "translation": "Le chien aboie.",
+            "focus": "dog",
+            "distractors": [
+              "dock",
+              "dok"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-voicing-2",
+            "text": "I said bad, not bat.",
+            "reading": "/aɪ ˈsɛd ˈbæd nɒt ˈbæt/",
+            "translation": "J’ai dit bad, pas bat.",
+            "focus": "bad",
+            "distractors": [
+              "bat",
+              "badt"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-voicing-3",
+            "text": "My eyes are tired.",
+            "reading": "/maɪ ˈaɪz ə ˈtaɪəd/",
+            "translation": "J’ai les yeux fatigués.",
+            "focus": "eyes",
+            "distractors": [
+              "ice",
+              "eye"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-voicing-4",
+            "text": "He won first prize.",
+            "reading": "/hiː ˈwʌn ˈfɜːst ˈpɹaɪz/",
+            "translation": "Il a gagné le premier prix.",
+            "focus": "prize",
+            "distractors": [
+              "price",
+              "praise"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-voicing-5",
+            "text": "We must leave at ten.",
+            "reading": "/wiː məst ˈliːv ət ˈtɛn/",
+            "translation": "Nous devons partir à dix heures.",
+            "focus": "leave",
+            "distractors": [
+              "leaf",
+              "leef"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-voicing-6",
+            "text": "I've got two bags.",
+            "reading": "/aɪv ɡɒt ˈtuː ˈbæɡz/",
+            "translation": "J’ai deux sacs.",
+            "focus": "bags",
+            "distractors": [
+              "backs",
+              "baks"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-voicing-7",
+            "text": "Stop! The lights are red.",
+            "reading": "/ˈstɒp ðə ˈlaɪts ə ˈɹɛd/",
+            "translation": "Stop ! Le feu est rouge.",
+            "focus": "red",
+            "distractors": [
+              "ret",
+              "rat"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "Prononcer les terminaisons -s et -ed",
+      "lesson": {
+        "id": "sounds-endings",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "Bien prononcer les terminaisons -s et -ed",
+        "summary": "Le -s (pluriel, troisième personne du singulier) se dit /s/ après un son sourd (cats), /z/ après un son sonore (dogs) et /ɪz/ après une sifflante ou chuintante (buses, watches). Le -ed se dit /t/ (walked), /d/ (played) ou /ɪd/ après t et d (wanted). Seuls /ɪz/ et /ɪd/ ajoutent une syllabe.",
+        "pattern": [
+          "-s : /s/ après p t k f θ (cats, works), /z/ après un son sonore (dogs, plays), /ɪz/ après s z ʃ ʒ t͡ʃ d͡ʒ",
+          "-ed : /t/ après p k f s ʃ t͡ʃ (walked), /d/ après un son sonore (played), /ɪd/ après t et d",
+          "une syllabe de plus seulement avec /ɪz/ et /ɪd/ : buses, wanted ; walked n’a qu’une syllabe"
+        ],
+        "body": [
+          "En anglais, le -s s’ajoute au pluriel des noms (cats, chats) et à la troisième personne du singulier du present simple (présent simple) : he works (il travaille). Il s’écrit presque toujours pareil, mais se prononce de trois façons, selon le dernier son du mot. Après un son sourd comme p, t, k, f ou /θ/, il se dit /s/ : cats /kæts/, works /wɜːks/. Après un son sonore, c’est-à-dire après b, d, g, v, ð, l, m, n, ŋ ou une voyelle, il se dit /z/ : dogs (chiens) /dɒɡz/, plays (joue) /pleɪz/. Après une sifflante ou une chuintante, les sons /s z ʃ ʒ t͡ʃ d͡ʒ/, il prend sa propre voyelle et se dit /ɪz/ : buses (bus) /ˈbʌsɪz/, watches (regarde ; montres) /ˈwɒt͡ʃɪz/, boxes (cartons) /ˈbɒksɪz/. Pour un francophone, le danger est de ne pas le prononcer du tout : en français, le -s du pluriel et des verbes est muet (« les chats », « tu travailles »). En anglais, il s’entend toujours. Gardez aussi la voix jusqu’au bout dans dogs, pour obtenir un vrai /z/.",
+          "La terminaison -ed forme le prétérit (past simple) et le participe passé des verbes réguliers. Elle a elle aussi trois prononciations, selon le même principe. Après un son sourd autre que t, elle se dit /t/ : walked (a marché, est allé à pied) /wɔːkt/, watched (a regardé) /wɒt͡ʃt/. Après un son sonore autre que d, elle se dit /d/ : played (a joué) /pleɪd/, lived (a habité) /lɪvd/. Seulement après t et d, elle prend une voyelle et forme une syllabe à part : wanted (voulait) /ˈwɒntɪd/, needed (avait besoin) /ˈniːdɪd/.",
+          "L’erreur la plus fréquente des francophones est la syllabe en trop, parce qu’on lit le e écrit : walked prononcé « walk-ède » en deux syllabes, ou played prononcé « play-ède », voire avec un é comme en français. C’est faux. Walked n’a qu’une syllabe, /wɔːkt/, tout comme played, /pleɪd/ ; le e est muet. Il n’y a une syllabe de plus qu’avec /ɪd/ après t et d et avec /ɪz/ après une sifflante ou une chuintante. Retenez la paire box et boxes : une syllabe, puis deux. Et n’oubliez jamais la terminaison, car c’est elle qui porte le sens : he work et we walk yesterday sont faux."
+        ],
+        "words": [
+          "work",
+          "dog",
+          "watch",
+          "bus",
+          "box",
+          "walk",
+          "play",
+          "need"
+        ],
+        "examples": [
+          {
+            "id": "sounds-endings-1",
+            "text": "He works in a bank.",
+            "reading": "/hiː ˈwɜːks ɪn ə ˈbæŋk/",
+            "translation": "Il travaille dans une banque.",
+            "focus": "works",
+            "distractors": [
+              "work",
+              "workes"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-2",
+            "text": "My dogs love the park.",
+            "reading": "/maɪ ˈdɒɡz ˈlʌv ðə ˈpɑːk/",
+            "translation": "Mes chiens adorent le parc.",
+            "focus": "dogs",
+            "distractors": [
+              "dog",
+              "dogz"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-3",
+            "text": "He watches TV every evening.",
+            "reading": "/hiː ˈwɒt͡ʃɪz ˌtiːˈviː ˈɛvɹi ˈiːvnɪŋ/",
+            "translation": "Il regarde la télé tous les soirs.",
+            "focus": "watches",
+            "distractors": [
+              "watch",
+              "watchs"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-4",
+            "text": "The buses are late.",
+            "reading": "/ðə ˈbʌsɪz ə ˈleɪt/",
+            "translation": "Les bus sont en retard.",
+            "focus": "buses",
+            "distractors": [
+              "bus",
+              "buss"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-5",
+            "text": "We walked home yesterday.",
+            "reading": "/wiː ˈwɔːkt ˈhəʊm ˈjɛstədeɪ/",
+            "translation": "Hier, nous sommes rentrés à pied.",
+            "focus": "walked",
+            "distractors": [
+              "walk",
+              "walks"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-6",
+            "text": "They played tennis last night.",
+            "reading": "/ðeɪ ˈpleɪd ˈtɛnɪs lɑːst ˈnaɪt/",
+            "translation": "Ils ont joué au tennis hier soir.",
+            "focus": "played",
+            "distractors": [
+              "play",
+              "plays"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-7",
+            "text": "Last year we needed a bigger flat.",
+            "reading": "/lɑːst ˈjɪə wiː ˈniːdɪd ə ˈbɪɡə ˈflæt/",
+            "translation": "L’année dernière, il nous fallait un appartement plus grand.",
+            "focus": "needed",
+            "distractors": [
+              "need",
+              "needs"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-8",
+            "text": "I can carry one box, but not ten boxes.",
+            "reading": "/aɪ kən ˈkæɹi ˈwʌn ˈbɒks bət ˈnɒt ˈtɛn ˈbɒksɪz/",
+            "translation": "Je peux porter un carton, mais pas dix cartons.",
+            "focus": "boxes",
+            "distractors": [
+              "box",
+              "boxs"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "Accent tonique, schwa et formes faibles",
+      "lesson": {
+        "id": "sounds-stress-schwa",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "Accent tonique, schwa et formes faibles",
+        "summary": "Tout mot polysyllabique a un accent principal (ˈphotograph, phoˈtography), et les voyelles non accentuées se réduisent souvent à /ə/. Les mots a, the, to, of, and, can, for, was ont des formes faibles (/tə/, /əv/, /ən/, /kən/) ; la forme forte sert si le mot est accentué ou en fin de phrase.",
+        "pattern": [
+          "un accent principal par mot : ˈphotograph /ˈfəʊtəˌɡɹɑːf/, phoˈtography /fəˈtɒɡɹəfi/",
+          "non accentué, souvent /ə/ ; formes faibles : to /tə/, of /əv/, and /ən/, can /kən/, for /fə/, was /wəz/",
+          "forme forte si accentué ou en fin de phrase : Yes, I can. /ˈkæn/ ; Who are you waiting for? /ˈfɔː/"
+        ],
+        "body": [
+          "Chaque mot anglais de plus d’une syllabe a exactement un accent principal : cette syllabe est plus forte, plus longue et plus haute que les autres. En français, les mots n’ont pas d’accent propre : c’est la dernière syllabe du groupe de mots qui est un peu plus marquée. En anglais, la place de l’accent fait partie du mot, l’orthographe ne la montre pas, et elle peut changer dans les mots d’une même famille : photograph (photo) /ˈfəʊtəˌɡɹɑːf/ est accentué sur la première syllabe, photography (la photographie) /fəˈtɒɡɹəfi/ sur la deuxième, tout comme photographer (photographe). Apprenez l’accent de chaque mot ; dans la transcription, le signe ˈ se place avant la syllabe accentuée. Ne reprenez pas l’habitude française d’appuyer sur la fin : photograph ne se dit pas « photoGRAPH ».",
+          "Ce qui caractérise vraiment l’anglais, c’est ce qui arrive aux syllabes non accentuées : leur voyelle devient le plus souvent un schwa /ə/, un son bref, faible et neutre, proche du e de « le » ou de « petit ». Comparez photograph et photography : le premier o se dit /əʊ/ dans l’un et /ə/ dans l’autre, selon que la syllabe est accentuée ou non. Le a de about (au sujet de) /əˈbaʊt/ et le er de mother /ˈmʌðə/ sont aussi des schwas. Le français connaît ce son, mais seulement pour la lettre e ; en anglais, n’importe quelle voyelle écrite peut se réduire à /ə/. Le français donne à chaque syllabe à peu près la même durée et une voyelle pleine. Si vous parlez anglais ainsi, votre anglais paraît haché, comme si vous détachiez chaque syllabe.",
+          "Les petits mots grammaticaux sont eux aussi prononcés sans accent dans une phrase normale et ont une forme faible avec schwa : a /ə/, the /ðə/, to /tə/, of /əv/, and /ən/, can /kən/, for /fə/, was /wəz/. A cup of tea (une tasse de thé) se dit donc /ə ˈkʌp əv ˈtiː/, fish and chips (poisson-frites) /ˈfɪʃ ən ˈt͡ʃɪps/, I'm going to the station (je vais à la gare) /aɪm ˈɡəʊɪŋ tə ðə ˈsteɪʃn̩/. Ce n’est pas mal articuler, c’est de l’anglais normal et soigné. Les mots porteurs de sens, accentués, donnent le rythme, et les petits mots se glissent entre eux, rapides et légers.",
+          "La forme forte, avec la voyelle pleine, s’emploie quand le mot est accentué ou qu’il se trouve en fin de phrase. À la question Can you swim? (tu sais nager ?), vous répondez Yes, I can. avec /kæn/, et dans Who are you waiting for? (qui est-ce que tu attends ?), for est à la fin et se dit /fɔː/. Quand vous voulez mettre un mot en relief, il prend aussi sa forme forte : I can do it, but I don't want to (je peux le faire, mais je ne veux pas), avec can accentué. À l’écrit, rien ne change ; seule la prononciation montre la différence."
+        ],
+        "words": [
+          "photograph",
+          "photography",
+          "to",
+          "of",
+          "and",
+          "can",
+          "for"
+        ],
+        "examples": [
+          {
+            "id": "sounds-stress-schwa-1",
+            "text": "I'm going to the station.",
+            "reading": "/aɪm ˈɡəʊɪŋ tə ðə ˈsteɪʃn̩/",
+            "translation": "Je vais à la gare.",
+            "focus": "to",
+            "distractors": [
+              "too",
+              "two"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-schwa-2",
+            "text": "A cup of tea, please.",
+            "reading": "/ə ˈkʌp əv ˈtiː ˈpliːz/",
+            "translation": "Une tasse de thé, s’il vous plaît.",
+            "focus": "of",
+            "distractors": [
+              "off",
+              "a"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-schwa-3",
+            "text": "Fish and chips for two.",
+            "reading": "/ˈfɪʃ ən ˈt͡ʃɪps fə ˈtuː/",
+            "translation": "Deux fish and chips.",
+            "focus": "and",
+            "distractors": [
+              "an",
+              "end"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-schwa-4",
+            "text": "Yes, I can.",
+            "reading": "/ˈjɛs aɪ ˈkæn/",
+            "translation": "Oui, je peux.",
+            "focus": "can",
+            "distractors": [
+              "can't",
+              "kan"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-schwa-5",
+            "text": "Who are you waiting for?",
+            "reading": "/ˈhuː ə juː ˈweɪtɪŋ ˈfɔː/",
+            "translation": "Qui est-ce que tu attends ?",
+            "focus": "for",
+            "distractors": [
+              "four",
+              "fore"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-schwa-6",
+            "text": "Here's a photograph of my family.",
+            "reading": "/ˈhɪəz ə ˈfəʊtəˌɡɹɑːf əv maɪ ˈfæməli/",
+            "translation": "Voici une photo de ma famille.",
+            "focus": "photograph",
+            "distractors": [
+              "photography",
+              "fotograf"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-schwa-7",
+            "text": "She's studying photography.",
+            "reading": "/ʃiːz ˈstʌdiɪŋ fəˈtɒɡɹəfi/",
+            "translation": "Elle fait des études de photographie.",
+            "focus": "photography",
+            "distractors": [
+              "photograph",
+              "fotografy"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

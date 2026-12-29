@@ -1,0 +1,2121 @@
+{
+  "level": {
+    "id": "a1"
+  },
+  "rows": [
+    {
+      "row": 17,
+      "label": "möchten: вежливое желание (Ich möchte einen Kaffee.)",
+      "lesson": {
+        "id": "a1-moechten",
+        "level": "a1",
+        "title": "möchten: вежливое желание (Ich möchte einen Kaffee.)",
+        "summary": "Глагол möchten (хотел бы) помогает вежливо сказать, чего ты хочешь. После него стоит существительное в винительном падеже или инфинитив в конце предложения.",
+        "pattern": [
+          "ich möchte / du möchtest / er, sie, es möchte",
+          "wir möchten / ihr möchtet / sie, Sie möchten",
+          "Подлежащее + möchte (2-е место) + ... + инфинитив (в конце)"
+        ],
+        "body": [
+          "Möchten значит «хотел бы, хотела бы». Это вежливый способ сказать, чего ты хочешь: в кафе, в магазине, у кассы. После него идёт либо существительное в винительном падеже, Akkusativ (Ich möchte einen Kaffee. Я бы хотел кофе.), либо инфинитив в конце предложения (Ich möchte nach Hause gehen. Я хотел бы пойти домой.). С инфинитивом möchten ведёт себя как модальный глагол: он стоит на втором месте, а инфинитив закрывает предложение в самом конце. Такая конструкция из двух частей называется рамочной (Satzklammer). В русском порядок слов свободный (хочу пойти домой), а в немецком инфинитив всегда уходит в конец.",
+          "Формы: ich möchte, du möchtest, er, sie, es möchte, wir möchten, ihr möchtet, sie и Sie möchten. Обрати внимание: у ich и er одна и та же форма, без -t, как у модальных глаголов (ich kann, er kann). Частые ошибки: er möchtet и ich möchtest. В вопросе без вопросительного слова глагол стоит на первом месте (Möchtest du ein Glas Wasser?), а с вопросительным словом на втором (Was möchten Sie trinken?).",
+          "Русскоговорящие часто переводят «я хочу» дословно и говорят Ich will einen Kaffee. Но по-немецки ich will при заказе звучит очень прямо, даже грубо, поэтому в кафе и в магазине говори ich möchte. В контрастном примере стоит глагол mögen (ich mag, du magst). Möchten на самом деле происходит от mögen, но значение у них разное: mögen значит «любить что-то вообще» (Ich mag Kaffee mit Milch. Я люблю кофе с молоком.), а möchten выражает желание прямо сейчас (я бы хотел кофе)."
+        ],
+        "examples": [
+          {
+            "id": "a1-moechten-1",
+            "text": "Ich möchte einen Kaffee.",
+            "translation": "Я бы хотел кофе.",
+            "focus": "möchte",
+            "distractors": [
+              "möchtest",
+              "möchten",
+              "möchtet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-moechten-2",
+            "text": "Möchtest du ein Glas Wasser?",
+            "translation": "Хочешь стакан воды?",
+            "focus": "Möchtest",
+            "distractors": [
+              "Möchte",
+              "Möchten",
+              "Möchtet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-moechten-3",
+            "text": "Wir möchten heute Abend ins Kino gehen.",
+            "translation": "Сегодня вечером мы хотели бы пойти в кино.",
+            "focus": "möchten",
+            "distractors": [
+              "möchte",
+              "möchtest",
+              "möchtet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-moechten-4",
+            "text": "Was möchten Sie trinken?",
+            "translation": "Что бы Вы хотели выпить? (вежливо)",
+            "focus": "möchten",
+            "distractors": [
+              "möchte",
+              "möchtest",
+              "möchtet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-moechten-5",
+            "text": "Lena möchte eine Pizza bestellen.",
+            "translation": "Лена хотела бы заказать пиццу.",
+            "focus": "möchte",
+            "distractors": [
+              "möchtest",
+              "möchten",
+              "möchtet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-moechten-6",
+            "text": "Ich mag Kaffee mit Milch.",
+            "translation": "Я люблю кофе с молоком.",
+            "focus": "mag",
+            "distractors": [
+              "magst",
+              "mögen",
+              "möchtest"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "möchten",
+          "mögen"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "Отделяемые приставки (aufstehen: Ich stehe um 7 Uhr auf.)",
+      "lesson": {
+        "id": "a1-separable",
+        "level": "a1",
+        "title": "Глаголы с отделяемыми приставками: Ich stehe um 7 Uhr auf.",
+        "summary": "Глаголы с отделяемыми приставками (aufstehen, anrufen, anfangen, fernsehen) в настоящем времени распадаются на две части: глагол стоит на втором месте, а приставка уходит в конец предложения.",
+        "pattern": [
+          "Подлежащее + stehe (2-е место) + ... + auf (в конце)",
+          "Подлежащее + muss (2-е место) + ... + aufstehen (в конце, одним словом)"
+        ],
+        "body": [
+          "У многих немецких глаголов есть приставка, которая может отделяться: aufstehen (вставать), anrufen (звонить по телефону), anfangen (начинать), einkaufen (делать покупки), fernsehen (смотреть телевизор), aussteigen (выходить из транспорта), mitkommen (идти вместе с кем-то). Это глаголы с отделяемыми приставками (trennbare Verben). В словаре они пишутся одним словом, а ударение всегда падает на приставку: auf-, an-, ein-, fern-. В русском тоже много приставок (вставать, выходить, позвонить), но они никогда не отрываются от глагола. В немецком отрываются.",
+          "В главном предложении в настоящем времени такой глагол делится на две части. Спрягаемая часть (stehe, rufst, fängt) стоит на втором месте, а приставка уходит в самый конец предложения: Ich stehe um sieben Uhr auf. Получается та же рамочная конструкция (Satzklammer), что и с модальными глаголами. В вопросах так же: Steigt Marko in Zagreb aus? Частые ошибки: забыть приставку (Ich stehe um sieben Uhr) или оставить её при глаголе (Ich aufstehe). Без приставки у глагола другое значение: stehen значит «стоять», а aufstehen значит «вставать». Посмотри и на пример Ich rufe dich morgen an: по-русски здесь будущее время (позвоню), а по-немецки обычное настоящее время со словом morgen.",
+          "В контрастном примере есть модальный глагол: Ich muss morgen früh aufstehen. Здесь ничего не отделяется, потому что в конец уходит весь инфинитив, написанный одним словом. И ещё: глаголы с приставками be-, ver- и er- (besuchen, verstehen, erklären) никогда не отделяются, поэтому говорят Ich verstehe dich."
+        ],
+        "examples": [
+          {
+            "id": "a1-separable-1",
+            "text": "Ich stehe um sieben Uhr auf.",
+            "translation": "Я встаю в семь часов.",
+            "focus": "stehe",
+            "distractors": [
+              "aufstehe",
+              "stehst",
+              "aufstehen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-separable-2",
+            "text": "Der Film fängt um acht Uhr an.",
+            "translation": "Фильм начинается в восемь часов.",
+            "focus": "fängt",
+            "distractors": [
+              "anfängt",
+              "fangen",
+              "fängst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-separable-3",
+            "text": "Ich rufe dich morgen an.",
+            "translation": "Я позвоню тебе завтра.",
+            "focus": "rufe",
+            "distractors": [
+              "anrufe",
+              "ruft",
+              "rufen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-separable-4",
+            "text": "Wir sehen am Abend fern.",
+            "translation": "Вечером мы смотрим телевизор.",
+            "focus": "sehen",
+            "distractors": [
+              "fernsehen",
+              "seht",
+              "sieht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-separable-5",
+            "text": "Ich muss morgen früh aufstehen.",
+            "translation": "Завтра мне нужно рано встать.",
+            "focus": "aufstehen",
+            "distractors": [
+              "stehen auf",
+              "aufstehe",
+              "stehe auf"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-separable-6",
+            "text": "Steigt Marko in Zagreb aus?",
+            "translation": "Марко выходит в Загребе?",
+            "focus": "Steigt",
+            "distractors": [
+              "Aussteigt",
+              "Steigst",
+              "Steigen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "aufstehen",
+          "anfangen",
+          "anrufen",
+          "fernsehen",
+          "aussteigen"
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "Повелительное наклонение (Komm! Kommt! Kommen Sie!)",
+      "lesson": {
+        "id": "a1-imperative",
+        "level": "a1",
+        "title": "Повелительное наклонение: Komm! Kommt! Kommen Sie!",
+        "summary": "Повелительное наклонение (Imperativ) нужно для указаний, просьб и советов. В немецком три формы: для du (Komm!), для ihr (Kommt!) и для Sie (Kommen Sie!).",
+        "pattern": [
+          "du: Komm! / Lies! / Steh auf!",
+          "ihr: Kommt! / Lest! / Steht auf!",
+          "Sie: Kommen Sie! / Lesen Sie! / Stehen Sie auf!"
+        ],
+        "body": [
+          "Повелительное наклонение (Imperativ) служит для указаний, просьб, советов и приказов. Глагол стоит на первом месте, а в конце часто ставится восклицательный знак. Слово bitte (пожалуйста) делает просьбу вежливее: Nehmen Sie bitte Platz! (Садитесь, пожалуйста!) В русском две формы: иди (одному человеку на «ты») и идите (нескольким людям или на «Вы»). В немецком их три: для одного человека, с которым ты на «ты» (du), для нескольких таких людей (ihr) и для вежливого Sie. Русскому «идите» соответствуют и Kommt!, и Kommen Sie!",
+          "Для du возьми форму настоящего времени, убери du и окончание -st (если основа кончается на -s, убирается только -t: du liest, Lies!): du kommst превращается в Komm!, du machst в Mach! Глаголы, у которых e меняется на i или ie, сохраняют это изменение: du liest, Lies!; du nimmst, Nimm!; du isst, Iss! А у глаголов, где a меняется на ä, в повелительном наклонении умлаута нет: du fährst, но Fahr! Для ihr форма совпадает с настоящим временем, только без ihr: ihr kommt, Kommt! Для Sie возьми форму настоящего времени и поставь Sie после глагола: Kommen Sie! Если основа кончается на -t или -d, в форме для du добавляется -e: Warte! Arbeite! У глаголов с отделяемой приставкой приставка уходит в конец: Steh auf! Глагол sein неправильный: Sei leise!, Seid leise!, Seien Sie leise!",
+          "Типичные ошибки: Les! вместо Lies! (потерялась смена e на ie) и Kommst! вместо Komm! (осталось окончание -st). В форме для Sie помни, что Sie обязательно остаётся в предложении: в русском «Откройте окно!» местоимения нет, а в немецком без Sie нельзя (Öffnen Sie das Fenster!). В контрастном примере вопрос: Kommst du heute mit? Здесь глагол тоже стоит первым, но у него окончание -st и есть местоимение du, потому что это вопрос, а не повелительное наклонение."
+        ],
+        "examples": [
+          {
+            "id": "a1-imperative-1",
+            "text": "Luka, komm bitte her!",
+            "translation": "Лука, иди сюда, пожалуйста!",
+            "focus": "komm",
+            "distractors": [
+              "kommst",
+              "kommt",
+              "kommen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-imperative-2",
+            "text": "Petra, lies bitte den Text!",
+            "translation": "Петра, прочитай, пожалуйста, текст!",
+            "focus": "lies",
+            "distractors": [
+              "liest",
+              "les",
+              "lest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-imperative-3",
+            "text": "Kinder, seid bitte leise!",
+            "translation": "Дети, пожалуйста, тише!",
+            "focus": "seid",
+            "distractors": [
+              "sind",
+              "sei",
+              "seien"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-imperative-4",
+            "text": "Öffnen Sie das Fenster!",
+            "translation": "Откройте окно! (вежливо)",
+            "focus": "Öffnen",
+            "distractors": [
+              "Öffne",
+              "Öffnet",
+              "Öffnest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-imperative-5",
+            "text": "Steh jetzt auf!",
+            "translation": "Вставай сейчас же!",
+            "focus": "Steh",
+            "distractors": [
+              "Stehst",
+              "Aufsteh",
+              "Stehen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-imperative-6",
+            "text": "Kommst du heute mit?",
+            "translation": "Пойдёшь сегодня с нами?",
+            "focus": "Kommst",
+            "distractors": [
+              "Komm",
+              "Kommt",
+              "Kommen"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "kommen",
+          "lesen",
+          "sein",
+          "öffnen",
+          "aufstehen",
+          "bitte"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "Предлоги времени am, um, im (am Montag, um acht Uhr, im Mai)",
+      "lesson": {
+        "id": "a1-time-prepositions",
+        "level": "a1",
+        "title": "Предлоги времени: am Montag, um acht Uhr, im Mai",
+        "summary": "С днями и частями суток ставится am (am Montag), с точным временем по часам um (um acht Uhr), а с месяцами и временами года im (im Mai, im Winter).",
+        "pattern": [
+          "am + день / часть суток / дата: am Montag, am Abend, am 3. Mai",
+          "um + время по часам: um acht Uhr, um halb neun",
+          "im + месяц / время года: im Mai, im Winter"
+        ],
+        "body": [
+          "В русском для времени чаще всего хватает одного предлога «в»: в понедельник, в восемь часов, в мае. В немецком здесь три разных предлога, поэтому ошибок много. Am образовано из an dem, а im из in dem; пока просто запомни их как готовые формы.",
+          "Am ставится с днями недели (am Montag, am Wochenende), с частями суток (am Morgen, am Vormittag, am Nachmittag, am Abend) и с датами (am 3. Mai). Обрати внимание: по-русски «утром», «вечером», «зимой» говорят без предлога, а в немецком предлог нужен: am Morgen, am Abend, im Winter. Um ставится с точным временем по часам: um acht Uhr, um halb neun (в половине девятого), um Mitternacht. Im ставится с месяцами (im Mai, im August) и временами года (im Sommer, im Winter). Год ставится без предлога (Ich fahre 2026 nach Wien.) или с im Jahr (im Jahr 2026); никогда не говори in 2026, хотя по-русски «в 2026 году». Выражение времени может стоять на первом месте, и тогда глагол остаётся на втором: Im Winter ist es kalt.",
+          "В контрастном примере исключение in der Nacht (ночью): хотя ночь тоже часть суток, am Nacht не говорят. И запомни: heute, morgen и gestern (сегодня, завтра, вчера) идут без предлога, как и в русском: Ich arbeite heute. Типичная ошибка русскоговорящих: in Montag или in acht Uhr, по образцу русского «в»."
+        ],
+        "examples": [
+          {
+            "id": "a1-time-prepositions-1",
+            "text": "Ich habe am Montag einen Termin.",
+            "translation": "В понедельник у меня назначена встреча.",
+            "focus": "am",
+            "distractors": [
+              "um",
+              "im",
+              "in"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-time-prepositions-2",
+            "text": "Der Kurs beginnt um acht Uhr.",
+            "translation": "Курс начинается в восемь часов.",
+            "focus": "um",
+            "distractors": [
+              "am",
+              "im",
+              "in"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-time-prepositions-3",
+            "text": "Wir fahren im August nach Kroatien.",
+            "translation": "В августе мы едем в Хорватию.",
+            "focus": "im",
+            "distractors": [
+              "am",
+              "um",
+              "in"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-time-prepositions-4",
+            "text": "Im Winter ist es kalt.",
+            "translation": "Зимой холодно.",
+            "focus": "Im",
+            "distractors": [
+              "Am",
+              "Um",
+              "In"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-time-prepositions-5",
+            "text": "Petra lernt am Abend Deutsch.",
+            "translation": "Петра вечером учит немецкий.",
+            "focus": "am",
+            "distractors": [
+              "um",
+              "im",
+              "in"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-time-prepositions-6",
+            "text": "Das Baby schläft in der Nacht nicht.",
+            "translation": "Малыш ночью не спит.",
+            "focus": "in",
+            "distractors": [
+              "am",
+              "um",
+              "im"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "an",
+          "um",
+          "in"
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "Куда, где, откуда: in, nach, zu, aus (Ich fahre nach Berlin. Ich komme aus Kroatien.)",
+      "lesson": {
+        "id": "a1-place-in-nach-zu",
+        "level": "a1",
+        "title": "Куда, где и откуда: in, nach, zu, aus",
+        "summary": "Направление в города и большинство стран выражает nach (nach Berlin), к людям и во многие места zu (zum Arzt), в здания in (ins Kino), а происхождение aus (aus Kroatien).",
+        "pattern": [
+          "Wohin? nach Berlin / nach Kroatien / nach Hause",
+          "Wohin? zum Arzt / zur Arbeit / ins Kino / in die Türkei",
+          "Wo? in Berlin / zu Hause; Woher? aus Kroatien"
+        ],
+        "body": [
+          "В русском направление и место часто выражаются одним предлогом «в», а разницу показывает падеж: еду в Берлин, живу в Берлине. Немецкий выбирает разные предлоги. На вопрос wohin? (куда?) с городами и странами без артикля ставится nach: nach Berlin, nach Zagreb, nach Kroatien, nach Österreich. Так же говорят nach Hause (домой). На вопрос wo? (где?) с городами и странами ставится in: Ich wohne in Berlin, Wir sind in Kroatien.",
+          "Страны с артиклем (die Schweiz, die Türkei) требуют in: Petra fliegt in die Türkei. Со зданиями и помещениями, в которые ты входишь, тоже ставится in: ins Kino, ins Büro (ins образовано из in das). С людьми и многими местами ставится zu: zu Ana, zum Arzt, zum Bahnhof, zur Arbeit, zur Schule. С людьми zu похоже на русское «к» (к Ане, к врачу), но zur Arbeit по-русски «на работу», а zur Schule «в школу», так что русский предлог здесь не подсказка. Zum ставится с существительными мужского и среднего рода, zur с существительными женского рода. На вопрос woher? (откуда?) отвечают с aus (из): Ich komme aus Kroatien, Ana kommt aus Split.",
+          "Самая частая ошибка: сказать in Berlin, когда имеешь в виду «куда». Правильно: Ich fahre nach Berlin. В контрастном примере zu Hause: это значит «дома» и отвечает на вопрос wo? (Ich bleibe zu Hause.). Nach Hause значит «домой» и отвечает на вопрос wohin? (Ich gehe nach Hause.). Здесь русский помогает: «дома» и «домой» тоже разные слова. Падежи после этих предлогов ты выучишь позже; пока запоминай выражения целиком."
+        ],
+        "examples": [
+          {
+            "id": "a1-place-in-nach-zu-1",
+            "text": "Ich fliege morgen nach Zagreb.",
+            "translation": "Завтра я лечу в Загреб.",
+            "focus": "nach",
+            "distractors": [
+              "zu",
+              "ins",
+              "zum"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-place-in-nach-zu-2",
+            "text": "Ana kommt aus Kroatien.",
+            "translation": "Ана из Хорватии.",
+            "focus": "aus",
+            "distractors": [
+              "zu",
+              "ins",
+              "im"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-place-in-nach-zu-3",
+            "text": "Ich gehe heute zum Arzt.",
+            "translation": "Сегодня я иду к врачу.",
+            "focus": "zum",
+            "distractors": [
+              "nach",
+              "ins",
+              "zur"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-place-in-nach-zu-4",
+            "text": "Wir gehen am Samstag ins Kino.",
+            "translation": "В субботу мы идём в кино.",
+            "focus": "ins",
+            "distractors": [
+              "nach",
+              "im",
+              "in"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-place-in-nach-zu-5",
+            "text": "Am Sonntag bleibe ich zu Hause.",
+            "translation": "В воскресенье я остаюсь дома.",
+            "focus": "zu",
+            "distractors": [
+              "nach",
+              "in",
+              "bei"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-place-in-nach-zu-6",
+            "text": "Luka geht nach Hause.",
+            "translation": "Лука идёт домой.",
+            "focus": "nach",
+            "distractors": [
+              "zu",
+              "in",
+              "zum"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-place-in-nach-zu-7",
+            "text": "Petra fliegt in die Türkei.",
+            "translation": "Петра летит в Турцию.",
+            "focus": "in",
+            "distractors": [
+              "nach",
+              "zu",
+              "aus"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "in",
+          "nach",
+          "zu",
+          "aus"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "es gibt + винительный падеж",
+      "lesson": {
+        "id": "a1-es-gibt",
+        "level": "a1",
+        "title": "es gibt + винительный падеж: есть, имеется",
+        "summary": "Es gibt говорит о том, что что-то есть или существует. Глагол всегда gibt, и в единственном, и во множественном числе, а после него стоит винительный падеж (Akkusativ).",
+        "pattern": [
+          "Es gibt + винительный: Es gibt einen Park.",
+          "Hier gibt es + винительный: Hier gibt es keinen Parkplatz.",
+          "Gibt es + винительный ...? Gibt es hier ein Café?"
+        ],
+        "body": [
+          "Es gibt соответствует русскому «есть» или «имеется»: In Zagreb gibt es einen Zoo (В Загребе есть зоопарк). Дословно это «оно даёт». Es здесь формальное подлежащее и никогда не меняется, а глагол geben всегда стоит в третьем лице единственного числа: es gibt. Как и русское «есть», он не меняется во множественном числе: Es gibt viele Parks (есть много парков), и никогда не es geben.",
+          "То, что есть, здесь не подлежащее, а дополнение, поэтому оно стоит в винительном падеже (Akkusativ, падеж прямого дополнения). В русском «есть зоопарк» слово «зоопарк» стоит в именительном падеже, а в немецком нет. Поэтому слова мужского рода получают einen или keinen: Es gibt einen Zoo, Es gibt keinen Parkplatz. И ещё: русское «нет парковки» требует родительного падежа, а немецкое keinen Parkplatz остаётся в винительном. Слова женского и среднего рода не меняются (eine Bank, ein Café). Если на первое место поставить что-то другое, например In Zagreb или Hier, глагол остаётся на втором месте, а es идёт сразу после него: In Zagreb gibt es ... В вопросе gibt стоит первым: Gibt es hier ein Café? Es gibt говорят и о еде: Heute gibt es Fisch (Сегодня у нас рыба).",
+          "Частых ошибок две: именительный падеж (Es gibt ein Zoo) и пропуск es, когда оно стоит не в начале (In Zagreb gibt einen Zoo). В контрастном примере вопрос Wo ist der Bahnhof? Когда речь идёт об одной конкретной вещи и о том, где она находится, нужен глагол sein и именительный падеж. Es gibt отвечает на вопрос, есть ли что-то вообще, а sein говорит, где находится конкретная вещь. В русском разница похожая: «Здесь есть вокзал?», но «Где вокзал?»."
+        ],
+        "examples": [
+          {
+            "id": "a1-es-gibt-1",
+            "text": "In Zagreb gibt es einen Zoo.",
+            "translation": "В Загребе есть зоопарк.",
+            "focus": "einen",
+            "distractors": [
+              "ein",
+              "eine",
+              "einem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-es-gibt-2",
+            "text": "Es gibt hier keinen Parkplatz.",
+            "translation": "Здесь нет парковки.",
+            "focus": "keinen",
+            "distractors": [
+              "kein",
+              "keine",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-es-gibt-3",
+            "text": "Gibt es hier ein Café?",
+            "translation": "Здесь есть кафе?",
+            "focus": "Gibt",
+            "distractors": [
+              "Gibst",
+              "Geben",
+              "Sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-es-gibt-4",
+            "text": "In der Stadt gibt es viele Parks.",
+            "translation": "В городе много парков.",
+            "focus": "gibt es",
+            "distractors": [
+              "es gibt",
+              "geben es",
+              "es geben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-es-gibt-5",
+            "text": "Heute gibt es Fisch mit Reis.",
+            "translation": "Сегодня у нас рыба с рисом.",
+            "focus": "gibt",
+            "distractors": [
+              "geben",
+              "gibst",
+              "gebt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-es-gibt-6",
+            "text": "Wo ist der Bahnhof?",
+            "translation": "Где вокзал?",
+            "focus": "ist",
+            "distractors": [
+              "gibt",
+              "gibt es",
+              "hat"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "geben",
+          "es"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "gern, lieber, am liebsten с глаголами (Ich spiele gern Tennis.)",
+      "lesson": {
+        "id": "a1-gern",
+        "level": "a1",
+        "title": "gern, lieber, am liebsten: Ich spiele gern Tennis.",
+        "summary": "Наречие gern при глаголе говорит, что ты любишь что-то делать. Lieber значит «охотнее, предпочитаю», а am liebsten «больше всего люблю».",
+        "pattern": [
+          "Подлежащее + глагол + gern + ...: Ich spiele gern Tennis.",
+          "lieber ... als ...: Ich trinke lieber Tee als Kaffee.",
+          "Am liebsten + глагол + подлежащее + ...: Am liebsten lese ich."
+        ],
+        "body": [
+          "По-русски говорят «я люблю плавать» или «я охотно плаваю». В немецком для этого есть наречие gern при глаголе: Ich schwimme gern. Глагол говорит, что ты делаешь, а gern показывает, что тебе это нравится. Gern стоит после глагола, обычно перед существительным-дополнением: Ich spiele gern Tennis. Отрицание: nicht gern (Ich koche nicht gern. Я не люблю готовить.). Есть и форма gerne с тем же значением, она часто встречается в разговорной речи.",
+          "У gern неправильные степени сравнения: gern, lieber (охотнее, лучше), am liebsten (больше всего). С lieber часто идёт als (чем): Marko isst lieber Fisch als Fleisch (Марко предпочитает рыбу мясу). Am liebsten часто ставят на первое место, и тогда глагол остаётся на втором: Am liebsten trinke ich Kaffee. Форм mehr gern и am gernsten не бывает.",
+          "Русскоговорящие часто переводят «люблю» дословно и говорят Ich liebe Tennis spielen или Ich mag Tennis spielen, а это звучит неестественно. Для действия естественно Ich spiele gern Tennis. В контрастном примере глагол mögen: Ich mag Schokolade. Mögen стоит с существительным и говорит, что тебе нравится что-то или кто-то; gern стоит с глаголом. Сравни: Ich mag Tee, но Ich trinke gern Tee."
+        ],
+        "examples": [
+          {
+            "id": "a1-gern-1",
+            "text": "Ich spiele gern Tennis.",
+            "translation": "Я люблю играть в теннис.",
+            "focus": "gern",
+            "distractors": [
+              "mag",
+              "liebe",
+              "gefällt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-gern-2",
+            "text": "Marko isst lieber Fisch als Fleisch.",
+            "translation": "Марко предпочитает рыбу мясу.",
+            "focus": "lieber",
+            "distractors": [
+              "gern",
+              "am liebsten",
+              "mehr gern"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-gern-3",
+            "text": "Am liebsten trinke ich Kaffee.",
+            "translation": "Больше всего я люблю пить кофе.",
+            "focus": "Am liebsten",
+            "distractors": [
+              "Am gernsten",
+              "Am lieber",
+              "Am meisten gern"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gern-4",
+            "text": "Trinkst du gern Tee?",
+            "translation": "Ты любишь пить чай?",
+            "focus": "gern",
+            "distractors": [
+              "mag",
+              "liebst",
+              "gefällt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-gern-5",
+            "text": "Ich koche nicht gern.",
+            "translation": "Я не люблю готовить.",
+            "focus": "nicht gern",
+            "distractors": [
+              "gern nicht",
+              "kein gern",
+              "nicht mag"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gern-6",
+            "text": "Ich mag Schokolade.",
+            "translation": "Я люблю шоколад.",
+            "focus": "mag",
+            "distractors": [
+              "gern",
+              "mögen",
+              "magst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "gern",
+          "lieber",
+          "am liebsten",
+          "mögen"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "Союзы und, aber, oder, denn, sondern (нулевое место, порядок слов не меняется)",
+      "lesson": {
+        "id": "a1-und-aber-oder",
+        "level": "a1",
+        "title": "Союзы und, aber, oder, denn, sondern",
+        "summary": "Союзы und, aber, oder, denn и sondern соединяют два главных предложения. Они стоят на нулевом месте, поэтому порядок слов после них не меняется: глагол по-прежнему на втором месте.",
+        "pattern": [
+          "Главное предложение + und / aber / oder / denn + подлежащее + глагол + ...",
+          "Ich bleibe zu Hause, denn ich bin krank.",
+          "nicht / kein ..., sondern ..."
+        ],
+        "body": [
+          "Эти пять союзов соединяют два главных предложения или две части предложения: und (и, а), aber (но), oder (или), denn (потому что, ведь), sondern (а, но после отрицания). Союз не считается местом в предложении; говорят, что он стоит на нулевом месте. Поэтому после него идёт обычное главное предложение, чаще всего сначала подлежащее, а потом глагол на втором месте: Ich bleibe zu Hause, denn ich bin krank.",
+          "Перед aber, denn и sondern ставится запятая. Перед und и oder между двумя полными предложениями запятая не обязательна (в русском перед «и» в таком случае её обычно ставят), а между двумя словами её нет (Tee oder Kaffee). Denn называет причину, и предложение с denn всегда идёт вторым: начинать с него нельзя. Sondern ставится только после отрицания (nicht, kein), когда ты исправляешь сказанное: Lena wohnt nicht in Wien, sondern in Graz (не в Вене, а в Граце). Aber просто добавляет противопоставление: Das Hotel ist klein, aber sehr schön. Русское «а» переводится по-разному: «не ..., а ...» почти всегда передаётся через sondern, а простое сопоставление (я пью кофе, а Ана чай) обычно передаётся через und.",
+          "Учащиеся часто путают denn и weil: оба значат «потому что». После weil глагол уходит в конец, а после denn остаётся на втором месте (weil ты выучишь позже). В контрастном примере наречие dann (потом, затем): Wir essen zuerst, dann gehen wir ins Kino. Dann не союз, а член предложения, и занимает первое место, поэтому глагол идёт сразу после него, а подлежащее после глагола. По-русски можно сказать «потом мы идём», а по-немецки только dann gehen wir. Сравни: und wir gehen, но dann gehen wir."
+        ],
+        "examples": [
+          {
+            "id": "a1-und-aber-oder-1",
+            "text": "Ich trinke Kaffee und Ana trinkt Tee.",
+            "translation": "Я пью кофе, а Ана пьёт чай.",
+            "focus": "und",
+            "distractors": [
+              "sondern",
+              "weil",
+              "dass"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-und-aber-oder-2",
+            "text": "Das Hotel ist klein, aber sehr schön.",
+            "translation": "Отель маленький, но очень красивый.",
+            "focus": "aber",
+            "distractors": [
+              "sondern",
+              "denn",
+              "weil"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-und-aber-oder-3",
+            "text": "Möchtest du Tee oder Kaffee?",
+            "translation": "Хочешь чаю или кофе?",
+            "focus": "oder",
+            "distractors": [
+              "aber",
+              "sondern",
+              "denn"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-und-aber-oder-4",
+            "text": "Ich bleibe zu Hause, denn ich bin krank.",
+            "translation": "Я остаюсь дома, потому что я болен.",
+            "focus": "denn",
+            "distractors": [
+              "dass",
+              "sondern",
+              "deshalb"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-und-aber-oder-5",
+            "text": "Lena wohnt nicht in Wien, sondern in Graz.",
+            "translation": "Лена живёт не в Вене, а в Граце.",
+            "focus": "sondern",
+            "distractors": [
+              "aber",
+              "oder",
+              "denn"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-und-aber-oder-6",
+            "text": "Wir essen zuerst, dann gehen wir ins Kino.",
+            "translation": "Сначала мы поедим, а потом пойдём в кино.",
+            "focus": "gehen wir",
+            "distractors": [
+              "wir gehen",
+              "wir geht",
+              "geht wir"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "und",
+          "aber",
+          "oder",
+          "denn",
+          "sondern"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "Перфект с haben (Ich habe gearbeitet.)",
+      "lesson": {
+        "id": "a1-perfekt-haben",
+        "level": "a1",
+        "title": "Перфект с haben: Ich habe gearbeitet.",
+        "summary": "В разговоре о прошлом немцы чаще всего используют перфект (Perfekt). Большинство глаголов образуют его со вспомогательным глаголом haben на втором месте и причастием II (Partizip II) в конце предложения.",
+        "pattern": [
+          "Подлежащее + haben (2-е место) + ... + Partizip II (в конце)",
+          "ich habe, du hast, er hat, wir haben, ihr habt, sie haben + gemacht"
+        ],
+        "body": [
+          "Когда в разговоре по-немецки рассказываешь о прошлом, обычно используешь перфект: Ich habe gestern gearbeitet. Перфект состоит из двух частей: вспомогательного глагола haben в настоящем времени и причастия II (Partizip II) основного глагола. Haben спрягается, то есть меняется по лицам (ich habe, du hast, er hat, wir haben, ihr habt, sie haben), а причастие всегда остаётся одинаковым.",
+          "Haben стоит на втором месте, а причастие уходит в конец предложения, после дополнений и наречий. Получается рамочная конструкция (Satzklammer): Wir haben am Wochenende Fußball gespielt. В вопросе без вопросительного слова haben стоит первым (Hast du schon gegessen?), а с вопросительным словом вторым (Was habt ihr am Samstag gemacht?). Как образуется причастие, рассказано в отдельном уроке.",
+          "В русском одно прошедшее время, и оно обходится без вспомогательного глагола: я работал. В немецком нужны две части, поэтому частые ошибки: пропустить haben (Ich gearbeitet) или поставить причастие сразу после haben. Видов, как в русском, в немецком нет: Ich habe gearbeitet значит и «я работал», и «я поработал», а Marko hat eine Pizza bestellt значит «Марко заказал пиццу». Haben берут почти все глаголы с дополнением в винительном падеже и большинство других глаголов. В контрастном примере глагол gehen: Ich bin nach Hause gegangen. Глаголы движения из одного места в другое образуют перфект с sein, об этом следующий урок."
+        ],
+        "examples": [
+          {
+            "id": "a1-perfekt-haben-1",
+            "text": "Ich habe viel gearbeitet.",
+            "translation": "Я много работал.",
+            "focus": "habe",
+            "distractors": [
+              "bin",
+              "hat",
+              "hast"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-haben-2",
+            "text": "Hast du schon gegessen?",
+            "translation": "Ты уже поел?",
+            "focus": "Hast",
+            "distractors": [
+              "Bist",
+              "Hat",
+              "Habe"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-haben-3",
+            "text": "Wir haben am Wochenende Fußball gespielt.",
+            "translation": "На выходных мы играли в футбол.",
+            "focus": "gespielt",
+            "distractors": [
+              "spielen",
+              "gespielen",
+              "spielt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-perfekt-haben-4",
+            "text": "Marko hat eine Pizza bestellt.",
+            "translation": "Марко заказал пиццу.",
+            "focus": "hat",
+            "distractors": [
+              "ist",
+              "habe",
+              "hast"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-haben-5",
+            "text": "Was habt ihr am Samstag gemacht?",
+            "translation": "Что вы делали в субботу? (нескольким людям)",
+            "focus": "habt",
+            "distractors": [
+              "seid",
+              "haben",
+              "hat"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-haben-6",
+            "text": "Ana hat heute Deutsch gelernt.",
+            "translation": "Ана сегодня учила немецкий.",
+            "focus": "gelernt",
+            "distractors": [
+              "lernt",
+              "gelernen",
+              "lernen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-perfekt-haben-7",
+            "text": "Ich bin nach Hause gegangen.",
+            "translation": "Я пошёл домой.",
+            "focus": "bin",
+            "distractors": [
+              "habe",
+              "hat",
+              "ist"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "haben"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "Перфект с sein (Ich bin gefahren. Er ist gekommen.)",
+      "lesson": {
+        "id": "a1-perfekt-sein",
+        "level": "a1",
+        "title": "Перфект с sein: Ich bin gefahren. Er ist gekommen.",
+        "summary": "Глаголы движения из одного места в другое и глаголы изменения состояния образуют перфект со вспомогательным глаголом sein. Так же ведут себя sein, bleiben и passieren.",
+        "pattern": [
+          "Подлежащее + sein (2-е место) + ... + Partizip II (в конце)",
+          "ich bin, du bist, er ist, wir sind, ihr seid, sie sind + gefahren"
+        ],
+        "body": [
+          "Небольшая группа глаголов образует перфект не с haben, а с sein. Прежде всего это глаголы движения из одного места в другое, без дополнения в винительном падеже: gehen (gegangen), kommen (gekommen), fahren (gefahren), fliegen (geflogen), laufen (gelaufen). Вторая группа: глаголы, которые обозначают изменение состояния: werden (geworden), einschlafen (заснуть), aufwachen (проснуться), sterben (умереть). Третья группа: sein (gewesen), bleiben (geblieben) и passieren (passiert).",
+          "Порядок слов такой же, как с haben: форма sein стоит на втором месте, а причастие в конце. Er ist gestern spät gekommen. Seid ihr nach Wien geflogen? Не переводи Ich bin gegangen дословно, как «я есть пошёл»: это просто «я пошёл» или «я ушёл». В русском выбирать вспомогательный глагол не нужно, поэтому учащиеся часто ставят haben везде и говорят Ich habe gefahren. Учи вспомогательный глагол вместе с каждым новым глаголом; в словаре он указан.",
+          "В контрастном примере глагол schlafen: Ich habe gut geschlafen. Сон не является ни движением, ни изменением состояния, поэтому schlafen берёт haben. Сравни: einschlafen (заснуть) обозначает изменение состояния и идёт с sein, а schlafen (спать) идёт с haben. Обрати внимание и на bleiben (оставаться): он берёт sein, хотя ты никуда не движешься: Wir sind zu Hause geblieben."
+        ],
+        "examples": [
+          {
+            "id": "a1-perfekt-sein-1",
+            "text": "Ich bin mit dem Zug gefahren.",
+            "translation": "Я ехал поездом.",
+            "focus": "bin",
+            "distractors": [
+              "habe",
+              "ist",
+              "bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-sein-2",
+            "text": "Er ist gestern spät gekommen.",
+            "translation": "Вчера он пришёл поздно.",
+            "focus": "ist",
+            "distractors": [
+              "hat",
+              "bist",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-perfekt-sein-3",
+            "text": "Seid ihr nach Wien geflogen?",
+            "translation": "Вы летали в Вену? (нескольким людям)",
+            "focus": "Seid",
+            "distractors": [
+              "Habt",
+              "Sind",
+              "Ist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-sein-4",
+            "text": "Wir sind zu Hause geblieben.",
+            "translation": "Мы остались дома.",
+            "focus": "sind",
+            "distractors": [
+              "haben",
+              "seid",
+              "ist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-sein-5",
+            "text": "Was ist passiert?",
+            "translation": "Что случилось?",
+            "focus": "ist",
+            "distractors": [
+              "hat",
+              "sind",
+              "bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-sein-6",
+            "text": "Petra ist letztes Jahr Mutter geworden.",
+            "translation": "В прошлом году Петра стала мамой.",
+            "focus": "ist",
+            "distractors": [
+              "hat",
+              "habe",
+              "bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-sein-7",
+            "text": "Ich habe gut geschlafen.",
+            "translation": "Я хорошо спал.",
+            "focus": "habe",
+            "distractors": [
+              "bin",
+              "hat",
+              "hast"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sein",
+          "gehen",
+          "kommen",
+          "fahren",
+          "fliegen",
+          "bleiben",
+          "passieren",
+          "werden"
+        ]
+      }
+    },
+    {
+      "row": 27,
+      "label": "Причастие II (ge-...-t, ge-...-en; без ge- у -ieren и be-/ver-)",
+      "lesson": {
+        "id": "a1-partizip",
+        "level": "a1",
+        "title": "Причастие II: gemacht, gefahren, studiert, besucht",
+        "summary": "Правильные глаголы образуют причастие II (Partizip II) с ge- и окончанием -t, неправильные с ge- и окончанием -en. У глаголов на -ieren и у глаголов с приставками be-, ver-, er- нет ge-.",
+        "pattern": [
+          "правильные: ge + основа + t: machen, gemacht; arbeiten, gearbeitet",
+          "неправильные: ge + основа + en: fahren, gefahren; schreiben, geschrieben",
+          "без ge-: studieren, studiert; besuchen, besucht; verstehen, verstanden"
+        ],
+        "body": [
+          "Правильные (слабые) глаголы образуют причастие II так: к основе спереди добавляется ge-, а сзади -t: machen, gemacht; kochen, gekocht; spielen, gespielt; kaufen, gekauft. Если основа кончается на -t или -d, добавляется -et, чтобы было легче произносить: arbeiten, gearbeitet; warten, gewartet. То же самое бывает у некоторых основ на -n, например öffnen, geöffnet.",
+          "Неправильные (сильные) глаголы получают ge- и -en, а основа часто меняется: fahren, gefahren; kommen, gekommen; sehen, gesehen; schreiben, geschrieben; trinken, getrunken; gehen, gegangen. Смену гласной угадать нельзя, поэтому причастие неправильных глаголов учи вместе с инфинитивом. Некоторые глаголы смешивают оба типа: основа меняется, но окончание -t: bringen, gebracht; denken, gedacht; wissen, gewusst.",
+          "Без ge- обходятся две группы. Первая: глаголы на -ieren: studieren, studiert; telefonieren, telefoniert; passieren, passiert. Вторая: глаголы с безударными приставками be-, ver-, er-, ent-, ge-, zer-: besuchen, besucht; bezahlen, bezahlt; verstehen, verstanden; erzählen, erzählt; gehören, gehört. Частые ошибки: gestudiert и geverstanden. У глаголов с отделяемыми приставками ge- стоит в середине, между приставкой и основой (eingekauft, aufgestanden).",
+          "В контрастном примере модальный глагол: Ich kann heute nicht kommen. После модального глагола в конец предложения уходит инфинитив, а не причастие. Причастие II идёт со вспомогательными глаголами haben и sein в перфекте: Ich bin gekommen, но Ich kann kommen."
+        ],
+        "examples": [
+          {
+            "id": "a1-partizip-1",
+            "text": "Ich habe das Abendessen gekocht.",
+            "translation": "Я приготовил ужин.",
+            "focus": "gekocht",
+            "distractors": [
+              "gekochen",
+              "kochen",
+              "kocht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-partizip-2",
+            "text": "Wir haben drei Stunden gearbeitet.",
+            "translation": "Мы работали три часа.",
+            "focus": "gearbeitet",
+            "distractors": [
+              "gearbeitt",
+              "gearbeiten",
+              "arbeitet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-partizip-3",
+            "text": "Ana hat einen Brief geschrieben.",
+            "translation": "Ана написала письмо.",
+            "focus": "geschrieben",
+            "distractors": [
+              "geschreibt",
+              "geschriebt",
+              "schreibt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-partizip-4",
+            "text": "Luka hat in Zagreb Medizin studiert.",
+            "translation": "Лука изучал медицину в Загребе.",
+            "focus": "studiert",
+            "distractors": [
+              "gestudiert",
+              "studieren",
+              "gestudieren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-partizip-5",
+            "text": "Hast du die Frage verstanden?",
+            "translation": "Ты понял вопрос?",
+            "focus": "verstanden",
+            "distractors": [
+              "geverstanden",
+              "verstehen",
+              "verstandet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-partizip-6",
+            "text": "Am Sonntag haben wir meine Oma besucht.",
+            "translation": "В воскресенье мы навестили мою бабушку.",
+            "focus": "besucht",
+            "distractors": [
+              "gebesucht",
+              "besuchen",
+              "besuchte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-partizip-7",
+            "text": "Ich kann heute nicht kommen.",
+            "translation": "Сегодня я не могу прийти.",
+            "focus": "kommen",
+            "distractors": [
+              "gekommen",
+              "komme",
+              "kommt"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "machen",
+          "arbeiten",
+          "schreiben",
+          "studieren",
+          "verstehen",
+          "besuchen"
+        ]
+      }
+    },
+    {
+      "row": 28,
+      "label": "Претерит sein и haben (war, hatte)",
+      "lesson": {
+        "id": "a1-war-hatte",
+        "level": "a1",
+        "title": "Претерит глаголов sein и haben: war, hatte",
+        "summary": "О прошлом с глаголами sein и haben даже в разговоре обычно говорят не в перфекте, а в претерите (Präteritum): Ich war krank. Wir hatten keine Zeit.",
+        "pattern": [
+          "ich war, du warst, er war, wir waren, ihr wart, sie waren",
+          "ich hatte, du hattest, er hatte, wir hatten, ihr hattet, sie hatten"
+        ],
+        "body": [
+          "В разговоре большинство глаголов ставят в перфект, но sein и haben составляют исключение: для них даже в устной речи обычно используют претерит (Präteritum, простое прошедшее время). Ich war gestern krank звучит естественнее, чем Ich bin gestern krank gewesen, а Wir hatten keine Zeit естественнее, чем Wir haben keine Zeit gehabt. Перфект этих глаголов существует и ошибкой не будет, но встречается реже.",
+          "Формы: ich war, du warst, er, sie, es war, wir waren, ihr wart, sie и Sie waren. Ich hatte, du hattest, er, sie, es hatte, wir hatten, ihr hattet, sie и Sie hatten. Обрати внимание: у ich и er одна форма (ich war, er war, ich hatte, er hatte); в отличие от настоящего времени, у er нет -t. В русском прошедшее время меняется по родам (был, была, было), а в немецком по лицам: ich war говорят и мужчина, и женщина. Не путай ihr wart с ihr wartet: wartet относится к глаголу warten (ждать).",
+          "В претерите только один глагол на втором месте, без причастия в конце: Wo warst du am Wochenende? Русское «у меня было», «у нас не было» по-немецки передаётся через haben: Wir hatten keine Zeit (У нас не было времени). В контрастном примере настоящее время со словом morgen: Morgen habe ich keine Zeit. Для настоящего и будущего остаётся настоящее время (bin, habe); war и hatte используй только для прошлого, часто с gestern, letztes Jahr или am Wochenende."
+        ],
+        "examples": [
+          {
+            "id": "a1-war-hatte-1",
+            "text": "Ich war gestern krank.",
+            "translation": "Вчера я болел.",
+            "focus": "war",
+            "distractors": [
+              "bin",
+              "warst",
+              "waren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-war-hatte-2",
+            "text": "Wo warst du am Wochenende?",
+            "translation": "Где ты был на выходных?",
+            "focus": "warst",
+            "distractors": [
+              "war",
+              "wart",
+              "waren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-war-hatte-3",
+            "text": "Wir hatten keine Zeit.",
+            "translation": "У нас не было времени.",
+            "focus": "hatten",
+            "distractors": [
+              "hatte",
+              "hattet",
+              "habt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-war-hatte-4",
+            "text": "Hattest du gestern Geburtstag?",
+            "translation": "У тебя вчера был день рождения?",
+            "focus": "Hattest",
+            "distractors": [
+              "Hatte",
+              "Hattet",
+              "Hast"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-war-hatte-5",
+            "text": "Die Kinder waren sehr müde.",
+            "translation": "Дети очень устали.",
+            "focus": "waren",
+            "distractors": [
+              "war",
+              "wart",
+              "warst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-war-hatte-6",
+            "text": "Ihr wart gestern nicht im Kurs.",
+            "translation": "Вчера вас не было на занятии. (нескольким людям)",
+            "focus": "wart",
+            "distractors": [
+              "wartet",
+              "waren",
+              "war"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-war-hatte-7",
+            "text": "Morgen habe ich keine Zeit.",
+            "translation": "Завтра у меня нет времени.",
+            "focus": "habe",
+            "distractors": [
+              "hatte",
+              "hat",
+              "hattest"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sein",
+          "haben"
+        ]
+      }
+    },
+    {
+      "row": 29,
+      "label": "Местоимения в дательном падеже в устойчивых выражениях (Wie geht es dir? Das gefällt mir.)",
+      "lesson": {
+        "id": "a1-dative-pronouns",
+        "level": "a1",
+        "title": "Местоимения в дательном падеже в частых выражениях: Wie geht es dir?",
+        "summary": "В выражениях вроде Wie geht es dir? и Das gefällt mir личное местоимение стоит в дательном падеже (Dativ): mir, dir, ihm, ihr, uns, euch, ihnen, Ihnen.",
+        "pattern": [
+          "mir, dir, ihm, ihr, ihm / uns, euch, ihnen, Ihnen",
+          "Wie geht es dir / Ihnen? Mir geht es gut.",
+          "Das gefällt mir. Schmeckt dir die Suppe?"
+        ],
+        "body": [
+          "Некоторые очень частые выражения требуют местоимения в дательном падеже (Dativ). Чтобы спросить, как у кого-то дела, говорят Wie geht es dir? (Как у тебя дела?) или вежливо Wie geht es Ihnen? (Как у Вас дела?), а отвечают Mir geht es gut, danke. Русский здесь очень похож на немецкий: мне хорошо, тебе нравится, ему вкусно. Поэтому русский дательный падеж (мне, тебе, ему, ей) хорошо подсказывает немецкий.",
+          "Формы дательного падежа: ich, mir; du, dir; er, ihm; sie, ihr; es, ihm; wir, uns; ihr, euch; sie, ihnen; Sie, Ihnen. С дательным падежом идут глаголы gefallen (нравиться: Die Jacke gefällt mir. Мне нравится куртка.) и schmecken (быть вкусным: Schmeckt dir die Suppe?), а также выражение es geht mir gut. Как и в русском, то, что нравится, является подлежащим, и глагол согласуется с ним: Die Schuhe gefallen mir (Мне нравятся туфли).",
+          "Русскоговорящие часто путают mir и mich, dir и dich: немецкие формы звучат похоже, а падеж после глагола не всегда совпадает с русским (звонить тебе, но Ich rufe dich an с винительным падежом). В контрастном примере винительный падеж: Ich besuche dich morgen. Besuchen требует прямого дополнения в винительном падеже, поэтому dich, а не dir. Русский подсказывает: навестить кого? тебя (винительный), но нравиться кому? тебе (дательный). Обрати внимание и на ihr: это дательный падеж от sie (ей), но также и местоимение ihr (вы, когда говоришь с несколькими людьми на «ты»)."
+        ],
+        "examples": [
+          {
+            "id": "a1-dative-pronouns-1",
+            "text": "Wie geht es dir?",
+            "translation": "Как у тебя дела?",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "du",
+              "dein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-dative-pronouns-2",
+            "text": "Mir geht es gut, danke.",
+            "translation": "У меня всё хорошо, спасибо.",
+            "focus": "Mir",
+            "distractors": [
+              "Ich",
+              "Mich",
+              "Mein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-dative-pronouns-3",
+            "text": "Die Jacke gefällt mir.",
+            "translation": "Мне нравится куртка.",
+            "focus": "mir",
+            "distractors": [
+              "mich",
+              "ich",
+              "mein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-dative-pronouns-4",
+            "text": "Wie geht es Ihnen, Frau Horvat?",
+            "translation": "Как у Вас дела, госпожа Хорват? (вежливо)",
+            "focus": "Ihnen",
+            "distractors": [
+              "Sie",
+              "Ihre"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-dative-pronouns-5",
+            "text": "Schmeckt dir die Suppe?",
+            "translation": "Тебе нравится суп?",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "du",
+              "deine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-dative-pronouns-6",
+            "text": "Das Buch gefällt ihm nicht.",
+            "translation": "Ему не нравится книга.",
+            "focus": "ihm",
+            "distractors": [
+              "ihn",
+              "er",
+              "sein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-dative-pronouns-7",
+            "text": "Ich besuche dich morgen.",
+            "translation": "Я навещу тебя завтра.",
+            "focus": "dich",
+            "distractors": [
+              "dir",
+              "du",
+              "dein"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "gefallen",
+          "schmecken",
+          "gehen"
+        ]
+      }
+    },
+    {
+      "row": 30,
+      "label": "Сложные существительные: род по последней части (das Haus + die Tür = die Haustür)",
+      "lesson": {
+        "id": "a1-compounds",
+        "level": "a1",
+        "title": "Сложные существительные: род определяет последняя часть (die Haustür)",
+        "summary": "Немецкие сложные существительные соединяют два слова или больше в одно. Род и множественное число всегда определяет последняя часть: das Haus + die Tür = die Haustür.",
+        "pattern": [
+          "das Haus + die Tür = die Haustür",
+          "die Bahn + der Hof = der Bahnhof",
+          "die Arbeit + s + der Tag = der Arbeitstag"
+        ],
+        "body": [
+          "В немецком слова очень часто соединяются в одно длинное существительное, сложное слово (Kompositum). Последняя часть главная, она говорит, что это за предмет, а первая уточняет, какой он: die Haustür значит «входная дверь дома», die Kaffeemaschine значит «кофемашина». В русском такие слова тоже бывают (кофемашина), но чаще говорят с прилагательным или с предлогом (входная дверь, билет на поезд). Немецкий пишет их одним словом, с большой буквы.",
+          "Правило для рода простое: сложное слово получает род последней части. Die Bahn и der Hof дают der Bahnhof, der Kaffee и die Maschine дают die Kaffeemaschine, fahren и die Karte дают die Fahrkarte, die Wörter и das Buch дают das Wörterbuch. Так же и с множественным числом: die Bahnhöfe, die Wörterbücher. Ударение обычно падает на первую часть. Род русского слова здесь не поможет: «словарь» мужского рода, а das Wörterbuch среднего, поэтому учи каждое слово с артиклем.",
+          "Иногда между частями стоит соединительный звук -s- или -n-: der Arbeitstag (die Arbeit и der Tag), die Straßenbahn (die Straße и die Bahn). Частая ошибка: взять род первой части, потому что её слышишь первой: das Haustür. В контрастном примере существительное Haus стоит отдельно, поэтому у него свой род: das Haus. Как только оно становится первой частью сложного слова, род оно больше не определяет."
+        ],
+        "examples": [
+          {
+            "id": "a1-compounds-1",
+            "text": "Die Haustür ist offen.",
+            "translation": "Входная дверь открыта.",
+            "focus": "Die",
+            "distractors": [
+              "Das",
+              "Der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-compounds-2",
+            "text": "Der Bahnhof ist nicht weit.",
+            "translation": "Вокзал недалеко.",
+            "focus": "Der",
+            "distractors": [
+              "Die",
+              "Das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-compounds-3",
+            "text": "Ich kaufe eine Fahrkarte.",
+            "translation": "Я покупаю билет.",
+            "focus": "eine",
+            "distractors": [
+              "einen",
+              "ein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-compounds-4",
+            "text": "Wir brauchen ein Wörterbuch.",
+            "translation": "Нам нужен словарь.",
+            "focus": "ein",
+            "distractors": [
+              "eine",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-compounds-5",
+            "text": "Die Kaffeemaschine ist kaputt.",
+            "translation": "Кофемашина сломалась.",
+            "focus": "Die",
+            "distractors": [
+              "Der",
+              "Das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-compounds-6",
+            "text": "Mein Arbeitstag beginnt um acht.",
+            "translation": "Мой рабочий день начинается в восемь.",
+            "focus": "Mein",
+            "distractors": [
+              "Meine",
+              "Meinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-compounds-7",
+            "text": "Das Haus hat einen Garten.",
+            "translation": "У дома есть сад.",
+            "focus": "Das",
+            "distractors": [
+              "Die",
+              "Der"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "Haustür",
+          "Bahnhof",
+          "Fahrkarte",
+          "Wörterbuch",
+          "Kaffeemaschine",
+          "Arbeitstag"
+        ]
+      }
+    },
+    {
+      "row": 31,
+      "label": "Местоимение man (Hier spricht man Deutsch.)",
+      "lesson": {
+        "id": "a1-man",
+        "level": "a1",
+        "title": "Местоимение man: Hier spricht man Deutsch.",
+        "summary": "Местоимение man говорит о людях вообще, когда неважно, кто именно действует. Глагол с man стоит в третьем лице единственного числа. В русском вместо этого часто говорят без подлежащего: говорят, можно, нужно.",
+        "pattern": [
+          "man + глагол (3-е лицо ед. числа): man spricht, man isst, man kann",
+          "Hier spricht man Deutsch. / Kann man hier ...?"
+        ],
+        "body": [
+          "Man значит «люди вообще», «кто-то» или «все». Его используют, когда неважно, кто действует: In Deutschland isst man viel Brot. В русском одного такого слова нет. В зависимости от предложения говорят без подлежащего с глаголом во множественном числе (здесь говорят по-немецки, говорят, что ...), с глаголом на -ся (как это пишется?), со словами «можно» и «нужно» (здесь можно платить картой) или с «ты» в обобщённом смысле. В немецком во всех этих случаях просто man.",
+          "Глагол с man всегда стоит в третьем лице единственного числа, как с er или sie: man spricht, man sagt, man muss, man kann. Man является подлежащим, поэтому стоит там же, где другие подлежащие: на первом месте или сразу после глагола (Hier spricht man Deutsch. Kann man hier mit Karte bezahlen?). Как подлежащее man никогда не меняет форму и пишется с одной n, с маленькой буквы (кроме начала предложения).",
+          "Частая ошибка: глагол во множественном числе (man sprechen), ведь man обозначает многих людей, да и по-русски говорят «здесь говорят». В контрастном примере существительное der Mann (мужчина): оно пишется с большой буквы, с двумя n и с артиклем. Der Mann spricht Deutsch говорит об одном конкретном мужчине, а Hier spricht man Deutsch о людях вообще."
+        ],
+        "examples": [
+          {
+            "id": "a1-man-1",
+            "text": "Hier spricht man Deutsch.",
+            "translation": "Здесь говорят по-немецки.",
+            "focus": "man",
+            "distractors": [
+              "Mann",
+              "wir",
+              "ihr"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-man-2",
+            "text": "Wie sagt man das auf Deutsch?",
+            "translation": "Как это сказать по-немецки?",
+            "focus": "sagt",
+            "distractors": [
+              "sagen",
+              "sagst",
+              "sage"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-man-3",
+            "text": "Im Museum muss man leise sein.",
+            "translation": "В музее нужно вести себя тихо.",
+            "focus": "muss",
+            "distractors": [
+              "müssen",
+              "musst",
+              "müsst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-man-4",
+            "text": "Kann man hier mit Karte bezahlen?",
+            "translation": "Здесь можно расплатиться картой?",
+            "focus": "Kann",
+            "distractors": [
+              "Können",
+              "Kannst",
+              "Könnt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-man-5",
+            "text": "In Deutschland isst man viel Brot.",
+            "translation": "В Германии едят много хлеба.",
+            "focus": "isst",
+            "distractors": [
+              "essen",
+              "esst",
+              "isse"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-man-6",
+            "text": "Der Mann spricht Deutsch.",
+            "translation": "Этот мужчина говорит по-немецки.",
+            "focus": "Mann",
+            "distractors": [
+              "man",
+              "Männer",
+              "Mannes"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "man"
+        ]
+      }
+    },
+    {
+      "row": 32,
+      "label": "sie (она), sie (они) и Sie (Вы): различаем по глаголу",
+      "lesson": {
+        "id": "a1-sie-sie-sie",
+        "level": "a1",
+        "title": "sie, sie или Sie: она, они или Вы",
+        "summary": "В немецком три sie: sie (она) с глаголом на -t, а также sie (они) и Sie (вежливое Вы) с глаголом на -en. Глагол и большая буква помогают их различать.",
+        "pattern": [
+          "sie (она) + глагол на -t: sie wohnt, sie hat, sie ist",
+          "sie (они) + глагол на -en: sie wohnen, sie haben (но: sie sind)",
+          "Sie (Вы) + глагол на -en: Sie wohnen, Haben Sie ...?"
+        ],
+        "body": [
+          "Слово sie может значить три разных вещи. Sie в значении «она» требует глагола в третьем лице единственного числа, с окончанием -t: Ivana ist krank, sie hat Fieber. Sie в значении «они» требует глагола в третьем лице множественного числа, с окончанием -en: Meine Eltern sind in Rente, sie wohnen jetzt in Split. Sie с большой буквы означает вежливое обращение, как русское «Вы», и у него та же форма глагола, что и во множественном числе: Haben Sie Zeit? Так же и в русском вежливое «Вы» требует глагола во множественном числе (Вы говорите).",
+          "Как их различить? Сначала посмотри на глагол: kommt или hat значит «она», kommen или haben значит «они» или «Вы». У некоторых глаголов нет этих правильных окончаний (sie kann без -t, sie sind без -en), но и у них форма для «она» отличается от формы для «они» и «Вы». Потом посмотри на букву: в середине предложения Sie с большой буквы всегда значит «Вы». В начале предложения всё пишется с большой буквы, и тогда решает контекст: к кому ты обращаешься и о ком говоришь. Sie говорят и одному человеку, и нескольким людям, к которым обращаются на «Вы».",
+          "Частые ошибки: sie kommen, когда имеешь в виду одну женщину, и Sie kommt, когда обращаешься к кому-то на «Вы». В контрастном примере местоимение ihr (вы, когда говоришь с двумя или больше людьми, с которыми ты на «ты»): Ana und Marko, kommt ihr heute mit? Русскому «вы» соответствуют два немецких слова: ihr для нескольких друзей и Sie для вежливого обращения. У ihr окончание -t, у Sie окончание -en: kommt ihr, но kommen Sie."
+        ],
+        "examples": [
+          {
+            "id": "a1-sie-sie-sie-1",
+            "text": "Meine Schwester ist Ärztin, sie arbeitet in Graz.",
+            "translation": "Сестра у меня врач, она работает в Граце.",
+            "focus": "arbeitet",
+            "distractors": [
+              "arbeiten",
+              "arbeitest",
+              "arbeite"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-sie-sie-sie-2",
+            "text": "Meine Eltern sind in Rente, sie wohnen jetzt in Split.",
+            "translation": "Мои родители на пенсии, они теперь живут в Сплите.",
+            "focus": "wohnen",
+            "distractors": [
+              "wohnt",
+              "wohnst",
+              "wohne"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-sie-sie-sie-3",
+            "text": "Frau Kovač, haben Sie heute Zeit?",
+            "translation": "Госпожа Ковач, у Вас сегодня есть время? (вежливо)",
+            "focus": "haben",
+            "distractors": [
+              "hat",
+              "hast",
+              "habt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-sie-sie-sie-4",
+            "text": "Herr Novak, sprechen Sie Englisch?",
+            "translation": "Господин Новак, Вы говорите по-английски? (вежливо)",
+            "focus": "sprechen",
+            "distractors": [
+              "spricht",
+              "sprichst",
+              "sprecht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-sie-sie-sie-5",
+            "text": "Ivana ist krank, sie hat Fieber.",
+            "translation": "Ивана болеет, у неё температура.",
+            "focus": "hat",
+            "distractors": [
+              "haben",
+              "hast",
+              "habt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-sie-sie-sie-6",
+            "text": "Ana und Marko, kommt ihr heute mit?",
+            "translation": "Ана и Марко, вы пойдёте сегодня с нами?",
+            "focus": "kommt",
+            "distractors": [
+              "kommen",
+              "kommst",
+              "komme"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "sie",
+          "Sie",
+          "ihr"
+        ]
+      }
+    }
+  ]
+}

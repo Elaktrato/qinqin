@@ -1,0 +1,1366 @@
+{
+  "level": {
+    "id": "b2"
+  },
+  "rows": [
+    {
+      "row": 12,
+      "label": "功能动词结构（Funktionsverbgefüge）：zur Verfügung stellen、in Frage kommen、eine Entscheidung treffen",
+      "lesson": {
+        "id": "b2-funktionsverben",
+        "level": "b2",
+        "title": "功能动词结构：eine Entscheidung treffen、zur Verfügung stellen",
+        "summary": "功能动词结构（Funktionsverbgefüge）是名词和动词的固定搭配，整体意思大致相当于一个单独的动词（eine Entscheidung treffen = entscheiden，做决定）。它在正式德语和商务德语中很常见，最好整体记忆。",
+        "pattern": [
+          "eine Entscheidung treffen = entscheiden",
+          "主语 + 功能动词（第二位）+ ... + zur Verfügung / in Frage / in Kraft",
+          "etwas zur Verfügung stellen / zur Verfügung stehen"
+        ],
+        "body": [
+          "功能动词结构（Funktionsverbgefüge）是一种固定搭配：动词本身几乎失去了原来的意思，内容主要由名词承担。eine Entscheidung treffen 和 entscheiden（决定）意思一样，虽然 treffen 单独用时是“遇见”或“击中”的意思。这类结构在报纸、工作场合和公文里随处可见，因为它们听起来比简单动词更正式。汉语也有类似的说法，比如“做出决定”“提出问题”“加以考虑”，其中的“做出”“加以”意思也很虚。但德语用哪个动词往往和汉语对不上，所以千万不要逐字翻译动词。",
+          "功能动词结构分两类。第一类里名词是直接宾语，用第四格（宾格，即动作直接作用的对象所用的格）：eine Entscheidung treffen、eine Frage stellen、Kritik üben、Bescheid geben。第二类里名词和介词一起出现：zur Verfügung stellen（提供）、in Frage kommen（可以考虑）、in Kraft treten（生效）、zum Ausdruck bringen（表达）。变位的动词放在第二位，名词部分则放到句末，就像可分动词的前缀一样：Die Firma stellt den Mitarbeitern neue Laptops zur Verfügung。这样就形成了德语典型的框形结构（Satzklammer）。否定时把 nicht 放在介词部分前面（Das kommt nicht in Frage）；如果名词前本来用 ein，就改用 kein（keine Entscheidung treffen）。",
+          "典型错误是照搬汉语的动词。“做决定”不是 eine Entscheidung machen，而是 eine Entscheidung treffen。“提问题”要用 stellen，绝不能说 eine Frage fragen。说法律生效，也不用 kommen，而是 Das Gesetz tritt in Kraft。所以每个结构都要当作一个整体来记：名词、动词和介词一起记。",
+          "对比例句展示的是 zur Verfügung stellen 和 zur Verfügung stehen 这一对。stellen 表示动作：有人把某物提供出来，所以动词带一个第四格宾语（Die Firma stellt neue Laptops zur Verfügung）。stehen 表示状态：某物可供使用，可供谁使用则用第三格（与格）表示（Der Raum steht Ihnen zur Verfügung）。这和你已经熟悉的 stellen（竖着放）与 stehen（立着）之间“动作和状态”的关系是一样的。"
+        ],
+        "examples": [
+          {
+            "id": "b2-funktionsverben-1",
+            "text": "Die Firma stellt den Mitarbeitern neue Laptops zur Verfügung.",
+            "translation": "公司为员工提供新的笔记本电脑。",
+            "focus": "stellt",
+            "distractors": [
+              "steht",
+              "legt",
+              "macht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-funktionsverben-2",
+            "text": "Wir müssen bis Freitag eine Entscheidung treffen.",
+            "translation": "我们必须在周五之前做出决定。",
+            "focus": "treffen",
+            "distractors": [
+              "bringen",
+              "nehmen",
+              "geben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-funktionsverben-3",
+            "text": "Das kommt nicht in Frage.",
+            "translation": "这绝对不行。",
+            "focus": "kommt",
+            "distractors": [
+              "geht",
+              "stellt",
+              "bringt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-funktionsverben-4",
+            "text": "Der Konferenzraum steht Ihnen ab Montag zur Verfügung.",
+            "translation": "从周一起，会议室可供您使用。",
+            "focus": "steht",
+            "distractors": [
+              "stellt",
+              "kommt",
+              "bringt"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-funktionsverben-5",
+            "text": "Darf ich Ihnen eine Frage stellen?",
+            "translation": "我可以问您一个问题吗？",
+            "focus": "stellen",
+            "distractors": [
+              "fragen",
+              "machen",
+              "geben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-funktionsverben-6",
+            "text": "Das neue Gesetz tritt im Januar in Kraft.",
+            "translation": "新法律将于一月生效。",
+            "focus": "tritt",
+            "distractors": [
+              "kommt",
+              "geht",
+              "stellt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "Verfügung",
+          "Entscheidung",
+          "Frage",
+          "Kraft",
+          "stellen",
+          "stehen",
+          "treffen",
+          "kommen",
+          "treten"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "情态小品词 doch、ja、mal、eben、halt、wohl",
+      "lesson": {
+        "id": "b2-modal-particles",
+        "level": "b2",
+        "title": "情态小品词：doch、ja、mal、eben、halt、wohl",
+        "summary": "情态小品词不改变句子的内容，而是表达说话人的态度：提醒、友好、无奈或推测。它们在口语中非常常见，不用的话德语听起来可能很生硬。",
+        "pattern": [
+          "Komm doch vorbei! / Du weißt ja, ... / Hilf mir mal!",
+          "Das ist eben/halt so. / Er ist wohl krank.",
+          "Wo warst du denn?（denn 只用于疑问句）"
+        ],
+        "body": [
+          "情态小品词（Modalpartikeln）是 doch、ja、mal、eben、halt、wohl 这样的短词。它们不改变句子的内容，而是给句子加上说话人的态度：惊讶、不耐烦、友好、无奈或推测。不用小品词的句子在语法上没错，但在对话中可能显得冷淡或生硬。汉语的语气词“吧”“嘛”“呗”“啊”起的作用很相似，所以中国学习者很容易体会小品词的功能。不过两者并不一一对应，位置也不同：汉语语气词多放在句末，德语小品词却放在句子中间，在动词后面，通常也在代词后面，从不放在句首，而且不重读。最好通过典型场景来学。",
+          "在陈述句中，doch 提醒对方一件他其实知道的事，或者带一点责备；在祈使句中，它让邀请或建议显得更亲切：Komm doch vorbei!（来坐坐吧！）小品词 ja 表示双方都已经知道的事，或者表示惊讶：Du weißt ja ...（你是知道的嘛……）。mal 让请求或命令显得更缓和、更随便，作用很像汉语的“一下”：Kannst du mir mal helfen?（你能帮我一下吗？）eben 和 halt 表示事情无法改变，只能接受，有点像汉语的“就是这样嘛”“反正”；halt 在德国南部和奥地利更常见，eben 在北部更常见。wohl 表示推测，相当于“大概”“可能”：Sie wird wohl im Stau stehen。",
+          "要注意句子类型。ja 用在陈述句中；eben 和 halt 用在陈述句中，有时也用在祈使句中（Dann frag halt!）；mal 主要用在请求和祈使句中；doch 用在陈述句和祈使句中，但不用在普通疑问句中。学习者往往干脆不用小品词，结果听起来比本意更严厉。另外不要把小品词和回答用的词混淆：句首的 ja 意思是“是”，而回答否定问句的 Doch!（Hast du keinen Hunger? Doch!）表示“不，我饿”。这两种都不是情态小品词。汉语回答否定问句时常用“对”来认同问话里的否定（“你不饿吗？”“对，不饿。”），德语这时要说 Nein；如果你饿，就要说 Doch!，不能说 Ja。",
+          "对比例句展示的是小品词 denn，它属于疑问句：Wo warst du denn so lange?（你这么久去哪儿了呢？）这里的 denn 让问题听起来更自然，表示关心或惊讶，有点像汉语疑问句里的“呢”或“到底”。ja、eben 和 halt 不能放进疑问句里；而在普通陈述句中，denn 不是小品词，而是连词，意思是“因为”。"
+        ],
+        "examples": [
+          {
+            "id": "b2-modal-particles-1",
+            "text": "Komm doch heute Abend vorbei!",
+            "translation": "今晚过来坐坐吧！",
+            "focus": "doch",
+            "distractors": [
+              "denn",
+              "wohl",
+              "nämlich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-modal-particles-2",
+            "text": "Du weißt ja, dass ich kein Fleisch esse.",
+            "translation": "你知道的嘛，我不吃肉。",
+            "focus": "ja",
+            "distractors": [
+              "mal",
+              "denn",
+              "etwa"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modal-particles-3",
+            "text": "Kannst du mir mal das Salz geben?",
+            "translation": "你能把盐递给我一下吗？",
+            "focus": "mal",
+            "distractors": [
+              "ja",
+              "halt",
+              "doch"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-modal-particles-4",
+            "text": "Dann nehmen wir eben den Bus.",
+            "translation": "那我们就坐公交车好了。",
+            "focus": "eben",
+            "distractors": [
+              "denn",
+              "etwa"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-modal-particles-5",
+            "text": "Er hat halt keine Lust.",
+            "translation": "他就是不想。",
+            "focus": "halt",
+            "distractors": [
+              "denn",
+              "etwa",
+              "bitte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modal-particles-6",
+            "text": "Sie wird wohl im Stau stehen.",
+            "translation": "她大概正堵在路上。",
+            "focus": "wohl",
+            "distractors": [
+              "denn",
+              "etwa",
+              "bitte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-modal-particles-7",
+            "text": "Wo warst du denn so lange?",
+            "translation": "你这么久去哪儿了呢？",
+            "focus": "denn",
+            "distractors": [
+              "ja",
+              "halt",
+              "nämlich"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "doch",
+          "ja",
+          "mal",
+          "eben",
+          "halt",
+          "wohl",
+          "denn"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "带 wer、was、wo(r)- 的关系从句（Wer ..., der ...；alles, was ...）",
+      "lesson": {
+        "id": "b2-wer-was-relative",
+        "level": "b2",
+        "title": "带 wer、was 和 wo(r)- 的关系从句：Wer ..., der ...；alles, was ...",
+        "summary": "如果关系从句前面没有可以指代的名词，德语就用 wer（谁，凡是……的人）或 was（……的东西）。was 还用在 alles、nichts、etwas、名词化的最高级以及整个句子之后；和介词连用时，它变成 wo(r) + 介词。",
+        "pattern": [
+          "Wer/Wem ... + 动词（句末），(der/dem) + 动词 + ...",
+          "alles / nichts / etwas / das Beste, was ...",
+          "nichts, worüber / wofür / woran ..."
+        ],
+        "body": [
+          "如果关系从句前面没有可以指代的名词，德语就不用 der、die、das，而用 wer（谁，凡是……的人）和 was（……的东西）。wer 的意思是“任何……的人”：Wer zu spät kommt, muss draußen warten（谁迟到，谁就得在外面等）。这种从句通常放在句首，从句的动词放在句末，主句接着以动词开头，或者以指示词 der、den、dem 开头。汉语的“谁……谁就……”“凡是……的人都……”和它很像，连前后呼应的方式也相似：Wer mir hilft, dem helfe ich auch 正好对应“谁帮我，我也帮谁”。",
+          "wer 有格的变化：wer、wen、wem、wessen，分别是第一格（主格）、第四格（宾格）、第三格（与格）和第二格（属格）。汉语的“谁”永远不变，所以要特别注意这一点。用哪个格取决于关系从句里的动词：Wem das Essen nicht schmeckt, ...（schmecken 要求第三格）。主句里的指示词则按主句自己的动词变格：Wer mir hilft, dem helfe ich auch（helfen 要求第三格）。如果两边都是第一格，通常省略 der：Wer viel arbeitet, braucht Urlaub。",
+          "was 用在不指具体事物的词后面：alles、nichts、etwas、vieles、das；用在名词化的最高级后面（das Beste, was ...）；还可以指代前面整个句子：Er hat die Prüfung bestanden, was mich sehr freut（他通过了考试，这让我很高兴）。如果 was 需要和介词连用，德语就改用 wo(r) + 介词：nichts, worüber ich mich freue；alles, wofür er kämpft。介词以元音开头时要加 r（worüber、woran、worauf）。常见错误是在 alles 和 nichts 后面用 das 或 dass 代替 was。汉语说“我知道的一切”，修饰语放在“一切”前面；德语却要在 alles 后面接一个由 was 引导的从句：Das ist alles, was ich weiß。",
+          "对比例句里的关系从句跟在一个具体名词后面：Ich kenne den Mann, der dort wartet。这时用普通的关系代词 der、die、das，它要和这个名词的性和数一致，就像 B1 课程里学过的那样。只有在前面没有这样的名词，或者在 alles、nichts、etwas 以及整个句子之后，才用 wer 和 was。"
+        ],
+        "examples": [
+          {
+            "id": "b2-wer-was-relative-1",
+            "text": "Wer zu spät kommt, muss draußen warten.",
+            "translation": "谁迟到，谁就得在外面等。",
+            "focus": "Wer",
+            "distractors": [
+              "Der",
+              "Wen",
+              "Wem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-wer-was-relative-2",
+            "text": "Wem das Essen nicht schmeckt, der kann etwas anderes bestellen.",
+            "translation": "谁觉得饭菜不合口味，可以点别的。",
+            "focus": "Wem",
+            "distractors": [
+              "Wer",
+              "Wen",
+              "Wessen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-wer-was-relative-3",
+            "text": "Wer mir hilft, dem helfe ich auch.",
+            "translation": "谁帮我，我也帮谁。",
+            "focus": "dem",
+            "distractors": [
+              "der",
+              "den",
+              "wem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-wer-was-relative-4",
+            "text": "Das ist alles, was ich weiß.",
+            "translation": "我知道的就这些。",
+            "focus": "was",
+            "distractors": [
+              "dass",
+              "der",
+              "wo"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-wer-was-relative-5",
+            "text": "Er hat die Prüfung bestanden, was mich sehr freut.",
+            "translation": "他通过了考试，这让我很高兴。",
+            "focus": "was",
+            "distractors": [
+              "das",
+              "dass",
+              "welche"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-wer-was-relative-6",
+            "text": "Das ist etwas, woran ich oft denke.",
+            "translation": "这是我常常想到的事。",
+            "focus": "woran",
+            "distractors": [
+              "daran",
+              "wofür",
+              "wovon"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-wer-was-relative-7",
+            "text": "Ich kenne den Mann, der dort wartet.",
+            "translation": "我认识在那儿等着的那个男人。",
+            "focus": "der",
+            "distractors": [
+              "wer",
+              "was",
+              "den"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wer",
+          "was",
+          "woran",
+          "worüber",
+          "alles",
+          "nichts",
+          "etwas"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "es 作为后面从句的占位词（Es freut mich, dass ...；Ich finde es gut, dass ...）",
+      "lesson": {
+        "id": "b2-es-correlate",
+        "level": "b2",
+        "title": "预指从句的 es：Es freut mich, dass ...；Ich finde es gut, dass ...",
+        "summary": "如果主语或宾语是一个放在后面的完整从句，主句里常常用 es 先占住它的位置。如果从句放在前面，就不用 es。",
+        "pattern": [
+          "Es freut mich / Es ist wichtig, dass ... / ... zu ...",
+          "Ich finde es gut, dass ... / Mir fällt es schwer, ... zu ...",
+          "Dass ..., freut mich.（不用 es）"
+        ],
+        "body": [
+          "德语陈述句里，动词前面的位置不能空着，有些动词也必须带一个明确说出来的宾语。如果真正的主语或宾语是一个完整的从句（dass 从句、ob 从句或带 zu 的不定式），而这个从句放在后面，主句里就用 es 先占位。Es freut mich, dass du gekommen bist 意思是“你来了，我很高兴”；这里的 es 本身没有意思，只是预告后面的从句。汉语没有这样的占位词：“经常运动很重要”“你来了我很高兴”都不需要一个额外的“它”，所以中国学习者很容易漏掉 es。学过英语的话可以借助英语的 it（It's important to ...），用法很相似。有时德语需要 es，英语却没有：Ich kann es kaum erwarten, ... zu ... 就是“我迫不及待地想……”。",
+          "最常见的句型有：Es ist wichtig、schön 或 schwer, ... zu ...；Es freut mich 或 Es ärgert mich, dass ...；Mir fällt es schwer, ... zu ...（我觉得……很难）；Ich finde es gut, dass ...；Ich kann es kaum erwarten, ... zu ...。和 finden、schaffen、satt haben 连用时，标准德语要求用 es 作宾语。es 永远是中性，形式也不变，不管作主语还是宾语，所以不要把它换成 er、ihn 或 ihm。",
+          "典型错误是句首什么都没有：Ist wichtig, dass ... 或 Freut mich, dass ...。汉语可以直接说“很重要……”“很高兴……”，这个习惯很容易带到德语里。口语中你会听到 Freut mich! 作为简短回答，但完整的陈述句不能以动词开头：Es ist wichtig, regelmäßig Sport zu treiben。还要注意 es 和 das 的区别：das 指前面已经说过的事，es 指后面要说的内容。",
+          "对比例句里从句放在前面：Dass du gekommen bist, freut mich sehr。这时从句本身就占了第一位，所以不用 es；Dass du gekommen bist, freut es mich 是错的。带 zu 的不定式也一样：Regelmäßig Sport zu treiben ist wichtig。es 只替放在后面的从句占位。"
+        ],
+        "examples": [
+          {
+            "id": "b2-es-correlate-1",
+            "text": "Es freut mich, dass du gekommen bist.",
+            "translation": "你来了，我很高兴。",
+            "focus": "Es",
+            "distractors": [
+              "Er",
+              "Ihn",
+              "Ihm"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-es-correlate-2",
+            "text": "Ich finde es gut, dass ihr zusammenarbeitet.",
+            "translation": "我觉得你们一起合作很好。",
+            "focus": "es",
+            "distractors": [
+              "er",
+              "ihn",
+              "sie"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-es-correlate-3",
+            "text": "Es ist wichtig, regelmäßig Sport zu treiben.",
+            "translation": "经常运动很重要。",
+            "focus": "Es",
+            "distractors": [
+              "Er",
+              "Sie",
+              "Ihm"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-es-correlate-4",
+            "text": "Mir fällt es schwer, früh aufzustehen.",
+            "translation": "早起对我来说很难。",
+            "focus": "es",
+            "distractors": [
+              "er",
+              "ihn",
+              "ihm"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-es-correlate-5",
+            "text": "Ich kann es kaum erwarten, dich wiederzusehen.",
+            "translation": "我迫不及待地想再见到你。",
+            "focus": "es",
+            "distractors": [
+              "er",
+              "ihn",
+              "sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-es-correlate-6",
+            "text": "Dass du gekommen bist, freut mich sehr.",
+            "translation": "你能来，我真的很高兴。",
+            "focus": "Dass",
+            "distractors": [
+              "Es",
+              "Das",
+              "Ob"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "es",
+          "dass",
+          "freuen",
+          "finden",
+          "wichtig"
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "情态动词的现在完成时：双不定式（Ich habe arbeiten müssen.）及其在从句中的语序",
+      "lesson": {
+        "id": "b2-double-infinitive",
+        "level": "b2",
+        "title": "情态动词的现在完成时：Ich habe arbeiten müssen",
+        "summary": "在现在完成时中，情态动词如果和另一个不定式连用，不用过去分词，而用不定式：habe arbeiten müssen。在从句中，助动词放在两个不定式前面：dass er hat kommen können。",
+        "pattern": [
+          "haben + ... + 不定式 + 情态动词（不定式）",
+          "..., dass + 主语 + ... + hat + 不定式 + 情态动词",
+          "没有其他动词时：Das habe ich nicht gewollt."
+        ],
+        "body": [
+          "情态动词（können、müssen、dürfen、wollen、sollen）和另一个动词一起用于现在完成时（Perfekt）时，德语不用过去分词 gekonnt 或 gemusst，而用情态动词的不定式。这样句末就出现两个不定式，叫作双不定式（Ersatzinfinitiv，替代不定式）：Ich habe gestern lange arbeiten müssen（我昨天不得不工作到很晚）。助动词总是 haben，即使主要动词平时用 sein 构成现在完成时：Wir haben nicht kommen können。lassen 也是这样，sehen 和 hören 也常常这样：Ich habe dich warten lassen。偶尔你会听到过去分词 gelassen，但标准形式是不定式。",
+          "口语中，情态动词表示过去更常用过去时（Präteritum）：ich musste arbeiten、wir konnten nicht kommen，因为更简短。不过双不定式的现在完成时你仍然会经常听到和读到。学习者常犯的错误是套用普通现在完成时的规则，用过去分词说成 habe arbeiten gemusst，这是错的。汉语的“得”“能”“想”本身没有形式变化，过去的事靠“昨天”“没能”这样的词来表达，所以这些德语形式要专门记住。",
+          "在从句中，助动词并不像一般规则那样放在最后，而是放在两个不定式前面：..., dass er gestern nicht hat kommen können。所以顺序是：助动词 + 主要动词 + 情态动词。lassen 也一样：Es tut mir leid, dass ich dich habe warten lassen。kommen können hat 这种顺序在标准德语中被视为错误。",
+          "对比例句里情态动词单独使用，没有其他不定式：Das habe ich nicht gewollt。这时用真正的过去分词：gewollt、gekonnt、gemusst、gedurft。规则很简单：句子里有另一个不定式，情态动词就用不定式；没有的话，就用过去分词。"
+        ],
+        "examples": [
+          {
+            "id": "b2-double-infinitive-1",
+            "text": "Ich habe gestern lange arbeiten müssen.",
+            "translation": "我昨天不得不工作到很晚。",
+            "focus": "müssen",
+            "distractors": [
+              "gemusst",
+              "muss",
+              "musste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-double-infinitive-2",
+            "text": "Wir haben das Konzert nicht sehen können.",
+            "translation": "我们没能看成那场音乐会。",
+            "focus": "können",
+            "distractors": [
+              "gekonnt",
+              "konnten",
+              "kann"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-double-infinitive-3",
+            "text": "Das habe ich nicht gewollt.",
+            "translation": "我本来不想这样的。",
+            "focus": "gewollt",
+            "distractors": [
+              "wollen",
+              "will",
+              "wollte"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-double-infinitive-4",
+            "text": "Er sagt, dass er gestern nicht hat kommen können.",
+            "translation": "他说他昨天没能来。",
+            "focus": "hat kommen können",
+            "distractors": [
+              "kommen können hat",
+              "hat kommen gekonnt",
+              "hat gekommen können"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-double-infinitive-5",
+            "text": "Es tut mir leid, dass ich dich habe warten lassen.",
+            "translation": "对不起，让你久等了。",
+            "focus": "habe warten lassen",
+            "distractors": [
+              "warten lassen habe",
+              "habe gewartet lassen",
+              "habe warten gelassen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-double-infinitive-6",
+            "text": "Leider haben wir den Vertrag noch nicht unterschreiben dürfen.",
+            "translation": "很遗憾，我们至今还未获准签署这份合同。",
+            "focus": "dürfen",
+            "distractors": [
+              "gedurft",
+              "durften",
+              "darf"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "können",
+          "müssen",
+          "dürfen",
+          "wollen",
+          "lassen",
+          "haben"
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "让步从句：auch wenn、selbst wenn、wenn auch、zwar ... aber",
+      "lesson": {
+        "id": "b2-concessive",
+        "level": "b2",
+        "title": "让步从句：auch wenn、selbst wenn、wenn auch、zwar ... aber",
+        "summary": "auch wenn 和 selbst wenn 意思是“即使”，常常说的是一种可能的情况；wenn auch 补充一个限制（虽说……）；zwar ... aber 先承认一点再转折，相当于“固然……但是……”。",
+        "pattern": [
+          "Auch wenn / Selbst wenn + ... + 动词（句末），动词 + 主语 ...",
+          "..., wenn auch + ...",
+          "主语 + 动词 + zwar ..., aber ..."
+        ],
+        "body": [
+          "让步从句表示：尽管有某种情况，某事仍然成立。B1 阶段你已经学过 obwohl（虽然）。auch wenn 和 selbst wenn 意思是“即使、就算”：Auch wenn es regnet, gehen wir spazieren。它们引导从句，所以动词放在句末。obwohl 说的是真实的事实，而 auch wenn 和 selbst wenn 常常说的是可能的或想象的情况，所以可以用第二虚拟式：Selbst wenn ich Zeit hätte, würde ich nicht mitkommen（即使我有时间，我也不会一起去）。selbst wenn 的语气比 auch wenn 稍强一些。汉语也有同样的区分：obwohl 对应“虽然”，auch wenn 和 selbst wenn 对应“即使”“就算”。",
+          "让步从句放在前面时，主句通常以动词开头（gehen wir spazieren）。在 auch wenn 和 selbst wenn 之后，主句也可以用正常语序，因为它听起来像一个独立的陈述：Auch wenn es regnet, wir gehen spazieren。wenn auch 比较正式，常常把让步部分缩短成几个词，不带动词：Er hat die Stelle bekommen, wenn auch mit etwas Glück（他得到了这份工作，虽说是靠了点运气）。注意这两个词的顺序：auch wenn 引导完整的从句，而 wenn auch 通常跟在主句后面，补充一个限制。",
+          "zwar ... aber 是由两部分组成的连接结构：前半句的 zwar 承认一个事实，后半句的 aber（或 doch）引出对比：Das Hotel war zwar teuer, aber sehr schön（这家酒店贵是贵，但非常漂亮）。汉语的“固然……但是……”“……倒是……，不过……”和它很接近，而且汉语也是前后两部分都有关联词。zwar 是副词，不改变语序：它放在动词后面，或者放在第一位，这时动词紧跟在它后面（Zwar spricht sie gut Deutsch, ...）。典型错误是用 sondern 代替 aber；sondern（而是）只用在否定之后。",
+          "对比例句用的是 obwohl：Obwohl es geregnet hat, sind wir spazieren gegangen。obwohl 引出一个真实、已知的事实（确实下过雨），主句以动词开头。注意不要照搬汉语的“虽然……但是……”：obwohl 从句后面的主句不能再加 aber，Obwohl es geregnet hat, aber wir sind spazieren gegangen 是错的。前后两部分都带关联词的只有 zwar ... aber。trotz 是介词，接第二格，也就是属格：trotz des Regens（尽管下雨）；trotzdem 是主句里的副词（尽管如此）。所以这两个词都不能引导从句。"
+        ],
+        "examples": [
+          {
+            "id": "b2-concessive-1",
+            "text": "Auch wenn es regnet, gehen wir spazieren.",
+            "translation": "即使下雨，我们也去散步。",
+            "focus": "Auch wenn",
+            "distractors": [
+              "Trotz",
+              "Damit",
+              "Zwar"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-concessive-2",
+            "text": "Selbst wenn ich Zeit hätte, würde ich nicht mitkommen.",
+            "translation": "即使我有时间，我也不会一起去。",
+            "focus": "Selbst wenn",
+            "distractors": [
+              "Selbst ob",
+              "Selbst dass",
+              "Trotz"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-concessive-3",
+            "text": "Das Hotel war zwar teuer, aber sehr schön.",
+            "translation": "这家酒店贵是贵，但非常漂亮。",
+            "focus": "zwar",
+            "distractors": [
+              "obwohl",
+              "sondern",
+              "weder"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-concessive-4",
+            "text": "Er hat die Stelle bekommen, wenn auch mit etwas Glück.",
+            "translation": "他得到了这份工作，虽说是靠了点运气。",
+            "focus": "wenn auch",
+            "distractors": [
+              "zwar auch",
+              "als ob",
+              "ob auch"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-concessive-5",
+            "text": "Zwar spricht sie gut Deutsch, aber sie versteht keinen Dialekt.",
+            "translation": "她德语倒是说得很好，但是听不懂任何方言。",
+            "focus": "aber",
+            "distractors": [
+              "sondern",
+              "oder",
+              "sodass"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-concessive-6",
+            "text": "Obwohl es geregnet hat, sind wir spazieren gegangen.",
+            "translation": "虽然下过雨，我们还是去散步了。",
+            "focus": "Obwohl",
+            "distractors": [
+              "Trotz",
+              "Trotzdem",
+              "Damit"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "auch",
+          "wenn",
+          "selbst",
+          "zwar",
+          "aber",
+          "obwohl"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "表示原因和结果的正式连接词：da、folglich、infolgedessen、somit、nämlich",
+      "lesson": {
+        "id": "b2-causal-connectors",
+        "level": "b2",
+        "title": "原因和结果：da、folglich、infolgedessen、somit、nämlich",
+        "summary": "da 是表示原因的正式连词，它让动词移到句末。folglich、infolgedessen 和 somit 是表示结果的副词，可以占第一位；nämlich 在后面补充原因，从不放在句首。",
+        "pattern": [
+          "Da + ... + 动词（句末），动词 + 主语 ...",
+          "..., folglich / infolgedessen / somit + 动词 + 主语 ...",
+          "..., 主语 + 动词 + nämlich ..."
+        ],
+        "body": [
+          "在书面语和公文中，原因和结果常用比较正式的连词和副词来表达。da（由于、既然）和 weil 一样引导从句，所以动词放在句末：Da der Zug Verspätung hatte, kam ich zu spät。它主要用于原因已经为人所知或不那么重要的时候，所以 da 从句通常放在前面，和汉语“由于……，所以……”的顺序一样。回答 warum? 的问题时要用 weil，不用 da。不要把这个 da 和副词 da（那里、那时）混淆：只有连词 da 才让动词移到句末。",
+          "folglich（因此）、infolgedessen（由此、结果）和 somit（这样一来、因而）是引出结果的副词。它们的用法和 deshalb 一样：可以放在主句的第一位，动词紧跟其后（folglich müssen wir ...），也可以放在动词后面（wir müssen folglich ...）。它们不是连词，所以后面不用从句语序。这里要注意汉语习惯：汉语说“因此我们必须……”，主语紧跟在“因此”后面，德语却要把动词直接放在 folglich 后面：folglich müssen wir，而不是 folglich wir müssen。infolgedessen 非常正式，在新闻中很常见；somit 常用来结束一个论证：Alle Unterlagen liegen vor, somit können wir den Antrag prüfen。",
+          "nämlich（因为、原来是）为刚说过的话补充原因。它从不放在第一位，而是放在句子中间，通常在动词和代词后面：Ich kann heute nicht kommen, ich muss nämlich arbeiten（我今天来不了，因为我得上班）。以 Nämlich ... 开头的句子是错的。汉语的“因为”放在分句开头，所以要特别注意 nämlich 的位置。",
+          "对比例句用的是 denn，它的意思和 nämlich 几乎一样，但它是连词：它放在第二个主句的开头，不占句子位置，也不改变语序（denn ich bin krank）。比较 ..., denn ich bin krank 和 ..., ich bin nämlich krank。denn 引导的句子总是跟在主句后面，不能放在前面。"
+        ],
+        "examples": [
+          {
+            "id": "b2-causal-connectors-1",
+            "text": "Da der Zug Verspätung hatte, kam ich zu spät zur Sitzung.",
+            "translation": "由于火车晚点，我开会迟到了。",
+            "focus": "Da",
+            "distractors": [
+              "Denn",
+              "Deshalb",
+              "Nämlich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-causal-connectors-2",
+            "text": "Die Kosten sind gestiegen, folglich müssen wir die Preise erhöhen.",
+            "translation": "成本上涨了，因此我们必须提高价格。",
+            "focus": "folglich",
+            "distractors": [
+              "denn",
+              "weil",
+              "nämlich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-causal-connectors-3",
+            "text": "Es hat stark geschneit, infolgedessen fielen viele Flüge aus.",
+            "translation": "雪下得很大，结果许多航班都被取消了。",
+            "focus": "infolgedessen",
+            "distractors": [
+              "weil",
+              "denn",
+              "nämlich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-causal-connectors-4",
+            "text": "Alle Unterlagen liegen vor, somit können wir den Antrag prüfen.",
+            "translation": "所有材料都已备齐，这样我们就可以审核申请了。",
+            "focus": "somit",
+            "distractors": [
+              "weil",
+              "denn",
+              "nämlich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-causal-connectors-5",
+            "text": "Ich kann heute nicht kommen, ich muss nämlich arbeiten.",
+            "translation": "我今天来不了，因为我得上班。",
+            "focus": "nämlich",
+            "distractors": [
+              "denn",
+              "weil",
+              "obwohl"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-causal-connectors-6",
+            "text": "Ich bleibe zu Hause, denn ich bin krank.",
+            "translation": "我待在家里，因为我病了。",
+            "focus": "denn",
+            "distractors": [
+              "nämlich",
+              "da",
+              "folglich"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "da",
+          "folglich",
+          "infolgedessen",
+          "somit",
+          "nämlich",
+          "denn"
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "haben/sein + zu + 不定式（Du hast das zu erledigen. Das ist nicht zu ändern.）",
+      "lesson": {
+        "id": "b2-haben-zu",
+        "level": "b2",
+        "title": "haben/sein + zu + 不定式：Du hast das zu erledigen. Das ist nicht zu ändern.",
+        "summary": "haben + zu + 不定式相当于 müssen：某人必须做某事。sein + zu + 不定式有被动的意思：某事必须或可以被做。",
+        "pattern": [
+          "人 + haben + ... + zu + 不定式（= müssen）",
+          "事物 + sein + ... + zu + 不定式（= muss/kann ... werden）",
+          "abgeben → abzugeben, anrufen → anzurufen"
+        ],
+        "body": [
+          "haben + zu + 不定式表示义务，意思大致和 müssen 一样：Du hast das bis morgen zu erledigen（这件事你必须在明天之前办完）。它比 müssen 听起来更严格、更官方，常见于说明、规章和命令中。主语是必须做事的人，所以意思是主动的。和 nicht 或 nichts 连用时，常常表示某人没有权利或没有资格做某事：Du hast hier nichts zu sagen（这里轮不到你说话）。Ich habe noch viel zu tun 是日常固定说法：我还有很多事要做。",
+          "sein + zu + 不定式有被动的意思，相当于带 müssen 或 können 的被动态，你在讲被动态替代形式的那一课里已经见过。Die Formulare sind bis Freitag abzugeben 等于 Die Formulare müssen bis Freitag abgegeben werden（表格须在周五之前上交）。Das ist nicht zu ändern 等于 Das kann nicht geändert werden（这是无法改变的）。到底是“可以”还是“必须”，要看上下文。汉语书面语里的“须……”“可……”“有待……”也表达类似的意思，比如“表格须于周五前提交”。可分动词的 zu 放在前缀和动词之间：abzugeben、anzurufen。",
+          "学习者容易在两个地方出错。第一，混淆 haben 和 sein：必须做事的人用 haben，必须或可以被处理的事物用 sein。第二，受 müssen 的影响把 zu 漏掉；在这个结构里，没有 zu 的句子是错的。汉语没有这样的不定式标记，所以 zu 尤其容易被忘掉。",
+          "对比例句用的是普通的情态动词：Du musst das bis morgen erledigen。müssen、können 等情态动词后面的不定式不带 zu，而这个结构里的 haben 和 sein 后面总要带 zu。比较 Du musst das erledigen 和 Du hast das zu erledigen：意思相近，但只有后者有 zu。英语也是这样：must do 没有 to，have to do 却有。"
+        ],
+        "examples": [
+          {
+            "id": "b2-haben-zu-1",
+            "text": "Du hast das bis morgen zu erledigen.",
+            "translation": "这件事你必须在明天之前办完。",
+            "focus": "zu erledigen",
+            "distractors": [
+              "erledigen",
+              "zu erledigt",
+              "um zu erledigen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-haben-zu-2",
+            "text": "Das ist leider nicht zu ändern.",
+            "translation": "很遗憾，这是无法改变的。",
+            "focus": "zu ändern",
+            "distractors": [
+              "ändern",
+              "zu geändert",
+              "ändernd"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-haben-zu-3",
+            "text": "Die Formulare sind bis Freitag abzugeben.",
+            "translation": "表格须在周五之前上交。",
+            "focus": "abzugeben",
+            "distractors": [
+              "zu abgeben",
+              "abgeben",
+              "abgeben zu"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-haben-zu-4",
+            "text": "Die Mitarbeiter haben die Regeln zu beachten.",
+            "translation": "员工必须遵守规定。",
+            "focus": "haben",
+            "distractors": [
+              "sind",
+              "werden",
+              "müssen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-haben-zu-5",
+            "text": "Ich habe noch viel zu tun.",
+            "translation": "我还有很多事要做。",
+            "focus": "zu tun",
+            "distractors": [
+              "tun",
+              "zu getan",
+              "um zu tun"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-haben-zu-6",
+            "text": "Diese Aufgabe ist leicht zu lösen.",
+            "translation": "这道题很容易解。",
+            "focus": "ist",
+            "distractors": [
+              "hat",
+              "wird",
+              "muss"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-haben-zu-7",
+            "text": "Du musst das bis morgen erledigen.",
+            "translation": "你得在明天之前把这件事办完。",
+            "focus": "erledigen",
+            "distractors": [
+              "zu erledigen",
+              "erledigt",
+              "erledigst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "haben",
+          "sein",
+          "zu",
+          "müssen"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "je nachdem, ob/wie 和 ob ... oder（选择）",
+      "lesson": {
+        "id": "b2-je-nachdem",
+        "level": "b2",
+        "title": "je nachdem, ob/wie 和 ob ... oder：取决于、不管……还是……",
+        "summary": "je nachdem, ob/wie ... 意思是“取决于是否……”或“看……怎样”。ob ... oder (nicht) 表示哪种情况都无所谓，相当于“不管……还是……”；后面的主句通常保持正常语序。",
+        "pattern": [
+          "je nachdem, ob / wie / wann + ... + 动词（句末）",
+          "Ob ... oder nicht, 主语 + 动词 + ...",
+          "Ob jung oder alt, ..."
+        ],
+        "body": [
+          "je nachdem 意思是“取决于、视……而定”，它引导一个带 ob、wie 或其他疑问词（wann、wo、wie viel）的从句：Je nachdem, wie das Wetter ist, fahren wir ans Meer oder bleiben zu Hause。je nachdem 后面通常有逗号，从句的动词放在句末。如果有“是”和“否”两种可能，就用 ob（是否）；如果说的是方式或程度，就用 wie（怎样、多么）：je nachdem, ob genug Leute kommen；je nachdem, wie stark der Verkehr ist。汉语可以简单地说“看天气”“看人够不够”，德语则必须用 ob 或 wie 引导一个完整的从句。",
+          "je nachdem 从句可以放在前面，这时主句以动词开头；也可以放在主句后面。口语中 je nachdem 常常单独用作简短回答：Kommst du morgen? Je nachdem.（看情况。）不要把它和表示比例关系的 je ... desto（越……越……）混淆，尽管两者都以 je 开头。",
+          "ob ... oder (nicht) 表示哪种情况都无所谓，相当于汉语的“不管……还是……”“无论……与否”：Ob du mitkommst oder nicht, wir fahren morgen los。这种从句通常放在主句前面，而主句一般保持普通语序，主语在前。不带动词的简短形式也一样：Ob jung oder alt, alle hatten Spaß（不论老少，大家都玩得很开心）。典型错误是用 wenn 或 falls（如果）代替 ob；在这个结构里德语只能用 ob。",
+          "对比例句用的是不带 je 的 nachdem：Nachdem wir gegessen hatten, gingen wir spazieren。这是 B1 学过的时间连词“在……之后”，和“取决于”毫无关系。je nachdem 总是由两个词组成，引导从句时后面要接 ob 或疑问词；而单独的 nachdem 通常和过去完成时（Plusquamperfekt）连用，说明先发生了什么。"
+        ],
+        "examples": [
+          {
+            "id": "b2-je-nachdem-1",
+            "text": "Je nachdem, wie das Wetter ist, fahren wir ans Meer oder bleiben zu Hause.",
+            "translation": "看天气怎么样，我们要么去海边，要么待在家里。",
+            "focus": "Je nachdem",
+            "distractors": [
+              "Je desto",
+              "Nachdem",
+              "Wie nachdem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-je-nachdem-2",
+            "text": "Wir entscheiden das je nachdem, ob genug Leute kommen.",
+            "translation": "我们看来的人够不够再决定。",
+            "focus": "ob",
+            "distractors": [
+              "dass",
+              "wenn",
+              "weil"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-je-nachdem-3",
+            "text": "Die Fahrt dauert zwei bis drei Stunden, je nachdem, wie stark der Verkehr ist.",
+            "translation": "车程需要两到三个小时，具体要看路上堵不堵。",
+            "focus": "wie",
+            "distractors": [
+              "ob",
+              "was",
+              "dass"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-je-nachdem-4",
+            "text": "Ob du mitkommst oder nicht, wir fahren morgen los.",
+            "translation": "不管你来不来，我们明天都出发。",
+            "focus": "Ob",
+            "distractors": [
+              "Wenn",
+              "Dass",
+              "Falls"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-je-nachdem-5",
+            "text": "Ob es dir gefällt oder nicht, die Regeln gelten für alle.",
+            "translation": "不管你喜不喜欢，规定对所有人都适用。",
+            "focus": "oder",
+            "distractors": [
+              "und",
+              "aber",
+              "noch"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-je-nachdem-6",
+            "text": "Nachdem wir gegessen hatten, gingen wir spazieren.",
+            "translation": "吃完饭以后，我们去散步了。",
+            "focus": "Nachdem",
+            "distractors": [
+              "Je nachdem",
+              "Je",
+              "Ob"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "nachdem",
+          "je",
+          "ob",
+          "oder",
+          "wie"
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "带固定介词的形容词（stolz auf、zufrieden mit、abhängig von）",
+      "lesson": {
+        "id": "b2-adjective-prepositions",
+        "level": "b2",
+        "title": "带固定介词的形容词：stolz auf、zufrieden mit、abhängig von",
+        "summary": "许多形容词要求一个特定的介词和格（stolz auf + 第四格/宾格，zufrieden mit + 第三格/与格，abhängig von + 第三格）。介词往往不能从汉语直译，所以要和形容词一起记。",
+        "pattern": [
+          "sein +（介词 + 名词）+ 形容词",
+          "stolz auf + 第四格 / zufrieden mit + 第三格 / abhängig von + 第三格",
+          "Worauf bist du stolz? / Ich bin stolz darauf, dass ..."
+        ],
+        "body": [
+          "许多德语形容词要求一个特定的介词，就像 B1 学过的带介词的动词（warten auf、denken an）一样。介词和格都没有规则可以推导，所以要和形容词一起记。下面的第四格就是宾格，第三格就是与格：stolz auf + 第四格（为……骄傲），zufrieden mit + 第三格（对……满意），abhängig von + 第三格（取决于、依赖于），interessiert an + 第三格（对……感兴趣），bekannt für + 第四格（以……出名），gespannt auf + 第四格（急切地想知道、期待即将发生的事），dankbar für + 第四格（为……感激）。",
+          "带介词短语的形容词通常和 sein 或 werden 连用。介词短语可以放在形容词前面（Ich bin mit meinem Job zufrieden），也可以放在后面（Ich bin zufrieden mit meinem Job）；前者比较中性，后者在口语中很常见。问事物时用 wo(r) + 介词（Worauf bist du gespannt? Wovon ist das abhängig?），后面接从句时用 da(r) + 介词来预告：Ich bin stolz darauf, dass ...",
+          "中国学习者容易照着汉语去套介词。汉语说“对……满意”“对……感兴趣”，都用“对”，德语却分别是 zufrieden mit 和 interessiert an。“为……骄傲”是 stolz auf，不是 stolz für；“依赖于”是 abhängig von，不是 abhängig auf；“对……感兴趣”是 interessiert an，不是 interessiert für。还要注意格：这些形容词后面的 mit、von 和 an 接第三格，auf 和 für 接第四格。",
+          "对比例句展示的是反身动词 sich interessieren für：Ich interessiere mich sehr für moderne Kunst。动词要求 für 加第四格，而形容词 interessiert 要求 an 加第三格：Ich bin an moderner Kunst sehr interessiert。意思一样，但介词和格都变了，所以两种形式要一起记。"
+        ],
+        "examples": [
+          {
+            "id": "b2-adjective-prepositions-1",
+            "text": "Die Eltern sind sehr stolz auf ihre Tochter.",
+            "translation": "父母为他们的女儿感到非常骄傲。",
+            "focus": "auf",
+            "distractors": [
+              "von",
+              "an",
+              "mit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-adjective-prepositions-2",
+            "text": "Bist du mit deinem neuen Job zufrieden?",
+            "translation": "你对你的新工作满意吗？",
+            "focus": "mit",
+            "distractors": [
+              "von",
+              "auf",
+              "an"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-adjective-prepositions-3",
+            "text": "Viele Regionen sind vom Tourismus abhängig.",
+            "translation": "许多地区依赖旅游业。",
+            "focus": "vom",
+            "distractors": [
+              "am",
+              "zum",
+              "beim"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-adjective-prepositions-4",
+            "text": "Ich bin an moderner Kunst sehr interessiert.",
+            "translation": "我对现代艺术非常感兴趣。",
+            "focus": "an",
+            "distractors": [
+              "für",
+              "auf",
+              "über"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-adjective-prepositions-5",
+            "text": "Ich interessiere mich sehr für moderne Kunst.",
+            "translation": "我对现代艺术非常感兴趣。",
+            "focus": "für",
+            "distractors": [
+              "an",
+              "auf",
+              "über"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-adjective-prepositions-6",
+            "text": "Worauf bist du so gespannt?",
+            "translation": "你这么期待的是什么呀？",
+            "focus": "Worauf",
+            "distractors": [
+              "Wovon",
+              "Woran",
+              "Womit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-adjective-prepositions-7",
+            "text": "Wovon ist der Preis abhängig?",
+            "translation": "价格取决于什么？",
+            "focus": "Wovon",
+            "distractors": [
+              "Worauf",
+              "Woran",
+              "Wofür"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "stolz",
+          "zufrieden",
+          "abhängig",
+          "interessiert",
+          "bekannt",
+          "gespannt"
+        ]
+      }
+    }
+  ]
+}

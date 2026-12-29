@@ -1,0 +1,1366 @@
+{
+  "level": {
+    "id": "b2"
+  },
+  "rows": [
+    {
+      "row": 12,
+      "label": "Устойчивые сочетания существительного с глаголом (Funktionsverbgefüge): zur Verfügung stellen, in Frage kommen, eine Entscheidung treffen",
+      "lesson": {
+        "id": "b2-funktionsverben",
+        "level": "b2",
+        "title": "Сочетания существительного с глаголом: eine Entscheidung treffen, zur Verfügung stellen",
+        "summary": "Funktionsverbgefüge: устойчивое сочетание существительного и глагола, которое значит примерно то же, что один глагол (eine Entscheidung treffen = entscheiden, принять решение). Они часты в официальном и деловом языке, и учить их нужно целиком.",
+        "pattern": [
+          "eine Entscheidung treffen = entscheiden",
+          "Subjekt + Funktionsverb (2-е место) + ... + zur Verfügung / in Frage / in Kraft",
+          "etwas zur Verfügung stellen / zur Verfügung stehen"
+        ],
+        "body": [
+          "Funktionsverbgefüge: это устойчивое сочетание, в котором глагол почти теряет собственное значение, а смысл несёт существительное. Eine Entscheidung treffen значит то же, что entscheiden (решить), хотя treffen само по себе значит «встретить» или «попасть». Такие сочетания постоянно встречаются в газетах, на работе и в официальных письмах, потому что звучат формальнее простого глагола. В русском их тоже много (принять решение, предоставить в распоряжение, вступить в силу, задать вопрос), но глаголы в них часто не совпадают с немецкими, поэтому не переводи глагол дословно.",
+          "Есть два типа. В первом существительное стоит в винительном падеже (Akkusativ) как прямое дополнение: eine Entscheidung treffen, eine Frage stellen, Kritik üben, Bescheid geben. Во втором существительное идёт с предлогом: zur Verfügung stellen (предоставить в распоряжение), in Frage kommen (подходить, рассматриваться как вариант), in Kraft treten (вступить в силу), zum Ausdruck bringen (выразить). Глагол спрягается и стоит на втором месте, а именная часть уходит в конец предложения, как отделяемая приставка: Die Firma stellt den Mitarbeitern neue Laptops zur Verfügung. Так получается типичная немецкая рамка предложения (Satzklammer). Отрицание nicht ставится перед предложной частью (Das kommt nicht in Frage), а если у существительного неопределённый артикль ein, отрицанием служит kein (keine Entscheidung treffen).",
+          "Типичная ошибка русскоговорящих: перевести русский глагол. «Принять решение» по-немецки не eine Entscheidung nehmen, а eine Entscheidung treffen. «Задать вопрос»: eine Frage stellen, и ни в коем случае не eine Frage geben или eine Frage fragen. А вот «вступить в силу» совпадает: in Kraft treten (treten значит «ступать»), закон не kommt in Kraft, а tritt in Kraft. Поэтому учи каждое сочетание целиком: существительное, глагол и предлог вместе.",
+          "В контрастном примере ты видишь пару zur Verfügung stellen и zur Verfügung stehen. Stellen обозначает действие: кто-то что-то предоставляет, поэтому у глагола есть дополнение в винительном падеже (Die Firma stellt neue Laptops zur Verfügung). Stehen обозначает состояние: что-то находится в распоряжении, а тот, в чьём распоряжении, стоит в дательном падеже (Der Raum steht Ihnen zur Verfügung). Это то же соотношение действия и состояния, что в русских глаголах «ставить» и «стоять»."
+        ],
+        "examples": [
+          {
+            "id": "b2-funktionsverben-1",
+            "text": "Die Firma stellt den Mitarbeitern neue Laptops zur Verfügung.",
+            "translation": "Фирма предоставляет сотрудникам новые ноутбуки.",
+            "focus": "stellt",
+            "distractors": [
+              "steht",
+              "legt",
+              "macht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-funktionsverben-2",
+            "text": "Wir müssen bis Freitag eine Entscheidung treffen.",
+            "translation": "Нам нужно принять решение до пятницы.",
+            "focus": "treffen",
+            "distractors": [
+              "bringen",
+              "nehmen",
+              "geben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-funktionsverben-3",
+            "text": "Das kommt nicht in Frage.",
+            "translation": "Об этом не может быть и речи.",
+            "focus": "kommt",
+            "distractors": [
+              "geht",
+              "stellt",
+              "bringt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-funktionsverben-4",
+            "text": "Der Konferenzraum steht Ihnen ab Montag zur Verfügung.",
+            "translation": "С понедельника конференц-зал в Вашем распоряжении (вежливо).",
+            "focus": "steht",
+            "distractors": [
+              "stellt",
+              "kommt",
+              "bringt"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-funktionsverben-5",
+            "text": "Darf ich Ihnen eine Frage stellen?",
+            "translation": "Можно задать Вам вопрос? (вежливо)",
+            "focus": "stellen",
+            "distractors": [
+              "fragen",
+              "machen",
+              "geben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-funktionsverben-6",
+            "text": "Das neue Gesetz tritt im Januar in Kraft.",
+            "translation": "Новый закон вступает в силу в январе.",
+            "focus": "tritt",
+            "distractors": [
+              "kommt",
+              "geht",
+              "stellt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "Verfügung",
+          "Entscheidung",
+          "Frage",
+          "Kraft",
+          "stellen",
+          "stehen",
+          "treffen",
+          "kommen",
+          "treten"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "Модальные частицы doch, ja, mal, eben, halt, wohl",
+      "lesson": {
+        "id": "b2-modal-particles",
+        "level": "b2",
+        "title": "Модальные частицы: doch, ja, mal, eben, halt, wohl",
+        "summary": "Модальные частицы не меняют содержание предложения, а показывают отношение говорящего: напоминание, дружелюбие, смирение или предположение. В устной речи они очень часты, и без них немецкий может звучать резко.",
+        "pattern": [
+          "Komm doch vorbei! / Du weißt ja, ... / Hilf mir mal!",
+          "Das ist eben/halt so. / Er ist wohl krank.",
+          "Wo warst du denn? (denn только в вопросах)"
+        ],
+        "body": [
+          "Модальные частицы (Modalpartikeln): это короткие слова вроде doch, ja, mal, eben, halt и wohl. Они не меняют содержание предложения, а окрашивают его отношением говорящего: удивлением, нетерпением, дружелюбием, смирением или предположением. Без них предложение грамматически правильно, но в разговоре может звучать холодно или резко. В русском тоже много таких частиц (же, ведь, -ка, уж, ну, вроде), так что сама идея тебе знакома, но один к одному они не совпадают, поэтому учи немецкие частицы через типичные ситуации. Частицы безударны и стоят в середине предложения, после глагола и обычно после местоимений, никогда на первом месте.",
+          "В повествовательном предложении doch напоминает о том, что собеседник знает, или выражает лёгкий упрёк, а в повелительном делает приглашение или совет теплее: Komm doch vorbei! (Да заходи!). Ja отмечает то, что обоим уже известно, или выражает удивление: Du weißt ja ... (Ты же знаешь ...). Mal смягчает просьбу или приказ и делает его непринуждённее, примерно как русское -ка: Kannst du mir mal helfen? Eben и halt говорят, что что-то нельзя изменить и надо принять, похоже на русское «уж», «просто» или «ну что ж»; halt чаще на юге Германии и в Австрии, eben на севере. Wohl выражает предположение, как «наверное» или «видимо»: Sie wird wohl im Stau stehen.",
+          "Следи за типом предложения. Ja стоит в повествовательных предложениях; eben и halt в повествовательных и иногда в повелительных (Dann frag halt!); mal в основном в просьбах и приказах; doch в повествовательных и повелительных, но не в обычных вопросах. Русскоговорящие ученики часто вообще не используют частицы и поэтому звучат строже, чем хотели бы. Не путай частицы и слова-ответы: ja в начале предложения значит «да», а Doch! в ответ на отрицательный вопрос (Hast du keinen Hunger? Doch!) значит «Нет, голоден!» или «Ещё как!», то есть возражение против отрицания. Ja здесь было бы ошибкой: на отрицательный вопрос по-немецки возражают словом doch. Это не модальные частицы.",
+          "В контрастном примере ты видишь частицу denn, которая бывает только в вопросах: Wo warst du denn so lange? Denn делает вопрос естественнее и показывает интерес или удивление, примерно как русское «же» или «а» (А где ты был так долго?). Ja, eben или halt в вопрос поставить нельзя, а в обычном повествовательном предложении denn не частица, а союз «потому что»."
+        ],
+        "examples": [
+          {
+            "id": "b2-modal-particles-1",
+            "text": "Komm doch heute Abend vorbei!",
+            "translation": "Да заходи сегодня вечером!",
+            "focus": "doch",
+            "distractors": [
+              "denn",
+              "wohl",
+              "nämlich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-modal-particles-2",
+            "text": "Du weißt ja, dass ich kein Fleisch esse.",
+            "translation": "Ты же знаешь, что я не ем мясо.",
+            "focus": "ja",
+            "distractors": [
+              "mal",
+              "denn",
+              "etwa"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modal-particles-3",
+            "text": "Kannst du mir mal das Salz geben?",
+            "translation": "Передашь мне соль?",
+            "focus": "mal",
+            "distractors": [
+              "ja",
+              "halt",
+              "doch"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-modal-particles-4",
+            "text": "Dann nehmen wir eben den Bus.",
+            "translation": "Ну тогда поедем на автобусе.",
+            "focus": "eben",
+            "distractors": [
+              "denn",
+              "etwa"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-modal-particles-5",
+            "text": "Er hat halt keine Lust.",
+            "translation": "Ему просто не хочется.",
+            "focus": "halt",
+            "distractors": [
+              "denn",
+              "etwa",
+              "bitte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modal-particles-6",
+            "text": "Sie wird wohl im Stau stehen.",
+            "translation": "Она, наверное, стоит в пробке.",
+            "focus": "wohl",
+            "distractors": [
+              "denn",
+              "etwa",
+              "bitte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-modal-particles-7",
+            "text": "Wo warst du denn so lange?",
+            "translation": "Где же ты был так долго?",
+            "focus": "denn",
+            "distractors": [
+              "ja",
+              "halt",
+              "nämlich"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "doch",
+          "ja",
+          "mal",
+          "eben",
+          "halt",
+          "wohl",
+          "denn"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "Относительные придаточные с wer, was, wo(r)- (Wer ..., der ...; alles, was ...)",
+      "lesson": {
+        "id": "b2-wer-was-relative",
+        "level": "b2",
+        "title": "Относительные придаточные с wer, was и wo(r)-: Wer ..., der ...; alles, was ...",
+        "summary": "Если у относительного придаточного нет существительного, к которому оно относится, немецкий берёт wer (кто) или was (что). Was стоит и после alles, nichts, etwas, превосходной степени и целого предложения, а с предлогом превращается в wo(r) + предлог.",
+        "pattern": [
+          "Wer/Wem ... + глагол (в конце), (der/dem) + глагол + ...",
+          "alles / nichts / etwas / das Beste, was ...",
+          "nichts, worüber / wofür / woran ..."
+        ],
+        "body": [
+          "Если перед относительным придаточным нет существительного, к которому оно относится, немецкий использует не der, die, das, а wer (кто) и was (что). Wer значит «всякий, кто» или «тот, кто»: Wer zu spät kommt, muss draußen warten (Кто опаздывает, должен ждать снаружи). Такое придаточное обычно стоит первым, его глагол уходит в конец, а главное предложение начинается со своего глагола или с указательного слова der, den или dem. В русском всё устроено почти так же (кто ..., тот ...), так что логика тебе знакома.",
+          "Wer склоняется, как русское «кто»: wer, wen, wem, wessen (кто, кого, кому, чей). Падеж зависит от глагола внутри придаточного: Wem das Essen nicht schmeckt, ... (schmecken требует дательного падежа, как русское «кому не нравится»). Указательное слово в главном предложении стоит в том падеже, которого требует его собственный глагол: Wer mir hilft, dem helfe ich auch (helfen требует дательного падежа, как «кому помогаю»). Это совпадает с русским «Кто мне помогает, тому и я помогаю». Если оба падежа именительные, der обычно опускают: Wer viel arbeitet, braucht Urlaub.",
+          "Was стоит после слов, которые не называют конкретную вещь: alles, nichts, etwas, vieles, das; после превосходной степени в роли существительного (das Beste, was ...); и когда оно относится ко всему предыдущему предложению: Er hat die Prüfung bestanden, was mich sehr freut (..., что меня очень радует). Если к was нужен предлог, вместо него ставят wo(r) + предлог: nichts, worüber ich mich freue; alles, wofür er kämpft. Буква r добавляется перед предлогом, который начинается с гласной (worüber, woran, worauf). Русское «что» соответствует и was, и dass, поэтому типичная ошибка русскоговорящих: dass или das вместо was после alles и nichts. В выражении «всё, что я знаю» нужно was: Das ist alles, was ich weiß.",
+          "В контрастном примере относительное придаточное идёт после конкретного существительного: Ich kenne den Mann, der dort wartet. Тогда нужно обычное относительное местоимение der, die, das, которое, как русское «который, которая, которое», согласуется с существительным в роде и числе (уроки уровня B1). Wer и was используются только тогда, когда такого существительного нет, или после alles, nichts, etwas или целого предложения."
+        ],
+        "examples": [
+          {
+            "id": "b2-wer-was-relative-1",
+            "text": "Wer zu spät kommt, muss draußen warten.",
+            "translation": "Кто опаздывает, должен ждать снаружи.",
+            "focus": "Wer",
+            "distractors": [
+              "Der",
+              "Wen",
+              "Wem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-wer-was-relative-2",
+            "text": "Wem das Essen nicht schmeckt, der kann etwas anderes bestellen.",
+            "translation": "Кому не нравится еда, тот может заказать что-нибудь другое.",
+            "focus": "Wem",
+            "distractors": [
+              "Wer",
+              "Wen",
+              "Wessen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-wer-was-relative-3",
+            "text": "Wer mir hilft, dem helfe ich auch.",
+            "translation": "Кто мне помогает, тому и я помогаю.",
+            "focus": "dem",
+            "distractors": [
+              "der",
+              "den",
+              "wem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-wer-was-relative-4",
+            "text": "Das ist alles, was ich weiß.",
+            "translation": "Это всё, что я знаю.",
+            "focus": "was",
+            "distractors": [
+              "dass",
+              "der",
+              "wo"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-wer-was-relative-5",
+            "text": "Er hat die Prüfung bestanden, was mich sehr freut.",
+            "translation": "Он сдал экзамен, что меня очень радует.",
+            "focus": "was",
+            "distractors": [
+              "das",
+              "dass",
+              "welche"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-wer-was-relative-6",
+            "text": "Das ist etwas, woran ich oft denke.",
+            "translation": "Это то, о чём я часто думаю.",
+            "focus": "woran",
+            "distractors": [
+              "daran",
+              "wofür",
+              "wovon"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-wer-was-relative-7",
+            "text": "Ich kenne den Mann, der dort wartet.",
+            "translation": "Я знаю мужчину, который там ждёт.",
+            "focus": "der",
+            "distractors": [
+              "wer",
+              "was",
+              "den"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wer",
+          "was",
+          "woran",
+          "worüber",
+          "alles",
+          "nichts",
+          "etwas"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "es как заместитель следующего придаточного (Es freut mich, dass ...; Ich finde es gut, dass ...)",
+      "lesson": {
+        "id": "b2-es-correlate",
+        "level": "b2",
+        "title": "es перед придаточным: Es freut mich, dass ...; Ich finde es gut, dass ...",
+        "summary": "Когда подлежащее или дополнение выражено целым придаточным, которое идёт позже, его место в главном предложении часто занимает es. Когда придаточное стоит первым, es отпадает.",
+        "pattern": [
+          "Es freut mich / Es ist wichtig, dass ... / ... zu ...",
+          "Ich finde es gut, dass ... / Mir fällt es schwer, ... zu ...",
+          "Dass ..., freut mich. (без es)"
+        ],
+        "body": [
+          "В немецком повествовательном предложении место перед глаголом не может остаться пустым, а некоторые глаголы требуют, чтобы дополнение было названо. Когда настоящее подлежащее или дополнение выражено целым придаточным (с dass, ob или инфинитивом с zu), которое идёт только потом, его место в главном предложении занимает es. Es freut mich, dass du gekommen bist значит «Я рад, что ты пришёл»; es здесь ничего не значит, оно только заранее указывает на придаточное, которое следует дальше. Русскому такое слово обычно не нужно (Важно ..., Радует, что ...), иногда его роль играет «то» (Меня радует то, что ты пришёл). Поэтому русскоговорящие часто пропускают es.",
+          "Самые частые схемы: Es ist wichtig, schön или schwer, ... zu ...; Es freut mich или Es ärgert mich, dass ...; Mir fällt es schwer, ... zu ... (Мне трудно ...); Ich finde es gut, dass ...; Ich kann es kaum erwarten, ... zu ... (Мне не терпится ...). С глаголами finden, schaffen и satt haben в литературном языке es как дополнение обязательно. Es всегда среднего рода и не меняет форму ни как подлежащее, ни как дополнение, поэтому не заменяй его на er, ihn или ihm.",
+          "Типичная ошибка: предложение без es на первом месте, Ist wichtig, dass ... или Freut mich, dass ..., по образцу русского «Важно, что ...». В разговоре Freut mich! можно услышать как короткий ответ, но полное повествовательное предложение не может начинаться с глагола: Es ist wichtig, regelmäßig Sport zu treiben. Различай также es и das: das указывает на то, что уже сказано, а es на то, что ещё будет сказано.",
+          "В контрастном примере придаточное стоит первым: Dass du gekommen bist, freut mich sehr. Теперь оно само занимает первое место, поэтому es не нужно; Dass du gekommen bist, freut es mich неправильно. То же с инфинитивом с zu: Regelmäßig Sport zu treiben ist wichtig. Es только заменяет придаточное, которое идёт позже."
+        ],
+        "examples": [
+          {
+            "id": "b2-es-correlate-1",
+            "text": "Es freut mich, dass du gekommen bist.",
+            "translation": "Я рада, что ты пришёл.",
+            "focus": "Es",
+            "distractors": [
+              "Er",
+              "Ihn",
+              "Ihm"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-es-correlate-2",
+            "text": "Ich finde es gut, dass ihr zusammenarbeitet.",
+            "translation": "По-моему, хорошо, что вы работаете вместе.",
+            "focus": "es",
+            "distractors": [
+              "er",
+              "ihn",
+              "sie"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-es-correlate-3",
+            "text": "Es ist wichtig, regelmäßig Sport zu treiben.",
+            "translation": "Важно регулярно заниматься спортом.",
+            "focus": "Es",
+            "distractors": [
+              "Er",
+              "Sie",
+              "Ihm"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-es-correlate-4",
+            "text": "Mir fällt es schwer, früh aufzustehen.",
+            "translation": "Мне трудно рано вставать.",
+            "focus": "es",
+            "distractors": [
+              "er",
+              "ihn",
+              "ihm"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-es-correlate-5",
+            "text": "Ich kann es kaum erwarten, dich wiederzusehen.",
+            "translation": "Мне не терпится снова тебя увидеть.",
+            "focus": "es",
+            "distractors": [
+              "er",
+              "ihn",
+              "sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-es-correlate-6",
+            "text": "Dass du gekommen bist, freut mich sehr.",
+            "translation": "Я очень рад, что ты пришла.",
+            "focus": "Dass",
+            "distractors": [
+              "Es",
+              "Das",
+              "Ob"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "es",
+          "dass",
+          "freuen",
+          "finden",
+          "wichtig"
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "Модальные глаголы в Perfekt: двойной инфинитив (Ich habe arbeiten müssen.) и порядок слов в придаточном",
+      "lesson": {
+        "id": "b2-double-infinitive",
+        "level": "b2",
+        "title": "Модальные глаголы в Perfekt: Ich habe arbeiten müssen",
+        "summary": "В Perfekt модальный глагол рядом с другим инфинитивом стоит не в форме причастия II, а в форме инфинитива: habe arbeiten müssen. В придаточном вспомогательный глагол стоит перед обоими инфинитивами: dass er hat kommen können.",
+        "pattern": [
+          "haben + ... + инфинитив + модальный глагол (инфинитив)",
+          "..., dass + подлежащее + ... + hat + инфинитив + модальный глагол",
+          "без другого глагола: Das habe ich nicht gewollt."
+        ],
+        "body": [
+          "Когда модальный глагол (können, müssen, dürfen, wollen, sollen) стоит в Perfekt вместе с другим глаголом, немецкий использует не причастие II gekonnt или gemusst, а инфинитив модального глагола. Получается двойной инфинитив (Ersatzinfinitiv): Ich habe gestern lange arbeiten müssen (Вчера мне пришлось долго работать). Вспомогательный глагол всегда haben, даже если основной глагол обычно образует Perfekt с sein: Wir haben nicht kommen können. То же относится к lassen и часто к sehen и hören: Ich habe dich warten lassen. Иногда можно услышать причастие gelassen, но нормой считается инфинитив.",
+          "В разговорной речи для модальных глаголов в прошлом чаще используют Präteritum (ich musste arbeiten, wir konnten nicht kommen), потому что он короче. Но Perfekt с двойным инфинитивом ты тоже будешь часто слышать и читать. Выбор между Perfekt и Präteritum не связан с видом глагола: и «мог», и «смог» переводятся обеими формами. Типичная ошибка: строить Perfekt по обычной схеме с причастием и говорить habe arbeiten gemusst, а это неправильно.",
+          "В придаточном вспомогательный глагол уходит не в самый конец, как можно было бы ожидать по общему правилу, а встаёт перед обоими инфинитивами: ..., dass er gestern nicht hat kommen können. Порядок такой: вспомогательный глагол + основной глагол + модальный глагол. То же с lassen: Es tut mir leid, dass ich dich habe warten lassen. Порядок kommen können hat в литературном языке считается ошибкой.",
+          "В контрастном примере модальный глагол стоит один, без другого инфинитива: Das habe ich nicht gewollt. Тогда нужно обычное причастие II: gewollt, gekonnt, gemusst, gedurft. Правило простое: если в предложении есть ещё один инфинитив, модальный глагол тоже стоит в инфинитиве; если нет, он стоит в форме причастия."
+        ],
+        "examples": [
+          {
+            "id": "b2-double-infinitive-1",
+            "text": "Ich habe gestern lange arbeiten müssen.",
+            "translation": "Вчера мне пришлось долго работать.",
+            "focus": "müssen",
+            "distractors": [
+              "gemusst",
+              "muss",
+              "musste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-double-infinitive-2",
+            "text": "Wir haben das Konzert nicht sehen können.",
+            "translation": "Мы не смогли посмотреть концерт.",
+            "focus": "können",
+            "distractors": [
+              "gekonnt",
+              "konnten",
+              "kann"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-double-infinitive-3",
+            "text": "Das habe ich nicht gewollt.",
+            "translation": "Я этого не хотел.",
+            "focus": "gewollt",
+            "distractors": [
+              "wollen",
+              "will",
+              "wollte"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-double-infinitive-4",
+            "text": "Er sagt, dass er gestern nicht hat kommen können.",
+            "translation": "Он говорит, что вчера не смог прийти.",
+            "focus": "hat kommen können",
+            "distractors": [
+              "kommen können hat",
+              "hat kommen gekonnt",
+              "hat gekommen können"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-double-infinitive-5",
+            "text": "Es tut mir leid, dass ich dich habe warten lassen.",
+            "translation": "Извини, что заставила тебя ждать.",
+            "focus": "habe warten lassen",
+            "distractors": [
+              "warten lassen habe",
+              "habe gewartet lassen",
+              "habe warten gelassen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-double-infinitive-6",
+            "text": "Leider haben wir den Vertrag noch nicht unterschreiben dürfen.",
+            "translation": "К сожалению, нам пока не разрешили подписать договор.",
+            "focus": "dürfen",
+            "distractors": [
+              "gedurft",
+              "durften",
+              "darf"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "können",
+          "müssen",
+          "dürfen",
+          "wollen",
+          "lassen",
+          "haben"
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "Уступительные придаточные: auch wenn, selbst wenn, wenn auch, zwar ... aber",
+      "lesson": {
+        "id": "b2-concessive",
+        "level": "b2",
+        "title": "Уступительные придаточные: auch wenn, selbst wenn, wenn auch, zwar ... aber",
+        "summary": "Auch wenn и selbst wenn значат «даже если» и часто говорят о возможной ситуации; wenn auch добавляет ограничение (хотя и); zwar ... aber похоже на русское «правда, ..., но» или «хотя и ..., но».",
+        "pattern": [
+          "Auch wenn / Selbst wenn + ... + глагол (в конце), глагол + подлежащее ...",
+          "..., wenn auch + ...",
+          "подлежащее + глагол + zwar ..., aber ..."
+        ],
+        "body": [
+          "Уступительные придаточные говорят, что что-то верно вопреки какому-то обстоятельству. С уровня B1 ты знаешь obwohl (хотя). Auch wenn и selbst wenn значат «даже если»: Auch wenn es regnet, gehen wir spazieren. Они вводят придаточное, поэтому глагол уходит в конец. В отличие от obwohl, которое говорит о реальном факте, auch wenn и selbst wenn часто говорят о возможной или воображаемой ситуации, поэтому с ними может стоять Konjunktiv II, как в русском с «бы»: Selbst wenn ich Zeit hätte, würde ich nicht mitkommen (Даже если бы у меня было время, я бы не пошёл). Selbst wenn немного сильнее, чем auch wenn.",
+          "Когда уступительное придаточное стоит первым, главное предложение обычно начинается со своего глагола (gehen wir spazieren). После auch wenn и selbst wenn возможен и прямой порядок слов в главном предложении, потому что оно ощущается как отдельное утверждение: Auch wenn es regnet, wir gehen spazieren. Wenn auch звучит книжнее и часто сокращает уступительную часть до нескольких слов без глагола: Er hat die Stelle bekommen, wenn auch mit etwas Glück (хотя и не без везения). Следи за порядком двух слов: auch wenn вводит целое придаточное, а wenn auch обычно стоит после главного предложения и добавляет ограничение.",
+          "Zwar ... aber: союз из двух частей. Zwar в первой части признаёт один факт, а aber (или doch) во второй вводит противопоставление: Das Hotel war zwar teuer, aber sehr schön (Отель, правда, был дорогой, но очень красивый). Русское «правда, ..., но» или «хотя и ..., но» очень близко. Zwar наречие и порядок слов не меняет: оно стоит после глагола или на первом месте, и тогда глагол идёт сразу за ним (Zwar spricht sie gut Deutsch, ...). Типичная ошибка: sondern вместо aber. Sondern соответствует русскому «а» в схеме «не ..., а ...» и стоит только после отрицания; здесь нужно aber, как русское «но».",
+          "В контрастном примере стоит obwohl: Obwohl es geregnet hat, sind wir spazieren gegangen. Obwohl вводит реальный, известный факт (дождь действительно шёл), и главное предложение начинается со своего глагола. Слово trotz служит предлогом с родительным падежом (trotz des Regens, несмотря на дождь; в русском после «несмотря на» винительный, а в немецком родительный), а trotzdem является наречием в главном предложении (всё равно, тем не менее). Поэтому ни одно из них не может ввести придаточное."
+        ],
+        "examples": [
+          {
+            "id": "b2-concessive-1",
+            "text": "Auch wenn es regnet, gehen wir spazieren.",
+            "translation": "Даже если будет дождь, мы пойдём гулять.",
+            "focus": "Auch wenn",
+            "distractors": [
+              "Trotz",
+              "Damit",
+              "Zwar"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-concessive-2",
+            "text": "Selbst wenn ich Zeit hätte, würde ich nicht mitkommen.",
+            "translation": "Даже если бы у меня было время, я бы с вами не пошла.",
+            "focus": "Selbst wenn",
+            "distractors": [
+              "Selbst ob",
+              "Selbst dass",
+              "Trotz"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-concessive-3",
+            "text": "Das Hotel war zwar teuer, aber sehr schön.",
+            "translation": "Отель, правда, был дорогой, но очень красивый.",
+            "focus": "zwar",
+            "distractors": [
+              "obwohl",
+              "sondern",
+              "weder"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-concessive-4",
+            "text": "Er hat die Stelle bekommen, wenn auch mit etwas Glück.",
+            "translation": "Он получил эту должность, хотя и не без везения.",
+            "focus": "wenn auch",
+            "distractors": [
+              "zwar auch",
+              "als ob",
+              "ob auch"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-concessive-5",
+            "text": "Zwar spricht sie gut Deutsch, aber sie versteht keinen Dialekt.",
+            "translation": "По-немецки она, правда, говорит хорошо, но диалектов не понимает.",
+            "focus": "aber",
+            "distractors": [
+              "sondern",
+              "oder",
+              "sodass"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-concessive-6",
+            "text": "Obwohl es geregnet hat, sind wir spazieren gegangen.",
+            "translation": "Хотя шёл дождь, мы пошли гулять.",
+            "focus": "Obwohl",
+            "distractors": [
+              "Trotz",
+              "Trotzdem",
+              "Damit"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "auch",
+          "wenn",
+          "selbst",
+          "zwar",
+          "aber",
+          "obwohl"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "Книжные союзы и наречия причины и следствия: da, folglich, infolgedessen, somit, nämlich",
+      "lesson": {
+        "id": "b2-causal-connectors",
+        "level": "b2",
+        "title": "Причина и следствие: da, folglich, infolgedessen, somit, nämlich",
+        "summary": "Da: книжный союз причины, после которого глагол уходит в конец. Folglich, infolgedessen и somit: наречия следствия, они могут стоять на первом месте, а nämlich добавляет причину задним числом и никогда не стоит первым.",
+        "pattern": [
+          "Da + ... + глагол (в конце), глагол + подлежащее ...",
+          "..., folglich / infolgedessen / somit + глагол + подлежащее ...",
+          "..., подлежащее + глагол + nämlich ..."
+        ],
+        "body": [
+          "В письменном и официальном языке причину и следствие часто выражают более книжными союзами и наречиями. Da (так как, поскольку) вводит придаточное, как weil, поэтому глагол уходит в конец: Da der Zug Verspätung hatte, kam ich zu spät. Его используют в основном тогда, когда причина уже известна или не так важна, поэтому придаточное с da обычно стоит первым, как и русское «Так как поезд опоздал, ...». На вопрос warum? отвечают с weil (потому что), а не с da. Не путай этот da с наречием da (там, тогда): глагол в конец отправляет только союз.",
+          "Folglich (следовательно), infolgedessen (вследствие этого) и somit (тем самым, таким образом): наречия, которые вводят следствие. Они ведут себя как deshalb: могут стоять на первом месте главного предложения, и тогда глагол идёт сразу после них (folglich müssen wir ...), или после глагола (wir müssen folglich ...). Это не союзы, поэтому после них не бывает порядка слов придаточного. Осторожно с русской привычкой: после «следовательно» по-русски можно сказать «следовательно, мы должны», а по-немецки глагол идёт сразу за folglich, поэтому folglich wir müssen неправильно. Infolgedessen очень книжное и частое в новостях; somit часто завершает рассуждение: Alle Unterlagen liegen vor, somit können wir den Antrag prüfen.",
+          "Nämlich (дело в том, что; ведь) добавляет причину к только что сказанному. Оно никогда не стоит на первом месте, а стоит в середине предложения, обычно после глагола и местоимений: Ich kann heute nicht kommen, ich muss nämlich arbeiten (Сегодня я не могу прийти: дело в том, что мне надо работать). Русское «дело в том, что» начинает предложение, но начинать немецкое предложение с Nämlich нельзя.",
+          "В контрастном примере стоит denn, которое значит почти то же, что nämlich, но является союзом: оно стоит в начале второго главного предложения, не занимает в нём места и не меняет порядок слов (denn ich bin krank). Сравни ..., denn ich bin krank и ..., ich bin nämlich krank. Предложение с denn всегда идёт после главного, никогда перед ним."
+        ],
+        "examples": [
+          {
+            "id": "b2-causal-connectors-1",
+            "text": "Da der Zug Verspätung hatte, kam ich zu spät zur Sitzung.",
+            "translation": "Так как поезд опаздывал, я опоздал на совещание.",
+            "focus": "Da",
+            "distractors": [
+              "Denn",
+              "Deshalb",
+              "Nämlich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-causal-connectors-2",
+            "text": "Die Kosten sind gestiegen, folglich müssen wir die Preise erhöhen.",
+            "translation": "Расходы выросли, следовательно, нам придётся повысить цены.",
+            "focus": "folglich",
+            "distractors": [
+              "denn",
+              "weil",
+              "nämlich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-causal-connectors-3",
+            "text": "Es hat stark geschneit, infolgedessen fielen viele Flüge aus.",
+            "translation": "Шёл сильный снег, и вследствие этого многие рейсы были отменены.",
+            "focus": "infolgedessen",
+            "distractors": [
+              "weil",
+              "denn",
+              "nämlich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-causal-connectors-4",
+            "text": "Alle Unterlagen liegen vor, somit können wir den Antrag prüfen.",
+            "translation": "Все документы на месте, таким образом, мы можем рассмотреть заявление.",
+            "focus": "somit",
+            "distractors": [
+              "weil",
+              "denn",
+              "nämlich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-causal-connectors-5",
+            "text": "Ich kann heute nicht kommen, ich muss nämlich arbeiten.",
+            "translation": "Сегодня я не могу прийти: дело в том, что мне надо работать.",
+            "focus": "nämlich",
+            "distractors": [
+              "denn",
+              "weil",
+              "obwohl"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-causal-connectors-6",
+            "text": "Ich bleibe zu Hause, denn ich bin krank.",
+            "translation": "Я остаюсь дома, потому что болею.",
+            "focus": "denn",
+            "distractors": [
+              "nämlich",
+              "da",
+              "folglich"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "da",
+          "folglich",
+          "infolgedessen",
+          "somit",
+          "nämlich",
+          "denn"
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "haben/sein + zu + инфинитив (Du hast das zu erledigen. Das ist nicht zu ändern.)",
+      "lesson": {
+        "id": "b2-haben-zu",
+        "level": "b2",
+        "title": "haben/sein + zu + инфинитив: Du hast das zu erledigen. Das ist nicht zu ändern.",
+        "summary": "Haben + zu + инфинитив значит müssen: человек должен что-то сделать. Sein + zu + инфинитив имеет пассивное значение: что-то нужно или можно сделать.",
+        "pattern": [
+          "человек + haben + ... + zu + инфинитив (= müssen)",
+          "предмет + sein + ... + zu + инфинитив (= muss/kann ... werden)",
+          "abgeben → abzugeben, anrufen → anzurufen"
+        ],
+        "body": [
+          "Haben + zu + инфинитив выражает обязанность и значит примерно то же, что müssen: Du hast das bis morgen zu erledigen (Ты обязан сделать это до завтра). Это звучит строже и официальнее, чем müssen, и часто встречается в инструкциях, правилах и распоряжениях. Подлежащее: человек, который должен что-то сделать, поэтому значение активное. С nicht или nichts конструкция часто говорит, что у кого-то нет права что-то делать: Du hast hier nichts zu sagen (Ты здесь не командуешь). Ich habe noch viel zu tun: устойчивое повседневное выражение, «у меня ещё много дел».",
+          "Sein + zu + инфинитив имеет пассивное значение и соответствует пассиву с müssen или können, который ты знаешь из урока о заменах пассива. Die Formulare sind bis Freitag abzugeben значит Die Formulare müssen bis Freitag abgegeben werden (Бланки нужно сдать до пятницы). Das ist nicht zu ändern значит Das kann nicht geändert werden (Этого не изменить). Что имеется в виду, «можно» или «нужно», становится ясно из контекста. Русские фразы «Этого не изменить» и «Эту задачу легко решить» близки по смыслу к Das ist nicht zu ändern и Diese Aufgabe ist leicht zu lösen: в них тоже инфинитив и тоже не назван тот, кто действует. Но в немецком предмет стоит в именительном падеже как подлежащее (das, diese Aufgabe), и глагол sein пропускать нельзя. У глаголов с отделяемой приставкой zu стоит между приставкой и глаголом: abzugeben, anzurufen.",
+          "Ошибаются здесь в двух местах. Во-первых, путают haben и sein: человек, который что-то должен сделать, получает haben, а предмет, с которым что-то нужно или можно сделать, получает sein. Во-вторых, пропускают zu, потому что у русского инфинитива нет такой частицы; без zu предложение в этой конструкции неправильно.",
+          "В контрастном примере стоит обычный модальный глагол: Du musst das bis morgen erledigen. После müssen, können и других модальных глаголов инфинитив идёт без zu, а haben и sein в этой конструкции всегда требуют zu. Сравни Du musst das erledigen и Du hast das zu erledigen: смысл похож, но zu есть только во втором предложении."
+        ],
+        "examples": [
+          {
+            "id": "b2-haben-zu-1",
+            "text": "Du hast das bis morgen zu erledigen.",
+            "translation": "Ты обязан сделать это до завтра.",
+            "focus": "zu erledigen",
+            "distractors": [
+              "erledigen",
+              "zu erledigt",
+              "um zu erledigen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-haben-zu-2",
+            "text": "Das ist leider nicht zu ändern.",
+            "translation": "Этого, к сожалению, не изменить.",
+            "focus": "zu ändern",
+            "distractors": [
+              "ändern",
+              "zu geändert",
+              "ändernd"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-haben-zu-3",
+            "text": "Die Formulare sind bis Freitag abzugeben.",
+            "translation": "Бланки нужно сдать до пятницы.",
+            "focus": "abzugeben",
+            "distractors": [
+              "zu abgeben",
+              "abgeben",
+              "abgeben zu"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-haben-zu-4",
+            "text": "Die Mitarbeiter haben die Regeln zu beachten.",
+            "translation": "Сотрудники обязаны соблюдать правила.",
+            "focus": "haben",
+            "distractors": [
+              "sind",
+              "werden",
+              "müssen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-haben-zu-5",
+            "text": "Ich habe noch viel zu tun.",
+            "translation": "У меня ещё много дел.",
+            "focus": "zu tun",
+            "distractors": [
+              "tun",
+              "zu getan",
+              "um zu tun"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-haben-zu-6",
+            "text": "Diese Aufgabe ist leicht zu lösen.",
+            "translation": "Эту задачу легко решить.",
+            "focus": "ist",
+            "distractors": [
+              "hat",
+              "wird",
+              "muss"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-haben-zu-7",
+            "text": "Du musst das bis morgen erledigen.",
+            "translation": "Ты должен сделать это до завтра.",
+            "focus": "erledigen",
+            "distractors": [
+              "zu erledigen",
+              "erledigt",
+              "erledigst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "haben",
+          "sein",
+          "zu",
+          "müssen"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "je nachdem, ob/wie и ob ... oder (варианты)",
+      "lesson": {
+        "id": "b2-je-nachdem",
+        "level": "b2",
+        "title": "je nachdem, ob/wie и ob ... oder: в зависимости от того; ... или нет",
+        "summary": "Je nachdem, ob/wie ... значит «в зависимости от того, ... ли / как ...». Ob ... oder (nicht) говорит, что неважно, какой вариант верен; главное предложение после него обычно сохраняет прямой порядок слов.",
+        "pattern": [
+          "je nachdem, ob / wie / wann + ... + глагол (в конце)",
+          "Ob ... oder nicht, подлежащее + глагол + ...",
+          "Ob jung oder alt, ..."
+        ],
+        "body": [
+          "Je nachdem значит «в зависимости от того» и вводит придаточное с ob, wie или другим вопросительным словом (wann, wo, wie viel): Je nachdem, wie das Wetter ist, fahren wir ans Meer oder bleiben zu Hause. После je nachdem обычно стоит запятая, а глагол придаточного уходит в конец. Ob (ли) нужно, когда вариантов два, да или нет, а wie (как, насколько), когда речь о способе или степени: je nachdem, ob genug Leute kommen (в зависимости от того, придёт ли достаточно людей); je nachdem, wie stark der Verkehr ist.",
+          "Придаточное с je nachdem может стоять первым, и тогда главное предложение начинается со своего глагола, или после главного. В разговоре je nachdem часто используют и отдельно, как короткий ответ: Kommst du morgen? Je nachdem. (Смотря по обстоятельствам.) Не путай его с je ... desto, которое выражает соразмерность (чем больше, тем лучше), хотя оба начинаются с je.",
+          "Ob ... oder (nicht) говорит, что неважно, какой из вариантов верен, как русское «пойдёшь ты или нет, ...» или «независимо от того, ...»: Ob du mitkommst oder nicht, wir fahren morgen los. Такое придаточное обычно стоит перед главным, а главное предложение, как правило, сохраняет прямой порядок слов, с подлежащим на первом месте. То же относится к коротким формам без глагола: Ob jung oder alt, alle hatten Spaß (Веселились все: и молодые, и старые). Русский часто обходится здесь без подчинительного союза (Нравится тебе или нет, ...), а немецкий требует в начале ob, а не wenn или falls.",
+          "В контрастном примере стоит одно nachdem, без je: Nachdem wir gegessen hatten, gingen wir spazieren. Это союз времени «после того как» с уровня B1, к зависимости он отношения не имеет. Je nachdem всегда состоит из двух частей и, когда вводит придаточное, требует после себя ob или вопросительное слово, а одно nachdem обычно идёт с Plusquamperfekt (давнопрошедшим временем) и говорит, что произошло раньше."
+        ],
+        "examples": [
+          {
+            "id": "b2-je-nachdem-1",
+            "text": "Je nachdem, wie das Wetter ist, fahren wir ans Meer oder bleiben zu Hause.",
+            "translation": "В зависимости от погоды мы поедем на море или останемся дома.",
+            "focus": "Je nachdem",
+            "distractors": [
+              "Je desto",
+              "Nachdem",
+              "Wie nachdem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-je-nachdem-2",
+            "text": "Wir entscheiden das je nachdem, ob genug Leute kommen.",
+            "translation": "Мы решим это в зависимости от того, придёт ли достаточно людей.",
+            "focus": "ob",
+            "distractors": [
+              "dass",
+              "wenn",
+              "weil"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-je-nachdem-3",
+            "text": "Die Fahrt dauert zwei bis drei Stunden, je nachdem, wie stark der Verkehr ist.",
+            "translation": "Поездка занимает два-три часа, в зависимости от того, насколько плотное движение.",
+            "focus": "wie",
+            "distractors": [
+              "ob",
+              "was",
+              "dass"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-je-nachdem-4",
+            "text": "Ob du mitkommst oder nicht, wir fahren morgen los.",
+            "translation": "Поедешь ты с нами или нет, мы выезжаем завтра.",
+            "focus": "Ob",
+            "distractors": [
+              "Wenn",
+              "Dass",
+              "Falls"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-je-nachdem-5",
+            "text": "Ob es dir gefällt oder nicht, die Regeln gelten für alle.",
+            "translation": "Нравится тебе это или нет, правила действуют для всех.",
+            "focus": "oder",
+            "distractors": [
+              "und",
+              "aber",
+              "noch"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-je-nachdem-6",
+            "text": "Nachdem wir gegessen hatten, gingen wir spazieren.",
+            "translation": "После того как мы поели, мы пошли гулять.",
+            "focus": "Nachdem",
+            "distractors": [
+              "Je nachdem",
+              "Je",
+              "Ob"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "nachdem",
+          "je",
+          "ob",
+          "oder",
+          "wie"
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "Прилагательные с постоянным предлогом (stolz auf, zufrieden mit, abhängig von)",
+      "lesson": {
+        "id": "b2-adjective-prepositions",
+        "level": "b2",
+        "title": "Прилагательные с постоянным предлогом: stolz auf, zufrieden mit, abhängig von",
+        "summary": "Многие прилагательные требуют определённого предлога и падежа (stolz auf + винительный, zufrieden mit + дательный, abhängig von + дательный). Предлог часто нельзя перевести с русского дословно, поэтому учи его вместе с прилагательным.",
+        "pattern": [
+          "sein + (предлог + существительное) + прилагательное",
+          "stolz auf + Akk. / zufrieden mit + Dat. / abhängig von + Dat.",
+          "Worauf bist du stolz? / Ich bin stolz darauf, dass ..."
+        ],
+        "body": [
+          "Многие немецкие прилагательные требуют определённого предлога, как глаголы с предлогами (warten auf, denken an) с уровня B1. Ни предлог, ни падеж не выводятся из правила, поэтому учи их вместе с прилагательным: stolz auf + винительный (гордиться чем-то), zufrieden mit + дательный (довольный чем-то), abhängig von + дательный (зависимый от), interessiert an + дательный (заинтересованный в), bekannt für + винительный (известный чем-то), gespannt auf + винительный (с нетерпением ждущий того, что будет), dankbar für + винительный (благодарный за).",
+          "Прилагательное с предложной группой обычно стоит с sein или werden. Предложная группа может стоять перед прилагательным (Ich bin mit meinem Job zufrieden) или после него (Ich bin zufrieden mit meinem Job); первый вариант нейтральнее, второй очень част в разговоре. Вопрос о предмете строят с wo(r) + предлог (Worauf bist du gespannt? Wovon ist das abhängig?), а на следующее придаточное заранее указывает da(r) + предлог: Ich bin stolz darauf, dass ...",
+          "Русскоговорящие ошибаются, когда переводят русский предлог или падеж. Иногда предлог совпадает: dankbar für как «благодарен за», abhängig von как «зависеть от» (но после von дательный падеж, а не родительный, как после «от»). Часто не совпадает: «гордиться дочерью» и «доволен работой» обходятся без предлога, а по-немецки нужно stolz auf и zufrieden mit; «заинтересован в» не interessiert in, а interessiert an. Следи и за падежом: mit, von и an с этими прилагательными требуют дательного, auf и für винительного.",
+          "В контрастном примере ты видишь возвратный глагол sich interessieren für: Ich interessiere mich sehr für moderne Kunst. Глагол требует für с винительным падежом, а прилагательное interessiert требует an с дательным: Ich bin an moderner Kunst sehr interessiert. Смысл тот же, но предлог и падеж меняются, поэтому учи обе формы вместе."
+        ],
+        "examples": [
+          {
+            "id": "b2-adjective-prepositions-1",
+            "text": "Die Eltern sind sehr stolz auf ihre Tochter.",
+            "translation": "Родители очень гордятся своей дочерью.",
+            "focus": "auf",
+            "distractors": [
+              "von",
+              "an",
+              "mit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-adjective-prepositions-2",
+            "text": "Bist du mit deinem neuen Job zufrieden?",
+            "translation": "Ты доволен своей новой работой?",
+            "focus": "mit",
+            "distractors": [
+              "von",
+              "auf",
+              "an"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-adjective-prepositions-3",
+            "text": "Viele Regionen sind vom Tourismus abhängig.",
+            "translation": "Многие регионы зависят от туризма.",
+            "focus": "vom",
+            "distractors": [
+              "am",
+              "zum",
+              "beim"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-adjective-prepositions-4",
+            "text": "Ich bin an moderner Kunst sehr interessiert.",
+            "translation": "Современное искусство мне очень интересно.",
+            "focus": "an",
+            "distractors": [
+              "für",
+              "auf",
+              "über"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-adjective-prepositions-5",
+            "text": "Ich interessiere mich sehr für moderne Kunst.",
+            "translation": "Я очень интересуюсь современным искусством.",
+            "focus": "für",
+            "distractors": [
+              "an",
+              "auf",
+              "über"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-adjective-prepositions-6",
+            "text": "Worauf bist du so gespannt?",
+            "translation": "Что тебе так не терпится узнать?",
+            "focus": "Worauf",
+            "distractors": [
+              "Wovon",
+              "Woran",
+              "Womit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-adjective-prepositions-7",
+            "text": "Wovon ist der Preis abhängig?",
+            "translation": "От чего зависит цена?",
+            "focus": "Wovon",
+            "distractors": [
+              "Worauf",
+              "Woran",
+              "Wofür"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "stolz",
+          "zufrieden",
+          "abhängig",
+          "interessiert",
+          "bekannt",
+          "gespannt"
+        ]
+      }
+    }
+  ]
+}

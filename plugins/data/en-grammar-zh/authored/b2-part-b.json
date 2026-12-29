@@ -1,0 +1,1477 @@
+{
+  "level": {
+    "id": "b2"
+  },
+  "rows": [
+    {
+      "row": 10,
+      "label": "强调：I do like it",
+      "lesson": {
+        "id": "b2-emphasis",
+        "level": "b2",
+        "title": "英语的强调手段：I do like it、the very same day、the manager himself",
+        "summary": "在肯定句里，把重读的 do、does 或 did 放在动词原形前面，就能加强语气：I do like it（我真的很喜欢）。另外还有 the very（正是）、-self 代词（the manager himself，经理本人）、疑问词后的 ever（Why ever...?），以及否定后的 at all 或 whatsoever。",
+        "pattern": [
+          "do / does / did（重读）+ 动词原形：I do like it. She did call.",
+          "the very + 名词；名词 + himself, herself...：the very same day, the manager himself",
+          "Why ever...? / not ... at all / no + 名词 + whatsoever"
+        ],
+        "body": [
+          "汉语加强语气，常用“真的”“确实”“的确”“明明”这类词：我真的很喜欢你的新公寓。英语有一个专门的手段，叫 emphatic do（强调的 do）。在一般现在时或一般过去时的肯定句里，把 do、does 或 did 放在动词原形前面，说的时候重读它：I do like your new flat（我真的很喜欢你的新公寓），He does work hard（他工作确实很努力），She did call（她明明打过电话）。do 后面的主要动词永远用原形，和疑问句、否定句一样：说 She did call，不说 she did called；说 he does work，不说 he does works。时态和人称已经由 do、does、did 表示了，动词本身就不再变化。这种 do 常用在反驳别人、强调自己说的是真的，或者先让步再转折的时候：I don't eat much meat, but I do like chicken（我不怎么吃肉，但鸡肉我还是挺喜欢的）。",
+          "如果句子里已经有助动词，就不需要 do 了：直接重读这个助动词，而且不用缩写形式。对方说 You haven't finished yet（你还没做完），你可以回答 I have finished（我做完了啊），重音落在 have 上；同样还有 I can swim（我当然会游泳）、It is true（这是真的嘛）。汉语这时常靠语气词“啊”“嘛”或重读的“是”（我是做完了）来表达，英语则靠重读助动词。写出来的时候看不出重音，有时会把助动词印成斜体。",
+          "其他手段：the very 放在名词前，意思是“正是、恰好”：on the very day we moved house（恰好就在我们搬家那天），the very same day（就在同一天）。-self 代词紧跟在名词后面或放在句末，意思是“本人、亲自”：The manager himself came to apologise（经理亲自来道歉了），I made it myself（这是我自己做的）。代词要跟人称一致：myself、himself、herself、itself、themselves。汉语口语里“他”“她”都读 tā，说英语时要特别注意按性别选 himself 或 herself；别和 him（他，宾格）或 his（他的）混淆。疑问词后面加 ever，表示惊讶或不满，相当于汉语的“到底”“究竟”：Why ever did you tell her?（你到底为什么要告诉她？）。在否定之后，at all（根本、一点也）和语气更强、更正式的 whatsoever（丝毫、任何）用来加强否定：I didn't enjoy it at all（我一点也不喜欢），There is no reason whatsoever to worry（完全没有理由担心）。whatsoever 放在 no 或 any + 名词后面（no reason whatsoever, not any reason whatsoever），或放在 nothing、none 后面。"
+        ],
+        "examples": [
+          {
+            "id": "b2-emphasis-1",
+            "text": "I do like your new flat.",
+            "translation": "我真的很喜欢你的新公寓。",
+            "focus": "do like",
+            "distractors": [
+              "does like",
+              "am like",
+              "like do"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-emphasis-2",
+            "text": "She did call – she left a message.",
+            "translation": "她明明打过电话，还留了言。",
+            "focus": "did call",
+            "distractors": [
+              "did called",
+              "does called",
+              "has call"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-emphasis-3",
+            "text": "A: You haven't finished yet. B: I have finished – look!",
+            "translation": "A：你还没做完。B：我做完了啊，你看！",
+            "focus": "have finished",
+            "distractors": [
+              "do finished",
+              "did finished",
+              "do finish"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-emphasis-4",
+            "text": "I don't eat much meat, but I do like chicken.",
+            "translation": "我不怎么吃肉，但鸡肉我还是挺喜欢的。",
+            "focus": "do like",
+            "distractors": [
+              "like do",
+              "am liking",
+              "do likes"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-emphasis-5",
+            "text": "It happened on the very day we moved house.",
+            "translation": "事情恰好就发生在我们搬家那天。",
+            "focus": "very",
+            "distractors": [
+              "much",
+              "most",
+              "too"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-emphasis-6",
+            "text": "The manager himself came to apologise.",
+            "translation": "经理亲自来道歉了。",
+            "focus": "himself",
+            "distractors": [
+              "him",
+              "his",
+              "itself"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-emphasis-7",
+            "text": "Why ever did you tell her?",
+            "translation": "你到底为什么要告诉她？",
+            "focus": "ever",
+            "distractors": [
+              "never",
+              "always",
+              "once"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-emphasis-8",
+            "text": "There is no reason whatsoever to worry.",
+            "translation": "完全没有理由担心。",
+            "focus": "whatsoever",
+            "distractors": [
+              "something",
+              "somewhat",
+              "whoever"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "do",
+          "very",
+          "himself",
+          "myself",
+          "ever",
+          "whatsoever"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "泛指的冠词：The tiger, the rich",
+      "lesson": {
+        "id": "b2-articles-generic",
+        "level": "b2",
+        "title": "泛指时的冠词：the tiger、the rich、history、twice a day",
+        "summary": "泛指一类事物，通常用不带冠词的复数（Tigers are...），比较正式时用 the + 单数（The tiger is...）。the + 形容词表示一类人，谓语用复数（the rich are）。抽象名词泛指时不加冠词，特指时才加 the。a/an 可以表示“每”：twice a day。",
+        "pattern": [
+          "不带冠词的复数，或 the + 单数：Tigers are in danger. The tiger is in danger.",
+          "the + 形容词（一类人）+ 复数谓语：The rich are getting richer.",
+          "history（泛指），the history of Croatia（特指）；twice a day, 70 miles an hour"
+        ],
+        "body": [
+          "汉语没有冠词，“老虎”可以指一只老虎，也可以指所有老虎。英语里，谈论整个种类时最常用不带冠词的复数：Tigers are beautiful animals（老虎是美丽的动物）。在比较正式的场合，比如科普文章里，用 the + 单数代表整个种类：The tiger is in danger of extinction（老虎面临灭绝的危险）。发明和乐器也这样用：Who invented the telephone?（是谁发明了电话？），She plays the piano（她弹钢琴）。英式英语说 play the piano，美式英语里也能听到 play piano。最常见的错误是单数可数名词前什么都不加：Tiger is in danger 是错的，因为英语的可数名词单数前面必须有限定词（a、the、my 等），只有 by car（坐车）、go to bed（上床睡觉）这类固定说法例外。",
+          "the + 形容词表示一类人：the rich（富人），the poor（穷人），the unemployed（失业者），the elderly（老年人）。形容词本身不加复数 -s，但谓语用复数：The rich are getting richer（富人越来越富）。说一个人时要加名词：an unemployed man（一个失业的男人），不说 an unemployed。很多以 -sh、-ch、-ese 结尾的国籍形容词也这样用：the British（英国人），the French（法国人），the Japanese（日本人），the Chinese（中国人），所以说 The British drink a lot of tea（英国人喝很多茶）。",
+          "抽象名词和学科泛指时不加冠词：History was my favourite subject（历史是我最喜欢的科目），Life is short（人生短暂），nature（大自然）。如果后面有修饰成分（常见的是 of 短语）把它限定了，就要加 the：the history of Croatia（克罗地亚的历史），the life of Mozart（莫扎特的一生）。汉语里“历史”这个词无论泛指还是特指，形式都不变，所以要问自己：是泛指历史，还是某一段具体的历史？独一无二的事物和最高级要加 the：the sun（太阳），the world（世界），the highest mountain（最高的山）。a/an 还有两个特殊用法：一是指某位艺术家的一件作品，a Picasso（一幅毕加索的画）；二是表示“每”：twice a day（一天两次），three times a week（一周三次），seventy miles an hour（每小时七十英里；英国的车速用英里计算，缩写为 mph）。hour 前用 an，因为 h 不发音。汉语“一天三次”“每天三次”不要说成 three times the day 或 three times per the day，要说 three times a day。"
+        ],
+        "examples": [
+          {
+            "id": "b2-articles-generic-1",
+            "text": "The tiger is in danger of extinction.",
+            "translation": "老虎面临灭绝的危险。",
+            "focus": "The tiger",
+            "distractors": [
+              "Tiger",
+              "A tigers",
+              "The tigers"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-articles-generic-2",
+            "text": "Who invented the telephone?",
+            "translation": "是谁发明了电话？",
+            "focus": "the telephone",
+            "distractors": [
+              "telephone",
+              "a telephones"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-articles-generic-3",
+            "text": "The rich are getting richer.",
+            "translation": "富人越来越富。",
+            "focus": "are",
+            "distractors": [
+              "is",
+              "gets"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-articles-generic-4",
+            "text": "The British drink a lot of tea.",
+            "translation": "英国人喝很多茶。",
+            "focus": "The British",
+            "distractors": [
+              "British",
+              "The Britishes",
+              "The Briton"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-articles-generic-5",
+            "text": "History was my favourite subject at school.",
+            "translation": "上学时历史是我最喜欢的科目。",
+            "focus": "History",
+            "distractors": [
+              "The history",
+              "A history"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-articles-generic-6",
+            "text": "She is writing a book about the history of Croatia.",
+            "translation": "她正在写一本关于克罗地亚历史的书。",
+            "focus": "the history",
+            "distractors": [
+              "history",
+              "the histories"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-articles-generic-7",
+            "text": "Take one tablet three times a day.",
+            "translation": "每天服三次，每次一片。",
+            "focus": "a day",
+            "distractors": [
+              "the day",
+              "in day",
+              "per the day"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-articles-generic-8",
+            "text": "Mount Everest is the highest mountain in the world.",
+            "translation": "珠穆朗玛峰是世界上最高的山。",
+            "focus": "the highest",
+            "distractors": [
+              "highest",
+              "a highest",
+              "the most high"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "tiger",
+          "telephone",
+          "piano",
+          "rich",
+          "unemployed",
+          "British",
+          "history",
+          "day",
+          "hour"
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "whatever, whoever, wherever",
+      "lesson": {
+        "id": "b2-whatever",
+        "level": "b2",
+        "title": "无论什么、无论谁、无论哪里：whatever、whoever、wherever、however",
+        "summary": "whatever、whoever、whichever、wherever、whenever 的意思是“无论什么、无论谁、无论哪个、无论哪里、无论何时”。however + 形容词表示“无论多么”：However hard I try... 意思相同的还有 no matter what/who/how。普通疑问句只用 what、who、where；Whatever...? 表示惊讶。",
+        "pattern": [
+          "Whatever / Whoever / Wherever / Whenever / Whichever + 从句，主句：Whatever you do, don't panic.",
+          "However + 形容词/副词 + 从句：However hard I try, I can't...",
+          "No matter what / who / how + 从句：No matter what happens, I'll be there."
+        ],
+        "body": [
+          "疑问词加上 -ever，就有了汉语“无论……”“不管……”的意思：whatever（无论什么），whoever（无论谁），whichever（无论哪个），wherever（无论哪里），whenever（无论何时，每当）。这种从句常放在句首，用逗号和主句隔开：Whatever you do, don't panic（无论你做什么，都别慌），Whoever wins, we'll celebrate（不管谁赢，我们都要庆祝）。注意：汉语常说“无论……都……”，英语主句里不需要和“都”对应的词，不要加 all。这类词也可以直接作宾语：Take whichever you like（你喜欢哪个就拿哪个）。在有限的几个选项里挑，用 whichever；选择范围不限，用 whatever。whenever 还可以表示“每当”：Whenever I visit my gran, she makes a cake（每次我去看奶奶，她都会做蛋糕）。",
+          "however（无论多么）直接放在形容词或副词前面：However hard I try, I can't remember his name（无论我怎么努力，都想不起他的名字）；However tired you are...（不管你有多累……）。别和句首带逗号、意思是“然而”的 however 混淆。也可以不用 -ever 词，改用 no matter（不管）+ 疑问词：No matter what happens, I'll be there（不管发生什么，我都会到场），no matter who，no matter how hard。no matter 后面只能用普通疑问词，不能用 -ever 形式：说 no matter what，不说 no matter whatever。",
+          "普通疑问句只用普通疑问词：What time does the film start?（电影几点开始？），Who told you?（谁告诉你的？）。用 Whatever、Whoever、Wherever 或 However 开头的问句，听起来惊讶、担心或不耐烦，相当于汉语的“到底”“究竟”：Whatever is that noise?（那到底是什么声音？），Wherever have you been?（你究竟去哪儿了？）。这类问句很口语，通常靠语境就能明白。中性的问题一律不用 -ever。中国学生常把“无论什么”直接译成 what：What you do, don't panic 是错的，应该说 Whatever you do。"
+        ],
+        "examples": [
+          {
+            "id": "b2-whatever-1",
+            "text": "Whatever you do, don't panic.",
+            "translation": "无论你做什么，都别慌。",
+            "focus": "Whatever",
+            "distractors": [
+              "What",
+              "Which",
+              "However"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-whatever-2",
+            "text": "Take whichever you like – they're all the same price.",
+            "translation": "你喜欢哪个就拿哪个，价钱都一样。",
+            "focus": "whichever",
+            "distractors": [
+              "however",
+              "whoever",
+              "wherever"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-whatever-3",
+            "text": "Whenever I visit my gran, she makes a cake.",
+            "translation": "每次我去看奶奶，她都会做蛋糕。",
+            "focus": "Whenever",
+            "distractors": [
+              "Whatever",
+              "Whoever",
+              "Whichever"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-whatever-4",
+            "text": "However hard I try, I can't remember his name.",
+            "translation": "无论我怎么努力，都想不起他的名字。",
+            "focus": "However",
+            "distractors": [
+              "Whatever",
+              "How",
+              "No matter"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-whatever-5",
+            "text": "Whoever wins, we'll celebrate tonight.",
+            "translation": "不管谁赢，我们今晚都要庆祝。",
+            "focus": "Whoever",
+            "distractors": [
+              "Who",
+              "Whom",
+              "Wherever"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-whatever-6",
+            "text": "No matter what happens, I'll be there.",
+            "translation": "不管发生什么，我都会到场。",
+            "focus": "what",
+            "distractors": [
+              "whatever",
+              "that",
+              "which"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-whatever-7",
+            "text": "We can sit wherever you like.",
+            "translation": "你想坐哪儿，我们就坐哪儿。",
+            "focus": "wherever",
+            "distractors": [
+              "whatever",
+              "whoever",
+              "whichever"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-whatever-8",
+            "text": "What time does the film start?",
+            "translation": "电影几点开始？",
+            "focus": "What",
+            "distractors": [
+              "Whenever",
+              "Whichever"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "whatever",
+          "whoever",
+          "whichever",
+          "wherever",
+          "whenever",
+          "however",
+          "matter"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "I suggest that he should go",
+      "lesson": {
+        "id": "b2-subjunctive",
+        "level": "b2",
+        "title": "suggest 和 insist 之后：I suggest that he should go",
+        "summary": "在 suggest、recommend、insist、demand 和 it's essential/important that 之后，英式英语通常用 should + 动词原形，正式时也可以只用动词原形（that he go）。suggest 后面还可以接 -ing 或 that 从句，但不能说 suggest somebody to do。",
+        "pattern": [
+          "suggest / recommend / insist / demand + that + 主语 + should + 动词原形",
+          "正式，尤其美式：that + 主语 + 动词原形：that he go, that it be paid",
+          "suggest + -ing：She suggested going. 不说：She suggested me to go."
+        ],
+        "body": [
+          "建议、推荐、要求或坚持让某人做某事时，英语后面接一个 that 从句，从句里的动词用特殊形式。这适用于 suggest（建议）、recommend（推荐）、insist（坚持）、demand（要求）以及 it's essential/important/vital that（……是必不可少的、重要的、至关重要的）。英式英语最常用 should + 动词原形：I suggest that he should see a doctor（我建议他去看医生），They insisted that I should stay for dinner（他们坚持要我留下来吃晚饭）。这里的 should 并不是“应该”的意思，只是表示愿望或要求。口语里 that 可以省略。",
+          "更正式的说法是去掉 should，只用动词原形，这叫 subjunctive（虚拟语气）。它在美式英语里很普通，在英式英语的正式文体里也很常见：She suggested that we take a taxi（她建议我们打车），The landlord demands that the rent be paid on time（房东要求按时交房租）。动词原形对所有人称都一样，主语是 he、she、it 也不加 -s：说 that he go，不说 that he goes；be 对所有人称都用 be：that it be paid。平时第三人称单数要加 -s，这里却恰好不加，要特别留意。日常英式英语里也能听到普通的一般现在时（I suggest that he sees a doctor）；本课练习的是 should 和动词原形这两种形式。在很正式或古旧的文章里还会遇到 lest（以免）：lest we forget（以免我们忘记）；你自己不必使用。",
+          "suggest 最容易出错。汉语说“他建议我去申请”，结构是“建议 + 人 + 做某事”，于是很多人说 He suggested me to apply，这是错的：suggest 后面不能接“人 + 动词不定式”。正确的说法是 that 从句，He suggested that I apply / should apply for the job（他建议我去申请这份工作），或者（常常是大家一起做的事）suggest + -ing：My sister suggested going to the cinema（我姐姐提议去看电影）。也没有 suggest to go 这种说法。recommend 的用法和 suggest 一样，不过 recommend somebody to do 也能听到。insist 还可以用 on + -ing：He insisted on paying（他坚持要付钱）。"
+        ],
+        "examples": [
+          {
+            "id": "b2-subjunctive-1",
+            "text": "I suggest that he should see a doctor.",
+            "translation": "我建议他去看医生。",
+            "focus": "should see",
+            "distractors": [
+              "to see",
+              "should to see",
+              "should sees"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjunctive-2",
+            "text": "The doctor recommended that she should rest for a week.",
+            "translation": "医生建议她休息一周。",
+            "focus": "should rest",
+            "distractors": [
+              "to rest",
+              "should rests",
+              "should resting"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjunctive-3",
+            "text": "My sister suggested going to the cinema.",
+            "translation": "我姐姐提议去看电影。",
+            "focus": "going",
+            "distractors": [
+              "to go",
+              "go"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjunctive-4",
+            "text": "She suggested that we take a taxi.",
+            "translation": "她建议我们打车。",
+            "focus": "take",
+            "distractors": [
+              "to take",
+              "taking",
+              "takes"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjunctive-5",
+            "text": "It's essential that everyone should arrive on time.",
+            "translation": "每个人都必须准时到达。",
+            "focus": "should arrive",
+            "distractors": [
+              "should arrives",
+              "to arrive",
+              "arriving"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjunctive-6",
+            "text": "They insisted that I should stay for dinner.",
+            "translation": "他们坚持要我留下来吃晚饭。",
+            "focus": "should stay",
+            "distractors": [
+              "to stay",
+              "should staying",
+              "staying"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjunctive-7",
+            "text": "He suggested that I apply for the job.",
+            "translation": "他建议我去申请这份工作。",
+            "focus": "that I apply",
+            "distractors": [
+              "me to apply",
+              "me apply",
+              "to me apply"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjunctive-8",
+            "text": "The landlord demands that the rent be paid on the first of the month.",
+            "translation": "房东要求每月一号交房租。",
+            "focus": "be paid",
+            "distractors": [
+              "to be paid",
+              "been paid",
+              "being paid"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "suggest",
+          "recommend",
+          "insist",
+          "demand",
+          "essential",
+          "important",
+          "should"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "替代与省略：I think so, I hope not",
+      "lesson": {
+        "id": "b2-substitution",
+        "level": "b2",
+        "title": "简短回答：I think so、I hope not、so can I、I'd love to",
+        "summary": "为了不重复整句话，肯定时可以说 I think so、I hope so，否定时说 I hope not、I'm afraid not；think 的否定通常说 I don't think so。助动词后面省略重复的部分（so can I；but I will），不定式只保留 to（I'd love to）。",
+        "pattern": [
+          "think, hope, expect, suppose, be afraid + so / not：I hope so. I hope not. I'm afraid not.",
+          "助动词，后面不再重复：She can swim and so can I. I haven't finished, but I will.",
+          "用 to 代替整个不定式：Would you like to come? – I'd love to."
+        ],
+        "body": [
+          "英语不喜欢重复。回答问题时，在 think（认为）、hope（希望）、expect（预料）、suppose（猜想）和 be afraid（恐怕；I'm afraid 在这里相当于“很遗憾”）后面，用 so 代替一整个肯定句：Is the shop still open? – I think so（我想还开着）。否定回答用 not：Will it rain tomorrow? – I hope not（希望不会）；Have you passed? – I'm afraid not（很遗憾，没有）。think 在日常口语里几乎总是否定 think 本身：I don't think so（我觉得不会）；I think not 听起来正式或很坚决。expect 和 suppose 两种都常用：I don't suppose so 或 I suppose not。hope 和 be afraid 只能用 not：说 I hope not，不说 I don't hope so。中国学生受“我觉得是”“希望不会”的影响，常说 I think yes、I hope no 或 I think it；正确的永远是 so 或 not。",
+          "助动词后面同样省略已经说过的内容。so + 助动词 + 主语表示“……也一样”（注意倒装）：She can swim and so can I（她会游泳，我也会）；I'm tired. – So am I（我也是）。句中没有助动词时用 do：She likes jazz and so do I。汉语的“我也会”“我也是”不能说成 also can I 或 so I，英语一定要有助动词。同样，句末也可以只留下助动词：I haven't finished yet, but I will soon（我还没做完，不过很快就会做完）；英式英语里也能听到 but I will do soon。do so（这样做）代替一整个动作，多用于书面语：He asked me to close the window, and I did so at once（他让我关窗，我立刻照做了）。",
+          "前面已经出现过的不定式，可以缩成一个 to：Would you like to come with us? – I'd love to（很乐意）。同样还有 I don't want to（我不想），I'm trying to（我在努力），You don't have to（你不必）。这个 to 不能丢：只说 I'd love 是错的。汉语说“很乐意”“好啊”就够了，所以中国学生很容易漏掉 to。也别把它写成 too（也）。这些简略说法不是偷懒，而是完全正常、地道的英语，正式场合也用。"
+        ],
+        "examples": [
+          {
+            "id": "b2-substitution-1",
+            "text": "A: Will it rain tomorrow? B: I hope not.",
+            "translation": "A：明天会下雨吗？B：希望不会。",
+            "focus": "not",
+            "distractors": [
+              "no",
+              "don't",
+              "so not"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-substitution-2",
+            "text": "A: Is the shop still open? B: I think so.",
+            "translation": "A：那家店还开着吗？B：我想还开着。",
+            "focus": "so",
+            "distractors": [
+              "it",
+              "yes",
+              "that"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-substitution-3",
+            "text": "A: Is Mark coming tonight? B: I don't think so.",
+            "translation": "A：马克今晚来吗？B：我觉得不会来。",
+            "focus": "don't think so",
+            "distractors": [
+              "think not so",
+              "don't think it",
+              "don't think"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-substitution-4",
+            "text": "A: Have you passed? B: I'm afraid not.",
+            "translation": "A：你考过了吗？B：很遗憾，没有。",
+            "focus": "afraid not",
+            "distractors": [
+              "afraid no",
+              "afraid don't",
+              "afraid not so"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-substitution-5",
+            "text": "She can swim and so can I.",
+            "translation": "她会游泳，我也会。",
+            "focus": "so can I",
+            "distractors": [
+              "so do I",
+              "also can I",
+              "so I"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-substitution-6",
+            "text": "I haven't finished yet, but I will soon.",
+            "translation": "我还没做完，不过很快就会做完。",
+            "focus": "will",
+            "distractors": [
+              "do",
+              "have",
+              "am"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-substitution-7",
+            "text": "A: Would you like to come with us? B: I'd love to.",
+            "translation": "A：你想和我们一起去吗？B：很乐意。",
+            "focus": "love to",
+            "distractors": [
+              "love so",
+              "love do",
+              "love too"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-substitution-8",
+            "text": "He asked me to close the window, and I did so at once.",
+            "translation": "他让我关窗，我立刻照做了。",
+            "focus": "did so",
+            "distractors": [
+              "did it so",
+              "made so",
+              "did that so"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "think",
+          "hope",
+          "expect",
+          "suppose",
+          "afraid",
+          "so",
+          "not"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "provided that, nevertheless, whereas",
+      "lesson": {
+        "id": "b2-linkers-formal",
+        "level": "b2",
+        "title": "正式的连接词：provided that、nevertheless、whereas、owing to",
+        "summary": "正式的连接词把意思连起来：条件（provided that、as long as、otherwise），对比（nevertheless、whereas、while），补充（moreover、furthermore、besides），原因或结果（owing to、due to、consequently、hence）。注意词性：owing to + 名词，whereas + 从句。",
+        "pattern": [
+          "句子 + provided that / as long as / whereas + 句子：You can go provided that...",
+          "句子。Nevertheless / Moreover / Consequently, + 句子。",
+          "owing to / due to / besides + 名词或 -ing：owing to bad weather"
+        ],
+        "body": [
+          "linkers（连接词）让文章前后连贯；比较正式的连接词主要用在书信、报告和作文里。表示条件的有 provided that 或 providing that（只要，前提是），as long as（只要）以及非常正式的 on condition that（条件是）：You can borrow my car provided that you bring it back by six（只要你六点前还回来，就可以借我的车）。和 if 一样，后面用一般现在时，不用 will：说 provided that you bring it back，不说 provided that you will bring it back。otherwise（否则，不然）引出某事没发生时的后果：Hurry up, otherwise we'll miss the train（快点，不然我们就赶不上火车了）。",
+          "表示对比时，nevertheless 和 nonetheless（尽管如此，然而）通常放在新句子的开头，后面加逗号，少数情况下放在句中或句末（We enjoyed our stay nevertheless）：The hotel was expensive. Nevertheless, we enjoyed our stay（酒店很贵，不过我们还是住得很愉快）。它们不能像 although（虽然）那样把两个分句连成一句。另外，汉语说“虽然……但是……”，英语的 although 后面不能再加 but，二者只用其一。whereas 和 while（而，然而）在同一句里对比两件事：My brother loves football, whereas I prefer tennis（我哥哥爱踢足球，而我更喜欢网球）。on the other hand（另一方面）引出论证中的反面观点。表示补充的有 moreover、furthermore 和 in addition（此外，而且），通常放在句首，后面加逗号：Moreover, it's far from the station（而且离车站很远）。besides（除了……之外还）放在名词或 -ing 形式前：Besides being cheap, the café is very friendly（这家咖啡馆不仅便宜，而且服务很热情）。besides 放在句首加逗号时，还可以表示“再说”，比较口语：Besides, it's too late（再说也太晚了）。别和 beside（在……旁边）混淆。",
+          "表示原因和结果：owing to 和 due to（由于，因为）是介词，后面接名词，不能接句子：The flight was cancelled owing to bad weather（由于天气恶劣，航班被取消了）。汉语“由于”后面既可以接名词，也可以接句子（由于天气不好），所以中国学生常写出 owing to the weather was bad 这样的错句。后面是完整的句子时要用 because。不过也别把“因为……所以……”照搬过来：because 和 so 不能在同一句里同时使用。consequently 和 as a result（因此，结果）引出结果，前面常是分号或句号；hence（因此）非常正式，常放在名词前：hence the name（名字就是这么来的）。标点：nevertheless、moreover、consequently 这类副词放在句首时，后面一般加逗号。用它们连接两个完整的句子时，只能用句号或分号，不能用逗号。汉语习惯用逗号把几个句子连在一起，英语不行。日常口语里这些词听起来很生硬，口语里更常说 but、also、so 或 still。"
+        ],
+        "examples": [
+          {
+            "id": "b2-linkers-formal-1",
+            "text": "You can borrow my car provided that you bring it back by six.",
+            "translation": "只要你六点前还回来，就可以借我的车。",
+            "focus": "provided that",
+            "distractors": [
+              "despite",
+              "owing to",
+              "whereas"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-linkers-formal-2",
+            "text": "Hurry up, otherwise we'll miss the train.",
+            "translation": "快点，不然我们就赶不上火车了。",
+            "focus": "otherwise",
+            "distractors": [
+              "provided",
+              "whereas",
+              "nevertheless"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-linkers-formal-3",
+            "text": "The hotel was expensive. Nevertheless, we enjoyed our stay.",
+            "translation": "酒店很贵。尽管如此，我们还是住得很愉快。",
+            "focus": "Nevertheless",
+            "distractors": [
+              "Although",
+              "Despite",
+              "Whereas"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-linkers-formal-4",
+            "text": "My brother loves football, whereas I prefer tennis.",
+            "translation": "我哥哥爱踢足球，而我更喜欢网球。",
+            "focus": "whereas",
+            "distractors": [
+              "moreover",
+              "despite",
+              "therefore"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-linkers-formal-5",
+            "text": "The flat is too small. Moreover, it's far from the station.",
+            "translation": "这套公寓太小了。而且，它离车站很远。",
+            "focus": "Moreover",
+            "distractors": [
+              "Whereas",
+              "Otherwise",
+              "Despite"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-linkers-formal-6",
+            "text": "The flight was cancelled owing to bad weather.",
+            "translation": "由于天气恶劣，航班被取消了。",
+            "focus": "owing to",
+            "distractors": [
+              "because",
+              "although",
+              "owing"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-linkers-formal-7",
+            "text": "The roads were icy; consequently, many schools were closed.",
+            "translation": "道路结冰了，因此很多学校停课了。",
+            "focus": "consequently",
+            "distractors": [
+              "despite",
+              "whereas",
+              "although"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-linkers-formal-8",
+            "text": "Besides being cheap, the café is very friendly.",
+            "translation": "这家咖啡馆不仅便宜，而且服务很热情。",
+            "focus": "Besides",
+            "distractors": [
+              "Beside",
+              "Except",
+              "Moreover"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "provided",
+          "otherwise",
+          "nevertheless",
+          "whereas",
+          "moreover",
+          "furthermore",
+          "besides",
+          "owing",
+          "consequently",
+          "hence"
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "She is being silly：状态动词的动作义",
+      "lesson": {
+        "id": "b2-stative-dynamic",
+        "level": "b2",
+        "title": "状态还是动作：I think / I'm thinking、she is being silly",
+        "summary": "有些动词在一个意思里是状态动词（不用 -ing 形式），在另一个意思里是动作动词：think（认为 / 思考），have（拥有 / 吃、经历），see（明白 / 见面），taste，smell，be（She's being silly = 她这会儿在犯傻）。",
+        "pattern": [
+          "状态，只用一般式：I think you're right. They have a house. I see what you mean.",
+          "动作，也可用进行时：I'm thinking about it. We're having lunch. I'm seeing Anna tonight.",
+          "be + being + 形容词 = 此刻表现得……：Why is Tom being so rude?"
+        ],
+        "body": [
+          "stative verbs（状态动词）表示状态、看法或拥有，一般不用进行时（continuous）：I think you're right（我觉得你说得对），不说 I'm thinking you're right。不过其中有些动词还有第二个意思，表示一个动作，这时就可以用进行时。所以动词的形式能告诉你是哪个意思。think 用一般式时通常表示“认为、觉得”（一种看法），用进行时表示“思考、考虑”：I'm thinking about what to do（我在考虑该怎么办）。这和汉语正好可以对照：“我觉得”“我认为”对应 I think，“我在想”“我正在考虑”对应 I'm thinking。表示经常做的事，think about（想到，思考）也用一般式：I often think about my childhood（我常常想起小时候）。have 表示“拥有”时只用一般式：They have a lovely house（他们有一栋漂亮的房子）。在表示吃、喝或经历的固定搭配里，have 是动作动词：We're having lunch（我们正在吃午饭），I'm having a shower（我正在洗澡），Are you having a good time?（你玩得开心吗？）。",
+          "see 表示“看见”或“明白”时用一般式：I see what you mean（我明白你的意思）。用进行时则表示“和某人见面、约会”，常指安排好的计划：I'm seeing Anna tonight（我今晚要和安娜见面）。taste 和 smell 用一般式时描述东西本身怎么样，相当于汉语的“尝起来”“闻起来”：This soup tastes wonderful（这汤味道好极了）。用进行时则表示“尝一尝”“闻一闻”，是有意的动作：The chef is tasting the sauce（厨师正在尝酱汁）。look 也类似：You look tired（你看起来很累），对比 I'm looking at the photos（我在看照片）。feel（感觉）的两种形式意思几乎一样：I feel ill 和 I'm feeling ill（我觉得不舒服）都对。",
+          "be 一般是纯粹的状态动词：She is silly 表示她（本性）就傻乎乎的。用进行时 being + 形容词，表示某人此刻表现得怎样，常常是暂时的或故意的：She's being silly（她这会儿在犯傻），Why is Tom being so rude today?（汤姆今天怎么这么没礼貌？）。这只适用于人能控制的特点（rude 无礼，silly 傻气，careful 小心，nice 友善），不能用于 tall（高）或 ill（生病）。汉语的“在”“正在”大致相当于进行时，但“我在觉得”“我正在有”本来就不通，这正好提醒你：英语里表示看法、拥有、明白的动词也不用进行时。判断时问自己：说的是一种看法或状态，还是此刻正在做的事？"
+        ],
+        "examples": [
+          {
+            "id": "b2-stative-dynamic-1",
+            "text": "I think you're right.",
+            "translation": "我觉得你说得对。",
+            "focus": "think",
+            "distractors": [
+              "am thinking",
+              "thinking"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-stative-dynamic-2",
+            "text": "I'm thinking about what to do, so please be quiet.",
+            "translation": "我在考虑该怎么办，所以请安静一点。",
+            "focus": "I'm thinking",
+            "distractors": [
+              "I think",
+              "I thinking"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-stative-dynamic-3",
+            "text": "We're having lunch at the moment – can I call you back?",
+            "translation": "我们这会儿正在吃午饭，我待会儿给你回电话好吗？",
+            "focus": "We're having",
+            "distractors": [
+              "We have",
+              "We're have"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-stative-dynamic-4",
+            "text": "They have a lovely house in the country.",
+            "translation": "他们在乡下有一栋漂亮的房子。",
+            "focus": "have",
+            "distractors": [
+              "are having",
+              "having"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-stative-dynamic-5",
+            "text": "I'm seeing Anna tonight.",
+            "translation": "我今晚要和安娜见面。",
+            "focus": "I'm seeing",
+            "distractors": [
+              "I see",
+              "I'm see"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-stative-dynamic-6",
+            "text": "I see what you mean.",
+            "translation": "我明白你的意思。",
+            "focus": "see",
+            "distractors": [
+              "am seeing",
+              "seeing"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-stative-dynamic-7",
+            "text": "Why is Tom being so rude today?",
+            "translation": "汤姆今天怎么这么没礼貌？",
+            "focus": "being",
+            "distractors": [
+              "be",
+              "been"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-stative-dynamic-8",
+            "text": "This soup tastes wonderful.",
+            "translation": "这汤味道好极了。",
+            "focus": "tastes",
+            "distractors": [
+              "is tasting",
+              "taste"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "think",
+          "have",
+          "see",
+          "taste",
+          "smell",
+          "look",
+          "feel",
+          "be"
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "none of, each of, a number of",
+      "lesson": {
+        "id": "b2-quantifiers",
+        "level": "b2",
+        "title": "表示数量的词：none of、each of、a number of、most people",
+        "summary": "each of 和 every + 单数名词，谓语用单数。a number of（一些、许多）谓语用复数，the number of（……的数量）谓语用单数。most people 不加 the，也不加 of；说 the whole day，不说 all the day；not any 或 no，但两者不能同时用。",
+        "pattern": [
+          "each of / every + 单数谓语；neither of 指两者，none of 指三者或以上",
+          "a number of + 复数名词 + 复数谓语；the number of + 复数名词 + 单数谓语",
+          "most people（不说 the most people）；the whole day；There isn't any... = There's no..."
+        ],
+        "body": [
+          "each（每个）、every one（每一个）、neither（两者都不）、either（两者之一）、none（没有一个）和 all（全部）在带冠词或物主代词的名词前、或在代词前，要加 of：each of the rooms（每个房间），none of my friends（我的朋友中没有一个），all of us（我们大家）。all 后面的 of 在名词前也可以省略：all the rooms，all my friends。名词前没有限定词时不加 of：each room，every student。each of 和 every one of 的谓语用单数：Each of the rooms has its own bathroom（每个房间都有独立卫生间）。none of、neither of、either of 接复数名词时，日常口语里谓语也常用复数（None of us are ready；较正式说 None of us is ready），两种都对。neither 和 either 只指两者，none 指三者或以上。every 和 each 都是“每个”：each 强调个体，every 强调整体；every 不能单独使用，也不能接 of：说 each of them 或 every one of them，不说 every of them。汉语说“每个学生都……”，名词没有单复数变化，但英语 every 后面要用单数名词和单数谓语：Every student gets a certificate，不说 every students，也不必为“都”加 all。只有表示时间间隔时才接数字和复数：every two weeks（每两周）。",
+          "a number of people（一些人，许多人）指的是人本身，所以谓语用复数：A number of people have complained（有不少人投诉了）。the number of tourists（游客的数量）指的是数字，所以谓语用单数：The number of tourists has doubled（游客数量翻了一番）。most（大多数）泛指时不加 the：Most people enjoy a day at the seaside（大多数人都喜欢在海边玩一天）。受汉语“大多数人”“大部分的人”影响，很多人会说成 most of people 或 the most people，这两种都不对；the most 只用作最高级（最多）。只有在限定词或代词前才用 most of：most of my friends（我的大多数朋友），most of them。half of 也一样：half of the class（班上一半的人），也可以简单地说 half the class。",
+          "汉语“我父母都不会说法语”很容易被译成 Both my parents don't speak French，地道的说法是 Neither of my parents speaks French：neither 本身已经包含否定，谓语用肯定形式，而且通常用单数。whole（整个）放在冠词和名词之间：the whole day（一整天），my whole life（我的一生）。用 all 时语序不同：all day（一整天），all the time（一直）；all the day 是错的。表示“没有”有两种方法：no + 名词，谓语用肯定形式（There's no milk left，牛奶没了），或者用 not any（There isn't any milk left）。两者同时用就成了双重否定，在标准英语里是错的：There isn't no milk。"
+        ],
+        "examples": [
+          {
+            "id": "b2-quantifiers-1",
+            "text": "Each of the rooms has its own bathroom.",
+            "translation": "每个房间都有独立卫生间。",
+            "focus": "has",
+            "distractors": [
+              "have",
+              "are having"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-quantifiers-2",
+            "text": "A number of people have complained.",
+            "translation": "有不少人投诉了。",
+            "focus": "have",
+            "distractors": [
+              "has",
+              "is"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-quantifiers-3",
+            "text": "The number of tourists has doubled.",
+            "translation": "游客数量翻了一番。",
+            "focus": "has",
+            "distractors": [
+              "have",
+              "are"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-quantifiers-4",
+            "text": "Every student gets a certificate.",
+            "translation": "每个学生都能拿到一张证书。",
+            "focus": "Every student",
+            "distractors": [
+              "Every students",
+              "Each students",
+              "All student"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-quantifiers-5",
+            "text": "Most people enjoy a day at the seaside.",
+            "translation": "大多数人都喜欢在海边玩一天。",
+            "focus": "Most people",
+            "distractors": [
+              "The most people",
+              "Most of people",
+              "The most of people"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-quantifiers-6",
+            "text": "Neither of my parents speaks French.",
+            "translation": "我父母都不会说法语。",
+            "focus": "Neither of",
+            "distractors": [
+              "Neither",
+              "Not of"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-quantifiers-7",
+            "text": "I spent the whole day in the garden.",
+            "translation": "我在花园里待了一整天。",
+            "focus": "the whole day",
+            "distractors": [
+              "the all day",
+              "whole the day",
+              "all the whole day"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-quantifiers-8",
+            "text": "There isn't any milk left.",
+            "translation": "牛奶一点也没剩了。",
+            "focus": "isn't any",
+            "distractors": [
+              "isn't no",
+              "is any"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "none",
+          "neither",
+          "either",
+          "each",
+          "every",
+          "number",
+          "most",
+          "whole",
+          "half"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "The team are 还是 the team is？",
+      "lesson": {
+        "id": "b2-collective-nouns",
+        "level": "b2",
+        "title": "集体名词：the team are 还是 the team is？",
+        "summary": "在英式英语里，team、family、government、staff 这类集体名词，指其中的成员时谓语可以用复数，把整个集体看作一个整体时用单数。police 和 people 永远是复数。美式英语通常用单数。",
+        "pattern": [
+          "看作整体：The company was founded in 1950. Every family has its own traditions.",
+          "指成员（英式）：The team are in the changing room. They're getting changed.",
+          "永远复数：The police are... People are... 一个人：a police officer"
+        ],
+        "body": [
+          "collective nouns（集体名词）表示一群人：team（球队，团队），family（家庭），government（政府），staff（全体员工），company（公司），committee（委员会）。汉语的动词没有单复数变化，所以这个问题在汉语里根本不存在；在英语里，它决定你用 is 还是 are、has 还是 have、it 还是 they。英式英语可以二选一。把这个集体看作一个整体时，用单数和 it：The company was founded in 1950（这家公司成立于 1950 年），Every family has its own traditions（每个家庭都有自己的传统）。想到的是其中正在做事的一个个人时，常用复数和 they：The team are in the changing room. They're getting changed（队员们在更衣室里，正在换衣服），My family are all coming for Christmas（我家人圣诞节都要来）。重要的是在同一句话里保持一致。",
+          "美式英语几乎总是用单数（The team is winning），在英式英语里，把集体看作整体时用单数也从来不算错。不过谈到体育时，英国人大多用复数，连国家队和俱乐部的名字也一样，因为他们想到的是球员：England are winning（英格兰队领先），Arsenal have scored（阿森纳进球了）。别被这弄糊涂了：England is a country（英格兰是一个国家）完全正常。",
+          "police（警察）和 people（人们）永远是复数：The police are looking for the driver（警方正在寻找那名司机），People are very friendly here（这里的人很友好）。说 the police is 是错的。说一个人时要用 a police officer（一名警察），不说 a police；用 a person（一个人），不说 a people。汉语“一个警察”“一个人”直接加量词就行，英语却要换一个词。staff 也一样：一个人是 a member of staff（一名员工），不说 a staff，表示员工时也没有 staffs 这个形式。data（数据）和 media（媒体）原本是拉丁语的复数；现在大多用单数谓语（The data shows...），在科学文体里也用复数。两种都对。"
+        ],
+        "examples": [
+          {
+            "id": "b2-collective-nouns-1",
+            "text": "The police are looking for the driver.",
+            "translation": "警方正在寻找那名司机。",
+            "focus": "are",
+            "distractors": [
+              "is",
+              "was"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-collective-nouns-2",
+            "text": "People are very friendly here.",
+            "translation": "这里的人很友好。",
+            "focus": "are",
+            "distractors": [
+              "is",
+              "does"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-collective-nouns-3",
+            "text": "A police officer stopped me on the motorway.",
+            "translation": "一名警察在高速公路上把我拦了下来。",
+            "focus": "police officer",
+            "distractors": [
+              "police",
+              "polices"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-collective-nouns-4",
+            "text": "The team are in the changing room. They're getting changed.",
+            "translation": "队员们在更衣室里，他们正在换衣服。",
+            "focus": "They're",
+            "distractors": [
+              "It's",
+              "He's"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-collective-nouns-5",
+            "text": "The company was founded in 1950 by two brothers.",
+            "translation": "这家公司是两兄弟在 1950 年创办的。",
+            "focus": "was",
+            "distractors": [
+              "are",
+              "is"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-collective-nouns-6",
+            "text": "Every family has its own traditions.",
+            "translation": "每个家庭都有自己的传统。",
+            "focus": "has",
+            "distractors": [
+              "have",
+              "are having"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-collective-nouns-7",
+            "text": "Two members of staff are off sick today.",
+            "translation": "今天有两名员工请病假。",
+            "focus": "members of staff",
+            "distractors": [
+              "staffs",
+              "staff's",
+              "stuffs"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "team",
+          "family",
+          "government",
+          "staff",
+          "company",
+          "police",
+          "people",
+          "data",
+          "media"
+        ]
+      }
+    }
+  ]
+}

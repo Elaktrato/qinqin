@@ -20,6 +20,13 @@
    "passPercent": 75
   }
  },
+ "grammarLanguages": {
+  "ms-grammar": {
+   "de": "ms-grammar-de",
+   "hr": "ms-grammar-hr",
+   "zh": "ms-grammar-zh"
+  }
+ },
  "sections": [
   {
    "id": "ms-start",

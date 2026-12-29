@@ -24,7 +24,14 @@
  },
  "grammarLanguages": {
   "en-grammar-de": {
-   "hr": "en-grammar-hr"
+   "es": "en-grammar-es",
+   "fr": "en-grammar-fr",
+   "hr": "en-grammar-hr",
+   "ja": "en-grammar-ja",
+   "ko": "en-grammar-ko",
+   "pt": "en-grammar-pt",
+   "ru": "en-grammar-ru",
+   "zh": "en-grammar-zh"
   }
  },
  "sections": [

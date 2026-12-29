@@ -1,0 +1,1162 @@
+{
+  "level": {
+    "id": "sounds"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "영어 읽기: 철자와 IPA",
+      "lesson": {
+        "id": "sounds-reading-ipa",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "영어 읽기: 철자와 발음 기호(IPA)",
+        "summary": "영어 철자는 발음을 잘 알려 주지 않아요: though, through, cough는 전혀 다르게 소리 나요. 그래서 앱은 발음 레슨의 모든 예문에 영국식 발음을 IPA로 빗금 사이에 보여 줘요. ː는 긴 모음 뒤에, ˈ는 강세가 있는 음절 앞에 붙어요.",
+        "pattern": [
+          "though /ðəʊ/, through /θɹuː/, cough /kɒf/: 같은 철자, 전혀 다른 소리",
+          "ː = 긴 모음: sheep /ʃiːp/; ˈ는 강세 있는 음절 앞: mother /ˈmʌðə/",
+          "익혀 둘 기호: æ ʌ ɒ ə ɜː θ ð ŋ w ɹ; 미국식 발음에는 US 표시가 붙어요"
+        ],
+        "body": [
+          "한글은 몇 가지 발음 규칙만 알면 처음 보는 단어도 거의 맞게 읽을 수 있어요. 영어는 그렇지 않아요. 철자는 500여 년 전의 발음을 보여 주는데, 그 뒤로 발음이 크게 바뀌었기 때문이에요. 같은 ough라도 though(하지만)에서는 /əʊ/, through(~을 지나서)에서는 /uː/, cough(기침)에서는 /ɒf/, enough(충분한)에서는 /ʌf/로 소리 나요. 거꾸로 한 소리를 여러 가지로 쓰기도 해요. /ʌ/는 cup(컵), mother(어머니), country(나라)에 모두 들어 있어요. 그러니 새 단어를 배울 때는 발음도 함께 익히고 철자만 믿지 마세요. 영어 단어를 한글로 적어 외우는 것도 피하는 게 좋아요. ‘씽크’, ‘데스크’처럼 적으면 한국어에 없는 소리가 한국어 소리로 바뀌고, 자음 뒤에 원래 없는 ‘으’가 붙어요.",
+          "그래서 앱은 발음 레슨의 모든 예문에 IPA(국제 음성 기호)로 발음을 보여 줘요. 앱 사전과 같은 방식으로 두 빗금 사이에 적어요. 기준은 영국 표준 영어예요(흔히 RP, Received Pronunciation이라고 하는 잉글랜드 남부의 중립적인 발음). 자주 쓰는 기호가 두 개 있어요. ː는 모음을 길게 만들어요: ship(배) /ʃɪp/은 짧은 i, sheep(양) /ʃiːp/은 긴 i예요. 한국어 표준 발음에도 장단의 구별이 있지만 지금은 대부분의 사람이 구별하지 않아요. 영어에서는 길이가 단어를 가르므로 꼭 지켜야 해요. 위쪽 세로선 ˈ는 강세가 있는 음절 앞에 붙어요: mother /ˈmʌðə/는 앞을, weekend(주말) /ˌwiːkˈɛnd/는 영국 영어에서 뒤를 세게 말해요. 아래쪽 세로선 ˌ는 그보다 약한 보조 강세예요. 문장 속에서 한 음절짜리 짧은 단어에는 보통 강세를 받을 때만 ˈ가 붙어요.",
+          "몇몇 기호는 처음 볼 거예요. /æ/는 ‘애’보다 입을 훨씬 크게 벌려 거의 ‘아’에 가까운 소리예요: cat(고양이) /kæt/. /ʌ/는 ‘어’와 ‘아’ 사이의 짧은 소리예요: cup /kʌp/. /ɒ/는 입술을 둥글게 하고 입을 크게 벌린 짧은 ‘오’예요: hot(뜨거운) /hɒt/. /ə/는 슈와(schwa)라고 하는데, 힘을 빼고 짧고 약하게 내는 ‘어’ 비슷한 소리로 영어에서 가장 많이 쓰이는 모음이에요. /ɜː/는 ‘어’와 ‘으’ 사이의 긴 소리로, 입술을 둥글게 하지 않아요: bird(새) /bɜːd/. /θ/와 /ð/는 혀를 이 사이에 두고 내는 두 가지 th 소리예요: think(생각하다) /θɪŋk/, this(이것) /ðɪs/. /ŋ/는 ‘강’의 받침 ㅇ과 같은 소리이고, 뒤에 g 소리를 붙이지 않아요. /w/는 입술을 둥글게 모았다가 바로 다음 모음으로 넘어가는 소리로, ‘와’, ‘워’의 앞부분과 비슷해요. /ɹ/는 영어 r로, 한국어 ㄹ과 달리 혀가 입천장에 닿지 않아요. 이 소리들은 대부분 이 단계에 따로 레슨이 있어요.",
+          "미국 영어는 많은 단어에서 다르게 소리 나고, 영화나 인터넷에서 자주 듣게 될 거예요. 앱이 미국식 발음을 보여 줄 때는 US 표시가 붙어요. 영국 영어에서 glass(유리잔)는 긴 /ɑː/로 /ɡlɑːs/이고, 미국 영어에서는 /æ/로 소리 나요. 또 영국 사람은 모음 뒤의 r을 뒤에 모음이 오지 않는 한 발음하지 않아요: water(물)는 끝에 r 없이 /ˈwɔːtə/예요. 이 앱의 발음 기호는 US 표시가 없으면 언제나 영국식이에요."
+        ],
+        "words": [
+          "through",
+          "though",
+          "cough",
+          "enough",
+          "mother",
+          "glass",
+          "water"
+        ],
+        "examples": [
+          {
+            "id": "sounds-reading-ipa-1",
+            "text": "We walked through the park.",
+            "reading": "/wiː ˈwɔːkt θɹuː ðə ˈpɑːk/",
+            "translation": "우리는 공원을 가로질러 걸어갔어요.",
+            "focus": "through",
+            "distractors": [
+              "throw",
+              "threw"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-2",
+            "text": "I've got a bad cough.",
+            "reading": "/aɪv ˈɡɒt ə ˈbæd ˈkɒf/",
+            "translation": "기침이 심해요.",
+            "focus": "cough",
+            "distractors": [
+              "coff",
+              "cought"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-3",
+            "text": "It was cold, though.",
+            "reading": "/ɪt wəz ˈkəʊld ðəʊ/",
+            "translation": "그래도 추웠어요.",
+            "focus": "though",
+            "distractors": [
+              "through",
+              "thought"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-4",
+            "text": "My mother comes on Sundays.",
+            "reading": "/maɪ ˈmʌðə ˈkʌmz ɒn ˈsʌndeɪz/",
+            "translation": "어머니는 일요일마다 오세요.",
+            "focus": "mother",
+            "distractors": [
+              "muther",
+              "mather"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-5",
+            "text": "Thank you for the photos.",
+            "reading": "/ˈθæŋk juː fə ðə ˈfəʊtəʊz/",
+            "translation": "사진 고마워요.",
+            "focus": "Thank",
+            "distractors": [
+              "Sank",
+              "Tank"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-6",
+            "text": "She's learning German.",
+            "reading": "/ʃiːz ˈlɜːnɪŋ ˈd͡ʒɜːmən/",
+            "translation": "그녀는 독일어를 배우고 있어요.",
+            "focus": "learning",
+            "distractors": [
+              "lerning",
+              "leaning"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-7",
+            "text": "We had a lovely weekend.",
+            "reading": "/wiː ˈhæd ə ˈlʌvli ˌwiːkˈɛnd/",
+            "translation": "우리는 즐거운 주말을 보냈어요.",
+            "focus": "weekend",
+            "distractors": [
+              "weakend",
+              "wiikend"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-8",
+            "text": "Can I have a glass of water?",
+            "reading": "/kən aɪ hæv ə ˈɡlɑːs əv ˈwɔːtə/",
+            "translation": "물 한 잔 주시겠어요?",
+            "focus": "glass",
+            "distractors": [
+              "grass",
+              "glas"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "두 가지 th 소리",
+      "lesson": {
+        "id": "sounds-th",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "두 가지 th 소리: think의 /θ/와 this의 /ð/",
+        "summary": "영어 th에는 두 소리가 있어요: think, three, bath의 무성음 /θ/와 this, the, mother의 유성음 /ð/예요. 둘 다 혀끝을 이 사이에 두고 내요. ㅅ, ㅆ, ㄷ 같은 소리로 바꾸면 다른 단어가 되기 쉬워요: think가 sink가 돼요.",
+        "pattern": [
+          "/θ/ 무성음: think, three, bath; /ð/ 유성음: this, the, mother, then",
+          "혀끝을 윗니와 아랫니 사이에 살짝 두고 그 위로 바람을 내보내요",
+          "s, z, f, t, d로 바꾸지 않기: think/sink, three/tree, then/den, thin/fin"
+        ],
+        "body": [
+          "th는 한국어 화자가 가장 어려워하는 소리로 잘 알려져 있어요. 한국어에는 이런 소리가 없기 때문이에요. 하지만 만드는 법은 간단해요. 혀끝을 윗니와 아랫니 사이에 힘을 빼고 두거나 윗니 뒤쪽에 대고, 혀와 이 사이로 바람을 내보내요. 혀가 조금 보여도 괜찮아요. 성대를 울리지 않으면(무성음) /θ/가 나요: think(생각하다) /θɪŋk/, three(셋) /θɹiː/, bath(욕조) /bɑːθ/. 성대를 울려 웅웅 소리가 나게 하면(유성음) /ð/가 나요: this(이것) /ðɪs/, the(정관사) /ðə/, mother(어머니) /ˈmʌðə/. 목에 손가락을 대 보세요. /ð/에서는 떨림이 느껴지고 /θ/에서는 느껴지지 않아요.",
+          "어떤 th인지는 철자로 알 수 없지만, 대략적인 규칙이 있어요. 짧고 자주 쓰는 기능어에는 /ð/가 있어요: the, this, that(저것, 그것), they(그들), then(그때, 그다음에), there(거기), with(~와 함께). 두 모음 사이에서도 보통 /ð/예요: mother, father(아버지), brother(형제), weather(날씨). 나머지 단어는 대부분 /θ/예요. 특히 단어 첫머리에서 그래요: think, three, thin(얇은, 묽은), thank(감사하다). 단어 끝도 그래요: bath, month(달), north(북쪽). 헷갈리면 앱의 발음 기호를 확인하세요.",
+          "한국어 화자는 /θ/를 ㅅ이나 ㅆ으로, /ð/를 ㄷ으로 바꾸기 쉬워요. 외래어 표기도 think를 ‘싱크’, mother를 ‘마더’로 적지요. 그러면 think는 sink(가라앉다, 싱크대)가 되고, thin은 sin(죄)이 되고, then은 den(굴)이 돼요. I think so(그런 것 같아요) 대신 I sink so라고 하는 것이 대표적인 실수예요. three를 ‘쓰리’라고 하면 영어에 없는 sree처럼 들리고, t로 바꾸면 tree(나무)가 돼요. f로 바꾸면 thin이 fin(지느러미)이 돼요. 모두 피해야 해요. think와 sink, three와 tree, then과 den, thin과 fin을 천천히 번갈아 말해 보고, th에서 혀가 정말 이에 닿는지 확인하세요.",
+          "잉글랜드 일부 지역의 원어민은 th 대신 f와 v를 써서 think를 fink처럼 말하기도 해요. 하지만 이것은 사투리로 여겨지므로 따라 할 본보기가 아니에요. /θ/와 /ð/를 깨끗하게 내면 훨씬 자연스럽게 들리고, 듣는 사람이 think인지 sink인지 짐작할 필요도 없어요."
+        ],
+        "words": [
+          "think",
+          "three",
+          "thin",
+          "bath",
+          "this",
+          "mother",
+          "then"
+        ],
+        "examples": [
+          {
+            "id": "sounds-th-1",
+            "text": "I think it's going to rain.",
+            "reading": "/aɪ ˈθɪŋk ɪts ˈɡəʊɪŋ tə ˈɹeɪn/",
+            "translation": "비가 올 것 같아요.",
+            "focus": "think",
+            "distractors": [
+              "sink",
+              "fink",
+              "tink"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-th-2",
+            "text": "We've got three children.",
+            "reading": "/wiːv ɡɒt ˈθɹiː ˈt͡ʃɪldɹən/",
+            "translation": "우리는 아이가 셋 있어요.",
+            "focus": "three",
+            "distractors": [
+              "tree",
+              "sree"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-th-3",
+            "text": "This is my mother.",
+            "reading": "/ˈðɪs ɪz maɪ ˈmʌðə/",
+            "translation": "이분은 제 어머니예요.",
+            "focus": "mother",
+            "distractors": [
+              "mudder",
+              "muzzer"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-th-4",
+            "text": "The bath is full of water.",
+            "reading": "/ðə ˈbɑːθ ɪz ˈfʊl əv ˈwɔːtə/",
+            "translation": "욕조에 물이 가득 차 있어요.",
+            "focus": "bath",
+            "distractors": [
+              "bass",
+              "baff"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-th-5",
+            "text": "We had dinner, and then we watched a film.",
+            "reading": "/wiː hæd ˈdɪnəɹ ən ˈðɛn wiː ˈwɒt͡ʃt ə ˈfɪlm/",
+            "translation": "우리는 저녁을 먹고 나서 영화를 봤어요.",
+            "focus": "then",
+            "distractors": [
+              "den",
+              "zen"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-th-6",
+            "text": "The soup is too thin.",
+            "reading": "/ðə ˈsuːp ɪz tuː ˈθɪn/",
+            "translation": "수프가 너무 묽어요.",
+            "focus": "thin",
+            "distractors": [
+              "fin",
+              "sin",
+              "tin"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-th-7",
+            "text": "I think the sink is blocked.",
+            "reading": "/aɪ ˈθɪŋk ðə ˈsɪŋk ɪz ˈblɒkt/",
+            "translation": "싱크대가 막힌 것 같아요.",
+            "focus": "think",
+            "distractors": [
+              "sink",
+              "fink"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "w, v와 영어 r",
+      "lesson": {
+        "id": "sounds-w-v-r",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "w, v와 영어 r",
+        "summary": "영어 /w/는 입술을 둥글게 모아 짧은 ‘우’처럼 내고(wine, we), /v/는 윗니를 아랫입술에 대고 내요(vine, very). r /ɹ/는 혀가 입천장에 닿지 않는 소리예요. 영국 영어에서는 모음 뒤의 r을 발음하지 않지만(car, hard), 뒤에 모음이 오면 r이 살아나요.",
+        "pattern": [
+          "/w/ 둥근 입술, 이는 닿지 않음: wine, we, west; /v/ 윗니를 아랫입술에: vine, very, vest",
+          "/ɹ/: 혀끝을 들되 어디에도 닿지 않게; ㄹ처럼 혀를 튕기거나 붙이지 않기",
+          "모음 뒤 r은 소리 없음: car /kɑː/, hard /hɑːd/; 모음 앞에서는 r: far away /ˈfɑːɹ əˈweɪ/"
+        ],
+        "body": [
+          "영어 /w/는 짧은 ‘우’가 바로 다음 모음으로 미끄러지는 소리로, 한국어 ‘와’, ‘워’, ‘웨’의 앞부분과 비슷해요. 뽀뽀할 때처럼 입술을 둥글게 모았다가 벌리세요. 이는 입술에 닿지 않아요. we(우리) /wiː/, wine(와인) /waɪn/, west(서쪽) /wɛst/가 이렇게 소리 나요. 반면 /v/는 한국어에 없는 소리예요. f를 낼 때처럼 윗니를 아랫입술에 가볍게 대고 성대를 울려요: very(매우) /ˈvɛɹi/, vine(포도나무) /vaɪn/, vest(러닝셔츠, 속옷) /vɛst/. 한국어 화자는 v를 ㅂ으로 바꾸기 쉬워요. 외래어 표기도 very를 ‘베리’, vest를 ‘베스트’로 적지요. 그러면 very는 berry(딸기류 열매)처럼, vest는 best(가장 좋은)처럼 들려요. w와 v를 서로 바꿔도 다른 단어가 돼요: wine과 vine, west와 vest. 또 would, woman, wood처럼 /ʊ/나 /uː/ 앞의 w를 빼고 ‘우드’, ‘우먼’처럼 말하기 쉬운데, 입술을 먼저 둥글게 모았다가 풀어야 해요. 거울 앞에서 연습해 보세요. w에서는 이가 보이지 않고, v에서는 윗니가 아랫입술 위에 보여요.",
+          "영어 r, 발음 기호로 /ɹ/는 한국어 ㄹ과 달라요. ㄹ은 ‘노래’처럼 모음 사이에서는 혀끝으로 입천장을 한 번 튕기고, ‘물’처럼 받침에서는 혀끝을 윗잇몸에 붙여요. 영어 /ɹ/는 혀끝을 윗니 뒤 입천장 쪽으로 들어 올리되 어디에도 닿지 않게 하고, 입술을 살짝 둥글게 모아요. 그러면 부드럽고 모음에 가까운 소리가 나요: red(빨간) /ɹɛd/, rain(비) /ɹeɪn/, very /ˈvɛɹi/. 혀끝이 윗잇몸에 닿으면 l이 되어 red가 led(lead의 과거형)처럼 들려요. 입술을 ‘우’ 모양으로 살짝 모으고 시작하면 도움이 돼요.",
+          "영국 영어에서는 뒤에 모음이 올 때만 r을 발음해요. 모음 뒤에서 자음이나 쉼 앞에 오면 r은 소리 나지 않고, 대신 앞의 모음이 길어지는 경우가 많아요: car(자동차) /kɑː/, hard(힘든, 딱딱한) /hɑːd/, more(더) /mɔː/, work(일) /wɜːk/. 외래어 ‘카드’(card), ‘파크’(park)에 r 소리가 없는 것과 비슷해요. 하지만 다음 단어가 모음으로 시작하면 r이 다시 살아나 두 단어를 이어 줘요: far(먼)만 말하면 /fɑː/이지만 far away(멀리 떨어진)는 /ˈfɑːɹ əˈweɪ/예요. 이것을 linking r(연결의 r)이라고 해요. 미국 영어에서는 car, hard처럼 어디서나 r을 발음해요. 미국 영어로는 맞지만, 이 앱이 보여 주는 영국식 발음은 아니에요."
+        ],
+        "words": [
+          "wine",
+          "vine",
+          "west",
+          "very",
+          "car",
+          "far",
+          "more",
+          "hard"
+        ],
+        "examples": [
+          {
+            "id": "sounds-w-v-r-1",
+            "text": "Would you like a glass of wine?",
+            "reading": "/wʊd juː ˈlaɪk ə ˈɡlɑːs əv ˈwaɪn/",
+            "translation": "와인 한 잔 드실래요?",
+            "focus": "wine",
+            "distractors": [
+              "vine",
+              "vain"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-2",
+            "text": "We were very tired.",
+            "reading": "/wiː wə ˈvɛɹi ˈtaɪəd/",
+            "translation": "우리는 아주 피곤했어요.",
+            "focus": "very",
+            "distractors": [
+              "wery",
+              "fery"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-3",
+            "text": "She lives in the west of England.",
+            "reading": "/ʃiː ˈlɪvz ɪn ðə ˈwɛst əv ˈɪŋɡlənd/",
+            "translation": "그녀는 잉글랜드 서부에 살아요.",
+            "focus": "west",
+            "distractors": [
+              "vest",
+              "vets"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-4",
+            "text": "We went for a walk in the rain.",
+            "reading": "/wiː ˈwɛnt fəɹ ə ˈwɔːk ɪn ðə ˈɹeɪn/",
+            "translation": "우리는 빗속을 산책했어요.",
+            "focus": "went",
+            "distractors": [
+              "vent",
+              "want"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-5",
+            "text": "It was a hard day at work.",
+            "reading": "/ɪt wəz ə ˈhɑːd ˈdeɪ ət ˈwɜːk/",
+            "translation": "회사에서 힘든 하루였어요.",
+            "focus": "hard",
+            "distractors": [
+              "had",
+              "heart"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-6",
+            "text": "I'll have a bit more.",
+            "reading": "/aɪl ˈhæv ə ˈbɪt ˈmɔː/",
+            "translation": "조금 더 먹을게요.",
+            "focus": "more",
+            "distractors": [
+              "mow",
+              "mower"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-7",
+            "text": "Is it far away?",
+            "reading": "/ɪz ɪt ˈfɑːɹ əˈweɪ/",
+            "translation": "거기 멀어요?",
+            "focus": "far",
+            "distractors": [
+              "for",
+              "fur"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-8",
+            "text": "My brother's car is red.",
+            "reading": "/maɪ ˈbɹʌðəz ˈkɑːɹ ɪz ˈɹɛd/",
+            "translation": "제 남동생 차는 빨간색이에요.",
+            "focus": "red",
+            "distractors": [
+              "led",
+              "wed"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "짧은 모음과 긴 모음",
+      "lesson": {
+        "id": "sounds-vowels",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "짧은 모음과 긴 모음: ship과 sheep",
+        "summary": "영어에는 음색이 다르고 흔히 길이도 다른 모음 짝이 많아요: ship/sheep, full/fool, cat/cut/cart, bed/bad, hot/heart, 그리고 bird의 긴 /ɜː/예요. 서로 바꾸면 다른 단어가 돼요. 철자만으로는 어떤 모음인지 알 수 없어요.",
+        "pattern": [
+          "ship /ɪ/ – sheep /iː/; full /ʊ/ – fool /uː/; bed /ɛ/ – bad /æ/",
+          "cat /æ/ – cut /ʌ/ – cart /ɑː/; hot /ɒ/ – heart /ɑː/; bird /ɜː/",
+          "길이와 음색이 함께 바뀌어요: /ɪ/는 /iː/보다 입이 더 열리고 힘이 빠져요"
+        ],
+        "body": [
+          "한국어 표준 발음에도 눈(신체)과 눈ː(내리는 눈)처럼 모음의 길이 구별이 있지만, 지금은 대부분의 사람이 구별하지 않아요. 영어에서는 이 차이가 중요하고, 짝도 더 많아요. 게다가 길이만이 아니라 음색(소리의 빛깔)도 함께 바뀌어요. ship(배) /ʃɪp/의 짧은 /ɪ/는 힘을 빼고 입을 조금 더 연 ‘이’로, ‘에’ 쪽으로 약간 가까워요. sheep(양) /ʃiːp/의 긴 /iː/는 입꼬리를 옆으로 당기고 길게 내는 ‘이’예요. 마찬가지로 full(가득 찬) /fʊl/의 /ʊ/는 입술에 힘을 빼고 짧게 내는 ‘우’이고, fool(바보) /fuːl/의 /uː/는 입술을 둥글게 내밀고 길게 내는 ‘우’예요. 두 짝을 각각 ‘쉽’, ‘풀’ 하나로 똑같이 말하면 듣는 사람이 어느 단어인지 짐작해야 해요.",
+          "더 어려운 것은 a 계열의 소리예요. 한국어 ‘아’, ‘애’, ‘어’만으로는 다 구별할 수 없어요. cat(고양이) /kæt/와 bad(나쁜) /bæd/의 /æ/는 ‘애’를 말하면서 입을 아래로 크게 벌려 거의 ‘아’에 가깝게 내요. cut(자르다) /kʌt/와 cup(컵) /kʌp/의 /ʌ/는 ‘어’와 ‘아’ 사이의 짧은 소리로, 턱에 힘을 빼요. cart(수레) /kɑːt/와 heart(심장) /hɑːt/의 /ɑː/는 입 안쪽에서 길게 내는 깊은 ‘아’예요. 여기에 hot(뜨거운) /hɒt/의 /ɒ/가 있어요. 입술을 살짝 둥글게 한 짧은 ‘오’로, ‘아’에 가까워요. ‘핫’처럼 말하면 미국식에 가까워져요. 또 한국어 화자는 대부분 ‘애’와 ‘에’를 구별하지 않아서 bad와 bed(침대) /bɛd/를 똑같이 말하기 쉬워요. bad는 입을 크게, bed는 작게 벌리세요.",
+          "bird(새) /bɜːd/, work(일), learn(배우다)의 긴 모음 /ɜː/는 한국어에 없어요. ‘어’와 ‘으’ 사이의 소리를 입술을 둥글게 하지 않고 길게 내요. 철자에 r이 있어도 r은 발음하지 않아요. bird를 ‘버드’처럼 짧게 말하면 /ʌ/로 들려 bud(꽃봉오리)에 가까워져요.",
+          "이 모음들은 철자를 믿지 마세요. /iː/는 sheep, sea(바다), people(사람들), machine(기계)에, /ʌ/는 cut, son(아들), blood(피)에, /ɜː/는 bird, word(단어), heard(들었다), turn(돌리다)에 있어요. sea /siː/를 한국어 ‘시’처럼 말하면 she처럼 들리기 쉬워요. ‘시’의 ㅅ은 혀가 입천장 쪽으로 올라가 sh에 가까운 소리가 되기 때문이에요. 새 단어는 발음 기호를 보고, 짝을 소리 내어 번갈아 말해 보세요: ship과 sheep, full과 fool, cat, cut, cart. 스스로 구별해서 말할 수 있으면 듣기도 더 잘 돼요."
+        ],
+        "words": [
+          "ship",
+          "sheep",
+          "full",
+          "fool",
+          "cat",
+          "cut",
+          "cart",
+          "bad",
+          "hot",
+          "heart",
+          "bird"
+        ],
+        "examples": [
+          {
+            "id": "sounds-vowels-1",
+            "text": "I said ship, not sheep.",
+            "reading": "/aɪ ˈsɛd ˈʃɪp nɒt ˈʃiːp/",
+            "translation": "양이 아니라 배라고 했어요.",
+            "focus": "ship",
+            "distractors": [
+              "sheep",
+              "shep"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-2",
+            "text": "The sheep are in the field.",
+            "reading": "/ðə ˈʃiːp əɹ ɪn ðə ˈfiːld/",
+            "translation": "양들이 들판에 있어요.",
+            "focus": "sheep",
+            "distractors": [
+              "ship",
+              "shape"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-3",
+            "text": "This bottle is full.",
+            "reading": "/ðɪs ˈbɒtl̩ ɪz ˈfʊl/",
+            "translation": "이 병은 가득 차 있어요.",
+            "focus": "full",
+            "distractors": [
+              "fool",
+              "fall"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-4",
+            "text": "Don't be a fool!",
+            "reading": "/ˈdəʊnt bi ə ˈfuːl/",
+            "translation": "바보같이 굴지 마!",
+            "focus": "fool",
+            "distractors": [
+              "full",
+              "fall"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-5",
+            "text": "Can you cut the bread?",
+            "reading": "/kən juː ˈkʌt ðə ˈbɹɛd/",
+            "translation": "빵 좀 잘라 줄래요?",
+            "focus": "cut",
+            "distractors": [
+              "cat",
+              "curt"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-6",
+            "text": "I had a bad day.",
+            "reading": "/aɪ hæd ə ˈbæd ˈdeɪ/",
+            "translation": "안 좋은 하루였어요.",
+            "focus": "bad",
+            "distractors": [
+              "bed",
+              "bud"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-7",
+            "text": "It's too hot in here.",
+            "reading": "/ɪts tuː ˈhɒt ɪn ˈhɪə/",
+            "translation": "여기 안이 너무 더워요.",
+            "focus": "hot",
+            "distractors": [
+              "heart",
+              "hat",
+              "hut"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-8",
+            "text": "The birds are singing.",
+            "reading": "/ðə ˈbɜːdz ə ˈsɪŋɪŋ/",
+            "translation": "새들이 지저귀고 있어요.",
+            "focus": "birds",
+            "distractors": [
+              "boards",
+              "buds"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "단어 끝의 유성음",
+      "lesson": {
+        "id": "sounds-final-voicing",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "단어 끝의 유성음: dog는 dock이 아니에요",
+        "summary": "영어에서는 b, d, g, v, z가 단어 끝에서도 유성음이에요: dog는 dock이 아니고, eyes는 ice가 아니고, prize는 price가 아니에요. 이때 앞의 모음이 더 길어요. 받침처럼 소리를 막아 버리면 다른 단어처럼 들리고, 뒤에 ‘으’를 붙이면 음절이 하나 늘어요.",
+        "pattern": [
+          "단어 끝도 유성음: dog /dɒɡ/ – dock /dɒk/, bad /bæd/ – bat /bæt/",
+          "eyes /aɪz/ – ice /aɪs/, prize /pɹaɪz/ – price /pɹaɪs/, of /ɒv/ – off /ɒf/",
+          "유성 자음 앞의 모음은 더 길어요: bad가 bat보다 길어요; 끝에 ‘으’를 붙이지 않기"
+        ],
+        "body": [
+          "한국어 받침의 ㄱ, ㄷ, ㅂ은 소리를 막기만 하고 터뜨리지 않으며, 유성음과 무성음의 구별도 없어요. 그래서 한국어 화자는 영어 단어 끝의 b, d, g를 받침처럼 막아 버리거나(dog를 ‘독’), 반대로 뒤에 ‘으’를 붙여 음절을 하나 더 만들어요(dog를 ‘도그’). z와 v는 한국어에 아예 없어서 ‘즈’, ‘브’로 바꾸기도 쉬워요. 영어에는 마지막 소리만 다른 단어가 많아요: dog(개) /dɒɡ/와 dock(부두) /dɒk/, bad(나쁜) /bæd/와 bat(박쥐, 배트) /bæt/, eyes(눈, 복수) /aɪz/와 ice(얼음) /aɪs/, prize(상) /pɹaɪz/와 price(가격) /pɹaɪs/, leave(떠나다) /liːv/와 leaf(잎) /liːf/. 끝을 d 대신 t, z 대신 s로 말하면 상대는 다른 단어를 들어요.",
+          "귀에 가장 중요한 단서는 마지막 자음 자체보다 그 앞의 모음이에요. 유성음 앞에서는 모음이 확실히 길어요. bad의 모음은 bat보다 길고, eyes의 /aɪ/는 ice보다 길어요. 끝 자음은 부드럽게 성대를 울리되 지나치지 않게 내요. 슈와를 덧붙여 ‘도그’처럼 말하지 마세요. 이렇게 연습해 보세요. 모음을 여유 있게 길게 말하고, 끝까지 성대를 울린 채 b, d, g, v, z로 부드럽게 끝내요. 그다음 짧고 단단하게 끝나는 짝 단어와 비교해요.",
+          "of(~의) /ɒv/도 여기에 속해요. 끝을 무성음으로 말하면 off(꺼진, 떨어져) /ɒf/라는 다른 단어가 돼요. ‘오브’처럼 ‘으’를 붙여도 안 돼요. 복수형도 bags(가방들) /bæɡz/와 eyes처럼 /z/로 끝나는 경우가 많아요. 이것은 어미 -s와 -ed 레슨에서 더 다뤄요. /z/는 ㅈ이 아니라 s를 성대를 울리며 내는 소리예요. 문장 마지막 단어는 특히 끝이 약해지기 쉬우니 더 신경 쓰세요."
+        ],
+        "words": [
+          "dog",
+          "dock",
+          "bad",
+          "bat",
+          "eye",
+          "ice",
+          "prize",
+          "price",
+          "leave",
+          "leaf"
+        ],
+        "examples": [
+          {
+            "id": "sounds-final-voicing-1",
+            "text": "The dog is barking.",
+            "reading": "/ðə ˈdɒɡ ɪz ˈbɑːkɪŋ/",
+            "translation": "개가 짖고 있어요.",
+            "focus": "dog",
+            "distractors": [
+              "dock",
+              "dok"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-voicing-2",
+            "text": "I said bad, not bat.",
+            "reading": "/aɪ ˈsɛd ˈbæd nɒt ˈbæt/",
+            "translation": "bat이 아니라 bad라고 했어요.",
+            "focus": "bad",
+            "distractors": [
+              "bat",
+              "badt"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-voicing-3",
+            "text": "My eyes are tired.",
+            "reading": "/maɪ ˈaɪz ə ˈtaɪəd/",
+            "translation": "눈이 피곤해요.",
+            "focus": "eyes",
+            "distractors": [
+              "ice",
+              "eye"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-voicing-4",
+            "text": "He won first prize.",
+            "reading": "/hiː ˈwʌn ˈfɜːst ˈpɹaɪz/",
+            "translation": "그는 일등상을 탔어요.",
+            "focus": "prize",
+            "distractors": [
+              "price",
+              "praise"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-voicing-5",
+            "text": "We must leave at ten.",
+            "reading": "/wiː məst ˈliːv ət ˈtɛn/",
+            "translation": "우리는 열 시에 출발해야 해요.",
+            "focus": "leave",
+            "distractors": [
+              "leaf",
+              "leef"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-voicing-6",
+            "text": "I've got two bags.",
+            "reading": "/aɪv ɡɒt ˈtuː ˈbæɡz/",
+            "translation": "가방이 두 개 있어요.",
+            "focus": "bags",
+            "distractors": [
+              "backs",
+              "baks"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-voicing-7",
+            "text": "Stop! The lights are red.",
+            "reading": "/ˈstɒp ðə ˈlaɪts ə ˈɹɛd/",
+            "translation": "멈춰요! 빨간불이에요.",
+            "focus": "red",
+            "distractors": [
+              "ret",
+              "rat"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "어미 -s와 -ed 발음하기",
+      "lesson": {
+        "id": "sounds-endings",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "어미 -s와 -ed를 바르게 발음하기",
+        "summary": "어미 -s(복수, 3인칭 단수)는 무성음 뒤에서 /s/(cats), 유성음 뒤에서 /z/(dogs), 치찰음 뒤에서 /ɪz/(buses, watches)로 소리 나요. -ed는 /t/(walked), /d/(played), t와 d 뒤에서는 /ɪd/(wanted)예요. 음절이 하나 느는 것은 /ɪz/와 /ɪd/뿐이에요.",
+        "pattern": [
+          "-s: p t k f θ 뒤 /s/ (cats, works), 유성음 뒤 /z/ (dogs, plays), s z ʃ ʒ t͡ʃ d͡ʒ 뒤 /ɪz/",
+          "-ed: p k f s ʃ t͡ʃ 뒤 /t/ (walked), 유성음 뒤 /d/ (played), t와 d 뒤 /ɪd/",
+          "음절이 느는 것은 /ɪz/와 /ɪd/뿐: buses, wanted; walked는 1음절"
+        ],
+        "body": [
+          "어미 -s는 명사의 복수형(cats, 고양이들)과 현재 시제 3인칭 단수 동사(he works, 그는 일해요)에 붙어요. 한국어 동사는 주어에 따라 모양이 바뀌지 않아서 이 -s를 빠뜨리기 쉬워요. 철자는 거의 늘 같지만 발음은 세 가지이고, 바로 앞의 마지막 소리에 따라 정해져요. p, t, k, f, /θ/ 같은 무성음 뒤에서는 /s/예요: cats /kæts/, works /wɜːks/. b, d, g, v, ð, l, m, n, ŋ이나 모음 같은 유성음 뒤에서는 /z/예요: dogs(개들) /dɒɡz/, plays(놀다, 연주하다) /pleɪz/. 쉿 하는 소리인 치찰음 /s z ʃ ʒ t͡ʃ d͡ʒ/ 뒤에서는 모음이 하나 생겨 /ɪz/가 돼요: buses(버스들) /ˈbʌsɪz/, watches(보다; 손목시계들) /ˈwɒt͡ʃɪz/, boxes(상자들) /ˈbɒksɪz/. 한국어 화자에게는 /z/가 어려워요. dogs를 ‘도그스’라고 하면 음절이 늘고 끝도 /s/가 돼요. 끝까지 성대를 울리세요.",
+          "어미 -ed는 과거 시제(past simple)와 규칙동사의 과거분사를 만들어요. 이것도 같은 원리로 세 가지로 발음해요. t를 뺀 무성음 뒤에서는 /t/예요: walked(걸었다) /wɔːkt/, watched(보았다) /wɒt͡ʃt/. d를 뺀 유성음 뒤에서는 /d/예요: played(놀았다) /pleɪd/, lived(살았다) /lɪvd/. t와 d 뒤에서만 모음이 생겨 음절이 하나 늘어요: wanted(원했다) /ˈwɒntɪd/, needed(필요했다) /ˈniːdɪd/.",
+          "한국어 화자가 가장 많이 하는 실수는 자음 뒤에 ‘으’를 넣거나 철자의 e를 읽어서 음절을 늘리는 거예요. walked를 ‘워크드’, played를 ‘플레이드’처럼 말하면 틀려요. walked는 /wɔːkt/로 한 음절이고, played도 /pleɪd/로 한 음절이에요. e는 소리 나지 않아요. 음절이 느는 것은 t와 d 뒤의 /ɪd/, 치찰음 뒤의 /ɪz/뿐이에요. box(상자)와 boxes를 짝으로 기억하세요: 한 음절과 두 음절이에요. 그리고 어미를 절대 빼먹지 마세요. 어미에 뜻이 담겨 있기 때문에 he work, we walk yesterday는 틀린 문장이에요."
+        ],
+        "words": [
+          "work",
+          "dog",
+          "watch",
+          "bus",
+          "box",
+          "walk",
+          "play",
+          "need"
+        ],
+        "examples": [
+          {
+            "id": "sounds-endings-1",
+            "text": "He works in a bank.",
+            "reading": "/hiː ˈwɜːks ɪn ə ˈbæŋk/",
+            "translation": "그는 은행에서 일해요.",
+            "focus": "works",
+            "distractors": [
+              "work",
+              "workes"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-2",
+            "text": "My dogs love the park.",
+            "reading": "/maɪ ˈdɒɡz ˈlʌv ðə ˈpɑːk/",
+            "translation": "우리 개들은 공원을 정말 좋아해요.",
+            "focus": "dogs",
+            "distractors": [
+              "dog",
+              "dogz"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-3",
+            "text": "He watches TV every evening.",
+            "reading": "/hiː ˈwɒt͡ʃɪz ˌtiːˈviː ˈɛvɹi ˈiːvnɪŋ/",
+            "translation": "그는 매일 저녁 텔레비전을 봐요.",
+            "focus": "watches",
+            "distractors": [
+              "watch",
+              "watchs"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-4",
+            "text": "The buses are late.",
+            "reading": "/ðə ˈbʌsɪz ə ˈleɪt/",
+            "translation": "버스들이 늦어요.",
+            "focus": "buses",
+            "distractors": [
+              "bus",
+              "buss"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-5",
+            "text": "We walked home yesterday.",
+            "reading": "/wiː ˈwɔːkt ˈhəʊm ˈjɛstədeɪ/",
+            "translation": "우리는 어제 집까지 걸어갔어요.",
+            "focus": "walked",
+            "distractors": [
+              "walk",
+              "walks"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-6",
+            "text": "They played tennis last night.",
+            "reading": "/ðeɪ ˈpleɪd ˈtɛnɪs lɑːst ˈnaɪt/",
+            "translation": "그들은 어젯밤에 테니스를 쳤어요.",
+            "focus": "played",
+            "distractors": [
+              "play",
+              "plays"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-7",
+            "text": "Last year we needed a bigger flat.",
+            "reading": "/lɑːst ˈjɪə wiː ˈniːdɪd ə ˈbɪɡə ˈflæt/",
+            "translation": "작년에 우리는 더 큰 집이 필요했어요.",
+            "focus": "needed",
+            "distractors": [
+              "need",
+              "needs"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-8",
+            "text": "I can carry one box, but not ten boxes.",
+            "reading": "/aɪ kən ˈkæɹi ˈwʌn ˈbɒks bət ˈnɒt ˈtɛn ˈbɒksɪz/",
+            "translation": "상자 하나는 들 수 있지만 열 개는 못 들어요.",
+            "focus": "boxes",
+            "distractors": [
+              "box",
+              "boxs"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "강세, 슈와, 약형",
+      "lesson": {
+        "id": "sounds-stress-schwa",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "강세, 슈와(schwa), 약형",
+        "summary": "영어에서 두 음절 이상인 단어에는 주강세가 하나 있고(ˈphotograph, phoˈtography), 강세 없는 모음은 흔히 슈와 /ə/가 돼요. a, the, to, of, and, can, for, was 같은 작은 단어는 문장 속에서 약형(/tə/, /əv/, /ən/, /kən/)으로 소리 나고, 강세가 있거나 문장 끝에 올 때만 강형을 써요.",
+        "pattern": [
+          "단어마다 주강세 하나: ˈphotograph /ˈfəʊtəˌɡɹɑːf/, phoˈtography /fəˈtɒɡɹəfi/",
+          "강세 없으면 흔히 /ə/; 약형: to /tə/, of /əv/, and /ən/, can /kən/, for /fə/, was /wəz/",
+          "강세가 있거나 문장 끝이면 강형: Yes, I can. /ˈkæn/; Who are you waiting for? /ˈfɔː/"
+        ],
+        "body": [
+          "두 음절 이상인 영어 단어에는 주강세가 꼭 하나 있어요. 그 음절은 다른 음절보다 더 크고 길고 높게 소리 나요. 강세의 위치는 철자로 알 수 없고, 관련된 단어끼리도 옮겨 다녀요: photograph(사진) /ˈfəʊtəˌɡɹɑːf/는 첫 음절, photography(사진술, 사진학) /fəˈtɒɡɹəfi/는 둘째 음절, photographer(사진작가)도 둘째 음절에 강세가 있어요. 단어마다 강세도 함께 익히세요. 발음 기호에서는 ˈ가 강세 있는 음절 앞에 붙어요. 표준 한국어에는 단어마다 정해진 강세가 없고, 음절을 거의 같은 세기와 길이로 말해요. 그래서 한국어 화자는 영어의 모든 음절을 고르게 말하기 쉬워요. 세 음절인 photograph를 외래어 ‘포토그래프’처럼 다섯 음절로 고르게 말하면 원어민은 알아듣기 어려워요.",
+          "영어의 특징은 강세 없는 음절에서 일어나는 일이에요. 그 모음은 대부분 슈와 /ə/, 곧 힘을 빼고 짧고 약하게 내는 ‘어’ 비슷한 소리가 돼요. photograph와 photography를 보세요. 첫 o가 강세가 있느냐 없느냐에 따라 한 번은 /əʊ/, 한 번은 /ə/예요. about(~에 대해) /əˈbaʊt/의 a, mother /ˈmʌðə/의 er도 슈와예요. 한국어는 강세 없는 모음을 약하게 줄이지 않아서, 한국어 화자는 모든 모음을 또렷하게 말하는 데 익숙해요. 영어를 그렇게 말하면 뚝뚝 끊기고 한 글자씩 읽는 것처럼 들려요.",
+          "작은 기능어도 보통 문장에서는 강세 없이 말하고, 슈와가 들어간 약형을 써요: a(부정관사) /ə/, the(정관사) /ðə/, to(~로) /tə/, of(~의) /əv/, and(그리고) /ən/, can(~할 수 있다) /kən/, for(~을 위해) /fə/, was(~였다) /wəz/. 그래서 a cup of tea(차 한 잔)는 /ə ˈkʌp əv ˈtiː/, fish and chips(피시 앤드 칩스) /ˈfɪʃ ən ˈt͡ʃɪps/, I'm going to the station(역에 가는 길이에요) /aɪm ˈɡəʊɪŋ tə ðə ˈsteɪʃn̩/처럼 소리 나요. 이것은 웅얼거림이 아니라 아주 정상적이고 바른 영어예요. of를 ‘오브’, and를 ‘앤드’처럼 또박또박 말하지 마세요. 강세 있는 내용어가 리듬을 이끌고, 그 사이의 작은 단어는 빠르고 가볍게 말해요. 한국어에는 관사가 없어서 a와 the가 낯설겠지만, 말할 때는 /eɪ/, /ðiː/처럼 힘주지 말고 짧고 약하게 내세요.",
+          "모음을 온전히 내는 강형은 그 단어에 강세가 있거나 문장 끝에 올 때 써요. Can you swim?(수영할 수 있어요?)에는 /kæn/으로 Yes, I can.이라고 대답하고, Who are you waiting for?(누구를 기다리고 있어요?)에서는 문장 끝의 for가 /fɔː/예요. 어떤 단어를 강조할 때도 강형이 돼요: I can do it, but I don't want to(할 수는 있지만 하고 싶지 않아요)에서는 can에 강세가 있어요. 글자는 그대로이고, 차이는 발음에서만 드러나요."
+        ],
+        "words": [
+          "photograph",
+          "photography",
+          "to",
+          "of",
+          "and",
+          "can",
+          "for"
+        ],
+        "examples": [
+          {
+            "id": "sounds-stress-schwa-1",
+            "text": "I'm going to the station.",
+            "reading": "/aɪm ˈɡəʊɪŋ tə ðə ˈsteɪʃn̩/",
+            "translation": "역에 가는 길이에요.",
+            "focus": "to",
+            "distractors": [
+              "too",
+              "two"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-schwa-2",
+            "text": "A cup of tea, please.",
+            "reading": "/ə ˈkʌp əv ˈtiː ˈpliːz/",
+            "translation": "차 한 잔 주세요.",
+            "focus": "of",
+            "distractors": [
+              "off",
+              "a"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-schwa-3",
+            "text": "Fish and chips for two.",
+            "reading": "/ˈfɪʃ ən ˈt͡ʃɪps fə ˈtuː/",
+            "translation": "피시 앤드 칩스 2인분 주세요.",
+            "focus": "and",
+            "distractors": [
+              "an",
+              "end"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-schwa-4",
+            "text": "Yes, I can.",
+            "reading": "/ˈjɛs aɪ ˈkæn/",
+            "translation": "네, 할 수 있어요.",
+            "focus": "can",
+            "distractors": [
+              "can't",
+              "kan"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-schwa-5",
+            "text": "Who are you waiting for?",
+            "reading": "/ˈhuː ə juː ˈweɪtɪŋ ˈfɔː/",
+            "translation": "누구를 기다리고 있어요?",
+            "focus": "for",
+            "distractors": [
+              "four",
+              "fore"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-schwa-6",
+            "text": "Here's a photograph of my family.",
+            "reading": "/ˈhɪəz ə ˈfəʊtəˌɡɹɑːf əv maɪ ˈfæməli/",
+            "translation": "이게 우리 가족 사진이에요.",
+            "focus": "photograph",
+            "distractors": [
+              "photography",
+              "fotograf"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-schwa-7",
+            "text": "She's studying photography.",
+            "reading": "/ʃiːz ˈstʌdiɪŋ fəˈtɒɡɹəfi/",
+            "translation": "그녀는 사진학을 공부하고 있어요.",
+            "focus": "photography",
+            "distractors": [
+              "photograph",
+              "fotografy"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

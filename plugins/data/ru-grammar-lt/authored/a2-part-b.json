@@ -1,0 +1,2155 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 16,
+      "label": "Veikslas: eigos ir įvykio",
+      "lesson": {
+        "id": "a2-aspect",
+        "level": "a2",
+        "title": "Veikslas: eigos ir įvykio (де́лать / сде́лать)",
+        "summary": "Dauguma rusų veiksmažodžių sudaro poras. Eigos veikslas (де́лать) reiškia procesą, įprotį ar patį veiksmą, o įvykio veikslas (сде́лать) reiškia vieną baigtą veiksmą su rezultatu ir neturi esamojo laiko.",
+        "pattern": [
+          "eigos veikslas: де́лать, чита́ть, писа́ть (procesas, kartojimas, pats veiksmas)",
+          "įvykio veikslas: сде́лать, прочита́ть, написа́ть (vienas baigtas veiksmas su rezultatu)",
+          "я пишу́ (rašau) / я напишу́ (parašysiu): įvykio veikslas neturi esamojo laiko"
+        ],
+        "body": [
+          "Veikslą turi ir lietuvių kalba: rašyti ir parašyti, daryti ir padaryti, skaityti ir perskaityti. Rusų kalboje jis dar svarbesnis. Beveik kiekvienas veiksmažodis yra arba eigos veikslo (veiksmas vyksta ar kartojasi), arba įvykio veikslo (veiksmas baigtas, yra rezultatas), ir dauguma jų sudaro poras su ta pačia reikšme: де́лать / сде́лать (daryti, padaryti), чита́ть / прочита́ть (skaityti, perskaityti), писа́ть / написа́ть (rašyti, parašyti), смотре́ть / посмотре́ть (žiūrėti, pažiūrėti). Labai dažnai įvykio veikslo veiksmažodis yra tas pats eigos veikslo veiksmažodis su priešdėliu, kaip ir lietuviškai. Kartais vietoj to keičiasi priesaga (реша́ть / реши́ть, spręsti, išspręsti), o kai kurios labai dažnos poros atrodo visai skirtingai ir jas tiesiog reikia išmokti: покупа́ть / купи́ть (pirkti, nupirkti), говори́ть / сказа́ть (sakyti, pasakyti; говори́ть reikšme „kalbėti“ tokios poros neturi), брать / взять (imti, paimti). Žodynuose paprastai pirmas pateikiamas eigos veikslas. Nuo šiol naujus veiksmažodžius mokykis poromis, nes tau prireiks abiejų.",
+          "Eigos veikslą vartok procesui (kas nors vyksta), pasikartojančiam ar įprastam veiksmui ir pačiam veiksmui, kai rezultatas nesvarbus: Я чита́ю (Skaitau), Ка́ждый ве́чер я смотрю́ но́вости, Я люблю́ писа́ть пи́сьма. Įvykio veikslą vartok vienam baigtam veiksmui su rezultatu: Я хочу́ прочита́ть э́ту кни́гу за неде́лю (perskaityti iki galo per savaitę). Po хоте́ть, мочь, на́до ar ну́жно renkiesi pagal prasmę: Мне на́до ка́ждый день чита́ть (įprotis), bet Мне на́до прочита́ть э́тот текст (vienas tekstas, iki galo). Po люби́ть, kuris kalba apie įpročius ir pačią veiklą, eina eigos veikslas: Я люблю́ писа́ть, ne написа́ть. Po начина́ть / нача́ть (pradėti) ir конча́ть / ко́нчить (baigti) taip pat visada eina eigos veikslo bendratis (bendratis yra neasmenuojama forma, dažniausiai su -ть, kaip lietuviška su -ti): Я на́чал чита́ть, ne прочита́ть. Lietuviškai irgi sakome „pradėjau skaityti“, o ne „pradėjau perskaityti“.",
+          "Įvykio veikslo veiksmažodžiai neturi esamojo laiko, nes baigtas rezultatas negali vykti dabar. Kai juos asmenuoji, gauni būsimąjį laiką: я сде́лаю (padarysiu), я напишу́ (parašysiu), она́ прочита́ет (ji perskaitys). Čia lietuviams lengva suklysti: lietuviškai „parašau“ yra esamasis laikas, o rusiškas я напишу́ reiškia tik „parašysiu“. Tai paaiškina kontrastinį pavyzdį. Į klausimą Что ты сейча́с де́лаешь? (Ką dabar veiki?) atsakai eigos veikslu: Я пишу́ письмо́ (Rašau laišką). Я напишу́ письмо́ reiškia „Parašysiu laišką“, todėl į klausimą neatsako. Tas pats su veiksmu, kuris vis dar tęsiasi: sakiniui А́нна уже́ час чита́ет кни́гу reikia eigos veikslo. Eigos veikslas turi ir būsimąjį laiką, sudaromą su бу́ду: я бу́ду писа́ть (rašysiu, kaip procesą ar įprotį). Lietuviškai būsimasis laikas sudaromas be pagalbinio veiksmažodžio, todėl бу́ду lengva pavartoti ne vietoje. Įsimink: бу́ду niekada nestatomas prieš įvykio veikslą. Sakoma я напишу́ arba я бу́ду писа́ть, bet ne я бу́ду написа́ть."
+        ],
+        "examples": [
+          {
+            "id": "a2-aspect-1",
+            "text": "Я люблю писать письма.",
+            "reading": "Я люблю́ писа́ть пи́сьма.",
+            "translation": "Mėgstu rašyti laiškus.",
+            "focus": "писать",
+            "distractors": [
+              "написать",
+              "пишу",
+              "напишу"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-2",
+            "text": "Каждый вечер я смотрю новости.",
+            "reading": "Ка́ждый ве́чер я смотрю́ но́вости.",
+            "translation": "Kiekvieną vakarą žiūriu žinias.",
+            "focus": "смотрю",
+            "distractors": [
+              "посмотрю",
+              "посмотреть",
+              "смотреть"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-3",
+            "text": "Анна уже час читает книгу.",
+            "reading": "А́нна уже́ час чита́ет кни́гу.",
+            "translation": "Ana jau valandą skaito knygą.",
+            "focus": "читает",
+            "distractors": [
+              "прочитает",
+              "прочитать",
+              "читать"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-4",
+            "text": "Я хочу прочитать эту книгу за неделю.",
+            "reading": "Я хочу́ прочита́ть э́ту кни́гу за неде́лю.",
+            "translation": "Noriu perskaityti šią knygą per savaitę.",
+            "focus": "прочитать",
+            "distractors": [
+              "читать",
+              "прочитаю",
+              "прочитал"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-5",
+            "text": "Я напишу тебе завтра.",
+            "reading": "Я напишу́ тебе́ за́втра.",
+            "translation": "Parašysiu tau rytoj.",
+            "focus": "напишу",
+            "distractors": [
+              "буду написать",
+              "написал",
+              "написать"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-6",
+            "text": "— Что ты сейчас делаешь? — Я пишу письмо.",
+            "reading": "— Что ты сейча́с де́лаешь? — Я пишу́ письмо́.",
+            "translation": "— Ką dabar veiki? — Rašau laišką.",
+            "focus": "пишу",
+            "distractors": [
+              "напишу",
+              "написать"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "Veikslas būtajame laike",
+      "lesson": {
+        "id": "a2-aspect-past",
+        "level": "a2",
+        "title": "Veikslas būtajame laike: чита́л ar прочита́л",
+        "summary": "Būtajame laike eigos veikslas (чита́л) įvardija veiksmą, procesą ar įprotį, o įvykio veikslas (прочита́л) sako, kad vienas veiksmas buvo baigtas su rezultatu. Pasirinkti padeda tokie žodžiai kaip ка́ждый день ar за час.",
+        "pattern": [
+          "Я чита́л кни́гу. (skaičiau, kažkada esu skaitęs) / Я прочита́л кни́гу. (perskaičiau)",
+          "ка́ждый день, ча́сто, до́лго, весь ве́чер → eigos v.; за час, наконе́ц → įvykio v. (vienam kartui)",
+          "Она́ прочита́ла письмо́ и позвони́ла ма́ме. (įvykiai vienas po kito: įvykio veikslas)"
+        ],
+        "body": [
+          "Abu veikslai būtąjį laiką sudaro vienodai, su -л, -ла, -ло, -ли: чита́л ir прочита́л, де́лала ir сде́лала. Skiriasi reikšmė, beveik kaip lietuviškai „skaičiau“ ir „perskaičiau“. Я чита́л кни́гу pasako, ką veikei, arba tiesiog kad kažkada esi ją skaitęs; nepasako, ar perskaitei iki galo. Я прочита́л кни́гу sako, kad veiksmas baigtas: knyga perskaityta. Kai klausi apie pačią veiklą, vartok eigos veikslą: Что ты де́лал вчера́? (Ką veikei vakar?). Atsakydamas įvykio veikslą vartok tam, ką užbaigei: Я написа́л письмо́ (Parašiau laišką, jis baigtas).",
+          "Kai kurie žodžiai rodo į eigos veikslą. Kartojimas: ка́ждый день, ча́сто, обы́чно, всегда́, иногда́ (В де́тстве я ча́сто чита́л ска́зки). Trukmė, kiek laiko kas tęsėsi: до́лго, весь ве́чер, два часа́ (Мы весь ве́чер смотре́ли фи́льмы). Kiti žodžiai rodo į įvykio veikslą: за час ar за два дня (per kiek laiko veiksmas buvo užbaigtas) ir наконе́ц (pagaliau). Bet jei veiksmas kartojosi, laimi kartojimas, net ir su за час: Ка́ждый день он де́лал э́ту рабо́ту за час. Su vienu kartu, pavyzdžiui вчера́ ar в суббо́ту, paklausk savęs, ar turi omenyje rezultatą: Вчера́ я прочита́л статью́ (perskaičiau ją), bet Вчера́ я чита́л статью́ (tai veikiau; gal ir nebaigiau).",
+          "Pasakojime įvykių grandinei, kai vienas veiksmas eina po kito, reikia įvykio veikslo, nes kiekvienas veiksmas baigiasi prieš prasidedant kitam: Макси́м поза́втракал и позвони́л дру́гу. Dviem veiksmams, vykusiems tuo pačiu metu, reikia eigos veikslo: Ма́ма гото́вила у́жин, а па́па чита́л. Kontrastinis pavyzdys rodo dažniausią klaidą. Lietuviškai galima pasakyti ir „kasdien paruošdavo pamokas“, su priešdėliu, todėl kyla noras rinktis сде́лала. Bet ка́ждый день reiškia, kad veiksmas kartojosi, o kartojimui reikia eigos veikslo: Ка́ждый день А́нна де́лала уро́ки. Gera atrama: jei lietuviškai tinka būtasis dažninis laikas (darydavo, skaitydavo), rusiškai beveik visada reikia eigos veikslo. Įvykio veikslą palik vienam konkrečiam kartui su rezultatu: Вчера́ А́нна сде́лала уро́ки за час."
+        ],
+        "examples": [
+          {
+            "id": "a2-aspect-past-1",
+            "text": "Вчера Иван сделал эту работу за час.",
+            "reading": "Вчера́ Ива́н сде́лал э́ту рабо́ту за час.",
+            "translation": "Vakar Ivanas padarė šį darbą per valandą.",
+            "focus": "сделал",
+            "distractors": [
+              "делал",
+              "сделать",
+              "сделала"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-past-2",
+            "text": "В детстве я часто читал сказки.",
+            "reading": "В де́тстве я ча́сто чита́л ска́зки.",
+            "translation": "Vaikystėje dažnai skaitydavau pasakas.",
+            "focus": "читал",
+            "distractors": [
+              "прочитал",
+              "прочитать",
+              "читаю"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-past-3",
+            "text": "Вчера мы весь вечер смотрели фильмы.",
+            "reading": "Вчера́ мы весь ве́чер смотре́ли фи́льмы.",
+            "translation": "Vakar visą vakarą žiūrėjome filmus.",
+            "focus": "смотрели",
+            "distractors": [
+              "посмотрели",
+              "смотреть",
+              "смотрел"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-past-4",
+            "text": "Максим позавтракал и сразу позвонил другу.",
+            "reading": "Макси́м поза́втракал и сра́зу позвони́л дру́гу.",
+            "translation": "Maksimas papusryčiavo ir iš karto paskambino draugui.",
+            "focus": "позвонил",
+            "distractors": [
+              "звонил",
+              "позвонить",
+              "позвонила"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-past-5",
+            "text": "Мария долго писала письмо и наконец его написала.",
+            "reading": "Мари́я до́лго писа́ла письмо́ и наконе́ц его́ написа́ла.",
+            "translation": "Marija ilgai rašė laišką ir pagaliau jį parašė.",
+            "focus": "написала",
+            "distractors": [
+              "писала",
+              "написать",
+              "написал"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-past-6",
+            "text": "Каждый день Анна делала уроки.",
+            "reading": "Ка́ждый день А́нна де́лала уро́ки.",
+            "translation": "Ana kasdien ruošdavo pamokas.",
+            "focus": "делала",
+            "distractors": [
+              "сделала",
+              "сделать",
+              "сделал"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "Veikslas būsimajame laike",
+      "lesson": {
+        "id": "a2-aspect-future",
+        "level": "a2",
+        "title": "Veikslas būsimajame laike: бу́ду чита́ть ir прочита́ю",
+        "summary": "Rusiškai apie ateitį kalbama dviem būdais. Бу́ду + eigos veikslo bendratis reiškia procesą ar įprotį, o įvykio veikslo veiksmažodis su esamojo laiko galūnėmis reiškia vieną baigtą veiksmą: прочита́ю (perskaitysiu).",
+        "pattern": [
+          "бу́ду, бу́дешь, бу́дет… + eigos veikslo bendratis: я бу́ду чита́ть",
+          "įvykio veikslo veiksmažodis su esamojo laiko galūnėmis = būsimasis laikas: я прочита́ю, ты прочита́ешь",
+          "niekada бу́ду + įvykio veikslas: прочита́ю, ne бу́ду прочита́ть"
+        ],
+        "body": [
+          "Būsimąjį laiką su бу́ду jau žinai: я бу́ду рабо́тать (dirbsiu). Jis sudaromas tik iš eigos veikslo veiksmažodžių. Įvykio veikslo veiksmažodis neturi esamojo laiko, todėl galūnės, kurias kiti veiksmažodžiai turi esamajame laike, jam suteikia būsimojo laiko reikšmę: я прочита́ю, ты прочита́ешь, они́ прочита́ют (perskaitysiu, perskaitysi, perskaitys). Galūnės tos pačios, kurias žinai iš esamojo laiko: сде́лать (padaryti) duoda я сде́лаю, мы сде́лаем; написа́ть duoda я напишу́, ты напи́шешь; позвони́ть duoda я позвоню́, ты позвони́шь; купи́ть duoda я куплю́, ты ку́пишь.",
+          "Rinkis бу́ду + eigos veikslą, kai veiksmą matai kaip procesą, kaip tai, kas truks kurį laiką, ar kaip tai, ką darysi vėl ir vėl: За́втра я бу́ду весь день отдыха́ть (Rytoj visą dieną ilsėsiuosi). Ле́том я бу́ду ка́ждый день пла́вать (Vasarą kasdien plaukiosiu). Vartok jį ir tada, kai tiesiog sakai, ką veiksi, negalvodamas apie rezultatą: Что ты бу́дешь де́лать ве́чером? — Бу́ду смотре́ть фильм (Ką veiksi vakare? Žiūrėsiu filmą). Rinkis įvykio veikslą, kai pažadi ar planuoji vieną baigtą veiksmą su rezultatu: Я позвоню́ тебе́ ве́чером (Paskambinsiu tau vakare). Я куплю́ хлеб (Nupirksiu duonos). Klausimams, kada kas bus padaryta, paprastai reikia įvykio veikslo: Когда́ ты сде́лаешь дома́шнее зада́ние? (Kada padarysi namų darbus?)",
+          "Lietuviškai abiem atvejais vartojamas paprastas būsimasis laikas (rašysiu, parašysiu). Rusiškai бу́ду tinka tik eigos veikslui, todėl бу́ду прочита́ть ar бу́ду сказа́ть visada yra klaida: бу́ду niekada nejungiamas su įvykio veikslo bendratimi. Kiti spąstai: прочита́ю atrodo kaip esamasis laikas (lietuviškai „perskaitau“), bet reiškia „perskaitysiu“; tam, ką darai dabar, reikia eigos veikslo, я чита́ю. Palygink kontrastinę porą: Весь ве́чер я бу́ду писа́ть письмо́ (Visą vakarą rašysiu laišką: procesas, gal ir nebaigsiu) ir За́втра я напишу́ тебе́ письмо́ (Rytoj parašysiu tau laišką, ir jis bus baigtas). Abu sakiniai teisingi, tik atsako į skirtingus klausimus: ką veiksi? ir ar bus padaryta?"
+        ],
+        "examples": [
+          {
+            "id": "a2-aspect-future-1",
+            "text": "Я прочитаю эту книгу в субботу.",
+            "reading": "Я прочита́ю э́ту кни́гу в суббо́ту.",
+            "translation": "Šią knygą perskaitysiu šeštadienį.",
+            "focus": "прочитаю",
+            "distractors": [
+              "прочитать",
+              "прочитаешь",
+              "буду прочитать"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-future-2",
+            "text": "Вечером я буду смотреть фильм.",
+            "reading": "Ве́чером я бу́ду смотре́ть фильм.",
+            "translation": "Vakare žiūrėsiu filmą.",
+            "focus": "смотреть",
+            "distractors": [
+              "посмотреть",
+              "смотрю",
+              "смотрел"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-future-3",
+            "text": "Я позвоню тебе завтра.",
+            "reading": "Я позвоню́ тебе́ за́втра.",
+            "translation": "Paskambinsiu tau rytoj.",
+            "focus": "позвоню",
+            "distractors": [
+              "позвонить",
+              "позвонил",
+              "буду позвонить"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-future-4",
+            "text": "Когда ты сделаешь домашнее задание?",
+            "reading": "Когда́ ты сде́лаешь дома́шнее зада́ние?",
+            "translation": "Kada padarysi namų darbus?",
+            "focus": "сделаешь",
+            "distractors": [
+              "сделаю",
+              "будешь сделать",
+              "сделать"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-future-5",
+            "text": "Летом мы будем жить на даче.",
+            "reading": "Ле́том мы бу́дем жить на да́че.",
+            "translation": "Vasarą gyvensime vasarnamyje.",
+            "focus": "жить",
+            "distractors": [
+              "пожить",
+              "живём",
+              "жили"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-future-6",
+            "text": "Весь вечер я буду писать письмо.",
+            "reading": "Весь ве́чер я бу́ду писа́ть письмо́.",
+            "translation": "Visą vakarą rašysiu laišką.",
+            "focus": "писать",
+            "distractors": [
+              "написать",
+              "пишу",
+              "писал"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-future-7",
+            "text": "Завтра я напишу тебе письмо.",
+            "reading": "За́втра я напишу́ тебе́ письмо́.",
+            "translation": "Rytoj parašysiu tau laišką.",
+            "focus": "напишу",
+            "distractors": [
+              "написать",
+              "написал",
+              "буду написать"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "Kaip sudaromos veikslo poros",
+      "lesson": {
+        "id": "a2-aspect-pairs",
+        "level": "a2",
+        "title": "Kaip sudaromos veikslo poros: писа́ть — написа́ть, дава́ть — дать, брать — взять",
+        "summary": "Dauguma rusų veiksmažodžių sudaro poras su viena reikšme: eigos ir įvykio veikslo. Įvykio veikslas gali gauti priešdėlį (написа́ть), poros nariai gali skirtis priesaga (дава́ть — дать) arba būti du skirtingi veiksmažodžiai (брать — взять).",
+        "pattern": [
+          "priešdėlis: писа́ть — написа́ть, чита́ть — прочита́ть, де́лать — сде́лать",
+          "kita priesaga: дава́ть — дать, встава́ть — встать, расска́зывать — рассказа́ть, покупа́ть — купи́ть (išimtis)",
+          "skirtingi veiksmažodžiai: брать — взять, говори́ть — сказа́ть, класть — положи́ть"
+        ],
+        "body": [
+          "Veikslo pora yra du veiksmažodžiai su viena reikšme: eigos veikslo procesui ar pasikartojančiam veiksmui, įvykio veikslo vienam baigtam veiksmui. Dažniausiai įvykio veikslas sudaromas pridedant priešdėlį, kaip ir lietuviškai: писа́ть — написа́ть (rašyti, parašyti), чита́ть — прочита́ть (skaityti, perskaityti), де́лать — сде́лать (daryti, padaryti), смотре́ть — посмотре́ть (žiūrėti, pažiūrėti), звони́ть — позвони́ть (skambinti, paskambinti), гото́вить — пригото́вить (gaminti, pagaminti). Taisyklės, kurį priešdėlį gauna veiksmažodis, nėra, o rusiškas priešdėlis dažnai nesutampa su lietuvišku (прочита́ть, bet perskaityti), todėl abu veiksmažodžius mokykis kartu, kaip vieną žodyno įrašą. Ne kiekvienas priešdėlis tik sudaro įvykio veikslą: переписа́ть reiškia „perrašyti“, o подписа́ть „pasirašyti“. Tai nauji veiksmažodžiai, ne писа́ть poros nariai, lygiai kaip lietuviškas „perrašyti“ nėra „rašyti“ pora.",
+          "Antrojo tipo poros nariai skiriasi dalimi prieš -ть (priesaga), ir eigos veikslo veiksmažodis paprastai ilgesnis: дава́ть — дать (duoti), встава́ть — встать (keltis, atsikelti), расска́зывать — рассказа́ть (pasakoti, papasakoti), пока́зывать — показа́ть (rodyti, parodyti). Esamajame laike дава́ть ir встава́ть praranda -ва-: я даю́, ты даёшь, они́ даю́т; я встаю́, ты встаёшь, они́ встаю́т. Dažnai įvykio veikslo veiksmažodis yra tas, kuris turi и: реша́ть — реши́ть (spręsti, išspręsti), отвеча́ть — отве́тить (atsakinėti, atsakyti). Покупа́ть — купи́ть (pirkti, nupirkti) yra netaisyklinga pora. Atsargiai: покупа́ть prasideda по-, kaip посмотре́ть, bet čia по- nėra įvykio veikslo priešdėlis; покупа́ть yra eigos veikslas, o jo įvykio veikslas yra купи́ть. Kelios poros yra tiesiog du skirtingi veiksmažodžiai: брать — взять (imti, paimti), говори́ть — сказа́ть (sakyti, pasakyti; говори́ть reikšme „kalbėti“ su сказа́ть poros nesudaro), класть — положи́ть (dėti, padėti). Kai kurie įvykio veikslo veiksmažodžiai turi savitas formas: дать duoda я дам, ты дашь; взять duoda я возьму́, ты возьмёшь.",
+          "Stebėk kirtį, kuris poroje gali pasislinkti: расска́зывать, bet рассказа́ть, пока́зывать, bet показа́ть, отвеча́ть, bet отве́тить. Tada stebėk, kurį poros narį renkiesi. Abu veiksmažodžiai nėra keičiami vienas kitu, o su обы́чно, ча́сто ar ка́ждый день reikia eigos veikslo: Обы́чно я покупа́ю проду́кты по суббо́там (Paprastai produktus perku šeštadieniais). Čia kyla noras rinktis trumpesnį veiksmažodį, bet куплю́ yra įvykio veikslo būsimasis laikas, „nupirksiu“, ir įpročiui netinka. Po начина́ть / нача́ть (pradėti), зака́нчивать / зако́нчить (baigti) ir перестава́ть / переста́ть (liautis, nustoti) taip pat reikia eigos veikslo bendraties: Я на́чал писа́ть письмо́ (Pradėjau rašyti laišką), niekada на́чал написа́ть; Я зако́нчил рабо́тать в шесть (Baigiau dirbti šeštą)."
+        ],
+        "examples": [
+          {
+            "id": "a2-aspect-pairs-1",
+            "text": "Завтра я дам тебе книгу.",
+            "reading": "За́втра я дам тебе́ кни́гу.",
+            "translation": "Rytoj duosiu tau knygą.",
+            "focus": "дам",
+            "distractors": [
+              "дать",
+              "давать",
+              "дал"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-pairs-2",
+            "text": "Каждое утро я встаю в семь часов.",
+            "reading": "Ка́ждое у́тро я встаю́ в семь часо́в.",
+            "translation": "Kiekvieną rytą keliuosi septintą valandą.",
+            "focus": "встаю",
+            "distractors": [
+              "встать",
+              "вставать",
+              "встал"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-pairs-3",
+            "text": "Он взял мою ручку.",
+            "reading": "Он взял мою́ ру́чку.",
+            "translation": "Jis paėmė mano rašiklį.",
+            "focus": "взял",
+            "distractors": [
+              "взять",
+              "брать",
+              "взяла"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-pairs-4",
+            "text": "Мама рассказала нам интересную историю.",
+            "reading": "Ма́ма рассказа́ла нам интере́сную исто́рию.",
+            "translation": "Mama papasakojo mums įdomią istoriją.",
+            "focus": "рассказала",
+            "distractors": [
+              "рассказать",
+              "рассказал",
+              "рассказывать"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-pairs-5",
+            "text": "Я хочу купить новый телефон.",
+            "reading": "Я хочу́ купи́ть но́вый телефо́н.",
+            "translation": "Noriu nusipirkti naują telefoną.",
+            "focus": "купить",
+            "distractors": [
+              "куплю",
+              "покупаю",
+              "купил"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-pairs-6",
+            "text": "Я начал писать письмо.",
+            "reading": "Я на́чал писа́ть письмо́.",
+            "translation": "Pradėjau rašyti laišką.",
+            "focus": "писать",
+            "distractors": [
+              "написать",
+              "пишу",
+              "написал"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-pairs-7",
+            "text": "Обычно я покупаю продукты по субботам.",
+            "reading": "Обы́чно я покупа́ю проду́кты по суббо́там.",
+            "translation": "Paprastai produktus perku šeštadieniais.",
+            "focus": "покупаю",
+            "distractors": [
+              "куплю",
+              "купил",
+              "покупать"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "Liepiamoji nuosaka",
+      "lesson": {
+        "id": "a2-imperative",
+        "level": "a2",
+        "title": "Liepiamoji nuosaka: чита́й(те), говори́(те), сядь(те)",
+        "summary": "Liepiamoji nuosaka vartojama prašymams, patarimams ir kvietimams. Ją sudarai iš они́ formos (esamojo laiko, o įvykio veikslo veiksmažodžių būsimojo), pridedi -те mandagumui ar keliems žmonėms, o veikslą renkiesi pagal prašymo pobūdį.",
+        "pattern": [
+          "они́ formos kamienas baigiasi balse → + й: чита́ют → чита́й, чита́йте",
+          "priebalsis + и, jei я forma kirčiuota galūnėje: говоря́т (говорю́) → говори́(те); ку́пят (куплю́) → купи́(те)",
+          "priebalsis + ь, jei я forma kirčiuota kamiene: ся́дут (ся́ду) → сядь, ся́дьте"
+        ],
+        "body": [
+          "Paimk veiksmažodžio они́ formą ir atmesk galūnę. Jei kamienas dabar baigiasi balse, pridėk й: чита́ют → чита́й (skaityk), де́лают → де́лай (daryk), отдыха́ют → отдыха́й (ilsėkis). Jei baigiasi priebalsiu, o я forma kirčiuota galūnėje, pridėk и: говоря́т → говори́ (kalbėk), пи́шут (я пишу́) → пиши́ (rašyk), смо́трят (я смотрю́) → смотри́ (žiūrėk), ку́пят (я куплю́) → купи́ (nupirk). Jei baigiasi priebalsiu, o я forma kirčiuota kamiene, pridėk ь: ся́дут (я ся́ду) → сядь (atsisėsk), гото́вят (я гото́влю) → гото́вь (gamink). Tada pridėk -те mandagumui ar kalbėdamas keliems žmonėms, panašiai kaip lietuviškai skaityk virsta skaitykite: чита́йте, говори́те, ся́дьте. Atsargiai: говори́те reiškia ir „kalbėkite!“, ir „(jūs) kalbate“; lietuviškai šios formos skiriasi, rusiškai ne. Kartais jas skiria tik kirtis: купи́те (nupirkite!), bet вы ку́пите (jūs nupirksite), смотри́те (žiūrėkite!), bet вы смо́трите (jūs žiūrite). Veiksmažodžiai su -ся po balsės baigiasi -сь: сади́сь, сади́тесь (sėskis, sėskitės); po й ar ь lieka -ся: одева́йся (renkis), не волну́йся (nesijaudink), гото́вься (ruoškis). Veiksmažodžiai su -ава́ть liepiamojoje nuosakoje atgauna -ва-, nors esamajame laike jį praranda: встава́ть (встаю́т) → встава́й (kelkis), дава́ть (даю́т) → дава́й (duok). Po dviejų priebalsių galūnė yra и, net jei kirčiuotas kamienas: по́мнят (я по́мню) → по́мни (atsimink). Kelias formas išmok atmintinai: дай (duok, iš įvykio veikslo дать), ешь (valgyk), пей (gerk, iš пить), будь, бу́дьте (būk, būkite), kaip Бу́дьте добры́… (Būkite malonus…).",
+          "Kurį veikslą rinktis? Vienam konkrečiam prašymui ar patarimui apie vieną konkretų veiksmą vartok įvykio veikslą: Позвони́ мне, пожа́луйста, ве́чером (Paskambink man vakare, prašau). Купи́те, пожа́луйста, молоко́ (Nupirkite pieno, prašom). Посмотри́те э́тот фильм (Pažiūrėkite šį filmą). Eigos veikslą vartok bendriems patarimams apie įpročius (Чита́йте ка́ждый день, Skaitykite kasdien), kai sakai, kaip žmogus turėtų daryti tai, ką jau daro (Говори́те, пожа́луйста, поме́дленнее), ir mandagiems kvietimams: Сади́тесь! (Sėskitės!) Проходи́те! (Užeikite!) Раздева́йтесь! (Nusivilkite paltą!). Su не paprastai vartojamas eigos veikslas: Не опа́здывайте! (Nevėluokite!) Dažna išimtis yra perspėjimas dėl to, kas gali nutikti netyčia: Не забу́дьте па́спорт! (Nepamirškite paso!) Pridėk prie prašymo пожа́луйста (prašau, prašom), ir jis skambės mandagiai, o ne įsakmiai.",
+          "Сади́тесь sudaroma iš сади́ться (eigos veikslas), ся́дьте iš jo įvykio veikslo poros сесть (я ся́ду); скажи́те sudaroma iš сказа́ть, kuris yra говори́ть įvykio veikslo pora. Lietuviškai svečią dažnai kviečiame veiksmažodžiu su priešdėliu („Atsisėskite“), todėl kyla noras sakyti ся́дьте. Bet kai rusas kviečia svečią, veiksmas yra laukiamas ir pageidaujamas, todėl vartojamas eigos veikslas: Сади́тесь, пожа́луйста! (Prašom sėstis!) Ся́дьте! yra vienkartinis nurodymas: iš gydytojo ar mokytojo jis skamba normaliai, bet svečiui skamba kaip įsakymas. Su vienu prašymu yra atvirkščiai: nepažįstamojo klausk Скажи́те, пожа́луйста, где здесь метро́? (Gal galite pasakyti, kur čia metro?) Говори́те reiškia „kalbėkite“ ar „kalbėkite toliau“ ir čia netinka."
+        ],
+        "examples": [
+          {
+            "id": "a2-imperative-1",
+            "text": "Говорите, пожалуйста, помедленнее.",
+            "reading": "Говори́те, пожа́луйста, поме́дленнее.",
+            "translation": "Kalbėkite lėčiau, prašom.",
+            "focus": "Говорите",
+            "distractors": [
+              "Говорят",
+              "Говорил",
+              "Говоришь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-2",
+            "text": "Позвони мне, пожалуйста, вечером.",
+            "reading": "Позвони́ мне, пожа́луйста, ве́чером.",
+            "translation": "Paskambink man vakare, prašau.",
+            "focus": "Позвони",
+            "distractors": [
+              "Позвонить",
+              "Позвоню",
+              "Позвонил"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-3",
+            "text": "Дай мне, пожалуйста, ручку.",
+            "reading": "Дай мне, пожа́луйста, ру́чку.",
+            "translation": "Duok man rašiklį, prašau.",
+            "focus": "Дай",
+            "distractors": [
+              "Дать",
+              "Даю",
+              "Дам"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-4",
+            "text": "Купите, пожалуйста, молоко.",
+            "reading": "Купи́те, пожа́луйста, молоко́.",
+            "translation": "Nupirkite pieno, prašom.",
+            "focus": "Купите",
+            "distractors": [
+              "Купить",
+              "Куплю",
+              "Купили"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-5",
+            "text": "Садитесь, пожалуйста!",
+            "reading": "Сади́тесь, пожа́луйста!",
+            "translation": "Prašom sėstis!",
+            "focus": "Садитесь",
+            "distractors": [
+              "Садятся",
+              "Садишься",
+              "Садились"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-6",
+            "text": "Скажите, пожалуйста, где здесь метро?",
+            "reading": "Скажи́те, пожа́луйста, где здесь метро́?",
+            "translation": "Atsiprašau, gal galite pasakyti, kur čia metro?",
+            "focus": "Скажите",
+            "distractors": [
+              "Говорите",
+              "Скажу",
+              "Сказать"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "Ėjimas pėsčiomis: идти ir ходить",
+      "lesson": {
+        "id": "a2-idti-hodit",
+        "level": "a2",
+        "title": "Ėjimas pėsčiomis: идти́ ir ходи́ть",
+        "summary": "Rusiškai „eiti pėsčiomis“ yra du veiksmažodžiai. Идти́ reiškia vieną kelionę viena kryptimi, dažniausiai vykstančią dabar; ходи́ть reiškia reguliarų ėjimą kur nors ar vaikščiojimą apskritai, o jo būtasis laikas ходи́л gali reikšti vieną kelionę ten ir atgal.",
+        "pattern": [
+          "идти́: иду́, идёшь, идёт, идём, идёте, иду́т; būtasis laikas шёл, шла, шли",
+          "ходи́ть: хожу́, хо́дишь, хо́дит, хо́дим, хо́дите, хо́дят; būtasis laikas ходи́л, ходи́ла",
+          "Я иду́ в магази́н (dabar) / Я хожу́ в спортза́л (reguliariai)"
+        ],
+        "body": [
+          "Abu veiksmažodžiai reiškia „eiti pėsčiomis“ ar „vaikščioti“, ir abu jungiami su в/на + galininku vietai, į kurią eini: в магази́н, на рабо́ту, kaip lietuviškai į parduotuvę, į darbą. Klausimas yra куда́? Lietuviškas „kur?“ tinka ir kryptiai, ir vietai, o rusų kalba juos skiria: куда́? (kur? kryptis) ir где? (kur? vieta). Идти́ esamasis laikas taisyklingas, su kirčiuotomis galūnėmis ir ё daugumoje formų (я иду́, ты идёшь, они́ иду́т), bet būtasis laikas netaisyklingas: он шёл, она́ шла, они́ шли. Ходи́ть yra antrosios asmenuotės veiksmažodis, kurio я formoje д virsta ж: я хожу́, ты хо́дишь, они́ хо́дят; būtasis laikas ходи́л, ходи́ла, ходи́ли. Stebėk kirtį: хожу́, bet хо́дишь, хо́дит. Kalbant apie žmones, abu veiksmažodžiai paprastai reiškia ėjimą pėsčiomis; kelionei transportu rusai vartoja е́хать ir е́здить, kurie bus kitoje pamokoje. Viena dažnai girdima išimtis: kai kalbi apie planą ar reguliarų lankymąsi vietoje, kur eini dėl renginio ar veiklos (в кино́, в теа́тр, в го́сти, в шко́лу, в спортза́л), rusai paprastai sako идти́ / ходи́ть, net jei važiuoja autobusu ar metro, nes svarbus apsilankymas, o ne tai, kaip ten nuvyksti: Сего́дня мы идём в теа́тр. Я хожу́ в шко́лу. Bet vos tik paminėji transportą ar esi autobuse dabar, vartok е́хать: Я е́ду в теа́тр на метро́. Идти́ vartojamas ir pastoviuosiuose posakiuose, kuriuos jau žinai: Идёт дождь (Lyja), Авто́бус идёт (Autobusas atvažiuoja).",
+          "Идти́ vartok vienam judėjimui viena kryptimi, vykstančiam dabar ar tavo aprašomu momentu, ir artimos ateities planui: Я иду́ домо́й (Einu namo). Куда́ ты идёшь? (Kur eini?) Сего́дня ве́чером мы идём в кино́ (Šį vakarą einame į kiną). Ходи́ть vartok judėjimui, kuris kartojasi, ir vaikščiojimui kaip gebėjimui ar veiklai: Я хожу́ в спортза́л три ра́за в неде́лю (Į sporto salę einu tris kartus per savaitę). Наш сын уже́ хо́дит (Mūsų sūnus jau vaikšto). Мы мно́го хо́дим (Mes daug vaikštome). Tokie žodžiai kaip ка́ждый день, ча́сто, обы́чно ir иногда́ rodo į ходи́ть.",
+          "Lietuviškas „eiti“ tinka ir dabar vykstančiam ėjimui, ir įpročiui („kasdien einu į darbą“), o rusiškai juos reikia atskirti. „Einu į parduotuvę“ (dabar, pakeliui) yra Я иду́ в магази́н. Bet įpročiui reikia ходи́ть: besimokantieji dažnai sako Я иду́ в спортза́л три ра́за в неде́лю, ir tai klaida; sakyk Я хожу́ в спортза́л три ра́за в неде́лю. Būtajame laike шёл ir шла aprašo buvimą pakeliui: Вчера́ я шла домо́й и встре́тила О́льгу (Vakar ėjau namo ir sutikau Olgą). Vienai baigtai kelionei ten ir atgal praeityje rusai vartoja ходи́л: Вчера́ я ходи́л в кино́ (Vakar buvau kine: nuėjau ir grįžau). Tai praktikuosi vėlesnėje pamokoje."
+        ],
+        "examples": [
+          {
+            "id": "a2-idti-hodit-1",
+            "text": "Не могу говорить, я иду на работу.",
+            "reading": "Не могу́ говори́ть, я иду́ на рабо́ту.",
+            "translation": "Negaliu kalbėti, einu į darbą.",
+            "focus": "иду",
+            "distractors": [
+              "хожу",
+              "идёт",
+              "идти"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-idti-hodit-2",
+            "text": "Куда ты идёшь?",
+            "reading": "Куда́ ты идёшь?",
+            "translation": "Kur eini?",
+            "focus": "идёшь",
+            "distractors": [
+              "иду",
+              "идёт",
+              "идёте"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-idti-hodit-3",
+            "text": "Я хожу в спортзал три раза в неделю.",
+            "reading": "Я хожу́ в спортза́л три ра́за в неде́лю.",
+            "translation": "Į sporto salę einu tris kartus per savaitę.",
+            "focus": "хожу",
+            "distractors": [
+              "иду",
+              "ходит",
+              "ходишь"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-idti-hodit-4",
+            "text": "Наш сын уже ходит.",
+            "reading": "Наш сын уже́ хо́дит.",
+            "translation": "Mūsų sūnus jau vaikšto.",
+            "focus": "ходит",
+            "distractors": [
+              "хожу",
+              "ходишь",
+              "ходят"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-idti-hodit-5",
+            "text": "Вчера я шла домой и встретила Ольгу.",
+            "reading": "Вчера́ я шла домо́й и встре́тила О́льгу.",
+            "translation": "Vakar ėjau namo ir sutikau Olgą.",
+            "focus": "шла",
+            "distractors": [
+              "шёл",
+              "шли",
+              "иду"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-idti-hodit-6",
+            "text": "Мы часто ходим в парк.",
+            "reading": "Мы ча́сто хо́дим в парк.",
+            "translation": "Mes dažnai einame į parką.",
+            "focus": "ходим",
+            "distractors": [
+              "хожу",
+              "ходят",
+              "идём"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "идти",
+          "ходить"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "Važiavimas: ехать ir ездить",
+      "lesson": {
+        "id": "a2-ehat-ezdit",
+        "level": "a2",
+        "title": "Važiavimas transportu: е́хать ir е́здить",
+        "summary": "е́хать ir е́здить vartojami važiuojant autobusu, automobiliu, traukiniu ar dviračiu: е́хать reiškia vieną kelionę viena kryptimi, dabar ar nustatytu laiku, е́здить reiškia reguliarias keliones ir keliavimą apskritai, o būtajame laike (е́здил) ir vieną kelionę ten ir atgal.",
+        "pattern": [
+          "е́хать: я е́ду, ты е́дешь, они́ е́дут — е́здить: я е́зжу, ты е́здишь, они́ е́здят",
+          "куда́? в/на + galininkas: е́ду на рабо́ту, е́здим на мо́ре",
+          "на чём? на + prielinksninis linksnis: на авто́бусе, на по́езде, на маши́не"
+        ],
+        "body": [
+          "Rusų kalba turi du veiksmažodžius važiavimui transportu, lygiai kaip идти́ ir ходи́ть yra du veiksmažodžiai ėjimui pėsčiomis. Lietuviškai panašiai skiriasi važiuoti ir važinėti, bet rusiškai skirtumas griežtesnis. е́хать (važiuoti viena kryptimi) turi esamojo laiko kamieną ед-: я е́ду, ты е́дешь, он е́дет, мы е́дем, вы е́дете, они́ е́дут. е́здить (važiuoti reguliariai ar ten ir atgal) yra antrosios asmenuotės, ir я formoje д virsta ж: я е́зжу, ты е́здишь, он е́здит, мы е́здим, вы е́здите, они́ е́здят. Šiuos veiksmažodžius vartok kelionėms sausuma: autobusu, automobiliu, traukiniu, tramvajumi ar dviračiu. Kelionei į kitą miestą jų taip pat reikia, nes ten niekas neina pėsčiomis. Skrydis turi savo porą, лете́ть ir лета́ть: Я лечу́ в Москву́ (Skrendu į Maskvą). Bet kai kalbi apie visą kelionę, o ne apie patį skrydį, rusai irgi vartoja е́хать ir е́здить, nesvarbu, koks transportas, kaip lietuviškai „važiuojame į Turkiją“: Ле́том мы е́здили в Ита́лию; Ка́ждый год мы е́здим в Испа́нию; За́втра мы е́дем в о́тпуск в Ту́рцию.",
+          "Rinkis е́хать vienai kelionei viena kryptimi. Ji gali vykti dabar (Я е́ду домо́й, Važiuoju namo) arba būti suplanuota (За́втра мы е́дем на да́чу, Rytoj važiuojame į vasarnamį). Rinkis е́здить kelionėms, kurios kartojasi, įpročiams ir keliavimui apskritai: Ка́ждое ле́то мы е́здим на мо́ре (Kiekvieną vasarą važiuojame prie jūros), Она́ мно́го е́здит (Ji daug keliauja). Būtajame laike е́здил gali reikšti ir vieną kelionę ten ir atgal: Вчера́ я е́здил в Москву́ (Vakar buvau Maskvoje: nuvažiavau ir grįžau). Vieta, į kurią važiuoji, atsako į куда́? ir reikalauja в/на + galininko: в Москву́, на рабо́ту. Su домо́й (namo) prielinksnio nereikia: Я е́ду домо́й. Pas žmogų važiuoji su к + naudininku: Я е́ду к ба́бушке (lietuviškai pas + galininkas: pas močiutę). Transporto priemonė atsako į на чём? ir reikalauja на + prielinksninio linksnio: на авто́бусе, на по́езде, на маши́не, на велосипе́де. Lietuviškai čia vartojamas įnagininkas be prielinksnio (autobusu, traukiniu), todėl nepamiršk на. метро́ ir такси́ niekada nesikeičia: на метро́, на такси́. Jei sakai, kur esi dabar, o ne kaip keliauji, vartok в: Я в авто́бусе (Esu autobuse).",
+          "Pirmas dalykas lietuviams lengvas, nes ir lietuviškai skiriame eiti ir važiuoti: Мы е́дем в Петербу́рг на авто́бусе. Čia niekada nevartok идём ar хо́дим, nes skambėtų, lyg visą kelią eitum pėsčiomis. Bet kai tiesiog sakai, kur reguliariai eini savo mieste (į darbą, į mokyklą, į parduotuvę), ir transporto neminai, rusai dažnai vis tiek sako ходи́ть: Я хожу́ на рабо́ту к девяти́. Vos tik paminėji transportą (на авто́бусе) ar išvyksti iš miesto, reikia е́хать ar е́здить. Visa tai pasakyta apie žmones. Kai veiksnys yra autobusas, tramvajus ar traukinys, rusai dažnai vartoja идти́, ypač kalbėdami apie jo maršrutą ar atvykimą: Вот идёт наш авто́бус, Э́тот авто́бус идёт в центр. Išgirsi ir е́дет. Automobiliui vartojamas е́хать: Маши́на е́дет. Antras dalykas sunkesnis: „ji daug keliauja“ ar „jis dažnai ten važiuoja“ aprašo įprotį, todėl reikia е́здить, nors lietuviškai pakanka „važiuoja“: Моя́ сестра́ мно́го е́здит. е́дет aprašytų vieną kelionę, vykstančią dabar, o tai netinka su мно́го. Tokie žodžiai kaip ча́сто, обы́чно, ка́ждый год ir мно́го rodo, kad reikia е́здить."
+        ],
+        "examples": [
+          {
+            "id": "a2-ehat-ezdit-1",
+            "text": "Мама, я в автобусе, еду домой.",
+            "reading": "Ма́ма, я в авто́бусе, е́ду домо́й.",
+            "translation": "Mama, esu autobuse, važiuoju namo.",
+            "focus": "еду",
+            "distractors": [
+              "езжу",
+              "едет",
+              "едут"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ehat-ezdit-2",
+            "text": "Завтра мы едем на дачу.",
+            "reading": "За́втра мы е́дем на да́чу.",
+            "translation": "Rytoj važiuojame į vasarnamį.",
+            "focus": "едем",
+            "distractors": [
+              "ездим",
+              "едут",
+              "едете"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ehat-ezdit-3",
+            "text": "Каждое лето мы ездим на море.",
+            "reading": "Ка́ждое ле́то мы е́здим на мо́ре.",
+            "translation": "Kiekvieną vasarą važiuojame prie jūros.",
+            "focus": "ездим",
+            "distractors": [
+              "ездите",
+              "ездят",
+              "ездит"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ehat-ezdit-4",
+            "text": "Отец ездит на работу на машине.",
+            "reading": "Оте́ц е́здит на рабо́ту на маши́не.",
+            "translation": "Mano tėvas į darbą važiuoja automobiliu.",
+            "focus": "машине",
+            "distractors": [
+              "машину",
+              "машины",
+              "машина"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ehat-ezdit-5",
+            "text": "Анна едет в Москву на поезде.",
+            "reading": "А́нна е́дет в Москву́ на по́езде.",
+            "translation": "Ana važiuoja į Maskvą traukiniu.",
+            "focus": "поезде",
+            "distractors": [
+              "поезд",
+              "поезду",
+              "поезда"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ehat-ezdit-6",
+            "text": "Мы едем в Петербург на автобусе.",
+            "reading": "Мы е́дем в Петербу́рг на авто́бусе.",
+            "translation": "Važiuojame į Peterburgą autobusu.",
+            "focus": "едем",
+            "distractors": [
+              "идём",
+              "ходим",
+              "едут"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ehat-ezdit-7",
+            "text": "Моя сестра много ездит.",
+            "reading": "Моя́ сестра́ мно́го е́здит.",
+            "translation": "Mano sesuo daug keliauja.",
+            "focus": "ездит",
+            "distractors": [
+              "едет",
+              "ездят",
+              "ездишь"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ехать",
+          "ездить"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "Nuėjo ir grįžo: ходил ir был",
+      "lesson": {
+        "id": "a2-hodil-byl",
+        "level": "a2",
+        "title": "Nuėjo ir grįžo: ходи́л ir был",
+        "summary": "Kai nori pasakyti, kad kur nors nuėjai ir grįžai, vartok ходи́ть ar е́здить būtąjį laiką arba tiesiog был: Вчера́ я ходи́л в теа́тр = Вчера́ я был в теа́тре. Kai žmogus buvo pakeliui, sakoma шёл ar е́хал.",
+        "pattern": [
+          "Вчера́ я ходи́л в теа́тр = Вчера́ я был в теа́тре",
+          "ходи́л, е́здил + куда́? (в/на + galininkas) — был + где? (в/на + prielinksninis linksnis)",
+          "шёл, шла, шли; е́хал, е́хала, е́хали = buvo pakeliui"
+        ],
+        "body": [
+          "ходи́ть ir е́здить būtasis laikas aprašo kelionę ten ir atgal: kur nors nuėjai ir dabar esi grįžęs. Вчера́ я ходи́л в кино́ reiškia „Vakar buvau kine“ (ir grįžau namo). Jis aprašo ir keliones, kurios kartojosi: Ра́ньше я ча́сто ходи́л в бассе́йн (Anksčiau dažnai eidavau į baseiną). Formos taisyklingos: ходи́л, ходи́ла, ходи́ли; е́здил, е́здила, е́здили. е́здить vartok, kai kelionėje dalyvauja transportas, ypač už miesto (на мо́ре, на да́чу, в друго́й го́род): Ле́том мы е́здили на мо́ре (Vasarą važiavome prie jūros). Vietoms savo mieste, pavyzdžiui kinui, teatrui, gydytojui ar parduotuvei, rusai paprastai sako ходи́л, net jei važiavo autobusu ar metro, nes svarbus apsilankymas, o ne tai, kaip ten nuvykai: Вчера́ я ходи́л в теа́тр. Rusiškai tą patį labai dažnai sakoma su был, kaip ir lietuviškai „buvau teatre“: Вчера́ я был в теа́тре. Vienai kelionei abu sakiniai reiškia tą patį, ir nuolat girdėsi abu. Įpročiui, su tokiais žodžiais kaip ча́сто, ка́ждый день ar ра́ньше, palik ходи́л ar е́здил, kaip sakinyje apie baseiną, ir nekeisk jų į был. Kai skaičiuoji keliones, был irgi tinka: Я был в Москве́ два ра́за (Maskvoje buvau du kartus).",
+          "Šie du būdai reikalauja skirtingų klausimų ir skirtingų linksnių, visai kaip lietuviškai „ėjau į teatrą“ ir „buvau teatre“. ходи́л ir е́здил yra judėjimo veiksmažodžiai, todėl atsako į куда́? ir reikalauja в/на + galininko: ходи́л в теа́тр, е́здила на да́чу. был tik pasako, kur buvai, todėl atsako į где? ir reikalauja в/на + prielinksninio linksnio: был в теа́тре, была́ на да́че. Lietuviškai čia būtų vietininkas be prielinksnio (teatre), o rusų kalba vietininko neturi ir vartoja prielinksnį su prielinksniniu linksniu. Įsimink был formas: он был, она́ была́, оно́ бы́ло, они́ бы́ли ir visada вы бы́ли. Su не kirtis vyriškojoje ir bevardėje giminėje bei daugiskaitoje peršoka ant не: я не был в Москве́ tariama kaip vienas žodis (žodynuose не́ был), taip pat не́ было ir не́ были. Moteriškoji giminė kirtį palieka galūnėje: она́ не была́ там. Klausti irgi gali abiem būdais: Где ты был? arba Куда́ ты ходи́л? Su žmogumi keičiasi ir prielinksniai: ходи́л к врачу́ (к + naudininkas), bet был у врача́ (у + kilmininkas); lietuviškai abiem atvejais sakome „pas gydytoją“. Namams yra du žodžiai, kaip lietuviškai namo ir namie: домо́й atsako į куда́? (Я иду́ домо́й), до́ма atsako į где? (Я был до́ма). Atkreipk dėmesį: Вчера́ я был до́ма reiškia „Vakar buvau namie“, o ne „Vakar nuėjau namo ir grįžau“.",
+          "идти́ ir е́хать būtasis laikas veikia kitaip. шёл, шла, шли ir е́хал, е́хала, е́хали aprašo kelionę, kuri dar vyko, dažnai kaip foną kitam veiksmui: Ива́н шёл домо́й и слу́шал му́зыку (Ivanas ėjo namo ir klausėsi muzikos). Šios formos nepasako, kad žmogus grįžo. Lietuviškas „ėjo“ gali reikšti skirtingus dalykus, todėl paklausk savęs, ką turi omenyje. Kelionę ten ir atgal lietuviškai dažnai pasakome būtuoju atliktiniu laiku („buvau nuėjęs“, „buvo nuvažiavusi“): jį atitinka ходи́л ir е́здил. Baigta kelionė ten ir atgal yra ходи́л, е́здил ar был, o vykstanti kelionė yra шёл ar е́хал. Jei žmogus išėjo ir negrįžo (gal dar pakeliui, gal jau ten), rusiškai sakoma пошёл ar пое́хал: Он пое́хал в Москву́ (Jis išvažiavo į Maskvą). Šiuos veiksmažodžius išmoksi kitoje pamokoje. Dažniausia klaida yra linksnių maišymas: Вчера́ Макси́м ходи́л в теа́тр, bet Вчера́ А́нна была́ в теа́тре. Niekada nesakyk был в теа́тр, nes был reikalauja где? ir prielinksninio linksnio."
+        ],
+        "examples": [
+          {
+            "id": "a2-hodil-byl-1",
+            "text": "Летом мы ездили на море.",
+            "reading": "Ле́том мы е́здили на мо́ре.",
+            "translation": "Vasarą važiavome prie jūros.",
+            "focus": "ездили",
+            "distractors": [
+              "ездил",
+              "ездила",
+              "ездят"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-hodil-byl-2",
+            "text": "Вчера Ольга ездила на дачу.",
+            "reading": "Вчера́ О́льга е́здила на да́чу.",
+            "translation": "Vakar Olga buvo nuvažiavusi į vasarnamį.",
+            "focus": "ездила",
+            "distractors": [
+              "была",
+              "ездил",
+              "ездит"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-hodil-byl-3",
+            "text": "Иван шёл домой и слушал музыку.",
+            "reading": "Ива́н шёл домо́й и слу́шал му́зыку.",
+            "translation": "Ivanas ėjo namo ir klausėsi muzikos.",
+            "focus": "шёл",
+            "distractors": [
+              "шла",
+              "шли",
+              "идёт"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-hodil-byl-4",
+            "text": "Мы ехали в Москву и смотрели в окно.",
+            "reading": "Мы е́хали в Москву́ и смотре́ли в окно́.",
+            "translation": "Važiavome į Maskvą ir žiūrėjome pro langą.",
+            "focus": "ехали",
+            "distractors": [
+              "ехал",
+              "ехала",
+              "едем"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-hodil-byl-5",
+            "text": "Вчера Максим ходил в театр.",
+            "reading": "Вчера́ Макси́м ходи́л в теа́тр.",
+            "translation": "Vakar Maksimas buvo nuėjęs į teatrą.",
+            "focus": "ходил",
+            "distractors": [
+              "был",
+              "ходила",
+              "ходит"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-hodil-byl-6",
+            "text": "Вчера Анна была в театре.",
+            "reading": "Вчера́ А́нна была́ в теа́тре.",
+            "translation": "Vakar Ana buvo teatre.",
+            "focus": "театре",
+            "distractors": [
+              "театр",
+              "театра",
+              "театру"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ходить",
+          "ездить"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "Išeiti ir ateiti: пойти, прийти, уйти",
+      "lesson": {
+        "id": "a2-motion-prefixes",
+        "level": "a2",
+        "title": "Išeiti ir ateiti: пойти́, прийти́, уйти́",
+        "summary": "Priešdėliai prie идти́ ir е́хать sudaro įvykio veikslo veiksmažodžius vienam baigtam judėjimui: по- (patraukti), при- (atvykti), у- (išeiti, palikti), в(о)- (įeiti), вы- (išeiti laukan). Esamojo laiko jie neturi; jų asmenuojamos formos reiškia ateitį: я пойду́, он придёт.",
+        "pattern": [
+          "пойти́ (я пойду́), пое́хать (я пое́ду): išeiti, išvažiuoti, patraukti",
+          "прийти́ (я приду́): ateiti, atvykti; уйти́ (я уйду́): išeiti, palikti",
+          "войти́ (я войду́): įeiti; вы́йти (я вы́йду): išeiti laukan"
+        ],
+        "body": [
+          "Pridėk priešdėlį prie идти́ (jis virsta -йти, o в- virsta во-) ir gausi įvykio veikslo veiksmažodį vienam baigtam judėjimui pėsčiomis: пойти́ (patraukti, išeiti kur nors), прийти́ (ateiti, atvykti), уйти́ (išeiti, palikti), войти́ (įeiti) ir вы́йти (išeiti laukan). Lietuviškai priešdėliai lygiai taip pat keičia eiti: ateiti, išeiti, įeiti, nueiti. Tie patys priešdėliai dedami prie е́хать transportui: пое́хать, прие́хать, уе́хать. Kasdienėje kalboje прийти́ ir уйти́ vartojami ir atvykimui į darbą, mokyklą ar namus savo mieste bei išėjimui iš jų, net jei važiuoji autobusu ar metro: Я пришёл на рабо́ту в де́вять. Kaip visi įvykio veikslo veiksmažodžiai, jie neturi esamojo laiko. Asmenuojamos formos reiškia būsimąjį laiką: Я пойду́ домо́й (Eisiu namo), Макси́м придёт в семь (Maksimas ateis septintą), За́втра мы пое́дем на да́чу (Rytoj važiuosime į vasarnamį). Jau matei ir За́втра мы е́дем на да́чу. Tai irgi teisinga: е́хать esamasis laikas tinka jau suplanuotai kelionei, kaip lietuviškai „rytoj važiuojame“, o пое́дем tiesiog pasako, kas bus.",
+          "Galūnės tos pačios kaip идти́: приду́, придёшь, придёт, приду́т; уйду́, уйдёшь; войду́, войдёшь. Įvykio veikslo вы́йти kirtis visada lieka ant вы-, todėl ё virsta е: вы́йду, вы́йдешь, вы́йдет, вы́шел. Eigos veikslo выходи́ть kirčiuojamas kaip ходи́ть: выхожу́, выхо́дишь. Stebėk rašybą: прийти́ turi й, bet приду́ jo neturi. Būtajame laike идти́ veiksmažodžiai sudaromi iš шёл: пошёл, пошла́, пошли́; пришёл, пришла́; ушёл, ушла́; вошёл, вошла́; вы́шел, вы́шла. е́хать veiksmažodžiai taisyklingi: пое́хал, прие́хала, уе́хали. Visi šie veiksmažodžiai gali nurodyti kryptį (куда́?, kur? kryptis) su в/на + galininku: пойти́ в кино́, прийти́ на рабо́ту, войти́ в класс, вы́йти на у́лицу; su домо́й prielinksnio nereikia: уйти́ домо́й. Pas žmogų eini su к + naudininku: прийти́ к дру́гу. уйти́ ir вы́йти dažnai pasako ir iš kur (отку́да?), su из ar с + kilmininku, kaip lietuviškai iš + kilmininku (iš namų): Дми́трий вы́шел из до́ма в во́семь, ушла́ с конце́рта. Nuo žmogaus išeinama su от + kilmininku, kaip lietuviškai nuo + kilmininku: ушла́ от подру́ги (išėjo nuo draugės). Pasikartojantiems judėjimams yra eigos veikslo poros: приходи́ть, уходи́ть, входи́ть, выходи́ть, o transportui приезжа́ть, уезжа́ть (rašoma -езжа́ть, niekada -е́здить). пойти́ ir пое́хать tokios poros neturi.",
+          "Lietuviški priešdėliai ne visada atitinka rusiškus, todėl galvok, kurią kelionės dalį turi omenyje. пойти́ yra kelionės pradžia, o прийти́ yra pabaiga. Он пошёл домо́й reiškia, kad jis patraukė namo ir gal dar pakeliui. Он пришёл домо́й reiškia, kad jis parėjo. Todėl sakiniui Ива́н уже́ пришёл, он сейча́с до́ма reikia пришёл: su пошёл sakinys reikštų, kad jis tik išėjo. Didžiausi spąstai lietuviams: lietuviškas „išeiti“ gali atitikti ir уйти́, ir вы́йти, ir пойти́. вы́йти reiškia išeiti iš kambario ar pastato, dažnai trumpam. Tai ir veiksmažodis išlipti iš autobuso ar traukinio: Я вы́йду на сле́дующей остано́вке (Išlipsiu kitoje stotelėje). вы́йти из до́ма yra ir įprastas būdas pasakyti „išeiti iš namų“ ryte: Дми́трий вы́шел из до́ма в во́семь. Jis aprašo išėjimo momentą, o ne tai, kur jis dabar. уйти́ reiškia išeiti ir nebebūti čia, kaip А́нны нет: она́ ушла́."
+        ],
+        "examples": [
+          {
+            "id": "a2-motion-prefixes-1",
+            "text": "Уже поздно, я пойду домой.",
+            "reading": "Уже́ по́здно, я пойду́ домо́й.",
+            "translation": "Jau vėlu, eisiu namo.",
+            "focus": "пойду",
+            "distractors": [
+              "пойдёт",
+              "пойдут",
+              "пойдёшь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-motion-prefixes-2",
+            "text": "Завтра мы поедем на дачу.",
+            "reading": "За́втра мы пое́дем на да́чу.",
+            "translation": "Rytoj važiuosime į vasarnamį.",
+            "focus": "поедем",
+            "distractors": [
+              "поедут",
+              "поедешь",
+              "поедет"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-motion-prefixes-3",
+            "text": "Максим придёт в семь часов.",
+            "reading": "Макси́м придёт в семь часо́в.",
+            "translation": "Maksimas ateis septintą valandą.",
+            "focus": "придёт",
+            "distractors": [
+              "приду",
+              "придут",
+              "прийти"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-motion-prefixes-4",
+            "text": "Учитель вошёл в класс.",
+            "reading": "Учи́тель вошёл в класс.",
+            "translation": "Mokytojas įėjo į klasę.",
+            "focus": "вошёл",
+            "distractors": [
+              "вошли",
+              "войти",
+              "войду"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-motion-prefixes-5",
+            "text": "Дмитрий вышел из дома в восемь.",
+            "reading": "Дми́трий вы́шел из до́ма в во́семь.",
+            "translation": "Dmitrijus išėjo iš namų aštuntą.",
+            "focus": "вышел",
+            "distractors": [
+              "вышла",
+              "вышли",
+              "вошёл"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-motion-prefixes-6",
+            "text": "Анны нет: она ушла.",
+            "reading": "А́нны нет: она́ ушла́.",
+            "translation": "Anos nėra: ji išėjo.",
+            "focus": "ушла",
+            "distractors": [
+              "пришла",
+              "ушёл",
+              "ушли"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-motion-prefixes-7",
+            "text": "Иван уже пришёл, он сейчас дома.",
+            "reading": "Ива́н уже́ пришёл, он сейча́с до́ма.",
+            "translation": "Ivanas jau parėjo, jis dabar namie.",
+            "focus": "пришёл",
+            "distractors": [
+              "пошёл",
+              "пришла",
+              "пришли"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "пойти",
+          "поехать",
+          "прийти",
+          "уйти",
+          "войти",
+          "выйти"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "Trumpieji būdvardžiai: рад, готов, занят, должен",
+      "lesson": {
+        "id": "a2-short-adj",
+        "level": "a2",
+        "title": "Trumpieji būdvardžiai: рад, гото́в, за́нят, до́лжен",
+        "summary": "Trumpieji būdvardžiai, tokie kaip рад, гото́в, за́нят ir до́лжен, vartojami tik kaip tarinys (Ма́ма занята́) ir niekada nesiejami su daiktavardžiu kaip pažyminys. Jie kaitomi pagal giminę ir skaičių, bet ne pagal linksnius.",
+        "pattern": [
+          "рад, ра́да, ра́ды; гото́в, гото́ва, гото́вы; за́нят, занята́, за́няты",
+          "бо́лен, больна́, больны́; согла́сен, согла́сна, согла́сны",
+          "до́лжен, должна́, должны́ + bendratis: Я до́лжен рабо́тать."
+        ],
+        "body": [
+          "Trumpųjų būdvardžių galūnės labai trumpos: vyriškoji giminė galūnės neturi, moteriškoji turi -а, daugiskaita -ы (-и po к, г, х, ж, ш, ч, щ, kaip хороши́), o bevardė giminė -о. Dažniausi yra рад (džiaugiasi, patenkintas), гото́в (pasiruošęs), за́нят (užsiėmęs), бо́лен (sergantis), согла́сен (sutinkantis; Я согла́сен = Sutinku) ir до́лжен (turi, privalo). Lietuviškai daug ką iš to pasakytume veiksmažodžiu: Mama serga, Sutinku, Turiu dirbti. Formas mokykis kartu su kirčiu, nes kai kuriuose žodžiuose jis pereina į galūnę: за́нят, занята́, за́няты; бо́лен, больна́, больны́; до́лжен, должна́, должны́. Atkreipk dėmesį ir į tai, kad е žodžiuose бо́лен, согла́сен ir до́лжен yra tik vyriškojoje giminėje: больна́, согла́сна, должна́.",
+          "Trumpasis būdvardis derinamas su veiksniu gimine ir skaičiumi. Su я ir ты forma priklauso nuo to, kas kalba ar klauso: vyras sako Я рад, moteris sako Я ра́да, panašiai kaip lietuviškai „aš pasiruošęs“ ir „aš pasiruošusi“. Su вы visada vartojama daugiskaita, net kreipiantis į vieną žmogų: Вы гото́вы? Lietuviškai mandagiai kreipdamiesi į vieną žmogų sakome „Ar jūs pasiruošęs?“, vienaskaita, o rusiškai tik гото́вы. Esamajame laike veiksmažodžio nėra (lietuviškai būtų „yra“), bet būtajame ir būsimajame laike pridedi быть: Мари́я была́ больна́, За́втра я бу́ду за́нят. Po до́лжен eina bendratis: Ива́н до́лжен рабо́тать (Ivanas turi dirbti). Su до́лжен быть forma paprastai eina po jo: Я до́лжен был рабо́тать (Turėjau dirbti), Она́ должна́ была́ позвони́ть (Ji turėjo paskambinti), Я до́лжен бу́ду рабо́тать (Turėsiu dirbti). рад taip pat dažnai jungiamas su bendratimi: Мы ра́ды вас ви́деть (Džiaugiamės jus matydami). Jis jungiamas ir su naudininku: Я рад тебе́ (Džiaugiuosi tave matydamas), Мы ра́ды пода́рку (Džiaugiamės dovana); lietuviškai čia vartojame įnagininką. согла́сен reikalauja с + įnagininko, kaip lietuviškai su + įnagininku: Мы согла́сны с ва́ми (Sutinkame su jumis).",
+          "Trumpasis būdvardis visada yra tarinys: jis pasako, koks yra veiksnys (Ма́ма больна́ = Mama serga). Pastoviuose posakiuose veiksnys dažnai praleidžiamas: Рад вас ви́деть! Рад познако́миться! Trumpojo būdvardžio negalima pridėti prie daiktavardžio kaip pažyminio, ir jis neturi linksnių galūnių. Todėl больна́ ма́ма reikšme „serganti mama“ yra klaida, kaip ir для больна́ ма́мы. Daiktavardžiui apibūdinti ir bet kuriame linksnyje, išskyrus vardininką, reikia įprasto, ilgojo būdvardžio: О́льга купи́ла лека́рство для больно́й ма́мы (Olga nupirko vaistų sergančiai mamai). Palygink Ма́ма больна́ (Mama serga) ir больна́я ма́ма (serganti mama). Atsargiai su за́нят: užsiėmęs žmogus yra занято́й челове́к; за́нятый reiškia „užimtas“, kaip за́нятое ме́сто (užimta vieta). рад ir до́лжен su šiomis reikšmėmis ilgosios formos neturi, todėl būna tik tariniai."
+        ],
+        "examples": [
+          {
+            "id": "a2-short-adj-1",
+            "text": "Мы очень рады вас видеть.",
+            "reading": "Мы о́чень ра́ды вас ви́деть.",
+            "translation": "Labai džiaugiamės jus matydami.",
+            "focus": "рады",
+            "distractors": [
+              "рад",
+              "рада"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-short-adj-2",
+            "text": "Мама сегодня занята.",
+            "reading": "Ма́ма сего́дня занята́.",
+            "translation": "Mama šiandien užsiėmusi.",
+            "focus": "занята",
+            "distractors": [
+              "занят",
+              "заняты",
+              "занято"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-short-adj-3",
+            "text": "Анна, ты готова?",
+            "reading": "А́нна, ты гото́ва?",
+            "translation": "Ana, ar tu pasiruošusi?",
+            "focus": "готова",
+            "distractors": [
+              "готов",
+              "готовы",
+              "готово"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-short-adj-4",
+            "text": "Завтра Иван должен работать.",
+            "reading": "За́втра Ива́н до́лжен рабо́тать.",
+            "translation": "Rytoj Ivanas turi dirbti.",
+            "focus": "должен",
+            "distractors": [
+              "должна",
+              "должны",
+              "должно"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-short-adj-5",
+            "text": "Вчера Мария была больна.",
+            "reading": "Вчера́ Мари́я была́ больна́.",
+            "translation": "Vakar Marija sirgo.",
+            "focus": "больна",
+            "distractors": [
+              "болен",
+              "больны",
+              "больно"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-short-adj-6",
+            "text": "Мы согласны с вами.",
+            "reading": "Мы согла́сны с ва́ми.",
+            "translation": "Mes sutinkame su jumis.",
+            "focus": "согласны",
+            "distractors": [
+              "согласен",
+              "согласна"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-short-adj-7",
+            "text": "Ольга купила лекарство для больной мамы.",
+            "reading": "О́льга купи́ла лека́рство для больно́й ма́мы.",
+            "translation": "Olga nupirko vaistų sergančiai mamai.",
+            "focus": "больной",
+            "distractors": [
+              "больна",
+              "больная",
+              "болен"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "рад",
+          "готов",
+          "занят",
+          "должен",
+          "болен",
+          "согласен"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "Aukštesnysis laipsnis: больше, лучше, интереснее",
+      "lesson": {
+        "id": "a2-comparative",
+        "level": "a2",
+        "title": "Aukštesnysis laipsnis: бо́льше, лу́чше, интере́снее",
+        "summary": "Aukštesnysis laipsnis sako, kad kas nors yra didesnis, geresnis ar įdomesnis už ką nors kita. Jį vartoji, kai lygini du žmones, daiktus ar vietas.",
+        "pattern": [
+          "интере́сный → интере́снее, бы́стрый → быстре́е",
+          "Москва́ бо́льше, чем Петербу́рг. / Москва́ бо́льше Петербу́рга.",
+          "гора́здо лу́чше, намно́го доро́же (daug geresnis, daug brangesnis)"
+        ],
+        "body": [
+          "Dauguma būdvardžių aukštesnįjį laipsnį sudaro pridėdami -ее prie kamieno: интере́сный (įdomus) → интере́снее, бы́стрый (greitas) → быстре́е, тёплый (šiltas) → тепле́е, ме́дленный (lėtas) → ме́дленнее. Šnekamojoje kalboje girdėsi ir -ей (быстре́й), bet -ее yra įprasta rašytinė forma. Daugelio dviskiemenių būdvardžių kirtis pereina į galūnę (быстре́е, тепле́е, нове́е). Ilgesni paprastai kirtį palieka vietoje (интере́снее, краси́вее), bet kai kurie labai dažni jį irgi perkelia: холо́дный → холодне́е, весёлый → веселе́е, тяжёлый → тяжеле́е. Čia didelis skirtumas nuo lietuvių kalbos: lietuviškas įdomesnis, įdomesnė, įdomesnio kaitomas, o rusiškas aukštesnysis laipsnis niekada nekeičia galūnės. Jis toks pat su он, она́, оно́ ir они́, ir tas pats žodis tinka kaip prieveiksmis: Он говори́т быстре́е (Jis kalba greičiau). Šis trumpasis aukštesnysis laipsnis nestatomas prieš daiktavardį. Juo ką nors pasakai apie daiktavardį, paprastai po jo: Э́тот фильм интере́снее (Šis filmas įdomesnis). Norėdamas pasakyti „įdomesnis filmas“, vartok бо́лее + įprastą būdvardį: бо́лее интере́сный фильм.",
+          "Keli labai dažni būdvardžiai turi savas formas, kurias tiesiog išmoksti: хоро́ший → лу́чше (geresnis), плохо́й → ху́же (blogesnis), большо́й → бо́льше (didesnis, daugiau), ма́ленький → ме́ньше (mažesnis, mažiau), дешёвый → деше́вле (pigesnis), дорого́й → доро́же (brangesnis), ста́рый → ста́рше (vyresnis), молодо́й → моло́же (jaunesnis). Kai kurie kiti pakeičia paskutinį priebalsį ir taip pat baigiasi -е: бли́зкий → бли́же (artimesnis, arčiau), далёкий → да́льше (tolimesnis, toliau), высо́кий → вы́ше (aukštesnis), лёгкий → ле́гче (lengvesnis), просто́й → про́ще (paprastesnis), коро́ткий → коро́че (trumpesnis). Su daiktavardžiu бо́льше ir ме́ньше reiškia „daugiau“ ir „mažiau“, o daiktavardis būna kilmininko, kaip lietuviškai: бо́льше вре́мени (daugiau laiko), ме́ньше книг (mažiau knygų). ста́рше vartok amžiui, ir žmonėms, ir pastatams ar miestams, nors lietuviškai namas būna „senesnis“: Э́тот дом ста́рше того́. „Jaunesnis“ gali būti моло́же arba мла́дше: Оле́г мла́дше А́нны. Daiktams „naujesnis“ yra нове́е, ne моло́же: Мой телефо́н нове́е, чем твой. Kai „senesnis“ reiškia nudėvėtą, o ne amžių, sakyk старе́е: Э́то пальто́ старе́е, чем то. Norėdamas pasakyti „daug“ geresnis ar „daug“ pigesnis, prieš aukštesnįjį laipsnį dėk гора́здо ar намно́го: гора́здо лу́чше, намно́го деше́вле. Čia nevartok о́чень: „о́чень лу́чше“ rusiškai yra klaida, kaip ir lietuviškai „labai geresnis“.",
+          "„Negu“ rusiškai galima pasakyti dviem būdais. Pirmas yra чем, prieš kurį rusiškai visada dedamas kablelis (lietuviškai prieš negu, kai po jo nėra veiksmažodžio, kablelio nededame: įdomesnis negu knyga). Po чем antrasis dalykas būna to paties linksnio kaip pirmasis, todėl lygindamas du veiksnius abu pasakai vardininku, kaip ir lietuviškai po negu: А́нна ста́рше, чем Оле́г (Ana vyresnė negu Olegas). Taip pat: У А́нны бо́льше книг, чем у Оле́га. Antras būdas yra praleisti чем ir antrąjį dalyką pasakyti kilmininku (кого́? чего́?): А́нна ста́рше Оле́га, Москва́ бо́льше Петербу́рга, мой брат ста́рше меня́. Lietuviškai čia sakytume „už“ su galininku (vyresnis už mane), o rusiškai prielinksnio nėra, tik kilmininkas. Kilmininkas trumpas ir labai dažnas, kai lygini du dalykus vardininku. Jei lyginami dalykai eina su prielinksniu (у Оле́га, в Москве́), privalai vartoti чем: sakyk У А́нны бо́льше книг, чем у Оле́га, ne „У А́нны бо́льше книг Оле́га“ (tai skamba kaip „Ana turi daugiau Olego knygų“). чем reikia ir po бо́лее + būdvardis: Э́то бо́лее интере́сный фильм, чем тот. Su žodžiais, kurie neturi kilmininko, pavyzdžiui вчера́ ar здесь, galima tik чем: Сего́дня пого́да лу́чше, чем вчера́. Besimokantieji dažnai sumaišo abu būdus ir sako „чем Оле́га“. Taip nedaryk: sakyk arba ста́рше, чем Оле́г, arba ста́рше Оле́га."
+        ],
+        "examples": [
+          {
+            "id": "a2-comparative-1",
+            "text": "Этот фильм интереснее, чем книга.",
+            "reading": "Э́тот фильм интере́снее, чем кни́га.",
+            "translation": "Šis filmas įdomesnis negu knyga.",
+            "focus": "интереснее",
+            "distractors": [
+              "интересный",
+              "интересно"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-2",
+            "text": "Сегодня погода лучше, чем вчера.",
+            "reading": "Сего́дня пого́да лу́чше, чем вчера́.",
+            "translation": "Šiandien oras geresnis negu vakar.",
+            "focus": "лучше",
+            "distractors": [
+              "хорошая",
+              "хороший",
+              "хорошо"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-3",
+            "text": "Мой брат старше меня.",
+            "reading": "Мой брат ста́рше меня́.",
+            "translation": "Mano brolis vyresnis už mane.",
+            "focus": "меня",
+            "distractors": [
+              "я",
+              "мне",
+              "мной"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-4",
+            "text": "Такси гораздо дороже автобуса.",
+            "reading": "Такси́ гора́здо доро́же авто́буса.",
+            "translation": "Taksi daug brangesnis už autobusą.",
+            "focus": "гораздо",
+            "distractors": [
+              "очень",
+              "такой"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-5",
+            "text": "Москва больше Петербурга.",
+            "reading": "Москва́ бо́льше Петербу́рга.",
+            "translation": "Maskva didesnė už Peterburgą.",
+            "focus": "Петербурга",
+            "distractors": [
+              "Петербург",
+              "Петербурге"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-6",
+            "text": "Говорите, пожалуйста, медленнее.",
+            "reading": "Говори́те, пожа́луйста, ме́дленнее.",
+            "translation": "Kalbėkite lėčiau, prašom.",
+            "focus": "медленнее",
+            "distractors": [
+              "медленный",
+              "медленная"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-7",
+            "text": "Анна старше, чем Олег.",
+            "reading": "А́нна ста́рше, чем Оле́г.",
+            "translation": "Ana vyresnė negu Olegas.",
+            "focus": "Олег",
+            "distractors": [
+              "Олега",
+              "Олегу"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "чем",
+          "гораздо",
+          "намного"
+        ]
+      }
+    },
+    {
+      "row": 27,
+      "label": "Aukščiausiasis laipsnis: самый",
+      "lesson": {
+        "id": "a2-superlative",
+        "level": "a2",
+        "title": "Aukščiausiasis laipsnis: са́мый + būdvardis",
+        "summary": "Norėdamas pasakyti „didžiausias“ ar „gražiausias“, prieš būdvardį dėk са́мый. Abu žodžiai derinami su daiktavardžiu gimine, skaičiumi ir linksniu.",
+        "pattern": [
+          "са́мый большо́й го́род / са́мая краси́вая у́лица",
+          "са́мое ста́рое зда́ние / са́мые интере́сные кни́ги",
+          "… в ми́ре, в го́роде, в Росси́и"
+        ],
+        "body": [
+          "Lengviausias būdas sudaryti aukščiausiąjį laipsnį yra prieš įprastą būdvardį padėti са́мый (pats). Lietuviškai aukščiausiąjį laipsnį sudarome priesaga (didžiausias), o rusiškai dažniausiai su са́мый, panašiai kaip lietuviškas „pats didžiausias“, tik būdvardis lieka nelaipsniuotas: са́мый большо́й, pažodžiui „pats didelis“. Pats žodis са́мый yra būdvardis su tokiomis pat galūnėmis kaip но́вый, todėl derinamas su daiktavardžiu taip pat kaip antrasis būdvardis: са́мый большо́й го́род (didžiausias miestas), са́мая краси́вая у́лица (gražiausia gatvė), са́мое ста́рое зда́ние (seniausias pastatas), са́мые интере́сные кни́ги (įdomiausios knygos). Pats būdvardis išlaiko įprastą ilgąją formą. Jokios ypatingos galūnės čia nėra, tik du būdvardžiai greta, tos pačios giminės, skaičiaus ir linksnio (galūnės rašyba gali skirtis, kaip са́мый большо́й).",
+          "Abu žodžiai ir linksniuojami kartu, todėl са́мый sutiksi visuose linksniuose: Мы живём в са́мом ста́ром до́ме (Gyvename seniausiame name), Я покажу́ тебе́ са́мую краси́вую у́лицу (Parodysiu tau gražiausią gatvę). Norėdamas pasakyti, kur kas nors yra didžiausias, geriausias ir pan., pridėk в ar на + prielinksninį linksnį (lietuviškai čia vietininkas): в ми́ре (pasaulyje), в го́роде (mieste), в Росси́и (Rusijoje), в на́шей семье́ (mūsų šeimoje), на на́шей у́лице (mūsų gatvėje). Pavyzdžiui: Байка́л — са́мое глубо́кое о́зеро в ми́ре. Vienam iš grupės išskirti gali vartoti ir из + kilmininką, kaip lietuviškai iš + kilmininką: са́мый высо́кий из нас (aukščiausias iš mūsų). Būdvardis лу́чший jau pats reiškia „geriausias“: мой лу́чший друг (mano geriausias draugas). Kasdienėje kalboje išgirsi ir са́мый лу́чший друг, kaip lietuviškai „pats geriausias draugas“. Nepainiok лу́чший (geriausias, įprastas būdvardis) su aukštesniuoju laipsniu лу́чше (geresnis, geriau): „са́мый лу́чше“ yra klaida.",
+          "Nemaišyk aukščiausiojo laipsnio su aukštesniuoju. Lygindamas du dalykus, vartok aukštesnįjį laipsnį ir чем: Мой дом бо́льше, чем твой (Mano namas didesnis negu tavo). Kai vienas dalykas išsiskiria visoje grupėje, vartok са́мый: Мой дом са́мый большо́й на на́шей у́лице (Mano namas didžiausias mūsų gatvėje). Taigi са́мый niekada nejungiamas su чем ir niekada su aukštesniuoju laipsniu: „са́мый бо́льше“ yra klaida. Са́мый taip pat jungiamas tik su būdvardžiais, niekada su veiksmažodžiu ar prieveiksmiu. Norėdamas pasakyti, kad kas nors ką nors daro geriausiai, vartok aukštesnįjį laipsnį + всех (už visus) ar всего́ (už viską): Она́ поёт лу́чше всех (Ji dainuoja geriausiai iš visų), Я бо́льше всего́ люблю́ чай (Labiausiai mėgstu arbatą)."
+        ],
+        "examples": [
+          {
+            "id": "a2-superlative-1",
+            "text": "Это самый большой город в стране.",
+            "reading": "Э́то са́мый большо́й го́род в стране́.",
+            "translation": "Tai didžiausias miestas šalyje.",
+            "focus": "самый",
+            "distractors": [
+              "самая",
+              "самое",
+              "самые"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlative-2",
+            "text": "Это самая красивая улица в городе.",
+            "reading": "Э́то са́мая краси́вая у́лица в го́роде.",
+            "translation": "Tai gražiausia gatvė mieste.",
+            "focus": "красивая",
+            "distractors": [
+              "красивый",
+              "красивое",
+              "красивее"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlative-3",
+            "text": "Байкал — самое глубокое озеро в мире.",
+            "reading": "Байка́л — са́мое глубо́кое о́зеро в ми́ре.",
+            "translation": "Baikalas yra giliausias ežeras pasaulyje.",
+            "focus": "самое",
+            "distractors": [
+              "самый",
+              "самая",
+              "самые"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlative-4",
+            "text": "Мы живём в самом старом доме на нашей улице.",
+            "reading": "Мы живём в са́мом ста́ром до́ме на на́шей у́лице.",
+            "translation": "Gyvename seniausiame name mūsų gatvėje.",
+            "focus": "самом",
+            "distractors": [
+              "самый",
+              "самого",
+              "самым"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlative-5",
+            "text": "Анна — самая умная студентка в группе.",
+            "reading": "А́нна — са́мая у́мная студе́нтка в гру́ппе.",
+            "translation": "Ana yra protingiausia studentė grupėje.",
+            "focus": "умная",
+            "distractors": [
+              "умный",
+              "умнее",
+              "умное"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlative-6",
+            "text": "Какие самые интересные места в Москве?",
+            "reading": "Каки́е са́мые интере́сные места́ в Москве́?",
+            "translation": "Kokios yra įdomiausios vietos Maskvoje?",
+            "focus": "самые",
+            "distractors": [
+              "самый",
+              "самая",
+              "самое"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlative-7",
+            "text": "Мой дом больше, чем твой.",
+            "reading": "Мой дом бо́льше, чем твой.",
+            "translation": "Mano namas didesnis negu tavo.",
+            "focus": "больше",
+            "distractors": [
+              "самый большой",
+              "большой"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "самый"
+        ]
+      }
+    },
+    {
+      "row": 28,
+      "label": "Pažyminio šalutiniai sakiniai: который",
+      "lesson": {
+        "id": "a2-kotoryi",
+        "level": "a2",
+        "title": "Pažyminio šalutiniai sakiniai: кото́рый (kuris)",
+        "summary": "Кото́рый jungia du sakinius ir reiškia „kuris“. Giminę ir skaičių jis gauna iš daiktavardžio, kurį nurodo, o linksnį iš savo sakinio, visai kaip lietuviškas kuris.",
+        "pattern": [
+          "дом, кото́рый стои́т в це́нтре",
+          "де́вушка, кото́рую я ви́жу",
+          "друг, с кото́рым я рабо́таю"
+        ],
+        "body": [
+          "Кото́рый veikia kaip lietuviškas kuris, kuri: jis pradeda naują sakinį, kuris daugiau pasako apie daiktavardį. Jo galūnės yra įprasto būdvardžio, kaip но́вый: кото́рый (vyriškoji giminė), кото́рая (moteriškoji), кото́рое (bevardė), кото́рые (daugiskaita). Giminę ir skaičių jis visada gauna iš daiktavardžio, kurį nurodo: дом, кото́рый…, у́лица, кото́рая…, письмо́, кото́рое…, кни́ги, кото́рые… Atkreipk dėmesį į giminę: письмо́ yra bevardės giminės, todėl кото́рое, nors lietuviškas laiškas yra vyriškosios giminės. Rusiškai, kaip ir lietuviškai, prieš кото́рый sakinį visada dedamas kablelis (prieš prielinksnį, jei jis yra: друг, с кото́рым…), o po sakinio dar vienas, jei sakinys tęsiasi: Дом, кото́рый стои́т в це́нтре, о́чень ста́рый (Namas, kuris stovi centre, labai senas).",
+          "Кото́рый linksnis yra atskiras klausimas, ir čia reikia pagalvoti. Paklausk, kokį darbą кото́рый atlieka savo sakinyje. Jei jis veiksnys, jis vardininko: де́вушка, кото́рая живёт здесь (mergina, kuri čia gyvena). Jei papildinys, galininko: де́вушка, кото́рую я ви́жу (mergina, kurią matau). Kaip ir būdvardžių, vyriškosios giminės ir daugiskaitos galininkas daiktams atrodo kaip vardininkas (дом, кото́рый я купи́л; кни́ги, кото́рые ты купи́л), o žmonėms ir gyvūnams kaip kilmininkas (друг, кото́рого я зна́ю; друзья́, кото́рых я зна́ю). Lietuvių kalboje tokio skirtumo nėra (draugas, kurį pažįstu). Kai kurie veiksmažodžiai reikalauja kito linksnio, ir кото́рый jį gauna: друг, кото́рому я звоню́ (draugas, kuriam skambinu). Po prielinksnio jis būna to linksnio, kurio reikalauja prielinksnis: друг, с кото́рым я рабо́таю (draugas, su kuriuo dirbu), го́род, в кото́ром я живу́ (miestas, kuriame gyvenu). Kaip ir lietuviškai, кото́рый niekada nepraleidžiamas, o prielinksnis visada eina tiesiai prieš jį.",
+          "Dažniausia klaida yra nukopijuoti pagrindinio daiktavardžio linksnį. Sakinyje Я зна́ю де́вушку, кото́рая живёт здесь žodis де́вушку yra galininko, nes jis yra зна́ю papildinys. Bet šalutiniame sakinyje mergina yra ta, kuri čia gyvena, veiksnys, todėl кото́рая yra vardininko. Lietuviškai lygiai taip pat: „Pažįstu merginą, kuri čia gyvena“. Būna ir atvirkščiai: sakinyje Вот де́вушка, кото́рую я ви́жу pagrindinis daiktavardis yra vardininko, o кото́рую galininko. Visada surask antrojo sakinio veiksmažodį ir vėl užduok klausimą: кто? что? кого́? кому́? с кем? в чём? Atsakymas pasako кото́рый linksnį."
+        ],
+        "examples": [
+          {
+            "id": "a2-kotoryi-1",
+            "text": "Я живу в доме, который стоит в центре.",
+            "reading": "Я живу́ в до́ме, кото́рый стои́т в це́нтре.",
+            "translation": "Gyvenu name, kuris stovi centre.",
+            "focus": "который",
+            "distractors": [
+              "котором",
+              "которая",
+              "которого"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-kotoryi-2",
+            "text": "Вот девушка, которую я вижу каждый день.",
+            "reading": "Вот де́вушка, кото́рую я ви́жу ка́ждый день.",
+            "translation": "Štai mergina, kurią matau kiekvieną dieną.",
+            "focus": "которую",
+            "distractors": [
+              "которая",
+              "которой",
+              "который"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-kotoryi-3",
+            "text": "Это мой друг, с которым я работаю.",
+            "reading": "Э́то мой друг, с кото́рым я рабо́таю.",
+            "translation": "Tai mano draugas, su kuriuo dirbu.",
+            "focus": "которым",
+            "distractors": [
+              "который",
+              "которого",
+              "которой"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-kotoryi-4",
+            "text": "Город, в котором я живу, очень красивый.",
+            "reading": "Го́род, в кото́ром я живу́, о́чень краси́вый.",
+            "translation": "Miestas, kuriame gyvenu, labai gražus.",
+            "focus": "котором",
+            "distractors": [
+              "который",
+              "которой",
+              "которым"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-kotoryi-5",
+            "text": "Где книги, которые ты купил?",
+            "reading": "Где кни́ги, кото́рые ты купи́л?",
+            "translation": "Kur knygos, kurias nupirkai?",
+            "focus": "которые",
+            "distractors": [
+              "которая",
+              "которую",
+              "который"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-kotoryi-6",
+            "text": "Я знаю девушку, которая живёт здесь.",
+            "reading": "Я зна́ю де́вушку, кото́рая живёт здесь.",
+            "translation": "Pažįstu merginą, kuri čia gyvena.",
+            "focus": "которая",
+            "distractors": [
+              "которую",
+              "которой"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-kotoryi-7",
+            "text": "Это письмо, которое пришло вчера.",
+            "reading": "Э́то письмо́, кото́рое пришло́ вчера́.",
+            "translation": "Tai laiškas, kuris atėjo vakar.",
+            "focus": "которое",
+            "distractors": [
+              "который",
+              "которая",
+              "которого"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "который"
+        ]
+      }
+    },
+    {
+      "row": 29,
+      "label": "Kelintiniai skaitvardžiai ir datos",
+      "lesson": {
+        "id": "a2-dates",
+        "level": "a2",
+        "title": "Kelintiniai skaitvardžiai ir datos: пе́рвое ма́я, пе́рвого ма́я",
+        "summary": "Kelintiniai skaitvardžiai (pirmas, antras, trečias) rusų kalboje kaitomi kaip būdvardžiai. Jie vartojami datoms: Сего́дня пе́рвое ма́я (Šiandien gegužės pirmoji), bet пе́рвого ма́я (gegužės pirmąją).",
+        "pattern": [
+          "пе́рвый, второ́й, тре́тий, четвёртый, пя́тый…",
+          "Како́е сего́дня число́? — Сего́дня пе́рвое ма́я.",
+          "пе́рвого ма́я (gegužės pirmąją) / в две ты́сячи два́дцать четвёртом году́ (2024 metais)"
+        ],
+        "body": [
+          "Kelintiniai skaitvardžiai, kaip ir lietuviškai, kaitomi kaip būdvardžiai: пе́рвый (pirmas), второ́й (antras), тре́тий (trečias), четвёртый (ketvirtas), пя́тый (penktas), шесто́й (šeštas), седьмо́й (septintas), восьмо́й (aštuntas), девя́тый (devintas), деся́тый (dešimtas). Jie derinami su daiktavardžiu: второ́й день (antra diena), пе́рвая неде́ля (pirma savaitė), тре́тье упражне́ние (trečias pratimas). Тре́тий šiek tiek netaisyklingas: visose kitose jo formose prieš galūnę yra ь: тре́тья, тре́тье, тре́тьи, тре́тьего, тре́тьему, тре́тьем (на тре́тьем ку́рсе, trečiame kurse). Sudėtiniame skaitvardyje kelintinis yra tik paskutinis žodis, kaip ir lietuviškai: два́дцать пе́рвый (dvidešimt pirmas), две ты́сячи два́дцать четвёртый. Datoms tau reikės ir skaitvardžių nuo 11 iki 20 bei 30: оди́ннадцатый, двена́дцатый, трина́дцатый, четы́рнадцатый, пятна́дцатый, шестна́дцатый, семна́дцатый, восемна́дцатый, девятна́дцатый, двадца́тый, тридца́тый. Atkreipk dėmesį į kirtį: два́дцать, bet двадца́тый, три́дцать, bet тридца́тый. Aukštus rusai skaičiuoja kaip ir lietuviai: пе́рвый эта́ж yra pirmas aukštas, tas, kuris prie žemės, o тре́тий эта́ж yra trečias.",
+          "Data yra bevardės giminės kelintinis skaitvardis (jis derinamas su žodžiu число́, „data, diena“), o po jo eina mėnuo kilmininku: Сего́дня пе́рвое ма́я (Šiandien gegužės pirmoji), Сего́дня двена́дцатое ию́ня. Lietuviškai mėnuo eina pirmas, o skaitvardis būna moteriškosios giminės (gegužės pirmoji diena); rusiškai tvarka atvirkščia, o skaitvardis bevardės giminės. Datos klausiama Како́е сего́дня число́? Kai kas nors vyksta tam tikrą dieną, visa data eina kilmininku, be prielinksnio: пе́рвого ма́я (gegužės pirmąją), Мой день рожде́ния восьмо́го ма́рта. Lietuviškai čia vartojame galininką (kovo aštuntąją), rusiškai kilmininką. Klausiama Како́го числа́? (Kelintą dieną?) Mėnesiai kilmininku: января́, февраля́, ма́рта, апре́ля, ма́я, ию́ня, ию́ля, а́вгуста, сентября́, октября́, ноября́, декабря́.",
+          "Metams vartok в + prielinksninį linksnį. Vėl kelintinis yra tik paskutinis žodis, dabar prielinksniniu linksniu: в две ты́сячи два́дцать четвёртом году́ (2024 metais; lietuviškai čia įnagininkas). Atkreipk dėmesį į ypatingą formą году́ po в. Metai iki 2000-ųjų sakomi taip pat, o ты́сяча nekinta: в ты́сяча девятьсо́т девяно́сто пя́том году́ (1995 metais). Kai data sakoma su metais, metai eina kilmininku: пе́рвого ма́я две ты́сячи два́дцать четвёртого го́да. Raštu gali tiesiog rašyti skaitmenis: в 2024 году́.",
+          "Lietuviškai data irgi keičia linksnį (šiandien kovo penktoji, bet susitiksime kovo penktąją), tik rusiškai linksniai kiti. Kai pasakai datą, vartok bevardės giminės vardininką: Сего́дня пя́тое ма́рта, Како́е сего́дня число́? (Šnekamojoje kalboje išgirsi ir Сего́дня пя́того ма́рта, bet išmok vardininką.) Kai sakai, kada kas vyksta, vartok kilmininką: Мы встре́тимся пя́того ма́рта (Susitiksime kovo penktąją). Prieš datą su dienos skaičiumi nedėk в ar на: vien пя́того ма́рта reiškia „kovo penktąją“. Jei minėsi tik mėnesį, vartok в + prielinksninį linksnį: в ма́рте (kovą), в сентябре́ (rugsėjį)."
+        ],
+        "examples": [
+          {
+            "id": "a2-dates-1",
+            "text": "Я учусь на третьем курсе.",
+            "reading": "Я учу́сь на тре́тьем ку́рсе.",
+            "translation": "Studijuoju trečiame kurse.",
+            "focus": "третьем",
+            "distractors": [
+              "третий",
+              "третьего",
+              "третья"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dates-2",
+            "text": "Анна приедет восьмого марта.",
+            "reading": "А́нна прие́дет восьмо́го ма́рта.",
+            "translation": "Ana atvažiuos kovo aštuntąją.",
+            "focus": "восьмого",
+            "distractors": [
+              "восьмое",
+              "восьмой",
+              "восьмом"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dates-3",
+            "text": "Сегодня пятое марта.",
+            "reading": "Сего́дня пя́тое ма́рта.",
+            "translation": "Šiandien kovo penktoji.",
+            "focus": "пятое",
+            "distractors": [
+              "пятый",
+              "пятая",
+              "пятым"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dates-4",
+            "text": "Занятия начинаются первого сентября.",
+            "reading": "Заня́тия начина́ются пе́рвого сентября́.",
+            "translation": "Užsiėmimai prasideda rugsėjo pirmąją.",
+            "focus": "первого",
+            "distractors": [
+              "первое",
+              "первый",
+              "первом"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dates-5",
+            "text": "Мы познакомились в две тысячи двадцатом году.",
+            "reading": "Мы познако́мились в две ты́сячи двадца́том году́.",
+            "translation": "Susipažinome 2020 metais.",
+            "focus": "двадцатом",
+            "distractors": [
+              "двадцатый",
+              "двадцатого",
+              "двадцать"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dates-6",
+            "text": "Это мой первый урок русского языка.",
+            "reading": "Э́то мой пе́рвый уро́к ру́сского языка́.",
+            "translation": "Tai mano pirmoji rusų kalbos pamoka.",
+            "focus": "первый",
+            "distractors": [
+              "первая",
+              "первое",
+              "первого"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 30,
+      "label": "Laiko posakiai: через, назад, на, с … до",
+      "lesson": {
+        "id": "a2-time-expr",
+        "level": "a2",
+        "title": "Laiko posakiai: че́рез, наза́д, на, с … до",
+        "summary": "Trumpi posakiai, kurie nurodo veiksmo laiką: че́рез час (po valandos), два го́да наза́д (prieš dvejus metus), на неде́лю (savaitei, iš anksto suplanuota), с девяти́ до пяти́ (nuo devynių iki penkių), в тече́ние дня (per dieną) ir ка́ждый день (kiekvieną dieną).",
+        "pattern": [
+          "че́рез + galininkas: че́рез час, че́рез неде́лю; galininkas + наза́д: год наза́д",
+          "на + galininkas suplanuotam laikui: на неде́лю, на ме́сяц; ка́ждый день (galininkas, be prielinksnio)",
+          "с + kilmininkas … до + kilmininkas: с девяти́ до пяти́; в тече́ние + kilmininkas: в тече́ние дня"
+        ],
+        "body": [
+          "Че́рез + galininkas atitinka lietuvišką „po“ su kilmininku, kai skaičiuoji į priekį nuo dabar: че́рез час (po valandos), че́рез мину́ту (po minutės), че́рез неде́лю (po savaitės), че́рез два го́да (po dvejų metų). Pasakojime че́рез gali skaičiuoti ir nuo jame minimo momento: Он уе́хал и че́рез неде́лю верну́лся (Jis išvažiavo ir po savaitės grįžo). Наза́д reiškia „prieš“, bet, kitaip nei lietuviškas „prieš“, eina po laiko posakio: неде́лю наза́д (prieš savaitę), два го́да наза́д (prieš dvejus metus), пять лет наза́д (prieš penkerius metus). Abiem atvejais laiko posakis yra galininko, o tai matyti tik žodžiuose su -а ar -я ir su jais einančiuose būdvardžiuose: мину́та virsta мину́ту, неде́ля virsta неде́лю, ка́ждая неде́ля virsta ка́ждую неде́лю, o tokie žodžiai kaip час ar год nesikeičia (че́рез час, че́рез год). Su skaitvardžiais vartok jau žinomas formas: два дня, две неде́ли, пять мину́т. Atsargiai su че́рез день: tai gali reikšti „po dienos“, bet labai dažnai reiškia „kas antrą dieną“ (Я хожу́ в бассе́йн че́рез день, Į baseiną einu kas antrą dieną). „Po dienos“ nuo dabar rusai paprastai tiesiog sako за́втра (rytoj). Lietuviškas „per savaitę“ turi dvi reikšmes, ir rusiškai jos skiriasi. Kai jis reiškia „kas savaitę“, sakoma в неде́лю (раз в неде́лю, kartą per savaitę). Kai jis reiškia, per kiek laiko kas buvo užbaigta, sakoma за: Я прочита́л кни́гу за неде́лю (Perskaičiau knygą per savaitę).",
+          "На + galininkas nurodo laiką, kurį iš anksto suplanuoji ar sutari, paprastai su tokiais veiksmažodžiais kaip е́хать, приходи́ть, брать ar дава́ть. Lietuviškai čia vartojame naudininką: Мы е́дем на да́чу на неде́лю (Važiuojame į vasarnamį savaitei), Да́йте мне кни́гу на ме́сяц (Duokite man knygą mėnesiui). Pradžiai ir pabaigai nurodyti vartok с ir до, abu su kilmininku, kaip lietuviškai nuo … iki: с девяти́ до пяти́ (nuo devynių iki penkių), с утра́ до ве́чера (nuo ryto iki vakaro), с понеде́льника до пя́тницы (nuo pirmadienio iki penktadienio). Su dienomis ir datomis dažnai matysi ir по + galininką, kuris apima paskutinę dieną: с понеде́льника по пя́тницу (nuo pirmadienio iki penktadienio imtinai). В тече́ние + kilmininkas reiškia „per“ ar „metu“ ir skamba šiek tiek oficialiai, būdingas darbo kalbai, orų prognozėms ir oficialiems tekstams: в тече́ние дня (per dieną, dienos metu), в тече́ние неде́ли (per savaitę). Rašoma su -е gale, ne -и. Kasdienėje kalboje „kada nors per dieną“ rusai dažnai sako tiesiog днём (dieną) ar сего́дня (šiandien): Я позвоню́ вам сего́дня (Paskambinsiu jums šiandien). Nepainiok в тече́ние дня su весь день, kuris reiškia „visą dieną“: Он рабо́тал весь день (Jis dirbo visą dieną). Pagaliau „kiekvienas“ yra ка́ждый, ir visas posakis eina galininku be jokio prielinksnio, kaip lietuviškai: ка́ждый день (kiekvieną dieną), ка́ждое у́тро (kiekvieną rytą), ка́ждую суббо́ту (kiekvieną šeštadienį).",
+          "Čia tau padeda lietuvių kalba, nes ji skiria tą patį, ką ir rusų. Kai sakai, kiek laiko kas iš tikrųjų truko ar trunka, vartok galininką be prielinksnio, kaip lietuviškai „metus“, „valandą“: А́нна жила́ в Ло́ндоне год (Ana metus gyveno Londone), Мы жда́ли час (Laukėme valandą). На vartojamas tik laikui, kurį kas nors turėjo trukti, nuspręstam iš pradžių, paprastai su išvykimo, davimo ar ėmimo veiksmažodžiu; lietuviškai čia būtų naudininkas: А́нна е́дет в Ло́ндон на ме́сяц (Ana važiuoja į Londoną mėnesiui). Todėl niekada nedėk на po жить ar ждать, kai sakai, kiek laiko: tiesiog vartok laiko žodį. Bet оста́ться (pasilikti) gali eiti su на, kai buvimas suplanuotas: Я оста́нусь у вас на неде́лю (Pasiliksiu pas jus savaitei). Greitas testas: jei posakis sako, kiek truko pats veiksmas, prielinksnio nereikia; tai paprastai eigos veikslo veiksmažodis: жил, ждал, рабо́тал. Jei sako, kiek turėjo trukti rezultatas, vartok на. Su tokiais veiksmažodžiais kaip уе́хать, дать ar взять visada на: Он уе́хал на год (Jis išvažiavo metams), niekada Он уе́хал год."
+        ],
+        "examples": [
+          {
+            "id": "a2-time-expr-1",
+            "text": "Я позвоню тебе через минуту.",
+            "reading": "Я позвоню́ тебе́ че́рез мину́ту.",
+            "translation": "Paskambinsiu tau po minutės.",
+            "focus": "минуту",
+            "distractors": [
+              "минута",
+              "минуты",
+              "минутой"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-expr-2",
+            "text": "Иван приехал в Москву три года назад.",
+            "reading": "Ива́н прие́хал в Москву́ три го́да наза́д.",
+            "translation": "Ivanas atvažiavo į Maskvą prieš trejus metus.",
+            "focus": "назад",
+            "distractors": [
+              "через",
+              "после",
+              "до"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-expr-3",
+            "text": "Мама дала мне машину на неделю.",
+            "reading": "Ма́ма дала́ мне маши́ну на неде́лю.",
+            "translation": "Mama paskolino man automobilį savaitei.",
+            "focus": "на неделю",
+            "distractors": [
+              "неделю",
+              "в неделю",
+              "неделей"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-expr-4",
+            "text": "Я работаю с девяти до пяти.",
+            "reading": "Я рабо́таю с девяти́ до пяти́.",
+            "translation": "Dirbu nuo devynių iki penkių.",
+            "focus": "девяти",
+            "distractors": [
+              "девять",
+              "девятью",
+              "девятом"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-expr-5",
+            "text": "Я позвоню вам в течение дня.",
+            "reading": "Я позвоню́ вам в тече́ние дня.",
+            "translation": "Paskambinsiu jums dienos metu.",
+            "focus": "дня",
+            "distractors": [
+              "день",
+              "днём",
+              "дню"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-expr-6",
+            "text": "Каждую субботу мы ходим в бассейн.",
+            "reading": "Ка́ждую суббо́ту мы хо́дим в бассе́йн.",
+            "translation": "Kiekvieną šeštadienį einame į baseiną.",
+            "focus": "Каждую",
+            "distractors": [
+              "Каждая",
+              "Каждой",
+              "Каждый"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-expr-7",
+            "text": "Анна жила в Лондоне год.",
+            "reading": "А́нна жила́ в Ло́ндоне год.",
+            "translation": "Ana metus gyveno Londone.",
+            "focus": "год",
+            "distractors": [
+              "на год",
+              "года",
+              "годом"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "через",
+          "назад",
+          "в течение",
+          "каждый"
+        ]
+      }
+    }
+  ]
+}

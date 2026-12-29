@@ -1,0 +1,1448 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 10,
+      "label": "转述问句和请求、命令",
+      "lesson": {
+        "id": "b1-reported-questions",
+        "level": "b1",
+        "title": "转述问句和请求、命令：She asked where I lived",
+        "summary": "转述别人的问题时，要用陈述句语序，不用 do：She asked where I lived。一般疑问句用 if 或 whether 引导。转述请求和命令用 asked/told somebody (not) to + 动词原形。",
+        "pattern": [
+          "asked + 疑问词 + 主语 + 谓语：She asked where I lived.",
+          "asked + if/whether + 主语 + 谓语：He asked if I was coming.",
+          "told/asked + 人 + (not) to + 动词原形：She told me not to be late."
+        ],
+        "body": [
+          "转述别人的问题（reported question，间接引语里的问句）时，问句要变成陈述句。直接问句 Where do you live?（你住在哪儿？）变成 She asked me where I lived（她问我住在哪儿）。有三点变化：主语回到动词前面；助动词 do、does、did 去掉；句末不用问号。另外还有你在转述陈述句时学过的时态后移（backshift）：在 asked（问了）后面，时态通常往过去退一步，live 变成 lived，have seen 变成 had seen，will 变成 would。汉语转述时动词不变（她问我住在哪儿），所以中国学生很容易忘记时态后移。更常见的错误是语序：She asked me where did I live 是错的，虽然口语里偶尔能听到。这种从句在英语里一律用陈述句的正常语序：主语、谓语、宾语。",
+          "有疑问词（what、where、when、why、how、who）的问句，疑问词保留：They asked us what time the train left（他们问我们火车几点开）。一般疑问句（用 yes 或 no 回答的问句）没有疑问词，这时要加 if 或 whether，意思都是“是否”：Are you coming to the party?（你来参加聚会吗？）变成 He asked if I was coming to the party 或 He asked whether I was coming。whether 听起来稍微正式一点。汉语问句末尾的“吗”在转述时要换成 if 或 whether，而且放在从句开头。这里绝对不能用 that，因为 that 引导的是陈述，不是问题。",
+          "转述请求和命令不用 that，而用 told（叫，吩咐）或 asked（请求）+ 人 + to + 动词原形：Please close the window（请关上窗户）变成 She asked me to close the window（她请我关上窗户），Rest for a few days（休息几天）变成 The doctor told me to rest for a few days。否定形式是 not to：Don't be late（别迟到）变成 My mum told me not to be late。汉语一个“让”字就够了（医生让我休息几天），英语却要分清 told 和 asked，而且后面一定要有 to。注意：say 后面不能直接加人再加 to，She said me to close the window 是错的。还有一些动词也能概括别人说的话，后面接 to + 动词原形：offer（主动提出：He offered to carry my bag），promise（答应：She promised to call），refuse（拒绝：They refused to pay）。advise（建议，劝）和 tell 一样，后面要加人：He advised me to wait（他劝我等一等）。"
+        ],
+        "examples": [
+          {
+            "id": "b1-reported-questions-1",
+            "text": "She asked me where I lived.",
+            "translation": "她问我住在哪儿。",
+            "focus": "where I lived",
+            "distractors": [
+              "where did I live",
+              "where I did live",
+              "where do I live"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-questions-2",
+            "text": "He asked if I was coming to the party.",
+            "translation": "他问我来不来参加聚会。",
+            "focus": "if",
+            "distractors": [
+              "that",
+              "what",
+              "do"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-questions-3",
+            "text": "They asked us what time the train left.",
+            "translation": "他们问我们火车几点开。",
+            "focus": "the train left",
+            "distractors": [
+              "did the train leave",
+              "left the train"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-questions-4",
+            "text": "I asked her whether she had seen the film.",
+            "translation": "我问她看没看过那部电影。",
+            "focus": "she had seen",
+            "distractors": [
+              "had she seen",
+              "did she see"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-questions-5",
+            "text": "The doctor told me to rest for a few days.",
+            "translation": "医生让我休息几天。",
+            "focus": "to rest",
+            "distractors": [
+              "rest",
+              "resting",
+              "that I rest"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-questions-6",
+            "text": "My mum told me not to be late.",
+            "translation": "我妈妈叫我别迟到。",
+            "focus": "not to be",
+            "distractors": [
+              "don't be",
+              "not be",
+              "to be not"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-questions-7",
+            "text": "She asked me to close the window.",
+            "translation": "她请我把窗户关上。",
+            "focus": "asked",
+            "distractors": [
+              "said",
+              "suggested"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-questions-8",
+            "text": "He offered to carry my bag.",
+            "translation": "他主动提出帮我拿包。",
+            "focus": "to carry",
+            "distractors": [
+              "carrying",
+              "that he carries",
+              "carry"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ask",
+          "tell",
+          "whether",
+          "if",
+          "offer",
+          "promise",
+          "refuse",
+          "advise"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "Could you tell me where the station is?",
+      "lesson": {
+        "id": "b1-indirect-questions",
+        "level": "b1",
+        "title": "礼貌的间接疑问句：Could you tell me where the station is?",
+        "summary": "用 Could you tell me...?、Do you know...? 或 I wonder... 开头，问题会显得更礼貌。后面的部分用陈述句语序，不用 do：Do you know what time it is? 一般疑问句用 if 或 whether 引导。",
+        "pattern": [
+          "Could you tell me / Do you know + 疑问词 + 主语 + 谓语？",
+          "Do you know + if/whether + 主语 + 谓语？",
+          "I wonder / I'd like to know + ...，句末用句号，不用问号"
+        ],
+        "body": [
+          "直接问句 Where is the station?（车站在哪儿？）没有错，但问陌生人时显得比较生硬。所以英国人喜欢给问题加个开头：Could you tell me...?（您能告诉我……吗？），Do you know...?（您知道……吗？），Have you any idea...?（您知不知道……？）或 Do you happen to know...?（您是否碰巧知道……？）。这叫间接疑问句（indirect question），作用有点像汉语开头加个“请问”。真正的问题变成了一个从句，而从句要用陈述句语序：主语在谓语前面，不用 do、does 或 did。Where is the station? 变成 Could you tell me where the station is?，How much does this jacket cost? 变成 Can you tell me how much this jacket costs?（您能告诉我这件夹克多少钱吗？）。因为没有助动词了，动词要重新带上第三人称单数的 -s 或过去式。",
+          "最常见的错误是：Do you know what time is it? 或 Can you tell me where does she live? 问句的形式已经体现在 Do you know 或 Can you tell me 上了，后面不能再倒装一次。正确的是 Do you know what time it is?（你知道现在几点吗？）。汉语的问句本来就不倒装，把“现在几点”放进“你知道……吗”，语序一点不变；英语的从句同样要用陈述句语序 it is、she lives，只是你学过疑问句的倒装以后，容易在不该倒装的地方也倒装。一般疑问句没有疑问词，这时加 if 或 whether（是否）：Is the bank open on Saturdays?（银行周六开门吗？）变成 Do you know if the bank is open on Saturdays?",
+          "只有整句是问题时才用问号。Do you know where she lives?（你知道她住在哪儿吗？）是问句；I don't know where she lives（我不知道她住在哪儿）和 I wonder if she's coming（我在想她会不会来）是陈述句，句末用句号。I'd like to know why the flight was cancelled（我想知道航班为什么被取消了）也一样。这种用 I wonder 或 I'd like to know 开头的句子常常是委婉的提问，听起来特别礼貌，因为它不直接逼对方回答。"
+        ],
+        "examples": [
+          {
+            "id": "b1-indirect-questions-1",
+            "text": "Could you tell me where the station is?",
+            "translation": "请问您能告诉我车站在哪儿吗？",
+            "focus": "the station is",
+            "distractors": [
+              "is the station",
+              "does the station"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-2",
+            "text": "Do you know what time it is?",
+            "translation": "你知道现在几点吗？",
+            "focus": "it is",
+            "distractors": [
+              "is it",
+              "it does"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-3",
+            "text": "I wonder if she's coming tonight.",
+            "translation": "不知道她今晚会不会来。",
+            "focus": "if",
+            "distractors": [
+              "what",
+              "is"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-4",
+            "text": "Can you tell me how much this jacket costs?",
+            "translation": "您能告诉我这件夹克多少钱吗？",
+            "focus": "this jacket costs",
+            "distractors": [
+              "does this jacket cost",
+              "costs this jacket"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-5",
+            "text": "Do you know if the bank is open on Saturdays?",
+            "translation": "您知道银行周六开不开门吗？",
+            "focus": "the bank is",
+            "distractors": [
+              "is the bank",
+              "does the bank"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-6",
+            "text": "I'd like to know why the flight was cancelled.",
+            "translation": "我想知道航班为什么被取消了。",
+            "focus": "the flight was",
+            "distractors": [
+              "was the flight",
+              "did the flight"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-7",
+            "text": "Where does Tom live? – Sorry, I don't know where he lives.",
+            "translation": "汤姆住在哪儿？– 不好意思，我不知道他住在哪儿。",
+            "focus": "he lives",
+            "distractors": [
+              "does he live",
+              "lives he"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-8",
+            "text": "I wonder where I left my keys.",
+            "translation": "我在想我把钥匙放哪儿了。",
+            "focus": "I left",
+            "distractors": [
+              "did I leave",
+              "left I"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wonder",
+          "know",
+          "idea",
+          "whether",
+          "if",
+          "tell"
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "反意疑问句：It's cold, isn't it?",
+      "lesson": {
+        "id": "b1-question-tags",
+        "level": "b1",
+        "title": "反意疑问句：It's cold, isn't it?",
+        "summary": "反意疑问句（question tag）就是句末那个简短的“对吧？”“是不是？”。前面是肯定句，后面用否定；前面是否定句，后面用肯定。它重复句子的助动词，没有助动词就用 do/does/did：You're coming, aren't you? She doesn't eat meat, does she?",
+        "pattern": [
+          "肯定句 + 否定 tag：It's cold, isn't it? You've got a car, haven't you?",
+          "否定句 + 肯定 tag：She doesn't eat meat, does she?",
+          "特殊情况：I'm late, aren't I? Let's go, shall we?"
+        ],
+        "body": [
+          "汉语在句末加“对吧？”“是不是？”“吧？”，英语则用 question tag（反意疑问句的简短问句部分），而且用得非常多，英式英语里尤其如此。它不是固定的一句话，而是每次都要根据前面的句子来造：用句子里的助动词（be、have、can、will、should 等）加上相应的代词。前面是肯定句，tag 就是否定的：You're coming tomorrow, aren't you?（你明天来，对吧？），You can swim, can't you?（你会游泳，是吧？），You've got a car, haven't you?（你有车，对吧？）。前面是否定句，tag 就是肯定的：She doesn't eat meat, does she?（她不吃肉，对吧？），Tom isn't here yet, is he?（汤姆还没来，是吧？）。中国学生的典型错误是像汉语“对吧”一样，什么句子都用 isn't it? 或 no?，这在英语里听起来是错的。tag 里的代词要和主语一致，男的用 he，女的用 she，不要混淆。",
+          "如果句子没有助动词，也就是一般现在时和一般过去时的实义动词，就用 do、does 或 did：You live near here, don't you?（你住在这附近，对吧？），They went to Spain last summer, didn't they?（他们去年夏天去了西班牙，对吧？）。有两个特殊情况要记住。I am 的 tag 是 aren't I，不是 am not I：I'm late, aren't I?（我迟到了，是吧？）。Let's（我们……吧）后面用 shall we：Let's go for a walk, shall we?（我们去散散步，好吗？）。",
+          "语调决定你的意思。英语的语调不是汉语的声调，而是整句话的升降。用降调说，表示你期待对方同意，其实不算真正提问，而是在找话题：It's cold today, isn't it?（今天挺冷的，是吧？）英国人很喜欢用这句话开始聊天气，对方通常会回答 Yes, it's freezing（是啊，冷死了）。用升调说，表示你真的不确定，是在提问：You've got a car, haven't you? 用升调说，意思大概是“你是有车的吧，还是我记错了？”。回答 tag 要用简短回答：Yes, I have 或 No, I haven't。注意 yes 和 no 看的是事实，不是对方的说法：She doesn't eat meat, does she? 如果她确实不吃肉，要回答 No, she doesn't（对，她不吃），不能像汉语那样先说“对”就用 Yes。"
+        ],
+        "examples": [
+          {
+            "id": "b1-question-tags-1",
+            "text": "It's cold today, isn't it?",
+            "translation": "今天挺冷的，是吧？",
+            "focus": "isn't it",
+            "distractors": [
+              "doesn't it",
+              "isn't this",
+              "no"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-question-tags-2",
+            "text": "You're coming tomorrow, aren't you?",
+            "translation": "你明天来，对吧？",
+            "focus": "aren't you",
+            "distractors": [
+              "don't you",
+              "isn't it"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-question-tags-3",
+            "text": "She doesn't eat meat, does she?",
+            "translation": "她不吃肉，对吧？",
+            "focus": "does she",
+            "distractors": [
+              "doesn't she",
+              "is she",
+              "isn't it"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-question-tags-4",
+            "text": "I'm late, aren't I?",
+            "translation": "我迟到了，是吧？",
+            "focus": "aren't I",
+            "distractors": [
+              "am not I",
+              "isn't I",
+              "don't I"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-question-tags-5",
+            "text": "Let's go for a walk, shall we?",
+            "translation": "我们去散散步，好吗？",
+            "focus": "shall we",
+            "distractors": [
+              "will we",
+              "do we",
+              "don't we"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-question-tags-6",
+            "text": "You've got a car, haven't you?",
+            "translation": "你有车，对吧？",
+            "focus": "haven't you",
+            "distractors": [
+              "don't you",
+              "isn't it"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-question-tags-7",
+            "text": "They went to Spain last summer, didn't they?",
+            "translation": "他们去年夏天去了西班牙，对吧？",
+            "focus": "didn't they",
+            "distractors": [
+              "weren't they",
+              "haven't they",
+              "don't they"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-question-tags-8",
+            "text": "You can swim, can't you?",
+            "translation": "你会游泳，是吧？",
+            "focus": "can't you",
+            "distractors": [
+              "don't you",
+              "isn't it"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "tag",
+          "do",
+          "be",
+          "have",
+          "shall"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "So do I, neither can she",
+      "lesson": {
+        "id": "b1-so-neither",
+        "level": "b1",
+        "title": "表示“我也是”：So do I 和 Neither have I",
+        "summary": "表示“我也是”，用 so + 助动词 + 主语（So do I, So was she）；表示“我也不”，用 neither 或 nor + 助动词 + 主语（Neither have I）。助动词要跟前一句一致。口语里也可以说 Me too 和 Me neither。",
+        "pattern": [
+          "肯定：so + 助动词 + 主语：I'm tired. – So am I.",
+          "否定：neither/nor + 助动词 + 主语：I haven't. – Neither have I.",
+          "表示不同意：Oh, I am. / Oh, I don't."
+        ],
+        "body": [
+          "别人说了一句话，你想说这也适用于你或别人，汉语简单地说“我也是”。英语要用一个小小的倒装结构：so + 助动词 + 主语。I'm really tired. – So am I（我好累。– 我也是）。We were at the concert last night. – So was I（我们昨晚去听音乐会了。– 我也去了）。前一句没有助动词时，用 do、does 或 did：I love Italian food. – So do I（我超爱意大利菜。– 我也是）。My parents live in the country. – So does my sister（我父母住在乡下。– 我姐姐也是）。所以助动词既要和前一句对应，又要和新的主语一致：So does my sister，但 So do I。语序是倒装的，主语放在最后：So am I，不是 So I am（So I am 意思完全不同，表示惊讶地承认：“哎，还真是”）。",
+          "表示“我也不”，用 neither（读作 ˈnaɪðə 或 ˈniːðə），或者稍正式一点的 nor，同样加助动词和主语：I haven't seen that film. – Neither have I（我没看过那部电影。– 我也没看过）。She can't drive, and neither can her sister（她不会开车，她姐姐也不会）。ð 是浊的 th 音，舌尖放在上下齿之间，既不是 z 也不是 d。neither 后面的助动词用肯定形式，因为 neither 本身已经表示否定；汉语说“我也没有”，否定词“没”还在，但英语 Neither haven't I 是双重否定，是错的。另一个常见错误是在否定句后面说 So have I，这只能用在肯定句后面。",
+          "口语里常听到简短的 Me too（我也是）和 Me neither（我也不）：I don't like coffee. – Me neither（我不喜欢咖啡。– 我也不喜欢）。汉语“我也是”在否定句后面也能用，但英语否定句后面说 Me too 是错的；Me also 作为回答从来不说。美式英语口语里也能听到 Me either。不同意时，用主语 + 助动词来反驳，前面通常加 Oh，助动词要重读：I'm not hungry. – Oh, I am（我不饿。– 哦，我可饿了）。I love horror films. – Oh, I don't（我超爱恐怖片。– 哦，我可不喜欢）。在句末助动词不能缩写：要说 Oh, I am，不能说 Oh, I'm。"
+        ],
+        "examples": [
+          {
+            "id": "b1-so-neither-1",
+            "text": "I love Italian food. – So do I.",
+            "translation": "我超爱意大利菜。– 我也是。",
+            "focus": "do",
+            "distractors": [
+              "am",
+              "love",
+              "does"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-neither-2",
+            "text": "I'm really tired. – So am I.",
+            "translation": "我好累。– 我也是。",
+            "focus": "am",
+            "distractors": [
+              "do",
+              "have",
+              "is"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-neither-3",
+            "text": "I haven't seen that film. – Neither have I.",
+            "translation": "我没看过那部电影。– 我也没看过。",
+            "focus": "Neither have I",
+            "distractors": [
+              "So have I",
+              "Neither I have",
+              "Neither do I"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-neither-4",
+            "text": "She can't drive, and neither can her sister.",
+            "translation": "她不会开车，她姐姐也不会。",
+            "focus": "neither can her sister",
+            "distractors": [
+              "neither her sister can",
+              "so can her sister",
+              "neither does her sister"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-neither-5",
+            "text": "We were at the concert last night. – So was I.",
+            "translation": "我们昨晚去听音乐会了。– 我也去了。",
+            "focus": "was",
+            "distractors": [
+              "were",
+              "did",
+              "am"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-neither-6",
+            "text": "I don't like coffee. – Me neither.",
+            "translation": "我不喜欢咖啡。– 我也不喜欢。",
+            "focus": "neither",
+            "distractors": [
+              "too",
+              "also"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-neither-7",
+            "text": "I'm not hungry. – Oh, I am. I'm starving.",
+            "translation": "我不饿。– 哦，我可饿了，都快饿死了。",
+            "focus": "I am",
+            "distractors": [
+              "I'm",
+              "so am I",
+              "neither am I"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-neither-8",
+            "text": "My parents live in the country. – So does my sister.",
+            "translation": "我父母住在乡下。– 我姐姐也是。",
+            "focus": "does",
+            "distractors": [
+              "do",
+              "lives",
+              "is"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "so",
+          "neither",
+          "nor",
+          "too"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "非限制性定语从句：my brother, who lives in Leeds",
+      "lesson": {
+        "id": "b1-relative-non-defining",
+        "level": "b1",
+        "title": "非限制性定语从句：my brother, who lives in Leeds",
+        "summary": "非限制性定语从句（non-defining relative clause）补充额外信息，用逗号隔开。它用 who、which、whose、where 或 when 引导，不能用 that，关系词也不能省略。which 可以指代前面整句话。",
+        "pattern": [
+          "名词 + , who/which/whose/where/when + 补充信息 + , ...：My brother, who lives in Leeds, is a nurse.",
+          "句子 + , which + ...：He passed, which surprised everybody.",
+          "正式：介词 + whom/which：the manager, to whom I spoke"
+        ],
+        "body": [
+          "英语的定语从句（relative clause）有两种。限制性定语从句（defining relative clause）你已经学过：它说明你指的是哪个人或哪个东西，比如 the man who lives next door（住在隔壁的那个男人）。注意汉语的定语放在名词前面（住在隔壁的那个男人），英语的定语从句放在名词后面。非限制性定语从句（non-defining relative clause）只是给一个已经很明确的人或事物补充信息：My brother, who lives in Leeds, is a nurse（我哥哥住在利兹，他是一名护士）。去掉这个从句，句子仍然完整，意思也清楚。这种从句一定要用逗号隔开（在句末只需一个逗号），说的时候要稍作停顿。汉语没有这种区分，但英语的逗号会改变意思：My sister who lives in Spain 不加逗号，表示你有好几个姐妹，说的是住在西班牙的那个；My sister, who lives in Spain, 加逗号，表示你只有一个姐妹，顺便提一下她住在哪儿。",
+          "关系词有：who 指人，which 指物和动物，whose（……的）表示所属，where（在那里）指地点，when（那时）指时间：We stayed at the Grand Hotel, which was right by the sea（我们住在格兰德酒店，酒店就在海边）。Anna, whose husband is a chef, runs a small café（安娜开了一家小咖啡馆，她丈夫是厨师）。We went back to York, where we first met（我们回到了约克，我们就是在那里初次相识的）。I'll see you on Friday, when I'm back from Paris（周五见，那时我已经从巴黎回来了）。有两条规则和限制性定语从句不同：这里绝对不能用 that；关系词即使作宾语也不能省略：Mr Hall, who I met yesterday, teaches maths（霍尔先生是教数学的，我昨天刚认识他）。不要把 whose 和读音相同的 who's（= who is）搞混。",
+          "which 还可以指代前面的整句话，相当于汉语的“这（件事）”：He passed his driving test, which surprised everybody（他通过了驾照考试，这让大家都很惊讶）。这里不能用 what；也不能像汉语那样用逗号接一个新句子说 it 或 this，英语里逗号不能把两个独立的句子连在一起。在正式英语中，指人的关系词作宾语时用 whom 代替 who，尤其是紧跟在介词后面：The manager, to whom I spoke on Monday, was very helpful（我周一跟那位经理谈过，他非常热心）。日常口语里更常把介词放到句末，用 who：The manager, who I spoke to on Monday, was very helpful。介词后面只能用 whom 或 which（或 whose + 名词：in whose house），绝不能用 who 或 that。"
+        ],
+        "examples": [
+          {
+            "id": "b1-relative-non-defining-1",
+            "text": "My brother, who lives in Leeds, is a nurse.",
+            "translation": "我哥哥住在利兹，他是一名护士。",
+            "focus": "who",
+            "distractors": [
+              "that",
+              "which",
+              "what"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-non-defining-2",
+            "text": "We stayed at the Grand Hotel, which was right by the sea.",
+            "translation": "我们住在格兰德酒店，酒店就在海边。",
+            "focus": "which",
+            "distractors": [
+              "that",
+              "what",
+              "where"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-non-defining-3",
+            "text": "He passed his driving test, which surprised everybody.",
+            "translation": "他通过了驾照考试，这让大家都很惊讶。",
+            "focus": "which",
+            "distractors": [
+              "what",
+              "that",
+              "it"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-non-defining-4",
+            "text": "Anna, whose husband is a chef, runs a small café.",
+            "translation": "安娜开了一家小咖啡馆，她丈夫是厨师。",
+            "focus": "whose",
+            "distractors": [
+              "who's",
+              "who",
+              "her"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-non-defining-5",
+            "text": "We went back to York, where we first met.",
+            "translation": "我们回到了约克，我们就是在那里初次相识的。",
+            "focus": "where",
+            "distractors": [
+              "which",
+              "that",
+              "when"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-non-defining-6",
+            "text": "I'll see you on Friday, when I'm back from Paris.",
+            "translation": "周五见，那时我已经从巴黎回来了。",
+            "focus": "when",
+            "distractors": [
+              "that",
+              "which",
+              "where"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-non-defining-7",
+            "text": "Mr Hall, who I met yesterday, teaches maths.",
+            "translation": "霍尔先生是教数学的，我昨天刚认识他。",
+            "focus": "who",
+            "distractors": [
+              "that",
+              "what"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-non-defining-8",
+            "text": "The manager, to whom I spoke on Monday, was very helpful.",
+            "translation": "我周一跟那位经理谈过，他非常热心。",
+            "focus": "whom",
+            "distractors": [
+              "who",
+              "that",
+              "which"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "who",
+          "which",
+          "whose",
+          "where",
+          "when",
+          "whom"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "must be, might be, can't be",
+      "lesson": {
+        "id": "b1-deduction-present",
+        "level": "b1",
+        "title": "对现在的推测：must be, might be, can't be",
+        "summary": "must 表示你肯定某事是真的，can't 表示你肯定某事不是真的（不用 mustn't）。might、may 和 could 表示“可能，也许”。后面接动词原形，常用 be 或 be + -ing：He must be working.",
+        "pattern": [
+          "must + 动词原形：肯定是：You must be tired.",
+          "can't + 动词原形：肯定不是：That can't be Tom.",
+          "might/may/could + 动词原形，也可接 be + -ing：He might be at the gym. He must be working."
+        ],
+        "body": [
+          "情态动词（modal verbs）must、can't、might、may 和 could 不仅表示义务或能力，还能表示你对一个推测有多大把握。must 的意思是：根据情况我推断一定是这样。You've been travelling all day. You must be tired（你奔波了一整天，一定累了）。He's got a huge house. He must earn a lot of money（他有一栋大房子，肯定挣很多钱）。这相当于汉语的“一定”“肯定”。might、may 和 could 则表示“可能，也许”：Someone's at the door. It might be the postman（有人敲门，可能是邮递员）。She could be in the garden（她可能在花园里）。表示这个意思时不能用 can：汉语“可能是邮递员”里的“能”字很容易让人想到 can，但 It can be the postman 是错的。",
+          "这里 must 的反义不是 mustn't，而是 can't（不可能）：That can't be Tom. He's in Australia this week（那不可能是汤姆，他这周在澳大利亚）。She can't be hungry. She's just had lunch（她不可能饿，她刚吃过午饭）。mustn't 的意思是“不许，不准”，表示禁止，不能用来推测。中国学生容易把“一定不”直接译成 mustn't，比如“她一定不饿”说成 She mustn't be hungry，这是错的。你很肯定某事不是真的时，就像汉语说“不可能”一样，用 can't。如果只是不确定，用 might not 或 may not（可能不）：He might not be at home（他可能不在家）。",
+          "情态动词后面接动词原形，最常见的是 be。说正在进行的事，用 be + -ing：Don't phone him now. He must be working（现在别给他打电话，他肯定正在工作）。汉语用“在”或“正在”表示进行，英语在情态动词后面要说 be working，不能说 must working 或 must is working。He must work 在这里会被理解为义务（他必须工作）。同样：She might be sleeping（她可能在睡觉），They can't be waiting for us（他们不可能在等我们）。推测状态和习惯时，用简单的动词原形：He must earn a lot of money。对过去的推测（must have been）在另一课里讲。"
+        ],
+        "examples": [
+          {
+            "id": "b1-deduction-present-1",
+            "text": "You've been travelling all day. You must be tired.",
+            "translation": "你奔波了一整天，一定累了。",
+            "focus": "must",
+            "distractors": [
+              "mustn't",
+              "can't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-deduction-present-2",
+            "text": "That can't be Tom. He's in Australia this week.",
+            "translation": "那不可能是汤姆，他这周在澳大利亚。",
+            "focus": "can't",
+            "distractors": [
+              "mustn't",
+              "must",
+              "doesn't have to"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-deduction-present-3",
+            "text": "Someone's at the door. I'm not sure, but it might be the postman.",
+            "translation": "有人敲门。我不确定，不过可能是邮递员。",
+            "focus": "might",
+            "distractors": [
+              "must",
+              "can",
+              "mustn't"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-deduction-present-4",
+            "text": "Don't phone him now. He must be working.",
+            "translation": "现在别给他打电话，他肯定正在工作。",
+            "focus": "be working",
+            "distractors": [
+              "be work",
+              "working",
+              "is working"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-deduction-present-5",
+            "text": "I don't know where Lisa is. She could be in the garden.",
+            "translation": "我不知道莉莎在哪儿，她可能在花园里。",
+            "focus": "could",
+            "distractors": [
+              "can",
+              "mustn't"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-deduction-present-6",
+            "text": "He's got a huge house and three cars. He must earn a lot of money.",
+            "translation": "他有一栋大房子和三辆车，肯定挣很多钱。",
+            "focus": "must",
+            "distractors": [
+              "can't",
+              "mustn't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-deduction-present-7",
+            "text": "She can't be hungry. She's just had lunch.",
+            "translation": "她不可能饿，她刚吃过午饭。",
+            "focus": "can't",
+            "distractors": [
+              "mustn't",
+              "must not to",
+              "doesn't must"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "must",
+          "might",
+          "may",
+          "could",
+          "can"
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "must have, should have, could have",
+      "lesson": {
+        "id": "b1-modals-past",
+        "level": "b1",
+        "title": "情态动词与过去：must have, should have, could have",
+        "summary": "情态动词 + have + 过去分词用来说过去的事：must have、can't have、might have 和 could have 表示推测（She must have forgotten），should have 和 shouldn't have 表示批评或后悔（You should have told me），could have 还表示本来可能但没有发生的事。",
+        "pattern": [
+          "must/can't/might/could have + 过去分词：对过去的推测",
+          "should/shouldn't have + 过去分词：批评或后悔",
+          "could have + 过去分词：本来可以，但没发生；口语 could've, should've，绝不写 could of, should of"
+        ],
+        "body": [
+          "情态动词没有专门用来推测过去的过去式。要说过去的事，就在情态动词后面加 have 和过去分词（past participle，动词的第三种形式，如 gone、seen、forgotten）。推测的把握程度和现在一样。must have 表示：我肯定当时是这样。Emma isn't here yet. She must have got lost（艾玛还没到，她一定是迷路了）。can't have 表示：这不可能发生过。He can't have seen us. He didn't even say hello（他肯定没看见我们，他连招呼都没打）。might have、may have 和 could have 表示：可能发生过。They might have missed the train（他们可能没赶上火车）。汉语靠“了”和“一定”“可能”来表达，英语的“过去”却要靠 have + 过去分词：不能说 must got 或 must have get。和现在一样，这里 mustn't have 是错的，must have 的反义是 can't have。",
+          "should have + 过去分词表示某件事本来应该做，但没有做。可以用来批评别人，也可以表示自己后悔：You should have told me you were ill（你生病了应该早点告诉我）。I shouldn't have eaten so much cake（我真不该吃那么多蛋糕）。这相当于汉语的“本来应该”“早该”“真不该”。关键是过去分词：要说 should have eaten，不能说 should have eat 或 should have ate，也不能说 should had。",
+          "could have + 过去分词还可以表示某事本来可能发生，但没有发生：We could have walked, but we took a taxi（我们本来可以走着去，结果打了车）。汉语的“本来可以”就对应 could have。口语中 have 几乎总是缩读：should've、could've、must've，读音大致是 ˈʃʊdəv、ˈkʊdəv、ˈmʌstəv；ə 是又短又轻的非重读元音，有点像“的”在轻声时的元音。因为听起来像 should of，连英语母语者有时也会写成 should of，但这永远是错的。要写 should have 或 should've。"
+        ],
+        "examples": [
+          {
+            "id": "b1-modals-past-1",
+            "text": "Emma isn't here yet. She must have got lost.",
+            "translation": "艾玛还没到，她一定是迷路了。",
+            "focus": "must have got",
+            "distractors": [
+              "must got",
+              "must have get",
+              "must be got"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-modals-past-2",
+            "text": "You should have told me you were ill.",
+            "translation": "你生病了应该告诉我的。",
+            "focus": "should have",
+            "distractors": [
+              "should of",
+              "should had",
+              "had should"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-modals-past-3",
+            "text": "He can't have seen us. He didn't even say hello.",
+            "translation": "他肯定没看见我们，他连招呼都没打。",
+            "focus": "can't have seen",
+            "distractors": [
+              "can't saw",
+              "can't seen",
+              "can't had seen"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-modals-past-4",
+            "text": "We could have walked, but we took a taxi.",
+            "translation": "我们本来可以走着去，结果打了车。",
+            "focus": "could have walked",
+            "distractors": [
+              "could walked",
+              "can have walked",
+              "could has walked"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-modals-past-5",
+            "text": "I shouldn't have eaten so much cake.",
+            "translation": "我真不该吃那么多蛋糕。",
+            "focus": "shouldn't have eaten",
+            "distractors": [
+              "shouldn't have ate",
+              "shouldn't had eaten",
+              "mustn't have eaten"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-modals-past-6",
+            "text": "They might have missed the train. Let's wait a bit longer.",
+            "translation": "他们可能没赶上火车。我们再等一会儿吧。",
+            "focus": "might have missed",
+            "distractors": [
+              "might missed",
+              "might have miss",
+              "may missed"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-modals-past-7",
+            "text": "The lights are on. Somebody must have forgotten to switch them off.",
+            "translation": "灯还开着，肯定是有人忘了关。",
+            "focus": "must have",
+            "distractors": [
+              "must",
+              "can have",
+              "must has"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "must",
+          "should",
+          "could",
+          "might",
+          "have"
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "I wish I had more time",
+      "lesson": {
+        "id": "b1-wish",
+        "level": "b1",
+        "title": "愿望和遗憾：I wish I had more time",
+        "summary": "在 I wish 或 If only 后面，时态要往过去退：对现在的愿望用一般过去时（I wish I knew），对过去的遗憾用过去完成时（I wish I hadn't said that），对别人的不满用 would（I wish you would stop）。I wish I could... 表示“我真希望我能……”。",
+        "pattern": [
+          "现在：I wish / If only + 一般过去时：I wish I knew. I wish I could swim.",
+          "过去：I wish / If only + 过去完成时：I wish I hadn't said that.",
+          "对别人不满：I wish + 人 + would：I wish you would stop."
+        ],
+        "body": [
+          "用 I wish（但愿，真希望）或语气更强的 If only（要是……就好了）表示你希望现实不是这样。汉语说“要是我知道答案就好了”，动词不变；英语却要把时态往过去退一步。说现在的事，用一般过去时：I wish I knew the answer（要是我知道答案就好了）。If only we had more time!（要是我们有更多时间就好了！）。说能力用 could：I wish I could speak Japanese（真希望我会说日语）。典型错误是用现在时，比如 I wish I know；表示对现在的愿望时，wish 后面一定用过去式，虽然说的是现在。在比较正式的英语中，I 和 he/she/it 后面用 were：I wish I were taller（真希望我再高一点）。日常口语里也常说 was：I wish I was taller。",
+          "如果后悔已经发生的事，时态要再往过去退，用过去完成时（had + 过去分词）：I wish I hadn't said that（我真后悔说了那句话）。If only I had listened to my mother!（当初要是听妈妈的话就好了！）。这里用 had，不用 would have。I wish I would have listened 虽然有人这么说，但被认为是错误的。",
+          "I wish + 人 + would 用来表示别人的行为让你不满，你希望对方改变：I wish you would stop interrupting me（你能不能别老打断我）。这种说法往往听得出很不耐烦。说天气也可以用：I wish it would stop raining（这雨要是能停就好了）。主语是 I 自己时，不能用 would，因为自己的行为自己能改；这时说 I wish I could。祝愿别人将来怎样，要用 hope：I hope you have a good time（希望你玩得开心），不能说 I wish you have a good time。汉语的“希望”既能对应 hope，也能对应 wish，“祝你玩得开心”的“祝”又容易让人想到 wish，所以中国学生很容易用错。wish 表示祝愿时，后面接人再接名词：I wish you a happy birthday（祝你生日快乐）。"
+        ],
+        "examples": [
+          {
+            "id": "b1-wish-1",
+            "text": "I wish I knew the answer.",
+            "translation": "要是我知道答案就好了。",
+            "focus": "knew",
+            "distractors": [
+              "know",
+              "would know",
+              "will know"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-wish-2",
+            "text": "I wish I hadn't said that.",
+            "translation": "我真后悔说了那句话。",
+            "focus": "hadn't said",
+            "distractors": [
+              "didn't say",
+              "wouldn't say",
+              "haven't said"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-wish-3",
+            "text": "I wish you would stop interrupting me.",
+            "translation": "你能不能别老打断我。",
+            "focus": "would stop",
+            "distractors": [
+              "will stop",
+              "stop",
+              "are stopping"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-wish-4",
+            "text": "If only we had more time!",
+            "translation": "要是我们有更多时间就好了！",
+            "focus": "had",
+            "distractors": [
+              "have",
+              "would have",
+              "will have"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-wish-5",
+            "text": "I wish I could speak Japanese.",
+            "translation": "真希望我会说日语。",
+            "focus": "could",
+            "distractors": [
+              "can",
+              "would can",
+              "will"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-wish-6",
+            "text": "I wish I were taller.",
+            "translation": "真希望我再高一点。",
+            "focus": "were",
+            "distractors": [
+              "am",
+              "will be",
+              "would be"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-wish-7",
+            "text": "If only I had listened to my mother!",
+            "translation": "当初要是听妈妈的话就好了！",
+            "focus": "had listened",
+            "distractors": [
+              "have listened",
+              "would have listened",
+              "will listen"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-wish-8",
+            "text": "I wish it wasn't raining.",
+            "translation": "要是现在没在下雨就好了。",
+            "focus": "wasn't raining",
+            "distractors": [
+              "isn't raining",
+              "won't rain",
+              "doesn't rain"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wish",
+          "if",
+          "only",
+          "would",
+          "could"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "I want you to come",
+      "lesson": {
+        "id": "b1-verb-object-to",
+        "level": "b1",
+        "title": "动词 + 宾语 + to：I want you to come",
+        "summary": "want、ask、tell、expect、would like、allow、advise 和 remind 后面接宾语 + to + 动词原形：I want you to help me，不说 I want that you help me。make 和 let 后面接不带 to 的动词原形（She made me laugh），help 后面带不带 to 都可以。",
+        "pattern": [
+          "want/ask/tell/expect/allow/advise/remind/would like + 宾语 + to + 动词原形",
+          "make/let + 宾语 + 动词原形：She made me laugh. They let us go.",
+          "help + 宾语 + (to) + 动词原形；be allowed to + 动词原形"
+        ],
+        "body": [
+          "想让别人做某事，汉语说“我想要你帮我”。英语没有 that 从句的说法，而是用一个简短的结构：want + 人 + to + 动词原形。I want you to help me（我想要你帮我）。Would you like me to open the window?（要我把窗户打开吗？字面意思：你想要我打开窗户吗？）。按汉语字面说 I want you help me，漏掉 to，或者说 I want that you help me，都是常见错误，英国人一听就知道不对。人在这里是宾语，所以要用 me、him、her、us、them，不能用 I 或 he。汉语的“我”“他”作主语和宾语形式一样，英语却要变。",
+          "很多表示让别人做某事的动词也是这样用的：ask（请求：She asked me to lock the door），tell（叫，吩咐：He told us to wait），expect（期望：We expect you to be on time），allow（允许：They don't allow people to smoke here），advise（建议，劝：The doctor advised me to drink more water）和 remind（提醒：Can you remind me to buy some milk? 你能提醒我买点牛奶吗？）。汉语一个“让”字可以表示请求、吩咐、允许，英语要选具体的动词，后面再接宾语 + to + 动词原形。allow 用于被动语态是 be allowed to：We aren't allowed to use our mobiles in class（我们上课时不准用手机）。表示“可以，准许”时，这是最常用的说法。",
+          "有两个重要的动词后面不用 to：make（使，迫使）和 let（让，允许）。The film made me cry（那部电影让我哭了）。My parents didn't let me stay out late（我父母不让我在外面待到很晚）。made me to cry 和 let me to stay 都是错的。help 后面可以加 to，也可以不加；日常口语中不加 to 更常见：Could you help me carry these bags? 或 help me to carry。注意：let 只表示允许。如果说的是请别人替你做某事，比如“让理发师给我剪头发”，不能用 let，而要用 have 的一个专门结构，在另一课里讲。"
+        ],
+        "examples": [
+          {
+            "id": "b1-verb-object-to-1",
+            "text": "I want you to help me.",
+            "translation": "我想要你帮我。",
+            "focus": "you to help",
+            "distractors": [
+              "that you help",
+              "you help",
+              "you helping"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verb-object-to-2",
+            "text": "My parents didn't let me stay out late.",
+            "translation": "我父母不让我在外面待到很晚。",
+            "focus": "let me stay",
+            "distractors": [
+              "let me to stay",
+              "let me staying",
+              "let that I stay"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verb-object-to-3",
+            "text": "The film made me cry.",
+            "translation": "那部电影让我哭了。",
+            "focus": "made me cry",
+            "distractors": [
+              "made me to cry",
+              "made me crying",
+              "made that I cry"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verb-object-to-4",
+            "text": "She asked me to lock the door.",
+            "translation": "她请我把门锁上。",
+            "focus": "to lock",
+            "distractors": [
+              "lock",
+              "that I lock",
+              "locking"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verb-object-to-5",
+            "text": "Can you remind me to buy some milk?",
+            "translation": "你能提醒我买点牛奶吗？",
+            "focus": "to buy",
+            "distractors": [
+              "buy",
+              "buying",
+              "that I buy"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verb-object-to-6",
+            "text": "Would you like me to open the window?",
+            "translation": "要我把窗户打开吗？",
+            "focus": "me to open",
+            "distractors": [
+              "that I open",
+              "me open",
+              "I open"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verb-object-to-7",
+            "text": "We aren't allowed to use our mobiles in class.",
+            "translation": "我们上课时不准用手机。",
+            "focus": "allowed to use",
+            "distractors": [
+              "allowed use",
+              "allowed using",
+              "let to use"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verb-object-to-8",
+            "text": "Could you help me carry these bags?",
+            "translation": "你能帮我拿一下这些包吗？",
+            "focus": "carry",
+            "distractors": [
+              "carrying",
+              "carried",
+              "for carry"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "want",
+          "ask",
+          "tell",
+          "expect",
+          "allow",
+          "advise",
+          "remind",
+          "make",
+          "let",
+          "help"
+        ]
+      }
+    }
+  ]
+}

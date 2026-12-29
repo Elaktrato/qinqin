@@ -1,0 +1,2182 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Tikslas: чтобы",
+      "lesson": {
+        "id": "b1-chtoby",
+        "level": "b1",
+        "title": "Tikslas: что́бы + bendratis arba būtojo laiko forma; для + kilmininkas",
+        "summary": "Su что́бы pasakai, kodėl ką nors darai (kad, tam kad). Jei abu veiksmus atlieka tas pats asmuo, po что́бы eina bendratis, jei kitas asmuo, būtojo laiko forma. Prieš daiktavardį vartok для + kilmininką.",
+        "pattern": [
+          "Я учу́ ру́сский, что́бы чита́ть кни́ги. (tas pats asmuo: bendratis)",
+          "Я говорю́ ме́дленно, что́бы ты по́нял. (kitas asmuo: būtojo laiko forma)",
+          "Я купи́л цветы́ для ма́мы. (для + kilmininkas)"
+        ],
+        "body": [
+          "Что́бы (kad, tam kad) prijungia prie sakinio tikslą ir atsako į klausimą заче́м? (kam?, kokiu tikslu?). Kai abu veiksmus atlieka tas pats asmuo, po что́бы eina bendratis: Я учу́ ру́сский, что́бы чита́ть Толсто́го (Mokausi rusų kalbos, kad galėčiau skaityti Tolstojų). А́нна встаёт ра́но, что́бы бе́гать в па́рке (Ana keliasi anksti, kad galėtų bėgioti parke). Naujo veiksnio po что́бы čia nėra, nes veiksmą atlieka pagrindinio sakinio veiksnys. Lietuviškai tokiu atveju dažnai sakai „kad galėčiau“, su tariamąja nuosaka, o rusiškai lieka tik bendratis: что́бы чита́ть, ne что́бы я чита́л. Kablelius dėk kaip lietuviškai: prieš что́бы sakinio viduryje ir po visos что́бы dalies, kai ji eina pirma (Что́бы чита́ть Толсто́го, я учу́ ру́сский). Po judėjimo veiksmažodžių dažnai užtenka vienos bendraties, kaip lietuviškame „atėjau padėti“: Я пришёл помо́чь.",
+          "Kai veiksmą atlieka kitas asmuo, po что́бы eina naujas veiksnys ir veiksmažodis būtojo laiko forma: Я говорю́ ме́дленно, что́бы ты по́нял (Kalbu lėtai, kad suprastum). Čia tau padeda lietuvių kalba: po tokio „kad“ ji taip pat vartoja tariamąją nuosaką (kad suprastum), o rusų что́бы iš tikrųjų yra что + бы, o бы yra rusiškos tariamosios nuosakos dalelytė. Todėl būtojo laiko forma čia nereiškia praeities, ji rodo tik tikslą ar norą. Veiksmažodis derinamas su savo veiksniu pagal giminę ir skaičių: что́бы ты по́нял, что́бы она́ поняла́, что́бы они́ по́няли. Lietuviška forma kinta pagal asmenį (suprasčiau, suprastum, suprastų), o rusų что́бы niekada nekinta, keičiasi tik veiksmažodis.",
+          "Kam ar kokiam tikslui kas nors skirta, sakai su для + kilmininku (для кого́? для чего́?): Я купи́л пода́рок для бра́та (Nupirkau dovaną broliui). Э́та кни́га для дете́й (Ši knyga skirta vaikams). Lietuviškai čia dažniausiai užtenka naudininko be prielinksnio (broliui, vaikams), o rusiškai šia reikšme vartojamas для su kilmininku. Kai einama ko nors parnešti, rusiškai po judėjimo veiksmažodžio sakoma ne для, o за + įnagininkas, ten, kur lietuviškai vartojamas kilmininkas: Я иду́ в магази́н за хле́бом (Einu į parduotuvę duonos).",
+          "Lietuviams dažniausiai kyla painiava dėl to, kad lietuviškas „kad“ atitinka ir что, ir что́бы. Žiūrėk į lietuvišką nuosaką: Žinau, kad jis miega (tiesioginė nuosaka) yra Я зна́ю, что он спит, o kad vaikas nepabustų (tariamoji nuosaka) yra что́бы. Su nauju veiksniu po что́бы nevartok esamojo laiko ar bendraties: что́бы ты понима́ешь ir что́бы ты поня́ть yra klaidos. Для eina tik su daiktavardžiais ir įvardžiais (для ма́мы, для тебя́), niekada su veiksmažodžiu. Prieš veiksmažodį reikia что́бы arba ilgesnio для того́, что́бы: Я учу́ ру́сский для того́, что́бы чита́ть Толсто́го (Mokausi rusų kalbos tam, kad skaityčiau Tolstojų). Pažiūrėk į kontrastinį pavyzdį: Мы говори́м ти́хо, что́бы ребёнок не просну́лся (Kalbame tyliai, kad vaikas nepabustų). Pabusti gali vaikas, ne mes, todėl sakoma не просну́лся, ne не просну́ться."
+        ],
+        "examples": [
+          {
+            "id": "b1-chtoby-1",
+            "text": "Я учу русский, чтобы читать Толстого.",
+            "reading": "Я учу́ ру́сский, что́бы чита́ть Толсто́го.",
+            "translation": "Mokausi rusų kalbos, kad galėčiau skaityti Tolstojų.",
+            "focus": "читать",
+            "distractors": [
+              "читал",
+              "читаю",
+              "читает"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-chtoby-2",
+            "text": "Я говорю медленно, чтобы ты понял.",
+            "reading": "Я говорю́ ме́дленно, что́бы ты по́нял.",
+            "translation": "Kalbu lėtai, kad suprastum.",
+            "focus": "понял",
+            "distractors": [
+              "понять",
+              "понимаешь",
+              "поймёшь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-chtoby-3",
+            "text": "Анна встаёт рано, чтобы бегать в парке.",
+            "reading": "А́нна встаёт ра́но, что́бы бе́гать в па́рке.",
+            "translation": "Ana keliasi anksti, kad galėtų bėgioti parke.",
+            "focus": "чтобы",
+            "distractors": [
+              "что",
+              "потому что",
+              "поэтому"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-chtoby-4",
+            "text": "Я купил подарок для брата.",
+            "reading": "Я купи́л пода́рок для бра́та.",
+            "translation": "Nupirkau dovaną broliui.",
+            "focus": "для брата",
+            "distractors": [
+              "для брат",
+              "для брату",
+              "для братом"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-chtoby-5",
+            "text": "Папа купил машину, чтобы мы ездили на дачу.",
+            "reading": "Па́па купи́л маши́ну, что́бы мы е́здили на да́чу.",
+            "translation": "Tėtis nupirko mašiną, kad važinėtume į vasarnamį.",
+            "focus": "ездили",
+            "distractors": [
+              "ездить",
+              "ездим",
+              "поедем"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-chtoby-6",
+            "text": "Мы говорим тихо, чтобы ребёнок не проснулся.",
+            "reading": "Мы говори́м ти́хо, что́бы ребёнок не просну́лся.",
+            "translation": "Kalbame tyliai, kad vaikas nepabustų.",
+            "focus": "проснулся",
+            "distractors": [
+              "проснуться",
+              "проснётся",
+              "просыпается"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "чтобы"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Kai nori, kad kitas ką nors padarytų: хочу, чтобы…",
+      "lesson": {
+        "id": "b1-chtoby-want",
+        "level": "b1",
+        "title": "Kai nori, kad kitas ką nors padarytų: хочу́, что́бы ты позвони́л",
+        "summary": "Kai nori, prašai, sakai ar patari, kad kas nors kitas ką nors padarytų, vartok хоте́ть, проси́ть, сказа́ть ar сове́товать + что́бы + būtojo laiko formą. Savo paties veiksmui vartok хоте́ть + bendratį.",
+        "pattern": [
+          "Я хочу́ позвони́ть. (darau pats)",
+          "Я хочу́, что́бы ты позвони́л. (daro kitas)",
+          "Он сказа́л, что́бы я пришёл. (nurodymas) / Он сказа́л, что придёт. (perpasakojimas)"
+        ],
+        "body": [
+          "Lietuviškai sakai „Noriu, kad paskambintum“: šalutinis sakinys su „kad“ ir tariamąja nuosaka. Rusų kalba tokį sakinį sudaro beveik taip pat, tik vietoj „kad“ eina что́бы, savas veiksnys ir veiksmažodis būtojo laiko forma: Ма́ма хо́чет, что́бы я позвони́л (Mama nori, kad paskambinčiau). Veiksmažodis derinamas su nauju veiksniu: что́бы я позвони́л (sako vyras), что́бы я позвони́ла (sako moteris), что́бы вы позвони́ли. Kaip ir reiškiant tikslą, ši forma čia neturi nieko bendra su praeitimi. Palygink: Я хочу́ позвони́ть (Noriu paskambinti, padarysiu tai pats) ir Я хочу́, что́бы ты позвони́л (Noriu, kad tu paskambintum). Po хоте́ть nerašyk что vien todėl, kad lietuviškai sakoma „kad“: Я хочу́, что ты позвони́л yra klaida.",
+          "Taip pat sakoma su prašymo, sakymo ir patarimo veiksmažodžiais: проси́ть (prašyti), сказа́ть (pasakyti), сове́товать (patarti) ir jų įvykio veikslo poromis попроси́ть, посове́товать. Сказа́ть jau yra įvykio veikslo, o jo eigos veikslo pora yra говори́ть: Ма́ма всегда́ говори́т, что́бы я надева́л ша́пку (Mama visada sako, kad užsidėčiau kepurę). Учи́тель про́сит, что́бы мы говори́ли по-ру́сски (Mokytojas prašo, kad kalbėtume rusiškai). Врач посове́товал, что́бы он бо́льше гуля́л (Gydytojas patarė jam daugiau vaikščioti). Su проси́ть, сове́товать ir сказа́ть galima ir asmuo + bendratis, o su сове́товать taip sakoma net dažniau. Atkreipk dėmesį į linksnį: проси́ть кого́? (galininkas, nors lietuviškai „prašyti ko?“ su kilmininku): Я прошу́ тебя́ помо́чь; сове́товать кому́? (naudininkas, kaip „patarti kam?“): Врач посове́товал ему́ бо́льше гуля́ть; сказа́ть кому́? (naudininkas, kaip „pasakyti kam?“): Он сказа́л мне прийти́ в во́семь. Su хоте́ть taip negalima: niekada nesakyk хочу́ тебя́ прийти́, sakyk Я хочу́, что́бы ты пришёл. Atsargiai: Я хочу́ тебе́ позвони́ть yra teisinga, bet reiškia „Noriu tau paskambinti“, taigi skambinsi tu pats.",
+          "Su сказа́ть būk ypač atidus, nes po jo gali eiti du skirtingi dalykai, kaip ir lietuviškai po „pasakė, kad“. Сказа́ть, что + įprastas tiesioginės nuosakos laikas perteikia, ką kas nors pasakė: А́нна сказа́ла, что придёт за́втра (Ana pasakė, kad ateis rytoj). Tai kontrastinis pavyzdys. Anos žodžiai buvo Я приду́ (Ateisiu), ir rusų kalba, kaip ir lietuvių, palieka būsimąjį laiką: придёт. Сказа́ть, что́бы + būtojo laiko forma perteikia nurodymą ar prašymą: Он сказа́л, что́бы я пришёл в во́семь (Jis pasakė, kad ateičiau aštuntą). Lietuviškai skirtumą rodo nuosaka (kad ateis, kad ateičiau), o rusiškai vienas skiemuo, todėl klausyk, ar yra бы. Po хочу́, что́бы nevartok nei bendraties, nei būsimojo laiko: что́бы ты отдохну́ть ir что́бы ты отдохнёшь yra klaidos, teisingai что́бы ты отдохну́л."
+        ],
+        "examples": [
+          {
+            "id": "b1-chtoby-want-1",
+            "text": "Мама хочет, чтобы я позвонил.",
+            "reading": "Ма́ма хо́чет, что́бы я позвони́л.",
+            "translation": "Mama nori, kad paskambinčiau.",
+            "focus": "позвонил",
+            "distractors": [
+              "позвонить",
+              "позвоню",
+              "позвонит"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-chtoby-want-2",
+            "text": "Я хочу отдохнуть в субботу.",
+            "reading": "Я хочу́ отдохну́ть в суббо́ту.",
+            "translation": "Šeštadienį noriu pailsėti.",
+            "focus": "отдохнуть",
+            "distractors": [
+              "отдохнул",
+              "отдохну",
+              "отдохнёт"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-chtoby-want-3",
+            "text": "Учитель просит, чтобы мы говорили по-русски.",
+            "reading": "Учи́тель про́сит, что́бы мы говори́ли по-ру́сски.",
+            "translation": "Mokytojas prašo, kad kalbėtume rusiškai.",
+            "focus": "говорили",
+            "distractors": [
+              "говорить",
+              "говорим",
+              "говорят"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-chtoby-want-4",
+            "text": "Врач посоветовал, чтобы он больше гулял.",
+            "reading": "Врач посове́товал, что́бы он бо́льше гуля́л.",
+            "translation": "Gydytojas patarė jam daugiau vaikščioti.",
+            "focus": "гулял",
+            "distractors": [
+              "гулять",
+              "гуляет",
+              "гуляли"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-chtoby-want-5",
+            "text": "Он сказал, чтобы я пришёл в восемь.",
+            "reading": "Он сказа́л, что́бы я пришёл в во́семь.",
+            "translation": "Jis pasakė, kad ateičiau aštuntą.",
+            "focus": "пришёл",
+            "distractors": [
+              "прийти",
+              "приду",
+              "придёт"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-chtoby-want-6",
+            "text": "Анна сказала, что придёт завтра.",
+            "reading": "А́нна сказа́ла, что придёт за́втра.",
+            "translation": "Ana pasakė, kad ateis rytoj.",
+            "focus": "что придёт",
+            "distractors": [
+              "чтобы придёт",
+              "что прийти",
+              "что пришла"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-chtoby-want-7",
+            "text": "Я хочу, чтобы вы прочитали эту статью.",
+            "reading": "Я хочу́, что́бы вы прочита́ли э́ту статью́.",
+            "translation": "Noriu, kad perskaitytumėte šį straipsnį.",
+            "focus": "прочитали",
+            "distractors": [
+              "прочитать",
+              "прочитаете",
+              "прочитаю"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "чтобы"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "Reali sąlyga: если",
+      "lesson": {
+        "id": "b1-esli",
+        "level": "b1",
+        "title": "Reali sąlyga: е́сли + būsimasis laikas, kaip ir lietuviškai",
+        "summary": "Е́сли (jei, jeigu) vartok sąlygoms, kurios tikrai gali išsipildyti. Kaip ir lietuviškai, ateities sąlyga turi būsimąjį laiką, o rezultatas būsimąjį laiką arba liepiamąją nuosaką; bendroms tiesoms, įpročiams ir tam, kas tiesa dabar, vartok esamąjį laiką.",
+        "pattern": [
+          "Е́сли бу́дет вре́мя, я приду́.",
+          "Е́сли ты позвони́шь, я тебе́ всё расскажу́.",
+          "Е́сли идёт дождь, (то) мы сиди́м до́ма."
+        ],
+        "body": [
+          "Е́сли (jei, jeigu) įveda sąlygą, kuri tikrai gali įvykti. Čia lietuvių kalba tau padeda, nes laikai vartojami taip pat. Kai sąlyga yra ateityje, po е́сли eina būsimasis laikas, kaip ir lietuviškai po „jei“: Е́сли бу́дет вре́мя, я приду́ (Jei turėsiu laiko, ateisiu). Е́сли ты позвони́шь, я тебе́ всё расскажу́ (Jei paskambinsi, viską tau papasakosiu). Veikslą rinkis kaip visada: įvykio veikslą vienam užbaigtam veiksmui (позвони́шь, ку́пишь), бу́ду + eigos veikslo bendratį procesui ar įpročiui (е́сли ты бу́дешь занима́ться ка́ждый день). Pagrindinis sakinys gali būti ir liepiamosios nuosakos: Е́сли уви́дишь А́нну, переда́й ей приве́т (Jei pamatysi Aną, perduok jai linkėjimų).",
+          "Bendroms tiesoms, tam, kas kartojasi, ir tam, kas tiesa dabar, po е́сли vartok esamąjį laiką. Bendrose tiesose ir įpročiuose pagrindinis sakinys taip pat esamojo laiko: Е́сли идёт дождь, мы сиди́м до́ма (Jei lyja, sėdime namie). Е́сли я пью ко́фе ве́чером, я пло́хо сплю (Jei vakare išgeriu kavos, blogai miegu). Kai kalbama apie tai, kas tiesa dabar, pagrindinis sakinys dažnai būna liepiamosios nuosakos: Е́сли у тебя́ есть вре́мя, помоги́ мне (Jei turi laiko, padėk man). Е́сли dalis gali eiti pirma arba antra. Kai ji eina pirma, pagrindinis sakinys gali prasidėti то arba тогда́ (tai, tada), kaip lietuviškai: Е́сли ты не хо́чешь, то не ходи́ (Jei nenori, tai neik). Тогда́ gali sietis ir su visu ankstesniu sakiniu ar klausimu: Ты уста́л? Тогда́ отдохни́ (Pavargai? Tada pailsėk). Tarp abiejų dalių dėk kablelį, kaip ir lietuviškai.",
+          "Svarbiausia: su ateities sąlyga po е́сли nevartok nei esamojo, nei būtojo laiko. Pažiūrėk į kontrastinį pavyzdį: Е́сли за́втра бу́дет хоро́шая пого́да, мы пое́дем на да́чу (Jei rytoj bus gražus oras, važiuosime į vasarnamį). За́втра rodo ateitį, todėl abu veiksmažodžiai yra būsimojo laiko: бу́дет ir пое́дем, niekada ne была́ ar есть. Ir nepainiok е́сли su lietuvišku „ar“ netiesioginiame klausime: tam rusų kalba turi ли: Я не зна́ю, придёт ли он (Nežinau, ar jis ateis)."
+        ],
+        "examples": [
+          {
+            "id": "b1-esli-1",
+            "text": "Если будет время, я приду.",
+            "reading": "Е́сли бу́дет вре́мя, я приду́.",
+            "translation": "Jei turėsiu laiko, ateisiu.",
+            "focus": "будет",
+            "distractors": [
+              "было",
+              "будут",
+              "будешь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-esli-2",
+            "text": "Если ты позвонишь, я тебе всё расскажу.",
+            "reading": "Е́сли ты позвони́шь, я тебе́ всё расскажу́.",
+            "translation": "Jei paskambinsi, viską tau papasakosiu.",
+            "focus": "позвонишь",
+            "distractors": [
+              "позвонить",
+              "позвоню",
+              "позвонит"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-esli-3",
+            "text": "Если идёт дождь, мы сидим дома.",
+            "reading": "Е́сли идёт дождь, мы сиди́м до́ма.",
+            "translation": "Jei lyja, sėdime namie.",
+            "focus": "сидим",
+            "distractors": [
+              "сидели",
+              "сидит",
+              "сиди"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-esli-4",
+            "text": "Если я завтра куплю билеты, мы пойдём в театр.",
+            "reading": "Е́сли я за́втра куплю́ биле́ты, мы пойдём в теа́тр.",
+            "translation": "Jei rytoj nupirksiu bilietus, eisime į teatrą.",
+            "focus": "куплю",
+            "distractors": [
+              "купил",
+              "купить",
+              "купит"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-esli-5",
+            "text": "Если ты не хочешь, то не ходи.",
+            "reading": "Е́сли ты не хо́чешь, то не ходи́.",
+            "translation": "Jei nenori, tai neik.",
+            "focus": "то",
+            "distractors": [
+              "что",
+              "чтобы",
+              "потому"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-esli-6",
+            "text": "Ты устал? Тогда отдохни.",
+            "reading": "Ты уста́л? Тогда́ отдохни́.",
+            "translation": "Pavargai? Tada pailsėk.",
+            "focus": "Тогда",
+            "distractors": [
+              "Если",
+              "Когда",
+              "Потому что"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-esli-7",
+            "text": "Если завтра будет хорошая погода, мы поедем на дачу.",
+            "reading": "Е́сли за́втра бу́дет хоро́шая пого́да, мы пое́дем на да́чу.",
+            "translation": "Jei rytoj bus gražus oras, važiuosime į vasarnamį.",
+            "focus": "будет",
+            "distractors": [
+              "была",
+              "есть",
+              "будут"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "если"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "Nereali sąlyga: если бы",
+      "lesson": {
+        "id": "b1-by-unreal",
+        "level": "b1",
+        "title": "Nereali sąlyga: е́сли бы + būtojo laiko forma, бы abiejose dalyse",
+        "summary": "Е́сли бы vartok nerealioms sąlygoms: įsivaizduojamoms dabar arba neįvykusioms praeityje. Abi dalys turi būtojo laiko formą su бы. Atskiros praeities formos nėra, todėl tas pats sakinys gali reikšti ir „jei turėčiau“, ir „jei būčiau turėjęs“.",
+        "pattern": [
+          "Е́сли бы + būtojo laiko forma, (то) … бы + būtojo laiko forma",
+          "Е́сли бы у меня́ бы́ло вре́мя, я бы пришёл.",
+          "Я бы пришёл, е́сли бы ты позвони́л."
+        ],
+        "body": [
+          "Kai kalbi apie tai, kas netiesa arba neįvyko, rusų kalba sąlygoje vartoja е́сли бы, o rezultate бы, ir abiejose dalyse veiksmažodis yra būtojo laiko formos: Е́сли бы у меня́ бы́ло вре́мя, я бы пришёл (Jei turėčiau laiko, ateičiau). Lietuviškai tokiu atveju abiejose dalyse vartojama tariamoji nuosaka, ir rusiškai iš esmės tas pats, tik rusų tariamoji nuosaka sudaroma iš būtojo laiko formos ir dalelytės бы. Veiksmažodis derinamas su veiksniu kaip būtajame laike: я бы пришёл, она́ бы пришла́, мы бы пришли́. Pati бы niekada nekinta. Šią formą jau matei po что́бы, ir tai ne atsitiktinumas: что́бы yra tiesiog что + бы.",
+          "Lietuviškai skiri „ateičiau“ ir „būčiau atėjęs“, o rusų kalba atskiros praeities formos čia neturi. Е́сли бы ты позвони́л, я бы тебе́ помо́г reiškia ir „Jei paskambintum, tau padėčiau“ (dabar, bet tu neskambini), ir „Jei būtum paskambinęs, būčiau tau padėjęs“ (vakar, bet nepaskambinai). Nulemia kontekstas arba laiko žodis: Е́сли бы вчера́ была́ хоро́шая пого́да, мы бы погуля́ли. Kur dedama бы? Sąlygoje ji eina iškart po е́сли. Pagrindiniame sakinyje ji dažniausiai stovi po veiksnio arba po veiksmažodžio: я бы пришёл arba я пришёл бы. Sakinio бы niekada nepradeda. Бы galima vartoti ir be е́сли dalies, norui, apgailestavimui ar mandagiam prašymui reikšti: Я бы с удово́льствием пое́хал, но у меня́ нет де́нег (Mielai važiuočiau, bet neturiu pinigų). Я бы хоте́л ча́шку ко́фе (Norėčiau puodelio kavos; moteris sako хоте́ла) yra mandagus būdas ko nors paprašyti.",
+          "Palygink realią ir nerealią sąlygą. Е́сли у меня́ бу́дет вре́мя, я приду́ (Jei turėsiu laiko, ateisiu) yra kontrastinis pavyzdys: tai įmanoma, gal laiko ir turėsiu. Е́сли бы у меня́ бы́ло вре́мя, я бы пришёл (Jei turėčiau laiko, ateičiau) reiškia, kad laiko neturiu, todėl neateinu. Skirtumas toks pat kaip lietuviškai tarp „turėsiu“ ir „turėčiau“. Realiai ateities sąlygai е́сли vartoja būsimąjį laiką (бу́дет), o е́сли бы visada eina su būtojo laiko forma (бы́ло). Nemaišyk jų: е́сли бы su būsimuoju laiku yra klaida, o sakinyje su е́сли бы rezultato daliai taip pat reikia бы (е́сли бы… я бы пришёл, ne е́сли бы… я приду́)."
+        ],
+        "examples": [
+          {
+            "id": "b1-by-unreal-1",
+            "text": "Если бы у меня было время, я бы пришёл.",
+            "reading": "Е́сли бы у меня́ бы́ло вре́мя, я бы пришёл.",
+            "translation": "Jei turėčiau laiko, ateičiau.",
+            "focus": "было",
+            "distractors": [
+              "будет",
+              "есть",
+              "была"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-by-unreal-2",
+            "text": "Если бы ты позвонил, я бы тебе помог.",
+            "reading": "Е́сли бы ты позвони́л, я бы тебе́ помо́г.",
+            "translation": "Jei būtum paskambinęs, būčiau tau padėjęs.",
+            "focus": "помог",
+            "distractors": [
+              "помогу",
+              "помогаю",
+              "помочь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-by-unreal-3",
+            "text": "Если бы вчера была хорошая погода, мы бы погуляли.",
+            "reading": "Е́сли бы вчера́ была́ хоро́шая пого́да, мы бы погуля́ли.",
+            "translation": "Jei vakar būtų buvęs gražus oras, būtume pasivaikščioję.",
+            "focus": "погуляли",
+            "distractors": [
+              "погуляем",
+              "погулять",
+              "погулял"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-by-unreal-4",
+            "text": "Я бы с удовольствием поехал, но у меня нет денег.",
+            "reading": "Я бы с удово́льствием пое́хал, но у меня́ нет де́нег.",
+            "translation": "Mielai važiuočiau, bet neturiu pinigų.",
+            "focus": "поехал",
+            "distractors": [
+              "поеду",
+              "поехать",
+              "поедем"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-by-unreal-5",
+            "text": "Если бы Мария жила в Москве, мы бы часто встречались.",
+            "reading": "Е́сли бы Мари́я жила́ в Москве́, мы бы ча́сто встреча́лись.",
+            "translation": "Jei Marija gyventų Maskvoje, dažnai susitiktume.",
+            "focus": "жила",
+            "distractors": [
+              "живёт",
+              "будет жить",
+              "жил"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-by-unreal-6",
+            "text": "Если у меня будет время, я приду.",
+            "reading": "Е́сли у меня́ бу́дет вре́мя, я приду́.",
+            "translation": "Jei turėsiu laiko, ateisiu.",
+            "focus": "будет",
+            "distractors": [
+              "было",
+              "будут"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "если",
+          "бы"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Norai ir mandagūs prašymai su бы",
+      "lesson": {
+        "id": "b1-by-wish",
+        "level": "b1",
+        "title": "Norai ir mandagūs prašymai su бы: Я бы хоте́л…, Вы не могли́ бы…?",
+        "summary": "Бы su būtojo laiko veiksmažodžiu norą, prašymą ar patarimą padaro švelnesnį ir mandagesnį: Я бы хоте́л… (Norėčiau…), Вы не могли́ бы…? (Ar negalėtumėte…?). Хорошо́ бы + bendratis reiškia „Būtų gerai…“.",
+        "pattern": [
+          "я бы хоте́л / я бы хоте́ла / мы бы хоте́ли + bendratis arba galininkas",
+          "Вы не могли́ бы + bendratis? / Ты не мог бы…? (vyrui) / Ты не могла́ бы…? (moteriai)",
+          "Хорошо́ бы + bendratis / Я бы на твоём ме́сте + būtasis laikas"
+        ],
+        "body": [
+          "Бы jau pažįsti iš nerealių sąlygų (е́сли бы). Ta pati dalelytė su būtojo laiko veiksmažodžiu kasdienį norą ar prašymą padaro švelnesnį, kaip lietuviška tariamoji nuosaka (norėčiau, galėtumėte). Veiksmažodis derinamas su veiksniu kaip bet kuriame būtajame laike: vyras sako я бы хоте́л, moteris я бы хоте́ла, grupė мы бы хоте́ли. Forma būtojo laiko, bet kalbama apie dabartį ar ateitį. Бы yra trumpa dalelytė be savo kirčio. Ji dažniausiai eina po pirmojo žodžio arba iškart po veiksmažodžio: Я бы хоте́л ко́фе ir Я хоте́л бы ко́фе abu teisingi.",
+          "Keturios frazės tinka daugumai situacijų. Я бы хоте́л(а)… (Norėčiau…) yra mandagus būdas pasakyti, ko nori, parduotuvėje, kavinėje ar viešbutyje; skamba švelniau nei я хочу́, kaip ir lietuviškai „norėčiau“ švelniau nei „noriu“. Вы не могли́ бы…? (Ar negalėtumėte…?) yra įprastas mandagus prašymas nepažįstamam žmogui, po jo eina bendratis: Вы не могли́ бы мне помо́чь? Lygiai taip pat dažnai išgirsi ir tvarką Не могли́ бы вы…? Su Вы veiksmažodis visada daugiskaitos, могли́, net kai kalbi su vienu vyru ar viena moterimi, kaip ir lietuviškai „galėtumėte“. Не klausimo nepaverčia neigiamu, tik prideda mandagumo, kaip lietuviškame „Ar negalėtumėte…?“. Draugui sakai Ты не мог бы…?, jei tai vyras, ir Ты не могла́ бы…?, jei moteris. Lietuviškas „Ar negalėtum…?“ pagal giminę nekinta, o rusų veiksmažodis derinamas su ты, tai yra su tuo, ko prašai, ne su tavo paties gimine. Хорошо́ бы… (Būtų gerai…) yra noras be veiksnio, po jo eina bendratis: Хорошо́ бы отдохну́ть. Я бы на твоём ме́сте… (Tavo vietoje aš…) duoda patarimą: Я бы на твоём ме́сте позвони́л ему́. Žmogui, kurį vadini Вы, sakyk на ва́шем ме́сте.",
+          "Pradedantieji dažnai pamiršta бы ir vartoja paprastą esamąjį laiką. Я хочу́… ir Вы мо́жете…? nėra klaidos, bet Я хочу́… nepažįstamam gali skambėti šiurkščiai, o Я бы хоте́л… ir Вы не могли́ бы…? skamba švelniau ir mandagiau. Kita dažna klaida yra veiksmažodžio forma. Lietuviška tariamoji nuosaka turi savo galūnes (norėčiau), o rusiškai jų nėra: su бы veiksmažodis visada būtojo laiko (хоте́л, могли́, пошёл), niekada esamojo, todėl niekada nesakyk я бы хочу́. Vienintelė išimtis yra Хорошо́ бы…, po kurio eina bendratis. Kontrastinis pavyzdys Я хочу́ ко́фе с молоко́м yra paprastas esamasis laikas be бы: tiesiai pasakytas noras, visai tinkamas tarp draugų ir šeimoje. Pridėk бы ir pakeisk į būtąjį laiką, Я бы хоте́л ко́фе с молоко́м, ir tas pats noras tampa mandagiu prašymu. Kavinėje taip pat dažnai išgirsi Мне, пожа́луйста, ко́фе с молоко́м."
+        ],
+        "examples": [
+          {
+            "id": "b1-by-wish-1",
+            "text": "Я бы хотел заказать столик на вечер.",
+            "reading": "Я бы хоте́л заказа́ть сто́лик на ве́чер.",
+            "translation": "Norėčiau užsisakyti staliuką vakarui.",
+            "focus": "хотел",
+            "distractors": [
+              "хочу",
+              "хотеть",
+              "хотим"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-by-wish-2",
+            "text": "Вы не могли бы закрыть окно?",
+            "reading": "Вы не могли́ бы закры́ть окно́?",
+            "translation": "Ar negalėtumėte uždaryti lango?",
+            "focus": "могли",
+            "distractors": [
+              "можете",
+              "могут",
+              "мочь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-by-wish-3",
+            "text": "Хорошо бы поехать летом на море.",
+            "reading": "Хорошо́ бы пое́хать ле́том на мо́ре.",
+            "translation": "Būtų gerai vasarą nuvažiuoti prie jūros.",
+            "focus": "поехать",
+            "distractors": [
+              "поеду",
+              "поедем",
+              "поедет"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-by-wish-4",
+            "text": "Я бы на твоём месте пошёл к врачу.",
+            "reading": "Я бы на твоём ме́сте пошёл к врачу́.",
+            "translation": "Tavo vietoje nueičiau pas gydytoją.",
+            "focus": "пошёл",
+            "distractors": [
+              "пойду",
+              "иду",
+              "пойдёшь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-by-wish-5",
+            "text": "Мы бы хотели посмотреть эту квартиру.",
+            "reading": "Мы бы хоте́ли посмотре́ть э́ту кварти́ру.",
+            "translation": "Norėtume apžiūrėti šį butą.",
+            "focus": "хотели",
+            "distractors": [
+              "хотим",
+              "хотел",
+              "хотеть"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-by-wish-6",
+            "text": "Я хочу кофе с молоком.",
+            "reading": "Я хочу́ ко́фе с молоко́м.",
+            "translation": "Noriu kavos su pienu.",
+            "focus": "хочу",
+            "distractors": [
+              "хочет",
+              "хотим",
+              "хотеть"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "бы"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "Netiesioginiai klausimai su ли",
+      "lesson": {
+        "id": "b1-li",
+        "level": "b1",
+        "title": "Netiesioginiai klausimai su ли: Я не зна́ю, придёт ли он",
+        "summary": "Kai klausimą „taip ar ne“ įterpi į sakinį, žodį, kurio klausi, dėk dalies pradžioje, o ли iškart po jo: Я не зна́ю, придёт ли он (Nežinau, ar jis ateis). Lietuviškas „ar“ eina dalies pradžioje, o ли niekada nebūna pirma.",
+        "pattern": [
+          "Я не зна́ю, + žodis, kurio klausiama + ли + likusi dalis: …, придёт ли он",
+          "Спроси́, до́ма ли Ма́ша. / Спроси́, Ма́ша ли звони́ла.",
+          "Скажи́, где ты живёшь. (su klausiamuoju žodžiu be ли)"
+        ],
+        "body": [
+          "Kai klausimas „taip ar ne“ tampa ilgesnio sakinio dalimi (Nežinau, ar…, Paklausk, ar…), rusų kalba vartoja klausiamąją dalelytę ли. Ji atitinka lietuvišką „ar“, bet stovi kitoje vietoje: „ar“ eina dalies pradžioje, o ли niekada nebūna pirma, ji eina po žodžio, kurio klausiama. Be to, lietuviškai „ar“ dažnai pradeda ir tiesioginį klausimą (Ar jis ateis?), o rusiškai tiesioginiam klausimui užtenka intonacijos: Он придёт? Kad šis klausimas taptų netiesioginis, žodį, kurio klausi, padėk dalies pradžioje, o ли iškart po jo: Я не зна́ю, придёт ли он (Nežinau, ar jis ateis). Ли yra trumpa dalelytė be savo kirčio, o prieš visą dalį dedamas kablelis, kaip ir lietuviškai. Dažni veiksmažodžiai prieš ją: знать, спра́шивать ir спроси́ть, по́мнить, понима́ть, taip pat frazė Мне интере́сно (Įdomu).",
+          "Ли vieta parodo, ko klausi. Dažniausiai tai veiksmažodis: Спроси́, рабо́тает ли магази́н в воскресе́нье (Paklausk, ar parduotuvė dirba sekmadienį). Bet pirma gali eiti bet kuris žodis, jei klausimo esmė būtent jis: Я не по́мню, в воскресе́нье ли рабо́тает магази́н (Neprisimenu, ar parduotuvė dirba būtent sekmadienį), arba Не зна́ю, Ива́н ли э́то сказа́л (Nežinau, ar tai pasakė Ivanas). Lietuviškai tą patį dažnai parodai žodeliu „būtent“ ar intonacija, o rusiškai žodžių tvarka. Su есть taisyklė ta pati: Спроси́, есть ли у них хлеб. Klausimai su klausiamuoju žodžiu (где, когда́, почему́, кто, что) tiesiog pasilieka tą žodį ir ли neturi: Скажи́, где ты живёшь. Скажи́, когда́ начина́ется фильм. Kaip ir lietuviškai, veiksmažodis nepereina į būtąjį laiką vien todėl, kad pagrindinis veiksmažodis yra būtojo laiko: Мы не зна́ли, есть ли у них свобо́дные места́ (Nežinojome, ar jie turi laisvų vietų). Tuo metu klausimas buvo esamojo laiko: Есть у них свобо́дные места́? Šnekamojoje kalboje vietoj ли išgirsi ir и́ли нет: Я не зна́ю, придёт он и́ли нет.",
+          "Lietuviškai „jei“ ir „ar“ yra skirtingi žodžiai, todėl е́сли ir ли atskirti nesunku: „jei“ atitinka е́сли, o „ar“ atitinka ли. Е́сли он придёт, мы пойдём в кино́ (Jei jis ateis, eisime į kiną) yra sąlyga. Dažnesnė klaida kita: ли pastatoma dalies pradžioje, kaip lietuviškas „ar“: Я не зна́ю, ли он придёт yra klaida, sakyk Я не зна́ю, придёт ли он. Kontrastinis pavyzdys Е́сли бу́дет дождь, мы оста́немся до́ма yra reali sąlyga, todėl ten tinka е́сли, o ли negalima."
+        ],
+        "examples": [
+          {
+            "id": "b1-li-1",
+            "text": "Я не знаю, придёт ли он сегодня.",
+            "reading": "Я не зна́ю, придёт ли он сего́дня.",
+            "translation": "Nežinau, ar jis šiandien ateis.",
+            "focus": "придёт ли",
+            "distractors": [
+              "если придёт",
+              "ли придёт",
+              "придёт бы"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-li-2",
+            "text": "Спроси, работает ли магазин в воскресенье.",
+            "reading": "Спроси́, рабо́тает ли магази́н в воскресе́нье.",
+            "translation": "Paklausk, ar parduotuvė dirba sekmadienį.",
+            "focus": "ли",
+            "distractors": [
+              "если",
+              "что",
+              "бы"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-li-3",
+            "text": "Мы не знали, есть ли у них свободные места.",
+            "reading": "Мы не зна́ли, есть ли у них свобо́дные места́.",
+            "translation": "Nežinojome, ar jie turi laisvų vietų.",
+            "focus": "есть ли",
+            "distractors": [
+              "если есть",
+              "ли есть"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-li-4",
+            "text": "Не помню, Анна ли звонила вчера.",
+            "reading": "Не по́мню, А́нна ли звони́ла вчера́.",
+            "translation": "Neprisimenu, ar tai Ana vakar skambino.",
+            "focus": "Анна ли",
+            "distractors": [
+              "ли Анна",
+              "если Анна"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-li-5",
+            "text": "Скажи, где ты живёшь.",
+            "reading": "Скажи́, где ты живёшь.",
+            "translation": "Pasakyk, kur gyveni.",
+            "focus": "где",
+            "distractors": [
+              "ли",
+              "где ли"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-li-6",
+            "text": "Если будет дождь, мы останемся дома.",
+            "reading": "Е́сли бу́дет дождь, мы оста́немся до́ма.",
+            "translation": "Jei lis, liksime namie.",
+            "focus": "Если",
+            "distractors": [
+              "Ли",
+              "Чтобы",
+              "Бы"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ли"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "Netiesioginė kalba",
+      "lesson": {
+        "id": "b1-reported",
+        "level": "b1",
+        "title": "Netiesioginė kalba: Он сказа́л, что уста́л",
+        "summary": "Kai perpasakoji, ką kas pasakė ar paklausė, teiginiams vartok что, klausimams „taip ar ne“ ли, o prašymams что́бы. Kaip ir lietuviškai, veiksmažodis išlaiko pirminių žodžių laiką: Она́ сказа́ла, что живёт в Москве́.",
+        "pattern": [
+          "Я уста́л. → Он сказа́л, что уста́л.",
+          "Ты придёшь? → Она́ спроси́ла, приду́ ли я.",
+          "Позвони́ мне! → Он попроси́л, что́бы я позвони́л ему́."
+        ],
+        "body": [
+          "Netiesioginė kalba perpasakoja kieno nors žodžius: Jis pasakė, kad…, Ji paklausė, ar…, Jie paprašė, kad… Jungiamąjį žodį rusų kalba renkasi pagal pirminio sakinio rūšį. Teiginiui reikia что: Он сказа́л, что уста́л. Klausimui „taip ar ne“ reikia ли po žodžio, kurio klausiama: Она́ спроси́ла, приду́ ли я. Klausimas su klausiamuoju žodžiu tą žodį pasilieka: Он спроси́л, где я живу́. Prašymui ar įsakymui reikia что́бы su būtojo laiko forma: Ма́ма попроси́ла, что́бы мы купи́ли хлеб. Lietuviškai pirmuoju ir paskutiniuoju atveju sakai tą patį „kad“, o skirtumą rodo nuosaka (kad pavargo, kad nupirktume); rusiškai tai du skirtingi žodžiai, что ir что́бы. Tarp abiejų sakinio dalių visada dedamas kablelis. Kai įvardiji žmogų, kurio prašoma, lygiai taip pat dažna bendratis, be antrojo sakinio: Ма́ма попроси́ла нас купи́ть хлеб. Что́бы tinka ir su сказа́ть, ir čia vienas žodis keičia prasmę: Он сказа́л, что́бы я позвони́л reiškia „Jis liepė man paskambinti“, o Он сказа́л, что я позвони́л reiškia „Jis pasakė, kad aš paskambinau“.",
+          "Laikai čia veikia taip pat kaip lietuviškai: rusų kalba išlaiko pirminių žodžių laiką, tarsi juos cituotum. Jei ji sakė „Gyvenu Maskvoje“, perpasakoji Она́ сказа́ла, что живёт в Москве́ (Ji pasakė, kad gyvena Maskvoje). Jei ji sakė „Paskambinsiu“, perpasakoji Она́ сказа́ла, что позвони́т, ne позвони́ла. Būtasis laikas perpasakojamoje dalyje paprastai reiškia, kad veiksmas įvyko anksčiau, nei buvo ištarti žodžiai. Он сказа́л, что уста́л yra ypatingas atvejis: jis tiesiog kartoja žodžius Я уста́л, būtojo laiko formą, kuria rusai sako „pavargau“, visai kaip lietuviškai.",
+          "Keičiasi asmuo, kaip ir lietuviškai: я virsta он arba она́, мой virsta его́ arba её, o ты dažnai virsta я. Свой lieka свой, kaip ir lietuviškas „savo“: Ива́н sako Я люблю́ свою́ рабо́ту, o tu perpasakoji Ива́н сказа́л, что лю́бит свою́ рабо́ту (Ivanas pasakė, kad myli savo darbą). Su его́ рабо́ту tai būtų kito žmogaus darbas, kaip lietuviškai „jo darbą“. Kontrastinis pavyzdys rodo, kodėl laiko keisti nereikia. О́льга сказа́ла, что рабо́тает в больни́це perpasakoja jos žodžius Я рабо́таю в больни́це: kai ji tai sakė, ji ten dirbo, ir lietuviškai taip pat sakai „Olga pasakė, kad dirba ligoninėje“. Jei veiksmažodį pakeisi į рабо́тала, pasikeis prasmė: ji pasakė, kad anksčiau ten dirbo."
+        ],
+        "examples": [
+          {
+            "id": "b1-reported-1",
+            "text": "Максим сказал, что устал.",
+            "reading": "Макси́м сказа́л, что уста́л.",
+            "translation": "Maksimas pasakė, kad pavargo.",
+            "focus": "что",
+            "distractors": [
+              "чтобы",
+              "ли",
+              "если"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-2",
+            "text": "Она сказала, что живёт в Москве.",
+            "reading": "Она́ сказа́ла, что живёт в Москве́.",
+            "translation": "Ji pasakė, kad gyvena Maskvoje.",
+            "focus": "живёт",
+            "distractors": [
+              "жить",
+              "жил",
+              "живи"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-3",
+            "text": "Дмитрий спросил, приду ли я на вечеринку.",
+            "reading": "Дми́трий спроси́л, приду́ ли я на вечери́нку.",
+            "translation": "Dmitrijus paklausė, ar ateisiu į vakarėlį.",
+            "focus": "ли",
+            "distractors": [
+              "что",
+              "если",
+              "чтобы"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-4",
+            "text": "Мама попросила, чтобы мы купили хлеб.",
+            "reading": "Ма́ма попроси́ла, что́бы мы купи́ли хлеб.",
+            "translation": "Mama paprašė, kad nupirktume duonos.",
+            "focus": "чтобы",
+            "distractors": [
+              "что",
+              "ли",
+              "если"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-5",
+            "text": "Анна спросила меня, где я работаю.",
+            "reading": "А́нна спроси́ла меня́, где я рабо́таю.",
+            "translation": "Ana manęs paklausė, kur dirbu.",
+            "focus": "работаю",
+            "distractors": [
+              "работает",
+              "работаешь",
+              "работаем"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-6",
+            "text": "Он обещал, что позвонит завтра.",
+            "reading": "Он обеща́л, что позвони́т за́втра.",
+            "translation": "Jis pažadėjo, kad paskambins rytoj.",
+            "focus": "позвонит",
+            "distractors": [
+              "позвонил",
+              "позвоню",
+              "позвонишь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-7",
+            "text": "Ольга сказала, что работает в больнице.",
+            "reading": "О́льга сказа́ла, что рабо́тает в больни́це.",
+            "translation": "Olga pasakė, kad dirba ligoninėje (jos žodžiai: „Dirbu ligoninėje“).",
+            "focus": "работает",
+            "distractors": [
+              "работать",
+              "работал",
+              "работай"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Nešti, vežti, vesti: нести, везти, вести",
+      "lesson": {
+        "id": "b1-carry",
+        "level": "b1",
+        "title": "Nešti, vežti, vesti: нести́, везти́, вести́",
+        "summary": "Нести́/носи́ть reiškia nešti pėsčiomis, везти́/вози́ть vežti transportu, вести́/води́ть vesti žmogų pėsčiomis. Kaip идти́ ir ходи́ть, pirmasis veiksmažodis reiškia vieną kelionę viena kryptimi, antrasis pasikartojančias keliones arba keliones pirmyn ir atgal.",
+        "pattern": [
+          "нести́: несу́, несёшь, несу́т; нёс, несла́ / носи́ть: ношу́, но́сишь",
+          "везти́: везу́, везёшь; вёз, везла́ / вози́ть: вожу́, во́зишь",
+          "вести́: веду́, ведёшь; вёл, вела́ / води́ть: вожу́, во́дишь"
+        ],
+        "body": [
+          "Šios trys poros veikia lygiai kaip идти́/ходи́ть ir е́хать/е́здить, tik kartu su savimi dar ką nors neši, veži ar vedi. Lietuviams čia lengva: reikšmės sutampa su „nešti“, „vežti“ ir „vesti“, ir žodžiai net skamba panašiai. Нести́ ir носи́ть reiškia nešti rankose, einant pėsčiomis: Я несу́ су́мку. Носи́ть dar reiškia „nešioti“ drabužius ar akinius, kaip ir lietuviškai: Она́ но́сит очки́ (Ji nešioja akinius). Šia reikšme vienos krypties poros jis neturi. Везти́ ir вози́ть reiškia vežti ką nors automobiliu, autobusu ar kita transporto priemone: Па́па везёт нас на вокза́л. Вести́ ir води́ть reiškia vesti žmogų ar gyvūną pėsčiomis: Ма́ма ведёт сы́на в шко́лу. Tai, ką neši, veži ar vedi, eina galininku (что? кого́?), o kryptis su в arba на + galininku, arba su к + naudininku, kai einama pas žmogų (куда́? к кому́?): Я везу́ ба́бушку к врачу́. Lietuviškai sakytum „pas gydytoją“ su galininku, o rusų к врачу́ yra naudininkas.",
+          "Pirmasis kiekvienos poros veiksmažodis (нести́, везти́, вести́) reiškia vieną kelionę viena kryptimi, vykstančią dabar arba tam tikru momentu: Я веду́ соба́ку в парк. Antrasis (носи́ть, вози́ть, води́ть) skirtas pasikartojančioms kelionėms, kelionėms pirmyn ir atgal ir įpročiams: Ка́ждое у́тро я вожу́ дочь в де́тский сад. Lietuviškai įpročiui dažnai užtenka to paties „veža“ ar „veda“ (kas rytą vedu dukrą į darželį), o rusiškai rinktis privalu: įpročiui reikia вози́ть ar води́ть. Atkreipk dėmesį, kad вожу́ priklauso ir вози́ть, ir води́ть, todėl šis sakinys gali reikšti ir pėsčiomis, ir automobiliu; jei svarbu, pridėk пешко́м arba на маши́не. Kitos formos skiriasi: во́дишь / во́зишь, води́л / вози́л. Esamajame laike vienos krypties veiksmažodžiai kirčiuojami galūnėje (несу́, несёшь, везу́, веду́). Vyriškosios giminės būtajame laike нёс ir вёз neturi -л, o вести́ turi вёл. Moteriškoji giminė ir daugiskaita: несла́, несли́, везла́, везли́, вела́, вели́.",
+          "Du dalykai reikalauja dėmesio. Pirma, води́ть маши́ну reiškia „vairuoti automobilį“, tai yra mokėti vairuoti arba nuolat sėdėti prie vairo: Он хорошо́ во́дит маши́ну (Jis gerai vairuoja). Lietuviškai čia nesakai „vesti“, todėl šią reikšmę reikia tiesiog įsiminti. Вести́ маши́ну reiškia sėdėti prie vairo tam tikru momentu: Сейча́с маши́ну ведёт па́па (Dabar vairuoja tėtis). Bet „vežti ką nors kur nors“ yra везти́ arba вози́ть: Па́па везёт нас на вокза́л (Tėtis veža mus į stotį). Antra, veiksmažodį rinkis kaip lietuviškai: pagal tai, kaip keliaujama, ir ar žmogus eina kartu. Kontrastinis pavyzdys Ма́ма везёт сы́на в шко́лу на маши́не kalba apie transportą, todėl tinka везти́. Jei jie eina pėsčiomis, sakoma Ма́ма ведёт сы́на в шко́лу, o per mažą vaikščioti vaiką neša: Па́па несёт сы́на на рука́х."
+        ],
+        "examples": [
+          {
+            "id": "b1-carry-1",
+            "text": "Я несу тяжёлую сумку домой.",
+            "reading": "Я несу́ тяжёлую су́мку домо́й.",
+            "translation": "Nešu sunkų krepšį namo.",
+            "focus": "несу",
+            "distractors": [
+              "несёт",
+              "несут",
+              "нести"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-carry-2",
+            "text": "Каждый день Иван возит детей в школу и обратно.",
+            "reading": "Ка́ждый день Ива́н во́зит дете́й в шко́лу и обра́тно.",
+            "translation": "Ivanas kasdien veža vaikus į mokyklą ir atgal.",
+            "focus": "возит",
+            "distractors": [
+              "везёт",
+              "возят",
+              "вожу"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-carry-3",
+            "text": "Смотри, Мария ведёт собаку в парк.",
+            "reading": "Смотри́, Мари́я ведёт соба́ку в парк.",
+            "translation": "Žiūrėk, Marija veda šunį į parką.",
+            "focus": "ведёт",
+            "distractors": [
+              "водит",
+              "веду",
+              "ведут"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-carry-4",
+            "text": "Анна несла цветы, а Максим нёс торт.",
+            "reading": "А́нна несла́ цветы́, а Макси́м нёс торт.",
+            "translation": "Ana nešė gėles, o Maksimas nešė tortą.",
+            "focus": "несла",
+            "distractors": [
+              "нёс",
+              "несли",
+              "нести"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-carry-5",
+            "text": "Мой брат хорошо водит машину.",
+            "reading": "Мой брат хорошо́ во́дит маши́ну.",
+            "translation": "Mano brolis gerai vairuoja.",
+            "focus": "водит",
+            "distractors": [
+              "возит",
+              "носит",
+              "водят"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-carry-6",
+            "text": "Вчера я возил бабушку к врачу.",
+            "reading": "Вчера́ я вози́л ба́бушку к врачу́.",
+            "translation": "Vakar vežiau močiutę pas gydytoją.",
+            "focus": "возил",
+            "distractors": [
+              "возит",
+              "вожу",
+              "возили"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-carry-7",
+            "text": "Мама везёт сына в школу на машине.",
+            "reading": "Ма́ма везёт сы́на в шко́лу на маши́не.",
+            "translation": "Mama veža sūnų į mokyklą automobiliu.",
+            "focus": "везёт",
+            "distractors": [
+              "ведёт",
+              "несёт",
+              "везу"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "нести",
+          "носить",
+          "везти",
+          "возить",
+          "вести",
+          "водить"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "Daugiau judėjimo priešdėlių",
+      "lesson": {
+        "id": "b1-motion-prefixes-2",
+        "level": "b1",
+        "title": "Daugiau judėjimo priešdėlių: подойти́, отойти́, перейти́, пройти́, зайти́, дойти́, обойти́",
+        "summary": "Priešdėliai prie идти́ ir е́хать nurodo judėjimo kryptį: prie, nuo, per, pro, trumpam į vidų, iki, aplink. Dauguma šių veiksmažodžių eina su pastoviu prielinksniu, todėl mokykis jų kartu: подойти́ к, отойти́ от, дойти́ до.",
+        "pattern": [
+          "подойти́ к + naudininkas; отойти́ от + kilmininkas; дойти́ до + kilmininkas",
+          "перейти́ (че́рез) + galininkas; пройти́ ми́мо + kilmininkas; обойти́ + galininkas",
+          "зайти́ в/на + galininkas (vieta); зайти́ к + naudininkas (žmogus); зайти́ за + įnagininkas (pasiimti)"
+        ],
+        "body": [
+          "Jau žinai при- (atvykti), у- (išvykti) ir по- (pajudėti). Rusų kalba turi daugiau tokių priešdėlių, ir kiekvienas suteikia идти́ (pėsčiomis) ar е́хать (transportu) kryptį, kaip lietuviški priešdėliai veiksmažodžiams „eiti“ ir „važiuoti“. Su идти́ veiksmažodis baigiasi -йти: подойти́, отойти́, перейти́, пройти́, зайти́, дойти́, обойти́. Po под-, от- ir об- prieš -йти atsiranda о: подойти́, отойти́, обойти́. Su е́хать о nėra; po šių priešdėlių rašomas kietasis ženklas: подъе́хать, отъе́хать, объе́хать, bet перее́хать, прое́хать, зае́хать, дое́хать. Formos sudaromos kaip идти́ su priešdėliu: būtasis laikas подошёл, подошла́, подошли́; būsimasis подойду́, подойдёшь, подойду́т. Būsimajame laike й išlieka: пройду́, зайду́, дойду́. Tik прийти́ jos netenka: приду́, придёшь, приду́т. Tai įvykio veikslo veiksmažodžiai; jų eigos veikslo poros bus kitoje pamokoje.",
+          "Būk atsargus su priešdėliais, kurie skamba kaip lietuviški, bet reiškia ką kita. Lietuviškas at- (ateiti) atitinka rusų при- (прийти́), o rusų от- reiškia priešingai: pasitraukti nuo ko nors. Lietuviškas pri- (prieiti prie lango) atitinka rusų под-. Kiti sutampa geriau: пере- yra lietuviškas per-, про- yra pra-, за- yra už- (užeiti), об- yra ap- (apeiti). Dauguma šių veiksmažodžių eina su pastoviu prielinksniu. под- reiškia priėjimą arti: подойти́ к окну́ (prieiti prie lango), su к + naudininku. от- reiškia pasitraukimą: отойти́ от две́ри (pasitraukti nuo durų), su от + kilmininku. пере- reiškia per: перейти́ у́лицу arba перейти́ че́рез у́лицу (pereiti gatvę); перее́хать dar reiškia „persikraustyti“: Мы перее́хали в но́вую кварти́ру. про- reiškia pro ar per: пройти́ ми́мо шко́лы (praeiti pro mokyklą), пройти́ че́рез парк; прое́хать свою́ остано́вку reiškia pravažiuoti savo stotelę (bet прое́хать две остано́вки reiškia pavažiuoti dvi stoteles). за- reiškia užsukimą kur nors pakeliui: зайти́ в апте́ку, зайти́ на по́чту, зайти́ к дру́гу. Su за + įnagininku зайти́ reiškia užeiti ko nors ar ką nors pasiimti: Я зайду́ за тобо́й в семь (Užeisiu tavęs septintą). до- reiškia pasiekimą iki tam tikros vietos: дойти́ до ста́нции. об- reiškia ėjimą aplink: обойти́ дом, объе́хать про́бку (be prielinksnio, kaip „apeiti namą“).",
+          "Prielinksnis ir linksnis ne visada sutampa su lietuviškais. от- ir до- kartoja save prielinksniu: отойти́ от, дойти́ до, ir linksnis toks pat kaip lietuviškai (nuo durų, iki stoties, abu kilmininkas). Kiti dažniausiai turi kitą prielinksnį: под- eina su к, ne под, ir su naudininku, nors lietuviškai „prie lango“ yra kilmininkas; за- eina su в, на arba к, o su за tik aukščiau minėta reikšme (зайти́ за дру́гом) arba kai einama už ko nors (зайти́ за дом, su galininku: užeiti už namo); пере- eina su че́рез arba be prielinksnio, kai reiškia „per“ (перейти́ у́лицу, перейти́ че́рез у́лицу), o su в/на + galininku nurodoma, kur atsiduriama (перейти́ на другу́ю сто́рону, перее́хать в но́вую кварти́ру); про- eina su ми́мо, че́рез, по, в arba be prielinksnio (пройти́ по коридо́ру, пройти́ в ко́мнату), o ми́мо reikalauja kilmininko, nors lietuviškas „pro“ eina su galininku; об- paprastai eina be prielinksnio (обойти́ дом, nors galima ir обойти́ вокру́г до́ма). Nepraleisk prielinksnio ten, kur jo reikia: sakyk подойти́ к до́му, ne подойти́ дом.",
+          "Mokiniai dažnai painioja подойти́ к ir дойти́ до, juolab kad lietuviškai „prieiti“ gali reikšti abu dalykus (prieiti prie lango, prieiti iki upės). подойти́ к reiškia prieiti arti ko nors, kad atsidurtum šalia: А́нна подошла́ к окну́. дойти́ до reiškia nueiti iki tam tikro taško kelyje, jį pasiekti: Дойди́ до угла́ и поверни́ напра́во (Nueik iki kampo ir pasuk į dešinę). Мы дошли́ до реки́ то́лько ве́чером. Atstumas nieko nelemia: дойти́ до угла́ gali būti keli žingsniai, o po ilgo žygio vis tiek gali sakyti Мы подошли́ к реке́. Skiriasi ir linksnis: к eina su naudininku (к реке́), до su kilmininku (до реки́). Ir kiekvienas veiksmažodis išlaiko savo prielinksnį: подошли́ к реке́, дошли́ до реки́; подошли́ до реки́ yra klaida."
+        ],
+        "examples": [
+          {
+            "id": "b1-motion-prefixes-2-1",
+            "text": "Анна подошла к окну.",
+            "reading": "А́нна подошла́ к окну́.",
+            "translation": "Ana priėjo prie lango.",
+            "focus": "подошла к",
+            "distractors": [
+              "отошла от",
+              "дошла до",
+              "подошла от"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-motion-prefixes-2-2",
+            "text": "Отойди от двери, пожалуйста.",
+            "reading": "Отойди́ от две́ри, пожа́луйста.",
+            "translation": "Pasitrauk nuo durų, prašau.",
+            "focus": "от двери",
+            "distractors": [
+              "от дверь",
+              "от дверью",
+              "от двере"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-motion-prefixes-2-3",
+            "text": "Мы перешли улицу на зелёный свет.",
+            "reading": "Мы перешли́ у́лицу на зелёный свет.",
+            "translation": "Gatvę perėjome, kai degė žalia šviesa.",
+            "focus": "перешли",
+            "distractors": [
+              "подошли",
+              "дошли",
+              "отошли"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-motion-prefixes-2-4",
+            "text": "Мы прошли мимо твоего дома.",
+            "reading": "Мы прошли́ ми́мо твоего́ до́ма.",
+            "translation": "Praėjome pro tavo namą.",
+            "focus": "мимо",
+            "distractors": [
+              "через",
+              "к",
+              "по"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-motion-prefixes-2-5",
+            "text": "По дороге домой я зашёл в магазин.",
+            "reading": "По доро́ге домо́й я зашёл в магази́н.",
+            "translation": "Grįždamas namo užsukau į parduotuvę.",
+            "focus": "зашёл",
+            "distractors": [
+              "подошёл",
+              "дошёл",
+              "обошёл"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-motion-prefixes-2-6",
+            "text": "После работы Ольга зашла к подруге.",
+            "reading": "По́сле рабо́ты О́льга зашла́ к подру́ге.",
+            "translation": "Po darbo Olga užsuko pas draugę.",
+            "focus": "к подруге",
+            "distractors": [
+              "в подруге",
+              "в подругу",
+              "на подругу"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-motion-prefixes-2-7",
+            "text": "Мы дошли до реки только вечером.",
+            "reading": "Мы дошли́ до реки́ то́лько ве́чером.",
+            "translation": "Iki upės nuėjome tik vakare.",
+            "focus": "дошли",
+            "distractors": [
+              "подошли",
+              "перешли",
+              "обошли"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-motion-prefixes-2-8",
+            "text": "Мы обошли дом и нашли вход.",
+            "reading": "Мы обошли́ дом и нашли́ вход.",
+            "translation": "Apėjome namą ir radome įėjimą.",
+            "focus": "обошли",
+            "distractors": [
+              "подошли",
+              "дошли",
+              "отошли"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "подойти",
+          "отойти",
+          "перейти",
+          "пройти",
+          "зайти",
+          "дойти",
+          "обойти"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "Judėjimo veiksmažodžiai su priešdėliais: veikslo poros",
+      "lesson": {
+        "id": "b1-motion-pairs",
+        "level": "b1",
+        "title": "Judėjimo veiksmažodžių su priešdėliais veikslo poros: приходи́ть / прийти́, приезжа́ть / прие́хать",
+        "summary": "Su priešdėliu, pavyzdžiui, при-, у- ar пере- (bet ne по-), judėjimo veiksmažodis sudaro įprastą veikslo porą: -ходи́ть / -йти, -езжа́ть / -е́хать (eigos / įvykio veikslas). Eigos veikslas tinka įpročiams ir procesams, įvykio veikslas vienam užbaigtam atvykimui ar išvykimui.",
+        "pattern": [
+          "приходи́ть / прийти́, уходи́ть / уйти́, переходи́ть / перейти́ (eigos / įvykio veikslas)",
+          "приезжа́ть / прие́хать, уезжа́ть / уе́хать, переезжа́ть / перее́хать",
+          "Он ча́сто прихо́дит (dažnai ateina) / Он пришёл (atėjo, jau čia)"
+        ],
+        "body": [
+          "Be priešdėlio идти́ ir ходи́ть abu yra eigos veikslo: vienas reiškia kelionę viena kryptimi, kitas judėjimą apskritai arba pirmyn ir atgal. Pridėjus priešdėlį, jie tampa įprasta veikslo pora. Veiksmažodis su -ходи́ть yra eigos veikslo, o su -йти įvykio veikslo: приходи́ть / прийти́ (ateiti), уходи́ть / уйти́ (išeiti), подходи́ть / подойти́, переходи́ть / перейти́, заходи́ть / зайти́. Taip yra su при-, у-, под-, от-, пере-, про-, за-, до-, об-, в-, вы-. Su вы- įvykio veikslo veiksmažodis visada kirčiuojamas priešdėlyje: вы́йти, вы́йду, вы́шел (bet выходи́ть, выхожу́). Viena išimtis: по- poros nesudaro. пойти́ ir пое́хать eigos veikslo poros neturi, o походи́ть ir пое́здить reiškia „kurį laiką pavaikščioti, pavažinėti“, ne „išeiti, išvažiuoti“. Atsargiai ir su с-: сходи́ть sakinyje Сходи́ в магази́н yra įvykio veikslo veiksmažodis, reiškiantis „nueiti ir grįžti“. Yra ir įprasta pora сходи́ть / сойти́, reiškianti „išlipti, nulipti“: Я схожу́ на сле́дующей (остано́вке) (Išlipu kitoje stotelėje).",
+          "Važiuojant transportu eigos veikslo veiksmažodis sudaromas ne iš е́здить, o su -езжа́ть, tai pirmosios asmenuotės veiksmažodis: приезжа́ть / прие́хать, уезжа́ть / уе́хать, заезжа́ть / зае́хать. Rašyba: po под-, от-, об- ir в- veiksmažodis su -езжа́ть išlaiko kietąjį ženklą (подъезжа́ть, отъезжа́ть, объезжа́ть, въезжа́ть), o papildoma о lieka tik veiksmažodyje su -йти: подходи́ть / подойти́, отходи́ть / отойти́, обходи́ть / обойти́, входи́ть / войти́. Esamasis laikas: я прихожу́, ты прихо́дишь, они́ прихо́дят; я приезжа́ю, ты приезжа́ешь, они́ приезжа́ют. Įvykio veikslo būsimasis laikas: я приду́, ты придёшь, они́ приду́т; я прие́ду, ты прие́дешь, они́ прие́дут.",
+          "Toliau galioja įprastos veikslo taisyklės. Lietuviškas „ateina“ tinka ir įpročiui, ir vienam kartui, o rusiškai reikia rinktis. Eigos veikslą vartok įpročiams ir pasikartojančioms kelionėms: Ка́ждый день я ухожу́ в во́семь. Он ча́сто прихо́дит к нам. Jį vartok ir tam, kas vyksta dabar: Я уже́ ухожу́ (Jau išeinu). Įvykio veikslą vartok vienam užbaigtam atvykimui ar išvykimui su rezultatu ir vienam įvykiui ateityje: Он пришёл (jis atėjo, jis čia), Ма́ма прие́дет за́втра. Suplanuotam, pagal tvarkaraštį numatytam atvykimui ar išvykimui dažnai vartojamas ir eigos veikslo esamasis laikas, kaip lietuviškai „rytoj atvažiuoja“: За́втра ма́ма приезжа́ет. Я уезжа́ю в пя́тницу. Priešdėlis išlaiko savo reikšmę abiejuose veiksmažodžiuose: прихо́дит reiškia „ateina“, ne „vaikšto“. Su priešdėliu veiksmažodis su -ходи́ть nebeelgiasi kaip ходи́ть (judėjimas apskritai). (Būtajame laike приходи́л gali reikšti „atėjo ir vėl išėjo“; žr. toliau.)",
+          "Atkreipk dėmesį į būtąjį laiką. Ива́н пришёл (įvykio veikslas) reiškia, kad atėjimas įvyko ir jo rezultatas tebėra: Ivanas dabar čia, todėl gali sakyti Ива́н пришёл и ждёт тебя́ на ку́хне. Šių veiksmažodžių eigos veikslo būtasis laikas dažnai reiškia jau pasibaigusį apsilankymą: Вчера́ к тебе́ приходи́л Ива́н reiškia, kad Ivanas atėjo ir vėl išėjo, panašiai kaip был. Lietuviškai tai dažnai pasakytum „Vakar pas tave buvo užėjęs Ivanas“. Todėl приходи́л negali eiti su „ir laukia tavęs“: jo čia nebėra. Taip pat Ле́том к нам приезжа́ла сестра́ reiškia, kad sesuo buvo atvažiavusi į svečius ir paskui grįžo namo."
+        ],
+        "examples": [
+          {
+            "id": "b1-motion-pairs-1",
+            "text": "Каждый день я ухожу из дома в восемь.",
+            "reading": "Ка́ждый день я ухожу́ из до́ма в во́семь.",
+            "translation": "Kasdien aštuntą išeinu iš namų.",
+            "focus": "ухожу",
+            "distractors": [
+              "ушёл",
+              "уйти",
+              "уйду"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-motion-pairs-2",
+            "text": "Он часто приходит к нам в гости.",
+            "reading": "Он ча́сто прихо́дит к нам в го́сти.",
+            "translation": "Jis dažnai ateina pas mus į svečius.",
+            "focus": "приходит",
+            "distractors": [
+              "пришёл",
+              "прийти",
+              "приходят"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-motion-pairs-3",
+            "text": "Иван пришёл и ждёт тебя на кухне.",
+            "reading": "Ива́н пришёл и ждёт тебя́ на ку́хне.",
+            "translation": "Ivanas atėjo ir laukia tavęs virtuvėje.",
+            "focus": "пришёл",
+            "distractors": [
+              "приходил",
+              "пришла",
+              "пришли"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-motion-pairs-4",
+            "text": "Каждое лето к нам приезжают друзья из Казани.",
+            "reading": "Ка́ждое ле́то к нам приезжа́ют друзья́ из Каза́ни.",
+            "translation": "Kiekvieną vasarą pas mus atvažiuoja draugai iš Kazanės.",
+            "focus": "приезжают",
+            "distractors": [
+              "приехали",
+              "приехать",
+              "приезжает"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-motion-pairs-5",
+            "text": "Завтра мама приедет в семь часов.",
+            "reading": "За́втра ма́ма прие́дет в семь часо́в.",
+            "translation": "Rytoj mama atvažiuos septintą valandą.",
+            "focus": "приедет",
+            "distractors": [
+              "приезжала",
+              "приехала",
+              "приеду"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-motion-pairs-6",
+            "text": "Мы переехали в Москву два года назад.",
+            "reading": "Мы перее́хали в Москву́ два го́да наза́д.",
+            "translation": "Prieš dvejus metus persikraustėme į Maskvą.",
+            "focus": "переехали",
+            "distractors": [
+              "переезжаем",
+              "переедем",
+              "переехал"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "приходить",
+          "прийти",
+          "уходить",
+          "уйти",
+          "приезжать",
+          "приехать",
+          "уезжать",
+          "уехать"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "Sangrąžinis įvardis себя",
+      "lesson": {
+        "id": "b1-sebya",
+        "level": "b1",
+        "title": "Sangrąžinis įvardis себя́: себе́, собо́й, о себе́",
+        "summary": "Себя́ atitinka lietuvišką „save“: jis visada nurodo tą, kuris atlieka veiksmą, dažniausiai veiksnį, bet kuriame asmenyje. Vardininko neturi, o formos visiems asmenims tos pačios: себя́, себе́, собо́й, о себе́.",
+        "pattern": [
+          "себя́ (kilmininkas, galininkas) / себе́ (naudininkas, prielinksninis) / собо́й (įnagininkas)",
+          "Я купи́л себе́ кни́гу. Он ду́мает то́лько о себе́.",
+          "у себя́ до́ма, взять с собо́й, чу́вствовать себя́"
+        ],
+        "body": [
+          "Себя́ yra rusiškas „save“, o formos panašios į lietuviškas: себя́ kilmininkui ir galininkui (кого́?, lietuviškai savęs, save), себе́ naudininkui ir prielinksniniam linksniui (кому́? о ком?, lietuviškai sau, apie save), собо́й įnagininkui (с кем?, lietuviškai savimi). Kaip ir lietuviškas „save“, jis visada nurodo tą, kuris atlieka veiksmą, dažniausiai savo sakinio veiksnį, todėl nekinta nei pagal asmenį, nei pagal giminę, nei pagal skaičių, tik pagal linksnį. Vardininko neturi, nes niekada negali būti veiksnys. Taigi я, ты, она́ ir они́ vartoja tą patį žodį: Я ви́жу себя́ в зе́ркале, Они́ ви́дят себя́ в зе́ркале. Su bendratimi ar liepiamąja nuosaka себя́ nurodo tą, kuris atlieka tą veiksmą: Ма́ма попроси́ла сы́на взять с собо́й зонт (Mama paprašė sūnaus pasiimti skėtį su savimi; ima sūnus). Расскажи́те о себе́ (Papasakokite apie save).",
+          "Lietuviškai „sau“ ar „save“ dažnai atstoja sangrąžos dalelytė -si- (nusipirkau, prausiuosi). Rusų veiksmažodžiai, kurių veiksmas grįžta į veiksnį, taip pat dažnai turi -ся: умыва́ться (praustis), одева́ться (rengtis). Bet ne kiekvienas lietuviškas sangrąžinis veiksmažodis rusiškai turi -ся. „Jaustis“ rusiškai yra чу́вствовать себя́: Как вы себя́ чу́вствуете? (Kaip jaučiatės?). O „nusipirkau sau“ rusiškai yra купи́л себе́: Я купи́л себе́ кни́гу (Nusipirkau knygą). Kai kurie posakiai beveik pažodžiui tokie patys kaip lietuviški: взять с собо́й (pasiimti su savimi), у себя́ до́ма (savo namuose). Atkreipk dėmesį į prielinksnį: lietuviškai „galvoti apie save“ su galininku, o rusiškai ду́мать о себе́, su о + prielinksniniu linksniu: Он ду́мает то́лько о себе́. „Pats“ reikšme „be pagalbos“ yra сам: Я сде́лал э́то сам (Padariau tai pats).",
+          "Palygink себя́ su asmeniniais įvardžiais. Trečiajame asmenyje его́, ему́, её, им niekada nenurodo savo sakinio veiksnio, o kitą žmogų, kaip lietuviški „jį“, „jam“: Он ду́мает о себе́ reiškia, kad jis galvoja apie save; Он ду́мает о нём reiškia, kad galvoja apie kitą žmogų. Pirmajame ir antrajame asmenyje мне, тебе́, нам paprastai taip pat nenurodo veiksnio; ir čia vartok себя́: sakyk Я купи́ла себе́ пла́тье, ne Я купи́ла мне пла́тье, kaip ir lietuviškai nesakai „nupirkau man suknelę“. Ива́н купи́л себе́ часы́: laikrodis pačiam Ivanui; Ива́н купи́л ему́ часы́: laikrodis kitam vyrui. Kontrastiniame pavyzdyje Ива́н позвони́л Макси́му и пригласи́л его́ в кино́ pakviestas Maksimas, todėl его́ teisinga, o себя́ reikštų, kad Ivanas pakvietė pats save. Kaip lietuviškai „pasiimk su savimi“, rusiškai visada sakoma с собо́й, kad ir kas imtų: Возьми́ с собо́й зонт (Pasiimk skėtį), ne с тобо́й."
+        ],
+        "examples": [
+          {
+            "id": "b1-sebya-1",
+            "text": "Он думает только о себе.",
+            "reading": "Он ду́мает то́лько о себе́.",
+            "translation": "Jis galvoja tik apie save.",
+            "focus": "о себе",
+            "distractors": [
+              "о себя",
+              "о собой",
+              "о себой"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sebya-2",
+            "text": "Я купила себе новое платье.",
+            "reading": "Я купи́ла себе́ но́вое пла́тье.",
+            "translation": "Nusipirkau sau naują suknelę.",
+            "focus": "себе",
+            "distractors": [
+              "себя",
+              "собой",
+              "мне"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sebya-3",
+            "text": "Возьми с собой зонт: будет дождь.",
+            "reading": "Возьми́ с собо́й зонт: бу́дет дождь.",
+            "translation": "Pasiimk skėtį: lis.",
+            "focus": "с собой",
+            "distractors": [
+              "с себе",
+              "с себой",
+              "с тобой"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sebya-4",
+            "text": "Вечером я буду у себя дома.",
+            "reading": "Ве́чером я бу́ду у себя́ до́ма.",
+            "translation": "Vakare būsiu savo namuose.",
+            "focus": "у себя",
+            "distractors": [
+              "у себе",
+              "у собой",
+              "у себой"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sebya-5",
+            "text": "Как вы себя чувствуете?",
+            "reading": "Как вы себя́ чу́вствуете?",
+            "translation": "Kaip jaučiatės?",
+            "focus": "себя",
+            "distractors": [
+              "себе",
+              "собой",
+              "вас"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sebya-6",
+            "text": "Иван позвонил Максиму и пригласил его в кино.",
+            "reading": "Ива́н позвони́л Макси́му и пригласи́л его́ в кино́.",
+            "translation": "Ivanas paskambino Maksimui ir pakvietė jį į kiną.",
+            "focus": "его",
+            "distractors": [
+              "себя",
+              "ему",
+              "себе"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "себя"
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "Vienas kitą: друг друга",
+      "lesson": {
+        "id": "b1-each-other",
+        "level": "b1",
+        "title": "Vienas kitą: друг дру́га, друг с дру́гом",
+        "summary": "друг дру́га reiškia „vienas kitą“. Pirmasis žodis niekada nekinta, antrasis įgauna linksnį, kurio reikia veiksmažodžiui ar prielinksniui, o prielinksnis eina tarp abiejų žodžių: друг дру́гу, друг с дру́гом, друг о дру́ге.",
+        "pattern": [
+          "друг дру́га / друг дру́гу / друг дру́гом: kinta tik antrasis žodis",
+          "друг с дру́гом, друг о дру́ге, друг без дру́га: prielinksnis eina per vidurį",
+          "встреча́ться, целова́ться: -ся jau reiškia „vienas kitą“"
+        ],
+        "body": [
+          "друг дру́га reiškia „vienas kitą“. Jis sudarytas iš dviejų žodžio друг (draugas) formų, bet tinka bet kam: tėvams, kolegoms, net katėms. Lietuviškas „vienas kitą“ veikia labai panašiai: pirmasis žodis lieka vardininko, antrasis įgauna reikiamą linksnį. Skirtumas tas, kad lietuviškai apie moteris sakai „viena kitą“, o rusų друг дру́га ir moterims lieka vyriškosios giminės: Ма́ша и А́нна лю́бят друг дру́га (ne подру́га подру́гу). Pirmasis žodis niekada nekinta. Antrasis įgauna linksnį, kurio reikia veiksmažodžiui, kaip bet kuris papildinys: Они́ лю́бят друг дру́га (galininkas, люби́ть кого́?), Мы пи́шем друг дру́гу (naudininkas, писа́ть кому́?), Они́ интересу́ются друг дру́гом (įnagininkas). Junginys tas pats su мы, вы ir они́; jam reikia bent dviejų žmonių, todėl veiksmažodis paprastai daugiskaitos (bet Вся семья́ помога́ет друг дру́гу). Vardininko nėra: друг дру́га niekada negali būti veiksnys.",
+          "Kai veiksmažodžiui reikia prielinksnio, jis eina per vidurį, tarp abiejų žodžių, visai kaip lietuviškame „vienas su kitu“: друг с дру́гом (vienas su kitu), друг о дру́ге (vienas apie kitą), друг без дру́га (vienas be kito), друг к дру́гу (vienas prie kito), друг на дру́га (vienas į kitą). Antrasis žodis įgauna linksnį, kurio reikia prielinksniui. Taisyklingoje rusų kalboje prielinksnis niekada neina prieš pirmąjį друг. Šnekamojoje kalboje dažnai išgirsi с друг дру́гом, bet tai klaida. Pavyzdžiai: Они́ до́лго говори́ли друг с дру́гом. Они́ не мо́гут жить друг без дру́га.",
+          "Kai kurie veiksmažodžiai su -ся jau reiškia „vienas kitą“, todėl друг дру́га jiems nereikia, kaip ir lietuviškiems sangrąžiniams veiksmažodžiams: встреча́ться / встре́титься (susitikti), целова́ться (bučiuotis), обнима́ться (apsikabinti), знако́миться (susipažinti), ссо́риться (bartis, pyktis). Kai kuriems galima pabrėžimui pridėti друг с дру́гом (Они́ ча́сто ссо́рятся друг с дру́гом), bet paprastai užtenka -ся. Мы встре́тились у метро́ в шесть reiškia „Susitikome prie metro šeštą“. Be -ся встре́тили reikia papildinio: Мы встре́тили Ива́на (Sutikome Ivaną). Jei veiksnys tik vienas žmogus, kitą įvardyk su с + įnagininku, kaip lietuviškai su „su“: Я встре́тилась с подру́гой у метро́ (Susitikau su drauge prie metro). Он поссо́рился с бра́том (Jis susipyko su broliu). Taigi kai veiksmažodis neturi formos su -ся, reiškiančios „vienas kitą“, kaip люби́ть, писа́ть ar помога́ть, vartok друг дру́га tuo linksniu, kurio reikia veiksmažodžiui (лю́бят друг дру́га, помога́ют друг дру́гу). Kai turi, kasdienėje kalboje įprasta forma su -ся. Su kai kuriais iš šių veiksmažodžių forma be -ся ir друг дру́га taip pat teisinga, tik retesnė: Они́ обня́ли друг дру́га, Они́ поцелова́ли друг дру́га. Bet ne su visais: ссо́рить ir знако́мить be -ся reiškia ką kita (kiršinti kitus, supažindinti ką nors), todėl sakyk Они́ ссо́рятся, ne Они́ ссо́рят друг дру́га."
+        ],
+        "examples": [
+          {
+            "id": "b1-each-other-1",
+            "text": "Анна и Максим любят друг друга.",
+            "reading": "А́нна и Макси́м лю́бят друг дру́га.",
+            "translation": "Ana ir Maksimas myli vienas kitą.",
+            "focus": "друг друга",
+            "distractors": [
+              "друга друг",
+              "друг другу",
+              "друзья друга"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-each-other-2",
+            "text": "Мы часто пишем друг другу.",
+            "reading": "Мы ча́сто пи́шем друг дру́гу.",
+            "translation": "Mes dažnai rašome vienas kitam.",
+            "focus": "друг другу",
+            "distractors": [
+              "другу друг",
+              "друг другом",
+              "друга другу"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-each-other-3",
+            "text": "Они долго говорили друг с другом.",
+            "reading": "Они́ до́лго говори́ли друг с дру́гом.",
+            "translation": "Jie ilgai kalbėjosi vienas su kitu.",
+            "focus": "друг с другом",
+            "distractors": [
+              "с друг другом",
+              "друг с друга",
+              "друг с другу"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-each-other-4",
+            "text": "Брат и сестра всё знают друг о друге.",
+            "reading": "Брат и сестра́ всё зна́ют друг о дру́ге.",
+            "translation": "Brolis ir sesuo viską žino vienas apie kitą.",
+            "focus": "друг о друге",
+            "distractors": [
+              "о друг друге",
+              "друг о друга",
+              "друг о другу"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-each-other-5",
+            "text": "Они не могут жить друг без друга.",
+            "reading": "Они́ не мо́гут жить друг без дру́га.",
+            "translation": "Jie negali gyventi vienas be kito.",
+            "focus": "друг без друга",
+            "distractors": [
+              "без друг друга",
+              "друг без другу",
+              "друг без друге"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-each-other-6",
+            "text": "Мы встретились у метро в шесть.",
+            "reading": "Мы встре́тились у метро́ в шесть.",
+            "translation": "Susitikome prie metro šeštą.",
+            "focus": "встретились",
+            "distractors": [
+              "встретили",
+              "встретилась",
+              "встретился"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "друг друга"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "Kažkas, kas nors: -то ir -нибудь",
+      "lesson": {
+        "id": "b1-to-nibud",
+        "level": "b1",
+        "title": "Kažkas, kas nors: кто́-то ir кто́-нибудь",
+        "summary": "Rusų kalba „kažkas“, „kas nors“, „kažkur“ sudaro iš klausiamųjų žodžių. Кто́-то, что́-то, где́-то vartok konkrečiam, bet nežinomam ar neįvardytam (kaip „kažkas“); кто́-нибудь, что́-нибудь bet kuriam, klausimuose, prašymuose ir planuose (kaip „kas nors“).",
+        "pattern": [
+          "кто́-то, что́-то, где́-то, куда́-то: vienas konkretus, bet nežinomas ar neįvardytas",
+          "кто́-нибудь, что́-нибудь, где́-нибудь, куда́-нибудь: bet kuris, nesvarbu, kuris",
+          "Кто́-то звони́т. / Ты что́-нибудь ви́дел? / Спроси́ кого́-нибудь."
+        ],
+        "body": [
+          "Rusų kalba „kažkas“, „kas nors“, „kažkur“ sudaro iš klausiamųjų žodžių: кто (kas), что (kas, ką), где (kur), куда́ (kur? kryptis), когда́ (kada), како́й (koks). Pridedi brūkšnelį ir trumpą dalelytę: кто́-то ir кто́-нибудь, что́-то ir что́-нибудь, где́-то ir где́-нибудь, куда́-то ir куда́-нибудь. Dalelytė niekada nekinta; linksnį keičia tik klausiamasis žodis: кого́-то (galininkas, кого́?), кому́-нибудь (naudininkas, кому́?), с ке́м-то (įnagininkas). Kirtis lieka klausiamajame žodyje, kaip что́-то ir когда́-нибудь. Lietuviškai kaž- rašomas kartu (kažkas), o „nors“ atskirai (kas nors); rusiškai abu atvejai rašomi su brūkšneliu.",
+          "Lietuviams čia lengviau nei daugeliui kitų: -то dažniausiai atitinka lietuvišką kaž-, o -нибудь atitinka „nors“. Formas su -то vartok, kai yra vienas konkretus žmogus, daiktas ar vieta, tik tu jo nežinai ar neįvardiji. Jos būdingos paprastiems teiginiams: Кто́-то звони́т в дверь (kažkas skambina į duris: tikras žmogus, tik nežinau, kas), Он где́-то здесь (jis kažkur čia). Formas kaip кто́-нибудь vartok, kai nesvarbu, kuris, arba dar niekas nepasirinktas: klausimuose (Ты что́-нибудь ви́дел? Ar ką nors matei?), prašymuose (Спроси́ кого́-нибудь, paklausk ko nors) ir planuose (Ле́том мы куда́-нибудь пое́дем, vasarą kur nors nuvažiuosime). Bet jei kalbantysis jau turi galvoje konkretų žmogų ar daiktą, ir ateities sakinyje vartojama -то: За́втра к нам кто́-то придёт (rytoj pas mus kažkas ateis), Я тебе́ что́-то скажу́ (kažką tau pasakysiu). Patogus testas: jei tinka „bet kas, nesvarbu, kas“, imk кто́-нибудь ir kitus žodžius su -нибудь. Klausimuose когда́-нибудь reiškia „kada nors“: Ты когда́-нибудь был в Москве́? (ar kada nors buvai Maskvoje?)",
+          "Paprastame teiginyje apie vieną tikrą įvykį, praeityje ar dabar, кто́-нибудь yra klaida. Kažkas tikrai įvyko, todėl buvo konkretus žmogus ar daiktas: Я где́-то забы́л зонт (kažkur pamiršau skėtį), Тебе́ вчера́ кто́-то звони́л (vakar tau kažkas skambino). Dabar palygink klausimą Мне кто́-нибудь звони́л? (ar man kas nors skambino?): kalbantysis nežino, ar išvis kas nors buvo, todėl tinka кто́-нибудь. Šie du paskutiniai sakiniai yra kontrastiniai pavyzdžiai. Klausimuose kartais išgirsi ir кто́-то, kai kalbantysis jau mano, kad kažkas buvo, bet teiginyje, pavyzdžiui, Я что́-нибудь купи́л, forma что́-нибудь yra tiesiog klaida: sakyk Я что́-то купи́л. Pasikartojantys veiksmai kitokie: kiekvieną kartą tai gali būti vis kitas daiktas, todėl что́-нибудь teisinga: Он всегда́ что́-нибудь забыва́ет (jis visada ką nors pamiršta)."
+        ],
+        "examples": [
+          {
+            "id": "b1-to-nibud-1",
+            "text": "Кто-то звонит в дверь.",
+            "reading": "Кто́-то звони́т в дверь.",
+            "translation": "Kažkas skambina į duris.",
+            "focus": "Кто-то",
+            "distractors": [
+              "Кто-нибудь",
+              "Кого-то",
+              "Кому-то"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-to-nibud-2",
+            "text": "Ты что-нибудь видел?",
+            "reading": "Ты что́-нибудь ви́дел?",
+            "translation": "Ar ką nors matei?",
+            "focus": "что-нибудь",
+            "distractors": [
+              "кто-нибудь",
+              "кому-нибудь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-to-nibud-3",
+            "text": "Спроси кого-нибудь на улице.",
+            "reading": "Спроси́ кого́-нибудь на у́лице.",
+            "translation": "Paklausk ko nors gatvėje.",
+            "focus": "кого-нибудь",
+            "distractors": [
+              "кем-нибудь",
+              "кому-нибудь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-to-nibud-4",
+            "text": "Летом мы куда-нибудь поедем.",
+            "reading": "Ле́том мы куда́-нибудь пое́дем.",
+            "translation": "Vasarą kur nors nuvažiuosime.",
+            "focus": "куда-нибудь",
+            "distractors": [
+              "где-нибудь",
+              "где-то"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-to-nibud-5",
+            "text": "Я где-то забыл зонт.",
+            "reading": "Я где́-то забы́л зонт.",
+            "translation": "Kažkur pamiršau skėtį.",
+            "focus": "где-то",
+            "distractors": [
+              "где-нибудь",
+              "когда-нибудь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-to-nibud-6",
+            "text": "Тебе вчера кто-то звонил.",
+            "reading": "Тебе́ вчера́ кто́-то звони́л.",
+            "translation": "Vakar tau kažkas skambino.",
+            "focus": "кто-то",
+            "distractors": [
+              "кто-нибудь",
+              "кого-то"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-to-nibud-7",
+            "text": "Мне кто-нибудь звонил?",
+            "reading": "Мне кто́-нибудь звони́л?",
+            "translation": "Ar man kas nors skambino?",
+            "focus": "кто-нибудь",
+            "distractors": [
+              "кого-нибудь",
+              "кому-нибудь"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "кто-то",
+          "что-то",
+          "где-то",
+          "куда-то",
+          "кто-нибудь",
+          "что-нибудь",
+          "где-нибудь",
+          "куда-нибудь",
+          "когда-нибудь"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "Niekas, nieko: никто не",
+      "lesson": {
+        "id": "b1-ni-ne",
+        "level": "b1",
+        "title": "Niekas, nieko: никто́ не, ничего́ не",
+        "summary": "Никто́ (niekas), ничего́ (nieko), никогда́ (niekada), нигде́ (niekur) ir panašiems žodžiams, kaip ir lietuviškai, reikia не prieš veiksmažodį: Я никого́ не ви́жу (Nė vieno nematau). Prielinksnis eina į vidurį: ни с кем, ни о чём.",
+        "pattern": [
+          "никто́, ничего́, никогда́, нигде́, никуда́ + не + veiksmažodis",
+          "Я никого́ не ви́жу. Она́ ничего́ не зна́ет.",
+          "ни с кем, ни о чём, ни у кого́: prielinksnis eina į vidurį"
+        ],
+        "body": [
+          "„Niekas“, „nieko“, „niekada“ ir panašius žodžius rusų kalba sudaro pridėdama ни prie klausiamojo žodžio: никто́ (niekas), ничего́ arba ничто́ (niekas, nieko), никогда́ (niekada), нигде́ (niekur), никуда́ (niekur, su judėjimo veiksmažodžiais: Я никуда́ не иду́), никако́й (joks). Jie linksniuojami kaip klausiamasis žodis: никого́ (galininkas ir kilmininkas, кого́?), никому́ (naudininkas, кому́?), нике́м (įnagininkas). Reikšme „nieko“ kasdienė rusų kalba beveik visada sako ничего́, tai ничто́ kilmininkas (kaip чего́?) ir įprasta forma po не, visai kaip lietuviškas „nieko“ yra kilmininkas po neiginio: Я ничего́ не зна́ю (Nieko nežinau), Ничего́ не случи́лось (Nieko neatsitiko). Kiti linksniai eina kaip что: ниче́м, ни о чём. Pats ничто́ daug retesnis; jį dažniausiai sutinki kaip veiksnį, ir jis skamba oficialiau: Ничто́ не помогло́ (Niekas nepadėjo).",
+          "Svarbiausia taisyklė tau pažįstama iš lietuvių kalbos: ни žodis sakinyje su veiksmažodžiu niekada nebūna vienas. Veiksmažodis taip pat gauna не, todėl sakinyje yra du neiginiai, o gali būti ir daugiau: Мне никто́ никогда́ ничего́ не говори́т (Man niekas niekada nieko nesako). Tai ne žargonas ir ne papildomas pabrėžimas, o vienintelis taisyklingas būdas, kaip ir lietuviškai. Tik lietuviškas ne- rašomas kartu su veiksmažodžiu (nesako), o rusų не rašomas atskirai (не говори́т). Su никто́ veiksmažodis vyriškosios giminės vienaskaitos, net kai kalbama apie moteris ar grupę: Никто́ не пришёл (ne пришли́). Su нет ir нельзя́ не nepridedama, nes šie žodžiai jau patys neigiami, kaip lietuviški „nėra“, „negalima“: Ни у кого́ из нас нет маши́ны (Nė vienas iš mūsų neturi mašinos), Здесь никому́ нельзя́ кури́ть (Čia niekam negalima rūkyti). Trumpame atsakyme be veiksmažodžio ни žodis stovi vienas: Кто там? — Никто́. Что ты де́лаешь? — Ничего́. Nepainiok to su pastoviais posakiais Ничего́! (nieko tokio, nesvarbu) ir Как дела́? — Ничего́ (neblogai): ten ничего́ nereiškia „nieko“.",
+          "Kai reikia prielinksnio, jis eina tarp ни ir likusios dalies, ir rašomi trys atskiri žodžiai: ни с кем (su niekuo), ни о чём (apie nieką), ни у кого́ (su нет: niekas neturi). Taigi sakai Я ни с кем не говори́л (Su niekuo nekalbėjau) ir Он ни о чём не ду́мает (Jis apie nieką negalvoja). Prielinksnis niekada neina priekyje: с нике́м yra klaida. Lietuviams ši klaida dažniausia, nes lietuviškai prielinksnis eina prieš visą žodį (su niekuo).",
+          "Atsargiai ir su klausimu be не. Lietuviškai klausi „Ar ką nors ten matei?“, ir rusų klausime be не taip pat reikia žodžių su -нибудь iš ankstesnės pamokos (кто́-нибудь): Ты кого́-нибудь там ви́дел? Tik neigiamas atsakymas pereina prie ни: Нет, я никого́ не ви́дел (Ne, nė vieno nemačiau). Tas klausimas yra kontrastinis pavyzdys."
+        ],
+        "examples": [
+          {
+            "id": "b1-ni-ne-1",
+            "text": "Я никого не вижу.",
+            "reading": "Я никого́ не ви́жу.",
+            "translation": "Nė vieno nematau.",
+            "focus": "никого",
+            "distractors": [
+              "никто",
+              "никому",
+              "кого-нибудь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ni-ne-2",
+            "text": "Никто не знает, где Иван.",
+            "reading": "Никто́ не зна́ет, где Ива́н.",
+            "translation": "Niekas nežino, kur Ivanas.",
+            "focus": "Никто",
+            "distractors": [
+              "Никого",
+              "Никому",
+              "Кто-нибудь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ni-ne-3",
+            "text": "Она ничего не сказала.",
+            "reading": "Она́ ничего́ не сказа́ла.",
+            "translation": "Ji nieko nepasakė.",
+            "focus": "ничего",
+            "distractors": [
+              "никто",
+              "ничем",
+              "что-нибудь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ni-ne-4",
+            "text": "Он никогда не опаздывает.",
+            "reading": "Он никогда́ не опа́здывает.",
+            "translation": "Jis niekada nevėluoja.",
+            "focus": "никогда",
+            "distractors": [
+              "когда-нибудь",
+              "никто",
+              "никого"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ni-ne-5",
+            "text": "Я ни с кем не говорил.",
+            "reading": "Я ни с кем не говори́л.",
+            "translation": "Su niekuo nekalbėjau.",
+            "focus": "ни с кем",
+            "distractors": [
+              "с никем",
+              "никем",
+              "никого"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ni-ne-6",
+            "text": "Ни у кого из нас нет машины.",
+            "reading": "Ни у кого́ из нас нет маши́ны.",
+            "translation": "Nė vienas iš mūsų neturi mašinos.",
+            "focus": "Ни у кого",
+            "distractors": [
+              "У никого",
+              "Никто",
+              "Никого"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ni-ne-7",
+            "text": "Ты кого-нибудь там видел?",
+            "reading": "Ты кого́-нибудь там ви́дел?",
+            "translation": "Ar ką nors ten matei?",
+            "focus": "кого-нибудь",
+            "distractors": [
+              "никого",
+              "никто"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "никто",
+          "ничто",
+          "ничего",
+          "никогда",
+          "нигде",
+          "никуда",
+          "никакой"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "Nėra kam, nėra ko: некого, нечего, некогда",
+      "lesson": {
+        "id": "b1-nekogo",
+        "level": "b1",
+        "title": "Nėra kam, nėra ko, nėra kada: не́кого, не́чего, не́когда",
+        "summary": "Не́кого, не́чего, не́где, не́куда ir не́когда su bendratimi reiškia, kad nėra kam, nėra ko, nėra kur ar nėra kada ką nors daryti. Asmuo eina naudininku: Мне не́когда (neturiu kada), Ему́ не́чего де́лать (jam nėra ko veikti).",
+        "pattern": [
+          "кому́? + не́кого, не́чего, не́где, не́куда, не́когда + bendratis",
+          "Мне не́когда чита́ть. Ему́ не́чего де́лать. Нам не́куда идти́.",
+          "Он ничего́ не де́лает (nieko neveikia) / Ему́ не́чего де́лать (jam nėra ko veikti)"
+        ],
+        "body": [
+          "Šie žodžiai panašūs į ankstesnės pamokos ни žodžius, bet prasideda не, ir tas не visada kirčiuotas: не́кого (nėra ko, kalbant apie žmones), не́чего (nėra ko, kalbant apie daiktus), не́где (nėra kur būti ar ką nors veikti), не́куда (nėra kur eiti), не́когда (nėra kada). Не́кого ir не́чего neturi vardininko; jie linksniuojami kaip кто ir что: не́кому (nėra kam pasakyti, paskambinti ar ką duoti), не́чем (nėra kuo …). Su prielinksniu žodis skyla, kaip ir su ни, o не vis tiek kirčiuotas, nors rašomas atskirai: Мне не с кем поговори́ть (Neturiu su kuo pasikalbėti). Vieną tokį posakį jau žinai: Спаси́бо! — Не за что, visai kaip lietuviškas „Nėra už ką“. Atkreipk dėmesį į rašybą: kirtis tenka не, todėl įvardis nekirčiuotas ir rašomas su е, ne ё: Нам не о чем говори́ть (Mums nėra apie ką kalbėti), bet ни о чём.",
+          "Tokiuose sakiniuose nėra veiksnio vardininku ir nėra asmenuojamo veiksmažodžio. Paimi vieną iš šių žodžių ir bendratį, o asmuo eina naudininku (кому́?): Мне не́когда чита́ть (Neturiu kada skaityti), Ему́ не́чего де́лать (Jam nėra ko veikti), Нам не́куда идти́ (Neturime kur eiti), Ей не́кому позвони́ть (Ji neturi kam paskambinti). Lietuviškai panašiai sakoma „man nėra kur eiti“ arba „neturiu kur eiti“, tik rusiškai не ir klausiamasis žodis susilieja į vieną žodį, o veiksmažodžio „būti“ ar „turėti“ nereikia. Kai bendratis aiški, ją galima praleisti: Извини́, мне не́когда (Atleisk, neturiu kada). Būtajam laikui pridedama бы́ло, būsimajam бу́дет. Jie niekada nekinta, kad ir koks būtų asmuo (ne был, ne была́): Мне бы́ло не́где спать (Neturėjau kur miegoti), За́втра мне бу́дет не́когда обе́дать (Rytoj neturėsiu kada pietauti). Antrojo не niekada nepridedi: užtenka vieno kirčiuoto не. Не́чего su eigos veikslo bendratimi gali reikšti ir „nėra prasmės, nereikia“, kaip lietuviškas „nėra ko“: Не́чего пла́кать! (Nėra ko verkti!)",
+          "Mokiniai painioja šiuos žodžius su ни žodžiais, juolab kad jie ir skamba panašiai. Он ничего́ не де́лает yra paprastas faktas apie jį: jis nieko neveikia (galbūt tinginiauja). Ему́ не́чего де́лать reiškia, kad jam nėra ko veikti, taigi priežastis yra ne jame. Lietuviškai skirtumas toks pat: „jis nieko neveikia“ ir „jam nėra ko veikti“. Sakinys su ни turi veiksnį vardininku (он) ir не prie veiksmažodžio; sakinys su kirčiuotu не turi asmenį naudininku (ему́), bendratį ir jokio antrojo не. Įsiklausyk ir į kirtį: ничего́ kirčiuojamas gale, не́чего pradžioje. Tai ir šių žodžių rašybos taisyklė: kirčiuotą rašyk не, nekirčiuotą ни. Kontrastinis pavyzdys rodo sakinį su ни."
+        ],
+        "examples": [
+          {
+            "id": "b1-nekogo-1",
+            "text": "Мне некогда читать.",
+            "reading": "Мне не́когда чита́ть.",
+            "translation": "Neturiu kada skaityti.",
+            "focus": "некогда",
+            "distractors": [
+              "никогда",
+              "некуда"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-nekogo-2",
+            "text": "Ему нечего делать.",
+            "reading": "Ему́ не́чего де́лать.",
+            "translation": "Jam nėra ko veikti.",
+            "focus": "нечего",
+            "distractors": [
+              "ничего",
+              "некого"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-nekogo-3",
+            "text": "Нам некуда идти.",
+            "reading": "Нам не́куда идти́.",
+            "translation": "Neturime kur eiti.",
+            "focus": "некуда",
+            "distractors": [
+              "некого",
+              "никуда"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-nekogo-4",
+            "text": "Ей некому позвонить.",
+            "reading": "Ей не́кому позвони́ть.",
+            "translation": "Ji neturi kam paskambinti.",
+            "focus": "некому",
+            "distractors": [
+              "некого",
+              "никому"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-nekogo-5",
+            "text": "Анне негде жить.",
+            "reading": "А́нне не́где жить.",
+            "translation": "Ana neturi kur gyventi.",
+            "focus": "Анне",
+            "distractors": [
+              "Анна",
+              "Анну"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-nekogo-6",
+            "text": "Вчера мне было некогда обедать.",
+            "reading": "Вчера́ мне бы́ло не́когда обе́дать.",
+            "translation": "Vakar neturėjau kada pietauti.",
+            "focus": "было",
+            "distractors": [
+              "был",
+              "была"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-nekogo-7",
+            "text": "Он ничего не делает.",
+            "reading": "Он ничего́ не де́лает.",
+            "translation": "Jis nieko neveikia.",
+            "focus": "ничего",
+            "distractors": [
+              "нечего",
+              "никто"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "некого",
+          "нечего",
+          "негде",
+          "некуда",
+          "некогда"
+        ]
+      }
+    }
+  ]
+}

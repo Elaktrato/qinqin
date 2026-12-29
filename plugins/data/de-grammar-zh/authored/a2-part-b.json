@@ -1,0 +1,1922 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 16,
+      "label": "定冠词后的形容词词尾（der neue Tisch, den neuen Tisch）",
+      "lesson": {
+        "id": "a2-adj-definite",
+        "level": "a2",
+        "title": "定冠词后的形容词：der neue Tisch, den neuen Tisch",
+        "summary": "在定冠词 der、die、das 后面，形容词只有两种词尾：-e 或 -en。冠词已经表明了名词的性和格，形容词的任务就轻松多了。",
+        "pattern": [
+          "der/die/das + 形容词-e + 名词（单数第一格）",
+          "den/dem/der/die（复数）+ 形容词-en + 名词"
+        ],
+        "body": [
+          "中文的形容词放在名词前面，形式永远不变：新桌子，在新桌子上。德语里放在名词前面的形容词却一定要加词尾。词尾取决于名词的性（阳性、阴性、中性）、数（单数、复数）和格。格表示名词在句子里的作用：第一格（主格）多是主语，第四格（宾格）多是直接宾语，第三格（与格）多是间接宾语，或者用在某些介词后面。在定冠词 der、die、das 后面，规则比较简单，因为冠词已经带有性、数、格的全部信息，所以形容词只有两种可能的词尾：-e 或 -en。",
+          "单数第一格三个性都用 -e（der neue Tisch, die neue Lampe, das neue Auto）；阴性和中性名词的单数第四格也用 -e，因为它们和第一格形式相同（die neue Lampe, das neue Auto）。其他所有情况都用 -en：阳性第四格（den neuen Tisch），整个第三格（dem neuen Tisch, der alten Frau），以及整个复数（die roten Schuhe, den roten Schuhen）。一条好记的规则：凡是冠词变成了 den 或 dem，形容词就以 -en 结尾。",
+          "常见错误是给形容词再加一个表示性的词尾，比如 der neuer Tisch 或 das neues Auto。这样的词尾确实存在，但只用在前面没有冠词表明性的时候（其他课会讲到）。在 der、die、das 后面，性已经表明了。",
+          "对比例句是阴性名词的第四格：Siehst du die neue Lampe? 形容词仍然是 -e，因为 die 在第四格不变。比较阳性名词：冠词变成 den，形容词就要用 -en：Ich kaufe den neuen Tisch。"
+        ],
+        "examples": [
+          {
+            "id": "a2-adj-definite-1",
+            "text": "Der neue Tisch ist sehr schön.",
+            "translation": "这张新桌子很漂亮。",
+            "focus": "neue",
+            "distractors": [
+              "neuen",
+              "neuer",
+              "neues"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-definite-2",
+            "text": "Ich kaufe den neuen Tisch.",
+            "translation": "我要买这张新桌子。",
+            "focus": "neuen",
+            "distractors": [
+              "neue",
+              "neuer",
+              "neues"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-definite-3",
+            "text": "Ich helfe der alten Frau.",
+            "translation": "我在帮那位老太太。",
+            "focus": "alten",
+            "distractors": [
+              "alte",
+              "alter",
+              "altes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-definite-4",
+            "text": "Das kleine Kind schläft.",
+            "translation": "那个小孩在睡觉。",
+            "focus": "kleine",
+            "distractors": [
+              "kleinen",
+              "kleines",
+              "kleiner"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-definite-5",
+            "text": "Die roten Schuhe sind teuer.",
+            "translation": "那双红鞋很贵。",
+            "focus": "roten",
+            "distractors": [
+              "rote",
+              "roter",
+              "rotes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-definite-6",
+            "text": "Siehst du die neue Lampe?",
+            "translation": "你看到那盏新灯了吗？",
+            "focus": "neue",
+            "distractors": [
+              "neuen",
+              "neuer",
+              "neues"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "der"
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "不定冠词和物主冠词后的形容词词尾（ein neuer Tisch, mein neues Auto）",
+      "lesson": {
+        "id": "a2-adj-indefinite",
+        "level": "a2",
+        "title": "不定冠词和物主冠词后的形容词：ein neuer Tisch, mein neues Auto",
+        "summary": "在 ein、kein 和物主冠词（mein, dein, unser ...）后面，有三处由形容词自己表明名词的性：ein neuer Tisch, ein neues Auto。其他情况的词尾是 -e 或 -en。",
+        "pattern": [
+          "ein + 形容词-er（阳性），eine + 形容词-e（阴性），ein + 形容词-es（中性）",
+          "einen/einem/einer/meinen + 形容词-en + 名词"
+        ],
+        "body": [
+          "不定冠词 ein 在阳性第一格（主格）以及中性第一格、第四格（宾格）都没有词尾：ein Tisch, ein Auto。只看 ein，看不出名词是阳性还是中性，所以由形容词来承担这个任务：ein neuer Tisch（der Tisch），ein neues Auto（das Auto）。阴性名词和在定冠词后面一样用 -e：eine schöne Jacke。kein 和物主冠词 mein、dein、sein、ihr、unser、euer、Ihr 也是这样：mein neues Auto, kein alter Hund。",
+          "其他所有形式里，形容词都以 -en 结尾：阳性第四格（einen alten Hund），第三格（与格：in einem kleinen Haus, mit meiner neuen Jacke），以及 kein 和物主冠词后面的复数（meine neuen Schuhe, keine kleinen Kinder）。一条实用的规则：冠词以 -en、-em 或 -er 结尾时（einen, einem, einer, meinen），形容词以 -en 结尾；整个复数也是这样（meine neuen Schuhe）。只是要注意 unser 和 euer：这里的 -er 是词本身的一部分，不是词尾，所以说 unser neuer Tisch。",
+          "最难的是在 -er 和 -es 之间做选择，因为必须知道名词的性。中文名词没有性，帮不了你，而且性和意思往往没有关系：Tisch（桌子）是阳性，Auto（汽车）是中性，Jacke（夹克）是阴性。所以学名词时一定要连冠词一起记（der Tisch, das Auto），这样形容词的词尾也就知道了：der 对应 -er，das 对应 -es。",
+          "对比例句用的是定冠词：Das neue Auto gehört meinem Bruder。das 已经表明名词是中性，所以形容词只加 -e。比较：ein neues Auto，但 das neue Auto；ein neuer Tisch，但 der neue Tisch。"
+        ],
+        "examples": [
+          {
+            "id": "a2-adj-indefinite-1",
+            "text": "Das ist ein neuer Tisch.",
+            "translation": "这是一张新桌子。",
+            "focus": "neuer",
+            "distractors": [
+              "neue",
+              "neuen",
+              "neues"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-indefinite-2",
+            "text": "Mein neues Auto ist rot.",
+            "translation": "我的新车是红色的。",
+            "focus": "neues",
+            "distractors": [
+              "neue",
+              "neuer",
+              "neuen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-indefinite-3",
+            "text": "Ich habe einen alten Hund.",
+            "translation": "我有一条老狗。",
+            "focus": "alten",
+            "distractors": [
+              "alte",
+              "alter",
+              "altes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-indefinite-4",
+            "text": "Sie trägt eine schöne Jacke.",
+            "translation": "她穿着一件漂亮的夹克。",
+            "focus": "schöne",
+            "distractors": [
+              "schönen",
+              "schöner",
+              "schönes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-indefinite-5",
+            "text": "Wir wohnen in einem kleinen Haus.",
+            "translation": "我们住在一栋小房子里。",
+            "focus": "kleinen",
+            "distractors": [
+              "kleine",
+              "kleines",
+              "kleiner"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-indefinite-6",
+            "text": "Meine neuen Schuhe sind sehr bequem.",
+            "translation": "我的新鞋穿着很舒服。",
+            "focus": "neuen",
+            "distractors": [
+              "neue",
+              "neuer",
+              "neues"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-indefinite-7",
+            "text": "Das neue Auto gehört meinem Bruder.",
+            "translation": "那辆新车是我哥哥的。",
+            "focus": "neue",
+            "distractors": [
+              "neues",
+              "neuen",
+              "neuer"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ein",
+          "kein",
+          "mein"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "情态动词的过去时（konnte, musste, wollte, durfte, sollte）",
+      "lesson": {
+        "id": "a2-modal-past",
+        "level": "a2",
+        "title": "情态动词的过去时：konnte, musste, wollte, durfte, sollte",
+        "summary": "用情态动词谈过去的事，德国人几乎总是用过去时（Präteritum），而不用现在完成时：Ich musste arbeiten. 构成方法是去掉变音符号，再加 -te。",
+        "pattern": [
+          "können → konnte, müssen → musste, dürfen → durfte, wollen → wollte, sollen → sollte",
+          "ich/er konnte, du konntest, wir/sie konnten, ihr konntet"
+        ],
+        "body": [
+          "用情态动词（können, müssen, wollen, dürfen, sollen）说过去的事时，德语即使在日常口语里也用过去时（Präteritum）。现在完成时 Ich habe arbeiten müssen 虽然存在，但比较长，用得也少得多。直接说：Gestern musste ich lange arbeiten。中文“昨天我得工作到很晚”里，“得”本身没有变化，过去只靠“昨天”来表示；德语则要把情态动词本身变成过去时：muss 变成 musste。",
+          "构成过去时：取不定式的词干，去掉变音符号，加 -te：können 变成 konnte，müssen 变成 musste，dürfen 变成 durfte，wollen 和 sollen 直接加 -te（wollte, sollte）。mögen 变成 mochte。人称词尾是：ich konnte, du konntest, er konnte, wir konnten, ihr konntet, sie konnten。注意 ich 和 er/sie/es 的形式相同，末尾都没有 -t（ich musste, er musste）。",
+          "词序和现在时一样：情态动词在第二位，不定式在句子的最后。常见错误是保留变音符号，写成 müsste 或 könnte。这是完全不同的形式，即第二虚拟式（Konjunktiv II，大致相当于“那就得……”“或许能……”），并不表示过去。",
+          "对比例句是现在时：Morgen muss ich um sechs Uhr aufstehen。morgen（明天）指的是将来，所以这里用 musste 是错的。比较：heute 或 morgen 后面用 muss ich，gestern 后面用 musste ich。"
+        ],
+        "examples": [
+          {
+            "id": "a2-modal-past-1",
+            "text": "Gestern musste ich lange arbeiten.",
+            "translation": "昨天我不得不工作到很晚。",
+            "focus": "musste",
+            "distractors": [
+              "muss",
+              "musstest",
+              "mussten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-modal-past-2",
+            "text": "Als Kind konnte ich gut schwimmen.",
+            "translation": "我小时候游泳游得很好。",
+            "focus": "konnte",
+            "distractors": [
+              "kann",
+              "konntest",
+              "können"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-modal-past-3",
+            "text": "Warum wolltest du nicht mitkommen?",
+            "translation": "你当时为什么不想一起去？",
+            "focus": "wolltest",
+            "distractors": [
+              "wollte",
+              "wolltet",
+              "wollten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-modal-past-4",
+            "text": "Wir durften im Park nicht Fußball spielen.",
+            "translation": "那时我们不准在公园里踢足球。",
+            "focus": "durften",
+            "distractors": [
+              "durfte",
+              "durftet",
+              "darfst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-modal-past-5",
+            "text": "Ana sollte gestern ihre Mutter anrufen.",
+            "translation": "安娜昨天本该给她妈妈打电话。",
+            "focus": "sollte",
+            "distractors": [
+              "sollten",
+              "solltest",
+              "sollst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-modal-past-6",
+            "text": "Morgen muss ich um sechs Uhr aufstehen.",
+            "translation": "明天我得六点起床。",
+            "focus": "muss",
+            "distractors": [
+              "musste",
+              "müssen",
+              "musst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "können",
+          "müssen",
+          "wollen",
+          "dürfen",
+          "sollen"
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "sollen 和 dürfen（建议、规定、许可；nicht dürfen 和 nicht müssen）",
+      "lesson": {
+        "id": "a2-sollen-duerfen",
+        "level": "a2",
+        "title": "sollen 和 dürfen：建议、规定、许可",
+        "summary": "dürfen 表示“可以，允许”（许可）；sollen 表示“应该，被要求”，要求或建议来自别人。注意：nicht dürfen 是“不准”，nicht müssen 却是“不必”。",
+        "pattern": [
+          "ich/er darf, du darfst, wir/sie dürfen, ihr dürft",
+          "ich/er soll, du sollst, wir/sie sollen, ihr sollt"
+        ],
+        "body": [
+          "dürfen 表示许可或禁止：Darf ich das Fenster öffnen?（我可以开窗吗？），Hier darf man nicht rauchen（这里不准抽烟）。单数时元音要变：ich darf, du darfst, er darf；复数保留 ü：wir dürfen, ihr dürft, sie dürfen。和所有情态动词一样，ich 和 er/sie/es 的形式没有词尾。",
+          "sollen 表示别人对你有某种期待：医生、老板、父母或者某项规定。Der Arzt sagt, ich soll im Bett bleiben（医生说我该卧床休息）。Du sollst mehr Wasser trinken 是一个要求，常常是转述别人的话（比如医生这么说过）。变位是 ich soll, du sollst, er soll, wir sollen, ihr sollt, sie sollen。说话人自己提建议时，德语通常用第二虚拟式形式 sollte（Du solltest mehr schlafen，你应该多睡点），这是另一课的内容。中文的“应该”两种情况都能用，德语一般要区分：转述别人的要求用 soll，自己的建议用 sollte。",
+          "真正的陷阱是否定。nicht dürfen 意思是“不准，不可以”，也就是禁止：Kinder dürfen diesen Film nicht sehen。nicht müssen 意思是“不必，不用”，也就是没有义务，但你愿意的话也可以做：Am Sonntag musst du nicht arbeiten。很多人把 müssen 记成“必须”，就以为 nicht müssen 是“必须不做”，也就是禁止。其实不是：表示禁止要用 nicht dürfen。中文的“不能”表示禁止时（这里不能停车），德语也用 nicht dürfen。",
+          "所以对比例句里是 müssen 加 nicht：Am Sonntag musst du nicht arbeiten（星期天你不用上班，但想上也可以）。如果说 Am Sonntag darfst du nicht arbeiten，意思就成了星期天禁止工作。"
+        ],
+        "examples": [
+          {
+            "id": "a2-sollen-duerfen-1",
+            "text": "Du sollst mehr Wasser trinken.",
+            "translation": "你应该多喝水。",
+            "focus": "sollst",
+            "distractors": [
+              "sollt",
+              "soll",
+              "sollen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-sollen-duerfen-2",
+            "text": "Hier darf man nicht rauchen.",
+            "translation": "这里不准抽烟。",
+            "focus": "darf",
+            "distractors": [
+              "dürfen",
+              "darfst",
+              "dürft"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-sollen-duerfen-3",
+            "text": "Darf ich das Fenster öffnen?",
+            "translation": "我可以开窗吗？",
+            "focus": "Darf",
+            "distractors": [
+              "Darfst",
+              "Dürfen",
+              "Dürft"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-sollen-duerfen-4",
+            "text": "Der Arzt sagt, ich soll im Bett bleiben.",
+            "translation": "医生说我得卧床休息。",
+            "focus": "soll",
+            "distractors": [
+              "sollst",
+              "sollen",
+              "sollt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-sollen-duerfen-5",
+            "text": "Kinder dürfen diesen Film nicht sehen.",
+            "translation": "孩子不准看这部电影。",
+            "focus": "dürfen",
+            "distractors": [
+              "darf",
+              "dürft",
+              "darfst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-sollen-duerfen-6",
+            "text": "Am Sonntag musst du nicht arbeiten.",
+            "translation": "星期天你不用上班。",
+            "focus": "musst",
+            "distractors": [
+              "muss",
+              "müssen",
+              "müsst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sollen",
+          "dürfen",
+          "müssen"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "表示礼貌和愿望的第二虚拟式（würde, hätte, wäre, könnte）",
+      "lesson": {
+        "id": "a2-wuerde-polite",
+        "level": "a2",
+        "title": "表示礼貌和愿望的第二虚拟式：würde, hätte, wäre, könnte",
+        "summary": "用第二虚拟式可以客气地请求和表达愿望：Könnten Sie mir helfen? Ich hätte gern einen Kaffee. Ich wäre gern am Meer. 它让语气变得委婉，作用有点像中文的“能不能……”“我想要……”。",
+        "pattern": [
+          "Könnten Sie / Könntest du / Würdest du ... bitte + 不定式?",
+          "Ich hätte gern + 第四格。Ich wäre gern + 地点。Ich würde gern + 不定式。"
+        ],
+        "body": [
+          "第二虚拟式（Konjunktiv II）有很多用途。在 A2 阶段你主要用它做两件事：礼貌地请求和表达愿望。比起 Kannst du mir helfen?（你能帮我吗？），更客气的说法是 Könntest du mir helfen?（你能不能帮我一下？）或 Würdest du mir bitte helfen?（请你帮我一下好吗？）。在咖啡馆或商店里说 Ich hätte gern einen Kaffee（我想要一杯咖啡）。中文靠“请”“麻烦您”这样的词来表示客气，德语除了 bitte，主要靠动词形式的变化。对不熟悉的人用 Sie，动词用第三人称复数形式：Könnten Sie。",
+          "最重要的形式是 hätte（来自 haben）、wäre（来自 sein）、könnte（来自 können）和 würde（来自 werden）。它们都有变音符号，词尾和过去时相同：ich hätte, du hättest, er hätte, wir hätten, ihr hättet, sie hätten。和过去时 war 不同，wäre 在 ich 和 er/sie/es 的形式里有 -e：ich wäre, er wäre（但过去时是 ich war, er war）；然后是 du wär(e)st, wir wären。其他动词用 würde + 句末的不定式：Wir würden gern nach Split fahren（我们很想去斯普利特）。gern 这个词表明这是一个愿望，相当于“想，很想”。",
+          "注意变音符号，因为少了它就成了过去时：hatte 是“有过”，hätte 是“（要是）会有，想要”；war 是“曾是”，wäre 是“（要是）会是”；konnte 是“（当时）能够”，könnte 是“（或许）能够”。少了两个点，意思就变了。如果你的键盘上没有 ü 或 ä，就写 ue 或 ae（wuerde, haette）。",
+          "对比例句里是没有变音符号的 wurde：Letztes Jahr wurde Marko Vater。这是 werden 的过去时，意思是“成为了”。换成 würde，这句话就讲不通了，因为它说的是真实发生过的事。"
+        ],
+        "examples": [
+          {
+            "id": "a2-wuerde-polite-1",
+            "text": "Ich hätte gern einen Kaffee.",
+            "translation": "我想要一杯咖啡。",
+            "focus": "hätte",
+            "distractors": [
+              "hättest",
+              "hätten",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wuerde-polite-2",
+            "text": "Könnten Sie mir bitte helfen?",
+            "translation": "您能帮我一下吗？（礼貌的说法）",
+            "focus": "Könnten",
+            "distractors": [
+              "Könntest",
+              "Konnten",
+              "Könnte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wuerde-polite-3",
+            "text": "Würdest du bitte das Fenster schließen?",
+            "translation": "请你把窗户关上好吗？",
+            "focus": "Würdest",
+            "distractors": [
+              "Würde",
+              "Würden",
+              "Wurdest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-wuerde-polite-4",
+            "text": "Ich wäre jetzt gern am Meer.",
+            "translation": "真希望我现在在海边。",
+            "focus": "wäre",
+            "distractors": [
+              "war",
+              "wären",
+              "wärst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-wuerde-polite-5",
+            "text": "Wir würden gern nach Split fahren.",
+            "translation": "我们很想去斯普利特。",
+            "focus": "würden",
+            "distractors": [
+              "würde",
+              "wurden",
+              "würdet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-wuerde-polite-6",
+            "text": "Letztes Jahr wurde Marko Vater.",
+            "translation": "马尔科去年当了爸爸。",
+            "focus": "wurde",
+            "distractors": [
+              "würde",
+              "wurden",
+              "wird"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "werden",
+          "haben",
+          "sein",
+          "können"
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "用 werden 表示将来（以及用现在时表示将来）",
+      "lesson": {
+        "id": "a2-futur",
+        "level": "a2",
+        "title": "用 werden 表示将来，以及用现在时表示将来",
+        "summary": "将来时由 werden 加句末的不定式构成：Ich werde dich anrufen. 如果上下文已经清楚表明说的是将来，德国人通常直接用现在时。",
+        "pattern": [
+          "werden（第二位）+ ... + 不定式（句末）",
+          "ich werde, du wirst, er wird, wir werden, ihr werdet, sie werden"
+        ],
+        "body": [
+          "将来时（Futur I）由助动词 werden 加不定式构成，意思有点像中文的“会，将，要”。不同的是词序：werden 在第二位，不定式放在句子的最后。Ich werde dich nächste Woche anrufen 意思是“我下星期会给你打电话”。werden 的变位不规则：ich werde, du wirst, er wird, wir werden, ihr werdet, sie werden。",
+          "werden 构成的将来时用于计划和承诺（Wir werden das Problem lösen），预测（Morgen wird es regnen）和推测。不过在日常口语里，德国人很常用现在时表示将来，特别是当 morgen、nächste Woche 或 im Sommer 这样的词已经表明了时间：Ich fahre morgen nach Zagreb。这和中文很像：“我明天去萨格勒布”里也没有“会”或“将”，有时间词就够了。",
+          "中文“我会给你打电话”里，“会”紧挨着动词，所以有的学生把不定式直接放在 werden 后面，说成 Ich werde anrufen dich。德语主句里的不定式总是放在句末：Ich werde dich anrufen。有两个容易混淆的地方：werden 单独用时表示“成为，变得”（Er wird Arzt 意思是“他要当医生了”，字面意思是“他成为医生”）；德语的 will 是 wollen 的变位形式，意思是“想要”（Ich will 是“我想要”），学过英语的人别把它当成表示将来的 will。",
+          "对比例句是用现在时表示将来：Ich fahre morgen nach Zagreb。句子里没有 werden，说的却是明天的事，因为 morgen 表明了时间。这是谈计划时最常用的说法。"
+        ],
+        "examples": [
+          {
+            "id": "a2-futur-1",
+            "text": "Morgen wird es regnen.",
+            "translation": "明天会下雨。",
+            "focus": "wird",
+            "distractors": [
+              "werden",
+              "wirst",
+              "werde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-futur-2",
+            "text": "Ich werde dich nächste Woche anrufen.",
+            "translation": "我下星期会给你打电话。",
+            "focus": "werde",
+            "distractors": [
+              "wird",
+              "werden",
+              "wirst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-futur-3",
+            "text": "Wirst du im Sommer nach Kroatien fahren?",
+            "translation": "你夏天会去克罗地亚吗？",
+            "focus": "Wirst",
+            "distractors": [
+              "Wird",
+              "Werdet",
+              "Werde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-futur-4",
+            "text": "Wir werden das Problem lösen.",
+            "translation": "我们会解决这个问题的。",
+            "focus": "werden",
+            "distractors": [
+              "wird",
+              "werdet",
+              "wirst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-futur-5",
+            "text": "Nach dem Studium werden Ana und Luka heiraten.",
+            "translation": "大学毕业后，安娜和卢卡会结婚。",
+            "focus": "werden",
+            "distractors": [
+              "wird",
+              "werdet",
+              "werde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-futur-6",
+            "text": "Ich fahre morgen nach Zagreb.",
+            "translation": "我明天去萨格勒布。",
+            "focus": "fahre",
+            "distractors": [
+              "fahren",
+              "fährt",
+              "fährst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "werden"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "welcher, welche, welches 和 was für ein",
+      "lesson": {
+        "id": "a2-welcher",
+        "level": "a2",
+        "title": "welcher, welche, welches 和 was für ein",
+        "summary": "welcher（哪个）要求从已知的范围里做选择，词尾和冠词 der 相同。was für ein（什么样的）问的是种类，其中的 ein 像不定冠词一样变化。",
+        "pattern": [
+          "welcher（阳性）/ welche（阴性，复数）/ welches（中性）+ 名词?",
+          "Was für ein / eine / einen + 名词?"
+        ],
+        "body": [
+          "welcher 意思是“哪个，哪一”，要求从一个已知的范围里做选择：Welcher Bus fährt zum Bahnhof?（哪路公交车去火车站？）。中文的“哪”不变，welcher 却要变词尾，词尾和定冠词相同：der Bus 对应 welcher，die Farbe 对应 welche，das Buch 对应 welches。阳性第四格（宾格）是 welchen（Welchen Film möchtest du sehen?），第三格（与格）是 welchem 和 welcher（In welchem Hotel wohnt ihr?），复数是 welche。",
+          "was für ein 意思是“什么样的，哪种”，问的是种类或特点，而不是要求选择：Was für ein Auto hast du? 回答可以是 Einen kleinen VW（一辆小大众）。注意这里的 für 不是支配第四格的介词，所以 ein 的格取决于它在句子里的作用，而不取决于 für。在 Was für eine Wohnung sucht ihr? 里，eine 是阴性第四格，因为 Wohnung 是宾语。复数时去掉 ein：Was für Bücher liest du?",
+          "典型错误是所有的性都用 welche，或者忘了阳性第四格的 -en。和冠词比较一下：den Film，所以是 welchen Film。",
+          "对比例句用的是 was für ein，而不是 welcher。Welches Auto 是“这些车里的哪一辆”，was für ein Auto 是“什么样的车”，就像中文“哪辆车”和“什么样的车”的区别。所以回答 was für ein 的问题时，常常会用到形容词。"
+        ],
+        "examples": [
+          {
+            "id": "a2-welcher-1",
+            "text": "Welcher Bus fährt zum Bahnhof?",
+            "translation": "哪路公交车去火车站？",
+            "focus": "Welcher",
+            "distractors": [
+              "Welche",
+              "Welches",
+              "Welchen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-welcher-2",
+            "text": "Welche Farbe magst du?",
+            "translation": "你喜欢哪个颜色？",
+            "focus": "Welche",
+            "distractors": [
+              "Welcher",
+              "Welches",
+              "Welchen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-welcher-3",
+            "text": "Welches Buch liest du gerade?",
+            "translation": "你现在在看哪本书？",
+            "focus": "Welches",
+            "distractors": [
+              "Welcher",
+              "Welche",
+              "Welchen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-welcher-4",
+            "text": "Welchen Film möchtest du sehen?",
+            "translation": "你想看哪部电影？",
+            "focus": "Welchen",
+            "distractors": [
+              "Welcher",
+              "Welches",
+              "Welchem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-welcher-5",
+            "text": "In welchem Hotel wohnt ihr?",
+            "translation": "你们住在哪家酒店？",
+            "focus": "welchem",
+            "distractors": [
+              "welchen",
+              "welcher",
+              "welches"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-welcher-6",
+            "text": "Was für ein Auto hast du?",
+            "translation": "你有一辆什么样的车？",
+            "focus": "ein",
+            "distractors": [
+              "einen",
+              "eine",
+              "einer"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-welcher-7",
+            "text": "Was für eine Wohnung sucht ihr?",
+            "translation": "你们在找什么样的公寓？",
+            "focus": "eine",
+            "distractors": [
+              "einen",
+              "ein",
+              "einem"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "welcher",
+          "was",
+          "für"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "不定代词 jemand, niemand, etwas, nichts, alle, viele",
+      "lesson": {
+        "id": "a2-indefinite-pronouns",
+        "level": "a2",
+        "title": "不定代词：jemand, niemand, etwas, nichts, alle, viele",
+        "summary": "jemand（有人，某人），niemand（没有人），etwas（某物，什么），nichts（什么都没有），alle（大家，所有人），viele（很多人）。一个否定词就够了，不要再加 nicht。",
+        "pattern": [
+          "jemand / niemand + 第三人称单数动词",
+          "alle / viele + 复数动词；etwas / nichts 形式不变"
+        ],
+        "body": [
+          "jemand 意思是“有人，某人”，niemand 意思是“没有人，谁也不”。两者都接第三人称单数动词：Ist jemand zu Hause?（家里有人吗？）Niemand hat mich angerufen（没有人给我打过电话）。在第四格（宾格）和第三格（与格）里它们可以带词尾（jemanden, niemandem），但口语里常常不加。etwas 意思是“某物，一些东西，什么”，nichts 意思是“什么都没有，什么都不”。这两个词永远不变：Hast du etwas zu trinken? Es gibt nichts zu essen.",
+          "alle 意思是“大家，所有人”，viele 意思是“很多人”。它们是复数词，所以动词也要用复数：Alle sind schon da。中文的动词不分单复数，所以这里要特别注意：alle 后面是 sind，不是 ist。它们也可以放在复数名词前面：alle Kinder, viele Leute。单数的 alles 意思是“一切，所有的事”，vieles 意思是“很多事情”。",
+          "德语里一个否定词就够了。中文说“谁也没给我打电话”，除了“谁也”还要有“没”；德语的 niemand 本身已经包含了否定，所以不能再加 nicht：Niemand hat mich nicht angerufen 是错的。同样，“我什么都不吃”是 Ich esse nichts。niemand 和 nichts 单独就能使句子成为否定句。",
+          "对比例句用的是 nicht，不是 nichts：Ich komme heute nicht。nicht 相当于“不，没”，否定动词或整个句子（我不来），而 nichts 是代词，意思是“什么都不，什么都没有”，占的是名词的位置，常常作宾语：Ich esse nichts（我什么都不吃）。"
+        ],
+        "examples": [
+          {
+            "id": "a2-indefinite-pronouns-1",
+            "text": "Ist jemand zu Hause?",
+            "translation": "家里有人吗？",
+            "focus": "jemand",
+            "distractors": [
+              "jemanden",
+              "alle",
+              "viele"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indefinite-pronouns-2",
+            "text": "Hast du etwas zu trinken?",
+            "translation": "你有什么喝的吗？",
+            "focus": "etwas",
+            "distractors": [
+              "jemand",
+              "niemand",
+              "alle"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indefinite-pronouns-3",
+            "text": "Es gibt nichts zu essen.",
+            "translation": "没有什么吃的。",
+            "focus": "nichts",
+            "distractors": [
+              "niemand",
+              "nicht",
+              "jemand"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indefinite-pronouns-4",
+            "text": "Niemand hat mich angerufen.",
+            "translation": "没有人给我打过电话。",
+            "focus": "Niemand",
+            "distractors": [
+              "Niemanden",
+              "Nichts",
+              "Alle"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indefinite-pronouns-5",
+            "text": "Alle sind schon da.",
+            "translation": "大家都已经到了。",
+            "focus": "Alle",
+            "distractors": [
+              "Jeder",
+              "Jemand",
+              "Niemand"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indefinite-pronouns-6",
+            "text": "Viele Leute wohnen in der Stadt.",
+            "translation": "很多人住在城里。",
+            "focus": "Viele",
+            "distractors": [
+              "Vieles",
+              "Jeder",
+              "Etwas"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indefinite-pronouns-7",
+            "text": "Ich komme heute nicht.",
+            "translation": "我今天不来了。",
+            "focus": "nicht",
+            "distractors": [
+              "nichts",
+              "niemand",
+              "kein"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "jemand",
+          "niemand",
+          "etwas",
+          "nichts",
+          "alle",
+          "viel"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "用 seit, vor 和 für 表示时间（seit zwei Jahren, vor zwei Jahren）",
+      "lesson": {
+        "id": "a2-seit-vor",
+        "level": "a2",
+        "title": "用 seit, vor 和 für 表示时间：seit zwei Jahren, vor zwei Jahren",
+        "summary": "seit（自从，已经……了）+ 第三格，表示一直持续到现在的事，动词用现在时。vor（……以前）+ 第三格，表示已经结束的过去的事。für（为期）+ 第四格，表示计划好的一段时间。",
+        "pattern": [
+          "seit + 第三格 + 现在时：Ich wohne seit zwei Jahren hier.",
+          "vor + 第三格 + 过去的时态；für + 第四格：für eine Woche"
+        ],
+        "body": [
+          "seit 描述从过去开始、现在仍在继续的事。德语这里用现在时：Ich wohne seit zwei Jahren in Berlin 意思是“我在柏林已经住了两年了”（现在还住在那里）。中文靠“已经……了”来表达，德语只需要 seit 加现在时。seit 支配第三格（与格），所以复数要加 -n：seit zwei Jahren, seit drei Tagen, seit einer Woche。问句是 Seit wann ...?（从什么时候开始……？多久了？）",
+          "vor 加上时间，意思是“……以前”，说明事情是什么时候发生的。动作已经结束，所以动词用现在完成时或过去时：Vor drei Tagen hat Ivana mich besucht（三天前伊万娜来看过我）。vor 也支配第三格：vor einer Stunde, vor zwei Jahren。注意词序：中文说“两年前”，“前”在后面；德语的 vor 却放在时间前面：vor zwei Jahren。别和 seit 混淆：vor zwei Jahren 是“两年前”（一次，已经结束），seit zwei Jahren 是“已经两年了”（现在还在继续）。",
+          "中文“我在柏林住了两年了”里有“了”，所以有的学生会用现在完成时：Ich habe seit zwei Jahren in Berlin gewohnt。这是错的，应该说 Ich wohne seit zwei Jahren in Berlin。中文的“了”不等于德语的现在完成时：只要动作还在继续，就用现在时。另外，这里的“两年”不能用 für：到现在为止的两年是 seit zwei Jahren（学过英语的人要注意，for two years 在这里不是 für）。",
+          "对比例句用的是 für：Wir fahren für eine Woche nach Wien。für 不表示起点，而是说明一件事打算持续多久，通常是将来的事（我们去一个星期）。für 支配第四格（宾格），所以是 eine Woche，不是 einer Woche。"
+        ],
+        "examples": [
+          {
+            "id": "a2-seit-vor-1",
+            "text": "Ich wohne seit zwei Jahren in Berlin.",
+            "translation": "我在柏林已经住了两年了。",
+            "focus": "seit",
+            "distractors": [
+              "vor",
+              "für",
+              "ab"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-seit-vor-2",
+            "text": "Vor drei Tagen hat Ivana mich besucht.",
+            "translation": "三天前伊万娜来看过我。",
+            "focus": "Vor",
+            "distractors": [
+              "Seit",
+              "Für"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-seit-vor-3",
+            "text": "Seit wann lernst du Deutsch?",
+            "translation": "你学德语多久了？",
+            "focus": "Seit",
+            "distractors": [
+              "Vor",
+              "Vom"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-seit-vor-4",
+            "text": "Der Film hat vor einer Stunde begonnen.",
+            "translation": "电影一小时前就开始了。",
+            "focus": "vor",
+            "distractors": [
+              "seit",
+              "für"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-seit-vor-5",
+            "text": "Petra ist seit einer Woche im Urlaub.",
+            "translation": "佩特拉休假已经一个星期了。",
+            "focus": "seit",
+            "distractors": [
+              "vor",
+              "für"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-seit-vor-6",
+            "text": "Wir fahren für eine Woche nach Wien.",
+            "translation": "我们要去维也纳待一个星期。",
+            "focus": "für",
+            "distractors": [
+              "seit",
+              "vor"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "seit",
+          "vor",
+          "für"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "所属关系：Annas Buch 和 das Buch von meinem Bruder",
+      "lesson": {
+        "id": "a2-genitive-names",
+        "level": "a2",
+        "title": "所属关系：Annas Buch 和 das Buch von meinem Bruder",
+        "summary": "所有者是人名时，德语在名字后加 -s，不加撇号：Annas Buch（安娜的书）。其他情况下，德语口语通常用 von + 第三格：das Auto von meinem Vater。",
+        "pattern": [
+          "人名 + s + 名词（不加冠词）：Annas Buch, Markos Wohnung",
+          "冠词 + 名词 + von + 第三格：das Auto von meinem Vater"
+        ],
+        "body": [
+          "所有者是有名字的人时，德语在名字后面加 -s，放在名词前面，就像中文把“安娜的”放在“书”前面一样：Annas Buch, Markos Wohnung, Lenas Bruder。名词前面不加冠词：说 Annas Buch，不说 das Annas Buch。标准拼写不用撇号：写 Annas Buch，不写 Anna's Buch（学过英语的人特别容易写错）。只有当名字以 s、ss、ß、z、tz 或 x 结尾时，才不加 -s，而是写一个撇号：Jonas' Fahrrad。",
+          "其他的所有者，德语口语最常用 von + 第三格（与格），放在名词后面：das Auto von meinem Vater, das Handy von meiner Schwester。词序和中文正好相反：中文“我爸爸的车”里所有者在前，德语 das Auto von meinem Vater 里所有者在后。人名也可以这样用：die Freundin von Luka。书面德语还有第二格（属格）：das Auto meines Vaters，这个你会在更高的级别详细学习。（Handy 是“手机”的意思。）",
+          "常见错误是忘了 von 总是支配第三格，说成 von mein Vater。记住：von meinem Vater, von meiner Mutter, von meinen Eltern。也不要在普通名词后面加 -s：“我爸爸的车”是 das Auto von meinem Vater（书面也可以说 das Auto meines Vaters），绝不能说 mein Vaters Auto。",
+          "对比例句里的所有者不是人名，而是带物主冠词的名词：Das ist das Auto von meinem Vater。这里不能像人名那样直接加 -s，而要用 von 和第三格 meinem。"
+        ],
+        "examples": [
+          {
+            "id": "a2-genitive-names-1",
+            "text": "Das ist Annas Buch.",
+            "translation": "这是安娜的书。",
+            "focus": "Annas",
+            "distractors": [
+              "Anna",
+              "Annes",
+              "Annen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-genitive-names-2",
+            "text": "Markos Wohnung ist sehr groß.",
+            "translation": "马尔科的公寓很大。",
+            "focus": "Markos",
+            "distractors": [
+              "Marko",
+              "Markoes",
+              "Markon"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-genitive-names-3",
+            "text": "Wo ist Ivanas Tasche?",
+            "translation": "伊万娜的包在哪儿？",
+            "focus": "Ivanas",
+            "distractors": [
+              "Ivana",
+              "Ivanes",
+              "Ivanen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-genitive-names-4",
+            "text": "Das ist das Auto von meinem Vater.",
+            "translation": "那是我爸爸的车。",
+            "focus": "meinem",
+            "distractors": [
+              "meinen",
+              "meines",
+              "mein"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-genitive-names-5",
+            "text": "Hier ist das Handy von meiner Schwester.",
+            "translation": "我姐姐的手机在这儿。",
+            "focus": "meiner",
+            "distractors": [
+              "meine",
+              "meinem",
+              "meinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-genitive-names-6",
+            "text": "Die Freundin von Luka kommt aus Split.",
+            "translation": "卢卡的女朋友是斯普利特人。",
+            "focus": "von",
+            "distractors": [
+              "aus",
+              "zum",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "von"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "引起倒装的连接副词：deshalb, trotzdem, dann, danach",
+      "lesson": {
+        "id": "a2-deshalb-trotzdem",
+        "level": "a2",
+        "title": "deshalb, trotzdem, dann, danach：动词紧跟在后面",
+        "summary": "deshalb（所以）、trotzdem（尽管如此，还是）、dann（然后）或 danach（之后）放在分句开头时占第一位，所以动词紧跟在它后面，主语放在动词之后。",
+        "pattern": [
+          "..., deshalb / trotzdem + 动词 + 主语 + ...",
+          "Dann / Danach + 动词 + 主语 + ..."
+        ],
+        "body": [
+          "deshalb（所以，因此）、trotzdem（尽管如此，还是，照样）、dann（然后）和 danach（之后，接着）连接两个分句，但从语法上看它们不是连词，而是副词。所以它们出现在分句开头时，就占了第一位，动词必须在第二位，紧跟在它们后面，主语移到动词后面：Ich bin müde, deshalb gehe ich ins Bett. Es regnet, trotzdem fahren wir ans Meer.",
+          "这和 Heute lerne ich 是同一条规则：主语以外的成分占第一位时，后面紧跟动词，然后才是主语（这叫倒装）。句子其余部分的位置不变，分词或不定式放在句末：Luka hat viel gelernt, deshalb hat er die Prüfung bestanden.",
+          "中国学生常在这里出错，因为中文说“所以我去睡觉”“然后我们去看电影”，主语总是在“所以”“然后”后面、动词前面。德语说 deshalb ich gehe 是错的。deshalb、trotzdem、dann 或 danach 在前面时，动词总是紧跟其后。它们也可以和其他副词一样放在动词后面：Ich bin müde, ich gehe deshalb ins Bett.",
+          "对比例句用的是 denn：Ich bleibe zu Hause, denn ich bin krank。denn（因为）是真正的连词，它在分句之外，不占第一位，所以不改变词序，和普通陈述句一样，先是主语，然后是动词。und、aber、oder 和 sondern 也是这样。"
+        ],
+        "examples": [
+          {
+            "id": "a2-deshalb-trotzdem-1",
+            "text": "Ich bin müde, deshalb gehe ich ins Bett.",
+            "translation": "我累了，所以要去睡觉了。",
+            "focus": "gehe ich",
+            "distractors": [
+              "ich gehe",
+              "gehen ich",
+              "ich gehen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-deshalb-trotzdem-2",
+            "text": "Es regnet, trotzdem fahren wir ans Meer.",
+            "translation": "下雨了，但我们还是去海边。",
+            "focus": "fahren wir",
+            "distractors": [
+              "wir fahren",
+              "fährt wir",
+              "wir fährt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-deshalb-trotzdem-3",
+            "text": "Zuerst essen wir, dann gehen wir ins Kino.",
+            "translation": "我们先吃饭，然后去看电影。",
+            "focus": "gehen wir",
+            "distractors": [
+              "wir gehen",
+              "wir geht",
+              "geht wir"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-deshalb-trotzdem-4",
+            "text": "Luka hat viel gelernt, deshalb hat er die Prüfung bestanden.",
+            "translation": "卢卡学得很用功，所以通过了考试。",
+            "focus": "hat er",
+            "distractors": [
+              "er hat",
+              "er haben",
+              "haben er"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-deshalb-trotzdem-5",
+            "text": "Danach trinken wir einen Kaffee.",
+            "translation": "之后我们去喝杯咖啡。",
+            "focus": "trinken wir",
+            "distractors": [
+              "wir trinken",
+              "trinkt wir",
+              "wir trinkt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-deshalb-trotzdem-6",
+            "text": "Ich bleibe zu Hause, denn ich bin krank.",
+            "translation": "我待在家里，因为我病了。",
+            "focus": "ich bin",
+            "distractors": [
+              "bin ich",
+              "ich sind",
+              "sind ich"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "deshalb",
+          "trotzdem",
+          "dann",
+          "danach"
+        ]
+      }
+    },
+    {
+      "row": 27,
+      "label": "状语的顺序：时间、原因、方式、地点（temporal, kausal, modal, lokal）",
+      "lesson": {
+        "id": "a2-tekamolo",
+        "level": "a2",
+        "title": "状语的顺序：时间、原因、方式、地点（te-ka-mo-lo）",
+        "summary": "一个句子里有几个状语时，德语通常按这个顺序排列：什么时候、为什么、怎样、在哪里或去哪里。这条规则可以记作 te-ka-mo-lo。",
+        "pattern": [
+          "temporal（wann? 时间）+ kausal（warum? 原因）+ modal（wie? 方式）+ lokal（wo? wohin? 地点）",
+          "Ich fahre morgen wegen der Arbeit mit dem Zug nach Wien."
+        ],
+        "body": [
+          "状语是句子里说明什么时候、为什么、怎样或在哪里发生某事的成分。德语的状语有一个常用的中性顺序，可以记作 te-ka-mo-lo：先是时间（temporal, wann?），然后是原因（kausal, warum?），再是方式（modal, wie? womit?），最后是地点或方向（lokal, wo? wohin?）。例如：Ana bleibt heute wegen ihrer Erkältung zu Hause. Ich fahre morgen mit dem Zug nach Wien.",
+          "在 A2 阶段，这条规则最重要的一点是时间在地点前面：说 Wir gehen heute ins Kino，不说 Wir gehen ins Kino heute。地点或方向，特别是和 fahren、gehen、kommen 这样表示移动的动词一起用时，最靠近句末，因为它和动词的关系很紧密。四种状语很少同时出现在一个句子里，但两三种同时出现很常见。",
+          "时间在地点前面，这一点和中文一样：“我们今天去看电影”“我明天坐火车去维也纳”。区别在于动词的位置：中文的状语都在动词前面，德语的变位动词却在第二位，状语跟在它后面：Ich fahre morgen mit dem Zug nach Wien，不能照着中文的词序说成 Ich morgen mit dem Zug nach Wien fahre。还要注意这些短语里的介词：ins Kino, zum Bäcker, in Graz, mit dem Zug。te-ka-mo-lo 是基本顺序，为了强调可以把某个成分移到前面，但上面说的是中性的说法。",
+          "对比例句里时间短语在第一位：Am Montag fahre ich mit dem Bus zur Arbeit。动词仍然在第二位，主语在动词后面，其余的状语保持 te-ka-mo-lo 的顺序：先是方式，然后是地点。"
+        ],
+        "examples": [
+          {
+            "id": "a2-tekamolo-1",
+            "text": "Wir gehen heute ins Kino.",
+            "translation": "我们今天去看电影。",
+            "focus": "ins",
+            "distractors": [
+              "im",
+              "in",
+              "am"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-tekamolo-2",
+            "text": "Ich wohne jetzt in Graz.",
+            "translation": "我现在住在格拉茨。",
+            "focus": "in",
+            "distractors": [
+              "nach",
+              "zu",
+              "im"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-tekamolo-3",
+            "text": "Ich fahre morgen mit dem Zug nach Wien.",
+            "translation": "我明天坐火车去维也纳。",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "der",
+              "das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-tekamolo-4",
+            "text": "Ana bleibt heute wegen ihrer Erkältung zu Hause.",
+            "translation": "安娜今天因为感冒待在家里。",
+            "focus": "wegen",
+            "distractors": [
+              "weil",
+              "deshalb",
+              "denn"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-tekamolo-5",
+            "text": "Lena geht jeden Morgen schnell zum Bäcker.",
+            "translation": "莉娜每天早上都匆匆去一趟面包店。",
+            "focus": "zum",
+            "distractors": [
+              "zur",
+              "nach",
+              "im"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-tekamolo-6",
+            "text": "Am Montag fahre ich mit dem Bus zur Arbeit.",
+            "translation": "星期一我坐公交车去上班。",
+            "focus": "fahre ich",
+            "distractors": [
+              "ich fahre",
+              "fahren ich",
+              "ich fahren"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ]
+      }
+    },
+    {
+      "row": 28,
+      "label": "可分动词和不可分动词的现在完成时（aufgestanden, verstanden, eingekauft）",
+      "lesson": {
+        "id": "a2-partizip-separable",
+        "level": "a2",
+        "title": "可分动词和不可分动词的现在完成时：aufgestanden, verstanden, eingekauft",
+        "summary": "可分动词的 ge- 放在前缀和词干之间：aufgestanden, eingekauft。不可分动词（be-, ver-, er-, ge-, ent-, emp-, zer-, miss-）不加 ge-：verstanden, bezahlt。",
+        "pattern": [
+          "可分动词：前缀 + ge + 词干：auf-ge-standen, ein-ge-kauft, an-ge-rufen",
+          "不可分动词：不加 ge-：verstanden, bezahlt, bekommen"
+        ],
+        "body": [
+          "可分动词（trennbare Verben）如 aufstehen、einkaufen、ankommen 和 anrufen，在现在时里要把前缀分出来，放到句末。在第二分词（Partizip II）里，前缀留在前面，ge- 插在前缀和动词其余部分之间：aufstehen 变成 aufgestanden，einkaufen 变成 eingekauft，ankommen 变成 angekommen，anrufen 变成 angerufen。分词的其余部分和基本动词的构成方式一样：stehen, gestanden，所以是 aufgestanden。",
+          "不可分动词带前缀 be-、ver-、er-、ge-、ent-、emp-、zer- 和 miss-。这些前缀从不分开，一般不重读（miss- 是例外，常常重读）。它们的分词不加 ge-：verstehen 变成 verstanden，bezahlen 变成 bezahlt，bekommen 变成 bekommen。（bekommen 意思是“得到，收到”，学过英语的人别把它和 become 混淆。）助动词的一般规则照样适用：表示移动和状态变化的动词用 sein（Ich bin aufgestanden, Der Zug ist angekommen），其他动词用 haben（Wir haben eingekauft）。",
+          "典型错误是把 ge- 放在最前面，说成 geaufstanden，或者加上不该有的 ge-，说成 geverstanden。重音可以帮忙：可分动词重读前缀（AUFstehen），不可分动词重读词干（verSTEhen）。",
+          "对比例句用的是不可分动词 verstehen 和 bezahlen。verstanden 和 aufgestanden 的词干相同，但因为 ver- 是不可分前缀，所以根本不加 ge-。比较：aufgestanden，但 verstanden。"
+        ],
+        "examples": [
+          {
+            "id": "a2-partizip-separable-1",
+            "text": "Ich bin heute um sechs Uhr aufgestanden.",
+            "translation": "我今天六点就起床了。",
+            "focus": "aufgestanden",
+            "distractors": [
+              "geaufstanden",
+              "aufgesteht",
+              "aufstanden"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-partizip-separable-2",
+            "text": "Hast du alles verstanden?",
+            "translation": "你都听懂了吗？",
+            "focus": "verstanden",
+            "distractors": [
+              "geverstanden",
+              "verstehen",
+              "verstandet"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-partizip-separable-3",
+            "text": "Wir haben im Supermarkt eingekauft.",
+            "translation": "我们在超市买了东西。",
+            "focus": "eingekauft",
+            "distractors": [
+              "geeinkauft",
+              "eingekaufen",
+              "einkauft"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-partizip-separable-4",
+            "text": "Der Zug ist pünktlich angekommen.",
+            "translation": "火车准时到达了。",
+            "focus": "angekommen",
+            "distractors": [
+              "geankommen",
+              "angekommt",
+              "ankommen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-partizip-separable-5",
+            "text": "Wer hat das Essen bezahlt?",
+            "translation": "饭钱是谁付的？",
+            "focus": "bezahlt",
+            "distractors": [
+              "gebezahlt",
+              "bezahlen",
+              "bezahlte"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-partizip-separable-6",
+            "text": "Mein Bruder hat mich gestern angerufen.",
+            "translation": "我哥哥昨天给我打了电话。",
+            "focus": "angerufen",
+            "distractors": [
+              "geanrufen",
+              "angeruft",
+              "anrufen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "aufstehen",
+          "verstehen",
+          "einkaufen",
+          "ankommen",
+          "bezahlen",
+          "anrufen"
+        ]
+      }
+    },
+    {
+      "row": 29,
+      "label": "dieser, jeder, alle（指示冠词和表示数量的冠词）",
+      "lesson": {
+        "id": "a2-dieser-jeder",
+        "level": "a2",
+        "title": "dieser, jeder, alle",
+        "summary": "dieser（这个）和 jeder（每个）的词尾和冠词 der 相同：dieser Rock, diese Jacke, dieses Kleid。jeder 只用于单数，复数要用 alle。",
+        "pattern": [
+          "dieser / diese / dieses（像 der / die / das），阳性第四格 diesen",
+          "jeder / jede / jedes + 单数；alle + 复数"
+        ],
+        "body": [
+          "dieser 意思是“这个，这”，指某个具体的东西。中文的“这”不变，dieser 却要变词尾，词尾和定冠词相同：der Rock 对应 dieser Rock，die Jacke 对应 diese Jacke，das Kleid 对应 dieses Kleid。它和冠词一样随格变化：阳性第四格（宾格）是 diesen（Ich nehme diesen Rock），第三格（与格）是 diesem 或 dieser，复数是 diese（这些）。",
+          "jeder 意思是“每个，每一”，词尾也一样：jeder Tag, jede Woche, jedes Jahr，阳性第四格是 jeden（Jeden Tag fahre ich mit dem Rad）。jeder 没有复数：要说“所有的”，就用 alle 加复数名词：alle Kinder, alle Leute。dieser、jeder 和 alle 后面的形容词，词尾和在 der 后面一样（dieser neue Rock, alle neuen Bücher）。",
+          "难点是名词的性，从中文意思上是推不出来的。“这条裙子”是 dieser Rock（阳性），“这条连衣裙”却是 dieses Kleid（中性），“这件夹克”是 diese Jacke（阴性）。另外要注意，用 jeder 构成、前面没有介词的时间短语是第四格：jeden Tag（每天），jeden Morgen（每天早上）。",
+          "对比例句要看动词：Jeder Schüler hat ein Heft。jeder 指的是每一个，所以动词用单数（hat）。中文“每个学生都有”里的“都”容易让人想到复数，但 jeder 后面一定用单数动词。用 alle 时动词是复数：Alle Schüler haben ein Heft。"
+        ],
+        "examples": [
+          {
+            "id": "a2-dieser-jeder-1",
+            "text": "Dieser Rock ist zu teuer.",
+            "translation": "这条裙子太贵了。",
+            "focus": "Dieser",
+            "distractors": [
+              "Diese",
+              "Dieses",
+              "Diesen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dieser-jeder-2",
+            "text": "Ich nehme diese Jacke.",
+            "translation": "我要这件夹克。",
+            "focus": "diese",
+            "distractors": [
+              "dieser",
+              "dieses",
+              "diesen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dieser-jeder-3",
+            "text": "Jeden Tag fahre ich mit dem Rad.",
+            "translation": "我每天骑自行车。",
+            "focus": "Jeden",
+            "distractors": [
+              "Jeder",
+              "Jedes",
+              "Jedem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dieser-jeder-4",
+            "text": "Jedes Kind bekommt ein Geschenk.",
+            "translation": "每个孩子都得到一份礼物。",
+            "focus": "Jedes",
+            "distractors": [
+              "Jeder",
+              "Jede",
+              "Jeden"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dieser-jeder-5",
+            "text": "Alle Kinder spielen im Garten.",
+            "translation": "所有的孩子都在花园里玩。",
+            "focus": "Alle",
+            "distractors": [
+              "Jedes",
+              "Jeder",
+              "Alles"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dieser-jeder-6",
+            "text": "Jeder Schüler hat ein Heft.",
+            "translation": "每个学生都有一个练习本。",
+            "focus": "hat",
+            "distractors": [
+              "haben",
+              "habt",
+              "hast"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "dieser",
+          "jeder",
+          "alle"
+        ]
+      }
+    },
+    {
+      "row": 30,
+      "label": "无冠词时的形容词词尾（kalter Kaffee, frisches Brot, mit kaltem Wasser）",
+      "lesson": {
+        "id": "a2-adj-no-article",
+        "level": "a2",
+        "title": "无冠词时的形容词：kalter Kaffee, frisches Brot, mit kaltem Wasser",
+        "summary": "形容词前面没有冠词时，形容词就带上冠词本来该有的词尾：der 对应 kalter，das 对应 frisches，dem 对应 kaltem。",
+        "pattern": [
+          "形容词 + 冠词的词尾：kalter Kaffee（der），kalte Milch（die），frisches Brot（das）",
+          "阳性和中性第三格：形容词-em（mit kaltem Wasser）；复数：deutsche Autos"
+        ],
+        "body": [
+          "没有冠词，就没有一个词来表明名词的性和格，于是由形容词来承担这个任务。它的词尾几乎就是定冠词的最后一个字母：der Kaffee，所以 kalter Kaffee；die Milch，所以 kalte Milch；das Brot，所以 frisches Brot；den Fisch，所以 frischen Fisch；dem Wasser，所以 mit kaltem Wasser。复数是 deutsche Autos（像 die Autos），复数第三格是 mit deutschen Autos。",
+          "不带冠词的形容词常用在不可数名词前面（Kaffee, Milch, Wasser, Brot），用在不带冠词的复数前面（deutsche Autos, frische Eier），也常见于菜单和广告。中文本来就没有冠词，你只需要知道：德语不用冠词的地方，大多是泛指某一类东西，比如“冷咖啡”“新鲜面包”。唯一要另学的例外是阳性和中性的第二格（属格），不过在这个级别很少用到。",
+          "常见错误是到处都用 -en，因为它在很多短语里听起来很熟，于是说成 mit kalten Wasser。在标准德语里这是错的：中性第三格（与格）的冠词是 dem，所以形容词是 kaltem。一个快速检查的办法：想象一下这里的冠词，把它的词尾照搬到形容词上。",
+          "对比例句里形容词前面有定冠词：Der kalte Kaffee steht auf dem Tisch。冠词 der 已经表明名词是阳性，所以形容词只加 -e。比较：kalter Kaffee，但 der kalte Kaffee。"
+        ],
+        "examples": [
+          {
+            "id": "a2-adj-no-article-1",
+            "text": "Kalter Kaffee schmeckt nicht gut.",
+            "translation": "冷咖啡不好喝。",
+            "focus": "Kalter",
+            "distractors": [
+              "Kalte",
+              "Kaltes",
+              "Kalten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-no-article-2",
+            "text": "Wir kaufen frisches Brot.",
+            "translation": "我们买新鲜面包。",
+            "focus": "frisches",
+            "distractors": [
+              "frische",
+              "frischer",
+              "frischen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-no-article-3",
+            "text": "Ich trinke gern kalte Milch.",
+            "translation": "我喜欢喝凉牛奶。",
+            "focus": "kalte",
+            "distractors": [
+              "kalter",
+              "kaltes",
+              "kalten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-adj-no-article-4",
+            "text": "Wasch das Obst mit kaltem Wasser!",
+            "translation": "用凉水洗水果！",
+            "focus": "kaltem",
+            "distractors": [
+              "kalten",
+              "kaltes",
+              "kalter"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-no-article-5",
+            "text": "Deutsche Autos sind teuer.",
+            "translation": "德国车很贵。",
+            "focus": "Deutsche",
+            "distractors": [
+              "Deutschen",
+              "Deutscher",
+              "Deutsches"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-no-article-6",
+            "text": "Ich esse gern frischen Fisch.",
+            "translation": "我喜欢吃新鲜的鱼。",
+            "focus": "frischen",
+            "distractors": [
+              "frischer",
+              "frisches",
+              "frischem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-adj-no-article-7",
+            "text": "Der kalte Kaffee steht auf dem Tisch.",
+            "translation": "那杯冷咖啡放在桌子上。",
+            "focus": "kalte",
+            "distractors": [
+              "kalter",
+              "kalten",
+              "kaltes"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "of": "de",
+  "heading": "# German grammar explained in French — coverage",
+  "source": "German grammar explained in French, for French speakers: the lessons of de-grammar-hr under the same ids, with the same German examples. The CEFR describes what a learner can do, not which grammar to teach: the selection and order of grammar points per level are qinqin’s own, and the levels are estimates. Explanations, translations and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents acting as French-speaking teachers of German, not yet by a person (REVIEW.md).",
+  "levels": {
+    "a1": "Niveau A1 · Premières phrases",
+    "a2": "Niveau A2 · L’allemand de tous les jours",
+    "b1": "Niveau B1 · Parler avec aisance",
+    "b2": "Niveau B2 · Nuances et style"
+  }
+}

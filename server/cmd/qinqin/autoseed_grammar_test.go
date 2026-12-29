@@ -14,16 +14,16 @@ import (
 func TestBundledPacksKeepEveryGrammarPackOfALanguage(t *testing.T) {
 	root := filepath.Join("..", "..", "..", "plugins", "data")
 	for language, want := range map[string][]string{
-		"ru": {"ru-grammar", "ru-grammar-de"},
+		"ru": {"ru-grammar", "ru-grammar-de", "ru-grammar-hr", "ru-grammar-zh", "ru-grammar-lt"},
 		"pt": {"pt-grammar", "pt-grammar-de"},
 		"ko": {"ko-grammar", "ko-grammar-de"},
 		"es": {"es-grammar", "es-grammar-de"},
-		"ms": {"ms-grammar"},
-		"lt": {"lt-grammar"},
-		"en": {"en-grammar-de", "en-grammar-hr"},
+		"ms": {"ms-grammar", "ms-grammar-de", "ms-grammar-hr", "ms-grammar-zh"},
+		"lt": {"lt-grammar", "lt-grammar-de", "lt-grammar-hr"},
+		"en": {"en-grammar-de", "en-grammar-hr", "en-grammar-es", "en-grammar-zh", "en-grammar-ja", "en-grammar-ko", "en-grammar-pt", "en-grammar-ru", "en-grammar-fr"},
 		"it": {"it-grammar", "it-grammar-de"},
 		"fr": {"fr-grammar", "fr-grammar-de"},
-		"de": {"de-grammar-hr", "de-grammar-en"},
+		"de": {"de-grammar-hr", "de-grammar-en", "de-grammar-ru", "de-grammar-es", "de-grammar-it", "de-grammar-fr", "de-grammar-pt", "de-grammar-zh"},
 	} {
 		found, err := bundledPacks([]string{root}, seedchoice.Choice{Languages: []string{language}}, "", nil)
 		if err != nil {

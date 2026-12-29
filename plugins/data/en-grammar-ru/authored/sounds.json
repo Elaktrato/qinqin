@@ -1,0 +1,1162 @@
+{
+  "level": {
+    "id": "sounds"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Как читать английский: написание и МФА (IPA)",
+      "lesson": {
+        "id": "sounds-reading-ipa",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "Как читать английский: написание и транскрипция (IPA)",
+        "summary": "Английское написание часто не подсказывает произношение: though, through и cough звучат совсем по-разному. Поэтому в уроках произношения приложение даёт к каждому примеру британское произношение в IPA между косыми чертами, с ː для долгих гласных и ˈ перед ударным слогом.",
+        "pattern": [
+          "though /ðəʊ/, through /θɹuː/, cough /kɒf/: одни и те же буквы, совсем разные звуки",
+          "ː = долгий гласный: sheep /ʃiːp/; ˈ стоит перед ударным слогом: mother /ˈmʌðə/",
+          "новые для вас: æ ʌ ɒ ə ɜː θ ð ŋ w ɹ; американское произношение помечено US"
+        ],
+        "body": [
+          "Русское слово, даже незнакомое, почти всегда можно прочитать правильно, если знать, где ударение. С английским так не получается: написание отражает язык более чем пятисотлетней давности, а произношение с тех пор сильно изменилось. Сочетание букв ough в though (хотя) звучит как /əʊ/, в through (через, сквозь) как /uː/, в cough (кашель) как /ɒf/, а в enough (достаточно) как /ʌf/. И наоборот, один звук пишется по-разному: /ʌ/ есть в cup (чашка), в mother (мама) и в country (страна). Поэтому учите произношение вместе с каждым новым словом и не полагайтесь на буквы.",
+          "Для этого в уроках произношения приложение показывает у каждого примера транскрипцию в IPA (по-русски МФА, Международный фонетический алфавит) между двумя косыми чертами, так, как её пишет словарь приложения. В русских учебниках транскрипцию часто ставят в квадратные скобки, здесь же она всегда между косыми чертами. Показано британское стандартное произношение (его часто называют RP, Received Pronunciation, нейтральное произношение юга Англии). Два знака нужны постоянно. Двоеточие ː делает гласный долгим: в ship (корабль) /ʃɪp/ короткий звук, в sheep (овца) /ʃiːp/ долгий. В русском долготы гласных нет, поэтому за этим знаком нужно следить особенно. Маленькая вертикальная черта ˈ стоит перед ударным слогом: в mother /ˈmʌðə/ ударение падает на первый слог, в weekend (выходные) /ˌwiːkˈɛnd/ в британском английском на последний; нижняя черта ˌ показывает второстепенное ударение. Короткие односложные слова получают ˈ в предложении обычно только тогда, когда они ударные.",
+          "Некоторые знаки для вас новые. /æ/: очень открытый звук между э и а, как в cat (кошка) /kæt/. /ʌ/: короткое а, похожее на первый безударный гласный в слове «вода», как в cup /kʌp/. /ɒ/: короткое открытое о, как в hot (горячий) /hɒt/. /ə/, шва: слабый неясный звук, похожий на безударный гласный во втором слоге слова «комната» или в первом слоге слова «молоко»; это самый частый гласный английского языка. /ɜː/: долгий звук, отдалённо похожий на ё в слове «мёд», но без округления губ, как в bird (птица) /bɜːd/. /θ/ и /ð/: два звука th, которые произносят с языком между зубами: think (думать) /θɪŋk/, this (это) /ðɪs/. /ŋ/: заднеязычное н, которое произносят спинкой языка, как в sing (петь), без слышного г после него. /w/ произносят округлёнными губами, как короткое у, а не как русское в. И /ɹ/: английское r, в отличие от русского р, не раскатистое. Для большинства этих звуков на этом уровне есть отдельный урок.",
+          "Американский английский во многих словах звучит иначе, и вы часто будете слышать его в фильмах и в интернете. Где приложение показывает американское произношение, оно помечено US. В британском английском в glass (стакан) долгий /ɑː/, то есть /ɡlɑːs/, в американском /æ/. А r после гласного британцы не произносят, если за ним не идёт гласный: water (вода) звучит /ˈwɔːtə/, без r на конце. Транскрипция в этом приложении всегда британская, если рядом нет пометки US."
+        ],
+        "words": [
+          "through",
+          "though",
+          "cough",
+          "enough",
+          "mother",
+          "glass",
+          "water"
+        ],
+        "examples": [
+          {
+            "id": "sounds-reading-ipa-1",
+            "text": "We walked through the park.",
+            "reading": "/wiː ˈwɔːkt θɹuː ðə ˈpɑːk/",
+            "translation": "Мы прошли через парк.",
+            "focus": "through",
+            "distractors": [
+              "throw",
+              "threw"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-2",
+            "text": "I've got a bad cough.",
+            "reading": "/aɪv ˈɡɒt ə ˈbæd ˈkɒf/",
+            "translation": "У меня сильный кашель.",
+            "focus": "cough",
+            "distractors": [
+              "coff",
+              "cought"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-3",
+            "text": "It was cold, though.",
+            "reading": "/ɪt wəz ˈkəʊld ðəʊ/",
+            "translation": "Правда, было холодно.",
+            "focus": "though",
+            "distractors": [
+              "through",
+              "thought"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-4",
+            "text": "My mother comes on Sundays.",
+            "reading": "/maɪ ˈmʌðə ˈkʌmz ɒn ˈsʌndeɪz/",
+            "translation": "Мама приходит по воскресеньям.",
+            "focus": "mother",
+            "distractors": [
+              "muther",
+              "mather"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-5",
+            "text": "Thank you for the photos.",
+            "reading": "/ˈθæŋk juː fə ðə ˈfəʊtəʊz/",
+            "translation": "Спасибо за фотографии.",
+            "focus": "Thank",
+            "distractors": [
+              "Sank",
+              "Tank"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-6",
+            "text": "She's learning German.",
+            "reading": "/ʃiːz ˈlɜːnɪŋ ˈd͡ʒɜːmən/",
+            "translation": "Она учит немецкий.",
+            "focus": "learning",
+            "distractors": [
+              "lerning",
+              "leaning"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-7",
+            "text": "We had a lovely weekend.",
+            "reading": "/wiː ˈhæd ə ˈlʌvli ˌwiːkˈɛnd/",
+            "translation": "Мы чудесно провели выходные.",
+            "focus": "weekend",
+            "distractors": [
+              "weakend",
+              "wiikend"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-8",
+            "text": "Can I have a glass of water?",
+            "reading": "/kən aɪ hæv ə ˈɡlɑːs əv ˈwɔːtə/",
+            "translation": "Можно мне стакан воды?",
+            "focus": "glass",
+            "distractors": [
+              "grass",
+              "glas"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Два звука th",
+      "lesson": {
+        "id": "sounds-th",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "Два звука th: /θ/ в think и /ð/ в this",
+        "summary": "У английского th два звука: глухой /θ/, как в think, three, bath, и звонкий /ð/, как в this, the, mother. В обоих кончик языка лежит между зубами. Если заменить их на с, з, ф, т или д, часто получается другое слово: think превращается в sink.",
+        "pattern": [
+          "/θ/ глухой: think, three, bath; /ð/ звонкий: this, the, mother, then",
+          "кончик языка слегка между зубами, воздух проходит над ним",
+          "не с, з, ф, т или д: think/sink, three/tree, then/den, thin/fin"
+        ],
+        "body": [
+          "Звуки th считаются самым известным препятствием для русскоговорящих, ведь в русском языке таких звуков нет. При этом сделать их несложно: положите кончик языка свободно между верхними и нижними передними зубами или прижмите его к задней стороне верхних зубов и пропускайте воздух между языком и зубами. Кончик языка может быть немного виден. Если голос при этом не включается, получается /θ/, как в think (думать) /θɪŋk/, three (три) /θɹiː/ и bath (ванна) /bɑːθ/. Если добавить голос, чтобы звук жужжал, получается /ð/, как в this (это) /ðɪs/, the (определённый артикль) /ðə/ и mother (мама) /ˈmʌðə/. Это такая же пара глухого и звонкого звука, как русские с и з. Приложите пальцы к горлу: при /ð/ чувствуется вибрация, при /θ/ нет.",
+          "По написанию не видно, какой th в слове, но есть простое правило. Маленькие частые служебные слова произносятся с /ð/: the, this, that (тот, то), they (они), then (потом), there (там), with (с). Между двумя гласными обычно тоже /ð/: mother, father (отец), brother (брат), weather (погода). В большинстве остальных слов /θ/, особенно в начале слова: think, three, thin (тонкий, жидкий), thank (благодарить), и в конце: bath, month (месяц), north (север). Если сомневаетесь, посмотрите транскрипцию в приложении.",
+          "Русскоговорящие охотно заменяют th привычным звуком, и именно поэтому многие слова становятся непонятными. Чаще всего вместо th говорят с и з: think превращается в sink (тонуть), thin в sin (грех), then в zen, а знаменитое «сэнк ю» вместо thank you сразу выдаёт русский акцент. Другие заменяют th на т и д или на ф: three становится tree (дерево) или free (свободный), then становится den (берлога), thin становится fin (плавник). I sink so вместо I think so (думаю, да): классическая ошибка. Отрабатывайте пары think и sink, three и tree, then и den, thin и fin медленно, одну за другой, и следите, чтобы при th язык действительно касался зубов.",
+          "В некоторых районах Англии носители языка говорят f и v вместо th, например fink вместо think. Но это считается диалектом и образцом для вас не является. С чистыми /θ/ и /ð/ ваша речь сразу зазвучит естественнее, и никому не придётся гадать, думаете вы или тонете."
+        ],
+        "words": [
+          "think",
+          "three",
+          "thin",
+          "bath",
+          "this",
+          "mother",
+          "then"
+        ],
+        "examples": [
+          {
+            "id": "sounds-th-1",
+            "text": "I think it's going to rain.",
+            "reading": "/aɪ ˈθɪŋk ɪts ˈɡəʊɪŋ tə ˈɹeɪn/",
+            "translation": "Думаю, будет дождь.",
+            "focus": "think",
+            "distractors": [
+              "sink",
+              "fink",
+              "tink"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-th-2",
+            "text": "We've got three children.",
+            "reading": "/wiːv ɡɒt ˈθɹiː ˈt͡ʃɪldɹən/",
+            "translation": "У нас трое детей.",
+            "focus": "three",
+            "distractors": [
+              "tree",
+              "sree"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-th-3",
+            "text": "This is my mother.",
+            "reading": "/ˈðɪs ɪz maɪ ˈmʌðə/",
+            "translation": "Это моя мама.",
+            "focus": "mother",
+            "distractors": [
+              "mudder",
+              "muzzer"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-th-4",
+            "text": "The bath is full of water.",
+            "reading": "/ðə ˈbɑːθ ɪz ˈfʊl əv ˈwɔːtə/",
+            "translation": "Ванна полна воды.",
+            "focus": "bath",
+            "distractors": [
+              "bass",
+              "baff"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-th-5",
+            "text": "We had dinner, and then we watched a film.",
+            "reading": "/wiː hæd ˈdɪnəɹ ən ˈðɛn wiː ˈwɒt͡ʃt ə ˈfɪlm/",
+            "translation": "Мы поужинали, а потом посмотрели фильм.",
+            "focus": "then",
+            "distractors": [
+              "den",
+              "zen"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-th-6",
+            "text": "The soup is too thin.",
+            "reading": "/ðə ˈsuːp ɪz tuː ˈθɪn/",
+            "translation": "Суп слишком жидкий.",
+            "focus": "thin",
+            "distractors": [
+              "fin",
+              "sin",
+              "tin"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-th-7",
+            "text": "I think the sink is blocked.",
+            "reading": "/aɪ ˈθɪŋk ðə ˈsɪŋk ɪz ˈblɒkt/",
+            "translation": "По-моему, раковина засорилась.",
+            "focus": "think",
+            "distractors": [
+              "sink",
+              "fink"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "w, v и английское r",
+      "lesson": {
+        "id": "sounds-w-v-r",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "w, v и английское r",
+        "summary": "Английский /w/ произносят округлёнными губами, как короткое у (wine, we), а /v/ верхними зубами на нижней губе, как русское в (vine, very). r /ɹ/ не раскатистое, а после гласного в британском английском пропадает (car, hard), если за ним не идёт гласный.",
+        "pattern": [
+          "/w/ округлённые губы, без зубов: wine, we, west; /v/ зубы на губе: vine, very, vest",
+          "/ɹ/: кончик языка поднимается, но ничего не касается; не дрожит, в отличие от русского р",
+          "нет r после гласного: car /kɑː/, hard /hɑːd/; r перед гласным: far away /ˈfɑːɹ əˈweɪ/"
+        ],
+        "body": [
+          "Буква w в английском обозначает звук, которого в русском нет. Английский /w/ по сути представляет собой короткое у, которое сразу переходит в следующий гласный: вытяните губы, как для поцелуя, и тут же раскройте их. Зубы при этом не касаются губы. Так звучат we (мы) /wiː/, wine (вино) /waɪn/ и west (запад) /wɛst/. Английский /v/, наоборот, точно такой же, как русское в: верхние зубы слегка лежат на нижней губе, как в very (очень) /ˈvɛɹi/, vine (виноградная лоза) /vaɪn/ и vest (майка) /vɛst/. Русскоговорящие часто произносят w как в и говорят vine вместо wine и vest вместо west. Иногда от излишнего старания путают и наоборот и говорят wery вместо very. Отрабатывайте пары wine и vine, west и vest перед зеркалом: при w зубов не видно, при v они видны на губе.",
+          "Английское r, в транскрипции /ɹ/, совсем не похоже на русское р. Русское р раскатистое: кончик языка вибрирует у бугорков за верхними зубами (у альвеол). Для английского /ɹ/ поднимите кончик языка к нёбу за верхними зубами, ничего не касаясь, и слегка округлите губы. Получается плавный, почти гласный звук, как в red (красный) /ɹɛd/, rain (дождь) /ɹeɪn/ и very /ˈvɛɹi/. Язык не должен вибрировать, даже один раз.",
+          "В британском английском r произносят, только если за ним идёт гласный. После гласного перед согласным или паузой оно не звучит, но часто удлиняет гласный перед собой: car (машина) /kɑː/, hard (трудный, твёрдый) /hɑːd/, more (больше) /mɔː/, work (работа) /wɜːk/. Русскоговорящие привыкли произносить каждую написанную букву, поэтому здесь r нужно сознательно опускать. Но если следующее слово начинается с гласного, r возвращается и связывает два слова: far (далеко) отдельно звучит /fɑː/, а far away (далеко отсюда) /ˈfɑːɹ əˈweɪ/. Это называется linking r (связующее r). В американском английском r, напротив, звучит везде, в том числе в car и hard. Там это правильно, но к британскому произношению, которое показывает это приложение, не относится."
+        ],
+        "words": [
+          "wine",
+          "vine",
+          "west",
+          "very",
+          "car",
+          "far",
+          "more",
+          "hard"
+        ],
+        "examples": [
+          {
+            "id": "sounds-w-v-r-1",
+            "text": "Would you like a glass of wine?",
+            "reading": "/wʊd juː ˈlaɪk ə ˈɡlɑːs əv ˈwaɪn/",
+            "translation": "Хочешь бокал вина?",
+            "focus": "wine",
+            "distractors": [
+              "vine",
+              "vain"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-2",
+            "text": "We were very tired.",
+            "reading": "/wiː wə ˈvɛɹi ˈtaɪəd/",
+            "translation": "Мы очень устали.",
+            "focus": "very",
+            "distractors": [
+              "wery",
+              "fery"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-3",
+            "text": "She lives in the west of England.",
+            "reading": "/ʃiː ˈlɪvz ɪn ðə ˈwɛst əv ˈɪŋɡlənd/",
+            "translation": "Она живёт на западе Англии.",
+            "focus": "west",
+            "distractors": [
+              "vest",
+              "vets"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-4",
+            "text": "We went for a walk in the rain.",
+            "reading": "/wiː ˈwɛnt fəɹ ə ˈwɔːk ɪn ðə ˈɹeɪn/",
+            "translation": "Мы гуляли под дождём.",
+            "focus": "went",
+            "distractors": [
+              "vent",
+              "want"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-5",
+            "text": "It was a hard day at work.",
+            "reading": "/ɪt wəz ə ˈhɑːd ˈdeɪ ət ˈwɜːk/",
+            "translation": "На работе был тяжёлый день.",
+            "focus": "hard",
+            "distractors": [
+              "had",
+              "heart"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-6",
+            "text": "I'll have a bit more.",
+            "reading": "/aɪl ˈhæv ə ˈbɪt ˈmɔː/",
+            "translation": "Я возьму ещё немного.",
+            "focus": "more",
+            "distractors": [
+              "mow",
+              "mower"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-7",
+            "text": "Is it far away?",
+            "reading": "/ɪz ɪt ˈfɑːɹ əˈweɪ/",
+            "translation": "Это далеко?",
+            "focus": "far",
+            "distractors": [
+              "for",
+              "fur"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-8",
+            "text": "My brother's car is red.",
+            "reading": "/maɪ ˈbɹʌðəz ˈkɑːɹ ɪz ˈɹɛd/",
+            "translation": "Машина моего брата красная.",
+            "focus": "red",
+            "distractors": [
+              "led",
+              "wed"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "Краткие и долгие гласные",
+      "lesson": {
+        "id": "sounds-vowels",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "Краткие и долгие гласные: ship и sheep",
+        "summary": "В английском много пар гласных, которые различаются качеством, а часто и долготой: ship/sheep, full/fool, cat/cut/cart, bed/bad, hot/heart, а ещё долгий /ɜː/ в bird. Если перепутать их, получится другое слово. По написанию гласный надёжно не определить.",
+        "pattern": [
+          "ship /ɪ/ – sheep /iː/; full /ʊ/ – fool /uː/; bed /ɛ/ – bad /æ/",
+          "cat /æ/ – cut /ʌ/ – cart /ɑː/; hot /ɒ/ – heart /ɑː/; bird /ɜː/",
+          "долгота и качество меняются вместе: /ɪ/ открытее, чем /iː/"
+        ],
+        "body": [
+          "В русском языке нет долгих и кратких гласных: в словах «мир» и «мило» звучит одно и то же и. В английском разница между кратким и долгим гласным различает слова, и при этом меняется не только длительность, но и качество звука. Краткий /ɪ/ в ship (корабль) /ʃɪp/ открытый и ненапряжённый, он немного ближе к ы, чем русское и. Долгий /iː/ в sheep (овца) /ʃiːp/ напряжённый и тянется, как русское и, только дольше. Точно так же /ʊ/ в full (полный) /fʊl/ краткий и расслабленный, губы округлены слабо, а /uː/ в fool (дурак) /fuːl/ долгий, как протяжное у. Русскоговорящие часто произносят ship и sheep одинаково, поэтому их нужно отрабатывать в паре.",
+          "Ещё труднее звуки, похожие на а и э. /æ/ в cat (кошка) /kæt/ и bad (плохой) /bæd/ очень открытый: скажите э и при этом широко откройте рот, почти до а. /ʌ/ в cut (резать) /kʌt/ и cup (чашка) /kʌp/ короткий звук, похожий на первый безударный гласный в словах «вода» и «сады», с расслабленной челюстью. /ɑː/ в cart (тележка) /kɑːt/ и heart (сердце) /hɑːt/ долгое глубокое а из задней части рта, как в «палка», только дольше и глубже. Рядом стоит /ɒ/ в hot (горячий) /hɒt/, короткое открытое о, губы округлены меньше, чем в русском о. Русскоговорящие часто превращают /æ/ в э; тогда из bad получается bed (кровать) /bɛd/. А cat и cut у них нередко звучат одинаково, как «кат».",
+          "Долгий гласный /ɜː/ в bird (птица) /bɜːd/, work (работа) и learn (учить) в русском не имеет точного соответствия. Он отдалённо похож на ё в слове «мёд», но губы остаются плоскими, неокруглёнными. r при этом не произносится, хотя и пишется. Не произносите его как «ёр» или «ер».",
+          "Не полагайтесь на написание этих гласных. /iː/ есть в sheep, sea (море), people (люди) и machine (машина, механизм); /ʌ/ в cut, son (сын) и blood (кровь); /ɜː/ в bird, word (слово), heard (слышал) и turn (поворачивать). И не смягчайте согласный перед /iː/, /ɪ/ и /ɛ/, как это делается в русском перед и и е: в bed /bɛd/ звучит твёрдое b, как в слоге «бэ», а не мягкое, как в слове «бег». Смотрите транскрипцию новых слов и произносите пары вслух, одну за другой: ship и sheep, full и fool, cat, cut и cart. Когда вы научитесь различать их в своей речи, вы будете лучше различать их и на слух."
+        ],
+        "words": [
+          "ship",
+          "sheep",
+          "full",
+          "fool",
+          "cat",
+          "cut",
+          "cart",
+          "bad",
+          "hot",
+          "heart",
+          "bird"
+        ],
+        "examples": [
+          {
+            "id": "sounds-vowels-1",
+            "text": "I said ship, not sheep.",
+            "reading": "/aɪ ˈsɛd ˈʃɪp nɒt ˈʃiːp/",
+            "translation": "Я сказал ship, а не sheep.",
+            "focus": "ship",
+            "distractors": [
+              "sheep",
+              "shep"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-2",
+            "text": "The sheep are in the field.",
+            "reading": "/ðə ˈʃiːp əɹ ɪn ðə ˈfiːld/",
+            "translation": "Овцы в поле.",
+            "focus": "sheep",
+            "distractors": [
+              "ship",
+              "shape"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-3",
+            "text": "This bottle is full.",
+            "reading": "/ðɪs ˈbɒtl̩ ɪz ˈfʊl/",
+            "translation": "Эта бутылка полная.",
+            "focus": "full",
+            "distractors": [
+              "fool",
+              "fall"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-4",
+            "text": "Don't be a fool!",
+            "reading": "/ˈdəʊnt bi ə ˈfuːl/",
+            "translation": "Не будь дураком!",
+            "focus": "fool",
+            "distractors": [
+              "full",
+              "fall"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-5",
+            "text": "Can you cut the bread?",
+            "reading": "/kən juː ˈkʌt ðə ˈbɹɛd/",
+            "translation": "Можешь порезать хлеб?",
+            "focus": "cut",
+            "distractors": [
+              "cat",
+              "curt"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-6",
+            "text": "I had a bad day.",
+            "reading": "/aɪ hæd ə ˈbæd ˈdeɪ/",
+            "translation": "У меня был плохой день.",
+            "focus": "bad",
+            "distractors": [
+              "bed",
+              "bud"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-7",
+            "text": "It's too hot in here.",
+            "reading": "/ɪts tuː ˈhɒt ɪn ˈhɪə/",
+            "translation": "Здесь слишком жарко.",
+            "focus": "hot",
+            "distractors": [
+              "heart",
+              "hat",
+              "hut"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-8",
+            "text": "The birds are singing.",
+            "reading": "/ðə ˈbɜːdz ə ˈsɪŋɪŋ/",
+            "translation": "Птицы поют.",
+            "focus": "birds",
+            "distractors": [
+              "boards",
+              "buds"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Звонкие звуки в конце слова",
+      "lesson": {
+        "id": "sounds-final-voicing",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "Звонкие звуки в конце слова: dog, а не dock",
+        "summary": "В английском b, d, g, v и z остаются звонкими и в конце слова: dog и dock, eyes и ice, prize и price звучат по-разному. Гласный перед ними при этом длиннее. Если оглушать конец слова, как в русском, часто получается другое слово.",
+        "pattern": [
+          "в конце слова звонко: dog /dɒɡ/ – dock /dɒk/, bad /bæd/ – bat /bæt/",
+          "eyes /aɪz/ – ice /aɪs/, prize /pɹaɪz/ – price /pɹaɪs/, of /ɒv/ – off /ɒf/",
+          "перед звонким согласным гласный звучит дольше: bad дольше, чем bat"
+        ],
+        "body": [
+          "В русском языке звонкие согласные в конце слова оглушаются: пишется «дуб», «глаз», «код», а произносится «дуп», «глас», «кот», и «код» звучит так же, как «кот». Это происходит совершенно автоматически. В английском такого правила нет. Там многие слова различаются только последним звуком: dog (собака) /dɒɡ/ и dock (док) /dɒk/, bad (плохой) /bæd/ и bat (летучая мышь, бита) /bæt/, eyes (глаза) /aɪz/ и ice (лёд) /aɪs/, prize (приз) /pɹaɪz/ и price (цена) /pɹaɪs/, leave (уходить, уезжать) /liːv/ и leaf (лист) /liːf/. Если сказать в конце t вместо d или s вместо z, собеседник услышит другое слово.",
+          "Главная подсказка для слуха при этом не сам согласный, а гласный перед ним: перед звонким звуком он заметно длиннее. /æ/ в bad звучит дольше, чем в bat, /aɪ/ в eyes дольше, чем в ice. Конечный согласный звонкий, но без нажима: не добавляйте после него гласный, то есть не говорите «догэ». Тренируйтесь так: произнесите гласный спокойно и протяжно, не выключайте голос до самого конца и плавно закончите на b, d, g, v или z. Потом сравните с коротким, глухим словом из пары.",
+          "Сюда же относится of (предлог; часто соответствует русскому родительному падежу или предлогу «из») /ɒv/: с оглушённым концом оно превращается в off (выключено, прочь) /ɒf/, то есть в другое слово. Точно так же окончание множественного числа часто звучит /z/, как в bags (сумки) /bæɡz/ и eyes; подробнее об этом в уроке об окончаниях -s и -ed. Поскольку в русском вы автоматически оглушаете звонкие согласные в конце слова, следите за концом каждого слова, особенно за последним словом в предложении перед паузой: red (красный) там легко превращается в ret."
+        ],
+        "words": [
+          "dog",
+          "dock",
+          "bad",
+          "bat",
+          "eye",
+          "ice",
+          "prize",
+          "price",
+          "leave",
+          "leaf"
+        ],
+        "examples": [
+          {
+            "id": "sounds-final-voicing-1",
+            "text": "The dog is barking.",
+            "reading": "/ðə ˈdɒɡ ɪz ˈbɑːkɪŋ/",
+            "translation": "Собака лает.",
+            "focus": "dog",
+            "distractors": [
+              "dock",
+              "dok"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-voicing-2",
+            "text": "I said bad, not bat.",
+            "reading": "/aɪ ˈsɛd ˈbæd nɒt ˈbæt/",
+            "translation": "Я сказал bad, а не bat.",
+            "focus": "bad",
+            "distractors": [
+              "bat",
+              "badt"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-voicing-3",
+            "text": "My eyes are tired.",
+            "reading": "/maɪ ˈaɪz ə ˈtaɪəd/",
+            "translation": "У меня устали глаза.",
+            "focus": "eyes",
+            "distractors": [
+              "ice",
+              "eye"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-voicing-4",
+            "text": "He won first prize.",
+            "reading": "/hiː ˈwʌn ˈfɜːst ˈpɹaɪz/",
+            "translation": "Он выиграл первый приз.",
+            "focus": "prize",
+            "distractors": [
+              "price",
+              "praise"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-voicing-5",
+            "text": "We must leave at ten.",
+            "reading": "/wiː məst ˈliːv ət ˈtɛn/",
+            "translation": "Нам нужно уйти в десять.",
+            "focus": "leave",
+            "distractors": [
+              "leaf",
+              "leef"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-voicing-6",
+            "text": "I've got two bags.",
+            "reading": "/aɪv ɡɒt ˈtuː ˈbæɡz/",
+            "translation": "У меня две сумки.",
+            "focus": "bags",
+            "distractors": [
+              "backs",
+              "baks"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-voicing-7",
+            "text": "Stop! The lights are red.",
+            "reading": "/ˈstɒp ðə ˈlaɪts ə ˈɹɛd/",
+            "translation": "Стой! Красный свет.",
+            "focus": "red",
+            "distractors": [
+              "ret",
+              "rat"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "Как произносить окончания -s и -ed",
+      "lesson": {
+        "id": "sounds-endings",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "Как правильно произносить окончания -s и -ed",
+        "summary": "Окончание -s (множественное число, he/she/it) звучит /s/ после глухих звуков (cats), /z/ после звонких (dogs) и /ɪz/ после шипящих и свистящих (buses, watches). -ed звучит /t/ (walked), /d/ (played) или /ɪd/ после t и d (wanted). Лишний слог только у /ɪz/ и /ɪd/.",
+        "pattern": [
+          "-s: /s/ после p t k f θ (cats, works), /z/ после звонких звуков (dogs, plays), /ɪz/ после s z ʃ ʒ t͡ʃ d͡ʒ",
+          "-ed: /t/ после p k f s ʃ t͡ʃ (walked), /d/ после звонких звуков (played), /ɪd/ после t и d",
+          "лишний слог только у /ɪz/ и /ɪd/: buses, wanted; в walked один слог"
+        ],
+        "body": [
+          "Окончание -s в английском присоединяется к существительному во множественном числе (cats, кошки) и к глаголу в третьем лице единственного числа в Present Simple, простом настоящем времени (he works, он работает). Пишется оно почти всегда одинаково, а произносится тремя способами, и выбор зависит от последнего звука перед ним. После глухого звука, например p, t, k, f или /θ/, оно звучит /s/: cats /kæts/, works /wɜːks/. После звонкого звука, то есть после b, d, g, v, ð, l, m, n, ŋ или гласного, оно звучит /z/: dogs (собаки) /dɒɡz/, plays (играет) /pleɪz/. После свистящих и шипящих, то есть /s z ʃ ʒ t͡ʃ d͡ʒ/, оно получает свой гласный и звучит /ɪz/: buses (автобусы) /ˈbʌsɪz/, watches (смотрит; часы) /ˈwɒt͡ʃɪz/, boxes (коробки) /ˈbɒksɪz/. Для русскоговорящих трудность в /z/: из-за русского оглушения в конце слова dogs звучит как docks. Не выключайте голос до самого конца.",
+          "Окончание -ed образует Past Simple (простое прошедшее время) и причастие прошедшего времени правильных глаголов. У него тоже три варианта произношения по тому же принципу. После глухого звука, кроме t, оно звучит /t/: walked (шёл пешком) /wɔːkt/, watched /wɒt͡ʃt/. После звонкого звука, кроме d, оно звучит /d/: played (играл) /pleɪd/, lived (жил) /lɪvd/. Только после t и d оно получает гласный и отдельный слог: wanted (хотел) /ˈwɒntɪd/, needed (нуждался) /ˈniːdɪd/.",
+          "Самая частая ошибка русскоговорящих состоит в лишнем слоге: по русской привычке читают каждую написанную букву и произносят walked как «уок-ед» с двумя слогами или played как «плей-ед». Это неправильно. В walked один слог, /wɔːkt/, как и в played, /pleɪd/; e не читается. Лишний слог бывает только у /ɪd/ после t и d и у /ɪz/ после свистящих и шипящих. Запомните пару box (коробка) и boxes: один слог и два слога. И никогда не пропускайте окончание, ведь оно несёт смысл: русский глагол меняет окончание почти в каждом лице, а в английском третье лицо показывает только -s, и прошедшее время правильных глаголов показывает только -ed. Фразы he work и we walk yesterday неправильны."
+        ],
+        "words": [
+          "work",
+          "dog",
+          "watch",
+          "bus",
+          "box",
+          "walk",
+          "play",
+          "need"
+        ],
+        "examples": [
+          {
+            "id": "sounds-endings-1",
+            "text": "He works in a bank.",
+            "reading": "/hiː ˈwɜːks ɪn ə ˈbæŋk/",
+            "translation": "Он работает в банке.",
+            "focus": "works",
+            "distractors": [
+              "work",
+              "workes"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-2",
+            "text": "My dogs love the park.",
+            "reading": "/maɪ ˈdɒɡz ˈlʌv ðə ˈpɑːk/",
+            "translation": "Мои собаки любят парк.",
+            "focus": "dogs",
+            "distractors": [
+              "dog",
+              "dogz"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-3",
+            "text": "He watches TV every evening.",
+            "reading": "/hiː ˈwɒt͡ʃɪz ˌtiːˈviː ˈɛvɹi ˈiːvnɪŋ/",
+            "translation": "Он каждый вечер смотрит телевизор.",
+            "focus": "watches",
+            "distractors": [
+              "watch",
+              "watchs"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-4",
+            "text": "The buses are late.",
+            "reading": "/ðə ˈbʌsɪz ə ˈleɪt/",
+            "translation": "Автобусы опаздывают.",
+            "focus": "buses",
+            "distractors": [
+              "bus",
+              "buss"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-5",
+            "text": "We walked home yesterday.",
+            "reading": "/wiː ˈwɔːkt ˈhəʊm ˈjɛstədeɪ/",
+            "translation": "Вчера мы пошли домой пешком.",
+            "focus": "walked",
+            "distractors": [
+              "walk",
+              "walks"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-6",
+            "text": "They played tennis last night.",
+            "reading": "/ðeɪ ˈpleɪd ˈtɛnɪs lɑːst ˈnaɪt/",
+            "translation": "Вчера вечером они играли в теннис.",
+            "focus": "played",
+            "distractors": [
+              "play",
+              "plays"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-7",
+            "text": "Last year we needed a bigger flat.",
+            "reading": "/lɑːst ˈjɪə wiː ˈniːdɪd ə ˈbɪɡə ˈflæt/",
+            "translation": "В прошлом году нам нужна была квартира побольше.",
+            "focus": "needed",
+            "distractors": [
+              "need",
+              "needs"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-8",
+            "text": "I can carry one box, but not ten boxes.",
+            "reading": "/aɪ kən ˈkæɹi ˈwʌn ˈbɒks bət ˈnɒt ˈtɛn ˈbɒksɪz/",
+            "translation": "Одну коробку я донести могу, но не десять.",
+            "focus": "boxes",
+            "distractors": [
+              "box",
+              "boxs"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "Ударение, шва и слабые формы",
+      "lesson": {
+        "id": "sounds-stress-schwa",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "Ударение, шва и слабые формы",
+        "summary": "В многосложном английском слове одно главное ударение (ˈphotograph, phoˈtography), а безударные гласные часто сводятся к шва /ə/. Короткие слова a, the, to, of, and, can, for, was в предложении имеют слабые формы (/tə/, /əv/, /ən/, /kən/); сильная нужна только под ударением или в конце фразы.",
+        "pattern": [
+          "одно главное ударение в слове: ˈphotograph /ˈfəʊtəˌɡɹɑːf/, phoˈtography /fəˈtɒɡɹəfi/",
+          "без ударения часто /ə/; слабые формы: to /tə/, of /əv/, and /ən/, can /kən/, for /fə/, was /wəz/",
+          "сильная форма под ударением или в конце: Yes, I can. /ˈkæn/; Who are you waiting for? /ˈfɔː/"
+        ],
+        "body": [
+          "В каждом английском слове, в котором больше одного слога, есть ровно одно главное ударение: этот слог звучит громче, дольше и выше остальных. Как и в русском, ударение на письме не обозначается и в родственных словах может переходить на другой слог: в photograph (фотография, снимок) /ˈfəʊtəˌɡɹɑːf/ ударение на первом слоге, в photography (фотография как занятие) /fəˈtɒɡɹəfi/ на втором, и в photographer (фотограф) тоже. Учите ударение вместе с каждым словом; в транскрипции знак ˈ стоит перед ударным слогом. Русскоговорящие часто переносят ударение русского слова: в слове «фото́граф» ударение на втором слоге, а в английском photograph на первом; «фотогра́фия» на третьем, а photography на втором.",
+          "Главная особенность английского в том, что происходит с безударными слогами: их гласный обычно превращается в шва /ə/, короткий слабый неясный звук. Русским это знакомо: в «молоко» или «хорошо» безударные о тоже звучат не как о. Посмотрите на photograph и photography: первое o в одном слове /əʊ/, в другом /ə/, в зависимости от того, ударный ли слог. Шва звучит и на месте a в about (о, около) /əˈbaʊt/, и на месте er в mother /ˈmʌðə/. Русскоговорящие умеют редуцировать гласные в русском, но в английском делают это слишком редко. Если произносить все гласные полностью, речь звучит отрывисто, как будто человек читает по буквам.",
+          "Короткие служебные слова в обычном предложении тоже безударные и имеют слабую форму со шва: a /ə/, the /ðə/, to /tə/, of /əv/, and /ən/, can /kən/, for /fə/, was /wəz/. Поэтому A cup of tea (чашка чая) звучит /ə ˈkʌp əv ˈtiː/, fish and chips (рыба с картошкой фри) /ˈfɪʃ ən ˈt͡ʃɪps/, I'm going to the station (я иду на вокзал) /aɪm ˈɡəʊɪŋ tə ðə ˈsteɪʃn̩/. Это не небрежная речь, а совершенно нормальный, правильный английский. Ритм несут ударные значимые слова, а маленькие слова между ними произносятся быстро и легко.",
+          "Сильная форма с полным гласным нужна, когда слово ударное или стоит в конце предложения. На Can you swim? (Ты умеешь плавать?) отвечают Yes, I can. с /kæn/, а в Who are you waiting for? (Кого ты ждёшь?) for стоит в конце и звучит /fɔː/. Сильная форма нужна и тогда, когда слово хотят выделить: I can do it, but I don't want to (сделать я могу, но не хочу) с ударным can. На письме ничего не меняется; разницу показывает только произношение."
+        ],
+        "words": [
+          "photograph",
+          "photography",
+          "to",
+          "of",
+          "and",
+          "can",
+          "for"
+        ],
+        "examples": [
+          {
+            "id": "sounds-stress-schwa-1",
+            "text": "I'm going to the station.",
+            "reading": "/aɪm ˈɡəʊɪŋ tə ðə ˈsteɪʃn̩/",
+            "translation": "Я иду на вокзал.",
+            "focus": "to",
+            "distractors": [
+              "too",
+              "two"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-schwa-2",
+            "text": "A cup of tea, please.",
+            "reading": "/ə ˈkʌp əv ˈtiː ˈpliːz/",
+            "translation": "Чашку чая, пожалуйста.",
+            "focus": "of",
+            "distractors": [
+              "off",
+              "a"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-schwa-3",
+            "text": "Fish and chips for two.",
+            "reading": "/ˈfɪʃ ən ˈt͡ʃɪps fə ˈtuː/",
+            "translation": "Две порции рыбы с картошкой фри.",
+            "focus": "and",
+            "distractors": [
+              "an",
+              "end"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-schwa-4",
+            "text": "Yes, I can.",
+            "reading": "/ˈjɛs aɪ ˈkæn/",
+            "translation": "Да, могу.",
+            "focus": "can",
+            "distractors": [
+              "can't",
+              "kan"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-schwa-5",
+            "text": "Who are you waiting for?",
+            "reading": "/ˈhuː ə juː ˈweɪtɪŋ ˈfɔː/",
+            "translation": "Кого ты ждёшь?",
+            "focus": "for",
+            "distractors": [
+              "four",
+              "fore"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-schwa-6",
+            "text": "Here's a photograph of my family.",
+            "reading": "/ˈhɪəz ə ˈfəʊtəˌɡɹɑːf əv maɪ ˈfæməli/",
+            "translation": "Вот фотография моей семьи.",
+            "focus": "photograph",
+            "distractors": [
+              "photography",
+              "fotograf"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-schwa-7",
+            "text": "She's studying photography.",
+            "reading": "/ʃiːz ˈstʌdiɪŋ fəˈtɒɡɹəfi/",
+            "translation": "Она изучает фотографию.",
+            "focus": "photography",
+            "distractors": [
+              "photograph",
+              "fotografy"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

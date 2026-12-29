@@ -1,0 +1,1162 @@
+{
+  "level": {
+    "id": "sounds"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "读英语：拼写与音标（IPA）",
+      "lesson": {
+        "id": "sounds-reading-ipa",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "读英语：拼写与音标（IPA）",
+        "summary": "英语的拼写常常看不出读音：though、through 和 cough 听起来完全不同。所以在发音课里，本应用给每个例句标出英式发音的国际音标（IPA），写在两条斜线之间，ː 表示长元音，ˈ 放在重读音节前面。",
+        "pattern": [
+          "though /ðəʊ/，through /θɹuː/，cough /kɒf/：字母相同，读音完全不同",
+          "ː = 长元音：sheep /ʃiːp/；ˈ 放在重读音节前：mother /ˈmʌðə/",
+          "要特别注意的符号：æ ʌ ɒ ə ɜː θ ð ŋ w ɹ；美式发音标有 US"
+        ],
+        "body": [
+          "汉字本身不直接表示读音，汉语拼音则很规则，一个拼法基本只有一种读法。英语介于两者之间：它用字母拼写，但拼写反映的是五百多年前的读音，此后读音变化很大，所以很多词不能“照字母读”。字母组合 ough 在 though（不过；虽然）里读 /əʊ/，在 through（穿过）里读 /uː/，在 cough（咳嗽）里读 /ɒf/，在 enough（足够）里读 /ʌf/。反过来，同一个音也有很多种写法：/ʌ/ 出现在 cup（杯子）、mother（母亲）和 country（国家）里。也不要用拼音的规则去读英语字母，比如拼音的 c、x、q 在英语里完全不是那样读的。所以每学一个新词，都要把读音一起记住，不要只看字母。",
+          "为此，本应用在发音课里给每个例句标出国际音标（IPA，International Phonetic Alphabet），写在两条斜线之间，和本应用词典里的写法一样。标出的是英式标准发音（常称 RP，Received Pronunciation，即英格兰南部的中性发音）。有两个符号你会经常用到。长音符号 ː 表示元音读得长：ship（船）/ʃɪp/ 里是短的 i，sheep（绵羊）/ʃiːp/ 里是长的 i。普通话的元音不分长短，所以这一点要特别留意。上方的小竖线 ˈ 放在重读音节前面，它表示重音，不是声调：mother /ˈmʌðə/ 重音在第一个音节，weekend（周末）/ˌwiːkˈɛnd/ 在英式英语里重音在后面；下方的小竖线 ˌ 表示次重音。只有一个音节的短词，在句子里一般只有重读时才标 ˈ。",
+          "有些符号对你来说是新的。发 /æ/ 时嘴张得很大，介于“欸”和“啊”之间，如 cat（猫）/kæt/；注意它不是拼音的 e（“鹅”）。/ʌ/ 是短而略暗的 a，如 cup /kʌp/。/ɒ/ 是短而开的 o，如 hot（热）/hɒt/。/ə/ 叫 schwa（弱读元音），是一个又短又弱的含糊音，和普通话轻声“的”里的元音很像；它是英语里最常见的元音。/ɜː/ 是一个长元音，舌头放在口腔中间，嘴唇扁平，不卷舌，如 bird（鸟）/bɜːd/。/θ/ 和 /ð/ 是 th 的两个音，发音时舌尖放在上下齿之间：think（想）/θɪŋk/，this（这个）/ðɪs/。/ŋ/ 就是拼音 ang、ing 末尾的 ng，后面不要再加 g 音，如 sing（唱歌）/sɪŋ/。/w/ 要把嘴唇收圆，像一个很短的 u，和“我”开头的音相近；注意不要和 /v/ 混淆。/ɹ/ 是英语的 r，和拼音的 r（如“日”）不一样。这些音大多在本级别里有专门的一课。",
+          "美式英语里很多词读法不同，你在电影和网上会经常听到。本应用显示美式发音时，会标上 US。在英式英语里，glass（玻璃杯）是长元音 /ɑː/，即 /ɡlɑːs/，美式英语里则是 /æ/。另外，英国人不读元音后面的 r，除非后面紧跟着元音：water（水）读 /ˈwɔːtə/，词尾没有 r，也不要像儿化音那样卷舌。本应用的音标始终是英式的，除非旁边标着 US。"
+        ],
+        "words": [
+          "through",
+          "though",
+          "cough",
+          "enough",
+          "mother",
+          "glass",
+          "water"
+        ],
+        "examples": [
+          {
+            "id": "sounds-reading-ipa-1",
+            "text": "We walked through the park.",
+            "reading": "/wiː ˈwɔːkt θɹuː ðə ˈpɑːk/",
+            "translation": "我们穿过了公园。",
+            "focus": "through",
+            "distractors": [
+              "throw",
+              "threw"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-2",
+            "text": "I've got a bad cough.",
+            "reading": "/aɪv ˈɡɒt ə ˈbæd ˈkɒf/",
+            "translation": "我咳嗽得很厉害。",
+            "focus": "cough",
+            "distractors": [
+              "coff",
+              "cought"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-3",
+            "text": "It was cold, though.",
+            "reading": "/ɪt wəz ˈkəʊld ðəʊ/",
+            "translation": "不过，当时天挺冷的。",
+            "focus": "though",
+            "distractors": [
+              "through",
+              "thought"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-4",
+            "text": "My mother comes on Sundays.",
+            "reading": "/maɪ ˈmʌðə ˈkʌmz ɒn ˈsʌndeɪz/",
+            "translation": "我妈妈每个星期天都来。",
+            "focus": "mother",
+            "distractors": [
+              "muther",
+              "mather"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-5",
+            "text": "Thank you for the photos.",
+            "reading": "/ˈθæŋk juː fə ðə ˈfəʊtəʊz/",
+            "translation": "谢谢你的照片。",
+            "focus": "Thank",
+            "distractors": [
+              "Sank",
+              "Tank"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-6",
+            "text": "She's learning German.",
+            "reading": "/ʃiːz ˈlɜːnɪŋ ˈd͡ʒɜːmən/",
+            "translation": "她在学德语。",
+            "focus": "learning",
+            "distractors": [
+              "lerning",
+              "leaning"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-7",
+            "text": "We had a lovely weekend.",
+            "reading": "/wiː ˈhæd ə ˈlʌvli ˌwiːkˈɛnd/",
+            "translation": "我们度过了一个愉快的周末。",
+            "focus": "weekend",
+            "distractors": [
+              "weakend",
+              "wiikend"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-reading-ipa-8",
+            "text": "Can I have a glass of water?",
+            "reading": "/kən aɪ hæv ə ˈɡlɑːs əv ˈwɔːtə/",
+            "translation": "能给我一杯水吗？",
+            "focus": "glass",
+            "distractors": [
+              "grass",
+              "glas"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "两个 th 音",
+      "lesson": {
+        "id": "sounds-th",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "两个 th 音：think 里的 /θ/ 和 this 里的 /ð/",
+        "summary": "英语的 th 有两个音：清辅音 /θ/，如 think、three、bath；浊辅音 /ð/，如 this、the、mother。发这两个音时，舌尖都在上下齿之间。如果换成 s、z、f、t 或 d，常常就变成了另一个词：think 变成 sink。",
+        "pattern": [
+          "/θ/ 清辅音：think, three, bath；/ð/ 浊辅音：this, the, mother, then",
+          "舌尖轻放在上下齿之间，让气流从舌头和牙齿之间持续流出",
+          "不要发成 s、z、f、t 或 d：think/sink, three/tree, then/den, thin/fin"
+        ],
+        "body": [
+          "th 是中国学习者最典型的发音难点之一，因为普通话里没有这两个音。其实发音方法很简单：把舌尖轻轻放在上下门牙之间，或者轻贴在上门牙背面，让气流从舌头和牙齿之间出去。舌尖稍微露出来一点也没关系。声带不振动，就是清辅音 /θ/，如 think（想）/θɪŋk/、three（三）/θɹiː/、bath（浴缸）/bɑːθ/。声带振动、发出嗡嗡声，就是浊辅音 /ð/，如 this（这个）/ðɪs/、the（定冠词）/ðə/、mother（母亲）/ˈmʌðə/。把手指放在喉咙上：发 /ð/ 时能感到振动，发 /θ/ 时没有。注意舌头不能像发 t、d 那样把气流堵住，气流要一直不断，像发 s 和 f 一样。",
+          "一个词里是哪个 th，从拼写上看不出来，但有一条大致的规律。常用的小虚词读 /ð/：the、this、that（那个）、they（他们）、then（然后）、there（那里）、with（和；用）。两个元音之间一般也读 /ð/：mother、father（父亲）、brother（兄弟）、weather（天气）。其他大多数词读 /θ/，尤其是在词首：think、three、thin（薄的；稀的）、thank（感谢），以及在词尾：bath、month（月）、north（北方）。拿不准时，看看本应用的音标。",
+          "中国学习者常把 th 换成自己熟悉的音，这正是很多词让人听不懂的原因。最常见的是用 s 代替 /θ/，用 z 或 d 代替 /ð/：think 变成 sink（下沉；水槽），thin 变成 sin（罪），then 变成 den（兽穴）或 zen。说成 I sink so，而不是 I think so（我想是吧），就是典型的错误。也有人用 f 或 t：thin 说成 fin（鳍），three 说成 free（自由的）或 tree（树）。这些都要避免。慢慢地交替练习 think 和 sink、three 和 tree、then 和 den、thin 和 fin，并确保发 th 时舌头真的碰到了牙齿。",
+          "英格兰有些地区的人用 f 和 v 代替 th，比如把 think 说成 fink。但这被看作方言，不是你模仿的对象。只要 /θ/ 和 /ð/ 发得清楚，你听起来马上就自然得多，别人也不用猜你是在“想”还是在“下沉”。"
+        ],
+        "words": [
+          "think",
+          "three",
+          "thin",
+          "bath",
+          "this",
+          "mother",
+          "then"
+        ],
+        "examples": [
+          {
+            "id": "sounds-th-1",
+            "text": "I think it's going to rain.",
+            "reading": "/aɪ ˈθɪŋk ɪts ˈɡəʊɪŋ tə ˈɹeɪn/",
+            "translation": "我觉得要下雨了。",
+            "focus": "think",
+            "distractors": [
+              "sink",
+              "fink",
+              "tink"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-th-2",
+            "text": "We've got three children.",
+            "reading": "/wiːv ɡɒt ˈθɹiː ˈt͡ʃɪldɹən/",
+            "translation": "我们有三个孩子。",
+            "focus": "three",
+            "distractors": [
+              "tree",
+              "sree"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-th-3",
+            "text": "This is my mother.",
+            "reading": "/ˈðɪs ɪz maɪ ˈmʌðə/",
+            "translation": "这是我妈妈。",
+            "focus": "mother",
+            "distractors": [
+              "mudder",
+              "muzzer"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-th-4",
+            "text": "The bath is full of water.",
+            "reading": "/ðə ˈbɑːθ ɪz ˈfʊl əv ˈwɔːtə/",
+            "translation": "浴缸里装满了水。",
+            "focus": "bath",
+            "distractors": [
+              "bass",
+              "baff"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-th-5",
+            "text": "We had dinner, and then we watched a film.",
+            "reading": "/wiː hæd ˈdɪnəɹ ən ˈðɛn wiː ˈwɒt͡ʃt ə ˈfɪlm/",
+            "translation": "我们吃了晚饭，然后看了一部电影。",
+            "focus": "then",
+            "distractors": [
+              "den",
+              "zen"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-th-6",
+            "text": "The soup is too thin.",
+            "reading": "/ðə ˈsuːp ɪz tuː ˈθɪn/",
+            "translation": "这汤太稀了。",
+            "focus": "thin",
+            "distractors": [
+              "fin",
+              "sin",
+              "tin"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-th-7",
+            "text": "I think the sink is blocked.",
+            "reading": "/aɪ ˈθɪŋk ðə ˈsɪŋk ɪz ˈblɒkt/",
+            "translation": "我觉得水槽堵了。",
+            "focus": "think",
+            "distractors": [
+              "sink",
+              "fink"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "w、v 和英语的 r",
+      "lesson": {
+        "id": "sounds-w-v-r",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "w、v 和英语的 r",
+        "summary": "英语的 /w/ 要把嘴唇收圆，像一个很短的 u（wine、we）；/v/ 要用上齿轻碰下唇（vine、very），普通话里没有这个音。英语的 r /ɹ/ 舌头不碰任何地方，也不颤动；在英式英语里，元音后面的 r 不发音（car、hard），除非后面跟着元音。",
+        "pattern": [
+          "/w/ 嘴唇收圆，不碰牙齿：wine, we, west；/v/ 上齿碰下唇：vine, very, vest",
+          "/ɹ/：舌尖抬起，但不碰任何地方；不颤动，也不像拼音 r 那样带摩擦",
+          "元音后不发 r：car /kɑː/, hard /hɑːd/；后面有元音时发 r：far away /ˈfɑːɹ əˈweɪ/"
+        ],
+        "body": [
+          "普通话里有和 /w/ 相近的音（如“我”，拼音 wǒ），却没有 /v/，所以中国学习者常把 /v/ 读成 /w/：very 说成 wery，vine 说成 wine，vest 说成 west。英语的 /w/ 其实是一个很短的 u，马上滑向后面的元音：像要亲吻一样把嘴唇收圆，然后张开，牙齿不碰嘴唇。we（我们）/wiː/、wine（葡萄酒）/waɪn/、west（西方）/wɛst/ 都是这样。/v/ 则要把上齿轻轻放在下唇上，声带振动，让气流从缝里挤出来，如 very（非常）/ˈvɛɹi/、vine（葡萄藤）/vaɪn/、vest（背心）/vɛst/。把 vine 说成 wine，或把 vest 说成 west，就成了另一个词。反过来也有问题：北方不少人把拼音 w 读得接近 v（如“为”“万”），有些人练了 v 以后又矫枉过正，结果把 wine 说成 vine。对着镜子练习 wine 和 vine、west 和 vest：发 w 时看不到牙齿，发 v 时能看到上齿压在下唇上。",
+          "英语的 r 在音标里写作 /ɹ/。它和拼音的 r（如“日”“热”）不同：拼音的 r 舌尖上翘，靠近上腭，常带一点摩擦声；英语的 /ɹ/ 舌尖也向上抬，但不碰任何地方，几乎没有摩擦，嘴唇还要稍微收圆。发出来是一个柔和、接近元音的音，如 red（红色）/ɹɛd/、rain（雨）/ɹeɪn/ 和 very /ˈvɛɹi/。舌头不能颤动。有些地区的学习者会把 r 和 l 混淆，把 red 说成 led：发 l 时舌尖要碰到上齿后面的牙龈，发 r 时什么也不碰。",
+          "在英式英语里，r 只在后面跟着元音时才发音。在元音后面、辅音或停顿前面，r 不发音，但常常让前面的元音变长：car（汽车）/kɑː/、hard（艰难的；硬的）/hɑːd/、more（更多）/mɔː/、work（工作）/wɜːk/。这时不要卷舌，不要像儿化音那样读。但如果下一个词以元音开头，r 又会回来，把两个词连在一起：far（远）单独读 /fɑː/，far away（很远）却读 /ˈfɑːɹ əˈweɪ/。这叫 linking r（连接 r）。美式英语则在元音后也发 r，car 和 hard 里都发。这在美式英语里是对的，但不属于本应用所教的英式发音。"
+        ],
+        "words": [
+          "wine",
+          "vine",
+          "west",
+          "very",
+          "car",
+          "far",
+          "more",
+          "hard"
+        ],
+        "examples": [
+          {
+            "id": "sounds-w-v-r-1",
+            "text": "Would you like a glass of wine?",
+            "reading": "/wʊd juː ˈlaɪk ə ˈɡlɑːs əv ˈwaɪn/",
+            "translation": "你要来杯葡萄酒吗？",
+            "focus": "wine",
+            "distractors": [
+              "vine",
+              "vain"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-2",
+            "text": "We were very tired.",
+            "reading": "/wiː wə ˈvɛɹi ˈtaɪəd/",
+            "translation": "我们当时非常累。",
+            "focus": "very",
+            "distractors": [
+              "wery",
+              "fery"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-3",
+            "text": "She lives in the west of England.",
+            "reading": "/ʃiː ˈlɪvz ɪn ðə ˈwɛst əv ˈɪŋɡlənd/",
+            "translation": "她住在英格兰西部。",
+            "focus": "west",
+            "distractors": [
+              "vest",
+              "vets"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-4",
+            "text": "We went for a walk in the rain.",
+            "reading": "/wiː ˈwɛnt fəɹ ə ˈwɔːk ɪn ðə ˈɹeɪn/",
+            "translation": "我们冒着雨去散了步。",
+            "focus": "went",
+            "distractors": [
+              "vent",
+              "want"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-5",
+            "text": "It was a hard day at work.",
+            "reading": "/ɪt wəz ə ˈhɑːd ˈdeɪ ət ˈwɜːk/",
+            "translation": "那天上班很辛苦。",
+            "focus": "hard",
+            "distractors": [
+              "had",
+              "heart"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-6",
+            "text": "I'll have a bit more.",
+            "reading": "/aɪl ˈhæv ə ˈbɪt ˈmɔː/",
+            "translation": "我再来一点。",
+            "focus": "more",
+            "distractors": [
+              "mow",
+              "mower"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-7",
+            "text": "Is it far away?",
+            "reading": "/ɪz ɪt ˈfɑːɹ əˈweɪ/",
+            "translation": "很远吗？",
+            "focus": "far",
+            "distractors": [
+              "for",
+              "fur"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-w-v-r-8",
+            "text": "My brother's car is red.",
+            "reading": "/maɪ ˈbɹʌðəz ˈkɑːɹ ɪz ˈɹɛd/",
+            "translation": "我兄弟的车是红色的。",
+            "focus": "red",
+            "distractors": [
+              "led",
+              "wed"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "短元音和长元音",
+      "lesson": {
+        "id": "sounds-vowels",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "短元音和长元音：ship 和 sheep",
+        "summary": "英语有很多成对的元音，音色不同，长短也常常不同：ship/sheep、full/fool、cat/cut/cart、bed/bad、hot/heart，还有 bird 里的长元音 /ɜː/。混淆了它们，就成了另一个词。拼写并不能可靠地告诉你是哪个元音。",
+        "pattern": [
+          "ship /ɪ/ – sheep /iː/；full /ʊ/ – fool /uː/；bed /ɛ/ – bad /æ/",
+          "cat /æ/ – cut /ʌ/ – cart /ɑː/；hot /ɒ/ – heart /ɑː/；bird /ɜː/",
+          "长短和音色一起变：/ɪ/ 比 /iː/ 更开、更松"
+        ],
+        "body": [
+          "普通话的元音不分长短，“衣”读得长一点还是短一点，意思都一样。英语里长短却能区分词义，而且变的不只是长短，还有音色。ship（船）/ʃɪp/ 里的短 /ɪ/ 又短又松，舌位比拼音的 i 低一点；sheep（绵羊）/ʃiːp/ 里的长 /iː/ 紧而长，像拉长的“衣”。同样，full（满的）/fʊl/ 里的 /ʊ/ 短而松，稍微偏向 o；fool（傻瓜）/fuːl/ 里的 /uː/ 是长的，像拉长的“乌”。如果用普通话的 i 来读 ship，听起来就介于 ship 和 sheep 之间，对方只能去猜。所以 /ɪ/ 要读得真正短而松，/iː/ 要读得足够长。",
+          "最难的是几个像 a 的音，因为普通话只有一个“啊”。/æ/ 在 cat（猫）/kæt/ 和 bad（坏的）/bæd/ 里，开口很大：先发 bed 里的 e，再把嘴张大、下巴往下拉，几乎到 a。/ʌ/ 在 cut（切）/kʌt/ 和 cup（杯子）/kʌp/ 里是短而略暗的 a，下巴放松，和短促的“啊”比较接近。/ɑː/ 在 cart（手推车）/kɑːt/ 和 heart（心）/hɑːt/ 里是长而深的 a，从口腔后部发出。还有 /ɒ/，在 hot（热）/hɒt/ 里，是短而开的 o。中国学习者常把这三个 a 音都读成同一个“啊”，于是 cat、cut 和 cart 就听不出区别；另一个常见问题是把 /æ/ 读成 /ɛ/，这样 bad 就成了 bed（床）/bɛd/。",
+          "长元音 /ɜː/ 出现在 bird（鸟）/bɜːd/、work（工作）和 learn（学习）里，它的长度和音色都要到位。发音时舌头放在口腔中间，嘴唇扁平、放松。拼写里虽然有 r，但英式英语不读，也不要卷舌，不要读成“儿”那样的音。",
+          "读这些元音时，不要依赖拼写。/iː/ 出现在 sheep、sea（大海）、people（人们）和 machine（机器）里；/ʌ/ 出现在 cut、son（儿子）和 blood（血）里；/ɜː/ 出现在 bird、word（词）、heard（听见，hear 的过去式）和 turn（转动）里。学新词时看一看音标，并把成对的词大声对比着读：ship 和 sheep，full 和 fool，cat、cut 和 cart。自己能读出区别，也就更容易听出区别。"
+        ],
+        "words": [
+          "ship",
+          "sheep",
+          "full",
+          "fool",
+          "cat",
+          "cut",
+          "cart",
+          "bad",
+          "hot",
+          "heart",
+          "bird"
+        ],
+        "examples": [
+          {
+            "id": "sounds-vowels-1",
+            "text": "I said ship, not sheep.",
+            "reading": "/aɪ ˈsɛd ˈʃɪp nɒt ˈʃiːp/",
+            "translation": "我说的是“船”，不是“绵羊”。",
+            "focus": "ship",
+            "distractors": [
+              "sheep",
+              "shep"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-2",
+            "text": "The sheep are in the field.",
+            "reading": "/ðə ˈʃiːp əɹ ɪn ðə ˈfiːld/",
+            "translation": "羊群在草地上。",
+            "focus": "sheep",
+            "distractors": [
+              "ship",
+              "shape"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-3",
+            "text": "This bottle is full.",
+            "reading": "/ðɪs ˈbɒtl̩ ɪz ˈfʊl/",
+            "translation": "这个瓶子满了。",
+            "focus": "full",
+            "distractors": [
+              "fool",
+              "fall"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-4",
+            "text": "Don't be a fool!",
+            "reading": "/ˈdəʊnt bi ə ˈfuːl/",
+            "translation": "别犯傻！",
+            "focus": "fool",
+            "distractors": [
+              "full",
+              "fall"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-5",
+            "text": "Can you cut the bread?",
+            "reading": "/kən juː ˈkʌt ðə ˈbɹɛd/",
+            "translation": "你能把面包切一下吗？",
+            "focus": "cut",
+            "distractors": [
+              "cat",
+              "curt"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-6",
+            "text": "I had a bad day.",
+            "reading": "/aɪ hæd ə ˈbæd ˈdeɪ/",
+            "translation": "我这一天过得很糟糕。",
+            "focus": "bad",
+            "distractors": [
+              "bed",
+              "bud"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-7",
+            "text": "It's too hot in here.",
+            "reading": "/ɪts tuː ˈhɒt ɪn ˈhɪə/",
+            "translation": "这里面太热了。",
+            "focus": "hot",
+            "distractors": [
+              "heart",
+              "hat",
+              "hut"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-vowels-8",
+            "text": "The birds are singing.",
+            "reading": "/ðə ˈbɜːdz ə ˈsɪŋɪŋ/",
+            "translation": "鸟儿在唱歌。",
+            "focus": "birds",
+            "distractors": [
+              "boards",
+              "buds"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "词尾的浊辅音",
+      "lesson": {
+        "id": "sounds-final-voicing",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "词尾的浊辅音：dog 不是 dock",
+        "summary": "英语的 b、d、g、v、z 在词尾也保持浊音：dog 不是 dock，eyes 不是 ice，prize 不是 price。浊辅音前面的元音还要读得更长。词尾读成清辅音、丢掉或者后面加元音，对方常常会听成另一个词。",
+        "pattern": [
+          "词尾是浊辅音：dog /dɒɡ/ – dock /dɒk/, bad /bæd/ – bat /bæt/",
+          "eyes /aɪz/ – ice /aɪs/, prize /pɹaɪz/ – price /pɹaɪs/, of /ɒv/ – off /ɒf/",
+          "浊辅音前的元音更长：bad 比 bat 长"
+        ],
+        "body": [
+          "浊辅音是发音时声带振动的辅音，清辅音则不振动。普通话的音节只能以元音、n 或 ng 结尾，所以 b、d、g、v、z 放在词尾，对中国学习者来说本来就难。而且拼音的 b、d、g 其实不是浊音，而是不送气的清音：普通话区分的是送气和不送气（如 p 和 b），而不是声带振不振动。英语里却有很多词，区别只在最后一个音是清是浊：dog（狗）/dɒɡ/ 和 dock（码头）/dɒk/，bad（坏的）/bæd/ 和 bat（蝙蝠；球拍）/bæt/，eyes（眼睛）/aɪz/ 和 ice（冰）/aɪs/，prize（奖品）/pɹaɪz/ 和 price（价格）/pɹaɪs/，leave（离开）/liːv/ 和 leaf（叶子）/liːf/。词尾说成 t 而不是 d，或者 s 而不是 z，对方听到的就是另一个词。",
+          "对耳朵来说，最重要的线索其实不是这个辅音本身，而是它前面的元音：在浊辅音前，元音明显更长。bad 里的元音比 bat 里的长，eyes 里的 /aɪ/ 比 ice 里的长。词尾的辅音要轻柔、带声，但不要夸张：不要在后面加元音，不要把 dog 读成 doggə；也不要把词尾辅音吞掉，只剩下前面的元音。可以这样练：把元音读得平稳而长，声带一直振动到最后，再轻轻地用 b、d、g、v 或 z 收尾。然后和短而硬的那个对应词比较一下。",
+          "of（……的）/ɒv/ 也属于这种情况：词尾读成清音，就成了 off（关着的；离开）/ɒf/，是另一个词。同样，复数词尾常常读 /z/，如 bags（包，复数）/bæɡz/ 和 eyes；详见讲词尾 -s 和 -ed 的那一课。因为普通话的音节不以这些辅音结尾，你要注意每个词的词尾，尤其是句子的最后一个词：句末的 red（红色）很容易读成 ret，或者把 d 丢掉。"
+        ],
+        "words": [
+          "dog",
+          "dock",
+          "bad",
+          "bat",
+          "eye",
+          "ice",
+          "prize",
+          "price",
+          "leave",
+          "leaf"
+        ],
+        "examples": [
+          {
+            "id": "sounds-final-voicing-1",
+            "text": "The dog is barking.",
+            "reading": "/ðə ˈdɒɡ ɪz ˈbɑːkɪŋ/",
+            "translation": "狗在叫。",
+            "focus": "dog",
+            "distractors": [
+              "dock",
+              "dok"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-voicing-2",
+            "text": "I said bad, not bat.",
+            "reading": "/aɪ ˈsɛd ˈbæd nɒt ˈbæt/",
+            "translation": "我说的是 bad，不是 bat。",
+            "focus": "bad",
+            "distractors": [
+              "bat",
+              "badt"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-voicing-3",
+            "text": "My eyes are tired.",
+            "reading": "/maɪ ˈaɪz ə ˈtaɪəd/",
+            "translation": "我的眼睛很累。",
+            "focus": "eyes",
+            "distractors": [
+              "ice",
+              "eye"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-voicing-4",
+            "text": "He won first prize.",
+            "reading": "/hiː ˈwʌn ˈfɜːst ˈpɹaɪz/",
+            "translation": "他得了一等奖。",
+            "focus": "prize",
+            "distractors": [
+              "price",
+              "praise"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-voicing-5",
+            "text": "We must leave at ten.",
+            "reading": "/wiː məst ˈliːv ət ˈtɛn/",
+            "translation": "我们必须十点出发。",
+            "focus": "leave",
+            "distractors": [
+              "leaf",
+              "leef"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-voicing-6",
+            "text": "I've got two bags.",
+            "reading": "/aɪv ɡɒt ˈtuː ˈbæɡz/",
+            "translation": "我有两个包。",
+            "focus": "bags",
+            "distractors": [
+              "backs",
+              "baks"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-voicing-7",
+            "text": "Stop! The lights are red.",
+            "reading": "/ˈstɒp ðə ˈlaɪts ə ˈɹɛd/",
+            "translation": "停下！红灯了。",
+            "focus": "red",
+            "distractors": [
+              "ret",
+              "rat"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "词尾 -s 和 -ed 的读法",
+      "lesson": {
+        "id": "sounds-endings",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "正确读出词尾 -s 和 -ed",
+        "summary": "词尾 -s（复数、第三人称单数）在清辅音后读 /s/（cats），在浊音后读 /z/（dogs），在咝音后读 /ɪz/（buses、watches）。词尾 -ed 读 /t/（walked）或 /d/（played），在 t 和 d 后读 /ɪd/（wanted）。只有 /ɪz/ 和 /ɪd/ 会多出一个音节。",
+        "pattern": [
+          "-s：p t k f θ 后读 /s/（cats, works），浊音后读 /z/（dogs, plays），s z ʃ ʒ t͡ʃ d͡ʒ 后读 /ɪz/",
+          "-ed：p k f s ʃ t͡ʃ 后读 /t/（walked），浊音后读 /d/（played），t 和 d 后读 /ɪd/",
+          "只有 /ɪz/ 和 /ɪd/ 多一个音节：buses, wanted；walked 只有一个音节"
+        ],
+        "body": [
+          "英语的词尾 -s 加在名词复数上（cats，猫），也加在一般现在时的第三人称单数动词上（he works，他工作）。汉语的名词和动词没有这种词尾变化，所以中国学习者最常见的问题是干脆忘了加。-s 的写法几乎总是一样，读法却有三种，取决于它前面的最后一个音。在 p、t、k、f 或 /θ/ 这样的清辅音后读 /s/：cats /kæts/，works /wɜːks/。在浊音后，也就是 b、d、g、v、ð、l、m、n、ŋ 或元音后，读 /z/：dogs（狗，复数）/dɒɡz/，plays（玩；演奏，第三人称单数）/pleɪz/。在咝音（发音时带嘶嘶声或嘘声的音，即 /s z ʃ ʒ t͡ʃ d͡ʒ/）后，要加一个元音，读 /ɪz/：buses（公交车，复数）/ˈbʌsɪz/，watches（看，第三人称单数；也是 watch“手表”的复数）/ˈwɒt͡ʃɪz/，boxes（箱子，复数）/ˈbɒksɪz/。对中国学习者来说，难点是 /z/：拼音的 z 是像 ts 那样的清音，普通话里没有浊音 /z/，所以 dogs 常被读得像 docks。发 /z/ 时，声带要一直振动到最后。",
+          "词尾 -ed 构成规则动词的一般过去时（past simple）和过去分词。它也按同样的原则有三种读法。在 t 以外的清辅音后读 /t/：walked（走路，过去式）/wɔːkt/，watched（看，过去式）/wɒt͡ʃt/。在 d 以外的浊音后读 /d/：played（玩，过去式）/pleɪd/，lived（住，过去式）/lɪvd/。只有在 t 和 d 后，才加一个元音、多出一个音节：wanted（想要，过去式）/ˈwɒntɪd/，needed（需要，过去式）/ˈniːdɪd/。",
+          "另一个常见错误是多读一个音节，因为把写出来的 e 也读了：把 walked 读成两个音节的 walk-ed，把 played 读成 play-ed。这是错的。walked 只有一个音节，/wɔːkt/，played 也一样，/pleɪd/；这里的 e 不发音。中国学习者还容易在词尾辅音后加一个元音，把 /wɔːkt/ 读成好几个音节，这也要避免。只有 t 和 d 后的 /ɪd/、咝音后的 /ɪz/ 才多一个音节。记住 box 和 boxes：一个音节和两个音节。最后，词尾千万不要省略，因为它承载着意思：汉语靠“昨天”这样的时间词表示过去，动词本身不变（“了”也不等于过去时）；英语却必须把时态标在动词上。he work 和 we walk yesterday 都是错的，要说 he works 和 we walked yesterday。"
+        ],
+        "words": [
+          "work",
+          "dog",
+          "watch",
+          "bus",
+          "box",
+          "walk",
+          "play",
+          "need"
+        ],
+        "examples": [
+          {
+            "id": "sounds-endings-1",
+            "text": "He works in a bank.",
+            "reading": "/hiː ˈwɜːks ɪn ə ˈbæŋk/",
+            "translation": "他在银行工作。",
+            "focus": "works",
+            "distractors": [
+              "work",
+              "workes"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-2",
+            "text": "My dogs love the park.",
+            "reading": "/maɪ ˈdɒɡz ˈlʌv ðə ˈpɑːk/",
+            "translation": "我的几条狗都喜欢那个公园。",
+            "focus": "dogs",
+            "distractors": [
+              "dog",
+              "dogz"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-3",
+            "text": "He watches TV every evening.",
+            "reading": "/hiː ˈwɒt͡ʃɪz ˌtiːˈviː ˈɛvɹi ˈiːvnɪŋ/",
+            "translation": "他每天晚上看电视。",
+            "focus": "watches",
+            "distractors": [
+              "watch",
+              "watchs"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-4",
+            "text": "The buses are late.",
+            "reading": "/ðə ˈbʌsɪz ə ˈleɪt/",
+            "translation": "公交车都晚点了。",
+            "focus": "buses",
+            "distractors": [
+              "bus",
+              "buss"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-5",
+            "text": "We walked home yesterday.",
+            "reading": "/wiː ˈwɔːkt ˈhəʊm ˈjɛstədeɪ/",
+            "translation": "我们昨天是走路回家的。",
+            "focus": "walked",
+            "distractors": [
+              "walk",
+              "walks"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-6",
+            "text": "They played tennis last night.",
+            "reading": "/ðeɪ ˈpleɪd ˈtɛnɪs lɑːst ˈnaɪt/",
+            "translation": "他们昨晚打了网球。",
+            "focus": "played",
+            "distractors": [
+              "play",
+              "plays"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-7",
+            "text": "Last year we needed a bigger flat.",
+            "reading": "/lɑːst ˈjɪə wiː ˈniːdɪd ə ˈbɪɡə ˈflæt/",
+            "translation": "去年我们需要一套更大的公寓。",
+            "focus": "needed",
+            "distractors": [
+              "need",
+              "needs"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-endings-8",
+            "text": "I can carry one box, but not ten boxes.",
+            "reading": "/aɪ kən ˈkæɹi ˈwʌn ˈbɒks bət ˈnɒt ˈtɛn ˈbɒksɪz/",
+            "translation": "我能搬一个箱子，但搬不了十个箱子。",
+            "focus": "boxes",
+            "distractors": [
+              "box",
+              "boxs"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "重音、弱读元音 /ə/ 和弱读式",
+      "lesson": {
+        "id": "sounds-stress-schwa",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "重音、弱读元音 /ə/ 和弱读式",
+        "summary": "英语里每个多音节词都有一个主重音（ˈphotograph、phoˈtography），不重读的元音常常变成弱读元音 /ə/（schwa）。a、the、to、of、and、can、for、was 等小词在句子里有弱读式（/tə/、/əv/、/ən/、/kən/）；只有重读或在句末时才用强读式。",
+        "pattern": [
+          "每个词一个主重音：ˈphotograph /ˈfəʊtəˌɡɹɑːf/, phoˈtography /fəˈtɒɡɹəfi/",
+          "不重读时常读 /ə/；弱读式：to /tə/, of /əv/, and /ən/, can /kən/, for /fə/, was /wəz/",
+          "重读或在句末用强读式：Yes, I can. /ˈkæn/；Who are you waiting for? /ˈfɔː/"
+        ],
+        "body": [
+          "英语里每个多于一个音节的词，都正好有一个主重音：这个音节比其他音节更响、更长、音调更高。重音在哪里，拼写上看不出来，而且在相关的词里还会移动：photograph（照片）/ˈfəʊtəˌɡɹɑːf/ 重音在第一个音节，photography（摄影）/fəˈtɒɡɹəfi/ 在第二个音节，photographer（摄影师）也在第二个音节。每学一个词，都要把重音一起记住；音标里的 ˈ 放在重读音节前面。英语的重音不是声调：汉语几乎每个音节都有自己的声调，英语却是一个词里只有一个音节突出，其他音节都要弱下来。中国学习者常把每个音节读得一样重、一样长，像一个字一个字地念，听起来就不像英语了。",
+          "英语的特别之处，在于不重读的音节会怎样：它们的元音大多变成弱读元音 /ə/（schwa），一个又短又弱的含糊音，很像普通话轻声“的”“了”里的元音。看看 photograph 和 photography：第一个 o 一次读 /əʊ/，一次读 /ə/，取决于这个音节是否重读。about（关于）/əˈbaʊt/ 里的 a 和 mother（母亲）/ˈmʌðə/ 里的 er 也都读 /ə/。如果把每个元音都读得很饱满，听起来就会生硬，像在一个字母一个字母地拼读。",
+          "小的虚词在普通句子里也不重读，有带 /ə/ 的弱读式，这有点像汉语的轻声：“我的书”里的“的”读得又轻又短。a（不定冠词）/ə/，the（定冠词）/ðə/，to（到；向）/tə/，of（……的）/əv/，and（和）/ən/，can（能；会）/kən/，for（为了；给）/fə/，was（是，be 的过去式）/wəz/。所以 A cup of tea（一杯茶）读 /ə ˈkʌp əv ˈtiː/，fish and chips（炸鱼薯条）读 /ˈfɪʃ ən ˈt͡ʃɪps/，I'm going to the station（我要去车站）读 /aɪm ˈɡəʊɪŋ tə ðə ˈsteɪʃn̩/。这不是含糊不清，而是完全正常、得体的英语。重读的实词撑起节奏，中间的小词读得又快又轻。汉语没有冠词，a 和 the 本来就容易漏掉；说的时候要读得短而弱，不要读成重读的 /eɪ/ 和 /ðiː/。",
+          "当这个词重读或者在句末时，就用元音饱满的强读式。别人问 Can you swim?（你会游泳吗？），你回答“Yes, I can.”，这里的 can 读 /kæn/；在 Who are you waiting for?（你在等谁？）里，for 在句末，读 /fɔː/。想强调某个词时，它也读强读式：I can do it, but I don't want to（我做得到，但我不想做），can 要重读。写法没有任何变化，区别只在读音上。"
+        ],
+        "words": [
+          "photograph",
+          "photography",
+          "to",
+          "of",
+          "and",
+          "can",
+          "for"
+        ],
+        "examples": [
+          {
+            "id": "sounds-stress-schwa-1",
+            "text": "I'm going to the station.",
+            "reading": "/aɪm ˈɡəʊɪŋ tə ðə ˈsteɪʃn̩/",
+            "translation": "我要去车站。",
+            "focus": "to",
+            "distractors": [
+              "too",
+              "two"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-schwa-2",
+            "text": "A cup of tea, please.",
+            "reading": "/ə ˈkʌp əv ˈtiː ˈpliːz/",
+            "translation": "请来一杯茶。",
+            "focus": "of",
+            "distractors": [
+              "off",
+              "a"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-schwa-3",
+            "text": "Fish and chips for two.",
+            "reading": "/ˈfɪʃ ən ˈt͡ʃɪps fə ˈtuː/",
+            "translation": "两份炸鱼薯条。",
+            "focus": "and",
+            "distractors": [
+              "an",
+              "end"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-schwa-4",
+            "text": "Yes, I can.",
+            "reading": "/ˈjɛs aɪ ˈkæn/",
+            "translation": "是的，我会。",
+            "focus": "can",
+            "distractors": [
+              "can't",
+              "kan"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-schwa-5",
+            "text": "Who are you waiting for?",
+            "reading": "/ˈhuː ə juː ˈweɪtɪŋ ˈfɔː/",
+            "translation": "你在等谁？",
+            "focus": "for",
+            "distractors": [
+              "four",
+              "fore"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-schwa-6",
+            "text": "Here's a photograph of my family.",
+            "reading": "/ˈhɪəz ə ˈfəʊtəˌɡɹɑːf əv maɪ ˈfæməli/",
+            "translation": "这是我家人的一张照片。",
+            "focus": "photograph",
+            "distractors": [
+              "photography",
+              "fotograf"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-schwa-7",
+            "text": "She's studying photography.",
+            "reading": "/ʃiːz ˈstʌdiɪŋ fəˈtɒɡɹəfi/",
+            "translation": "她在学摄影。",
+            "focus": "photography",
+            "distractors": [
+              "photograph",
+              "fotografy"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

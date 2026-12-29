@@ -1,0 +1,1594 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 11,
+      "label": "Наречия: quickly, well, hard",
+      "lesson": {
+        "id": "a2-adverbs",
+        "level": "a2",
+        "title": "Наречия: quickly, well, hard (как что-то делают)",
+        "summary": "Наречие говорит, как что-то делают. Обычно к прилагательному добавляют -ly (slow, slowly); good превращается в well, а fast, hard и late не меняются. После look, sound, feel, taste, smell и seem ставят прилагательное: You look tired.",
+        "pattern": [
+          "прилагательное + -ly: slow → slowly, careful → carefully, easy → easily",
+          "good → well; fast, hard, late не меняются (hardly = едва, почти не; lately = в последнее время)",
+          "look, sound, feel, taste, smell, seem + прилагательное: You look tired."
+        ],
+        "body": [
+          "Прилагательное описывает существительное: a slow train (медленный поезд). Наречие описывает глагол, то есть как человек что-то делает: The train moved slowly (Поезд ехал медленно). Здесь английский похож на русский: «медленный» и «медленно» тоже разные слова. Обычно английское наречие образуется от прилагательного с помощью суффикса -ly: slow, slowly; quick, quickly (быстро); careful, carefully (осторожно, аккуратно); quiet, quietly (тихо). Если прилагательное оканчивается на согласную + y, y меняется на i: easy, easily (легко); happy, happily (счастливо, радостно). Из -le получается -ly: gentle, gently (мягко, бережно). Частая ошибка: прилагательное вместо наречия, He drives careful вместо правильного He drives carefully (Он водит осторожно). И следите за порядком слов: по-русски можно сказать «Она очень хорошо говорит по-английски», а в английском наречие обычно стоит после глагола и после дополнения: She speaks English very well, а не She very well speaks English и не She speaks very well English.",
+          "Некоторые наречия неправильные. Наречие от good (хороший) имеет особую форму well: She's a good singer, she sings well (Она хорошая певица, она хорошо поёт). She sings good иногда можно услышать в разговорной речи, но это ошибка. Fast (быстрый, быстро), hard (тяжёлый, усердно) и late (поздний, поздно) как наречия имеют ту же форму, что и прилагательные: a fast car (быстрая машина), he drives fast (он быстро ездит); a hard job (тяжёлая работа), she works hard (она много и усердно работает); a late train (поздний поезд), the train arrived late (поезд пришёл поздно). Слова fastly не существует. Осторожно с hardly и lately: это отдельные слова с другим значением. Hardly значит «едва, почти не» (I hardly know him, я его почти не знаю), lately значит «в последнее время» (Have you seen her lately? Ты видел её в последнее время?). Значит, She hardly works говорит не о том, что она усердно работает, а почти о противоположном: она почти не работает.",
+          "После некоторых глаголов ставят не наречие, а прилагательное, потому что оно описывает подлежащее, а не действие: look (выглядеть), sound (звучать), feel (чувствовать себя), taste (быть на вкус), smell (пахнуть) и seem (казаться), так же как после be (быть). You look tired (Ты выглядишь усталым), а не You look tiredly. That sounds great (Звучит отлично), This soup tastes good (Этот суп вкусный), I feel bad about it (Мне из-за этого неловко). Русский здесь подводит: по-русски говорят «звучит отлично», «чувствую себя плохо» с наречием, поэтому хочется сказать It sounds greatly или I feel badly. Задайте себе вопрос: слово описывает, какой человек или предмет? Тогда прилагательное. Описывает, как человек что-то делает? Тогда наречие. Сравните: She looked angry (Она выглядела сердитой) и She looked at me angrily (Она сердито посмотрела на меня). Особый случай: I'm well (Я хорошо себя чувствую, я здоров) говорит о здоровье; здесь well является прилагательным."
+        ],
+        "words": [
+          "slowly",
+          "well",
+          "hard",
+          "carefully",
+          "easily",
+          "hardly",
+          "lately",
+          "look",
+          "taste"
+        ],
+        "examples": [
+          {
+            "id": "a2-adverbs-1",
+            "text": "Could you speak more slowly, please?",
+            "translation": "Не могли бы вы говорить помедленнее, пожалуйста?",
+            "focus": "slowly",
+            "distractors": [
+              "slow",
+              "slowlier",
+              "slowed"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-2",
+            "text": "She sings really well.",
+            "translation": "Она действительно хорошо поёт.",
+            "focus": "well",
+            "distractors": [
+              "good",
+              "goodly",
+              "nice"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-3",
+            "text": "He works hard and he never complains.",
+            "translation": "Он много работает и никогда не жалуется.",
+            "focus": "hard",
+            "distractors": [
+              "hardly",
+              "heavy"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-4",
+            "text": "You look tired. Did you sleep badly?",
+            "translation": "Ты выглядишь усталым. Плохо спал?",
+            "focus": "tired",
+            "distractors": [
+              "tiredly",
+              "tiring"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-5",
+            "text": "Please drive carefully. The roads are icy.",
+            "translation": "Пожалуйста, веди машину осторожно. На дорогах гололёд.",
+            "focus": "carefully",
+            "distractors": [
+              "careful",
+              "carefuly",
+              "care"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-6",
+            "text": "The soup tastes good.",
+            "translation": "Суп вкусный.",
+            "focus": "good",
+            "distractors": [
+              "well",
+              "goodly"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-7",
+            "text": "I haven't seen Tom lately. Is he all right?",
+            "translation": "Я давно не видел Тома. С ним всё в порядке?",
+            "focus": "lately",
+            "distractors": [
+              "late",
+              "latest"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-8",
+            "text": "She answered all the questions easily.",
+            "translation": "Она легко ответила на все вопросы.",
+            "focus": "easily",
+            "distractors": [
+              "easy",
+              "easyly"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "must, have to и don't have to",
+      "lesson": {
+        "id": "a2-must-have-to",
+        "level": "a2",
+        "title": "must, have to и don't have to: «должен», «приходится» и «не обязательно»",
+        "summary": "Must и have to оба значат «должен, надо»: must, когда вы сами считаете что-то нужным, have to, когда это правило или обязанность извне. Mustn't значит «нельзя», а «не нужно» будет don't have to или needn't. Прошлое и будущее: had to, will have to.",
+        "pattern": [
+          "must / have to + начальная форма: I must go. I have to work on Saturdays.",
+          "прошлое: had to; будущее: will have to",
+          "mustn't = нельзя; don't have to, don't need to, needn't = не нужно, не обязательно"
+        ],
+        "body": [
+          "Must и have to выражают обязанность: «должен, надо, нужно». После обоих стоит начальная форма глагола, после must без to: I must go (Мне надо идти), I have to go. Must не меняется (she must, а не she musts), а вопросы и отрицания с ним строят без do. Have to ведёт себя как обычный глагол: she has to, does she have to?, she doesn't have to. В британском английском между ними часто есть небольшая разница. Must говорят, когда сам говорящий считает что-то важным: I must call my mum, it's her birthday (Мне надо позвонить маме, у неё день рождения); You must try this cake (Ты обязательно должен попробовать этот торт). Have to говорят, когда обязанность приходит извне: от правила, закона или начальника, как русское «приходится»: I have to wear a uniform at work (На работе мне приходится носить форму); You have to show your passport (Нужно показать паспорт). Но must встречается и в письменных правилах: Passengers must wear seat belts (Пассажиры должны пристёгиваться ремнями безопасности). В разговоре have to звучит гораздо чаще, нередко и have got to: I've got to go (Мне пора).",
+          "У must нет формы прошедшего и будущего времени. Для прошлого говорят had to: I had to wait for an hour (Мне пришлось ждать час), а не I musted. Had to лучше всего переводить как «пришлось»: человек это действительно сделал. Для будущего говорят will have to: You'll have to book a table (Вам придётся заказать столик). После других глаголов тоже нужен have to: I don't want to have to ask again (Не хочу, чтобы мне пришлось спрашивать ещё раз).",
+          "Главная ловушка в отрицании. Mustn't (must not) значит не «не обязательно», а «нельзя»: это запрещено. You mustn't smoke here (Здесь нельзя курить); You mustn't tell anyone (Никому не говори; в английском одно отрицание, поэтому anyone, а не nobody). Русское «не нужно, не обязательно» по-английски будет don't have to: You don't have to come (Тебе не обязательно приходить; в этом нет необходимости, но приходи, если хочешь). Кто говорит You mustn't come, тот запрещает собеседнику приходить. Запомните: mustn't = нельзя, don't have to = не обязательно. В прошлом «не пришлось, не нужно было» будет didn't have to: We didn't have to pay (Нам не пришлось платить).",
+          "Need to (нужно, надо) – это обычный глагол, как have to, и говорит, что что-то необходимо: I need to buy some milk (Мне надо купить молока). Отрицание don't need to значит то же, что don't have to: You don't need to bring anything (Ничего не нужно приносить). В британском английском есть ещё needn't с начальной формой без to: You needn't worry (Можешь не волноваться). Needn't звучит чуть официальнее, но его часто слышно; в американском английском он редок."
+        ],
+        "words": [
+          "must",
+          "have",
+          "need"
+        ],
+        "examples": [
+          {
+            "id": "a2-must-have-to-1",
+            "text": "You mustn't park here. It's for ambulances only.",
+            "translation": "Здесь нельзя парковаться. Это место только для машин скорой помощи.",
+            "focus": "mustn't",
+            "distractors": [
+              "don't have to",
+              "needn't",
+              "don't need to"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-2",
+            "text": "It's Sunday tomorrow, so I don't have to get up early.",
+            "translation": "Завтра воскресенье, так что мне не нужно рано вставать.",
+            "focus": "don't have to",
+            "distractors": [
+              "mustn't",
+              "haven't to",
+              "don't must"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-3",
+            "text": "Last night I had to take a taxi home.",
+            "translation": "Вчера вечером мне пришлось ехать домой на такси.",
+            "focus": "had to",
+            "distractors": [
+              "must",
+              "musted",
+              "have to"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-4",
+            "text": "At this school, students have to wear a uniform.",
+            "translation": "В этой школе ученики обязаны носить форму.",
+            "focus": "have to",
+            "distractors": [
+              "has to",
+              "must to",
+              "have"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-5",
+            "text": "She has to work on Saturdays.",
+            "translation": "Ей приходится работать по субботам.",
+            "focus": "has to",
+            "distractors": [
+              "have to",
+              "must to",
+              "musts"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-6",
+            "text": "The bank is closed now, so you will have to come back tomorrow.",
+            "translation": "Банк уже закрыт, так что тебе придётся прийти ещё раз завтра.",
+            "focus": "will have to",
+            "distractors": [
+              "will must",
+              "must have to",
+              "musted"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-7",
+            "text": "You needn't bring anything. We've got plenty of food.",
+            "translation": "Ничего не нужно приносить. Еды у нас полно.",
+            "focus": "needn't",
+            "distractors": [
+              "mustn't",
+              "needn't to",
+              "don't need"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-8",
+            "text": "I must call my sister. It's her birthday today.",
+            "translation": "Мне надо позвонить сестре. У неё сегодня день рождения.",
+            "focus": "must",
+            "distractors": [
+              "must to",
+              "musts",
+              "mustn't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "should: совет",
+      "lesson": {
+        "id": "a2-should",
+        "level": "a2",
+        "title": "should: как дать совет (You should see a doctor)",
+        "summary": "Should и shouldn't + начальная форма дают совет и говорят, что правильно: You should see a doctor. Совета просят так: What should I do? Ought to значит то же, но звучит официальнее. Вместо I think you shouldn't лучше сказать I don't think you should.",
+        "pattern": [
+          "should / shouldn't + начальная форма: You should rest. You shouldn't work so hard.",
+          "вопрос: Should I...? What should I do?",
+          "I don't think you should go. (естественнее, чем I think you shouldn't go)"
+        ],
+        "body": [
+          "Should соответствует русским «стоит, следует, надо бы»: You should see a doctor (Тебе стоит сходить к врачу). С should дают совет или говорят, что правильно и разумно: We should leave now, it's getting late (Нам пора идти, уже поздно); People should be kind to animals (К животным следует относиться по-доброму). У should одна форма для всех лиц (he should, а не he shoulds), и после него стоит начальная форма без to: You should go, а не You should to go. Отрицание shouldn't (should not): You shouldn't drink so much coffee (Тебе не стоит пить столько кофе). Should мягче, чем must: must говорит, что что-то необходимо, а should говорит лишь о том, что так было бы разумно.",
+          "Когда просят совета, should ставят перед подлежащим, без do: Should I call him? (Мне ему позвонить?), What should I do? (Что мне делать?), Where should we park? (Где нам припарковаться?). По-русски такие вопросы часто строятся с инфинитивом и «мне, нам», а в английском нужно подлежащее и should. Но если вы не спрашиваете совета, а предлагаете помощь («Открыть окно?»), британцы обычно говорят Shall I open the window? (это будет в уроке о предложениях помощи).",
+          "Ought to (следует) значит то же, что should, но звучит чуть официальнее и встречается реже: You ought to apologise (Тебе следует извиниться). Здесь to нужен: ought to go, а не ought go. Отрицание oughtn't to почти не слышно; вместо него берите shouldn't. Совет в английском любят смягчать словами I think (я думаю, по-моему): I think you should take a break (По-моему, тебе стоит сделать перерыв). А в отрицательном совете отрицание ставят к I think, а не к should: I don't think you should drive (Думаю, тебе не стоит садиться за руль). Дословный перевод с русского, I think you shouldn't drive, не ошибка, но звучит менее естественно. Точно так же говорят I don't think it will rain (Думаю, дождя не будет)."
+        ],
+        "words": [
+          "should",
+          "advice",
+          "think"
+        ],
+        "examples": [
+          {
+            "id": "a2-should-1",
+            "text": "You've got a bad cough. You should see a doctor.",
+            "translation": "У тебя сильный кашель. Тебе стоит сходить к врачу.",
+            "focus": "should",
+            "distractors": [
+              "should to",
+              "shoulds",
+              "must to"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-should-2",
+            "text": "You shouldn't eat so many sweets.",
+            "translation": "Тебе не стоит есть столько сладкого.",
+            "focus": "shouldn't",
+            "distractors": [
+              "don't should",
+              "shouldn't to",
+              "not should"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-should-3",
+            "text": "I've lost my passport. What should I do?",
+            "translation": "Я потерял паспорт. Что мне делать?",
+            "focus": "should I",
+            "distractors": [
+              "I should",
+              "do I should",
+              "should I to"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-should-4",
+            "text": "You ought to apologise to her.",
+            "translation": "Тебе следует перед ней извиниться.",
+            "focus": "ought to",
+            "distractors": [
+              "ought",
+              "should to",
+              "must to"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-should-5",
+            "text": "I don't think you should go out in this weather.",
+            "translation": "Думаю, тебе не стоит выходить на улицу в такую погоду.",
+            "focus": "don't think",
+            "distractors": [
+              "not think",
+              "think not",
+              "doesn't think"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-should-6",
+            "text": "Should we take an umbrella?",
+            "translation": "Нам взять зонт?",
+            "focus": "Should",
+            "distractors": [
+              "Shoulds",
+              "Ought to",
+              "Does"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-should-7",
+            "text": "It's a great film. You should watch it.",
+            "translation": "Это отличный фильм. Тебе стоит его посмотреть.",
+            "focus": "should",
+            "distractors": [
+              "should to",
+              "ought",
+              "shoulds"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "Вежливая просьба: could, may, would",
+      "lesson": {
+        "id": "a2-requests",
+        "level": "a2",
+        "title": "Вежливая просьба: Could you...?, May I...?, Would you mind...?",
+        "summary": "Просьба с Could you...? звучит вежливее, чем с Can you...? Разрешения просят с Can I, Could I или, официально, May I...? Would you mind + -ing очень вежливо; ответ Not at all значит «конечно, без проблем».",
+        "pattern": [
+          "просьба: Can you / Could you / Would you + начальная форма...?",
+          "разрешение: Can I / Could I / May I + начальная форма...?",
+          "Would you mind + -ing...? Ответ: No, not at all. (= конечно, пожалуйста)"
+        ],
+        "body": [
+          "По-русски вежливая просьба может звучать как повелительное наклонение с «пожалуйста»: «Дайте, пожалуйста, счёт». В английском прямая просьба быстро кажется грубой, поэтому её почти всегда превращают в вопрос. Can you...? (Можешь...?) годится среди друзей: Can you pass the salt? (Можешь передать соль?). Вежливее Could you...? (Не мог бы ты, не могли бы вы...?): Could you help me with this bag? (Не могли бы вы помочь мне с этой сумкой?). Would you...? примерно так же вежливо: Would you close the door, please? (Ты не закроешь дверь, пожалуйста?). После can, could и would стоит начальная форма без to. Please (пожалуйста) почти всегда добавляют, в конце или после подлежащего: Could you please wait here? Дословное Give me the bill, please звучит слишком резко; британцы говорят Could I have the bill, please? (Можно мне счёт, пожалуйста?).",
+          "Разрешения просят с I: Can I open the window? (Можно я открою окно?), Could I use your phone? (Можно мне воспользоваться твоим телефоном?), May I come in? (Можно войти?). May звучит официально и вежливо: его слышно в разговоре с незнакомыми, в магазине или в школе; среди друзей хватает can. Осторожно: May you...? не говорят; в вопросах о разрешении may бывает только с I или we. На Could I...? отвечают Yes, of course (Да, конечно) или Sure, а не Yes, you could: could здесь просто вежливый вопрос, а не прошедшее время.",
+          "Очень вежливо Would you mind + -ing (Вы не возражаете...?, Вам не трудно...?): Would you mind opening the window? (Вы не могли бы открыть окно?). После mind всегда форма на -ing, а не to: Would you mind waiting a moment?, а не Would you mind to wait. Внимание к ответу: mind значит «возражать». Кто охотно поможет, отвечает No, not at all (Нет, нисколько, то есть конечно) или Of course not (Конечно, нет), как в русском «Вы не возражаете?» – «Нет, что вы». Ответ Yes значил бы «да, возражаю», то есть отказ. Ещё осторожнее звучит I was wondering if you could... (Я хотел спросить, не могли бы вы...): I was wondering if you could lend me your car. Эту форму пока достаточно понимать; британцы часто так говорят, когда просят о чём-то серьёзном."
+        ],
+        "words": [
+          "could",
+          "may",
+          "would",
+          "mind",
+          "please",
+          "wonder"
+        ],
+        "examples": [
+          {
+            "id": "a2-requests-1",
+            "text": "Could you tell me the way to the station, please?",
+            "translation": "Не подскажете, как пройти к вокзалу?",
+            "focus": "Could",
+            "distractors": [
+              "May",
+              "Shall"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-requests-2",
+            "text": "May I use your bathroom, please?",
+            "translation": "Можно мне, пожалуйста, воспользоваться вашим туалетом?",
+            "focus": "May",
+            "distractors": [
+              "Would",
+              "Will"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-requests-3",
+            "text": "Would you mind opening the window?",
+            "translation": "Вы не могли бы открыть окно?",
+            "focus": "opening",
+            "distractors": [
+              "to open",
+              "open",
+              "opened"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-requests-4",
+            "text": "– Would you mind closing the door? – Not at all, I'll do it now.",
+            "translation": "«Тебе не трудно закрыть дверь?» – «Нисколько, сейчас закрою».",
+            "focus": "Not at all",
+            "distractors": [
+              "Yes, I mind",
+              "Yes, a lot",
+              "Yes, please"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-requests-5",
+            "text": "Could I have the bill, please?",
+            "translation": "Можно мне счёт, пожалуйста?",
+            "focus": "have",
+            "distractors": [
+              "to have",
+              "having",
+              "had"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-requests-6",
+            "text": "Would you help me carry these boxes?",
+            "translation": "Не поможешь мне донести эти коробки?",
+            "focus": "help",
+            "distractors": [
+              "to help",
+              "helping",
+              "helped"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-requests-7",
+            "text": "I was wondering if you could lend me twenty pounds.",
+            "translation": "Я хотел спросить, не мог бы ты одолжить мне двадцать фунтов.",
+            "focus": "if",
+            "distractors": [
+              "that",
+              "what",
+              "because"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "Give me the book, give it to me: два дополнения",
+      "lesson": {
+        "id": "a2-two-objects",
+        "level": "a2",
+        "title": "Два дополнения: give me the book, give it to me",
+        "summary": "У глаголов вроде give, send, show, tell, buy, bring и lend часто два дополнения: She gave me a present или She gave a present to me. Если вещь выражена местоимением, говорят give it to me. После explain, describe и say перед человеком всегда to: Explain it to me.",
+        "pattern": [
+          "глагол + человек + вещь: She gave me a present.",
+          "глагол + вещь + to / for + человек: She gave a present to me. Give it to me.",
+          "explain, describe, say + вещь + to + человек: Explain it to me. (не Explain me)"
+        ],
+        "body": [
+          "У некоторых глаголов два дополнения, как у русских «дать», «послать», «показать»: человек, который что-то получает, и вещь. По-русски получателя показывает дательный падеж («дала мне»), а в английском дательного падежа нет, и порядок слов или предлог to говорит, кто получает. Порядков два. Либо сначала человек, без предлога: She gave me a present (Она сделала мне подарок). Либо сначала вещь, а человек с to: She gave a present to me. Так работают give (давать), send (посылать), show (показывать), tell (рассказывать, говорить), bring (приносить), lend (одалживать кому-то), pay (платить), offer (предлагать) и write (писать): Can you lend me your pen? или Can you lend your pen to me? (Одолжишь мне ручку?). У buy (покупать), get (доставать), make (делать) и cook (готовить) вместо to стоит for: He bought me a coffee или He bought a coffee for me (Он купил мне кофе). Второй порядок выбирают, когда на человеке смысловое ударение или когда он назван несколькими словами: I sent the photos to everyone in the family (Я разослал фотографии всей семье).",
+          "Если вещь выражена местоимением, it или them, в стандартном британском английском она стоит сразу после глагола, а человек идёт за ней с to (у buy, get, make и cook с for: Buy it for me): Give it to me (Дай мне это), I'll send them to you tomorrow (Пришлю их тебе завтра). Give me it можно услышать в некоторых областях Англии, но в стандарте и на экзаменах говорят give it to me. Сравните: Can you give me the keys? (Можешь дать мне ключи?), но Can you give them to me? (Можешь дать их мне?). Осторожно с русским «одолжить», которое работает в обе стороны: lend значит дать кому-то на время (Can you lend me your umbrella?), borrow значит взять у кого-то на время (Can I borrow your umbrella?).",
+          "Некоторые глаголы допускают только порядок с to, хотя по-русски они ведут себя как «дать»: explain (объяснять), describe (описывать), say (сказать) и suggest (предлагать). Can you explain the rule to me? (Объяснишь мне правило?), а не Can you explain me the rule; Explain it to me, а не Explain me it. Explain me – одна из самых частых ошибок русскоговорящих, потому что по-русски «объясни мне» строится так же, как «дай мне». Важна и разница между tell и say, которые оба значат «сказать». У tell человек стоит сразу после глагола: She told me the news (Она рассказала мне новость), Tell me your name (Скажи, как тебя зовут). У say дополнение – это то, что сказано, а человек, если он нужен, идёт с to: She said hello to me (Она поздоровалась со мной), What did he say? (Что он сказал?). Значит, не She said me, а She told me или She said to me."
+        ],
+        "words": [
+          "give",
+          "send",
+          "show",
+          "tell",
+          "lend",
+          "explain",
+          "describe",
+          "say"
+        ],
+        "examples": [
+          {
+            "id": "a2-two-objects-1",
+            "text": "My grandmother gave me a lovely scarf for my birthday.",
+            "translation": "Бабушка подарила мне на день рождения чудесный шарф.",
+            "focus": "me",
+            "distractors": [
+              "to me",
+              "for me",
+              "I"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-2",
+            "text": "Those are my keys. Can you give them to me, please?",
+            "translation": "Это мои ключи. Можешь дать их мне, пожалуйста?",
+            "focus": "them to me",
+            "distractors": [
+              "to me them",
+              "they to me",
+              "them at me"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-3",
+            "text": "Could you explain this word to me?",
+            "translation": "Не мог бы ты объяснить мне это слово?",
+            "focus": "to me",
+            "distractors": [
+              "me",
+              "at me",
+              "with me"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-4",
+            "text": "She told me a funny story about her dog.",
+            "translation": "Она рассказала мне смешную историю про свою собаку.",
+            "focus": "told",
+            "distractors": [
+              "said",
+              "explained",
+              "described"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-5",
+            "text": "He said goodbye to everyone and left.",
+            "translation": "Он со всеми попрощался и ушёл.",
+            "focus": "said",
+            "distractors": [
+              "told",
+              "spoke",
+              "talked"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-6",
+            "text": "I'll send you the photos tonight.",
+            "translation": "Я пришлю тебе фотографии сегодня вечером.",
+            "focus": "you",
+            "distractors": [
+              "to you",
+              "for you",
+              "your"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-7",
+            "text": "Dad bought a new bike for my brother.",
+            "translation": "Папа купил моему брату новый велосипед.",
+            "focus": "for",
+            "distractors": [
+              "to",
+              "at"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-8",
+            "text": "Can you lend me your umbrella?",
+            "translation": "Одолжишь мне свой зонт?",
+            "focus": "lend",
+            "distractors": [
+              "borrow",
+              "explain",
+              "describe"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "Глаголы с -ing или to: enjoy doing, want to do",
+      "lesson": {
+        "id": "a2-ing-or-to",
+        "level": "a2",
+        "title": "Глаголы с -ing или to: enjoy doing, want to do",
+        "summary": "После одних глаголов идёт форма на -ing (enjoy, finish, mind, stop, suggest, avoid, keep), после других to + начальная форма (want, decide, hope, plan, need, learn, agree, promise, refuse). Like и love допускают обе. Цель выражают с to, после предлогов нужна форма на -ing.",
+        "pattern": [
+          "enjoy, finish, mind, stop, suggest, avoid, keep + -ing: I enjoy cooking.",
+          "want, decide, hope, plan, need, learn, agree, promise, refuse + to: I want to go.",
+          "цель: to (I came to learn); после предлогов: -ing (interested in learning)"
+        ],
+        "body": [
+          "Когда за глаголом идёт второй глагол, форму второго выбирает первый. По-русски второй глагол почти всегда стоит в инфинитиве: «люблю готовить», «закончил убирать», «бросил курить». В английском после одних глаголов идёт to + начальная форма, после других форма на -ing, и это лучше всего запоминать вместе с глаголом. С -ing употребляются enjoy (любить делать, получать удовольствие), finish (закончить), mind (возражать), stop (перестать), suggest (предлагать), avoid (избегать) и keep (всё время, снова и снова делать): I enjoy cooking (Я люблю готовить), Have you finished eating? (Ты доел?), He keeps calling me (Он мне постоянно звонит), She suggested going by train (Она предложила поехать поездом). Из-за русского инфинитива типичны ошибки I enjoy to cook, I finished to eat и She suggested to go. Stop + to значит другое: остановиться, чтобы что-то сделать (We stopped to buy petrol, Мы остановились заправиться).",
+          "С to + начальной формой употребляются want (хотеть), decide (решить), hope (надеяться), plan (планировать), need (нужно, надо), learn (учиться), agree (согласиться), promise (обещать) и refuse (отказаться): We decided to stay at home (Мы решили остаться дома), I'm learning to drive (Я учусь водить машину), He refused to pay (Он отказался платить), She promised to call (Она обещала позвонить). Like (нравиться) и love (любить) в британском английском допускают обе формы почти без разницы: I like swimming и I like to swim оба значат «Я люблю плавать». А у would like (хотел бы) всегда to: I'd like to book a table (Я хотел бы заказать столик).",
+          "Ещё два правила. Когда говорят, зачем что-то делают (русское «чтобы»), ставят просто to: I came to London to learn English (Я приехал в Лондон, чтобы учить английский). Не for to learn и не for learning, хотя хочется перевести «для того чтобы» через for; for для цели ставят только перед существительным: I came here for a holiday (Я приехал сюда в отпуск). После предлога, например in, at, of, about, for, without, before или after, всегда стоит форма на -ing. По-русски тут часто существительное или придаточное предложение («интересуюсь изучением», «спасибо, что помог»), а по-английски -ing: I'm interested in learning Spanish (Мне интересно учить испанский), She's good at drawing (Она хорошо рисует), Thanks for helping (Спасибо за помощь), He left without saying goodbye (Он ушёл, не попрощавшись)."
+        ],
+        "words": [
+          "enjoy",
+          "finish",
+          "avoid",
+          "keep",
+          "suggest",
+          "want",
+          "decide",
+          "hope",
+          "promise",
+          "refuse"
+        ],
+        "examples": [
+          {
+            "id": "a2-ing-or-to-1",
+            "text": "I really enjoy walking in the countryside.",
+            "translation": "Я очень люблю гулять за городом.",
+            "focus": "walking",
+            "distractors": [
+              "to walk",
+              "walk",
+              "walked"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-2",
+            "text": "We've decided to sell our car.",
+            "translation": "Мы решили продать машину.",
+            "focus": "to sell",
+            "distractors": [
+              "selling",
+              "sell",
+              "for selling"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-3",
+            "text": "Have you finished cleaning the kitchen?",
+            "translation": "Ты закончил убирать на кухне?",
+            "focus": "cleaning",
+            "distractors": [
+              "to clean",
+              "clean",
+              "cleaned"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-4",
+            "text": "I came to Britain to improve my English.",
+            "translation": "Я приехал в Великобританию, чтобы улучшить свой английский.",
+            "focus": "to improve",
+            "distractors": [
+              "for improve",
+              "for to improve",
+              "for improving"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-5",
+            "text": "She's interested in learning Japanese.",
+            "translation": "Ей интересно учить японский.",
+            "focus": "learning",
+            "distractors": [
+              "to learn",
+              "learn",
+              "learned"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-6",
+            "text": "He promised to phone me after the meeting.",
+            "translation": "Он обещал позвонить мне после совещания.",
+            "focus": "to phone",
+            "distractors": [
+              "phoning",
+              "phone",
+              "for phoning"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-7",
+            "text": "She keeps forgetting her keys.",
+            "translation": "Она постоянно забывает ключи.",
+            "focus": "forgetting",
+            "distractors": [
+              "to forget",
+              "forget",
+              "forgot"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-8",
+            "text": "Try to avoid driving in the rush hour.",
+            "translation": "Постарайся не ездить на машине в час пик.",
+            "focus": "driving",
+            "distractors": [
+              "to drive",
+              "drive",
+              "drove"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "something, anybody, nobody",
+      "lesson": {
+        "id": "a2-somebody-nobody",
+        "level": "a2",
+        "title": "something, anybody, nobody: слова с some-, any-, no- и every-",
+        "summary": "Some-, any-, no- и every- соединяются с -body или -one (люди), -thing (вещи) и -where (места). В предложении только одно отрицание: I didn't see anybody или I saw nobody. После everybody глагол в единственном числе, а прилагательное ставят после этих слов: something nice.",
+        "pattern": [
+          "some- / any- / no- / every- + body, one, thing, where",
+          "I didn't see anybody. = I saw nobody. (неправильно: I didn't see nobody)",
+          "Everybody is here. Something nice."
+        ],
+        "body": [
+          "Эти слова состоят из двух частей. Первая: some (что-то, кто-то), any (кто-нибудь, в вопросах и отрицаниях), no (никто, ничто) или every (каждый, все); вторая: -body или -one для людей, -thing для вещей и -where для мест. Somebody и someone оба значат «кто-то», anything значит «что-нибудь», а после not «ничего», nowhere значит «нигде», everything «всё», everywhere «везде». -body и -one значат одно и то же. Как и у some и any, some- стоит в обычных утвердительных предложениях (There's somebody at the door, Там кто-то за дверью), any- в вопросах и после not (Is anybody there? Там кто-нибудь есть?; I can't find my glasses anywhere, Нигде не могу найти очки). Когда что-то предлагают или о чём-то просят, обычно стоит some-: Would you like something to drink? (Хочешь чего-нибудь выпить?).",
+          "В английском предложении только одно отрицание. По-русски их может быть несколько: «Я никого не видел», «Никто ничего не сказал». В английском так нельзя. Либо вы отрицаете глагол с not и берёте any-: I didn't see anybody (Я никого не видел). Либо оставляете глагол утвердительным и берёте no-: I saw nobody. Оба варианта значат одно и то же; вариант с not и any- в разговоре чаще. I didn't see nobody неправильно, хотя такое можно услышать в песнях и диалектах. Русскоговорящие делают эту ошибку очень часто. Ещё два момента. После not обычно стоит any-, а не some-: I didn't see anybody. А если отрицательное слово стоит в начале предложения и служит подлежащим, всегда нужно no-: Nobody called (Никто не звонил), а не Anybody didn't call.",
+          "После everybody и everyone (каждый, все) глагол стоит в единственном числе: Everybody is here (Все здесь), Everyone knows that (Это все знают). Русское «все» требует множественного числа («все ждут»), поэтому легко ошибиться: не Everybody are here. То же самое у somebody, nobody и everything: Everything is ready (Всё готово), Nobody likes him (Его никто не любит). Прилагательное ставят после этих слов, а не перед ними, как и по-русски: something nice (что-то приятное), somewhere warm (куда-нибудь, где тепло), nothing new (ничего нового). Но в английском прилагательное не меняет форму. Так же и с else (ещё, другой): somebody else (кто-то другой), nothing else (больше ничего)."
+        ],
+        "words": [
+          "something",
+          "anybody",
+          "nobody",
+          "everybody",
+          "somewhere",
+          "everywhere",
+          "nothing",
+          "anything"
+        ],
+        "examples": [
+          {
+            "id": "a2-somebody-nobody-1",
+            "text": "I knocked, but nobody opened the door.",
+            "translation": "Я постучал, но никто не открыл дверь.",
+            "focus": "nobody",
+            "distractors": [
+              "anybody",
+              "not anybody"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-somebody-nobody-2",
+            "text": "I didn't see anybody at the party.",
+            "translation": "Я никого не видел на вечеринке.",
+            "focus": "anybody",
+            "distractors": [
+              "nobody",
+              "no one"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-somebody-nobody-3",
+            "text": "Everybody is waiting for you.",
+            "translation": "Все тебя ждут.",
+            "focus": "is",
+            "distractors": [
+              "are",
+              "were",
+              "am"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-somebody-nobody-4",
+            "text": "Let's go somewhere warm for our holiday this year.",
+            "translation": "Давай в этом году поедем в отпуск куда-нибудь, где тепло.",
+            "focus": "somewhere warm",
+            "distractors": [
+              "warm somewhere",
+              "somewhere warmly",
+              "warm anywhere"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-somebody-nobody-5",
+            "text": "I'm hungry. I'd like something to eat.",
+            "translation": "Я голоден. Я бы что-нибудь съел.",
+            "focus": "something",
+            "distractors": [
+              "anything",
+              "nothing",
+              "somewhere"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-somebody-nobody-6",
+            "text": "I've looked everywhere, but I can't find my phone.",
+            "translation": "Я везде искал, но не могу найти телефон.",
+            "focus": "everywhere",
+            "distractors": [
+              "anywhere",
+              "everything",
+              "nowhere"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-somebody-nobody-7",
+            "text": "There's nothing interesting on TV tonight.",
+            "translation": "Сегодня вечером по телевизору нет ничего интересного.",
+            "focus": "nothing interesting",
+            "distractors": [
+              "interesting nothing",
+              "nothing interested",
+              "anything interesting"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "myself, yourself и each other",
+      "lesson": {
+        "id": "a2-reflexive",
+        "level": "a2",
+        "title": "myself, yourself и each other: возвратные местоимения",
+        "summary": "Myself, yourself, himself и т. д. ставят, когда подлежащее и дополнение – один и тот же человек (I cut myself), или для выделения (I did it myself); by myself значит «один, сам». Each other значит «друг друга». Многие русские глаголы на -ся в английском без местоимения: relax, meet, hurry, worry.",
+        "pattern": [
+          "myself, yourself, himself, herself, itself, ourselves, yourselves, themselves",
+          "I cut myself. I did it myself. I live by myself (= один). They love each other.",
+          "без местоимения: relax, feel, meet, remember, hurry, sit down, get dressed"
+        ],
+        "body": [
+          "Возвратные местоимения оканчиваются на -self (единственное число) или -selves (множественное): myself, yourself (ты, вы об одном человеке), himself, herself, itself, ourselves, yourselves (вы о нескольких), themselves. По-русски для всех лиц есть одно «себя» или -ся, а в английском у каждого лица своё слово. Они нужны, когда дополнение – тот же человек, что и подлежащее: I cut myself (Я порезался), She taught herself Italian (Она сама выучила итальянский), Help yourselves! (Угощайтесь!), Enjoy yourself! (Хорошо проведи время!). Слов hisself и theirselves нет; правильно himself и themselves.",
+          "Ещё эти местоимения подчёркивают, что человек сделал что-то сам, без помощи, как русское «сам»: I painted the kitchen myself (Я сам покрасил кухню), Did you make this cake yourself? (Ты сам испёк этот торт?). By myself, by yourself и так далее значат «один, в одиночку»: She lives by herself (Она живёт одна), I don't like eating by myself (Я не люблю есть в одиночестве). Each other значит «друг друга», когда два человека или больше что-то делают по отношению друг к другу: They love each other (Они любят друг друга), We write to each other every week (Мы пишем друг другу каждую неделю). Сравните: They looked at themselves in the mirror (Они посмотрели на себя в зеркало, каждый на себя) и They looked at each other (Они посмотрели друг на друга). Здесь английский различает то же, что и русский.",
+          "Главная ловушка: многие русские глаголы на -ся или с «себя» в английском обходятся без местоимения. Это relax (расслабиться), feel (чувствовать себя), meet (встретиться), hurry (торопиться), sit down (садиться), get dressed (одеться), change (переодеться), worry (волноваться) и concentrate (сосредоточиться). Без местоимения и remember (помнить, вспоминать), как и по-русски. Значит, I feel tired (Я чувствую себя усталым), а не I feel myself tired, хотя русское «чувствую себя» подсказывает именно это; Let's meet at six (Давай встретимся в шесть), а не Let's meet us; Hurry up! (Поторопись!); Do you remember me? (Ты меня помнишь?). «Умываться» и «бриться» тоже обычно просто wash и shave: I washed and got dressed (Я умылся и оделся). С этими глаголами возвратное местоимение звучит неправильно или как минимум очень подчёркнуто."
+        ],
+        "words": [
+          "myself",
+          "yourself",
+          "himself",
+          "ourselves",
+          "themselves",
+          "relax",
+          "meet",
+          "remember",
+          "hurry"
+        ],
+        "examples": [
+          {
+            "id": "a2-reflexive-1",
+            "text": "Be careful with that knife. Don't cut yourself!",
+            "translation": "Осторожно с ножом. Не порежься!",
+            "focus": "yourself",
+            "distractors": [
+              "you",
+              "your",
+              "itself"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-2",
+            "text": "My son is only five, but he can get dressed by himself.",
+            "translation": "Моему сыну всего пять, но он уже умеет сам одеваться.",
+            "focus": "himself",
+            "distractors": [
+              "hisself",
+              "him",
+              "itself"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-3",
+            "text": "Let's meet outside the cinema at eight.",
+            "translation": "Давай встретимся у кинотеатра в восемь.",
+            "focus": "meet",
+            "distractors": [
+              "meet us",
+              "meet ourselves"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-4",
+            "text": "Anna and Tom phone each other every evening.",
+            "translation": "Анна и Том звонят друг другу каждый вечер.",
+            "focus": "each other",
+            "distractors": [
+              "themselves",
+              "theirselves"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-5",
+            "text": "Did you make this cake yourself? It's delicious!",
+            "translation": "Ты сам испёк этот торт? Очень вкусно!",
+            "focus": "yourself",
+            "distractors": [
+              "you",
+              "by you",
+              "your"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-6",
+            "text": "We really enjoyed ourselves at the wedding.",
+            "translation": "Мы отлично провели время на свадьбе.",
+            "focus": "ourselves",
+            "distractors": [
+              "us",
+              "ourself",
+              "ourselfs"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-7",
+            "text": "Hurry up, or we'll miss the train!",
+            "translation": "Поторопись, а то опоздаем на поезд!",
+            "focus": "Hurry up",
+            "distractors": [
+              "Hurry you up",
+              "Hurry yourself up"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-8",
+            "text": "I can't remember his name.",
+            "translation": "Не могу вспомнить, как его зовут.",
+            "focus": "remember",
+            "distractors": [
+              "remember me",
+              "remember myself",
+              "remind"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "Who called you? Who did you call? Вопросы к подлежащему",
+      "lesson": {
+        "id": "a2-subject-questions",
+        "level": "a2",
+        "title": "Who called you? Who did you call? Вопросы к подлежащему и к дополнению",
+        "summary": "Если who или what спрашивает о подлежащем, do не нужен и глагол сохраняет свою форму: Who lives here? What happened? Если вопрос к дополнению, нужен do, does или did: Who do you know here? Which и how many ведут себя так же.",
+        "pattern": [
+          "подлежащее: Who / What + глагол...? Who lives here? What happened?",
+          "дополнение: Who / What + do / does / did + подлежащее + начальная форма? Who did you call?",
+          "Which / How many так же: How many people came? How many people did you invite?"
+        ],
+        "body": [
+          "Обычно в английском вопросе в Present Simple и Past Simple нужен вспомогательный глагол do, does или did: What do you want? (Что ты хочешь?), Where did she go? (Куда она ушла?). Но есть важное исключение. Если who (кто) или what (что) само является подлежащим, то есть спрашивает о том, кто действует или с чем что-то происходит, do не нужен. Порядок слов тогда как в утвердительном предложении, и глагол стоит в обычной форме: Who lives here? (Кто здесь живёт?) Sarah lives here. What happened? (Что случилось?) Something terrible happened. Who wants a cup of tea? (Кто хочет чашку чая?). После who и what в роли подлежащего глагол стоит в единственном числе, то есть с -s в Present Simple, как и по-русски «кто знает»: Who knows the answer?, а не Who know. Who does live here? и What did happen? ошибочны, если только does или did не выделены голосом.",
+          "Если who или what спрашивает о дополнении, то есть о человеке или предмете, на который направлено действие, нужен, как обычно, do, does или did: Who did you call? (Кому ты звонил?) I called my brother. What did you see? (Что ты видел?), Who do you know here? (Кого ты здесь знаешь?). Сравните: Who called you? (Кто тебе звонил?) Anna called me; Who did you call? (Кому ты звонил?) I called Anna. По-русски разницу показывает падеж: «кто» или «кого, кому». В английском в обоих случаях стоит who, и только did и порядок слов показывают, что имеется в виду. Официальное whom (кого, кому) в обычной речи почти не слышно.",
+          "Which (который, какой) + существительное и how many (сколько) + существительное ведут себя так же. Как подлежащее, без do: Which bus goes to the airport? (Какой автобус идёт в аэропорт?), How many people came to the party? (Сколько человек пришло на вечеринку?). Как дополнение, с do: Which bus do you take? (На каком автобусе ты ездишь?), How many people did you invite? (Сколько человек ты пригласил?). Поэтому всегда спрашивайте себя: вопросительное слово обозначает того, кто действует? Тогда do не нужен."
+        ],
+        "words": [
+          "who",
+          "what",
+          "which",
+          "happen",
+          "live",
+          "call"
+        ],
+        "examples": [
+          {
+            "id": "a2-subject-questions-1",
+            "text": "Who lives in that big house on the corner?",
+            "translation": "Кто живёт в том большом доме на углу?",
+            "focus": "lives",
+            "distractors": [
+              "does live",
+              "live",
+              "living"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-2",
+            "text": "What happened to your arm?",
+            "translation": "Что у тебя с рукой?",
+            "focus": "happened",
+            "distractors": [
+              "did happen",
+              "did it happen",
+              "happen"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-3",
+            "text": "Who did you invite to your party?",
+            "translation": "Кого ты пригласил на свою вечеринку?",
+            "focus": "did you invite",
+            "distractors": [
+              "you invited",
+              "did you invited",
+              "you did invite"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-4",
+            "text": "Who told you about the new restaurant?",
+            "translation": "Кто тебе рассказал о новом ресторане?",
+            "focus": "told",
+            "distractors": [
+              "did tell",
+              "did you tell",
+              "tell"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-5",
+            "text": "Which train goes to Manchester?",
+            "translation": "Какой поезд идёт в Манчестер?",
+            "focus": "goes",
+            "distractors": [
+              "does go",
+              "go",
+              "does it go"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-6",
+            "text": "How many people came to the meeting?",
+            "translation": "Сколько человек пришло на совещание?",
+            "focus": "came",
+            "distractors": [
+              "did come",
+              "did they come",
+              "comes"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-7",
+            "text": "What do you usually have for breakfast?",
+            "translation": "Что ты обычно ешь на завтрак?",
+            "focus": "do",
+            "distractors": [
+              "does",
+              "are",
+              "is"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-8",
+            "text": "Who knows the answer?",
+            "translation": "Кто знает ответ?",
+            "focus": "knows",
+            "distractors": [
+              "know",
+              "does know",
+              "do know"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "too, enough и very",
+      "lesson": {
+        "id": "a2-too-enough",
+        "level": "a2",
+        "title": "too, enough и very: «слишком», «достаточно» и «очень»",
+        "summary": "Too значит «слишком» и говорит о проблеме (too expensive), very значит просто «очень». Enough стоит после прилагательного (old enough), но перед существительным (enough money). Too much и too many стоят перед существительными. После too и enough может идти for + человек или to + начальная форма.",
+        "pattern": [
+          "too + прилагательное: too hot (проблема); very + прилагательное: very hot (просто очень)",
+          "прилагательное + enough: old enough; enough + существительное: enough money",
+          "too much + неисчисляемое, too many + множественное число; too heavy for me to carry"
+        ],
+        "body": [
+          "Too значит «слишком», то есть больше, чем хорошо. Оно почти всегда говорит о проблеме: This coffee is too hot (Этот кофе слишком горячий), его невозможно пить. Very значит «очень» и говорит только, что признак выражен сильно, без всякой проблемы: This coffee is very hot (Этот кофе очень горячий), может быть, как раз как надо. Не путайте их, особенно когда хвалите: It was very nice (Было очень хорошо), а не It was too nice, потому что это значило бы «слишком хорошо» и звучит странно. Too в конце предложения – это другое слово и значит «тоже»: I'm tired too (Я тоже устал).",
+          "Enough (достаточно) стоит после прилагательного или наречия, но перед существительным. По-русски «достаточно» ставят перед прилагательным («достаточно взрослый»), поэтому русскоговорящие часто ошибаются: She isn't old enough to drive (Она ещё недостаточно взрослая, чтобы водить машину), а не enough old. You aren't speaking loudly enough (Ты говоришь недостаточно громко). Перед существительным порядок как в русском: We haven't got enough money (У нас недостаточно денег), Are there enough chairs? (Стульев хватит?). Not enough часто звучит мягче, чем too: The room isn't big enough (Комната недостаточно большая) вместо The room is too small (Комната слишком маленькая).",
+          "Перед существительным «слишком много» будет too much или too many, как у much и many: too much sugar (слишком много сахара), too much noise (слишком много шума), но too many people (слишком много людей), too many mistakes (слишком много ошибок). Без существительного: You eat too much (Ты слишком много ешь). После too и enough можно сказать, для кого это проблема и что можно или нельзя сделать: for + человек и to + начальная форма. The box is too heavy to carry (Коробка слишком тяжёлая, её не унести), This bag is too heavy for me to carry (Эта сумка для меня слишком тяжёлая, мне её не донести), The water is warm enough to swim in (Вода достаточно тёплая, чтобы купаться). Подлежащее в конце не повторяют местоимением it, хотя по-русски хочется сказать «чтобы его пить»: The tea is too hot to drink, а не too hot to drink it."
+        ],
+        "words": [
+          "too",
+          "enough",
+          "very",
+          "much",
+          "many"
+        ],
+        "examples": [
+          {
+            "id": "a2-too-enough-1",
+            "text": "I can't drink this tea. It's too hot.",
+            "translation": "Я не могу пить этот чай. Он слишком горячий.",
+            "focus": "too",
+            "distractors": [
+              "too much",
+              "enough",
+              "much"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-too-enough-2",
+            "text": "Thank you for dinner. It was very good.",
+            "translation": "Спасибо за ужин. Было очень вкусно.",
+            "focus": "very",
+            "distractors": [
+              "too",
+              "enough",
+              "too much"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-too-enough-3",
+            "text": "My little brother isn't old enough to go to school.",
+            "translation": "Мой младший брат ещё не дорос до школы.",
+            "focus": "old enough",
+            "distractors": [
+              "enough old",
+              "old too",
+              "very old"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-too-enough-4",
+            "text": "We haven't got enough chairs for everyone.",
+            "translation": "У нас не хватает стульев на всех.",
+            "focus": "enough chairs",
+            "distractors": [
+              "chairs enough",
+              "too chairs",
+              "very chairs"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-too-enough-5",
+            "text": "There were too many people on the bus.",
+            "translation": "В автобусе было слишком много людей.",
+            "focus": "many",
+            "distractors": [
+              "much",
+              "more",
+              "lot"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-too-enough-6",
+            "text": "Don't put too much salt in the soup.",
+            "translation": "Не клади в суп слишком много соли.",
+            "focus": "much",
+            "distractors": [
+              "many",
+              "lot",
+              "more"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-too-enough-7",
+            "text": "This suitcase is too heavy for me to carry.",
+            "translation": "Этот чемодан для меня слишком тяжёлый, мне его не донести.",
+            "focus": "for me",
+            "distractors": [
+              "me",
+              "to me",
+              "for I"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1990 @@
+{
+  "level": {
+    "id": "a1"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "语序：主语、动词、宾语",
+      "lesson": {
+        "id": "a1-word-order",
+        "level": "a1",
+        "title": "语序：主语、动词、宾语，不用“是”",
+        "summary": "马来语句子的语序和中文一样是主语、动词、宾语：Saya minum kopi。形容词或地点前面不用“是”（Dia penat，Saya di rumah），修饰语放在名词后面，时间词放在句首或句末。",
+        "pattern": [
+          "主语 + 动词 + 宾语：Saya minum kopi.",
+          "主语 + 形容词或地点，不用“是”：Dia penat. Saya di rumah.",
+          "时间词放在句首或句末：Esok saya bekerja. Saya bekerja esok."
+        ],
+        "body": [
+          "马来语的基本句子和中文一样，先说主语，再说动词，最后说宾语：Saya minum kopi（我喝咖啡），Ali membaca buku（阿里看书），Mereka suka nasi lemak（他们喜欢椰浆饭，一种用椰奶煮的米饭）。动词永远不变，不随人称和时间变化：minum（喝）用于“我”“你”“他们”，也用于昨天、今天和明天。这一点和中文一样，对你来说很容易。正因为动词没有变化，词序和以后要学的几个放在动词前的小词（如 sudah、sedang、akan，相当于“已经”“正在”“将要”）就成了马来语语法最主要的工具。",
+          "描述一个人或说明某物在哪里时，马来语不用“是”这样的动词，直接把主语和描述放在一起：Dia penat（他累了，字面是“他累”），Kopi ini panas（这杯咖啡很烫），Saya di rumah（我在家），Ibu di pejabat（妈妈在办公室）。这和中文很像：Saya di rumah 正好对应“我在家”，di 就相当于“在”。中文形容词前常加“很”（她很漂亮），马来语什么都不用加，Dia penat 就是完整的句子。在这里加一个表示“是”的词，是初学者最常见的错误之一：Dia ialah penat 是错的。地点前面你还会听到 ada（字面意思是“有”）：Ibu ada di pejabat（妈妈在办公室）。这样说没错，但不是必需的，而且 ada 绝不放在形容词前面。马来语有两个系词（像“是”一样把主语和后面的部分连起来的词）ialah 和 adalah，它们用在两个名词之间或正式书面语里，后面有专门的一课。",
+          "名词短语内部的顺序和中文相反：修饰的词放在名词后面。Rumah besar（大房子，字面是“房子大”），kopi panas（热咖啡）；表示所属时，所有者也放在后面：kereta saya（我的车，字面是“车我”），beg Siti（西蒂的包），中间不用“的”。这两点后面各有一课。时间词如 esok（明天）、semalam（昨天）、sekarang（现在）、hari ini（今天）位置比较自由，通常放在句子最前面或最后面，所以 Esok saya bekerja 和 Saya bekerja esok（我明天上班；bekerja，工作）都对。中文常把时间词放在主语后面（我明天上班）；马来语最常见的位置是句首或句末，绝不要放在动词和宾语之间。"
+        ],
+        "examples": [
+          {
+            "id": "a1-word-order-1",
+            "text": "Saya minum kopi setiap pagi.",
+            "translation": "我每天早上喝咖啡。",
+            "focus": "minum kopi",
+            "distractors": [
+              "kopi minum",
+              "adalah minum kopi"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-word-order-2",
+            "text": "Dia penat hari ini.",
+            "translation": "他今天很累。",
+            "focus": "Dia penat",
+            "distractors": [
+              "Dia ialah penat",
+              "Dia ada penat"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-word-order-3",
+            "text": "Saya di rumah sekarang.",
+            "translation": "我现在在家。",
+            "focus": "Saya di rumah",
+            "distractors": [
+              "Saya ialah di rumah",
+              "Saya rumah di"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-word-order-4",
+            "text": "Ali membaca buku di perpustakaan.",
+            "translation": "阿里在图书馆看书。",
+            "focus": "membaca buku",
+            "distractors": [
+              "buku membaca",
+              "ialah membaca buku"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-word-order-5",
+            "text": "Mereka ada rumah besar.",
+            "translation": "他们有一座大房子。",
+            "focus": "rumah besar",
+            "distractors": [
+              "besar rumah",
+              "rumah ialah besar"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-word-order-6",
+            "text": "Adik saya suka kucing.",
+            "translation": "我弟弟喜欢猫。",
+            "focus": "suka kucing",
+            "distractors": [
+              "kucing suka",
+              "ialah suka kucing"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-word-order-7",
+            "text": "Kopi ini panas.",
+            "translation": "这杯咖啡很烫。",
+            "focus": "panas",
+            "distractors": [
+              "ialah panas",
+              "ada panas"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "minum",
+          "penat",
+          "rumah",
+          "besar",
+          "esok",
+          "sekarang"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "人称代词：saya、awak、dia、kami、kita、mereka",
+      "lesson": {
+        "id": "a1-pronouns",
+        "level": "a1",
+        "title": "人称代词：saya、awak、dia、kami、kita、mereka",
+        "summary": "马来语代词区分礼貌程度，不区分性别：dia 既是“他”也是“她”。Saya 是最稳妥的“我”；“我们”有两个词，kami（不包括听话人）和 kita（包括听话人）；“你”有好几种说法，从礼貌的 anda 到随便的 engkau。",
+        "pattern": [
+          "我：saya（礼貌，稳妥），aku（好朋友、家人之间）",
+          "你：awak、kamu、anda（广告、表格），engkau 或 kau（随便）；他、她：dia、beliau",
+          "我们：kami（不包括你），kita（包括你）；他们：mereka"
+        ],
+        "body": [
+          "马来语代词的形式永远不变：saya 是“我”，放在名词后面又表示“我的”（buku saya，我的书），只是不用“的”。跟不太熟的人说话都用 saya，永远不会错。Aku 也是“我”，但只用于好朋友之间、对家里年纪小的人，以及歌曲和祈祷里。和 aku 配对的是 engkau，常缩成 kau（你）：Aku tunggu kau（我等你）。对陌生人或长辈用 aku 或 kau，听起来很没礼貌。",
+          "“你”在马来语里有好几个词，没有一个在所有场合都合适。Awak 是年龄相仿的人、同事和朋友之间日常用的“你”。Kamu 和它差不多，大人对孩子说话时和在东马来西亚用得多一些。Anda 礼貌但不带个人感情：广告、表格、标牌和说明书里常见（Sila tulis nama anda，请写下您的名字），电视上也听得到，但当面很少有人这么说。不要把 anda 当成中文的“您”：中文对长辈当面说“您”很自然，马来语对长辈和应该尊敬的人却不用这些词，而是用称谓或亲属称呼，这是下一课的内容。",
+          "Dia 既是“他”也是“她”。中文口语里“他”和“她”读音相同，书面上才分开；马来语连书面上也不分，要靠上下文判断。Beliau 是尊敬的“他”或“她”，用于不在场的重要人物或长者，比如部长、老师、知名作家（Beliau sedang menunggu，他正在等）。Ia 是“它”，书面上用于事物和动物；在较旧或正式的文章里也可以指人，但日常马来语指人要用 dia。Mereka 是“他们”，用于人。",
+          "马来语有两个“我们”，必须学会选择。Kami 是不包括听话人的“我们”：说话人和其他人，但不包括你。店员说 Maaf, kami sudah tutup（对不起，我们已经关门了），因为顾客不属于这家店。Kita 是包括听话人的“我们”，很像北方话里的“咱们”：Jom kita makan（来，咱们吃饭吧；jom 是口语）是在邀请对方。中文的“我们”两种意思都可以，马来语却要分清。马来西亚人随便说话时有时用 kita 代替 kami，但你最好学会区分：用对了，听起来既有教养又清楚。"
+        ],
+        "examples": [
+          {
+            "id": "a1-pronouns-1",
+            "text": "Jom kita makan dulu.",
+            "translation": "来，咱们先吃饭吧。",
+            "focus": "kita",
+            "distractors": [
+              "kami",
+              "mereka"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-2",
+            "text": "Maaf, kami sudah tutup.",
+            "translation": "对不起，我们已经关门了。",
+            "focus": "kami",
+            "distractors": [
+              "kita",
+              "aku"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-3",
+            "text": "Ini Aminah. Dia kawan saya.",
+            "translation": "这是阿米娜。她是我的朋友。",
+            "focus": "Dia",
+            "distractors": [
+              "Mereka",
+              "Kami"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-4",
+            "text": "Aku tunggu kau di kedai.",
+            "translation": "我在店里等你。",
+            "focus": "kau",
+            "distractors": [
+              "anda",
+              "aku"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-5",
+            "text": "Ali dan Siti pelajar. Mereka tinggal di Pulau Pinang.",
+            "translation": "阿里和西蒂是学生。他们住在槟城。",
+            "focus": "Mereka",
+            "distractors": [
+              "Dia",
+              "Beliau"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-6",
+            "text": "Datuk Hashim sudah tiba. Beliau sedang menunggu di bilik mesyuarat.",
+            "translation": "拿督哈希姆已经到了。他正在会议室等着。",
+            "focus": "Beliau",
+            "distractors": [
+              "Aku",
+              "Mereka"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-pronouns-7",
+            "text": "Sila tulis nama anda di sini.",
+            "translation": "请在这里写下您的名字。",
+            "focus": "anda",
+            "distractors": [
+              "engkau",
+              "aku"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "saya",
+          "aku",
+          "awak",
+          "kamu",
+          "anda",
+          "engkau",
+          "dia",
+          "ia",
+          "beliau",
+          "kami",
+          "kita",
+          "mereka"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "怎么说“你”：名字、称谓和亲属称呼",
+      "lesson": {
+        "id": "a1-address",
+        "level": "a1",
+        "title": "怎么说“你”：名字、称谓和亲属称呼",
+        "summary": "马来西亚人常常避免直接说“你”，而是用 encik、puan 这样的称谓，用 abang、mak cik 这样的亲属称呼，或者直接叫名字。这是对长辈和陌生人说话的礼貌方式。",
+        "pattern": [
+          "用称谓或亲属称呼代替“你”：Encik nak minum apa? Mak cik apa khabar?",
+          "也用同一个词代替“我”：Kakak pergi dulu（我先走了，姐姐说的）",
+          "anda：广告、表格和标牌，不用于当面说话"
+        ],
+        "body": [
+          "对长辈、顾客或陌生人说话，awak 和 kamu 显得太随便，engkau 更是没礼貌。马来西亚人的做法是用称谓、亲属称呼或名字来称呼对方，而且在整句话里都用这个词代替“你”：Encik nak minum apa?（先生，您想喝点什么？字面是“先生要喝什么”；nak 是 hendak（想要）的口语形式），Puan Lim, ini dokumen puan（林女士，这是您的文件，字面是“这是女士的文件”）。中文也会叫“阿姨”“大哥”，但接下来通常还是说“你”或“您”；马来语则一直用称呼本身，不换成代词。",
+          "最先要学的称谓是：encik（先生）称男子，puan（女士、太太）称已婚或年长的女子，cik（小姐）称年轻或未婚的女子，tuan（先生，更郑重）称有地位的男子，或用于非常正式的服务用语。它们可以放在名字前面（Encik Ahmad、Puan Lim、Cik Aina），也可以单独用作礼貌的“你”。亲属称呼用法相同，而且更亲切：abang（哥哥）称比你大一点的年轻男子，kakak 或 kak（姐姐）称年轻女子，adik（弟弟、妹妹）称小孩或明显比你小的人，pak cik（叔叔、伯伯）和 mak cik（阿姨）称和你父母年纪相仿的人。这和中文管陌生人叫“阿姨”“大哥”很像：在市场摊位上说 Mak cik, berapa harga pisang ini?（阿姨，这些香蕉多少钱？）既礼貌又亲切，并不表示你们是亲戚。",
+          "说话人也会用这些词或自己的名字来代替“我”。姐姐对弟弟说 Adik nak ikut kakak?（你要跟我去吗？），这里 adik 是“你”，kakak 是“我”。中文里也有类似的说法，比如姐姐对弟弟说“姐姐带你去”。朋友之间也可以用名字代替“你”：Siti nak pergi mana?（西蒂，你要去哪儿？）。最后，anda 是广告、表格、标牌和广播里礼貌的“你”，是写给所有人看的：Dapatkan telefon bimbit anda hari ini（今天就来买您的手机）。当面交谈时，请用称谓或亲属称呼。"
+        ],
+        "examples": [
+          {
+            "id": "a1-address-1",
+            "text": "Encik nak minum apa?",
+            "translation": "先生，您想喝点什么？",
+            "focus": "Encik",
+            "distractors": [
+              "Kau",
+              "Aku"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-address-2",
+            "text": "Mak cik, berapa harga pisang ini?",
+            "translation": "阿姨，这些香蕉多少钱？",
+            "focus": "Mak cik",
+            "distractors": [
+              "Awak",
+              "Engkau"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-address-3",
+            "text": "Puan Lim, ini dokumen puan.",
+            "translation": "林女士，这是您的文件。",
+            "focus": "puan",
+            "distractors": [
+              "kamu",
+              "engkau"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-address-4",
+            "text": "Adik nak ikut kakak ke pasar?",
+            "translation": "你要跟我一起去市场吗？（姐姐对弟弟或妹妹说）",
+            "focus": "kakak",
+            "distractors": [
+              "adik",
+              "kamu"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-address-5",
+            "text": "Ini baki cik, ya.",
+            "translation": "小姐，这是找您的零钱。",
+            "focus": "cik",
+            "distractors": [
+              "engkau",
+              "aku"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-address-6",
+            "text": "Abang, satu teh tarik, ya.",
+            "translation": "大哥，来一杯拉茶。（对摊位上的年轻男子说）",
+            "focus": "Abang",
+            "distractors": [
+              "Engkau",
+              "Aku"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-address-7",
+            "text": "Dapatkan telefon bimbit baharu anda hari ini!",
+            "translation": "今天就来买您的新手机！",
+            "focus": "anda",
+            "distractors": [
+              "engkau",
+              "aku"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "encik",
+          "puan",
+          "cik",
+          "tuan",
+          "abang",
+          "kakak",
+          "adik",
+          "pak cik",
+          "mak cik",
+          "anda"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "连接名词：ialah 和 adalah",
+      "lesson": {
+        "id": "a1-ialah-adalah",
+        "level": "a1",
+        "title": "系词：ialah 和 adalah",
+        "summary": "Ialah 把主语和名词短语连起来（Kuala Lumpur ialah ibu negara Malaysia），有点像书面的“是”；adalah 在正式书面语里用在形容词和说明前面。日常口语里两个词通常都省略：Dia guru。",
+        "pattern": [
+          "主语 + ialah + 名词短语：Ini ialah buku saya.（正式）",
+          "主语 + adalah + 形容词或说明：Keputusannya adalah baik.（正式书面语）",
+          "口语：不用连接词：Dia guru. Rumah itu besar."
+        ],
+        "body": [
+          "你已经知道马来语不需要“是”：Dia penat（他累了），Saya di rumah（我在家）。描述部分是名词时，比如“他是老师”，日常马来语同样只把两部分并排放：Dia guru（他是老师），Ini kereta saya（这是我的车）。中文这里必须说“是”，马来语口语却可以不说。不过在认真的说话和书面语里，两个名词之间常放一个系词 ialah（系词就是像“是”这样把主语和后面的部分连起来的词）：Kuala Lumpur ialah ibu negara Malaysia（吉隆坡是马来西亚的首都），Encik Rahman ialah pengurus syarikat ini（拉赫曼先生是这家公司的经理）。用 ialah 让句子听起来清楚，带有下定义的味道，像课本或新闻报道。",
+          "Adalah 是 ialah 的正式搭档。学校语法规定 ialah 用在名词短语前，adalah 用在形容词或介词短语前，尤其在书面语里：Keputusan peperiksaan itu adalah baik（那次考试的成绩很好），Hadiah ini adalah untuk ibu saya（这份礼物是给我妈妈的）。实际的文章里你也会看到 adalah 用在名词前；这很常见，但名词前用 ialah 更稳妥。",
+          "所以 ialah 和 adalah 并不等于中文的“是”，不能见到“是”就用。Ialah 绝不放在形容词前：Rumah itu ialah besar 是错的。这两个词都不放在动词或 tidak 前面：Saya adalah suka kopi 和 Dia adalah tidak datang 都是错的。中文里“我是喜欢咖啡”只用来强调，马来语这样说却是错误。口语里形容词前两个词都不用：说 Kawan saya baik sangat（我的朋友人很好），不要说 Kawan saya adalah baik sangat，那听起来像翻译得很差的信。给初学者一条简单的规则：说话时都不用；写东西时，两个名词之间用 ialah，adalah 留给正式的陈述。"
+        ],
+        "examples": [
+          {
+            "id": "a1-ialah-adalah-1",
+            "text": "Kuala Lumpur ialah ibu negara Malaysia.",
+            "translation": "吉隆坡是马来西亚的首都。",
+            "focus": "ialah",
+            "distractors": [
+              "ada",
+              "sangat"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ialah-adalah-2",
+            "text": "Keputusan peperiksaan itu adalah baik.",
+            "translation": "那次考试的成绩很好。",
+            "focus": "adalah",
+            "distractors": [
+              "ialah",
+              "ada"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ialah-adalah-3",
+            "text": "Encik Rahman ialah pengurus syarikat ini.",
+            "translation": "拉赫曼先生是这家公司的经理。",
+            "focus": "ialah",
+            "distractors": [
+              "sangat",
+              "di"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ialah-adalah-4",
+            "text": "Kawan saya baik sangat.",
+            "translation": "我的朋友人非常好。",
+            "focus": "baik sangat",
+            "distractors": [
+              "ialah baik sangat",
+              "ada baik sangat"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ialah-adalah-5",
+            "text": "Hadiah ini adalah untuk ibu saya.",
+            "translation": "这份礼物是给我妈妈的。",
+            "focus": "adalah",
+            "distractors": [
+              "ialah",
+              "sangat"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ialah-adalah-6",
+            "text": "Bahasa Melayu ialah bahasa rasmi Malaysia.",
+            "translation": "马来语是马来西亚的官方语言。",
+            "focus": "ialah",
+            "distractors": [
+              "sangat",
+              "dengan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ialah",
+          "adalah",
+          "guru",
+          "ibu negara"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "否定：tidak 和 bukan",
+      "lesson": {
+        "id": "a1-negation",
+        "level": "a1",
+        "title": "否定：tidak 和 bukan",
+        "summary": "马来语有两个否定词。Tidak（口语 tak）放在动词和形容词前，相当于“不”“没”：Saya tidak suka durian。Bukan 放在名词和代词前，相当于“不是”：Itu bukan kereta saya。Bukan 还用于对比，放在句末表示“……，对吧？”：..., bukan?",
+        "pattern": [
+          "tidak（tak）+ 动词或形容词：Saya tidak suka. Hari ini tak panas.",
+          "bukan + 名词或代词：Itu bukan kereta saya. Bukan saya!",
+          "bukan X, tetapi Y（不是 X，而是 Y）；句末反问：Awak orang Malaysia, bukan?"
+        ],
+        "body": [
+          "否定动词或形容词时，在前面加 tidak：Saya tidak suka durian（我不喜欢榴莲），Hari ini tidak panas（今天不热），Dia tidak datang（他没来）。中文要分“不”和“没”，马来语都用 tidak，过去的事也一样：Dia tak datang semalam（他昨天没来）。只有“还没（有）”要用 belum：Dia belum datang（他还没来），是非问句一课还会讲到。日常口语里 tidak 几乎总是缩成 tak：Saya tak tahu（我不知道）。聊天和短信里用 tak 没问题，正式的文字要写 tidak。",
+          "否定名词或代词用 bukan：Itu bukan kereta saya（那不是我的车），Saya bukan guru（我不是老师），Bukan saya!（不是我！）。这很好记：bukan 差不多就是中文的“不是”，tidak 就是“不”或“没”。所以先看后面跟的是什么：动作或性质用 tidak，事物或人用 bukan。把两个词用反，说成 tidak kereta 或 bukan suka，是初学者的典型错误。",
+          "Bukan 也用来纠正，表示“不是这个，而是那个”，句型是 bukan ... tetapi ...（不是……而是……），口语里 tetapi 说成 tapi：Saya bukan guru, tetapi pelajar（我不是老师，而是学生）。这时 bukan 甚至可以放在形容词或动词前面，因为它纠正的是一个词，而不是简单的否定：Dia bukan malas, tetapi penat（他不是懒，而是累了），和中文的“不是……而是……”一样。最后，bukan 放在句末，是在请对方确认，相当于“……，不是吗？”“……，对吧？”：Awak orang Malaysia, bukan?（你是马来西亚人，对吧？）。口语里缩成 kan：Esok cuti, kan?（明天放假，对吧？）。"
+        ],
+        "examples": [
+          {
+            "id": "a1-negation-1",
+            "text": "Saya tidak suka durian.",
+            "translation": "我不喜欢榴莲。",
+            "focus": "tidak",
+            "distractors": [
+              "bukan",
+              "jangan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-negation-2",
+            "text": "Itu bukan kereta saya.",
+            "translation": "那不是我的车。",
+            "focus": "bukan",
+            "distractors": [
+              "tidak",
+              "tak"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-negation-3",
+            "text": "Dia tak datang semalam.",
+            "translation": "他昨天没来。",
+            "focus": "tak",
+            "distractors": [
+              "bukan",
+              "jangan"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-negation-4",
+            "text": "Hari ini tidak panas.",
+            "translation": "今天不热。",
+            "focus": "tidak",
+            "distractors": [
+              "bukan",
+              "jangan"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-negation-5",
+            "text": "Saya bukan guru, tetapi pelajar.",
+            "translation": "我不是老师，而是学生。",
+            "focus": "bukan",
+            "distractors": [
+              "tidak",
+              "tak"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-negation-6",
+            "text": "Dia bukan malas, tetapi penat.",
+            "translation": "他不是懒，是累了。",
+            "focus": "bukan",
+            "distractors": [
+              "jangan",
+              "belum"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-negation-7",
+            "text": "Awak orang Malaysia, bukan?",
+            "translation": "你是马来西亚人，对吧？",
+            "focus": "bukan",
+            "distractors": [
+              "tidak",
+              "belum"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "tidak",
+          "tak",
+          "bukan",
+          "tetapi",
+          "tapi",
+          "kan"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "是非问句",
+      "lesson": {
+        "id": "a1-yes-no",
+        "level": "a1",
+        "title": "是非问句：升调、adakah 和 -kah",
+        "summary": "口语里，是非问句常常就是用升调说出的陈述句：Awak dah makan? 正式马来语在句首加 adakah，或在所问的词后加 -kah。回答用 ya、tidak、bukan、sudah 或 belum。",
+        "pattern": [
+          "口语：陈述句 + 升调：Awak dah makan?",
+          "正式：Adakah + 陈述句，或所问的词 + -kah：Diakah yang datang?",
+          "回答：ya，tidak（tak），bukan（对名词），sudah，belum（还没）"
+        ],
+        "body": [
+          "马来语最简单的是非问句，就是把陈述句的句尾语调往上扬：Awak sudah makan?（你吃饭了吗？），Ini bas ke KLCC?（这是去 KLCC 的巴士吗？）。词序和陈述句完全一样。中文一般在句末加“吗”，马来语口语连这样的词都不需要，只靠语调。马来语没有声调，句末上扬的语调就是疑问的信号。这是日常对话里最常听到的问法。",
+          "在认真的说话和书面语里，是非问句以 adakah（字面意思大致是“是否”）开头：Adakah awak sudah makan? Adakah kedai itu buka pada hari Ahad?（那家店星期天开门吗？）。注意它放在句首，而不是像“吗”那样放在句末。这里不要用 apakah：apakah 是正式的“什么”，马来西亚的学校语法认为用 apakah 提是非问句是错的，虽然你在印尼语和歌词里会遇到。Adakah 由 ada（有、在）加表示疑问的语气词 -kah 组成。-kah 也可以直接加在你要问的那个词后面，并把这个词移到句首：Diakah yang menelefon saya semalam?（昨天给我打电话的是他吗？），Mahalkah harga rumah di sini?（这里的房价贵吗？）。-kah 要和前面的词连写，属于正式或文学的风格。",
+          "回答时，马来语没有一个通用的“不”。中文也常常重复问句里的词来回答（“有吗？”“有。”“吃了吗？”“还没。”），马来语的思路很像。Ya 是“是、对”。对动作或性质的问题说“不”，用 tidak 或 tak；对名词的问题用 bukan：Dia orang Jepun? Bukan, dia orang Korea（她是日本人吗？不是，她是韩国人）。带 sudah（已经；口语 dah）的问题，用 sudah（是的，已经……了）或 belum（还没）回答，绝不用 tidak：Awak sudah makan? Belum（你吃饭了吗？还没）。belum 正好对应中文的“还没”。马来西亚人也常常重复关键词来回答：Ada? Ada（有吗？有）。陈述句后面加 bukan，口语里加 kan，是在请对方表示同意：Esok cuti, kan?（明天放假，对吧？）。"
+        ],
+        "examples": [
+          {
+            "id": "a1-yes-no-1",
+            "text": "Adakah awak sudah makan?",
+            "translation": "你吃饭了吗？",
+            "focus": "Adakah",
+            "distractors": [
+              "Apakah",
+              "Siapakah"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-yes-no-2",
+            "text": "Awak sudah makan? Belum, sekejap lagi.",
+            "translation": "你吃饭了吗？还没，等一下就吃。",
+            "focus": "Belum",
+            "distractors": [
+              "Bukan",
+              "Ya"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-yes-no-3",
+            "text": "Dia orang Jepun? Bukan, dia orang Korea.",
+            "translation": "她是日本人吗？不是，她是韩国人。",
+            "focus": "Bukan",
+            "distractors": [
+              "Belum",
+              "Sudah"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-yes-no-4",
+            "text": "Diakah yang menelefon saya semalam?",
+            "translation": "昨天给我打电话的是他吗？",
+            "focus": "Diakah",
+            "distractors": [
+              "Bilakah",
+              "Apakah"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-yes-no-5",
+            "text": "Mahalkah harga rumah di sini?",
+            "translation": "这里的房价贵吗？",
+            "focus": "Mahalkah",
+            "distractors": [
+              "Mahal-kah",
+              "Kahmahal"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-yes-no-6",
+            "text": "Awak sudah siap? Sudah, jom pergi.",
+            "translation": "你准备好了吗？好了，走吧。",
+            "focus": "Sudah",
+            "distractors": [
+              "Belum",
+              "Bukan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-yes-no-7",
+            "text": "Adakah ini bas ke KLCC? Ya, naiklah.",
+            "translation": "这是去 KLCC 的巴士吗？是的，上车吧。",
+            "focus": "Ya",
+            "distractors": [
+              "Belum",
+              "Bukan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-yes-no-8",
+            "text": "Esok cuti, kan?",
+            "translation": "明天放假，对吧？",
+            "focus": "kan",
+            "distractors": [
+              "kah",
+              "lah"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "adakah",
+          "ya",
+          "tidak",
+          "bukan",
+          "sudah",
+          "dah",
+          "belum",
+          "kan"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "疑问词：apa、siapa、bila、kenapa、bagaimana、berapa",
+      "lesson": {
+        "id": "a1-question-words",
+        "level": "a1",
+        "title": "疑问词：apa、siapa、bila、kenapa、bagaimana、berapa",
+        "summary": "马来语的疑问词有 apa（什么）、siapa（谁）、bila（什么时候）、kenapa 或 mengapa（为什么）、bagaimana 或口语 macam mana（怎么、怎么样）、berapa（多少、几）和 yang mana（哪个）。它们可以放在句首，也可以留在答案的位置上。",
+        "pattern": [
+          "apa，siapa，bila，kenapa（mengapa），bagaimana（macam mana），berapa，yang mana",
+          "放在句首：Bila awak balik? 或放在答案的位置：Awak balik bila?",
+          "berapa + 名词：berapa harga，berapa orang"
+        ],
+        "body": [
+          "Apa 是“什么”：Apa ini?（这是什么？），Awak nak makan apa?（你想吃什么？）。Siapa 是“谁”，用于人：Siapa lelaki itu?（那个男人是谁？）。问名字时，马来西亚人既说 Apa nama awak? 也说 Siapa nama awak?；学校语法更喜欢 siapa，因为名字属于人。Bila 问“什么时候”：Bila awak balik ke kampung?（你什么时候回老家？）。Kenapa 是日常口语的“为什么”，mengapa 意思相同，但更正式：Kenapa awak lambat?（你为什么迟到？）。",
+          "Bagaimana 是“怎么、怎么样”，问方式或状况：Bagaimana keadaan ibu awak?（你妈妈怎么样？）。口语里常说 macam mana：Macam mana nak pergi ke stesen?（去车站怎么走？）。Berapa 问“多少”或“几”，放在名词前面：Berapa harga baju ini?（这件衣服多少钱？），Awak ada berapa orang anak?（你有几个孩子？），这里的 orang 是人的量词，就像“几个孩子”里的“个”。Yang mana 是“哪个”，用于从眼前的东西里挑选：Kereta awak yang mana?（哪辆车是你的？）。",
+          "马来语的疑问词不一定要放在句首。可以放在句首，这是书面语常用的说法；也可以放在答案所在的位置，这在口语里非常常见。后一种和中文一样：中文说“你什么时候回去？”，疑问词就留在原位。所以 Bila awak balik? 和 Awak balik bila? 都是“你什么时候回去？”，Apa nama awak? 和 Nama awak apa? 都是问对方叫什么名字。带疑问词的问句句末语调下降，和是非问句不同。正式书面语里疑问词常加 -kah：Siapakah、Apakah、Bilakah，你会在标牌和课本里看到。"
+        ],
+        "examples": [
+          {
+            "id": "a1-question-words-1",
+            "text": "Apa nama awak?",
+            "translation": "你叫什么名字？",
+            "focus": "Apa",
+            "distractors": [
+              "Bila",
+              "Berapa"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-2",
+            "text": "Siapa lelaki itu?",
+            "translation": "那个男人是谁？",
+            "focus": "Siapa",
+            "distractors": [
+              "Apa",
+              "Bila"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-3",
+            "text": "Bila awak balik ke kampung?",
+            "translation": "你什么时候回老家？",
+            "focus": "Bila",
+            "distractors": [
+              "Berapa",
+              "Siapa"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-4",
+            "text": "Kenapa awak lambat?",
+            "translation": "你为什么迟到？",
+            "focus": "Kenapa",
+            "distractors": [
+              "Siapa",
+              "Berapa"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-5",
+            "text": "Berapa harga baju ini?",
+            "translation": "这件衣服多少钱？",
+            "focus": "Berapa",
+            "distractors": [
+              "Bila",
+              "Siapa"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-6",
+            "text": "Awak ada berapa orang anak?",
+            "translation": "你有几个孩子？",
+            "focus": "berapa",
+            "distractors": [
+              "bila",
+              "siapa"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-7",
+            "text": "Bagaimana keadaan ibu awak?",
+            "translation": "你妈妈怎么样？",
+            "focus": "Bagaimana",
+            "distractors": [
+              "Berapa",
+              "Siapa"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-8",
+            "text": "Kereta awak yang mana?",
+            "translation": "哪辆车是你的？",
+            "focus": "yang mana",
+            "distractors": [
+              "siapa",
+              "bila"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "apa",
+          "siapa",
+          "bila",
+          "kenapa",
+          "mengapa",
+          "bagaimana",
+          "macam mana",
+          "berapa",
+          "yang mana"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "哪里：di mana、ke mana、dari mana",
+      "lesson": {
+        "id": "a1-where",
+        "level": "a1",
+        "title": "哪里：di mana、ke mana、dari mana",
+        "summary": "Mana 是“哪里”，前面加上表示地点的介词：di mana（在哪里），ke mana（去哪里），dari mana（从哪里）。口语里 di mana 常说成 kat mana。Awak dari mana? 问对方是哪里人。",
+        "pattern": [
+          "di mana：在哪里；ke mana：去哪里；dari mana：从哪里",
+          "口语：kat mana（= di mana），pergi mana（= pergi ke mana）",
+          "Awak dari mana? Saya dari Ipoh."
+        ],
+        "body": [
+          "马来语问地点时，用 mana 加上回答里也会用的那个介词，这和中文“在哪儿”“去哪儿”“从哪儿”的思路一样。Di 是“在”，所以 di mana 问所在的位置：Awak tinggal di mana?（你住在哪里？），Saya tinggal di Ipoh（我住在怡保）。Ke 是“到、去”，所以 ke mana 问目的地：Awak nak pergi ke mana?（你要去哪里？nak 是 hendak 的口语，意思是“要、想”），Saya nak pergi ke pasar（我要去市场）。Dari 是“从”，所以 dari mana 问起点：Bas ini datang dari mana?（这辆巴士从哪里来？）。",
+          "最常见的错误是动作动词配 di mana：pergi（去）、datang（来）、balik（回去、回家）这类动词要用 ke mana 或 dari mana。Ke mana mereka pergi semalam?（他们昨天去哪里了？），不说 Di mana mereka pergi。想一想中文：问去向时你会说“去哪儿”，不会说“在哪儿去”。和其他疑问词一样，这些词组可以放在句首，也可以放在句末：Di mana tandas? 和 Tandas di mana?（厕所在哪里？）都可以。",
+          "Awak dari mana?（你是哪里人？）是询问家乡或国家的常用说法，回答是 Saya dari Melaka 或 Saya dari China。同一个问题也可以是“你刚从哪里来？”，要看情境。更正式的说法 berasal dari mana（berasal，来自、出身）只问对方原本是哪里人：Awak berasal dari mana? 马来西亚的日常口语里 di 常换成 kat：Kau kat mana sekarang?（你现在在哪儿？），pergi 后面的 ke 也常省掉：Nak pergi mana?（要去哪儿？）。这些说法跟朋友用；写的时候用 di mana 和 ke mana。"
+        ],
+        "examples": [
+          {
+            "id": "a1-where-1",
+            "text": "Awak tinggal di mana?",
+            "translation": "你住在哪里？",
+            "focus": "di mana",
+            "distractors": [
+              "ke mana",
+              "dari mana"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-where-2",
+            "text": "Awak nak pergi ke mana?",
+            "translation": "你要去哪里？",
+            "focus": "ke mana",
+            "distractors": [
+              "di mana",
+              "dari mana"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-where-3",
+            "text": "Awak berasal dari mana?",
+            "translation": "你原本是哪里人？",
+            "focus": "dari mana",
+            "distractors": [
+              "ke mana",
+              "di mana"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-where-4",
+            "text": "Tandas di mana?",
+            "translation": "厕所在哪里？",
+            "focus": "di mana",
+            "distractors": [
+              "ke mana",
+              "dari mana"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-where-5",
+            "text": "Rumah awak kat mana?",
+            "translation": "你家在哪儿？",
+            "focus": "kat mana",
+            "distractors": [
+              "ke mana",
+              "dari mana"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-where-6",
+            "text": "Bas ini datang dari mana?",
+            "translation": "这辆巴士从哪里来？",
+            "focus": "dari mana",
+            "distractors": [
+              "di mana",
+              "ke mana"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-where-7",
+            "text": "Ke mana mereka pergi semalam?",
+            "translation": "他们昨天去哪里了？",
+            "focus": "Ke mana",
+            "distractors": [
+              "Di mana",
+              "Dari mana"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "mana",
+          "di",
+          "ke",
+          "dari",
+          "kat",
+          "pergi",
+          "datang"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "名词没有复数词尾：马来语怎么表示“多”",
+      "lesson": {
+        "id": "a1-plural",
+        "level": "a1",
+        "title": "名词没有复数词尾：马来语怎么表示一个和多个",
+        "summary": "马来语名词没有复数词尾：buku 可以是一本书，也可以是很多书。数词和 banyak、semua、beberapa、para 表示不止一个。重叠（buku-buku）也表示复数，但只在没有别的词表示复数时用：数词和 semua 后面绝不重叠。",
+        "pattern": [
+          "名词单独用：buku = 一本书或很多书，由上下文决定",
+          "dua、banyak、semua、beberapa、para + 名词，不重叠：semua pelajar",
+          "没有别的词表示复数时才重叠：buku-buku itu（那些书）"
+        ],
+        "body": [
+          "马来语名词不管一个还是多个，形式都一样：buku 可以是“一本书”“这本书”“书”“这些书”。这一点和中文很像，中文的“书”也不分单复数。说马来语的人很少觉得需要说清楚，情境通常就够了：Saya beli buku（我买了书，一本或几本）。数量重要时，就在名词前加数词或表示数量的词：dua anak（两个孩子），banyak kereta（很多车），semua pelajar（所有学生），beberapa kawan（几个朋友）。正式语言里，para 放在表示一群人的名词前：para pelajar（同学们），para hadirin（各位来宾），有点像中文的“各位”。",
+          "另一种表示复数的方法是把名词重叠，中间加连字符：buku-buku、kucing-kucing。想强调数量不止一个、又没有别的词表示时才用：Buku-buku itu di atas meja（那些书在桌子上）。名词前已经有数词或数量词时，不要再重叠：说 dua anak，不说 dua anak-anak；说 semua pelajar，不说 semua pelajar-pelajar。那等于把复数说了两遍，马来语老师会判错，虽然你有时会听到。这和中文的“们”很像：中文说“三个学生”，不说“三个学生们”。",
+          "重叠并没有你想象的那么常用。日常口语里，大多数复数名词就用单个形式。有些重叠词还有自己的特殊意思：kanak-kanak（孩子、儿童）和 rama-rama（蝴蝶）只有重叠形式，还有些重叠词表示“各种各样的”。现在只要记住简单的规则：一个和多个用同一个词；数量重要时加数词或数量词；只有在没有别的词表示复数时才重叠。"
+        ],
+        "examples": [
+          {
+            "id": "a1-plural-1",
+            "text": "Dia ada dua orang anak.",
+            "translation": "她有两个孩子。",
+            "focus": "anak",
+            "distractors": [
+              "anak-anak",
+              "anaks"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-2",
+            "text": "Semua pelajar sudah datang.",
+            "translation": "所有学生都来了。",
+            "focus": "pelajar",
+            "distractors": [
+              "pelajar-pelajar",
+              "pelajars"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-3",
+            "text": "Banyak kereta di jalan hari ini.",
+            "translation": "今天路上车很多。",
+            "focus": "kereta",
+            "distractors": [
+              "kereta-kereta",
+              "keretas"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-4",
+            "text": "Beberapa kawan saya tinggal di Johor.",
+            "translation": "我的几个朋友住在柔佛。",
+            "focus": "kawan",
+            "distractors": [
+              "kawan-kawan",
+              "kawans"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-5",
+            "text": "Para pelajar diminta berkumpul di dewan.",
+            "translation": "请同学们到礼堂集合。",
+            "focus": "Para",
+            "distractors": [
+              "Seorang",
+              "Sebuah"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-6",
+            "text": "Buku-buku itu di atas meja.",
+            "translation": "那些书在桌子上。",
+            "focus": "Buku-buku",
+            "distractors": [
+              "Dua buku-buku",
+              "Banyak buku-buku"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "banyak",
+          "semua",
+          "beberapa",
+          "para",
+          "buku",
+          "pelajar"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "数字：satu、dua、tiga 和 se-",
+      "lesson": {
+        "id": "a1-numbers",
+        "level": "a1",
+        "title": "数字：satu、dua、tiga、belas、puluh 和 se-",
+        "summary": "马来语数字像积木一样组合：satu 到 sembilan，再加 belas（十几）、puluh（十）、ratus（百）、ribu（千）和 juta（百万）。表示一个十、一个百、一个千时，satu 要换成 se-：sepuluh、seratus、seribu。",
+        "pattern": [
+          "0 kosong，1 satu，2 dua，3 tiga，4 empat，5 lima，6 enam，7 tujuh，8 lapan，9 sembilan，10 sepuluh",
+          "11 sebelas，13 tiga belas，20 dua puluh，25 dua puluh lima，100 seratus，300 tiga ratus",
+          "1000 seribu，2000 dua ribu，1 000 000 sejuta；RM2.50 dua ringgit lima puluh sen"
+        ],
+        "body": [
+          "一到九是 satu、dua、tiga、empat、lima、enam、tujuh、lapan、sembilan。Lapan（八）是马来西亚的说法，印尼语说 delapan。零在日常生活里说 kosong（字面意思是“空”），数学和正式场合说 sifar。电话号码一位一位地读，通常分成几小组，0 读作 kosong：kosong satu dua, tiga empat lima（012-345）。",
+          "大一点的数字由几个词组成，构造和中文很接近。Belas 构成十几：sebelas（11），dua belas（12），tiga belas（13）。Puluh 表示“几十”：dua puluh（20，就像“二十”），tiga puluh（30），个位数跟在后面：dua puluh lima（25），sembilan puluh sembilan（99）。Ratus 是百，ribu 是千，juta 是百万，倍数总是放在前面：tiga ratus（300），lima ribu（5000），dua juta（200 万）。长数字的读法顺序和中文一样：seribu dua ratus tiga puluh（1230）。中间有空位时，中文要说“零”（一百零五），马来语什么都不加：seratus lima（105），不说 seratus kosong lima。要注意，马来语没有“万”：10 000 是 sepuluh ribu（十个千），100 000 是 seratus ribu，中文的“万”要先换算成千。",
+          "倍数是一的时候，satu 换成前缀 se-，和后面的词连写：sepuluh（10），sebelas（11），seratus（100），seribu（1000），sejuta（100 万）。所以一百是 seratus，不是 satu ratus；一千是 seribu，不是 satu ribu。马来西亚的货币是 ringgit（林吉特，写作 RM）和 sen（仙），1 ringgit 等于 100 sen：RM2.50 读作 dua ringgit lima puluh sen，RM10 读作 sepuluh ringgit。在商店里人们常省掉 sen：dua ringgit lima puluh（2.50）。"
+        ],
+        "examples": [
+          {
+            "id": "a1-numbers-1",
+            "text": "Saya ada sepuluh ringgit.",
+            "translation": "我有十林吉特。",
+            "focus": "sepuluh",
+            "distractors": [
+              "satu puluh",
+              "puluh"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-2",
+            "text": "Harga buku ini dua puluh lima ringgit.",
+            "translation": "这本书二十五林吉特。",
+            "focus": "dua puluh lima",
+            "distractors": [
+              "dua lima puluh",
+              "puluh dua lima"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-3",
+            "text": "Ada seratus orang di dewan.",
+            "translation": "礼堂里有一百个人。",
+            "focus": "seratus",
+            "distractors": [
+              "satu ratus",
+              "ratus"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-4",
+            "text": "Umur saya tiga belas tahun.",
+            "translation": "我十三岁。",
+            "focus": "tiga belas",
+            "distractors": [
+              "belas tiga",
+              "sepuluh tiga"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-5",
+            "text": "Harga air ini dua ringgit lima puluh sen.",
+            "translation": "这瓶饮料两林吉特五十仙。",
+            "focus": "lima puluh sen",
+            "distractors": [
+              "puluh lima sen",
+              "sen lima puluh"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-6",
+            "text": "Nombor saya kosong satu dua, tiga empat lima, enam tujuh lapan sembilan.",
+            "translation": "我的号码是 012-345 6789。",
+            "focus": "kosong",
+            "distractors": [
+              "tiada",
+              "sepuluh"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-numbers-7",
+            "text": "Harga telefon ini seribu dua ratus ringgit.",
+            "translation": "这部手机一千二百林吉特。",
+            "focus": "seribu dua ratus",
+            "distractors": [
+              "satu ribu dua ratus",
+              "ribu dua ratus"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "satu",
+          "belas",
+          "puluh",
+          "ratus",
+          "ribu",
+          "juta",
+          "kosong",
+          "ringgit",
+          "sen",
+          "lapan"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "量词：orang、ekor、buah、biji",
+      "lesson": {
+        "id": "a1-classifiers",
+        "level": "a1",
+        "title": "量词：orang、ekor、buah、biji、helai",
+        "summary": "马来语也有量词，顺序和中文一样：数词 + 量词 + 名词，如 dua orang pelajar（两个学生）、tiga ekor kucing（三只猫）。量词由事物的种类决定。加上 se- 表示“一”：sebuah rumah，seorang guru。",
+        "pattern": [
+          "数词 + 量词 + 名词：dua orang pelajar，tiga ekor kucing",
+          "orang（人），ekor（动物），buah（大多数东西），biji（小而圆的东西），helai（薄而平的东西）",
+          "se- + 量词 = 一：seorang，seekor，sebuah，sebiji，sehelai"
+        ],
+        "body": [
+          "这一课对你来说很亲切：马来语和中文一样有量词，顺序也一样，先说数词，再说量词，最后说名词：dua orang pelajar（两个学生，字面是“两人学生”），tiga ekor kucing（三只猫，字面是“三尾猫”）。量词由所数事物的种类决定，和数字大小无关。",
+          "日常生活中五个量词就够用了。Orang（人）用于人：seorang guru（一位老师），lima orang pekerja（五个工人），相当于“个”“位”。Ekor（尾巴）用于动物，鱼和鸟也算：dua ekor ayam（两只鸡）；中文要分“只”“条”“头”，马来语一个 ekor 全包了。Buah（果实）是最通用的量词，用于大多数物品、大件东西、建筑和交通工具：sebuah rumah（一座房子），dua buah kereta（两辆车），sebuah buku（一本书），中文的“座”“辆”“本”在这里都是 buah。Biji（种子）用于小而圆的东西，比如蛋、水果和杯子：sebiji telur（一个鸡蛋），tiga biji oren（三个橙子），有点像“颗”。Helai 用于薄而平的东西，比如纸、衣服和头发：sehelai kertas（一张纸），dua helai baju（两件衣服），相当于“张”“件”“根”。",
+          "数量是一时，量词加前缀 se-。马来语需要表达“一个”时就这样说，就像中文的“一个”“一座”：Seorang lelaki sedang menunggu di luar（一个男人正在外面等），Mereka tinggal di sebuah rumah besar（他们住在一座大房子里）。和中文不同的是，马来语的量词只在书面语和认真的说话里才是必需的；轻松的对话里，数字后面常常省掉量词，所以 Dia ada dua kereta（他有两辆车）是正常的口语，而用于人的 orang 保留得最久。中文的量词不能省，“两车”不成话，马来语却可以。绝对不要做的是在数词后面重叠名词：说 dua kereta，不说 dua kereta-kereta。"
+        ],
+        "examples": [
+          {
+            "id": "a1-classifiers-1",
+            "text": "Ada dua orang pelajar di dalam kelas.",
+            "translation": "教室里有两个学生。",
+            "focus": "orang",
+            "distractors": [
+              "ekor",
+              "buah"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-classifiers-2",
+            "text": "Saya ada tiga ekor kucing.",
+            "translation": "我有三只猫。",
+            "focus": "ekor",
+            "distractors": [
+              "orang",
+              "biji"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-classifiers-3",
+            "text": "Mereka tinggal di sebuah rumah besar.",
+            "translation": "他们住在一座大房子里。",
+            "focus": "sebuah",
+            "distractors": [
+              "seekor",
+              "seorang"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-classifiers-4",
+            "text": "Saya makan dua biji telur pagi tadi.",
+            "translation": "我今天早上吃了两个鸡蛋。",
+            "focus": "biji",
+            "distractors": [
+              "ekor",
+              "orang"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-classifiers-5",
+            "text": "Boleh beri saya sehelai kertas?",
+            "translation": "可以给我一张纸吗？",
+            "focus": "sehelai",
+            "distractors": [
+              "seekor",
+              "seorang"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-classifiers-6",
+            "text": "Seorang lelaki sedang menunggu di luar.",
+            "translation": "一个男人正在外面等着。",
+            "focus": "Seorang",
+            "distractors": [
+              "Sebuah",
+              "Seekor"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-classifiers-7",
+            "text": "Dia ada dua kereta.",
+            "translation": "他有两辆车。",
+            "focus": "dua kereta",
+            "distractors": [
+              "dua kereta-kereta",
+              "kereta dua ekor"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "orang",
+          "ekor",
+          "buah",
+          "biji",
+          "helai"
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "所属：buku saya、bukunya",
+      "lesson": {
+        "id": "a1-possession",
+        "level": "a1",
+        "title": "所属：rumah saya、kereta Ali、bukunya",
+        "summary": "马来语里所有者放在所属物后面，和中文顺序相反，也不用“的”：rumah saya（我的房子），kereta Ali（阿里的车）。后缀 -ku、-mu、-nya 是 aku、kamu、dia 的缩略形式。口语里还会听到 saya punya；kepunyaan 意思是“属于”。",
+        "pattern": [
+          "所属物 + 所有者：rumah saya，kereta Ali，beg kawan saya",
+          "-ku（我的），-mu（你的），-nya（他的、她的、它的、他们的）：rumahku，ibumu，bukunya",
+          "名词 + 形容词 + 所有者：kereta baharu saya；口语：saya punya（我的）"
+        ],
+        "body": [
+          "马来语没有专门表示“我的”“你的”“他的”的词，也没有相当于“的”的助词。只要把所有者放在东西后面：rumah saya（我的房子，字面是“房子我”），kereta Ali（阿里的车），beg kawan saya（我朋友的包）。顺序正好和中文相反：中文先说“我的”，马来语最后才说 saya。代词本身不变：saya 是“我”也是“我的”，dia 是“他、她”也是“他的、她的”，mereka 是“他们”也是“他们的”。",
+          "有三个代词有缩略形式，和名词连写。-ku 来自 aku，意思是“我的”，用于亲密或文学的风格：rumahku（我的房子）。-mu 来自 kamu 或 engkau，意思是“你的”：ibumu（你妈妈）。-nya 来自 dia，意思是“他的、她的、它的”，常常也指“他们的”，或者只相当于“那个”：bukunya（他的书、她的书、那本书）。-nya 在口语和书面语里都极其常见，而 -ku 和 -mu 听起来亲密或带有诗意；对不认识的人要说 rumah saya，说“你的”时用称谓，比如 rumah encik（先生您的房子）。",
+          "名词同时有形容词和所有者时，形容词紧跟名词，所有者放在最后：kereta baharu saya（我的新车；baharu 是“新”的标准书面形式，口语里多数人说 baru），rumah besar Ali（阿里的大房子）。中文是“我的新车”，马来语正好倒过来：车、新、我。马来西亚日常口语里你还会听到 punya，它把所有者放在东西前面，或者单独使用：saya punya kereta（我的车），Ini saya punya（这是我的）。这个顺序看起来和中文“我的车”一样，但它是随便的口语，书面上要写 kereta saya。Kepunyaan（所有物、属于）是正式的说法，主要用于询问或说明东西属于谁：Beg ini kepunyaan siapa?（这个包是谁的？）。"
+        ],
+        "examples": [
+          {
+            "id": "a1-possession-1",
+            "text": "Ini rumah saya.",
+            "translation": "这是我的房子。",
+            "focus": "rumah saya",
+            "distractors": [
+              "saya rumah",
+              "rumah ialah saya"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possession-2",
+            "text": "Kereta Ali rosak.",
+            "translation": "阿里的车坏了。",
+            "focus": "Kereta Ali",
+            "distractors": [
+              "Ali kereta",
+              "Kereta ialah Ali"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possession-3",
+            "text": "Bukunya di atas meja.",
+            "translation": "他的书在桌子上。",
+            "focus": "Bukunya",
+            "distractors": [
+              "Nyabuku",
+              "Dia buku"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possession-4",
+            "text": "Rumahku dekat dengan sekolah.",
+            "translation": "我家离学校很近。",
+            "focus": "Rumahku",
+            "distractors": [
+              "Kurumah",
+              "Aku rumah"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possession-5",
+            "text": "Kereta baharu saya berwarna merah.",
+            "translation": "我的新车是红色的。",
+            "focus": "Kereta baharu saya",
+            "distractors": [
+              "Kereta saya baharu",
+              "Saya kereta baharu"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possession-6",
+            "text": "Ini saya punya.",
+            "translation": "这是我的。",
+            "focus": "saya punya",
+            "distractors": [
+              "saya ada",
+              "ada saya"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possession-7",
+            "text": "Beg ini kepunyaan siapa?",
+            "translation": "这个包是谁的？",
+            "focus": "kepunyaan",
+            "distractors": [
+              "ada",
+              "ialah"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "punya",
+          "kepunyaan",
+          "aku",
+          "kamu",
+          "dia",
+          "saya"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "形容词放在名词后面",
+      "lesson": {
+        "id": "a1-adjectives",
+        "level": "a1",
+        "title": "形容词放在名词后面：rumah besar",
+        "summary": "马来语形容词放在所修饰的名词后面：rumah besar（大房子），air sejuk（冷水）。形容词单独放在主语后面就构成句子，不用加“很”：Rumah itu besar（那座房子很大）。Yang 加形容词可以指出某一个（yang merah，红的那个），或强调某种性质。",
+        "pattern": [
+          "名词 + 形容词：rumah besar，kopi panas，kucing hitam",
+          "主语 + 形容词，不用“是”或“很”：Rumah itu besar. Kopi ini panas dan manis.",
+          "yang + 形容词：yang merah（红的那个）；kucing kecil yang comel"
+        ],
+        "body": [
+          "马来语的形容词放在所修饰的名词后面，和中文正好相反：rumah besar（大房子），air sejuk（冷水、冷饮），baju merah（红衣服）。马来语形容词的形式永远不变，没有复数，没有性，也不需要一致，这一点和中文一样。按中文习惯把形容词放在前面，说成 besar rumah，是中国学习者最典型的错误，这不是马来语。",
+          "形容词放在完整的主语后面，比如 rumah itu（那座房子），它本身就是谓语，相当于中文的“……很……”：Rumah itu besar（那座房子很大）。中文这里习惯加“很”，马来语什么都不用加；如果加 sangat，意思就真的是“非常”。比较一下 rumah besar itu（那座大房子），它只是一个名词短语，不是句子。这种句子里形容词前面不需要 ialah 或 adalah。两个形容词用 dan（和）连接：Kopi ini panas dan manis（这杯咖啡又热又甜）。",
+          "Yang（……的，……的那个）放在形容词前有两种用法。不带名词时，它表示“……的那个”：Saya mahu yang merah, bukan yang biru（我要红的，不要蓝的）。这很像中文的“红的”，只是 yang 放在形容词前面，而“的”放在后面。放在名词后面时，它从几样东西里挑出一个，或者加上第二个描述：kucing kecil yang comel（一只可爱的小猫，字面是“猫小 yang 可爱”），baju putih yang cantik（一件漂亮的白衣服）。像 kecil（小）、putih（白）这样简短、基本的形容词通常紧跟名词，第二个形容词再用 yang 接上。yang 的更多用法以后会学到。"
+        ],
+        "examples": [
+          {
+            "id": "a1-adjectives-1",
+            "text": "Saya suka baju merah itu.",
+            "translation": "我喜欢那件红衣服。",
+            "focus": "baju merah",
+            "distractors": [
+              "merah baju",
+              "baju ialah merah"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-2",
+            "text": "Rumah itu besar.",
+            "translation": "那座房子很大。",
+            "focus": "besar",
+            "distractors": [
+              "ialah besar",
+              "ada besar"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-3",
+            "text": "Saya mahu yang merah, bukan yang biru.",
+            "translation": "我要红的，不要蓝的。",
+            "focus": "yang merah",
+            "distractors": [
+              "merah yang",
+              "itu merah"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-4",
+            "text": "Kopi ini panas dan manis.",
+            "translation": "这杯咖啡又热又甜。",
+            "focus": "panas dan manis",
+            "distractors": [
+              "panas manis dan",
+              "dan panas manis"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-5",
+            "text": "Dia ada kucing kecil yang comel.",
+            "translation": "她有一只可爱的小猫。",
+            "focus": "kucing kecil yang comel",
+            "distractors": [
+              "kecil kucing yang comel",
+              "comel kecil kucing"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-6",
+            "text": "Saya mahu air sejuk.",
+            "translation": "我想要一杯冷饮。",
+            "focus": "air sejuk",
+            "distractors": [
+              "sejuk air",
+              "air ialah sejuk"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "besar",
+          "kecil",
+          "merah",
+          "panas",
+          "sejuk",
+          "yang"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "这和那：ini 和 itu",
+      "lesson": {
+        "id": "a1-ini-itu",
+        "level": "a1",
+        "title": "这和那：ini、itu、sini、situ、sana",
+        "summary": "Ini（这）和 itu（那）放在名词后面：buku ini（这本书），rumah itu（那座房子）。放在句首时意思是“这是”“那是”：Ini buku saya。Itu 也可以表示双方已知的“那个”。Sini、situ、sana 是“这里”“那里”“那边”。",
+        "pattern": [
+          "名词 + ini / itu：buku ini（这本书），rumah itu（那座房子）",
+          "Ini / Itu + 名词 = 这是，那是：Ini buku saya.",
+          "sini（这里），situ（那里，你附近），sana（那边，远处）：di sini，ke sana"
+        ],
+        "body": [
+          "Ini 是“这”，itu 是“那”。它们和形容词一样，放在名词后面：buku ini（这本书），rumah itu（那座房子），kereta baharu itu（那辆新车）。中文说“这本书”，马来语说“书这”，而且不需要量词。它们也不分单复数：buku ini 可以是“这本书”，也可以是“这些书”。把“这本书”说成 ini buku 是常见的错误，因为这个顺序有别的意思。",
+          "放在句首、后面跟名词时，ini 和 itu 的意思是“这是”“那是”，不需要别的词：Ini buku saya（这是我的书），Itu rumah kawan saya（那是我朋友的房子）。所以顺序改变意思：buku ini 是“这本书”，Ini buku 却是“这是一本书”。中文靠“是”来区分，马来语靠词序来区分。Itu 还常常相当于“那个”，指说话双方都已经知道的东西：Saya beli kereta semalam. Kereta itu berwarna biru（我昨天买了一辆车。那辆车是蓝色的）。",
+          "说地点时，马来语有三个词：sini（这里，我附近），situ（那里，你附近或刚提到的地方），sana（那边，离我们俩都远）。中文一般只分“这里”和“那里”，马来语多了一层。它们用在 di、ke、dari 后面：Mari duduk di sini（来这里坐），Kunci awak ada di situ（你的钥匙在那儿），Pejabat saya di sana（我的办公室在那边），Dia datang dari sana（他从那边来）。日常口语里 ini 和 itu 常缩成 ni 和 tu，比如 buku ni、rumah tu；书面上要写完整形式。"
+        ],
+        "examples": [
+          {
+            "id": "a1-ini-itu-1",
+            "text": "Saya suka rumah itu.",
+            "translation": "我喜欢那座房子。",
+            "focus": "rumah itu",
+            "distractors": [
+              "itu rumah",
+              "situ rumah"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ini-itu-2",
+            "text": "Ini buku saya.",
+            "translation": "这是我的书。",
+            "focus": "Ini",
+            "distractors": [
+              "Sini",
+              "Situ"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ini-itu-3",
+            "text": "Kedai itu tutup pada hari Ahad.",
+            "translation": "那家店星期天不开门。",
+            "focus": "Kedai itu",
+            "distractors": [
+              "Itu kedai",
+              "Situ kedai"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ini-itu-4",
+            "text": "Saya beli kereta semalam. Kereta itu berwarna biru.",
+            "translation": "我昨天买了一辆车。那辆车是蓝色的。",
+            "focus": "Kereta itu",
+            "distractors": [
+              "Itu kereta",
+              "Situ kereta"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ini-itu-5",
+            "text": "Mari duduk di sini.",
+            "translation": "来这里坐吧。",
+            "focus": "sini",
+            "distractors": [
+              "ini",
+              "itu"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ini-itu-6",
+            "text": "Kunci awak ada di situ, di atas meja.",
+            "translation": "你的钥匙在那儿，在桌子上。",
+            "focus": "situ",
+            "distractors": [
+              "itu",
+              "ini"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ini-itu-7",
+            "text": "Pejabat saya di sana, dekat stesen LRT.",
+            "translation": "我的办公室在那边，靠近轻轨站。",
+            "focus": "sana",
+            "distractors": [
+              "itu",
+              "ini"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ini",
+          "itu",
+          "sini",
+          "situ",
+          "sana"
+        ]
+      }
+    }
+  ]
+}

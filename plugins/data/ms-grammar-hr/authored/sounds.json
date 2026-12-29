@@ -1,0 +1,1013 @@
+{
+  "level": {
+    "id": "sounds"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Čitanje malajskog: slova i glasovi",
+      "lesson": {
+        "id": "sounds-letters",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "Čitanje malajskog: slova i njihovi glasovi",
+        "summary": "Malajski se latiničnim pismom (rumi) piše gotovo točno onako kako se izgovara, kao i hrvatski. Nauči nekoliko slova koja ne znače isto što i u hrvatskom, kao c, j, y i sy, kako se čita fonetski zapis (IPA) u aplikaciji i zašto malajski nema ni tonova ni dugih samoglasnika.",
+        "pattern": [
+          "c → /t͡ʃ/ (č): cari, kucing; j → /d͡ʒ/ (dž): jalan, baju; y → /j/ (j): saya, ayam; sy → /ʃ/ (š): syukur",
+          "ng → /ŋ/: bunga; ny → /ɲ/ (nj): banyak; k na kraju → /ʔ/: anak; ai, au → /aj/, /aw/: pantai, pulau",
+          "bez tonova i bez dugih samoglasnika; -a na kraju često zvuči kao /ə/: saya /ˈsajə/; ˈ označava naglašeni slog"
+        ],
+        "body": [
+          "Malajski se piše dvama pismima: latinicom zvanom rumi, koja se koristi u svakodnevnom životu, i pismom jawi, nastalim iz arapskog, koje ćeš vidjeti na natpisima i u vjerskim tekstovima. Ova aplikacija koristi rumi. Pravopis je vrlo pravilan, gotovo kao hrvatski: kad znaš što koje slovo znači, možeš naglas pročitati gotovo svaku riječ i napisati gotovo svaku riječ koju čuješ. Dvije stvari koje poznaješ iz hrvatskog malajski nema. Nema tonova: visina glasa nikad ne mijenja značenje riječi, za razliku od kineskog ili tajlandskog, a nema ni hrvatske razlike između uzlaznog i silaznog naglaska. I nema dugih samoglasnika: pet samoglasnika a, e, i, o i u uvijek su kratki i čisti, a dvostruki samoglasnik u pisanju nikad nije jedan dugi glas.",
+          "Većina suglasnika zvuči kao u hrvatskom, ali nekoliko slova znači nešto drugo, i tu hrvatski govornici najčešće griješe. Slovo c uvijek je naše č, nikad naše c (ts): cari (tražiti) /ˈt͡ʃari/, kucing (mačka) /ˈkut͡ʃiŋ/. Slovo j je naše dž: jalan (cesta; hodati) /ˈd͡ʒalan/, baju (košulja) /ˈbad͡ʒu/. Slovo y je naše j: saya (ja) /ˈsajə/, ayam (piletina, kokoš) /ˈajam/. Par sy je naše š: syukur (zahvalnost) /ˈʃukur/. Slovo g uvijek je g kao u hrvatskom: guru (učitelj) /ˈɡuru/. Glasovi p, t i k izgovaraju se bez daška zraka iza sebe (bez aspiracije), baš kao u hrvatskom, a r je kratak udarac ili lagano treperenje jezika, također blisko hrvatskom r. Parovi samoglasnika ai i au klize kao hrvatsko aj u kraj i au u auto: pantai (plaža) /ˈpantaj/, pulau (otok) /ˈpulaw/. Pazi i pri pisanju: hrvatskoj ruci prirodno dolaze čari i ajam, ali malajski piše cari i ayam.",
+          "Svaki primjer u ovoj razini pokazuje izgovor u IPA-i, Međunarodnoj fonetskoj abecedi, između kosih crta. Većina znakova obična su slova, ali neke vrijedi naučiti. /t͡ʃ/ je č, a /d͡ʒ/ dž; /j/ je, kao i u hrvatskom, glas j. /ʃ/ je š, /ŋ/ je n kakav izgovaraš u riječi banka (piše se ng), /ɲ/ je naše nj (piše se ny), a /ʔ/ je kratak prekid daha u grlu, kao u uzviku o-o između dvaju o; tako zvuči k na kraju riječi: anak (dijete) /ˈanaʔ/. /ə/ je slab, mutan glas između a i e, izgovoren opuštenim usnama; hrvatski ga kao zaseban glas nema. /e/ je e kao u hrvatskom nebo, ali uvijek kratak. Slovo e može značiti i /ə/ i /e/, kako objašnjava lekcija o dva glasa e. Mala okomita crtica ˈ stoji ispred naglašenog sloga, ali malajski je naglasak slab, pa ga ne izgovaraj snažno.",
+          "Zapis pokazuje izgovor u Maleziji, onakav kakav čuješ u Kuala Lumpuru. Jedna navika malezijskog govora pojavljuje se stalno: a na samom kraju riječi obično zvuči kao blago /ə/, pa saya zvuči otprilike kao saj s mutnim glasom na kraju, a apa (što) je /ˈapə/. U pažljivom ili službenom govoru, u nekim krajevima i u Indoneziji čut ćeš jasno, puno izgovoreno /a/; oboje se svugdje razumije. Čut ćeš i da mnogi i odnosno u ispred posljednjeg suglasnika izgovaraju pomalo kao e odnosno o, pa cantik (lijep) može zvučati gotovo kao čantek, i dalje s prekidom /ʔ/ na kraju. Zapis u aplikaciji zadržava /i/ i /u/, a dobro je i jedno i drugo. Koristi zapis zajedno s gumbom za izgovor."
+        ],
+        "examples": [
+          {
+            "id": "sounds-letters-1",
+            "text": "Saya cari kunci.",
+            "reading": "/ˈsajə ˈt͡ʃari ˈkunt͡ʃi/",
+            "translation": "Tražim ključ.",
+            "focus": "cari",
+            "distractors": [
+              "kari",
+              "chari"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-2",
+            "text": "Jalan ini sesak.",
+            "reading": "/ˈd͡ʒalan ˈini səˈsaʔ/",
+            "translation": "Ova je cesta zakrčena.",
+            "focus": "Jalan",
+            "distractors": [
+              "Yalan",
+              "Djalan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-3",
+            "text": "Kucing saya gemuk.",
+            "reading": "/ˈkut͡ʃiŋ ˈsajə ɡəˈmuʔ/",
+            "translation": "Moja je mačka debela.",
+            "focus": "Kucing",
+            "distractors": [
+              "Kuching",
+              "Kusing"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-4",
+            "text": "Saya suka baju ini.",
+            "reading": "/ˈsajə ˈsukə ˈbad͡ʒu ˈini/",
+            "translation": "Sviđa mi se ova košulja.",
+            "focus": "baju",
+            "distractors": [
+              "badju",
+              "bachu"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-5",
+            "text": "Anak saya suka ayam.",
+            "reading": "/ˈanaʔ ˈsajə ˈsukə ˈajam/",
+            "translation": "Moje dijete voli piletinu.",
+            "focus": "ayam",
+            "distractors": [
+              "ajam",
+              "aiam"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-6",
+            "text": "Kami bersyukur kepada Tuhan.",
+            "reading": "/ˈkami bərˈʃukur kəˈpadə ˈtuhan/",
+            "translation": "Zahvalni smo Bogu.",
+            "focus": "bersyukur",
+            "distractors": [
+              "bershukur",
+              "bersjukur"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-7",
+            "text": "Kami bercuti di sebuah pulau.",
+            "reading": "/ˈkami bərˈt͡ʃuti di səˈbuah ˈpulaw/",
+            "translation": "Na odmoru smo na jednom otoku.",
+            "focus": "pulau",
+            "distractors": [
+              "pulaw",
+              "pulao"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "cari",
+          "jalan",
+          "kucing",
+          "baju",
+          "saya",
+          "ayam",
+          "syukur",
+          "pulau",
+          "pantai"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Dva glasa e: pepet i taling",
+      "lesson": {
+        "id": "sounds-two-e",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "Dva glasa e: pepet /ə/ i taling /e/",
+        "summary": "Slovo e označava dva različita glasa: slabi e pepet /ə/, kao u besar, i jasni e taling /e/, kao u meja. Pravopis ne pokazuje koji glas riječ ima, ali pomoći će ti nekoliko savjeta i fonetski zapis.",
+        "pattern": [
+          "e pepet → /ə/, češći: emak /əˈmaʔ/, besar /bəˈsar/, sebab /səˈbab/; svaki e u prefiksu: ber-, me-, se-",
+          "e taling → /e/: enak /ˈenaʔ/, meja /ˈmed͡ʒə/, sewa /ˈsewə/, merah /ˈmerah/",
+          "oba u jednoj riječi: kereta /kəˈretə/; -e na kraju je taling: sate /ˈsate/, tempe /ˈtempe/ (ali ke /kə/)"
+        ],
+        "body": [
+          "Malajski ima jedno slovo e, ali dva glasa e, i to je jedina prava zamka malajskog pravopisa. Prvi se zove e pepet. To je kratak, slab, mutan glas između a i e, izgovoren opuštenim usnama, u zapisu /ə/. Hrvatski ga kao zaseban glas nema, pa ga hrvatski govornici lako zamijene punim e. Pepet je mnogo češći od drugog glasa: emak (majka) /əˈmaʔ/, besar (velik) /bəˈsar/, sebab (jer, zbog) /səˈbab/. Drugi se zove e taling. To je jasan glas, vrlo blizak hrvatskom e u nebo, u zapisu /e/: enak (ukusan; pomalo službeno, u svakodnevnom govoru kaže se sedap) /ˈenaʔ/, meja (stol) /ˈmed͡ʒə/, sewa (najam) /ˈsewə/. Neki rječnici za učenike označavaju taling kao é, ali u običnom pisanju oba su glasa samo e, pa besar i meja na papiru izgledaju jednako.",
+          "Budući da ti pravopis neće reći koji je glas, e učiš uz svaku riječ, kao što i hrvatski naglasak nisi naučio iz slova, nego uz riječ. Nekoliko savjeta olakšava posao. Prvo, e u prefiksu (predmetku, dijelu ispred korijena riječi) uvijek je pepet: ber-, me-, mem-, men-, pe-, per-, se-, ke- i ter- imaju /ə/, pa bermain (igrati se) i sebuah (jedan, za stvari) počinju s /bə/ i /sə/. Prefiksi su vrlo česti, pa to pokriva velik dio svih e koje ćeš čitati. Drugo, kad naiđeš na novu riječ, pretpostavi pepet: češće ćeš pogoditi nego promašiti. Treće, riječ može imati oba glasa: kereta (auto) je /kəˈretə/, s pepetom u prvom i talingom u drugom slogu.",
+          "Riječi koje završavaju slovom e mala su i laka skupina: imaju taling, a većinom su posuđenice ili nazivi jela, kao sate (ražnjići satay) /ˈsate/, tempe (tempeh, fermentirana soja) /ˈtempe/ i kafe (kafić) /ˈkafe/. Jedina česta iznimka mala je riječ ke (u, prema, na), koja se izgovara /kə/, s pepetom. Ne brkaj to s krajem riječi saya ili meja: ondje je slovo a, a blago /ə/ koje čuješ malezijski je način izgovora a na kraju riječi, kako objašnjava lekcija o čitanju malajskog.",
+          "Zašto je to važno? Pepet određuje i gdje pada slabi naglasak: pepet u predzadnjem slogu ne nosi naglasak, pa je besar naglašen na zadnjem slogu, /bəˈsar/, a meja, s talingom, na prvom, /ˈmed͡ʒə/. Zamjena dvaju glasova e rijetko će smetati razumijevanju, ali pravilno razlikovanje dvaju glasova e jedan je od najjasnijih znakova dobrog malajskog izgovora. Kad nisi siguran, pogledaj zapis ili poslušaj gumb za izgovor."
+        ],
+        "examples": [
+          {
+            "id": "sounds-two-e-1",
+            "text": "Rumah itu besar.",
+            "reading": "/ˈrumah ˈitu bəˈsar/",
+            "translation": "Ta je kuća velika.",
+            "focus": "besar",
+            "distractors": [
+              "basar",
+              "bisar"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-two-e-2",
+            "text": "Emak saya di dapur.",
+            "reading": "/əˈmaʔ ˈsajə di ˈdapur/",
+            "translation": "Moja je majka u kuhinji.",
+            "focus": "Emak",
+            "distractors": [
+              "Amak",
+              "Imak"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-two-e-3",
+            "text": "Saya lambat sebab hujan.",
+            "reading": "/ˈsajə ˈlambat səˈbab ˈhud͡ʒan/",
+            "translation": "Kasnim zbog kiše.",
+            "focus": "sebab",
+            "distractors": [
+              "sabab",
+              "sibab"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-two-e-4",
+            "text": "Nasi lemak di kedai itu sangat enak.",
+            "reading": "/ˈnasi ləˈmaʔ di kəˈdaj ˈitu ˈsaŋat ˈenaʔ/",
+            "translation": "Nasi lemak u onom dućanu jako je ukusan.",
+            "focus": "enak",
+            "distractors": [
+              "inak",
+              "einak"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-two-e-5",
+            "text": "Buku itu di atas meja.",
+            "reading": "/ˈbuku ˈitu di ˈatas ˈmed͡ʒə/",
+            "translation": "Knjiga je na stolu.",
+            "focus": "meja",
+            "distractors": [
+              "mija",
+              "meija"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-two-e-6",
+            "text": "Sewa rumah ini mahal.",
+            "reading": "/ˈsewə ˈrumah ˈini ˈmahal/",
+            "translation": "Najam ove kuće je skup.",
+            "focus": "Sewa",
+            "distractors": [
+              "Sowa",
+              "Seiwa"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-two-e-7",
+            "text": "Saya suka sate ayam.",
+            "reading": "/ˈsajə ˈsukə ˈsate ˈajam/",
+            "translation": "Volim pileće ražnjiće satay.",
+            "focus": "sate",
+            "distractors": [
+              "satay",
+              "sati"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-two-e-8",
+            "text": "Kereta saya merah.",
+            "reading": "/kəˈretə ˈsajə ˈmerah/",
+            "translation": "Moj je auto crven.",
+            "focus": "merah",
+            "distractors": [
+              "mirah",
+              "meirah"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "emak",
+          "besar",
+          "sebab",
+          "enak",
+          "meja",
+          "sewa",
+          "kereta",
+          "merah",
+          "sate",
+          "tempe"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "ng, ny, kh, gh i sy",
+      "lesson": {
+        "id": "sounds-ng-ny",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "ng, ny, kh, gh i sy: jedan glas, dva slova",
+        "summary": "Neki parovi slova označavaju jedan glas: ng /ŋ/, n kakav čuješ u banka, ny /ɲ/, naše nj, te kh /x/, gh /ɣ/ i sy /ʃ/ u posuđenicama. Nauči razlikovati bunga, bungkus i tangga.",
+        "pattern": [
+          "ng → samo /ŋ/, kao n u banka, i između samoglasnika: bunga /ˈbuŋə/; ngg → /ŋɡ/, kao u tango: tangga /ˈtaŋɡə/",
+          "ngk → /ŋk/: bungkus /ˈbuŋkus/; ny → /ɲ/, naše nj, i na početku: nyanyi /ˈɲaɲi/, banyak /ˈbaɲaʔ/",
+          "kh → /x/, naše h: khabar /ˈxabar/; gh → /ɣ/: loghat /ˈloɣat/; sy → /ʃ/, naše š: syarikat /ʃaˈrikat/"
+        ],
+        "body": [
+          "Par ng jedan je glas, /ŋ/. Hrvatski ga već ima, ali samo ispred k i g: to je n u riječima banka i tango. U malajskom taj glas stoji i sam, između samoglasnika, bez g iza sebe. Zato je bunga (cvijet) /ˈbuŋə/, izgovoreno bu-ŋa, bez g. Glas može čak započeti riječ ili slog, što je u početku neobično: reci banka, zaustavi se prije k i zadrži jezik ondje, pa izgovori a. Kad malajski želi glas iz tango, /ŋɡ/, piše ngg: tangga (stepenice) /ˈtaŋɡə/, minggu (tjedan) /ˈmiŋɡu/. Ispred k piše se ngk, izgovoreno /ŋk/ kao u banka, bez dodatnog g: bungkus (zamotati; za van) /ˈbuŋkus/. Tako bunga, bungkus i tangga pokazuju sva tri slučaja: ng sam, ng s k i ng s g.",
+          "I par ny jedan je glas, /ɲ/, točno naše nj. Kao što ni hrvatsko nj nije n pa j, ni ny nije n pa y, nego jedan glas izgovoren sredinom jezika uz nepce. Čest je u sredini riječi, kao u banyak (mnogo) /ˈbaɲaʔ/ i tanya (pitati) /ˈtaɲə/, a može i započeti riječ, kao nyanyi (pjevati) /ˈɲaɲi/ i nyamuk (komarac) /ˈɲamuʔ/. Često ga donosi prefiks meN-, koji početno s pretvara u ny: sapu (mesti) → menyapu /məˈɲapu/; ako korijen već počinje s ny, dodaje se samo me-: menyanyi (pjevati) /məˈɲaɲi/.",
+          "Još tri para dolaze uglavnom u riječima posuđenima iz arapskog. Par kh je /x/, a to je upravo naše h u kruh ili hvala: khabar (vijest) /ˈxabar/, kao u pozdravu Apa khabar? (kako si?, kako ste?), i akhir (kraj) /ˈaxir/. Pazi da kh ne čitaš kao k pa h. Par gh je /ɣ/, isti glas, ali zvučan (uz titranje glasnica), pomalo kao grleno, klokotavo r: loghat (naglasak, narječje) /ˈloɣat/, ghaib (nestao, nevidljiv) /ˈɣa.ib/. U opuštenom govoru mnogi Malezijci kh izgovaraju kao k ili h, a gh kao g, i razumjet će te kako god izgovoriš. Indonezijski te riječi često piše običnim k i g (kabar, logat), zato u malezijskom malajskom zadrži h u pisanju: khabar, loghat. Na kraju, sy je /ʃ/, naše š: syarikat (tvrtka) /ʃaˈrikat/, masyarakat (društvo) /maʃaˈrakat/."
+        ],
+        "examples": [
+          {
+            "id": "sounds-ng-ny-1",
+            "text": "Bunga ini cantik.",
+            "reading": "/ˈbuŋə ˈini ˈt͡ʃantiʔ/",
+            "translation": "Ovaj je cvijet lijep.",
+            "focus": "Bunga",
+            "distractors": [
+              "Bungga",
+              "Buna"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-ng-ny-2",
+            "text": "Hati-hati di tangga.",
+            "reading": "/ˈhati ˈhati di ˈtaŋɡə/",
+            "translation": "Pazi na stepenicama.",
+            "focus": "tangga",
+            "distractors": [
+              "tanga",
+              "tangka"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-ng-ny-3",
+            "text": "Tolong bungkus nasi ini.",
+            "reading": "/ˈtoloŋ ˈbuŋkus ˈnasi ˈini/",
+            "translation": "Molim vas, zapakirajte mi ovu rižu za van.",
+            "focus": "bungkus",
+            "distractors": [
+              "bunggus",
+              "bungus"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-ng-ny-4",
+            "text": "Adik saya suka menyanyi.",
+            "reading": "/ˈadiʔ ˈsajə ˈsukə məˈɲaɲi/",
+            "translation": "Moj mlađi brat voli pjevati.",
+            "focus": "menyanyi",
+            "distractors": [
+              "meniani",
+              "menyani"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-ng-ny-5",
+            "text": "Ada banyak nyamuk di sini.",
+            "reading": "/ˈadə ˈbaɲaʔ ˈɲamuʔ di ˈsini/",
+            "translation": "Ovdje ima puno komaraca.",
+            "focus": "nyamuk",
+            "distractors": [
+              "niamuk",
+              "namuk"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-ng-ny-6",
+            "text": "Apa khabar, Encik Ali?",
+            "reading": "/ˈapə ˈxabar ənˈt͡ʃiʔ ˈali/",
+            "translation": "Kako ste, gospodine Ali?",
+            "focus": "khabar",
+            "distractors": [
+              "kabar",
+              "habar"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-ng-ny-7",
+            "text": "Abang saya ada syarikat sendiri.",
+            "reading": "/ˈabaŋ ˈsajə ˈadə ʃaˈrikat sənˈdiri/",
+            "translation": "Moj stariji brat ima vlastitu tvrtku.",
+            "focus": "syarikat",
+            "distractors": [
+              "sharikat",
+              "siarikat"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-ng-ny-8",
+            "text": "Loghat Kelantan susah difahami.",
+            "reading": "/ˈloɣat kəˈlantan ˈsusah difaˈhami/",
+            "translation": "Kelantanski naglasak teško je razumjeti.",
+            "focus": "Loghat",
+            "distractors": [
+              "Lokhat",
+              "Lohat"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "bunga",
+          "tangga",
+          "bungkus",
+          "nyanyi",
+          "banyak",
+          "nyamuk",
+          "khabar",
+          "ghaib",
+          "loghat",
+          "syarikat"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "k, h i r na kraju riječi",
+      "lesson": {
+        "id": "sounds-final-k",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "k, h i r na kraju: kako završavaju riječi",
+        "summary": "k na kraju riječi glotalni je prekid, kratak zastoj u grlu kao u uzviku o-o: anak /ˈanaʔ/. h na kraju uvijek se izgovara, pa se muda i mudah razlikuju. r na kraju u malezijskom je govoru slab. A dvostruki samoglasnik u arapskim posuđenicama, kao u Jumaat, skriva prekid.",
+        "pattern": [
+          "k na kraju → glotalni prekid /ʔ/: anak /ˈanaʔ/, budak, tidak; pred samoglasnikom k se vraća: masak /ˈmasaʔ/, masakan",
+          "h na kraju čuje se kao dah, nikad ne nestaje: rumah /ˈrumah/, murah; muda (mlad) ≠ mudah (lak)",
+          "r na kraju slab je ili ga nema: pasar, besar; aa u posuđenicama → /aʔa/: Jumaat /d͡ʒuˈmaʔat/, maaf /ˈmaʔaf/"
+        ],
+        "body": [
+          "k na kraju riječi nije pravo k. To je glotalni prekid, u zapisu /ʔ/: kratak zastoj u grlu, kao u uzviku o-o između dvaju o. Tako je anak (dijete) /ˈanaʔ/, budak (dijete, klinac) /ˈbudaʔ/, a tidak (ne) /ˈtidaʔ/. Isto se događa s k koji završava slog unutar riječi, kao u rakyat (narod) /ˈraʔjat/. Pravo hrvatsko k razumjet će se, ali zvuči strano. Kad nastavak (sufiks) stavi samoglasnik iza k, k više ne stoji na kraju sloga i vraća se kao pravo k: masak (kuhati) je /ˈmasaʔ/, ali masakan (kuhanje, jelo) je /maˈsakan/. I p i t na kraju su blagi: usne ili jezik se zatvore, ali ne otvaraju se uz čujan prasak.",
+          "h na kraju riječi uvijek se izgovara, kao blag izdah iza samoglasnika. Mekši je od hrvatskog h u kruh: samo dah, bez hrapavosti u grlu. Rumah (kuća) je /ˈrumah/, a murah (jeftin) /ˈmurah/. Nemoj ga ispustiti, jer može biti jedina razlika između dviju riječi: muda (mlad) /ˈmudə/ i mudah (lak) /ˈmudah/, ili tua (star) i tuah (sreća). Primijeti i da a ispred h na kraju ostaje jasno /a/; samo a na samom kraju riječi slabi u /ə/.",
+          "S r na kraju obrnuto je: u pažljivom govoru to je kratak udarac jezikom, kao hrvatsko r, ali u svakodnevnom malezijskom govoru često je vrlo slab ili ga uopće nema, a samoglasnik ispred njega može zvučati malo dulje. Tako pasar (tržnica) često zvuči kao pasa, a besar (velik) kao besa. Zapis u aplikaciji zadržava r, kao i pravopis, a ti ga možeš izgovarati lagano; samo se nemoj čuditi kad ga ne čuješ. U pisanju ga nikad ne izostavljaj.",
+          "Neke riječi posuđene iz arapskog imaju dvostruki samoglasnik, kao Jumaat (petak) /d͡ʒuˈmaʔat/, saat (sekunda) /ˈsaʔat/ i maaf (oprosti, oprostite) /ˈmaʔaf/. Dvostruki samoglasnik nije dugi samoglasnik: to su dva kratka samoglasnika s glotalnim prekidom između njih, ma-af. Stariji je pravopis taj prekid označavao apostrofom (ma'af, Juma'at), ali današnji malezijski pravopis piše samo dva samoglasnika. Indonezijski neke od tih riječi piše drukčije, na primjer Jumat."
+        ],
+        "examples": [
+          {
+            "id": "sounds-final-k-1",
+            "text": "Anak saya tidur.",
+            "reading": "/ˈanaʔ ˈsajə ˈtidur/",
+            "translation": "Moje dijete spava.",
+            "focus": "Anak",
+            "distractors": [
+              "Ana",
+              "Anag"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-k-2",
+            "text": "Saya tidak tahu.",
+            "reading": "/ˈsajə ˈtidaʔ ˈtahu/",
+            "translation": "Ne znam.",
+            "focus": "tidak",
+            "distractors": [
+              "tida",
+              "tidag"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-k-3",
+            "text": "Budak itu pandai.",
+            "reading": "/ˈbudaʔ ˈitu ˈpandaj/",
+            "translation": "Taj je mali pametan.",
+            "focus": "Budak",
+            "distractors": [
+              "Buda",
+              "Budag"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-k-4",
+            "text": "Rumah ini murah.",
+            "reading": "/ˈrumah ˈini ˈmurah/",
+            "translation": "Ova je kuća jeftina.",
+            "focus": "murah",
+            "distractors": [
+              "mura",
+              "murak"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-k-5",
+            "text": "Soalan ini mudah.",
+            "reading": "/soˈalan ˈini ˈmudah/",
+            "translation": "Ovo je pitanje lako.",
+            "focus": "mudah",
+            "distractors": [
+              "muda",
+              "mudak"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-k-6",
+            "text": "Kami ke pasar setiap pagi.",
+            "reading": "/ˈkami kə ˈpasar səˈtiap ˈpaɡi/",
+            "translation": "Svako jutro idemo na tržnicu.",
+            "focus": "pasar",
+            "distractors": [
+              "pasa",
+              "pasal"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-k-7",
+            "text": "Kedai itu tutup pada hari Jumaat.",
+            "reading": "/kəˈdaj ˈitu ˈtutup ˈpadə ˈhari d͡ʒuˈmaʔat/",
+            "translation": "Taj je dućan petkom zatvoren.",
+            "focus": "Jumaat",
+            "distractors": [
+              "Jumat",
+              "Juma'at"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-final-k-8",
+            "text": "Maaf, saya lambat.",
+            "reading": "/ˈmaʔaf ˈsajə ˈlambat/",
+            "translation": "Oprostite, kasnim.",
+            "focus": "Maaf",
+            "distractors": [
+              "Ma'af",
+              "Maf"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "anak",
+          "budak",
+          "tidak",
+          "masak",
+          "rumah",
+          "murah",
+          "muda",
+          "mudah",
+          "pasar",
+          "saat",
+          "maaf"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Naglasak i ritam",
+      "lesson": {
+        "id": "sounds-stress",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "Naglasak i ritam: lagano i ravnomjerno",
+        "summary": "Malajski je naglasak slab i obično pada na predzadnji slog, a na zadnji kad predzadnji ima /ə/. Naglasak nikad ne mijenja značenje, prefiksi ga nikad ne nose, a pitanja s odgovorom da ili ne na kraju se dižu.",
+        "pattern": [
+          "slab naglasak na predzadnjem slogu: makan /ˈmakan/, rumah /ˈrumah/, kereta /kəˈretə/",
+          "predzadnji slog ima /ə/ → zadnji slog: besar /bəˈsar/, sedap /səˈdap/; prefiksi nikad nisu naglašeni",
+          "sufiks ga pomiče: makan /ˈmakan/ → makanan /maˈkanan/; pitanja da ili ne dižu se: Awak sudah makan?"
+        ],
+        "body": [
+          "Hrvatski naglašeni slog izgovara jasno i jače od ostalih, a uz to razlikuje dug i kratak te uzlazan i silazan naglasak. Malajski nema ništa od toga. Njegov je naglasak slab, svi slogovi traju otprilike jednako dugo, a nijedan se samoglasnik ne guta, što malajskom daje ravnomjeran, valovit ritam. Dobra je vijest da ni hrvatski ne guta nenaglašene samoglasnike, pa ti je ritam već blizak. Ako slogove izgovaraš ravnomjerno i bez snažnog naglaska, zvučat ćeš mnogo prirodnije. Zapis označava naglašeni slog znakom ˈ kao smjernicu, ali shvati ga kao lagano podizanje, ne kao udarac.",
+          "Uobičajeno pravilo iz udžbenika jednostavno je, ali je smjernica, a ne zakon, jer je malajski naglasak tako slab da ga i fonetičari opisuju različito. Naglasak obično pada na predzadnji slog: makan (jesti) /ˈmakan/, rumah (kuća) /ˈrumah/, kereta (auto) /kəˈretə/. Ali ako taj slog ima slabi glas /ə/, e pepet, naglasak prelazi na zadnji slog, jer je pepet preslab da bi ga nosio: besar (velik) /bəˈsar/, sedap (ukusan) /səˈdap/, emak (majka) /əˈmaʔ/. To će ti u početku biti neobično, jer u hrvatskom naglasak gotovo nikad ne stoji na zadnjem slogu višesložne riječi, pa ćeš ga htjeti povući naprijed: ne besar s naglaskom na be-, nego bə-sar. Naglasak nikad ne mijenja značenje riječi: u malajskom nema parova koji se razlikuju samo naglaskom, kao hrvatski grad (naselje) i grad (tuča). Pogrešan naglasak zvuči strano, ali nikad ne dovodi do nesporazuma.",
+          "Prefiksi kao me-, ber- i di- nikad ne nose naglasak; on ostaje u korijenu riječi: memasak (kuhati) /məˈmasaʔ/. Sufiks kao -an produljuje riječ za jedan slog, a naglasak se pomiče s njim, tako da je i dalje na predzadnjem slogu: makan (jesti) /ˈmakan/, ali makanan (hrana) /maˈkanan/. Sam sufiks nije naglašen.",
+          "Intonacija je važnija od naglaska riječi. Izjavna rečenica završava blagim padom. Pitanje s odgovorom da ili ne u svakodnevnom je govoru često samo izjavna rečenica s porastom na kraju, kao i u razgovornom hrvatskom Već si jeo?: Awak sudah makan? (jesi li već jeo?) diže se na zadnjoj riječi, a Saya sudah makan. (već sam jeo.) pada. Službeni malajski umjesto toga može dodati upitnu česticu -kah, pomalo kao hrvatsko li, kako pokazuje lekcija o pitanjima. Pitanja s upitnom riječi, kao apa (što) ili mana (gdje), obično ne trebaju porast."
+        ],
+        "examples": [
+          {
+            "id": "sounds-stress-1",
+            "text": "Saya makan nasi.",
+            "reading": "/ˈsajə ˈmakan ˈnasi/",
+            "translation": "Jedem rižu.",
+            "focus": "makan",
+            "distractors": [
+              "makkan",
+              "maakan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-2",
+            "text": "Makanan di sini sedap.",
+            "reading": "/maˈkanan di ˈsini səˈdap/",
+            "translation": "Hrana je ovdje ukusna.",
+            "focus": "Makanan",
+            "distractors": [
+              "Makkanan",
+              "Makaanan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-3",
+            "text": "Kereta itu besar.",
+            "reading": "/kəˈretə ˈitu bəˈsar/",
+            "translation": "Taj je auto velik.",
+            "focus": "besar",
+            "distractors": [
+              "bessar",
+              "besaar"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-4",
+            "text": "Emak sedang memasak.",
+            "reading": "/əˈmaʔ səˈdaŋ məˈmasaʔ/",
+            "translation": "Mama upravo kuha.",
+            "focus": "memasak",
+            "distractors": [
+              "memmasak",
+              "memasaak"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-5",
+            "text": "Awak sudah makan?",
+            "reading": "/ˈawaʔ ˈsudah ˈmakan/",
+            "translation": "Jesi li već jeo?",
+            "focus": "sudah",
+            "distractors": [
+              "suddah",
+              "sudaah"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-6",
+            "text": "Ya, saya sudah makan.",
+            "reading": "/ja ˈsajə ˈsudah ˈmakan/",
+            "translation": "Da, već sam jeo.",
+            "focus": "sudah",
+            "distractors": [
+              "suda",
+              "suddah"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-7",
+            "text": "Ini rumah kami.",
+            "reading": "/ˈini ˈrumah ˈkami/",
+            "translation": "Ovo je naša kuća.",
+            "focus": "rumah",
+            "distractors": [
+              "rummah",
+              "rumaah"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "makan",
+          "rumah",
+          "kereta",
+          "besar",
+          "sedap",
+          "emak",
+          "masak",
+          "sudah"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "Pravopis: sustav iz 1972., posuđenice te malezijski i indonezijski pravopis",
+      "lesson": {
+        "id": "sounds-spelling",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "Pravopis: sustav iz 1972., posuđenice, malezijski i indonezijski",
+        "summary": "Malezija i Indonezija od 1972. imaju zajednički pravopis, ali neke se riječi i dalje pišu različito. Nauči kako se pišu engleske posuđenice, malezijske oblike kao wang i baharu, velika slova, spojnicu u udvojenim riječima i kada se di piše odvojeno, a kada spojeno.",
+        "pattern": [
+          "ejaan baharu iz 1972., zajednički s Indonezijom: c, j, y, sy, ny, kh; stari ch, sh, dj, tj više se ne pišu",
+          "posuđenice se pišu po izgovoru: teksi, polis, stesen, universiti, kualiti; malezijski wang (ne uang), baharu",
+          "buku-buku sa spojnicom; di rumah odvojeno (kod kuće), dijual spojeno (prodaje se); velika slova: Isnin, Melaka"
+        ],
+        "body": [
+          "Malajski i indonezijski pišu se istim sustavom, dogovorenim 1972., koji se u Maleziji zove ejaan baharu (novi pravopis). Prije toga Malezija je pisala ch za c i sh za sy (chakap za cakap, govoriti), a Indonezija tj, dj i j za c, j i y (tjari, djalan, saja). Stare oblike još ćeš vidjeti u imenima mjesta i osoba, kao Johor Bahru, Kota Bharu i Kuching, i u starim knjigama, ali za obične riječi danas ih nikad ne koristi.",
+          "Engleske se posuđenice pišu na malajski način, po izgovoru: teksi (taksi), polis (policija), bas (autobus), stesen (stanica), televisyen (televizija). Engleski završeci -ty i -tion obično postaju -ti i -si: universiti (sveučilište), kualiti (kvaliteta), organisasi (organizacija). Tu se malezijski i indonezijski često razilaze, jer je indonezijski mnoge riječi preuzeo preko nizozemskog: indonezijski piše taksi, stasiun, televisi, universitas i kualitas. Pazi na taksi: hrvatskom govorniku prirodno dolazi, ali to je indonezijski oblik, a malezijski je teksi. Oba jezika pišu -isasi, ali na različitim osnovama: malezijski modenisasi, indonezijski modernisasi. Razlikuju se i neke domaće riječi: malezijsko wang (novac) indonezijski je uang, a službeni malezijski tekst piše baharu (nov) gdje indonezijski ima baru; u Maleziji je baru svakodnevna riječ, a u službenom pisanju znači upravo, nedavno. Kod polisi razlika mijenja čak i značenje: u Indoneziji znači policija, a u Maleziji politika u smislu pravila (na primjer politika tvrtke), dok je policija polis.",
+          "Velikim slovom piše se početak rečenice te imena ljudi, mjesta, dana, mjeseci, titula, vjera i naroda. To je više nego u hrvatskom, koji dane, mjesece i vjere piše malim slovom: Isnin (ponedjeljak), Mei (svibanj), Islam (islam). Melayu (malajski) piše se velikim slovom i kad znači jezik, a hrvatski malajski piše malim slovom. Ali opća riječ ispred imena ostaje malim slovom: hari Isnin (ponedjeljak, doslovno dan ponedjeljak), bulan Mei (svibanj), bahasa Melayu (malajski jezik). Titula uz ime piše se velikim slovom, za razliku od hrvatskog gospodin Ali: Encik Ali (gospodin Ali), Puan Siti (gospođa Siti). A saya (ja), kao i hrvatsko ja, unutar rečenice piše se malim slovom.",
+          "Udvojene riječi uvijek se pišu sa spojnicom: buku-buku (knjige), kanak-kanak (djeca). U brzim porukama možeš vidjeti buku2, ali to je samo neslužbeno. Mala riječ di piše se na dva načina. Kao prijedlog sa značenjem u, na, kod stoji odvojeno: di rumah (kod kuće), di Melaka (u Melaki). Kao prefiks pasiva (trpnog stanja) piše se spojeno s glagolom: dijual (prodaje se, prodan), dimakan (pojeden, jede se). Brzi test: ako slijedi mjesto, piši odvojeno; ako slijedi glagol, piši spojeno. Prijedlog ke (u, prema) i prefiks ke- ponašaju se isto: ke sekolah (u školu), ali kedua (drugi)."
+        ],
+        "examples": [
+          {
+            "id": "sounds-spelling-1",
+            "text": "Saya naik teksi ke pejabat.",
+            "reading": "/ˈsajə ˈna.iʔ ˈteksi kə pəˈd͡ʒabat/",
+            "translation": "Taksijem sam otišao u ured.",
+            "focus": "teksi",
+            "distractors": [
+              "taksi",
+              "taxi"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-spelling-2",
+            "text": "Cepat, panggil polis!",
+            "reading": "/t͡ʃəˈpat ˈpaŋɡil ˈpolis/",
+            "translation": "Brzo, zovi policiju!",
+            "focus": "polis",
+            "distractors": [
+              "polisi",
+              "polic"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-spelling-3",
+            "text": "Saya tidak ada wang tunai.",
+            "reading": "/ˈsajə ˈtidaʔ ˈadə ˈwaŋ ˈtunaj/",
+            "translation": "Nemam gotovine.",
+            "focus": "wang",
+            "distractors": [
+              "uang",
+              "wan"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-spelling-4",
+            "text": "Selamat Tahun Baharu!",
+            "reading": "/səˈlamat ˈtahun baˈharu/",
+            "translation": "Sretna Nova godina!",
+            "focus": "Baharu",
+            "distractors": [
+              "Bahru",
+              "Bharu"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-spelling-5",
+            "text": "Kanak-kanak bermain di taman.",
+            "reading": "/ˈkanaʔ ˈkanaʔ bərˈma.in di ˈtaman/",
+            "translation": "Djeca se igraju u parku.",
+            "focus": "Kanak-kanak",
+            "distractors": [
+              "Kanak kanak",
+              "Kanak2"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-spelling-6",
+            "text": "Rumah itu dijual.",
+            "reading": "/ˈrumah ˈitu diˈd͡ʒual/",
+            "translation": "Ta se kuća prodaje.",
+            "focus": "dijual",
+            "distractors": [
+              "di jual",
+              "di-jual"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-spelling-7",
+            "text": "Kakak saya tinggal di Melaka.",
+            "reading": "/ˈkakaʔ ˈsajə ˈtiŋɡal di məˈlakə/",
+            "translation": "Moja starija sestra živi u Melaki.",
+            "focus": "Melaka",
+            "distractors": [
+              "melaka",
+              "Malacca"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-spelling-8",
+            "text": "Saya belajar bahasa Melayu pada hari Isnin.",
+            "reading": "/ˈsajə bəˈlad͡ʒar baˈhasə məˈlaju ˈpadə ˈhari ˈisnin/",
+            "translation": "Ponedjeljkom učim malajski.",
+            "focus": "Isnin",
+            "distractors": [
+              "isnin",
+              "Isnen"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "teksi",
+          "polis",
+          "wang",
+          "baharu",
+          "baru",
+          "buku",
+          "kanak-kanak",
+          "jual",
+          "bahasa"
+        ]
+      }
+    }
+  ]
+}

@@ -102,8 +102,8 @@ qinqin ships twelve courses, installed with the other bundled packs (`zh-course`
   spelling, long and short vowels, ä ö ü, ei ie eu au, consonants (the two kinds of ch, r, ng, final devoicing),
   stress, words that differ in Austria, Switzerland and the north, du and Sie with first phrases, numbers and the
   clock, with listening checks such as schon or schön; then ≈ A1 (13 units), ≈ A2 (15), ≈ B1 (13) and ≈ B2 (11),
-  with every German grammar lesson, explained in Croatian (`de-grammar-hr`) or in English (`de-grammar-en`) by the
-  workspace's explanation language. The words come from `de-levels` (estimated levels, not the official Goethe
+  with every German grammar lesson, explained in Croatian (`de-grammar-hr`), in English (`de-grammar-en`) or in one of the other explanation
+  languages of [Grammar lessons](Grammar-lessons#what-there-is-to-learn), by the workspace's explanation language. The words come from `de-levels` (estimated levels, not the official Goethe
   levels). Titles, explanations and translations are in Croatian for a Croatian interface and in English, written for
   English speakers, otherwise.
 - **European Portuguese (≈ A1–B1):** the Portuguese of Portugal. A start section "Sounds and spelling": stress and the
@@ -166,7 +166,8 @@ qinqin ships twelve courses, installed with the other bundled packs (`zh-course`
   četiri); then ≈ A1 (13 units), ≈ A2 (14) and ≈ B1 (12), placing every ≈ A1–B1 lesson of the English grammar. The
   words come from `en-levels` (estimated levels, not an official CEFR list). Titles and explanations are in English,
   German and Croatian; the reading text of every unit is translated into German and Croatian only (an English
-  interface shows the English alone), and a Croatian interface opens the Croatian grammar lessons (`en-grammar-hr`).
+  interface shows the English alone), and the grammar lessons open in the workspace's explanation language (`en-grammar-hr` for Croatian, the other
+  twin packs of [Grammar lessons](Grammar-lessons#what-there-is-to-learn) for theirs).
   It was reviewed by agents acting as teachers of British English, not yet by a person.
 - **Korean (beginner to intermediate):** standard Korean of Seoul, written in Hangul only (no romanization); where a
   word is said differently from how it is spelled, its standard pronunciation shows under it in Hangul (한국어 [한구거]).

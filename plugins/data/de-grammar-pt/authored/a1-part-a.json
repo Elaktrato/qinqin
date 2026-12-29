@@ -1,0 +1,2165 @@
+{
+  "level": {
+    "id": "a1"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Pronomes pessoais e sein (ich bin, du bist)",
+      "lesson": {
+        "id": "a1-sein",
+        "level": "a1",
+        "title": "Pronomes pessoais e o verbo sein: ich bin, du bist",
+        "summary": "Os pronomes pessoais de sujeito (ich, du, er, sie, es, wir, ihr, sie, Sie) e o verbo sein no presente. Sein corresponde ao mesmo tempo a ser e a estar, é totalmente irregular e, em alemão, o pronome não se omite.",
+        "pattern": [
+          "ich bin / du bist / er, sie, es ist",
+          "wir sind / ihr seid / sie, Sie sind"
+        ],
+        "body": [
+          "O verbo sein é um dos mais importantes do alemão e cobre o que em português dizes com ser e com estar: Ich bin Lehrerin (sou professora), Ich bin müde (estou cansado), Wir sind in Berlin (estamos em Berlim). É totalmente irregular, por isso as formas aprendem-se de cor: ich bin, du bist, er, sie, es ist, wir sind, ihr seid, sie sind e Sie sind. Repara que wir, sie (eles) e Sie (forma de cortesia) partilham a mesma forma: sind.",
+          "A grande diferença em relação ao português está no pronome. Em português costumas omiti-lo, porque a terminação do verbo já diz quem é o sujeito: Estou cansado. Em alemão o pronome tem de estar lá: Ich bin müde, e não só Bin müde. Os pronomes são ich (eu), du (tu), er (ele), sie (ela), es (neutro, para coisas e algumas pessoas), wir (nós), ihr (vocês, a várias pessoas que tratas por tu), sie (eles, elas) e Sie (você, o senhor, a senhora, os senhores: o tratamento formal, para uma ou várias pessoas). O Sie formal escreve-se sempre com maiúscula e leva a mesma forma do verbo que sie (eles): Sind Sie Frau Horvat? Atenção: sie sozinho pode ser ela ou eles, e é o verbo que te diz qual: sie ist (ela é), sie sind (eles são).",
+          "O exemplo de contraste mostra ihr seid. Em português, vocês leva o verbo na terceira pessoa do plural (vocês são), por isso é fácil confundir ihr seid com sie sind e Sie sind. O alemão tem uma forma própria para ihr: ihr seid é vocês são ou estão, dito a amigos ou à família (vocês são muito pontuais), Sie sind é a forma de cortesia (o senhor é, os senhores são) e sie sind é eles são. Cuidado também com a ortografia: seid é uma forma de sein, e seit é uma preposição (desde). Pronunciam-se exatamente da mesma maneira."
+        ],
+        "examples": [
+          {
+            "id": "a1-sein-1",
+            "text": "Ich bin müde.",
+            "translation": "Estou cansado.",
+            "focus": "bin",
+            "distractors": [
+              "bist",
+              "ist",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-sein-2",
+            "text": "Du bist sehr nett.",
+            "translation": "És muito simpático.",
+            "focus": "bist",
+            "distractors": [
+              "bin",
+              "ist",
+              "seid"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-sein-3",
+            "text": "Marko ist aus Kroatien.",
+            "translation": "O Marko é da Croácia.",
+            "focus": "ist",
+            "distractors": [
+              "bist",
+              "sind",
+              "bin"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-sein-4",
+            "text": "Wir sind in Berlin.",
+            "translation": "Estamos em Berlim.",
+            "focus": "sind",
+            "distractors": [
+              "seid",
+              "ist",
+              "bin"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-sein-5",
+            "text": "Ihr seid sehr pünktlich.",
+            "translation": "Vocês são muito pontuais (dito a vários amigos).",
+            "focus": "seid",
+            "distractors": [
+              "sind",
+              "bist",
+              "ist"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-sein-6",
+            "text": "Sind Sie Frau Horvat?",
+            "translation": "É a senhora Horvat? (formal)",
+            "focus": "Sind",
+            "distractors": [
+              "Seid",
+              "Ist",
+              "Bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sein",
+          "ich",
+          "du",
+          "er",
+          "sie",
+          "es",
+          "wir",
+          "ihr"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Presente dos verbos regulares (wohnen: ich wohne, du wohnst, er wohnt)",
+      "lesson": {
+        "id": "a1-present-regular",
+        "level": "a1",
+        "title": "Presente dos verbos regulares: ich wohne, du wohnst, er wohnt",
+        "summary": "Os verbos regulares no presente: tiras -en ao infinitivo e juntas uma terminação para cada pessoa (-e, -st, -t, -en, -t, -en). O presente alemão serve para moro e para estou a morar, e muitas vezes também para o futuro próximo.",
+        "pattern": [
+          "ich wohn-e / du wohn-st / er, sie, es wohn-t",
+          "wir wohn-en / ihr wohn-t / sie, Sie wohn-en",
+          "arbeiten: du arbeit-est, er arbeit-et, ihr arbeit-et"
+        ],
+        "body": [
+          "Quase todos os infinitivos alemães (a forma do dicionário) terminam em -en: wohnen (morar, viver), lernen (aprender), kommen (vir). Se tirares o -en, fica o radical (wohn-), e a ele juntas a terminação de cada pessoa: ich wohne, du wohnst, er, sie, es wohnt, wir wohnen, ihr wohnt, sie wohnen, Sie wohnen. As formas de wir, sie e Sie são iguais ao infinitivo, e er e ihr partilham a terminação -t.",
+          "Como em português, a terminação mostra a pessoa (moro, moras, mora), mas em alemão o pronome não se pode omitir: Ich lerne Deutsch, e não Lerne Deutsch. Além disso, o alemão tem um só presente onde o português de Portugal usa dois: Ich lerne Deutsch quer dizer aprendo alemão e também estou a aprender alemão. Não existe nada como estar a + infinitivo, por isso não digas ich bin lernen. Tal como em português, o presente serve para o futuro quando uma palavra de tempo o deixa claro: Morgen arbeite ich (amanhã trabalho). Um erro típico é usar -t com du (du wohnt em vez de du wohnst) ou -e com er (er wohne em vez de er wohnt).",
+          "O exemplo de contraste usa arbeiten. Quando o radical termina em -t ou -d (arbeiten, finden, warten), junta-se um -e- antes da terminação para que a palavra se possa pronunciar: du arbeitest, er arbeitet, ihr arbeitet. Compara er wohnt com er arbeitet. Quando o radical termina em -s, -ß ou -z (heißen, tanzen), com du junta-se só -t: du heißt, du tanzt."
+        ],
+        "examples": [
+          {
+            "id": "a1-present-regular-1",
+            "text": "Ich wohne in Zagreb.",
+            "translation": "Moro em Zagreb.",
+            "focus": "wohne",
+            "distractors": [
+              "wohnst",
+              "wohnt",
+              "wohnen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-regular-2",
+            "text": "Wo wohnst du?",
+            "translation": "Onde moras?",
+            "focus": "wohnst",
+            "distractors": [
+              "wohnt",
+              "wohne",
+              "wohnen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-regular-3",
+            "text": "Anna lernt Deutsch.",
+            "translation": "A Anna está a aprender alemão.",
+            "focus": "lernt",
+            "distractors": [
+              "lernst",
+              "lerne",
+              "lernen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-regular-4",
+            "text": "Wir kommen aus Split.",
+            "translation": "Somos de Split.",
+            "focus": "kommen",
+            "distractors": [
+              "kommt",
+              "kommst",
+              "komme"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-regular-5",
+            "text": "Ihr spielt gut Fußball.",
+            "translation": "Vocês jogam bem futebol (dito a várias pessoas).",
+            "focus": "spielt",
+            "distractors": [
+              "spielen",
+              "spielst",
+              "spiele"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-regular-6",
+            "text": "Die Lehrerin heißt Petra.",
+            "translation": "A professora chama-se Petra.",
+            "focus": "heißt",
+            "distractors": [
+              "heiße",
+              "heißen",
+              "heißst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-regular-7",
+            "text": "Er arbeitet heute lange.",
+            "translation": "Hoje ele trabalha até tarde.",
+            "focus": "arbeitet",
+            "distractors": [
+              "arbeitt",
+              "arbeiten",
+              "arbeitest"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wohnen",
+          "lernen",
+          "kommen",
+          "arbeiten",
+          "heißen"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "haben no presente (ich habe, du hast)",
+      "lesson": {
+        "id": "a1-haben",
+        "level": "a1",
+        "title": "haben no presente: ich habe, du hast",
+        "summary": "O verbo haben (ter) é irregular em duas formas: du hast, er hat. Como em português, usa-se em expressões como Ich habe Hunger (tenho fome), mas a idade diz-se com sein: Ich bin zwanzig Jahre alt.",
+        "pattern": [
+          "ich habe / du hast / er, sie, es hat",
+          "wir haben / ihr habt / sie, Sie haben"
+        ],
+        "body": [
+          "O verbo haben quer dizer ter. Quase todas as formas são regulares (ich habe, wir haben, ihr habt, sie haben, Sie haben), mas em duas delas o b desaparece: du hast, er, sie, es hat. A seguir vem aquilo que se tem: Ich habe einen Bruder (tenho um irmão). Esse einen é a forma do acusativo, que vais ver noutra lição. Mais tarde vais usar haben também para formar o passado (o Perfekt), um pouco como o português usa ter em tenho trabalhado, embora o sentido não seja o mesmo.",
+          "Aqui o português ajuda: muitas expressões que em português levam ter também levam haben em alemão: Ich habe Hunger (tenho fome), Ich habe Durst (tenho sede), Ich habe Angst (tenho medo). Outras não coincidem: Ich habe heute Geburtstag quer dizer hoje faço anos. E para o frio o alemão não usa haben: tenho frio diz-se Mir ist kalt. Ich bin kalt diria que és uma pessoa fria.",
+          "O exemplo de contraste é a armadilha clássica para quem fala português: a idade. Em português tens vinte anos, mas em alemão dizes, à letra, «sou vinte anos velho»: Ich bin zwanzig Jahre alt. Por isso Ich habe zwanzig Jahre está errado, mesmo sendo exatamente o que o português te pede. Para perguntar a idade também se usa sein: Wie alt bist du?"
+        ],
+        "examples": [
+          {
+            "id": "a1-haben-1",
+            "text": "Ich habe einen Bruder.",
+            "translation": "Tenho um irmão.",
+            "focus": "habe",
+            "distractors": [
+              "hast",
+              "hat",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-haben-2",
+            "text": "Hast du heute Zeit?",
+            "translation": "Tens tempo hoje?",
+            "focus": "Hast",
+            "distractors": [
+              "Hat",
+              "Habt",
+              "Habe"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-haben-3",
+            "text": "Ivana hat zwei Kinder.",
+            "translation": "A Ivana tem dois filhos.",
+            "focus": "hat",
+            "distractors": [
+              "hast",
+              "habt",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-haben-4",
+            "text": "Wir haben Hunger.",
+            "translation": "Temos fome.",
+            "focus": "haben",
+            "distractors": [
+              "habt",
+              "hat",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-haben-5",
+            "text": "Habt ihr ein Auto?",
+            "translation": "Vocês têm carro? (dito a várias pessoas)",
+            "focus": "Habt",
+            "distractors": [
+              "Haben",
+              "Hat",
+              "Hast"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-haben-6",
+            "text": "Ich bin zwanzig Jahre alt.",
+            "translation": "Tenho vinte anos.",
+            "focus": "bin",
+            "distractors": [
+              "habe",
+              "hat",
+              "bist"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "haben"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "Ordem das palavras: o verbo em segundo lugar na frase declarativa (Heute lerne ich ...)",
+      "lesson": {
+        "id": "a1-v2-statement",
+        "level": "a1",
+        "title": "Ordem das palavras: o verbo em segundo lugar na frase declarativa",
+        "summary": "Numa frase declarativa alemã, o verbo conjugado está sempre em segundo lugar. Se começares com outra coisa que não o sujeito, como heute ou am Montag, o sujeito passa para logo a seguir ao verbo: Heute lerne ich Deutsch.",
+        "pattern": [
+          "sujeito + verbo (2.º lugar) + ...",
+          "tempo / lugar + verbo (2.º lugar) + sujeito + ..."
+        ],
+        "body": [
+          "Esta é a regra mais importante da ordem das palavras em alemão: numa frase declarativa (uma afirmação, não uma pergunta), o verbo conjugado (o que tem a terminação de pessoa) está em segundo lugar. Segundo lugar quer dizer o segundo elemento da frase, não necessariamente a segunda palavra. O primeiro lugar pode ser uma só palavra (Heute, Ich) ou um grupo de palavras que andam juntas: Am Montag, Um acht Uhr, Meine Schwester. Seja o que for que lá estiver, o verbo vem logo a seguir.",
+          "Se a frase não começa pelo sujeito, o sujeito passa para trás do verbo: Heute lerne ich Deutsch, Morgen fahren wir nach Wien, Um acht Uhr beginnt der Kurs. Em português, depois de uma palavra de tempo, o sujeito costuma vir antes do verbo (Hoje o Marko estuda alemão, Na segunda-feira a Petra trabalha até tarde), e é precisamente esse o erro típico: Heute ich lerne Deutsch está errado. Assim que um tempo, um lugar ou outra coisa qualquer ocupa o primeiro lugar, o verbo tem de vir imediatamente a seguir, e o sujeito vem depois dele. Ajuda pensar numa ordem como Hoje aprendo eu alemão.",
+          "No exemplo de contraste a frase começa pelo sujeito: Ich trinke morgens Kaffee. O verbo continua em segundo lugar; simplesmente, o sujeito ocupou o primeiro. Portanto, o verbo nunca se mexe. Só o sujeito muda de sítio: fica logo antes do verbo ou logo depois dele. Compara Ich trinke morgens Kaffee e Morgens trinke ich Kaffee."
+        ],
+        "examples": [
+          {
+            "id": "a1-v2-statement-1",
+            "text": "Heute lerne ich Deutsch.",
+            "translation": "Hoje estou a aprender alemão.",
+            "focus": "lerne ich",
+            "distractors": [
+              "ich lerne",
+              "ich lernen",
+              "lernst ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v2-statement-2",
+            "text": "Am Montag arbeitet Petra lange.",
+            "translation": "Na segunda-feira a Petra trabalha até tarde.",
+            "focus": "arbeitet Petra",
+            "distractors": [
+              "Petra arbeitet",
+              "Petra arbeiten",
+              "arbeite Petra"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v2-statement-3",
+            "text": "Morgen fahren wir nach Wien.",
+            "translation": "Amanhã vamos a Viena.",
+            "focus": "fahren wir",
+            "distractors": [
+              "wir fahren",
+              "wir fahrt",
+              "fahrt wir"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v2-statement-4",
+            "text": "Jetzt habe ich Zeit.",
+            "translation": "Agora tenho tempo.",
+            "focus": "habe ich",
+            "distractors": [
+              "ich habe",
+              "ich hat",
+              "hast ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v2-statement-5",
+            "text": "Um acht Uhr beginnt der Kurs.",
+            "translation": "O curso começa às oito horas.",
+            "focus": "beginnt der Kurs",
+            "distractors": [
+              "der Kurs beginnt",
+              "der Kurs beginnen",
+              "beginnen der Kurs"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v2-statement-6",
+            "text": "Ich trinke morgens Kaffee.",
+            "translation": "Bebo café de manhã.",
+            "focus": "Ich trinke",
+            "distractors": [
+              "Trinke ich",
+              "Ich trinken",
+              "Ich trinkt"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Perguntas com W (wer, was, wo, woher, wohin, wann, wie)",
+      "lesson": {
+        "id": "a1-w-questions",
+        "level": "a1",
+        "title": "Perguntas com W: wer, was, wo, woher, wohin, wann, wie",
+        "summary": "Uma pergunta com palavra interrogativa (W-Frage) começa por essa palavra, a seguir vem o verbo conjugado e depois o sujeito: Wo wohnst du? Também aqui o verbo está em segundo lugar.",
+        "pattern": [
+          "palavra W + verbo + sujeito + ...?",
+          "wo? (onde) / woher? (de onde) / wohin? (para onde)"
+        ],
+        "body": [
+          "Quase todas as palavras interrogativas alemãs começam por w, e por isso estas perguntas chamam-se W-Fragen: wer (quem), was (o quê, que), wo (onde), woher (de onde), wohin (para onde), wann (quando), wie (como). A ordem é sempre a mesma: palavra interrogativa, verbo conjugado, sujeito e o resto: Wann beginnt der Kurs? Was machst du heute? Em português dizes muitas vezes Onde é que moras?, mas em alemão não há nada que corresponda a é que: o próprio verbo vem logo a seguir à palavra interrogativa, e o sujeito não se omite: Wo wohnst du?, e não Wo wohnst? A exceção é wer, que já é o sujeito, e por isso a seguir ao verbo vem logo o resto: Wer spricht hier Kroatisch?",
+          "Cuidado com wer: quer dizer quem, e não onde, embora lembre o inglês where. Onde é wo. E was quer dizer o quê. Tal como o português, o alemão distingue três ideias: wo pergunta por um lugar (onde estás?), wohin pelo destino (para onde vais?) e woher pela origem (de onde és?). Wie aparece também em expressões muito frequentes: Wie heißt du? (Como te chamas?), Wie alt bist du? (Quantos anos tens?).",
+          "O exemplo de contraste usa wohin em vez de wo. Com verbos de movimento, como gehen e fahren, perguntas wohin, porque queres saber o destino: Wohin gehst du jetzt? Na conversa ouve-se muito Onde vais?, e por isso é fácil dizer Wo gehst du?, que em alemão está errado. Se ninguém se mexe, perguntas wo: Wo wohnst du? Truque: se em português podes dizer para onde ou aonde, em alemão precisas de wohin."
+        ],
+        "examples": [
+          {
+            "id": "a1-w-questions-1",
+            "text": "Wo wohnst du?",
+            "translation": "Onde moras?",
+            "focus": "Wo",
+            "distractors": [
+              "Wohin",
+              "Woher",
+              "Wer"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-w-questions-2",
+            "text": "Woher kommt Ana?",
+            "translation": "De onde é a Ana?",
+            "focus": "Woher",
+            "distractors": [
+              "Wer",
+              "Was",
+              "Wo"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-w-questions-3",
+            "text": "Wohin gehst du jetzt?",
+            "translation": "Para onde vais agora?",
+            "focus": "Wohin",
+            "distractors": [
+              "Wo",
+              "Wer",
+              "Was"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-w-questions-4",
+            "text": "Wer spricht hier Kroatisch?",
+            "translation": "Quem fala croata aqui?",
+            "focus": "Wer",
+            "distractors": [
+              "Wo",
+              "Wie",
+              "Wann"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-w-questions-5",
+            "text": "Was machst du heute?",
+            "translation": "O que é que fazes hoje?",
+            "focus": "Was",
+            "distractors": [
+              "Wer",
+              "Wo",
+              "Woher"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-w-questions-6",
+            "text": "Wann beginnt der Kurs?",
+            "translation": "Quando começa o curso?",
+            "focus": "Wann",
+            "distractors": [
+              "Wer",
+              "Woher",
+              "Was"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-w-questions-7",
+            "text": "Wie heißt du?",
+            "translation": "Como te chamas?",
+            "focus": "Wie",
+            "distractors": [
+              "Was",
+              "Wer",
+              "Wo"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wer",
+          "was",
+          "wo",
+          "woher",
+          "wohin",
+          "wann",
+          "wie"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "Perguntas de sim ou não: o verbo primeiro; responder ja, nein, doch",
+      "lesson": {
+        "id": "a1-yes-no-questions",
+        "level": "a1",
+        "title": "Perguntas de sim ou não: o verbo primeiro; responder ja, nein, doch",
+        "summary": "Numa pergunta a que se responde com sim ou não, o verbo vem em primeiro lugar: Kommst du heute? Para dizer que sim a uma pergunta negativa, responde-se doch.",
+        "pattern": [
+          "verbo + sujeito + ...?",
+          "Hast du keine Zeit? – Doch, ich habe Zeit."
+        ],
+        "body": [
+          "Uma pergunta que espera ja (sim) ou nein (não) começa pelo verbo conjugado, e o sujeito vem logo a seguir: Kommst du heute? Sprechen Sie Deutsch? Wohnt Luka in Graz? Em português basta a entonação, e a ordem pode ficar igual à da afirmação: O Luka mora em Graz? Em alemão isso não chega: o verbo, seja ele qual for, tem de passar para o primeiro lugar, e o sujeito diz-se sempre. Assim, Vens hoje? é Kommst du heute?, nunca só Kommst heute?",
+          "A uma pergunta afirmativa normal respondes com ja ou nein: Hat Petra Kinder? Ja, zwei. Nein, sie hat keine Kinder. Em português responde-se muitas vezes só com o verbo (Tens filhos? Tenho.), mas em alemão diz-se ja ou nein. Depois de ja ou nein vem uma vírgula, e a seguir só o essencial (Ja, zwei) ou uma frase declarativa normal, com o verbo em segundo lugar.",
+          "O exemplo de contraste mostra a palavra doch. Quando a pergunta é negativa (tem nicht ou kein) e tu queres contrariá-la e dizer que sim, não respondes ja, mas doch: Hast du keine Zeit? Doch, ich habe Zeit. Em português dizes aqui Tenho, sim ou Claro que tenho, e por isso é fácil responder Ja, ich habe Zeit, o que a um alemão soa confuso. Se concordas com a pergunta negativa, respondes nein, como em português: Hast du keine Zeit? Nein, ich habe keine Zeit."
+        ],
+        "examples": [
+          {
+            "id": "a1-yes-no-questions-1",
+            "text": "Kommst du heute?",
+            "translation": "Vens hoje?",
+            "focus": "Kommst",
+            "distractors": [
+              "Kommt",
+              "Komme",
+              "Kommen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-yes-no-questions-2",
+            "text": "Sprechen Sie Deutsch?",
+            "translation": "Fala alemão? (formal)",
+            "focus": "Sprechen",
+            "distractors": [
+              "Sprichst",
+              "Spricht",
+              "Sprecht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-yes-no-questions-3",
+            "text": "Ist das dein Auto?",
+            "translation": "É o teu carro?",
+            "focus": "Ist",
+            "distractors": [
+              "Bist",
+              "Sind",
+              "Seid"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-yes-no-questions-4",
+            "text": "Wohnt Luka in Graz?",
+            "translation": "O Luka mora em Graz?",
+            "focus": "Wohnt",
+            "distractors": [
+              "Wohnst",
+              "Wohne",
+              "Wohnen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-yes-no-questions-5",
+            "text": "Hat Petra Kinder? Ja, zwei.",
+            "translation": "A Petra tem filhos? Sim, dois.",
+            "focus": "Ja",
+            "distractors": [
+              "Doch",
+              "Nein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-yes-no-questions-6",
+            "text": "Hast du keine Zeit? Doch, ich habe Zeit.",
+            "translation": "Não tens tempo? Tenho, sim, tenho tempo.",
+            "focus": "Doch",
+            "distractors": [
+              "Ja",
+              "Nein"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "ja",
+          "nein",
+          "doch"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "Género dos nomes e artigo definido der, die, das (nominativo)",
+      "lesson": {
+        "id": "a1-gender-definite",
+        "level": "a1",
+        "title": "Género dos nomes e artigo definido der, die, das (nominativo)",
+        "summary": "Todos os nomes alemães têm género: masculino (der), feminino (die) ou neutro (das). São três géneros em vez de dois e muitas vezes não coincidem com o português, por isso aprendes cada nome com o seu artigo. Os nomes escrevem-se sempre com maiúscula.",
+        "pattern": [
+          "der + masculino: der Tisch, der Mann",
+          "die + feminino: die Lampe, die Frau",
+          "das + neutro: das Buch, das Kind"
+        ],
+        "body": [
+          "O português tem dois géneros, com os artigos o e a; o alemão tem três, e o artigo depende do género do nome: der para o masculino (der Tisch, a mesa), die para o feminino (die Lampe, o candeeiro) e das para o neutro (das Buch, o livro). O neutro é um terceiro género que os nomes portugueses não têm. O artigo definido usa-se quando é claro de que coisa estás a falar, mas, no alemão padrão, não antes de nomes de pessoas, ao contrário do que se faz em Portugal: Petra arbeitet (a Petra trabalha). Todos os nomes (substantivos) alemães se escrevem com maiúscula, mesmo no meio da frase.",
+          "O género alemão é uma etiqueta gramatical e muitas vezes não coincide com o português: der Tisch (a mesa), die Zeitung (o jornal), das Auto (o carro), der Kaffee (o café), der Mond (a lua), die Sonne (o sol). Por isso nunca aprendas um nome sozinho: aprende der Tisch, e não Tisch. Algumas terminações ajudam: os nomes em -ung, -heit, -keit e -ion são femininos (die Zeitung), os diminutivos em -chen e -lein são neutros (das Brötchen; der Kuchen não é um diminutivo, por isso é masculino), e os dias e os meses são masculinos (der Montag, der Mai). O género decide também o pronome, segundo o alemão e não segundo o português: der Tisch é er, die Lampe é sie, das Buch é es.",
+          "O exemplo de contraste mostra das Mädchen (a menina, a rapariga). Embora se trate de uma pessoa do sexo feminino, o nome é neutro, porque termina no diminutivo -chen, e essa terminação leva sempre das. Aqui vai apetecer-te dizer die, mas com -chen quem manda é a terminação, não o sexo da pessoa."
+        ],
+        "examples": [
+          {
+            "id": "a1-gender-definite-1",
+            "text": "Der Tisch ist neu.",
+            "translation": "A mesa é nova.",
+            "focus": "Der",
+            "distractors": [
+              "Die",
+              "Das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-definite-2",
+            "text": "Die Lampe ist kaputt.",
+            "translation": "O candeeiro está avariado.",
+            "focus": "Die",
+            "distractors": [
+              "Der",
+              "Das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-definite-3",
+            "text": "Das Buch ist interessant.",
+            "translation": "O livro é interessante.",
+            "focus": "Das",
+            "distractors": [
+              "Der",
+              "Die"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-definite-4",
+            "text": "Wo ist die Zeitung?",
+            "translation": "Onde está o jornal?",
+            "focus": "die",
+            "distractors": [
+              "der",
+              "das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-definite-5",
+            "text": "Die Stadt ist sehr schön.",
+            "translation": "A cidade é muito bonita.",
+            "focus": "Die",
+            "distractors": [
+              "Der",
+              "Das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-definite-6",
+            "text": "Der Kaffee ist heiß.",
+            "translation": "O café está quente.",
+            "focus": "Der",
+            "distractors": [
+              "Die",
+              "Das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-definite-7",
+            "text": "Das Mädchen heißt Lena.",
+            "translation": "A menina chama-se Lena.",
+            "focus": "Das",
+            "distractors": [
+              "Die",
+              "Der"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "der"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Artigo indefinido ein, eine (nominativo)",
+      "lesson": {
+        "id": "a1-indefinite",
+        "level": "a1",
+        "title": "Artigo indefinido ein, eine (nominativo)",
+        "summary": "O artigo indefinido ein (masculino e neutro) e eine (feminino) funciona como um, uma: usa-se quando falas de algo pela primeira vez ou quando não importa qual. No plural não há artigo indefinido, ao contrário de uns, umas.",
+        "pattern": [
+          "ein Tisch (m.) / eine Lampe (f.) / ein Buch (n.)",
+          "plural: Bücher (sem artigo)"
+        ],
+        "body": [
+          "O artigo indefinido corresponde a um, uma. Usa-lo quando algo é novo na conversa ou quando não importa qual é: Das ist ein Tisch (isto é uma mesa), Hier ist eine Apotheke (aqui há uma farmácia).",
+          "A forma depende do género do nome: ein para o masculino e o neutro (ein Tisch, ein Kind), eine para o feminino (eine Lampe, eine Familie). No plural não há artigo indefinido, nem sequer algo como uns, umas: Das sind Kinder (são crianças). Com sein e uma profissão, o alemão omite o artigo, tal como o português: Ich bin Lehrer (sou professor). Com a nacionalidade acontece o mesmo, mas o alemão usa um nome, com -in para uma mulher, onde o português usa um adjetivo: Ana ist Kroatin (a Ana é croata). Ich bin ein Lehrer não está errado, mas soa tão marcado como sou um professor em português.",
+          "O exemplo de contraste mostra como o artigo muda quando falas de algo pela segunda vez: Das ist ein Hund. Der Hund heißt Rex. Da primeira vez o cão é novo na conversa, por isso vai ein. Da segunda vez já se sabe de que cão se fala, por isso vai o artigo definido der. Funciona exatamente como um cão e o cão em português; só tens de escolher também o género certo."
+        ],
+        "examples": [
+          {
+            "id": "a1-indefinite-1",
+            "text": "Das ist ein Tisch.",
+            "translation": "Isto é uma mesa.",
+            "focus": "ein",
+            "distractors": [
+              "eine",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-indefinite-2",
+            "text": "Hier ist eine Apotheke.",
+            "translation": "Aqui há uma farmácia.",
+            "focus": "eine",
+            "distractors": [
+              "ein",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-indefinite-3",
+            "text": "Ein Kind spielt draußen.",
+            "translation": "Está uma criança a brincar lá fora.",
+            "focus": "Ein",
+            "distractors": [
+              "Eine",
+              "Einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-indefinite-4",
+            "text": "Dort wohnt eine Familie aus Kroatien.",
+            "translation": "Ali mora uma família da Croácia.",
+            "focus": "eine",
+            "distractors": [
+              "ein",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-indefinite-5",
+            "text": "Dort ist ein Supermarkt.",
+            "translation": "Ali há um supermercado.",
+            "focus": "ein",
+            "distractors": [
+              "eine",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-indefinite-6",
+            "text": "Wo ist hier eine Bank?",
+            "translation": "Onde é que há aqui um banco?",
+            "focus": "eine",
+            "distractors": [
+              "ein",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-indefinite-7",
+            "text": "Das ist ein Hund. Der Hund heißt Rex.",
+            "translation": "Isto é um cão. O cão chama-se Rex.",
+            "focus": "Der",
+            "distractors": [
+              "Die",
+              "Das",
+              "Eine"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "ein"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "A negação com nicht e o seu lugar na frase",
+      "lesson": {
+        "id": "a1-nicht",
+        "level": "a1",
+        "title": "A negação com nicht e o seu lugar na frase",
+        "summary": "Nicht nega um verbo, um adjetivo ou a frase toda. Vai para o fim da frase ou para antes da parte que nega, por exemplo um adjetivo ou um lugar. Um nome com ein ou sem artigo nega-se com kein.",
+        "pattern": [
+          "sujeito + verbo + ... + nicht.",
+          "... nicht + adjetivo / nicht + in, aus, nach ...",
+          "Ich arbeite heute nicht."
+        ],
+        "body": [
+          "Em português, não vem antes do verbo: Hoje não trabalho. Em alemão, na oração principal, nicht nunca vem antes do verbo conjugado. Quando negas a frase toda, nicht vai para o fim: Ich arbeite heute nicht. Lena kommt heute nicht. O erro típico é copiar o português e dizer Ich nicht arbeite heute; o correto é Ich arbeite heute nicht. Ich arbeite nicht heute quer dizer outra coisa: não é hoje que trabalho, é noutro dia. Outra armadilha: em português, não serve para responder (Não.) e para negar (Não trabalho). Em alemão, nein é só a resposta; dentro da frase nega-se com nicht ou com kein.",
+          "Nicht vem depois do verbo, depois de um complemento direto com artigo definido e depois de palavras de tempo como heute (Ich kenne den Mann nicht, Er kommt heute nicht). Pelo contrário, vem antes de um adjetivo (Das ist nicht teuer), antes de um lugar ou de um grupo com preposição (Wir wohnen nicht in München) e antes de advérbios como gut (Er spricht nicht gut Deutsch). Se houver um infinitivo no fim da frase, nicht fica logo antes dele; vais ver isso melhor com os verbos modais. Nas perguntas a regra é a mesma: Warum kommst du nicht?",
+          "O exemplo de contraste usa kein em vez de nicht. Um nome que levaria ein ou nenhum artigo não se nega com nicht, mas com kein, que equivale a nenhum, nenhuma: Das ist ein Problem, mas Das ist kein Problem (não é problema nenhum). Das ist nicht ein Problem não é alemão normal, mesmo que o português (não é um problema) te puxe para aí. Em resumo: nicht nega um verbo, um adjetivo ou um nome com der, die, das ou com um possessivo como mein; kein nega um nome que levaria ein ou nenhum artigo."
+        ],
+        "examples": [
+          {
+            "id": "a1-nicht-1",
+            "text": "Ich arbeite heute nicht.",
+            "translation": "Hoje não trabalho.",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "nein",
+              "keine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-nicht-2",
+            "text": "Das ist nicht teuer.",
+            "translation": "Isso não é caro.",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "nein",
+              "keine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-nicht-3",
+            "text": "Wir wohnen nicht in München.",
+            "translation": "Não moramos em Munique.",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "nein",
+              "keine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-nicht-4",
+            "text": "Ich kenne den Mann nicht.",
+            "translation": "Não conheço o homem.",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "keinen",
+              "nein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-nicht-5",
+            "text": "Er spricht nicht gut Deutsch.",
+            "translation": "Ele não fala bem alemão.",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "nein",
+              "keine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-nicht-6",
+            "text": "Warum kommst du nicht?",
+            "translation": "Porque é que não vens?",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "nein",
+              "keine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-nicht-7",
+            "text": "Das ist kein Problem.",
+            "translation": "Isso não é problema nenhum.",
+            "focus": "kein",
+            "distractors": [
+              "nicht",
+              "keine",
+              "nichts"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "nicht"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "A negação com kein (kein, keine, keinen)",
+      "lesson": {
+        "id": "a1-kein",
+        "level": "a1",
+        "title": "A negação com kein: kein, keine, keinen",
+        "summary": "Kein nega um nome que levaria o artigo indefinido ou nenhum artigo: Ich habe kein Auto. Corresponde a nenhum, nenhuma ou a um simples não, tem as mesmas terminações que ein e tem plural: keine.",
+        "pattern": [
+          "ein Auto → kein Auto / eine Idee → keine Idee",
+          "acusativo m.: einen Bruder → keinen Bruder",
+          "plural e sem artigo: Kinder → keine Kinder, Zeit → keine Zeit"
+        ],
+        "body": [
+          "Kein é o artigo negativo. Corresponde a nenhum, nenhuma, mas em português quase sempre o traduzes com um simples não: Ich habe kein Auto (não tenho carro), Wir haben keine Zeit (não temos tempo). Usa-lo em vez de ein e também com nomes que normalmente não levam artigo (Zeit, Geld, Hunger, os plurais). Como em português dizes não tenho carro, sem artigo e com não à frente, é fácil construir a frase com nicht: Ich habe nicht Auto ou Ich habe nicht Zeit. As duas estão erradas; aqui o alemão usa kein. E kein já contém a negação, por isso não se junta a nicht como em não tenho nenhum carro: Ich habe nicht kein Auto está errado.",
+          "Kein tem as mesmas terminações que ein: kein para o masculino e o neutro (kein Bruder, kein Auto), keine para o feminino (keine Idee). Ao contrário de ein, kein tem também plural: Petra hat keine Kinder (a Petra não tem filhos). No acusativo masculino, a forma do complemento direto, junta -en: Er hat keinen Bruder. As outras formas do acusativo são iguais às formas básicas (vais ver o acusativo numa lição própria).",
+          "O exemplo de contraste usa nicht. Um nome com artigo definido (den Schlüssel), um nome próprio ou um possessivo como mein não se nega com kein, mas com nicht: Ich finde den Schlüssel nicht, Das ist nicht mein Schlüssel. Compara Ich habe keinen Schlüssel (não tenho chave nenhuma) com Ich finde den Schlüssel nicht (não encontro a chave, uma chave concreta)."
+        ],
+        "examples": [
+          {
+            "id": "a1-kein-1",
+            "text": "Ich habe kein Auto.",
+            "translation": "Não tenho carro.",
+            "focus": "kein",
+            "distractors": [
+              "keine",
+              "keinen",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-kein-2",
+            "text": "Wir haben keine Zeit.",
+            "translation": "Não temos tempo.",
+            "focus": "keine",
+            "distractors": [
+              "kein",
+              "keinen",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-kein-3",
+            "text": "Er hat keinen Bruder.",
+            "translation": "Ele não tem irmão.",
+            "focus": "keinen",
+            "distractors": [
+              "kein",
+              "keine",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-kein-4",
+            "text": "Das ist keine gute Idee.",
+            "translation": "Isso não é boa ideia.",
+            "focus": "keine",
+            "distractors": [
+              "kein",
+              "keinen",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-kein-5",
+            "text": "Petra hat keine Kinder.",
+            "translation": "A Petra não tem filhos.",
+            "focus": "keine",
+            "distractors": [
+              "kein",
+              "keinen",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-kein-6",
+            "text": "Heute ist kein Unterricht.",
+            "translation": "Hoje não há aulas.",
+            "focus": "kein",
+            "distractors": [
+              "keine",
+              "keinen",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-kein-7",
+            "text": "Ich finde den Schlüssel nicht.",
+            "translation": "Não encontro a chave.",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "keinen"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "kein"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "Plural dos nomes (die Kinder, die Autos, die Frauen)",
+      "lesson": {
+        "id": "a1-plural",
+        "level": "a1",
+        "title": "Plural dos nomes: die Kinder, die Autos, die Frauen",
+        "summary": "O plural alemão tem várias terminações (-e, -er, -n ou -en, -s ou nenhuma), muitas vezes com Umlaut (a → ä). O artigo definido no plural é die para todos os géneros. Aprende o plural juntamente com cada nome.",
+        "pattern": [
+          "der Tag → die Tage / das Kind → die Kinder / die Frau → die Frauen",
+          "das Auto → die Autos / der Lehrer → die Lehrer",
+          "com Umlaut: der Apfel → die Äpfel, das Buch → die Bücher"
+        ],
+        "body": [
+          "No plural, todos os nomes levam o artigo die, seja qual for o género: der Tisch, die Tische; das Kind, die Kinder; die Frau, die Frauen. O português distingue os e as; o alemão, no plural, não distingue o género. Já a terminação do plural varia, por isso aprende-a juntamente com o nome e o artigo, por exemplo das Buch, die Bücher. Os dicionários costumam indicar o plural de forma abreviada, por exemplo Buch, das, Bücher.",
+          "O português junta quase sempre -s (ou -es, -ões...); em alemão o -s é a exceção, mas há algumas regras que ajudam. Quase todos os femininos juntam -n ou -en (die Lampen, die Frauen). Muitos masculinos juntam -e, às vezes com Umlaut, os dois pontos sobre a, o, u que mudam o som da vogal (die Tage, die Hunde, die Stühle). Os neutros curtos juntam muitas vezes -er, com Umlaut quando é possível (die Kinder, die Bücher, die Häuser). Os masculinos e neutros em -er, -el e -en normalmente não juntam nada, embora alguns levem Umlaut (die Lehrer, die Äpfel). As palavras estrangeiras e as que terminam em -a, -i, -o ou -u juntam muitas vezes -s (die Autos, die Hotels, die Omas). Os erros típicos são pôr -s em tudo, como em português, ou manter o artigo do singular: der Kinder e das Bücher estão errados.",
+          "O exemplo de contraste mostra die Frau no singular. Com os femininos, o artigo die aparece no singular e no plural, por isso o número só se vê no nome e no verbo: Die Frau arbeitet hier (uma mulher), Die Frauen arbeiten hier (várias mulheres). Por isso, repara sempre na terminação do verbo."
+        ],
+        "examples": [
+          {
+            "id": "a1-plural-1",
+            "text": "Die Kinder spielen im Garten.",
+            "translation": "As crianças estão a brincar no jardim.",
+            "focus": "Kinder",
+            "distractors": [
+              "Kind",
+              "Kinds",
+              "Kindes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-2",
+            "text": "Wir haben zwei Autos.",
+            "translation": "Temos dois carros.",
+            "focus": "Autos",
+            "distractors": [
+              "Auto",
+              "Autoe",
+              "Auten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-3",
+            "text": "Die Frauen trinken Tee.",
+            "translation": "As mulheres estão a beber chá.",
+            "focus": "Frauen",
+            "distractors": [
+              "Frau",
+              "Fraus",
+              "Fräue"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-4",
+            "text": "Ich kaufe drei Äpfel.",
+            "translation": "Estou a comprar três maçãs.",
+            "focus": "Äpfel",
+            "distractors": [
+              "Apfel",
+              "Apfels",
+              "Äpfeln"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-5",
+            "text": "Die Bücher sind teuer.",
+            "translation": "Os livros são caros.",
+            "focus": "Bücher",
+            "distractors": [
+              "Buch",
+              "Buchs",
+              "Büche"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-6",
+            "text": "Meine Eltern haben zwei Hunde.",
+            "translation": "Os meus pais têm dois cães.",
+            "focus": "Hunde",
+            "distractors": [
+              "Hund",
+              "Hunds",
+              "Hünde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-7",
+            "text": "Die Frau arbeitet hier.",
+            "translation": "A mulher trabalha aqui.",
+            "focus": "Frau",
+            "distractors": [
+              "Frauen",
+              "Fraus"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "O acusativo: den, einen, keinen (só o masculino muda)",
+      "lesson": {
+        "id": "a1-accusative-articles",
+        "level": "a1",
+        "title": "O acusativo: den, einen, keinen (só o masculino muda)",
+        "summary": "O complemento direto (a pessoa ou coisa sobre a qual recai a ação) está no caso acusativo. Só o artigo masculino muda: der → den, ein → einen, kein → keinen. O feminino, o neutro e o plural ficam como no nominativo.",
+        "pattern": [
+          "m.: der, ein, kein → den, einen, keinen",
+          "f.: die, eine, keine / n.: das, ein, kein / pl.: die, keine (sem mudança)",
+          "Ich sehe den Bus. Ich habe einen Bruder."
+        ],
+        "body": [
+          "O alemão marca a função de um nome na frase com formas diferentes, chamadas casos. O sujeito está no nominativo, a forma básica que usaste até agora. O complemento direto, a pessoa ou coisa sobre a qual recai a ação do verbo, está no acusativo. Responde às perguntas wen? (quem?) e was? (o quê?): Ich sehe den Bus (vejo o autocarro), Ich habe einen Bruder (tenho um irmão). Muitos verbos frequentes levam complemento direto no acusativo: haben, sehen, kaufen, brauchen, suchen, kennen, trinken, essen, besuchen.",
+          "O português não tem casos nos nomes: só os pronomes mudam (ele, mas vejo-o; eu, mas vê-me), e nos nomes a função vê-se apenas pela ordem das palavras. Em alemão o caso vê-se no artigo, e só no masculino: der Bus → den Bus, ein Bruder → einen Bruder, kein Tisch → keinen Tisch. Alguns masculinos levam também uma terminação (der Herr → den Herrn), que vais aprender mais tarde. O feminino (die, eine Jacke), o neutro (das, ein Buch) e o plural (die Kinder) são exatamente iguais no acusativo e no nominativo. O erro típico é esquecer o -en: Ich habe ein Bruder está errado. Como o artigo mostra qual é o complemento direto, o alemão pode até começar a frase por ele: Den Bus sehe ich.",
+          "O exemplo de contraste mostra o nominativo depois de sein: Das ist der Bahnhof. Sein não tem complemento direto; tal como em português, o que vem depois de ser é um predicativo do sujeito, que diz o que ou quem é o sujeito. Por isso fica no nominativo, e depois de ist nunca pões den nem einen."
+        ],
+        "examples": [
+          {
+            "id": "a1-accusative-articles-1",
+            "text": "Ich sehe den Bus.",
+            "translation": "Estou a ver o autocarro.",
+            "focus": "den",
+            "distractors": [
+              "der",
+              "dem",
+              "die"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-articles-2",
+            "text": "Ich habe einen Bruder.",
+            "translation": "Tenho um irmão.",
+            "focus": "einen",
+            "distractors": [
+              "ein",
+              "eine",
+              "einem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-articles-3",
+            "text": "Wir brauchen keinen Tisch.",
+            "translation": "Não precisamos de mesa.",
+            "focus": "keinen",
+            "distractors": [
+              "kein",
+              "keine",
+              "keinem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-articles-4",
+            "text": "Marko kauft eine Jacke.",
+            "translation": "O Marko está a comprar um casaco.",
+            "focus": "eine",
+            "distractors": [
+              "einen",
+              "ein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-articles-5",
+            "text": "Kennst du den Lehrer?",
+            "translation": "Conheces o professor?",
+            "focus": "den",
+            "distractors": [
+              "der",
+              "dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-articles-6",
+            "text": "Lena kauft das Buch.",
+            "translation": "A Lena está a comprar o livro.",
+            "focus": "das",
+            "distractors": [
+              "den",
+              "dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-articles-7",
+            "text": "Das ist der Bahnhof.",
+            "translation": "Esta é a estação.",
+            "focus": "der",
+            "distractors": [
+              "den",
+              "dem"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "der",
+          "ein",
+          "kein"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "Pronomes pessoais no acusativo (mich, dich, ihn, uns, euch, sie)",
+      "lesson": {
+        "id": "a1-accusative-pronouns",
+        "level": "a1",
+        "title": "Pronomes pessoais no acusativo: mich, dich, ihn, uns, euch, sie",
+        "summary": "Quando uma pessoa ou coisa é o complemento direto, o pronome está no acusativo, como me, te, o em português: Ich liebe dich. Ich besuche ihn. As formas novas são mich, dich, ihn, uns e euch; sie, es e Sie não mudam.",
+        "pattern": [
+          "ich → mich / du → dich / er → ihn / sie → sie / es → es",
+          "wir → uns / ihr → euch / sie → sie / Sie → Sie"
+        ],
+        "body": [
+          "Os pronomes no acusativo correspondem aos pronomes de complemento direto do português: mich (me), dich (te), ihn (o), uns (nos), euch (vos, a várias pessoas que tratas por tu): Ich liebe dich (amo-te), Siehst du mich? (vês-me?). As formas sie (a, os, as), es (o, para algo neutro) e o Sie formal (o, a, os, as, quando tratas alguém por você ou por o senhor) são iguais às do nominativo.",
+          "O lugar do pronome lembra o português de Portugal: numa afirmação simples dizes Amo-te e Visito-o amanhã, com o pronome depois do verbo, e em alemão também: Ich besuche ihn morgen, ou, se o sujeito vem depois do verbo, logo a seguir ao sujeito: Morgen besuche ich ihn. A diferença está nas frases em que o português põe o pronome antes do verbo, por exemplo com não: Não o encontro. Em alemão o pronome nunca fica entre o sujeito e o verbo conjugado (Ich ihn besuche está errado), e nicht vai para depois dele: Ich finde ihn nicht. O pronome vem também antes de uma palavra de tempo como morgen (não Ich besuche morgen ihn). Ihn não se refere só a pessoas: como o o do português, serve para coisas masculinas, mas segundo o género alemão. Chave é feminino em português, e der Schlüssel é masculino, por isso dizes Wo ist der Schlüssel? Ich finde ihn nicht (não a encontro). Da mesma forma, uma coisa feminina é sie e uma neutra é es.",
+          "O exemplo de contraste mostra er no nominativo: Kennst du Marko? Ja, er ist nett. Na segunda frase o Marko é o sujeito (quem é simpático?), por isso a forma é er, e não ihn. Pergunta a ti mesmo, tal como escolhes entre ele e o em português, se a pessoa é o sujeito ou o complemento direto: er sieht mich (ele vê-me), mas ich sehe ihn (eu vejo-o)."
+        ],
+        "examples": [
+          {
+            "id": "a1-accusative-pronouns-1",
+            "text": "Ich liebe dich.",
+            "translation": "Amo-te.",
+            "focus": "dich",
+            "distractors": [
+              "du",
+              "dir",
+              "dein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-pronouns-2",
+            "text": "Siehst du mich?",
+            "translation": "Vês-me?",
+            "focus": "mich",
+            "distractors": [
+              "ich",
+              "mir",
+              "mein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-pronouns-3",
+            "text": "Ich besuche ihn morgen.",
+            "translation": "Visito-o amanhã.",
+            "focus": "ihn",
+            "distractors": [
+              "er",
+              "ihm"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-pronouns-4",
+            "text": "Wo ist der Schlüssel? Ich finde ihn nicht.",
+            "translation": "Onde está a chave? Não a encontro.",
+            "focus": "ihn",
+            "distractors": [
+              "er",
+              "ihm",
+              "es"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-accusative-pronouns-5",
+            "text": "Wir besuchen euch am Sonntag.",
+            "translation": "Vamos visitar-vos no domingo (dito a várias pessoas).",
+            "focus": "euch",
+            "distractors": [
+              "ihr",
+              "euer",
+              "eure"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-pronouns-6",
+            "text": "Hörst du uns?",
+            "translation": "Ouves-nos?",
+            "focus": "uns",
+            "distractors": [
+              "wir",
+              "unser"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-pronouns-7",
+            "text": "Ich kenne sie gut.",
+            "translation": "Conheço-a bem.",
+            "focus": "sie",
+            "distractors": [
+              "ihr",
+              "ihnen",
+              "ihre"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-pronouns-8",
+            "text": "Kennst du Marko? Ja, er ist nett.",
+            "translation": "Conheces o Marko? Sim, é simpático.",
+            "focus": "er",
+            "distractors": [
+              "ihn",
+              "ihm"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ich",
+          "du",
+          "er",
+          "sie",
+          "wir",
+          "ihr"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "Possessivos mein, dein, sein, ihr, unser, euer, Ihr (nominativo e acusativo)",
+      "lesson": {
+        "id": "a1-possessives",
+        "level": "a1",
+        "title": "Possessivos: mein, dein, sein, ihr, unser, euer, Ihr",
+        "summary": "Os possessivos (meu, teu, dele ...) têm as mesmas terminações que ein: mein Vater, meine Mutter, mein Kind, meine Eltern. No acusativo masculino juntam -en: Ich besuche meinen Vater.",
+        "pattern": [
+          "ich → mein / du → dein / er, es → sein / sie → ihr",
+          "wir → unser / ihr → euer / sie → ihr / Sie → Ihr",
+          "meine Mutter, mein Kind, meinen Vater (acusativo m.)"
+        ],
+        "body": [
+          "O possessivo escolhe-se segundo o possuidor: mein (meu), dein (teu), sein (dele, ou de algo neutro), ihr (dela), unser (nosso), euer (vosso, de várias pessoas que tratas por tu), ihr (deles, delas) e Ihr (seu, de você ou do senhor, sempre com maiúscula). Onde o português diz seu para muita coisa, o alemão distingue sein, ihr, ihr e Ihr. Por isso tens sempre de pensar em quem é o possuidor. E repara que em alemão não se põe artigo antes do possessivo: mein Vater (o meu pai), nunca der mein Vater.",
+          "Depois vem a terminação, que depende do nome que se segue, tal como com ein e kein: mein Vater, meine Mutter, mein Kind, meine Eltern. No acusativo masculino juntas -en: Ich besuche meinen Vater. Até aqui é parecido com o português, em que meu, minha concordam com a coisa possuída. Com euer cai o segundo e quando há terminação: eure Kinder. O erro típico é esquecer a terminação: meine Mutter, e não mein Mutter, porque Mutter é feminino.",
+          "O exemplo de contraste mostra ihren com um nome masculino: Petra liebt ihren Hund. Quem fala português é tentado a escolher sein, porque em português se diz o seu cão, com seu no masculino por causa de cão. Mas a palavra (ihr ou sein) depende sempre do possuidor: a dona é a Petra, por isso vai ihr (dela). O nome decide só a terminação: Hund é masculino e é o complemento direto, por isso ihr junta -en."
+        ],
+        "examples": [
+          {
+            "id": "a1-possessives-1",
+            "text": "Das ist mein Vater.",
+            "translation": "Este é o meu pai.",
+            "focus": "mein",
+            "distractors": [
+              "meine",
+              "meinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-2",
+            "text": "Meine Mutter ist Ärztin.",
+            "translation": "A minha mãe é médica.",
+            "focus": "Meine",
+            "distractors": [
+              "Mein",
+              "Meinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-3",
+            "text": "Wo ist dein Handy?",
+            "translation": "Onde está o teu telemóvel?",
+            "focus": "dein",
+            "distractors": [
+              "deine",
+              "deinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-4",
+            "text": "Marko besucht seine Schwester.",
+            "translation": "O Marko está a visitar a irmã.",
+            "focus": "seine",
+            "distractors": [
+              "sein",
+              "seinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-5",
+            "text": "Wir besuchen unsere Großeltern.",
+            "translation": "Estamos a visitar os nossos avós.",
+            "focus": "unsere",
+            "distractors": [
+              "unser",
+              "unseren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-6",
+            "text": "Ist das euer Auto?",
+            "translation": "É esse o vosso carro? (dito a várias pessoas)",
+            "focus": "euer",
+            "distractors": [
+              "eure",
+              "euren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-7",
+            "text": "Ist das Ihr Koffer, Herr Novak?",
+            "translation": "É esta a sua mala, senhor Novak? (formal)",
+            "focus": "Ihr",
+            "distractors": [
+              "Ihre",
+              "Ihren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-8",
+            "text": "Petra liebt ihren Hund.",
+            "translation": "A Petra adora o cão dela.",
+            "focus": "ihren",
+            "distractors": [
+              "ihr",
+              "ihre"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "mein",
+          "dein",
+          "sein",
+          "ihr",
+          "unser",
+          "euer"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "Verbos com mudança de vogal no presente (fahren: fährt; essen: isst; lesen: liest)",
+      "lesson": {
+        "id": "a1-stem-change",
+        "level": "a1",
+        "title": "Verbos com mudança de vogal no presente: fährt, isst, liest",
+        "summary": "Alguns verbos mudam a vogal com du e com er, sie, es: a → ä (du fährst, er fährt), e → i (du isst, er spricht), e → ie (du liest, er sieht). Todas as outras formas são regulares.",
+        "pattern": [
+          "a → ä: fahren → du fährst, er fährt (schlafen, tragen)",
+          "e → i: essen → du isst, er isst (sprechen, nehmen, geben)",
+          "e → ie: lesen → du liest, er liest (sehen)"
+        ],
+        "body": [
+          "Alguns verbos muito frequentes mudam a vogal no presente, mas só com du e com er, sie, es. Há três grupos: a passa a ä (fahren: du fährst, er fährt; também schlafen, tragen), e passa a i (essen: du isst, er isst; sprechen: du sprichst; nehmen: du nimmst, er nimmt) e e passa a ie (lesen: du liest, er liest; sehen: du siehst). As terminações são as mesmas dos verbos regulares.",
+          "Todas as outras formas ficam regulares: ich fahre, wir fahren, ihr fahrt, sie fahren. O português também tem verbos que mudam a vogal (dormir: durmo, dormes; sentir: sinto, sentes), mas aí é justamente a forma de eu que muda. Em alemão, a mudança nunca atinge a forma de ich: ich fähre e ich spriche estão errados, o correto é ich fahre e ich spreche. Com essen e lesen o radical termina em s, por isso com du junta-se só -t: du isst, du liest. Nehmen muda também a ortografia (perde o h e dobra o m): du nimmst, er nimmt. Pelo infinitivo não consegues saber que verbos mudam, por isso aprende-os com a forma de er: fahren, fährt.",
+          "O exemplo de contraste mostra a forma de ihr: Fahrt ihr morgen nach Zagreb? Com ihr não há mudança de vogal, por isso é ihr fahrt, e não ihr fährt. É fácil enganares-te, porque ihr e er partilham a terminação -t, mas só er leva Umlaut: er fährt, ihr fahrt."
+        ],
+        "examples": [
+          {
+            "id": "a1-stem-change-1",
+            "text": "Er fährt mit dem Bus.",
+            "translation": "Ele vai de autocarro.",
+            "focus": "fährt",
+            "distractors": [
+              "fahrt",
+              "fährst",
+              "fahren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-stem-change-2",
+            "text": "Was isst du heute?",
+            "translation": "O que é que comes hoje?",
+            "focus": "isst",
+            "distractors": [
+              "esst",
+              "esse",
+              "essen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-stem-change-3",
+            "text": "Anna liest ein Buch.",
+            "translation": "A Anna está a ler um livro.",
+            "focus": "liest",
+            "distractors": [
+              "lest",
+              "lese",
+              "lesen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-stem-change-4",
+            "text": "Sprichst du Kroatisch?",
+            "translation": "Falas croata?",
+            "focus": "Sprichst",
+            "distractors": [
+              "Sprechst",
+              "Spricht",
+              "Sprecht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-stem-change-5",
+            "text": "Das Baby schläft noch.",
+            "translation": "O bebé ainda está a dormir.",
+            "focus": "schläft",
+            "distractors": [
+              "schlaft",
+              "schläfst",
+              "schlafen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-stem-change-6",
+            "text": "Nimmst du den Zug?",
+            "translation": "Vais de comboio?",
+            "focus": "Nimmst",
+            "distractors": [
+              "Nehmst",
+              "Nimmt",
+              "Nehmt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-stem-change-7",
+            "text": "Fahrt ihr morgen nach Zagreb?",
+            "translation": "Vocês vão amanhã a Zagreb? (dito a várias pessoas)",
+            "focus": "Fahrt",
+            "distractors": [
+              "Fährt",
+              "Fährst",
+              "Fahren"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "fahren",
+          "essen",
+          "lesen",
+          "sprechen",
+          "schlafen",
+          "nehmen",
+          "sehen"
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "Verbos modais können, müssen, wollen e a moldura da frase (infinitivo no fim)",
+      "lesson": {
+        "id": "a1-modal-koennen-muessen",
+        "level": "a1",
+        "title": "Verbos modais können, müssen, wollen e a moldura da frase",
+        "summary": "O verbo modal leva a terminação e fica em segundo lugar; o verbo principal vai para o fim da frase, no infinitivo: Ich kann gut schwimmen. Os dois verbos formam uma moldura à volta do resto (Satzklammer).",
+        "pattern": [
+          "sujeito + verbo modal (2.º lugar) + ... + infinitivo (no fim)",
+          "können: ich kann, du kannst, er kann, wir können, ihr könnt",
+          "müssen: ich muss, du musst / wollen: ich will, du willst"
+        ],
+        "body": [
+          "Os verbos modais exprimem capacidade, obrigação ou vontade: können (poder, e também saber fazer algo), müssen (ter de, dever), wollen (querer). Onde o português distingue posso e sei, o alemão usa können: Ich kann gut schwimmen (sei nadar bem). No singular são irregulares e mudam a vogal: ich kann, du kannst, er kann; ich muss, du musst, er muss; ich will, du willst, er will. Repara que ich e er têm a mesma forma, sem terminação. O plural é regular: wir können, ihr könnt, sie können; wir müssen, ihr müsst; wir wollen, ihr wollt.",
+          "O ponto principal é a ordem das palavras. O verbo modal, com a terminação, fica em segundo lugar, e o verbo principal vai para o fim da frase, no infinitivo. Os dois verbos formam uma moldura (Satzklammer) com tudo o resto no meio: Ich muss heute lange arbeiten. Em português os dois verbos ficam juntos (tenho de trabalhar hoje até tarde), e por isso é fácil dizer Ich muss arbeiten heute. Está errado: o infinitivo vai sempre para o fim. Numa pergunta de sim ou não, o verbo modal vem em primeiro lugar (numa pergunta com W, em segundo, depois da palavra interrogativa), e o infinitivo continua no fim: Kannst du heute kommen? Se sabes inglês, cuidado: ich will quer dizer quero, e não é um futuro como o inglês will.",
+          "O exemplo de contraste mostra nicht müssen: Morgen muss ich nicht arbeiten. Quer dizer amanhã não tenho de trabalhar, ou seja, não é preciso. Não quer dizer que seja proibido; para isso, como em não posso ou não devo, o alemão usa nicht dürfen, que vais aprender mais tarde. Repara também na ordem das palavras: a frase começa por Morgen, por isso o verbo modal fica em segundo lugar, o sujeito vem a seguir, nicht fica antes do infinitivo e o infinitivo continua no fim."
+        ],
+        "examples": [
+          {
+            "id": "a1-modal-koennen-muessen-1",
+            "text": "Ich kann gut schwimmen.",
+            "translation": "Sei nadar bem.",
+            "focus": "kann",
+            "distractors": [
+              "kannst",
+              "können",
+              "könnt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modal-koennen-muessen-2",
+            "text": "Kannst du heute kommen?",
+            "translation": "Podes vir hoje?",
+            "focus": "Kannst",
+            "distractors": [
+              "Kann",
+              "Könnt",
+              "Können"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modal-koennen-muessen-3",
+            "text": "Wir müssen jetzt gehen.",
+            "translation": "Temos de ir agora.",
+            "focus": "müssen",
+            "distractors": [
+              "muss",
+              "müsst",
+              "musst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modal-koennen-muessen-4",
+            "text": "Luka will ein Auto kaufen.",
+            "translation": "O Luka quer comprar um carro.",
+            "focus": "will",
+            "distractors": [
+              "willst",
+              "wollt",
+              "wollen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modal-koennen-muessen-5",
+            "text": "Ihr müsst die Hausaufgaben machen.",
+            "translation": "Vocês têm de fazer os trabalhos de casa (dito a várias pessoas).",
+            "focus": "müsst",
+            "distractors": [
+              "müssen",
+              "muss",
+              "musst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modal-koennen-muessen-6",
+            "text": "Am Samstag wollen wir Fußball spielen.",
+            "translation": "No sábado queremos jogar futebol.",
+            "focus": "spielen",
+            "distractors": [
+              "spielt",
+              "spielst",
+              "gespielt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modal-koennen-muessen-7",
+            "text": "Morgen muss ich nicht arbeiten.",
+            "translation": "Amanhã não tenho de trabalhar.",
+            "focus": "muss",
+            "distractors": [
+              "musst",
+              "müssen",
+              "müsst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "können",
+          "müssen",
+          "wollen"
+        ]
+      }
+    }
+  ]
+}

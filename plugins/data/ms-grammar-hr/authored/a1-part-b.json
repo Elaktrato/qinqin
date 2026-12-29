@@ -1,0 +1,2220 @@
+{
+  "level": {
+    "id": "a1"
+  },
+  "rows": [
+    {
+      "row": 15,
+      "label": "Mjesto: di, ke, dari te di atas, di bawah",
+      "lesson": {
+        "id": "a1-place",
+        "level": "a1",
+        "title": "Riječi za mjesto: di, ke, dari, daripada te di atas, di bawah",
+        "summary": "Mjesto označavaju tri kratke riječi: di (u, na), ke (u, na, prema) i dari (iz, od). Daripada znači od (od osobe) i od u usporedbi. Riječi za položaj, poput atas (gornja strana) i bawah (donja strana), dolaze iza njih: di atas meja, na stolu.",
+        "pattern": [
+          "di + mjesto: di rumah (kod kuće) · ke + mjesto: ke sekolah (u školu)",
+          "dari + mjesto: dari pejabat (iz ureda) · daripada + osoba: daripada ibu",
+          "di + atas/bawah/dalam/luar/depan/belakang/sebelah/antara + imenica: di atas meja"
+        ],
+        "body": [
+          "Malajski ima tri kratke riječi za mjesto i, kao hrvatski prijedlozi, stoje ispred mjesta. Ali malajski nema padeža, pa se imenica iza njih nikad ne mijenja: rumah (kuća) ostaje rumah, bilo da si u kući, ideš u kuću ili dolaziš iz kuće. Di (u, na) kaže gdje nešto jest: Saya tinggal di Shah Alam (Živim u Shah Alamu), Dia ada di rumah (Ona je kod kuće). Ke (u, na, prema) ide uz kretanje prema mjestu, kao hrvatsko pitanje kamo: pergi ke pasar (ići na tržnicu), datang ke rumah saya (doći k meni kući). Hrvatski za gdje i kamo često ima isti prijedlog (u školi, u školu), a malajski ih razlikuje: di sekolah, ali ke sekolah. Dari (iz, od) daje polazište: Dia balik dari pejabat (Vraća se iz ureda), Saya dari Kedah (Ja sam iz Kedaha). Piši ih odvojeno: di rumah, ne dirumah. U opuštenom govoru Malezijci umjesto di često kažu kat: kat rumah (kod kuće).",
+          "Dari se rabi za mjesta i vrijeme. Kad je izvor osoba ili stvar, standardni malezijski malajski uzima daripada (od): Saya dapat hadiah daripada ibu (Dobio sam poklon od mame), surat daripada bank (pismo iz banke). Hrvatskom govorniku pomaže ovo: za mjesto i vrijeme uzmi dari, bilo da hrvatski kaže iz ili od (iz Kedaha, od kuće do škole: dari rumah ke sekolah); kad nešto dobiješ od osobe ili ustanove, uzmi daripada, pa i kad hrvatski kaže iz (pismo iz banke). Daripada znači i od u usporedbi, kao u veći od: lebih besar daripada, što objašnjava lekcija o uspoređivanju. U indonezijskom je dari obična riječ i za osobu kao izvor (surat dari ibu), a i opušteni malezijski govor često uzima dari za sve to, ali u pisanju i u školi malezijski nastavnici očekuju daripada za osobe, za ono što je dano ili poslano i za usporedbe.",
+          "Da preciznije kažeš gdje nešto jest, stavi riječ za položaj iza di, ke ili dari: atas (gornja strana), bawah (donja strana), dalam (unutrašnjost), luar (vanjska strana), depan ili službenije hadapan (prednja strana), belakang (stražnja strana), sebelah (bok, strana) i antara (između). Di atas meja znači na stolu, di bawah katil (ispod kreveta), di dalam beg (u torbi), di luar rumah (izvan kuće, vani), di depan bank (ispred banke), di belakang sekolah (iza škole), di sebelah kedai itu (pokraj te trgovine) i di antara bank dan masjid (između banke i džamije). Iste riječi rade i s kretanjem: masuk ke dalam bilik (ući u sobu), naik ke atas (popeti se, ići gore, na kat). Sebelah daje i strane: di sebelah kanan (desno, s desne strane), di sebelah kiri (lijevo, s lijeve strane)."
+        ],
+        "examples": [
+          {
+            "id": "a1-place-1",
+            "text": "Saya tinggal di Shah Alam.",
+            "translation": "Živim u Shah Alamu.",
+            "focus": "di",
+            "distractors": [
+              "ke",
+              "dari"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-place-2",
+            "text": "Esok kami pergi ke Pulau Pinang.",
+            "translation": "Sutra idemo u Penang.",
+            "focus": "ke",
+            "distractors": [
+              "di",
+              "daripada"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-place-3",
+            "text": "Dia baru balik dari pejabat.",
+            "translation": "Upravo se vratio iz ureda.",
+            "focus": "dari",
+            "distractors": [
+              "daripada",
+              "di"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-place-4",
+            "text": "Saya dapat surat ini daripada kakak saya.",
+            "translation": "Ovo sam pismo dobio od starije sestre.",
+            "focus": "daripada",
+            "distractors": [
+              "di",
+              "ke"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-place-5",
+            "text": "Kunci kereta ada di atas meja.",
+            "translation": "Ključevi od auta su na stolu.",
+            "focus": "di atas",
+            "distractors": [
+              "ke atas",
+              "dari atas"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-place-6",
+            "text": "Kereta saya di belakang bangunan itu.",
+            "translation": "Moj auto je iza one zgrade.",
+            "focus": "di belakang",
+            "distractors": [
+              "ke belakang",
+              "belakang di"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-place-7",
+            "text": "Kedai itu di antara bank dan masjid.",
+            "translation": "Trgovina je između banke i džamije.",
+            "focus": "di antara",
+            "distractors": [
+              "ke antara",
+              "daripada antara"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-place-8",
+            "text": "Kawan saya datang dari Johor.",
+            "translation": "Moj prijatelj dolazi iz Johora.",
+            "focus": "dari",
+            "distractors": [
+              "daripada",
+              "di"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "di",
+          "ke",
+          "dari",
+          "daripada",
+          "atas",
+          "bawah",
+          "dalam",
+          "luar",
+          "depan",
+          "belakang",
+          "sebelah",
+          "antara"
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "Ima, imati: ada",
+      "lesson": {
+        "id": "a1-ada",
+        "level": "a1",
+        "title": "Ima, imati: ada",
+        "summary": "Ada znači i ima (postoji) i imati: Ada kedai di situ (Ondje ima trgovina), Saya ada kereta (Imam auto). Niječni oblik je tidak ada ili tiada; u govoru tak ada, često izgovoreno takde.",
+        "pattern": [
+          "Ada + imenica (+ mjesto): Ada kucing di luar. (Vani je mačka.)",
+          "subjekt + ada + imenica: Saya ada dua orang adik. (Imam dvoje mlađe braće ili sestara.)",
+          "tidak ada / tiada · Ada air? – Ada. / Tak ada."
+        ],
+        "body": [
+          "Jedna mala riječ, ada, radi isto što i hrvatsko ima. Hrvatski također kaže i Imam auto i Ima li vode?, pa će ti ada biti blizak. Na početku rečenice ada znači ima, postoji: Ada kucing di luar (Vani je mačka), Ada banyak kereta hari ini (Danas ima puno auta). Iza osobe znači imati: Saya ada kereta (Imam auto), Dia ada dua orang anak (Ona ima dvoje djece). Iza osobe ili stvari, a ispred mjesta, znači biti negdje, biti tu: Ayah ada di rumah (Tata je kod kuće), Ali ada? (Je li Ali tu?). Kao svaki malajski glagol, ada se nikad ne mijenja: nema imam, imaš, ima, nego uvijek ada. Službeno pisanje za imati rabi i mempunyai (posjedovati), ali u govoru i u većini tekstova obična je riječ ada.",
+          "Budući da je ada glagol, niječe se s tidak (ne), a ne s bukan, koji niječe imenice: Saya tidak ada masa (Nemam vremena). Tiada (nema) nastaje stapanjem tih dviju riječi u jednu, baš kao hrvatsko nema od ne + ima; česta je u pisanju i na natpisima: Tiada orang di rumah (Nema nikoga kod kuće). Pazi: hrvatski ovdje traži dvostruku negaciju (nema nikoga), a malajski ne: tiada orang, doslovno nema čovjeka. U razgovoru Malezijci kažu tak ada, što obično zvuči kao takde: Tak ada duit (Nema novca).",
+          "S ada se postavljaju i najjednostavnija pitanja. Ada air? znači Ima li vode?, ovisno o situaciji i Imate li vode?, i to je prirodan način da pitaš u trgovini: Ada nasi lemak? (Imate li nasi lemak?). Kratki odgovor ponavlja riječ, kao u hrvatskom: Ada (Ima) ili Tak ada (Nema). Da pitaš je li netko tu, osobu stavi na prvo mjesto: Encik Rahman ada? (Je li gospodin Rahman tu?).",
+          "U svakodnevnom malezijskom govoru čut ćeš ada i ispred drugog glagola: Dia ada datang semalam (Jučer je stvarno došao), Saya ada call dia (Stvarno sam je nazvao). Tako se naglašava da se radnja doista dogodila. U Maleziji se to čuje stalno, ali nije standardni malajski: razumij to, a nemoj tako pisati. U pisanju reci Dia datang semalam ili Dia sudah datang."
+        ],
+        "examples": [
+          {
+            "id": "a1-ada-1",
+            "text": "Ada sebuah kedai runcit di hujung jalan ini.",
+            "translation": "Na kraju ove ulice ima jedna trgovina mješovite robe.",
+            "focus": "Ada",
+            "distractors": [
+              "Adalah",
+              "Ialah"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ada-2",
+            "text": "Saya ada dua orang adik.",
+            "translation": "Imam dvoje mlađe braće ili sestara.",
+            "focus": "ada",
+            "distractors": [
+              "ialah",
+              "adalah"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ada-3",
+            "text": "Kami tidak ada masa hari ini.",
+            "translation": "Danas nemamo vremena.",
+            "focus": "tidak",
+            "distractors": [
+              "bukan",
+              "jangan"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ada-4",
+            "text": "Tiada orang di rumah sekarang.",
+            "translation": "Sada nema nikoga kod kuće.",
+            "focus": "Tiada",
+            "distractors": [
+              "Bukan",
+              "Tidak"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ada-5",
+            "text": "Ada air sejuk?",
+            "translation": "Ima li hladne vode? / Imate li hladne vode?",
+            "focus": "Ada",
+            "distractors": [
+              "Ialah",
+              "Adalah"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ada-6",
+            "text": "Encik Rahman ada di pejabat?",
+            "translation": "Je li gospodin Rahman u uredu?",
+            "focus": "ada",
+            "distractors": [
+              "ialah",
+              "punya"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ada-7",
+            "text": "Maaf, kami tak ada saiz besar.",
+            "translation": "Žao nam je, nemamo veliku veličinu. (razgovorno)",
+            "focus": "tak",
+            "distractors": [
+              "bukan",
+              "jangan"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ada-8",
+            "text": "Kami ada tiga ekor kucing di rumah.",
+            "translation": "Kod kuće imamo tri mačke.",
+            "focus": "ada",
+            "distractors": [
+              "ialah",
+              "adalah"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ada",
+          "tiada",
+          "tidak",
+          "tak"
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "Vrijeme bez glagolskih vremena: sudah, sedang, akan, belum",
+      "lesson": {
+        "id": "a1-aspect",
+        "level": "a1",
+        "title": "Vrijeme bez glagolskih vremena: sudah, sedang, akan, belum, masih",
+        "summary": "Malajski glagol nikad se ne mijenja za prošlost, sadašnjost ili budućnost. Vrijeme izriču riječi za vrijeme (semalam, esok, tadi) i male riječi ispred glagola: sudah (već), sedang (upravo, u tijeku), akan (će), belum (još ne), masih (još uvijek).",
+        "pattern": [
+          "Saya makan. / Saya makan semalam. / Saya makan esok. (makan se nikad ne mijenja)",
+          "sudah/telah + glagol · sedang/tengah + glagol · akan + glagol",
+          "belum + glagol (još ne) · masih + glagol (još uvijek) · u govoru: dah, tengah"
+        ],
+        "body": [
+          "Malajski glagol ima samo jedan oblik. Makan (jesti) znači jedem, jeo sam, upravo jedem ili jest ću, a koje od toga, pokazuje ostatak rečenice. Nema nastavaka za osobu, nema perfekta ni futura, a nema ni parova svršenih i nesvršenih glagola kao u hrvatskom (jesti i pojesti). Često je dovoljna riječ za vrijeme: semalam (jučer), tadi (malo prije, ranije danas), sekarang (sada), nanti (kasnije, poslije) i esok (sutra). Obično stoje na početku ili na kraju rečenice, i oboje je ispravno: Semalam saya pergi ke pasar ili Saya pergi ke pasar semalam (Jučer sam išao na tržnicu). Kad je vrijeme jasno, ništa ga drugo ne treba označavati.",
+          "Kad nema riječi za vrijeme ili želiš naglasiti dokle je radnja stigla, stavi malu riječ ispred glagola. Sudah (već) kaže da je radnja do sada obavljena: Saya sudah makan (Već sam jeo, pojeo sam). To nije hrvatski svršeni vid: sudah znači već je gotovo, pa ga ne stavljaj uz svaki svršeni glagol (za sutra ću pojesti malajski kaže Esok saya akan makan, bez sudah). Telah znači isto i pripada službenom pisanju i vijestima; u govoru se sudah skraćuje u dah: Saya dah makan. Sudah makan? (Jesi li jeo?) ujedno je i prijateljski svakodnevni pozdrav. Sedang (upravo, u tijeku) kaže da je radnja u tijeku, sada ili u trenutku o kojem govoriš, kao hrvatsko upravo: Dia sedang mandi (Upravo se kupa); u govoru se kaže tengah: Dia tengah mandi. Akan (će) označava budućnost, uglavnom u pažljivom govoru, planovima i pisanju: Kami akan bertolak esok (Krenut ćemo sutra); u razgovoru taj posao često obavi riječ za vrijeme ili nak (namjeravati, htjeti).",
+          "Belum (još ne) niječni je par riječi sudah i odgovor je na pitanje sa sudah: Sudah makan? Belum (Još nisam). Usporedi ga s tidak (ne): Saya tidak makan daging znači Ne jedem meso, to je činjenica o meni, a Saya belum makan znači Još nisam jeo, i vjerojatno ću jesti. Masih (još uvijek) kaže da nešto traje dulje nego što se očekivalo: Ayah masih tidur (Tata još spava). Pazi: hrvatsko još pokriva obje riječi (još spava je masih, a još nije stigla je belum). Te se dvije riječi mogu i spojiti: Dia masih belum sampai (Još uvijek nije stigla)."
+        ],
+        "examples": [
+          {
+            "id": "a1-aspect-1",
+            "text": "Saya sudah makan tadi.",
+            "translation": "Već sam jeo malo prije.",
+            "focus": "sudah",
+            "distractors": [
+              "akan",
+              "sedang"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-aspect-2",
+            "text": "Esok kami akan bertolak ke Melaka.",
+            "translation": "Sutra ćemo krenuti u Melaku.",
+            "focus": "akan",
+            "distractors": [
+              "sedang",
+              "telah"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-aspect-3",
+            "text": "Adik sedang mandi sekarang.",
+            "translation": "Mlađi brat se sada kupa.",
+            "focus": "sedang",
+            "distractors": [
+              "telah",
+              "semalam"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-aspect-4",
+            "text": "Kerja rumah saya belum siap lagi.",
+            "translation": "Moja domaća zadaća još nije gotova.",
+            "focus": "belum",
+            "distractors": [
+              "bukan",
+              "sudah"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-aspect-5",
+            "text": "Ayah masih tidur walaupun sudah pukul sepuluh.",
+            "translation": "Tata još spava iako je već deset sati.",
+            "focus": "masih",
+            "distractors": [
+              "sudah",
+              "akan"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-aspect-6",
+            "text": "Saya dah sampai.",
+            "translation": "Stigao sam. (razgovorno)",
+            "focus": "dah",
+            "distractors": [
+              "tengah",
+              "masih"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-aspect-7",
+            "text": "Mereka tengah tengok televisyen.",
+            "translation": "Gledaju televiziju. (razgovorno)",
+            "focus": "tengah",
+            "distractors": [
+              "dah",
+              "belum"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-aspect-8",
+            "text": "Saya tidak minum kopi.",
+            "translation": "Ne pijem kavu.",
+            "focus": "tidak",
+            "distractors": [
+              "belum",
+              "bukan"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sudah",
+          "telah",
+          "sedang",
+          "tengah",
+          "akan",
+          "belum",
+          "masih",
+          "dah",
+          "semalam",
+          "esok",
+          "tadi"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "Koliko je sati, dani i datumi",
+      "lesson": {
+        "id": "a1-time",
+        "level": "a1",
+        "title": "Koliko je sati, dani i datumi",
+        "summary": "Pukul (sat, kad se kaže koliko je sati) stoji ispred broja: pukul tiga (tri sata). Pagi, petang i malam rade isto što hrvatsko ujutro, popodne i navečer. Jam broji sate trajanja: dua jam (dva sata). Dani imaju ispred sebe hari (hari Isnin), a u datumu broj dolazi prvi: 1 Januari.",
+        "pattern": [
+          "pukul + broj (+ minit): pukul tiga, pukul tiga suku, pukul tiga setengah",
+          "pukul lapan pagi · pukul satu tengah hari · pukul empat petang · pukul sembilan malam",
+          "hari Isnin · 5 Mei = lima hari bulan Mei · dua jam (dva sata)"
+        ],
+        "body": [
+          "Da pitaš koliko je sati, reci Pukul berapa sekarang? (Koliko je sada sati?). Odgovor stavlja pukul (sat, doslovno udarac) ispred broja: Sekarang pukul tiga (Sada su tri sata). Minute slijede s minit (minute): pukul tiga sepuluh minit (3.10), pukul tiga empat puluh lima minit (3.45). Česta su dva razlomka: suku (četvrt) i setengah (pola): pukul tiga suku (tri i četvrt), pukul tiga setengah (pola četiri). Ovdje pazi: hrvatsko pola četiri gleda prema sljedećem satu, a malajski broji od prošlog, pa je 3.30 pukul tiga setengah, doslovno tri i pol. Pukul empat setengah bilo bi 4.30. Čut ćeš i kurang (manje) za minute do punog sata, kao hrvatsko do: pukul empat kurang suku (četvrt do četiri).",
+          "Malezijci, kao i Hrvati, u govoru dodaju dio dana: pagi (jutro, do malo prije podneva), tengah hari (podne, otprilike od dvanaest do dva), petang (popodne i rana večer, od otprilike dva sata do sumraka) i malam (noć, večer nakon što padne mrak). Tako je pukul tujuh pagi sedam ujutro, a pukul tujuh malam sedam navečer. Petang počinje odmah nakon ručka i traje do mraka, pa obuhvaća i hrvatsko popodne i dio onoga što zoveš ranom večeri; indonezijski za taj dio dana kaže sore.",
+          "Dani u tjednu dolaze iza hari (dan): hari Isnin (ponedjeljak), Selasa (utorak), Rabu (srijeda), Khamis (četvrtak), Jumaat (petak), Sabtu (subota) i Ahad (nedjelja); indonezijski za nedjelju kaže Minggu. Za razliku od hrvatskog, malajski dane i mjesece piše velikim početnim slovom. U ponedjeljak kaže se pada hari Isnin (pada znači u, na). Mjeseci nisu kao hrvatski siječanj ili veljača, nego slični međunarodnim imenima: Januari, Februari, Mac, April, Mei, Jun, Julai, Ogos, September, Oktober, November, Disember. U datumu broj dolazi prvi, kao u hrvatskom, ali bez točke, bez promjene padeža i s glavnim brojem, a ne rednim: 1 Januari, čita se satu (jedan) Januari, ne pertama Januari, ili, osobito na obrascima i u pažljivom govoru, satu hari bulan Januari (prvi siječnja; hari bulan znači dan u mjesecu).",
+          "U Maleziji pukul kaže koliko je sati na satu, a jam (sat kao trajanje, ali i sat na zidu ili ručni sat) mjeri koliko nešto traje: Saya tunggu dua jam (Čekao sam dva sata), Perjalanan itu mengambil masa tiga jam (Put traje tri sata). Hrvatski za oboje kaže sat, a malajski ih razlikuje. U opuštenom malezijskom govoru, a u indonezijskom kao običan oblik, jam se rabi i za vrijeme na satu (jam tiga), ali za koliko je sati nauči pukul."
+        ],
+        "examples": [
+          {
+            "id": "a1-time-1",
+            "text": "Kelas bermula pukul lapan pagi.",
+            "translation": "Nastava počinje u osam ujutro.",
+            "focus": "pukul",
+            "distractors": [
+              "kali",
+              "minit"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-time-2",
+            "text": "Sekarang pukul tiga setengah.",
+            "translation": "Sada je pola četiri.",
+            "focus": "setengah",
+            "distractors": [
+              "suku",
+              "minit"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-time-3",
+            "text": "Bas itu sampai pukul sepuluh suku.",
+            "translation": "Autobus stiže u deset i četvrt.",
+            "focus": "suku",
+            "distractors": [
+              "setengah",
+              "jam"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-time-4",
+            "text": "Kedai itu tutup pada hari Jumaat.",
+            "translation": "Trgovina je petkom zatvorena.",
+            "focus": "hari",
+            "distractors": [
+              "pukul",
+              "jam"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-time-5",
+            "text": "Kami jumpa pukul empat petang.",
+            "translation": "Nalazimo se u četiri popodne.",
+            "focus": "petang",
+            "distractors": [
+              "pagi",
+              "malam"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-time-6",
+            "text": "Hari jadi saya sepuluh hari bulan Mac.",
+            "translation": "Rođendan mi je desetog ožujka.",
+            "focus": "hari bulan",
+            "distractors": [
+              "bulan hari",
+              "hari"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-time-7",
+            "text": "Perjalanan ke Ipoh mengambil masa tiga jam.",
+            "translation": "Put do Ipoha traje tri sata.",
+            "focus": "jam",
+            "distractors": [
+              "pukul",
+              "kali"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "pukul",
+          "jam",
+          "setengah",
+          "suku",
+          "minit",
+          "pagi",
+          "petang",
+          "malam",
+          "hari"
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "Glagoli bez prefiksa",
+      "lesson": {
+        "id": "a1-base-verbs",
+        "level": "a1",
+        "title": "Glagoli bez prefiksa: makan, pergi, tidur",
+        "summary": "Mnogi svakodnevni malajski glagoli goli su korijeni bez prefiksa (predmetka): makan (jesti), pergi (ići), tidur (spavati), suka (voljeti, sviđati se). Nikad se ne mijenjaju po osobi ni po vremenu. U opuštenom govoru i glagoli koji u pisanju imaju meN- često se rabe bez njega: Saya baca buku.",
+        "pattern": [
+          "subjekt + glagolski korijen (+ objekt ili mjesto): Saya makan nasi. Dia pergi ke pasar.",
+          "makan, minum, pergi, datang, tidur, mandi, duduk, balik, masuk, keluar, tahu, suka",
+          "govor: Saya baca buku. · pisanje: Saya membaca buku."
+        ],
+        "body": [
+          "Hrvatski glagol mijenja se po osobi: jedem, jedeš, jede, jedemo. Malajski glagol ne mijenja se nikad: saya makan (jedem), dia makan (ona jede), mereka makan (oni jedu). Zato ovdje subjekt obično kažeš, jer sam glagol ne otkriva tko radi. Mnogi najčešći glagoli jednostavni su korijeni koji su potpuni takvi kakvi jesu, čak i u najslužbenijem pisanju: makan (jesti), minum (piti), pergi (ići), datang (doći), tidur (spavati), mandi (kupati se, tuširati se), duduk (sjediti; u govoru i stanovati negdje), balik (vratiti se, ići kući), masuk (ući), keluar (izaći), tahu (znati) i suka (voljeti, sviđati se). Nauči njih prve: s njima i nekoliko imenica već možeš puno toga reći.",
+          "Glagoli kretanja pergi, datang, balik, masuk i keluar obično traže ke (u, prema) ili dari (iz) ispred mjesta: Dia pergi ke pejabat (Ide u ured), Kami keluar dari rumah (Izlazimo iz kuće). U govoru se ke često ispušta, Saya pergi kedai, a masuk može uzeti mjesto i izravno: masuk bilik (ući u sobu). Balik kampung (vratiti se u rodni kraj) izraz je koji zna svaki Malezijac. Suka (voljeti, sviđati se) uzima imenicu ili glagol: Saya suka durian (Volim durian), Saya suka berenang (Volim plivati). Glagol iza suka ostaje isti, malajski nema infinitiva. U govoru se tidak (ne) skraćuje u tak, a Saya tak tahu (Ne znam) rečenica je koja će ti često trebati.",
+          "Mnogi drugi glagoli, kao baca (čitati), tulis (pisati), beli (kupiti) i masak (kuhati), u standardnom pisanom malajskom imaju prefiks meN-: membaca, menulis, membeli, memasak. Te oblike objašnjava lekcija o glagolima s meN-. U svakodnevnom razgovoru Malezijci prefiks ipak obično izostavljaju i kažu Saya baca buku (Čitam knjigu), Dia beli roti (Kupila je kruh). Oboje se razumije; goli oblik rabi u čavrljanju, a oblik s prefiksom u pisanju i službenom govoru."
+        ],
+        "examples": [
+          {
+            "id": "a1-base-verbs-1",
+            "text": "Saya minum teh tarik setiap pagi.",
+            "translation": "Svako jutro pijem teh tarik.",
+            "focus": "minum",
+            "distractors": [
+              "minuman",
+              "peminum"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-base-verbs-2",
+            "text": "Mereka datang ke rumah kami semalam.",
+            "translation": "Jučer su došli k nama kući.",
+            "focus": "datang",
+            "distractors": [
+              "mendatang",
+              "kedatangan"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-base-verbs-3",
+            "text": "Anak saya sudah tidur.",
+            "translation": "Moje dijete već spava.",
+            "focus": "tidur",
+            "distractors": [
+              "bertidur",
+              "menidur"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-base-verbs-4",
+            "text": "Kami duduk di belakang.",
+            "translation": "Sjedili smo straga.",
+            "focus": "duduk",
+            "distractors": [
+              "berduduk",
+              "menduduk"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-base-verbs-5",
+            "text": "Pukul berapa awak balik?",
+            "translation": "U koliko sati ideš kući?",
+            "focus": "balik",
+            "distractors": [
+              "membalik",
+              "pembalikan"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-base-verbs-6",
+            "text": "Saya tak tahu jawapannya.",
+            "translation": "Ne znam odgovor.",
+            "focus": "tahu",
+            "distractors": [
+              "ketahuan",
+              "bertahu"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-base-verbs-7",
+            "text": "Dia suka makan durian.",
+            "translation": "Voli jesti durian.",
+            "focus": "suka",
+            "distractors": [
+              "bersuka",
+              "kesukaan"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-base-verbs-8",
+            "text": "Saya baca buku ni setiap malam.",
+            "translation": "Ovu knjigu čitam svaku večer. (razgovorno)",
+            "focus": "baca",
+            "distractors": [
+              "bacaan",
+              "pembaca"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "makan",
+          "minum",
+          "pergi",
+          "datang",
+          "tidur",
+          "mandi",
+          "duduk",
+          "balik",
+          "masuk",
+          "keluar",
+          "tahu",
+          "suka"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "Glagoli s ber-: radnja, imati, nositi",
+      "lesson": {
+        "id": "a1-ber",
+        "level": "a1",
+        "title": "Glagoli s ber-: radnja, imati, nositi",
+        "summary": "Prefiks ber- tvori glagole bez objekta: bekerja (raditi), berjalan (hodati), bercakap (govoriti). Uz imenicu znači imati je ili nositi: berbaju merah (u crvenoj majici). Ispred r i u bekerja postaje be-, a u belajar bel-.",
+        "pattern": [
+          "ber- + korijen: jalan → berjalan, main → bermain, cakap → bercakap",
+          "ber- + imenica = imati ili nositi: berbaju merah, beranak dua, berkasut",
+          "be- ispred r i u bekerja: berenang, berehat, bekerja · bel- u belajar"
+        ],
+        "body": [
+          "Prefiks ber- jedan je od najčešćih u malajskom. Uglavnom tvori glagole koji opisuju djelatnost ili stanje i nemaju izravnog objekta, poput hrvatskih neprijelaznih glagola: bekerja (raditi, od kerja, posao), berjalan (hodati, od jalan, cesta), bercakap (govoriti, od cakap, razgovor), bermain (igrati se, od main), berenang (plivati, od renang), berehat (odmarati se, od rehat) i berhenti (stati, prestati, od henti). Glagoli s ber- stoje sami ili s mjestom ili osobom s kojom se nešto radi: Dia bekerja di bank (Radi u banci), Saya bercakap dengan Ali (Razgovaram s Alijem). Nekoliko njih, kao bermain bola (igrati nogomet), uzima golu imenicu iza sebe. Ber- se čuva u pisanju i pažljivom govoru; u opuštenom razgovoru i on se često ispušta, pa ćeš čuti Saya kerja di bank.",
+          "Uz imenicu ber- znači imati je ili nositi, i to je praktičan način da opišeš ljude: berbaju merah (u crvenoj majici, od baju, gornji dio odjeće, majica ili košulja), berkasut (u cipelama, od kasut), bercermin mata (s naočalama), beranak dua (s dvoje djece, od anak, dijete), berumur dua puluh tahun (star dvadeset godina, od umur, dob). Gdje hrvatski kaže u crvenoj majici ili s naočalama, malajski ima jednu riječ. Takvi izrazi često dolaze iza yang (koji): lelaki yang berbaju biru itu (onaj muškarac u plavoj košulji).",
+          "Prefiks na nekoliko mjesta mijenja oblik. Ispred korijena koji počinje s r gubi svoj r, da ne budu dva: renang postaje berenang, rehat postaje berehat. Be- je i u bekerja, gdje prvi slog korijena, ker-, završava na r; isto čine i neke rjeđe riječi kao beternak (uzgajati stoku, od ternak), ali ne sve: bercermin zadržava ber-. Belajar (učiti), od ajar (poučavati), jedina je svakodnevna riječ s bel- (jedina druga, belunjur, ispružiti noge, rijetka je). Ti su pravopisni oblici stalni, pa bekerja, berenang i belajar nauči kao cijele riječi."
+        ],
+        "examples": [
+          {
+            "id": "a1-ber-1",
+            "text": "Ayah saya bekerja di hospital.",
+            "translation": "Moj otac radi u bolnici.",
+            "focus": "bekerja",
+            "distractors": [
+              "berkerja",
+              "belkerja"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ber-2",
+            "text": "Kami berjalan ke stesen LRT.",
+            "translation": "Pješačimo do stanice LRT-a.",
+            "focus": "berjalan",
+            "distractors": [
+              "bejalan",
+              "menjalan"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ber-3",
+            "text": "Dia bercakap dengan pelanggan.",
+            "translation": "Razgovara s kupcem.",
+            "focus": "bercakap",
+            "distractors": [
+              "becakap",
+              "mencakap"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ber-4",
+            "text": "Budak-budak itu bermain di padang.",
+            "translation": "Djeca se igraju na igralištu.",
+            "focus": "bermain",
+            "distractors": [
+              "bemain",
+              "memain"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ber-5",
+            "text": "Saya belajar bahasa Melayu.",
+            "translation": "Učim malajski.",
+            "focus": "belajar",
+            "distractors": [
+              "berajar",
+              "berlajar"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ber-6",
+            "text": "Adik suka berenang di kolam.",
+            "translation": "Mlađi brat voli plivati u bazenu.",
+            "focus": "berenang",
+            "distractors": [
+              "berrenang",
+              "merenang"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ber-7",
+            "text": "Perempuan yang berbaju merah itu kakak saya.",
+            "translation": "Ona žena u crvenoj majici moja je starija sestra.",
+            "focus": "berbaju",
+            "distractors": [
+              "membaju",
+              "kebajuan"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ber-8",
+            "text": "Mak cik itu beranak dua.",
+            "translation": "Ta gospođa ima dvoje djece.",
+            "focus": "beranak",
+            "distractors": [
+              "menganak",
+              "peranak"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "kerja",
+          "jalan",
+          "cakap",
+          "main",
+          "renang",
+          "rehat",
+          "baju",
+          "anak",
+          "ajar",
+          "belajar"
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "Glagoli s meN- i glasovne promjene",
+      "lesson": {
+        "id": "a1-men",
+        "level": "a1",
+        "title": "Glagoli s meN- i glasovne promjene",
+        "summary": "U standardnom malajskom prefiks meN- označava aktivni glagol s objektom: membaca buku (čitati knjigu). Njegov zadnji glas mijenja se prema prvom slovu korijena, a korijeni na p, t, k ili s gube to slovo: tulis → menulis.",
+        "pattern": [
+          "mem- (b, p, f) · men- (d, t, c, j) · meng- (g, k, h, samoglasnici) · meny- (s) · me- (l, m, n, r, w, y, ny)",
+          "p, t, k, s otpadaju: pukul → memukul, tulis → menulis, kira → mengira, sapu → menyapu",
+          "jednosložni korijeni: menge- (cat → mengecat, bom → mengebom)"
+        ],
+        "body": [
+          "U standardnom malajskom glagol aktivne rečenice s objektom obično nosi prefiks meN-: Ali membaca surat khabar (Ali čita novine), Dia menulis surat (Ona piše pismo). Prvo dolazi vršitelj radnje, zatim glagol, pa objekt. Malajski nema padeža, pa samo red riječi pokazuje tko što radi: ne možeš, kao u hrvatskom, objekt staviti na početak (Novine čita Ali). To je oblik koji se očekuje u pisanju, vijestima, školi i službenom govoru. U svakodnevnom razgovoru prefiks se često ispušta (Ali baca surat khabar), kako objašnjava lekcija o glagolima bez prefiksa, pa trebaš prepoznati oba oblika. Nekoliko glagola s meN- nema objekt, ali za sada meN- shvati kao aktivni glagol s objektom.",
+          "N u meN- označava nosni glas koji se prilagođava prvom slovu korijena, da se riječ lakše izgovori. Nešto slično poznaješ iz hrvatskog, gdje n ispred b i p prelazi u m (stambeni, od stan). Ispred b, p i f to je mem-: membaca (čitati, od baca), membeli (kupiti, od beli), memakai (nositi, koristiti, od pakai). Ispred d, t, c i j to je men-: mendengar (slušati, od dengar), menulis (pisati, od tulis), mencari (tražiti, od cari), menjual (prodavati, od jual). Pazi na izgovor: malajsko c zvuči kao hrvatsko č, a j kao dž, pa mencari zvuči otprilike menčari, a menjual mendžual. Ispred g, k, h i samoglasnika to je meng-: menggoreng (pržiti, od goreng), mengira (brojiti, od kira), menghantar (slati, od hantar), mengambil (uzeti, od ambil). Ng je jedan glas, kao n u hrvatskom banka, bez posebnog g iza njega; u menggoreng iza ng dolazi još i g korijena goreng. Ispred s to je meny-: menyapu (mesti, od sapu); ny se izgovara kao hrvatsko nj. Ispred l, m, n, r, w, y i ny to je samo me-: melihat (vidjeti, od lihat), memasak (kuhati, od masak), memakan (jesti, trošiti, od makan, službena riječ: Kerja ini memakan masa, Ovaj posao oduzima vrijeme).",
+          "Pogledaj ponovno pakai, tulis, kira i sapu: kad korijen počinje s p, t, k ili s, to slovo nestaje, a njegovo mjesto zauzima nosni glas. Tako pukul (udarati) daje memukul, tulis daje menulis, kira daje mengira, a sapu daje menyapu. Slova b, d, g, c i j ostaju: membeli, mendengar, menggoreng, mencari, menjual. To je važno kad naiđeš na novu riječ: da u rječniku nađeš menulis, vrati izgubljeno slovo i potraži tulis. Neke posuđenice zadržavaju svoje slovo, kao mengkritik (kritizirati).",
+          "Jednosložni korijeni dobivaju menge-: cat (boja, bojiti) daje mengecat, bom (bomba) daje mengebom, lap (brisati) daje mengelap. Čut ćeš, pa i pročitati, i kraće oblike kao mencat, ali menge- je oblik koji se uči u školi (Tatabahasa Dewan)."
+        ],
+        "examples": [
+          {
+            "id": "a1-men-1",
+            "text": "Ali membaca surat khabar setiap pagi.",
+            "translation": "Ali svako jutro čita novine.",
+            "focus": "membaca",
+            "distractors": [
+              "menbaca",
+              "mengbaca"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-men-2",
+            "text": "Saya menulis e-mel kepada bos saya.",
+            "translation": "Pišem e-mail šefu.",
+            "focus": "menulis",
+            "distractors": [
+              "mentulis",
+              "menyulis"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-men-3",
+            "text": "Mak sedang menyapu lantai.",
+            "translation": "Mama mete pod.",
+            "focus": "menyapu",
+            "distractors": [
+              "mensapu",
+              "mesapu"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-men-4",
+            "text": "Dia mengambil kunci itu.",
+            "translation": "Uzeo je ključ.",
+            "focus": "mengambil",
+            "distractors": [
+              "menambil",
+              "memambil"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-men-5",
+            "text": "Cikgu itu mengira buku murid.",
+            "translation": "Učiteljica broji učeničke knjige.",
+            "focus": "mengira",
+            "distractors": [
+              "mengkira",
+              "menkira"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-men-6",
+            "text": "Dia memukul gendang.",
+            "translation": "Udara u bubanj.",
+            "focus": "memukul",
+            "distractors": [
+              "mempukul",
+              "menukul"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-men-7",
+            "text": "Ayah mengecat pagar rumah kami.",
+            "translation": "Tata boji ogradu naše kuće.",
+            "focus": "mengecat",
+            "distractors": [
+              "mengcat",
+              "memcat"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-men-8",
+            "text": "Kakak memasak nasi goreng.",
+            "translation": "Starija sestra kuha prženu rižu.",
+            "focus": "memasak",
+            "distractors": [
+              "menmasak",
+              "memmasak"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "baca",
+          "tulis",
+          "ambil",
+          "sapu",
+          "pukul",
+          "kira",
+          "makan",
+          "cat",
+          "masak"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "Molbe i naredbe: sila, tolong, jangan, -lah",
+      "lesson": {
+        "id": "a1-requests",
+        "level": "a1",
+        "title": "Molbe i naredbe: sila, tolong, jangan, -lah",
+        "summary": "Goli glagol izriče naredbu: Tunggu! (Čekaj!). Malajski je ublažava s -lah (Duduklah), sila (izvoli, kad nudiš), tolong (molim te, kad tražiš uslugu) ili uljudnim pitanjem s boleh. Jangan znači nemoj; cuba znači pokušaj, a mari hajde, hajdemo.",
+        "pattern": [
+          "glagol(-lah): Masuk. / Masuklah. · sila + glagol: Sila duduk.",
+          "tolong + glagol: Tolong tutup pintu. · jangan + glagol: Jangan lupa.",
+          "Boleh ...?: Boleh encik tolong saya? · cuba + glagol · mari + glagol"
+        ],
+        "body": [
+          "Hrvatski za naredbu ima poseban oblik, imperativ (čekaj, čekajte), a malajski samo uzme goli glagol, bez prefiksa: Tunggu! (Čekaj!), Masuk! (Uđi!), Diam! (Tiho!). Isti oblik vrijedi za jednu osobu i za više njih. Zvuči izravno, u redu je među prijateljima ili kad je nešto hitno. Dodaš li -lah, napisano zajedno s glagolom, naredba postaje mekša i prijaznija, više poticaj: Duduklah (Hajde, sjedni), Makanlah (Hajde, jedi), Masuklah (Uđi slobodno). Pazi da se meN- u naredbi obično izostavlja: Tunggu, ne Menunggu; zadržava ga samo nekoliko glagola s meN- bez objekta, kao Menyanyilah (Pjevaj). Neki glagoli s ber- zadržavaju prefiks: Berhenti! (Stani!), Berdiri! (Ustani!).",
+          "Hrvatsko molim pokriva dvije različite malajske riječi. Sila nudi nekome da nešto učini za svoje dobro ili mu to dopušta, otprilike kao hrvatsko izvoli ili izvolite: Sila masuk (Izvolite ući), Sila duduk (Izvolite sjesti). To je i riječ na natpisima i obrascima: Sila beratur (Molimo, stanite u red). Tolong (pomoći) traži uslugu za onoga tko govori, kao molim te: Tolong tutup tingkap (Molim te, zatvori prozor), Tolong ambilkan garam (Molim te, dodaj mi sol); sama za sebe, Tolong! znači Upomoć!",
+          "Jangan (nemoj) zabranjuje: Jangan lupa (Nemoj zaboraviti), Jangan bising (Nemoj galamiti); i nju -lah ublažava: Janganlah marah (Nemoj se ljutiti, molim te). Hrvatski kaže i ne zaboravi, ali u malajskom za zabranu nikad ne rabi tidak (ne); tidak samo iznosi činjenice. Cuba (pokušati) pretvara naredbu u blag prijedlog: Cuba rasa (Probaj), Cuba tengok (Pogledaj). Mari (dođi) poziva nekoga da se pridruži, kao hajde, hajdemo: Mari makan (Dođi jesti), Mari kita pergi (Hajdemo). U govoru Malezijci kažu jom: Jom minum! (Hajdemo nešto popiti!).",
+          "S neznancima, starijima ili u trgovini pitanje s boleh (moći) često je najuljudniji način da nešto zatražiš, i to s uljudnim naslovom umjesto awak (ti), koji je za prijatelje i sebi jednake. Umjesto hrvatskog persiranja (Vi) malajski uljudnost u razgovoru izriče naslovom, kao encik (gospodine) ili puan (gospođo). Boleh encik tolong saya? (Možete li mi pomoći, gospodine?), Boleh saya duduk di sini? (Smijem li sjesti ovdje?). U govoru ćeš čuti Boleh tak ...? s istim značenjem."
+        ],
+        "examples": [
+          {
+            "id": "a1-requests-1",
+            "text": "Sila masuk, pintu tidak berkunci.",
+            "translation": "Izvolite ući, vrata nisu zaključana.",
+            "focus": "Sila",
+            "distractors": [
+              "Tidak",
+              "Bukan"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-requests-2",
+            "text": "Tolong tutup tingkap itu.",
+            "translation": "Molim te, zatvori taj prozor.",
+            "focus": "Tolong",
+            "distractors": [
+              "Bukan",
+              "Tidak"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-requests-3",
+            "text": "Jangan lupa bawa payung.",
+            "translation": "Nemoj zaboraviti ponijeti kišobran.",
+            "focus": "Jangan",
+            "distractors": [
+              "Tidak",
+              "Bukan"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-requests-4",
+            "text": "Duduklah dulu, saya buatkan air.",
+            "translation": "Sjedni prvo, napravit ću ti nešto za piće.",
+            "focus": "Duduklah",
+            "distractors": [
+              "Duduknya",
+              "Berduduklah"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-requests-5",
+            "text": "Boleh encik tolong saya?",
+            "translation": "Možete li mi pomoći, gospodine?",
+            "focus": "Boleh",
+            "distractors": [
+              "Sila",
+              "Jangan"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-requests-6",
+            "text": "Cuba rasa kuih ini.",
+            "translation": "Probaj ovaj kuih.",
+            "focus": "Cuba",
+            "distractors": [
+              "Cubaan",
+              "Tidak"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-requests-7",
+            "text": "Mari kita makan.",
+            "translation": "Hajdemo jesti.",
+            "focus": "Mari",
+            "distractors": [
+              "Sila",
+              "Tolong"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-requests-8",
+            "text": "Tunggu sekejap!",
+            "translation": "Čekaj malo!",
+            "focus": "Tunggu",
+            "distractors": [
+              "Menunggu",
+              "Penunggu"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sila",
+          "tolong",
+          "jangan",
+          "cuba",
+          "mari",
+          "boleh",
+          "jom"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "Htjeti, moći, morati: mahu, boleh, perlu, mesti",
+      "lesson": {
+        "id": "a1-modals",
+        "level": "a1",
+        "title": "Htjeti, moći, morati: mahu, boleh, perlu, mesti",
+        "summary": "Modalne riječi stoje ispred glagola i nikad se ne mijenjaju: Saya mahu pergi (Želim ići), Saya boleh berenang (Mogu plivati). Mahu, hendak i razgovorno nak znače htjeti; boleh znači moći ili smjeti; perlu znači trebati; mesti i patut znače morati i trebalo bi.",
+        "pattern": [
+          "subjekt + modalna riječ + glagol: Saya mahu minum. Dia boleh datang.",
+          "mahu/hendak/nak, ingin · boleh, dapat, pandai/tahu · perlu, mesti, harus, patut",
+          "tidak/tak + modalna riječ: tak boleh, tak perlu, tak mahu"
+        ],
+        "body": [
+          "Riječi za htjeti, moći i morati stoje odmah ispred glagola, bez ičega između. Kao i u hrvatskom (želim ići), iza njih dolazi drugi glagol, ali malajski nema infinitiva: glagol ostaje isti kao uvijek, a ni modalna riječ se ne mijenja po osobi: Saya mahu pergi (Želim ići). Za htjeti postoje tri česte riječi. Mahu (htjeti) neutralna je: Saya mahu minum (Želim nešto popiti); može uzeti i imenicu, Saya mahu kopi (Želim kavu). Hendak (htjeti, namjeravati) malo je službenija i uljudnija. Nak, njezin kratki oblik, čuješ posvuda u govoru: Awak nak makan apa? (Što želiš jesti?). Ingin (željeti, žudjeti) nježnija je i književnija: Saya ingin melawat Jepun (Rado bih posjetio Japan). Mau je indonezijski pravopis riječi mahu.",
+          "Boleh (moći, smjeti) pokriva i sposobnost i dopuštenje, kao hrvatsko moći: Saya boleh memandu (Mogu voziti, znam voziti), Boleh saya duduk di sini? (Smijem li sjesti ovdje?). Dapat (moći, uspjeti) rabi se kad okolnosti nešto dopuštaju ili sprječavaju: Saya tidak dapat datang esok (Sutra ne mogu doći). Za vještinu Malezijci kažu i pandai (pametan, vješt u čemu) ili tahu (znati), baš kao hrvatsko znati plivati: Dia pandai memasak (Ona dobro kuha), Saya tahu berenang (Znam plivati).",
+          "Perlu (trebati) kaže da je nešto potrebno: Awak perlu berehat (Trebaš se odmoriti). Mesti (morati) jako je i odlučno: Kita mesti sampai sebelum pukul lapan (Moramo stići prije osam). Patut (trebalo bi, valjalo bi) daje savjet: Awak patut jumpa doktor (Trebao bi otići liječniku). Harus (morati, trebati) u Maleziji je službenije i knjiško, a u indonezijskom je to obična riječ za morati. U malezijskom govoru svakodnevna riječ za morati, biti prisiljen, jest kena: Saya kena balik sekarang (Moram sada kući).",
+          "Da modalnu riječ zaniječeš, stavi ispred nje tidak, ili u govoru tak: tak boleh (ne moći, ne smjeti), tak perlu (ne trebati), tak mahu (ne htjeti), tak patut (ne bi trebalo). Pazi na tidak mesti: znači ne mora nužno, a ne zabranu (ne smiješ). Za zabranu reci tidak boleh, kao hrvatsko ne smiješ, ili jangan (nemoj): Awak tidak boleh merokok di sini (Ovdje ne smiješ pušiti)."
+        ],
+        "examples": [
+          {
+            "id": "a1-modals-1",
+            "text": "Saya mahu minum air kelapa.",
+            "translation": "Želim popiti kokosovu vodu.",
+            "focus": "mahu",
+            "distractors": [
+              "pandai",
+              "dapat"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modals-2",
+            "text": "Boleh saya duduk di sini?",
+            "translation": "Smijem li sjesti ovdje?",
+            "focus": "Boleh",
+            "distractors": [
+              "Mahu",
+              "Pandai"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modals-3",
+            "text": "Dia pandai memasak rendang.",
+            "translation": "Ona dobro kuha rendang.",
+            "focus": "pandai",
+            "distractors": [
+              "perlu",
+              "mesti"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modals-4",
+            "text": "Saya tidak dapat datang esok.",
+            "translation": "Sutra ne mogu doći.",
+            "focus": "dapat",
+            "distractors": [
+              "pandai",
+              "patut"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modals-5",
+            "text": "Awak tak perlu bawa apa-apa.",
+            "translation": "Ne trebaš ništa donijeti.",
+            "focus": "perlu",
+            "distractors": [
+              "pandai",
+              "ingin"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modals-6",
+            "text": "Kita mesti sampai sebelum pukul lapan.",
+            "translation": "Moramo stići prije osam.",
+            "focus": "mesti",
+            "distractors": [
+              "pandai",
+              "tahu"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modals-7",
+            "text": "Awak nak makan apa?",
+            "translation": "Što želiš jesti? (razgovorno)",
+            "focus": "nak",
+            "distractors": [
+              "pandai",
+              "tahu"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modals-8",
+            "text": "Awak tidak boleh merokok di sini.",
+            "translation": "Ovdje ne smiješ pušiti.",
+            "focus": "boleh",
+            "distractors": [
+              "mesti",
+              "perlu"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "mahu",
+          "hendak",
+          "nak",
+          "ingin",
+          "boleh",
+          "dapat",
+          "pandai",
+          "tahu",
+          "perlu",
+          "mesti",
+          "harus",
+          "patut"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "I, ili, ali, jer: dan, atau, tetapi, kerana",
+      "lesson": {
+        "id": "a1-conjunctions",
+        "level": "a1",
+        "title": "I, ili, ali, jer: dan, atau, tetapi, kerana",
+        "summary": "Malajski spaja riječi i rečenice slično kao hrvatski: dan (i), atau (ili), tetapi (ali, u govoru tapi), kerana ili sebab (jer) i jadi (pa, zato). Serta je službeni i, a juga (također, i) stoji iza riječi kojoj nešto dodaje.",
+        "pattern": [
+          "A dan B · A atau B · A, tetapi B (u govoru: tapi)",
+          "... kerana/sebab ... (jer) · ..., jadi ... (pa, zato)",
+          "serta (i, zajedno s; službeno) · juga (također, iza riječi kojoj dodaje)"
+        ],
+        "body": [
+          "Dan (i) spaja riječi i cijele rečenice: Saya suka nasi lemak dan roti canai (Volim nasi lemak i roti canai). Atau (ili) nudi izbor, vrlo često u pitanjima: Teh atau kopi? (Čaj ili kava?). Tetapi (ali) uvodi suprotnost: Rumah itu cantik, tetapi mahal (Kuća je lijepa, ali skupa); u govoru se skraćuje u tapi. U opuštenom razgovoru možeš čuti dengan (s) koji spaja dvije osobe, Ali dengan Ahmad (Ali i Ahmad), slično hrvatskom razgovornom Ali s Ahmadom, ali u pisanju rabi dan.",
+          "Kerana (jer, zato što) daje razlog: Dia tidak datang kerana dia sakit (Nije došao jer je bio bolestan). Razlog može doći i prvi: Kerana dia sakit, dia tidak datang. Sebab (jer, doslovno razlog) znači isto i obična je riječ u govoru, osobito u odgovorima na Kenapa? (Zašto?): Sebab jalan sesak (Zato što su ceste bile zakrčene). Karena je indonezijski pravopis. Jadi (pa, zato) ide obrnutim smjerom i daje posljedicu: Hujan lebat, jadi kami tunggu (Padala je jaka kiša, pa smo čekali). Lalu (zatim, i onda) pomiče priču naprijed; više ćeš ga rabiti kad budeš pričao priče.",
+          "Serta (i, zajedno s) službeni je i, otprilike kao hrvatsko te ili kao i, čest u pozivnicama i obavijestima: Pelajar serta ibu bapa dijemput hadir (Učenici te roditelji pozvani su da prisustvuju). Juga (također, i) sama ništa ne spaja: dolazi odmah iza riječi kojoj nešto dodaje, Saya juga suka (I ja to volim), Dia suka kopi juga (Voli i kavu). Pazi na red riječi: hrvatsko i ili također obično stoji ispred te riječi (i ja), a malajsko juga iza nje (saya juga). U govoru isti posao često obavlja pun: Saya pun suka."
+        ],
+        "examples": [
+          {
+            "id": "a1-conjunctions-1",
+            "text": "Saya suka nasi lemak dan roti canai.",
+            "translation": "Volim nasi lemak i roti canai.",
+            "focus": "dan",
+            "distractors": [
+              "tetapi",
+              "kerana"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-conjunctions-2",
+            "text": "Awak mahu teh atau kopi?",
+            "translation": "Želiš li čaj ili kavu?",
+            "focus": "atau",
+            "distractors": [
+              "tetapi",
+              "jadi"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-conjunctions-3",
+            "text": "Rumah itu cantik, tetapi mahal.",
+            "translation": "Kuća je lijepa, ali skupa.",
+            "focus": "tetapi",
+            "distractors": [
+              "kerana",
+              "atau"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-conjunctions-4",
+            "text": "Dia tidak datang kerana dia sakit.",
+            "translation": "Nije došao jer je bio bolestan.",
+            "focus": "kerana",
+            "distractors": [
+              "tetapi",
+              "jadi"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-conjunctions-5",
+            "text": "Hujan lebat, jadi kami tunggu di dalam kereta.",
+            "translation": "Padala je jaka kiša, pa smo čekali u autu.",
+            "focus": "jadi",
+            "distractors": [
+              "kerana",
+              "atau"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-conjunctions-6",
+            "text": "Kenapa awak lambat? Sebab jalan sesak.",
+            "translation": "Zašto kasniš? Zato što su ceste bile zakrčene.",
+            "focus": "Sebab",
+            "distractors": [
+              "Jadi",
+              "Tapi"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-conjunctions-7",
+            "text": "Adik saya juga belajar di universiti itu.",
+            "translation": "I moja mlađa sestra studira na tom sveučilištu.",
+            "focus": "juga",
+            "distractors": [
+              "serta",
+              "dan"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-conjunctions-8",
+            "text": "Pelajar serta ibu bapa dijemput ke majlis itu.",
+            "translation": "Učenici te roditelji pozvani su na tu svečanost.",
+            "focus": "serta",
+            "distractors": [
+              "juga",
+              "tetapi"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "dan",
+          "atau",
+          "tetapi",
+          "tapi",
+          "kerana",
+          "sebab",
+          "jadi",
+          "lalu",
+          "serta",
+          "juga"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "Vrlo, previše, prilično: sangat, sekali, terlalu, agak",
+      "lesson": {
+        "id": "a1-very-too",
+        "level": "a1",
+        "title": "Vrlo, previše, prilično: sangat, sekali, terlalu, agak",
+        "summary": "Sangat (vrlo) stoji ispred pridjeva, a sekali iza njega: sangat sedap, sedap sekali. Amat je službeni vrlo, terlalu znači previše, agak znači prilično, a kurang znači ne baš. U govoru betul i sungguh znače stvarno.",
+        "pattern": [
+          "sangat + pridjev: sangat sedap · pridjev + sekali: sedap sekali",
+          "amat + pridjev (službeno) · terlalu + pridjev (previše) · agak + pridjev (prilično) · kurang + pridjev (ne baš)",
+          "govor: sedap betul, cantik sungguh, sedap sangat"
+        ],
+        "body": [
+          "Malajski ima dvije svakodnevne riječi za vrlo, i one stoje s različitih strana pridjeva. Sangat (vrlo, jako) dolazi ispred njega, kao hrvatsko vrlo: sangat sedap (vrlo ukusno), sangat penat (jako umoran). Sekali (vrlo, izuzetno) dolazi iza njega: sedap sekali, cantik sekali (prekrasno). U pisanju ih ne rabi zajedno; jedna je dovoljna. Amat (vrlo) također stoji ispred pridjeva i službenija je, tipična za pisanje i govore: amat penting (vrlo važno). U govoru Malezijci stavljaju sangat i iza pridjeva, sedap sangat, ali u pisanju ga drži ispred. Pridjev se pritom nikad ne mijenja: nema roda ni broja kao hrvatsko umoran, umorna, umorni.",
+          "Terlalu (previše, pre-) znači više nego što je dobro i obično upozorava na problem: Kopi ini terlalu panas (Ova kava je prevruća), terlalu mahal (preskupo). Agak (prilično, poprilično) ublažava: agak jauh (prilično daleko), agak sejuk (prilično hladno). Kurang (manje) ispred pridjeva znači ne baš ili manje: kurang sihat (ne baš zdrav, ne osjećam se najbolje), a svaki Malezijac zna narudžbu teh kurang manis (čaj s manje šećera, doslovno manje sladak).",
+          "U razgovoru betul (istinit, stvarno) i sungguh (zaista) iza pridjeva daju živahno stvarno: Sedap betul! (Stvarno ukusno!), Cantik sungguh! (Stvarno lijepo!). Sungguh može doći i ispred pridjeva, u pažljivijem govoru: sungguh cantik. Zapamti da sekali znači i jednom, što ćeš vidjeti u lekciji o rednim brojevima i riječi kali."
+        ],
+        "examples": [
+          {
+            "id": "a1-very-too-1",
+            "text": "Nasi lemak ini sangat sedap.",
+            "translation": "Ovaj nasi lemak je vrlo ukusan.",
+            "focus": "sangat",
+            "distractors": [
+              "sekali",
+              "lebih"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-very-too-2",
+            "text": "Pemandangan di sini cantik sekali.",
+            "translation": "Pogled je ovdje prekrasan.",
+            "focus": "sekali",
+            "distractors": [
+              "amat",
+              "terlalu"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-very-too-3",
+            "text": "Kopi ini terlalu panas untuk diminum.",
+            "translation": "Ova je kava prevruća za piće.",
+            "focus": "terlalu",
+            "distractors": [
+              "kurang",
+              "sekali"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-very-too-4",
+            "text": "Rumah dia agak jauh dari sini.",
+            "translation": "Njegova kuća je prilično daleko odavde.",
+            "focus": "agak",
+            "distractors": [
+              "sekali",
+              "kurang"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-very-too-5",
+            "text": "Saya mahu teh tarik kurang manis.",
+            "translation": "Želio bih teh tarik s manje šećera.",
+            "focus": "kurang",
+            "distractors": [
+              "sekali",
+              "terlalu"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-very-too-6",
+            "text": "Filem itu amat menarik.",
+            "translation": "Taj film je vrlo zanimljiv.",
+            "focus": "amat",
+            "distractors": [
+              "sekali",
+              "betul"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-very-too-7",
+            "text": "Sedap betul mi goreng ni!",
+            "translation": "Ovi prženi rezanci su stvarno ukusni! (razgovorno)",
+            "focus": "betul",
+            "distractors": [
+              "amat",
+              "terlalu"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sangat",
+          "sekali",
+          "amat",
+          "terlalu",
+          "agak",
+          "kurang",
+          "betul",
+          "sungguh"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "Uspoređivanje: lebih, kurang, paling, sama",
+      "lesson": {
+        "id": "a1-comparison",
+        "level": "a1",
+        "title": "Uspoređivanje: lebih, kurang, paling, sama",
+        "summary": "Lebih (više) stoji ispred pridjeva, a daripada znači od: lebih besar daripada (veći od). Paling ili prefiks ter- tvore superlativ: paling murah, termurah. Za jednako kao rabi sama ... dengan ili se-: sama tinggi dengan, setinggi.",
+        "pattern": [
+          "lebih + pridjev + daripada: Ali lebih tinggi daripada Ahmad.",
+          "kurang + pridjev + daripada · paling + pridjev / ter- + pridjev: paling murah, termurah",
+          "sama + pridjev + dengan · se- + pridjev: sama tinggi dengan saya, setinggi saya"
+        ],
+        "body": [
+          "Hrvatski pridjev za usporedbu mijenja oblik (velik, veći, najveći), a malajski pridjev nikad: posao obavlja mala riječ. Lebih (više) stoji ispred pridjeva, a daripada (od) ispred onoga s čime se uspoređuje: Kuala Lumpur lebih besar daripada Ipoh (Kuala Lumpur je veći od Ipoha), Kereta api lebih cepat daripada bas (Vlak je brži od autobusa). Lebih besar je dakle doslovno više velik. Daripada ovdje odgovara hrvatskom od, ali imenica iza njega ne mijenja padež. Standardni malezijski malajski ovdje rabi daripada, a ne dari, koji je za mjesta i vrijeme; dari u usporedbama čest je u opuštenom govoru i u indonezijskom, ali se u malezijskim školama računa kao pogreška. Kurang (manje) radi isto: Bas ini kurang selesa daripada kereta api (Ovaj autobus je manje udoban od vlaka), iako Malezijci rečenicu često radije okrenu i kažu je s lebih.",
+          "Za najviše stavi paling (naj-) ispred pridjeva: paling murah (najjeftiniji), a uz imenicu obično yang paling: kedai yang paling murah (najjeftinija trgovina). Prefiks ter- kaže isto u službenijem, pisanom stilu, slično hrvatskom naj-: termurah (najjeftiniji), terbesar (najveći), tertinggi (najviši): Gunung Kinabalu ialah gunung yang tertinggi di Malaysia (Kinabalu je najviša planina u Maleziji).",
+          "Za jednako kao reci sama (isti) + pridjev + dengan (s): Adik sama tinggi dengan saya (Mlađi brat je visok kao ja), doslovno jednako visok sa mnom. Prefiks se- kraći je način da se to kaže i ne traži dengan: Adik setinggi saya, Rumah Ali sebesar rumah kami (Alijeva kuća je velika kao naša). Zato zapamti parove: lebih i kurang idu s daripada, sama ide s dengan, a se- ne treba ništa."
+        ],
+        "examples": [
+          {
+            "id": "a1-comparison-1",
+            "text": "Kuala Lumpur lebih besar daripada Ipoh.",
+            "translation": "Kuala Lumpur je veći od Ipoha.",
+            "focus": "lebih",
+            "distractors": [
+              "paling",
+              "sama"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-comparison-2",
+            "text": "Kereta api lebih cepat daripada bas.",
+            "translation": "Vlak je brži od autobusa.",
+            "focus": "daripada",
+            "distractors": [
+              "dari",
+              "dengan"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-comparison-3",
+            "text": "Ini kedai yang paling murah di sini.",
+            "translation": "Ovo je najjeftinija trgovina ovdje.",
+            "focus": "paling",
+            "distractors": [
+              "sama",
+              "daripada"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-comparison-4",
+            "text": "Gunung Kinabalu ialah gunung yang tertinggi di Malaysia.",
+            "translation": "Kinabalu je najviša planina u Maleziji.",
+            "focus": "tertinggi",
+            "distractors": [
+              "setinggi",
+              "meninggi"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-comparison-5",
+            "text": "Adik sudah sama tinggi dengan saya.",
+            "translation": "Mlađi brat je već visok kao ja.",
+            "focus": "dengan",
+            "distractors": [
+              "daripada",
+              "sebagai"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-comparison-6",
+            "text": "Rumah Ali sebesar rumah kami.",
+            "translation": "Alijeva kuća je velika kao naša.",
+            "focus": "sebesar",
+            "distractors": [
+              "terbesar",
+              "berbesar"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-comparison-7",
+            "text": "Bas ini kurang selesa daripada kereta api.",
+            "translation": "Ovaj autobus je manje udoban od vlaka.",
+            "focus": "kurang",
+            "distractors": [
+              "paling",
+              "sama"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "lebih",
+          "kurang",
+          "paling",
+          "sama",
+          "daripada",
+          "dengan"
+        ]
+      }
+    },
+    {
+      "row": 27,
+      "label": "Prvi, drugi: pertama i ke-",
+      "lesson": {
+        "id": "a1-ordinals",
+        "level": "a1",
+        "title": "Prvi, drugi: pertama i ke-",
+        "summary": "Redni brojevi su ke- + broj iza imenice: anak kedua (drugo dijete), tingkat ketiga (treći kat); prvi je pertama. Kali broji puta: dua kali (dvaput). Ispred imenice udvojeni oblik s ke- znači oba ili svi: kedua-dua anak saya (oba moja djeteta).",
+        "pattern": [
+          "imenica + ke- + broj: anak kedua, tingkat ketiga · imenica + pertama: hari pertama",
+          "kali: sekali (jednom), dua kali (dvaput), kali pertama (prvi put)",
+          "kedua-dua / ketiga-tiga + imenica = oba / sva tri: kedua-dua anak saya"
+        ],
+        "body": [
+          "Za drugi, treći i tako dalje stavi ke- ispred broja, a cijelu riječ iza imenice: anak kedua (drugo dijete), tingkat ketiga (treći kat), rumah kelima (peta kuća). To je obrnuto od hrvatskog, gdje redni broj stoji ispred imenice, a ni ovdje se ništa ne mijenja po rodu ni padežu. Ispred rednog broja može doći yang za naglasak: rumah yang kelima (peta kuća). Prvi je posebna riječ, pertama: hari pertama (prvi dan), anak pertama (prvo dijete). Kad se piše brojkama, redni broj je ke- i spojnica, a ne točka kao u hrvatskom: tingkat ke-3 (3. kat).",
+          "Kali (put, puta) broji koliko često: sekali (jednom), dua kali (dvaput), tiga kali seminggu (triput tjedno). Prvi put je kali pertama ili pertama kali, a posljednji put kali terakhir: Ini kali pertama saya ke Sabah (Ovo mi je prvi put da idem u Sabah). Ne miješaj kali s jam (sat, trajanje) ili pukul (sat, koliko je sati), koje si upoznao u lekciji o vremenu.",
+          "Kad ke- + broj stoji ispred imenice i udvostruči se, znači oba ili svi iz skupine: kedua-dua anak saya (oba moja djeteta), ketiga-tiga budak itu (sva tri ta djeteta). Dakle položaj mijenja značenje: anak kedua je drugo dijete, a kedua-dua anak oba djeteta. Vidjet ćeš i samo kedua ispred imenice u značenju oba, kao u kedua ibu bapa (oba roditelja), ali školska gramatika (Tatabahasa Dewan) radije uzima kedua-dua ibu bapa, jer se samo kedua može pročitati i kao drugi."
+        ],
+        "examples": [
+          {
+            "id": "a1-ordinals-1",
+            "text": "Ini anak kedua saya.",
+            "translation": "Ovo je moje drugo dijete.",
+            "focus": "kedua",
+            "distractors": [
+              "dua",
+              "kedua-dua"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ordinals-2",
+            "text": "Pejabat kami di tingkat kelima.",
+            "translation": "Naš ured je na petom katu.",
+            "focus": "kelima",
+            "distractors": [
+              "selima",
+              "lima kali"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ordinals-3",
+            "text": "Ini hari pertama saya di pejabat baharu.",
+            "translation": "Ovo mi je prvi dan u novom uredu.",
+            "focus": "pertama",
+            "distractors": [
+              "satu",
+              "sekali"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ordinals-4",
+            "text": "Saya minum kopi dua kali sehari.",
+            "translation": "Pijem kavu dvaput dnevno.",
+            "focus": "kali",
+            "distractors": [
+              "kedua",
+              "orang"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ordinals-5",
+            "text": "Ini kali pertama saya ke Sabah.",
+            "translation": "Ovo mi je prvi put da idem u Sabah.",
+            "focus": "kali",
+            "distractors": [
+              "pukul",
+              "orang"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ordinals-6",
+            "text": "Kedua-dua beg ini terlalu berat.",
+            "translation": "Obje ove torbe su preteške.",
+            "focus": "Kedua-dua",
+            "distractors": [
+              "Dua kali",
+              "Yang kedua"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ordinals-7",
+            "text": "Ketiga-tiga anak mereka belajar di luar negara.",
+            "translation": "Sva tri njihova djeteta studiraju u inozemstvu.",
+            "focus": "Ketiga-tiga",
+            "distractors": [
+              "Tiga kali",
+              "Yang ketiga"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ordinals-8",
+            "text": "Dia anak ketiga dalam keluarga itu.",
+            "translation": "On je treće dijete u toj obitelji.",
+            "focus": "ketiga",
+            "distractors": [
+              "ketiga-tiga",
+              "tiga kali"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "pertama",
+          "kali",
+          "sekali",
+          "kedua",
+          "dua",
+          "tiga"
+        ]
+      }
+    },
+    {
+      "row": 28,
+      "label": "Pozdravi i ustaljeni izrazi",
+      "lesson": {
+        "id": "a1-greetings",
+        "level": "a1",
+        "title": "Pozdravi i ustaljeni izrazi",
+        "summary": "Selamat (siguran, dobro) počinje većinu pozdrava: selamat pagi (dobro jutro), selamat datang (dobro došli). Apa khabar? znači Kako si?, terima kasih znači hvala, a Assalamualaikum je svakodnevni pozdrav među malezijskim muslimanima.",
+        "pattern": [
+          "Selamat pagi / petang / malam · Selamat datang / jalan / tinggal",
+          "Apa khabar? – Khabar baik. · Terima kasih. – Sama-sama.",
+          "Minta maaf. · Tumpang lalu. · Jemput masuk. · Assalamualaikum. – Waalaikumussalam."
+        ],
+        "body": [
+          "Većina pozdrava počinje sa selamat (siguran, dobro), pa su to zapravo dobre želje, kao hrvatsko dobro jutro ili sretan put. Za doba dana: selamat pagi (dobro jutro), selamat tengah hari (dobar dan, oko podneva), selamat petang (dobar dan popodne, od ručka do sumraka) i selamat malam (dobra večer, laku noć). Indonezijski umjesto toga kaže selamat siang i selamat sore. Za dolazak i odlazak: selamat datang (dobro došli, onome tko stiže), selamat jalan (doviđenja, onome tko odlazi, doslovno siguran put, kao hrvatsko sretan put) i selamat tinggal (doviđenja, kaže onaj tko odlazi onima koji ostaju, doslovno sigurno ostajanje). Hrvatsko doviđenja kažu obje strane, a malajski razlikuje tko odlazi. Ista riječ daje i čestitke za blagdane: Selamat Hari Raya.",
+          "Na Apa khabar? (Kako si?, Kako ste?, doslovno kakve vijesti?) odgovara se Khabar baik (Dobro sam) ili samo Baik, terima kasih. U Maleziji se piše khabar; kabar je indonezijski pravopis. Na terima kasih (hvala) odgovara se sama-sama (nema na čemu). Minta maaf (oprostite, ispričavam se) služi za ispriku; samo maaf kraće je i lakše. Tumpang lalu (oprostite, mogu li proći) kažeš kad prolaziš ispred nekoga ili se provlačiš pokraj njega, često uz lagani naklon i desnu ruku spuštenu ispred sebe. Jemput (izvolite; doslovno pozvati) poziva goste da nešto učine: Jemput masuk (Izvolite ući), Jemput makan (Izvolite, poslužite se).",
+          "Assalamualaikum (mir s vama), iz arapskog, svakodnevni je pozdrav među malezijskim muslimanima: na vratima, na telefonu, na početku govora. Odgovor je Waalaikumussalam (i s vama mir). Nemuslimane se često pozdravlja sa selamat pagi i sličnim pozdravima ili jednostavnim Hai (bok). Kad nisi siguran, pozdrav za doba dana sa selamat uvijek je uljudan."
+        ],
+        "examples": [
+          {
+            "id": "a1-greetings-1",
+            "text": "Selamat pagi, cikgu!",
+            "translation": "Dobro jutro, učitelju!",
+            "focus": "pagi",
+            "distractors": [
+              "malam",
+              "petang"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-greetings-2",
+            "text": "Selamat datang ke Malaysia!",
+            "translation": "Dobro došli u Maleziju!",
+            "focus": "datang",
+            "distractors": [
+              "jalan",
+              "tinggal"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-greetings-3",
+            "text": "Apa khabar, Puan Siti?",
+            "translation": "Kako ste, gospođo Siti?",
+            "focus": "khabar",
+            "distractors": [
+              "kabar",
+              "nama"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-greetings-4",
+            "text": "Terima kasih banyak-banyak!",
+            "translation": "Hvala lijepa!",
+            "focus": "kasih",
+            "distractors": [
+              "kasihan",
+              "sayang"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-greetings-5",
+            "text": "Minta maaf, saya terlambat.",
+            "translation": "Oprostite, zakasnio sam.",
+            "focus": "maaf",
+            "distractors": [
+              "tolong",
+              "izin"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-greetings-6",
+            "text": "Tumpang lalu, ya.",
+            "translation": "Oprostite, mogu li proći?",
+            "focus": "lalu",
+            "distractors": [
+              "datang",
+              "pergi"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-greetings-7",
+            "text": "Selamat jalan, jaga diri baik-baik.",
+            "translation": "Sretan put (onome tko odlazi), dobro se čuvaj.",
+            "focus": "jalan",
+            "distractors": [
+              "tinggal",
+              "datang"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-greetings-8",
+            "text": "Assalamualaikum, Pak Cik Hassan!",
+            "translation": "Mir s vama, striče Hassane! (pozdrav pri dolasku)",
+            "focus": "Assalamualaikum",
+            "distractors": [
+              "Waalaikumussalam",
+              "Sama-sama"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "selamat",
+          "pagi",
+          "petang",
+          "malam",
+          "datang",
+          "jalan",
+          "tinggal",
+          "khabar",
+          "terima",
+          "kasih",
+          "maaf",
+          "tumpang"
+        ]
+      }
+    }
+  ]
+}
