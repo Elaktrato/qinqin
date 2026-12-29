@@ -36,6 +36,12 @@ The bundled packs are built by `server/tools/collocationpacks`:
 - `ja-collocations`: JMdict's expressions that are a noun, を, が or に, and a verb or adjective, both JMdict words.
 - `de-collocations`: the "Charakteristische Wortkombinationen" of German Wiktionary's German entries (the
   pages-articles dump), cut into phrases with one partner each.
+- `es-`, `pt-`, `fr-`, `it-`, `ru-`, `en-` and `lt-collocations`: the short usage examples of English Wiktionary's
+  entries (kaikki.org's extracts): 2 to 4 words, the head word (in the language's frequency pack, but for Lithuanian)
+  and one partner besides function words; Russian and Lithuanian stress marks only in the reading.
+- `ko-collocations`: the two-word phrase examples (구) of the Basic Korean Dictionary, a noun with its particle.
+
+The packs of those eight languages list at most 30 phrases a word.
 
 Each phrase is also listed under its partner when the partner is a word of the source.
 

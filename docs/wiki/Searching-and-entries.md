@@ -203,12 +203,14 @@ page says there are no sayings for the language yet and that an administrator ca
 
 ### Words that go together
 
-For Chinese, Japanese and German words the entry page shows **Words that go together**: the word's typical phrases,
+For Chinese, Japanese, German, Korean, Russian, English, French, Italian, Spanish, Lithuanian and Portuguese words
+the entry page shows **Words that go together**: the word's typical phrases,
 so you learn which words it is used with (*Entscheidung*: *eine Entscheidung treffen*, *eine falsche Entscheidung*;
 电话: 打电话, 接电话; 電話: 電話を切る, 電話をかける). The partner of each phrase is in bold, with the phrase's reading and
 meaning where the data has them; twelve show at first and up to 40 behind **Show n more**, with the count and the credit
-of the data. The phrases come from English Wiktionary's usage examples (Chinese), JMdict's expressions (Japanese) and
-German Wiktionary's "Charakteristische Wortkombinationen" (German) ([Data and licences](Data-and-licences#words-that-go-together-wiktionary-jmdict));
+of the data. The phrases come from English Wiktionary's usage examples (Chinese and the other word languages), JMdict's
+expressions (Japanese), German Wiktionary's "Charakteristische Wortkombinationen" (German) and the Basic Korean
+Dictionary's phrase examples (Korean) ([Data and licences](Data-and-licences#words-that-go-together-wiktionary-jmdict));
 they were picked by a program and may hold a stray idiom. The section needs a connection and a signed-in account, and
 shows nothing when the server has no collocation pack for the language. The [collocation drill](Practice-and-drills#words-that-go-together)
 practises them.

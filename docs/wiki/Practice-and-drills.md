@@ -210,7 +210,8 @@ nouns; reviewed by agents acting as Japanese teachers, not yet by a person):
 
 ## Words that go together
 
-In a Chinese, Japanese or German workspace, **Words that go together** shows a typical phrase of a word you study with
+In a workspace of a language with a collocation pack (Chinese, Japanese, German, Korean, Russian, English, French,
+Italian, Spanish, Lithuanian, Portuguese), **Words that go together** shows a typical phrase of a word you study with
 one part hidden (eine Entscheidung ＿＿, ＿＿电话, 電話を＿＿), its English meaning where the data has one, and four words to choose from; the right one completes the
 phrase (treffen, 打, 切る). Right counts as Good, wrong as Again, and the answer shows the whole phrase with its reading.
 A word counts once you have reviewed one of its cards (for Chinese a character card counts too); each word brings up to
