@@ -40,7 +40,7 @@ Under the dictionary's results the search page also looks through **your own tex
 
 ## Find a character by radical or part
 
-In a Chinese or Japanese workspace, **Radicals and parts** under the search field opens `/search/parts`, for a character you can see but cannot read or type (鯖, 锈).
+In a Chinese or Japanese workspace, **Radicals and parts** in the **More ways to search** list under the results opens `/search/parts`, for a character you can see but cannot read or type (鯖, 锈).
 
 - **Radical**: the 214 Kangxi radicals in 17 groups by their classical stroke count. Each tile shows the radical with the shapes you meet in text (氵 for 水; 讠 in Chinese, 竜 in Japanese). Picking one lists the characters classified under it.
 - **Parts**: the parts you can see anywhere in the character, at any depth (語 has 言 口 吾 五 二). Every chosen part must be in the character. Parts that would leave nothing are greyed out; the list shows the common parts first, **Show all parts** lists the rest. Japanese has a bundled parts list (derived from KanjiVG); Chinese has radicals and strokes only, unless the server has a local components pack.

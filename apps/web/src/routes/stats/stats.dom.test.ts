@@ -79,11 +79,11 @@ describe('Progress layout (#363)', () => {
 		expect(screen.queryByRole('tab')).toBeNull();
 	});
 
-	it('has a hidden h1 for the place and names the panel region after the view', () => {
+	it('shows the place's title as its h1 and names the panel region after the view', () => {
 		mount('/stats/characters', 'zh');
 
 		const h1 = screen.getByRole('heading', { level: 1, name: 'Progress' });
-		expect(h1.classList.contains('visually-hidden')).toBe(true);
+		expect(h1.classList.contains('visually-hidden')).toBe(false);
 		expect(screen.getByRole('region', { name: 'Characters' })).toBeTruthy();
 		expect(screen.getByText('the view')).toBeTruthy();
 	});

@@ -28,7 +28,7 @@ While a task runs (a study session, a course lesson, a Practice round or a pract
 
 A phone shows the places either in a **bottom bar** (the default) or in a **side menu**; you choose under **Bottom bar** while you [edit the home page](#editing-the-home-page).
 
-The **bottom bar** shows Study, Read, Dictionary, Progress and Community, each an icon with its name; the current one is in the accent colour on a soft pill. Under **Bottom bar** in the home page's edit mode you can pin other items, such as Decks or Home, before them: when more than five items would show, the bar shows four and **More**, which lists the rest and **Edit the bar**. If you had kept the old default bar (Home, Decks, Reader, Search), you now get the five places; a bar you arranged yourself stays as it was.
+The **bottom bar** shows Study, Read, Dictionary, Progress and Community, each an icon with its name; the current one is in the accent colour on a soft pill. Under **Bottom bar** in the home page's edit mode you can pin other items, such as Decks or Home, before them: when more than five items would show, the bar shows four and **More**, which lists the rest and **Edit the bar**. If you had kept the old default bar (Home, Decks, Reader, Search), you now get the five places; a bar you arranged yourself stays as it was. Each place opens with its name as the page title (Study, Read, Dictionary, Progress, Community) and keeps its other pages in a list of rows (Dictionary's **More ways to search**, Community's list under Activity, the Progress overview's **Your week**, **Milestones** and **Your year in review**).
 
 With the **side menu**, the top bar starts with the **menu button**. It opens a drawer:
 
