@@ -331,7 +331,7 @@
 				"body": [
 					"未完成过去时所有动词共用一套词尾：-ais, -ais, -ait, -ions, -iez, -aient。词干的找法是：取现在时的 nous 形式，去掉 -ons：nous parlons → je parlais, nous finissons → je finissais, nous prenons → je prenais, nous faisons → je faisais, nous avons → j'avais, nous allons → j'allais。这个方法连不规则动词也适用，唯一的例外是 être，它的词干是 ét-：j'étais, tu étais, il était, nous étions, vous étiez, ils étaient。",
 					"拼写随读音调整。以 -ger 结尾的动词在 a 和 o 前保留 e（je mangeais，但 nous mangions）；以 -cer 结尾的动词在 a 前写 ç（je commençais，但 nous commencions）。词干以 i 结尾的动词，nous 和 vous 形式要写两个 i：nous étudiions, vous riiez。口语里六个形式中有四个读音相同：parlais, parlait 和 parlaient 都读 /paʁlɛ/。只有 nous parlions /paʁljɔ̃/ 和 vous parliez /paʁlje/ 听起来不一样。",
-					"未完成过去时描写过去“是什么样子”。天气（il pleuvait）、时间（il était midi）、年龄（j'avais vingt ans）、外貌（elle avait les cheveux longs）、感受和心理状态（nous étions fatigués），以及事情发生时的场景（les enfants jouaient dans le jardin），都用这个时态。它也是表示习惯和反复动作的时态：quand j'étais petit, je passais l'été chez ma grand-mère; le samedi, on allait au marché。toujours, souvent, d'habitude, chaque été, tous les jours 这类词常和它一起出现。",
+					"未完成过去时描写过去“是什么样子”。天气（il pleuvait）、时间（il était midi）、年龄（j'avais vingt ans）、外貌（elle avait les cheveux longs）、感受和心理状态（nous étions fatigués），以及事情发生时的场景（les enfants jouaient dans le jardin），都用这个时态。它也是表示习惯和反复动作的时态：quand j'étais petit, je passais l'été chez ma grand-mère；le samedi, on allait au marché。toujours, souvent, d'habitude, chaque été, tous les jours 这类词常和它一起出现。",
 					"汉语动词没有时态变化，要靠“以前”“那时”“常常”“正在”“着”这类词语来表达这些意思；法语则把它们放进动词的形式里。所以未完成过去时可以相当于汉语的“以前常常……”“那时正在……”，也常常只是一句普通的描写，比如“她很累”。汉语只用一种说法的地方，法语要在两种过去时之间做选择，下一课会讲。还有一个用法现在就值得知道：si + 未完成过去时可以表示友好的提议。Si on allait au cinéma ? 意思是“我们去看电影怎么样？”"
 				],
 				"examples": [
@@ -1482,7 +1482,7 @@
 					{
 						"id": "a2-futur-simple-4",
 						"text": "Ne t'inquiète pas, tu verras, ce sera facile.",
-						"translation": "别担心，你等着瞧，会很容易的。",
+						"translation": "别担心，你看着吧，会很容易的。",
 						"focus": "verras",
 						"distractors": [
 							"voiras",

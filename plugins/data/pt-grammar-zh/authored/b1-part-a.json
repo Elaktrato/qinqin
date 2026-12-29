@@ -1086,8 +1086,8 @@
 				],
 				"body": [
 					"虚拟式过去未完成时（pretérito imperfeito do conjuntivo）也是从简单过去时（pretérito perfeito）的 eles 形式构成的：去掉 -ram，加上 -sse、-sses、-sse、-ssemos、-ssem。falaram 变成 falasse, falasses, falasse, falássemos, falassem；comeram 变成 comesse；partiram 变成 partisse；saíram 变成 saísse。nós 形式要在 -ssemos 前面的元音上加重音符号，这个符号照搬该元音在 eles 形式里的读音：falaram → falássemos，partiram → partíssemos，comeram（闭口 e）→ comêssemos（还有 lêssemos），fizeram（开口 e）→ fizéssemos（还有 tivéssemos、estivéssemos、viéssemos、déssemos），viram → víssemos，foram（闭口 o）→ fôssemos。不规则动词也遵守同一规则，所以只要会简单过去时，就会这个时态：fizesse, tivesse, estivesse, viesse, dissesse, pudesse, quisesse, soubesse。foram 变成 fosse，ser 和 ir 都用它。",
-					"它的使用场合和虚拟式现在时相同（愿望、请求、情感、怀疑、é importante que、para que、embora），只是主句动词是过去时或条件式。Quero que venhas 变成 Queria que viesses（我当时想让你来，或者礼貌地说：我想请你来）。Peço ao Rui que espere 变成 Pedi ao Rui que esperasse。Era importante que todos estivessem a horas。Gostava que me dissesses a verdade。在葡萄牙的口语里，过去未完成时（queria、gostava、ia）通常代替条件式（quereria、gostaria、iria），特别是在礼貌地表达愿望时；不管用哪一个，que 后面的动词都用虚拟式过去未完成时：Gostava que viesses，Gostaria que viesses。在 como se（好像）之后，即使说的是现在，一般也用这个时态：O Tiago fala como se fosse o chefe。它还出现在 se 引导的非真实条件句里：Se tivesse tempo, ia contigo（ia = iria），下一课会练习。",
-					"例句 A Sofia quer que eu vá com ela 说明了另一面。quer 是现在时，所以虚拟式也保持现在时：用 vá，不用 fosse。一般来说，由主句动词的时态决定。主句是现在时、将来时或命令式：用虚拟式现在时。主句是简单过去时、过去未完成时或条件式：通常用虚拟式过去未完成时。中文动词没有时态变化，“我想让你来”和“我那时想让你来”里的“来”都一样，所以中国学习者很容易混用（queria que venhas，quer que eu fosse）。选第二个动词之前，先看第一个动词。（后面还会遇到两个例外：主句是简单过去时，但目的到现在仍在前面时，可以保留虚拟式现在时：Trouxe-te este livro para que o leias；主句是现在时，而虚拟式说的是过去的状态时，可以用过去未完成时：Duvido que ele soubesse a resposta。）"
+					"它的使用场合和虚拟式现在时相同（愿望、请求、情感、怀疑、é importante que、para que、embora），只是主句动词是过去时或条件式。Quero que venhas 变成 Queria que viesses（我当时想让你来，或者礼貌地说：我想请你来）。Peço ao Rui que espere 变成 Pedi ao Rui que esperasse。Era importante que todos estivessem a horas。Gostava que me dissesses a verdade。在葡萄牙的口语里，未完成过去时（queria、gostava、ia）通常代替条件式（quereria、gostaria、iria），特别是在礼貌地表达愿望时；不管用哪一个，que 后面的动词都用虚拟式过去未完成时：Gostava que viesses，Gostaria que viesses。在 como se（好像）之后，即使说的是现在，一般也用这个时态：O Tiago fala como se fosse o chefe。它还出现在 se 引导的非真实条件句里：Se tivesse tempo, ia contigo（ia = iria），下一课会练习。",
+					"例句 A Sofia quer que eu vá com ela 说明了另一面。quer 是现在时，所以虚拟式也保持现在时：用 vá，不用 fosse。一般来说，由主句动词的时态决定。主句是现在时、将来时或命令式：用虚拟式现在时。主句是简单过去时、未完成过去时或条件式：通常用虚拟式过去未完成时。中文动词没有时态变化，“我想让你来”和“我那时想让你来”里的“来”都一样，所以中国学习者很容易混用（queria que venhas，quer que eu fosse）。选第二个动词之前，先看第一个动词。（后面还会遇到两个例外：主句是简单过去时，但目的到现在仍在前面时，可以保留虚拟式现在时：Trouxe-te este livro para que o leias；主句是现在时，而虚拟式说的是过去的状态时，可以用虚拟式过去未完成时：Duvido que ele soubesse a resposta。）"
 				],
 				"examples": [
 					{
@@ -1239,12 +1239,12 @@
 				"summary": "真实或可能实现的将来条件用 se + 虚拟式将来时（Se chover, fico em casa）；关于现在的条件用 se + 直陈式现在时（Se estás cansada, vai deitar-te）。非真实或不太可能的条件用 se + 虚拟式过去未完成时（Se tivesse tempo, ia contigo）。",
 				"pattern": [
 					"se + 虚拟式将来时，另一半用现在时、将来时或命令式：Se chover, fico em casa.",
-					"se + 虚拟式过去未完成时，另一半用条件式（口语：过去未完成时）：Se tivesse tempo, ia contigo.",
+					"se + 虚拟式过去未完成时，另一半用条件式（口语：未完成过去时）：Se tivesse tempo, ia contigo.",
 					"se = 是否，+ 直陈式：Não sei se ele vem."
 				],
 				"body": [
 					"se（如果）引出一个条件。条件是真实的或可能实现的、并且关乎将来时，se 后面的动词用虚拟式将来时（futuro do conjuntivo），这个时态前面一课已经学过：se chover（如果下雨），se puderes（如果你可以），se tivermos tempo（如果我们有时间）。中文“如果明天下雨”里动词不变，所以学习者常常想说明天的事却写成 se chove。在规范的欧洲葡萄牙语里，这听起来是错的。句子的另一半用现在时、将来时或命令式：Se chover, fico em casa。Se puderes, liga-me。条件关乎现在（此刻可能是真的，或者别人刚刚告诉你）时，se 后面用现在时：Se estás cansada, vai deitar-te。表示一般规律时，两种都用：Se misturas azul e amarelo, dá verde，或 Se misturares azul e amarelo, dá verde（蓝色和黄色混在一起就成了绿色）。关于过去、可能属实的条件，用直陈式的过去时：Se ele disse isso, enganou-se（如果他那么说了，那他就错了）。关于过去的非真实条件（se tivesse sabido，要是我早知道）要用复合时态，这里不讲。",
-					"条件是非真实的或不太可能的（你想象出来的：现在不是真的，或者不指望它会发生）时，用 se + 虚拟式过去未完成时（pretérito imperfeito do conjuntivo）：se tivesse, se fosse, se pudesse, se soubesse。比较 Se ganharmos a lotaria（这有可能发生）和 Se ganhássemos a lotaria（我们并不指望）。书面语里，另一半用条件式（condicional）：Se tivesse tempo, iria contigo。在葡萄牙的日常口语里，人们常常改用过去未完成时（pretérito imperfeito）：Se tivesse tempo, ia contigo。两种都对，用过去未完成时只是听起来更随意。请记住固定说法 Se eu fosse a ti（如果我是你）。在条件句里，有三种形式绝不能直接放在 se 后面：将来时（绝不说 se choverá）、条件式（绝不说 se teria）和虚拟式现在时（绝不说 se tenha）。两种句型也不要混用：se tiver 配 fico 或 ficarei，se tivesse 配 ficava 或 ficaria。",
+					"条件是非真实的或不太可能的（你想象出来的：现在不是真的，或者不指望它会发生）时，用 se + 虚拟式过去未完成时（pretérito imperfeito do conjuntivo）：se tivesse, se fosse, se pudesse, se soubesse。比较 Se ganharmos a lotaria（这有可能发生）和 Se ganhássemos a lotaria（我们并不指望）。书面语里，另一半用条件式（condicional）：Se tivesse tempo, iria contigo。在葡萄牙的日常口语里，人们常常改用未完成过去时（pretérito imperfeito）：Se tivesse tempo, ia contigo。两种都对，用未完成过去时只是听起来更随意。请记住固定说法 Se eu fosse a ti（如果我是你）。在条件句里，有三种形式绝不能直接放在 se 后面：将来时（绝不说 se choverá）、条件式（绝不说 se teria）和虚拟式现在时（绝不说 se tenha）。两种句型也不要混用：se tiver 配 fico 或 ficarei，se tivesse 配 ficava 或 ficaria。",
 					"并不是每个 se 都是“如果”。在 saber、perguntar、ver 或 não ter a certeza 后面，se 的意思是“是否”，引出的是间接疑问句，而不是条件。这时动词和直接问句一样用直陈式（indicativo）。Ele vem? 变成 Não sei se ele vem（我不知道他来不来）。Pergunta-lhe se ela já chegou（问问他她到了没有）。与条件句里的 se 不同，表示“是否”的 se 后面也可以用将来时或条件式：Não sei se ele virá，Perguntei se ele viria。有个简单的检验方法：如果中文能说成“是否”或“……不……”（来不来、到没到），那就是间接疑问，用直陈式。如果只能理解为“如果”，那就是条件，按上面的规则：可能的将来用虚拟式将来时（se chover），现在为真的事用现在时（se estás cansada），真实的过去用直陈式过去时（se ele disse），想象的事用虚拟式过去未完成时（se chovesse）。"
 				],
 				"examples": [
@@ -1667,8 +1667,8 @@
 					"口语：Vou dizer-te。触发词之后：Não te direi."
 				],
 				"body": [
-					"将来时（futuro）和条件式（condicional）是在不定式的基础上构成的：dar + ei = darei，dar + ia = daria。dizer、fazer 和 trazer 用 dir-、far- 和 trar-：direi, faria, trarei。当这些动词后面要跟一个代词时，欧洲葡萄牙语把代词放进动词中间，夹在词干和词尾之间，用两个连字符隔开：dar-lhe-ei（我会给他、她或您），dir-te-ia（我会告诉你），far-se-á（会被做好），ver-nos-emos（我们会见面）。和 o、a、os、as 连用时，词干的 r 脱落，代词变成 lo、la、los、las。这时词尾的 a 加锐音符，e 加扬抑符：fá-lo-ei（我会做这件事），comprá-la-ia（我会买下它），vê-los-emos（我们会见到他们）。词尾的 o 加扬抑符：pô-lo-ei（我会把它放好）。词尾的 i 通常不加符号：di-lo-ei（我会说出来），parti-lo-ei（我会把它打破）。以 -uir 和 -air 结尾的动词是例外，因为 i 紧跟在另一个元音后面并且重读：construí-lo-emos（我们会把它建起来），incluí-la-ia（我会把它包括进去）。这叫作中位式（mesoclisis）。",
-					"中位式属于正式的欧洲葡萄牙语书面语：公函、法律、报纸、书籍和某些讲话。阅读时要认得它，但自己不必会用。日常口语里没有人说 dar-lhe-ei，而是用 ir + 不定式（Vou dizer-te，口语里也常说 Vou-te dizer）、用现在时表示将来（Amanhã dou-lhe a resposta），或者用过去未完成时代替条件式（Se pudesse, dizia-te）。绝不能把代词放在整个动词后面（darei-lhe，diria-te）：这在欧洲葡萄牙语里就是错的。把代词放在句首（Lhe darei）是巴西用法，在葡萄牙也是错的。",
+					"将来时（futuro）和条件式（condicional）是在不定式的基础上构成的：dar + ei = darei，dar + ia = daria。dizer、fazer 和 trazer 用 dir-、far- 和 trar-：direi, faria, trarei。当这些动词后面要跟一个代词时，欧洲葡萄牙语把代词放进动词中间，夹在词干和词尾之间，用两个连字符隔开：dar-lhe-ei（我会给他、她或您），dir-te-ia（我会告诉你），far-se-á（会被做好），ver-nos-emos（我们会见面）。和 o、a、os、as 连用时，词干的 r 脱落，代词变成 lo、la、los、las。这时词干末尾的 a 加锐音符，e 加扬抑符：fá-lo-ei（我会做这件事），comprá-la-ia（我会买下它），vê-los-emos（我们会见到他们）。词干末尾的 o 加扬抑符：pô-lo-ei（我会把它放好）。词干末尾的 i 通常不加符号：di-lo-ei（我会说出来），parti-lo-ei（我会把它打破）。以 -uir 和 -air 结尾的动词是例外，因为 i 紧跟在另一个元音后面并且重读：construí-lo-emos（我们会把它建起来），incluí-la-ia（我会把它包括进去）。这叫作中位式（mesoclisis）。",
+					"中位式属于正式的欧洲葡萄牙语书面语：公函、法律、报纸、书籍和某些讲话。阅读时要认得它，但自己不必会用。日常口语里没有人说 dar-lhe-ei，而是用 ir + 不定式（Vou dizer-te，口语里也常说 Vou-te dizer）、用现在时表示将来（Amanhã dou-lhe a resposta），或者用未完成过去时代替条件式（Se pudesse, dizia-te）。绝不能把代词放在整个动词后面（darei-lhe，diria-te）：这在欧洲葡萄牙语里就是错的。把代词放在句首（Lhe darei）是巴西用法，在葡萄牙也是错的。",
 					"只有在代词本该放在动词后面的地方才会出现中位式。如果动词前面有触发词（não、nunca、já、também、que、quem 或 se），代词就放在整个动词前面，将来时或条件式保持完整：Não lhe direi nada（我什么也不会告诉他），Disse que te telefonaria（他说他会给你打电话）。动词前面的主语不是触发词：Eu dar-lhe-ei a resposta，A reunião realizar-se-á amanhã（不说 eu lhe darei，那是巴西用法）。例外是 ninguém、alguém 或 tudo 这类主语，它们是触发词：Ninguém lhe dirá nada。se 只在它自己的从句里才是触发词：Não sei se lhe direi（我不知道会不会告诉他）。跟在 se 从句后面的主句保持正常语序：Se pudesse, dir-te-ia a verdade（口语：dizia-te）。有触发词时没有什么可拆开的，所以代词的位置在口语和书面语里都一样。不过在日常口语里，人们还是更常说 Não lhe vou dizer nada 或 Não lhe digo nada。"
 				],
 				"examples": [
@@ -1953,12 +1953,12 @@
 				"title": "过去完成时：tinha feito，过去的过去",
 				"summary": "tinha + 过去分词表示某件事在过去某个时刻之前就已经发生了：Quando cheguei, ele já tinha saído。单词形式（fizera、dissera）属于书面语，认得就行。",
 				"pattern": [
-					"ter 的过去未完成时 + 过去分词：eu tinha falado, tu tinhas comido, ele tinha saído",
+					"ter 的未完成过去时 + 过去分词：eu tinha falado, tu tinhas comido, ele tinha saído",
 					"nós tínhamos feito, eles tinham visto",
 					"书面语：falara, fizera, dissera = tinha falado, tinha feito, tinha dito"
 				],
 				"body": [
-					"过去完成时（pretérito mais-que-perfeito）表示“在那之前已经做了”。它由 ter 的过去未完成时（pretérito imperfeito）加过去分词构成：eu tinha falado, tu tinhas comido, ele tinha saído, nós tínhamos feito, eles tinham visto。在 ter 后面，过去分词永远不变：A Ana tinha saído，As raparigas tinham chegado。不规则的过去分词就是你已经学过的那些：feito, dito, visto, escrito, aberto, posto, vindo。宾语代词在普通陈述句里放在 tinha 后面（Tinha-lhe dito），在 já、não、nunca 等词后面放在 tinha 前面（Ela já o tinha comprado），但绝不能接在过去分词上：不说 Tinha dito-lhe。在正式书面语里，你还会看到用 haver 代替 ter：havia feito = tinha feito。",
+					"过去完成时（pretérito mais-que-perfeito）表示“在那之前已经做了”。它由 ter 的未完成过去时（pretérito imperfeito）加过去分词构成：eu tinha falado, tu tinhas comido, ele tinha saído, nós tínhamos feito, eles tinham visto。在 ter 后面，过去分词永远不变：A Ana tinha saído，As raparigas tinham chegado。不规则的过去分词就是你已经学过的那些：feito, dito, visto, escrito, aberto, posto, vindo。宾语代词在普通陈述句里放在 tinha 后面（Tinha-lhe dito），在 já、não、nunca 等词后面放在 tinha 前面（Ela já o tinha comprado），但绝不能接在过去分词上：不说 Tinha dito-lhe。在正式书面语里，你还会看到用 haver 代替 ter：havia feito = tinha feito。",
 					"某件事发生在过去另一个时刻之前时，就用这个时态：Quando cheguei à estação, o comboio já tinha partido（火车先开走了，然后我才到）。中文只用“已经……了”就能表达，“我到车站的时候，火车已经开了”；葡萄牙语却必须用 tinha partido，不能用 partiu。它和 já（已经）、ainda não（还没有）、nunca（从来没有）搭配得很好：Ainda não tínhamos jantado，A Sofia nunca tinha visto o mar。比较：Quando cheguei, ele saiu 意思是我一到他就走了；Quando cheguei, ele já tinha saído 意思是我来之前他就已经走了。说话人原话用的是简单过去时（pretérito perfeito）时，转述也用这个时态：“Já li o livro”变成 O Miguel disse-me que já tinha lido o livro。在小说、报纸和正式书面语里，你还会遇到一种单词形式：fizera, dissera, chegara, falara。它来自简单过去时的 eles 形式，把 -ram 换成 -ra：fizeram, fizera；disseram, dissera。意思和 tinha feito、tinha dito 一样。注意重音：falara（那时已经说过）不是 falará（将会说）。这种形式认得就行；说话时请用 tinha + 过去分词。例外是日常口语里常用的几个固定说法，其中这个形式已经失去了“已经”的意思：Quem me dera!（但愿如此！要是……就好了！）和 Pudera!（难怪！）。",
 					"中文的“已经……了”既可以说现在，也可以说过去，葡萄牙语的 já 也能和两个时态连用。如果某件事已经完成、而且和现在有关，就用简单过去时加 já，不用 tinha。八点零五分时你说 O comboio das oito já partiu, por isso temos de apanhar o próximo（八点那班火车已经开走了）。tinha partido 需要过去的另一个时刻，比如 Quando cheguei。也不要用 tenho + 过去分词表示“已经做了”：tenho feito 即复合过去时（pretérito perfeito composto），表示一直重复或持续到现在的事（“最近一直在做”），比如 Tenho trabalhado muito（我最近一直工作很忙）或 Tenho estado doente（我最近一直病着）。"
 				],

@@ -5,22 +5,22 @@
 	"rows": [
 		{
 			"row": 16,
-			"label": "过去未完成时：习惯与描述",
+			"label": "未完成过去时：习惯与描述",
 			"lesson": {
 				"id": "a2-imperfecto",
 				"level": "a2",
-				"title": "过去未完成时（imperfecto）：过去的习惯、描述、年龄和时间",
-				"summary": "过去未完成时描述过去的情况：习惯（de pequeño jugaba en la calle），人物、地点和场景（era alto, hacía frío, había mucha gente），以及年龄和钟点（tenía diez años, eran las once）。只有 ser、ir 和 ver 三个动词不规则。",
+				"title": "未完成过去时（imperfecto）：过去的习惯、描述、年龄和时间",
+				"summary": "未完成过去时描述过去的情况：习惯（de pequeño jugaba en la calle），人物、地点和场景（era alto, hacía frío, había mucha gente），以及年龄和钟点（tenía diez años, eran las once）。只有 ser、ir 和 ver 三个动词不规则。",
 				"pattern": [
 					"-ar：hablaba, hablabas, hablaba, hablábamos, hablabais, hablaban",
 					"-er/-ir：comía, comías, comía, comíamos, comíais, comían（vivía... vivíais）",
 					"ser：era, eras... erais；ir：iba, ibas... ibais；ver：veía, veías... veíais"
 				],
 				"body": [
-					"过去未完成时是讲故事时需要的第二个过去时。它的变位非常规则。-ar 动词的词尾是 -aba：hablaba, hablabas, hablaba, hablábamos, hablabais, hablaban。-er 和 -ir 动词共用一套 -ía 词尾：comía, comías, comía, comíamos, comíais, comían；vivía, vivías, vivía, vivíamos, vivíais, vivían。注意重音符号：hablábamos 在 -bamos 前面的 a 上有重音符号（ha-blá-ba-mos）；所有 -ía 形式都在 í 上标重音符号，因为这个 i 重读，不和后面的 a 合成一个音节。yo 和 él/ella/usted 的形式相同（yo hablaba, ella hablaba），所以意思不清楚时要加上主语。现在时的词根变化在这个时态里不存在：jugar 变成 jugaba，querer 变成 quería，poder 变成 podía。",
+					"未完成过去时是讲故事时需要的第二个过去时。它的变位非常规则。-ar 动词的词尾是 -aba：hablaba, hablabas, hablaba, hablábamos, hablabais, hablaban。-er 和 -ir 动词共用一套 -ía 词尾：comía, comías, comía, comíamos, comíais, comían；vivía, vivías, vivía, vivíamos, vivíais, vivían。注意重音符号：hablábamos 在 -bamos 前面的 a 上有重音符号（ha-blá-ba-mos）；所有 -ía 形式都在 í 上标重音符号，因为这个 i 重读，不和后面的 a 合成一个音节。yo 和 él/ella/usted 的形式相同（yo hablaba, ella hablaba），所以意思不清楚时要加上主语。现在时的词根变化在这个时态里不存在：jugar 变成 jugaba，querer 变成 quería，poder 变成 podía。",
 					"只有三个不规则动词，直接记住就行：ser（era, eras, era, éramos, erais, eran），ir（iba, ibas, iba, íbamos, ibais, iban）和 ver（veía, veías, veía, veíamos, veíais, veían）。hay 变成 había，后面不管是一个还是多个都一样：había un bar, había mucha gente, había muchos coches。",
-					"过去未完成时有三种用法。第一，过去的习惯和反复发生的动作，常和 antes、de pequeño、de niña、cuando era joven、siempre 或 todos los días 连用：De pequeño jugaba en la calle（我小时候常在街上玩）。antes 和 ahora 可以形成自然的对比：Antes vivíamos en Sevilla, pero ahora vivimos en Madrid。第二，描述过去的人物、地点和场景：Mi abuelo era alto y tenía los ojos azules；Hacía frío y había mucha gente。第三，过去的年龄和钟点：Tenía diez años；Eran las once de la noche。至于一件接一件发生了哪些事件，那是简单过去时（indefinido）的任务；两个时态在故事里怎样配合，是下一课的内容。",
-					"汉语靠“以前”“小时候”“常常”这样的词来表示过去的习惯，动词本身不变。所以中国学习者常犯的错误是：句子里已经有 antes 或 de pequeño，动词就用了现在时，说成 De pequeño juego en la calle。时间词不能代替动词变位，要说 De pequeño jugaba en la calle。反过来，西班牙语也不需要另加一个表示“常常”的词，词尾本身就表达了习惯的意思：los domingos íbamos al parque（星期天我们常去公园）。也不要忘了 -ía 上的重音符号，不能写成 comia 或 vivia。另外，过去未完成时不能用来讲一次已经完成的事：Ayer iba al cine 不是“昨天去看了电影”，而是一件没完成或只是打算做的事。要说 Ayer fui al cine。"
+					"未完成过去时有三种用法。第一，过去的习惯和反复发生的动作，常和 antes、de pequeño、de niña、cuando era joven、siempre 或 todos los días 连用：De pequeño jugaba en la calle（我小时候常在街上玩）。antes 和 ahora 可以形成自然的对比：Antes vivíamos en Sevilla, pero ahora vivimos en Madrid。第二，描述过去的人物、地点和场景：Mi abuelo era alto y tenía los ojos azules；Hacía frío y había mucha gente。第三，过去的年龄和钟点：Tenía diez años；Eran las once de la noche。至于一件接一件发生了哪些事件，那是简单过去时（indefinido）的任务；两个时态在故事里怎样配合，是下一课的内容。",
+					"汉语靠“以前”“小时候”“常常”这样的词来表示过去的习惯，动词本身不变。所以中国学习者常犯的错误是：句子里已经有 antes 或 de pequeño，动词就用了现在时，说成 De pequeño juego en la calle。时间词不能代替动词变位，要说 De pequeño jugaba en la calle。反过来，西班牙语也不需要另加一个表示“常常”的词，词尾本身就表达了习惯的意思：los domingos íbamos al parque（星期天我们常去公园）。也不要忘了 -ía 上的重音符号，不能写成 comia 或 vivia。另外，未完成过去时不能用来讲一次已经完成的事：Ayer iba al cine 不是“昨天去看了电影”，而是一件没完成或只是打算做的事。要说 Ayer fui al cine。"
 				],
 				"examples": [
 					{
@@ -149,22 +149,22 @@
 		},
 		{
 			"row": 17,
-			"label": "故事中的过去未完成时与简单过去时",
+			"label": "故事中的未完成过去时与简单过去时",
 			"lesson": {
 				"id": "a2-imperfecto-vs-indefinido",
 				"level": "a2",
-				"title": "过去未完成时还是简单过去时：背景与事件",
-				"summary": "讲故事时，过去未完成时描绘背景（eran las diez, había mucha gente, estaba lloviendo），简单过去时讲述推动情节的事件（entonces llegó Pedro）。正在进行的动作会被一个事件打断：cuando salía, me llamó。",
+				"title": "未完成过去时还是简单过去时：背景与事件",
+				"summary": "讲故事时，未完成过去时描绘背景（eran las diez, había mucha gente, estaba lloviendo），简单过去时讲述推动情节的事件（entonces llegó Pedro）。正在进行的动作会被一个事件打断：cuando salía, me llamó。",
 				"pattern": [
-					"背景用过去未完成时：eran las diez, hacía sol, había mucha gente, estaba lloviendo",
+					"背景用未完成过去时：eran las diez, hacía sol, había mucha gente, estaba lloviendo",
 					"事件用简单过去时：entonces llegó Pedro, cenamos, fuimos a la playa",
 					"Cuando salía de casa（正在进行）, me llamó（事件）. / Estuve dos horas esperando（已结束的一段）."
 				],
 				"body": [
-					"可以把故事想象成一部电影。过去未完成时是布景和灯光：当时几点、天气怎样、人们在做什么、心情如何。Eran las diez, hacía un calor horrible, había mucha gente en la playa, los niños estaban jugando。这时还什么都没发生。简单过去时是情节：每个动词都把故事往前推一步。Entonces llegó Pedro con una tarta; cenamos y luego fuimos a bailar。如果在一个动词后面可以问“后来呢？”，它多半是简单过去时。汉语里，完成的事件常带“了”，背景常用“在”“着”，可以作为大致的参考，但不要把它当成一一对应的规则。",
-					"两个时态经常出现在同一个句子里：一个正在进行的动作被一个事件打断。正在进行的动作用过去未完成时，打断它的事件用简单过去时：Cuando salía de casa, me llamó mi hermana（我正要出门的时候，我姐姐给我打了电话）；Estábamos cenando cuando se fue la luz。estar + 副动词也遵守同样的规则。Estaba lloviendo 是背景（当时在下雨）；estuve + 副动词则是把一段已经结束的时间当作整体来看，通常带一个时长：Ayer estuve dos horas esperando el autobús（昨天我等公交车等了两个小时）。dos horas、toda la tarde、tres veces 这样的时长或次数给动作画上了句号，所以要用简单过去时。",
+					"可以把故事想象成一部电影。未完成过去时是布景和灯光：当时几点、天气怎样、人们在做什么、心情如何。Eran las diez, hacía un calor horrible, había mucha gente en la playa, los niños estaban jugando。这时还什么都没发生。简单过去时是情节：每个动词都把故事往前推一步。Entonces llegó Pedro con una tarta; cenamos y luego fuimos a bailar。如果在一个动词后面可以问“后来呢？”，它多半是简单过去时。汉语里，完成的事件常带“了”，背景常用“在”“着”，可以作为大致的参考，但不要把它当成一一对应的规则。",
+					"两个时态经常出现在同一个句子里：一个正在进行的动作被一个事件打断。正在进行的动作用未完成过去时，打断它的事件用简单过去时：Cuando salía de casa, me llamó mi hermana（我正要出门的时候，我姐姐给我打了电话）；Estábamos cenando cuando se fue la luz。estar + 副动词也遵守同样的规则。Estaba lloviendo 是背景（当时在下雨）；estuve + 副动词则是把一段已经结束的时间当作整体来看，通常带一个时长：Ayer estuve dos horas esperando el autobús（昨天我等公交车等了两个小时）。dos horas、toda la tarde、tres veces 这样的时长或次数给动作画上了句号，所以要用简单过去时。",
 					"给别人讲周末或假期时，两个时态要搭配使用：El sábado fuimos a Toledo. Hacía muy buen tiempo y había muchos turistas. Comimos en una terraza y luego visitamos la catedral. Estábamos muy cansados, así que volvimos pronto。最后对整件事作出评价时用简单过去时：Fue un fin de semana muy bonito；el viaje fue estupendo。",
-					"年龄和钟点永远是背景，要用过去未完成时：Cuando tenía diez años，绝不能说 cuando tuve diez años；eran las diez，绝不能说 fueron las diez。反过来的错误也很常见：把事件也放进过去未完成时，说成 Entonces llegaba Pedro 或 Ayer iba al cine，听起来像一个没有结束的场景。每个事件都要用简单过去时。同时还要用到现在完成时和“过去的过去”（过去完成时）的故事，到 B1 级再学。"
+					"年龄和钟点永远是背景，要用未完成过去时：Cuando tenía diez años，绝不能说 cuando tuve diez años；eran las diez，绝不能说 fueron las diez。反过来的错误也很常见：把事件也放进未完成过去时，说成 Entonces llegaba Pedro 或 Ayer iba al cine，听起来像一个没有结束的场景。每个事件都要用简单过去时。同时还要用到现在完成时和“过去的过去”（过去完成时）的故事，到 B1 级再学。"
 				],
 				"examples": [
 					{
@@ -303,7 +303,7 @@
 					"Acabo de llegar. He vuelto a perder las llaves. Suelo comer a las dos."
 				],
 				"body": [
-					"汉语用副词表达的一些意思，比如“刚”“又”“通常”，西班牙语常用一个动词加原形动词来表达。第一个动词变位，第二个保持原形，大多数中间还要有介词。acabar de + 原形动词表示“刚刚”：Acabo de llegar（我刚到）；Acabamos de comer。volver a + 原形动词表示“又、再”：He vuelto a perder las llaves（我又把钥匙弄丢了）；¿Vuelves a llamar mañana? soler + 原形动词不带介词，表示“通常”：Suelo comer a las dos（我通常两点吃午饭）。soler 和 poder 一样，o 变成 ue：suelo, sueles, suele, solemos, soléis, suelen；表示过去时用过去未完成时：solía。",
+					"汉语用副词表达的一些意思，比如“刚”“又”“通常”，西班牙语常用一个动词加原形动词来表达。第一个动词变位，第二个保持原形，大多数中间还要有介词。acabar de + 原形动词表示“刚刚”：Acabo de llegar（我刚到）；Acabamos de comer。volver a + 原形动词表示“又、再”：He vuelto a perder las llaves（我又把钥匙弄丢了）；¿Vuelves a llamar mañana? soler + 原形动词不带介词，表示“通常”：Suelo comer a las dos（我通常两点吃午饭）。soler 和 poder 一样，o 变成 ue：suelo, sueles, suele, solemos, soléis, suelen；表示过去时用未完成过去时：solía。",
 					"empezar a + 原形动词表示开始做某事：Empecé a estudiar español hace un año。ponerse a + 原形动词也表示开始，但带有“突然”或“下定决心”的意味：El niño se puso a llorar（那个小男孩一下子哭了起来）；Me pongo a trabajar después del café。dejar de + 原形动词表示停止做某事或戒掉某个习惯：Mi padre ha dejado de fumar；¡Deja de hablar! 你还可能听到 deber de + 原形动词，表示推测：Debe de estar en casa（他大概在家）。现在能听懂就行。",
 					"这些短语比副词更地道。otra vez 和 normalmente 都没错，但西班牙人更常说 He vuelto a perder las llaves 和 Suelo cenar a las diez。最常见的错误是丢掉介词：empiezo trabajar、he dejado fumar、acabo llegar 都是错的，要说 empiezo a trabajar、he dejado de fumar、acabo de llegar。（不带 de 的 dejar 也存在，但意思不同：dejar + 原形动词表示“让某人做某事”：Mis padres no me dejan salir。）soler 后面也不要加介词：suelo comer，绝不能说 suelo de comer。",
 					"表达“刚”的时候，不要逐字翻译成 justo llegué 或 ahora he llegado；刚刚发生的事用 acabar de：Acabo de llegar。“又”可以说 de nuevo 或 otra vez，这没有错，但 volver a 更自然。llevar、seguir + 副动词这类带副动词的短语到 B1 级再学。"
@@ -789,7 +789,7 @@
 					{
 						"id": "a2-por-para-3",
 						"text": "Fui a la farmacia para comprar aspirinas.",
-						"translation": "我去药店买阿司匹林。",
+						"translation": "我去药店买阿司匹林了。",
 						"focus": "para",
 						"distractors": [
 							"por",
@@ -1701,7 +1701,7 @@
 					"¿Podrías...? · Me gustaría... · Deberías... · Yo que tú, iría..."
 				],
 				"body": [
-					"条件式的构成和将来时一样：完整的原形动词或同样的不规则词根，加上过去未完成时的 -ía 词尾：hablaría, hablarías, hablaría, hablaríamos, hablaríais, hablarían。重音符号总在 í 上。不规则词根和将来时完全相同：tendría, vendría, pondría, saldría, podría, sabría, querría, habría, haría, diría。",
+					"条件式的构成和将来时一样：完整的原形动词或同样的不规则词根，加上未完成过去时的 -ía 词尾：hablaría, hablarías, hablaría, hablaríamos, hablaríais, hablarían。重音符号总在 í 上。不规则词根和将来时完全相同：tendría, vendría, pondría, saldría, podría, sabría, querría, habría, haría, diría。",
 					"它在日常生活中的第一个用途是表示礼貌。用条件式提问比用现在时更委婉，就像汉语的“能不能……”“可不可以……”：¿Podrías pasarme la sal?（你能把盐递给我吗？）；¿Me dejarías tu bici el sábado? 在商店或酒吧里，querría 非常礼貌（Querría un café con leche, por favor），不过在西班牙大多数人只说 Quería 或 Me pones un café。表达愿望也是这样：Me gustaría ir a Granada en primavera；Me encantaría ir con vosotros。",
 					"第二个用途是给建议。deberías + 原形动词（你应该）和 tendrías que + 原形动词（你真该）是常用的说法：Deberías descansar un poco；Tendrías que llamar a tu madre。yo que tú（要是我是你）+ 条件式在西班牙很常用：Yo que tú, iría al médico。注意人称：yo que tú 后面用 yo 的形式 iría，不是 irías。",
 					"si 后面不能用条件式：si podría 是错的。现在只在主句里用条件式，比如请求和建议；“如果我能，我就来”这类 si 后面用过去形式的句子，以及表示推测的条件式，到 B1 级再学。quisiera 也可以用来提出请求，但在西班牙，me gustaría、querría 或简单的 ¿me pones...? 要常用得多。"
@@ -2172,7 +2172,7 @@
 				"id": "a2-narrative-connectors",
 				"level": "a2",
 				"title": "讲故事用的连接词：primero, luego, al final",
-				"summary": "用 primero、luego、después、más tarde、entonces、al final 和 por fin 安排故事的顺序；用 cuando 和 mientras 连接事件；用 antes de、después de 和 al + 原形动词（al llegar），用 de repente 引出意外。",
+				"summary": "用 primero、luego、después、más tarde、entonces、al final 和 por fin 安排故事的顺序；用 cuando 和 mientras 连接事件；用 antes de、después de 和 al + 原形动词（al llegar）交代先后和时刻；用 de repente 引出意外。",
 				"pattern": [
 					"primero → luego / después / más tarde → entonces → al final / por fin",
 					"cuando llegué... · mientras yo cocinaba... · de repente...",
@@ -2180,7 +2180,7 @@
 				],
 				"body": [
 					"连接词告诉听的人事件是怎样一个接一个发生的，和汉语的“首先”“然后”“后来”“最后”作用相同。列举步骤时，用 primero（首先），luego 或 después（然后、之后），más tarde（后来），entonces（这时、于是）和 al final（最后）。por fin 的意思是“终于”，指经过等待或努力之后：Esperamos dos horas y por fin llegó el tren。de repente（突然）引出一件意外的事，通常和简单过去时连用：De repente, se apagaron todas las luces。",
-					"cuando 和 mientras 连接两个动作。cuando（……的时候）两种过去时都可以搭配：Cuando llegué, todos estaban dormidos。mientras（在……的同时）通常用过去未完成时，表示两个同时进行的动作：Mientras yo cocinaba, Pablo ponía la mesa。",
+					"cuando 和 mientras 连接两个动作。cuando（……的时候）两种过去时都可以搭配：Cuando llegué, todos estaban dormidos。mientras（在……的同时）通常用未完成过去时，表示两个同时进行的动作：Mientras yo cocinaba, Pablo ponía la mesa。",
 					"有三个短语在主语相同时接原形动词，而不是变位动词。antes de + 原形动词（在……之前）：Antes de salir, cierra la ventana。después de + 原形动词（在……之后）：Después de cenar, vimos una película。al + 原形动词表示“在……的那一刻、一……就”：Al llegar a casa, me di cuenta de que no tenía las llaves（一到家，我就发现钥匙没带）。注意语序：汉语的“之前”“之后”放在动词后面（出门之前），西班牙语的 antes de、después de 放在前面。这些连接词和本级的时态很好搭配：el domingo primero fuimos al Rastro, luego comimos en La Latina y al final, como hacía calor, volvimos a casa。",
 					"后面接名词或原形动词时，要用 después de，de 不能省，也不能换成 que：después de la cena, después de cenar，不说 después cenar 或 después que cenar。entonces 放在句首：Entonces fuimos a casa，不要放到句末说成 Fuimos a casa entonces。用于论证的连接词，比如 sin embargo 和 aunque，到 B1 级再学。"
 				],

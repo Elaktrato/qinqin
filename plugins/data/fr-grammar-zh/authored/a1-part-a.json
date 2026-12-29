@@ -190,7 +190,7 @@
 					"être 是法语中最不规则的动词，而你一开始就需要它的全部形式：je suis, tu es, il est, nous sommes, vous êtes, ils sont。tu es 和 il est 读音相同，都是 /ɛ/。vous êtes 要连诵，读 /vuz‿ɛt/。注意区分 ils sont /il sɔ̃/（他们是）和 ils ont /ilz‿ɔ̃/（他们有，来自 avoir）：两者只靠 s 音和 z 音来区分。c'est 是 ce + est，读 /sɛ/。",
 					"être 表示国籍和来历（Je suis anglaise. Il est de Lyon.）、职业（Elle est avocate.）、某人或某物所在的地方（Nous sommes à la gare. Où est la poste?）以及某人或某物的特征（Le café est chaud. Ils sont fatigués.）。所以 être 既相当于中文的“是”，也相当于“在”。中文说“咖啡很烫”时不用“是”，法语却不能省掉 être：le café est chaud。形容词要和主语一致：il est content, elle est contente。être 后面的职业、国籍或宗教不加冠词：Mon frère est médecin，不说 est un médecin。中文最自然的说法“我哥哥是医生”也不加“一个”，可以照这个说；但不要把“他是一名医生”里的“一名”译成 un。",
 					"介绍某人或指出某物时，用 c'est 加人名或带冠词的名词：C'est Paul. C'est un bon médecin. C'est ma voiture. il est 和 elle est 后面接不带冠词的形容词或职业：Il est médecin, il est sympa. 所以“他是医生”是 il est médecin，而“他是一位好医生”是 c'est un bon médecin。c'est 加阳性形容词还可以评论一种情况：C'est beau! C'est cher. 复数时，规范的法语说 ce sont（ce sont mes parents），口语中常常仍用 c'est。",
-					"有些意思中文直接用形容词或数量词作谓语（“我饿了”“我二十岁”），法语却要用别的动词。年龄、饥饿、口渴、冷热用 avoir：j'ai vingt ans（我二十岁）, j'ai faim（我饿了）, j'ai froid（我冷）。天气用 faire：il fait beau, il fait froid。"
+					"有些意思中文直接用形容词或数量词作谓语（“我饿了”“我二十岁”），法语却要用别的动词。年龄、饥饿、口渴、冷热用 avoir：j'ai vingt ans（我二十岁）、j'ai faim（我饿了）、j'ai froid（我冷）。天气用 faire：il fait beau, il fait froid。"
 				],
 				"examples": [
 					{
@@ -667,7 +667,7 @@
 				],
 				"body": [
 					"un 用于阳性名词，une 用于阴性名词：un livre, une table, un hôtel, une école。un 也是数字“一”：un café et deux croissants。词典里 un 标为 /œ̃/，不过现在法国大多数人读 /ɛ̃/；une 读 /yn/。元音前要连诵：un‿enfant /œ̃n‿ɑ̃fɑ̃/, des‿enfants /dez‿ɑ̃fɑ̃/。",
-					"des 是 un 和 une 的复数，不能省略。中文说“我有孩子”“我在里昂有朋友”，名词前不加任何词，法语却要说 J'ai des enfants。Il y a des pommes sur la table：桌子上有苹果。des 表示“一些”，不特指；les 则表示“这些”或泛指全部：J'achète des pommes（我买些苹果），但 J'aime les pommes（我喜欢苹果，泛指）。同样，单数的 un、une 也不能像中文的“一个”那样随便省掉：中文说“你有笔吗？”就行，法语要说 Tu as un stylo?",
+					"des 是 un 和 une 的复数，不能省略。中文说“我有孩子”“我在里昂有朋友”，名词前不加任何词，法语却要说 J'ai des enfants。Il y a des pommes sur la table：桌子上有苹果。des 表示“一些”，不特指；les 则表示特指的、双方都知道的那些东西，或泛指全部：J'achète des pommes（我买些苹果），但 J'aime les pommes（我喜欢苹果，泛指）。同样，单数的 un、une 也不能像中文的“一个”那样随便省掉：中文说“你有笔吗？”就行，法语要说 Tu as un stylo?",
 					"être 后面的职业或国籍不加冠词（Elle est avocate），但有形容词时或在 c'est 之后，un 或 une 就要出现：C'est une avocate. C'est un très bon médecin. 在规范的书面法语中，形容词放在名词前时，des 变成 de：de bons amis；口语中也常用 des。",
 					"否定之后，un, une 和 des 变成 de，在元音前变成 d'：J'ai une voiture → Je n'ai pas de voiture. Il y a des enfants → Il n'y a pas d'enfants. 和 être 连用时冠词不变：C'est un problème → Ce n'est pas un problème（见否定一课）。"
 				],
@@ -822,7 +822,7 @@
 					"从冠词听出来：le chat /lə ʃa/, les chats /le ʃa/"
 				],
 				"body": [
-					"大多数法语名词加 -s 构成复数：un livre, des livres; une table, des tables; un enfant, des enfants。这个 -s 不发音，所以 livre 和 livres 读音相同。中文名词本来就不分单复数，在口语里这一点倒和法语相近；但法语书写时必须加 -s，冠词和形容词也要跟着变。口语中，复数要从冠词听出来（le 或 la /lə, la/ 对 les /le/，un 或 une 对 des），也可以从连诵听出来（les‿enfants /lez‿ɑ̃fɑ̃/），有时还能从动词听出来。注意听名词前面的那个小词。",
+					"大多数法语名词加 -s 构成复数：un livre, des livres; une table, des tables; un enfant, des enfants。这个 -s 不发音，所以 livre 和 livres 读音相同。中文名词本身没有复数词尾（“们”只用于指人，而且常常不用），在口语里这一点倒和法语相近；但法语书写时必须加 -s，冠词和形容词也要跟着变。口语中，复数要从冠词听出来（le 或 la /lə, la/ 对 les /le/，un 或 une 对 des），也可以从连诵听出来（les‿enfants /lez‿ɑ̃fɑ̃/），有时还能从动词听出来。注意听名词前面的那个小词。",
 					"以 -eau 和 -eu 结尾的名词加 -x：un gâteau, des gâteaux; un oiseau, des oiseaux; un jeu, des jeux; un cheveu, des cheveux（但 un pneu, des pneus）。以 -ou 结尾的名词大多加 -s（des trous），但有七个常用词加 -x：bijou, caillou, chou, genou, hibou, joujou, pou。以 -al 结尾的名词大多变成 -aux，而且这次能听出来：un journal /ʒuʁnal/, des journaux /ʒuʁno/; un animal, des animaux; un cheval, des chevaux。少数仍加 -s，变成 -als：des festivals, des bals, des carnavals。有些以 -ail 结尾的名词也变成 -aux：le travail, les travaux。",
 					"本身以 -s, -x 或 -z 结尾的名词不变：un bus, des bus; le fils, les fils; un prix, des prix; une voix, des voix; un nez, des nez。少数复数不规则：un œil, des yeux /dez‿jø/; monsieur, messieurs; madame, mesdames。姓氏不加 -s：les Martin（Martin 一家）。",
 					"有些名词在法语中通常用复数，而对应的中文名词并没有单复数之分：les cheveux（头发）、les vacances（假期）、les gens（人们，本身就是复数）。gens 后面的动词用复数：les gens sont sympas。"
@@ -1635,7 +1635,7 @@
 					"否定句把 ne 放在变位动词前，pas 放在它后面：Je ne parle pas allemand. Nous ne travaillons pas le dimanche. ne 在元音或哑音 h 前变成 n'：Il n'habite pas ici. Elle n'aime pas le froid. 动词后面接不定式时，ne 和 pas 夹住的是变位动词：Je ne vais pas sortir. 在 c'est 中，ne... pas 夹住 est：ce n'est pas。中文只在动词前用一个“不”或“没”，法语却需要两个词。法语也不分“不”和“没”：Je ne parle pas allemand（我不会说德语）和 Je n'ai pas de voiture（我没有车）都用 ne... pas。",
 					"否定之后，表示“没有、一个也没有”时，un, une, des 和部分冠词 du, de la, de l' 都变成 de，在元音前变成 d'：J'ai une voiture → Je n'ai pas de voiture. Il y a du lait → Il n'y a pas de lait. Nous avons des enfants → Nous n'avons pas d'enfants. 定冠词不变：Je n'aime pas le poisson（泛指鱼）。在 être 之后，un 和 une 也保持不变，因为这里并不否认事物的存在：Ce n'est pas un problème。",
 					"在日常口语中，各个年龄、各个阶层的人都会省掉 ne：Je sais pas /ʃɛ pa/. C'est pas grave. J'aime pas ça. 你会经常听到这种说法，在轻松的谈话中也可以这样说，但书写时要写 ne，在正式场合说话时也要保留。pas 也可以单独使用：pas moi（我不，不是我）、pas encore（还没有）、pas du tout（一点也不）、pas de problème（没问题）。",
-					"回答否定疑问句时，要作肯定回答，法语用 si，不用 oui：Tu ne viens pas? Si, je viens（来啊，我来）。其他否定形式，如 ne... jamais, ne... rien 和 ne... plus，也是同样的结构（见 A2 的课）。"
+					"对否定疑问句作肯定回答时，法语用 si，不用 oui：Tu ne viens pas? Si, je viens（来啊，我来）。其他否定形式，如 ne... jamais, ne... rien 和 ne... plus，也是同样的结构（见 A2 的课）。"
 				],
 				"examples": [
 					{
@@ -1939,7 +1939,7 @@
 				"title": "疑问词：qui, que / quoi, où, quand, comment, combien, pourquoi",
 				"summary": "疑问词可以放在句首，后接 est-ce que 或倒装（Où est-ce que tu habites ? Où habites-tu ?），口语中也常放在句末（Tu habites où ?）。“什么”在句首说 qu'est-ce que，在句末说 quoi：Tu fais quoi ? 回答 pourquoi 用 parce que。",
 				"pattern": [
-					"qui（谁）, que / quoi（什么）, où（哪里）, quand（什么时候）, comment（怎么）, combien（多少）, pourquoi（为什么）",
+					"qui（谁）、que / quoi（什么）、où（哪里）、quand（什么时候）、comment（怎么）、combien（多少）、pourquoi（为什么）",
 					"Où est-ce que tu habites ? / Où habites-tu ? / Tu habites où ?",
 					"Qu'est-ce que tu fais ? / Que fais-tu ? / Tu fais quoi ?"
 				],
@@ -2109,7 +2109,7 @@
 					"0 到 16 每个数都有自己的名称：zéro, un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix, onze, douze, treize, quatorze, quinze, seize。然后是 dix-sept, dix-huit, dix-neuf, vingt。中文的“十一、十二”是“十”加个位数，法语直到 16 都是独立的词，要一个个记住。注意词尾辅音：six 和 dix 单独说时读 /sis/ 和 /dis/，在辅音前读 /si/ 和 /di/（six livres），在元音前读 /siz/、/diz/（six‿amis）；huit 读 /ɥit/，但在辅音前读 /ɥi/（huit jours）；vingt 单独说时读 /vɛ̃/，在 vingt-deux 中读 /vɛ̃t/；neuf ans 读 /nœv‿ɑ̃/。",
 					"整十是 vingt, trente, quarante, cinquante, soixante。每个十位中，1 用 et 连接，其他用连字符连接：vingt et un, vingt-deux, trente et un, trente-cinq。从 70 开始，法语按二十计数：soixante-dix（70，六十加十）、soixante et onze（71）、soixante-douze（72），一直到 soixante-dix-neuf；quatre-vingts（80，带 s）、quatre-vingt-un（81，不带 s，也不加 et）、quatre-vingt-dix（90）、quatre-vingt-onze（91），一直到 quatre-vingt-dix-neuf。中文的“七十、八十、九十”完全规则，法语这里要多下功夫，尤其是听电话号码和价格的时候。比利时和瑞士说 septante（70）和 nonante（90），瑞士部分地区说 huitante（80）；在法国这些是地方说法，你应该说 soixante-dix。自 1990 年拼写改革以来，所有复合数词也可以全部用连字符书写（vingt-et-un）。",
 					"cent 是 100，只有在被乘且位于数末时才加 s：deux cents，但 deux cent trois。mille（1000）永远不加 s：deux mille, trois mille。法语没有“万”这个单位：一万是 dix mille，十万是 cent mille。un million 和 un milliard 是名词，在名词前要加 de：un million d'habitants。中文读年份时逐个数字读（二〇二五），法语则按普通数字读：deux mille vingt-cinq。un 在阴性名词前要变成 une：vingt et une personnes。",
-					"书写时，法语用逗号表示小数点，用空格分隔千位：2,5（deux virgule cinq）, 10 000。中文一般写作 2.5 和 10,000，看价格和数据时要注意别弄错。电话号码两位两位地读，不像中文那样逐个数字读：06 12 34 56 78 读作 zéro six, douze, trente-quatre, cinquante-six, soixante-dix-huit。"
+					"书写时，法语用逗号表示小数点，用空格分隔千位：2,5（deux virgule cinq）、10 000。中文一般写作 2.5 和 10,000，看价格和数据时要注意别弄错。电话号码两位两位地读，不像中文那样逐个数字读：06 12 34 56 78 读作 zéro six, douze, trente-quatre, cinquante-six, soixante-dix-huit。"
 				],
 				"examples": [
 					{
@@ -2269,7 +2269,7 @@
 					"Il y a 是固定说法：il 是形式主语，y 表示“那里”，a 来自 avoir。它和中文表示存在的“有”很像：“花园里有一只猫”就是 Il y a un chat dans le jardin。不过中文的“有”也表示拥有，法语则分开：拥有用 avoir（j'ai un chat），存在用 il y a。il y a 不随单复数变化：Il y a trois chambres dans l'appartement。不要去找复数形式。快速口语中，il y a 常常缩成 /ja/（y a pas de problème）；书写时要写 il y a。",
 					"否定时，ne... pas 夹住 y a，un, une, des 或 du 变成 de：Il n'y a pas de bus le dimanche. Il n'y a pas d'eau. 疑问句可以说 Il y a un parking?（口语）、Est-ce qu'il y a un parking?（中性）或 Y a-t-il un parking?（正式，加 -t-）。Qu'est-ce qu'il y a? 意思是“有什么？”，也可以是“怎么了？”。Combien de... est-ce qu'il y a? 问“有多少……”。",
 					"Il y a 用来把新的事物引入谈话。如果说的是已知的东西，就用 être，以该事物作主语：Il y a un chat dans le jardin，但 Le chat est dans le jardin。这和中文“花园里有一只猫”与“猫在花园里”的区别一样。il y a 也不同于 voilà，voilà 指的是眼前看得见的东西：Voilà le bus!（公交车来了！）",
-					"后接一段时间时，il y a 表示“……以前”：il y a dix minutes（十分钟前）, il y a deux ans（两年前）。它通常和过去时连用：Le film a commencé il y a dix minutes。注意语序：中文把“十分钟前”放在动词前，法语则通常放在句末。不要把它和 depuis（自从、已经……）混淆，depuis 在 A2 阶段学。"
+					"后接一段时间时，il y a 表示“……以前”：il y a dix minutes（十分钟前）、il y a deux ans（两年前）。它通常和过去时连用：Le film a commencé il y a dix minutes。注意语序：中文把“十分钟前”放在动词前，法语则通常放在句末。不要把它和 depuis（自从、已经……）混淆，depuis 在 A2 阶段学。"
 				],
 				"examples": [
 					{

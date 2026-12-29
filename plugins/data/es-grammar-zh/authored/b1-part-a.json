@@ -10,17 +10,17 @@
 				"id": "b1-past-narration",
 				"level": "b1",
 				"title": "讲述过去：perfecto、indefinido 和 imperfecto 一起用",
-				"summary": "真实的对话里三种过去时交替出现：现在完成时（perfecto）用于今天、这周，简单过去时（indefinido）讲已经结束的时间里发生的事，过去未完成时（imperfecto）描写事件周围的背景和习惯。",
+				"summary": "真实的对话里三种过去时交替出现：现在完成时（perfecto）用于今天、这周，简单过去时（indefinido）讲已经结束的时间里发生的事，未完成过去时（imperfecto）描写事件周围的背景和习惯。",
 				"pattern": [
 					"hoy, esta semana, este fin de semana → he ido / ayer, el año pasado, en 2019 → fui",
 					"事件：fui, llegamos, empezó / 背景：hacía calor, había mucha gente, estaba cerrado",
 					"estuve estudiando toda la tarde（一段已结束的时间）/ estaba estudiando cuando...（正在进行）"
 				],
 				"body": [
-					"这三种过去时你已经一个一个学过了，现在要把它们放在一起用，因为真实的对话里三种都会出现。Este fin de semana he ido a Toledo. — ¿Sí? Yo fui el año pasado con mis padres y hacía un calor horrible. 每个动词各司其职。He ido：对西班牙人来说，este fin de semana 这段时间还属于“现在”，所以和 hoy、esta semana 一样用现在完成时。Fui：el año pasado 已经结束，所以用简单过去时讲这件事。Hacía：天气热不是一个事件，而是事件周围的情况，所以用过去未完成时来描写。每个动词都问自己两个问题：这段时间还没结束（perfecto），还是已经结束（indefinido）？我是在讲发生了什么（indefinido 或 perfecto），还是在描写当时的情况（imperfecto）？",
-					"西班牙人常常先用现在完成时说出新消息，一旦把事情放到已经结束的时间里，就改用简单过去时和过去未完成时来讲经过：¿Sabes qué? Me han ofrecido el trabajo. Me llamaron el viernes: yo estaba en el supermercado y casi no lo oí. 新消息（me han ofrecido）跟现在有关；经过（me llamaron、estaba、oí）属于星期五。你也这样做：第一句交代新消息，时间词把你带进故事。",
+					"这三种过去时你已经一个一个学过了，现在要把它们放在一起用，因为真实的对话里三种都会出现。Este fin de semana he ido a Toledo. — ¿Sí? Yo fui el año pasado con mis padres y hacía un calor horrible. 每个动词各司其职。He ido：对西班牙人来说，este fin de semana 这段时间还属于“现在”，所以和 hoy、esta semana 一样用现在完成时。Fui：el año pasado 已经结束，所以用简单过去时讲这件事。Hacía：天气热不是一个事件，而是事件周围的情况，所以用未完成过去时来描写。每个动词都问自己两个问题：这段时间还没结束（perfecto），还是已经结束（indefinido）？我是在讲发生了什么（indefinido 或 perfecto），还是在描写当时的情况（imperfecto）？",
+					"西班牙人常常先用现在完成时说出新消息，一旦把事情放到已经结束的时间里，就改用简单过去时和未完成过去时来讲经过：¿Sabes qué? Me han ofrecido el trabajo. Me llamaron el viernes: yo estaba en el supermercado y casi no lo oí. 新消息（me han ofrecido）跟现在有关；经过（me llamaron、estaba、oí）属于星期五。你也这样做：第一句交代新消息，时间词把你带进故事。",
 					"estar + 副动词（gerundio）也按同样的方法区分。Estuve haciendo 表示在一段已经结束的时间里持续做某事，常常说明持续了多久：Ayer estuve estudiando toda la tarde（昨天我学了一整个下午）。Estaba haciendo 表示另一件事发生时某个动作正在进行：Estaba estudiando cuando me llamaste（你给我打电话的时候，我正在学习）。说今天的事，西班牙用现在完成时：Esta mañana he estado limpiando la casa。",
-					"典型的错误是整段话只用一种时态。中文的“了”“过”不区分这三种情况，所以很多中国学生什么都用简单过去时，连背景也用它来讲；描写背景要用过去未完成时，比如 estaba cerrado、hacía calor。反过来，也不要把整个故事都用现在完成时讲：在西班牙，“El año pasado he ido a Toledo” 是错的。“Hoy fui al médico” 这种说法在拉丁美洲、加那利群岛和西北部（如加利西亚、阿斯图里亚斯、莱昂）很常见，但不是马德里的说法；说今天、这周的事，用 he ido 这样的现在完成时。也别把每个“正在做”都说成 estaba：一段已经结束的时间用 estuve。下一课讲“过去的过去”：过去完成时（pluscuamperfecto）。"
+					"典型的错误是整段话只用一种时态。中文的“了”“过”不区分这三种情况，所以很多中国学生什么都用简单过去时，连背景也用它来讲；描写背景要用未完成过去时，比如 estaba cerrado、hacía calor。反过来，也不要把整个故事都用现在完成时讲：在西班牙，“El año pasado he ido a Toledo” 是错的。“Hoy fui al médico” 这种说法在拉丁美洲、加那利群岛和西北部（如加利西亚、阿斯图里亚斯、莱昂）很常见，但不是马德里的说法；说今天、这周的事，用 he ido 这样的现在完成时。也别把每个“正在做”都说成 estaba：一段已经结束的时间用 estuve。下一课讲“过去的过去”：过去完成时（pluscuamperfecto）。"
 				],
 				"examples": [
 					{
@@ -176,7 +176,7 @@
 					"No fui porque había quedado con Ana. / Nunca antes había visto el mar."
 				],
 				"body": [
-					"过去完成时由 haber 的过去未完成时加上过去分词构成，这个过去分词就是你在现在完成时里学过的那个：había, habías, había, habíamos, habíais, habían + hablado, comido, visto, hecho。它从过去的某个时刻往回看，说那时已经完成的事：Cuando llegué al cine, la película ya había empezado（我到电影院的时候，电影已经开始了）。先是电影开始，然后我才到。如果说 ya empezó，两件事就并排摆在一起，先后顺序就丢了。中文靠“已经……了”来表示先后，西班牙语则要靠动词形式本身。",
+					"过去完成时由 haber 的未完成过去时加上过去分词构成，这个过去分词就是你在现在完成时里学过的那个：había, habías, había, habíamos, habíais, habían + hablado, comido, visto, hecho。它从过去的某个时刻往回看，说那时已经完成的事：Cuando llegué al cine, la película ya había empezado（我到电影院的时候，电影已经开始了）。先是电影开始，然后我才到。如果说 ya empezó，两件事就并排摆在一起，先后顺序就丢了。中文靠“已经……了”来表示先后，西班牙语则要靠动词形式本身。",
 					"它常和 ya（已经）、todavía no（还没）、nunca 和 nunca antes（以前从来没有）一起用：Nunca antes habíamos visto el mar, Todavía no habían cenado。它也是用来解释的时态，说明过去某件事背后的原因：No fui a la cena porque había quedado con Ana（我没去吃晚饭，因为我已经和安娜约好了）。如果只是按发生的顺序讲事情，用简单过去时就够了：Llegué, cené y me acosté。只有在时间上往回退一步时，才需要过去完成时。",
 					"haber 和过去分词一般要连在一起。宾语代词和自反代词放在 había 前面，绝不放在两者中间：Me había prestado el libro, Se había ido。ya、todavía、nunca 和 antes 一般放在 había 前面或过去分词后面：Ya habías estado en Sevilla 或 Habías estado ya en Sevilla。ya 放在两部分中间（habías ya estado）在书面语里能见到，但在口语中显得很书面；nunca 放在中间（había nunca visto）是错的。过去分词永远不变：说 la película había empezado，不说 empezada。中文习惯把“已经”“从来没”放在整个动词前面，照这个习惯把 ya、nunca 放在 había 前面，正好是对的。",
 					"中国学生容易省掉过去完成时，用简单过去时代替，因为中文的动词没有这种变化，有“已经”就够了。可是在西班牙语里，凡是先后顺序重要的地方，这样说就明显错了。本级后面还会讲间接引语中的过去完成时。"
@@ -747,7 +747,7 @@
 					"你已经会用条件式来礼貌地请求（¿Podrías...?）和提建议（deberías）了。它的词尾是 -ía, -ías, -ía, -íamos, -íais, -ían，加在整个原形动词后面（hablaría, comeríais）；不规则动词用将来时的词根：tendría, vendría, saldría, pondría, podría, sabría, querría, habría, haría, diría。注意 vosotros 的形式：haríais, tendríais，í 上有重音符号。",
 					"它的主要功能是假设，即在不真实的情况下会发生什么：Yo, en tu lugar, no lo haría（要是我是你，我就不会这么做）；Con más dinero, viajaríamos por todo el mundo；¿Qué haríais vosotros en mi situación? 就像将来时推测现在一样，条件式推测过去：Serían las tres cuando llegó（他到家的时候大概三点了），对比 Eran las tres（我知道是三点）。它还表示从过去某一时刻看的将来：Me dijo que vendría a la fiesta（他跟我说他会来参加聚会）。",
 					"条件完成时 habría + 过去分词表示本来会发生的事；现在先学会认出它：Habría preferido quedarme en casa（我本来更想待在家里）。",
-					"中文的“会”既能表示假设，也能表示过去的习惯（“小时候我每年夏天都会去村里”），但过去的习惯不用条件式：西班牙语用过去未完成时 iba，而不是 iría。条件式本身就是一个词：中文“会做”“就会做”在西班牙语里就是 haría，不需要再加别的动词。si 引导的条件句（si tuviera dinero, viajaría）在学完虚拟式过去未完成时之后再讲。"
+					"中文的“会”既能表示假设，也能表示过去的习惯（“小时候我每年夏天都会去村里”），但过去的习惯不用条件式：西班牙语用未完成过去时 iba，而不是 iría。条件式本身就是一个词：中文“会做”“就会做”在西班牙语里就是 haría，不需要再加别的动词。si 引导的条件句（si tuviera dinero, viajaría）在学完虚拟式未完成过去时之后再讲。"
 				],
 				"examples": [
 					{
@@ -1189,10 +1189,10 @@
 					"¡Que aproveche! ¡Que te mejores! ¡Que lo paséis bien! ¡Que tengas buen viaje!"
 				],
 				"body": [
-					"虚拟式的第一个用法是对别人的愿望。在 querer、esperar（希望）、preferir 和 desear 后面，如果许愿的人和要去做的人不是同一个人，西班牙语用 que + 虚拟式：Quiero que vengas a mi cumpleaños（我想让你来参加我的生日聚会），Mis padres prefieren que cenemos en casa, Esperamos que tengáis buen viaje。如果是同一个人，就用原形动词，不加 que：Quiero ir al concierto（我想去听音乐会），Espero aprobar。规则很简单：一个主语，用原形动词；两个主语，用 que + 虚拟式。",
+					"虚拟式的第一个用法是对别人的愿望。在 querer、esperar（希望）、preferir 和 desear 后面，如果怀有愿望的人和要去做这件事的人不是同一个人，西班牙语用 que + 虚拟式：Quiero que vengas a mi cumpleaños（我想让你来参加我的生日聚会），Mis padres prefieren que cenemos en casa, Esperamos que tengáis buen viaje。如果是同一个人，就用原形动词，不加 que：Quiero ir al concierto（我想去听音乐会），Espero aprobar。规则很简单：一个主语，用原形动词；两个主语，用 que + 虚拟式。",
 					"ojalá 来自一个阿拉伯语短语，意思是“如果真主愿意”，表示一种希望，后面总是用虚拟式：Ojalá haga buen tiempo el sábado（希望星期六天气好），Ojalá no llueva。",
 					"西班牙有很多固定的祝愿语，其实就是省掉了表示愿望的动词、只剩下 que + 虚拟式：¡Que aproveche!（请慢用！对正在吃饭的人说），¡Que te mejores!（早日康复！），¡Que lo paséis bien!（祝你们玩得开心！），¡Que tengas buen viaje!（一路顺风！），¡Que descanses! 把它们当作固定说法来记；这些都是日常用语。",
-					"中文说“我想你来”“我希望你来”，两个动词直接连在一起，所以中国学生常说出 “quiero tú vienes” 或 “quiero que tú vienes”；西班牙语需要 que 和虚拟式：quiero que vengas。也不要用原形动词来表示别人的动作：quiero venir 只能是“我想来”，不能表示“我想让你来”；有两个人时必须用 que。ojalá 加虚拟式过去未完成时（ojalá tuviera tiempo）等学到那一课再讲。"
+					"中文说“我想你来”“我希望你来”，两个动词直接连在一起，所以中国学生常说出 “quiero tú vienes” 或 “quiero que tú vienes”；西班牙语需要 que 和虚拟式：quiero que vengas。也不要用原形动词来表示别人的动作：quiero venir 只能是“我想来”，不能表示“我想让你来”；有两个人时必须用 que。ojalá 加虚拟式未完成过去时（ojalá tuviera tiempo）等学到那一课再讲。"
 				],
 				"examples": [
 					{
@@ -1351,7 +1351,7 @@
 					"试图让别人去做某事的动词后面用 que + 虚拟式：pedir（请求别人做某事）、decir（吩咐别人做）、aconsejar（建议）、recomendar、necesitar、rogar。Te pido que me ayudes con la mudanza（我请你帮我搬家），Mi médico me ha aconsejado que haga más deporte, Os recomiendo que probéis el cocido, Necesito que me llames esta tarde。接受请求的人常常用间接宾语代词（te, os, le）表示，放在主句动词前面。",
 					"dejar（让）、permitir 和 prohibir 也可以直接加原形动词，因为代词已经指出了是谁：Mis padres no me dejan salir entre semana, Te prohíbo salir esta noche。两种说法都对：te prohíbo que salgas 意思一样。recomendar 和 aconsejar 也可以加原形动词（te recomiendo salir），但 que + 虚拟式更常见。",
 					"decir 有两个意思，后面用哪种语式就表明是哪个意思。用陈述式，是转述信息：Ana dice que está cansada（安娜说她累了）。用虚拟式，是传达命令或请求：Mi madre siempre me dice que me ponga el abrigo（我妈妈总是叫我穿上外套）。比较 Me dice que viene（他说他要来）和 Me dice que venga（他叫我来）。中文用“说”和“叫、让”两个不同的词来区分，西班牙语只用一个 decir，区别全在后面动词的语式上。",
-					"中文“请你帮我”“叫他来”“劝他多运动”都是动词直接相连，所以中国学生容易说 “le pido venir” 或 “le dije venir”；西班牙语要说 le pido que venga。如果用陈述式（“me dice que vengo”），命令就变成了转述：只有虚拟式才能表示命令。过去时的说法如 me pidió que viniera 需要虚拟式过去未完成时，后面再学。"
+					"中文“请你帮我”“叫他来”“劝他多运动”都是动词直接相连，所以中国学生容易说 “le pido venir” 或 “le dije venir”；西班牙语要说 le pido que venga。如果用陈述式（“me dice que vengo”），命令就变成了转述：只有虚拟式才能表示命令。过去时的说法如 me pidió que viniera 需要虚拟式未完成过去时，后面再学。"
 				],
 				"examples": [
 					{
@@ -1507,10 +1507,10 @@
 					"主语相同：Me alegro de verte. / 主语不同：Me alegro de que estés mejor."
 				],
 				"body": [
-					"对别人所做的事表达感受时，用 que + 虚拟式，即使那是确定的事实：Me molesta que la gente hable alto en el metro（地铁里有人大声说话，让我很烦）。事情是真的，但这句话说的是你的反应，而不是事实本身。me encanta que、me preocupa que、me da pena que（……让我难过）、me extraña que（……让我觉得奇怪）、siento que（我很抱歉……；用陈述式时，siento que 的意思是“我感觉……”：Siento que no me escuchas）、es una pena que（……真可惜）以及感叹句 ¡qué bien que...!（这个感叹句里你也会听到陈述式：¡Qué bien que has venido!）也都是这样：Es una pena que no podáis venir, Me extraña que Pablo no conteste al móvil。",
+					"对别人所做的事表达感受时，用 que + 虚拟式，即使那是确定的事实：Me molesta que la gente hable alto en el metro（地铁里有人大声说话，让我很烦）。事情是真的，但这句话说的是你的反应，而不是事实本身。me encanta que、me preocupa que、me da pena que（……让我难过）、me extraña que（……让我觉得奇怪）、siento que（我很遗憾……；用陈述式时，siento que 的意思是“我感觉……”：Siento que no me escuchas）、es una pena que（……真可惜）以及感叹句 ¡qué bien que...!（这个感叹句里你也会听到陈述式：¡Qué bien que has venido!）也都是这样：Es una pena que no podáis venir, Me extraña que Pablo no conteste al móvil。",
 					"有两个动词都表示“高兴”。me alegra que 的用法和 gustar 一样：Me alegra que estés mejor。alegrarse 是自反动词，需要 de：Me alegro de que estés mejor, Nos alegramos mucho de que os caséis。口语中常省掉 de（me alegro que），但正确的形式要保留它。",
 					"有感受的人和做事的人是同一个人时，用原形动词，不加 que：Me alegro de verte（见到你我很高兴），Me encanta viajar, Siento llegar tarde。比较 Me alegro de verte（是我见到你）和 Me alegro de que vengas（是你来）。",
-					"中文“很高兴你好多了”里动词没有任何变化，所以中国学生在表示感受的句子里往往用陈述式：“me alegro que estás bien” 错了两处，既缺了 de，又没用虚拟式。要说 me alegro de que estés bien。过去时的说法（me alegró que vinieras）要用虚拟式过去未完成时。"
+					"中文“很高兴你好多了”里动词没有任何变化，所以中国学生在表示感受的句子里往往用陈述式：“me alegro que estás bien” 错了两处，既缺了 de，又没用虚拟式。要说 me alegro de que estés bien。过去时的说法（me alegró que vinieras）要用虚拟式未完成过去时。"
 				],
 				"examples": [
 					{
@@ -1988,7 +1988,7 @@
 					"当 cuando 引出一件还没发生的事时，动词用虚拟式现在时，主句用将来时、命令式或表示将来的现在时：Cuando tenga tiempo, te llamaré（等我有时间，我给你打电话）；Cuando llegues a casa, avísame。cuando 后面绝不用将来时：“cuando tendré tiempo” 是错的。疑问句里带重音符号的 cuándo 是另一个词，后面可以正常用将来时：¿Cuándo vendrás?",
 					"当 cuando 说的是习惯或过去的事时，事情是已知的，所以动词用陈述式：Normalmente, cuando tengo tiempo, leo en el parque（习惯，现在）；Cuando llegué a Madrid, no conocía a nadie（过去）。问问自己：这件事还在将来吗？用虚拟式。是习惯还是过去的事？用陈述式。",
 					"hasta que（直到）、en cuanto（一……就）和 mientras（在……期间、只要）遵守同样的规则。después de que（在……之后）说将来时用虚拟式（después de que cenemos），说过去时也常用虚拟式，这一点你以后会学到。Espera aquí hasta que vuelva tu padre, Te mandaré un mensaje en cuanto sepa algo, Mientras estéis en Madrid, podéis quedaros en mi piso。antes de que（在……之前）是例外：它总是用虚拟式，因为“之前”的那件事当时还不是事实：Recoged la cocina antes de que lleguen los invitados。",
-					"中文“等我有时间的时候”里动词没有时态变化，所以中国学生要么一想到“将来”就用将来时（“cuando tendré tiempo”），要么直接用陈述式现在时（“cuando tengo tiempo, te llamaré”）。对将来的事，这两种说法都是错的：要说 cuando tenga tiempo。过去语境中的虚拟式过去未完成时（dijo que me llamaría cuando llegara）以后再学。"
+					"中文“等我有时间的时候”里动词没有时态变化，所以中国学生要么一想到“将来”就用将来时（“cuando tendré tiempo”），要么直接用陈述式现在时（“cuando tengo tiempo, te llamaré”）。对将来的事，这两种说法都是错的：要说 cuando tenga tiempo。过去语境中的虚拟式未完成过去时（dijo que me llamaría cuando llegara）以后再学。"
 				],
 				"examples": [
 					{

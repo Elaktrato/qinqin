@@ -1343,7 +1343,7 @@
 				"body": [
 					"打开一本法语小说或历史书，事件都用简单过去时讲述，背景则用未完成过去时：Il faisait nuit. Elle ouvrit la porte et sortit. 在对话和书信中，同一件事会用复合过去时（elle a ouvert la porte）。在 B1 阶段，目标是认出这些形式，并知道它们来自哪个动词，很少需要自己写。由于叙述大多关于“他、她、他们”，第三人称形式最重要：il、elle 的词尾是 -a / -it / -ut / -int，ils、elles 的词尾是 -èrent / -irent / -urent / -inrent。nous 和 vous 的形式（nous eûmes、vous fûtes）很少见，今天听起来文绉绉的，甚至有喜剧效果。",
 					"主要有三种类型。-er 动词（包括 aller）单数用 -a，复数用 -èrent：il parla、il alla、ils arrivèrent。大多数 -ir 和 -re 动词用 -it、-irent：il finit、il sortit、il prit、il fit、il dit、ils prirent；voir 也属于这一类：il vit。许多过去分词以 -u 结尾的动词用 -ut、-urent：il eut（avoir）、il put、il voulut、il lut；être 和 mourir 也归入这一类：il fut、il mourut。venir、tenir 及其派生词自成一类：il vint、ils vinrent、il tint、il devint。注意 fut 是 être，eut 是 avoir：这两个形式长得很像，而它们的过去分词 été 和 eu 却不像，所以学习者常常搞混。",
-					"有些简单过去时形式和别的时态一模一样。il finit 和 il dit 也是现在时，要靠过去叙述的上下文来判断。带长音符的 fût、eût、vînt、fît 是虚拟式未完成过去时，是 que 后面的文学形式：“在他来之前”在古典作品中写作 avant qu'il vînt。不带长音符的才是简单过去时。汉语动词没有时态变化，靠“了”“过”或时间词表示过去；法语则用词形来区分，书面叙述用简单过去时，口语用复合过去时。"
+					"有些简单过去时形式和别的时态一模一样。il finit 和 il dit 也是现在时，要靠过去叙述的上下文来判断。带长音符的 fût、eût、vînt、fît 是虚拟式未完成过去时，是 que 后面的文学形式：“在他来之前”在古典作品中写作 avant qu'il vînt。不带长音符的才是简单过去时。汉语动词没有时态变化，过去的事靠时间词和上下文来表达；法语则用词形来区分，书面叙述用简单过去时，口语用复合过去时。"
 				],
 				"examples": [
 					{
@@ -1660,7 +1660,7 @@
 		},
 		{
 			"row": 25,
-			"label": "不定词和否定词：aucun, nul, n'importe qui/quoi/où",
+			"label": "不定代词、不定形容词和否定词：aucun, nul, n'importe qui/quoi/où",
 			"lesson": {
 				"id": "b1-indefinites-more",
 				"level": "b1",

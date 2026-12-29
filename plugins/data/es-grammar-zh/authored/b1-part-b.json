@@ -19,7 +19,7 @@
 				"body": [
 					"说做某事的目的，用 para。做事的人和实现目的的人是同一个人时，para 后面接动词不定式：Estudio para aprobar（我学习是为了考及格：学习的是我，及格的也是我）。Ahorro para comprarme un coche. 如果目的涉及另一个人，就用 para que，后面的动词一律用虚拟式：Te lo explico para que lo entiendas（我给你解释，好让你明白）。Os lo digo para que no os preocupéis. para que 后面从不用陈述式，因为目的还不是事实，而是你希望发生的事。比较：Hablo despacio para no equivocarme（我不想出错）和 Hablo despacio para que me entiendan（我希望他们听懂我）。",
 					"在 venir、ir、salir、bajar、subir 等表示移动的动词后面，西班牙语常用 a 代替 para：Vengo a recoger las llaves（主语相同，接不定式），Vengo a que me ayudes con la mudanza（主语不同，a que + 虚拟式），Bajo a comprar el pan。询问目的用 ¿para qué?：¿Para qué quieres el coche? — Para ir a Toledo. 而 ¿por qué? 问的是原因：¿Por qué no vienes? — Porque estoy cansado. 这两个问句汉语都可能说成“为什么”，要注意区分。sin 的用法和 para 一样：主语相同用 sin + 不定式（Se fue sin decir nada，他什么也没说就走了），主语不同用 sin que + 虚拟式（Siempre sale sin que nadie lo oiga，他每次出门都没人听见）。",
-					"汉语不论主语是否相同，都说“为了”“好让”，动词也没有变化，所以中国学习者常说 para tú entiendes 或 para que entiendes ✗；para que 后面必须用虚拟式：para que entiendas。另一个常见错误是主语相同时也用 para que（estudio para que yo apruebe ✗），应该说 estudio para aprobar。过去的目的要用另一种形式，即虚拟式过去未完成时（Te lo expliqué para que lo entendieras），后面的课会讲。"
+					"汉语不论主语是否相同，都说“为了”“好让”，动词也没有变化，所以中国学习者常说 para tú entiendes 或 para que entiendes ✗；para que 后面必须用虚拟式：para que entiendas。另一个常见错误是主语相同时也用 para que（estudio para que yo apruebe ✗），应该说 estudio para aprobar。过去的目的要用另一种形式，即虚拟式未完成过去时（Te lo expliqué para que lo entendieras），后面的课会讲。"
 				],
 				"examples": [
 					{
@@ -462,11 +462,11 @@
 		},
 		{
 			"row": 18,
-			"label": "虚拟式过去未完成时：变位",
+			"label": "虚拟式未完成过去时：变位",
 			"lesson": {
 				"id": "b1-imperfect-subjunctive-forms",
 				"level": "b1",
-				"title": "虚拟式过去未完成时：hablara, comiera, tuviera, fuera",
+				"title": "虚拟式未完成过去时：hablara, comiera, tuviera, fuera",
 				"summary": "取简单过去时（indefinido）的 ellos 形式，去掉 -ron，加 -ra, -ras, -ra, -ramos, -rais, -ran：hablaron → hablara，tuvieron → tuviera，fueron → fuera。nosotros 形式有重音符号：habláramos。-se 形式（hablase, tuviese）意思相同。",
 				"pattern": [
 					"简单过去时 ellos 形式 − ron + -ra, -ras, -ra, -ramos, -rais, -ran",
@@ -474,7 +474,7 @@
 					"认得即可：hablase, hablases, hablase, hablásemos, hablaseis, hablasen"
 				],
 				"body": [
-					"虚拟式过去未完成时建立在一个你已经学过的形式上：简单过去时（indefinido）的 ellos 形式。去掉 -ron，再加上 -ra, -ras, -ra, -ramos, -rais, -ran。Hablaron → hablara, hablaras, hablara, habláramos, hablarais, hablaran. Comieron → comiera, comieras, comiera, comiéramos, comierais, comieran. Vivieron → viviera. 和现在虚拟式一样，yo 和 él 的形式相同，要靠主语或上下文判断说的是谁。nosotros 形式在 -ramos 前面的元音上有重音符号：habláramos, comiéramos, tuviéramos, fuéramos。vosotros 形式没有：hablarais, comierais, fuerais。",
+					"虚拟式未完成过去时建立在一个你已经学过的形式上：简单过去时（indefinido）的 ellos 形式。去掉 -ron，再加上 -ra, -ras, -ra, -ramos, -rais, -ran。Hablaron → hablara, hablaras, hablara, habláramos, hablarais, hablaran. Comieron → comiera, comieras, comiera, comiéramos, comierais, comieran. Vivieron → viviera. 和现在虚拟式一样，yo 和 él 的形式相同，要靠主语或上下文判断说的是谁。nosotros 形式在 -ramos 前面的元音上有重音符号：habláramos, comiéramos, tuviéramos, fuéramos。vosotros 形式没有：hablarais, comierais, fuerais。",
 					"这条规则适用于所有动词，所以只要会简单过去时，不规则动词自然也就会了：tuvieron → tuviera, estuvieron → estuviera, hicieron → hiciera, dijeron → dijera, trajeron → trajera, pudieron → pudiera, quisieron → quisiera, supieron → supiera, vinieron → viniera, dieron → diera，ser 和 ir 都是 fueron → fuera。-ir 动词保留简单过去时中的元音变化：pidieron → pidiera, sirvieron → sirviera, durmieron → durmiera, sintieron → sintiera。leer 和 oír 的 y 也保留：leyeron → leyera, oyeron → oyera, construyeron → construyera。",
 					"还有第二套词尾：-se, -ses, -se, -semos, -seis, -sen：hablase, comiese, tuviese, fuese，nosotros 形式同样有重音符号（hablásemos）。意思完全相同，在西班牙的书面语和许多人的口语里都很常见，所以要认得；自己说的时候用 -ra 形式。典型错误是从不定式出发构成（tenera, hacera, decira ✗），或者从简单过去时的 yo 形式出发；一定要从 ellos 形式出发：tuvieron → tuviera, hicieron → hiciera, dijeron → dijera。另外，转述别人说的事实时，西班牙语用陈述式：dijo que estaba cansado，不能说 dijo que estuviera cansado ✗。具体用法见后面几课。"
 				],
@@ -584,7 +584,7 @@
 					{
 						"id": "b1-imperfect-subjunctive-forms-7",
 						"text": "Le pedí al camarero que nos sirviera otra ronda.",
-						"translation": "我请服务员再给我们上一轮。",
+						"translation": "我请服务员再给我们来一轮酒。",
 						"focus": "sirviera",
 						"distractors": [
 							"serviera",
@@ -620,21 +620,21 @@
 		},
 		{
 			"row": 19,
-			"label": "过去语境中的虚拟式过去未完成时",
+			"label": "过去语境中的虚拟式未完成过去时",
 			"lesson": {
 				"id": "b1-imperfect-subjunctive-uses",
 				"level": "b1",
 				"title": "过去语境中的虚拟式：quería que vinieras",
-				"summary": "主句动词是过去时或条件式时，que 后面的虚拟式要用过去未完成时：Quiero que vengas → Quería que vinieras。另外还有礼貌用语 quisiera，以及 ojalá + 虚拟式过去未完成时，表示不太可能实现的愿望。",
+				"summary": "主句动词是过去时或条件式时，que 后面的虚拟式要用未完成过去时：Quiero que vengas → Quería que vinieras。另外还有礼貌用语 quisiera，以及 ojalá + 虚拟式未完成过去时，表示不太可能实现的愿望。",
 				"pattern": [
-					"过去时或条件式主句动词 + que + 虚拟式过去未完成时",
+					"过去时或条件式主句动词 + que + 虚拟式未完成过去时",
 					"Quiero que vengas. → Quería que vinieras. Me pide que lo llame. → Me pidió que lo llamara.",
 					"Quisiera una habitación doble. · Ojalá tuviera más tiempo."
 				],
 				"body": [
-					"前几课学过的所有触发情况在过去时里同样有效：愿望、影响、情感、无人称表达、怀疑和目的，变的只是时态。主句动词是现在时、将来时、现在完成时（perfecto）或命令式时，从句用现在虚拟式：Quiero que vengas。主句动词是简单过去时（indefinido）、过去未完成时（imperfecto）、过去完成时（pluscuamperfecto）或条件式时，从句用虚拟式过去未完成时：Quería que vinieras a la fiesta. Mi jefe me pidió que lo llamara. Me molestó que no me avisaran. Era importante que llegáramos pronto. No creía que fuera verdad. Lo hice para que lo vieras. Me gustaría que vinierais a mi boda. 主语相同时用的不定式不变：Quería venir.",
-					"Quisiera 是非常礼貌的请求方式，用于商店、酒店和正式场合：Quisiera una habitación doble para dos noches. Quisiera hablar con la directora. Quería 和 me gustaría 也很礼貌，在日常口语中更常用。Ojalá + 虚拟式过去未完成时表示不太可能或不可能实现的愿望：Ojalá tuviera más tiempo（可惜我没有）。Ojalá viviera cerca de la playa. Ojalá + 现在虚拟式则用于很可能实现的愿望：Ojalá haga sol mañana.",
-					"汉语动词没有时态变化，“我想让你来”和“我当时想让你来”动词完全一样，所以中国学习者容易在过去时主句后面仍然用现在虚拟式，或者干脆用陈述式（me pidió que lo llamaba ✗，quería que venías ✗）。在西班牙，过去时主句后面用虚拟式过去未完成时：me pidió que lo llamara。只有当动作仍在将来时，才可以用现在虚拟式（ayer me pidió que lo llame mañana）；用过去未完成时总是不会错。西班牙用现在完成时表示今天发生的事，在它后面通常用现在虚拟式，也能听到过去未完成时：Esta mañana me ha pedido que lo llame（或 que lo llamara）。现在时的触发词也可以回顾已经结束的事：Me alegra que vinieras ayer. 带 si 的条件句在下一课讲。"
+					"前几课学过的所有触发情况在过去时里同样有效：愿望、影响、情感、无人称表达、怀疑和目的，变的只是时态。主句动词是现在时、将来时、现在完成时（perfecto）或命令式时，从句用现在虚拟式：Quiero que vengas。主句动词是简单过去时（indefinido）、未完成过去时（imperfecto）、过去完成时（pluscuamperfecto）或条件式时，从句用虚拟式未完成过去时：Quería que vinieras a la fiesta. Mi jefe me pidió que lo llamara. Me molestó que no me avisaran. Era importante que llegáramos pronto. No creía que fuera verdad. Lo hice para que lo vieras. Me gustaría que vinierais a mi boda. 主语相同时用的不定式不变：Quería venir.",
+					"Quisiera 是非常礼貌的请求方式，用于商店、酒店和正式场合：Quisiera una habitación doble para dos noches. Quisiera hablar con la directora. Quería 和 me gustaría 也很礼貌，在日常口语中更常用。Ojalá + 虚拟式未完成过去时表示不太可能或不可能实现的愿望：Ojalá tuviera más tiempo（可惜我没有）。Ojalá viviera cerca de la playa. Ojalá + 现在虚拟式则用于很可能实现的愿望：Ojalá haga sol mañana.",
+					"汉语动词没有时态变化，“我想让你来”和“我当时想让你来”动词完全一样，所以中国学习者容易在过去时主句后面仍然用现在虚拟式，或者干脆用陈述式（me pidió que lo llamaba ✗，quería que venías ✗）。在西班牙，过去时主句后面用虚拟式未完成过去时：me pidió que lo llamara。只有当动作仍在将来时，才可以用现在虚拟式（ayer me pidió que lo llame mañana）；用未完成过去时总是不会错。西班牙用现在完成时表示今天发生的事，在它后面通常用现在虚拟式，也能听到未完成过去时：Esta mañana me ha pedido que lo llame（或 que lo llamara）。现在时的触发词也可以回顾已经结束的事：Me alegra que vinieras ayer. 带 si 的条件句在下一课讲。"
 				],
 				"examples": [
 					{
@@ -691,7 +691,7 @@
 					{
 						"id": "b1-imperfect-subjunctive-uses-4",
 						"text": "Era importante que llegáramos pronto al aeropuerto.",
-						"translation": "当时早点赶到机场很重要。",
+						"translation": "当时我们早点赶到机场很重要。",
 						"focus": "llegáramos",
 						"distractors": [
 							"llegamos",
@@ -783,16 +783,16 @@
 				"id": "b1-si-clauses",
 				"level": "b1",
 				"title": "si 条件句：si llueve，si tuviera dinero",
-				"summary": "真实条件：si + 现在时，主句用现在时、将来时或命令式（si llueve, nos quedamos en casa）。假设条件：si + 虚拟式过去未完成时，主句用条件式（si tuviera dinero, me compraría un piso）。条件句中 si 后面绝不用条件式、将来时或现在虚拟式。",
+				"summary": "真实条件：si + 现在时，主句用现在时、将来时或命令式（si llueve, nos quedamos en casa）。假设条件：si + 虚拟式未完成过去时，主句用条件式（si tuviera dinero, me compraría un piso）。条件句中 si 后面绝不用条件式、将来时或现在虚拟式。",
 				"pattern": [
 					"真实：si + 现在时 → 现在时、将来时或命令式：Si vienes, avísame.",
-					"假设：si + 虚拟式过去未完成时 → 条件式：Si tuviera dinero, viajaría.",
-					"como si + 虚拟式过去未完成时：Habla como si fuera el jefe."
+					"假设：si + 虚拟式未完成过去时 → 条件式：Si tuviera dinero, viajaría.",
+					"como si + 虚拟式未完成过去时：Habla como si fuera el jefe."
 				],
 				"body": [
 					"真实条件指完全可能发生的情况。si 后面的动词用现在时，另一部分用现在时、将来时或命令式：Si llueve, nos quedamos en casa. Si tengo tiempo, te llamo（或 te llamaré）。Si vienes a Madrid, avísame. Si queréis, os llevo en coche. si 从句也可以放在后面：Avísame si vienes.",
-					"假设条件指现在或将来不太可能或不可能发生的情况。si 后面的动词用虚拟式过去未完成时，另一部分用条件式：Si tuviera dinero, me compraría un piso en Madrid（我没有钱）。Si viviera cerca de la playa, iría a nadar todos los días. Si yo fuera tú, no lo haría（在西班牙也很常说 yo que tú）。比较：Si tengo tiempo, voy（有可能）和 Si tuviera tiempo, iría（我没时间）。这个形式看起来是过去时，说的却是现在。Como si（好像，仿佛）后面总是用虚拟式过去未完成时，即使说的是现在：Habla como si fuera el jefe. Me tratas como si tuviera cinco años.",
-					"汉语的“如果”“要是”既可用于真实条件，也可用于假设条件，动词形式不变；西班牙语却必须分清：有可能就说 si tengo tiempo，不太可能就说 si tuviera tiempo。条件句中 si 后面绝不能用以下三种形式：条件式（si tendría ✗）、现在虚拟式（si tenga ✗）和将来时（si vendrás ✗）。要说 si tuviera 和 si vienes。在西班牙北部一些地区的口语里能听到 si tendría，但这不是标准用法。西班牙的日常口语里，主句也常用过去未完成时（Si tuviera dinero, me compraba un piso）；要能听懂，但自己用条件式。表示“是否”的 si 用在 saber、preguntar 等动词后面，是另一个词，可以接将来时：No sé si vendrá. 对过去的假设（si hubiera sabido...）在下一级别讲。"
+					"假设条件指现在或将来不太可能或不可能发生的情况。si 后面的动词用虚拟式未完成过去时，另一部分用条件式：Si tuviera dinero, me compraría un piso en Madrid（我没有钱）。Si viviera cerca de la playa, iría a nadar todos los días. Si yo fuera tú, no lo haría（在西班牙也很常说 yo que tú）。比较：Si tengo tiempo, voy（有可能）和 Si tuviera tiempo, iría（我没时间）。这个形式看起来是过去时，说的却是现在。Como si（好像，仿佛）后面总是用虚拟式未完成过去时，即使说的是现在：Habla como si fuera el jefe. Me tratas como si tuviera cinco años.",
+					"汉语的“如果”“要是”既可用于真实条件，也可用于假设条件，动词形式不变；西班牙语却必须分清：有可能就说 si tengo tiempo，不太可能就说 si tuviera tiempo。条件句中 si 后面绝不能用以下三种形式：条件式（si tendría ✗）、现在虚拟式（si tenga ✗）和将来时（si vendrás ✗）。要说 si tuviera 和 si vienes。在西班牙北部一些地区的口语里能听到 si tendría，但这不是标准用法。西班牙的日常口语里，主句也常用未完成过去时（Si tuviera dinero, me compraba un piso）；要能听懂，但自己用条件式。表示“是否”的 si 用在 saber、preguntar 等动词后面，是另一个词，可以接将来时：No sé si vendrá. 对过去的假设（si hubiera sabido...）在下一级别讲。"
 				],
 				"examples": [
 					{
@@ -1084,13 +1084,13 @@
 				"title": "过去时间接引语：dijo que estaba cansado",
 				"summary": "转述动词是过去时（dijo, preguntó, contó, explicó, pidió）时，时态要往过去推一步：estoy → estaba，he llegado 或 llegué → había llegado，vendré → vendría，ven → que viniera。时间词也要变：mañana → al día siguiente，ayer → el día anterior。",
 				"pattern": [
-					"现在时 → 过去未完成时 · 现在完成时、简单过去时 → 过去完成时 · 将来时 → 条件式",
-					"命令式、现在虚拟式 → 虚拟式过去未完成时：«Llámame» → Me dijo que lo llamara.",
+					"现在时 → 未完成过去时 · 现在完成时、简单过去时 → 过去完成时 · 将来时 → 条件式",
+					"命令式、现在虚拟式 → 虚拟式未完成过去时：«Llámame» → Me dijo que lo llamara.",
 					"hoy → aquel día · mañana → al día siguiente · ayer → el día anterior"
 				],
 				"body": [
-					"事后用 dijo、contó、explicó、preguntó 等过去时动词转述时，动词通常往过去推一步。现在时 → 过去未完成时（imperfecto）：«Estoy cansado» → Dijo que estaba cansado. 现在完成时（perfecto）或简单过去时（indefinido）→ 过去完成时（pluscuamperfecto）：«He llegado»，«Llegué ayer» → Dijo que había llegado. 有过去时间状语时，简单过去时也可以不变：Dijo que llegó el lunes. 将来时 → 条件式：«Vendré» → Dijo que vendría. ir a + 不定式 → iba a：«Voy a llamar» → Dijo que iba a llamar. 过去未完成时、过去完成时和条件式保持不变。疑问句也一样：«¿Tienes hambre?» → Me preguntó si tenía hambre. «¿Dónde vives?» → Me preguntó dónde vivía.",
-					"命令和请求（命令式或现在虚拟式）变成虚拟式过去未完成时：«Llámame» → Me dijo que lo llamara. «No llegues tarde» → Me pidió que no llegara tarde. «Venid» → Nos dijo que fuéramos. 日子和地点不再相同时，时间和地点词也要变：hoy → aquel día 或 ese día，mañana → al día siguiente，ayer → el día anterior，la semana que viene → la semana siguiente，aquí → allí。如果当天用现在完成时转述（Esta mañana Ana me ha dicho que viene），时态不变，因为现在完成时算作现在时。",
+					"事后用 dijo、contó、explicó、preguntó 等过去时动词转述时，动词通常往过去推一步。现在时 → 未完成过去时（imperfecto）：«Estoy cansado» → Dijo que estaba cansado. 现在完成时（perfecto）或简单过去时（indefinido）→ 过去完成时（pluscuamperfecto）：«He llegado»，«Llegué ayer» → Dijo que había llegado. 有过去时间状语时，简单过去时也可以不变：Dijo que llegó el lunes. 将来时 → 条件式：«Vendré» → Dijo que vendría. ir a + 不定式 → iba a：«Voy a llamar» → Dijo que iba a llamar. 未完成过去时、过去完成时和条件式保持不变。疑问句也一样：«¿Tienes hambre?» → Me preguntó si tenía hambre. «¿Dónde vives?» → Me preguntó dónde vivía.",
+					"命令和请求（命令式或现在虚拟式）变成虚拟式未完成过去时：«Llámame» → Me dijo que lo llamara. «No llegues tarde» → Me pidió que no llegara tarde. «Venid» → Nos dijo que fuéramos. 日子和地点不再相同时，时间和地点词也要变：hoy → aquel día 或 ese día，mañana → al día siguiente，ayer → el día anterior，la semana que viene → la semana siguiente，aquí → allí。如果当天用现在完成时转述（Esta mañana Ana me ha dicho que viene），时态不变，因为现在完成时算作现在时。",
 					"仍然成立的事实可以保留原时态：Me dijo que es de Bilbao 和 Me dijo que era de Bilbao 都对，前者强调现在仍是如此。汉语转述时动词不变，只靠“昨天”“第二天”这样的时间词交代时间，所以中国学习者常常照搬原句的时态（说上周的事却用 dijo que viene mañana ✗）；时间已经过去，就要说 dijo que vendría al día siguiente。还要注意让一句话里的动词都往后推，不要只推一个；也不要把现在时变成条件式（«estoy cansado» 不能转述成 dijo que estaría cansado ✗）。本课的转述动词是 decir、preguntar、contar、explicar 和 pedir，其他的在下一级别讲。"
 				],
 				"examples": [

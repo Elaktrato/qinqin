@@ -1004,7 +1004,7 @@
 				"title": "指示代词：celui、celle、ceux、celles（-ci、-là）",
 				"summary": "celui, celle, ceux, celles 意为“……的那个（那些）”，代替前面提到过的名词。它们从不单独使用：后面要接 -ci 或 -là（celle-ci，这一个）、de（celui de Marc，Marc 的）或 qui、que（ceux qui veulent）。ça 指没有说出名称的东西。",
 				"pattern": [
-					"celui（阳性）, celle（阴性）, ceux（阳性复数）, celles（阴性复数）",
+					"celui（阳性）、celle（阴性）、ceux（阳性复数）、celles（阴性复数）",
 					"+ -ci / -là：celui-ci, celle-là · + de：celui de Marc · + qui / que：celle que je préfère",
 					"ça, cela 指一件事或不说出名称的东西：Ça coûte combien ?"
 				],
@@ -1342,7 +1342,7 @@
 					"falloir 只能和无人称的 il 一起使用：il faut, il fallait, il a fallu, il faudra, il faudrait。il faut + 不定式表示一般情况下需要做什么，不说出由谁来做，很像汉语没有主语的“得……”“要……”：Il faut réserver pour ce restaurant；Il faut parler plus fort。后面接名词时，il faut 意思是“需要（多少东西、多少时间）”：Il faut quatre œufs pour cette recette；Il faut trois heures pour aller à Marseille。如果要在完整的从句中说出是谁，法语用 il faut que 加虚拟式（subjonctif），这在下一级别学习。",
 					"devoir 是有人称变化的不规则动词：je dois, tu dois, il doit, nous devons, vous devez, ils doivent；复合过去时是 j'ai dû。后接不定式时表示“必须，得”：Je dois partir, mon train est à huit heures。它也可以表示很有把握的推测，相当于汉语的“一定，肯定”：Elle doit être fatiguée（她一定累了）。后接名词时，devoir 意思是“欠”：Je te dois dix euros。",
 					"avoir besoin de 表示需要什么，后接名词或不定式：J'ai besoin d'un nouveau téléphone；Nous avons besoin de dormir。名词表示泛指时，de 后面不加冠词：J'ai besoin d'aide, d'argent, de temps。否定形式要特别小心：il ne faut pas 和 tu ne dois pas 意思是“不能，不准”（Il ne faut pas toucher les tableaux）。“不必，不用”要说 tu n'es pas obligé de、ce n'est pas la peine de 或 pas besoin de：Tu n'es pas obligé de venir。",
-					"查词典时，“需要”可能会对应到 nécessiter，但这个词很正式，很少合适；要用 avoir besoin de 或 il faut。注意否定：汉语分得很清楚的“不能”和“不用”，在法语里分别是 il ne faut pas、tu ne dois pas 和 tu n'es pas obligé de，不要把“不用”说成 il ne faut pas。记住 il faut 的主语永远不变：je faut 和 nous faut 都不存在；要说 je dois，或者 il faut que je（以后学）。口语中 il faut 非常常用，汉语说“得……”“要……”的地方往往就用它。"
+					"查词典时，“需要”可能会对应到 nécessiter，但这个词很正式，很少合适；要用 avoir besoin de 或 il faut。注意否定：汉语分得很清楚的“不能”和“不用”，在法语里也要分开：“不能”是 il ne faut pas 或 tu ne dois pas，“不用”是 tu n'es pas obligé de，不要把“不用”说成 il ne faut pas 或 tu ne dois pas。记住 il faut 的主语永远不变：je faut 和 nous faut 都不存在；要说 je dois，或者 il faut que je（以后学）。口语中 il faut 非常常用，汉语说“得……”“要……”的地方往往就用它。"
 				],
 				"examples": [
 					{
@@ -1673,7 +1673,7 @@
 					"在法语中，跟在另一个动词后面的动词用不定式，但两者之间怎样连接，取决于第一个动词。第一组直接接不定式：aimer, adorer, préférer, vouloir, pouvoir, devoir, savoir, aller, venir, espérer, détester。Elle préfère rester à la maison；Nous espérons venir。第二组加 à：commencer à, apprendre à, continuer à, réussir à, hésiter à, penser à, s'habituer à。Les enfants apprennent à nager。第三组加 de，数量最多：essayer de, décider de, finir de, oublier de, arrêter de, accepter de, refuser de, choisir de, avoir envie de。",
 					"de 在元音或哑音 h 前变成 d'（Il a décidé d'acheter，Elle a refusé d'habiter là），而 à 从不省音。宾语代词放在介词和不定式之间：J'ai oublié de le faire；Il commence à la comprendre。不定式的否定，ne pas 两个词一起放在不定式前：J'ai décidé de ne pas partir。少数动词两种都可以：continuer à 和 continuer de 都很常用；commencer de 则很少见，属于文学用语，通常说 commencer à。",
 					"许多表示让别人做某事的动词，人前用 à，不定式前用 de：demander à quelqu'un de faire, dire à quelqu'un de faire, conseiller à quelqu'un de faire, permettre à quelqu'un de faire。J'ai demandé à Léa de m'aider；Le médecin m'a conseillé d'arrêter de fumer。aider 正好相反：aider quelqu'un à faire，人是直接宾语：J'aide ma mère à préparer le repas。",
-					"没有规则能告诉你该用哪个介词，所以每个动词都要像词典里那样连同介词一起记：essayer de, commencer à。汉语动词连用时中间什么都不加（“试着睡”“开始下雨”“想走”），这对选介词毫无帮助：essayer 要加 de，commencer 要加 à，而 vouloir 什么都不加，所以 je veux de partir 是错的。即使是“戒（烟）”“做完”这样直接带宾语的说法，法语也可能需要介词：Il a arrêté de fumer（他戒烟了）；J'ai fini de manger（我吃完了）。"
+					"没有规则能告诉你该用哪个介词，所以每个动词都要像词典里那样连同介词一起记：essayer de, commencer à。汉语动词连用时中间什么都不加（“开始下雨”“学游泳”“想走”），这对选介词毫无帮助：essayer 要加 de，commencer 要加 à，而 vouloir 什么都不加，所以 je veux de partir 是错的。即使是“戒（烟）”“做完”这样直接带宾语的说法，法语也可能需要介词：Il a arrêté de fumer（他戒烟了）；J'ai fini de manger（我吃完了）。"
 				],
 				"examples": [
 					{

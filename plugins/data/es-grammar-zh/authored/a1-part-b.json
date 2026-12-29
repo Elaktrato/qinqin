@@ -534,7 +534,7 @@
 					{
 						"id": "a1-stem-e-i-4",
 						"text": "Cuando terminamos, pido la cuenta.",
-						"translation": "我们吃完以后，我就叫人买单。",
+						"translation": "我们吃完以后，我就要账单。",
 						"focus": "pido",
 						"distractors": [
 							"pregunto",
