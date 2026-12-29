@@ -60,7 +60,7 @@ a phrase in any situation by its text, its reading or its meaning.
 
 A situation shows a short local tip, the phrases **You say** and the phrases **You may hear** (the waiter's question,
 the pharmacist's answer). Each phrase has its reading (as your reading setting shows it), its meaning in your interface
-language (English where there is none; none in an English phrasebook read in English), a play button and a **Show this** button. Show this fills the screen with the
+language (English where there is none; none in the English phrasebook unless your interface language is German or Croatian), a play button and a **Show this** button. Show this fills the screen with the
 phrase in large type for the person you talk to, keeps the screen awake, and steps through the situation with the
 arrows.
 
