@@ -6,38 +6,38 @@
 [![licence: AGPL-3.0](https://img.shields.io/badge/licence-AGPL--3.0-blue)](LICENSE)
 
 qinqin (勤勤, pronounced qínqín) is a self-hosted platform for studying languages: Chinese and Japanese in the most depth,
-German, Russian and European Portuguese too. It brings dictionary lookup, character readings and stroke order, FSRS
+and Korean, German, Russian, European Portuguese, Spanish, Italian, French, Lithuanian, Malay and British English. It brings dictionary lookup, character readings and stroke order, FSRS
 flashcards, courses and drills, a reader for books, news and videos, a journal and conversation partner with optional AI
 and your study statistics in one small Docker stack: a Go server with a SQLite database and the SvelteKit web app
 embedded in the binary, with an Android app and a browser add-on.
 
 ## Features
 
-- **Dictionaries with their sources**: CC-CEDICT, JMdict, KANJIDIC2 and Unihan bundled, JMdict in German or Spanish,
-  HanDeDict, and Wiktionary-based German, Russian and Portuguese ones with inflection tables; every meaning keeps its
-  dictionary's name and licence, rude ones come last. Search by written form, reading or meaning (pinyin ranks typed
-  tones first), radical and part lookup, lookup history, personal notes, your own corrections, character origins and AI
-  example sentences at your level.
+- **Dictionaries with their sources**: CC-CEDICT, JMdict, KANJIDIC2, Unihan, HanDeDict, the Basic Korean Dictionary and
+  Wiktionary-based ones for the other languages, with IPA, inflection tables and form indexes; every meaning keeps its
+  dictionary's name and licence, rude ones come last. Search by written form, reading or meaning, radical and part
+  lookup, word families, sayings and idioms, words that go together, similar words side by side, personal notes, your
+  own corrections, character origins and AI example sentences at your level.
 - **Flashcards with FSRS**: decks, starter decks from a frequency list, HSK, JLPT and Kanji Kentei level decks, vocab,
   Word Salad, writing (drawn or typed), tone, reverse and cloze cards, daily limits, vacation mode, an optimizer and a
   rescue for the cards you keep failing.
-- **Courses and grammar**: guided courses for Chinese, Japanese, German, Russian and Portuguese (a start section, then
-  units by level in small lessons), grammar lessons with spaced review of the points you learned, theme decks and a
-  writing-system trainer for kana, Hangul and Cyrillic.
-- **Practice**: conjugation, measure words, counters, tone pairs, hearing tones and pitch, look-alikes, der/die/das,
-  Russian gender, aspect and cases, Portuguese plurals and verbs, translation, dictation, a mistake notebook.
-- **Reader**: Chinese, Japanese, Korean, German, Russian, Portuguese, Lithuanian and Malay books: epubs, PDFs, Aozora Bunko and Project Gutenberg,
-  news by RSS (with graded feeds built in), and videos or audio with subtitles (made automatically if you like); a
-  Yomitan-style lookup popup, pinyin or furigana, coverage of what you know, "read next" at your level, AI stories from
-  your due words, highlights and notes.
+- **Courses and grammar**: a guided course for every study language (a start section, then units by level in small
+  lessons) with travel, culture and business courses beside it, a phrasebook with a Show this screen, grammar lessons
+  with spaced review, theme decks, Starter words with pictures and a writing-system trainer for kana, Hangul and Cyrillic.
+- **Practice**: conjugation, measure words, counters, tone pairs, sound pairs, look-alikes, gender, cases and verb forms,
+  translation, dictation, a mistake notebook, and timed practice exams in the style of the JLPT, HSK, TOPIK and CEFR.
+- **Reader**: books in every study language: epubs, PDFs, Aozora Bunko, Project Gutenberg, graded stories with
+  questions, news by RSS, and videos or audio with subtitles (made automatically if you like); a Yomitan-style lookup
+  popup, pinyin or furigana, Listen first, coverage of what you know, "read next" at your level, AI stories from your
+  due words, Explain this sentence, highlights and notes.
 - **Journal and Talk with the AI**: a journal with an optional AI review and a conversation partner at your level that
   you can answer out loud, using your own key for the provider you choose (Anthropic, OpenAI, Gemini, DeepSeek, Mistral,
   xAI, Groq, OpenRouter or a custom endpoint) or one your administrator provides with a monthly budget, and photo import
   read offline (Tesseract) or by AI.
 - **Speaking and sound**: a natural voice the server runs itself (Kokoro for Japanese and Chinese, Piper for German,
-  English, Spanish, Portuguese and Russian), recorded audio, pitch accent, and a check whether your spoken take was understood.
-- **Progress**: an activity heatmap, daily goals, an exam target with a study plan, recall by card type, words known
-  over time, a weekly summary with a coach for next week, a character mastery map and a full list of achievements.
+  English, Spanish, Portuguese and Russian), Listen hands-free, pitch accent, and a check whether your take was understood.
+- **Progress**: an activity heatmap with a lotus that opens with your day, daily goals, an exam target with a study
+  plan, a weekly summary with a coach, your year in review, a character mastery map, achievements and printable sheets.
 - **Together**: friends and profiles, groups with a weekly board, challenges, shared decks, books, journals and
   mnemonics, corrections, classes with assignments and an activity feed, all on your own server.
 - **Workspaces and themes**: one workspace per language, or split one language into several; a light and a dark theme of
