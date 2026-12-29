@@ -27,6 +27,7 @@ export const SETTINGS_SCREENS = [
 	'ai',
 	'appearance',
 	'access',
+	'language',
 	'notifications',
 	'keyboard',
 	'workspaces',
@@ -61,6 +62,7 @@ const PARENT: Readonly<Record<SettingsScreen, SettingsScreen | null>> = {
 	ai: null,
 	appearance: null,
 	access: 'appearance',
+	language: null,
 	notifications: null,
 	keyboard: null,
 	workspaces: null,
@@ -120,6 +122,8 @@ export function screenLabel(screen: SettingsScreen): string {
 			return t('settings.screens.appearance');
 		case 'access':
 			return t('settings.screens.access');
+		case 'language':
+			return t('settings.screens.language');
 		case 'notifications':
 			return t('settings.screens.notifications');
 		case 'keyboard':
@@ -150,9 +154,129 @@ export interface SettingsListSection {
 export function SETTINGS_LIST(admin: boolean): SettingsListSection[] {
 	return [
 		{ id: 'workspace', screens: ['study', 'display', 'sound', 'features', 'ai'] },
-		{ id: 'app', screens: ['appearance', 'notifications', 'keyboard', 'workspaces'] },
+		{ id: 'app', screens: ['appearance', 'language', 'notifications', 'keyboard', 'workspaces'] },
 		{ id: 'data', screens: admin ? ['data', 'admin', 'about'] : ['data', 'about'] }
 	];
+}
+
+/**
+ * screenSub: the line under a screen's row (in the list, or on the screen above it) that says what the screen holds
+ * ("Daily limits, study day, time off"), so a person finds a setting without opening every screen; undefined where
+ * the row's name says it all.
+ */
+export function screenSub(screen: SettingsScreen): string | undefined {
+	switch (screen) {
+		case 'study':
+			return t('settings.list.sub.study');
+		case 'known':
+			return t('settings.list.sub.known');
+		case 'scheduling':
+			return t('settings.list.sub.scheduling');
+		case 'timeoff':
+			return t('settings.list.sub.timeoff');
+		case 'studymore':
+			return t('settings.list.sub.studymore');
+		case 'aids':
+			return t('settings.list.sub.aids');
+		case 'display':
+			return t('settings.list.sub.display');
+		case 'sound':
+			return t('settings.list.sub.sound');
+		case 'features':
+			return t('settings.list.sub.features');
+		case 'ai':
+			return t('settings.list.sub.ai');
+		case 'appearance':
+			return t('settings.list.sub.appearance');
+		case 'language':
+			return t('settings.list.sub.language');
+		case 'notifications':
+			return t('settings.list.sub.notifications');
+		case 'keyboard':
+			return t('settings.list.sub.keyboard');
+		case 'workspaces':
+			return t('settings.list.sub.workspaces');
+		case 'data':
+			return t('settings.list.sub.data');
+		case 'admin':
+			return t('settings.list.sub.admin');
+		case 'about':
+			return t('settings.list.sub.about');
+		default:
+			return undefined;
+	}
+}
+
+/** The screens Search settings can find: every screen with an address of its own (a dictionary's page needs its id). */
+const SEARCHABLE = SETTINGS_SCREENS.filter((s): s is Exclude<SettingsScreen, 'dictionary'> => s !== 'dictionary');
+
+/** The more words each screen is found by (comma-separated in the catalogue: the words people search for). */
+const SEARCH_TERMS: Readonly<Record<Exclude<SettingsScreen, 'dictionary'>, () => string>> = {
+	account: () => t('settings.search.terms.account'),
+	password: () => t('settings.search.terms.password'),
+	twostep: () => t('settings.search.terms.twostep'),
+	tokens: () => t('settings.search.terms.tokens'),
+	signin: () => t('settings.search.terms.signin'),
+	files: () => t('settings.search.terms.files'),
+	yourdata: () => t('settings.search.terms.yourdata'),
+	privacy: () => t('settings.search.terms.privacy'),
+	study: () => t('settings.search.terms.study'),
+	known: () => t('settings.search.terms.known'),
+	timeoff: () => t('settings.search.terms.timeoff'),
+	scheduling: () => t('settings.search.terms.scheduling'),
+	studymore: () => t('settings.search.terms.studymore'),
+	display: () => t('settings.search.terms.display'),
+	aids: () => t('settings.search.terms.aids'),
+	sound: () => t('settings.search.terms.sound'),
+	features: () => t('settings.search.terms.features'),
+	ai: () => t('settings.search.terms.ai'),
+	appearance: () => t('settings.search.terms.appearance'),
+	access: () => t('settings.search.terms.access'),
+	language: () => t('settings.search.terms.language'),
+	notifications: () => t('settings.search.terms.notifications'),
+	keyboard: () => t('settings.search.terms.keyboard'),
+	workspaces: () => t('settings.search.terms.workspaces'),
+	data: () => t('settings.search.terms.data'),
+	'dictionary-add': () => t('settings.search.terms.dictionaryAdd'),
+	admin: () => t('settings.search.terms.admin'),
+	about: () => t('settings.search.terms.about'),
+	report: () => t('settings.search.terms.report')
+};
+
+/** fold: lower case without accents, so "Aussprache" finds "aussprache" and "Ubersetzung" finds "Übersetzung". */
+const fold = (text: string): string => text.toLocaleLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+
+/** Scripts written without spaces between words: a search word may start anywhere in them. */
+const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Thai}]/u;
+
+/** matches: whether `word` starts a word of `text` ("vac" finds "vacation", not "privacy"), anywhere in CJK text. */
+function matches(text: string, word: string): boolean {
+	if (UNSPACED.test(word)) return text.includes(word);
+	return text.split(/[^\p{L}\p{N}]+/u).some((token) => token.startsWith(word));
+}
+
+/**
+ * searchSettings: the screens whose name, list line or search words have a word starting with every word of `query`
+ * (matches), names that match first; empty for an empty query. Server admin only for an administrator.
+ */
+export function searchSettings(query: string, admin: boolean): SettingsScreen[] {
+	const words = fold(query).split(/\s+/).filter(Boolean);
+	if (words.length === 0) return [];
+	const hits: { screen: SettingsScreen; rank: number }[] = [];
+	for (const screen of SEARCHABLE) {
+		if (!admin && ADMIN_ONLY.includes(screen)) continue;
+		const name = fold(screenLabel(screen));
+		const text = `${name} ${fold(screenSub(screen) ?? '')} ${fold(SEARCH_TERMS[screen]())}`;
+		if (!words.every((w) => matches(text, w))) continue;
+		hits.push({ screen, rank: words.every((w) => matches(name, w)) ? 0 : 1 });
+	}
+	return hits.sort((a, b) => a.rank - b.rank).map((h) => h.screen);
+}
+
+/** screenParentLabel: the name of the screen a screen sits under (a search result's line), or undefined at the top. */
+export function screenParentLabel(screen: SettingsScreen): string | undefined {
+	const parent = PARENT[screen];
+	return parent === null ? undefined : screenLabel(parent);
 }
 
 /**

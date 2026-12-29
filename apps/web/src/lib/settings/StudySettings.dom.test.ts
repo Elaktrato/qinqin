@@ -278,18 +278,19 @@ describe('StudySettings daily limits', () => {
 });
 
 describe('StudySettings limits wording', () => {
-	it('says the limits are per deck and the workspace value is the default', async () => {
+	it('says in one short line what the limits are and that a deck can have its own', async () => {
 		setup([], [], 'study');
-		expect((await screen.findByText(/Each deck gets at most/)).textContent).toMatch(
-			/workspace value is the default for every deck/
+		expect((await screen.findByText(/The most new cards and reviews/)).textContent).toMatch(
+			/A deck can set its own limits/
 		);
 	});
 });
 
-describe('StudySettings daily goal', () => {
-	it('has the daily goal on Study; time off is a screen of its own (#366)', async () => {
+describe('StudySettings study part', () => {
+	it('starts with the limits (the Daily goals row is the page’s); time off is a screen of its own (#366)', async () => {
 		setup([], [], 'study');
-		expect(await screen.findByRole('heading', { name: 'Daily goals' })).toBeTruthy();
+		expect(await screen.findByRole('heading', { name: 'Daily limits' })).toBeTruthy();
+		expect(screen.queryByRole('heading', { name: 'Daily goals' })).toBeNull();
 		expect(screen.queryByRole('button', { name: 'Start vacation' })).toBeNull();
 	});
 });

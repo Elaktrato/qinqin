@@ -25,7 +25,7 @@
 
 	const session = useSession();
 
-	// Settings → Study (`part` study: the goal, the limits, notes) and Settings → Study → Time off (`part` timeoff,
+	// Settings → Study (`part` study: the limits and notes; the Daily goals row is the page's) and Settings → Study → Time off (`part` timeoff,
 	// #366, the SettingsTimeOff board: when, until when, which workspaces, and the periods planned). One loader.
 	let { part = 'study' }: { part?: 'study' | 'timeoff' } = $props();
 
@@ -203,11 +203,6 @@
 </script>
 
 {#if part === 'study'}
-	<!-- The daily goals live in Progress → Goals (#363); this row keeps Settings → Study's way there. -->
-	<Section title={t('settings.goal.title')}>
-		<Row label={t('settings.goal.title')} sub={t('settings.goal.moved')} href="/stats/goals" />
-	</Section>
-
 	<Section title={t('settings.limits.title')}>
 		<p class="hint">{t('settings.limits.hint')}</p>
 		<form novalidate onsubmit={saveLimits} aria-label={t('settings.limits.formLabel')}>
