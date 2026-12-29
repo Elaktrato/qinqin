@@ -5,6 +5,15 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## French, Italian, Portuguese and Russian interface (contract 329)
+
+- **`i18n/README.md`**: the interface catalogues are now `en`, `de`, `es`, `fr`, `hr`, `it`, `ja`, `ko`, `lt`, `ms`,
+  `pt`, `ru`, `zh-Hans` and `zh-Hant`; `pt` holds European Portuguese.
+- **`i18n/plural-categories.json`**: a bare `pt` locale takes the pt-PT plural rules (0 is `other`), because the `pt`
+  catalogue is European Portuguese; `pt-BR` keeps CLDR's rule (0 is `one`). New cases for `pt`, `pt-PT` and `pt-BR`.
+- **`journal/entries.json`**: `interfaceLanguages` gains `fr`, `it`, `pt` and `ru`; the "language the interface lacks"
+  case now uses `nl`.
+
 ## French theme decks, course and topic labels (contract 328)
 
 - **A bundled deck pack, `fr-decks`**: eight theme decks of the French of France in the `decks-json` format of
