@@ -329,6 +329,7 @@
 	"reader.groupHighlights.title": "グループのハイライト",
 	"reader.highlights.added": "ハイライトを追加しました：{text}",
 	"reader.highlights.bar": "選択範囲をハイライト",
+	"reader.highlights.caption": "ハイライト",
 	"reader.highlights.clamp": "ハイライトは1つの段落内に限られます。選択範囲の最初の段落だけが使われます。",
 	"reader.highlights.color.blue": "青",
 	"reader.highlights.color.green": "緑",

@@ -98,8 +98,14 @@
 	// The person's dictionary order, derived once for every row's meaning (rowGloss).
 	const glossOrder = $derived(session.dictionaries.prefs(session.workspaces.current).order);
 	const urlQuery = $derived(page.url.searchParams.get('q') ?? '');
-	// The URL is the source of truth for the query: the input mirrors it (and is typed into until the next search).
-	let query = $derived(urlQuery);
+	// The URL is the source of truth for the query: the input mirrors it, except when the URL took the text from the
+	// field (live search as you type), so letters typed meanwhile stay.
+	let query = $state(page.url.searchParams.get('q') ?? '');
+	let liveSent: string | null = null;
+	$effect(() => {
+		if (urlQuery !== liveSent) query = urlQuery;
+		liveSent = null;
+	});
 	const selected = $derived(selectedFromParams(page.url.searchParams));
 	const filters = $derived(filtersFromParams(page.url.searchParams));
 	const tab = $derived(tabOf(filters));
@@ -184,10 +190,9 @@
 		document.getElementById(`hit-row-${id}`)?.focus();
 	}
 
-	let allSchemes = $state<Scheme[]>([]);
+	let allSchemes = $state<Scheme[] | null>(null);
 	let schemesFailed = $state(false);
-	const schemes = $derived(schemesForLanguage(allSchemes, lang));
-	let schemesLoaded = $state(false);
+	const schemes = $derived(schemesForLanguage(allSchemes ?? [], lang));
 	let wide = $state(true);
 	const levelText = $derived(t('search.filters.levelMenu', { level: filters.level || t('search.filters.anyLevel') }));
 
@@ -201,10 +206,7 @@
 			() => {}
 		);
 		getSchemes(session.caches.schemeList).then(
-			(list) => {
-				allSchemes = list;
-				schemesLoaded = true;
-			},
+			(list) => (allSchemes = list),
 			() => (schemesFailed = true)
 		);
 		return stopFrame;
@@ -234,7 +236,7 @@
 
 	// After a workspace/language switch, a scheme or level of another language must not stay as a hidden filter.
 	$effect(() => {
-		if (!schemesLoaded || lang === null) return;
+		if (allSchemes === null || lang === null) return;
 		const next = reconcileFilters(filters, schemes);
 		if (next !== filters) {
 			goto(filterHrefOf(next, urlTone), { replace: true, reset: false }).catch(() => {});
@@ -266,7 +268,6 @@
 
 	async function runSearch(q: string, language: string, f: SearchFilters): Promise<void> {
 		const seq = ++requestSeq;
-		activeQuery = q;
 		searched = true;
 		loading = true;
 		error = '';
@@ -282,10 +283,12 @@
 				(l, text, opts) => session.offlineDictionaries.search(l, text, opts)
 			);
 			if (seq !== requestSeq) return;
+			activeQuery = q;
 			hits = answer.hits;
 			offlineHits = answer.offline;
 		} catch (err) {
 			if (seq !== requestSeq) return;
+			activeQuery = q;
 			hits = [];
 			offlineHits = false;
 			error = errorText(err, t('search.failed'));
@@ -305,6 +308,13 @@
 			return;
 		}
 		goto(href).catch(() => {});
+	}
+
+	// Search as you type (SearchBox's pause): a first search is a new history entry, the next ones replace it.
+	function live(text: string): void {
+		if (text.trim() === urlQuery.trim() || !lang) return;
+		liveSent = text.trim();
+		goto(submitHref(liveSent, filters), { replace: !!urlQuery, reset: false }).catch(() => {});
 	}
 
 	function retry(): void {
@@ -465,7 +475,7 @@
 
 	<div class="split" class:has-selection={selected !== null}>
 		<div class="list-pane">
-			<SearchBox bind:query {lang} onsubmit={submit} />
+			<SearchBox bind:query {lang} onsubmit={submit} onpause={live} />
 			<SearchStart url={page.url} ready={lang !== null} />
 
 			{#if lang !== null}
@@ -531,7 +541,7 @@
 			{:else if !showList}
 				<OwnResults query={searched ? activeQuery : ''} {workspaceId} language={lang} />
 				{#if !searched}<p class="hint">{t('search.own.enterQuery')}</p>{/if}
-			{:else if loading}
+			{:else if loading && hits.length === 0}
 				<Skeleton count={4} label={t('search.searching')} />
 			{:else if error}
 				<StateNote
