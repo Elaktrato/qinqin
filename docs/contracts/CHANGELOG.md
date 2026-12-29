@@ -7,9 +7,10 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 
 ## French and Italian sayings after an elided word (contract 344)
 
-- **`sayings/search.json`**, **`sayings/README.md`** ("An entry's sayings"): a word of a saying with an apostrophe is
-  also its part after the last apostrophe when that has two letters or more, so *enclume* finds *être entre le
-  marteau et l'enclume* and *occhio* finds *tenere d'occhio*. New French and Italian packs and cases in the fixture.
+- **`sayings/search.json`**, **`sayings/README.md`** ("An entry's sayings"): in French, Italian and Portuguese a word
+  of a saying with an apostrophe is also its part after each apostrophe that has two letters or more, so *enclume*
+  finds *être entre le marteau et l'enclume* and *occhio* finds *tenere d'occhio*; other languages are left alone. New
+  French and Italian packs and cases in the fixture. Installed saying packs are imported again once.
 
 ## Grammar lessons in many more explanation languages, up to 16 per course (contract 342)
 

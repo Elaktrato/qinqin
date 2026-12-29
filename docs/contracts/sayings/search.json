@@ -47,7 +47,7 @@
 		{
 			"id": "it-sayings",
 			"language": "it",
-			"sayings": [{ "text": "tenere d'occhio", "kind": "idiom", "literal": "to hold of eye", "meanings": ["to keep an eye on"] }]
+			"sayings": [{ "text": "tenere d'occhio", "kind": "idiom", "literal": "to hold of eye", "meanings": ["to keep an eye on"] }, { "text": "non c'è due senza tre", "kind": "proverb", "meanings": ["it never rains but it pours"] }]
 		}
 	],
 	"lists": [
@@ -81,7 +81,7 @@
 		{ "name": "a kana-only Japanese word finds none", "language": "ja", "word": "も", "texts": [] },
 		{ "name": "a French word after an elided article (a typographic apostrophe)", "language": "fr", "word": "enclume", "texts": ["être entre le marteau et l’enclume"] },
 		{ "name": "the elided word whole", "language": "fr", "word": "l'enclume", "texts": ["être entre le marteau et l’enclume"] },
-		{ "name": "one letter after an apostrophe is no word", "language": "fr", "word": "y", "texts": [] },
+		{ "name": "one letter after an apostrophe is no word", "language": "it", "word": "è", "texts": [] },
 		{ "name": "an Italian word after an elided preposition", "language": "it", "word": "occhio", "texts": ["tenere d'occhio"] },
 		{ "name": "a Korean word with a particle on it", "language": "ko", "word": "말", "texts": ["말이 씨가 된다", "가는 말이 고와야 오는 말이 곱다"] },
 		{ "name": "a Korean word starts a word, it is not inside one", "language": "ko", "word": "이", "texts": [] }
