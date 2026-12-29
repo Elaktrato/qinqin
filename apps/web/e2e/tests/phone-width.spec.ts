@@ -561,7 +561,10 @@ test('a suspended word fits a 360 px phone: the entry page, the decks, the card 
 	const entry = await learner.entryId('ja', '学校');
 	await open(page, `/entry/${entry}`);
 	await page.getByRole('button', { name: msg('entry.study.suspendLabel') }).click();
-	await expect(page.getByRole('button', { name: msg('entry.study.unsuspend') })).toBeVisible();
+	await expect(page.getByRole('button', { name: msg('entry.study.suspendLabel') })).toHaveAttribute(
+		'aria-pressed',
+		'true'
+	);
 	await expectNoSidewaysScroll(page, `/entry/${entry} (suspended)`);
 	for (const path of ['/flashcards', '/flashcards/deck/general', `/flashcards/deck/general/word/${entry}`, '/stats'])
 		await check(page, path);
