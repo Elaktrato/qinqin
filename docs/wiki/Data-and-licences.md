@@ -1038,7 +1038,8 @@ go run ./tools/tatoeba lithuanian --sentences lit_sentences_detailed.tsv --sente
   --version <version> --out <dir> --reports <dir>
 ```
 
-**Publishing.** The eleven built packs are pinned in `plugins/data/remote-packs.tsv` (release `data-2026-12-23`): `make
+**Publishing.** The eleven built packs are pinned in `plugins/data/remote-packs.tsv` (release `data-2026-12-23`; the
+words, forms and meaning packs of the 2026-12-29 rebuild on `data-2026-12-29`): `make
 data` downloads them and a new server's first start installs them. A newer build reaches a server once its zips are
 uploaded to a new `data-*` pre-release and their lines replace the old ones.
 
