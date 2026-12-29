@@ -17,13 +17,15 @@ import {
 
 // Settings is a list of rows, each opening a sub-screen at `/settings?tab=<id>` (#366, the Settings board).
 describe('the Settings list', () => {
-	it('has the board’s three sections in order; Server admin only for an admin', () => {
+	it('is grouped by what a person wants to do (the designer review); Server only for an admin', () => {
 		expect(SETTINGS_LIST(false).map((s) => [s.id, s.screens])).toEqual([
-			['workspace', ['study', 'display', 'sound', 'features', 'ai']],
-			['app', ['appearance', 'language', 'notifications', 'keyboard', 'workspaces']],
-			['data', ['data', 'about']]
+			['learning', ['study', 'studymore', 'display', 'sound', 'known', 'timeoff', 'scheduling']],
+			['app', ['appearance', 'language', 'notifications', 'features', 'keyboard']],
+			['content', ['workspaces', 'data', 'ai']],
+			['account', ['privacy', 'yourdata', 'tokens']],
+			['help', ['report', 'about']]
 		]);
-		expect(SETTINGS_LIST(true)[2].screens).toEqual(['data', 'admin', 'about']);
+		expect(SETTINGS_LIST(true).at(-1)).toEqual({ id: 'server', screens: ['admin'] });
 	});
 
 	it('labels the rows as the board does', () => {
@@ -32,19 +34,27 @@ describe('the Settings list', () => {
 				.flatMap((s) => s.screens)
 				.map(screenLabel)
 		).toEqual([
-			'Study',
+			'Daily study',
+			'Cards and hints',
 			'Reading aids',
 			'Sound and speaking',
-			'Features',
-			'AI',
-			'Appearance and layout',
+			'What you already know',
+			'Time off',
+			'Scheduling',
+			'Look and feel',
 			'Language',
 			'Notifications',
-			'Keyboard and lookup',
+			'Parts of the app',
+			'Keyboard shortcuts',
 			'Workspaces',
-			'Dictionaries and packs',
-			'Server admin',
-			'About and licences'
+			'Dictionaries',
+			'AI',
+			'Privacy and blocked people',
+			'Your data',
+			'Developer access',
+			'Report a problem',
+			'About',
+			'Server admin'
 		]);
 	});
 });
@@ -107,19 +117,21 @@ describe('hrefs and the way back', () => {
 
 	it('back goes to the parent screen, else the list', () => {
 		expect(screenParentHref('ai')).toBe('/settings');
-		expect(screenParentHref('privacy')).toBe('/settings?tab=account');
+		expect(screenParentHref('privacy')).toBe('/settings');
 		expect(screenParentHref('aids')).toBe('/settings?tab=display');
-		expect(screenParentHref('studymore')).toBe('/settings?tab=study');
+		expect(screenParentHref('studymore')).toBe('/settings');
+		expect(screenParentHref('files')).toBe('/settings?tab=yourdata');
 		expect(screenParentHref('dictionary')).toBe('/settings?tab=data');
 		expect(screenParentHref('dictionary-add')).toBe('/settings?tab=data');
 	});
 
 	it('the account’s, appearance’s and study’s own screens go back to them (#366 part 2)', () => {
-		for (const s of ['password', 'twostep', 'tokens', 'signin', 'files', 'yourdata'] as const)
+		for (const s of ['password', 'twostep', 'signin'] as const)
 			expect(screenParentHref(s)).toBe('/settings?tab=account');
 		expect(screenParentHref('access')).toBe('/settings?tab=appearance');
-		for (const s of ['known', 'timeoff', 'scheduling'] as const)
-			expect(screenParentHref(s)).toBe('/settings?tab=study');
+		// The designer review: these are rows of the list itself now.
+		for (const s of ['known', 'timeoff', 'scheduling', 'studymore', 'tokens', 'yourdata', 'privacy', 'report'] as const)
+			expect(screenParentHref(s)).toBe('/settings');
 		expect(
 			[
 				'password',
@@ -136,14 +148,14 @@ describe('hrefs and the way back', () => {
 		).toEqual([
 			'Password',
 			'Two-step sign-in',
-			'Access tokens',
+			'Developer access',
 			'Ways to sign in',
-			'Your files',
+			'Storage used',
 			'Your data',
 			'Easier reading',
 			'What you already know',
 			'Time off',
-			'Scheduling and leeches'
+			'Scheduling'
 		]);
 	});
 });

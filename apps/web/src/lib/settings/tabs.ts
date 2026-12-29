@@ -45,16 +45,16 @@ const PARENT: Readonly<Record<SettingsScreen, SettingsScreen | null>> = {
 	account: null,
 	password: 'account',
 	twostep: 'account',
-	tokens: 'account',
+	tokens: null,
 	signin: 'account',
-	files: 'account',
-	yourdata: 'account',
-	privacy: 'account',
+	files: 'yourdata',
+	yourdata: null,
+	privacy: null,
 	study: null,
-	known: 'study',
-	timeoff: 'study',
-	scheduling: 'study',
-	studymore: 'study',
+	known: null,
+	timeoff: null,
+	scheduling: null,
+	studymore: null,
 	display: null,
 	aids: 'display',
 	sound: null,
@@ -71,7 +71,7 @@ const PARENT: Readonly<Record<SettingsScreen, SettingsScreen | null>> = {
 	'dictionary-add': 'data',
 	admin: null,
 	about: null,
-	report: 'about'
+	report: null
 };
 
 const ADMIN_ONLY: readonly SettingsScreen[] = ['admin'];
@@ -145,18 +145,29 @@ export function screenLabel(screen: SettingsScreen): string {
 	}
 }
 
+export type SettingsListSectionId = 'learning' | 'app' | 'content' | 'account' | 'help' | 'server';
+
 export interface SettingsListSection {
-	id: 'workspace' | 'app' | 'data';
+	id: SettingsListSectionId;
 	screens: SettingsScreen[];
 }
 
-/** SETTINGS_LIST: the list's sections below the account row (the Settings board); Server admin for admins only. */
+/**
+ * SETTINGS_LIST: the list's sections below the account row, grouped by what a person wants to do (the designer
+ * review of 2026-12-29), not by where a setting is stored; a screen says itself whether it is for this workspace or
+ * all of them. Learning: how you study; Your app: how the app looks and talks to you; Workspaces and content: your
+ * languages, dictionaries and AI; Account: privacy, your data, developer access (sign-in is the account row on top);
+ * Help. Server admin, for admins only, is a section of its own at the end.
+ */
 export function SETTINGS_LIST(admin: boolean): SettingsListSection[] {
-	return [
-		{ id: 'workspace', screens: ['study', 'display', 'sound', 'features', 'ai'] },
-		{ id: 'app', screens: ['appearance', 'language', 'notifications', 'keyboard', 'workspaces'] },
-		{ id: 'data', screens: admin ? ['data', 'admin', 'about'] : ['data', 'about'] }
+	const sections: SettingsListSection[] = [
+		{ id: 'learning', screens: ['study', 'studymore', 'display', 'sound', 'known', 'timeoff', 'scheduling'] },
+		{ id: 'app', screens: ['appearance', 'language', 'notifications', 'features', 'keyboard'] },
+		{ id: 'content', screens: ['workspaces', 'data', 'ai'] },
+		{ id: 'account', screens: ['privacy', 'yourdata', 'tokens'] },
+		{ id: 'help', screens: ['report', 'about'] }
 	];
+	return admin ? [...sections, { id: 'server', screens: ['admin'] }] : sections;
 }
 
 /**
@@ -202,6 +213,14 @@ export function screenSub(screen: SettingsScreen): string | undefined {
 			return t('settings.list.sub.admin');
 		case 'about':
 			return t('settings.list.sub.about');
+		case 'report':
+			return t('settings.list.sub.report');
+		case 'privacy':
+			return t('settings.list.sub.privacy');
+		case 'yourdata':
+			return t('settings.list.sub.yourdata');
+		case 'tokens':
+			return t('settings.list.sub.tokens');
 		default:
 			return undefined;
 	}

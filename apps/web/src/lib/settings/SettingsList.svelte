@@ -1,7 +1,8 @@
 <script lang="ts">
-	// The Settings list (#366, the Settings board): Search settings at the top, your account row (face, name, what
-	// the account holds), then This workspace (with its flag), App, and Data and server, each a section heading over
-	// rows that open the sub-screens, each row with a line saying what its screen holds; Sign out at the bottom as quiet
+	// The Settings list (#366, the Settings board, regrouped after the designer review of 2026-12-29): Search settings
+	// at the top, your account row (face, name, sign-in), then Learning (with the workspace's flag), Your app,
+	// Workspaces and content, Account, Help and, for admins, Server, each a section heading over rows that open the
+	// sub-screens, each row with a line saying what its screen holds; Sign out at the bottom as quiet
 	// text. A search replaces the sections with the screens it finds (searchSettings: their names, lines and search
 	// words), each with the screen it sits under. On a wide screen the list stays beside the open sub-screen, which it
 	// marks as the current row. A row shows a value only where it is at hand without a load (plan Ruling 8).
@@ -15,6 +16,7 @@
 	import {
 		ACCOUNT_SCREENS,
 		SETTINGS_LIST,
+		type SettingsListSectionId,
 		screenLabel,
 		screenParentLabel,
 		screenSub,
@@ -45,16 +47,17 @@
 	function value(screen: SettingsScreen): string | undefined {
 		if (screen === 'workspaces')
 			return session.workspaces.list.length > 0 ? formatNumber(session.workspaces.list.length) : undefined;
-		if (screen === 'admin') return t('settings.list.adminValue');
 		return undefined;
 	}
 
-	const sectionTitle = (id: 'workspace' | 'app' | 'data') =>
-		id === 'workspace'
-			? t('settings.list.workspace')
-			: id === 'app'
-				? t('settings.list.app')
-				: t('settings.list.data');
+	const SECTION_TITLES: Record<SettingsListSectionId, () => string> = {
+		learning: () => t('settings.list.learning'),
+		app: () => t('settings.list.app'),
+		content: () => t('settings.list.content'),
+		account: () => t('settings.list.account'),
+		help: () => t('settings.list.help'),
+		server: () => t('settings.list.server')
+	};
 </script>
 
 <div class="settings-list">
@@ -62,11 +65,12 @@
 	<div class="search">
 		<SearchField label={t('settings.search.label')} placeholder={t('settings.search.label')} bind:value={query} />
 	</div>
-	<p class="visually-hidden" role="status">{status}</p>
+	<!-- One live line: the count for a screen reader while results show, the "nothing found" line itself otherwise. -->
+	<p class:visually-hidden={!searching || found.length > 0} class:none={searching && found.length === 0} role="status">
+		{status}
+	</p>
 	{#if searching}
-		{#if found.length === 0}
-			<p class="none">{t('settings.search.none', { query: query.trim() })}</p>
-		{:else}
+		{#if found.length > 0}
 			<div class="results">
 				{#each found as screen (screen)}
 					<Row
@@ -88,9 +92,9 @@
 			{#snippet lead()}<Avatar {name} size="l" src={picture} />{/snippet}
 		</Row>
 		{#each SETTINGS_LIST(admin) as section (section.id)}
-			{#if section.id !== 'workspace' || workspace}
-				<Section title={sectionTitle(section.id)} level={heading === 1 ? 2 : 3} group>
-					{#snippet actions()}{#if section.id === 'workspace' && workspace}<WorkspaceLabel
+			{#if section.id !== 'learning' || workspace}
+				<Section title={SECTION_TITLES[section.id]()} level={heading === 1 ? 2 : 3} group>
+					{#snippet actions()}{#if section.id === 'learning' && workspace}<WorkspaceLabel
 								{workspace}
 								list={session.workspaces.list}
 								size={16}

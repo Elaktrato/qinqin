@@ -37,16 +37,10 @@
 	let { data }: PageProps = $props();
 	const loaded = $derived(data.loaded !== null && data.loaded.screen === screen ? data.loaded : null);
 
-	// The rows that open a screen under another one (Study → What you know, Scheduling, Time off and More; Reading
-	// aids → Visual aids); Account and Appearance list their own.
+	// The rows that open a screen under another one (Reading aids → Visual aids, Your data → Storage used); Account
+	// and Appearance list their own.
 	const child = (s: SettingsScreen) => ({ label: screenLabel(s), sub: screenSub(s), href: settingsHref(s) });
-	const below = {
-		known: child('known'),
-		scheduling: child('scheduling'),
-		timeoff: child('timeoff'),
-		studymore: child('studymore'),
-		aids: child('aids')
-	};
+	const below = { aids: child('aids'), files: child('files') };
 
 	/** "Chinese (Novels)", or the language alone for an unnamed workspace (the Language screen's hint names it). */
 	function workspaceName(workspace: { language: string; name?: string | null }): string {
@@ -110,21 +104,17 @@
 					{:else if loaded?.screen === 'yourdata'}
 						{@const [{ default: YourData }, { default: AccountDelete }] = loaded.parts}
 						<YourData />
+						<Section>
+							<Row {...below.files} />
+						</Section>
 						<AccountDelete />
 					{:else if loaded?.screen === 'privacy'}
 						{@const { default: BlockedPeople } = loaded.parts}
 						<BlockedPeople />
 					{:else if loaded?.screen === 'study'}
 						{@const [{ default: StudySettings }, { default: StudyDaySettings }] = loaded.parts}
-						<!-- The screens under Study come first, so the way to them is not below the forms (the settings
-						     clean-up); Daily goals live in Progress and its row goes there. -->
-						<Section>
-							<Row {...below.known} />
-							<Row {...below.scheduling} />
-							<Row {...below.timeoff} />
-							<Row {...below.studymore} />
-							<Row label={t('settings.goal.title')} sub={t('settings.goal.moved')} href="/stats/goals" />
-						</Section>
+						<!-- Daily study: the limits first, the settings people change most (designer review); What you
+						     know, Time off, Scheduling and Cards and hints are rows of the list itself. -->
 						<StudySettings part="study" />
 						<StudyDaySettings />
 					{:else if loaded?.screen === 'known'}
