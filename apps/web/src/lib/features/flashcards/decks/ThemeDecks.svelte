@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { getLanguage, t } from '#lib/i18n/index.ts';
+	import { formatNumber } from '#lib/i18n/format.ts';
 	import { getDeckPacks, type DeckPackEntry } from '#lib/api/deckPacks.ts';
 	import { flashcardsHref } from '../route';
 	import { Row, SectionHeading } from '#lib/ui/index.ts';
@@ -61,7 +62,7 @@
 		const part = loaded.get(deck.deckId) ?? [];
 		const owned = part.filter((entry) => ownedEntryIds.has(entry.id)).length;
 		return {
-			sub: `${t('flashcards.system.words', { count: part.length })} · ${t('flashcards.system.inYourDecks', { count: owned })}`,
+			sub: `${t('flashcards.system.words', { count: part.length })} · ${t('flashcards.system.inYourDecks', { count: formatNumber(owned) })}`,
 			value: part.length === 0 ? undefined : formatPercent(owned / part.length, { maximumFractionDigits: 0 }),
 			tone: part.length > 0 && owned === part.length ? 'good' : 'muted'
 		};

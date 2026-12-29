@@ -7,7 +7,7 @@ import { scheduleFor, type Schedule } from './scheduler';
 import type { StudyClock } from './studyClock';
 import type { ReviewEvent, StudyCard, StudyCardKind } from './types';
 
-import { MASTERY_THRESHOLD, charStage, type Stage } from '#lib/stages/stages.ts';
+import { MASTERY_THRESHOLD, MATURE_STABILITY_DAYS, charStage, type Stage } from '#lib/stages/stages.ts';
 
 /** The lower edge of Mastered (80), from the stage module. */
 export { MASTERY_THRESHOLD };
@@ -56,6 +56,13 @@ export const MASTERY_KINDS: readonly StudyCardKind[] = ['vocab', 'sentence', 'wr
 export function cardScore(stability: number): number {
 	return Math.round(100 * cardStrength(stability));
 }
+
+/**
+ * The card score from which a word counts as known (studycore/known.ts, the reader's default smartThreshold): the
+ * score of a Mature word (MATURE_STABILITY_DAYS of stability), 52. Learner test 2026-12-29: at 80 (about 108 days) a
+ * learner with months of reviews read an HSK 1 story as 53% known while Home called most of its words Mature.
+ */
+export const KNOWN_THRESHOLD = cardScore(MATURE_STABILITY_DAYS);
 
 function unknownMastery(): CharMastery {
 	return { score: 0, stage: 'none', reviewedCards: 0 };

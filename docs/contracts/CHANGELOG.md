@@ -5,6 +5,20 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Intermediate learner fixes: known words, month intervals, erhua pinyin, sentence starts (contract 335)
+
+- **Known words** (`frequency/known.json`, `reader/word-states.json`, `reader/display-settings.json`,
+  `stats/summary-numbers.json`): a word is known from a card score of **52** (`KNOWN_THRESHOLD`, the score of a
+  Mature word, 21 days of stability), not 80 (about 108 days). The reader's `smartThreshold` defaults to 52; a stored
+  value is kept. Character mastery and the deck "mastered" figure stay at 80.
+- **Interval text** (`scheduler/interval-text.json`): months carry one decimal like years (`1.6 mths` for 48 days,
+  `2 mths` for 59), so Hard, Good and Easy no longer share one label.
+- **Erhua pinyin** (`tones/pairs.json`): the server joins CC-CEDICT's `r5` to the syllable before it (`hao3 wan2 r5`
+  is `hǎo wánr`, bopomofo `ㄏㄠˇ ㄨㄢˊㄦ`) instead of keeping the numbered pinyin; it takes effect when CC-CEDICT is
+  imported again.
+- **Sentence starts** (`lemma/README.md`, word mode): at the start of a sentence the lower-case spelling ranks before
+  the written one (`Ich` → `ich` before the noun `Ich`, `Dort` → `dort` before `Dorn`).
+
 ## French theme decks, course and topic labels (contract 328)
 
 - **A bundled deck pack, `fr-decks`**: eight theme decks of the French of France in the `decks-json` format of

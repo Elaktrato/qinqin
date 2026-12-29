@@ -61,7 +61,11 @@ func windowProbes(l Lang, runes []rune, offset int, budget *Budget, c *Cache, re
 	if budget != nil {
 		limit = budget.left
 	}
-	key := probeKey{string(window), probeLimit(limit), words}
+	start := words && l.SentenceStart
+	if words && !l.StartKnown {
+		start = atSentenceStart(runes, offset)
+	}
+	key := probeKey{string(window), probeLimit(limit), words, start}
 	got, ok := probed{}, false
 	if c != nil {
 		got, ok = c.probes[key]
@@ -72,7 +76,7 @@ func windowProbes(l Lang, runes []rune, offset int, budget *Budget, c *Cache, re
 	if !ok {
 		if words {
 			p := lang.ProfileOf(l.Code)
-			got.probes, got.work = buildWordProbes(l.Rules, window, limit, !p.Compounds, p.Elision)
+			got.probes, got.work = buildWordProbes(l.Rules, window, limit, !p.Compounds, p.Elision, start)
 		} else {
 			got.probes, got.work = buildProbes(l.Rules, window, limit)
 		}

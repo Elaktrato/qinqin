@@ -225,13 +225,20 @@ func LookupIn(ctx context.Context, sqlDB *sql.DB, all []PackInfo, language, word
 	return Found{}, false, nil
 }
 
+// rowsWhereSQL is rowsWhere's query. ORDER BY +ord, not ord: with plain ord SQLite walks the primary key
+// (pack_id, ord) over the whole pack to save the sort, about 50 ms a word on the German pack, so the drill's 500 words
+// took half a minute (learner test 2026-12-29: Practice never finished loading). The unary plus makes it use the word
+// index and sort the word's few rows.
+func rowsWhereSQL(col string) string {
+	return `SELECT word, phrase, partner, reading, meaning FROM collocations WHERE pack_id = ? AND ` + col + ` = ? ORDER BY +ord`
+}
+
 // rowsWhere is the pack's rows whose col (word or word_key) is val, in file order.
 func rowsWhere(ctx context.Context, sqlDB *sql.DB, packID, col, val string) ([]Row, error) {
 	if col != "word" && col != "word_key" {
 		return nil, fmt.Errorf("collocations: bad column %q", col)
 	}
-	rows, err := sqlDB.QueryContext(ctx, `
-		SELECT word, phrase, partner, reading, meaning FROM collocations WHERE pack_id = ? AND `+col+` = ? ORDER BY ord`, packID, val)
+	rows, err := sqlDB.QueryContext(ctx, rowsWhereSQL(col), packID, val)
 	if err != nil {
 		return nil, fmt.Errorf("collocations: lookup: %w", err)
 	}
