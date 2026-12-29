@@ -27,8 +27,8 @@ format: `docs/contracts/courses/README.md`).
   every word of them has a unit.
 - The grammar points are lesson ids of the bundled `ko-grammar` pack (English explanations, CC BY-SA 4.0, the project's
   own): its levels 1 and 2 in the beginner section and its levels 3 and 4 in the intermediate section, every lesson
-  once. `grammarLanguages` names `ko-grammar-de`, `ko-grammar-hr`, `ko-grammar-ja`, `ko-grammar-zh` and `ko-grammar-es`, the same lessons
-  explained in German, Croatian, Japanese, Chinese and Spanish, which a German, Croatian, Japanese, Chinese or Spanish interface shows
+  once. `grammarLanguages` names `ko-grammar-de`, `ko-grammar-hr`, `ko-grammar-ja`, `ko-grammar-zh`, `ko-grammar-es` and `ko-grammar-ru`, the same lessons
+  explained in German, Croatian, Japanese, Chinese, Spanish and Russian, which a German, Croatian, Japanese, Chinese, Spanish or Russian interface shows
   when it is installed.
 - The start section's script lessons open the Hangul trainer (Scripts, `hangul`); the trainer's data is not part of
   this pack.

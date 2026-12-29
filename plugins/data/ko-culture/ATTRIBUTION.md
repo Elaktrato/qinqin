@@ -27,6 +27,6 @@ interview, a quiz show). Format: `docs/contracts/courses/README.md` (`kind: "spe
 `축의금`); each server looks them up in its installed Korean dictionary, so a word's meanings follow that
 dictionary's licence. The grammar lessons it names (`l2-honorific-words`, `l4-geot-gatda`, `l2-aya-hada`,
 `l2-before-after`, `l2-ege`, `l4-pyeonida`, `l2-myeon`, `l3-n-jeok`, `l3-l-ttae`, `l2-boda`, `l4-passive`,
-`l3-a-jida`) are those of the bundled `ko-grammar` pack, shown in German from `ko-grammar-de`, in Croatian from `ko-grammar-hr`, in Japanese from `ko-grammar-ja`, in Chinese from `ko-grammar-zh` and in Spanish from `ko-grammar-es`. The source the file
+`l3-a-jida`) are those of the bundled `ko-grammar` pack, shown in German from `ko-grammar-de`, in Croatian from `ko-grammar-hr`, in Japanese from `ko-grammar-ja`, in Chinese from `ko-grammar-zh`, in Spanish from `ko-grammar-es` and in Russian from `ko-grammar-ru`. The source the file
 is generated from lives outside the repository (`gen.py` and its units); edit the generator, not the JSON, when it
 is at hand.
