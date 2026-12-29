@@ -89,7 +89,7 @@
 	"reader.aloud.turning": "다음 장으로 넘어가는 중…",
 	"reader.aloud.yourTurn": "내 차례예요. 문장을 말해 보세요.",
 	"reader.audiobooks.contents": "장",
-	"reader.audiobooks.credits": "녹음: LibriVox(퍼블릭 도메인). 원문: Project Gutenberg. 음성 모델이 원문과 녹음을 맞추었기 때문에 문장 표시가 조금 빠르거나 늦을 수 있습니다.",
+	"reader.audiobooks.credits": "녹음: LibriVox(퍼블릭 도메인). 원문: Project Gutenberg, Aozora Bunko, Wikisource. 음성 모델이 원문과 녹음을 맞추었기 때문에 문장 표시가 조금 빠르거나 늦을 수 있습니다.",
 	"reader.audiobooks.intro": "LibriVox 자원봉사자가 낭독한 책과 낭독에 쓰인 원문입니다. 소리 내어 읽기를 누르면 녹음이 재생되고 읽고 있는 문장이 표시됩니다. 단어는 평소처럼 눌러서 찾아볼 수 있습니다.",
 	"reader.audiobooks.listen": "듣기",
 	"reader.audiobooks.loading": "오디오북을 불러오는 중…",

@@ -5,6 +5,13 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Audiobooks in nine languages, texts from more libraries (contract 341)
+
+- **[`audiobooks/`](audiobooks/README.md)**: a book's text may come from Project Gutenberg, Aozora Bunko or Wikisource.
+  The book file's `gutenberg` number is now `text` (`{library, url}`) and each chapter has its own `textUrl`; the
+  languages are de, en, es, fr, it, ja, pt, ru and zh (Chinese and Japanese are matched by sound, see the README).
+- **`GET /api/library/audiobooks`**: each book's `gutenbergUrl` is replaced by `textLibrary` and `textUrl`.
+
 ## Settings and admin rework: a Community switch (contract 340)
 
 - **`features/switches.json`**: a new switch-only feature **`community`** (last in `features`, also in `switchOnly`).

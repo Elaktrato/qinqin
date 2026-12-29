@@ -549,6 +549,512 @@
 					"end": "THE SING-SONG OF OLD MAN KANGAROO"
 				}
 			]
+		},
+		{
+			"id": "de-kafka-strafkolonie",
+			"language": "de",
+			"level": "C1",
+			"title": "In der Strafkolonie",
+			"author": "Franz Kafka",
+			"authorDied": 1924,
+			"librivox": 2570,
+			"archive": "in_der_strafkolonie_0810_librivox",
+			"gutenberg": 25791,
+			"edition": "Kurt Wolff Verlag, Leipzig (1919)",
+			"sections": [
+				{
+					"n": 1,
+					"title": "In der Strafkolonie",
+					"start": "text:»Es ist ein eigentümlicher Apparat,«",
+					"end": "text:Dieses Buch wurde als viertes"
+				}
+			]
+		},
+		{
+			"id": "en-williams-velveteen-rabbit",
+			"language": "en",
+			"level": "A2",
+			"title": "The Velveteen Rabbit",
+			"author": "Margery Williams",
+			"authorDied": 1944,
+			"librivox": 432,
+			"archive": "velveteen_rabbit_librivox",
+			"gutenberg": 11757,
+			"edition": "Doubleday & Company, illustrated by William Nicholson (1922)",
+			"sections": [
+				{
+					"n": 1,
+					"title": "The Velveteen Rabbit",
+					"start": "text:HERE was once a velveteen rabbit",
+					"end": "text:*** END"
+				}
+			],
+			"fix": [
+				[
+					"HERE was once a velveteen rabbit",
+					"THERE was once a velveteen rabbit"
+				]
+			],
+			"drop": [
+				"Christmas Morning",
+				"The Skin Horse Tells His Story",
+				"Spring Time",
+				"Summer Days",
+				"Anxious Times",
+				"The Fairy Flower",
+				"At Last! At Last!",
+				"That was a wonderful Summer!",
+				"\"I don't like dancing,\" he said. \"I'd rather sit still!\"",
+				"\"Little Rabbit,\" she said, \"don't you know who I am?\""
+			]
+		},
+		{
+			"id": "en-henry-gift-of-the-magi",
+			"language": "en",
+			"level": "B1",
+			"title": "The Gift of the Magi",
+			"author": "O. Henry",
+			"authorDied": 1910,
+			"librivox": 391,
+			"archive": "giftofmagi",
+			"gutenberg": 7256,
+			"edition": "The Four Million (1906)",
+			"sections": [
+				{
+					"n": 1,
+					"title": "The Gift of the Magi",
+					"start": "by O. Henry",
+					"end": "text:*** END"
+				}
+			]
+		},
+		{
+			"id": "es-alarcon-el-clavo",
+			"language": "es",
+			"level": "B2",
+			"title": "El clavo",
+			"author": "Pedro Antonio de Alarcón",
+			"authorDied": 1891,
+			"librivox": 19157,
+			"archive": "elclavo_2305_librivox",
+			"gutenberg": 67248,
+			"edition": "Novelas cortas (1881)",
+			"sections": [
+				{
+					"n": 1,
+					"title": "Prólogo y capítulo I: El número 1",
+					"start": "PRÓLOGO",
+					"end": "II"
+				},
+				{
+					"n": 2,
+					"title": "Capítulo II: Escaramuzas",
+					"start": "Escaramuzas.",
+					"end": "III"
+				},
+				{
+					"n": 3,
+					"title": "Capítulo III: Catástrofe",
+					"start": "Catástrofe.",
+					"end": "IV"
+				},
+				{
+					"n": 4,
+					"title": "Capítulo IV: Otro viaje",
+					"start": "Otro viaje.",
+					"end": "V"
+				}
+			]
+		},
+		{
+			"id": "fr-lafontaine-fables",
+			"language": "fr",
+			"level": "B2",
+			"title": "Fables, livre premier",
+			"author": "Jean de La Fontaine",
+			"authorDied": 1695,
+			"librivox": 80,
+			"archive": "fables_lafontaine_01_librivox",
+			"gutenberg": 17941,
+			"edition": "Fables de La Fontaine, tome premier",
+			"sections": [
+				{
+					"n": 1,
+					"title": "La Cigale et la Fourmi",
+					"start": "La Cigale et la Fourmi",
+					"end": "Le Corbeau et le Renard"
+				},
+				{
+					"n": 2,
+					"title": "Le Corbeau et le Renard",
+					"start": "Le Corbeau et le Renard",
+					"end": "La grenouille qui veut se faire aussi grosse que le boeuf"
+				},
+				{
+					"n": 5,
+					"title": "Le Loup et le Chien",
+					"start": "Le Loup et le Chien",
+					"end": "La Génisse, la Chèvre et la Brebis en société avec le Lion"
+				},
+				{
+					"n": 9,
+					"title": "Le Rat de ville et le Rat des champs",
+					"start": "Le Rat de ville et le Rat des champs",
+					"end": "Le loup et l'agneau"
+				},
+				{
+					"n": 10,
+					"title": "Le Loup et l'Agneau",
+					"start": "Le loup et l'agneau",
+					"end": "L'homme et son image"
+				},
+				{
+					"n": 18,
+					"title": "Le Renard et la Cigogne",
+					"start": "Le Renard et la Cigogne",
+					"end": "L'enfant et le maître d'école"
+				},
+				{
+					"n": 22,
+					"title": "Le Chêne et le Roseau",
+					"start": "Le chêne et le roseau",
+					"end": "text:End of Project Gutenberg"
+				}
+			]
+		},
+		{
+			"id": "it-collodi-pinocchio",
+			"language": "it",
+			"level": "B1",
+			"title": "Le avventure di Pinocchio",
+			"author": "Carlo Collodi",
+			"authorDied": 1890,
+			"librivox": 547,
+			"archive": "avventure_pinocchio_librivox",
+			"gutenberg": 52484,
+			"edition": "R. Bemporad & figlio, Firenze, illustrated by Carlo Chiostri (1902)",
+			"sections": [
+				{
+					"n": 1,
+					"title": "Capitolo I",
+					"start": "I.",
+					"end": "II."
+				},
+				{
+					"n": 2,
+					"title": "Capitolo II",
+					"start": "II.",
+					"end": "III."
+				},
+				{
+					"n": 3,
+					"title": "Capitolo III",
+					"start": "III.",
+					"end": "IV."
+				},
+				{
+					"n": 4,
+					"title": "Capitolo IV",
+					"start": "IV.",
+					"end": "V."
+				},
+				{
+					"n": 5,
+					"title": "Capitolo V",
+					"start": "V.",
+					"end": "VI."
+				}
+			]
+		},
+		{
+			"id": "it-carroll-alice",
+			"language": "it",
+			"level": "B2",
+			"title": "Le avventure d'Alice nel paese delle meraviglie",
+			"author": "Lewis Carroll",
+			"authorDied": 1898,
+			"librivox": 8906,
+			"archive": "avventuredalice_1907_librivox",
+			"gutenberg": 28371,
+			"edition": "Translated by T. Pietrocòla Rossetti (1872)",
+			"sections": [
+				{
+					"n": 1,
+					"title": "Giù nella conigliera",
+					"start": "GIÙ NELLA CONIGLIERA.",
+					"end": "CAPITOLO II."
+				},
+				{
+					"n": 2,
+					"title": "Lo stagno di lagrime",
+					"start": "LO STAGNO DI LAGRIME.",
+					"end": "CAPITOLO III."
+				},
+				{
+					"n": 3,
+					"title": "Corsa arruffata, e racconto con la coda",
+					"start": "CORSA ARRUFFATA, E RACCONTO CON LA CODA.",
+					"end": "CAPITOLO IV."
+				}
+			]
+		},
+		{
+			"id": "pt-queiros-mandarim",
+			"language": "pt",
+			"level": "C1",
+			"title": "O Mandarim",
+			"author": "Eça de Queirós",
+			"authorDied": 1900,
+			"librivox": 18348,
+			"archive": "mandarim_2302_librivox",
+			"gutenberg": 16384,
+			"edition": "Livraria Internacional, Porto e Braga (1880)",
+			"sections": [
+				{
+					"n": 1,
+					"title": "Capítulo I",
+					"start": "I",
+					"end": "II"
+				},
+				{
+					"n": 2,
+					"title": "Capítulo II",
+					"start": "II",
+					"end": "III"
+				}
+			]
+		},
+		{
+			"id": "pt-osorio-infelizes",
+			"language": "pt",
+			"level": "B2",
+			"title": "Infelizes: histórias vividas",
+			"author": "Ana de Castro Osório",
+			"authorDied": 1935,
+			"librivox": 16284,
+			"archive": "infelizes_historias_vividas_2103_librivox",
+			"gutenberg": 27155,
+			"edition": "Empreza Litteraria Lisbonense, Lisboa (1898)",
+			"sections": [
+				{
+					"n": 2,
+					"title": "Tio Barreiros",
+					"start": "text:O tio Barreiros:--Óra",
+					"end": "SOLTEIRÃO"
+				},
+				{
+					"n": 4,
+					"title": "Hamlet",
+					"start": "text:Quem o via, embrulhado em flanellas",
+					"end": "A SENHORA ANGELICA"
+				},
+				{
+					"n": 6,
+					"title": "Algarve",
+					"start": "text:Algarve era o seu nome.",
+					"end": "CÚMULO"
+				},
+				{
+					"n": 7,
+					"title": "Cúmulo",
+					"start": "text:Trabalhava muito, a mulhersinha.",
+					"end": "A AMA"
+				},
+				{
+					"n": 8,
+					"title": "A ama",
+					"start": "text:Quando a Rosita do Simão casou",
+					"end": "ENTARDECER"
+				}
+			]
+		},
+		{
+			"id": "ru-dostoevsky-belye-nochi",
+			"language": "ru",
+			"level": "C1",
+			"title": "Белые ночи",
+			"author": "Фёдор Достоевский",
+			"authorDied": 1881,
+			"librivox": 557,
+			"archive": "white_nights_librivox",
+			"edition": "Викитека",
+			"sections": [
+				{
+					"n": 1,
+					"title": "Ночь первая",
+					"start": "Ночь первая",
+					"end": "Ночь вторая"
+				},
+				{
+					"n": 4,
+					"title": "История Настеньки",
+					"start": "История Настеньки",
+					"end": "Ночь третья"
+				},
+				{
+					"n": 5,
+					"title": "Ночь третья",
+					"start": "Ночь третья",
+					"end": "Ночь четвёртая"
+				},
+				{
+					"n": 6,
+					"title": "Ночь четвёртая",
+					"start": "Ночь четвёртая",
+					"end": "Утро"
+				},
+				{
+					"n": 7,
+					"title": "Утро",
+					"start": "Утро",
+					"end": "text:*** END"
+				}
+			],
+			"wikisource": "https://ru.wikisource.org/wiki/Белые_ночи_(Достоевский)"
+		},
+		{
+			"id": "zh-luxun-ah-q",
+			"language": "zh",
+			"level": "C1",
+			"title": "阿Q正傳",
+			"author": "魯迅",
+			"authorDied": 1936,
+			"librivox": 9414,
+			"archive": "truestoryahq_1612_librivox",
+			"gutenberg": 25332,
+			"edition": "吶喊 (1923)",
+			"sections": [
+				{
+					"n": 1,
+					"title": "第一章　序",
+					"start": "第一章　序",
+					"end": "第二章　優　勝　記　略"
+				},
+				{
+					"n": 2,
+					"title": "第二章　優勝記略",
+					"start": "第二章　優　勝　記　略",
+					"end": "第三章　續優勝記略"
+				},
+				{
+					"n": 3,
+					"title": "第三章　續優勝記略",
+					"start": "第三章　續優勝記略",
+					"end": "第四章　戀愛的悲劇"
+				},
+				{
+					"n": 4,
+					"title": "第四章　戀愛的悲劇",
+					"start": "第四章　戀愛的悲劇",
+					"end": "第五章　生　計　問　題"
+				}
+			]
+		},
+		{
+			"id": "ja-akutagawa-toshishun",
+			"language": "ja",
+			"level": "B2",
+			"title": "杜子春",
+			"author": "芥川龍之介",
+			"authorDied": 1927,
+			"librivox": 6770,
+			"archive": "toshisyun_um_librivox",
+			"aozora": "https://www.aozora.gr.jp/cards/000879/files/43015_17432.html",
+			"edition": "蜘蛛の糸・杜子春 (新潮文庫)",
+			"sections": [
+				{
+					"n": 1,
+					"title": "一",
+					"start": "一",
+					"end": "二"
+				},
+				{
+					"n": 2,
+					"title": "二",
+					"start": "二",
+					"end": "三"
+				},
+				{
+					"n": 3,
+					"title": "三",
+					"start": "三",
+					"end": "四"
+				},
+				{
+					"n": 4,
+					"title": "四",
+					"start": "四",
+					"end": "五"
+				},
+				{
+					"n": 5,
+					"title": "五",
+					"start": "五",
+					"end": "六"
+				},
+				{
+					"n": 6,
+					"title": "六",
+					"start": "六",
+					"end": "text:*** END"
+				}
+			]
+		},
+		{
+			"id": "ja-dazai-good-bye",
+			"language": "ja",
+			"level": "C1",
+			"title": "グッド・バイ",
+			"author": "太宰治",
+			"authorDied": 1948,
+			"librivox": 6716,
+			"archive": "good-bye_um_librivox",
+			"aozora": "https://www.aozora.gr.jp/cards/000035/files/258_20179.html",
+			"edition": "太宰治全集9 (ちくま文庫)",
+			"sections": [
+				{
+					"n": 1,
+					"title": "変心（一）",
+					"start": "変心 （一）",
+					"end": "変心 （二）"
+				},
+				{
+					"n": 2,
+					"title": "変心（二）",
+					"start": "変心 （二）",
+					"end": "行進 （一）"
+				},
+				{
+					"n": 3,
+					"title": "行進（一）",
+					"start": "行進 （一）",
+					"end": "行進 （二）"
+				},
+				{
+					"n": 4,
+					"title": "行進（二）",
+					"start": "行進 （二）",
+					"end": "行進 （三）"
+				},
+				{
+					"n": 5,
+					"title": "行進（三）",
+					"start": "行進 （三）",
+					"end": "行進 （四）"
+				},
+				{
+					"n": 6,
+					"title": "行進（四）",
+					"start": "行進 （四）",
+					"end": "行進 （五）"
+				},
+				{
+					"n": 7,
+					"title": "行進（五）",
+					"start": "行進 （五）",
+					"end": "怪力 （一）"
+				}
+			]
 		}
 	]
 }

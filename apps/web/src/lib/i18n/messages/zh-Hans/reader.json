@@ -82,7 +82,7 @@
 	"reader.aloud.turning": "正在进入下一章…",
 	"reader.aloud.yourTurn": "轮到你了：说出这句话。",
 	"reader.audiobooks.contents": "章节",
-	"reader.audiobooks.credits": "录音：LibriVox，公有领域。文本：Project Gutenberg。文本与录音由语音模型对齐，所以句子的标记可能会稍早或稍晚。",
+	"reader.audiobooks.credits": "录音：LibriVox，公有领域。文本：Project Gutenberg、青空文库、维基文库。文本与录音由语音模型对齐，所以句子的标记可能会稍早或稍晚。",
 	"reader.audiobooks.intro": "由 LibriVox 志愿者朗读的书，附带他们朗读所依据的文本。朗读时会播放录音，并标出正在读的句子；照常点按单词即可查词。",
 	"reader.audiobooks.listen": "收听",
 	"reader.audiobooks.loading": "正在加载有声书…",

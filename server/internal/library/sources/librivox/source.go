@@ -119,8 +119,8 @@ func (*Source) Fetch(_ context.Context, id string) (sources.Imported, error) {
 		Meta: library.Book{
 			Language: b.Language, Title: b.Title, Author: b.Author, Source: SourceID, SourceID: b.ID,
 			SourceURL: b.LibriVox.URL,
-			Attribution: fmt.Sprintf("LibriVox recording read by %s (%s). Text: %s, Project Gutenberg %s.",
-				strings.Join(b.Readers(), ", "), b.LibriVox.URL, b.Edition, b.Gutenberg.URL),
+			Attribution: fmt.Sprintf("LibriVox recording read by %s (%s). Text: %s, %s %s.",
+				strings.Join(b.Readers(), ", "), b.LibriVox.URL, b.Edition, b.Text.Library, b.Text.URL),
 			LicenseNote: fmt.Sprintf("Public domain: the LibriVox recording is dedicated to the public domain; %s died in %d.",
 				b.Author, b.AuthorDied),
 		},
@@ -165,16 +165,17 @@ func (s *Source) Audio(ctx context.Context, id string, chapter int) (string, err
 
 // Audiobook is one book of the shelf (GET /api/library/audiobooks): everything but the text and the timings.
 type Audiobook struct {
-	ID           string             `json:"id"`
-	Language     string             `json:"language"`
-	Level        string             `json:"level"`
-	Title        string             `json:"title"`
-	Author       string             `json:"author"`
-	Readers      []string           `json:"readers"`
-	DurationMs   int                `json:"durationMs"`
-	Chapters     []AudiobookChapter `json:"chapters"`
-	LibriVoxURL  string             `json:"librivoxUrl"`
-	GutenbergURL string             `json:"gutenbergUrl"`
+	ID          string             `json:"id"`
+	Language    string             `json:"language"`
+	Level       string             `json:"level"`
+	Title       string             `json:"title"`
+	Author      string             `json:"author"`
+	Readers     []string           `json:"readers"`
+	DurationMs  int                `json:"durationMs"`
+	Chapters    []AudiobookChapter `json:"chapters"`
+	LibriVoxURL string             `json:"librivoxUrl"`
+	TextLibrary string             `json:"textLibrary"`
+	TextURL     string             `json:"textUrl"`
 }
 
 // AudiobookChapter is one chapter of an Audiobook.
@@ -201,7 +202,8 @@ func Catalogue(language string) []Audiobook {
 		}
 		out = append(out, Audiobook{
 			ID: b.ID, Language: b.Language, Level: b.Level, Title: b.Title, Author: b.Author, Readers: b.Readers(),
-			DurationMs: b.DurationMs(), Chapters: chapters, LibriVoxURL: b.LibriVox.URL, GutenbergURL: b.Gutenberg.URL,
+			DurationMs: b.DurationMs(), Chapters: chapters, LibriVoxURL: b.LibriVox.URL,
+			TextLibrary: b.Text.Library, TextURL: b.Text.URL,
 		})
 	}
 	return out
