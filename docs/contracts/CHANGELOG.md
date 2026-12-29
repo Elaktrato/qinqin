@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## The server's default dictionary order (contract 329)
+## The server's default dictionary order (contract 332)
 
 - **`GET /api/dictionaries`**: a server dictionary the administrator placed in its language's default order carries
   `defaultRank` (1 first), and those come first in the list (by rank), then the rest in install order.
@@ -16,6 +16,42 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **`settings/dictionary-prefs.json`** (the web rule): without a `dictionaryOrder` of its own, a workspace's order is
   the placed dictionaries by `defaultRank`, then the rest with the interface language's first, then English, then the
   others. Setup's meaning choice starts on the meaning language of the first dictionary of that order.
+
+## Kansai-ben: dialect tags, course and decks (contract 331)
+
+- **`senses/`** (`README.md`, "Dialect tags"): the JMdict import tags each sense with its `<dial>` entities as
+  `dial:<code>` (`dial:ksb` Kansai, `dial:kyb` Kyoto, `dial:osb` Osaka…), after the misc, reading and antonym tags; a
+  client shows each as a dialect label in the interface language ("Kansai dialect") on the word page and in the
+  lookup popup, never as a raw chip. A database imported before has none until JMdict is imported again.
+- **A bundled `ja-kansai` course** (`kind: "special"`, #1041): ten units on Kansai-ben, its words named by JMdict
+  entry key with course meanings. The course format is unchanged.
+- **A bundled deck pack, `ja-decks`**: two theme decks (Kansai-ben everyday words, Kyoto speech) in the `decks-json`
+  format of `deck-packs/`, each word a JMdict entry key (`j:<ent_seq>`) whose first sense JMdict tags as Kansai,
+  Osaka or Kyoto dialect. No change to the routes or the format.
+
+## Faster grammar list and Health page (contract 330)
+
+- **`GET /api/grammar`**: `lessons=0` leaves the lesson summaries out (the credits, levels and explanation language
+  stay), for a page that lists only who made the packs. The answer is gzip-compressed when the request allows it and
+  carries a weak `ETag` with `Cache-Control: private, max-age=0, must-revalidate`, like `GET /api/characters`: a
+  revalidation over unchanged packs gets a bodyless 304.
+- **`GET /api/admin/health`** (`health/README.md`): a full answer shows the slow checks' findings of a full run of the
+  last 24 hours again instead of reading the whole database at every visit (not after a repair or a pack change; the
+  server refreshes them in the background about once a day);
+  `?fresh=1` runs them now. The answer has a new key, `slowCheckedAt` (RFC 3339, UTC; `""` in a fast answer): when
+  the slow checks ran.
+## Collocation, word family and saved explanation limits (contract 329)
+
+- **`collocations/`**: a pack with more than 1,000 phrases of one word is refused, and a lookup by key reads at most
+  1,000 phrases. `POST /api/drills/collocations/words` tries an entry's first 12 phrases for its 3 and spends a token
+  of the caller's `lookup` bucket, like `GET /api/lookup`: `429 rate_limited` without one.
+- **`families/`**: a lookup starts from at most 64 spellings of the word's key and weighs its first 24 roots by code
+  point.
+- **`explain/`**: a user keeps at most 10,000 saved answers (the oldest go first). **`backup/`**: a personal export
+  carries them as the `explanations` family (manifest count `explanations`), for information only; a restore keeps
+  this server's.
+- **Pack uploads**: word family, saying and collocation packs are parsed at the upload's review, as exam and
+  phrasebook packs are, so a broken one is refused before the licence review.
 
 ## French theme decks, course and topic labels (contract 328)
 

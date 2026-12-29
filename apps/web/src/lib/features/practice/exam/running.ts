@@ -43,7 +43,8 @@ export interface RunningExam {
 /** A running exam is dropped this long after its time ended, unless handed in before. */
 export const RUNNING_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 
-const key = (workspaceId: number) => `qinqin.exam.running.${workspaceId}`;
+const PREFIX = 'qinqin.exam.running.';
+const key = (workspaceId: number) => `${PREFIX}${workspaceId}`;
 
 /** The storage the running exam lives in: localStorage, or nothing where it cannot be used. */
 export function examStorage(): Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> | null {
@@ -139,6 +140,24 @@ export function saveRunning(storage: Pick<Storage, 'setItem'> | null, workspaceI
 		return true;
 	} catch {
 		return false;
+	}
+}
+
+/**
+ * forgetRunningExams removes every running exam on the device, with its answers and an unsent hand-in (the sign-out:
+ * queued personal writes go with it, owner ruling 1, #455).
+ */
+export function forgetRunningExams(storage: Pick<Storage, 'key' | 'length' | 'removeItem'> | null): void {
+	if (storage === null) return;
+	try {
+		const keys: string[] = [];
+		for (let i = 0; i < storage.length; i++) {
+			const k = storage.key(i);
+			if (k?.startsWith(PREFIX)) keys.push(k);
+		}
+		for (const k of keys) storage.removeItem(k);
+	} catch {
+		// Nothing to remove.
 	}
 }
 

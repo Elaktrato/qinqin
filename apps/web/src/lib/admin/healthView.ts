@@ -1,7 +1,7 @@
 // Pure logic of Settings -> Admin -> Health (#309, docs/contracts/health/): the findings of the quick checks, worded
 // from their stable code and params (the server's English line is the fallback), grouped by area.
 import { labelRecord, t, type MessageArgs, type MessageKey } from '#lib/i18n/index.ts';
-import { formatNumber, formatBytes } from '#lib/i18n/format.ts';
+import { formatNumber, formatBytes, formatRelativeFrom } from '#lib/i18n/format.ts';
 import type { HealthFinding, HealthLevel, HealthReport, HealthRepair } from '#lib/api/adminHealth.ts';
 import { ADMIN_SECTIONS, ADMIN_SECTION_LABELS, adminSectionHref, type AdminSection } from './sections';
 
@@ -211,4 +211,18 @@ export function summaryLine(report: HealthReport): string {
 /** How long the checks took, in seconds. */
 export function tookLine(report: HealthReport): string {
 	return t('admin.health.took', { seconds: formatNumber(report.durationMs / 1000, { maximumFractionDigits: 1 }) });
+}
+
+/** A kept run older than this is named on the page; a younger one is this load's own run. */
+const KEPT_AFTER_MS = 60_000;
+
+/**
+ * keptLine: how long ago the slow checks of a full answer ran ("3 hours ago") when the server showed those of an
+ * earlier run (`slowCheckedAt` a minute or more before the report's start); "" for this run's own or without a time.
+ */
+export function keptLine(slowCheckedAt: string, startedAt: string): string {
+	const kept = Date.parse(slowCheckedAt);
+	const started = Date.parse(startedAt);
+	if (!Number.isFinite(kept) || !Number.isFinite(started) || started - kept < KEPT_AFTER_MS) return '';
+	return formatRelativeFrom(kept, started);
 }

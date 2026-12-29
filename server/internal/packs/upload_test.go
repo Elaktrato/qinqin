@@ -99,3 +99,33 @@ func TestReviewUploadChecksLemmaRules(t *testing.T) {
 		t.Errorf("second pack for the language = %v, want an invalid pack", err)
 	}
 }
+
+// A word family, saying or collocation pack whose data file does not parse is refused at the upload's review, not
+// first at the import.
+func TestReviewUploadParsesFamilySayingAndCollocationPacks(t *testing.T) {
+	sqlDB := dbtest.Open(t)
+	ctx := context.Background()
+	for typ, build := range map[string]func(*testing.T) pack.Pack{
+		pack.TypeFamilies: familiesPack, pack.TypeSayings: sayingsPack, pack.TypeCollocations: collocationsPack,
+	} {
+		p := build(t)
+		if _, err := packs.ReviewUpload(ctx, sqlDB, p); err != nil {
+			t.Fatalf("%s: a good pack: %v", typ, err)
+		}
+		files, err := os.ReadDir(p.Dir)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, f := range files {
+			if f.Name() == "manifest.json" || f.IsDir() || strings.HasPrefix(strings.ToUpper(f.Name()), "LICENSE") {
+				continue
+			}
+			if err := os.WriteFile(filepath.Join(p.Dir, f.Name()), []byte("not\ta\tpack\n"), 0o644); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if _, err := packs.ReviewUpload(ctx, sqlDB, p); !errors.Is(err, pack.ErrInvalidPack) {
+			t.Errorf("%s: a broken data file: %v", typ, err)
+		}
+	}
+}

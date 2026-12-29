@@ -278,6 +278,7 @@ export interface ApiAnswers {
 		report: DoctorReport;
 		repairing: string[];
 		pending: string[];
+		slowCheckedAt: string;
 	};
 	'POST /api/admin/health/repair': {
 		repair: string;
@@ -930,7 +931,6 @@ export interface ApiAnswers {
 	'PUT /api/friends/{userId}/mute': void;
 	'POST /api/friends/{userId}/nudges': void;
 	'GET /api/glyph-form-packs': GlyphFormPackBody[];
-	'GET /api/grammar': PackInfo[];
 	'GET /api/grammar/{pack}/{lesson}': LessonResponse;
 	'GET /api/groups': {
 		groups: GroupsView[];
@@ -2282,6 +2282,7 @@ export type ApiOtherRoutes =
 	| 'GET /api/courses/{id}'
 	| 'GET /api/dictionaries/{id}/media'
 	| 'GET /api/export/cards/{ticket}'
+	| 'GET /api/grammar'
 	| 'GET /api/journal/photos/{id}'
 	| 'GET /api/offline/dictionaries/{id}/{revision}/{chunk}'
 	| 'GET /api/offline/strokes/{lang}/{revision}/{chunk}'
