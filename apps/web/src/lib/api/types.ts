@@ -644,7 +644,8 @@ export interface Audiobook {
 	durationMs: number;
 	chapters: AudiobookChapter[];
 	librivoxUrl: string;
-	gutenbergUrl: string;
+	textLibrary: string;
+	textUrl: string;
 }
 
 export interface AudiobookChapter {

@@ -89,7 +89,7 @@
 	"reader.aloud.turning": "Passage au chapitre suivant…",
 	"reader.aloud.yourTurn": "À vous : dites la phrase.",
 	"reader.audiobooks.contents": "Chapitres",
-	"reader.audiobooks.credits": "Enregistrements : LibriVox, dans le domaine public. Textes : Project Gutenberg. Le texte a été aligné sur l’enregistrement par un modèle de reconnaissance vocale : le marquage d’une phrase peut donc arriver un peu tôt ou un peu tard.",
+	"reader.audiobooks.credits": "Enregistrements : LibriVox, dans le domaine public. Textes : Project Gutenberg, Aozora Bunko, Wikisource. Le texte a été aligné sur l’enregistrement par un modèle de reconnaissance vocale : le marquage d’une phrase peut donc arriver un peu tôt ou un peu tard.",
 	"reader.audiobooks.intro": "Des livres lus par les bénévoles de LibriVox, avec le texte qu’ils ont lu. « Lire à voix haute » fait écouter l’enregistrement et marque chaque phrase au moment où elle est lue ; appuyez sur un mot pour le chercher comme d’habitude.",
 	"reader.audiobooks.listen": "Écouter",
 	"reader.audiobooks.loading": "Chargement des livres audio…",

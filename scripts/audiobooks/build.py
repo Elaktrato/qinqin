@@ -11,9 +11,62 @@ section (its share of letters heard as written) goes to standard output for the 
 import argparse
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# The server refuses a paragraph over 4000 characters (librivox.go maxParagraphRunes); longer ones are cut at
+# sentence ends into pieces of at most this many.
+PIECE = 3000
+SENTENCE_END = re.compile(r"[.!?…。！？][»”“\"')）」』]*\s+")
+
+
+def in_order(words, duration):
+    """Keeps word times rising and inside the recording, as the server checks: a word heard a frame before the one
+    ahead of it (letters spread over the frames of their characters can overlap) starts where that one starts."""
+    out, last = [], 0
+    for w in words:
+        start = min(max(w[3], last), duration)
+        out.append([*w[:3], start, min(max(w[4], start), duration)])
+        last = start
+    return out
+
+
+def split_long(paragraphs, words):
+    """Cuts paragraphs over PIECE characters at sentence ends, moving each word's [p, start, end] with its text."""
+    out, where = [], []
+    for p in paragraphs:
+        cuts = [0]
+        if len(p) > PIECE:
+            ends = [m.end() for m in SENTENCE_END.finditer(p)]
+            while len(p) - cuts[-1] > PIECE:
+                fits = [e for e in ends if cuts[-1] < e <= cuts[-1] + PIECE]
+                if not fits:
+                    break
+                cuts.append(fits[-1])
+        pieces = []
+        for a, b in zip(cuts, cuts[1:] + [len(p)]):
+            pieces.append((len(out), a))
+            out.append(p[a:b].strip())
+        where.append(pieces)
+    moved = []
+    for w in words:
+        index, shift = next(x for x in reversed(where[w[0]]) if x[1] <= w[1])
+        moved.append([index, w[1] - shift, w[2] - shift, *w[3:]])
+    return out, moved
+
+
+def text_of(spec):
+    """The library a book's or section's text is from: {library, url} (docs/contracts/audiobooks/README.md)."""
+    if "aozora" in spec:
+        return {"library": "Aozora Bunko", "url": spec["aozora"]}
+    if "wikisource" in spec:
+        return {"library": "Wikisource", "url": spec["wikisource"]}
+    return {"library": "Project Gutenberg", "url": f"https://www.gutenberg.org/ebooks/{spec['gutenberg']}"}
+
+
+def has_text(spec):
+    return any(k in spec for k in ("gutenberg", "aozora", "wikisource"))
 
 
 def main():
@@ -35,21 +88,22 @@ def main():
         paragraphs = [p.strip() for p in paragraphs]
         with open(base + ".timing.json", encoding="utf-8") as f:
             timing = json.load(f)
+        paragraphs, words = split_long(paragraphs, in_order(timing["words"], timing["durationMs"]))
         s = sections[sec["n"]]
         readers = [r["display_name"] for r in s.get("readers") or []]
         chapters.append(
             {
                 "title": sec["title"],
-                "gutenberg": sec.get("gutenberg", book["gutenberg"]),
+                "textUrl": text_of(sec if has_text(sec) else book)["url"],
                 "readers": readers,
                 "file": s["listen_url"].rsplit("/", 1)[-1],
                 "durationMs": timing["durationMs"],
                 "matched": timing["matched"],
                 "paragraphs": paragraphs,
-                "words": timing["words"],
+                "words": words,
             }
         )
-        print(f"| {book['id']} | {sec['n']} {sec['title']} | {timing['matched']:.1%} | {len(timing['words'])} |")
+        print(f"| {book['id']} | {sec['n']} {sec['title']} | {timing['matched']:.1%} | {len(words)} |")
     out = {
         "id": book["id"],
         "language": book["language"],
@@ -59,7 +113,7 @@ def main():
         "authorDied": book["authorDied"],
         "edition": book["edition"],
         "librivox": {"id": book["librivox"], "url": lv["url_librivox"], "archive": book["archive"]},
-        "gutenberg": {"id": book["gutenberg"], "url": f"https://www.gutenberg.org/ebooks/{book['gutenberg']}"},
+        "text": text_of(book),
         "chapters": chapters,
     }
     os.makedirs(args.out, exist_ok=True)

@@ -6,11 +6,22 @@ name: audiobooks
 # revision, cached), and build.py writes the book files of server/internal/library/sources/librivox/books/. It uploads
 # them as the `audiobooks-<language>` artifacts, with each section's share of letters heard as written in the job
 # summary. Nothing is committed: a maintainer copies the book files into the branch. A pull request runs it when
-# labelled `audiobooks`.
+# labelled `audiobooks`. Run by hand, it can take only some books (`books`, ids split by spaces) and, with `texts`, only
+# fetch and cut their texts (artifact `audiobook-texts-<language>`, with each library page as plain lines) so a
+# maintainer can choose a section's `start` and `end` lines.
 on:
   pull_request:
     types: [labeled]
   workflow_dispatch:
+    inputs:
+      books:
+        description: Book ids to run, split by spaces (empty for all)
+        required: false
+        default: ""
+      texts:
+        description: Only fetch and cut the texts
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -24,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        language: [de, en, es, fr]
+        language: [de, en, es, fr, it, ja, pt, ru, zh]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -50,6 +61,8 @@ jobs:
           LANGUAGE: ${{ matrix.language }}
           HF_HOME: ${{ runner.temp }}/hf
           HF_HUB_DISABLE_XET: "1"
+          BOOKS: ${{ inputs.books }}
+          TEXTS: ${{ inputs.texts }}
         run: |
           set -euo pipefail
           py="$RUNNER_TEMP/venv/bin/python"
@@ -57,10 +70,20 @@ jobs:
           out="$RUNNER_TEMP/books"
           mkdir -p "$work" "$out"
           books="$(jq -r --arg l "$LANGUAGE" '.books[] | select(.language == $l) | .id' scripts/audiobooks/shelf.json)"
+          if [ -n "${BOOKS:-}" ]; then
+            books="$(printf '%s\n' $books | grep -Fx -f <(printf '%s\n' $BOOKS) || true)"
+          fi
+          if [ "${TEXTS:-false}" = "true" ]; then
+            for book in $books; do
+              python3 scripts/audiobooks/prep.py --book "$book" --work "$work" --texts-only
+              cp -r "$work/$book" "$out/$book"
+            done
+            exit 0
+          fi
           printf '## %s\n\n| Book | Section | Heard as written | Words |\n| --- | --- | --- | --- |\n' "$LANGUAGE" >> "$GITHUB_STEP_SUMMARY"
           for book in $books; do
             python3 scripts/audiobooks/prep.py --book "$book" --work "$work"
-            for txt in "$work/$book"/*.txt; do
+            for txt in "$work/$book"/[0-9][0-9].txt; do
               base="${txt%.txt}"
               "$py" scripts/audiobooks/align.py --lang "$LANGUAGE" --audio "$base.mp3" --text "$txt" --out "$base.timing.json"
             done
@@ -69,6 +92,7 @@ jobs:
       - name: Upload the books
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: audiobooks-${{ matrix.language }}
+          name: ${{ inputs.texts && 'audiobook-texts' || 'audiobooks' }}-${{ matrix.language }}
           path: ${{ runner.temp }}/books
+          if-no-files-found: ignore
           retention-days: 30

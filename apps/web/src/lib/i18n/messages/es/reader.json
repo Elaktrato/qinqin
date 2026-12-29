@@ -82,7 +82,7 @@
 	"reader.aloud.turning": "Pasando al capítulo siguiente…",
 	"reader.aloud.yourTurn": "Tu turno: di la oración.",
 	"reader.audiobooks.contents": "Capítulos",
-	"reader.audiobooks.credits": "Grabaciones: LibriVox, de dominio público. Textos: Project Gutenberg. Un modelo de voz ajustó el texto a la grabación, así que la marca de una frase puede llegar un poco antes o después.",
+	"reader.audiobooks.credits": "Grabaciones: LibriVox, de dominio público. Textos: Project Gutenberg, Aozora Bunko, Wikisource. Un modelo de voz ajustó el texto a la grabación, así que la marca de una frase puede llegar un poco antes o después.",
 	"reader.audiobooks.intro": "Libros leídos por voluntarios de LibriVox, con el texto del que leyeron. Leer en voz alta reproduce la grabación y marca cada frase mientras se lee; toca una palabra para buscarla como siempre.",
 	"reader.audiobooks.listen": "Escuchar",
 	"reader.audiobooks.loading": "Cargando los audiolibros…",

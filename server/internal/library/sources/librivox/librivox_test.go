@@ -73,7 +73,7 @@ func TestSourceFetch(t *testing.T) {
 	if m.Source != "librivox" || m.SourceID != b.ID || m.Language != b.Language || m.Title != b.Title || m.SourceURL != b.LibriVox.URL {
 		t.Fatalf("meta = %+v", m)
 	}
-	if !strings.Contains(m.Attribution, b.Readers()[0]) || !strings.Contains(m.Attribution, b.Gutenberg.URL) || !strings.Contains(m.LicenseNote, "Public domain") {
+	if !strings.Contains(m.Attribution, b.Readers()[0]) || !strings.Contains(m.Attribution, b.Text.URL) || !strings.Contains(m.LicenseNote, "Public domain") {
 		t.Fatalf("attribution %q, licence %q", m.Attribution, m.LicenseNote)
 	}
 	if len(imp.Chapters) != len(b.Chapters) {
