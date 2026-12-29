@@ -1,6 +1,8 @@
 {
 	"features.ai.switchedOff": "Функции ИИ выключены",
 	"features.ai.title": "Функции ИИ",
+	"features.community.switchedOff": "Сообщество отключено",
+	"features.community.title": "Сообщество",
 	"features.courses.switchedOff": "Курсы выключены",
 	"features.courses.title": "Курсы",
 	"features.flashcards.switchedOff": "Карточки выключены",

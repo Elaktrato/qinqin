@@ -1,6 +1,8 @@
 {
 	"features.ai.switchedOff": "AI 功能已關閉",
 	"features.ai.title": "AI 功能",
+	"features.community.switchedOff": "社群已關閉",
+	"features.community.title": "社群",
 	"features.courses.switchedOff": "課程已關閉",
 	"features.courses.title": "課程",
 	"features.flashcards.switchedOff": "記憶卡片已關閉",

@@ -65,7 +65,7 @@
 	"packs.error.uninstall": "Tidak dapat menyahpasang pek.",
 	"packs.installed": "{name} dipasang: {summary}.",
 	"packs.installedDone": "selesai",
-	"packs.intro": "Kamus, senarai kekerapan, senarai tahap, ayat dan pelajaran tatabahasa yang dipasang di pelayan ini. Lesen ditunjukkan seperti yang dinyatakan oleh setiap pek; qinqin tidak menyemaknya. Zip kamus Yomitan boleh dimuat naik seadanya: ia kekal sebagai salinan milik pelayan ini.",
+	"packs.intro": "Data yang boleh digunakan oleh semua orang di pelayan ini. Lesen ditunjukkan seperti yang dinyatakan oleh setiap pek; qinqin tidak menyemaknya. Zip kamus Yomitan boleh dimuat naik seadanya.",
 	"packs.languages.cards": "{count, plural, other {# kad}}",
 	"packs.languages.failed": "Pemasangan bahasa {language} terhenti separuh jalan; log pelayan menyatakan sebabnya. Cuba lagi.",
 	"packs.languages.install": "Pasang",

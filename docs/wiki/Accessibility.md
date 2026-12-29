@@ -19,7 +19,7 @@ of what sounds wrong are welcome as issues.
 
 ## Seeing and reading
 
-- **High contrast**: Settings → Appearance and layout → **Easier reading** → **Contrast**. **Like the device** switches
+- **High contrast**: Settings → Look and feel → **Easier reading** → **Contrast**. **Like the device** switches
   to a high-contrast theme when your device asks for more contrast; the two high-contrast themes reach 7:1 for all text
   and accents ([Appearance and themes](Appearance-and-themes#reading)).
 - **Windows high contrast** (forced colours): the interface keeps its outlines, focus rings and states in the system's
@@ -38,7 +38,7 @@ of what sounds wrong are welcome as issues.
 - The first Tab stop of every page is **Skip to content**.
 - Every action that can be dragged also has buttons or keys: the home page's widgets and the workspace order (**Move
   up**, **Move down**), Word Salad tiles (**Alt+←** and **Alt+→**), a speaking take (the arrow keys).
-- Press **?** for the keyboard shortcuts; Settings → Keyboard and lookup changes them.
+- Press **?** for the keyboard shortcuts; Settings → Keyboard shortcuts changes them.
 - A study session works end to end from the keyboard: Enter starts it in the study window, Space shows the answer, 1
   to 4 grade, and focus moves to the next card.
 
@@ -55,7 +55,7 @@ of what sounds wrong are welcome as issues.
 ## Writing without drawing
 
 Chinese and Japanese writing cards are drawn on the writing pad, which needs a mouse, a finger or a pen. When drawing is not possible for you, **type** writing cards
-instead: Settings → Study → More study options → **Writing cards** → **Type the word**, for every writing card of the
+instead: Settings → Cards and hints → **Writing cards** → **Type the word**, for every writing card of the
 workspace, or **Type instead** on a single card before you draw a stroke or take a stroke hint. Type the whole word with your keyboard or an
 input method (pinyin, kana) and press Enter: each character is checked and the answer marks the wrong ones
 ([Flashcards: study sessions](Flashcards-study-sessions#card-types)). Choosing a character among an input method's

@@ -12,10 +12,16 @@ const ready = (list: FeatureSwitch[]) => ({ list, status: 'ready' as const });
 const all = ready([state(FLASHCARDS_ID), state(READER_ID), state(JOURNAL_ID), state(GRAMMAR_ID)]);
 
 describe('frameSections', () => {
-	it('shows only Dictionary and Community before the switches are ready (nothing switched off flashes in, #295)', () => {
+	it('shows only Dictionary before the switches are ready (nothing switched off flashes in, #295)', () => {
 		for (const status of ['idle', 'loading', 'error'] as const) {
-			expect(frameSections({ list: [], status }).map((s) => s.id)).toEqual(['search', 'community']);
+			expect(frameSections({ list: [], status }).map((s) => s.id)).toEqual(['search']);
 		}
+	});
+
+	it('leaves Community out while its switch is off (the designer review)', () => {
+		const off = ready([state(FLASHCARDS_ID), { id: 'community', enabled: false, updatedAt: null }]);
+		expect(frameSections(off).map((s) => s.id)).not.toContain('community');
+		expect(frameSections(ready([state(FLASHCARDS_ID)])).map((s) => s.id)).toContain('community');
 	});
 
 	it('leaves Progress out while Stats is switched off (#295)', () => {

@@ -2,7 +2,7 @@
 
 A personal access token lets your own scripts call the qinqin API without your password and without copying a
 web session into a file: a cron job that pushes study events, a reader export, a quick `curl` lookup. Create one
-in **Settings → Account → Access tokens**; creating one asks for your password again, and for a code from your
+in **Settings → Developer access**; creating one asks for your password again, and for a code from your
 authenticator app (or a recovery code) if you use one.
 
 **Treat a token like a password.** It acts as you, on your data, until it expires or you revoke it. Never paste
@@ -60,7 +60,7 @@ everything else you study; a read and write token can also change them.
 Send it like a session token:
 
 ```sh
-export QQ=https://qinqin.example.org QQ_TOKEN=qq_pat_...   # from Settings → Account → Access tokens
+export QQ=https://qinqin.example.org QQ_TOKEN=qq_pat_...   # from Settings → Developer access
 curl -sS -H "Authorization: Bearer $QQ_TOKEN" "$QQ/api/workspaces"
 curl -sS -H "Authorization: Bearer $QQ_TOKEN" "$QQ/api/lookup?lang=zh&text=%E5%AD%A6&offset=0"
 curl -sS -H "Authorization: Bearer $QQ_TOKEN" "$QQ/api/sync/pull?v=2&collections=cards,rows&limit=500"
@@ -110,7 +110,7 @@ Your own use of the app is not counted.
 
 ## Revoking, and what revokes tokens for you
 
-Revoke one token or all of them in Settings → Account → Access tokens. Your tokens are also revoked, all at once,
+Revoke one token or all of them in Settings → Developer access. Your tokens are also revoked, all at once,
 when:
 
 - you change your password (also with "Sign out my other sessions" unticked), or use a reset link;

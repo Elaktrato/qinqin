@@ -39,7 +39,7 @@ of an entry still come last and win.
 
 ## Reviewing (administrators and group admins)
 
-Server administrators: **Server admin → Moderation → Corrections**. Group admins: the group's page, **Manage**, where
+Server administrators: **Server admin → Reports and reviews → Corrections**. Group admins: the group's page, **Manage**, where
 **Dictionary corrections** shows under **Needs you** with a count while suggestions wait (`/groups/<id>/admin/corrections`).
 
 - **Waiting**: each suggestion with the value before and after, the reason, the source, the author and the licence.

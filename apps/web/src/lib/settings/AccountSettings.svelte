@@ -148,22 +148,9 @@
 		href={settingsHref('twostep')}
 	/>
 	<Row
-		label={t('settings.screens.tokens')}
-		value={tokenCount > 0 ? String(tokenCount) : undefined}
-		href={settingsHref('tokens')}
-	/>
-	<Row label={t('settings.screens.files')} href={settingsHref('files')} />
-	<Row label={t('settings.screens.privacy')} href={settingsHref('privacy')} />
-	<Row
 		label={t('settings.screens.signin')}
 		sub={t('settings.account.rows.signinSub')}
 		href={settingsHref('signin')}
-	/>
-	<!-- Your data with the other rows, above the devices list, which loads late and would push it down. -->
-	<Row
-		label={t('settings.screens.yourdata')}
-		sub={t('settings.account.rows.yourdataSub')}
-		href={settingsHref('yourdata')}
 	/>
 </Section>
 

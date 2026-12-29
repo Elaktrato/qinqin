@@ -28,10 +28,8 @@ test('a learner adds a second daily goal, sees it on Home, makes it the main goa
 	const stored = async () =>
 		(await learner.api.get<{ data: GoalsRow }>(`/api/rows/goals:workspace?workspace=${ws}`)).data;
 
-	// Settings → Study keeps its way to the goals.
-	await page.goto('/settings?tab=study');
-	await page.getByRole('link', { name: /Daily goals/ }).click();
-	await expect(page).toHaveURL(/\/stats\/goals$/);
+	// Goals live in Progress → Goals (Settings → Daily study no longer links there, the designer review of 2026-12-29).
+	await page.goto('/stats/goals');
 	await expect(page.getByRole('heading', { name: 'Main goal' })).toBeVisible();
 	await expect(page.getByText('5 new cards a day')).toBeVisible();
 

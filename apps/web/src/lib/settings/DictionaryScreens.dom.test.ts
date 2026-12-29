@@ -152,6 +152,6 @@ describe('one dictionary’s page (#397)', () => {
 		unmount();
 		render(DictionaryDetail, { props: { id: 99 }, context: ctx.context });
 		await waitFor(() => expect(screen.queryByLabelText('Name')).toBeNull());
-		expect(await screen.findByRole('link', { name: 'Dictionaries and packs' })).toBeTruthy();
+		expect(await screen.findByRole('link', { name: 'Dictionaries' })).toBeTruthy();
 	});
 });

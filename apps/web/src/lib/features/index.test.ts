@@ -82,7 +82,7 @@ describe('core features', () => {
 
 describe('the AI switch', () => {
 	it('is a switch, not a page: no core feature, no route', () => {
-		expect(switchOnlyFeatures.map((f) => f.id)).toEqual([AI_ID]);
+		expect(switchOnlyFeatures.map((f) => f.id)).toEqual([AI_ID, 'community']);
 		expect(coreFeatures.some((f) => f.id === AI_ID)).toBe(false);
 		expect(findFeature(AI_ID, [state(AI_ID)])).toBeUndefined();
 		expect(switchedOffTitle(AI_ID)).toBe('AI features are switched off');

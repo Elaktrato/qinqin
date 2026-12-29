@@ -8,7 +8,7 @@ In a study session every grade button shows the interval that grade would give (
 
 ## Scheduling page
 
-The advanced study settings (`/study/advanced`, from **What** and then **Advanced: limits, order, card kinds per deck** in the study window) have a link "Scheduling: …" under **Limits** (for example "Scheduling: default parameters" or "optimised on 3 Nov 2026") that opens `/study/scheduling`; Settings → Study → Scheduling and leeches links to it too (**Scheduling: fit, preview and saved sets**). It tunes the FSRS parameters of the current workspace:
+The advanced study settings (`/study/advanced`, from **What** and then **Advanced: limits, order, card kinds per deck** in the study window) have a link "Scheduling: …" under **Limits** (for example "Scheduling: default parameters" or "optimised on 3 Nov 2026") that opens `/study/scheduling`; Settings → Scheduling links to it too (**Scheduling: fit, preview and saved sets**). It tunes the FSRS parameters of the current workspace:
 
 - **Active: …** shows which parameter set is in use (**Use defaults** returns to the standard parameters).
 - **Optimise** fits parameters to your own review history in the browser (the work runs on your device, nothing is sent anywhere). It needs enough reviews: at least 400 labelled reviews (it says how many more are needed), and it warns "Little data" when you have fewer than 1000.

@@ -5,6 +5,13 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Settings and admin rework: a Community switch (contract 340)
+
+- **`features/switches.json`**: a new switch-only feature **`community`** (last in `features`, also in `switchOnly`).
+  `GET /api/features` lists it; `PUT /api/features/community` switches it. Off, the client leaves the Community
+  place (friends, groups, challenges, the activity feed) out of the navigation and the community pages say it is
+  switched off; the server keeps every community route and its data as they are, like every other switch.
+
 ## French, Italian, Portuguese and Russian interface (contract 339)
 
 - **`i18n/README.md`**: the interface catalogues are now `en`, `de`, `es`, `fr`, `hr`, `it`, `ja`, `ko`, `lt`, `ms`,

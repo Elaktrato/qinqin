@@ -1,5 +1,7 @@
 // The server admin area (#367; v0.11.0 design §10 "Server admin", AdminHome board): its sections, their addresses
-// (`/settings?tab=admin&section=…`, so every section can be linked to) and the home's icon grid in three groups.
+// (`/settings?tab=admin&section=…`, so every section can be linked to) and the home's list in six groups, each row
+// with a line saying what its page holds (the designer review of 2026-12-29 replaced the icon grid: tiles without a
+// line made every place a guess).
 // The home shows server totals only: the badges are counts, never a person.
 
 import { t } from '#lib/i18n/index.ts';
@@ -109,29 +111,65 @@ export function adminUserHref(id: number): string {
 	return `/settings?tab=admin&section=user&id=${id}`;
 }
 
-/** The places of the grid: every section but the home, the totals, the log and one account. */
-export type AdminTileId = Exclude<AdminSection, 'home' | 'dashboard' | 'audit' | 'user' | 'user-new'>;
+/** The places of the home's list: every section but the home itself and one account. */
+export type AdminTileId = Exclude<AdminSection, 'home' | 'user' | 'user-new'>;
 
 export interface AdminGroup {
-	id: 'people' | 'server' | 'content';
+	id: 'people' | 'security' | 'content' | 'server' | 'community' | 'maintenance';
 	tiles: AdminTileId[];
 }
 
-/** The home's grid (AdminHome board): People, Server, Content. */
+/** The home's list (the designer review): what an admin comes to do, in six groups. */
 export const ADMIN_GROUPS: readonly AdminGroup[] = [
-	{ id: 'people', tiles: ['users', 'overview', 'roles', 'groups', 'signups'] },
-	{
-		id: 'server',
-		tiles: ['security', 'signin', 'packs', 'languages', 'ai', 'speech', 'email', 'backup', 'updates', 'health']
-	},
-	{ id: 'content', tiles: ['defaults', 'storage', 'reports', 'problems', 'announcements', 'inactivity', 'branding'] }
+	{ id: 'people', tiles: ['users', 'signups', 'groups', 'roles', 'overview'] },
+	{ id: 'security', tiles: ['security', 'signin'] },
+	{ id: 'content', tiles: ['languages', 'packs', 'speech', 'defaults'] },
+	{ id: 'server', tiles: ['email', 'ai', 'branding', 'storage', 'inactivity'] },
+	{ id: 'community', tiles: ['reports', 'problems', 'announcements'] },
+	{ id: 'maintenance', tiles: ['health', 'backup', 'updates', 'audit', 'dashboard'] }
 ];
 
 const GROUP_KEYS = {
 	people: 'admin.home.group.people',
+	security: 'admin.home.group.security',
+	content: 'admin.home.group.content',
 	server: 'admin.home.group.server',
-	content: 'admin.home.group.content'
+	community: 'admin.home.group.community',
+	maintenance: 'admin.home.group.maintenance'
 } as const;
+
+/** Each place's line on the home: what its page holds, in the words an admin searches for. */
+const SUB_KEYS = {
+	users: 'admin.home.sub.users',
+	signups: 'admin.home.sub.signups',
+	groups: 'admin.home.sub.groups',
+	roles: 'admin.home.sub.roles',
+	overview: 'admin.home.sub.overview',
+	security: 'admin.home.sub.security',
+	signin: 'admin.home.sub.signin',
+	languages: 'admin.home.sub.languages',
+	packs: 'admin.home.sub.packs',
+	speech: 'admin.home.sub.speech',
+	defaults: 'admin.home.sub.defaults',
+	email: 'admin.home.sub.email',
+	ai: 'admin.home.sub.ai',
+	branding: 'admin.home.sub.branding',
+	storage: 'admin.home.sub.storage',
+	inactivity: 'admin.home.sub.inactivity',
+	reports: 'admin.home.sub.reports',
+	problems: 'admin.home.sub.problems',
+	announcements: 'admin.home.sub.announcements',
+	health: 'admin.home.sub.health',
+	backup: 'admin.home.sub.backup',
+	updates: 'admin.home.sub.updates',
+	audit: 'admin.home.sub.audit',
+	dashboard: 'admin.home.sub.dashboard'
+} as const;
+
+/** adminSectionSub: the line under a place's row (its page's contents), for the home and for Search settings. */
+export function adminSectionSub(id: AdminTileId): string {
+	return t(SUB_KEYS[id]);
+}
 
 const ICONS: Readonly<Record<AdminTileId, IconName>> = {
 	users: 'community',
@@ -155,7 +193,9 @@ const ICONS: Readonly<Record<AdminTileId, IconName>> = {
 	problems: 'alert',
 	announcements: 'announce',
 	inactivity: 'user-off',
-	branding: 'palette'
+	branding: 'palette',
+	audit: 'log',
+	dashboard: 'stats'
 };
 
 /** The server's totals the home shows (DashboardAnswer, docs/contracts/dashboard/): counts only. */
@@ -174,6 +214,7 @@ export interface AdminTotals {
 export interface AdminTile {
 	id: AdminTileId;
 	label: string;
+	sub: string;
 	icon: IconName;
 	href: string;
 	badge?: string;
@@ -227,6 +268,7 @@ export function adminTiles(totals: AdminTotals | null): AdminTileGroup[] {
 		tiles: g.tiles.map((id) => ({
 			id,
 			label: ADMIN_SECTION_LABELS[id],
+			sub: adminSectionSub(id),
 			icon: ICONS[id],
 			href: adminSectionHref(id),
 			...(totals ? badgeOf(id, totals) : {})

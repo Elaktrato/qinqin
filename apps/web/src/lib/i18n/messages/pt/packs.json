@@ -65,7 +65,7 @@
 	"packs.error.uninstall": "Não foi possível desinstalar o pacote.",
 	"packs.installed": "Pacote {name} instalado: {summary}.",
 	"packs.installedDone": "concluído",
-	"packs.intro": "Dicionários, listas de frequência, listas de níveis, frases e lições de gramática instalados neste servidor. As licenças são mostradas tal como cada pacote as indica; o qinqin não as verifica. Um zip de dicionário Yomitan pode ser carregado tal como está: fica como cópia própria deste servidor.",
+	"packs.intro": "Dados que todos neste servidor podem usar. As licenças são indicadas como cada pacote as declara; o qinqin não as verifica. Um zip de dicionário Yomitan pode ser carregado tal como está.",
 	"packs.languages.cards": "{count, plural, one {# cartão} many {# de cartões} other {# cartões}}",
 	"packs.languages.failed": "A instalação de {language} parou a meio; o registo do servidor indica o motivo. Tente novamente.",
 	"packs.languages.install": "Instalar",
