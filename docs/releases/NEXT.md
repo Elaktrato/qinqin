@@ -11,3 +11,4 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 - The French and Italian grammar lessons explained in English no longer compare sounds and grammar with German; where
   a comparison helps, they use English. The lessons explained in German keep their German comparisons.
+- The English word levels have the same short name as the other languages' levels: "English levels (estimated)".
