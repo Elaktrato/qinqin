@@ -131,7 +131,7 @@
 	"apiError.notEnabled": "La validation en deux étapes par application d’authentification n’est pas activée.",
 	"apiError.notFound": "Introuvable. Cet élément a peut-être été supprimé.",
 	"apiError.notImplemented": "Ceci n’est pas disponible ici.",
-	"apiError.nothingToSeed": "Aucun pack n’a besoin d’un nouveau seed.",
+	"apiError.nothingToSeed": "Aucun pack n’a besoin d’un nouveau remplissage initial.",
 	"apiError.nothingToVerify": "Ce compte n’a aucune adresse e-mail non vérifiée.",
 	"apiError.ocrFailed": "La lecture hors connexion a échoué sur cette photo.",
 	"apiError.ocrLanguageMissing": "La lecture hors connexion n’a pas de modèle pour cette langue.",

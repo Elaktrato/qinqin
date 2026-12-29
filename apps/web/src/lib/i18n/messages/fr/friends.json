@@ -12,7 +12,7 @@
 	"friends.error.action": "Cela n’a pas fonctionné. Réessayez.",
 	"friends.goal.accept": "Accepter",
 	"friends.goal.barNamed": "Objectif commun avec {name}",
-	"friends.goal.days": "{done} sur {of} jours",
+	"friends.goal.days": "Jours : {done} sur {of}",
 	"friends.goal.decline": "Refuser",
 	"friends.goal.end": "Arrêter l’objectif commun",
 	"friends.goal.endNamed": "Arrêter l’objectif commun avec {name}",
@@ -28,7 +28,7 @@
 	"friends.goal.propose": "Proposer",
 	"friends.goal.proposeNamed": "Proposer un objectif commun à {name}",
 	"friends.goal.proposeOne": "Proposer un objectif commun",
-	"friends.goal.proposed": "Vous avez proposé {minutes} minutes par jour cette semaine. En attente de {name}.",
+	"friends.goal.proposed": "Vous avez proposé {minutes} minutes par jour cette semaine. {name} doit encore répondre.",
 	"friends.goal.saved": "Objectif commun avec {name} enregistré.",
 	"friends.goal.sent": "Proposé à {names}.",
 	"friends.goal.sheetTitle": "Un objectif commun",
@@ -38,7 +38,7 @@
 	"friends.list.none": "Pas encore d’amis.",
 	"friends.list.nothingShared": "{name} ne partage encore rien.",
 	"friends.list.title": "Vos amis",
-	"friends.muted": "Clins d’œil de {name} désactivés.",
+	"friends.muted": "Clins d’œil désactivés pour {name}.",
 	"friends.nudge.sent": "Envoyé à {name}.",
 	"friends.nudge.studyTogether": "On étudie ensemble ?",
 	"friends.nudges.close": "Fermer",
@@ -68,7 +68,7 @@
 	"friends.shared.courseLevel": "{course} · {section} (niveau {level})",
 	"friends.shared.goal": "En {language} : {amount} sur {target}",
 	"friends.shared.goalMet": "{line}, atteint",
-	"friends.shared.goalMinutes": "En {language} : {amount} minutes sur {target}",
+	"friends.shared.goalMinutes": "Minutes en {language} : {amount} sur {target}",
 	"friends.shared.noCourse": "Pas encore de cours.",
 	"friends.shared.noGoal": "Pas d’objectif aujourd’hui.",
 	"friends.shared.streak": "{count, plural, one {# jour d’affilée} many {# de jours d’affilée} other {# jours d’affilée}}",
@@ -81,5 +81,5 @@
 	"friends.sharing.profile": "Qui voit quoi sur votre profil",
 	"friends.sharing.see": "Ce que vos amis voient",
 	"friends.title": "Amis",
-	"friends.unmuted": "Les clins d’œil de {name} sont réactivés."
+	"friends.unmuted": "Clins d’œil réactivés pour {name}."
 }

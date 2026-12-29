@@ -415,7 +415,7 @@
 	"study.sched.saveFailed": "Impossibile salvare.",
 	"study.sched.title": "Pianificazione",
 	"study.sched.undoNoop": "Nel frattempo i parametri sono stati modificati altrove, quindi «Annulla» non ha avuto effetto.",
-	"study.sched.useDefaults": "Usa i predefiniti",
+	"study.sched.useDefaults": "Usa i valori predefiniti",
 	"study.sched.withReviews": "{count, plural, one {{label} · # ripasso} many {{label} · # di ripassi} other {{label} · # ripassi}}",
 	"study.sched.workspaceChanged": "Lo spazio di lavoro è cambiato. Ottimizza di nuovo.",
 	"study.session.again": "Ripetizione {n} di {max}",

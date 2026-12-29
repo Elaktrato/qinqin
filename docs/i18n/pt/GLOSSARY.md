@@ -234,3 +234,18 @@ Variants: chinês simplificado / tradicional, português europeu, português do 
 ## Settled during drafting
 
 Terms settled by the translators and reviewers go here.
+
+| English | Portuguese | Reason |
+|---|---|---|
+| Settings paths in prose | the real screen titles of `settings.screens.*`: «Definições → Conta», «Definições → Dicionários e pacotes», «Definições → Teclado e consulta», «Definições → Privacidade e pessoas bloqueadas», «Definições → Aspeto e disposição → Leitura mais fácil», «Definições → Admin do servidor → E-mail» | a path must match the labels on screen, even where the English quotes an old name |
+| Flashcards screen / Progress screen in paths | «Cartões de memorização → …» (`flashcards.title.flashcards`); «Progresso → A sua semana», «Progresso → Metas» | real labels; English "Stats, Week" is stale |
+| quotes inside running text | «…» everywhere, also around quoted English notes (sources) and in `journalShare.correction.line` | glossary typography; no curly “…” at the top level |
+| `many` with `{n}`/`{total}`/`{planned}` + noun | "{n} de revisões", "{total} de caracteres", "# de semanas" | same rule as `#` + noun; `many` without a following noun ("# selecionadas", "# novas") copies `other` |
+| email | e-mail (also "endereço de e-mail") | Portuguese spelling; "email" only inside literal English UI or OAuth scope names |
+| group admins (prose) | quem administra o grupo / a administração do grupo | gender-neutral; "Admin do grupo" stays only as a role label, chip or count |
+| participle agreeing with an argument | put a noun first or the argument after a colon: "Palavra removida: {word}", "Removido do caderno: {item}.", "Tarefa «{title}» marcada como concluída.", trigger «por agendamento» | the argument's gender is unknown |
+| report (wrong picture, wrong AI example) | comunicar, a comunicação: «Comunicar imagem errada», «Comunicar erro», "comunicações de imagens erradas" | a content-quality problem, like «Comunicar um problema»; «Denunciar»/denúncia stays for people and shared content (moderation) |
+| recall (stats metric) | a retenção («Retenção, últimos 30 dias», «Retenção por tipo de cartão») | one term for the metric; "memorização" only in «Cartões de memorização» |
+| end / start a study session | Terminar a sessão de estudo / começar a sessão de estudo | «Terminar sessão» / «Iniciar sessão» are sign-out / sign-in |
+| badge (achievement) / level badge (chip) | o emblema / o indicador de nível | "etiqueta" is reserved for tags |
+| accent colour | a cor de destaque («Cor de destaque {name}») | one term in Appearance, theme editor, packs and branding |

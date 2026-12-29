@@ -219,3 +219,22 @@ message, not when it comes from `{language}`). Variants: chinois simplifié / ch
 ## Settled during drafting
 
 Terms settled by the translators and reviewers go here.
+
+| English | French | Reason |
+|---|---|---|
+| Activity log / audit log (admin section) | « Journal d’activité » everywhere, prose included | one name for the section `admin.section.audit`; « journal d’audit » dropped |
+| Health check (admin section) / Health (page title) | « Vérification de l’état » / « État » | prose about the page quotes the section label |
+| setting (a value you choose), feature switch | le paramètre | matches « Paramètres »; never « réglage » |
+| signed in (status) | « session ouverte », « connexion réussie » | no participle agreeing with a person |
+| Offline reading (OCR) | la lecture hors connexion ; button « Lire hors connexion » | not « reconnaissance hors connexion » |
+| Backup (admin section) | « Sauvegardes » (plural) | the real section label |
+| tenant (Microsoft) | le locataire | Microsoft’s own French term |
+| seed (pack seed) | le remplissage initial (the command `qinqin seed` stays) | no anglicism in prose |
+| « {a} of {b} <noun> » | label first: « Mots : {a} sur {b} », or noun after the last number inside a plural on it | « 1 révisions sur 80 » breaks agreement |
+| Scripts (trainer) in prose | « Écritures » / l’entraînement aux écritures | « entraîneur » reads as a coach |
+| Goal streak | la série d’objectifs atteints | « série d’objectifs » reads as a series of goals |
+| Admin → X / Server admin → X | « Paramètres → Administration du serveur → X » | the real path from Settings |
+| « of {name} » before a free argument | colon (« Rôle : {name} »), « pour {name} », or a noun (« la table {table} », « le fournisseur {name} ») | « de » cannot elide before an argument |
+| regenerate | régénérer | spelling, not « regénérer » |
+| accent (theme colour) in prose | la couleur d’accent ; short labels may keep « Accent » | « accent » alone reads as a diacritic |
+| stage (in prose) | l’étape | as stats.map.legend « Étapes »; not « stade » |

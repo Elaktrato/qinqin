@@ -112,7 +112,7 @@
 	"milestones.title.challengesCompleted": "{count, plural, one {Пройдено {n} испытание} few {Пройдено {n} испытания} many {Пройдено {n} испытаний} other {Пройдено {n} испытания}}",
 	"milestones.title.challengesJoined": "{count, plural, one {Принято {n} испытание} few {Принято {n} испытания} many {Принято {n} испытаний} other {Принято {n} испытания}}",
 	"milestones.title.charactersLearned": "{count, plural, one {Выучен {n} иероглиф} few {Выучено {n} иероглифа} many {Выучено {n} иероглифов} other {Выучено {n} иероглифа}}",
-	"milestones.title.clapsReceived": "{count, plural, one {Аплодисменты: {n}} few {Аплодисменты: {n}} many {Аплодисменты: {n}} other {Аплодисменты: {n}}}",
+	"milestones.title.clapsReceived": "{count, plural, one {Аплодисментов: {n}} few {Аплодисментов: {n}} many {Аплодисментов: {n}} other {Аплодисментов: {n}}}",
 	"milestones.title.comeback": "Возвращение",
 	"milestones.title.courseCharacters": "{count, plural, one {{n} иероглиф курса} few {{n} иероглифа курса} many {{n} иероглифов курса} other {{n} иероглифа курса}}",
 	"milestones.title.courseGraduated": "Курс пройден: {course}",

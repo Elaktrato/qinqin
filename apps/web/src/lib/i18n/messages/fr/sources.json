@@ -69,7 +69,7 @@
 	"sources.features.lede": "Contenus que les fonctionnalités de l’application incluent ou récupèrent, tels que chaque fonctionnalité les déclare.",
 	"sources.features.sources": "Sources : {name}",
 	"sources.features.title": "Fonctionnalités",
-	"sources.fonts.modified": "{name} : version modifiée (sous-ensemble, renommée) de {original}",
+	"sources.fonts.modified": "{name} : version modifiée (sous-ensemble, renommée) de la police {original}",
 	"sources.fonts.notice": "Le texte chinois et japonais utilise les packs hanzi et kanji présentés ici lorsqu’ils sont installés, sinon les polices de votre appareil. Chacun d’eux est une version modifiée de la police qu’il nomme, découpée en tranches et renommée comme l’exige sa licence ; le serveur n’envoie que les tranches dont une page a besoin.",
 	"sources.fonts.readingNotice": "Les polices de lecture pour le texte latin (« Paramètres → Apparence et disposition → Lecture facilitée ») sont les fichiers d’origine de leurs auteurs, non modifiés, et gardent leur nom.",
 	"sources.fonts.title": "Polices",

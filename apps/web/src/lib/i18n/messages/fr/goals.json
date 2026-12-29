@@ -46,6 +46,6 @@
 	"goals.status.reached": "Objectif atteint",
 	"goals.status.unavailable": "L’activité de cet objectif n’est plus comptée",
 	"goals.status.vacation": "En vacances – objectif en pause",
-	"goals.streak.capped": "Série d’objectifs : {count} jours et plus",
-	"goals.streak.days": "{count, plural, one {Série d’objectifs : # jour} many {Série d’objectifs : # de jours} other {Série d’objectifs : # jours}}"
+	"goals.streak.capped": "Série d’objectifs atteints : {count} jours et plus",
+	"goals.streak.days": "{count, plural, one {Série d’objectifs atteints : # jour} many {Série d’objectifs atteints : # de jours} other {Série d’objectifs atteints : # jours}}"
 }

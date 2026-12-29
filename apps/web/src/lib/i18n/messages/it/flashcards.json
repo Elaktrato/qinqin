@@ -653,7 +653,7 @@
 	"flashcards.starter.addedKnown": "{count, plural, one {{text}; # che conosci è stata saltata} many {{text}; # che conosci sono state saltate} other {{text}; # che conosci sono state saltate}}",
 	"flashcards.starter.credit": "Da {pack} · {licence}",
 	"flashcards.starter.group": "Mazzi di base · {name}",
-	"flashcards.starter.knownSkipped": "{count, plural, one {# parola nota saltata} many {# di parole note saltate} other {# parole note saltate}}",
+	"flashcards.starter.knownSkipped": "{count, plural, one {# parola conosciuta saltata} many {# di parole conosciute saltate} other {# parole conosciute saltate}}",
 	"flashcards.starter.loadFailed": "Impossibile caricare i mazzi di base.",
 	"flashcards.starter.new.hanzi": "Novità: ora con gli hanzi",
 	"flashcards.starter.new.kana": "Novità: ora con gli hiragana",

@@ -41,7 +41,7 @@
 	"packs.contrast.color.text": "Testo",
 	"packs.contrast.failing": "{count, plural, one {# controllo è sotto il minimo.} many {# di controlli sono sotto il minimo.} other {# controlli sono sotto il minimo.}}",
 	"packs.contrast.familyName": "{family} {name}",
-	"packs.contrast.note": "Il pacchetto si può comunque installare: il contrasto viene segnalato, non imposto; gli accenti sotto 3:1 non vengono proposti nella scelta dell'accento, e il testo di errore e quello secondario sotto 4,5:1 vengono mostrati nel colore del testo.",
+	"packs.contrast.note": "Il pacchetto si può comunque installare: il contrasto viene segnalato, non imposto; i colori di accento sotto 3:1 non vengono proposti nella scelta del colore di accento, e il testo di errore e quello secondario sotto 4,5:1 vengono mostrati nel colore del testo.",
 	"packs.contrast.pair": "{fg} su {bg}",
 	"packs.contrast.pass": "Superato",
 	"packs.contrast.ratio": "{ratio}:1",

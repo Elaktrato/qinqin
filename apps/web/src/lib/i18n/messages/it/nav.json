@@ -5,7 +5,7 @@
 	"nav.bar.edit": "Modifica la barra",
 	"nav.bell": "Notifiche",
 	"nav.bell.new": "{count, plural, one {Notifiche, # nuova} many {Notifiche, # nuove} other {Notifiche, # nuove}}",
-	"nav.brand.home": "{app}, home",
+	"nav.brand.home": "{app}, Home",
 	"nav.brand.signIn": "{app}, accedi",
 	"nav.brand.signInTitle": "{app} – accedi",
 	"nav.community": "Community",

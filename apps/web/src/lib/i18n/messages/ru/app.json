@@ -139,7 +139,7 @@
 	"app.setup.modes.ai.sub": "Исправления, собеседник, примеры предложений и голоса от ИИ. Если выключить, всё это скроется; включить снова можно в настройках.",
 	"app.setup.modes.ai.title": "Использовать функции ИИ",
 	"app.setup.modes.card.cloze": "Заполнить пропуск в предложении",
-	"app.setup.modes.card.dictation": "Услышать слово и напечатать",
+	"app.setup.modes.card.dictation": "Услышать слово и ввести его",
 	"app.setup.modes.card.listening": "Услышать слово и вспомнить значение",
 	"app.setup.modes.card.reverse": "Увидеть значение и вспомнить слово",
 	"app.setup.modes.card.speaking": "Произнести слово и сравнить",

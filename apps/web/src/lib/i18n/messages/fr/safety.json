@@ -45,7 +45,7 @@
 	"safety.queue.reporterGone": "par un compte supprimé",
 	"safety.queue.statusLabel": "Signalements par état",
 	"safety.queue.suspendTitle": "Bloquer le compte « {name} » ?",
-	"safety.queue.suspendWhat": "La personne est déconnectée partout et ne peut plus se connecter tant qu’un admin n’a pas débloqué le compte (« Administration du serveur → Comptes »).",
+	"safety.queue.suspendWhat": "La personne est déconnectée partout et ne peut plus se connecter tant qu’un admin n’a pas débloqué le compte (« Paramètres → Administration du serveur → Comptes »).",
 	"safety.queue.title": "Signalements",
 	"safety.queue.warnTitle": "Avertir {name}",
 	"safety.queue.warnWhat": "La personne voit une seule fois le motif et votre message, envoyés au nom de la modération. Elle ne voit jamais qui a fait le signalement.",

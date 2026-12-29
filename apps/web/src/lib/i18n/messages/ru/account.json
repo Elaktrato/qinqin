@@ -177,7 +177,7 @@
 	"account.passkeys.defaultName": "{browser} ({platform})",
 	"account.passkeys.defaultNameBare": "Ключ доступа",
 	"account.passkeys.failed": "Не получилось. Попробуйте ещё раз.",
-	"account.passkeys.intro": "Ключ доступа позволяет входить по отпечатку пальца, лицу или PIN-коду устройства вместо пароля. Он также засчитывается как второй этап двухэтапного входа.",
+	"account.passkeys.intro": "Ключ доступа позволяет входить по отпечатку пальца, распознаванию лица или PIN-коду устройства вместо пароля. Он также засчитывается как второй этап двухэтапного входа.",
 	"account.passkeys.kind.device": "Только на одном устройстве",
 	"account.passkeys.kind.synced": "Синхронизируемый ключ доступа",
 	"account.passkeys.lastUsed": "Последнее использование: {when}",

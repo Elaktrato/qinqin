@@ -219,7 +219,7 @@
 	"practice.exam.report.ofMax": "{score} sur {max}",
 	"practice.exam.report.onTrack": "En bonne voie · {score} / {max}",
 	"practice.exam.report.partRight": "{right} sur {total} justes",
-	"practice.exam.report.points": "{score} points sur {max}",
+	"practice.exam.report.points": "Points : {score} sur {max}",
 	"practice.exam.report.print": "Imprimer ou enregistrer en PDF",
 	"practice.exam.report.printLong": "Imprimer ou enregistrer en PDF",
 	"practice.exam.report.reading": "Lecture",

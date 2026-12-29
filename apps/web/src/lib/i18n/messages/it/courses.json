@@ -207,7 +207,7 @@
 	"courses.summary.passed": "Superato",
 	"courses.summary.saveFailed": "Impossibile salvare questa lezione.",
 	"courses.summary.score": "{score} su {total} giuste al primo tentativo",
-	"courses.summary.skipped": "Tutto ciò che precede questo punto ora è completato. Le sue parole sono segnate come già note; puoi aggiungerle come schede dalla pagina del corso.",
+	"courses.summary.skipped": "Tutto ciò che precede questo punto ora è completato. Le sue parole sono segnate come già conosciute; puoi aggiungerle come schede dalla pagina del corso.",
 	"courses.summary.stoppedEarly": "L'esame si è fermato prima: il risultato era già chiaro.",
 	"courses.summary.testScore": "{score} su {total} giuste",
 	"courses.summary.tryAgain": "Riprova"

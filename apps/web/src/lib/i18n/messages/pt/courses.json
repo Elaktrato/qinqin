@@ -60,7 +60,7 @@
 	"courses.overview.progress": "{total, plural, one {{done} de # unidade concluída} many {{done} de # de unidades concluídas} other {{done} de # unidades concluídas}}",
 	"courses.overview.special": "Cursos especializados",
 	"courses.overview.start": "Começar",
-	"courses.page.checksSkipped": "{count, plural, one {{n} verificação de audição desta lição foi omitida: precisa de uma voz para esta língua, neste dispositivo ou a voz de IA.} many {{n} verificações de audição desta lição foram omitidas: precisam de uma voz para esta língua, neste dispositivo ou a voz de IA.} other {{n} verificações de audição desta lição foram omitidas: precisam de uma voz para esta língua, neste dispositivo ou a voz de IA.}}",
+	"courses.page.checksSkipped": "{count, plural, one {{n} verificação de audição desta lição foi omitida: precisa de uma voz para esta língua, neste dispositivo ou a voz de IA.} many {{n} de verificações de audição desta lição foram omitidas: precisam de uma voz para esta língua, neste dispositivo ou a voz de IA.} other {{n} verificações de audição desta lição foram omitidas: precisam de uma voz para esta língua, neste dispositivo ou a voz de IA.}}",
 	"courses.page.count": "Página {n} de {of}",
 	"courses.page.play": "Ouvir",
 	"courses.phrasebook.about": "Frases úteis para viagens, por situação, também offline.",

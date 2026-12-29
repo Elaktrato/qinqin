@@ -10,7 +10,7 @@
 	"search.cappedReading": "Só foram verificados os primeiros {count} resultados do dicionário para esta leitura. Escreva mais da palavra para encontrar outros.",
 	"search.coverage.noDictionary": "Não há nenhum dicionário instalado para {language}. Peça à administração deste servidor que instale um.",
 	"search.coverage.noDictionaryAdmin": "Não há nenhum dicionário instalado para {language}. Instale um em «Definições → Dicionários e pacotes».",
-	"search.coverage.noLevels": "Não há listas de níveis para {language}: as etiquetas e os filtros de nível não estão disponíveis.",
+	"search.coverage.noLevels": "Não há listas de níveis para {language}: os indicadores e os filtros de nível não estão disponíveis.",
 	"search.detail": "Entrada selecionada",
 	"search.draw.intro": "Desenhe o carácter no painel, por qualquer ordem dos traços. Toque numa correspondência para abrir a respetiva entrada.",
 	"search.draw.title": "Desenhar um carácter",

@@ -222,3 +222,28 @@ words with a period in a button ("Настр." is never used); find a shorter wo
 ## Settled during drafting
 
 Terms settled by the translators and reviewers go here.
+
+| English | Russian | Reason |
+|---|---|---|
+| Practice drill titles (Look-alike characters, Counter readings, Separable verbs, Verb forms) | «Похожие иероглифы», «Чтения счётных суффиксов», «Глаголы с отделяемой приставкой», «Формы глаголов» | Practice titles and activity source labels are the same English; one Russian each (character = иероглиф; readings plural; the grammatical term) |
+| Activity log / audit log (admin) | журнал аудита (section «Журнал аудита») | Glossary term; the admin section and every mention agree |
+| reader key (problem reports) | ключ для чтения | Never «ключ чтения» or «ключ читалки» (Читалка is the Reader) |
+| face (passkey prompt) | распознавание лица | The device asks for face recognition, not «лицо» |
+| General (default deck) | «Основная», in prose колода «Основная» (never declined) | «Общая» clashes with общая колода = shared deck |
+| Romanisation | латинизация («Латинизация») | Settings title; «латиница» only for the Latin script (fonts, spacing) |
+| Listen hands-free | «Слушать на ходу» | One label for the page and the button |
+| AI key / API key | «ключ ИИ» where the English says AI key; «API-ключ» for the provider's API key field and where the English says API key | Follows the English, which keeps both |
+| Colon counts | genitive plural before the colon: «Ошибок: {count}», «Уроков: {amount} из {target}», «Аплодисментов: {n}» | Count label pattern; stage names as category labels («Новые: {count}») stay |
+| Section names quoted in text | exactly the label: «Резервные копии», «Доступно для установки», «Администрирование сервера → …» | Paths and quotes match the real screen labels |
+| download (server/app fetching files) | скачивать / скачивание | upload = загружать; «Загрузка…» only for loading or uploads |
+| typing the answer | «Введите …» / «ввести» | Never «напечатайте» |
+| Saved per workspace. | «Настройки сохраняются отдельно для каждой рабочей области.» | The bare «Сохраняется…» has no subject |
+| Read with AI (journal photo) / Offline reading (OCR) | «Распознать с ИИ» / «офлайн-распознавание», «Распознать офлайн» | Photos are recognised, not read |
+| cheer (social) | «Подбодрить», noun подбадривание | «поддержка» is taken by upvotes |
+| Review ahead / cram | «Повторение заранее» / «Интенсив» | Never «опережающее повторение» |
+| I'm not sure (self-assessment answer) | «Сомневаюсь» | «Не уверен» is gendered |
+| Reset to default | «Сбросить настройки», «вернуть … по умолчанию», «восстановлены настройки по умолчанию» | «до умолчания» is colloquial |
+| instance (server) | сервер, на своём сервере | «экземпляр» is unclear to users |
+| Tones (card type) | «Тоны» | Card type name as in the study session |
+| daily goal | дневная цель | Never «цель дня» |
+| online / offline in prose | «когда появится (будет) подключение к интернету» | Not «когда вы будете онлайн», «откройте онлайн» |

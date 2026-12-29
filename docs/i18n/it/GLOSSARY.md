@@ -221,3 +221,19 @@ lituano, malese, inglese, italiano, francese, croato. Capitalised only at the st
 ## Settled during drafting
 
 Terms settled by the translators and reviewers go here.
+
+| English | Italiano | Reason |
+|---|---|---|
+| Activity log / audit log (admin section) | il registro attività | the section label (admin.section.audit) is "Activity log"; every mention follows it, replacing "registro di controllo" in the table above |
+| known (word state) | conosciuta / conosciute (word, entry), conosciuto (level, "tutto") | "nota/note" collides with nota = note; ring label Conosciuta |
+| defaults (bare noun) | i valori predefiniti / le impostazioni predefinite | never "i predefiniti", "al predefinito"; "Reset to default" = Ripristina le impostazioni predefinite |
+| moderators (in prose) | la moderazione | gender-neutral function rule |
+| Home (the screen) in running text | Home, capitalised | matches nav.home; "Modifica la Home", "nella Home" |
+| accent (theme colour) | il colore di accento | bare "accento" reads as diacritic or pitch accent; also "Colore di accento: {slot}" (not "Colore principale", not "Colori di risalto") |
+| Word Salad card in prose | la scheda «Insalata di parole» | the card type (study.cardType.sentence); «Componi la frase» is only the session task |
+| Script practice (widget) | Sistemi di scrittura | same as scripts.title; "Esercizi di scrittura" reads as the Writing card |
+| grade and mode names in running text | «Ripeti», «Anticipa i ripassi», «Ripasso intensivo» | caporali like every other button name |
+| recall (stats label) | Memoria | kept as drafted everywhere (stats, flashcards, entry) |
+| Settings → Server admin path | «Impostazioni → Amministrazione del server → …» | the real screen title (settings.screens.admin) |
+| Changing… (status) | Modifica in corso… | bare "Modifica…" reads as the Edit button |
+| pack review screen | «Controlla prima di installare» / il controllo | packs.review.title; not "verifica" |

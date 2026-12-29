@@ -45,7 +45,7 @@
 	"widgets.forecast.loadFailed": "Impossible de charger les prévisions.",
 	"widgets.forecast.open": "Ouvrir les prévisions",
 	"widgets.forecast.title": "Prévisions des révisions",
-	"widgets.goal.description": "La progression du jour vers vos objectifs quotidiens et la série d’objectifs.",
+	"widgets.goal.description": "La progression du jour vers vos objectifs quotidiens et la série d’objectifs atteints.",
 	"widgets.goal.edit": "Modifier l’objectif",
 	"widgets.goal.loadFailed": "Impossible de charger votre objectif quotidien.",
 	"widgets.goal.loading": "Chargement de votre objectif quotidien…",

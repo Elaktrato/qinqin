@@ -33,7 +33,7 @@
 	"app.firstRun.saved.localNetwork": "{address} est sur votre réseau local. Android ne permet à qinqin de le joindre qu’avec votre autorisation.",
 	"app.firstRun.saved.notQinqin": "{address} répond, mais pas comme un serveur qinqin (page d’erreur, de connexion ou provisoire). Réessayez, ou changez de serveur.",
 	"app.firstRun.saved.timeout": "{address} n’a pas répondu à temps.",
-	"app.firstRun.saved.tls": "Ce téléphone ne fait pas confiance au certificat de {address}.",
+	"app.firstRun.saved.tls": "Ce téléphone ne fait pas confiance au certificat du serveur {address}.",
 	"app.firstRun.saved.unreachable": "Impossible de joindre {address}. Le serveur est peut-être hors ligne, ou votre téléphone.",
 	"app.firstRun.saved.webview": "Android System WebView est trop ancien sur ce téléphone pour ouvrir {address} en toute sécurité. Mettez à jour Android System WebView (Play Store), puis réessayez.",
 	"app.firstRun.secure": "Connexion sécurisée",

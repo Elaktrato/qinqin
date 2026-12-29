@@ -148,7 +148,7 @@
 	"stats.overview.knownNone": "Aucun mot connu pour l’instant",
 	"stats.overview.knownNow": "{count, plural, one {Actuellement : # mot connu} many {Actuellement : # de mots connus} other {Actuellement : # mots connus}}",
 	"stats.overview.knownWeek": "{count, plural, one {Semaine du {day} : # mot connu} many {Semaine du {day} : # de mots connus} other {Semaine du {day} : # mots connus}}",
-	"stats.overview.monthGoal": "Objectif atteint : {done} jours sur {of}",
+	"stats.overview.monthGoal": "Objectif atteint : {done} sur {of} jours",
 	"stats.overview.monthLabel": "{month} : {line}",
 	"stats.overview.monthLink": "{line} · paliers",
 	"stats.overview.monthStudied": "Jours d’étude : {done} sur {of}",
