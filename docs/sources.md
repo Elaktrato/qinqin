@@ -132,6 +132,11 @@ unverified facts marked unverified) must stay the same in both places.
   `plugins/data/zh-grammar-ko`, with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`), the Korean text **written by an AI
   model and reviewed in five rounds by agents acting as Korean-speaking teachers of Chinese, not by a person**; CC BY-SA
   4.0, same credit, the same use of the HSK grammar outline as a topic index only.
+  **Gramática china explicada en español (HSK 1–9)** (`zh-grammar-es`) (type `grammar`; bundled; #766): the same
+  lessons explained in Spanish (Spain) for Spanish speakers (`translationOf` `zh-grammar`, `plugins/data/zh-grammar-es`,
+  with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`), the Spanish text **written by an AI model and reviewed in five
+  rounds by agents acting as Spanish-speaking teachers of Chinese, not by a person**; CC BY-SA 4.0, same credit, the
+  same use of the HSK grammar outline as a topic index only.
 - **Japanese grammar (≈ JLPT levels)** (`ja-grammar`, type `grammar`; bundled):
   grammar lessons in five levels (≈ N5 to N1), each grammar point taught with
   4–8 example sentences, kana readings, translations and exercise answers,

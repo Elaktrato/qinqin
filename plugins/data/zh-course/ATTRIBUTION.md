@@ -25,7 +25,7 @@ format: `docs/contracts/courses/README.md`).
 - The characters a unit introduces are characters of the `hsk-chars` list, levels 1–4 (a plain list of
   characters, the same caveat). Which unit introduces which character is the project's choice.
 - The grammar points are lesson ids of the bundled `zh-grammar` pack (CC BY-SA 4.0, the project's own).
-  `grammarLanguages` names `zh-grammar-de`, `zh-grammar-hr`, `zh-grammar-ja` and `zh-grammar-ko`, the same lessons explained in German, Croatian, Japanese and Korean, which a German, Croatian, Japanese or Korean interface shows when it is installed.
+  `grammarLanguages` names `zh-grammar-de`, `zh-grammar-hr`, `zh-grammar-ja`, `zh-grammar-ko` and `zh-grammar-es`, the same lessons explained in German, Croatian, Japanese, Korean and Spanish, which a German, Croatian, Japanese, Korean or Spanish interface shows when it is installed.
 - The levels are estimates ("≈ HSK 1"), not official HSK levels.
 
 ## Conventions
