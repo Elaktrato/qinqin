@@ -8,6 +8,7 @@
 	// outside the region. No animation, no sound.
 	import Button from '#lib/ui/Button.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
+	import HomePrompt from '#lib/home/HomePrompt.svelte';
 	import type { MilestonesView } from './loadMilestones';
 	import { MILESTONE_TEXT, cardHeading, moreText, statusText, titleWithDay } from './milestoneText';
 
@@ -19,9 +20,11 @@
 		locale?: string;
 		/** The summary's "See all" link into Stats → Week; false while Stats is switched off (#295). */
 		historyLink?: boolean;
+		/** Home's one prompt line (design review 2026-12-29): the heading, the newest milestone, See all and a ✕. */
+		compact?: boolean;
 	}
 
-	let { view, ondismiss, headingLevel = 2, locale, historyLink = true }: Props = $props();
+	let { view, ondismiss, headingLevel = 2, locale, historyLink = true, compact = false }: Props = $props();
 
 	const headingId = $props.id();
 	const plan = $derived(view?.plan ?? { kind: 'none' as const });
@@ -31,6 +34,15 @@
 	function line(id: string, day: string): string {
 		return titleWithDay(view?.titles.get(id) ?? id, day, locale);
 	}
+
+	/** The compact line: the newest milestone with its day, and how many more there are. */
+	const compactText = $derived.by(() => {
+		const first = named[0];
+		if (first === undefined) return '';
+		const rest = named.length - 1 + (plan.kind === 'summary' ? plan.more : 0);
+		const text = line(first.id, first.day);
+		return rest > 0 ? `${text} · ${moreText(rest, locale)}` : text;
+	});
 
 	function focusPageHeading(): void {
 		const h1 = document.querySelector('h1');
@@ -47,7 +59,19 @@
 </script>
 
 <div class="milestone-status visually-hidden" role="status">{status}</div>
-{#if plan.kind !== 'none'}
+{#if plan.kind !== 'none' && compact}
+	<HomePrompt
+		icon="milestone"
+		testid="milestone-card"
+		{headingLevel}
+		text={compactText}
+		action={historyLink ? { label: MILESTONE_TEXT.seeAll, href: '/stats/milestones', onclick: ondismiss } : undefined}
+		dismissLabel={MILESTONE_TEXT.dismiss}
+		ondismiss={dismiss}
+	>
+		{#snippet title()}{cardHeading(plan, locale)}{/snippet}
+	</HomePrompt>
+{:else if plan.kind !== 'none'}
 	<section class="milestone-card" aria-labelledby={headingId}>
 		<span class="icon" aria-hidden="true"><Icon name="milestone" size="l" /></span>
 		<div class="body">

@@ -56,13 +56,7 @@ describe('toggleWidget', () => {
 
 	it('starts from the default layout when nothing is stored', () => {
 		expect(toggleWidget(null, 'c', true)).toEqual([...DEFAULT_LAYOUT, 'c']);
-		expect(toggleWidget(null, 'activity-heatmap', false)).toEqual([
-			'course-continue',
-			'flashcards-summary',
-			'daily-goal',
-			'study-plan',
-			'weekly-summary'
-		]);
+		expect(toggleWidget(null, 'study-plan', false)).toEqual(['course-continue', 'weekly-summary']);
 	});
 
 	it('keeps unknown ids and collapses duplicates', () => {
@@ -105,13 +99,10 @@ describe('moveWidget', () => {
 
 	it('collapses duplicates and starts from the default', () => {
 		expect(moveWidget(['a', 'b', 'a'], 'b', -1, all)).toEqual(['b', 'a']);
-		expect(moveWidget(null, 'flashcards-summary', -1, [...DEFAULT_LAYOUT])).toEqual([
+		expect(moveWidget(null, 'weekly-summary', -1, [...DEFAULT_LAYOUT])).toEqual([
 			'course-continue',
-			'flashcards-summary',
-			'activity-heatmap',
-			'daily-goal',
-			'study-plan',
-			'weekly-summary'
+			'weekly-summary',
+			'study-plan'
 		]);
 	});
 });
@@ -161,9 +152,10 @@ describe('displayItems', () => {
 	});
 
 	it('uses the default layout for null and skips stats-only widgets', () => {
-		const items = displayItems(null, all, 'zh');
-		expect(items.map((item) => item.widget.id)).toEqual(['activity-heatmap', 'flashcards-summary', 'map']);
-		expect(items.map((item) => item.on)).toEqual([true, true, false]);
+		const week = widget('weekly-summary');
+		const items = displayItems(null, [...all, week], 'zh');
+		expect(items.map((item) => item.widget.id)).toEqual(['weekly-summary', 'activity-heatmap', 'flashcards-summary', 'map']);
+		expect(items.map((item) => item.on)).toEqual([true, false, false, false]);
 	});
 
 	it('marks widgets that do not apply to the language, still on and placed', () => {

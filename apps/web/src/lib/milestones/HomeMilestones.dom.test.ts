@@ -89,7 +89,8 @@ function newContext(current: never): TestContext {
 	return next;
 }
 
-const card = () => document.querySelector('section.milestone-card');
+// Home shows the milestones as its compact prompt line (design review 2026-12-29).
+const card = () => document.querySelector('[data-testid="milestone-card"]');
 
 beforeEach(() => {
 	vi.useFakeTimers({ toFake: ['Date'] });
@@ -154,7 +155,8 @@ describe('HomeMilestones: Hide is remembered for the person', () => {
 		ctx = newContext(WS_B);
 		render(HomeMilestones, { context: ctx.context });
 		await waitFor(() => expect(card()).not.toBeNull());
-		expect(card()?.querySelectorAll('li')).toHaveLength(1);
+		// One milestone: no "and N more".
+		expect(card()?.textContent).not.toMatch(/more/);
 		expect(card()?.textContent).toContain('journal');
 	});
 });

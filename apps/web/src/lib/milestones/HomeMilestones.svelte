@@ -13,6 +13,9 @@
 	import { STATS_ID, featureKnownOff } from '#lib/features/index.ts';
 	import { dismissHomePrompt, loadHomePrompts } from '#lib/home/homePromptsStore.ts';
 
+	/** Whether the milestone line shows (Home holds its other prompt back meanwhile: one at a time). */
+	let { shown = $bindable(false) }: { shown?: boolean } = $props();
+
 	const session = useSession();
 
 	let view = $state.raw<MilestonesView | null>(null);
@@ -68,6 +71,10 @@
 		};
 	});
 
+	$effect(() => {
+		shown = view !== null && view.workspaceId === workspaceId && view.plan.kind !== 'none';
+	});
+
 	function dismiss(): void {
 		const shown = view;
 		if (shown === null || shown.workspaceId !== workspaceId) return;
@@ -78,4 +85,4 @@
 </script>
 
 <!-- Always rendered: the status region must exist before the card's text arrives. -->
-<MilestoneCard {view} ondismiss={dismiss} historyLink={!featureKnownOff(STATS_ID, session.features)} />
+<MilestoneCard {view} compact ondismiss={dismiss} historyLink={!featureKnownOff(STATS_ID, session.features)} />
