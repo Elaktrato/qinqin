@@ -1,14 +1,14 @@
 // Known words (#75, #68): the one predicate the reader's word states, smart
 // readings and starter decks share. An entry is known when the learner
 // marked it ("I know this word", a live known:<entryId> row) or one of its
-// live vocab cards scores at least the threshold (MASTERY_THRESHOLD unless
-// the reader passes its own smartThreshold); learning when it has a live
+// live vocab cards scores at least the threshold (KNOWN_THRESHOLD, the score
+// of a Mature word, unless the reader passes its own smartThreshold); learning when it has a live
 // vocab card; new otherwise. Contracts: docs/contracts/frequency/known.json,
 // docs/contracts/reader/word-states.json.
 //
 // Extend this predicate, never fork it.
 
-import { MASTERY_THRESHOLD, cardScore } from './mastery';
+import { KNOWN_THRESHOLD, cardScore } from './mastery';
 import type { Schedule } from './scheduler';
 import type { StudyCard } from './types';
 
@@ -50,7 +50,7 @@ export function knownIndex(
 }
 
 /** familiarity of one entry; the mark wins over every card and threshold. */
-export function familiarity(entryId: number, index: KnownIndex, threshold: number = MASTERY_THRESHOLD): Familiarity {
+export function familiarity(entryId: number, index: KnownIndex, threshold: number = KNOWN_THRESHOLD): Familiarity {
 	if (index.marks.has(entryId)) return 'known';
 	const score = index.scores.get(entryId);
 	if (score !== undefined && score >= threshold) return 'known';
@@ -58,13 +58,13 @@ export function familiarity(entryId: number, index: KnownIndex, threshold: numbe
 }
 
 /** Whether the learner knows the entry: marked known, or a vocab card at the threshold or above. */
-export function isKnownEntry(entryId: number, index: KnownIndex, threshold: number = MASTERY_THRESHOLD): boolean {
+export function isKnownEntry(entryId: number, index: KnownIndex, threshold: number = KNOWN_THRESHOLD): boolean {
 	return familiarity(entryId, index, threshold) === 'known';
 }
 
 /**
  * knownEntries returns the known entry ids among the cards' entries and the
- * marks, at MASTERY_THRESHOLD. `cards` are the live cards; `scheduleOf`
+ * marks, at KNOWN_THRESHOLD. `cards` are the live cards; `scheduleOf`
  * gives a card's derived schedule (null = never reviewed); `marks` are the
  * live manual marks.
  */

@@ -200,6 +200,23 @@
             ]
           },
           {
+            "id": "a1-demonstratives-8",
+            "text": "Essa mala é tua?",
+            "translation": "Is that bag yours?",
+            "focus": "Essa",
+            "distractors": [
+              "Esse",
+              "Essas",
+              "Isso"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
             "id": "a1-demonstratives-3",
             "text": "Aquela rapariga é a irmã da Sofia.",
             "translation": "That girl over there is Sofia's sister.",
@@ -639,8 +656,8 @@
           },
           {
             "id": "a1-irregular-1-3",
-            "text": "Eu trago o pão e tu trazes o vinho.",
-            "translation": "I'm bringing the bread and you're bringing the wine.",
+            "text": "Eu trago sempre o almoço de casa.",
+            "translation": "I always bring my lunch from home.",
             "focus": "trago",
             "distractors": [
               "trazo",
@@ -986,7 +1003,7 @@
         ],
         "body": [
           "The usual way to talk about the future in spoken Portuguese is ir in the presente (the present tense), vou, vais, vai, vamos, vão, followed by an infinitive: Vou jantar (I'm going to have dinner), Vamos sair (we're going to go out). Only ir changes; the infinitive stays as it is. For the future, no preposition goes between them: vou jantar, not vou a jantar. (Vou a conduzir, 'I'm driving', is a different construction you will meet later.) You use it for plans and intentions, soon or further ahead, and for things that are about to happen: A Sofia vai estudar em Coimbra (Sofia is going to study in Coimbra).",
-          "For a fixed plan or a timetable, the simple presente is also very common, usually with a time word: O comboio para Faro sai amanhã (the train to Faro leaves tomorrow), Amanhã trabalho (I'm working tomorrow). Vamos + infinitive is also how you suggest doing something together: Vamos sair hoje à noite? (Shall we go out tonight?)",
+          "For a fixed plan or a timetable, the simple presente is also very common, usually with a time word: O comboio para Faro sai amanhã às oito (the train to Faro leaves at eight tomorrow), Amanhã trabalho (I'm working tomorrow). Vamos + infinitive is also how you suggest doing something together: Vamos sair hoje à noite? (Shall we go out tonight?)",
           "When you are going to go somewhere, don't say vou ir ao cinema. Ir already does the job, and a time word makes it future: Amanhã vou ao cinema (I'm going to the cinema tomorrow). Vou ir is heard in Brazil, but in Portugal it sounds wrong. Remember too that ir takes a for the place, joined to the article: ao cinema, à praia. Most town names have no article, so it is just a: Vou a Lisboa; a few do have one: Vou ao Porto. In Brazil, people often say vou no cinema, but in Portugal you need ao. To go home, or to go somewhere to stay, use para: Vou para casa (I'm going home). Vou a casa means going home briefly and coming back: Vou a casa buscar o casaco (I'm going home to get my coat)."
         ],
         "examples": [
@@ -1077,8 +1094,8 @@
           },
           {
             "id": "a1-ir-infinitive-6",
-            "text": "O comboio para Faro sai amanhã.",
-            "translation": "The train to Faro leaves tomorrow.",
+            "text": "O comboio para Faro sai amanhã às oito.",
+            "translation": "The train to Faro leaves at eight tomorrow.",
             "focus": "sai",
             "distractors": [
               "sais",
@@ -1087,6 +1104,23 @@
             ],
             "noOrder": true,
             "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-ir-infinitive-7",
+            "text": "A Inês vai ao cinema com o Rui.",
+            "translation": "Inês is going to the cinema with Rui.",
+            "focus": "ao",
+            "distractors": [
+              "no",
+              "o",
+              "à"
+            ],
+            "noOrder": true,
+            "contrast": true,
             "kinds": [
               "similar",
               "clearly-wrong"
@@ -1551,11 +1585,11 @@
             "id": "a1-time-2",
             "text": "É meio-dia. Vamos almoçar?",
             "translation": "It's midday. Shall we have lunch?",
-            "focus": "meio-dia",
+            "focus": "É meio-dia",
             "distractors": [
-              "meia-dia",
-              "meio-noite",
-              "meio dia"
+              "São meio-dia",
+              "Está meio-dia",
+              "É meia-dia"
             ],
             "noOrder": true,
             "contrast": false,
@@ -1669,7 +1703,7 @@
         "body": [
           "The days from Monday to Friday are numbered, counting Sunday as the first day: segunda-feira (Monday, the 'second day'), terça-feira (Tuesday), quarta-feira (Wednesday), quinta-feira (Thursday) and sexta-feira (Friday). They are feminine, and in everyday speech you often drop the -feira: segunda, terça, sexta. The weekend is sábado (Saturday) and domingo (Sunday), both masculine. The months are masculine too: janeiro, fevereiro, março, abril, maio, junho, julho, agosto, setembro, outubro, novembro, dezembro. Portugal writes the days of the week with a small letter, and since the 1990 spelling agreement the months too, also in dates: segunda-feira, 5 de maio.",
           "To say when, put a little word in front of the day. Na segunda-feira, no sábado (on Monday, on Saturday) means one particular day, the coming one or the last one: No sábado vou a Sintra. To say that something happens every week, European Portuguese uses a with the article: à segunda-feira, ao sábado (on Mondays, on Saturdays). You also hear the plural with the same meaning: às segundas-feiras, aos domingos. For a month use em: em maio (in May). For a date, the day comes first, then de and the month: a 5 de maio or no dia 5 de maio (on 5 May). The first day of a month works like the others: a 1 de outubro, said a um de outubro or a primeiro de outubro, or no dia 1 (dia um). Both um and primeiro are normal in Portugal, and holiday names always use primeiro: o Primeiro de Maio, o Primeiro de Dezembro, usually written 1.º de Maio, 1.º de Dezembro (names of holidays take capitals). In Brazil, primeiro is the norm. To ask the date, say Que dia é hoje? and answer Hoje é dia 5. You will also hear A quantos estamos hoje? – Estamos a 5.",
-          "English can say on Saturday both for one Saturday and for every Saturday, so learners tend to use no sábado for both. In Portugal the two are different: no sábado is one day in your diary, ao sábado is a habit. That is why the contrast example Ao sábado o Pedro costuma trabalhar uses ao: costumar (to usually do) describes a habit, so it needs ao sábado, while no sábado points to one Saturday and clashes with it. Watch the gender as well: na and à go with the -feira days, no and ao with sábado and domingo, so na sábado or à sábado are always wrong."
+          "English can say on Saturday both for one Saturday and for every Saturday, so learners tend to use no sábado for both. In Portugal the two are different: no sábado is one day in your diary, ao sábado is a habit. The contrast example Ao sábado o Pedro trabalha, mas este sábado não (Pedro works on Saturdays, but not this Saturday) shows the difference: ao sábado means every Saturday, and this one Saturday is the exception. With no sábado the sentence would contradict itself, because no sábado already means one single Saturday. Watch the gender as well: na and à go with the -feira days, no and ao with sábado and domingo, so na sábado or à sábado are always wrong."
         ],
         "examples": [
           {
@@ -1707,8 +1741,8 @@
           },
           {
             "id": "a1-days-dates-3",
-            "text": "Ao sábado o Pedro costuma trabalhar.",
-            "translation": "Pedro usually works on Saturdays.",
+            "text": "Ao sábado o Pedro trabalha, mas este sábado não.",
+            "translation": "Pedro works on Saturdays, but not this Saturday.",
             "focus": "Ao sábado",
             "distractors": [
               "No sábado",
@@ -2165,8 +2199,8 @@
             "focus": "então",
             "distractors": [
               "ou",
-              "nem",
-              "porquê"
+              "porquê",
+              "por que"
             ],
             "noOrder": true,
             "contrast": false,

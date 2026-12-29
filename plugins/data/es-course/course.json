@@ -872,8 +872,8 @@
          },
          "wrong": [
           {
-           "en": "diez y seis",
-           "de": "diez y seis"
+           "en": "dieziséis",
+           "de": "dieziséis"
           },
           {
            "en": "dieciseis",
@@ -1506,7 +1506,7 @@
        "pages": [
         {
          "body": {
-          "en": "Some Spanish words look like English or German words but mean something else. Estar embarazada means to be pregnant, not embarrassed; embarrassed is tener vergüenza. Estar constipado means to have a cold, not to be constipated. Éxito is success; an exit is a salida. A librería is a bookshop; a library is a biblioteca. Largo means long, not large; large is grande. Actualmente means currently, not actually; actually is en realidad. Sensible means sensitive; sensible is sensato.\n\nGerman speakers have their own traps: a gimnasio is a gym, not a Gymnasium (that is an instituto); a firma is a signature, not a firm (that is an empresa); and una carta is a letter, or the menu in a restaurant, not a card (that is a tarjeta).",
+          "en": "Some Spanish words look like English or German words but mean something else. Estar embarazada means to be pregnant, not embarrassed; embarrassed is tener vergüenza. Estar constipado means to have a cold, not to be constipated. Éxito is success; an exit is a salida. A librería is a bookshop; a library is a biblioteca. Largo means long, not large; large is grande. Actualmente means currently, not actually; actually is en realidad. Sensible means sensitive; sensible is sensato.\n\nGerman speakers have their own traps: a gimnasio is a gym, not a Gymnasium (that is an instituto); a firma is a signature, not a firm (that is an empresa); and una carta is a letter, or the menu in a restaurant, not a card such as a credit card or a business card (that is a tarjeta).",
           "de": "Manche spanischen Wörter sehen aus wie englische oder deutsche, bedeuten aber etwas anderes. Estar embarazada heißt „schwanger sein“, nicht wie das englische embarrassed „verlegen sein“; „verlegen sein“ heißt tener vergüenza. Estar constipado heißt „erkältet sein“, nicht „Verstopfung haben“. Éxito ist der Erfolg, nicht wie das englische exit der Ausgang; der Ausgang heißt salida. Eine librería ist eine Buchhandlung; die Bibliothek heißt biblioteca. Largo heißt „lang“, nicht wie das englische large „groß“; „groß“ heißt grande. Actualmente heißt „zurzeit“, nicht wie das englische actually „eigentlich“; „eigentlich“ heißt en realidad. Sensible heißt „empfindlich“, nicht „vernünftig“ wie das englische sensible; „vernünftig“ heißt sensato.\n\nFür Deutschsprachige gibt es eigene Fallen: Ein gimnasio ist ein Fitnessstudio, kein Gymnasium (das ist ein instituto); eine firma ist eine Unterschrift, keine Firma (die heißt empresa); und una carta ist ein Brief oder im Restaurant die Speisekarte, aber keine Karte im Sinne von Kreditkarte oder Visitenkarte (das ist eine tarjeta; die Fahrkarte heißt billete)."
          },
          "examples": [
@@ -2072,7 +2072,11 @@
  ],
  "grammarLanguages": {
   "es-grammar": {
-   "de": "es-grammar-de"
+   "de": "es-grammar-de",
+   "fr": "es-grammar-fr",
+   "hr": "es-grammar-hr",
+   "it": "es-grammar-it",
+   "pt": "es-grammar-pt"
   }
  },
  "skip": [

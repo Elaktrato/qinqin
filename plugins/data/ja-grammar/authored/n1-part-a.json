@@ -269,7 +269,7 @@
         "body": [
           "The first verb is in the volitional form (降ろう, しよう, 行こう); the second is the same verb plus まい, the negative volitional (降るまい, しまい, 行くまい). For る-verbs and する the まい form is often made from the stem: 食べまい, しまい (するまい is also heard). The main clause states something that does not change: 雨が降ろうが降るまいが、試合は行われる.",
           "With a question word only the first half is used: 何と言われようが (no matter what I am told). The variant (よ)うと〜まいと has the same meaning. The tone is firm and a little stiff, suitable for writing and determined speech.",
-          "The contrast example uses たとえ〜ても, the everyday way to say \"even if\". A common mistake is to use the plain negative in the second half: 降ろうが降らないが is wrong; the pair must be volitional and まい."
+          "The contrast example uses たとえ〜ても, the everyday way to say \"even if\". A common mistake is to use the plain negative in the second half: 降ろうが降らないが is wrong; the pair must be volitional and まい (the negative volitional 降らなかろうが is also accepted)."
         ],
         "examples": [
           {
@@ -1136,7 +1136,7 @@
           "V-plain (かの)ごとく"
         ],
         "body": [
-          "ごとし is the classical word for ようだ. Its forms are ごとき before a noun (山のごとき波) and ごとく before a verb or adjective (風のごとく走り去った). After a verb or a clause, ごとく is often preceded by か の: 何もなかったかのごとく (as if nothing had happened). Set phrases include 前述のごとく (as stated above) and 以下のごとく.",
+          "ごとし is the classical word for ようだ. Its forms are ごとき before a noun (山のごとき波) and ごとく before a verb or adjective (風のごとく走り去った). After a verb or a clause, ごとく is often preceded by かの: 何もなかったかのごとく (as if nothing had happened). Set phrases include 前述のごとく (as stated above) and 以下のごとく.",
           "N ごとき without の, as in 私ごとき or 君ごとき, means \"the likes of\": humble about oneself, contemptuous about others. The style is literary: novels, speeches, formal reports.",
           "The contrast example uses まるで〜ようだ, the everyday way to say \"as if\". A common mistake is to mix the forms: ごとき must be followed by a noun and ごとく by a verb or adjective, just like ような and ように."
         ],
@@ -1235,7 +1235,7 @@
             "translation": "It was as if I were dreaming.",
             "focus": "ようだった",
             "distractors": [
-              "ごとくだった",
+              "ごときだった",
               "らしかった",
               "そうだった"
             ],
@@ -1633,7 +1633,7 @@
             "id": "n1-zukume-3",
             "text": "結婚式はごちそうずくめで、食べきれなかった。",
             "reading": "けっこんしきはごちそうずくめで、たべきれなかった。",
-            "translation": "The wedding was one feast after another, and we could not eat it all.",
+            "translation": "The wedding served one delicious dish after another, and we could not eat it all.",
             "focus": "ずくめで",
             "distractors": [
               "ずくめに",
@@ -1823,7 +1823,7 @@
         ],
         "body": [
           "すら follows a noun, sometimes after a particle (子どもですら, 彼にすら). It is a written, stronger version of さえ in its \"even\" sense, and mostly appears with negative or surprising statements: 立ち上がる力すら残っていなかった.",
-          "だに is an older particle. Today it lives in a handful of expressions with a negative: 想像だにしなかった (never even imagined), 微動だにしない (did not move an inch), 夢にだに思わなかった. It is not used freely with other nouns.",
+          "だに is an older particle. Today it lives in a handful of expressions, most of them with a negative: 想像だにしなかった (never even imagined), 微動だにしない (did not move an inch), 夢にだに思わなかった. Without a negative it appears after a verb in 考えるだに恐ろしい (frightening even to think of). It is not used freely with other nouns.",
           "The contrast example uses さえ〜ば, \"if only\": 時間さえあれば. In modern Japanese すら and だに have no such conditional use. A common mistake is to use すら in a positive \"if only\" sentence."
         ],
         "examples": [
@@ -2165,7 +2165,7 @@
         ],
         "body": [
           "ところで here follows the た form: 急いだところで, 説明したところで, 頼んだところで. The main clause says the action is pointless or the effect small: 間に合わない, 納得しないだろう, 大きな影響はない. いくら, どんなに and 今さら often come before it.",
-          "It expresses the speaker’s judgment, often resigned. It does not describe a fact that actually happened.",
+          "It expresses the speaker’s judgment, often resigned. It usually does not describe a fact that actually happened, though in narration the main clause can be past (いくら説明したところで、無駄だった).",
           "The contrast example uses たところ, which reports what happened after doing something (相談したところ、引き受けてくださった). Without で it is a neutral sequence; with で it becomes \"even if, no use\". A common mistake is to follow たところで with a positive result."
         ],
         "examples": [
@@ -2724,7 +2724,7 @@
         "body": [
           "やまない is the negative of 止む (to stop). After the て form of verbs of feeling it means \"never stop\": 願ってやまない, 祈ってやみません, 愛してやまなかった, 尊敬してやまない. It often closes speeches and letters: 皆様のご健康を祈ってやみません.",
           "The subject is usually the speaker or a person whose feelings are described with admiration. The register is formal and somewhat literary.",
-          "The contrast example uses てたまらない, which follows adjectives and expresses a strong, immediate feeling (うれしくてたまらない); てやまない follows verbs and expresses a lasting wish or devotion. A common mistake is to use てやまない with adjectives or with ordinary actions."
+          "The contrast example uses てたまらない, which mostly follows adjectives and たい forms (会いたくてたまらない) and expresses a strong, immediate feeling (うれしくてたまらない); てやまない follows verbs and expresses a lasting wish or devotion. A common mistake is to use てやまない with adjectives or with ordinary actions."
         ],
         "examples": [
           {
@@ -3269,7 +3269,7 @@
         ],
         "body": [
           "といったらない follows a noun, very often an adjective turned into a noun with さ: 心細さ, 美しさ, 悔しさ, 汚さ. It ends the sentence, and the past is といったらなかった. The quality can be good or bad.",
-          "The meaning is \"there is nothing to compare it with\". In speech it shortens to ったらない: 彼の部屋の汚さったらない. The full form is common in essays and narration.",
+          "The meaning is \"there is nothing to compare it with\". In speech it shortens to ったらない: 彼の部屋の汚さったらない. In casual speech an い-adjective can also come directly before it (うるさいったらない), but the さ-noun is the standard form. The full form is common in essays and narration.",
           "The contrast example uses ほど (これ以上ないほどおいしい), which modifies an adjective in the middle of a sentence; といったらない closes the sentence after a noun. A common mistake is to put a verb in the past directly before といったらない instead of a noun of quality."
         ],
         "examples": [
@@ -3398,8 +3398,8 @@
           },
           {
             "id": "n1-toomoikiya-2",
-            "text": "雨はやんだかと思いきや、また激しく降り出した。",
-            "reading": "あめはやんだかとおもいきや、またはげしくふりだした。",
+            "text": "雨がやんだかと思いきや、また激しく降り出した。",
+            "reading": "あめがやんだかとおもいきや、またはげしくふりだした。",
             "translation": "Just when I thought the rain had stopped, it started pouring again.",
             "focus": "思いきや",
             "distractors": [
@@ -3455,7 +3455,7 @@
             "translation": "No sooner had he come home than he went out again.",
             "focus": "と思ったら",
             "distractors": [
-              "といえども",
+              "とあれば",
               "とあって",
               "と相まって"
             ],

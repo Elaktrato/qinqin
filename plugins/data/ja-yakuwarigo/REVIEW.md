@@ -99,3 +99,11 @@ The teachers' "for the owner" lists, merged (recommendation in brackets):
 - **ギャル語 and youth slang** (マジ, ヤバい, 〜じゃん, ウケる) [later and with care: it is real speech, better a unit of its
   own than a "role"].
 - **中二病 speech** [optional, a culture note].
+
+## Second teacher review (2026-12-29)
+
+A fresh round of agents acting as native-speaker teachers (one per file, not the earlier reviewers) read every item
+again, as part of a second review of all Chinese, Japanese and Korean content. They fixed only clear errors (wrong
+answers that were also right, false "always/never" claims, wrong readings or translations, wrong facts) and left
+matters of taste and larger changes as suggestions for the owner: 1 fix applied, 5 suggestions not applied.
+Every change and suggestion is listed in [`ja/course-ja-yakuwarigo.md`](../../../docs/superpowers/reviews/2026-12-29-cjk-second-review/ja/course-ja-yakuwarigo.md). Still not reviewed by a person.

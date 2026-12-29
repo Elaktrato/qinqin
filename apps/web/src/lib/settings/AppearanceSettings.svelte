@@ -21,7 +21,6 @@
 		LATIN_FONTS,
 		LINE_SPACINGS,
 		MODES,
-		SLOTS,
 		SPACINGS,
 		STUDY_SIZES,
 		TEXT_SPACINGS,
@@ -51,7 +50,7 @@
 		type InstalledFaces
 	} from '#lib/fonts/hanzi.ts';
 	import { readingLang, studyLang } from '#lib/i18n/lang.ts';
-	import { accentOptions, changeFrom, isDirty, previewOf, slotThemeGroups } from './appearanceForm';
+	import { accentOptions, changeFrom, isDirty, previewOf, slotThemes, visibleSlotsFor } from './appearanceForm';
 	import { ActionPair, Button, InlineChoice, Row, Section, SwitchRow } from '#lib/ui/index.ts';
 	import { settingsHref } from './tabs.ts';
 	import { homeEditHref } from '#lib/widgets/edit/editRequest.svelte.ts';
@@ -120,6 +119,7 @@
 	});
 
 	const dirty = $derived(isDirty(draft, store.appearance));
+	const visibleSlots = $derived(visibleSlotsFor(draft.mode));
 	const resolved = $derived(store.resolveFor(draft));
 	const packFacesNow = $derived(installed ?? app.fonts.installed);
 	// Without a pack for the chosen face, the device's fonts show it: say so.
@@ -284,31 +284,26 @@
 				onchange={(mode) => update({ ...draft, mode: mode as Mode }, null)}
 			/>
 
-			{#each SLOTS as slot (slot)}
+			<!-- Only the themes the mode uses: Light shows the light themes, Dark the dark ones, System both. Each theme is a
+			     tile, a square of its main colours (page, surface, text, accent) with its name under it. -->
+			{#each visibleSlots as slot (slot)}
 				<Section title={t(SLOT_LABELS[slot])}>
 					<fieldset class="themes">
 						<legend class="visually-hidden">{t(SLOT_LABELS[slot])}</legend>
-						{#each slotThemeGroups(store.themes, slot, draft[slot].theme) as group (group.own ? 'own' : `family:${group.family}`)}
-							<div class="group">
-								<span class="group-label" aria-hidden="true">
-									{group.own
-										? t('settings.appearance.ownThemes')
-										: group.family || t('settings.appearance.noFamily')}
-								</span>
-								{#each group.themes as theme (theme.id)}
-									<label class="chip">
-										<input
-											type="radio"
-											name="appearance-theme-{slot}"
-											value={theme.id}
-											checked={resolved[slot].theme === theme.id}
-											onchange={() => pickTheme(slot, theme.id)}
-										/><span class="swatch" aria-hidden="true" style:background={theme.colors.panel}>
-											<i style:background={theme.accents[theme.defaultAccent]}></i>
-										</span><span>{theme.name}</span>
-									</label>
-								{/each}
-							</div>
+						{#each slotThemes(store.themes, slot, draft[slot].theme) as theme (theme.id)}
+							<label class="tile">
+								<input
+									type="radio"
+									name="appearance-theme-{slot}"
+									value={theme.id}
+									checked={resolved[slot].theme === theme.id}
+									onchange={() => pickTheme(slot, theme.id)}
+								/><span class="square" aria-hidden="true" style:background={theme.colors.panel}>
+									<i style:background={theme.colors.raised}></i>
+									<i style:background={theme.colors.text}></i>
+									<i style:background={theme.accents[theme.defaultAccent]}></i>
+								</span><span class="name">{theme.name}</span>
+							</label>
 						{/each}
 					</fieldset>
 
@@ -525,55 +520,74 @@
 		margin-bottom: var(--space-2);
 		padding: 0;
 	}
-	.group {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--space-2);
-		flex-basis: 100%;
+	/* The themes: a grid of tiles, each a square of the theme's main colours with its name under it. The chosen one
+	   has a 2px ring in the text colour and its name in bold (the state without colour); focus adds the focus ring. */
+	.themes {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+		gap: var(--space-3);
+		align-items: start;
 	}
-	.group-label {
-		font-size: var(--font-size-xs);
-		color: var(--readable-muted);
-		min-width: 5.5rem;
+	.accents {
+		margin-top: var(--space-4);
 	}
-
-	/* A theme: its swatch and name; the chosen one in the accent with an underline (design §5: underline choices,
-	   no box). The native radio stays visible: the state without colour. */
-	.chip {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-2);
-		min-height: var(--hit);
-		padding-inline: var(--space-1);
+	.tile {
+		position: relative;
+		display: grid;
+		justify-items: center;
+		gap: var(--space-1);
+		min-width: 0;
+		padding: var(--space-1);
+		border-radius: var(--radius);
 		color: var(--readable-muted);
-		font-weight: var(--weight-medium);
+		font-size: var(--font-size-s);
+		text-align: center;
 		cursor: pointer;
 	}
-	/* The chosen theme's name is underlined in the accent (a text decoration: nothing moves). */
-	.chip:has(input:checked) span:last-child {
-		text-decoration: underline;
-		text-decoration-thickness: 2.5px;
-		text-decoration-color: var(--accent);
-		text-underline-offset: 0.3em;
+	/* The radio covers the whole tile, unseen, so a tap anywhere on it picks the theme. */
+	.tile input {
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+		margin: 0;
+		cursor: pointer;
 	}
-	.chip:has(input:checked) {
-		color: var(--reading-accent);
-		font-weight: var(--weight-bold);
-	}
-	.swatch {
-		display: inline-grid;
-		place-items: center;
-		width: 1.4rem;
-		height: 1.4rem;
-		border-radius: 50%;
-		box-shadow: inset 0 0 0 1px var(--hair);
+	.square {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		align-content: end;
+		gap: var(--space-1);
+		width: 3.5rem;
+		height: 3.5rem;
+		padding: var(--space-2);
+		box-sizing: border-box;
+		border-radius: var(--radius);
+		border: 1px solid var(--hair);
 		forced-color-adjust: none;
 	}
-	.swatch i {
-		width: 0.6rem;
-		height: 0.6rem;
-		border-radius: 50%;
+	.square i {
+		height: 0.75rem;
+		border-radius: calc(var(--radius) / 3);
+	}
+	.square i:first-child {
+		grid-column: 1 / -1;
+		height: 1.25rem;
+	}
+	.name {
+		overflow-wrap: anywhere;
+		line-height: var(--line-tight);
+	}
+	.tile:has(input:checked) {
+		color: var(--text);
+		font-weight: var(--weight-bold);
+	}
+	.tile:has(input:checked) .square {
+		outline: 2px solid var(--text);
+		outline-offset: 2px;
+	}
+	.tile:has(input:focus-visible) {
+		outline: var(--focus-ring);
+		outline-offset: var(--focus-ring-offset);
 	}
 
 	/* Accent dots: the radio is visually hidden, the dot carries a ring when
@@ -607,17 +621,13 @@
 		outline: var(--focus-ring);
 		outline-offset: 4px;
 	}
-	.chip:has(input:focus-visible) {
-		outline: var(--focus-ring);
-		outline-offset: var(--focus-ring-offset);
-	}
 	@media (forced-colors: active) {
 		.accent:has(input:checked) .dot {
 			outline: 3px solid Highlight;
 			outline-offset: 2px;
 		}
-		.chip:has(input:checked) {
-			border-color: Highlight;
+		.tile:has(input:checked) .square {
+			outline: 3px solid Highlight;
 		}
 	}
 

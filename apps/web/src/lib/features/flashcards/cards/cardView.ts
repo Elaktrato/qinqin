@@ -10,10 +10,11 @@ import type { Entry, Sentence, Workspace } from '#lib/api/types.ts';
 import { shownWritten } from '#lib/entry/displayForm.ts';
 import { entrySenses, senseGlossLanguage, unitsOf, type EntrySense, type UnitOf } from '#lib/entry/entrySenses.ts';
 import { richGlossesFor, type RichNode } from '#lib/entry/richGloss.ts';
-import type { SenseMark } from '#lib/entry/senseDisplay.ts';
+import { fitsReading, type SenseMark } from '#lib/entry/senseDisplay.ts';
 import {
 	dictionaryPrefs,
 	entrySenses as personsSenses,
+	sameLanguage,
 	type DictionaryPrefs,
 	type GlossView
 } from '#lib/workspace/dictionaryPrefs.ts';
@@ -72,16 +73,31 @@ export function shownGlossesLang(
 
 /**
  * cardSenses: the entry's senses as a card shows them: renamed and in the person's order, without the dictionaries
- * they hide or keep out of lookups; when that would leave none, all of them (a card never goes blank).
+ * they hide or keep out of lookups; when that would leave none, all of them (a card never goes blank). Of those, only
+ * the senses in the learner's meaning language: the language of the first dictionary in their order (Setup's meaning
+ * choice writes that order), so a Chinese card with English meanings does not also list HanDeDict's German ones. The
+ * other languages stay on the entry page, and come back on the card only when the meaning language has nothing for
+ * it (`pinned`: the card's pinned reading, whose meanings must not go blank either).
  */
-export function cardSenses(entry: Pick<Entry, 'senses' | 'senseGroups'>, dicts?: CardDictionaries): EntrySense[] {
+export function cardSenses(
+	entry: Pick<Entry, 'senses' | 'senseGroups'>,
+	dicts?: CardDictionaries,
+	pinned?: string
+): EntrySense[] {
 	const senses = entrySenses(entry);
 	if (dicts === undefined) return senses;
 	const all = personsSenses(senses, dicts);
 	const kept = all.filter(
 		(s) => !dicts.lookupHidden.has(s.dictionaryId) && !(dicts.hidden?.has(s.dictionaryId) ?? false)
 	);
-	return kept.length > 0 ? kept : all;
+	const shown = kept.length > 0 ? kept : all;
+	const langOf = (s: EntrySense) => senseGlossLanguage(s, (id) => dicts.glossLanguages.get(id)) ?? 'en';
+	const picked = shown[0] === undefined ? undefined : langOf(shown[0]);
+	if (picked === undefined) return shown;
+	const own = shown.filter((s) => sameLanguage(langOf(s), picked));
+	const explains = (list: EntrySense[]) =>
+		list.some((s) => s.glosses.length > 0 && (!pinned || fitsReading(s, pinned)));
+	return own.length < shown.length && (explains(own) || !explains(shown)) ? own : shown;
 }
 
 /**
@@ -183,7 +199,7 @@ function groupGlosses(
 	const shown: VocabGlossGroup[] = [];
 	const folded: VocabGlossGroup[] = [];
 	const byName = new Map<string, VocabGlossGroup>();
-	for (const unit of unitsOf(cardSenses(entry, dicts), pinned)) {
+	for (const unit of unitsOf(cardSenses(entry, dicts, pinned), pinned)) {
 		const name = unit.of.dictionaryName;
 		const key = `${unit.folded ? 1 : 0}\u0000${name}`;
 		let group = byName.get(key);

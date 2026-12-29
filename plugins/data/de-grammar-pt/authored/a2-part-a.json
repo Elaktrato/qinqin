@@ -1,0 +1,1962 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "O dativo: dem, der, einem, den ...-n (plural)",
+      "lesson": {
+        "id": "a2-dative-articles",
+        "level": "a2",
+        "title": "O dativo: dem, der, einem, den ...-n",
+        "summary": "O dativo responde à pergunta wem? (a quem?). O artigo muda: masculino e neutro dem/einem, feminino der/einer, plural den, e o nome no plural acrescenta -n.",
+        "pattern": [
+          "m/n: dem / einem / meinem · f: der / einer / meiner",
+          "plural: den + nome + -n (den Kindern, den Freunden)"
+        ],
+        "body": [
+          "O dativo é o caso do complemento indireto: a pessoa a quem dás ou mostras alguma coisa, e também a pessoa que ajudas (helfen leva dativo, embora em português se diga «ajudo-a»). A pergunta que lhe corresponde é wem? (a quem?). O dativo aparece também depois de certos verbos e preposições, que vais ver nas próximas lições. Em português o complemento indireto é marcado pela preposição a e pelos pronomes lhe e lhes: «dou uma bola à criança». O artigo só se junta à preposição (ao, à). Em alemão não há preposição: é o próprio artigo que mostra o caso, por isso tens de o mudar.",
+          "As formas: o masculino e o neutro usam dem e einem (der Mann passa a dem Mann, das Kind passa a dem Kind), o feminino usa der e einer (die Frau passa a der Frau). Lembra-te de que o alemão tem três géneros e que muitas vezes não coincidem com os do português: das Kind é neutro, mas em português criança é feminino. As mesmas terminações servem para kein e para os possessivos: keinem, meinem, deinem, unserem, e keiner, meiner, ihrer. No plural o artigo é den e o nome acrescenta -n: die Kinder passa a den Kindern, die Freunde passa a den Freunden. Se o plural já termina em -n ou em -s, não se acrescenta nada: den Frauen, den Autos.",
+          "Uma armadilha frequente: o feminino der do dativo é igual ao masculino der do nominativo, por isso é fácil pensar que o nome é masculino. Não te esqueças: der Frau não é masculino, é feminino no dativo. O outro erro típico é esquecer o -n do plural (den Kinder em vez de den Kindern).",
+          "O exemplo de contraste Ich frage den Lehrer tem acusativo, porque fragen pede um complemento no acusativo (wen frage ich?, a quem pergunto?). Atenção: em português diz-se «pergunto ao professor», com complemento indireto, mas em alemão fragen vai com acusativo. Compara den Lehrer (acusativo, masculino singular) com den Gästen (dativo plural): os dois começam por den, mas no dativo plural o nome acrescenta -n, e o dativo masculino singular seria dem."
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-articles-1",
+            "text": "Ich helfe dem Kind.",
+            "translation": "Estou a ajudar a criança.",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "das",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-2",
+            "text": "Wir fahren mit der Straßenbahn.",
+            "translation": "Vamos de elétrico.",
+            "focus": "der",
+            "distractors": [
+              "die",
+              "dem",
+              "den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-3",
+            "text": "Das Fahrrad gehört einem Freund von mir.",
+            "translation": "A bicicleta é de um amigo meu.",
+            "focus": "einem",
+            "distractors": [
+              "einen",
+              "ein",
+              "eine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-4",
+            "text": "Ana zeigt den Kindern die Stadt.",
+            "translation": "A Ana está a mostrar a cidade às crianças.",
+            "focus": "Kindern",
+            "distractors": [
+              "Kinder",
+              "Kind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-articles-5",
+            "text": "Ich spreche mit einer Kollegin.",
+            "translation": "Estou a falar com uma colega.",
+            "focus": "einer",
+            "distractors": [
+              "eine",
+              "einem",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-6",
+            "text": "Das Essen schmeckt den Gästen.",
+            "translation": "Os convidados estão a gostar da comida.",
+            "focus": "den Gästen",
+            "distractors": [
+              "die Gäste",
+              "den Gäste",
+              "der Gäste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-articles-7",
+            "text": "Ich frage den Lehrer.",
+            "translation": "Pergunto ao professor.",
+            "focus": "den",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "der",
+          "ein",
+          "kein",
+          "mein"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Verbos com complemento no dativo (helfen, gefallen, gehören, danken, schmecken)",
+      "lesson": {
+        "id": "a2-dative-verbs",
+        "level": "a2",
+        "title": "Verbos com dativo: helfen, gefallen, gehören, danken, schmecken",
+        "summary": "Alguns verbos levam um complemento no dativo e não no acusativo: Ich helfe dir, Das gefällt mir, Die Tasche gehört ihm. Aprende cada um destes verbos junto com o seu caso.",
+        "pattern": [
+          "jemandem helfen / danken / gratulieren / antworten",
+          "etwas gefällt / gehört / schmeckt + jemandem (mir, dir, ihm ...)"
+        ],
+        "body": [
+          "A maioria dos verbos alemães leva um complemento no acusativo. Um grupo pequeno, mas muito frequente, leva dativo: helfen (ajudar), danken (agradecer), gratulieren (dar os parabéns, felicitar), antworten (responder), gefallen (agradar, gostar), gehören (pertencer, ser de alguém) e schmecken (saber bem, falando de comida). Aprende-os com o caso: jemandem helfen, jemandem danken.",
+          "Alguns coincidem com o português e outros não. Responder a alguém, agradecer a alguém e pertencer a alguém levam também complemento indireto em português (respondo-lhe, agradeço-lhe, pertence-lhe). Mas ajudar e felicitar levam complemento direto (ajudo-o, felicito-a), e por isso é fácil dizer Ich helfe dich ou Ich gratuliere dich. Em alemão tem de ser Ich helfe dir, Ich gratuliere dir.",
+          "Com gefallen e schmecken a estrutura é ao contrário de «gostar de»: em português quem gosta é o sujeito (eu gosto do filme), mas em alemão o sujeito é aquilo de que se gosta e a pessoa vai no dativo, como em «o filme agrada-me». Der Film gefällt mir significa «gosto do filme», e o verbo concorda com o filme (gefällt), não com a pessoa. Das Essen schmeckt mir significa «a comida sabe-me bem». No plural: Die Schuhe gefallen mir (gosto dos sapatos). Gehören funciona da mesma maneira: Die Tasche gehört mir (a mala é minha).",
+          "Os pronomes no dativo são mir, dir, ihm, ihr, ihm, uns, euch, ihnen e o de cortesia Ihnen. No exemplo de contraste Ich rufe dich morgen an, o verbo anrufen (telefonar, ligar) leva acusativo (dich), embora em português se diga «ligar a alguém», com complemento indireto (ligo-lhe). Compara Ich helfe dir (dativo) e Ich rufe dich an (acusativo). Besuchen, fragen e sehen também levam acusativo."
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-verbs-1",
+            "text": "Ich helfe meiner Mutter.",
+            "translation": "Estou a ajudar a minha mãe.",
+            "focus": "meiner",
+            "distractors": [
+              "meine",
+              "meinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-2",
+            "text": "Der Film gefällt mir.",
+            "translation": "Gosto do filme.",
+            "focus": "mir",
+            "distractors": [
+              "mich",
+              "ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-3",
+            "text": "Gehört die Tasche dir?",
+            "translation": "Essa mala é tua?",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "du"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-4",
+            "text": "Wir danken Ihnen für die Hilfe.",
+            "translation": "Agradecemos-lhe a ajuda (cortesia).",
+            "focus": "Ihnen",
+            "distractors": [
+              "Sie",
+              "Ihre"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-5",
+            "text": "Schmeckt dir die Suppe?",
+            "translation": "Estás a gostar da sopa?",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "du"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-6",
+            "text": "Ich gratuliere dir zum Geburtstag.",
+            "translation": "Parabéns! (literalmente: dou-te os parabéns pelo teu aniversário.)",
+            "focus": "gratuliere dir",
+            "distractors": [
+              "gratuliere dich",
+              "gratuliert dich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-verbs-7",
+            "text": "Ich rufe dich morgen an.",
+            "translation": "Ligo-te amanhã.",
+            "focus": "dich",
+            "distractors": [
+              "dir",
+              "du"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "helfen",
+          "gefallen",
+          "gehören",
+          "danken",
+          "schmecken",
+          "gratulieren",
+          "antworten"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "Verbos com dativo e acusativo (geben, schenken, zeigen) e a ordem dos complementos",
+      "lesson": {
+        "id": "a2-dative-accusative",
+        "level": "a2",
+        "title": "Dativo e acusativo juntos: geben, schenken, zeigen e a ordem dos complementos",
+        "summary": "Geben, schenken, zeigen, bringen e erklären levam dois complementos: a pessoa no dativo e a coisa no acusativo. Com dois nomes, primeiro o dativo. Um pronome no acusativo vem antes do dativo.",
+        "pattern": [
+          "Ich gebe + dativo (dem Mann) + acusativo (das Buch)",
+          "Ich gebe + es / ihn / sie + dativo (dir, dem Mann)"
+        ],
+        "body": [
+          "Verbos como geben (dar), schenken (oferecer, dar de presente), zeigen (mostrar), bringen (trazer, levar), erklären (explicar) e schicken (enviar) têm dois complementos, tal como em português: a pessoa que recebe alguma coisa (dativo, o complemento indireto) e a coisa (acusativo, o complemento direto). Ich schenke meiner Schwester ein Buch significa «ofereço um livro à minha irmã». A pergunta para a pessoa é wem? (a quem?), para a coisa was? (o quê?).",
+          "A ordem dos complementos segue regras. Quando os dois são nomes, normalmente vem primeiro o dativo e depois o acusativo: Ich gebe dem Kind den Ball. Repara que em português a ordem habitual é a contrária («dou a bola à criança»). Quando um dos complementos é um pronome, o pronome vem antes do nome: Kannst du mir das Foto zeigen? Quando os dois são pronomes, o acusativo vem antes do dativo: Ich gebe es dir, Ich zeige ihn dir. Também aqui o português faz ao contrário: em «dou-to» vem primeiro te (indireto) e depois o (direto).",
+          "No exemplo de contraste Ich gebe es meinem Bruder, a coisa é o pronome es (acusativo), por isso vem antes do dativo meinem Bruder. Compara Ich gebe meinem Bruder das Geld (dois nomes, primeiro o dativo) e Ich gebe es meinem Bruder (primeiro o pronome no acusativo). Um erro típico é pôr o pronome depois do dativo, como com dois nomes: Ich gebe meinem Bruder es está errado."
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-accusative-1",
+            "text": "Ich schenke meiner Schwester ein Buch.",
+            "translation": "Vou oferecer um livro à minha irmã.",
+            "focus": "meiner",
+            "distractors": [
+              "meine",
+              "meinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-accusative-2",
+            "text": "Ich gebe es meinem Bruder.",
+            "translation": "Dou-o ao meu irmão.",
+            "focus": "es",
+            "distractors": [
+              "ihm",
+              "er"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-accusative-3",
+            "text": "Kannst du mir das Foto zeigen?",
+            "translation": "Podes mostrar-me a fotografia?",
+            "focus": "mir",
+            "distractors": [
+              "mich",
+              "ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-accusative-4",
+            "text": "Wem gibst du die Blumen?",
+            "translation": "A quem vais dar as flores?",
+            "focus": "Wem",
+            "distractors": [
+              "Wen",
+              "Wer"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-accusative-5",
+            "text": "Petra zeigt den Gästen ihre Wohnung.",
+            "translation": "A Petra está a mostrar o apartamento aos convidados.",
+            "focus": "den Gästen",
+            "distractors": [
+              "die Gäste",
+              "der Gäste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-accusative-6",
+            "text": "Der Kellner bringt uns die Rechnung.",
+            "translation": "O empregado traz-nos a conta.",
+            "focus": "uns",
+            "distractors": [
+              "wir",
+              "unser"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "geben",
+          "schenken",
+          "zeigen",
+          "bringen",
+          "erklären",
+          "wem"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "Preposições com acusativo (für, ohne, durch, gegen, um)",
+      "lesson": {
+        "id": "a2-accusative-prepositions",
+        "level": "a2",
+        "title": "Preposições com acusativo: für, ohne, durch, gegen, um",
+        "summary": "Depois de für (para), ohne (sem), durch (através de, por), gegen (contra) e um (à volta de, às + horas) usa-se sempre o acusativo: für meinen Vater, ohne den Hund.",
+        "pattern": [
+          "für / ohne / durch / gegen / um + acusativo",
+          "für den / einen / meinen Vater · für die Mutter · für das Kind"
+        ],
+        "body": [
+          "Cinco preposições frequentes levam sempre acusativo: für (para), ohne (sem), durch (através de, por), gegen (contra; também quando uma coisa bate noutra) e um (à volta de; um acht Uhr, às oito horas). São fáceis de memorizar em grupo, por exemplo com a palavra inventada FUDGO: für, um, durch, gegen, ohne.",
+          "No acusativo só o masculino muda à vista: der Vater passa a den Vater, ein Freund passa a einen Freund, mein Bruder passa a meinen Bruder. O feminino, o neutro e o plural ficam iguais ao nominativo: für die Mutter, für das Kind, für die Kinder. Em português o artigo é o mesmo com ou sem preposição (o pai, para o pai, sem o cão), por isso é no masculino que mais se esquece a terminação: für mein Vater está errado, für meinen Vater está certo.",
+          "Algumas notas sobre o significado. Ohne usa-se muitas vezes sem artigo, como sem em português: Kaffee ohne Zucker (café sem açúcar). Um indica também o movimento à volta de alguma coisa: Die Kinder laufen um das Haus. Gegen significa contra, também quando se choca com alguma coisa: gegen einen Baum fahren (bater contra uma árvore).",
+          "O exemplo de contraste tem mit, que leva dativo: mit ihrem Bruder. Compara os opostos mit e ohne: mit meinem Freund (dativo), ohne meinen Freund (acusativo). Têm significados opostos e levam casos diferentes, por isso aprende-os separadamente."
+        ],
+        "examples": [
+          {
+            "id": "a2-accusative-prepositions-1",
+            "text": "Das Geschenk ist für meinen Vater.",
+            "translation": "O presente é para o meu pai.",
+            "focus": "meinen",
+            "distractors": [
+              "meinem",
+              "mein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-accusative-prepositions-2",
+            "text": "Wir gehen ohne den Hund spazieren.",
+            "translation": "Vamos passear sem o cão.",
+            "focus": "den Hund",
+            "distractors": [
+              "dem Hund",
+              "der Hund"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-accusative-prepositions-3",
+            "text": "Wir fahren durch den Tunnel.",
+            "translation": "Estamos a passar pelo túnel.",
+            "focus": "den",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-accusative-prepositions-4",
+            "text": "Der Bus ist gegen einen Baum gefahren.",
+            "translation": "O autocarro bateu contra uma árvore.",
+            "focus": "einen",
+            "distractors": [
+              "einem",
+              "ein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-accusative-prepositions-5",
+            "text": "Die Kinder laufen um das Haus.",
+            "translation": "As crianças estão a correr à volta da casa.",
+            "focus": "das",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-accusative-prepositions-6",
+            "text": "Ana geht mit ihrem Bruder ins Kino.",
+            "translation": "A Ana vai ao cinema com o irmão.",
+            "focus": "ihrem",
+            "distractors": [
+              "ihren",
+              "ihre"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "für",
+          "ohne",
+          "durch",
+          "gegen",
+          "um"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Preposições com dativo (mit, bei, von, zu, aus, nach, seit, gegenüber)",
+      "lesson": {
+        "id": "a2-dative-prepositions",
+        "level": "a2",
+        "title": "Preposições com dativo: mit, bei, von, zu, aus, nach, seit, gegenüber",
+        "summary": "Depois de aus, bei, mit, nach, seit, von, zu e gegenüber usa-se sempre o dativo, mesmo quando há movimento: zum Arzt, aus der Schweiz, mit dem Bus.",
+        "pattern": [
+          "aus / bei / mit / nach / seit / von / zu / gegenüber + dativo",
+          "zu dem = zum · zu der = zur · bei dem = beim · von dem = vom"
+        ],
+        "body": [
+          "Oito preposições frequentes levam sempre dativo: aus (de, de dentro de), bei (em casa de, junto a), mit (com; de, com meios de transporte), nach (depois de; para, com cidades e a maioria dos países), seit (desde, há), von (de), zu (a, para) e gegenüber (em frente de). O dativo mantém-se mesmo quando se fala de movimento: Ich gehe zum Arzt (vou ao médico), Ich komme aus der Schweiz. Não passes para o acusativo só porque alguém vai para algum lado.",
+          "Algumas juntam-se ao artigo, como ao, à, do ou no em português: zu dem passa a zum, zu der passa a zur, bei dem passa a beim, von dem passa a vom. Ich gehe zum Arzt, Sie fährt zur Arbeit. Gegenüber também pode vir depois do nome, e com um pronome vem sempre depois: mir gegenüber. Repara também em bei: «vivo com os meus pais» diz-se Ich wohne bei meinen Eltern (em casa dos meus pais), e não com mit.",
+          "Seit é para algo que começou no passado e ainda continua, e leva o presente: Seit einem Jahr lerne ich Deutsch. Aqui o português ajuda, porque também usa o presente: «aprendo alemão há um ano». Ich habe seit einem Jahr Deutsch gelernt está errado neste sentido: para algo que ainda continua, o alemão usa o presente com seit.",
+          "É nas formas depois de mit que há mais erros: mit der Straßenbahn, mit dem Bus, mit meinen Freunden. Repara que em português se diz «de autocarro», mas em alemão é mit dem Bus. O exemplo de contraste tem ohne, uma preposição com acusativo: ohne meinen Freund. Compara mit meinem Freund (dativo) e ohne meinen Freund (acusativo)."
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-prepositions-1",
+            "text": "Marko kommt aus der Schweiz.",
+            "translation": "O Marko é da Suíça.",
+            "focus": "der",
+            "distractors": [
+              "die",
+              "dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-prepositions-2",
+            "text": "Ich wohne bei meinen Eltern.",
+            "translation": "Vivo com os meus pais.",
+            "focus": "meinen Eltern",
+            "distractors": [
+              "meine Eltern",
+              "meiner Eltern"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-prepositions-3",
+            "text": "Nach dem Unterricht gehen wir nach Hause.",
+            "translation": "Depois da aula vamos para casa.",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-prepositions-4",
+            "text": "Seit einem Jahr lerne ich Deutsch.",
+            "translation": "Aprendo alemão há um ano.",
+            "focus": "einem",
+            "distractors": [
+              "einen",
+              "ein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-prepositions-5",
+            "text": "Ich gehe heute zum Arzt.",
+            "translation": "Hoje vou ao médico.",
+            "focus": "zum",
+            "distractors": [
+              "zur",
+              "zu den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dative-prepositions-6",
+            "text": "Die Apotheke ist gegenüber dem Bahnhof.",
+            "translation": "A farmácia fica em frente da estação.",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-prepositions-7",
+            "text": "Ich komme ohne meinen Freund.",
+            "translation": "Venho sem o meu namorado.",
+            "focus": "meinen",
+            "distractors": [
+              "meinem",
+              "mein"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "aus",
+          "bei",
+          "mit",
+          "nach",
+          "seit",
+          "von",
+          "zu",
+          "gegenüber"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "Preposições de dois casos: wo? + dativo, wohin? + acusativo (in, an, auf, unter, über, vor, hinter, neben, zwischen)",
+      "lesson": {
+        "id": "a2-two-way-prepositions",
+        "level": "a2",
+        "title": "Preposições de dois casos: wo? e wohin?",
+        "summary": "Nove preposições (in, an, auf, unter, über, vor, hinter, neben, zwischen) levam dativo com wo? (onde?) e acusativo com wohin? (para onde?). É a diferença entre estar num sítio e ir ou pôr algo num sítio.",
+        "pattern": [
+          "wo? → preposição + dativo: auf dem Tisch, im Garten",
+          "wohin? → preposição + acusativo: auf den Tisch, ins Kino"
+        ],
+        "body": [
+          "As preposições in, an, auf, unter, über, vor, hinter, neben e zwischen chamam-se preposições de dois casos (Wechselpräpositionen). Quando algo está num sítio e perguntas wo? (onde?), levam dativo: Das Buch liegt auf dem Tisch. Quando algo se move para um sítio e perguntas wohin? (para onde?), levam acusativo: Ich lege das Buch auf den Tisch.",
+          "O português às vezes faz esta distinção com a preposição: «estamos no cinema», mas «vamos ao cinema». Muitas vezes, porém, usa a mesma: «o livro está na mesa» e «ponho o livro na mesa» têm ambos na mesa. O alemão distingue sempre, com o caso, e faz isso com as nove preposições: unter dem Tisch (debaixo da mesa, lugar), unter den Tisch (para debaixo da mesa, movimento). Por isso pergunta-te sempre: há movimento para um sítio novo?",
+          "Algumas formas juntam-se ao artigo: in dem passa a im, in das passa a ins, an dem passa a am, an das passa a ans. É por isso que se diz Wir gehen ins Kino (para onde?), mas Wir sind im Kino (onde?).",
+          "No exemplo de contraste Wir fahren morgen zur Oma, a preposição é zu, que leva sempre dativo, mesmo havendo movimento (para onde?). A regra wo/wohin só se aplica às nove preposições desta lição. Zu, nach e aus levam sempre dativo, e für, durch e um levam sempre acusativo, seja qual for a pergunta."
+        ],
+        "examples": [
+          {
+            "id": "a2-two-way-prepositions-1",
+            "text": "Das Buch liegt auf dem Tisch.",
+            "translation": "O livro está em cima da mesa.",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-2",
+            "text": "Ich lege das Buch auf den Tisch.",
+            "translation": "Ponho o livro em cima da mesa.",
+            "focus": "den",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-3",
+            "text": "Wir gehen heute Abend ins Kino.",
+            "translation": "Hoje à noite vamos ao cinema.",
+            "focus": "ins",
+            "distractors": [
+              "im",
+              "in dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-two-way-prepositions-4",
+            "text": "Die Kinder spielen im Garten.",
+            "translation": "As crianças estão a brincar no jardim.",
+            "focus": "im",
+            "distractors": [
+              "ins",
+              "in den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-5",
+            "text": "Hängst du das Bild an die Wand?",
+            "translation": "Penduras o quadro na parede?",
+            "focus": "die",
+            "distractors": [
+              "der",
+              "dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-6",
+            "text": "Die Katze schläft unter dem Bett.",
+            "translation": "O gato está a dormir debaixo da cama.",
+            "focus": "dem",
+            "distractors": [
+              "das",
+              "den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-way-prepositions-7",
+            "text": "Wir fahren morgen zur Oma.",
+            "translation": "Amanhã vamos a casa da avó.",
+            "focus": "zur",
+            "distractors": [
+              "zum",
+              "zu die"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "in",
+          "an",
+          "auf",
+          "unter",
+          "über",
+          "vor",
+          "hinter",
+          "neben",
+          "zwischen",
+          "wo",
+          "wohin"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "Verbos de posição: stellen/stehen, legen/liegen, setzen/sitzen, hängen",
+      "lesson": {
+        "id": "a2-stellen-stehen",
+        "level": "a2",
+        "title": "Verbos de posição: stellen e stehen, legen e liegen, setzen e sitzen, hängen",
+        "summary": "Estes pares de verbos separam a ação (stellen, legen, setzen + acusativo, wohin?) do estado (stehen, liegen, sitzen + dativo, wo?). Hängen serve para as duas coisas.",
+        "pattern": [
+          "stellen / legen / setzen / hängen + wohin? + acusativo",
+          "stehen / liegen / sitzen / hängen + wo? + dativo"
+        ],
+        "body": [
+          "O alemão diz como uma coisa está colocada: de pé, na vertical (stehen), deitada, na horizontal (liegen), sentada (sitzen) ou pendurada (hängen). Em português basta muitas vezes dizer pôr e estar, mas o alemão escolhe o verbo conforme a posição. Uma garrafa no frigorífico está de pé (steht), um telemóvel em cima da mesa está deitado (liegt), um quadro na parede está pendurado (hängt).",
+          "Cada posição tem dois verbos. O verbo de ação diz que alguém põe alguma coisa num sítio: stellen (pôr de pé), legen (pôr deitado), setzen (sentar alguém), hängen (pendurar). Vai com wohin? e acusativo: Ich stelle die Flasche in den Kühlschrank. O verbo de estado diz onde algo já está: stehen, liegen, sitzen, hängen. Vai com wo? e dativo: Die Flasche steht im Kühlschrank. Os verbos de ação são regulares (stellte, gestellt), os de estado irregulares (stand, gestanden). Para pessoas usa-se sich setzen, como sentar-se: Ana setzt sich auf den Stuhl (a Ana senta-se na cadeira), e depois Ana sitzt auf dem Stuhl (a Ana está sentada na cadeira).",
+          "O erro típico é trocar os verbos do par: Ich liege das Handy auf den Tisch em vez de Ich lege das Handy auf den Tisch. Uma regra que ajuda: os verbos de ação (legen, setzen, stellen) têm um complemento direto no acusativo e levam acusativo depois da preposição (wohin?); os verbos de estado (liegen, sitzen, stehen) não têm complemento direto e levam dativo depois da preposição (wo?). Além disso, liegen e sitzen têm i, legen e setzen têm e.",
+          "No exemplo de contraste Ich hänge die Lampe über den Tisch, hängen tem a mesma forma no presente para a ação e para o estado. A diferença vê-se pelo complemento e pelo caso: über den Tisch (acusativo, para onde a penduro?) e an der Wand (dativo, onde está pendurado?). No Perfekt distinguem-se: ich habe gehängt (ação) e es hat gehangen (estado)."
+        ],
+        "examples": [
+          {
+            "id": "a2-stellen-stehen-1",
+            "text": "Ich stelle die Flasche in den Kühlschrank.",
+            "translation": "Ponho a garrafa no frigorífico.",
+            "focus": "stelle",
+            "distractors": [
+              "stehe",
+              "steht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-2",
+            "text": "Die Flasche steht im Kühlschrank.",
+            "translation": "A garrafa está no frigorífico.",
+            "focus": "steht",
+            "distractors": [
+              "stellt",
+              "stehen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-3",
+            "text": "Leg das Handy bitte auf den Tisch!",
+            "translation": "Põe o telemóvel em cima da mesa, por favor!",
+            "focus": "Leg",
+            "distractors": [
+              "Lieg",
+              "Liegt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-stellen-stehen-4",
+            "text": "Das Handy liegt auf dem Sofa.",
+            "translation": "O telemóvel está no sofá.",
+            "focus": "liegt",
+            "distractors": [
+              "legt",
+              "liegen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-5",
+            "text": "Ana setzt sich auf den Stuhl.",
+            "translation": "A Ana senta-se na cadeira.",
+            "focus": "setzt",
+            "distractors": [
+              "sitzt",
+              "sitzen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-6",
+            "text": "Luka sitzt am Fenster.",
+            "translation": "O Luka está sentado à janela.",
+            "focus": "sitzt",
+            "distractors": [
+              "setzt",
+              "sitzen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-7",
+            "text": "Das Bild hängt an der Wand.",
+            "translation": "O quadro está pendurado na parede.",
+            "focus": "der",
+            "distractors": [
+              "die",
+              "den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-stellen-stehen-8",
+            "text": "Ich hänge die Lampe über den Tisch.",
+            "translation": "Penduro o candeeiro por cima da mesa.",
+            "focus": "den",
+            "distractors": [
+              "dem",
+              "der"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "stellen",
+          "stehen",
+          "legen",
+          "liegen",
+          "setzen",
+          "sitzen",
+          "hängen"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Verbos reflexos com acusativo (sich freuen, sich waschen, sich interessieren)",
+      "lesson": {
+        "id": "a2-reflexive",
+        "level": "a2",
+        "title": "Verbos reflexos: ich freue mich, du interessierst dich",
+        "summary": "Os verbos reflexos têm um pronome reflexo que muda com a pessoa: mich, dich, sich, uns, euch, sich, como me, te, se, nos, vos, se em português. Muitos coincidem nas duas línguas, mas não todos.",
+        "pattern": [
+          "ich freue mich · du freust dich · er/sie/es freut sich",
+          "wir freuen uns · ihr freut euch · sie/Sie freuen sich"
+        ],
+        "body": [
+          "Um verbo reflexo (reflexives Verb) tem um pronome que se refere ao sujeito, como em português «lavo-me»: sich freuen (alegrar-se, estar ansioso por), sich waschen (lavar-se), sich interessieren für (interessar-se por), sich treffen (encontrar-se), sich beeilen (despachar-se), sich setzen (sentar-se). O dicionário dá o verbo com sich, mas na frase o pronome muda com a pessoa: mich, dich, sich, uns, euch, sich. Tal como o se português, sich usa-se só para a terceira pessoa (er, sie, es, o plural sie e nomes como Marko ou die Kinder) e para o Sie de cortesia. Ich freue sich é um erro frequente de principiante.",
+          "Aqui o português ajuda muito: lavar-se, sentar-se, encontrar-se, despachar-se, lembrar-se (sich erinnern) e atrasar-se (sich verspäten) também são reflexos. Mas nem sempre coincidem: sich bedanken é simplesmente agradecer, e sich freuen auf corresponde a «estar ansioso por». Por isso aprende cada verbo com o seu sich.",
+          "Na oração principal o pronome reflexo vem logo a seguir ao verbo conjugado, e nunca antes dele, nem numa frase negativa: em português diz-se «não me lembro», com o pronome antes do verbo, mas em alemão é Ich erinnere mich nicht. Outro exemplo: Ich freue mich auf das Wochenende. Numa pergunta ou com inversão vem depois do pronome sujeito: Interessierst du dich für Fußball? Morgen treffen wir uns. Muitos verbos reflexos têm uma preposição fixa: sich freuen auf (estar ansioso por), sich interessieren für, sich erinnern an. Aprende-os com a preposição.",
+          "No exemplo de contraste Die Kinder lachen über den Witz, lachen (rir) não é reflexo, por isso não há sich. Cuidado, porque em português de Portugal se diz «rir-se de»: as crianças riem-se da piada. Em alemão é só lachen über, sem sich. Há mais verbos que são reflexos em português mas não em alemão: esquecer-se é vergessen (Ich habe den Schlüssel vergessen), ir-se embora é weggehen, casar-se é heiraten."
+        ],
+        "examples": [
+          {
+            "id": "a2-reflexive-1",
+            "text": "Ich freue mich auf das Wochenende.",
+            "translation": "Estou ansioso pelo fim de semana.",
+            "focus": "mich",
+            "distractors": [
+              "mir",
+              "sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-2",
+            "text": "Interessierst du dich für Fußball?",
+            "translation": "Interessas-te por futebol?",
+            "focus": "dich",
+            "distractors": [
+              "dir",
+              "sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-3",
+            "text": "Wir treffen uns um acht Uhr.",
+            "translation": "Encontramo-nos às oito horas.",
+            "focus": "uns",
+            "distractors": [
+              "sich",
+              "unser"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-4",
+            "text": "Marko wäscht sich jeden Morgen.",
+            "translation": "O Marko lava-se todas as manhãs.",
+            "focus": "sich",
+            "distractors": [
+              "er",
+              "ihm"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-reflexive-5",
+            "text": "Ihr müsst euch beeilen!",
+            "translation": "Vocês têm de se despachar!",
+            "focus": "euch",
+            "distractors": [
+              "sich",
+              "uns"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-6",
+            "text": "Setz dich bitte!",
+            "translation": "Senta-te, por favor!",
+            "focus": "dich",
+            "distractors": [
+              "dir",
+              "sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-reflexive-7",
+            "text": "Die Kinder lachen über den Witz.",
+            "translation": "As crianças estão a rir-se da piada.",
+            "focus": "lachen",
+            "distractors": [
+              "lachen sich",
+              "lacht",
+              "lachst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sich",
+          "freuen",
+          "waschen",
+          "interessieren",
+          "treffen",
+          "beeilen"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "Pronomes reflexos no dativo (Ich wasche mir die Hände.)",
+      "lesson": {
+        "id": "a2-reflexive-dative",
+        "level": "a2",
+        "title": "Pronomes reflexos no dativo: Ich wasche mir die Hände",
+        "summary": "Quando um verbo reflexo tem outro complemento no acusativo, o pronome reflexo passa para o dativo: ich wasche mich, mas ich wasche mir die Hände. A diferença só se vê com ich (mir) e du (dir).",
+        "pattern": [
+          "ich wasche mich → ich wasche mir die Hände",
+          "dativo: mir, dir, sich, uns, euch, sich"
+        ],
+        "body": [
+          "Quando me lavo a mim mesmo, o pronome está no acusativo: Ich wasche mich. Quando lavo uma parte do corpo, ou faço alguma coisa para mim, essa parte do corpo ou essa coisa (die Hände, eine Jacke) é o complemento no acusativo, e o pronome reflexo passa para o dativo: Ich wasche mir die Hände, Ich kaufe mir eine Jacke. Estes verbos não podem ter dois complementos no acusativo, por isso o «a mim» ou «para mim» fica no dativo.",
+          "Os pronomes reflexos no dativo são mir, dir, sich, uns, euch, sich. Só são diferentes do acusativo com ich (mich e mir) e com du (dich e dir). Com er, sie, es, wir, ihr, sie e Sie a forma é a mesma, por isso aí não há nada a mudar. Expressões frequentes: sich die Zähne putzen (lavar os dentes), sich die Haare kämmen (pentear o cabelo), sich etwas kaufen (comprar alguma coisa para si), sich etwas wünschen (desejar alguma coisa, querer de presente), sich etwas ansehen (ver alguma coisa com atenção).",
+          "Repara nas partes do corpo. Tal como o português (lavo as mãos, e não «lavo as minhas mãos»), o alemão usa o artigo definido e não o possessivo, mas acrescenta o pronome no dativo: Ich wasche mir die Hände. Ich wasche meine Hände não está errado, mas é menos habitual. O português também usa um pronome de complemento indireto quando a parte do corpo é de outra pessoa: «a mãe lava-lhe as mãos» é Die Mutter wäscht ihm die Hände. Onde o português diz «para mim» (compro um casaco para mim), o alemão usa o dativo: Ich kaufe mir eine Jacke.",
+          "No exemplo de contraste Ich wasche mich jeden Abend, não há outro complemento, por isso o pronome reflexo está no acusativo (mich). Compara Ich wasche mich (lavo-me) e Ich wasche mir die Hände (lavo as mãos)."
+        ],
+        "examples": [
+          {
+            "id": "a2-reflexive-dative-1",
+            "text": "Ich wasche mir die Hände.",
+            "translation": "Estou a lavar as mãos.",
+            "focus": "mir",
+            "distractors": [
+              "mich",
+              "meine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-2",
+            "text": "Putzt du dir die Zähne?",
+            "translation": "Estás a lavar os dentes?",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "du"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-3",
+            "text": "Ich kaufe mir eine neue Jacke.",
+            "translation": "Vou comprar um casaco novo para mim.",
+            "focus": "mir",
+            "distractors": [
+              "mich",
+              "ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-4",
+            "text": "Kämm dir die Haare!",
+            "translation": "Penteia o cabelo!",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-5",
+            "text": "Ana wünscht sich ein Fahrrad.",
+            "translation": "A Ana quer uma bicicleta (de presente).",
+            "focus": "sich",
+            "distractors": [
+              "sie",
+              "er"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-6",
+            "text": "Wir sehen uns den Film an.",
+            "translation": "Estamos a ver o filme.",
+            "focus": "uns",
+            "distractors": [
+              "sich",
+              "euch"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-dative-7",
+            "text": "Ich wasche mich jeden Abend.",
+            "translation": "Lavo-me todas as noites.",
+            "focus": "mich",
+            "distractors": [
+              "mir",
+              "ich"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "sich",
+          "waschen",
+          "putzen",
+          "kaufen",
+          "wünschen",
+          "ansehen"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "Orações subordinadas com weil: o verbo vai para o fim",
+      "lesson": {
+        "id": "a2-weil",
+        "level": "a2",
+        "title": "Orações com weil: o verbo vai para o fim",
+        "summary": "Weil (porque) introduz uma oração subordinada, e nela o verbo conjugado vai para o fim: Ich bleibe zu Hause, weil ich krank bin.",
+        "pattern": [
+          "oração principal, weil + sujeito + ... + verbo (no fim).",
+          "Weil + ... + verbo, verbo + sujeito + ..."
+        ],
+        "body": [
+          "Weil significa porque e indica uma causa. Depois de weil vem uma oração subordinada (Nebensatz), e nela o verbo conjugado vai mesmo para o fim: Ich bleibe zu Hause, weil ich krank bin. Em português a ordem das palavras depois de «porque» não muda (porque estou doente), por isso é fácil dizer weil ich bin krank. Às vezes ouve-se isso na língua falada informal, mas no alemão padrão e nos exames está errado.",
+          "Uma oração subordinada separa-se sempre com vírgula, por isso quando weil vem depois da oração principal há uma vírgula antes dele. Repara que em português normalmente não se põe vírgula antes de «porque», mas em alemão é obrigatória. Se houver mais de um verbo na oração, o verbo conjugado fica no fim e o infinitivo ou o particípio imediatamente antes: weil ich arbeiten muss, weil sie schlecht geschlafen hat. Um verbo separável não se separa numa oração subordinada: weil er morgen anruft.",
+          "A oração com weil também pode vir primeiro, como «como está a chover, vamos de autocarro» em português. Nesse caso a oração inteira ocupa a primeira posição da frase, e por isso o verbo da oração principal vem logo depois da vírgula, seguido do sujeito: Weil es regnet, nehmen wir den Bus. É a regra do verbo em segunda posição: a oração com weil conta como posição um.",
+          "O exemplo de contraste tem denn, que também significa porque (ou pois), mas liga duas orações principais. Depois de denn a ordem das palavras é a normal, com o verbo em segunda posição: Ich bleibe zu Hause, denn ich bin krank. Compara weil ich krank bin (verbo no fim) e denn ich bin krank (verbo em segundo lugar). Uma oração com denn não pode vir no início da frase."
+        ],
+        "examples": [
+          {
+            "id": "a2-weil-1",
+            "text": "Ich bleibe zu Hause, weil ich krank bin.",
+            "translation": "Fico em casa porque estou doente.",
+            "focus": "weil",
+            "distractors": [
+              "denn",
+              "aber",
+              "und"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-2",
+            "text": "Marko lernt Deutsch, weil er in Wien arbeitet.",
+            "translation": "O Marko está a aprender alemão porque trabalha em Viena.",
+            "focus": "arbeitet",
+            "distractors": [
+              "arbeiten",
+              "arbeitest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-3",
+            "text": "Weil es regnet, nehmen wir den Bus.",
+            "translation": "Como está a chover, vamos de autocarro.",
+            "focus": "Weil",
+            "distractors": [
+              "Denn",
+              "Aber"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-4",
+            "text": "Ich komme nicht, weil ich arbeiten muss.",
+            "translation": "Não vou porque tenho de trabalhar.",
+            "focus": "muss",
+            "distractors": [
+              "müssen",
+              "musst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-5",
+            "text": "Lena ist müde, weil sie schlecht geschlafen hat.",
+            "translation": "A Lena está cansada porque dormiu mal.",
+            "focus": "hat",
+            "distractors": [
+              "ist",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-weil-6",
+            "text": "Ich bleibe zu Hause, denn ich bin krank.",
+            "translation": "Fico em casa, pois estou doente.",
+            "focus": "denn",
+            "distractors": [
+              "dass",
+              "ob"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "weil",
+          "denn"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "Orações subordinadas com dass",
+      "lesson": {
+        "id": "a2-dass",
+        "level": "a2",
+        "title": "Orações com dass",
+        "summary": "Dass (que) introduz uma oração subordinada depois de verbos de pensar e dizer (glauben, wissen, sagen, hoffen). O verbo conjugado vai para o fim: Ich weiß, dass du recht hast.",
+        "pattern": [
+          "glauben / wissen / sagen / hoffen, dass + ... + verbo (no fim).",
+          "Es ist schön / wichtig, dass + ... + verbo."
+        ],
+        "body": [
+          "Dass corresponde ao «que» português em frases como «acho que ele vem». Aparece depois de verbos como glauben (acreditar, achar), denken (pensar), wissen (saber), sagen (dizer), hoffen (esperar, ter esperança) e finden (achar), e de expressões como Es ist schön, dass ... ou Es ist wichtig, dass ... Como com weil, há uma vírgula antes de dass e o verbo conjugado vai para o fim: Ich glaube, dass Luka heute kommt. O erro típico é manter a ordem do português: dass du hast recht. O verbo tem de ficar no fim: dass du recht hast.",
+          "Em português o «que» quase nunca se pode omitir. Em alemão o dass pode cair, mas então a oração fica com a ordem da oração principal: Ich glaube, Luka kommt heute. Com dass o verbo vai para o fim; sem dass, o verbo fica em segundo lugar. Não mistures as duas.",
+          "Com möchten e wollen, o alemão funciona como o português: quando os sujeitos são diferentes usa dass, como «quero que venhas»: Ich möchte, dass du kommst. Repara que depois de dass não há conjuntivo, usa-se o presente normal (kommst). Quando o sujeito é o mesmo, usa-se o infinitivo, também como em português (quero vir): Ich möchte kommen, e não Ich möchte, dass ich komme.",
+          "No exemplo de contraste Ich weiß das nicht, das tem um só s: é um pronome (isso, isto) ou um artigo, não uma conjunção. Dass com dois s é só conjunção, e depois dele vem sempre uma oração subordinada inteira. Um truque: se puderes trocar a palavra por dieses ou welches, escreve das. Compara Ich weiß das (sei isso) e Ich weiß, dass er kommt (sei que ele vem)."
+        ],
+        "examples": [
+          {
+            "id": "a2-dass-1",
+            "text": "Ich glaube, dass Luka heute kommt.",
+            "translation": "Acho que o Luka vem hoje.",
+            "focus": "dass",
+            "distractors": [
+              "das",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-dass-2",
+            "text": "Ich weiß, dass du recht hast.",
+            "translation": "Sei que tens razão.",
+            "focus": "hast",
+            "distractors": [
+              "hat",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dass-3",
+            "text": "Es ist schön, dass ihr da seid.",
+            "translation": "Que bom que vocês estão cá.",
+            "focus": "seid",
+            "distractors": [
+              "seit",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dass-4",
+            "text": "Petra sagt, dass sie keine Zeit hat.",
+            "translation": "A Petra diz que não tem tempo.",
+            "focus": "hat",
+            "distractors": [
+              "hast",
+              "habt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dass-5",
+            "text": "Wir hoffen, dass das Wetter gut wird.",
+            "translation": "Esperamos que faça bom tempo.",
+            "focus": "dass",
+            "distractors": [
+              "das",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dass-6",
+            "text": "Ich weiß das nicht.",
+            "translation": "Isso não sei.",
+            "focus": "das",
+            "distractors": [
+              "dass",
+              "dem"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "dass",
+          "glauben",
+          "wissen",
+          "hoffen",
+          "sagen"
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "wenn para condições e acontecimentos repetidos",
+      "lesson": {
+        "id": "a2-wenn",
+        "level": "a2",
+        "title": "Wenn: condições e acontecimentos repetidos",
+        "summary": "Wenn significa se (uma condição) ou quando, sempre que (algo que se repete). Introduz uma oração subordinada, por isso o verbo vai para o fim: Wenn ich Zeit habe, rufe ich dich an.",
+        "pattern": [
+          "Wenn + ... + verbo, verbo + sujeito + ...",
+          "oração principal, wenn + ... + verbo."
+        ],
+        "body": [
+          "Wenn tem dois significados principais. O primeiro é uma condição, o «se» português: Wenn ich Zeit habe, rufe ich dich an (se tiver tempo, ligo-te). O segundo é algo que acontece repetidamente ou é sempre verdade, «quando» ou «sempre que»: Immer wenn ich müde bin, trinke ich Kaffee. Depois de wenn usa-se normalmente o presente, mesmo quando se fala do futuro: wenn ich morgen Zeit habe. O português usa aqui o futuro do conjuntivo (se tiver tempo amanhã), que o alemão não tem.",
+          "Wenn introduz uma oração subordinada, por isso o verbo conjugado vai para o fim: wenn du Fragen hast. Quando a oração com wenn vem primeiro, a oração principal começa pelo verbo: Wenn es regnet, bleiben wir zu Hause. O erro típico é dizer wir bleiben depois da vírgula, como em português (ficamos em casa). Em alemão a oração com wenn inteira ocupa a primeira posição, por isso o verbo tem de vir logo a seguir. Para um acontecimento único no passado o alemão usa als, e não wenn; vais aprender isso no B1.",
+          "O exemplo de contraste Wann beginnt der Kurs? tem a palavra interrogativa wann (quando?), que pergunta pelo tempo. Em português «quando» serve para as duas coisas, mas o alemão separa-as: wann é para perguntas (também indiretas: Ich weiß nicht, wann er kommt), e wenn é a conjunção para condições e acontecimentos repetidos. Por isso: um «se» de condição, um «sempre que» ou um «quando» que não pergunta nada é wenn; uma pergunta sobre o tempo, direta ou indireta, é wann. Atenção: o «se» de uma pergunta indireta (não sei se ele vem) não é wenn, é ob, como vais ver na próxima lição."
+        ],
+        "examples": [
+          {
+            "id": "a2-wenn-1",
+            "text": "Wenn ich Zeit habe, rufe ich dich an.",
+            "translation": "Se tiver tempo, ligo-te.",
+            "focus": "Wenn",
+            "distractors": [
+              "Wann",
+              "Als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-2",
+            "text": "Wenn es regnet, bleiben wir zu Hause.",
+            "translation": "Quando chove, ficamos em casa.",
+            "focus": "bleiben wir",
+            "distractors": [
+              "wir bleiben",
+              "bleibt wir"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-3",
+            "text": "Du kannst mich anrufen, wenn du Fragen hast.",
+            "translation": "Podes ligar-me se tiveres alguma dúvida.",
+            "focus": "hast",
+            "distractors": [
+              "hat",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-4",
+            "text": "Immer wenn ich müde bin, trinke ich Kaffee.",
+            "translation": "Sempre que estou cansado, bebo café.",
+            "focus": "wenn",
+            "distractors": [
+              "wann",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-5",
+            "text": "Wenn das Wetter schön ist, gehen wir schwimmen.",
+            "translation": "Se estiver bom tempo, vamos nadar.",
+            "focus": "ist",
+            "distractors": [
+              "sind",
+              "bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wenn-6",
+            "text": "Wann beginnt der Kurs?",
+            "translation": "Quando começa o curso?",
+            "focus": "Wann",
+            "distractors": [
+              "Wenn",
+              "Als"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wenn",
+          "wann"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "Perguntas indiretas com ob e palavras interrogativas (Weißt du, ob/wo ...)",
+      "lesson": {
+        "id": "a2-indirect-questions",
+        "level": "a2",
+        "title": "Perguntas indiretas com ob e palavras interrogativas",
+        "summary": "Uma pergunta indireta começa por uma palavra interrogativa (wo, wann, warum, wie viel) ou, nas perguntas de sim ou não, por ob (se). O verbo vai para o fim: Weißt du, wo Marko wohnt?",
+        "pattern": [
+          "Weißt du / Ich weiß nicht, + palavra interrogativa + ... + verbo (no fim).",
+          "Weißt du, ob + ... + verbo (no fim)?"
+        ],
+        "body": [
+          "Uma pergunta indireta é uma pergunta metida dentro de outra frase, muitas vezes para ser mais delicado: Kannst du mir sagen, wann der Zug kommt? Aparece também depois de expressões como Ich weiß nicht ou Ich frage mich (pergunto-me). Se a pergunta direta tem uma palavra interrogativa (wo, wann, warum, wie, wie viel, wer, was), a mesma palavra começa a pergunta indireta. Se a pergunta direta é de sim ou não (Ist der Supermarkt offen?), a pergunta indireta começa por ob, o «se» português: Weißt du, ob der Supermarkt heute offen ist?",
+          "Uma pergunta indireta é uma oração subordinada, por isso o verbo conjugado vai para o fim, e há uma vírgula antes da palavra interrogativa ou de ob: Ich weiß nicht, wo Marko wohnt. Um verbo separável fica junto: warum sie nicht anruft. A pontuação no fim depende da oração principal: depois de Weißt du ... há ponto de interrogação, depois de Ich weiß nicht ... há ponto final.",
+          "Dois erros típicos de quem fala português. O primeiro é manter a ordem da pergunta direta (Ich weiß nicht, wo wohnt Marko), como em «não sei onde mora o Marko». O segundo é usar wenn para o «se»: em português «se» serve para condições e para perguntas indiretas, mas em alemão, numa pergunta indireta de sim ou não, é sempre ob. No exemplo de contraste Wo wohnt Marko?, a pergunta é direta: o verbo vem logo a seguir à palavra interrogativa, em segunda posição. Compara Wo wohnt Marko? e Ich weiß nicht, wo Marko wohnt."
+        ],
+        "examples": [
+          {
+            "id": "a2-indirect-questions-1",
+            "text": "Weißt du, ob der Supermarkt heute offen ist?",
+            "translation": "Sabes se o supermercado está aberto hoje?",
+            "focus": "ob",
+            "distractors": [
+              "wenn",
+              "weil"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-indirect-questions-2",
+            "text": "Ich weiß nicht, wo Marko wohnt.",
+            "translation": "Não sei onde o Marko mora.",
+            "focus": "wohnt",
+            "distractors": [
+              "wohnen",
+              "wohnst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indirect-questions-3",
+            "text": "Kannst du mir sagen, wann der Zug kommt?",
+            "translation": "Podes dizer-me quando chega o comboio?",
+            "focus": "kommt",
+            "distractors": [
+              "kommen",
+              "kommst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indirect-questions-4",
+            "text": "Ich frage mich, warum sie nicht anruft.",
+            "translation": "Pergunto-me porque é que ela não liga.",
+            "focus": "anruft",
+            "distractors": [
+              "ruft an",
+              "anrufst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indirect-questions-5",
+            "text": "Wissen Sie, wie viel das kostet?",
+            "translation": "Sabe quanto custa isso? (cortesia)",
+            "focus": "kostet",
+            "distractors": [
+              "kosten",
+              "kostest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indirect-questions-6",
+            "text": "Wo wohnt Marko?",
+            "translation": "Onde mora o Marko?",
+            "focus": "wohnt",
+            "distractors": [
+              "wohnen",
+              "wohnst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ob",
+          "wo",
+          "wann",
+          "warum",
+          "wie",
+          "wissen"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "Comparativo e superlativo (schneller, am schnellsten; gut, besser, am besten)",
+      "lesson": {
+        "id": "a2-comparative",
+        "level": "a2",
+        "title": "Comparativo e superlativo: schneller, am schnellsten",
+        "summary": "O comparativo acrescenta -er (schneller), o superlativo usa am ... -sten (am schnellsten). Os adjetivos curtos levam muitas vezes trema (alt, älter), e alguns são irregulares (gut, besser, am besten).",
+        "pattern": [
+          "schnell → schneller → am schnellsten",
+          "alt → älter → am ältesten · gut → besser → am besten · viel → mehr → am meisten"
+        ],
+        "body": [
+          "Para formar o comparativo, acrescenta-se -er ao adjetivo: schnell, schneller (mais rápido), billig, billiger (mais barato). O superlativo sem nome (depois de um verbo) tem a forma am ... -sten: am schnellsten (o mais rápido), am billigsten. Se um adjetivo curto termina em -t, -d, -s, -sch, -z ou -ß, acrescenta-se normalmente um e: alt, am ältesten, heiß, am heißesten. A exceção é groß, am größten. Muitos adjetivos curtos levam trema (Umlaut): alt, älter, lang, länger, groß, größer, jung, jünger, warm, wärmer.",
+          "Aprende de cor as formas irregulares: gut, besser, am besten (bom, melhor, o melhor), viel, mehr, am meisten (muito, mais, o mais), gern, lieber, am liebsten, hoch, höher, am höchsten. Gern e lieber são para o que se gosta de fazer: Ich trinke lieber Tee als Kaffee (prefiro chá a café). Com um comparativo, als introduz aquilo com que se compara; a próxima lição trata disso.",
+          "No exemplo de contraste Ich habe mehr Zeit als du, mehr é o comparativo de viel e usa-se só para quantidades (mais tempo, mais dinheiro). O português forma quase todos os comparativos com «mais» (mais rápido, mais interessante), por isso é tentador dizer mehr schnell ou mehr interessant. Em alemão até os adjetivos longos acrescentam só -er: interessanter, komplizierter."
+        ],
+        "examples": [
+          {
+            "id": "a2-comparative-1",
+            "text": "Der Zug ist schneller als der Bus.",
+            "translation": "O comboio é mais rápido do que o autocarro.",
+            "focus": "schneller",
+            "distractors": [
+              "schnell",
+              "am schnellsten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-2",
+            "text": "Im Sommer sind die Tage länger.",
+            "translation": "No verão os dias são mais longos.",
+            "focus": "länger",
+            "distractors": [
+              "langer",
+              "länge"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-3",
+            "text": "Meine Schwester ist älter als ich.",
+            "translation": "A minha irmã é mais velha do que eu.",
+            "focus": "älter",
+            "distractors": [
+              "alter",
+              "älteste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-4",
+            "text": "Mein Bruder läuft am schnellsten.",
+            "translation": "O meu irmão é o que corre mais depressa.",
+            "focus": "am schnellsten",
+            "distractors": [
+              "am schnellste",
+              "schnellsten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-5",
+            "text": "Ich trinke lieber Tee als Kaffee.",
+            "translation": "Prefiro chá a café.",
+            "focus": "lieber",
+            "distractors": [
+              "gerner",
+              "mehr gern"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-comparative-6",
+            "text": "Das Essen hier ist besser als zu Hause.",
+            "translation": "A comida aqui é melhor do que em casa.",
+            "focus": "besser",
+            "distractors": [
+              "guter",
+              "am besten",
+              "güter"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-comparative-7",
+            "text": "Ich habe mehr Zeit als du.",
+            "translation": "Tenho mais tempo do que tu.",
+            "focus": "mehr",
+            "distractors": [
+              "viel",
+              "vieler"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "gut",
+          "besser",
+          "viel",
+          "mehr",
+          "gern",
+          "lieber"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "Comparações com als e so ... wie",
+      "lesson": {
+        "id": "a2-als-wie",
+        "level": "a2",
+        "title": "Comparações: als e so ... wie",
+        "summary": "Depois de um comparativo usa-se als (do que): größer als ich. Para a igualdade usa-se so ... wie (tão ... como): so alt wie Ivana. Nicht so ... wie significa não tão ... como.",
+        "pattern": [
+          "comparativo + als: größer als, besser als",
+          "(nicht) so / genauso + adjetivo + wie"
+        ],
+        "body": [
+          "Quando duas coisas são diferentes, o comparativo é seguido de als, o «do que» português: Mein Bruder ist größer als ich (o meu irmão é mais alto do que eu). Depois de als vem o mesmo caso que na primeira parte da frase, normalmente o nominativo: größer als ich, tal como em português se diz «do que eu». Não uses o acusativo (größer als mich). Quando duas coisas são iguais, usa-se so ... wie (tão ... como): Ana ist so alt wie Ivana. Genauso ... wie sublinha que são exatamente iguais: genauso gut wie (tão bem como, igualmente bem).",
+          "Nicht so ... wie significa que algo tem a qualidade em menor grau: Der Kaffee ist nicht so gut wie gestern (o café não está tão bom como ontem). Atenção à ordem: so vem antes do adjetivo e wie depois, como tão e como em português. Na língua falada informal pode ouvir-se größer wie, mas no alemão padrão depois de um comparativo só se usa als.",
+          "O exemplo de contraste Ana ist so alt wie Ivana mostra uma comparação de igualdade. Uma regra para memorizar: um comparativo (-er) leva als, e a forma simples do adjetivo com so ou genauso leva wie. Não confundas os dois: als corresponde a «do que», e so ... wie a «tão ... como». Compara älter als Ivana (mais velha do que a Ivana) e so alt wie Ivana (tão velha como a Ivana)."
+        ],
+        "examples": [
+          {
+            "id": "a2-als-wie-1",
+            "text": "Mein Bruder ist größer als ich.",
+            "translation": "O meu irmão é mais alto do que eu.",
+            "focus": "als",
+            "distractors": [
+              "so",
+              "dass",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-als-wie-2",
+            "text": "Ana ist so alt wie Ivana.",
+            "translation": "A Ana tem a mesma idade que a Ivana.",
+            "focus": "wie",
+            "distractors": [
+              "als",
+              "dass"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-als-wie-3",
+            "text": "Der Kaffee ist nicht so gut wie gestern.",
+            "translation": "O café não está tão bom como ontem.",
+            "focus": "so",
+            "distractors": [
+              "als",
+              "mehr"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-als-wie-4",
+            "text": "Heute ist es kälter als gestern.",
+            "translation": "Hoje está mais frio do que ontem.",
+            "focus": "kälter",
+            "distractors": [
+              "kalt",
+              "kälteste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-als-wie-5",
+            "text": "Die Prüfung war leichter als der Test.",
+            "translation": "O exame foi mais fácil do que o teste.",
+            "focus": "als",
+            "distractors": [
+              "so",
+              "dass",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-als-wie-6",
+            "text": "Luka spricht genauso gut Deutsch wie Petra.",
+            "translation": "O Luka fala alemão tão bem como a Petra.",
+            "focus": "genauso",
+            "distractors": [
+              "als",
+              "mehr"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "als",
+          "wie",
+          "so",
+          "genauso"
+        ]
+      }
+    }
+  ]
+}

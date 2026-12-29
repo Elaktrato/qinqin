@@ -36,7 +36,7 @@
         "Das Italienische hat fünf Vokalbuchstaben und sieben Vokallaute. Die Lautschrift in dieser App zeigt die Standardaussprache in IPA zwischen Schrägstrichen, und das Zeichen ˈ steht direkt vor der betonten Silbe. /a/ ist ein helles a wie in Mann: casa (Haus) /ˈkasa/. /i/ klingt wie das i in Liebe, /u/ wie das u in gut. Der Buchstabe e hat zwei Laute: geschlossenes /e/ wie in See, nur kürzer, etwa in sera (Abend) /ˈsera/, und offenes /ɛ/ wie in Bett, etwa in bene (gut) /ˈbɛne/. Auch der Buchstabe o hat zwei: geschlossenes /o/ wie in so, etwa in sole (Sonne) /ˈsole/, und offenes /ɔ/ wie in Sonne, etwa in nove (neun) /ˈnɔve/. Den Unterschied gibt es nur in betonten Silben; ein unbetontes e oder o ist immer geschlossen. Einige Wortpaare unterscheiden sich allein dadurch: pésca (Angeln) /ˈpeska/ und pèsca (Pfirsich) /ˈpɛska/, vénti (zwanzig) /ˈventi/ und vènti (Winde) /ˈvɛnti/. Die normale Rechtschreibung zeigt das nicht; Wörterbücher markieren es mit é/è und ó/ò. Ein betonter Vokal in offener Silbe, die nicht die letzte des Wortes ist, ist außerdem etwas länger (casa); die Lautschrift markiert diese Länge nicht.",
         "Der Standard stammt aus der Toskana, und Mittelitalien bewahrt ihn am besten. Im Norden und im Süden haben viele Wörter das jeweils andere e oder o (ein Mailänder sagt perché oft mit offenem e und bene mit geschlossenem), und viele gebildete Sprecher ebenso. Das ist regional, nicht falsch, und Missverständnisse entstehen dadurch selten. Lerne den Standardvokal mit jedem häufigen Wort: offen in è, bene, sette, bello, nove, otto, buono, geschlossen in perché, sera, sole, nome, molto. Eine nützliche Regel: In den betonten Diphthongen ie und uo ist der Vokal fast immer offen: piede (Fuß) /ˈpjɛde/, buono (gut) /ˈbwɔno/.",
         "Reine Vokale ohne Gleitlaut kennst du aus dem Deutschen schon. Ablegen musst du vor allem die Abschwächung: Im Deutschen wird ein unbetontes e, besonders am Wortende, zu einem dumpfen Murmellaut, wie in bitte, Hose oder gehen. Im Italienischen bleibt jeder Vokal voll, ob betont oder nicht: bene endet auf ein klares /e/, und pomodoro (Tomate) /pomoˈdɔro/ hat vier deutliche Vokale. Der Endvokal trägt oft die Grammatik, also darf er nicht verschwimmen: amico, amica, amici, amiche. Wenn du Englisch sprichst, achte außerdem darauf, dass italienisch me und no nicht in einen anderen Laut gleiten wie englisch may und know.",
-        "Ein geschriebener Akzent steht nur auf dem betonten Endvokal eines Wortes mit zwei oder mehr Silben, auf einsilbigen Wörtern, die auf Gleitlaut plus betonten Vokal enden (può, già, più, giù; aber qui und qua haben keinen, und mai, poi, lui brauchen keinen), und auf einigen Einsilbern, um sie von ihren Doppelgängern zu unterscheiden: è (ist) und e (und), sì (ja) und si, là (dort) und la, dà (gibt) und da, né und ne, tè (Tee) und te. Auf a, i, o und u ist er immer ein Gravis: città, lunedì, però, virtù. Auf dem e zeigt er den Laut: Gravis auf offenem e (è, caffè, cioè), Akut auf geschlossenem e (perché, poiché, benché, né, ventitré). perchè oder caffé zu schreiben ist ein häufiger Fehler, auch bei Italienern. Der Großbuchstabe ist È, nicht E mit Apostroph."
+        "Ein geschriebener Akzent steht nur auf dem betonten Endvokal eines Wortes mit zwei oder mehr Silben, auf einsilbigen Wörtern, die auf zwei Vokalbuchstaben enden, von denen der zweite betont ist (può, già, più, giù; aber qui und qua haben keinen, und mai, poi, lui, auf dem ersten betont, brauchen keinen), und auf einigen Einsilbern, um sie von ihren Doppelgängern zu unterscheiden: è (ist) und e (und), sì (ja) und si, là (dort) und la, dà (gibt) und da, né und ne, tè (Tee) und te. Auf a, i, o und u ist er immer ein Gravis: città, lunedì, però, virtù. Auf dem e zeigt er den Laut: Gravis auf offenem e (è, caffè, cioè), Akut auf geschlossenem e (perché, poiché, benché, né, ventitré). perchè oder caffé zu schreiben ist ein häufiger Fehler, auch bei Italienern. Der Großbuchstabe ist È, nicht E mit Apostroph."
       ],
       "examples": [
         {
@@ -1127,8 +1127,8 @@
           "focus": "Sono",
           "distractors": [
             "Sei",
-            "È",
-            "Siamo"
+            "Siamo",
+            "Siete"
           ],
           "noOrder": true
         },
@@ -1291,7 +1291,7 @@
             "siamo",
             "siete"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a1-essere-8",
@@ -1432,7 +1432,7 @@
       ],
       "body": [
         "Bei männlichen Nomen ist il die normale Form (il libro, il treno, il caffè), und ihr Plural ist i (i libri, i treni). Lo steht vor s mit folgendem Konsonanten (lo studente, lo sport, lo zucchero), vor z (lo zaino, lo zio) und vor den selteneren gn, ps und y (lo gnocco, lo psicologo, lo yogurt). Vor einem Vokal wird lo zu l' (l'amico, l'albero). Der Plural von lo und l' ist gli: gli studenti, gli zii, gli amici. Bei weiblichen Nomen steht la vor einem Konsonanten (la casa, la scuola) und l' vor einem Vokal (l'amica, l'acqua); der Plural ist immer le, ohne Apostroph: le case, le amiche.",
-        "Der Artikel richtet sich nach dem Laut des Wortes direkt danach, nicht nach dem Nomen selbst. Es heißt also lo zio, aber il mio zio, gli amici, aber i miei amici, l'altro giorno, aber il giorno. Den Apostroph schreibst du ohne Leerzeichen danach: l'acqua, l'italiano. Als Deutschsprachiger musst du das deutsche Genus (der, die, das) vergessen und auf die Endung des italienischen Nomens schauen; dass ein Artikel mehrere Formen hat, kennst du dafür schon.",
+        "Der Artikel richtet sich nach dem Laut des Wortes direkt danach, nicht nach dem Nomen selbst. Es heißt also lo zio, aber il vecchio zio, gli amici, aber i miei amici, l'altro giorno, aber il giorno. Den Apostroph schreibst du ohne Leerzeichen danach: l'acqua, l'italiano. Als Deutschsprachiger musst du das deutsche Genus (der, die, das) vergessen und auf die Endung des italienischen Nomens schauen; dass ein Artikel mehrere Formen hat, kennst du dafür schon.",
         "Das Italienische setzt den bestimmten Artikel an vielen Stellen, an denen das Deutsche keinen hat. Bei Dingen im Allgemeinen: Il vino italiano è famoso (Italienischer Wein ist berühmt), Gli italiani mangiano tardi (Italiener essen spät). Bei Titeln, wenn du über jemanden sprichst: Il signor Rossi abita qui, La dottoressa Neri è in ufficio; aber nicht, wenn du jemanden ansprichst: Buongiorno, signor Rossi. Bei Ländern und Regionen: l'Italia, la Germania, la Toscana, wo das Deutsche nur bei wenigen einen Artikel setzt (die Schweiz, die Toskana). Weitere solche Fälle lernst du bei den Possessivbegleitern (il mio libro) und bei der Uhrzeit (sono le tre)."
       ],
       "examples": [
@@ -1814,7 +1814,7 @@
             "stanco",
             "stanca"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a1-adjectives-5",
@@ -1915,7 +1915,7 @@
             "Mi",
             "O"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a1-avere-4",
@@ -2007,7 +2007,7 @@
             "parli",
             "parlano"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a1-present-are-2",
@@ -2341,7 +2341,7 @@
       "body": [
         "Eine Ja-Nein-Frage bildet das Italienische allein mit der Intonation: Parli inglese? ist der Aussagesatz Parli inglese, nur mit steigender Stimme am Ende. Subjekt und Verb müssen nicht die Plätze tauschen wie im Deutschen. Ein Subjekt rückt oft ans Ende der Frage: È a casa Marco?, oder bleibt als Thema vorn: Marco è a casa? Beides ist normal.",
         "Die Fragewörter sind che cosa, che oder cosa (was: alle drei sind korrekt), chi (wer), dove (wo), quando (wann), come (wie), quanto (wie viel, wie viele), perché (warum) und quale (welcher). Quanto richtet sich nach seinem Nomen: Quanto costa?, Quanta pasta?, Quanti anni hai?, Quante persone? Quale wird vor è zu qual, ohne Apostroph: Qual è il tuo numero? Dove wird vor è zu dov': Dov'è la stazione? Perché heißt auch weil, deshalb kann die Antwort es wiederholen: Perché studi l'italiano? Perché lavoro a Roma. Es wird mit einem Akut geschrieben, perché, nicht perchè. Mit Come? (Wie bitte?) bittest du auch darum, etwas zu wiederholen. Nach dem Namen fragst du Come ti chiami?, wörtlich Wie nennst du dich?, passend zum deutschen Wie heißt du?; Cosa ti chiami? ist falsch.",
-        "Nach einem Fragewort kommt das Verb, und ein Subjekt folgt dem Verb: Dove abita Marco?, Che cosa fa tuo fratello?, nicht Dove Marco abita? Eine Präposition steht immer vor dem Fragewort, wie im Deutschen (Mit wem?): Di dove sei? (Woher kommst du?), Con chi esci stasera? (Mit wem gehst du heute Abend aus?), A che ora parte il treno? (Um wie viel Uhr fährt der Zug?). Verwechsle nicht wer (chi) und wo (dove) und auch nicht was (che cosa) und welcher (quale)."
+        "Nach einem Fragewort kommt das Verb, und ein Subjekt folgt dem Verb: Dove abita Marco?, Che cosa fa tuo fratello?, nicht Dove Marco abita? Eine Ausnahme ist perché: Hier darf das Subjekt vor dem Verb stehen, Perché Marco non viene? ist also normal. Eine Präposition steht immer vor dem Fragewort, wie im Deutschen (Mit wem?): Di dove sei? (Woher kommst du?), Con chi esci stasera? (Mit wem gehst du heute Abend aus?), A che ora parte il treno? (Um wie viel Uhr fährt der Zug?). Verwechsle nicht wer (chi) und wo (dove) und auch nicht was (che cosa) und welcher (quale)."
       ],
       "examples": [
         {
@@ -5304,7 +5304,7 @@
       ],
       "body": [
         "Ein indirektes Objekt ist die Person, der etwas gegeben, gesagt oder geschickt wird. Viele Verben verbinden es mit a: dare, dire, scrivere, mandare, regalare, prestare, chiedere, rispondere, telefonare, spiegare, insegnare. Das Pronomen ersetzt a + Person: a Marco → gli (Gli scrivo una mail), a Giulia → le (Le regalo un libro), a Lei, höflich → Le (Le posso offrire un caffè?). Für ihnen sagt man gli: Ho visto i ragazzi e gli ho dato le chiavi. Das ältere loro, das nach dem Verb steht, ist weiterhin richtig und klingt gehoben oder schriftlich: Ho dato loro le chiavi.",
-        "Die Stellung ist dieselbe wie bei den direkten Pronomen: vor dem konjugierten Verb, an den Infinitiv angehängt. Gli devo telefonare = Devo telefonargli. Loro ist die Ausnahme: Es steht immer nach dem Verb (Devo telefonare loro). Im passato prossimo (Perfekt) richtet sich das Partizip nicht nach einem indirekten Pronomen, und le verliert seinen Vokal nicht: Le ho telefonato (Ich habe sie angerufen), im Vergleich zu L'ho chiamata (Ich habe sie angerufen), wo la direkt ist und das Partizip angeglichen wird.",
+        "Die Stellung ist dieselbe wie bei den direkten Pronomen: vor dem konjugierten Verb, an den Infinitiv angehängt. Gli devo telefonare = Devo telefonargli. Loro ist die Ausnahme: Es steht immer nach dem Verb (Devo telefonare loro). Im passato prossimo (Perfekt) richtet sich das Partizip nicht nach einem indirekten Pronomen, und le verliert seinen Vokal nicht: Le ho telefonato (Ich habe sie angerufen), im Vergleich zu L'ho chiamata (ebenfalls: Ich habe sie angerufen), wo la direkt ist und das Partizip angeglichen wird.",
         "Schwierig ist zu wissen, welche Verben a nehmen. Telefonare a qualcuno hat ein indirektes Objekt (gli telefono), chiamare qualcuno dagegen ein direktes (lo chiamo). Chiedere, domandare und rispondere sind indirekt (le chiedo, gli rispondo), aiutare, ringraziare, ascoltare und aspettare dagegen direkt (la aiuto, lo ringrazio, li ascolto, ti aspetto). Lerne jedes Verb mit seinem Pronomen, so wie es im Wörterbuch steht: telefonare a qualcuno, aiutare qualcuno.",
         "Dass du Dativ und Akkusativ kennst, hilft dir (ihm → gli, ihr → le, ihn → lo, sie → la), aber manche Verben wechseln die Seite, und genau dort passieren die typischen Fehler. Helfen nimmt den Dativ, aiutare ein direktes Objekt: la aiuto (ich helfe ihr). Fragen und anrufen nehmen den Akkusativ, chiedere und telefonare ein indirektes Objekt: le chiedo (ich frage sie), gli telefono (ich rufe ihn an). Danken nimmt den Dativ, ringraziare ein direktes Objekt: lo ringrazio. Und le heißt nur ihr: Für ihm heißt es immer gli."
       ],
@@ -5512,7 +5512,7 @@
         "Der imperfetto (Imperfekt) ist die regelmäßigste Zeitform des Italienischen. Nimm den Infinitiv, streiche -re und hänge -vo, -vi, -va, -vamo, -vate, -vano an: parlavo, prendevo, dormivo, finivo (ohne -isc-). Die Betonung bleibt im Singular und in der dritten Person Plural auf derselben Silbe: parlàvo, parlàva, parlàvano, und rückt nur in parlavàmo und parlavàte eine Silbe weiter nach hinten. Essere ist das einzige wirklich unregelmäßige Verb: ero, eri, era, eravamo, eravate, erano. Fare, dire, bere und die Verben auf -durre verwenden einen längeren, älteren Stamm: facevo, dicevo, bevevo, traducevo.",
         "Er hat drei Hauptverwendungen. Erstens Gewohnheiten und wiederholte Handlungen in der Vergangenheit: Da piccola andavo al mare con i nonni (Als ich klein war, bin ich immer mit meinen Großeltern ans Meer gefahren). Zweitens Beschreibungen von Personen, Orten, Wetter, Alter, Uhrzeit und Gefühlen: Era una bella giornata, Avevo dieci anni, Erano le otto, Ero stanca. Drittens eine Handlung, die gerade im Gang war und oft von etwas anderem unterbrochen wird: Mentre cucinavo, è suonato il telefono. Wörter wie da bambino, di solito, sempre, ogni estate, mentre und una volta (früher) stehen oft dabei.",
         "Wörter wie früher, immer, normalerweise, jeden Sommer oder gerade (ich war gerade beim Kochen) sind gute Signale für den imperfetto: „früher habe ich in Rom gewohnt“, „ich bin jeden Sonntag hingegangen“ werden zu Formen des imperfetto. Eine abgeschlossene Handlung dagegen, auch eine lange, steht im passato prossimo (Perfekt): Ho abitato a Roma per tre anni. Für eine Handlung im Verlauf kannst du auch stare + Gerundium verwenden: stavo mangiando (ich war gerade beim Essen) betont, dass sie genau in diesem Moment im Gang war.",
-        "Setz den imperfetto nicht mit dem deutschen Präteritum gleich. Im Deutschen ist die Wahl zwischen „ich ging“ und „ich bin gegangen“ meist eine Frage des Stils, geschrieben oder gesprochen; im Italienischen ist die Wahl zwischen imperfetto und passato prossimo eine Frage der Bedeutung. „Ich war gestern im Kino“ heißt Ieri sono stato al cinema, ein abgeschlossenes Ereignis, nicht ero al cinema. Ein häufiger Fehler ist auch Quando ero bambino, ho giocato a calcio ogni giorno: Eine Gewohnheit braucht den imperfetto, also giocavo a calcio ogni giorno."
+        "Setz den imperfetto nicht mit dem deutschen Präteritum gleich. Im Deutschen ist die Wahl zwischen „ich ging“ und „ich bin gegangen“ meist eine Frage des Stils, geschrieben oder gesprochen; im Italienischen ist die Wahl zwischen imperfetto und passato prossimo eine Frage der Bedeutung. „Ich war gestern im Kino“ als abgeschlossenes Ereignis heißt Ieri sono stato al cinema; ero al cinema beschreibt nur den Hintergrund für etwas anderes: Ero al cinema quando mi hai chiamato. Ein häufiger Fehler ist auch Quando ero bambino, ho giocato a calcio ogni giorno: Eine Gewohnheit braucht den imperfetto, also giocavo a calcio ogni giorno."
       ],
       "examples": [
         {
@@ -5876,7 +5876,7 @@
             "come",
             "quanto"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a2-comparatives-5",
@@ -6688,7 +6688,7 @@
             "verremo",
             "verebbemo"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a2-conditional-8",
@@ -6906,7 +6906,7 @@
             "preoccupare",
             "preoccupe"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a2-imperative-lei-7",
@@ -6918,7 +6918,7 @@
             "avi",
             "abbiasse"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a2-imperative-lei-8",
@@ -7294,7 +7294,7 @@
         "Um zu sagen, was man allgemein tut, verwendet das Italienische si mit der 3. Person Singular des Verbs: In Italia si mangia bene (In Italien isst man gut); Come si dice Gabel in italiano? (Wie sagt man Gabel auf Italienisch?); Qui non si fuma (Hier wird nicht geraucht); Come si arriva alla stazione? Si hat kein eigenes Subjekt: Es steht wie das deutsche man für die Leute im Allgemeinen. Modalverben funktionieren genauso: Qui non si può parcheggiare; Si deve prenotare.",
         "Wenn das Verb ein Nomen als Objekt hat, richtet sich das Verb nach diesem Nomen: si parla italiano, aber si parlano molte lingue; si vende una casa, aber si vendono case; In questo ristorante si mangiano ottime lasagne. Die Grammatiken nennen das si passivante, weil das Nomen eigentlich das Subjekt ist, wie im deutschen Passiv: Hier werden Lasagne gegessen. In der lockeren Umgangssprache hörst du si vende case, aber das Standarditalienische braucht das Verb im Plural, wie auf Ladenschildern: Si vendono biciclette usate.",
         "Ein reflexives Verb hat schon ein si, und zwei si hintereinander sind unmöglich, deshalb wird das erste zu ci: Ci si alza presto in campagna (Auf dem Land steht man früh auf); Ci si diverte molto qui. Nach essere, diventare und ähnlichen Verben steht ein Adjektiv im maskulinen Plural, weil si die Leute bedeutet: Quando si è stanchi, si lavora male; Si diventa vecchi senza accorgersene. Im passato prossimo (Perfekt) nimmt das unpersönliche si essere (si è mangiato bene, wir haben gut gegessen); das übst du später.",
-        "Das deutsche man spricht passt gut zu si parla, aber Deutschsprachige schreiben dann bei reflexiven Verben si si alza (nach man steht auf, man wäscht sich) oder setzen das Adjektiv in den Singular (quando si è stanco): Sag ci si alza, quando si è stanchi. Ebenso vergessen sie gern das Verb im Plural bei einem Nomen im Plural (si vende biglietti statt si vendono biglietti). Das allgemeine du der Umgangssprache wörtlich zu übersetzen (In Italia tu mangi bene) klingt, als meintest du dein Gegenüber persönlich. Uno gibt es in der lockeren Sprache (Uno non sa mai cosa dire), aber si ist die normale Wahl."
+        "Das deutsche man spricht passt gut zu si parla, aber Deutschsprachige schreiben dann bei reflexiven Verben si si alza (nach man wäscht sich, man freut sich) oder setzen das Adjektiv in den Singular (quando si è stanco): Sag ci si alza, quando si è stanchi. Ebenso vergessen sie gern das Verb im Plural bei einem Nomen im Plural (si vende biglietti statt si vendono biglietti). Das allgemeine du der Umgangssprache wörtlich zu übersetzen (In Italia tu mangi bene) klingt, als meintest du dein Gegenüber persönlich. Uno gibt es in der lockeren Sprache (Uno non sa mai cosa dire), aber si ist die normale Wahl."
       ],
       "examples": [
         {
@@ -7793,7 +7793,7 @@
             "sape",
             "sai"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a2-sapere-conoscere-4",
@@ -7932,7 +7932,7 @@
             "nessuno",
             "niente"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a2-adverbs-mente-6",
@@ -8205,7 +8205,7 @@
         "Der passato remoto (historische Vergangenheit, etwa wie das deutsche Präteritum der Erzählung) ist die Zeitform geschriebener Geschichten. Regelmäßige Verben hängen -ai, -asti, -ò, -ammo, -aste, -arono an (-are), -ei, -esti, -é, -emmo, -este, -erono (-ere, viele auch -etti, -ette, -ettero: credetti, credette) und -ii, -isti, -ì, -immo, -iste, -irono (-ire). Viele häufige Verben sind unregelmäßig, aber fast immer in denselben drei Personen, io, lui/lei und loro, während die anderen Personen regelmäßig sind: ebbi, avesti, ebbe, avemmo, aveste, ebbero. Lerne die io-Form, der Rest ergibt sich: feci (fece, fecero), dissi (disse, dissero), vidi, venni, volli, presi, misi, scrissi, lessi, scelsi, nacqui, diedi, stetti. Essere ist durchgehend unregelmäßig: fui, fosti, fu, fummo, foste, furono.",
         "Wo du ihn triffst: in der Geschichte (Dante nacque a Firenze nel 1265; Nel 1946 gli italiani scelsero la repubblica), in Biografien, in Zeitungen, die von Vergangenem erzählen, und in jedem Roman und Märchen (C'era una volta un re... Il principe salì sul cavallo e partì). Der imperfetto (Imperfekt) behält dabei seine Aufgabe für Hintergrund und Beschreibung: C'era una volta, era un periodo difficile. Nur die Ereignisse stehen im passato remoto.",
         "Im Gesprochenen ist das Bild regional. Im Norden ist der passato remoto aus der Unterhaltung praktisch verschwunden: ieri ho visto un film. In der Toskana verwendet man beide, den passato remoto für Ereignisse, die man als weit zurückliegend empfindet. In weiten Teilen des Südens, in Sizilien, Kalabrien oder Apulien, verwenden viele den passato remoto für jedes abgeschlossene Ereignis, sogar mit ieri: Ieri andai al mare. Das ist regionaler Sprachgebrauch. Erzähl Alltägliches mit dem passato prossimo (Perfekt) und heb dir den passato remoto zum Schreiben, für Geschichte und zum Lesen auf.",
-        "Achte auf die Betonung. In der loro-Form liegt sie dort, wo sie im Infinitiv liegt: parlàrono, arrivàrono, finìrono, nicht wie im Präsens pàrlano. Die Formen auf -ò, -é, -ì tragen einen geschriebenen Akzent, der die Bedeutung ändert: parlo heißt ich spreche, parlò er sprach. Unregelmäßige Formen wie fu (essere), fece (fare) oder ebbe (avere) erkennt man nicht von selbst; lerne sie wie Vokabeln. Du kennst die Zeitform als das deutsche Präteritum geschriebener Geschichten, solltest aber das gesprochene deutsche war und hatte nicht übertragen: Im italienischen Gespräch übernehmen ero, avevo und sono stato diese Aufgabe, nicht fui und ebbi."
+        "Achte auf die Betonung. In der regelmäßigen loro-Form liegt sie auf dem Vokal vor -rono: parlàrono, arrivàrono, finìrono, credérono, nicht wie im Präsens pàrlano. Unregelmäßige loro-Formen betonen den Stamm: èbbero, fécero, dìssero. Die Formen auf -ò, -é, -ì tragen einen geschriebenen Akzent, der die Bedeutung ändert: parlo heißt ich spreche, parlò er sprach. Unregelmäßige Formen wie fu (essere), fece (fare) oder ebbe (avere) erkennt man nicht von selbst; lerne sie wie Vokabeln. Du kennst die Zeitform als das deutsche Präteritum geschriebener Geschichten, solltest aber das gesprochene deutsche war und hatte nicht übertragen: Im italienischen Gespräch übernehmen ero, avevo und sono stato diese Aufgabe, nicht fui und ebbi."
       ],
       "examples": [
         {
@@ -8888,7 +8888,7 @@
             "vienga",
             "venire"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-subjunctive-will-emotion-2",
@@ -9369,10 +9369,10 @@
         {
           "id": "b1-indicative-or-subjunctive-3",
           "text": "Sono sicura che domani farà bel tempo.",
-          "translation": "Ich bin sicher, dass morgen schönes Wetter wird.",
+          "translation": "Ich bin sicher, dass das Wetter morgen schön wird.",
           "focus": "farà",
           "distractors": [
-            "faccia",
+            "farei",
             "facesse",
             "fosse"
           ],
@@ -9570,7 +9570,7 @@
       "body": [
         "Im passato prossimo (Perfekt) stehen ne und ci wie die anderen Pronomen vor dem Hilfsverb. Wenn ne für eine Menge steht, richtet sich das Partizip nach dem Nomen, das es ersetzt: Quante foto hai fatto? Ne ho fatte più di cento; Di pizza ne ho mangiata solo una fetta. Du hörst auch ne ho fatto, aber die Angleichung ist die sorgfältige Form. Ci für einen Ort ändert am Partizip nichts außer der üblichen Angleichung bei essere: Sei mai stato a Napoli? Sì, ci sono stato due volte.",
         "Andarsene heißt weggehen, gehen: me ne vado, te ne vai, se ne va, ce ne andiamo, ve ne andate, se ne vanno. Das Reflexivpronomen wird vor ne zu me, te, se, ce, ve. Im passato prossimo nimmt es essere: me ne sono andata, se n'è andato senza salutare. Farcela heißt es schaffen und behält das la: ce la faccio, ce la fai; in der Vergangenheit richtet sich das Partizip nach diesem la, ce l'ho fatta, nie ce l'ho fatto.",
-        "Metterci und volerci entsprechen beide dem deutschen dauern oder brauchen, und die Italiener unterscheiden sie nach dem Subjekt. Metterci hat eine Person als Subjekt und richtet sich nach ihr: Ci metto mezz'ora per andare al lavoro; Quanto ci mettete? Volerci hat die Zeit oder das Benötigte als Subjekt, steht also im Singular oder Plural mit ihm: Ci vuole un'ora; Per fare il ragù ci vogliono almeno tre ore; ci vuole pazienza. In der Vergangenheit nimmt volerci essere und wird angeglichen: Ci sono voluti due anni per finire la casa; Ci è voluta un'ora.",
+        "Metterci und volerci entsprechen beide dem deutschen dauern oder brauchen, und die Italiener unterscheiden sie nach dem Subjekt. Metterci hat eine Person (oder ein Verkehrsmittel: il treno ci mette tre ore) als Subjekt und richtet sich nach ihr: Ci metto mezz'ora per andare al lavoro; Quanto ci mettete? Volerci hat die Zeit oder das Benötigte als Subjekt, steht also im Singular oder Plural mit ihm: Ci vuole un'ora; Per fare il ragù ci vogliono almeno tre ore; ci vuole pazienza. In der Vergangenheit nimmt volerci essere und wird angeglichen: Ci sono voluti due anni per finire la casa; Ci è voluta un'ora.",
         "Das Deutsche hilft dir hier: ich brauche eine halbe Stunde ist ci metto mezz'ora, es dauert drei Stunden ist ci vogliono tre ore. Mi ci vuole mezz'ora gibt es auch, aber die Alltagsantwort ist ci metto mezz'ora. Vergiss bei volerci den Plural nicht: ci vuole tre ore fällt Italienern sofort auf. Und lass die kleinen Pronomen nicht weg, nur weil das Deutsche dort nichts hat: vado heißt ich gehe, me ne vado heißt ich bin weg, ich gehe jetzt; faccio heißt ich mache, ce la faccio heißt ich schaffe es."
       ],
       "examples": [
@@ -9912,7 +9912,7 @@
       ],
       "body": [
         "Der periodo ipotetico della realtà (reale Bedingungssatz) spricht über Bedingungen, die gut wahr sein oder wahr werden können. Das Verb nach se steht im Indikativ. Für allgemeine Wahrheiten und für die nahe Zukunft nimmst du in beiden Teilen das Präsens: Se piove, resto a casa. Se hai fame, c'è della pasta in frigo. Der zweite Teil kann auch ein Imperativ sein: Se finisci presto, chiamami. Der se-Satz kann vorn oder hinten stehen: Resto a casa se piove. Für etwas Vergangenes, das zutreffen kann, nimmst du nach se eine Vergangenheitszeit: Se avete già mangiato, possiamo partire. Se hai finito, puoi andare. Für Gewohnheiten in der Vergangenheit steht in beiden Teilen der imperfetto: Quando ero piccolo, se pioveva restavamo a casa.",
-        "Wenn beide Teile von der Zukunft sprechen, kann im Italienischen auch nach se das Futur stehen: Se domani farà bel tempo, andremo al mare (wörtlich: wenn morgen schönes Wetter sein wird, werden wir ans Meer fahren). Das ist richtig und recht üblich, vor allem schriftlich; gesprochen ist in beiden Teilen das Präsens häufiger (Se domani fa bel tempo, andiamo al mare), genau wie im Deutschen. Steht der se-Teil im Futur, steht der andere Teil auch im Futur; nach einem Präsens kann der andere Teil im Präsens oder im Futur stehen (Se domani piove, resto a casa oder resterò a casa). Für sonst nimmst du altrimenti oder se no: Sbrigati, altrimenti perdi il treno. Mangia qualcosa, se no ti viene fame.",
+        "Wenn beide Teile von der Zukunft sprechen, kann im Italienischen auch nach se das Futur stehen: Se domani farà bel tempo, andremo al mare (wörtlich: wenn morgen schönes Wetter sein wird, werden wir ans Meer fahren). Das ist richtig und recht üblich, vor allem schriftlich; gesprochen ist in beiden Teilen das Präsens häufiger (Se domani fa bel tempo, andiamo al mare), genau wie im Deutschen. Steht der se-Teil im Futur, steht der andere Teil auch im Futur (oder im Imperativ: Se verrai a Roma, chiamami); nach einem Präsens kann der andere Teil im Präsens oder im Futur stehen (Se domani piove, resto a casa oder resterò a casa). Für sonst nimmst du altrimenti oder se no: Sbrigati, altrimenti perdi il treno. Mangia qualcosa, se no ti viene fame.",
         "Der häufigste Fehler ist ein Konditional oder ein congiuntivo in einer realen Bedingung (se pioverebbe, se piova). In einer realen Bedingung folgt auf se immer der Indikativ. Für Deutschsprachige gibt es noch eine Falle: Deutsch wenn bedeutet sowohl falls als auch sobald. Für etwas, das sicher eintritt, sagt man im Italienischen quando, nicht se: Quando arrivo a casa, ti scrivo (ich komme sicher nach Hause), aber Se arrivo in tempo, ti chiamo (vielleicht nicht). Unwahrscheinliche oder unmögliche Bedingungen (se avessi tempo, se avessi saputo) kommen in der nächsten Lektion."
       ],
       "examples": [
@@ -10252,7 +10252,7 @@
         "Aufforderung: «Aspettate qui!» → Dice di aspettare qui."
       ],
       "body": [
-        "Um wiederzugeben, was jemand jetzt sagt, denkt oder fragt, steht das einleitende Verb im Präsens (dice, scrive, racconta, chiede, domanda, vuole sapere), und die Zeit der ursprünglichen Worte bleibt erhalten: «Arriverò domani sera» → Marco scrive che arriverà domani sera. «Il museo chiude alle sei» → La guida ci dice che il museo chiude alle sei. Anders als im Deutschen brauchst du dafür keinen Konjunktiv I (er sagt, er sei müde): Im Italienischen steht hier der Indikativ. Was sich ändert, sind die Personen: Verb, Pronomen und Possessive wechseln in die Sicht der Person, die berichtet. «Non mi piace il pesce» → Anna dice che non le piace il pesce. «Questa è mia sorella» → Dice che quella è sua sorella. Nach dire kann che nicht wegfallen, auch wenn man im Deutschen er sagt, sie ist müde ohne dass sagen kann: Dice che è stanca, nicht Dice è stanca.",
+        "Um wiederzugeben, was jemand jetzt sagt, denkt oder fragt, steht das einleitende Verb im Präsens (dice, scrive, racconta, chiede, domanda, vuole sapere), und die Zeit der ursprünglichen Worte bleibt erhalten: «Arriverò domani sera» → Marco scrive che arriverà domani sera. «Il museo chiude alle sei» → La guida ci dice che il museo chiude alle sei. Anders als im Deutschen brauchst du dafür keinen Konjunktiv I (er sagt, er sei müde): Im Italienischen steht hier der Indikativ. Was sich ändert, sind die Personen: Verb, Pronomen und Possessive wechseln in die Sicht der Person, die berichtet. «Non mi piace il pesce» → Anna dice che non le piace il pesce. «Questa è mia sorella» → Dice che quella è sua sorella. Nach dire kann che nicht wegfallen, auch wenn man im Deutschen dass weglassen kann (er sagt, sie ist müde): Dice che è stanca, nicht Dice è stanca.",
         "Eine Ja-Nein-Frage wird mit se (ob) eingeleitet: «Hai fame?» → Mi chiede se ho fame. «Puoi aiutarmi?» → Ti chiedo se puoi aiutarmi. Fragen mit Fragewort behalten es, ohne che: Vogliono sapere dove abitiamo; Gli domando quanto costa il biglietto; Mi chiede perché sono in ritardo. Im sorgfältigen geschriebenen Italienisch kann das Verb einer indirekten Frage auch im congiuntivo stehen (Mi chiede dove io abiti); gesprochen ist der Indikativ normal und völlig korrekt. Eine Aufforderung oder Bitte wird zu di + Infinitiv: «Aspettate qui!» → Il capo dice di aspettare qui. «Non toccare!» → Mi dice di non toccare.",
         "Deutschsprachige übersetzen ob richtig mit se, stellen aber aus Gewohnheit oft das Verb ans Ende des Nebensatzes (mi chiede se fame ho ✗); das Italienische behält die normale Wortstellung: se ho fame. Oft wird auch che zu viel gesetzt (chiede che se, vuole sapere che dove); se und das Fragewort stehen allein. Für er sagt, wir sollen warten schreibt man leicht dice aspettare oder dice che aspettare; die Aufforderung braucht di: dice di aspettare. Denk daran, das Pronomen zu ändern: Aus «mi piace» wird, über Anna berichtet, le piace (über einen Mann gli piace); gli für eine Frau ist umgangssprachlich, kein Standard."
       ],
@@ -10327,7 +10327,7 @@
             "lei",
             "li"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-reported-speech-present-7",
@@ -10708,7 +10708,7 @@
         "mit Objekt bekommt die Person a: Ho fatto vedere le foto a Maria. → Gliele ho fatte vedere."
       ],
       "body": [
-        "Fare direkt mit einem Infinitiv, ohne Präposition, bedeutet etwas von jemand anderem machen lassen oder jemanden dazu bringen, etwas zu tun: Domani faccio riparare la macchina (der Mechaniker macht es); Ho fatto venire l'idraulico; Il film mi ha fatto ridere. Fare und der Infinitiv bilden einen Block: Dazwischen steht nichts außer einem an fare angehängten Pronomen (farmi sapere). Vor einem Infinitiv verliert fare oft sein End-e: far vedere, far sapere. Wenn du etwas für dich selbst machen lässt, nimmst du das reflexive farsi, in den zusammengesetzten Zeiten mit essere: Mi faccio tagliare i capelli; Mi sono fatta tagliare i capelli; Si è fatto fare un vestito.",
+        "Fare direkt mit einem Infinitiv, ohne Präposition, bedeutet etwas von jemand anderem machen lassen oder jemanden dazu bringen, etwas zu tun: Domani faccio riparare la macchina (der Mechaniker macht es); Ho fatto venire l'idraulico; Il film mi ha fatto ridere. Fare und der Infinitiv bilden einen Block: Die Objekte stehen nach dem Infinitiv, nie zwischen den beiden Verben (dort kann höchstens ein kurzes Adverb stehen: mi fa sempre ridere), und Pronomen gehören zu fare (farmi sapere). Vor einem Infinitiv verliert fare oft sein End-e: far vedere, far sapere. Wenn du etwas für dich selbst machen lässt, nimmst du das reflexive farsi, in den zusammengesetzten Zeiten mit essere: Mi faccio tagliare i capelli; Mi sono fatta tagliare i capelli; Si è fatto fare un vestito.",
         "Die Person, die die Handlung ausführt, ist direktes Objekt, wenn der Infinitiv kein eigenes Objekt hat (L'ho fatto venire; Li faccio entrare), aber indirektes Objekt mit a, wenn er eins hat: Ho fatto vedere le foto a Maria → Le ho fatto vedere le foto. Objektpronomen stehen vor fare oder werden im Infinitiv und im Imperativ an fare angehängt, nie an das zweite Verb: Glielo faccio vedere subito; Puoi farmi sapere quando arrivi? Fammi vedere! Lasciare + Infinitiv bedeutet lassen im Sinn von erlauben, nicht veranlassen: Non mi lasciano uscire la sera; Lasciami dormire!",
         "Deutsch lassen hat zwei Bedeutungen, die das Italienische trennt: ich lasse das Auto reparieren ist faccio riparare la macchina (veranlassen), aber lass mich schlafen ist lasciami dormire (erlauben). Überlege also bei jedem lassen, ob jemand etwas veranlasst oder erlaubt. Ich habe mir die Haare schneiden lassen heißt mi sono fatto (oder fatta) tagliare i capelli, mit essere wie bei allen reflexiven Verben; in der Alltagssprache sagt man für den Friseurbesuch auch sehr oft mi sono tagliato (oder tagliata) i capelli. Und häng das Pronomen nicht an den Infinitiv (faccio vederlo ✗): Es gehört zu fare: lo faccio vedere."
       ],
@@ -10759,7 +10759,7 @@
             "fatto riso",
             "fare ridere"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "b1-fare-causativo-5",
@@ -10824,7 +10824,7 @@
       "body": [
         "Der Infinitiv kann Subjekt eines Satzes sein, wie das deutsche Rauchen: Fumare fa male alla salute (Rauchen schadet der Gesundheit); Viaggiare apre la mente. Mit Artikel wird er zu einem echten Nomen: il mangiare (das Essen), il bere, il sapere (das Wissen), il dovere (die Pflicht), il piacere (das Vergnügen); einige davon stehen als eigene Wörter im Wörterbuch. Nach Präpositionen steht im Italienischen immer der Infinitiv, auch wo das Deutsche einen Nebensatz bildet: prima di uscire (bevor du hinausgehst), senza salutare nessuno (ohne zu grüßen), invece di lamentarti, per imparare. Für etwas vorher Abgeschlossenes nimmst du den Infinitiv Perfekt, avere oder essere + Partizip: dopo aver mangiato, dopo essere arrivati. Avere verliert dabei oft sein End-e: aver mangiato.",
         "Der verneinte Imperativ für tu ist non + Infinitiv: Non toccare, è caldo! Non preoccuparti! (oder non ti preoccupare). Für Lei und voi steht non vor dem normalen Imperativ: non tocchi, non toccate. Anweisungen für alle, auf Schildern, in Rezepten und in Bedienungsanleitungen, stehen auch im Infinitiv, wie im Deutschen: Non fumare (Nicht rauchen); Agitare prima dell'uso; Tagliare le cipolle e farle rosolare nell'olio. Viele Verben haben einen Infinitiv mit di nach sich (decidere di, finire di, cercare di), mit a (cominciare a, imparare a, riuscire a) oder ohne Präposition (dovere, potere, volere, piacere): Ho deciso di cambiare lavoro; Ho cominciato a studiare; Devo partire.",
-        "Deutschsprachige sind an zu + Infinitiv gewöhnt und suchen nach einer einzigen Präposition dafür; im Italienischen entscheidet das Verb: decidere di, cominciare a, volere ohne. Ein deutscher substantivierter Infinitiv (das Rauchen) hat im Italienischen meist keinen Artikel: Fumare fa male, nicht Il fumare fa male, das buchsprachlich klingt. Nach einer Präposition und als Subjekt steht nie der gerundio (fumando fa male ✗, prima di uscendo ✗). Für fass nicht an! sagt man leicht non tocca!, das ist die dritte Person; für tu heißt es non toccare."
+        "Deutschsprachige sind an zu + Infinitiv gewöhnt und suchen nach einer einzigen Präposition dafür; im Italienischen entscheidet das Verb: decidere di, cominciare a, volere ohne. Ein deutscher substantivierter Infinitiv (das Rauchen) hat im Italienischen meist keinen Artikel: Fumare fa male, nicht Il fumare fa male, das buchsprachlich klingt. Nach einer Präposition und als Subjekt steht nie der gerundio (fumando fa male ✗, prima di uscendo ✗). Für fass nicht an! sagt man leicht non tocca!, also non vor dem bejahten Imperativ tocca!; verneint heißt es für tu non toccare."
       ],
       "examples": [
         {

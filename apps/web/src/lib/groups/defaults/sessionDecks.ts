@@ -25,7 +25,7 @@ export function copyDefaultDecks(session: Session): Promise<number> {
 				(d) => d.packId === wanted.packId && d.level === wanted.level
 			);
 			if (deck === undefined) throw new DeckUnavailable();
-			const items = levelItems(deck, await getSchemeEntries(deck.schemeId, deck.level));
+			const items = levelItems(deck, await getSchemeEntries(deck.schemeId, deck.level, deck.unit));
 			if (items.length === 0) throw new DeckUnavailable();
 			await addDeckFromOverview(session.study, {
 				workspaceId,

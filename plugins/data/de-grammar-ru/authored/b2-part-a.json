@@ -1,0 +1,1444 @@
+{
+  "level": {
+    "id": "b2"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Пассив состояния с sein (Die Tür ist geöffnet.) и пассив действия с werden",
+      "lesson": {
+        "id": "b2-zustandspassiv",
+        "level": "b2",
+        "title": "Пассив состояния: Die Tür ist geöffnet",
+        "summary": "Пассив состояния (Zustandspassiv) образуется с sein и причастием II и описывает результат действия. Пассив действия с werden описывает сам процесс.",
+        "pattern": [
+          "Subjekt + sein + ... + Partizip II",
+          "Die Tür ist geöffnet. / Die Tür wird geöffnet."
+        ],
+        "body": [
+          "В немецком два вида пассива (страдательного залога). Пассив действия (Vorgangspassiv) образуется с werden и описывает процесс: Die Tür wird geöffnet значит, что дверь сейчас открывают. Пассив состояния (Zustandspassiv) образуется с sein и причастием II (Partizip II): Die Tür ist geöffnet значит, что дверь открыта, и это результат какого-то более раннего действия. Форма sein стоит на втором месте, а причастие уходит в конец предложения, как в любом немецком предложении со сказуемым из двух частей (рамочная конструкция).",
+          "Пассив состояния употребляется в основном в двух временах: в презенсе (ist geöffnet) и в претерите (war geöffnet). Для него типичны слова schon, noch или seit acht Uhr, потому что они описывают состояние. Он возможен только с глаголами, действие которых оставляет устойчивый результат: öffnen, schließen, reparieren, reservieren, putzen, kochen. Причастие здесь не получает окончания, потому что входит в сказуемое, так же как прилагательное в Die Tür ist offen.",
+          "Русскому языку это различие знакомо. Пассиву состояния соответствует краткое причастие: Die Tür ist geöffnet, дверь открыта. Пассив действия по-русски обычно передаётся глаголом на -ся или неопределённо-личным предложением: Die Tür wird geöffnet, дверь открывается, дверь открывают. Спроси себя: я описываю процесс или результат? Если что-то происходит прямо сейчас, нужен werden. Исполнитель действия с von почти всегда идёт с пассивом действия, как в контрастном примере Die Straße wird von einer Baufirma repariert: работы ещё идут.",
+          "Во втором контрастном примере, Das Auto ist gestern repariert worden, ты видишь пассив действия в перфекте (Perfekt, прошедшее время с haben или sein): ist ... repariert worden. Здесь ist относится к перфекту, а worden показывает, что это действие, которое произошло вчера. Без worden предложение описывало бы только состояние. По-русски это действие можно передать и кратким причастием (машина была отремонтирована вчера), поэтому не переводи русское краткое причастие автоматически пассивом состояния: если речь о действии в определённый момент (вчера, в 2010 году), нужен werden. Внимание: в пассиве пишется worden, а не geworden."
+        ],
+        "examples": [
+          {
+            "id": "b2-zustandspassiv-1",
+            "text": "Das Geschäft ist seit acht Uhr geöffnet.",
+            "translation": "Магазин открыт с восьми часов.",
+            "focus": "ist",
+            "distractors": [
+              "sind",
+              "werden",
+              "bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-zustandspassiv-2",
+            "text": "Die Fenster sind schon geputzt.",
+            "translation": "Окна уже вымыты.",
+            "focus": "sind",
+            "distractors": [
+              "haben",
+              "ist",
+              "seid"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-zustandspassiv-3",
+            "text": "Der Tisch ist für zwei Personen reserviert.",
+            "translation": "Столик забронирован на двоих.",
+            "focus": "reserviert",
+            "distractors": [
+              "reservieren",
+              "reservierte",
+              "reservierst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-zustandspassiv-4",
+            "text": "Die Straße wird von einer Baufirma repariert.",
+            "translation": "Дорогу ремонтирует строительная фирма.",
+            "focus": "wird",
+            "distractors": [
+              "werden",
+              "hat",
+              "wirst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-zustandspassiv-5",
+            "text": "Als wir ankamen, war das Essen schon gekocht.",
+            "translation": "Когда мы пришли, еда уже была приготовлена.",
+            "focus": "war",
+            "distractors": [
+              "wart",
+              "waren",
+              "ist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-zustandspassiv-6",
+            "text": "Das Auto ist gestern repariert worden.",
+            "translation": "Машину отремонтировали вчера.",
+            "focus": "worden",
+            "distractors": [
+              "geworden",
+              "wurde",
+              "werden"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sein",
+          "werden"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Замены пассива: man, sich lassen, -bar, sein + zu",
+      "lesson": {
+        "id": "b2-passive-alternatives",
+        "level": "b2",
+        "title": "Замены пассива: man, sich lassen, -bar, sein + zu",
+        "summary": "Вместо пассива с werden немецкий часто использует man, sich lassen + инфинитив, прилагательные на -bar или sein + zu + инфинитив.",
+        "pattern": [
+          "man + Verb (3-е лицо ед. числа)",
+          "Subjekt + lässt sich + ... + Infinitiv",
+          "Subjekt + ist + ... + zu + Infinitiv"
+        ],
+        "body": [
+          "Пассив с werden часто звучит официально, поэтому и в устной, и в письменной речи немцы пользуются заменами. Самая простая из них: man с глаголом в действительном залоге. Hier spricht man Deutsch, здесь говорят по-немецки. Man соответствует русскому неопределённо-личному предложению (говорят, считают, здесь не курят), только немецкому предложению нужно подлежащее, и его роль играет man. Man всегда стоит в именительном падеже, а глагол в 3-м лице единственного числа: spricht, хотя по-русски глагол здесь во множественном числе.",
+          "Если нужно сказать, что что-то можно сделать, есть три способа. Sich lassen + инфинитив: Das Fenster lässt sich leicht öffnen, окно легко открывается. Прилагательное на -bar, которое образуется от переходных глаголов (глаголов с дополнением в винительном падеже, Akkusativ): lesbar, trinkbar, machbar (Diese Schrift ist kaum lesbar). Оно похоже на русские прилагательные на -имый и -емый: выполнимый, различимый. Sein + zu + инфинитив: Das Problem ist leicht zu lösen, эту проблему легко решить. Все три способа означают примерно kann ... werden.",
+          "У sein + zu + инфинитив есть и второе значение: что-то нужно или обязательно сделать. Der Antrag ist bis Freitag abzugeben значит, что заявление нужно подать до пятницы. Какое значение имеется в виду, видно из контекста; в инструкциях, правилах и объявлениях это обычно обязанность. У отделяемых глаголов zu стоит между приставкой и основой и пишется слитно: abzugeben, anzumelden. Частая ошибка: zu abgeben.",
+          "В контрастном примере Ich lasse das Fahrrad reparieren нет sich. Здесь lassen значит поручить работу кому-то другому: я отдаю велосипед в ремонт, а не чиню его сам. По-русски часто говорят просто «я чиню велосипед» или «я стригусь», даже когда работу делает мастер, а по-немецки в таком случае нужен lassen. А lässt sich ничего никому не поручает и говорит только о том, что что-то возможно: Das Fahrrad lässt sich reparieren, велосипед можно починить."
+        ],
+        "examples": [
+          {
+            "id": "b2-passive-alternatives-1",
+            "text": "Hier spricht man Deutsch.",
+            "translation": "Здесь говорят по-немецки.",
+            "focus": "man",
+            "distractors": [
+              "es",
+              "sich",
+              "wird"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-alternatives-2",
+            "text": "Das Fenster lässt sich leicht öffnen.",
+            "translation": "Окно легко открывается.",
+            "focus": "lässt sich",
+            "distractors": [
+              "lässt es",
+              "wird sich",
+              "ist sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-alternatives-3",
+            "text": "Diese Schrift ist kaum lesbar.",
+            "translation": "Этот почерк едва можно разобрать.",
+            "focus": "lesbar",
+            "distractors": [
+              "lesend",
+              "lesbaren",
+              "lesen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-alternatives-4",
+            "text": "Der Antrag ist bis Freitag abzugeben.",
+            "translation": "Заявление нужно подать до пятницы.",
+            "focus": "abzugeben",
+            "distractors": [
+              "zu abgeben",
+              "abgeben",
+              "abgibt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-alternatives-5",
+            "text": "Die Rechnung ist sofort zu bezahlen.",
+            "translation": "Счёт нужно оплатить немедленно.",
+            "focus": "zu bezahlen",
+            "distractors": [
+              "bezahlen",
+              "zu bezahlt",
+              "bezahlt zu"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-alternatives-6",
+            "text": "Ich lasse das Fahrrad reparieren.",
+            "translation": "Я отдаю велосипед в ремонт.",
+            "focus": "lasse",
+            "distractors": [
+              "lässt",
+              "lassen",
+              "lasst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "man",
+          "lassen",
+          "sich",
+          "sein",
+          "zu"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "Конъюнктив I в косвенной речи (Er sagt, er sei krank / habe keine Zeit)",
+      "lesson": {
+        "id": "b2-konjunktiv-i",
+        "level": "b2",
+        "title": "Конъюнктив I в косвенной речи: er sei, er habe",
+        "summary": "Конъюнктивом I ты передаёшь чужие слова, не ручаясь за их правдивость. Он типичен для новостей и официальных текстов: Er sagt, er sei krank.",
+        "pattern": [
+          "Er sagt, er sei / habe / komme ...",
+          "Er sagt, dass er krank sei.",
+          "Sie sagen, sie hätten ... (когда конъюнктив I = индикатив)"
+        ],
+        "body": [
+          "Конъюнктив I (Konjunktiv I) используется в косвенной речи (indirekte Rede): с его помощью ты передаёшь, что сказал кто-то другой, и не утверждаешь, что это правда. Он встречается в новостях, газетах и официальных текстах. Er sagt, er sei krank значит, что он говорит, будто болен, но тот, кто это передаёт, за это не ручается. В русском для этого нет особой формы глагола; ту же дистанцию создают слова «якобы», «будто», «по его словам».",
+          "Конъюнктив I образуется от основы инфинитива с окончаниями -e, -est, -e, -en, -et, -en. На практике чаще всего встречается 3-е лицо единственного числа: er habe, er komme, er könne, er werde. Глагол sein неправильный: ich sei, du seist, er sei, wir seien, ihr seiet, sie seien. Союз dass можно опустить, и тогда глагол стоит на втором месте (Er sagt, er sei krank). С dass он уходит в конец (Er sagt, dass er krank sei).",
+          "Если форма конъюнктива I совпадает с обычным презенсом, что часто бывает во множественном числе (sie haben, wir kommen), вместо неё берут конъюнктив II: Die Nachbarn behaupten, sie hätten nichts gehört. Для прошлого используют sei или habe с причастием II: Der Fahrer sei zu schnell gefahren. Глаголы, которые образуют перфект с sein, сохраняют sei, а не habe. Для будущего используют werde: Die Firma werde neue Stellen schaffen. Как и в русском, время в косвенной речи не сдвигается: «он сказал, что болен» по-немецки er sagte, er sei krank, а не er war.",
+          "В контрастном примере прямая речь: Er sagte: „Ich bin heute krank.“ Слова приводятся дословно, в кавычках, поэтому стоит обычная форма bin. Конъюнктив I появляется только тогда, когда ты пересказываешь эту фразу: Er sagte, er sei heute krank. В разговорной речи немцы в косвенной речи часто используют обычный индикатив или конъюнктив II, но в письменных текстах и в новостях ожидается конъюнктив I."
+        ],
+        "examples": [
+          {
+            "id": "b2-konjunktiv-i-1",
+            "text": "Er sagt, er sei krank.",
+            "translation": "Он говорит, что болен.",
+            "focus": "sei",
+            "distractors": [
+              "seie",
+              "sein",
+              "seist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-konjunktiv-i-2",
+            "text": "Die Ministerin erklärte, sie habe keine Zeit für Interviews.",
+            "translation": "Министр заявила, что у неё нет времени на интервью.",
+            "focus": "habe",
+            "distractors": [
+              "habest",
+              "habt",
+              "hättest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-konjunktiv-i-3",
+            "text": "Der Sprecher sagte, die Firma werde bald neue Stellen schaffen.",
+            "translation": "Пресс-секретарь сказал, что компания скоро создаст новые рабочие места.",
+            "focus": "werde",
+            "distractors": [
+              "werden",
+              "wirst",
+              "würden"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-konjunktiv-i-4",
+            "text": "Die Nachbarn behaupten, sie hätten nichts gehört.",
+            "translation": "Соседи утверждают, что ничего не слышали.",
+            "focus": "hätten",
+            "distractors": [
+              "hättest",
+              "hättet",
+              "habt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-konjunktiv-i-5",
+            "text": "Marko meint, er könne morgen nicht kommen.",
+            "translation": "Марко говорит, что завтра не сможет прийти.",
+            "focus": "könne",
+            "distractors": [
+              "können",
+              "könnest",
+              "konnte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-konjunktiv-i-6",
+            "text": "Die Polizei teilte mit, der Fahrer sei zu schnell gefahren.",
+            "translation": "Полиция сообщила, что водитель ехал слишком быстро.",
+            "focus": "sei",
+            "distractors": [
+              "habe",
+              "seien",
+              "sein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-konjunktiv-i-7",
+            "text": "Er sagte: „Ich bin heute krank.“",
+            "translation": "Он сказал: «Я сегодня болен».",
+            "focus": "bin",
+            "distractors": [
+              "sei",
+              "ist",
+              "bist"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sein",
+          "haben",
+          "werden",
+          "können"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "Причастия в роли прилагательных (das schlafende Kind, das gekochte Ei)",
+      "lesson": {
+        "id": "b2-participle-adjectives",
+        "level": "b2",
+        "title": "Причастия в роли прилагательных: das schlafende Kind, das gekochte Ei",
+        "summary": "Причастие I (schlafend) имеет активное значение, причастие II (gekocht) обычно пассивное. Перед существительным оба получают окончания прилагательных.",
+        "pattern": [
+          "Artikel + Infinitiv + d + Endung + Nomen (das schlafende Kind)",
+          "Artikel + Partizip II + Endung + Nomen (das gekochte Ei)"
+        ],
+        "body": [
+          "Причастие I (Partizip I) образуется из инфинитива и суффикса -d: schlafen, schlafend; lachen, lachend. Оно имеет активное значение и описывает действие, которое происходит в то же время: das schlafende Kind, спящий ребёнок. Это близко к русскому действительному причастию настоящего времени (спящий, растущий), и, как в русском, немецкое причастие перед существительным склоняется, как обычное прилагательное.",
+          "Причастие II (Partizip II) в роли прилагательного обычно имеет пассивное и законченное значение: das gekochte Ei, сваренное яйцо; das gestohlene Fahrrad, украденный велосипед. Оно соответствует русскому страдательному причастию прошедшего времени. У глаголов, которые образуют перфект с sein и обозначают изменение состояния или законченное движение, причастие II имеет активное значение: der angekommene Zug, прибывший поезд.",
+          "Если причастие стоит перед существительным, оно получает окончания, как любое прилагательное: das schlafende Kind, ein schlafendes Kind, mit dem schlafenden Kind, die steigenden Preise. Окончание зависит не только от рода, числа и падежа, как в русском, но и от артикля (der или ein), поэтому самая частая ошибка: неправильное окончание или его отсутствие. И помни, что у причастия I всегда есть d: schlafende, а не schlafene.",
+          "В контрастном примере Das Ei ist schon gekocht причастие стоит после sein и входит в сказуемое. Тогда у него нет окончания, как у прилагательного в Das Ei ist weich. В русском здесь тоже другая форма, краткое причастие (яйцо уже сварено), но немецкая форма вообще не меняется по роду и числу. Окончание получает только причастие перед существительным: das gekochte Ei."
+        ],
+        "examples": [
+          {
+            "id": "b2-participle-adjectives-1",
+            "text": "Weck das schlafende Kind nicht auf!",
+            "translation": "Не буди спящего ребёнка!",
+            "focus": "schlafende",
+            "distractors": [
+              "geschlafene",
+              "schlafenden",
+              "schlafend"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-adjectives-2",
+            "text": "Zum Frühstück esse ich gern ein gekochtes Ei.",
+            "translation": "На завтрак я люблю съесть варёное яйцо.",
+            "focus": "gekochtes",
+            "distractors": [
+              "gekochte",
+              "gekochten",
+              "kochen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-adjectives-3",
+            "text": "Die steigenden Preise machen vielen Familien Sorgen.",
+            "translation": "Растущие цены беспокоят многие семьи.",
+            "focus": "steigenden",
+            "distractors": [
+              "gestiegene",
+              "steigende",
+              "steigend"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-adjectives-4",
+            "text": "Das gestohlene Fahrrad wurde im Park gefunden.",
+            "translation": "Украденный велосипед нашли в парке.",
+            "focus": "gestohlene",
+            "distractors": [
+              "stehlende",
+              "gestohlenen",
+              "gestohlen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-adjectives-5",
+            "text": "Das Ei ist schon gekocht.",
+            "translation": "Яйцо уже сварено.",
+            "focus": "gekocht",
+            "distractors": [
+              "gekochte",
+              "gekochtes",
+              "gekochten"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-adjectives-6",
+            "text": "Wir sprachen mit den streikenden Arbeitern.",
+            "translation": "Мы говорили с бастующими рабочими.",
+            "focus": "streikenden",
+            "distractors": [
+              "gestreikten",
+              "streikende",
+              "streikend"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Распространённое причастное определение (der seit Jahren geplante Bau)",
+      "lesson": {
+        "id": "b2-extended-attribute",
+        "level": "b2",
+        "title": "Распространённое причастное определение: der seit Jahren geplante Bau",
+        "summary": "В письменном немецком перед существительным может стоять целая группа слов с причастием в конце. Она похожа на русский причастный оборот перед существительным, а понять её проще всего как сокращённое придаточное предложение.",
+        "pattern": [
+          "Artikel + (Ergänzungen) + Partizip + Endung + Nomen",
+          "der seit Jahren geplante Bau = der Bau, der seit Jahren geplant ist"
+        ],
+        "body": [
+          "В письменном немецком, особенно в газетах и специальных текстах, перед существительным может стоять целая группа слов, которая его описывает: der seit Jahren geplante Bau. Это распространённое причастное определение (erweitertes Partizipialattribut). Между артиклем и существительным стоят зависимые слова, а в самом конце, прямо перед существительным, причастие с окончанием прилагательного.",
+          "Тебе эта конструкция знакома: это причастный оборот перед определяемым словом, как в «принятые правительством меры». Но порядок внутри группы другой: в русском причастие обычно стоит в начале оборота, а в немецком всегда в конце, прямо перед существительным: die von der Regierung beschlossenen Maßnahmen (дословно «правительством принятые меры»). Если трудно, преврати группу в придаточное определительное: der seit Jahren geplante Bau значит der Bau, der seit Jahren geplant ist, строительство, которое планируется уже много лет. Причастие II обычно даёт пассивное значение, причастие I активное (der seit einer Stunde wartende Kunde, клиент, который ждёт уже час).",
+          "Полезное правило чтения: если после артикля идёт не прилагательное и не существительное, а другие слова (seit Jahren, von der Regierung), ищи дальше причастие и существительное и сначала свяжи их с артиклем. Артикль стоит в самом начале группы и сразу показывает род, число и падеж существительного, которое появится только в конце. Следи за окончанием причастия: оно зависит от артикля, падежа и числа, точно как у прилагательных: der geplante Bau, mit dem wartenden Kunden, die beschlossenen Maßnahmen.",
+          "В контрастном примере то же самое сказано придаточным определительным: Der Bau, der seit Jahren geplant ist, beginnt im Mai. В придаточном причастие стоит с sein как часть сказуемого и не имеет окончания. В устной речи придаточное предложение гораздо употребительнее, а распространённое определение, как и русский причастный оборот, типично для письменного языка."
+        ],
+        "examples": [
+          {
+            "id": "b2-extended-attribute-1",
+            "text": "Der seit Jahren geplante Bau beginnt im Mai.",
+            "translation": "Планируемое уже много лет строительство начинается в мае.",
+            "focus": "geplante",
+            "distractors": [
+              "planende",
+              "geplanten",
+              "geplant"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-extended-attribute-2",
+            "text": "Die von der Regierung beschlossenen Maßnahmen gelten ab Montag.",
+            "translation": "Принятые правительством меры действуют с понедельника.",
+            "focus": "beschlossenen",
+            "distractors": [
+              "beschlossene",
+              "beschließenden",
+              "beschlossen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-extended-attribute-3",
+            "text": "Wir sprechen mit dem seit einer Stunde wartenden Kunden.",
+            "translation": "Мы разговариваем с клиентом, который ждёт уже час.",
+            "focus": "wartenden",
+            "distractors": [
+              "gewarteten",
+              "wartende",
+              "wartend"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-extended-attribute-4",
+            "text": "Das gestern im Bundestag diskutierte Gesetz ist umstritten.",
+            "translation": "Закон, который вчера обсуждали в бундестаге, вызывает споры.",
+            "focus": "diskutierte",
+            "distractors": [
+              "diskutierende",
+              "diskutierten",
+              "diskutiert"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-extended-attribute-5",
+            "text": "Die immer stärker steigenden Mieten sind ein großes Problem.",
+            "translation": "Всё быстрее растущая арендная плата представляет собой большую проблему.",
+            "focus": "steigenden",
+            "distractors": [
+              "gestiegene",
+              "steigende",
+              "steigend"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-extended-attribute-6",
+            "text": "Der Bau, der seit Jahren geplant ist, beginnt im Mai.",
+            "translation": "Строительство, которое планируется уже много лет, начинается в мае.",
+            "focus": "geplant",
+            "distractors": [
+              "geplante",
+              "geplanten",
+              "planende"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "Именной стиль: существительные вместо глаголов (bei der Ankunft = als wir ankamen)",
+      "lesson": {
+        "id": "b2-nominalisation",
+        "level": "b2",
+        "title": "Именной стиль: bei der Ankunft вместо als wir ankamen",
+        "summary": "В официальном и письменном немецком придаточное предложение часто превращается в существительное с предлогом: als wir ankamen становится bei der Ankunft.",
+        "pattern": [
+          "als / wenn ... → bei + Dativ",
+          "nachdem ... → nach + Dativ, während ... → während + Genitiv",
+          "Verb + Subjekt → Nomen + Genitiv (die Ankunft des Zuges)"
+        ],
+        "body": [
+          "В официальном и письменном немецком вместо придаточного предложения часто используют существительное с предлогом. Это именной стиль (Nominalstil): Als wir ankamen, war es dunkel превращается в Bei der Ankunft war es dunkel. Предложение становится короче, но плотнее, поэтому такой стиль типичен для новостей, официальных писем и специальных текстов. В русском официально-деловом стиле происходит то же самое («по прибытии», «после окончания», «во время учёбы»), так что логика тебе знакома.",
+          "Существительные от глаголов образуются по-разному. Инфинитив в роли существительного всегда среднего рода и пишется с большой буквы: das Essen, das Lesen. Суффикс -ung даёт существительные женского рода: erhöhen, die Erhöhung; entscheiden, die Entscheidung. Другие образуются иначе, и их нужно просто выучить: ankommen, die Ankunft; abfahren, die Abfahrt; beginnen, der Beginn. Подлежащее или дополнение глагола обычно переходит в генитив (родительный падеж), как и в русском: der Zug kommt an превращается в die Ankunft des Zuges, прибытие поезда.",
+          "Союзы заменяются предлогами: als и wenn становятся bei, nachdem становится nach, bevor становится vor, während остаётся während, но требует генитива, а weil становится wegen. Следи за падежом, которого требует предлог: nach dem Essen (датив, дательный падеж), während des Studiums (генитив; während dem Studium можно услышать в разговорной речи, но это не литературная норма).",
+          "Контрастный пример Als wir ankamen, war es schon dunkel показывает глагольный стиль с придаточным предложением. Als здесь союз и отправляет глагол в конец предложения, а bei предлог, после которого идёт только существительное. Не путай их: невозможно ни als der Ankunft, ни bei wir ankamen."
+        ],
+        "examples": [
+          {
+            "id": "b2-nominalisation-1",
+            "text": "Bei der Ankunft des Zuges war es schon dunkel.",
+            "translation": "По прибытии поезда было уже темно.",
+            "focus": "der Ankunft",
+            "distractors": [
+              "die Ankunft",
+              "dem Ankunft",
+              "der Ankommen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-nominalisation-2",
+            "text": "Nach dem Essen machen wir einen Spaziergang.",
+            "translation": "После еды мы пойдём гулять.",
+            "focus": "dem Essen",
+            "distractors": [
+              "der Essen",
+              "das Essen",
+              "den Essen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-nominalisation-3",
+            "text": "Wegen der Erhöhung der Preise kaufen viele Leute weniger.",
+            "translation": "Из-за повышения цен многие покупают меньше.",
+            "focus": "Erhöhung",
+            "distractors": [
+              "Erhöhen",
+              "Erhöhte",
+              "Erhöhheit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-nominalisation-4",
+            "text": "Die Entscheidung des Gerichts wird morgen erwartet.",
+            "translation": "Решение суда ожидается завтра.",
+            "focus": "Entscheidung",
+            "distractors": [
+              "Entscheiden",
+              "Entschied",
+              "Entscheidungen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-nominalisation-5",
+            "text": "Während des Studiums arbeitete Ivana in einem Café.",
+            "translation": "Во время учёбы Ивана работала в кафе.",
+            "focus": "des Studiums",
+            "distractors": [
+              "der Studium",
+              "das Studium",
+              "des Studium"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-nominalisation-6",
+            "text": "Als wir ankamen, war es schon dunkel.",
+            "translation": "Когда мы пришли, было уже темно.",
+            "focus": "Als",
+            "distractors": [
+              "Wann",
+              "Bei",
+              "Nach"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "bei",
+          "nach",
+          "Ankunft",
+          "Entscheidung",
+          "Erhöhung"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "Futur II и werden для предположений (Er wird schon angekommen sein.)",
+      "lesson": {
+        "id": "b2-futur-ii",
+        "level": "b2",
+        "title": "Futur II и werden для предположений: Er wird schon angekommen sein",
+        "summary": "Futur II (werden + причастие II + haben/sein) чаще всего выражает предположение о прошлом и реже действие, которое будет закончено к определённому моменту в будущем.",
+        "pattern": [
+          "werden (2-е место) + ... + Partizip II + haben/sein",
+          "Er wird schon angekommen sein.",
+          "Sie wird wohl zu Hause sein. (Futur I)"
+        ],
+        "body": [
+          "Futur II образуется из формы werden, причастия II и инфинитива haben или sein: Er wird angekommen sein, Ich werde den Bericht geschrieben haben. Werden стоит на втором месте, а причастие и haben или sein в конце предложения. Haben или sein выбирается так же, как в перфекте: angekommen sein, geschrieben haben.",
+          "На практике Futur II чаще всего выражает предположение о прошлом: Er wird schon angekommen sein значит «он, наверное, уже приехал» или «он, должно быть, уже приехал». Часто рядом стоят wohl, schon, sicher или bestimmt. По-русски для этого нужно вводное слово (наверное, наверняка) и прошедшее время, а в немецком предположение передаёт сам глагол werden. Реже Futur II описывает действие, которое будет закончено к определённому моменту в будущем: Bis Freitag werde ich den Bericht geschrieben haben, к пятнице я напишу отчёт. В устной речи немцы часто говорят проще: Bis Freitag habe ich den Bericht geschrieben. Так что русскому совершенному виду в будущем (напишу) здесь соответствует Futur II или перфект.",
+          "Частая ошибка: не тот вспомогательный глагол в конце, angekommen haben вместо angekommen sein. Проверь по перфекту: ist angekommen, значит angekommen sein; hat gelesen, значит gelesen haben. Русское прошедшее время обходится без вспомогательного глагола, так что этот выбор для тебя новый, и его нужно запоминать вместе с глаголом.",
+          "Контрастный пример Sie wird jetzt wohl zu Hause sein показывает Futur I с тем же значением предположения, но о настоящем: она сейчас, наверное, дома. У Futur I только инфинитив (sein), у Futur II причастие плюс инфинитив (gewesen sein, gelesen haben). Спроси себя: я предполагаю что-то о настоящем или о том, что уже произошло?"
+        ],
+        "examples": [
+          {
+            "id": "b2-futur-ii-1",
+            "text": "Er wird schon angekommen sein.",
+            "translation": "Он, наверное, уже приехал.",
+            "focus": "angekommen sein",
+            "distractors": [
+              "angekommen haben",
+              "ankommen sein",
+              "angekommen werden"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-futur-ii-2",
+            "text": "Bis Freitag werde ich den Bericht geschrieben haben.",
+            "translation": "К пятнице я уже напишу отчёт.",
+            "focus": "geschrieben haben",
+            "distractors": [
+              "geschrieben sein",
+              "schreiben haben",
+              "geschrieben werden"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-futur-ii-3",
+            "text": "Ana wird den Zug verpasst haben.",
+            "translation": "Ана, наверное, опоздала на поезд.",
+            "focus": "haben",
+            "distractors": [
+              "sein",
+              "werden",
+              "hat"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-futur-ii-4",
+            "text": "In zwei Jahren werden wir das Haus abbezahlt haben.",
+            "translation": "Через два года мы полностью расплатимся за дом.",
+            "focus": "werden",
+            "distractors": [
+              "werde",
+              "wird",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-futur-ii-5",
+            "text": "Sie wird jetzt wohl zu Hause sein.",
+            "translation": "Она сейчас, наверное, дома.",
+            "focus": "sein",
+            "distractors": [
+              "ist",
+              "seien",
+              "sind"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-futur-ii-6",
+            "text": "Der Chef wird die E-Mail wohl schon gelesen haben.",
+            "translation": "Начальник, наверное, уже прочитал письмо.",
+            "focus": "gelesen haben",
+            "distractors": [
+              "gelesen sein",
+              "lesen haben",
+              "gelesen hat"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "werden",
+          "haben",
+          "sein",
+          "wohl"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Модальные глаголы для предположений и чужих утверждений (Er muss krank sein. Sie soll reich sein.)",
+      "lesson": {
+        "id": "b2-subjective-modals",
+        "level": "b2",
+        "title": "Модальные глаголы для предположений и утверждений: Er muss krank sein",
+        "summary": "С помощью модальных глаголов говорящий показывает, насколько он уверен (muss, dürfte, kann), или передаёт чужое утверждение (soll, will).",
+        "pattern": [
+          "muss / dürfte / kann / könnte + ... + Infinitiv",
+          "soll / will + ... + Infinitiv (чужое утверждение)",
+          "muss + ... + Partizip II + haben/sein (прошлое)"
+        ],
+        "body": [
+          "Кроме основного значения у модальных глаголов есть второе, субъективное: говорящий показывает, насколько он в чём-то уверен, или передаёт чужое утверждение. Er muss krank sein значит не «он обязан быть больным», а «он, должно быть, болен». Русское «должно быть» здесь очень точный аналог: оно тоже выражает уверенное предположение. Строение предложения обычное: модальный глагол на втором месте, инфинитив в конце.",
+          "Степени уверенности: muss (я почти уверен), dürfte (вероятно; это форма конъюнктива II), kann (возможно), kann nicht (невозможно: Das kann nicht stimmen, этого не может быть) и könnte (может быть). Sollen и wollen передают утверждения: Sie soll reich sein значит «говорят, что она богата», а Der Minister will nichts gewusst haben значит, что министр утверждает, будто ничего не знал, но говорящий ему не вполне верит. При wollen утверждение исходит от самого подлежащего, при sollen от других людей. Внимание: will здесь не значит «хочет».",
+          "Для предположения о прошлом после модального глагола идёт инфинитив прошедшего времени (Infinitiv Perfekt), то есть причастие II плюс haben или sein: Petra muss den Schlüssel verloren haben, Петра, должно быть, потеряла ключ. Модальный глагол остаётся в настоящем времени, потому что предположение делается сейчас; прошлое выражено инфинитивом. По-русски прошлое показывает основной глагол (потеряла), поэтому легко ошибиться и поставить в прошедшее время сам модальный глагол. Но Petra musste den Schlüssel verlieren значит совсем другое: ей пришлось потерять ключ.",
+          "В контрастном примере Ich muss heute länger arbeiten глагол müssen имеет основное значение: это обязанность, а не предположение. Какое значение имеется в виду, видно из контекста. Субъективное значение часто бывает с sein или с инфинитивом прошедшего времени, основное с действиями, которые кто-то должен, может или хочет выполнить."
+        ],
+        "examples": [
+          {
+            "id": "b2-subjective-modals-1",
+            "text": "Er muss krank sein, er hustet die ganze Zeit.",
+            "translation": "Он, должно быть, болен: всё время кашляет.",
+            "focus": "muss",
+            "distractors": [
+              "müsst",
+              "müssen",
+              "sollt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjective-modals-2",
+            "text": "Sie soll sehr reich sein.",
+            "translation": "Говорят, она очень богата.",
+            "focus": "soll",
+            "distractors": [
+              "sollt",
+              "sollst",
+              "solltest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjective-modals-3",
+            "text": "Das kann nicht stimmen.",
+            "translation": "Этого не может быть.",
+            "focus": "kann",
+            "distractors": [
+              "könnt",
+              "können",
+              "kannst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjective-modals-4",
+            "text": "Er dürfte etwa vierzig Jahre alt sein.",
+            "translation": "Ему, вероятно, около сорока лет.",
+            "focus": "dürfte",
+            "distractors": [
+              "dürftet",
+              "dürften",
+              "durfte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjective-modals-5",
+            "text": "Der Minister will vom Skandal nichts gewusst haben.",
+            "translation": "Министр утверждает, будто ничего не знал о скандале.",
+            "focus": "will",
+            "distractors": [
+              "willst",
+              "wollen",
+              "wollt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-subjective-modals-6",
+            "text": "Petra muss den Schlüssel verloren haben.",
+            "translation": "Петра, должно быть, потеряла ключ.",
+            "focus": "verloren haben",
+            "distractors": [
+              "verloren sein",
+              "verlieren haben",
+              "verloren hat"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjective-modals-7",
+            "text": "Ich muss heute länger arbeiten.",
+            "translation": "Сегодня мне нужно задержаться на работе.",
+            "focus": "muss",
+            "distractors": [
+              "müsst",
+              "müssen",
+              "musst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "müssen",
+          "sollen",
+          "können",
+          "dürfen",
+          "wollen"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "als ob / als wenn с конъюнктивом II",
+      "lesson": {
+        "id": "b2-als-ob",
+        "level": "b2",
+        "title": "Als ob и als wenn с конъюнктивом II: как будто",
+        "summary": "Als ob и als wenn вводят нереальное сравнение с конъюнктивом II и глаголом в конце; в краткой форме с одним als глагол стоит сразу после als.",
+        "pattern": [
+          "..., als ob / als wenn + ... + Verb (Konjunktiv II, в конце)",
+          "..., als + Verb (Konjunktiv II) + Subjekt + ..."
+        ],
+        "body": [
+          "Als ob и als wenn значат «как будто», «словно» и вводят нереальное сравнение: что-то выглядит так, но на самом деле это не так, или говорящий не знает, так ли это. Er tut so, als ob er nichts wüsste значит, что он делает вид, будто ничего не знает. Глагол стоит в конце, как в любом придаточном предложении, и обычно в конъюнктиве II: wüsste, wäre, hätte, ginge или würde + инфинитив.",
+          "Есть и краткая форма с одним als: тогда глагол идёт сразу после als, а за ним подлежащее. Sie spricht Deutsch, als wäre sie in Berlin aufgewachsen значит то же, что als ob sie in Berlin aufgewachsen wäre. Для действия, которое произошло раньше, используют форму прошедшего времени конъюнктива II: als hättest du nicht geschlafen. Типичные глаголы в главном предложении: so tun, aussehen, sich fühlen, klingen и es scheint.",
+          "По-русски после «как будто» обычно стоит изъявительное наклонение (он делает вид, будто ничего не знает), поэтому русскоязычные часто ставят индикатив и в немецком. В непринуждённой речи это иногда слышно, но литературная норма требует конъюнктива II. Следи и за порядком слов: с als ob глагол в конце, с одним als сразу после als. В письменной речи возможен и конъюнктив I (als ob er nichts wisse).",
+          "В контрастном примере Er arbeitet so schnell wie sein Kollege сравнение реальное: оба действительно работают быстро. Тогда нужен wie (как в русском «так же, как»), без придаточного предложения и без конъюнктива. Als ob используй, только когда сравнение воображаемое или нереальное."
+        ],
+        "examples": [
+          {
+            "id": "b2-als-ob-1",
+            "text": "Er tut so, als ob er nichts wüsste.",
+            "translation": "Он делает вид, будто ничего не знает.",
+            "focus": "wüsste",
+            "distractors": [
+              "wüsstest",
+              "wissen",
+              "weißt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-als-ob-2",
+            "text": "Sie spricht Deutsch, als wäre sie in Berlin aufgewachsen.",
+            "translation": "Она говорит по-немецки так, как будто выросла в Берлине.",
+            "focus": "wäre",
+            "distractors": [
+              "hätte",
+              "würde",
+              "ist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-als-ob-3",
+            "text": "Du siehst aus, als hättest du nicht geschlafen.",
+            "translation": "Ты выглядишь так, будто не спал.",
+            "focus": "hättest",
+            "distractors": [
+              "hast",
+              "wärst",
+              "hätte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-als-ob-4",
+            "text": "Marko lief, als ob es um sein Leben ginge.",
+            "translation": "Марко бежал так, будто от этого зависела его жизнь.",
+            "focus": "ginge",
+            "distractors": [
+              "gingen",
+              "gingest",
+              "gegangen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-als-ob-5",
+            "text": "Es sieht so aus, als würde es gleich regnen.",
+            "translation": "Похоже, сейчас пойдёт дождь.",
+            "focus": "würde",
+            "distractors": [
+              "wird",
+              "würden",
+              "wurde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-als-ob-6",
+            "text": "Lena tut so, als wenn sie krank wäre.",
+            "translation": "Лена делает вид, будто больна.",
+            "focus": "als wenn",
+            "distractors": [
+              "als dass",
+              "ob als",
+              "als wann"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-als-ob-7",
+            "text": "Er arbeitet so schnell wie sein Kollege.",
+            "translation": "Он работает так же быстро, как его коллега.",
+            "focus": "wie",
+            "distractors": [
+              "als ob",
+              "wenn",
+              "dass"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "als",
+          "ob",
+          "wenn"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "Ещё предлоги с генитивом (aufgrund, innerhalb, außerhalb, statt, anhand, bezüglich)",
+      "lesson": {
+        "id": "b2-genitive-prepositions",
+        "level": "b2",
+        "title": "Ещё предлоги с генитивом: aufgrund, innerhalb, außerhalb, statt",
+        "summary": "Aufgrund, innerhalb, außerhalb, statt, anhand и bezüglich требуют генитива (родительного падежа) и типичны для письменного и официального языка.",
+        "pattern": [
+          "aufgrund / innerhalb / außerhalb + Genitiv",
+          "statt / anhand / bezüglich + Genitiv",
+          "außer + Dativ"
+        ],
+        "body": [
+          "Кроме wegen, trotz и während есть ещё ряд предлогов с генитивом, типичных для письменного и официального языка. Aufgrund значит «из-за», «на основании» (aufgrund des Regens). Innerhalb и außerhalb значат «в пределах, в течение» и «вне, за пределами», и о месте, и о времени (innerhalb einer Woche, außerhalb der Stadt). Statt или anstatt значит «вместо», anhand «с помощью, на основании» (anhand der Daten), а bezüglich «относительно, касательно» (bezüglich Ihrer Anfrage).",
+          "После этих предлогов артикль и прилагательное стоят в генитиве: des starken Regens, einer Woche, der Stadt, eines Autos. Большинство существительных мужского и среднего рода в единственном числе получают -s или -es: des Regens, eines Autos. В русском после таких предлогов тоже родительный падеж (из-за дождя, вне города, вместо машины, в течение недели), так что логика та же, нужно только выучить немецкие окончания.",
+          "В разговорной речи немцы после некоторых предлогов с генитивом, особенно после statt и wegen, иногда используют датив (дательный падеж), но в письменной речи правильно генитив. Если генитив во множественном числе не виден, потому что нет ни артикля, ни прилагательного, используют von с дативом: innerhalb von zwei Wochen.",
+          "Контрастный пример Außer meinem Bruder waren alle da показывает предлог außer. Он значит «кроме» и требует датива, хотя похож на außerhalb. Здесь легко ошибиться: русское «кроме» требует родительного падежа (кроме моего брата), а немецкое außer нет. Außerhalb (вне) идёт с генитивом: außerhalb der Stadt; außer с дативом: außer meinem Bruder."
+        ],
+        "examples": [
+          {
+            "id": "b2-genitive-prepositions-1",
+            "text": "Aufgrund des starken Regens wurde das Spiel abgesagt.",
+            "translation": "Из-за сильного дождя матч отменили.",
+            "focus": "des starken Regens",
+            "distractors": [
+              "dem starken Regen",
+              "der starke Regen",
+              "des starken Regen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-genitive-prepositions-2",
+            "text": "Bitte bezahlen Sie die Rechnung innerhalb einer Woche.",
+            "translation": "Пожалуйста, оплатите счёт в течение недели.",
+            "focus": "einer Woche",
+            "distractors": [
+              "eine Woche",
+              "einem Woche",
+              "einen Woche"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-genitive-prepositions-3",
+            "text": "Außerhalb der Stadt sind die Mieten niedriger.",
+            "translation": "За городом арендная плата ниже.",
+            "focus": "der Stadt",
+            "distractors": [
+              "die Stadt",
+              "den Stadt",
+              "dem Stadt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-genitive-prepositions-4",
+            "text": "Statt eines Autos kaufte Luka ein Fahrrad.",
+            "translation": "Вместо машины Лука купил велосипед.",
+            "focus": "eines Autos",
+            "distractors": [
+              "eines Auto",
+              "einen Autos",
+              "ein Autos"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-genitive-prepositions-5",
+            "text": "Anhand der Daten kann man den Trend gut erkennen.",
+            "translation": "По этим данным хорошо видна тенденция.",
+            "focus": "der Daten",
+            "distractors": [
+              "den Daten",
+              "die Daten",
+              "dem Daten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-genitive-prepositions-6",
+            "text": "Bezüglich Ihrer Anfrage melden wir uns morgen.",
+            "translation": "Касательно Вашего запроса мы свяжемся с Вами завтра.",
+            "focus": "Ihrer Anfrage",
+            "distractors": [
+              "Ihre Anfrage",
+              "Ihren Anfrage",
+              "Ihrem Anfrage"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-genitive-prepositions-7",
+            "text": "Außer meinem Bruder waren alle da.",
+            "translation": "Пришли все, кроме моего брата.",
+            "focus": "meinem Bruder",
+            "distractors": [
+              "meines Bruders",
+              "meinen Bruder",
+              "meines Bruder"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "aufgrund",
+          "innerhalb",
+          "außerhalb",
+          "statt",
+          "anhand",
+          "bezüglich",
+          "außer"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "Союзы условия и времени: falls, sofern, solange, sobald, sooft",
+      "lesson": {
+        "id": "b2-falls-sobald",
+        "level": "b2",
+        "title": "Союзы условия и времени: falls, sofern, solange, sobald, sooft",
+        "summary": "Falls и sofern вводят условие, а sobald («как только»), solange («пока») и sooft («каждый раз, когда») вводят время. Все они подчинительные союзы, и глагол стоит в конце.",
+        "pattern": [
+          "falls / sofern / sobald / solange / sooft + ... + Verb (в конце)",
+          "Falls es regnet, bleiben wir zu Hause."
+        ],
+        "body": [
+          "Falls и sofern вводят условие, как wenn. Falls подчёркивает, что условие лишь возможно, как русское «если вдруг» или «в случае, если»: Falls es regnet, bleiben wir zu Hause, если пойдёт дождь, мы останемся дома. Sofern более официальный и значит «при условии, что»: Sofern das Wetter mitspielt, findet das Konzert draußen statt.",
+          "Sobald, solange и sooft относятся к союзам времени. Sobald значит «как только»: Ruf mich an, sobald du in Zagreb bist. Solange значит «пока», «до тех пор, пока»: Solange du Fieber hast, solltest du nicht arbeiten. Не путай его с «пока не»: это bis. Sooft значит «каждый раз, когда»: Sooft ich in Wien bin, besuche ich meine Tante. Все они подчинительные союзы, поэтому глагол стоит в конце придаточного предложения, а отделяемые глаголы не разделяются: sofern das Wetter mitspielt.",
+          "Если придаточное предложение стоит в начале, оно занимает первое место, поэтому главное предложение начинается с глагола: Falls es regnet, bleiben wir zu Hause. В русском порядок слов свободный (если пойдёт дождь, мы останемся дома), поэтому русскоязычные часто ошибаются и пишут wir bleiben. Запомни: придаточное, запятая, глагол, подлежащее.",
+          "В контрастном примере Ich rufe dich sofort an стоит наречие sofort («сразу», «немедленно»), а не союз sobald. Sofort не вводит придаточное предложение и не меняет порядок слов, а sobald вводит придаточное с глаголом в конце. Похожая пара: so oft, написанное раздельно, это наречие («так часто»), а sooft, написанное слитно, союз."
+        ],
+        "examples": [
+          {
+            "id": "b2-falls-sobald-1",
+            "text": "Falls es regnet, bleiben wir zu Hause.",
+            "translation": "Если пойдёт дождь, мы останемся дома.",
+            "focus": "bleiben wir",
+            "distractors": [
+              "wir bleiben",
+              "bleiben uns",
+              "wir bleibt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-falls-sobald-2",
+            "text": "Ruf mich an, sobald du in Zagreb bist.",
+            "translation": "Позвони мне, как только будешь в Загребе.",
+            "focus": "du in Zagreb bist",
+            "distractors": [
+              "bist du in Zagreb",
+              "du bist in Zagreb",
+              "in Zagreb du bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-falls-sobald-3",
+            "text": "Solange du Fieber hast, solltest du nicht arbeiten.",
+            "translation": "Пока у тебя температура, тебе не стоит работать.",
+            "focus": "solltest du",
+            "distractors": [
+              "du solltest",
+              "du sollst",
+              "sollt du"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-falls-sobald-4",
+            "text": "Sooft ich in Wien bin, besuche ich meine Tante.",
+            "translation": "Каждый раз, когда я бываю в Вене, я навещаю тётю.",
+            "focus": "Sooft",
+            "distractors": [
+              "Sofort",
+              "Wie oft",
+              "Oft"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-falls-sobald-5",
+            "text": "Sofern das Wetter mitspielt, findet das Konzert draußen statt.",
+            "translation": "Если позволит погода, концерт пройдёт на открытом воздухе.",
+            "focus": "mitspielt",
+            "distractors": [
+              "spielt mit",
+              "mitspielen",
+              "mit spielt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-falls-sobald-6",
+            "text": "Ich rufe dich sofort an.",
+            "translation": "Я сразу тебе позвоню.",
+            "focus": "sofort",
+            "distractors": [
+              "sobald",
+              "sofern",
+              "falls"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "falls",
+          "sofern",
+          "solange",
+          "sobald",
+          "sooft"
+        ]
+      }
+    }
+  ]
+}

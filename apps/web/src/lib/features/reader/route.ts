@@ -19,6 +19,9 @@ export const STORY_HREF = '/reader/story';
 export const IMPORT_HREF = '/reader/import';
 
 /** sourceHref of the browser opened on one source's tab (the Read place's Graded tile, the Import page's rows). */
+/** The `?source=` that asks for the first library of books for the language that is not the graded readers. */
+export const BOOKS_SOURCE = 'books';
+
 export function sourceTabHref(id: string): string {
 	return `${SOURCES_HREF}?source=${encodeURIComponent(id)}`;
 }

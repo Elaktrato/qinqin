@@ -264,9 +264,12 @@ function safeLocale(locale: string): string {
 const pluralRules = new Map<string, Intl.PluralRules>();
 const numberFormats = new Map<string, Intl.NumberFormat>();
 
-/** The CLDR cardinal category of `n` in `locale` (an invalid locale counts as `en`). */
+/** The interface's bare `pt` catalogue is European Portuguese, so its plurals follow pt-PT (CLDR's bare pt is Brazil's). */
+const pluralLocale = (l: string): string => (l === 'pt' ? 'pt-PT' : l);
+
+/** The CLDR cardinal category of `n` in `locale` (an invalid locale counts as `en`; a bare `pt` counts as pt-PT). */
 export function pluralCategory(locale: string, n: number): PluralCategory {
-	const l = safeLocale(locale);
+	const l = pluralLocale(safeLocale(locale));
 	let r = pluralRules.get(l);
 	if (r === undefined) pluralRules.set(l, (r = new Intl.PluralRules(l)));
 	return r.select(n) as PluralCategory;

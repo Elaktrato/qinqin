@@ -38,6 +38,9 @@
     {"word":"absenter","key":"absenter|verb","senses":[["(reflexive) to leave; to absent oneself"]]},
     {"word":"passer","key":"passer|verb","senses":[["to pass; to go past"],["to cross (a border)"],["(intransitive) to pass, to go through"]]},
     {"word":"million","key":"million|numeral","senses":[["million (10⁶)"]]},
+    {"word":"nom","key":"nom|noun","senses":[["name"]]},
+    {"word":"s'absenter","key":"s'absenter|verb","senses":[["to leave, to go away (for a while)"]]},
+    {"word":"se parler","key":"se parler|verb","senses":[["to talk to each other"]]},
     {"word":"fute","key":"fute|noun","senses":[["trousers"]]},
     {"word":"taco","key":"taco|noun","senses":[["taco"]]}
   ]

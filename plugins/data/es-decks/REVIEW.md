@@ -124,3 +124,9 @@ German meanings (`[1]`, `^([2])`, „Koseformen zu [1]“); German meanings that
 („Kardinalzahl zwischen 1 und 3“, months, weekdays, „Person, die …“); deck words with no German meaning (a check that
 every deck word has one); wrong or missing region labels in the German pack („(Spanien) Natel“, Butter for manteca,
 Sahne for crema); Austrian or regional German words (Geldbörsl, Obers, Binokel).
+
+## Second teacher review (2026-12-29)
+
+One fresh agent acting as a native teacher of the Spanish of Spain, who had not seen the material, read every item again for the owner's second review of all French, Italian, Spanish and Portuguese courses, grammar lessons and decks: the target language, the English and German explanations and translations, every check or distractor (exactly one right answer), the level and. Blocking findings were fixed; minor ones were fixed where the reviewer was sure. The pack's version was raised so installed servers reimport it. The full log is kept with the project's review files (`second-review/es-decks.md` in the project files).
+
+0 blocking, 3 minor fixed (in `server/tools/spanishpacks/theme-decks.json`, which `decks.json` is built from): *pinchos* are typical of the north, not only found there; German *café con leche* without „großer“; *llanta* (a wheel rim) added to the Spain and Latin America note.

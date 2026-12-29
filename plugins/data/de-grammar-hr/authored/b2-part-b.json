@@ -140,17 +140,17 @@
         "id": "b2-modal-particles",
         "level": "b2",
         "title": "Modalne čestice: doch, ja, mal, eben, halt, wohl",
-        "summary": "Modalne čestice ne mijenjaju sadržaj rečenice, nego pokazuju stav govornika: podsjećanje, ljubaznost, rezignaciju ili pretpostavku. U govoru su vrlo česte, a bez njih njemački zvuči strogo.",
+        "summary": "Modalne čestice ne mijenjaju sadržaj rečenice, nego pokazuju stav govornika: podsjećanje, ljubaznost, rezignaciju ili pretpostavku. U govoru su vrlo česte, a bez njih njemački može zvučati strogo.",
         "pattern": [
           "Komm doch vorbei! / Du weißt ja, ... / Hilf mir mal!",
           "Das ist eben/halt so. / Er ist wohl krank.",
           "Wo warst du denn? (denn samo u pitanjima)"
         ],
         "body": [
-          "Modalne čestice (Modalpartikeln) su kratke riječi poput doch, ja, mal, eben, halt i wohl koje ne mijenjaju sadržaj rečenice, nego pokazuju stav govornika: iznenađenje, nestrpljenje, ljubaznost, rezignaciju ili pretpostavku. Bez njih je rečenica gramatički ispravna, ali u govoru zvuči hladno i strogo. Hrvatski ima slične riječi (pa, ma, ipak, valjda, eto, de), ali im ne odgovaraju jedna prema jednoj, pa ih treba učiti kroz tipične situacije. Čestice su nenaglašene i stoje u sredini rečenice, iza glagola i obično iza zamjenica, nikad na prvom mjestu.",
+          "Modalne čestice (Modalpartikeln) su kratke riječi poput doch, ja, mal, eben, halt i wohl koje ne mijenjaju sadržaj rečenice, nego pokazuju stav govornika: iznenađenje, nestrpljenje, ljubaznost, rezignaciju ili pretpostavku. Bez njih je rečenica gramatički ispravna, ali u govoru može zvučati hladno i strogo. Hrvatski ima slične riječi (pa, ma, ipak, valjda, eto, de), ali im ne odgovaraju jedna prema jednoj, pa ih treba učiti kroz tipične situacije. Čestice su nenaglašene i stoje u sredini rečenice, iza glagola i obično iza zamjenica, nikad na prvom mjestu.",
           "Doch u izjavnoj rečenici podsjeća na nešto poznato ili izražava blagi prigovor, a u imperativu pojačava poziv ili savjet: Komm doch vorbei! (Ma svrati!). Ja označava ono što oba sugovornika već znaju ili izražava čuđenje: Du weißt ja ... (Pa znaš ...). Mal ublažava molbu ili zapovijed i čini je ležernijom: Kannst du mir mal helfen? Eben i halt izražavaju da se nešto ne može promijeniti i da to treba prihvatiti; halt je češći na jugu Njemačke i u Austriji, eben na sjeveru. Wohl izražava pretpostavku, slično kao valjda ili vjerojatno: Sie wird wohl im Stau stehen.",
           "Pazi na vrstu rečenice. Ja dolazi u izjavnim rečenicama, eben i halt u izjavnim rečenicama i ponekad u zapovijedima (Dann frag halt!), mal ponajprije u molbama i zapovijedima, a doch u izjavama i zapovijedima, ali ne u običnim pitanjima. Hrvatski govornici čestice obično izostavljaju pa zvuče prestrogo. Ne miješaj ni česticu s riječju odgovora: ja na početku rečenice znači da, a Doch! kao odgovor na niječno pitanje (Hast du keinen Hunger? Doch!) znači ma da, jesam. To nisu modalne čestice.",
-          "U kontrastnom primjeru vidiš česticu denn, koja pripada pitanjima: Wo warst du denn so lange? Denn pitanje čini prirodnijim i pokazuje zanimanje ili čuđenje, otprilike kao hrvatski pa ili uopće. U pitanje zato ne možeš staviti ja, eben ni halt, a u izjavnoj rečenici denn ne dolazi kao čestica, nego samo kao veznik (jer)."
+          "U kontrastnom primjeru vidiš česticu denn, koja pripada pitanjima: Wo warst du denn so lange? Denn pitanje čini prirodnijim i pokazuje zanimanje ili čuđenje, otprilike kao hrvatski pa ili uopće. U pitanje ne možeš staviti ja, eben ni halt, a u izjavnoj rečenici denn ne dolazi kao čestica, nego samo kao veznik (jer)."
         ],
         "examples": [
           {
@@ -216,7 +216,8 @@
             "kinds": [
               "similar",
               "clearly-wrong"
-            ]
+            ],
+            "noOrder": true
           },
           {
             "id": "b2-modal-particles-5",
@@ -226,7 +227,7 @@
             "distractors": [
               "denn",
               "etwa",
-              "mal"
+              "bitte"
             ],
             "contrast": false,
             "kinds": [
@@ -440,7 +441,7 @@
         "body": [
           "U njemačkoj izjavnoj rečenici prvo mjesto ispred glagola ne smije ostati prazno, a neki glagoli traže i izrečen objekt. Kad je pravi subjekt ili objekt cijela zavisna rečenica (s dass, ob ili infinitivom sa zu) koja dolazi tek kasnije, njezino mjesto u glavnoj rečenici zauzima es. Es freut mich, dass du gekommen bist doslovno znači To me veseli što si došao; es ovdje ne znači ono, nego samo najavljuje rečenicu koja slijedi. Hrvatski takvu riječ ne treba (Drago mi je što si došao), zato je hrvatski govornici često izostave.",
           "Najčešći su obrasci: Es ist wichtig, schön ili schwer, ... zu ...; Es freut mich ili Es ärgert mich, dass ...; Mir fällt es schwer, ... zu ...; Ich finde es gut, dass ...; Ich kann es kaum erwarten, ... zu ... Kod glagola finden, schaffen i satt haben es kao objekt u standardnom jeziku treba stajati. Es je uvijek u srednjem rodu i ne mijenja oblik, i kao subjekt i kao objekt, pa ga ne zamjenjuj s er, ihn ili ihm.",
-          "Tipična pogreška hrvatskog govornika je rečenica bez es na početku: Ist wichtig, dass ... ili Freut mich, dass ... U razgovoru se Freut mich! čuje kao kratak odgovor, ali u punoj rečenici prvo mjesto ne smije ostati prazno: Es ist wichtig, regelmäßig Sport zu treiben. Pazi i na razliku između es i das: das upućuje na nešto već rečeno, a es najavljuje ono što tek slijedi.",
+          "Tipična pogreška hrvatskog govornika je rečenica bez es na početku: Ist wichtig, dass ... ili Freut mich, dass ... U razgovoru se Freut mich! čuje kao kratak odgovor, ali u punoj izjavnoj rečenici prvo mjesto ne smije ostati prazno: Es ist wichtig, regelmäßig Sport zu treiben. Pazi i na razliku između es i das: das upućuje na nešto već rečeno, a es najavljuje ono što tek slijedi.",
           "U kontrastnom primjeru zavisna rečenica stoji na početku: Dass du gekommen bist, freut mich sehr. Sad ona sama zauzima prvo mjesto, pa se es ne upotrebljava; pogrešno je Dass du gekommen bist, freut es mich. Isto vrijedi za infinitiv sa zu: Regelmäßig Sport zu treiben ist wichtig. Es je, dakle, samo zamjena za rečenicu koja dolazi kasnije."
         ],
         "examples": [
@@ -565,7 +566,7 @@
           "bez drugog glagola: Das habe ich nicht gewollt."
         ],
         "body": [
-          "Kad modalni glagol (können, müssen, dürfen, wollen, sollen) u perfektu stoji uz drugi glagol, njemački ne upotrebljava particip II gekonnt ili gemusst, nego infinitiv modalnog glagola. Tako nastaje dvostruki infinitiv (Ersatzinfinitiv): Ich habe gestern lange arbeiten müssen (Jučer sam morao dugo raditi). Pomoćni glagol je uvijek haben, čak i kad glavni glagol inače gradi perfekt sa sein: Wir haben nicht kommen können. Isto vrijedi za lassen, a često i za sehen i hören: Ich habe dich warten lassen. Uz lassen se ponekad čuje i particip gelassen, ali je infinitiv uobičajeniji.",
+          "Kad modalni glagol (können, müssen, dürfen, wollen, sollen) u perfektu stoji uz drugi glagol, njemački ne upotrebljava particip II gekonnt ili gemusst, nego infinitiv modalnog glagola. Tako nastaje dvostruki infinitiv (Ersatzinfinitiv): Ich habe gestern lange arbeiten müssen (Jučer sam morao dugo raditi). Pomoćni glagol je uvijek haben, čak i kad glavni glagol inače gradi perfekt sa sein: Wir haben nicht kommen können. Isto vrijedi za lassen, a često i za sehen i hören: Ich habe dich warten lassen. Uz lassen se ponekad čuje i particip gelassen, ali je infinitiv standardni oblik.",
           "U govoru se za prošlost s modalnim glagolima češće upotrebljava preterit (ich musste arbeiten, wir konnten nicht kommen), jer je kraći. Perfekt s dvostrukim infinitivom ipak ćeš često čuti i pročitati. Hrvatski govornici griješe jer u hrvatskom perfektu uvijek stoji glagolski pridjev (morao sam), pa po analogiji grade habe arbeiten gemusst, što je pogrešno.",
           "U zavisnoj rečenici pomoćni glagol ne ide na sam kraj, kako bi se očekivalo po općem pravilu, nego ispred oba infinitiva: ..., dass er gestern nicht hat kommen können. Redoslijed je dakle pomoćni glagol + glavni glagol + modalni glagol. Isto vrijedi za lassen: Es tut mir leid, dass ich dich habe warten lassen. Redoslijed kommen können hat u standardnom se jeziku smatra pogreškom.",
           "U kontrastnom primjeru modalni glagol stoji sam, bez drugog infinitiva: Das habe ich nicht gewollt. Tada se upotrebljava pravi particip II: gewollt, gekonnt, gemusst, gedurft. Pravilo je jednostavno: ima li u rečenici još jedan infinitiv, modalni glagol stoji u infinitivu; nema li ga, stoji u participu."
@@ -696,7 +697,7 @@
           "Subjekt + Verb + zwar ..., aber ..."
         ],
         "body": [
-          "Dopusne (koncesivne) rečenice kažu da nešto vrijedi unatoč nekoj okolnosti. Iz razine B1 poznaješ obwohl. Auch wenn i selbst wenn znače i ako, čak i ako: Auch wenn es regnet, gehen wir spazieren. Uvode zavisnu rečenicu s glagolom na kraju. Za razliku od obwohl, koji govori o stvarnoj činjenici, auch wenn i selbst wenn često govore o mogućoj ili zamišljenoj situaciji, pa uz njih može doći i konjunktiv II: Selbst wenn ich Zeit hätte, würde ich nicht mitkommen. Selbst wenn je jače od auch wenn, kao hrvatski čak i kad bi.",
+          "Dopusne (koncesivne) rečenice kažu da nešto vrijedi unatoč nekoj okolnosti. Iz razine B1 poznaješ obwohl. Auch wenn i selbst wenn znače i ako, čak i ako: Auch wenn es regnet, gehen wir spazieren. Uvode zavisnu rečenicu s glagolom na kraju. Za razliku od obwohl, koji govori o stvarnoj činjenici, auch wenn i selbst wenn često govore o mogućoj ili zamišljenoj situaciji, pa uz njih može doći i konjunktiv II: Selbst wenn ich Zeit hätte, würde ich nicht mitkommen. Selbst wenn je nešto jače od auch wenn.",
           "Kad dopusna rečenica stoji ispred glavne, glavna rečenica obično počinje glagolom (gehen wir spazieren). Kod auch wenn i selbst wenn dopušten je i običan red riječi u glavnoj rečenici, jer se ona osjeća kao samostalna: Auch wenn es regnet, wir gehen spazieren. Wenn auch je formalnije i često skraćuje dopusni dio na nekoliko riječi bez glagola: Er hat die Stelle bekommen, wenn auch mit etwas Glück (iako uz malo sreće). Pazi na redoslijed: auch wenn uvodi cijelu rečenicu, a wenn auch obično stoji iza glavne rečenice i dodaje ograničenje.",
           "Zwar ... aber je dvodijelni veznik: zwar u prvom dijelu priznaje jednu činjenicu, a aber (ili doch) u drugom donosi suprotnost: Das Hotel war zwar teuer, aber sehr schön (Hotel je doduše bio skup, ali vrlo lijep). Zwar je prilog i ne mijenja red riječi: stoji iza glagola ili na prvom mjestu, a tada glagol dolazi odmah iza njega (Zwar spricht sie gut Deutsch, ...). Hrvatski doduše ... ali odgovara gotovo savršeno. Tipična je pogreška umjesto aber upotrijebiti sondern, koji dolazi samo nakon nijekanja.",
           "U kontrastnom primjeru stoji obwohl: Obwohl es geregnet hat, sind wir spazieren gegangen. Obwohl uvodi stvarnu, poznatu činjenicu (kiša je doista padala), a glavna rečenica ima obrnuti red riječi. Trotz je prijedlog s genitivom (trotz des Regens), a trotzdem prilog u glavnoj rečenici, pa nijedan od njih ne može uvesti zavisnu rečenicu."
@@ -748,7 +749,8 @@
             "contrast": false,
             "kinds": [
               "clearly-wrong"
-            ]
+            ],
+            "noOrder": true
           },
           {
             "id": "b2-concessive-4",
@@ -817,7 +819,7 @@
         "id": "b2-causal-connectors",
         "level": "b2",
         "title": "Uzrok i posljedica: da, folglich, infolgedessen, somit, nämlich",
-        "summary": "Da je formalni veznik uzroka s glagolom na kraju. Folglich, infolgedessen i somit su prilozi posljedice koji zauzimaju prvo mjesto, a nämlich naknadno daje razlog i nikad ne stoji na početku.",
+        "summary": "Da je formalni veznik uzroka s glagolom na kraju. Folglich, infolgedessen i somit su prilozi posljedice koji mogu stajati na prvom mjestu, a nämlich naknadno daje razlog i nikad ne stoji na početku.",
         "pattern": [
           "Da + ... + Verb (na kraju), Verb + Subjekt ...",
           "..., folglich / infolgedessen / somit + Verb + Subjekt ...",
@@ -955,7 +957,7 @@
           "abgeben → abzugeben, anrufen → anzurufen"
         ],
         "body": [
-          "Haben + zu + infinitiv izražava obvezu i znači otprilike isto što i müssen: Du hast das bis morgen zu erledigen (Moraš to obaviti do sutra). Zvuči strože i službenije od müssen i često se čuje u uputama, pravilima i naredbama. Subjekt je osoba koja nešto mora učiniti, pa je značenje aktivno. U niječnom obliku izriče da netko nešto ne smije ili na to nema pravo: Du hast hier nichts zu sagen. Ich habe noch viel zu tun je čvrst, svakodnevni izraz: imam još puno posla.",
+          "Haben + zu + infinitiv izražava obvezu i znači otprilike isto što i müssen: Du hast das bis morgen zu erledigen (Moraš to obaviti do sutra). Zvuči strože i službenije od müssen i često se čuje u uputama, pravilima i naredbama. Subjekt je osoba koja nešto mora učiniti, pa je značenje aktivno. U niječnom obliku često izriče da netko nešto ne smije ili na to nema pravo: Du hast hier nichts zu sagen. Ich habe noch viel zu tun je čvrst, svakodnevni izraz: imam još puno posla.",
           "Sein + zu + infinitiv ima pasivno značenje i odgovara pasivu s modalnim glagolom müssen ili können, što poznaješ iz lekcije o zamjenama za pasiv. Die Formulare sind bis Freitag abzugeben znači Die Formulare müssen bis Freitag abgegeben werden. Das ist nicht zu ändern znači Das kann nicht geändert werden (To se ne može promijeniti). Je li riječ o mogućnosti ili obvezi, vidi se iz konteksta. Kod razdvojnih glagola zu stoji između prefiksa i glagola: abzugeben, anzurufen.",
           "Hrvatski govornici griješe na dva mjesta. Prvo, miješaju haben i sein: osoba koja nešto mora učiniti dobiva haben, a stvar s kojom se nešto mora ili može učiniti dobiva sein. Drugo, ispuštaju zu jer hrvatski infinitiv nema takvu česticu; bez zu rečenica je ovdje pogrešna.",
           "U kontrastnom primjeru stoji obični modalni glagol: Du musst das bis morgen erledigen. Uz müssen, können i ostale modalne glagole infinitiv dolazi bez zu, dok ga haben i sein u ovoj konstrukciji uvijek traže. Usporedi Du musst das erledigen i Du hast das zu erledigen: značenje je slično, ali samo druga rečenica ima zu."
@@ -1101,7 +1103,7 @@
         "body": [
           "Je nachdem znači ovisno o tome i uvodi zavisnu rečenicu s ob, wie ili drugom upitnom riječi (wann, wo, wie viel): Je nachdem, wie das Wetter ist, fahren wir ans Meer oder bleiben zu Hause. Iza je nachdem obično dolazi zarez, a glagol zavisne rečenice ide na kraj. Ob se upotrebljava kad postoje dvije mogućnosti (da ili ne), a wie kad je riječ o načinu ili mjeri: je nachdem, ob genug Leute kommen; je nachdem, wie stark der Verkehr ist.",
           "Rečenica s je nachdem može stajati na početku, a tada glavna rečenica počinje glagolom, ili iza glavne rečenice. U razgovoru se je nachdem često upotrebljava i sam kao kratak odgovor: Kommst du morgen? Je nachdem. (Ovisi.) Ne miješaj ga s je ... desto, koje izražava razmjer (što više, to bolje), iako oba počinju s je.",
-          "Ob ... oder (nicht) izražava da je svejedno koja od mogućnosti vrijedi, slično kao hrvatski bilo ... bilo, htio ne htio ili svejedno je li: Ob du mitkommst oder nicht, wir fahren morgen los. Takva rečenica stoji ispred glavne, a glavna rečenica u pravilu zadržava običan red riječi, sa subjektom na početku. Isto vrijedi za kratke oblike bez glagola: Ob jung oder alt, alle hatten Spaß. Tipična je pogreška wenn ili falls umjesto ob, jer se na hrvatskom ovdje ponekad kaže i ako.",
+          "Ob ... oder (nicht) izražava da je svejedno koja od mogućnosti vrijedi, slično kao hrvatski bilo ... bilo, htio ne htio ili svejedno je li: Ob du mitkommst oder nicht, wir fahren morgen los. Takva rečenica obično stoji ispred glavne, a glavna rečenica u pravilu zadržava običan red riječi, sa subjektom na početku. Isto vrijedi za kratke oblike bez glagola: Ob jung oder alt, alle hatten Spaß. Tipična je pogreška wenn ili falls umjesto ob, jer se na hrvatskom ovdje ponekad kaže i ako.",
           "U kontrastnom primjeru stoji samo nachdem, bez je: Nachdem wir gegessen hatten, gingen wir spazieren. To je vremenski veznik (nakon što) iz razine B1 i nema veze s ovisnošću. Je nachdem uvijek ima oba dijela i, kad uvodi rečenicu, iza sebe ob ili upitnu riječ, a nachdem sam obično stoji uz pluskvamperfekt i govori što se dogodilo prije."
         ],
         "examples": [
@@ -1219,7 +1221,7 @@
         "id": "b2-adjective-prepositions",
         "level": "b2",
         "title": "Pridjevi sa stalnim prijedlozima: stolz auf, zufrieden mit, abhängig von",
-        "summary": "Mnogi pridjevi traže točno određeni prijedlog i padež (stolz auf + akuzativ, zufrieden mit + dativ, abhängig von + dativ). Prijedlog se ne može doslovno prevesti s hrvatskog, pa se uči zajedno s pridjevom.",
+        "summary": "Mnogi pridjevi traže točno određeni prijedlog i padež (stolz auf + akuzativ, zufrieden mit + dativ, abhängig von + dativ). Prijedlog se često ne može doslovno prevesti s hrvatskog, pa se uči zajedno s pridjevom.",
         "pattern": [
           "sein + (Präposition + Nomen) + Adjektiv",
           "stolz auf + Akk. / zufrieden mit + Dat. / abhängig von + Dat.",

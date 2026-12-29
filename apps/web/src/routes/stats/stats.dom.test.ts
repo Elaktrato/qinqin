@@ -35,7 +35,7 @@ describe('Stats switched off (#295)', () => {
 	it('shows the switched-off notice with the link to Settings -> Features, and no tabs or view', () => {
 		mount('/stats/week', 'zh', false);
 		expect(screen.getByRole('heading', { level: 1, name: 'Stats are switched off' })).toBeTruthy();
-		expect(screen.getByRole('link', { name: 'Settings → Features' }).getAttribute('href')).toBe(
+		expect(screen.getByRole('link', { name: 'Turn it on in Settings' }).getAttribute('href')).toBe(
 			'/settings?tab=features'
 		);
 		expect(screen.queryByRole('navigation', { name: 'Progress views' })).toBeNull();

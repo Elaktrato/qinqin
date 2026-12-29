@@ -1,0 +1,2104 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 14,
+      "label": "Razlog i posljedica: kerana, sebab, jadi, oleh itu",
+      "lesson": {
+        "id": "a2-reason-result",
+        "level": "a2",
+        "title": "Razlog i posljedica: kerana, sebab, jadi, oleh itu",
+        "summary": "Kerana i sebab (jer, zato što) uvode razlog; disebabkan i oleh sebab njihovi su formalni parnjaci. Jadi (pa, tako da), oleh itu (stoga), maka (dakle) i akibatnya (zbog toga, kao posljedica) uvode ono što iz razloga slijedi.",
+        "pattern": [
+          "Saya tidak datang kerana / sebab saya demam.",
+          "Jalan sesak, jadi kami lewat. / Hujan lebat. Oleh itu, ...",
+          "Disebabkan hujan, ... / Oleh sebab dia rajin, maka ..."
+        ],
+        "body": [
+          "Razlog uvodi kerana (jer, zato što) ili sebab (jer). Kerana je neutralna riječ koja pristaje i govoru i pisanju; sebab je jednako ispravan i njega najčešće čuješ u razgovoru. Obje riječi mogu uvesti cijelu rečenicu, Saya tidak datang kerana saya demam (Nisam došao jer sam imao temperaturu), ili samo imenicu, kerana hujan (zbog kiše). Hrvatski tu mijenja riječ: jer ispred rečenice, zbog s genitivom ispred imenice. Malajski u oba slučaja ima kerana, a imenica se ne mijenja. Kad razlog stoji prvi, pažljiv pisani jezik na početak rečenice stavlja oleh sebab (budući da, kako) ili oleh kerana (budući da): Oleh sebab harga minyak naik, tambang bas pun naik (Budući da je gorivo poskupjelo, poskupjele su i autobusne karte). Disebabkan (zbog, uslijed) još je malo formalniji i iza njega često dolazi imenica: Disebabkan kemalangan itu, jalan ditutup (Zbog te nesreće cesta je bila zatvorena). U govoru kratak odgovor na kenapa (zašto) obično počinje sa sebab: Sebab bas rosak (Zato što se autobus pokvario).",
+          "Posljedicu uvode druge riječi, i one pokazuju u suprotnom smjeru. Jadi (pa, tako da) svakodnevna je riječ i povezuje dvije rečenice zarezom: Jalan sesak, jadi kami sampai lewat (Ceste su bile zakrčene, pa smo stigli kasno). Oleh itu (stoga, zato) i oleh sebab itu (iz tog razloga) pripadaju pisanom jeziku, vijestima i govorima; obično otvaraju novu rečenicu, a iza njih dolazi zarez. Akibatnya (kao posljedica, zbog toga) kaže da je ishod posljedica, vrlo često neželjena: Dia tidak belajar. Akibatnya, dia gagal (Nije učio. Zbog toga je pao). Maka (dakle, onda) formalna je i književna riječ. Danas je najčešće srećeš kao drugi dio para u formalnom tekstu: Oleh sebab dia rajin, maka dia berjaya (Budući da je bio marljiv, uspio je).",
+          "Pazi na smjer: kerana, sebab, oleh sebab i disebabkan stoje ispred razloga; jadi, oleh itu, akibatnya i maka stoje ispred posljedice. Rečenica s razlogom može stajati ispred ili iza glavne rečenice, pa Saya tidak datang kerana saya demam i Oleh sebab saya demam, saya tidak datang znače isto. Ne stavljaj kerana u jedan dio rečenice, a jadi u drugi: dovoljna je jedna veznička riječ. Prihvaćena iznimka je formalni par oleh sebab ... maka."
+        ],
+        "examples": [
+          {
+            "id": "a2-reason-result-1",
+            "text": "Saya tidak pergi bekerja hari ini kerana saya demam.",
+            "translation": "Danas nisam išao na posao jer imam temperaturu.",
+            "focus": "kerana",
+            "distractors": [
+              "jadi",
+              "maka",
+              "oleh itu"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reason-result-2",
+            "text": "Hujan sangat lebat. Oleh itu, perlawanan bola sepak dibatalkan.",
+            "translation": "Jako je padala kiša. Stoga je nogometna utakmica otkazana.",
+            "focus": "Oleh itu",
+            "distractors": [
+              "Kerana",
+              "Disebabkan",
+              "Oleh sebab"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reason-result-3",
+            "text": "Jalan sesak, jadi kami sampai lewat.",
+            "translation": "Ceste su bile zakrčene, pa smo stigli kasno.",
+            "focus": "jadi",
+            "distractors": [
+              "kerana",
+              "sebab",
+              "disebabkan"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reason-result-4",
+            "text": "Disebabkan kemalangan itu, jalan raya ditutup selama dua jam.",
+            "translation": "Zbog te nesreće cesta je bila zatvorena dva sata.",
+            "focus": "Disebabkan",
+            "distractors": [
+              "Jadi",
+              "Oleh itu",
+              "Akibatnya"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reason-result-5",
+            "text": "Dia tidak belajar langsung. Akibatnya, dia gagal dalam peperiksaan.",
+            "translation": "Uopće nije učio. Zbog toga je pao na ispitu.",
+            "focus": "Akibatnya",
+            "distractors": [
+              "Kerana",
+              "Disebabkan",
+              "Oleh sebab"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reason-result-6",
+            "text": "Oleh sebab harga minyak naik, tambang bas juga dinaikkan.",
+            "translation": "Budući da je gorivo poskupjelo, povećane su i cijene autobusnih karata.",
+            "focus": "Oleh sebab",
+            "distractors": [
+              "Oleh itu",
+              "Jadi",
+              "Akibatnya"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reason-result-7",
+            "text": "Oleh sebab dia rajin, maka dia berjaya mendapat biasiswa.",
+            "translation": "Budući da je bila marljiva, uspjela je dobiti stipendiju.",
+            "focus": "maka",
+            "distractors": [
+              "kerana",
+              "sebab",
+              "disebabkan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reason-result-8",
+            "text": "Kenapa awak lambat? Sebab bas rosak tadi.",
+            "translation": "Zašto kasniš? Zato što se autobus maloprije pokvario.",
+            "focus": "Sebab",
+            "distractors": [
+              "Jadi",
+              "Oleh itu",
+              "Maka"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "kerana",
+          "sebab",
+          "jadi",
+          "maka",
+          "oleh",
+          "akibat"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "Ako: kalau, jika, sekiranya",
+      "lesson": {
+        "id": "a2-if",
+        "level": "a2",
+        "title": "Ako: kalau, jika, sekiranya",
+        "summary": "Kalau je svakodnevni ako, jika njegov pisani parnjak, a sekiranya i seandainya uvode pretpostavku. Glagol se ne mijenja ni kad je uvjet nestvaran. Kalau tidak znači inače, a tak kira bez obzira na.",
+        "pattern": [
+          "Kalau / Jika awak lapar, ada nasi di dapur.",
+          "Sekiranya berlaku kecemasan, ... / Seandainya saya kaya, ...",
+          "Cepat, kalau tidak kita terlepas bas. / Tak kira hujan atau panas, ..."
+        ],
+        "body": [
+          "Kalau (ako) je riječ za ako u razgovoru, a dobra je i u običnom pisanom tekstu: Kalau awak lapar, ada nasi di dapur (Ako si gladan, u kuhinji ima riže). Jika (ako) znači isto, ali zvuči formalnije; nalaziš ga u obavijestima, pismima, udžbenicima i vijestima: Jika anda mempunyai sebarang pertanyaan, sila hubungi kami (Ako imate bilo kakvih pitanja, obratite nam se). Uvjetna rečenica obično dolazi prva, ali može stajati i iza glavne: Ada nasi di dapur kalau awak lapar.",
+          "Sekiranya (ako, u slučaju da) formalan je i iznosi uvjet kao mogućnost: Sekiranya berlaku kecemasan, tekan butang merah ini (U slučaju nužde pritisnite ovaj crveni gumb). Seandainya (kad bi, kad bi barem) najviše je hipotetski od svih i pristaje željama i stvarima koje su malo vjerojatne ili nemoguće: Seandainya saya ada sayap, saya akan terbang pulang (Kad bih imao krila, odletio bih kući).",
+          "Hrvatski nestvaran uvjet izriče posebnim glagolskim oblicima: kondicionalom (kad bih imao, bio bi) ili s da i perfektom (da si došao). Malajski to ne radi. Glagol ostaje isti, a značenje daju kontekst i riječi kao akan (će), tentu (sigurno) ili mungkin (možda): Kalau awak datang semalam, awak tentu dapat berjumpa dengan dia (Da si jučer došao, sigurno bi se mogao naći s njom). Tek riječ semalam (jučer) kaže da je riječ o prošlosti. Kalau saya kaya može značiti ako sam bogat ili kad bih bio bogat; odlučuje ostatak rečenice. Tako kalau pokriva i hrvatsko ako i hrvatsko kad bi ili da.",
+          "Dva ustaljena izraza vrlo su korisna. Kalau tidak (inače), u govoru kalau tak, uvodi ono što će se dogoditi ako se nešto ne učini: Cepat sikit, kalau tidak kita terlepas bas (Požuri malo, inače ćemo propustiti autobus). Tak kira (bez obzira na), formalnije tidak kira, kaže da uvjet ništa ne mijenja: Tak kira hujan atau panas, dia tetap berbasikal ke tempat kerja (Po kiši ili suncu, on i dalje ide biciklom na posao). Iza njega često dolaze dvije mogućnosti povezane s atau (ili) ili upitna riječ: tak kira siapa (bez obzira na to tko)."
+        ],
+        "examples": [
+          {
+            "id": "a2-if-1",
+            "text": "Kalau awak lapar, ada nasi di dapur.",
+            "translation": "Ako si gladan, u kuhinji ima riže.",
+            "focus": "Kalau",
+            "distractors": [
+              "Oleh itu",
+              "Walaupun",
+              "Supaya"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-if-2",
+            "text": "Jika anda mempunyai sebarang pertanyaan, sila hubungi kami.",
+            "translation": "Ako imate bilo kakvih pitanja, obratite nam se.",
+            "focus": "Jika",
+            "distractors": [
+              "Oleh itu",
+              "Walaupun",
+              "Akibatnya"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-if-3",
+            "text": "Sekiranya berlaku kecemasan, tekan butang merah ini.",
+            "translation": "U slučaju nužde pritisnite ovaj crveni gumb.",
+            "focus": "Sekiranya",
+            "distractors": [
+              "Akibatnya",
+              "Jadi",
+              "Supaya"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-if-4",
+            "text": "Seandainya saya ada sayap, saya akan terbang pulang ke kampung.",
+            "translation": "Kad bih imao krila, odletio bih kući u svoje selo.",
+            "focus": "Seandainya",
+            "distractors": [
+              "Akibatnya",
+              "Oleh itu",
+              "Walaupun"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-if-5",
+            "text": "Kalau awak datang semalam, awak tentu dapat berjumpa dengan dia.",
+            "translation": "Da si jučer došao, sigurno bi se mogao naći s njom.",
+            "focus": "Kalau",
+            "distractors": [
+              "Jadi",
+              "Oleh itu",
+              "Akibatnya"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-if-6",
+            "text": "Cepat sikit, kalau tidak kita terlepas bas.",
+            "translation": "Požuri malo, inače ćemo propustiti autobus.",
+            "focus": "kalau tidak",
+            "distractors": [
+              "kerana",
+              "jadi",
+              "kalau"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-if-7",
+            "text": "Tak kira hujan atau panas, dia tetap berbasikal ke tempat kerja.",
+            "translation": "Po kiši ili suncu, on i dalje ide biciklom na posao.",
+            "focus": "Tak kira",
+            "distractors": [
+              "Supaya",
+              "Kerana",
+              "Jadi"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "kalau",
+          "jika",
+          "sekiranya",
+          "seandainya",
+          "kira"
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "pernah, baru, masih, lagi i belum",
+      "lesson": {
+        "id": "a2-experience",
+        "level": "a2",
+        "title": "Ikad, upravo, još, opet: pernah, baru, masih, lagi i belum",
+        "summary": "Pernah kaže da si nešto već nekad učinio, baru da si to upravo učinio, a masih da još traje. Lagi iza riječi znači još, opet ili više. Tadi upućuje na ranije danas, a nanti na kasnije.",
+        "pattern": [
+          "Saya pernah ke Melaka. / Saya belum pernah naik kapal terbang.",
+          "Saya baru sampai. / Dia masih tidur. / Dia belum balik lagi.",
+          "pagi tadi (jutros, već prošlo) / petang nanti (popodne, tek dolazi)"
+        ],
+        "body": [
+          "Pernah (ikad, već jednom) stoji ispred glagola i govori o iskustvu: Saya pernah tinggal di Pulau Pinang (Nekoć sam živio u Penangu), Awak pernah makan durian? (Jesi li ikad jeo durian?). Kratki su odgovori Pernah (Jesam) i Belum pernah (Još nisam) ili Tidak pernah (Nikad). Tidak pernah (nikad) zatvara pitanje, a belum pernah (još nikad) ostavlja mogućnost da se to ipak dogodi, pa zvuči otvorenije, baš kao hrvatsko još nikad: Saya belum pernah naik kapal terbang (Još nikad nisam letio avionom).",
+          "Baru (upravo, tek) ispred glagola znači da se nešto dogodilo maločas: Saya baru sampai (Upravo sam stigao). Iza imenice ista riječ znači nov, kereta baru (nov auto), pa mjesto riječi kaže koje je značenje. Masih (još, i dalje) kaže da stanje ili radnja traje: Dia masih tidur (Još spava), Saya masih ingat (Još se sjećam).",
+          "Lagi dolazi iza riječi uz koju ide i ima tri česta posla, slično hrvatskom još. Uz količine znači još: satu lagi (još jedan), Nak lagi? (Hoćeš još?). Uz radnje znači opet: Datang lagi! (Dođi opet!), a sekali lagi ili u govoru lagi sekali (još jednom) koristiš kad moliš nekoga da ponovi. U govoru može značiti i još, i dalje, slično kao masih: Dia ada lagi di pejabat (Još je u uredu), pa kontekst odlučuje između opet i još. U niječnim rečenicama dodaje još ili više: Dia belum balik lagi (Još se nije vratio), Dia sudah tidak bekerja di situ lagi (Više ne radi ondje). Taj obrazac, sudah tidak ... lagi, uobičajen je način da kažeš više ne. Pazi na mjesto: hrvatsko još i više obično stoje ispred riječi, a malajsko lagi iza nje.",
+          "Tadi (maloprije, ranije) odnosi se na ranije doba današnjeg dana ili na upravo prošlu noć i stoji iza riječi za vrijeme: pagi tadi (jutros, već prošlo), malam tadi (sinoć). Nanti (kasnije, poslije) upućuje naprijed: petang nanti (popodne, tek dolazi), Nanti saya telefon (Nazvat ću kasnije). Tako pagi tadi i petang nanti odmah pokazuju je li vrijeme prošlo ili tek dolazi. U hrvatskom to kaže glagolsko vrijeme, a malajski glagol to nikad ne pokazuje."
+        ],
+        "examples": [
+          {
+            "id": "a2-experience-1",
+            "text": "Saya belum pernah naik kapal terbang, jadi saya agak takut.",
+            "translation": "Još nikad nisam letio avionom, pa me malo strah.",
+            "focus": "pernah",
+            "distractors": [
+              "baru",
+              "masih",
+              "nanti"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-experience-2",
+            "text": "Maaf, saya baru bangun tidur.",
+            "translation": "Oprosti, tek sam se probudio.",
+            "focus": "baru",
+            "distractors": [
+              "pernah",
+              "nanti",
+              "lagi"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-experience-3",
+            "text": "Sudah pukul sepuluh pagi, tetapi dia masih tidur.",
+            "translation": "Već je deset ujutro, a ona još spava.",
+            "focus": "masih",
+            "distractors": [
+              "pernah",
+              "nanti",
+              "belum pernah"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-experience-4",
+            "text": "Ayah belum balik dari pejabat lagi.",
+            "translation": "Tata se još nije vratio iz ureda.",
+            "focus": "lagi",
+            "distractors": [
+              "pernah",
+              "masih",
+              "baru"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-experience-5",
+            "text": "Tolong ulang lagi sekali, saya tak dengar.",
+            "translation": "Molim te, ponovi još jednom, nisam čuo.",
+            "focus": "lagi sekali",
+            "distractors": [
+              "pernah sekali",
+              "baru sekali",
+              "masih sekali"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-experience-6",
+            "text": "Dia sudah tidak bekerja di bank itu lagi.",
+            "translation": "Ona više ne radi u toj banci.",
+            "focus": "sudah tidak",
+            "distractors": [
+              "belum pernah",
+              "pernah",
+              "nanti"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-experience-7",
+            "text": "Pagi tadi saya terserempak dengan Cikgu Aminah di pasar.",
+            "translation": "Jutros sam na tržnici slučajno sreo učiteljicu Aminah.",
+            "focus": "tadi",
+            "distractors": [
+              "nanti",
+              "pernah",
+              "baru"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-experience-8",
+            "text": "Saya sibuk sekarang. Nanti saya telefon awak balik.",
+            "translation": "Sad sam zauzet. Nazvat ću te kasnije.",
+            "focus": "Nanti",
+            "distractors": [
+              "Tadi",
+              "Pernah",
+              "Masih"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "pernah",
+          "baru",
+          "masih",
+          "lagi",
+          "belum",
+          "tadi",
+          "nanti",
+          "sudah"
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "Također, samo, čak: juga, pun, hanya, sahaja",
+      "lesson": {
+        "id": "a2-juga-pun",
+        "level": "a2",
+        "title": "Također, samo, čak: juga, pun, hanya, sahaja",
+        "summary": "Juga (također, i) i pun (i, čak i) stoje iza riječi kojoj nešto dodaju. Hanya i cuma (samo) stoje ispred riječi koju ograničavaju, sahaja iza nje. Imenica s pun u niječnoj rečenici znači ni, čak ni.",
+        "pattern": [
+          "Adik saya juga suka badminton. / Saya pun nak ikut.",
+          "Budak kecil pun tahu. / Dia tidak makan sesuap pun.",
+          "hanya / cuma lima ringgit = lima ringgit sahaja (u govoru saja, je)"
+        ],
+        "body": [
+          "Juga (također, i) stoji odmah iza riječi kojoj nešto dodaje: Adik saya juga suka bermain badminton (I moj mlađi brat voli igrati badminton, kao i netko drugi). Ako je premjestiš, mijenja se značenje: na kraju rečenice, Saya suka nasi lemak juga, dodatak se obično odnosi na nasi lemak (Volim i nasi lemak, uz drugu hranu). Hrvatsko i stoji ispred riječi na koju se odnosi (i moj brat, i nasi lemak), a malajsko juga iza nje. Iza glagola juga može značiti i ipak, na kraju: Dia datang juga (Ipak je došao).",
+          "Pun (i, također, čak i) isto stoji iza svoje riječi, ali življi je i razgovorniji od juga: Saya pun nak ikut (I ja hoću ići). Drugo mu je značenje čak i: Budak kecil pun tahu (Čak i malo dijete zna). U niječnoj rečenici mala količina s pun znači ni: Dia tidak makan sesuap pun (Nije pojeo ni zalogaj), Satu sen pun saya tidak ada (Nemam ni lipe). Hrvatski ovdje ima ni ispred riječi, a malajski pun iza nje. Pun se piše odvojeno, osim u ustaljenoj skupini vezničkih riječi gdje se piše spojeno. Najčešće ćeš sresti walaupun i meskipun (iako), sekalipun (čak i ako), ataupun (ili), mahupun (ili, ni), lagipun (osim toga) i bagaimanapun (međutim), a u formalnim tekstovima i književno adapun (što se tiče).",
+          "Za samo malajski ima riječi s obje strane. Hanya (samo) i njegov svakodnevni parnjak cuma (samo, tek) stoje ispred riječi koju ograničavaju, kao hrvatsko samo: Harganya cuma lima ringgit (Stoji samo pet ringgita). Sahaja (samo) stoji iza nje: Saya ada sepuluh ringgit sahaja (Imam samo deset ringgita). U govoru sahaja postaje saja, a u opuštenom razgovoru je: Air kosong je (Samo običnu vodu). Često ćeš čuti hanya i sahaja zajedno, Hanya dia sahaja yang datang (Došao je samo on); to je obično u govoru, ali školska gramatika i Dewan Bahasa dan Pustaka (malezijski zavod za jezik) smatraju to suvišnim, pa u pisanju koristi samo jednu od tih riječi. Ono što ne smiješ jest zamijeniti im mjesta: sahaja nikad ne stoji ispred riječi, a hanya nikad iza nje."
+        ],
+        "examples": [
+          {
+            "id": "a2-juga-pun-1",
+            "text": "Adik saya juga suka bermain badminton, sama seperti saya.",
+            "translation": "I moj mlađi brat voli igrati badminton, baš kao i ja.",
+            "focus": "juga",
+            "distractors": [
+              "sahaja",
+              "walaupun",
+              "apatah"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-juga-pun-2",
+            "text": "Budak kecil pun tahu jawapannya.",
+            "translation": "Čak i malo dijete zna odgovor.",
+            "focus": "pun",
+            "distractors": [
+              "ataupun",
+              "walaupun",
+              "kerana"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-juga-pun-3",
+            "text": "Dia tidak makan sesuap pun sejak pagi.",
+            "translation": "Od jutra nije pojeo ni zalogaj.",
+            "focus": "pun",
+            "distractors": [
+              "juga",
+              "hanya",
+              "cuma"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-juga-pun-4",
+            "text": "Walaupun hujan lebat, mereka tetap bermain bola.",
+            "translation": "Iako je jako padala kiša, ipak su igrali nogomet.",
+            "focus": "Walaupun",
+            "distractors": [
+              "Juga",
+              "Hanya",
+              "Kerana"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-juga-pun-5",
+            "text": "Harga tiket ini cuma lima ringgit.",
+            "translation": "Ova karta stoji samo pet ringgita.",
+            "focus": "cuma",
+            "distractors": [
+              "lagipun",
+              "walaupun",
+              "ataupun"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-juga-pun-6",
+            "text": "Saya ada sepuluh ringgit sahaja dalam dompet.",
+            "translation": "U novčaniku imam samo deset ringgita.",
+            "focus": "sahaja",
+            "distractors": [
+              "hanya",
+              "cuma",
+              "walaupun"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-juga-pun-7",
+            "text": "Tak apa, saya minum air kosong je.",
+            "translation": "Nema veze, popit ću samo običnu vodu.",
+            "focus": "je",
+            "distractors": [
+              "cuma",
+              "hanya",
+              "walaupun"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "juga",
+          "pun",
+          "hanya",
+          "cuma",
+          "sahaja",
+          "saja",
+          "walaupun"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "Čestice -lah, -kah i -tah",
+      "lesson": {
+        "id": "a2-particles",
+        "level": "a2",
+        "title": "Čestice -lah, -kah i -tah",
+        "summary": "Čestice se pišu spojeno s riječju koju ističu. -lah ublažava zapovijed ili stavlja riječ u središte (Dialah yang ...), -kah ističe riječ o kojoj se pita u formalnom pitanju (Siapakah?), a -tah se održala uglavnom u apatah lagi (a kamoli).",
+        "pattern": [
+          "Duduklah. / Makanlah dulu. / Dialah yang memecahkan pinggan itu.",
+          "Siapakah nama anda? / Adakah anda faham? / Betulkah begitu?",
+          "apatah lagi (a kamoli); riječ + -nya + -lah: rumahnyalah"
+        ],
+        "body": [
+          "Čestica -lah piše se spojeno s riječju koju ističe. Na glagolu ublažava zapovijed i pretvara je u poziv: Duduklah (Sjedni, slobodno), Makanlah dulu (Najprije jedi, izvoli). Na drugoj riječi stavlja tu riječ u središte, vrlo često s yang (koji) iza nje: Dialah yang memecahkan pinggan itu (On je taj koji je razbio onaj tanjur). Hrvatski to postiže naglaskom ili redom riječi, a malajski česticom. Inilah (ovo je) i itulah (to je) vrlo su česti u toj službi: Inilah rumah saya (Ovo je moja kuća), Itulah sebabnya (Eto, to je razlog). Govorni lah kojim završavaju mnoge malezijske rečenice, OK lah, ista je riječ u službi razgovorne čestice; o njemu govori lekcija o svakodnevnom govornom malajskom.",
+          "Čestica -kah piše se spojeno s riječju o kojoj se pita, a ta riječ obično ide na početak. Podsjeća na hrvatsko li, koje također stoji iza riječi o kojoj se pita: Je li istina?, Razumiješ li? S upitnim riječima daje formalne oblike Siapakah (tko), Apakah (što), Bilakah (kada) i Di manakah (gdje): Siapakah nama penuh anda? (Kako glasi Vaše puno ime?). Za pitanja s odgovorom da ili ne formalni malajski počinje s adakah (je li): Adakah anda faham? (Razumijete li?). Ili stavlja -kah na riječ koja se provjerava: Betulkah dia sudah berpindah? (Je li istina da se preselio?). U razgovoru se -kah obično izostavlja ili zamjenjuje govornim ke, pa ćeš je sretati uglavnom u pisanom jeziku, obrascima i vijestima.",
+          "Čestica -tah stara je i književna. U starijim tekstovima pitanju dodaje čuđenje, ali danas ćeš je vjerojatno sresti samo u apatah lagi (a kamoli, a još manje): Dia tidak suka sayur, apatah lagi peria (Ne voli povrće, a kamoli gorku tikvu).",
+          "Svaka se čestica dodaje na kraj riječi, iza -nya ako ga ima: rumahnyalah (to je njegova kuća). Na jednu riječ ide samo jedna od čestica -lah, -kah i -tah, i uvijek se piše spojeno, nikad sa spojnicom ili razmakom. Čestica ide na riječ koja nosi težište, a ta riječ često prelazi na početak rečenice."
+        ],
+        "examples": [
+          {
+            "id": "a2-particles-1",
+            "text": "Dialah yang memecahkan pinggan itu.",
+            "translation": "On je taj koji je razbio onaj tanjur.",
+            "focus": "Dialah",
+            "distractors": [
+              "Diakah",
+              "Diatah",
+              "Dianya"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-particles-2",
+            "text": "Makanlah dulu, nanti sejuk.",
+            "translation": "Najprije jedi, inače će se ohladiti.",
+            "focus": "Makanlah",
+            "distractors": [
+              "Makankah",
+              "Makantah",
+              "Makannya"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-particles-3",
+            "text": "Siapakah nama penuh anda?",
+            "translation": "Kako glasi Vaše puno ime?",
+            "focus": "Siapakah",
+            "distractors": [
+              "Siapalah",
+              "Siapatah",
+              "Siapanya"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-particles-4",
+            "text": "Adakah anda pernah melawat Sabah?",
+            "translation": "Jeste li ikad posjetili Sabah?",
+            "focus": "Adakah",
+            "distractors": [
+              "Adalah",
+              "Adatah",
+              "Adanya"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-particles-5",
+            "text": "Inilah rumah tempat saya dibesarkan.",
+            "translation": "Ovo je kuća u kojoj sam odrastao.",
+            "focus": "Inilah",
+            "distractors": [
+              "Inikah",
+              "Initah",
+              "Ininya"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-particles-6",
+            "text": "Betulkah dia sudah berpindah ke Johor?",
+            "translation": "Je li istina da se preselio u Johor?",
+            "focus": "Betulkah",
+            "distractors": [
+              "Betullah",
+              "Betultah",
+              "Betulnya"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-particles-7",
+            "text": "Dia tidak suka sayur, apatah lagi peria.",
+            "translation": "Ne voli povrće, a kamoli gorku tikvu.",
+            "focus": "apatah",
+            "distractors": [
+              "apakah",
+              "apabila",
+              "apanya"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "-lah",
+          "-kah",
+          "-tah",
+          "apatah"
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "Svakodnevni govorni malajski: tak, nak, dah, kat, je",
+      "lesson": {
+        "id": "a2-colloquial",
+        "level": "a2",
+        "title": "Svakodnevni govorni malajski: tak, nak, dah, kat, je",
+        "summary": "Malezijci govore opušten malajski s kratkim oblicima: tak, nak, dah, kat, je, ni, tu, camne, i s česticama kao lah i kan. Nauči ih razumjeti i koristiti u razgovoru, a standardne oblike čuvaj za pisanje i službeni govor.",
+        "pattern": [
+          "tak = tidak, nak = hendak, dah = sudah, kat = di / ke, je = sahaja",
+          "ni = ini, tu = itu, camne = bagaimana / macam mana",
+          "Sedap, kan? / Jomlah! / aku i kau među bliskim prijateljima"
+        ],
+        "body": [
+          "Svakodnevni govorni malajski skraćuje mnoge česte riječi. Tak je tidak (ne), nak je hendak (htjeti, namjeravati), dah je sudah (već), kat je di (u, na) ili ke (u, prema), je je sahaja (samo), ni je ini (ovo, ovaj), a tu je itu (to, taj). Camne, skraćeno od macam mana (kako), zamjenjuje standardno bagaimana (kako). Tako Saya tidak tahu dia di mana (Ne znam gdje je) među prijateljima postaje Aku tak tahu dia kat mana, a Awak hendak minum apa? (Što želiš popiti?) postaje Awak nak minum apa? Pitanja često završavaju s ke umjesto s -kah: Buku ni awak punya ke? (Je li ova knjiga tvoja?).",
+          "Govorni malajski ima i male čestice koje nose ton više nego značenje. Lah ublažava ili naglašava: Jomlah! (Hajde, idemo!), Tak apalah (Nema veze). Kan (zar ne) traži slaganje: Sedap, kan? (Fino je, zar ne?). Pun često samo označava sljedeći korak u priči: Dia pun cakap ... (I onda je on rekao ...). Sve je to normalno u prijateljskom razgovoru u svim slojevima društva.",
+          "Aku (ja) i kau (ti) intimne su zamjenice. Koriste ih bliski prijatelji otprilike iste dobi, a i neka braća i sestre bliski po dobi, Kau nak ikut aku? (Hoćeš li ići sa mnom?), ali prema starijoj osobi, strancu ili kupcu one su nepristojne. Hrvatsko ti i Vi ne preslikavaju se tu jedan na jedan: aku i kau puno su uži od hrvatskog ti, koje bez problema kažeš i kolegi ili poznaniku. Saya (ja) uvijek je siguran izbor. Awak (ti) pristaje jednakima i mlađima od tebe; starijoj osobi ili strancu obraćaš se titulom kao encik (gospodin), puan (gospođa), pak cik (doslovno stric ili ujak, za starijeg muškarca) ili mak cik (teta, za stariju ženu).",
+          "Standardne oblike koristi u pisanju, na poslu, u e-porukama i porukama ljudima koje ne poznaješ, na ispitima i u svakom službenom govoru. Saya tidak dapat hadir (Ne mogu prisustvovati) pravi je izbor u poslovnoj e-poruci, dok je Saya tak dapat datang sasvim u redu u dopisivanju s kolegom. Malezijci slobodno prelaze s jednog stila na drugi, čak i unutar istog razgovora, pa nauči prepoznavati kratke oblike, a piši pune."
+        ],
+        "examples": [
+          {
+            "id": "a2-colloquial-1",
+            "text": "Aku tak tahu dia kat mana.",
+            "translation": "Ne znam gdje je.",
+            "focus": "kat",
+            "distractors": [
+              "camne",
+              "dah",
+              "je"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-colloquial-2",
+            "text": "Awak nak minum apa?",
+            "translation": "Što želiš popiti?",
+            "focus": "nak",
+            "distractors": [
+              "kat",
+              "je",
+              "camne"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-colloquial-3",
+            "text": "Saya dah makan tadi.",
+            "translation": "Već sam jeo maloprije.",
+            "focus": "dah",
+            "distractors": [
+              "kat",
+              "tu",
+              "camne"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-colloquial-4",
+            "text": "Buku ni awak punya ke?",
+            "translation": "Je li ova knjiga tvoja?",
+            "focus": "ni",
+            "distractors": [
+              "kat",
+              "dah",
+              "nak"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-colloquial-5",
+            "text": "Camne nak pergi ke stesen LRT dari sini?",
+            "translation": "Kako se odavde dolazi do stanice LRT-a?",
+            "focus": "Camne",
+            "distractors": [
+              "Je",
+              "Tu",
+              "Kat"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-colloquial-6",
+            "text": "Nasi lemak ni sedap, kan?",
+            "translation": "Ovaj nasi lemak je fin, zar ne?",
+            "focus": "kan",
+            "distractors": [
+              "nak",
+              "kat",
+              "je"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-colloquial-7",
+            "text": "Saya mohon maaf kerana tidak dapat menghadiri mesyuarat esok.",
+            "translation": "Ispričavam se što neću moći prisustvovati sutrašnjem sastanku (u službenoj e-poruci).",
+            "focus": "tidak",
+            "distractors": [
+              "tak",
+              "tu",
+              "kat"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-colloquial-8",
+            "text": "Kau nak ikut aku pergi pasar malam?",
+            "translation": "Hoćeš sa mnom na noćnu tržnicu? (bliskom prijatelju)",
+            "focus": "aku",
+            "distractors": [
+              "kau",
+              "tu",
+              "ni"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "tak",
+          "nak",
+          "dah",
+          "kat",
+          "je",
+          "ni",
+          "tu",
+          "camne",
+          "aku",
+          "kau"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "Jedan drugoga: saling i ber-...-an",
+      "lesson": {
+        "id": "a2-reciprocal",
+        "level": "a2",
+        "title": "Jedan drugoga: saling i ber-...-an",
+        "summary": "Malajski uzajamnost (jedan drugoga) izražava na tri načina: sa saling ispred glagola (saling membantu), okvirom ber-...-an (bersalaman, berkenalan) i udvojenim glagolom (tolong-menolong). Koristi samo jedan od njih odjednom.",
+        "pattern": [
+          "saling + glagol: saling membantu, saling menghormati",
+          "ber- + korijen + -an: bersalaman, berpelukan, berkenalan",
+          "korijen + meN- korijen: tolong-menolong, kejar-mengejar"
+        ],
+        "body": [
+          "Hrvatski uzajamnost najčešće izražava sa se (grle se, rukuju se) ili s jedan drugome; malajski tu ideju ugrađuje u glagolsku skupinu. Najjednostavniji je način saling (uzajamno, jedan drugome) ispred glagola, obično glagola s meN-: Adik-beradik itu saling membantu (Ta braća i sestre pomažu jedni drugima), Kita mesti saling menghormati (Moramo se međusobno poštovati). Subjekt označava više osoba ili dvije osobe povezane s dan (i). Saling je samo za uzajamnost, pa ga ne stavljaj za svako hrvatsko se: u pere se ili veseli se nitko ništa ne radi drugome.",
+          "Više svakodnevnih radnji koristi okvir ber- + korijen + -an. Bersalaman (rukovati se) dolazi od salam (pozdrav), berpelukan (grliti se) od peluk (grliti), a berkenalan (upoznati se) od kenal (poznavati). Srest ćeš i berjauhan (biti daleko jedan od drugoga) i bersebelahan (biti jedan pokraj drugoga). Ti glagoli jako nalikuju hrvatskim glagolima sa se. Kad subjekt označava više osoba, značenje je uzajamno: Pasangan itu berpelukan (Par se zagrlio). S jednim subjektom drugu osobu dodaješ s dengan (s), baš kao u hrvatskom upoznati se s nekim: Saya berkenalan dengan Aishah (Upoznao sam se s Aishah).",
+          "Treći način udvaja glagol: korijen, spojnica, pa meN- oblik istog korijena. Tolong-menolong (pomagati jedni drugima) dolazi od tolong (pomoći), kejar-mengejar (loviti se, juriti jedan za drugim) od kejar (loviti), a pukul-memukul (udarati jedan drugoga) od pukul (udariti). Glagol koji ima -i zadržava ga: hormat-menghormati (poštovati jedni druge). Ti udvojeni oblici opisuju naviku ili prizor, Penduduk kampung itu suka tolong-menolong (Mještani tog sela rado pomažu jedni drugima), i dolaze u mnogim ustaljenim izrazima.",
+          "Svaki od ta tri načina već sam znači jedan drugoga, pa ih ne slaži jedan na drugi. Saling membantu i bantu-membantu oba su ispravna, ali saling bantu-membantu kaže isto dvaput, i učitelj malajskog označit će to kao suvišno. Čut ćeš i saling berpelukan; pažljivi pisci i tu izostavljaju saling."
+        ],
+        "examples": [
+          {
+            "id": "a2-reciprocal-1",
+            "text": "Kita mesti saling menghormati walaupun berbeza pendapat.",
+            "translation": "Moramo se međusobno poštovati iako imamo različita mišljenja.",
+            "focus": "saling",
+            "distractors": [
+              "sendiri",
+              "paling",
+              "masing-masing"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reciprocal-2",
+            "text": "Kedua-dua pemimpin itu bersalaman di hadapan wartawan.",
+            "translation": "Dvojica čelnika rukovala su se pred novinarima.",
+            "focus": "bersalaman",
+            "distractors": [
+              "salaman",
+              "menyalam",
+              "disalam"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reciprocal-3",
+            "text": "Kami berkenalan semasa belajar di universiti.",
+            "translation": "Upoznali smo se dok smo studirali na sveučilištu.",
+            "focus": "berkenalan",
+            "distractors": [
+              "kenalan",
+              "mengenalkan",
+              "berkenal"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reciprocal-4",
+            "text": "Penduduk kampung itu suka tolong-menolong.",
+            "translation": "Mještani tog sela rado pomažu jedni drugima.",
+            "focus": "tolong-menolong",
+            "distractors": [
+              "pertolongan",
+              "menolong-menolong",
+              "bertolong"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reciprocal-5",
+            "text": "Dua ekor kucing itu kejar-mengejar di halaman rumah.",
+            "translation": "Dvije su se mačke lovile po dvorištu.",
+            "focus": "kejar-mengejar",
+            "distractors": [
+              "mengejar-mengejar",
+              "terkejar",
+              "pengejar"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reciprocal-6",
+            "text": "Adik-beradik itu saling membantu ketika susah.",
+            "translation": "Ta braća i sestre pomažu jedni drugima u teškim vremenima.",
+            "focus": "membantu",
+            "distractors": [
+              "bantu-membantu",
+              "dibantu",
+              "pembantu"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reciprocal-7",
+            "text": "Pasangan itu berpelukan di lapangan terbang sebelum berpisah.",
+            "translation": "Par se zagrlio u zračnoj luci prije rastanka.",
+            "focus": "berpelukan",
+            "distractors": [
+              "pelukan",
+              "memeluk",
+              "terpeluk"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reciprocal-8",
+            "text": "Saya berkenalan dengan Aishah di majlis kahwin kawan saya.",
+            "translation": "S Aishah sam se upoznao na vjenčanju svog prijatelja.",
+            "focus": "dengan",
+            "distractors": [
+              "kepada",
+              "oleh",
+              "untuk"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "saling",
+          "salam",
+          "peluk",
+          "kenal",
+          "tolong",
+          "kejar",
+          "bantu",
+          "hormat"
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "Kako: prilozi s dengan i secara",
+      "lesson": {
+        "id": "a2-adverbs",
+        "level": "a2",
+        "title": "Kako: prilozi s dengan i secara",
+        "summary": "Malajski nema nastavak za prilog kao hrvatsko -o u brzo. Za način radnje stavi dengan ispred pridjeva (dengan cepat), uzmi secara za način ili postupak (secara rasmi) ili udvoji pridjev (perlahan-lahan). Skupina s dengan stoji iza glagola i objekta; udvojeni pridjev može doći i ispred glagola.",
+        "pattern": [
+          "glagol (+ objekt) + dengan + pridjev: menjawab dengan betul",
+          "secara + pridjev: secara rasmi, secara langsung, secara percuma",
+          "udvojeno: perlahan-lahan, cepat-cepat, baik-baik"
+        ],
+        "body": [
+          "Hrvatski prilog od pridjeva gradi nastavkom -o ili -e (brz, brzo; loš, loše), a malajski prilog načina gradi tako da stavi dengan (s) ispred pridjeva: dengan cepat (brzo), dengan baik (dobro), dengan teliti (pažljivo). Skupina stoji iza glagola i iza objekta, ako ga ima: Dia menjawab soalan itu dengan betul (Točno je odgovorila na pitanje), Pelajar itu membaca arahan dengan teliti (Učenik je pažljivo pročitao upute). To je najsigurniji obrazac u pisanju. Hrvatski prilog lako staviš i ispred glagola (pažljivo je pročitao), a skupina s dengan obično ostaje iza. Mnogi pridjevi mogu i sami stajati iza glagola, osobito u govoru: Cakap kuat sikit (Govori malo glasnije), Dia lari laju (Brzo trči).",
+          "Secara (na ... način, putem) opisuje postupak ili službeni karakter radnje, a ne njezinu brzinu ili kakvoću. Česta je u formalnom malajskom, u vijestima i na poslu: secara rasmi (službeno), secara langsung (uživo, izravno), secara percuma (besplatno), secara sukarela (dobrovoljno). Pameran itu dibuka secara rasmi oleh menteri (Izložbu je službeno otvorio ministar). Kao grubo pravilo: dengan odgovara na pitanje kako dobro ili kako brzo, a secara na pitanje na koji način ili kojim putem.",
+          "Udvajanjem pridjeva dobiva se treća vrsta priloga, često mekšeg ili živopisnijeg prizvuka: perlahan-lahan (polako, lagano), cepat-cepat (žurno, na brzinu), baik-baik (dobro, pažljivo), diam-diam (tiho, potajno). Jaga diri baik-baik (Dobro se čuvaj). Ti udvojeni oblici mogu stajati i ispred glagola, Dia cepat-cepat menutup pintu (Brzo je zatvorila vrata), ili na početku rečenice radi učinka: Perlahan-lahan, dia membuka pintu (Polako je otvorio vrata). Skupine s dengan obično ostaju iza glagola. Skupine sa secara uglavnom također, ali u vijestima često stoje ispred njega: Menteri itu secara rasmi membuka pameran (Ministar je službeno otvorio izložbu)."
+        ],
+        "examples": [
+          {
+            "id": "a2-adverbs-1",
+            "text": "Dia menjawab soalan itu dengan betul.",
+            "translation": "Točno je odgovorila na pitanje.",
+            "focus": "dengan",
+            "distractors": [
+              "oleh",
+              "kepada",
+              "untuk"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-2",
+            "text": "Pameran itu dibuka secara rasmi oleh menteri.",
+            "translation": "Izložbu je službeno otvorio ministar.",
+            "focus": "secara",
+            "distractors": [
+              "oleh",
+              "sangat",
+              "paling"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-3",
+            "text": "Perlawanan akhir itu disiarkan secara langsung di televisyen.",
+            "translation": "Završna utakmica prenosila se uživo na televiziji.",
+            "focus": "langsung",
+            "distractors": [
+              "sedih",
+              "kuat",
+              "melangsungkan"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-4",
+            "text": "Tolong pandu perlahan-lahan, jalan ini licin.",
+            "translation": "Molim te, vozi polako, ova je cesta skliska.",
+            "focus": "perlahan-lahan",
+            "distractors": [
+              "perlahan-perlahan",
+              "lahan-lahan",
+              "berlahan"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-5",
+            "text": "Dia cepat-cepat menutup pintu apabila hujan turun.",
+            "translation": "Brzo je zatvorila vrata kad je počela padati kiša.",
+            "focus": "cepat-cepat",
+            "distractors": [
+              "cepat-cepatan",
+              "dicepatkan",
+              "kecepatan"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-6",
+            "text": "Pelajar itu membaca arahan dengan teliti.",
+            "translation": "Učenik je pažljivo pročitao upute.",
+            "focus": "dengan teliti",
+            "distractors": [
+              "teliti dengan",
+              "menteliti"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-7",
+            "text": "Cakap kuat sikit, saya tak dengar.",
+            "translation": "Govori malo glasnije, ne čujem te.",
+            "focus": "kuat",
+            "distractors": [
+              "kekuatan",
+              "menguatkan",
+              "berkuat"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-8",
+            "text": "Jaga diri baik-baik di sana.",
+            "translation": "Dobro se čuvaj ondje.",
+            "focus": "baik-baik",
+            "distractors": [
+              "kebaikan",
+              "berbaik",
+              "terbaik"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "dengan",
+          "secara",
+          "cepat",
+          "perlahan",
+          "baik",
+          "rasmi",
+          "langsung",
+          "teliti"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "Nekoliko, svaki, otprilike: beberapa, setiap, kira-kira",
+      "lesson": {
+        "id": "a2-quantity",
+        "level": "a2",
+        "title": "Nekoliko, svaki, otprilike: beberapa, setiap, kira-kira",
+        "summary": "Riječi za količinu stoje ispred imenice, a imenica ostaje nepromijenjena: beberapa buku, semua pelajar, setiap hari. Masing-masing znači svatko svoj, seluruh cijeli, kira-kira i lebih kurang otprilike; separuh, setengah, suku i peratus izražavaju dijelove.",
+        "pattern": [
+          "beberapa / banyak / semua + imenica (bez udvajanja): beberapa buku",
+          "setiap hari, masing-masing, seluruh negara",
+          "kira-kira / lebih kurang dua jam; separuh, setengah kilo, suku, 30 peratus"
+        ],
+        "body": [
+          "Riječi za količinu stoje ispred imenice: beberapa (nekoliko), banyak (mnogo), sedikit (malo; u govoru sikit), semua (svi, sve) i segala (sav, svakojaki; formalnije). Hrvatski iza nekoliko i mnogo stavlja imenicu u genitiv (nekoliko knjiga), a malajska imenica ostaje ista. Budući da riječ za količinu već kaže da ih je više, imenica se ne udvaja: beberapa buku (nekoliko knjiga), a ne beberapa buku-buku, i semua pelajar (svi učenici). Između može doći klasifikator, brojevna riječ uz imenicu: beberapa orang pelajar (nekoliko učenika). Semua može stajati i iza zamjenice: mereka semua (svi oni). Segala pristaje formalnim i apstraktnim stvarima: segala usaha (sav trud).",
+          "Setiap (svaki) i tiap-tiap (svaki), koji je jednako standardan, idu uz neudvojenu imenicu, kao što hrvatsko svaki ide uz jedninu: setiap hari (svaki dan), tiap-tiap pagi (svako jutro). Masing-masing (svaki, svatko svoj) obično stoji iza imenice ili samostalno: Mereka membawa beg masing-masing (Svatko je donio svoju torbu). Hrvatski tu često kaže svoj. Seluruh (cijeli, po cijelom) obuhvaća cijelu jednu stvar: seluruh negara (cijela zemlja), seluruh keluarga (cijela obitelj).",
+          "Za približne brojeve koristi kira-kira (otprilike), lebih kurang (više-manje, otprilike; vrlo često u govoru) ili formalnije sekitar (oko): kira-kira dua jam (otprilike dva sata). Za dijelove separuh (pola, polovica) označava dio skupine ili stvari: separuh daripada pelajar (pola učenika). Setengah (pola) koristi se u mjerama i satima: setengah kilo (pola kilograma), pukul dua setengah (dva i pol). Pazi: hrvatsko pola tri malajski kaže pukul dua setengah, doslovno dva i pol, a ne tiga setengah. Ne miješaj setengah sa sesetengah (neki): sesetengah orang (neki ljudi). Suku (četvrtina) daje suku jam (četvrt sata) i pukul lapan suku (osam i četvrt). Postoci se izriču s peratus (posto): 30 peratus. Persen je indonezijska riječ."
+        ],
+        "examples": [
+          {
+            "id": "a2-quantity-1",
+            "text": "Saya membeli beberapa buku cerita semalam.",
+            "translation": "Jučer sam kupio nekoliko knjiga s pričama.",
+            "focus": "buku",
+            "distractors": [
+              "buku-buku",
+              "bukuan"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-quantity-2",
+            "text": "Setiap pagi, ayah berjoging di taman.",
+            "translation": "Svako jutro tata trči u parku.",
+            "focus": "Setiap",
+            "distractors": [
+              "Semua",
+              "Masing-masing",
+              "Segala"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-quantity-3",
+            "text": "Para pelajar diminta membawa bekal masing-masing.",
+            "translation": "Od učenika se tražilo da svatko donese svoju užinu.",
+            "focus": "masing-masing",
+            "distractors": [
+              "setiap",
+              "seluruh",
+              "beberapa"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-quantity-4",
+            "text": "Berita itu tersebar ke seluruh negara.",
+            "translation": "Vijest se proširila po cijeloj zemlji.",
+            "focus": "seluruh",
+            "distractors": [
+              "masing-masing",
+              "sedikit",
+              "kira-kira"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-quantity-5",
+            "text": "Perjalanan dari Kuala Lumpur ke Ipoh mengambil masa kira-kira dua jam.",
+            "translation": "Put od Kuala Lumpura do Ipoha traje otprilike dva sata.",
+            "focus": "kira-kira",
+            "distractors": [
+              "kira",
+              "berkira",
+              "sekira-kira"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-quantity-6",
+            "text": "Saya nak setengah kilo udang, ya.",
+            "translation": "Htio bih pola kile kozica, molim.",
+            "focus": "setengah",
+            "distractors": [
+              "peratus",
+              "seluruh",
+              "masing-masing"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-quantity-7",
+            "text": "Lebih kurang 30 peratus pekerja syarikat itu bekerja dari rumah.",
+            "translation": "Otprilike 30 posto radnika te tvrtke radi od kuće.",
+            "focus": "peratus",
+            "distractors": [
+              "persen",
+              "suku",
+              "separuh"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-quantity-8",
+            "text": "Kelas bermula pada pukul lapan suku.",
+            "translation": "Nastava počinje u osam i četvrt.",
+            "focus": "suku",
+            "distractors": [
+              "separuh",
+              "peratus",
+              "sukuan"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "beberapa",
+          "sedikit",
+          "banyak",
+          "semua",
+          "segala",
+          "setiap",
+          "masing-masing",
+          "seluruh",
+          "separuh",
+          "setengah",
+          "suku",
+          "peratus"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "Prefiks se-: jedan, jednako ... kao, cijeli",
+      "lesson": {
+        "id": "a2-se",
+        "level": "a2",
+        "title": "Prefiks se-: jedan, jednako ... kao, cijeli",
+        "summary": "Prefiks se- skraćeni je oblik od satu (jedan): seorang, sebuah, sehari. Na pridjevu znači jednako ... kao (setinggi ayah). Na imenici može značiti cijeli ili isti (sekampung, sekelas), a se-...-nya znači što je moguće bolje, brže i slično.",
+        "pattern": [
+          "se- + klasifikator ili jedinica: seorang abang, sebuah kereta, sehari",
+          "se- + pridjev: setinggi ayah, tidak seberat yang saya sangka",
+          "sekampung, sekelas, serumah; sebaik-baiknya, secepat mungkin"
+        ],
+        "body": [
+          "Prefiks se- skraćeni je oblik broja satu (jedan). Dolazi na klasifikatore, brojevne riječi uz imenicu kao orang za ljude i buah za stvari, i na jedinice vremena i mjere: seorang abang (jedan stariji brat), sebuah kereta (jedan auto), sehari (jedan dan), seminggu (tjedan dana), sekali (jednom). To je uobičajen način da kažeš jedan uz klasifikator; satu orang abang zvuči nespretno. Satu stoji samostalno kad brojiš ili naglašavaš broj: satu, dua, tiga.",
+          "Na pridjevu se- znači jednako ... kao, a ono s čim se uspoređuje dolazi odmah iza, bez riječi koja bi odgovarala hrvatskom kao: Adik saya sudah setinggi ayah (Moj je mlađi brat već visok kao tata), Beg ini tidak seberat yang saya sangka (Ova torba nije tako teška kao što sam mislio). Ista se ideja može reći sa sama (isti) i dengan (s): sama besar dengan (jednako velik kao). Koristi jedan ili drugi obrazac; sama sebesar miješa ih i pogrešno je.",
+          "Na imenici se- može značiti cijeli ili isti. Seluruh (cijeli, po cijelom) stara je riječ te vrste: seluruh negara (cijela zemlja). Orang sekampung (cijelo selo, mještani istog sela) dolazi od kampung (selo). Češće znači da se dijeli ista stvar: sekelas (u istom razredu), serumah (u istoj kući), sebaya (iste dobi, vršnjak). Kami sekelas dulu (Nekad smo išli u isti razred).",
+          "Se- + udvojeni pridjev + -nya znači koliko je god moguće, kao hrvatsko što s komparativom: sebaik-baiknya (što bolje, na najbolji način), secepat-cepatnya (što brže), selewat-lewatnya (najkasnije). Drugi čest način je se- + pridjev + mungkin (moguće): secepat mungkin (što prije). Oba su česta u uputama i službenim molbama."
+        ],
+        "examples": [
+          {
+            "id": "a2-se-1",
+            "text": "Saya ada seorang abang dan dua orang kakak.",
+            "translation": "Imam jednog starijeg brata i dvije starije sestre.",
+            "focus": "seorang",
+            "distractors": [
+              "satu",
+              "seekor",
+              "sebuah"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-se-2",
+            "text": "Adik saya sudah setinggi ayah.",
+            "translation": "Moj je mlađi brat već visok kao tata.",
+            "focus": "setinggi",
+            "distractors": [
+              "tinggi",
+              "tertinggi",
+              "ketinggian"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-se-3",
+            "text": "Beg ini tidak seberat yang saya sangka.",
+            "translation": "Ova torba nije tako teška kao što sam mislio.",
+            "focus": "seberat",
+            "distractors": [
+              "berat",
+              "terberat",
+              "keberatan"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-se-4",
+            "text": "Kami sekelas semasa di sekolah rendah.",
+            "translation": "U osnovnoj smo školi išli u isti razred.",
+            "focus": "sekelas",
+            "distractors": [
+              "kelas",
+              "berkelas",
+              "sekelasnya"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-se-5",
+            "text": "Orang sekampung datang membantu menyediakan majlis perkahwinan itu.",
+            "translation": "Cijelo je selo došlo pomoći u pripremi svadbe.",
+            "focus": "sekampung",
+            "distractors": [
+              "berkampung",
+              "perkampungan",
+              "pekampung"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-se-6",
+            "text": "Sila hantar borang ini secepat mungkin.",
+            "translation": "Molimo, pošaljite ovaj obrazac što prije.",
+            "focus": "secepat",
+            "distractors": [
+              "cepat",
+              "tercepat",
+              "kecepatan"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-se-7",
+            "text": "Gunakan masa cuti anda sebaik-baiknya.",
+            "translation": "Iskoristite svoj odmor što bolje.",
+            "focus": "sebaik-baiknya",
+            "distractors": [
+              "kebaikan",
+              "baiknya",
+              "sebaiknya-baik"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-se-8",
+            "text": "Rumah Ali sebesar rumah saya.",
+            "translation": "Alijeva kuća velika je kao moja.",
+            "focus": "sebesar",
+            "distractors": [
+              "sama sebesar",
+              "besar",
+              "terbesar"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "seorang",
+          "sehari",
+          "seluruh",
+          "satu",
+          "sama",
+          "mungkin"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "Koliko dugo i otkad: selama, sejak, sudah ... lama",
+      "lesson": {
+        "id": "a2-duration",
+        "level": "a2",
+        "title": "Koliko dugo i otkad: selama, sejak, sudah ... lama",
+        "summary": "Berapa lama? pita koliko dugo. Selama daje trajanje (selama dua jam), sejak početnu točku (sejak 2020), a sudah + razdoblje kaže koliko nešto već traje. Lagi dua hari znači za dva dana, a ... yang lalu znači prije.",
+        "pattern": [
+          "Berapa lama? / selama seminggu / sejak tahun 2020",
+          "Saya sudah lima tahun belajar bahasa Jepun.",
+          "lagi dua hari = dua hari lagi (za dva dana); tiga tahun yang lalu (prije tri godine)"
+        ],
+        "body": [
+          "Kad pitaš koliko dugo, reci berapa lama (koliko dugo): Berapa lama awak tinggal di Kuching? (Koliko si dugo živio u Kuchingu?). Odgovor daje selama (tijekom) + trajanje: selama dua jam (dva sata), selama seminggu (tjedan dana). Hrvatski trajanje često kaže bez prijedloga (bili smo tjedan dana), a malajski, osobito u pisanju, tu stavlja selama. To vrijedi jednako za prošlost, sadašnjost i planove, jer malajski glagol nema glagolskih vremena.",
+          "Sejak (od, otkad) traži točku u vremenu, ne trajanje: sejak tahun 2020 (od 2020.), sejak kecil (od malih nogu), sejak pagi (od jutra). Često ide sa sudah (već): Dia sudah bekerja di syarikat itu sejak tahun 2020 (Radi u toj tvrtki od 2020.). Sejak tiga tahun je pogrešno, jer su tri godine trajanje; reci selama tiga tahun ili sejak tiga tahun yang lalu (od prije tri godine).",
+          "Za ono što traje sve do sada hrvatski koristi prezent s već: Već pet godina učim japanski. Malajski radi slično, sa sudah + trajanje ispred ili iza glagola: Saya sudah lima tahun belajar bahasa Jepun ili Saya sudah belajar bahasa Jepun selama lima tahun (Već pet godina učim japanski). Sudah lama (već dugo) neodređena je inačica: Saya sudah lama tinggal di sini (Već dugo živim ovdje).",
+          "Da smjestiš događaj u budućnost, koristi lagi (još, preostalo) s trajanjem, ispred ili iza njega: Lagi dua hari ili Dua hari lagi (Za dva dana, doslovno još dva dana). Za prošlost dodaj yang lalu (prije) iza trajanja: tiga tahun yang lalu (prije tri godine). Hrvatsko prije stoji ispred, a malajsko yang lalu iza. U govoru je čest lepas (nakon, prošli): dua hari lepas (prije dva dana), a minggu lalu ili minggu lepas znači prošli tjedan."
+        ],
+        "examples": [
+          {
+            "id": "a2-duration-1",
+            "text": "Berapa lama awak tinggal di Kuching?",
+            "translation": "Koliko si dugo živio u Kuchingu?",
+            "focus": "lama",
+            "distractors": [
+              "sejak",
+              "selama",
+              "bila"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-duration-2",
+            "text": "Kami bercuti di Sabah selama seminggu.",
+            "translation": "Tjedan dana bili smo na odmoru u Sabahu.",
+            "focus": "selama",
+            "distractors": [
+              "sejak",
+              "semasa",
+              "ketika"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-duration-3",
+            "text": "Dia sudah bekerja di syarikat itu sejak tahun 2020.",
+            "translation": "Ona radi u toj tvrtki od 2020.",
+            "focus": "sejak",
+            "distractors": [
+              "lagi",
+              "lama",
+              "berapa"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-duration-4",
+            "text": "Saya sudah lima tahun belajar bahasa Jepun.",
+            "translation": "Već pet godina učim japanski.",
+            "focus": "sudah",
+            "distractors": [
+              "sejak",
+              "berapa",
+              "lalu"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-duration-5",
+            "text": "Lagi dua hari, kita akan bercuti ke Pulau Redang.",
+            "translation": "Za dva dana idemo na odmor na otok Redang.",
+            "focus": "Lagi",
+            "distractors": [
+              "Sejak",
+              "Lama",
+              "Lalu"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-duration-6",
+            "text": "Kami berpindah ke Shah Alam tiga tahun yang lalu.",
+            "translation": "Preselili smo se u Shah Alam prije tri godine.",
+            "focus": "lalu",
+            "distractors": [
+              "lagi",
+              "lama",
+              "sejak"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "lama",
+          "selama",
+          "sejak",
+          "sudah",
+          "lagi",
+          "lalu",
+          "lepas",
+          "berapa"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "Mnoge uloge nastavka -nya",
+      "lesson": {
+        "id": "a2-nya",
+        "level": "a2",
+        "title": "Mnoge uloge nastavka -nya",
+        "summary": "Nastavak -nya znači njegov ili njezin (bukunya), upućuje na nešto već poznato (Harganya mahal), zamjenjuje njega ili nju iza glagola ili prijedloga (melihatnya, untuknya) i tvori česte priloge kao rupanya, nampaknya, sebenarnya i biasanya.",
+        "pattern": [
+          "bukunya (njegova/njezina knjiga) / Harganya mahal. (Cijena je visoka.)",
+          "Saya melihatnya. / Hadiah ini untuknya.",
+          "rupanya, nampaknya, sebenarnya, biasanya / Apa namanya?"
+        ],
+        "body": [
+          "Nastavak -nya spojeni je oblik od dia (on, ona), a prvi mu je posao pripadanje: bukunya (njegova ili njezina knjiga), rumahnya (njegova ili njezina kuća). Koristi se i za stvari i životinje: Kucing itu, ekornya panjang (Ta mačka, rep joj je dug). Malajski tu ne razlikuje njegov i njezin; to kaže kontekst. U govoru se jednako često kaže buku dia (njegova ili njezina knjiga), osobito kad želiš jasno reći čija je knjiga. Kad se -nya odnosi na subjekt, hrvatski često kaže svoj: Ali tertinggal begnya di dalam bas (Ali je zaboravio svoju torbu u autobusu).",
+          "Drugi je posao blizak onome što u jezicima s članom radi određeni član. Hrvatski nema član, pa -nya zamisli kao taj, ta, to, nešto već spomenuto: Baju itu cantik, tetapi harganya mahal (Ta košulja je lijepa, ali cijena joj je visoka). U pitanjima je to posvuda: Berapa harganya? (Koliko košta?), Apa namanya? (Kako se to zove, ili kako se on zove?). Na pridjevu u govoru tvori usklik: Comelnya! (Kako je slatko!).",
+          "Treće, -nya kao objekt zamjenjuje njega, nju ili to. Iza glagola odgovara hrvatskim kratkim zamjenicama ga, je, mu: Saya melihatnya (Vidio sam ga). Spaja se i s prijedlogom, gdje hrvatski ima puni oblik: untuknya (za nju), kepadanya (njemu), dengannya (s tim, s njim). To je pisana inačica od saya melihat dia, što većina ljudi kaže u govoru. Iza prijedloga di (u, na), ke (u, prema) i dari (iz, od) -nya se ne koristi izravno; kaže se padanya (njemu, na njemu), kepadanya (njemu), daripadanya (od njega) ili di dalamnya (u njemu).",
+          "Naposljetku, -nya tvori niz priloga za cijelu rečenicu koje ćeš stalno čuti: rupanya (ispada da, izgleda), nampaknya (čini se), sebenarnya (zapravo), biasanya (obično), agaknya (možda, valjda). Obično otvaraju rečenicu: Rupanya, dia orang Korea (Ispada da je Korejka), Biasanya saya bangun pukul enam (Obično ustajem u šest)."
+        ],
+        "examples": [
+          {
+            "id": "a2-nya-1",
+            "text": "Ali tertinggal begnya di dalam bas.",
+            "translation": "Ali je zaboravio svoju torbu u autobusu.",
+            "focus": "begnya",
+            "distractors": [
+              "beg-nya",
+              "nyabeg",
+              "begdia"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-nya-2",
+            "text": "Baju itu cantik, tetapi harganya sangat mahal.",
+            "translation": "Ta košulja je lijepa, ali cijena joj je jako visoka.",
+            "focus": "harganya",
+            "distractors": [
+              "harga-nya",
+              "dia harga",
+              "harganyakah"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-nya-3",
+            "text": "Saya sudah lama tidak melihatnya.",
+            "translation": "Već ga dugo nisam vidio.",
+            "focus": "melihatnya",
+            "distractors": [
+              "melihat-nya",
+              "nyamelihat",
+              "melihatdia"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-nya-4",
+            "text": "Saya membeli hadiah ini untuknya.",
+            "translation": "Kupio sam ovaj poklon za nju.",
+            "focus": "untuknya",
+            "distractors": [
+              "untuk-nya",
+              "nya untuk",
+              "untukdia"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-nya-5",
+            "text": "Saya ingatkan dia orang Jepun. Rupanya, dia orang Korea.",
+            "translation": "Mislio sam da je Japanka. Ispada da je Korejka.",
+            "focus": "Rupanya",
+            "distractors": [
+              "Rupa",
+              "Merupakan",
+              "Berupa"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-nya-6",
+            "text": "Biasanya saya bangun pukul enam pagi.",
+            "translation": "Obično ustajem u šest ujutro.",
+            "focus": "Biasanya",
+            "distractors": [
+              "Membiasakan",
+              "Biasakah",
+              "Dibiasakan"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-nya-7",
+            "text": "Nampaknya hujan akan turun petang ini.",
+            "translation": "Čini se da će popodne padati kiša.",
+            "focus": "Nampaknya",
+            "distractors": [
+              "Kenampakan",
+              "Dinampak",
+              "Nampakkah"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-nya-8",
+            "text": "Comelnya kucing ini! Apa namanya?",
+            "translation": "Kakva slatka mačka! Kako se zove?",
+            "focus": "namanya",
+            "distractors": [
+              "nama-nya",
+              "dia nama",
+              "namakah"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "-nya",
+          "rupanya",
+          "nampaknya",
+          "sebenarnya",
+          "biasanya",
+          "agaknya"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "Pozivi, molbe, ponude: jemput, mari, boleh tak",
+      "lesson": {
+        "id": "a2-want-to-do",
+        "level": "a2",
+        "title": "Pozivi, molbe, ponude: jemput, mari, boleh tak",
+        "summary": "Jemput poziva (Jemput masuk), mari i jom znače hajdemo, boleh tak traži uslugu, apa kata predlaže, a nak tak ili mahu tak nudi. Ponudu blago odbij s tak apa, a s tak payah ili tak usah reci da nije potrebno.",
+        "pattern": [
+          "Jemput masuk. / Mari kita pergi. / Jom makan!",
+          "Boleh tak awak tolong saya? / Apa kata kita ...? / Awak nak tak ...?",
+          "Tak apa, terima kasih. / Tak payah. / Tak usah."
+        ],
+        "body": [
+          "Jemput (pozvati) topao je i pristojan način da nekoga dočekaš ili mu nešto ponudiš, slično hrvatskom izvoli, izvolite: Jemput masuk (Izvolite, uđite), Jemput makan (Izvolite, poslužite se), Jemput datang ke rumah terbuka kami (Pozivamo vas na naš rumah terbuka, blagdanski dan kad je kuća otvorena svim gostima). Mari (dođi, hajdemo) poziva nekoga da nešto radi s tobom i pristaje svakoj prilici: Mari kita mulakan (Počnimo). Jom (hajde, idemo) njegov je svakodnevni govorni parnjak koji se čuje po cijeloj Maleziji: Jom makan! (Idemo jesti!).",
+          "Da nekoga zamoliš da nešto učini, stavi tak (ne) iza boleh (moći): Boleh tak awak tolong saya? (Možeš li mi pomoći?). Pisani je oblik Bolehkah ...? Za prijedlog počni s apa kata (kako bi bilo da; doslovno što kažeš): Apa kata kita tengok wayang malam ini? (Kako bi bilo da večeras pogledamo film?). Da nešto ponudiš ili pitaš što netko želi, koristi nak tak ili mahu tak (hoćeš li): Awak nak tak teh tarik? (Hoćeš li teh tarik?), Awak mahu tak saya hantar balik? (Hoćeš li da te odvezem kući?).",
+          "Malezijci iz pristojnosti često jednom odbiju ponudu, pa domaćin može pitati i drugi put. Najblaže je odbijanje tak apa (u redu je, nema veze) s terima kasih (hvala): Tak apa, terima kasih. Saya sudah kenyang (U redu je, hvala. Već sam sit). Tak payah (ne treba) i tak usah (ne treba, nemoj se truditi) kažu nekome da nešto ne mora činiti: Tak payah bawa apa-apa (Ne treba ništa donositi). U formalnom malajskom reci tidak perlu (nije potrebno). Dodaš li lah, zvuči još mekše: Tak payahlah."
+        ],
+        "examples": [
+          {
+            "id": "a2-want-to-do-1",
+            "text": "Jemput masuk, jangan malu-malu.",
+            "translation": "Uđi slobodno, nemoj se sramiti.",
+            "focus": "Jemput",
+            "distractors": [
+              "Mahu",
+              "Kata",
+              "Payah"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-want-to-do-2",
+            "text": "Jom kita pergi makan nasi kandar!",
+            "translation": "Hajdemo jesti nasi kandar!",
+            "focus": "Jom",
+            "distractors": [
+              "Jemput",
+              "Payah",
+              "Kata"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-want-to-do-3",
+            "text": "Boleh tak awak tolong angkat barang-barang ini?",
+            "translation": "Možeš li mi pomoći nositi ove stvari?",
+            "focus": "tak",
+            "distractors": [
+              "mari",
+              "jom",
+              "usah"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-want-to-do-4",
+            "text": "Apa kata kita tengok wayang malam ini?",
+            "translation": "Kako bi bilo da večeras pogledamo film?",
+            "focus": "kata",
+            "distractors": [
+              "cakap",
+              "bilang",
+              "sebut"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-want-to-do-5",
+            "text": "Awak mahu tak saya hantar balik?",
+            "translation": "Hoćeš li da te odvezem kući?",
+            "focus": "mahu",
+            "distractors": [
+              "jemput",
+              "payah",
+              "usah"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-want-to-do-6",
+            "text": "Tak apa, terima kasih. Saya sudah kenyang.",
+            "translation": "U redu je, hvala. Već sam sit.",
+            "focus": "Tak apa",
+            "distractors": [
+              "Apa kata",
+              "Jemput",
+              "Jom"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-want-to-do-7",
+            "text": "Tak payah bawa apa-apa, kami dah sediakan semuanya.",
+            "translation": "Ne treba ništa donositi, sve smo već pripremili.",
+            "focus": "payah",
+            "distractors": [
+              "kata",
+              "jemput",
+              "mari"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-want-to-do-8",
+            "text": "Mari kita mulakan mesyuarat ini.",
+            "translation": "Počnimo ovaj sastanak.",
+            "focus": "Mari",
+            "distractors": [
+              "Jemput",
+              "Payah",
+              "Kata"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "jemput",
+          "mari",
+          "jom",
+          "boleh",
+          "kata",
+          "mahu",
+          "payah",
+          "usah"
+        ]
+      }
+    }
+  ]
+}

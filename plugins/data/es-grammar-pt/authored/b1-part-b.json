@@ -1,0 +1,2152 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 15,
+			"label": "«Para que» e a finalidade",
+			"lesson": {
+				"id": "b1-subjunctive-purpose",
+				"level": "b1",
+				"title": "Finalidade: para aprobar, para que lo entiendas",
+				"summary": "«Para» + infinitivo quando é a mesma pessoa nas duas partes (estudio para aprobar); «para que» + conjuntivo quando a pessoa muda (te lo explico para que lo entiendas). O mesmo vale para «a que» depois de verbos de movimento e para «sin» e «sin que».",
+				"pattern": [
+					"mesmo sujeito: para + infinitivo: Estudio para aprobar.",
+					"sujeito diferente: para que + conjuntivo: Te lo explico para que lo entiendas.",
+					"Vengo a que me ayudes. · sin decir nada / sin que nadie lo sepa · ¿Para qué...?"
+				],
+				"body": [
+					"Para dizer porque se faz alguma coisa, usa-se «para», tal como em português. Quando quem age e quem está na finalidade são a mesma pessoa, «para» é seguido do infinitivo: Estudio para aprobar (estudo para passar: sou eu que estudo e sou eu que passo). Ahorro para comprarme un coche. Quando a finalidade diz respeito a outra pessoa, usa-se «para que», e o verbo que se segue vai sempre para o conjuntivo (em espanhol, subjuntivo): Te lo explico para que lo entiendas (explico-te para que percebas). Os lo digo para que no os preocupéis. «Para que» nunca leva indicativo, porque uma finalidade ainda não é um facto: é algo que se quer que aconteça. Compare-se Hablo despacio para no equivocarme (não me quero enganar) com Hablo despacio para que me entiendan (quero que me percebam). Até aqui, o espanhol funciona como o português.",
+					"Depois de verbos de movimento como venir, ir, salir, bajar e subir, o espanhol usa muitas vezes «a» em vez de «para»: Vengo a recoger las llaves (mesmo sujeito, infinitivo), Vengo a que me ayudes con la mudanza (sujeito diferente, «a que» + conjuntivo), Bajo a comprar el pan. Esse «a que» com conjuntivo não tem equivalente direto em português, que aqui diria «para que». Para perguntar pela finalidade, usa-se ¿para qué?: ¿Para qué quieres el coche? — Para ir a Toledo. ¿Por qué? pergunta pela causa: ¿Por qué no vienes? — Porque estoy cansado. Na pergunta escreve-se sempre por qué, em duas palavras e com acento, mesmo no fim da frase (¿Y eso por qué?), onde o português escreve «porquê». «Sin» funciona como «para» e como o português «sem»: sin + infinitivo com o mesmo sujeito (Se fue sin decir nada, foi-se embora sem dizer nada) e sin que + conjuntivo com um sujeito diferente (Siempre sale sin que nadie lo oiga, sai sempre sem que ninguém o ouça).",
+					"O erro típico de quem fala português vem do infinitivo pessoal. Em português pode dizer-se «explico-te para perceberes», com um infinitivo flexionado e outro sujeito; o espanhol não tem infinitivo pessoal, e uma forma como «para entenderes» não existe (✗). Com outro sujeito, o espanhol exige «para que» + conjuntivo: para que lo entiendas, para que no os preocupéis; nunca o indicativo (para que entiendes ✗). Também não se usa «para que» quando o sujeito é o mesmo (estudio para que yo apruebe ✗): diz-se estudio para aprobar. Uma finalidade no passado pede outra forma, o imperfeito do conjuntivo (Te lo expliqué para que lo entendieras); fica para uma lição posterior."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-purpose-1",
+						"text": "Estudio todos los días para aprobar el examen.",
+						"translation": "Estudo todos os dias para passar no exame.",
+						"focus": "para aprobar",
+						"distractors": [
+							"para que yo apruebe",
+							"para apruebo",
+							"por aprobar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-purpose-2",
+						"text": "Te lo explico otra vez para que lo entiendas.",
+						"translation": "Explico-te outra vez para que percebas.",
+						"focus": "entiendas",
+						"distractors": [
+							"entiendes",
+							"entender",
+							"entenderás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-purpose-3",
+						"text": "Os lo digo para que no os preocupéis.",
+						"translation": "Digo-vos isto para que não se preocupem.",
+						"focus": "preocupéis",
+						"distractors": [
+							"preocupáis",
+							"preocuparéis",
+							"preocupar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-purpose-4",
+						"text": "Vengo a que me ayudes con la mudanza.",
+						"translation": "Venho para que me ajudes com a mudança.",
+						"focus": "a que me ayudes",
+						"distractors": [
+							"a me ayudar",
+							"para me ayudas",
+							"a que me ayudas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-purpose-5",
+						"text": "—¿Para qué quieres el coche? —Para ir a Toledo.",
+						"translation": "—Para que queres o carro? —Para ir a Toledo.",
+						"focus": "Para qué",
+						"distractors": [
+							"Para que",
+							"Qué para",
+							"Para cuál"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-purpose-6",
+						"text": "Se fue de la fiesta sin decir nada.",
+						"translation": "Foi-se embora da festa sem dizer nada.",
+						"focus": "sin decir",
+						"distractors": [
+							"sin que diga",
+							"sin dice",
+							"sin diciendo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-purpose-7",
+						"text": "Mi hermano siempre sale de casa sin que nadie lo oiga.",
+						"translation": "O meu irmão sai sempre de casa sem que ninguém o ouça.",
+						"focus": "oiga",
+						"distractors": [
+							"oye",
+							"oír",
+							"oirá"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Relativas com conjuntivo",
+			"lesson": {
+				"id": "b1-relative-subjunctive",
+				"level": "b1",
+				"title": "Orações relativas com conjuntivo: busco un piso que tenga terraza",
+				"summary": "Depois de um nome, o indicativo descreve algo conhecido e real (vivo en un piso que tiene terraza); o conjuntivo descreve algo que se procura, que não se conhece ou que se julga não existir (busco un piso que tenga terraza, no conozco a nadie que hable ruso).",
+				"pattern": [
+					"conhecido: indicativo: Vivo en un piso que tiene terraza.",
+					"desconhecido ou inexistente: conjuntivo: Busco un piso que tenga terraza. No hay nadie que lo sepa.",
+					"escolha em aberto: lo que + conjuntivo: Haz lo que quieras."
+				],
+				"body": [
+					"Uma oração relativa com «que» descreve um nome. O verbo vai para o indicativo quando se fala de algo real e conhecido: Vivo en un piso que tiene terraza (o apartamento existe; vivo nele). Trabajo en una empresa que está en Chamartín. Vai para o conjuntivo quando a coisa não está identificada: algo que se procura, se quer ou se precisa mas ainda não se encontrou, sem se saber se existe: Busco un piso que tenga terraza y que no sea muy caro. Necesitamos a alguien que hable inglés. Quiero un trabajo que me guste. Os anúncios de casas e de emprego em Espanha estão cheios disto: Se busca camarero que tenga experiencia. Se alquila habitación a chica que no fume. A mesma frase pode ir para os dois lados: Busco un piso que tiene terraza (mais frequente: busco el piso que tiene terraza) quer dizer que já se viu aquele apartamento concreto e se anda outra vez à procura dele. O português funciona exatamente da mesma maneira (procuro um apartamento que tenha terraço, vivo num que tem terraço), por isso pode confiar-se no instinto. Atenção só a «piso», que em Espanha quer dizer, além de andar, também apartamento (vivo en un piso).",
+					"O conjuntivo usa-se também para o que não existe, depois de «nadie», «nada», «ninguno» e «no hay»: No conozco a nadie que hable ruso. No hay nada que me guste en esta tienda. En mi barrio no hay ningún bar que abra los lunes. E em perguntas sobre se essa coisa existe: ¿Hay alguien que sepa arreglar la lavadora? ¿Conocéis algún restaurante que esté abierto ahora? Compare-se com uma afirmação sobre algo que existe: En mi clase hay un chico que habla ruso. Com «lo que», o conjuntivo deixa a escolha em aberto, o que é muito frequente em Espanha: Haz lo que quieras (faz o que quiseres), Pide lo que te apetezca. Com o indicativo, «lo que» é uma coisa conhecida: Siempre hago lo que dice mi madre. Repare-se que, onde o português usa o futuro do conjuntivo (o que quiseres, o que te apetecer), o espanhol atual usa o presente do conjuntivo: lo que quieras, lo que te apetezca.",
+					"O que realmente separa o espanhol do português aqui é o «a» pessoal, que o português não tem. Com uma pessoa concreta que se sabe que existe, usa-se «a» e o indicativo: Busco a una chica que vive aquí (uma rapariga concreta; sei que vive aqui). Com uma pessoa ainda não identificada, normalmente não há «a» e o verbo vai para o conjuntivo: Busco una chica que hable inglés para cuidar a los niños. Depois de alguien e nadie, porém, o «a» aparece sempre: Necesito a alguien que me ayude. No conozco a nadie que viva en Sevilla. Quem fala português tende a esquecê-lo (no conozco nadie ✗)."
+				],
+				"examples": [
+					{
+						"id": "b1-relative-subjunctive-1",
+						"text": "Busco un piso que tenga terraza, pero no encuentro ninguno.",
+						"translation": "Procuro um apartamento que tenha terraço, mas não encontro nenhum.",
+						"focus": "tenga",
+						"distractors": [
+							"tiene",
+							"tener",
+							"tengo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-subjunctive-2",
+						"text": "No conozco a nadie que hable ruso.",
+						"translation": "Não conheço ninguém que fale russo.",
+						"focus": "hable",
+						"distractors": [
+							"habla",
+							"hablar",
+							"hablo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-subjunctive-3",
+						"text": "Vivimos en un piso que tiene una terraza enorme.",
+						"translation": "Vivemos num apartamento que tem um terraço enorme.",
+						"focus": "tiene",
+						"distractors": [
+							"tenga",
+							"tener",
+							"tienen"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-subjunctive-4",
+						"text": "¿Hay alguien aquí que sepa arreglar la lavadora?",
+						"translation": "Há aqui alguém que saiba arranjar a máquina de lavar?",
+						"focus": "sepa",
+						"distractors": [
+							"saber",
+							"sepas",
+							"sé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-subjunctive-5",
+						"text": "Se busca dependiente que hable inglés y alemán.",
+						"translation": "Procura-se empregado de loja que fale inglês e alemão.",
+						"focus": "hable",
+						"distractors": [
+							"habla",
+							"hablar",
+							"hablando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-subjunctive-6",
+						"text": "Haz lo que quieras, a mí me da igual.",
+						"translation": "Faz o que quiseres, a mim tanto me faz.",
+						"focus": "quieras",
+						"distractors": [
+							"querer",
+							"querrás",
+							"queriendo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-subjunctive-7",
+						"text": "Busco a una chica que vive en este edificio; se llama Lucía.",
+						"translation": "Procuro uma rapariga que vive neste prédio; chama-se Lucía.",
+						"focus": "vive",
+						"distractors": [
+							"viva",
+							"vivir",
+							"vivo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-subjunctive-8",
+						"text": "No hay nada que me guste en esta tienda.",
+						"translation": "Não há nada nesta loja de que eu goste.",
+						"focus": "guste",
+						"distractors": [
+							"gusta",
+							"gustar",
+							"gusten"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Pretérito perfeito do conjuntivo: haya hecho",
+			"lesson": {
+				"id": "b1-perfect-subjunctive",
+				"level": "b1",
+				"title": "Pretérito perfeito do conjuntivo: me alegra que hayas venido",
+				"summary": "Haya, hayas, haya, hayamos, hayáis, hayan + particípio é o conjuntivo do perfecto: Me alegra que hayas venido. No creo que haya llegado todavía. Com cuando marca uma ação futura que já estará terminada: Cuando hayas terminado, llámame.",
+				"pattern": [
+					"haya, hayas, haya, hayamos, hayáis, hayan + particípio",
+					"Has venido. → Me alegra que hayas venido. Ha llegado. → No creo que haya llegado.",
+					"terminado antes de um momento futuro: Cuando hayas terminado, llámame."
+				],
+				"body": [
+					"O pretérito perfeito do conjuntivo forma-se com o presente do conjuntivo de haber seguido do particípio: haya, hayas, haya, hayamos, hayáis, hayan + hablado, comido, vivido. Corresponde ao português «tenha falado, tenhas comido», mas o auxiliar espanhol é haber, e não tener. Os particípios são os mesmos do perfecto, incluindo os irregulares: haya hecho, hayas dicho, hayamos visto, hayáis puesto, hayan vuelto. Como no perfecto, nada se mete entre haber e o particípio, e os pronomes de complemento vão antes de haya: No creo que lo haya visto. Me extraña que no te lo hayan dicho.",
+					"Usa-se quando um desencadeador das lições anteriores pede conjuntivo (emoção, dúvida, desejo, expressões impessoais) e o acontecimento pertence ao tempo do perfecto: hoje, esta semana, recentemente, alguma vez, com ya ou todavía no. Ha llegado bien → Espero que haya llegado bien. Habéis venido → Me alegra que hayáis venido. No ha llamado todavía → Es raro que no haya llamado todavía. Ojalá haya aprobado (oxalá tenha passado; o exame já foi, o resultado ainda não se sabe). O presente do conjuntivo fala de agora ou de depois; o perfeito, de algo já feito: Me alegra que vengas (vens) e Me alegra que hayas venido (vieste, já cá estás). Lembre-se de que em Espanha o perfecto (ha llegado) se usa para o que aconteceu hoje ou num período ainda aberto, onde o português usa o pretérito perfeito simples (chegou); o pretérito perfeito composto português (tem chegado) exprime repetição e não serve de modelo.",
+					"Com cuando, hasta que, en cuanto e después de que, o perfeito do conjuntivo marca uma ação futura que estará terminada antes de outra: Cuando hayas terminado, llámame (quando tiveres terminado). No me voy hasta que hayáis recogido la cocina. Muitas vezes também é possível o presente do conjuntivo (Cuando termines, llámame); o perfeito sublinha que a ação está concluída. Aqui está a armadilha para quem fala português: onde o português usa o futuro do conjuntivo (quando acabares, quando tiveres terminado), o espanhol atual usa o presente ou o perfeito do conjuntivo; o futuro do conjuntivo espanhol (cuando terminares) é arcaico e não se usa (✗). Também não se põe o indicativo depois do desencadeador (me alegra que has venido ✗), nem o presente em vez do perfeito para algo já feito (me alegra que vengas, quando a pessoa já chegou). O mais-que-perfeito do conjuntivo (hubiera hecho) pertence a um nível posterior."
+				],
+				"examples": [
+					{
+						"id": "b1-perfect-subjunctive-1",
+						"text": "Me alegra mucho que hayas venido a la fiesta.",
+						"translation": "Fico muito contente por teres vindo à festa.",
+						"focus": "hayas venido",
+						"distractors": [
+							"has venido",
+							"hayas venir",
+							"habías venido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-subjunctive-2",
+						"text": "No creo que Marta haya llegado todavía.",
+						"translation": "Não me parece que a Marta já tenha chegado.",
+						"focus": "haya llegado",
+						"distractors": [
+							"ha llegado",
+							"haya llegada",
+							"hay llegado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-subjunctive-3",
+						"text": "Cuando hayas terminado los deberes, llámame.",
+						"translation": "Quando tiveres acabado os trabalhos de casa, liga-me.",
+						"focus": "hayas terminado",
+						"distractors": [
+							"has terminado",
+							"habrás terminado",
+							"hayas terminada"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-subjunctive-4",
+						"text": "Es raro que Pablo no nos haya llamado esta mañana.",
+						"translation": "É estranho que o Pablo não nos tenha telefonado esta manhã.",
+						"focus": "haya llamado",
+						"distractors": [
+							"ha llamado",
+							"haya llamando",
+							"hay llamado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-subjunctive-5",
+						"text": "Espero que lo hayáis pasado bien en Granada.",
+						"translation": "Espero que se tenham divertido em Granada.",
+						"focus": "hayáis",
+						"distractors": [
+							"habéis",
+							"habíais",
+							"haber"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-subjunctive-6",
+						"text": "Ojalá Lucía haya aprobado el examen de conducir.",
+						"translation": "Oxalá a Lucía tenha passado no exame de condução.",
+						"focus": "haya aprobado",
+						"distractors": [
+							"ha aprobado",
+							"hay aprobado",
+							"haber aprobado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-subjunctive-7",
+						"text": "Me alegra que vengas a cenar mañana.",
+						"translation": "Fico contente por vires jantar amanhã.",
+						"focus": "vengas",
+						"distractors": [
+							"hayas venido",
+							"vienes",
+							"vendrás"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-subjunctive-8",
+						"text": "No me voy hasta que hayáis recogido la cocina.",
+						"translation": "Não me vou embora até terem arrumado a cozinha.",
+						"focus": "hayáis recogido",
+						"distractors": [
+							"habéis recogido",
+							"hayáis recogida",
+							"habréis recogido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Imperfeito do conjuntivo: formas",
+			"lesson": {
+				"id": "b1-imperfect-subjunctive-forms",
+				"level": "b1",
+				"title": "Imperfeito do conjuntivo: hablara, comiera, tuviera, fuera",
+				"summary": "Parte-se da forma ellos do indefinido, tira-se -ron e junta-se -ra, -ras, -ra, -ramos, -rais, -ran: hablaron → hablara, tuvieron → tuviera, fueron → fuera. Nosotros leva acento gráfico: habláramos. As formas em -se (hablase, tuviese) significam o mesmo.",
+				"pattern": [
+					"forma ellos do indefinido − ron + -ra, -ras, -ra, -ramos, -rais, -ran",
+					"hablaron → hablara, habláramos, hablarais · tuvieron → tuviera · fueron → fuera",
+					"para reconhecer: hablase, hablases, hablase, hablásemos, hablaseis, hablasen"
+				],
+				"body": [
+					"O imperfeito do conjuntivo constrói-se a partir de uma forma já conhecida: a forma ellos do indefinido (o pretérito perfeito simples). Tira-se -ron e junta-se -ra, -ras, -ra, -ramos, -rais, -ran. Hablaron → hablara, hablaras, hablara, habláramos, hablarais, hablaran. Comieron → comiera, comieras, comiera, comiéramos, comierais, comieran. Vivieron → viviera. O mecanismo é o mesmo do português, que também parte da terceira pessoa do plural do pretérito perfeito (falaram → falasse, tiveram → tivesse). A forma yo e a forma él são iguais, como no presente do conjuntivo, por isso é o sujeito ou o contexto que diz de quem se trata. Nosotros leva acento gráfico na vogal antes de -ramos: habláramos, comiéramos, tuviéramos, fuéramos. A forma vosotros não leva nenhum: hablarais, comierais, fuerais.",
+					"A regra serve para todos os verbos, por isso os irregulares vêm de graça a quem sabe o indefinido: tuvieron → tuviera, estuvieron → estuviera, hicieron → hiciera, dijeron → dijera, trajeron → trajera, pudieron → pudiera, quisieron → quisiera, supieron → supiera, vinieron → viniera, dieron → diera, e fueron → fuera tanto para ser como para ir (como o português «fosse»). Os verbos em -ir mantêm a mudança de vogal do indefinido: pidieron → pidiera, sirvieron → sirviera, durmieron → durmiera, sintieron → sintiera. O mesmo acontece com o «y» de leer e oír: leyeron → leyera, oyeron → oyera, construyeron → construyera.",
+					"Há uma segunda série de terminações, -se, -ses, -se, -semos, -seis, -sen: hablase, comiese, tuviese, fuese, com o mesmo acento em nosotros (hablásemos). Significa exatamente o mesmo e é frequente em Espanha, na escrita e na fala de muita gente; é a que mais se parece com o português (falasse, tivesse), mas convém usar as formas em -ra e saber reconhecer as outras. Atenção a um falso amigo: em português, «falara, tivera, fora» são o pretérito mais-que-perfeito simples do indicativo (= tinha falado); em espanhol, hablara, tuviera, fuera são conjuntivo e equivalem a «falasse, tivesse, fosse». O erro típico é construir a forma a partir do infinitivo (tenera, hacera, decira) ou da forma yo do indefinido; parte-se sempre da forma ellos: tuvieron → tuviera, hicieron → hiciera, dijeron → dijera. Os usos vêm nas lições seguintes."
+				],
+				"examples": [
+					{
+						"id": "b1-imperfect-subjunctive-forms-1",
+						"text": "Mis padres querían que estudiara Medicina.",
+						"translation": "Os meus pais queriam que eu estudasse Medicina.",
+						"focus": "estudiara",
+						"distractors": [
+							"estudiera",
+							"estudiaría",
+							"estudiaba"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-forms-2",
+						"text": "Ojalá tuviéramos más vacaciones.",
+						"translation": "Oxalá tivéssemos mais férias.",
+						"focus": "tuviéramos",
+						"distractors": [
+							"teneramos",
+							"tuvéramos",
+							"tuvimos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-forms-3",
+						"text": "Me pidió que le trajera un café.",
+						"translation": "Pediu-me que lhe trouxesse um café.",
+						"focus": "trajera",
+						"distractors": [
+							"trayera",
+							"traera",
+							"traje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-forms-4",
+						"text": "Nos sorprendió que fuerais los primeros en llegar.",
+						"translation": "Surpreendeu-nos que fossem os primeiros a chegar.",
+						"focus": "fuerais",
+						"distractors": [
+							"fuérais",
+							"serais",
+							"fuisteis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-forms-5",
+						"text": "El profesor nos pidió que leyéramos el capítulo entero.",
+						"translation": "O professor pediu-nos que lêssemos o capítulo inteiro.",
+						"focus": "leyéramos",
+						"distractors": [
+							"leéramos",
+							"leíamos",
+							"leeríamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-forms-6",
+						"text": "Quería que me lo dijeras tú.",
+						"translation": "Queria que fosses tu a dizer-mo.",
+						"focus": "dijeras",
+						"distractors": [
+							"decieras",
+							"dijieras",
+							"dirías"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-forms-7",
+						"text": "Le pedí al camarero que nos sirviera otra ronda.",
+						"translation": "Pedi ao empregado que nos servisse mais uma rodada.",
+						"focus": "sirviera",
+						"distractors": [
+							"serviera",
+							"sirvía",
+							"servía"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-forms-8",
+						"text": "Ayer mis compañeros hablaron con el jefe.",
+						"translation": "Ontem os meus colegas falaram com o chefe.",
+						"focus": "hablaron",
+						"distractors": [
+							"hablara",
+							"hablaran",
+							"hablaría"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Imperfeito do conjuntivo no passado",
+			"lesson": {
+				"id": "b1-imperfect-subjunctive-uses",
+				"level": "b1",
+				"title": "Imperfeito do conjuntivo no passado: quería que vinieras",
+				"summary": "Quando o verbo principal está num tempo do passado ou no condicional, o conjuntivo depois de «que» passa para o imperfeito: Quiero que vengas → Quería que vinieras. Também quisiera de cortesia e ojalá + imperfeito do conjuntivo para desejos pouco prováveis.",
+				"pattern": [
+					"verbo principal no passado ou no condicional + que + imperfeito do conjuntivo",
+					"Quiero que vengas. → Quería que vinieras. Me pide que lo llame. → Me pidió que lo llamara.",
+					"Quisiera una habitación doble. · Ojalá tuviera más tiempo."
+				],
+				"body": [
+					"Todos os desencadeadores das lições anteriores funcionam também no passado: desejos, influência, emoção, expressões impessoais, dúvida e finalidade. Só muda o tempo. Depois de um verbo principal no presente, no futuro, no perfecto ou no imperativo, o conjuntivo vai para o presente: Quiero que vengas. Depois do indefinido, do imperfecto, do pluscuamperfecto ou do condicional, vai para o imperfeito: Quería que vinieras a la fiesta. Mi jefe me pidió que lo llamara. Me molestó que no me avisaran. Era importante que llegáramos pronto. No creía que fuera verdad. Lo hice para que lo vieras. Me gustaría que vinierais a mi boda. O infinitivo com o mesmo sujeito não muda: Quería venir. É a mesma correlação de tempos do português (queria que viesses, pediu-me que lhe ligasse), por isso aqui pode confiar-se no instinto.",
+					"Quisiera é uma maneira muito cortês de pedir alguma coisa, em lojas, hotéis e situações formais: Quisiera una habitación doble para dos noches. Quisiera hablar con la directora. Corresponde ao português «queria» ou «gostaria»; o português «quisera» é literário, ao passo que o espanhol quisiera é de uso corrente. «Quería» e «me gustaría» também são corteses e mais frequentes na conversa do dia a dia. Ojalá + imperfeito do conjuntivo exprime um desejo pouco provável ou impossível: Ojalá tuviera más tiempo (mas não tenho). Ojalá viviera cerca de la playa. Ojalá + presente do conjuntivo é para desejos que se podem bem realizar: Ojalá haga sol mañana. Funciona como o português «oxalá» (oxalá tivesse mais tempo, oxalá faça sol amanhã), mas em Espanha ojalá é muito mais frequente na fala.",
+					"Em Espanha, um verbo principal no passado pede o imperfeito: me pidió que lo llamara. O presente (me pidió que lo llame) só é possível quando a ação ainda está por vir (ayer me pidió que lo llame mañana); o imperfeito é sempre seguro. O indicativo nunca serve (me pidió que lo llamaba ✗, quería que venías ✗). Quem fala português diz muitas vezes «pediu-me para lhe ligar»; em espanhol, com outro sujeito, usa-se «que» + conjuntivo: me pidió que lo llamara, e não me pidió para llamarlo ✗. Depois do perfecto, que em Espanha se usa para o que aconteceu hoje, o normal é o presente, e também se ouve o imperfeito: Esta mañana me ha pedido que lo llame (ou que lo llamara). E um desencadeador no presente pode olhar para um acontecimento já terminado: Me alegra que vinieras ayer. As condições com «si» vêm na próxima lição."
+				],
+				"examples": [
+					{
+						"id": "b1-imperfect-subjunctive-uses-1",
+						"text": "Quería que vinieras a la cena de anoche.",
+						"translation": "Queria que viesses ao jantar de ontem à noite.",
+						"focus": "vinieras",
+						"distractors": [
+							"vengas",
+							"venías",
+							"vendrías"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-uses-2",
+						"text": "Ayer mi jefe me pidió que lo llamara antes de las cinco, pero se me olvidó.",
+						"translation": "Ontem o meu chefe pediu-me que lhe ligasse antes das cinco, mas esqueci-me.",
+						"focus": "llamara",
+						"distractors": [
+							"llame",
+							"llamaba",
+							"llamaría"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-uses-3",
+						"text": "Me molestó mucho que no me avisarais.",
+						"translation": "Aborreceu-me muito que não me avisassem.",
+						"focus": "avisarais",
+						"distractors": [
+							"avisáis",
+							"avisasteis",
+							"aviséis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-uses-4",
+						"text": "Era importante que llegáramos pronto al aeropuerto.",
+						"translation": "Era importante que chegássemos cedo ao aeroporto.",
+						"focus": "llegáramos",
+						"distractors": [
+							"llegamos",
+							"lleguemos",
+							"llegábamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-uses-5",
+						"text": "Al principio no creía que fuera verdad.",
+						"translation": "Ao princípio, não acreditava que fosse verdade.",
+						"focus": "fuera",
+						"distractors": [
+							"será",
+							"sea",
+							"fue"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-uses-6",
+						"text": "Buenos días, quisiera una habitación doble para dos noches.",
+						"translation": "Bom dia, queria um quarto duplo para duas noites.",
+						"focus": "quisiera",
+						"distractors": [
+							"quiera",
+							"quiso",
+							"quisieras"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-uses-7",
+						"text": "Ojalá tuviera más tiempo para leer.",
+						"translation": "Oxalá tivesse mais tempo para ler.",
+						"focus": "tuviera",
+						"distractors": [
+							"tenía",
+							"tendría",
+							"tuve"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-uses-8",
+						"text": "Mi jefe me pide que lo llame antes de las cinco.",
+						"translation": "O meu chefe pede-me que lhe ligue antes das cinco.",
+						"focus": "llame",
+						"distractors": [
+							"llamara",
+							"llamo",
+							"llamar"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Orações com «si»: reais e hipotéticas",
+			"lesson": {
+				"id": "b1-si-clauses",
+				"level": "b1",
+				"title": "Orações com «si»: si llueve, si tuviera dinero",
+				"summary": "Condições reais: si + presente, depois presente, futuro ou imperativo (si llueve, nos quedamos en casa). Hipotéticas: si + imperfeito do conjuntivo, depois condicional (si tuviera dinero, me compraría un piso). Numa condição, depois de «si», nunca condicional, futuro nem presente do conjuntivo.",
+				"pattern": [
+					"real: si + presente → presente, futuro ou imperativo: Si vienes, avísame.",
+					"hipotética: si + imperfeito do conjuntivo → condicional: Si tuviera dinero, viajaría.",
+					"como si + imperfeito do conjuntivo: Habla como si fuera el jefe."
+				],
+				"body": [
+					"Uma condição real é uma condição que se pode bem cumprir. O verbo depois de «si» vai para o presente do indicativo, e a outra parte para o presente, o futuro ou o imperativo: Si llueve, nos quedamos en casa. Si tengo tiempo, te llamo (ou te llamaré). Si vienes a Madrid, avísame. Si queréis, os llevo en coche. A oração com «si» também pode vir em segundo lugar: Avísame si vienes. É aqui que quem fala português mais erra: o português usa o futuro do conjuntivo (se vieres a Madrid, avisa-me; se tiver tempo, ligo-te), e o espanhol usa o presente do indicativo: si vienes, si tengo tiempo. Nem si vinieres nem si vengas (✗).",
+					"Uma condição hipotética é pouco provável ou impossível, agora ou no futuro. O verbo depois de «si» vai para o imperfeito do conjuntivo, e a outra parte para o condicional: Si tuviera dinero, me compraría un piso en Madrid (não tenho o dinheiro). Si viviera cerca de la playa, iría a nadar todos los días. Si yo fuera tú, no lo haría («yo que tú» também é muito frequente em Espanha). Compare-se Si tengo tiempo, voy (é possível) com Si tuviera tiempo, iría (não tenho tempo). A forma parece passada, mas refere-se ao presente. Este esquema é o mesmo do português (se tivesse dinheiro, compraria). «Como si» é sempre seguido do imperfeito do conjuntivo, mesmo quando se fala do presente, também como o português «como se fosse»: Habla como si fuera el jefe. Me tratas como si tuviera cinco años.",
+					"Há três formas que nunca vão depois de «si» numa condição: o condicional (si tendría ✗), o presente do conjuntivo (si tenga ✗) e o futuro (si vendrás ✗). Diz-se si tuviera e si vienes. Ouve-se si tendría na fala de algumas zonas do norte de Espanha, mas não é norma. Na fala corrente em Espanha ouve-se também o imperfecto na segunda parte (Si tuviera dinero, me compraba un piso), tal como em português se diz «comprava» em vez de «compraria»; convém reconhecê-lo, mas usar o condicional. O «si» das perguntas indiretas, depois de verbos como saber ou preguntar (o «se» de «não sei se vem»), é outra coisa e pode levar futuro: No sé si vendrá. As hipóteses sobre o passado (si hubiera sabido...) vêm no nível seguinte."
+				],
+				"examples": [
+					{
+						"id": "b1-si-clauses-1",
+						"text": "Si llueve mañana, nos quedamos en casa.",
+						"translation": "Se chover amanhã, ficamos em casa.",
+						"focus": "llueve",
+						"distractors": [
+							"llueva",
+							"lloverá",
+							"llovería"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-clauses-2",
+						"text": "Si vienes a Madrid, avísame.",
+						"translation": "Se vieres a Madrid, avisa-me.",
+						"focus": "vienes",
+						"distractors": [
+							"vengas",
+							"vendrás",
+							"vendrías"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-clauses-3",
+						"text": "Si tuviera dinero, me compraría un piso en Madrid.",
+						"translation": "Se tivesse dinheiro, compraria um apartamento em Madrid.",
+						"focus": "tuviera",
+						"distractors": [
+							"tendría",
+							"tenga",
+							"tendré"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-clauses-4",
+						"text": "Si yo fuera tú, no aceptaría ese trabajo.",
+						"translation": "Se eu fosse a ti, não aceitaria esse trabalho.",
+						"focus": "fuera",
+						"distractors": [
+							"sería",
+							"sea",
+							"era"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-clauses-5",
+						"text": "Si vivierais más cerca, os veríamos más a menudo.",
+						"translation": "Se vivessem mais perto, ver-vos-íamos mais vezes.",
+						"focus": "veríamos",
+						"distractors": [
+							"vimos",
+							"veamos",
+							"veremos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-clauses-6",
+						"text": "Habla como si fuera el dueño del bar.",
+						"translation": "Fala como se fosse o dono do bar.",
+						"focus": "fuera",
+						"distractors": [
+							"es",
+							"sea",
+							"sería"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-clauses-7",
+						"text": "Si tengo tiempo esta tarde, te llamo.",
+						"translation": "Se tiver tempo esta tarde, ligo-te.",
+						"focus": "tengo",
+						"distractors": [
+							"tenga",
+							"tendría",
+							"tendré"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-clauses-8",
+						"text": "Si me tocara la lotería, dejaría de trabajar.",
+						"translation": "Se me saísse a lotaria, deixaria de trabalhar.",
+						"focus": "dejaría",
+						"distractors": [
+							"dejé",
+							"deje",
+							"dejaré"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Discurso indireto: dice que, pregunta si",
+			"lesson": {
+				"id": "b1-reported-speech-present",
+				"level": "b1",
+				"title": "Discurso indireto: dice que, pregunta si",
+				"summary": "Com um verbo introdutor no presente, os tempos não mudam: «Vengo mañana» → Dice que viene mañana. As perguntas de sim ou não levam «si» (me pregunta si quiero ir), as outras mantêm o interrogativo (pregunta dónde está la estación) e as ordens levam «que» + conjuntivo (dice que vengas).",
+				"pattern": [
+					"afirmação: dice que + o mesmo tempo: Dice que viene mañana. Dice que ha llegado.",
+					"pergunta: pregunta si... / pregunta dónde, qué, cuándo...: Me pregunta si quiero ir.",
+					"ordem: dice que + conjuntivo: «Ven» → Dice que vengas."
+				],
+				"body": [
+					"Para transmitir o que alguém está a dizer agora, ao telefone, numa mensagem ou há um instante, usa-se um verbo introdutor no presente: dice que, cuenta que, explica que. Os tempos ficam como estavam: «Estoy en el tren» → Dice que está en el tren. «He perdido el autobús» → Dice que ha perdido el autobús. «Llegaré tarde» → Dice que llegará tarde. O mesmo vale depois do perfecto, que conta como presente: Me ha dicho que viene. O «que» nunca se omite (dice que viene, e não dice viene), tal como em português («diz que vem»).",
+					"As perguntas transmitem-se com preguntar. Uma pergunta de sim ou não leva «si»: «¿Quieres venir?» → Me pregunta si quiero ir. Uma pergunta com interrogativo mantém-no, com o acento gráfico: «¿Dónde está la estación?» → Pregunta dónde está la estación. Pregunta qué hora es. Na fala corrente em Espanha ouve-se também «que» antes dele: Pregunta que dónde está, Me pregunta que si quiero ir. Uma ordem ou um pedido transmite-se com «que» + presente do conjuntivo: «Ven a las ocho» → Dice que vengas a las ocho. «No toques nada» → Dice que no toques nada. Pide que le llaméis. Atenção: o português diz muitas vezes «diz para vires às oito»; em espanhol, com outro sujeito, diz-se dice que vengas, e não «para» + infinitivo.",
+					"Quando muda quem fala, mudam também as pessoas e os lugares: o Juan diz «Mi coche está aquí» → Juan dice que su coche está allí. Yo passa a él ou ella, mi passa a su, aquí passa a allí, e venir e traer podem passar a «ir» e «llevar»: «¿Vienes a mi casa?» → Me pregunta si voy a su casa. Uma pergunta nunca se transmite com decir (dice si quiero ✗): usa-se preguntar. E o conjuntivo depois de decir não serve para relatar um facto: dice que venga não quer dizer que ele diz que vem, mas que ele diz que alguém deve vir. Para relatar um facto, usa-se o indicativo: dice que viene. Também aqui o português funciona igual («diz que vem» e «diz que venha»). O discurso indireto com um verbo no passado vem na próxima lição."
+				],
+				"examples": [
+					{
+						"id": "b1-reported-speech-present-1",
+						"text": "Laura dice que viene mañana a comer.",
+						"translation": "A Laura diz que vem almoçar amanhã.",
+						"focus": "dice que",
+						"distractors": [
+							"dice a que",
+							"dice de que",
+							"dice"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-2",
+						"text": "Me pregunta si quiero ir al cine con ella.",
+						"translation": "Pergunta-me se quero ir ao cinema com ela.",
+						"focus": "si",
+						"distractors": [
+							"que",
+							"qué",
+							"de que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-3",
+						"text": "Un turista me pregunta dónde está la estación de Atocha.",
+						"translation": "Um turista pergunta-me onde fica a estação de Atocha.",
+						"focus": "dónde",
+						"distractors": [
+							"donde",
+							"si dónde",
+							"que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-4",
+						"text": "Mamá dice que vengas a cenar ya.",
+						"translation": "A mãe diz para vires jantar já.",
+						"focus": "vengas",
+						"distractors": [
+							"venir",
+							"vinieras",
+							"ven"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-5",
+						"text": "Juan dice que ha perdido el autobús y que llega tarde.",
+						"translation": "O Juan diz que perdeu o autocarro e que chega atrasado.",
+						"focus": "ha perdido",
+						"distractors": [
+							"haya perdido",
+							"ha perdida",
+							"ha perder"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-6",
+						"text": "Pablo: «Mi móvil está en la mesa». Pablo dice que su móvil está en la mesa.",
+						"translation": "Pablo: «O meu telemóvel está em cima da mesa». O Pablo diz que o telemóvel dele está em cima da mesa.",
+						"focus": "su móvil",
+						"distractors": [
+							"mi móvil",
+							"tu móvil",
+							"sus móvil"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-7",
+						"text": "Mis padres preguntan qué queréis cenar esta noche.",
+						"translation": "Os meus pais perguntam o que é que vocês querem jantar esta noite.",
+						"focus": "qué",
+						"distractors": [
+							"que",
+							"si qué",
+							"lo qué"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Discurso indireto no passado: dijo que",
+			"lesson": {
+				"id": "b1-reported-speech-past",
+				"level": "b1",
+				"title": "Discurso indireto no passado: dijo que estaba cansado",
+				"summary": "Com um verbo introdutor no passado (dijo, preguntó, contó, explicó, pidió), os tempos recuam: estoy → estaba, he llegado ou llegué → había llegado, vendré → vendría, ven → que viniera. As expressões de tempo também mudam: mañana → al día siguiente, ayer → el día anterior.",
+				"pattern": [
+					"presente → imperfecto · perfecto, indefinido → pluscuamperfecto · futuro → condicional",
+					"imperativo, presente do conjuntivo → imperfeito do conjuntivo: «Llámame» → Me dijo que lo llamara.",
+					"hoy → aquel día · mañana → al día siguiente · ayer → el día anterior"
+				],
+				"body": [
+					"Quando se relata mais tarde, com um verbo no passado como dijo, contó, explicó ou preguntó, os verbos costumam recuar um passo. Presente → imperfecto: «Estoy cansado» → Dijo que estaba cansado. Perfecto ou indefinido → pluscuamperfecto: «He llegado», «Llegué ayer» → Dijo que había llegado. Com uma expressão de tempo passado, o indefinido também pode ficar: Dijo que llegó el lunes. Futuro → condicional: «Vendré» → Dijo que vendría. Ir a + infinitivo → iba a: «Voy a llamar» → Dijo que iba a llamar. O imperfecto, o pluscuamperfecto e o condicional ficam como estão. As perguntas funcionam da mesma maneira: «¿Tienes hambre?» → Me preguntó si tenía hambre. «¿Dónde vives?» → Me preguntó dónde vivía. São as regras do português (disse que estava cansado, que tinha chegado, que viria), com uma diferença: o pluscuamperfecto espanhol forma-se com haber (había llegado), onde o português usa «ter» (tinha chegado).",
+					"As ordens e os pedidos, no imperativo ou no presente do conjuntivo, passam para o imperfeito do conjuntivo: «Llámame» → Me dijo que lo llamara. «No llegues tarde» → Me pidió que no llegara tarde. «Venid» → Nos dijo que fuéramos. As palavras de tempo e de lugar mudam quando o dia e o lugar já não são os mesmos: hoy → aquel día ou ese día, mañana → al día siguiente, ayer → el día anterior, la semana que viene → la semana siguiente, aquí → allí. Repare-se que o espanhol diz al día siguiente onde o português diz «no dia seguinte». Se se relata no mesmo dia com o perfecto (Esta mañana Ana me ha dicho que viene), nada recua, porque o perfecto conta como presente.",
+					"Um facto que continua verdadeiro pode manter o tempo: Me dijo que es de Bilbao e Me dijo que era de Bilbao estão ambas corretas; a primeira sublinha que continua a ser assim. Erros frequentes: recuar num verbo e não no seguinte, usar o condicional em vez de um presente (dijo que estaría cansado ✗ para «estoy cansado») ou manter os tempos originais quando o momento já passou (dijo que viene mañana ✗, sobre a semana passada); nesse caso diz-se dijo que vendría al día siguiente. Nesta lição, os verbos introdutores são decir, preguntar, contar, explicar e pedir; os outros vêm no nível seguinte."
+				],
+				"examples": [
+					{
+						"id": "b1-reported-speech-past-1",
+						"text": "Ayer Carlos me dijo que estaba muy cansado.",
+						"translation": "Ontem o Carlos disse-me que estava muito cansado.",
+						"focus": "estaba",
+						"distractors": [
+							"estuviera",
+							"esté",
+							"estaban"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-2",
+						"text": "Me dijo que había llegado a Madrid el día anterior.",
+						"translation": "Disse-me que tinha chegado a Madrid no dia anterior.",
+						"focus": "había llegado",
+						"distractors": [
+							"ha llegado",
+							"haya llegado",
+							"hubo llegado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-3",
+						"text": "Lucía nos dijo que vendría a la fiesta, pero al final no vino.",
+						"translation": "A Lucía disse-nos que viria à festa, mas afinal não veio.",
+						"focus": "vendría",
+						"distractors": [
+							"vendrá",
+							"venga",
+							"vino"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-4",
+						"text": "Mi madre me dijo que la llamara al llegar.",
+						"translation": "A minha mãe disse-me para lhe ligar quando chegasse.",
+						"focus": "llamara",
+						"distractors": [
+							"llamaré",
+							"llamar",
+							"llamiera"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-5",
+						"text": "El médico me preguntó si tenía fiebre.",
+						"translation": "O médico perguntou-me se tinha febre.",
+						"focus": "si tenía",
+						"distractors": [
+							"que tenía",
+							"si tenga",
+							"si tuviera"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-6",
+						"text": "En marzo, Ana me explicó que empezaba un trabajo nuevo al día siguiente.",
+						"translation": "Em março, a Ana explicou-me que começava um trabalho novo no dia seguinte.",
+						"focus": "al día siguiente",
+						"distractors": [
+							"mañana",
+							"el día anterior",
+							"ayer"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-7",
+						"text": "Mi compañera me dijo que es de Bilbao.",
+						"translation": "A minha colega disse-me que é de Bilbau.",
+						"focus": "es",
+						"distractors": [
+							"sea",
+							"será",
+							"fuera"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-8",
+						"text": "Nos pidió que no hiciéramos ruido después de las once.",
+						"translation": "Pediu-nos que não fizéssemos barulho depois das onze.",
+						"focus": "hiciéramos",
+						"distractors": [
+							"hacíamos",
+							"hacemos",
+							"haceríamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "«Por» e «para»: mais usos",
+			"lesson": {
+				"id": "b1-por-para-extended",
+				"level": "b1",
+				"title": "«Por» e «para»: mais usos",
+				"summary": "«Para» também compara (para ser extranjero, hablas muy bien) e marca um prazo (para el viernes); «por» indica o agente (escrito por Cervantes), em nome de (lo hago por ti), tempo e lugar aproximados (por aquí, por Navidad), proporção (dos veces por semana) e, em Espanha, «ir a por» (voy a por pan).",
+				"pattern": [
+					"para: para ser extranjero... · ¿para cuándo? · no estoy para bromas",
+					"por: escrito por · lo hago por ti · por aquí, por Navidad · dos veces por semana",
+					"Espanha: ir a por = ir buscar: Voy a por pan."
+				],
+				"body": [
+					"«Para» tem mais usos do que a finalidade e o destino. Compara com o que seria de esperar: Para ser extranjero, hablas muy bien español. Para enero, hace mucho calor. Para su edad, es muy alto. Indica um prazo: ¿Para cuándo lo necesitas? — Para el viernes. Estar para + infinitivo significa estar prestes a (El tren está para salir; em Espanha é mais frequente «a punto de») e, na negativa, não estar com disposição para: No estoy para bromas. Todos estes usos existem também em português (para estrangeiro, falas muito bem; para sexta-feira; não estou para brincadeiras).",
+					"«Por» indica o agente de uma passiva: El Quijote fue escrito por Cervantes. Significa em nome de, em lugar de ou por causa de alguém: Lo hago por ti. Hoy trabajo yo por Marta. Indica um lugar ou um tempo aproximado: ¿Hay una farmacia por aquí? Paseamos por el Retiro. Nos vemos por Navidad. Exprime frequência e proporção: dos veces por semana (dos veces a la semana é igualmente frequente), cien euros por persona. Estar por + infinitivo significa estar ainda por fazer (La cocina está por limpiar) ou estar tentado a (Estoy por quedarme en casa). Também aqui o português coincide quase sempre. Atenção apenas às contrações: o espanhol não junta «por» ao artigo e diz por el Retiro, por la calle; «pelo», em espanhol, quer dizer cabelo.",
+					"Em Espanha, «ir a por» significa «ir buscar»: Voy a por pan. Ve a por el coche. É completamente normal e usado por toda a gente; na América Latina diz-se «ir por» ou «ir a buscar». Quem fala português tende a decalcar «ir buscar» sem preposição (voy buscar pan ✗); em espanhol, a preposição é obrigatória: voy a buscar pan ou, em Espanha, voy a por pan. Alguns pares mudam de sentido com a preposição: Este regalo es para ti (é a pessoa que o recebe) e Lo hago por ti (por ti, ou no teu lugar). Compro flores para mi madre (é ela que as recebe) e Te cambio mi bocadillo por tu zumo (uma troca). Como em português, «para» indica o destinatário e «por» a troca, a causa ou a substituição."
+				],
+				"examples": [
+					{
+						"id": "b1-por-para-extended-1",
+						"text": "Para ser extranjero, hablas muy bien español.",
+						"translation": "Para estrangeiro, falas muito bem espanhol.",
+						"focus": "Para ser",
+						"distractors": [
+							"Para estar",
+							"Por estar",
+							"Ser para"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-por-para-extended-2",
+						"text": "El Quijote fue escrito por Cervantes.",
+						"translation": "O Dom Quixote foi escrito por Cervantes.",
+						"focus": "por",
+						"distractors": [
+							"para",
+							"de",
+							"con"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-por-para-extended-3",
+						"text": "Hoy no puedes ir a la reunión, así que voy yo por ti.",
+						"translation": "Hoje não podes ir à reunião, por isso vou eu por ti.",
+						"focus": "por ti",
+						"distractors": [
+							"para ti",
+							"por tú",
+							"para tú"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-por-para-extended-4",
+						"text": "Este regalo es para ti, por tu cumpleaños.",
+						"translation": "Esta prenda é para ti, pelos teus anos.",
+						"focus": "para ti",
+						"distractors": [
+							"por ti",
+							"para tú",
+							"a ti"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-por-para-extended-5",
+						"text": "¿Hay una farmacia por aquí?",
+						"translation": "Há alguma farmácia aqui perto?",
+						"focus": "por aquí",
+						"distractors": [
+							"para aquí",
+							"a aquí",
+							"en por aquí"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-por-para-extended-6",
+						"text": "Voy al gimnasio dos veces por semana.",
+						"translation": "Vou ao ginásio duas vezes por semana.",
+						"focus": "por semana",
+						"distractors": [
+							"para semana",
+							"en semana",
+							"de semana"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-por-para-extended-7",
+						"text": "Espera, que voy a por pan y vuelvo.",
+						"translation": "Espera, vou só buscar pão e já volto.",
+						"focus": "a por",
+						"distractors": [
+							"a para",
+							"para",
+							"de por"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-por-para-extended-8",
+						"text": "¿Para cuándo necesitas el informe?",
+						"translation": "Para quando precisas do relatório?",
+						"focus": "Para cuándo",
+						"distractors": [
+							"Por cuándo",
+							"Cuándo para",
+							"Para cuando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Construções com «se»: passiva e impessoal",
+			"lesson": {
+				"id": "b1-passive-se-extended",
+				"level": "b1",
+				"title": "Construções com «se»: se venden pisos, se busca a los responsables",
+				"summary": "Com coisas, «se» + verbo concorda com a coisa: se vende piso, se venden pisos, se ha cancelado el vuelo. Com pessoas concretas, «se» + verbo no singular + «a»: se busca a los responsables. O espanhol prefere «se» ou uma frase ativa à passiva com ser.",
+				"pattern": [
+					"se + verbo que concorda com a coisa: Se vende piso. Se venden pisos. Se han cancelado dos vuelos.",
+					"se + verbo no singular + a + pessoa: Se busca a los responsables. Se contrató a dos personas.",
+					"se + verbo sem complemento: Aquí se está muy bien. Se vive bien en Valencia."
+				],
+				"body": [
+					"Já se conhece «se» + verbo para coisas feitas por ninguém em particular. Com uma coisa, o verbo concorda com ela: Se vende piso, Se venden pisos. Se ha cancelado el vuelo, Se han cancelado los vuelos. Se alquilan habitaciones. Se necesitan camareros. Em cartazes e na fala vê-se se vende pisos, mas a forma-padrão é o plural: se venden pisos. É a mesma regra do português («vendem-se casas»), com uma diferença de posição: em espanhol, o «se» vai antes do verbo conjugado (se venden, se ha cancelado), e não a seguir, como em «vendem-se».",
+					"Quando o complemento é uma pessoa ou um grupo concreto, leva o «a» pessoal, e então o verbo fica sempre no singular: Se busca a los responsables del robo. Se contrató a dos personas nuevas. Se detuvo a tres sospechosos. Não se escreve «se buscan a los responsables» (✗). O português, que não tem «a» pessoal, diz «procuram-se os responsáveis»; em espanhol, com «a», o verbo não concorda. Com verbos sem complemento direto, «se» + verbo no singular refere-se às pessoas em geral: Aquí se está muy bien. Se vive bien en Valencia. En este bar se come de maravilla. En esta empresa se trabaja mucho. Isto funciona como em português (aqui está-se muito bem, vive-se bem em Valência).",
+					"A passiva com ser (El museo fue inaugurado por el rey) é própria da escrita formal e das notícias, sobretudo quando se nomeia o agente. No espanhol do dia a dia, quando não se pensa em ninguém em particular, usa-se «se» (El museo se inauguró en 1992) ou um verbo ativo na terceira pessoa do plural (Han abierto un bar nuevo, Me han robado la cartera); quando o agente importa, usa-se uma frase ativa (Cervantes escribió el Quijote). Traduzir todas as passivas com ser (la cartera fue robada, el bar fue abierto) é gramatical, mas soa rígido na conversa. Outra armadilha para quem fala português é «a gente»: em espanhol, la gente quer dizer as pessoas e nunca nós (la gente come bien aquí fala de outras pessoas); para o sentido geral, usa-se «se»: aquí se come bien. O «se» acidental (se me ha olvidado) vem na próxima lição."
+				],
+				"examples": [
+					{
+						"id": "b1-passive-se-extended-1",
+						"text": "Se venden pisos nuevos en el centro.",
+						"translation": "Vendem-se apartamentos novos no centro.",
+						"focus": "Se venden",
+						"distractors": [
+							"Se vende",
+							"Se venda",
+							"Se vendan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-se-extended-2",
+						"text": "Esta mañana se ha cancelado el vuelo a Roma.",
+						"translation": "Esta manhã foi cancelado o voo para Roma.",
+						"focus": "se ha cancelado",
+						"distractors": [
+							"se han cancelado",
+							"se ha cancelada",
+							"se es cancelado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-se-extended-3",
+						"text": "Se busca a los responsables del robo.",
+						"translation": "Procuram-se os responsáveis pelo roubo.",
+						"focus": "Se busca",
+						"distractors": [
+							"Se buscan",
+							"Se busque",
+							"Busca se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-se-extended-4",
+						"text": "El año pasado se contrató a dos personas nuevas en mi oficina.",
+						"translation": "No ano passado foram contratadas duas pessoas novas no meu escritório.",
+						"focus": "a dos personas",
+						"distractors": [
+							"dos personas",
+							"de dos personas",
+							"en dos personas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-se-extended-5",
+						"text": "En este pueblo se vive muy bien.",
+						"translation": "Nesta aldeia vive-se muito bem.",
+						"focus": "se vive",
+						"distractors": [
+							"se viven",
+							"uno se vive",
+							"vive se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-se-extended-6",
+						"text": "Han abierto un bar nuevo en mi calle.",
+						"translation": "Abriram um bar novo na minha rua.",
+						"focus": "Han abierto",
+						"distractors": [
+							"Han abrido",
+							"Se han abierto",
+							"Han abiertos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-se-extended-7",
+						"text": "Aquí se está muy bien en verano.",
+						"translation": "Aqui está-se muito bem no verão.",
+						"focus": "se está",
+						"distractors": [
+							"se es",
+							"se están",
+							"está se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "«Se» acidental: se me ha olvidado",
+			"lesson": {
+				"id": "b1-accidental-se",
+				"level": "b1",
+				"title": "«Se» acidental: se me ha olvidado, se me cayó el móvil",
+				"summary": "Para contratempos, o espanhol faz da coisa o sujeito e põe a pessoa num pronome de complemento indireto: se me ha olvidado, se me cayó el móvil, se nos ha roto la lavadora. O verbo concorda com a coisa: se me han olvidado las llaves.",
+				"pattern": [
+					"se + me, te, le, nos, os, les + verbo que concorda com a coisa",
+					"Se me ha roto el móvil. Se me han roto las gafas.",
+					"a + pessoa para dizer a quem: A Pablo se le ha olvidado la cartera."
+				],
+				"body": [
+					"Para dizer que aconteceu alguma coisa a alguém sem querer, o espanhol usa «se» + pronome de complemento indireto + verbo: Se me ha olvidado (esqueci-me; à letra, «esqueceu-se-me»). Se me cayó el móvil. Se nos ha roto la lavadora. ¿Se te ha acabado la leche? Se le ha perdido la cartera. A ordem é fixa: primeiro «se», depois o pronome, depois o verbo. Verbos frequentes: olvidar, caer, romper, perder, acabar, estropear (avariar, estragar), quemar, escapar (se me ha escapado el tren) e ocurrir (se me ha ocurrido una idea). O português conhece construções parecidas («caiu-me o telemóvel», «partiu-se-me o copo», «ocorreu-me uma ideia»), por isso a ideia não é estranha; o que muda é a posição dos pronomes, que em espanhol vão sempre antes do verbo conjugado.",
+					"O verbo concorda com a coisa, não com a pessoa: Se me ha olvidado la contraseña, Se me han olvidado las llaves. Se me cayó el vaso, Se me cayeron los vasos. O pronome diz a quem aconteceu: me, te, le, nos, os, les. Para nomear a pessoa, junta-se «a» + nome: A mi hermano se le ha estropeado el coche. A los niños se les ha caído el helado. Como é habitual em Espanha, os contratempos de hoje levam o perfecto (Esta mañana se me ha roto el móvil) e os de ontem ou de antes o indefinido (Ayer se me cayó el móvil); o português usaria nos dois casos o pretérito perfeito simples («partiu-se», «caiu»).",
+					"Quem fala português tende a assumir a culpa, como em «esqueci-me das chaves», «perdi a carteira», «parti o copo», e diz olvidé las llaves, perdí la cartera, rompí el vaso. São frases gramaticais, mas apresentam a pessoa como autora do ato, e rompí el vaso pode soar intencional; para um acidente, o natural é se me ha roto el vaso. Os aprendentes também fazem concordar o verbo com a pessoa (se me he olvidado ✗), esquecem o plural (se me ha olvidado las llaves ✗) ou trocam os pronomes (me se ha olvidado ✗, que se ouve em alguma fala mas não é norma)."
+				],
+				"examples": [
+					{
+						"id": "b1-accidental-se-1",
+						"text": "¡Vaya! Se me ha olvidado el paraguas en el bar.",
+						"translation": "Bolas! Esqueci-me do guarda-chuva no bar.",
+						"focus": "Se me ha olvidado",
+						"distractors": [
+							"Me se ha olvidado",
+							"Se me he olvidado",
+							"Se me han olvidado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-accidental-se-2",
+						"text": "Esta mañana se me han olvidado las llaves en casa.",
+						"translation": "Esta manhã esqueci-me das chaves em casa.",
+						"focus": "se me han olvidado",
+						"distractors": [
+							"se me ha olvidado",
+							"me se han olvidado",
+							"se me he olvidado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-accidental-se-3",
+						"text": "Ayer se me cayó el móvil al suelo y se rompió la pantalla.",
+						"translation": "Ontem caiu-me o telemóvel ao chão e o ecrã partiu-se.",
+						"focus": "se me cayó",
+						"distractors": [
+							"me se cayó",
+							"se me caí",
+							"se me cayeron"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-accidental-se-4",
+						"text": "¡Se nos ha roto la lavadora otra vez!",
+						"translation": "A nossa máquina de lavar avariou outra vez!",
+						"focus": "Se nos ha roto",
+						"distractors": [
+							"Nos se ha roto",
+							"Se nos hemos roto",
+							"Se nos han roto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-accidental-se-5",
+						"text": "¿Se te ha acabado la leche? Te compro un cartón.",
+						"translation": "Acabou-se-te o leite? Compro-te um pacote.",
+						"focus": "Se te ha acabado",
+						"distractors": [
+							"Te se ha acabado",
+							"Se te has acabado",
+							"Se te han acabado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-accidental-se-6",
+						"text": "A Pablo se le ha perdido la cartera en el metro.",
+						"translation": "O Pablo perdeu a carteira no metro.",
+						"focus": "se le",
+						"distractors": [
+							"le se",
+							"se lo",
+							"se la"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-accidental-se-7",
+						"text": "Rompí la carta a propósito porque no quería leerla.",
+						"translation": "Rasguei a carta de propósito porque não a queria ler.",
+						"focus": "Rompí",
+						"distractors": [
+							"Se me rompió",
+							"Rompió me",
+							"Se rompí"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Verbos de mudança: ponerse, quedarse, hacerse",
+			"lesson": {
+				"id": "b1-change-verbs",
+				"level": "b1",
+				"title": "Verbos de mudança: ponerse, quedarse, hacerse, volverse",
+				"summary": "Onde o português usa ficar ou tornar-se, o espanhol escolhe: ponerse + adjetivo para mudanças súbitas e passageiras (se puso rojo), quedarse para resultados (me quedé sin batería), hacerse para mudanças graduais ou escolhidas (se hizo famoso), volverse para o caráter e convertirse en + nome.",
+				"pattern": [
+					"ponerse + adjetivo: me pongo nervioso · quedarse + adjetivo ou sin: se quedó ciego, me quedé sin batería",
+					"hacerse + nome ou adjetivo: se hizo famoso, hacerse vegetariano",
+					"volverse + adjetivo: se ha vuelto muy raro · convertirse en + nome: se convirtió en un problema"
+				],
+				"body": [
+					"Ponerse + adjetivo serve para mudanças súbitas, normalmente temporárias, de humor, de saúde ou de aspeto: Me pongo nervioso en los exámenes. Se puso rojo. Se ha puesto enfermo. Se pone muy contenta cuando la llamas. Quedarse serve para o resultado de algo que aconteceu, muitas vezes uma perda ou um estado duradouro: Se quedó embarazada. Me quedé sin batería. Nos hemos quedado sin dinero. Mi abuelo se quedó ciego. Quedarse calvo, quedarse sordo, quedarse dormido (adormecer). Dois falsos amigos: embarazada quer dizer grávida (e não embaraçada), e rojo é vermelho (e não roxo).",
+					"Hacerse serve para mudanças graduais, ou alcançadas com esforço ou por escolha, com nomes e alguns adjetivos: Se hizo famoso con su primera película. Me he hecho vegetariana. Se hizo rico. Hacerse mayor (crescer, envelhecer). Volverse + adjetivo serve para uma mudança profunda no caráter de alguém, muitas vezes inesperada e para pior: Desde que trabaja en el banco, se ha vuelto muy raro (raro, aqui, quer dizer estranho). Se volvió loco. Convertirse en + nome serve para uma transformação: El pueblo se convirtió en una ciudad. Também se encontra «llegar a ser» para chegar a uma posição depois de um longo esforço (llegó a ser ministra); convém reconhecê-lo, mas não usá-lo para mudanças do dia a dia.",
+					"Quem fala português procura um só verbo para «ficar» e «tornar-se» e acaba por usar quedarse para tudo (me quedé nervioso ✗ para dizer que se ficou nervoso de repente, em vez de me puse nervioso; se quedó famoso ✗, em vez de se hizo famoso), ou então tornarse, que existe mas é muito menos frequente do que o português «tornar-se». Convém perguntar sempre se a mudança é súbita (ponerse), um resultado (quedarse), gradual ou escolhida (hacerse), de caráter (volverse) ou uma transformação noutra coisa (convertirse en). Todos estes verbos precisam do pronome: me puse nervioso, e não puse nervioso."
+				],
+				"examples": [
+					{
+						"id": "b1-change-verbs-1",
+						"text": "Siempre me pongo nervioso antes de un examen.",
+						"translation": "Fico sempre nervoso antes de um exame.",
+						"focus": "me pongo",
+						"distractors": [
+							"me hago",
+							"me vuelvo",
+							"me quedo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-change-verbs-2",
+						"text": "Cuando vio a Lucía, se puso rojo como un tomate.",
+						"translation": "Quando viu a Lucía, ficou vermelho como um tomate.",
+						"focus": "se puso",
+						"distractors": [
+							"se hizo",
+							"se convirtió",
+							"se llegó"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-change-verbs-3",
+						"text": "Me he quedado sin batería y no puedo llamarte.",
+						"translation": "Fiquei sem bateria e não te posso ligar.",
+						"focus": "quedado",
+						"distractors": [
+							"puesto",
+							"hecho",
+							"vuelto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-change-verbs-4",
+						"text": "Con su primera novela, se hizo famosa en toda España.",
+						"translation": "Com o seu primeiro romance, tornou-se famosa em toda a Espanha.",
+						"focus": "se hizo",
+						"distractors": [
+							"se convirtió",
+							"se quedó",
+							"llegó"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-change-verbs-5",
+						"text": "Mi hermana se ha hecho vegetariana este año.",
+						"translation": "A minha irmã tornou-se vegetariana este ano.",
+						"focus": "hecho",
+						"distractors": [
+							"puesto",
+							"quedado",
+							"convertido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-change-verbs-6",
+						"text": "Desde que es jefe, Álvaro se ha vuelto muy antipático.",
+						"translation": "Desde que é chefe, o Álvaro ficou muito antipático.",
+						"focus": "vuelto",
+						"distractors": [
+							"quedado",
+							"convertido",
+							"llegado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-change-verbs-7",
+						"text": "En pocos años, el pueblo se convirtió en una ciudad turística.",
+						"translation": "Em poucos anos, a aldeia transformou-se numa cidade turística.",
+						"focus": "se convirtió en",
+						"distractors": [
+							"se hizo en",
+							"se puso en",
+							"se volvió en"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-change-verbs-8",
+						"text": "Mi abuelo se quedó ciego a los setenta años.",
+						"translation": "O meu avô ficou cego aos setenta anos.",
+						"focus": "se quedó",
+						"distractors": [
+							"se hizo",
+							"se convirtió",
+							"llegó a ser"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "O neutro lo: lo bueno, lo que",
+			"lesson": {
+				"id": "b1-neuter-lo",
+				"level": "b1",
+				"title": "O neutro lo: lo bueno, lo de ayer, lo que",
+				"summary": "Lo + adjetivo transforma uma qualidade numa ideia: lo bueno, lo mejor, lo importante. «Lo de» significa o assunto de (lo de ayer), «lo que» significa aquilo que (lo que más me gusta), e lo + adjetivo + «que» exprime grau (no sabes lo cansada que estoy).",
+				"pattern": [
+					"lo + adjetivo no masculino singular: Lo bueno es que... Lo mejor de Madrid es...",
+					"lo de + nome ou advérbio: lo de ayer · lo que: Lo que más me gusta es...",
+					"lo + adjetivo ou advérbio + que: No sabes lo cansada que estoy."
+				],
+				"body": [
+					"Lo + adjetivo no masculino singular equivale ao português «o» + adjetivo (o bom, o melhor, o importante): Lo bueno es que el piso está cerca del metro. Lo malo de vivir en Madrid es el alquiler. Lo importante es la salud. Lo mejor del viaje fue la comida; lo peor, el calor. É aqui que quem fala português mais erra: como o português usa o mesmo «o» para o artigo masculino e para o neutro, tende a dizer el bueno es que ✗, el mejor del viaje ✗. Em espanhol, com uma ideia, nunca é «el» nem «la»: el bueno quer dizer o bom, uma pessoa ou um nome masculino (el bueno de la película, o bom da fita), e la buena é uma mulher ou um nome feminino.",
+					"Lo de + nome ou advérbio significa o assunto de, a história de, sem o nomear: ¿Qué ha pasado con lo de ayer? Lo de tu hermano es increíble. «Lo que» significa aquilo que, o que: Lo que más me gusta de Madrid es la gente. No me creo lo que me cuentas. Também aqui o português diz «o que» e o espanhol «lo que», nunca «el que» nesse sentido. Lo que pasa es que... (o que se passa é que...) é muito frequente na conversa: Lo que pasa es que no tengo tiempo.",
+					"Lo + adjetivo ou advérbio + «que» exprime grau, depois de verbos como saber, ver ou imaginar e em exclamações: No sabes lo cansada que estoy (nem imaginas como estou cansada). Ya verás lo bien que lo pasamos. ¡Lo caros que están los pisos! Aqui lo não varia, mas o adjetivo concorda com a pessoa ou a coisa: lo cansada para uma mulher, lo caros para los pisos. O português diria antes «como estou cansada» ou «como estão caras as casas!»; em espanhol, nestes casos, usa-se «lo... que». Lo como pronome de complemento direto (lo veo, em português «vejo-o») é outra palavra, já vista."
+				],
+				"examples": [
+					{
+						"id": "b1-neuter-lo-1",
+						"text": "Lo bueno de este piso es que tiene mucha luz.",
+						"translation": "O bom deste apartamento é que tem muita luz.",
+						"focus": "Lo bueno",
+						"distractors": [
+							"El bueno",
+							"La buena",
+							"Lo buena"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-neuter-lo-2",
+						"text": "Lo malo de vivir en Madrid es el precio del alquiler.",
+						"translation": "O mau de viver em Madrid é o preço da renda.",
+						"focus": "Lo malo",
+						"distractors": [
+							"El malo",
+							"Los malos",
+							"Lo mala"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-neuter-lo-3",
+						"text": "Lo mejor del viaje fue la comida.",
+						"translation": "O melhor da viagem foi a comida.",
+						"focus": "Lo mejor",
+						"distractors": [
+							"El mejor",
+							"Lo más mejor",
+							"Lo mejores"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-neuter-lo-4",
+						"text": "¿Qué ha pasado al final con lo de tu hermano?",
+						"translation": "Então, o que aconteceu afinal com aquilo do teu irmão?",
+						"focus": "lo de",
+						"distractors": [
+							"lo que de",
+							"de lo",
+							"lo del"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-neuter-lo-5",
+						"text": "Lo que más me gusta de Madrid es la gente.",
+						"translation": "Do que mais gosto em Madrid é das pessoas.",
+						"focus": "Lo que",
+						"distractors": [
+							"El que",
+							"Que",
+							"Lo cual"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-neuter-lo-6",
+						"text": "No sabes lo cansada que está mi madre.",
+						"translation": "Nem imaginas como a minha mãe está cansada.",
+						"focus": "lo cansada",
+						"distractors": [
+							"lo cansado",
+							"la cansada",
+							"el cansado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-neuter-lo-7",
+						"text": "Lo que pasa es que no tengo tiempo.",
+						"translation": "O que se passa é que não tenho tempo.",
+						"focus": "Lo que pasa",
+						"distractors": [
+							"Que pasa",
+							"El que pasa",
+							"Lo cual pasa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-neuter-lo-8",
+						"text": "El bueno de la película muere al final.",
+						"translation": "O bom da fita morre no fim.",
+						"focus": "El bueno",
+						"distractors": [
+							"Lo bueno",
+							"Los bueno",
+							"El buena"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Conectores para opiniões e argumentos",
+			"lesson": {
+				"id": "b1-connectors-argument",
+				"level": "b1",
+				"title": "Conectores para opiniões: aunque, sin embargo, como, sino",
+				"summary": "Aunque + indicativo para um facto (aunque llueve, salimos), sin embargo e en cambio para contrastar, por eso e así que para a consequência, «como» no início para a causa, ya que, además, en primer lugar, en resumen, «sino» depois de negação e, na fala de Espanha, «vale», «o sea», «es que», «pues».",
+				"pattern": [
+					"contraste: aunque + facto, sin embargo, en cambio · no es X, sino Y",
+					"causa e consequência: como... (no início), ya que, por eso, así que",
+					"ordem: en primer lugar, además, por un lado... por otro, en resumen · fala: vale, o sea, es que, pues"
+				],
+				"body": [
+					"Para contrastar, aunque + indicativo introduz um facto que não impede o resto: Aunque llueve, vamos a dar un paseo (está a chover). Aunque + conjuntivo (aunque llueva) quer dizer mesmo que; por agora, basta reconhecê-lo. Atenção: o português «embora» pede sempre conjuntivo (embora esteja a chover), e quem fala português tende a pô-lo também depois de aunque; mas aunque llueva não diz que está a chover, só admite essa hipótese. Sin embargo (no entanto) liga duas frases e abre a segunda, entre vírgulas ou depois de ponto e vírgula: El piso es pequeño; sin embargo, tiene mucha luz. En cambio põe lado a lado duas coisas diferentes: Mi hermano es muy ordenado; yo, en cambio, soy un desastre. «Sino» corrige depois de uma negação (não isto, mas sim aquilo): No vivo en Madrid, sino en Alcalá. No es caro, sino barato. «Pero» depois de uma negação acrescenta outra coisa: No es caro, pero es pequeño.",
+					"Para a causa e a consequência, «como» + causa vai no início da frase: Como no venías, me fui a casa. Como es tarde, cojo un taxi. No meio, usa-se «porque»: Me fui a casa porque no venías. É a mesma regra do português (como não vinhas, fui para casa). Ya que (já que) pode ir nos dois lugares: Ya que estás aquí, ayúdame. Por eso (por isso) e así que (portanto) introduzem a consequência: Estaba cansado; por eso me fui pronto («pronto», em Espanha, quer dizer cedo). No tengo coche, así que voy en metro. Cuidado com así que: não quer dizer «assim que» (logo que, que em espanhol é en cuanto), mas sim «portanto». Para organizar uma opinião, usa-se en primer lugar, en segundo lugar, además, por un lado... por otro (lado) e, para resumir, en resumen.",
+					"O espanhol falado em Espanha está cheio de pequenos marcadores. «Vale» quer dizer está bem e serve para concordar: —¿Quedamos a las ocho? —Vale. «O sea» quer dizer ou seja: O sea, que no vienes. Es que introduz uma desculpa ou uma explicação, como o português «é que»: —¿Vienes? —Es que tengo que trabajar. Pues quer dizer então ou bem, mas, ao contrário do português «pois» ou «pois é», não serve sozinho para concordar: Pues yo no estoy de acuerdo. —No tengo hambre. —Pues no comas.",
+					"«Como» no meio da frase não quer dizer «porque» (me fui como no venías ✗): aí, «como» significa «como», «tal como»; usa-se «porque». Para corrigir depois de uma negação não se usa «pero» (no vivo en Madrid pero en Alcalá ✗): é «sino», como o português «mas sim». Sin embargo vai no início da segunda frase ou, entre vírgulas, dentro dela (El piso, sin embargo, tiene mucha luz); nunca no fim. Para o português «mesmo assim» ou «na mesma» no fim da frase (vou na mesma), o espanhol diz voy de todas formas ou aun así. Os conectores formais da escrita, como «no obstante» e «por consiguiente», vêm no nível seguinte."
+				],
+				"examples": [
+					{
+						"id": "b1-connectors-argument-1",
+						"text": "Aunque llueve, vamos a dar un paseo.",
+						"translation": "Embora esteja a chover, vamos dar um passeio.",
+						"focus": "Aunque",
+						"distractors": [
+							"Sino",
+							"Sin embargo",
+							"Así que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-2",
+						"text": "El piso es pequeño; sin embargo, tiene mucha luz.",
+						"translation": "O apartamento é pequeno; no entanto, tem muita luz.",
+						"focus": "sin embargo",
+						"distractors": [
+							"sino",
+							"como",
+							"ya que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-3",
+						"text": "Como no venías, me fui a casa.",
+						"translation": "Como não vinhas, fui para casa.",
+						"focus": "Como",
+						"distractors": [
+							"Sino",
+							"Sin embargo",
+							"En cambio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-4",
+						"text": "Me fui a casa porque no venías.",
+						"translation": "Fui para casa porque não vinhas.",
+						"focus": "porque",
+						"distractors": [
+							"como",
+							"sino",
+							"por qué"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-5",
+						"text": "No vivo en Madrid, sino en Alcalá de Henares.",
+						"translation": "Não vivo em Madrid, mas sim em Alcalá de Henares.",
+						"focus": "sino",
+						"distractors": [
+							"pero",
+							"si no",
+							"sin embargo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-6",
+						"text": "No tengo coche, así que voy al trabajo en metro.",
+						"translation": "Não tenho carro, por isso vou para o trabalho de metro.",
+						"focus": "así que",
+						"distractors": [
+							"aunque",
+							"sino",
+							"como"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-7",
+						"text": "—¿Vienes al cine esta noche? —Es que tengo que trabajar.",
+						"translation": "—Vens ao cinema hoje à noite? —É que tenho de trabalhar.",
+						"focus": "Es que",
+						"distractors": [
+							"Es",
+							"Que es",
+							"Ya que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-8",
+						"text": "Mi hermano es muy ordenado; yo, en cambio, soy un desastre.",
+						"translation": "O meu irmão é muito arrumado; eu, pelo contrário, sou um desastre.",
+						"focus": "en cambio",
+						"distractors": [
+							"sino",
+							"así que",
+							"como"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

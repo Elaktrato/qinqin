@@ -1,13 +1,13 @@
 # Practice and drills
 
 **Practice** (`/practice`) is the home of the drills: short exercises that train one thing at a time, apart from your
-flashcards, and of the [practice exams](#practice-exams-japanese-chinese-german-and-korean). Practice shows in the
+flashcards, and of the [practice exams](#practice-exams-japanese-chinese-german-korean-spanish-french-italian-english-and-russian). Practice shows in the
 navigation once a drill applies to your workspace's language; until then `/practice` says "No drills for this language
 yet". Today:
 
 | Language | Drills of its own | Shared drills |
 |---|---|---|
-| Chinese | [tone pairs](#tone-pairs-chinese), [hear the tones](#hear-the-tones-chinese-and-hear-the-pitch-japanese), [measure words](#measure-words-chinese), [look-alike characters](#look-alike-characters-chinese-and-japanese) | translation, dictation, similar words, words that go together; [practice exams](#practice-exams-japanese-chinese-german-and-korean) (HSK 1–6) |
+| Chinese | [tone pairs](#tone-pairs-chinese), [hear the tones](#hear-the-tones-chinese-and-hear-the-pitch-japanese), [measure words](#measure-words-chinese), [look-alike characters](#look-alike-characters-chinese-and-japanese) | translation, dictation, similar words, words that go together; [practice exams](#practice-exams-japanese-chinese-german-korean-spanish-french-italian-english-and-russian) (HSK 1–6) |
 | Japanese | [conjugation](#the-conjugation-drill), [counters and counter readings](#counters-and-counter-readings-japanese), hear the pitch, look-alike characters | translation, dictation, sound pairs, similar words, words that go together; practice exams (JLPT N5–N1) |
 | German | [der, die or das](#der-die-or-das-german), [cases, plurals, adjective endings, separable verbs, word order](#german-grammar-drills), [conjugation](#conjugation-in-german-spanish-portuguese-russian-lithuanian-italian-and-french) | translation, dictation, sound pairs, similar words, words that go together; practice exams (A1–B2) |
 | Russian | [noun gender, aspect pairs, case endings](#russian-grammar-drills), conjugation | translation, dictation, sound pairs, similar words |
@@ -123,7 +123,7 @@ linked and a button to the drill.
 In a Japanese workspace, **Conjugation** drills the verbs and adjectives of the words you study (a word counts once
 you have reviewed one of its cards), then up to 500 words you marked known without a card (Setup's "I know up to
 N4"). Each word has an item per **form family**: polite (〜ます, 〜ません, 〜ましょう),
-polite past, plain negative, plain past, て-form, and, when you switch them on in Settings → Study → More study options → Conjugation,
+polite past, plain negative, plain past, て-form, and, when you switch them on in Settings → Cards and hints → Conjugation,
 potential, volitional, the conditionals (〜ば, 〜たら), passive and causative. Within a family the questions take turns
 through its forms.
 
@@ -144,7 +144,7 @@ through its forms.
 
 In these workspaces **Conjugation** drills the verbs you study, read from their conjugation tables (the ones the word
 page shows; a verb without a table is not asked), then up to 500 verbs you marked known without a card. Each verb has an item per **tense** you switch on in Settings →
-Study → More study options → Conjugation; at the start these are on:
+Cards and hints → Conjugation; at the start these are on:
 
 | Language | On at the start | Off until you switch them on |
 | --- | --- | --- |
@@ -173,7 +173,7 @@ workspace with only English meanings gets few or no items.
 
 In a Korean workspace **Conjugation** drills the verbs and adjectives you study that the polite-form drill knows (68
 common ones, regular and irregular) and every word in -하다, conjugated by rule; other words are not asked. Each word
-has an item per family you switch on in Settings → Study → More study options → Conjugation:
+has an item per family you switch on in Settings → Cards and hints → Conjugation:
 
 | Family | Asks | On at the start |
 | --- | --- | --- |
@@ -221,7 +221,8 @@ nouns; reviewed by agents acting as Japanese teachers, not yet by a person):
 
 ## Words that go together
 
-In a Chinese, Japanese or German workspace, **Words that go together** shows a typical phrase of a word you study with
+In a workspace of a language with a collocation pack (Chinese, Japanese, German, Korean, Russian, English, French,
+Italian, Spanish, Lithuanian, Portuguese), **Words that go together** shows a typical phrase of a word you study with
 one part hidden (eine Entscheidung ＿＿, ＿＿电话, 電話を＿＿), its English meaning where the data has one, and four words to choose from; the right one completes the
 phrase (treffen, 打, 切る). Right counts as Good, wrong as Again, and the answer shows the whole phrase with its reading.
 A word counts once you have reviewed one of its cards (for Chinese a character card counts too); each word brings up to
@@ -243,7 +244,7 @@ are there from the start. A traditional-Chinese workspace (zh-Hant) gets the tra
   upper stroke is the shorter one") and the strokes that make the difference drawn in colour (from the installed stroke
   data; the other strokes faded).
 - Pinyin, bopomofo and romaji show only while Settings → Reading aids → Romanisation shows them; kana always shows.
-- The characters are set large in your hanzi font (Settings → Appearance and layout) for your workspace's script, at a regular
+- The characters are set large in your hanzi font (Settings → Look and feel) for your workspace's script, at a regular
   weight, so the small differences stay visible on a phone.
 - **Word pages** name the look-alikes of their characters: "Easily confused with: 末", each a link.
 
@@ -536,12 +537,14 @@ Good, a wrong one Again, and missed items go into the [mistake notebook](Mistake
 The sentences, verbs with their classes and forms, and counters are in
 `apps/web/src/lib/features/practice/grammarData/ko.json` (CC BY-SA 4.0), reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW-ko.md`).
 
-## Practice exams (Japanese, Chinese, German and Korean)
+## Practice exams (Japanese, Chinese, German, Korean, Spanish, French, Italian, English and Russian)
 
-**Practice → Practice exams** offers an exam in the style of the JLPT, the HSK, a common German CEFR exam or the TOPIK
+**Practice → Practice exams** offers an exam in the style of the JLPT, the HSK, a common CEFR exam or the TOPIK
 when the server has an exam pack for the workspace's language (bundled: JLPT N1 to N5, `ja-exam-n1` to `ja-exam-n5`;
 HSK 1 to 6, `zh-exam-hsk1` to `zh-exam-hsk6`; German A1 to B2, `de-exam-a1` to `de-exam-b2`; the reading parts of
-TOPIK I and II, `ko-exam-topik1` and `ko-exam-topik2`). For Japanese: Pick a **full exam** (vocabulary, grammar and reading; 110 minutes at N1, 105 at N2, 100 at N3, 80 at N4, 60 at N5),
+TOPIK I and II, `ko-exam-topik1` and `ko-exam-topik2`; Spanish, French, Italian, English and Russian A1 to B2,
+`es-exam-a1` to `es-exam-b2`, `fr-exam-a1` to `fr-exam-b2`, `it-exam-a1` to `it-exam-b2`, `en-exam-a1` to
+`en-exam-b2`, `ru-exam-a1` to `ru-exam-b2`). For Japanese: Pick a **full exam** (vocabulary, grammar and reading; 110 minutes at N1, 105 at N2, 100 at N3, 80 at N4, 60 at N5),
 a **short exam** (the same parts, fewer questions, 30 minutes) or **one part only**. There is no listening part.
 
 - Every exam is drawn at random from the pack's questions, type by type; questions you have not had come first. A
@@ -581,6 +584,13 @@ a longer text), three choices each, marked a, b, c. Gaps are drawn as a blank li
 speaking. The **report** scores each part taken out of 100 and estimates a pass at 60% of their total; the grammar to
 repeat links the lessons of the German grammar pack you have installed (English or Croatian).
 
+Spanish, French, Italian, English and Russian have the same kind of exam at A1 to B2 (40, 50, 65 and 75 minutes), in the
+style of the DELE (the Spanish of Spain), the DELF (the French of France), the CELI (standard Italian), the Cambridge
+English exams (British English) and the TORFL (ТРКИ): the same parts, three choices marked a, b, c, and the same
+report. Explanations are in English and German (for English: English, German and Croatian); the grammar to repeat
+links the lessons of the language's grammar pack you have installed (`es-grammar` or `es-grammar-de`, and so on;
+`en-grammar-de` or `en-grammar-hr`).
+
 For Korean, the exams follow the reading parts of TOPIK I and TOPIK II, with four choices marked ①–④. **TOPIK I**
 (levels 1 and 2) is 60 minutes for 40 questions: what a text is about, a word or form for the gap, a notice to check,
 a text to match, the writer's main idea, sentences to put in order, a sentence to place in a text, and texts with two
@@ -604,7 +614,7 @@ offline. It counts for:
 - **XP**: 5 per answer, 5 more for a right answer (Good) and 10 for an Easy one;
 - your **streak**, and the streak and days-active [milestones](Milestones): a day with a drill answer is a study day.
 
-Practice is a feature you can switch off in Settings → Features; switching it off hides it and deletes nothing. Single drills can be hidden in a workspace too (Settings → Features → Practice drills, or the goals picked in Setup); a hidden drill leaves the list and the weakest round, and its answers stay.
+Practice is a feature you can switch off in Settings → Parts of the app; switching it off hides it and deletes nothing. Single drills can be hidden in a workspace too (Settings → Parts of the app → Practice drills, or the goals picked in Setup); a hidden drill leaves the list and the weakest round, and its answers stay.
 
 For developers: the conjugation rules are in `docs/contracts/conjugation/`, the measure-word and counter rules in
 `docs/contracts/counters/` (the table and its review notes: `server/internal/counters/table/`), the look-alike rules in

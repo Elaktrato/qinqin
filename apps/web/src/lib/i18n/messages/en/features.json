@@ -1,6 +1,8 @@
 {
 	"features.ai.switchedOff": "AI features are switched off",
 	"features.ai.title": "AI features",
+	"features.community.switchedOff": "Community is switched off",
+	"features.community.title": "Community",
 	"features.courses.switchedOff": "Courses are switched off",
 	"features.courses.title": "Courses",
 	"features.flashcards.switchedOff": "Flashcards are switched off",
@@ -18,5 +20,7 @@
 	"features.stats.switchedOff": "Stats are switched off",
 	"features.stats.title": "Stats",
 	"features.switchedOff.loadFailed": "Could not load your settings. Reload the page to try again.",
-	"features.switchedOff.text": "You switched this off for yourself. Turn it back on in <link>Settings → Features</link>."
+	"features.switchedOff.text": "It is switched off for you. Turn it back on in <link>Settings → Features</link>.",
+	"features.switchedOff.turnOn": "Turn it on in Settings",
+	"features.switchedOff.why": "Nothing was deleted: turn it back on at any time."
 }

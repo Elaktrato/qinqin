@@ -20,6 +20,12 @@
    "passPercent": 75
   }
  },
+ "grammarLanguages": {
+  "lt-grammar": {
+   "de": "lt-grammar-de",
+   "hr": "lt-grammar-hr"
+  }
+ },
  "skip": [
   "bomba",
   "fainas",
@@ -357,7 +363,7 @@
        "pages": [
         {
          "body": {
-          "en": "Ačiū is thank you, and Labai ačiū is thank you very much. You will say it many times a day. Dėkoju (I thank you) means the same but sounds a little more formal; you see it in writing and hear it in polite speech.\n\nPrašau is a very useful word. It means please: Kavos, prašau (Coffee, please). It is also used when you hand something to someone, like here you are: Prašau. The usual answer to Ačiū (you're welcome) is Prašom, a common form of the same word, which is also what you say when you invite someone in or to the table. Nėra už ką (don't mention it, literally there is nothing for) is just as common."
+          "en": "Ačiū is thank you, and Labai ačiū is thank you very much. You will say it many times a day. Dėkoju (I thank you) means the same but sounds a little more formal; you see it in writing and hear it in polite speech.\n\nPrašau is a very useful word. It means please: Kavos, prašau (Coffee, please). It is also used when you hand something to someone, like here you are: Prašau. The usual answer to Ačiū is Prašom (you're welcome), a common form of the same word, which is also what you say when you invite someone in or to the table. Nėra už ką (don't mention it, literally there is nothing for) is just as common."
          },
          "examples": [
           {
@@ -1608,7 +1614,7 @@
       "title": "Kalėdos kaime",
       "body": "Mūsų šeima Kalėdas švenčia kaime, pas senelius. Atvažiuoja ir teta, kuri jau dvejus metus gyvena užsienyje. Kūčių vakarą ant stalo turi būti dvylika patiekalų. Prieš vakarienę kas nors iš vaikų žiūri pro langą, ar danguje jau matyti pirmoji žvaigždė. Pasak senelio, Kūčių vidurnaktį gyvuliai kalbą žmonių kalba, o kažkas kaime tai girdėjęs. Po vakarienės kiekvienas traukia šiaudą iš po staltiesės: jei jis ilgas, ilgas bus ir gyvenimas. Visi dar ilgai kalbamės. Kitą rytą vaikai ieško dovanų po eglute.",
       "translation": {
-       "en": "Our family celebrates Christmas in the countryside, at our grandparents'. My aunt comes too; she has lived abroad for two years now. On Christmas Eve there must be twelve dishes on the table. Before supper one of the children looks out of the window to see whether the first star can already be seen in the sky. According to Grandfather, at midnight on Christmas Eve the farm animals supposedly speak in human language, and someone in the village is said to have heard it. After supper everyone pulls a straw from under the tablecloth: if it is long, life will be long too. Everyone keeps talking for a long time. The next morning the children look for presents under the Christmas tree."
+       "en": "Our family celebrates Christmas in the countryside, at our grandparents'. My aunt comes too; she has lived abroad for two years now. On Christmas Eve there must be twelve dishes on the table. Before supper one of the children looks out of the window to see whether the first star can already be seen in the sky. According to Grandfather, at midnight on Christmas Eve the farm animals supposedly speak in human language, and someone in the village is said to have heard it. After supper everyone pulls a straw from under the tablecloth: if it is long, life will be long too. We all go on talking for a long time. The next morning the children look for presents under the Christmas tree."
       }
      }
     },

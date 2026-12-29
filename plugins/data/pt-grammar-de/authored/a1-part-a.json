@@ -163,9 +163,9 @@
             "translation": "Kaffee ist gut zum Wachwerden.",
             "focus": "O café",
             "distractors": [
-              "Café",
               "A café",
-              "Os café"
+              "Os café",
+              "As café"
             ],
             "noOrder": true,
             "contrast": false,
@@ -359,7 +359,7 @@
           },
           {
             "id": "a1-indefinite-5",
-            "text": "– O que é que faz na vida? – Sou enfermeira.",
+            "text": "— O que é que faz na vida? — Sou enfermeira.",
             "translation": "– Was machen Sie beruflich? – Ich bin Krankenpflegerin.",
             "focus": "enfermeira",
             "distractors": [
@@ -603,14 +603,14 @@
             ]
           },
           {
-            "id": "a1-adjectives-4",
-            "text": "A Sofia tem duas bicicletas azuis.",
-            "translation": "Sofia hat zwei blaue Fahrräder.",
+            "id": "a1-adjectives-9",
+            "text": "As bicicletas da Sofia são azuis.",
+            "translation": "Sofias Fahrräder sind blau.",
             "focus": "azuis",
             "distractors": [
               "azul",
-              "azuls",
-              "azulas"
+              "azulas",
+              "azuls"
             ],
             "noOrder": false,
             "contrast": false,
@@ -829,7 +829,7 @@
         ],
         "body": [
           "Grob entspricht tu dem deutschen „du“ und o senhor / a senhora dem „Sie“. Zu Freunden, Kindern und Jugendlichen, meist auch in der Familie und oft zu Kollegen sagst du tu, unter jungen Leuten und Gleichaltrigen häufig schon beim Kennenlernen; manche sprechen Eltern und Großeltern aber anders an (siehe unten). Bei tu steht das Verb in der 2. Person Singular und endet im presente (Präsens) auf -s: Tu moras aqui? (Wohnst du hier?) Weil die Endung schon zeigt, dass du die Person duzt, fällt das Pronomen oft weg: Moras aqui? Bietet dir jemand das Du an, hörst du etwa: Podemos tratar-nos por tu (Wir können uns duzen).",
-          "Wenn du jemanden höflich ansprichst, etwa einen Erwachsenen, den du nicht gut kennst, einen älteren Menschen oder jemanden im Geschäft, im Hotel oder auf dem Amt, sagst du o senhor (zu einem Mann) oder a senhora (zu einer Frau). Dazu kommt das Verb in der 3. Person Singular, dieselbe Form wie für ele und ela: O senhor é de cá? (Sind Sie von hier?), A senhora mora aqui perto? (Wohnen Sie hier in der Nähe?). Auch beim deutschen „Sie“ steht das Verb in der 3. Person, allerdings im Plural (Sie wohnen); bei o senhor steht es im Singular (mora). Junge Frauen sprechen Kellner und Verkäufer oft mit a menina an, ebenfalls mit dem Verb in der 3. Person Singular: A menina quer mais alguma coisa? (Möchten Sie noch etwas?) Im Plural ist vocês das normale Wort für jede Gruppe, Freunde wie Fremde, also „ihr“ und „Sie“ zugleich, mit dem Verb in der 3. Person Plural: Vocês são de Lisboa? Sehr höflich, etwa zu einer Gruppe älterer Menschen, sagst du os senhores oder as senhoras: Os senhores falam inglês? Menschen mit Hochschulabschluss, etwa Ärzte oder Anwälte, werden oft mit o senhor doutor oder a senhora doutora angesprochen, auch ohne Promotion: Doutor ist in Portugal kein Titel wie das deutsche „Dr.“, sondern eine höfliche Anrede für Akademiker. Zu einem Anwalt sagst du etwa: O senhor doutor pode ligar-me amanhã? (Können Sie mich morgen anrufen?)",
+          "Wenn du jemanden höflich ansprichst, etwa einen Erwachsenen, den du nicht gut kennst, einen älteren Menschen oder jemanden im Geschäft, im Hotel oder auf dem Amt, sagst du o senhor (zu einem Mann) oder a senhora (zu einer Frau). Dazu kommt das Verb in der 3. Person Singular, dieselbe Form wie für ele und ela: O senhor é de cá? (Sind Sie von hier?), A senhora mora aqui perto? (Wohnen Sie hier in der Nähe?). Auch beim deutschen „Sie“ steht das Verb in der 3. Person, allerdings im Plural (Sie wohnen); bei o senhor steht es im Singular (mora). Junge Frauen werden von Kellnern und Verkäufern oft mit a menina angesprochen, ebenfalls mit dem Verb in der 3. Person Singular: A menina quer mais alguma coisa? (Möchten Sie noch etwas?) Im Plural ist vocês das normale Wort für jede Gruppe, Freunde wie Fremde, also „ihr“ und „Sie“ zugleich, mit dem Verb in der 3. Person Plural: Vocês são de Lisboa? Sehr höflich, etwa zu einer Gruppe älterer Menschen, sagst du os senhores oder as senhoras: Os senhores falam inglês? Menschen mit Hochschulabschluss, etwa Ärzte oder Anwälte, werden oft mit o senhor doutor oder a senhora doutora angesprochen, auch ohne Promotion: Doutor ist in Portugal kein Titel wie das deutsche „Dr.“, sondern eine höfliche Anrede für Akademiker. Zu einem Anwalt sagst du etwa: O senhor doutor pode ligar-me amanhã? (Können Sie mich morgen anrufen?)",
           "Você gibt es auch, ebenfalls mit dem Verb in der 3. Person Singular. Es ist aber kein genaues Gegenstück zum deutschen „Sie“: In Portugal kann você in der direkten Anrede distanziert oder sogar unhöflich klingen, besonders gegenüber älteren Menschen. Deshalb sprechen Portugiesen Menschen, die sie kennen, aber nicht duzen, oft mit dem Namen oder einer Anrede wie Dona oder doutor und dem Verb in der 3. Person Singular an: A Ana quer um café? Das klingt, als würdest du über Ana reden, heißt aber: „Möchten Sie einen Kaffee, Ana?“ Das Verb steht also wie bei o senhor: quer, nicht queres. Der Artikel vor dem Namen ist hier normales europäisches Portugiesisch, nicht umgangssprachlich oder regional wie „die Ana“ im gesprochenen Deutsch.",
           "Ältere Frauen, deren Vornamen du kennst (etwa die Nachbarin), sprichst du mit a Dona und dem Vornamen an: A Dona Maria quer um café? Ältere Männer, die du kennst, sprichst du mit o senhor und dem Vornamen an: O senhor João quer um café? Kennst du den Namen nicht, sagst du einfach o senhor oder a senhora. In vielen Familien spricht man auch Eltern und Großeltern in der 3. Person Singular an: A avó quer um café? (Möchtest du einen Kaffee, Oma?) Im Deutschen kennt man das höchstens scherzhaft (Möchte die Oma noch einen Kaffee?) oder gegenüber kleinen Kindern (Hat der Max Hunger?); im Portugiesischen ist es ganz normal und respektvoll. Sehr oft lässt man die Anrede aber ganz weg und nimmt nur das Verb: Quer um café? (Möchten Sie einen Kaffee?) Die Vorsicht bei você gilt nur für den Singular; im Plural ist vocês ganz normal. In Brasilien ist você das normale Alltagswort für „du“, deshalb hörst du es in brasilianischen Filmen und Liedern ständig. In Portugal nimm lieber tu, o senhor oder a senhora, den Namen oder einfach nur das Verb."
         ],
@@ -1448,7 +1448,7 @@
           },
           {
             "id": "a1-present-ar-5",
-            "text": "A Ana e o Rui ficam em casa hoje.",
+            "text": "Hoje a Ana e o Rui ficam em casa.",
             "translation": "Ana und Rui bleiben heute zu Hause.",
             "focus": "ficam",
             "distractors": [
@@ -1704,8 +1704,8 @@
             "focus": "não mora",
             "distractors": [
               "mora não",
-              "nunca não mora",
-              "não moras"
+              "não moras",
+              "não moro"
             ],
             "noOrder": true,
             "contrast": false,
@@ -1899,7 +1899,7 @@
             "focus": "O que é que",
             "distractors": [
               "O que é",
-              "O que é o"
+              "Que é o que"
             ],
             "noOrder": false,
             "contrast": false,
@@ -1933,7 +1933,7 @@
             "distractors": [
               "Quais",
               "Quem",
-              "O que"
+              "Quantos"
             ],
             "noOrder": true,
             "contrast": false,

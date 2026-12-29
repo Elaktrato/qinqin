@@ -1016,7 +1016,7 @@
          },
          "wrong": [
           {
-           "en": "しじゅう"
+           "en": "よっじゅう"
           },
           {
            "en": "よじゅう"
@@ -2394,7 +2394,7 @@
         },
         {
          "body": {
-          "en": "Other counters change the number's sound. 本 counts long things (pens, bottles): いっぽん, にほん, さんぼん. まい counts flat things (paper, tickets): いちまい, にまい. Age is number + さい, with the same sound changes as 本 (いっさい, はっさい, じゅっさい); はたち (20) is special. 二本 (にほん) sounds just like 日本, Japan.\n\nTo ask how many: いくつ (things), 何人 (なんにん, people), いくら (how much money)."
+          "en": "Some counters change the number's sound, some don't. 本 counts long things (pens, bottles): いっぽん, にほん, さんぼん. まい counts flat things (paper, tickets): いちまい, にまい. Age is number + さい, with the same small っ as in いっぽん (いっさい, はっさい, じゅっさい, but さんさい); はたち (20) is special. 二本 (にほん) sounds just like 日本, Japan.\n\nTo ask how many: いくつ (things), 何人 (なんにん, people), いくら (how much money)."
          },
          "examples": [
           {
@@ -2991,7 +2991,7 @@
       "title": "私の家族",
       "body": "これは私の家族の写真です。父と母と兄と妹がいます。兄は結婚しています。妹はまだ子供です。家族はみんな元気です。",
       "translation": {
-       "en": "This is a photo of my family. In it are my father, my mother, my older brother and my younger sister. My brother is married. My sister is still a child. Everyone in my family is well."
+       "en": "This is a photo of my family. I have a father, a mother, an older brother and a younger sister. My brother is married. My sister is still a child. Everyone in my family is well."
       }
      }
     },
@@ -4128,9 +4128,9 @@
      ],
      "text": {
       "title": "東京に来たばかり",
-      "body": "先月、東京に来たばかりだ。前の町を離れるのは寂しかったが、新しい生活が始まった。今、荷物を部屋に運んでいるところだ。建物は古いが、駅に近くて便利だ。窓から川が見える。",
+      "body": "昨日、東京に来たばかりだ。前の町を離れるのは寂しかったが、新しい生活が始まった。今、荷物を部屋に運んでいるところだ。建物は古いが、駅に近くて便利だ。窓から川が見える。",
       "translation": {
-       "en": "I came to Tokyo just last month. It was sad to leave my old town, but a new life has begun. Right now I'm in the middle of carrying my things into the room. The building is old, but it's close to the station and convenient. I can see a river from the window."
+       "en": "I came to Tokyo just yesterday. It was sad to leave my old town, but a new life has begun. Right now I'm in the middle of carrying my things into the room. The building is old, but it's close to the station and convenient. I can see a river from the window."
       }
      }
     },
@@ -4796,5 +4796,13 @@
     }
    ]
   }
- ]
+ ],
+ "grammarLanguages": {
+  "ja-grammar": {
+   "de": "ja-grammar-de",
+   "hr": "ja-grammar-hr",
+   "zh": "ja-grammar-zh",
+   "ko": "ja-grammar-ko"
+  }
+ }
 }

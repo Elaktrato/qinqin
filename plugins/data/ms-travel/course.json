@@ -21,6 +21,13 @@
    "questions": 0
   }
  },
+ "grammarLanguages": {
+  "ms-grammar": {
+   "de": "ms-grammar-de",
+   "hr": "ms-grammar-hr",
+   "zh": "ms-grammar-zh"
+  }
+ },
  "sections": [
   {
    "id": "tr-arrive",
@@ -367,7 +374,7 @@
        "pages": [
         {
          "body": {
-          "en": "Kuala Lumpur and the towns around it (the Klang Valley) have several rail lines: LRT and MRT (city trains, partly underground), the Monorel (monorail) and KTM Komuter (suburban trains). The KLIA Ekspres runs from the airport to KL Sentral, the main station.\n\nThe easiest ticket is a Touch 'n Go card: a stored-value card (kad) you buy at a station counter or a convenience store. You tap it at the gate when you go in and again when you go out, and the fare is taken off the card. City trains are tren (or just LRT, MRT); kereta api is the KTM and intercity train. When it runs low you top it up (tambah nilai, or simply \"top up\") at a counter or a machine. Many lines also take a contactless bank card. For one trip you can buy a token or a QR ticket at the machine."
+          "en": "Kuala Lumpur and the towns around it (the Klang Valley) have several rail lines: LRT and MRT (city trains, partly underground), the Monorel (monorail) and KTM Komuter (suburban trains). The KLIA Ekspres runs from the airport to KL Sentral, the main station. City trains are tren (or just LRT, MRT); kereta api is the KTM and intercity train.\n\nThe easiest ticket is a Touch 'n Go card: a stored-value card (kad) you buy at a station counter or a convenience store. You tap it at the gate when you go in and again when you go out, and the fare is taken off the card. When it runs low you top it up (tambah nilai, or simply \"top up\") at a counter or a machine. Many lines also take a contactless bank card. For one trip you can buy a token or a QR ticket at the machine."
          },
          "examples": [
           {
@@ -637,12 +644,12 @@
       },
       {
        "tiles": [
-        "Bas",
+        "Pukul",
+        "berapa",
+        "bas",
         "ke",
         "Melaka",
-        "bertolak",
-        "pukul",
-        "berapa?"
+        "bertolak?"
        ],
        "reading": "",
        "translation": {
@@ -1425,7 +1432,7 @@
       "title": "Di kedai mamak",
       "body": "Pelayan: Selamat malam, bos. Nak minum apa?\nSam: Satu teh tarik, kurang manis.\nPelayan: Teh tarik kurang manis. Makan?\nSam: Saya nak roti canai. Ada kari apa?\nPelayan: Ada kari ayam dan kari ikan. Dal pun ada.\nSam: Bagi saya dal. Kari ayam pedas tak?\nPelayan: Pedas sikit.\nSam: Tak apa, dal saja. Satu lagi, nasi lemak ini ada kacang?\nPelayan: Ada kacang tanah. Kenapa?\nSam: Saya alah kacang tanah.\nPelayan: Oh, tak apa. Saya bagi nasi lemak tanpa kacang.\nSam: Terima kasih. Bungkus satu nasi lemak juga, untuk kawan saya.\nPelayan: Boleh.\n(Selepas makan)\nSam: Bang, kira!\nPelayan: Teh tarik, roti canai, dua nasi lemak. Semua lima belas ringgit.\nSam: Ini dua puluh ringgit.\nPelayan: Baki lima ringgit. Terima kasih, bos!",
       "translation": {
-       "en": "Waiter: Good evening, boss. What would you like to drink?\nSam: One teh tarik, less sweet.\nWaiter: Teh tarik, less sweet. Anything to eat?\nSam: I'd like roti canai. What curry is there?\nWaiter: There's chicken curry and fish curry. There's dal too.\nSam: Dal for me. Is the chicken curry spicy?\nWaiter: A little spicy.\nSam: That's fine, just dal. One more thing: does this nasi lemak have nuts?\nWaiter: It has peanuts. Why?\nSam: I'm allergic to peanuts.\nWaiter: Oh, no problem. I'll give you nasi lemak without peanuts.\nSam: Thank you. And one nasi lemak to take away, for my friend.\nWaiter: Sure.\n(After the meal)\nSam: The bill, please!\nWaiter: Teh tarik, roti canai, two nasi lemak. Fifteen ringgit altogether.\nSam: Here's twenty ringgit.\nWaiter: Five ringgit change. Thank you, boss!"
+       "en": "Waiter: Good evening, boss. What would you like to drink?\nSam: One teh tarik, less sweet.\nWaiter: Teh tarik, less sweet. Anything to eat?\nSam: I'd like roti canai. What curry is there?\nWaiter: There's chicken curry and fish curry. There's dal too.\nSam: Dal for me. Is the chicken curry spicy?\nWaiter: A little spicy.\nSam: Never mind, just dal. One more thing: does this nasi lemak have nuts?\nWaiter: It has peanuts. Why?\nSam: I'm allergic to peanuts.\nWaiter: Oh, no problem. I'll give you nasi lemak without peanuts.\nSam: Thank you. And one nasi lemak to take away, for my friend.\nWaiter: Sure.\n(After the meal)\nSam: The bill, please!\nWaiter: Teh tarik, roti canai, two nasi lemak. Fifteen ringgit altogether.\nSam: Here's twenty ringgit.\nWaiter: Five ringgit change. Thank you, boss!"
       }
      },
      "notes": [
@@ -1579,7 +1586,7 @@
        "pages": [
         {
          "body": {
-          "en": "Malays are Muslim, and Malay and mamak food is halal. Chinese restaurants and stalls may serve pork (babi); a halal certificate on the wall or a halal logo shows that the place is halal. A \"No pork\" or \"Pork-free\" sign is not the same as halal certification. You can ask \"Ini halal?\" or \"Ada babi?\". Most Muslim friends will not eat at a place that serves pork, so choose a halal place when you eat together.\n\nPedas is spicy. Sambal, the chilli paste that comes with nasi lemak, can be strong: \"Pedas tak?\" (Is it spicy?), \"Tak nak pedas\" (no chilli, please). For an allergy say \"Saya alah ...\": \"Saya alah kacang\" (I'm allergic to nuts). Kacang covers nuts and beans; peanuts, which come with every nasi lemak, are kacang tanah: \"Saya alah kacang tanah.\" On menus daging alone usually means beef; chicken is ayam and fish is ikan, so a vegetarian says so in full."
+          "en": "Malays are Muslim, and Malay and mamak eateries are normally halal. Chinese restaurants and stalls may serve pork (babi); a halal certificate on the wall or a halal logo shows that the place is halal. A \"No pork\" or \"Pork-free\" sign is not the same as halal certification. You can ask \"Ini halal?\" or \"Ada babi?\". Most Muslim friends will not eat at a place that serves pork, so choose a halal place when you eat together.\n\nPedas is spicy. Sambal, the chilli paste that comes with nasi lemak, can be strong: \"Pedas tak?\" (Is it spicy?), \"Tak nak pedas\" (no chilli, please). For an allergy say \"Saya alah ...\": \"Saya alah kacang\" (I'm allergic to nuts). Kacang covers nuts and beans; peanuts, which come with every nasi lemak, are kacang tanah: \"Saya alah kacang tanah.\" On menus daging alone usually means beef; chicken is ayam and fish is ikan, so a vegetarian says so in full."
          },
          "examples": [
           {
@@ -1840,7 +1847,7 @@
         },
         {
          "body": {
-          "en": "In shopping centres you can pay by card almost everywhere, and many small shops and stalls take QR payments with e-wallet apps. At markets and small stalls, cash (tunai) is still safest. Ask for a receipt with \"Boleh minta resit?\". Malaysia has no general tax refund for tourists on ordinary shopping (the old GST refund ended in 2018); Langkawi and Labuan are duty-free islands. Rules change, so ask in the shop.\n\nFor clothes: saiz (size), kecil (small), sederhana (medium), besar (large). \"Boleh saya cuba?\" asks to try something on, and \"Ada warna lain?\" asks for another colour. Tags show S, M and L, and people say them in English: \"Ada saiz M?\". Clothes are counted with helai: dua helai baju."
+          "en": "In shopping centres you can pay by card almost everywhere, and many small shops and stalls take QR payments with e-wallet apps. At markets and small stalls, cash (tunai) is still safest. Ask for a receipt with \"Boleh minta resit?\". Malaysia has no general tax refund for tourists on ordinary shopping (the old GST refund ended in 2018); Langkawi, Labuan and a few other islands are duty-free. Rules change, so ask in the shop.\n\nFor clothes: saiz (size), kecil (small), sederhana (medium), besar (large). \"Boleh saya cuba?\" asks to try something on, and \"Ada warna lain?\" asks for another colour. Tags show S, M and L, and people say them in English: \"Ada saiz M?\". Clothes are counted with helai: dua helai baju."
          },
          "examples": [
           {
@@ -2286,7 +2293,7 @@
        "pages": [
         {
          "body": {
-          "en": "Visitors are welcome at many mosques (masjid), Chinese temples (tokong) and Hindu temples (kuil). Dress modestly (sopan): cover your shoulders and knees, and at a mosque women also cover their hair. Big mosques that receive tourists lend robes (jubah) and headscarves (tudung) at the entrance, free of charge.\n\nTake your shoes off before you enter a mosque or a Hindu temple; in a Chinese temple, do so only where a sign or a row of shoes tells you. The sign says \"Sila tanggalkan kasut\"; people say \"Buka kasut, ya\". If someone greets you with Assalamualaikum, answer Waalaikumussalam; non-Muslims are usually greeted with Selamat pagi. Mosques close to visitors at prayer times, and on Friday around midday for the main prayer of the week. Speak quietly and do not walk in front of people who are praying."
+          "en": "Visitors are welcome at many mosques (masjid), Chinese temples (tokong) and Hindu temples (kuil). Dress modestly (sopan): cover your shoulders and knees, and at a mosque women also cover their hair. Big mosques that receive tourists lend robes (jubah) and headscarves (tudung) at the entrance, free of charge.\n\nTake your shoes off before you enter a mosque or a Hindu temple; in a Chinese temple, do so only where a sign or a row of shoes tells you. The sign says \"Sila tanggalkan kasut\"; people say \"Buka kasut, ya\". If someone greets you with Assalamualaikum, as mosque staff often do, answer Waalaikumussalam; many people greet non-Muslims with Selamat pagi or Selamat petang instead. Mosques close to visitors at prayer times, and on Friday around midday for the main prayer of the week. Speak quietly and do not walk in front of people who are praying."
          },
          "examples": [
           {
@@ -2473,7 +2480,7 @@
       {
        "word": "pemandu",
        "meaning": {
-        "en": "guide"
+        "en": "guide; driver"
        }
       },
       "masjid",
@@ -3233,9 +3240,9 @@
      ],
      "text": {
       "title": "Di balai polis",
-      "body": "Polis: Selamat petang. Boleh saya bantu?\nDavid: Selamat petang, encik. Saya kecurian. Beg saya diragut.\nPolis: Bila dan di mana?\nDavid: Pagi tadi, lebih kurang pukul sepuluh, di Jalan Petaling.\nPolis: Encik nampak pencuri itu?\nDavid: Ya, dua orang lelaki dengan motosikal. Mereka lari ke arah stesen.\nPolis: Apa yang ada dalam beg itu?\nDavid: Dompet, telefon dan pasport saya. Saya kehilangan semua dokumen saya.\nPolis: Encik cedera?\nDavid: Tidak, saya jatuh, tetapi tidak luka.\nPolis: Baik. Kita buat laporan polis sekarang. Nama encik?\nDavid: David Miller. Saya dari Kanada.\nPolis: Selepas ini, encik perlu pergi ke kedutaan Kanada untuk pasport baharu. Bawa salinan laporan ini.\nDavid: Boleh minta satu salinan lagi untuk insurans?\nPolis: Boleh. Ini nombor laporan encik.",
+      "body": "Polis: Selamat petang. Boleh saya bantu?\nDavid: Selamat petang, encik. Saya kecurian. Beg saya diragut.\nPolis: Bila dan di mana?\nDavid: Pagi tadi, lebih kurang pukul sepuluh, di Jalan Petaling.\nPolis: Encik nampak pencuri itu?\nDavid: Ya, dua orang lelaki dengan motosikal. Mereka lari ke arah stesen.\nPolis: Apa yang ada dalam beg itu?\nDavid: Dompet, telefon dan pasport saya. Saya kehilangan semua dokumen saya.\nPolis: Encik cedera?\nDavid: Tidak, saya jatuh, tetapi tidak luka.\nPolis: Baik. Kita buat laporan polis sekarang. Nama encik?\nDavid: David Miller. Saya dari Amerika Syarikat.\nPolis: Selepas ini, encik perlu pergi ke kedutaan Amerika Syarikat untuk pasport baharu. Bawa salinan laporan ini.\nDavid: Boleh minta satu salinan lagi untuk insurans?\nPolis: Boleh. Ini nombor laporan encik.",
       "translation": {
-       "en": "Police officer: Good afternoon. Can I help you?\nDavid: Good afternoon, sir. I've been robbed. My bag was snatched.\nPolice officer: When and where?\nDavid: This morning, at about ten o'clock, on Jalan Petaling.\nPolice officer: Did you see the thief?\nDavid: Yes, two men on a motorbike. They went off towards the station.\nPolice officer: What was in the bag?\nDavid: My wallet, my phone and my passport. I've lost all my documents.\nPolice officer: Are you injured?\nDavid: No, I fell, but I'm not hurt.\nPolice officer: All right. Let's make a police report now. Your name?\nDavid: David Miller. I'm from Canada.\nPolice officer: After this, you need to go to the Canadian embassy for a new passport. Take a copy of this report.\nDavid: Could I have another copy for my insurance?\nPolice officer: Yes. Here is your report number."
+       "en": "Police officer: Good afternoon. Can I help you?\nDavid: Good afternoon, sir. I've been robbed. My bag was snatched.\nPolice officer: When and where?\nDavid: This morning, at about ten o'clock, on Jalan Petaling.\nPolice officer: Did you see the thief?\nDavid: Yes, two men on a motorbike. They went off towards the station.\nPolice officer: What was in the bag?\nDavid: My wallet, my phone and my passport. I've lost all my documents.\nPolice officer: Are you injured?\nDavid: No, I fell, but I'm not hurt.\nPolice officer: All right. Let's make a police report now. Your name?\nDavid: David Miller. I'm from the United States.\nPolice officer: After this, you need to go to the US embassy for a new passport. Take a copy of this report.\nDavid: Could I have another copy for my insurance?\nPolice officer: Yes. Here is your report number."
       }
      },
      "notes": [
@@ -3345,7 +3352,7 @@
        "pages": [
         {
          "body": {
-          "en": "If you lose something or it is stolen, go to the nearest police station (balai polis) and make a police report (laporan polis). Your insurance needs the report, and so does your embassy (kedutaan) if you need a new passport.\n\nMalay has a neat way to say that something bad happened to you: ke- ... -an around a word. Kehilangan (from hilang, lost) is to suffer a loss: \"Saya kehilangan pasport\" (I've lost my passport: kehilangan already says it was yours). Kecurian (from curi, steal) is to be robbed: \"Saya kecurian\". You can also use the plain verb: \"Dompet saya hilang\" (My wallet is gone), \"Telefon saya dicuri\" (My phone was stolen)."
+          "en": "If you lose something or it is stolen, go to the nearest police station (balai polis) and make a police report (laporan polis). Your insurance needs the report, and so does your embassy (kedutaan) if you need a new passport. Commonwealth countries such as the UK or Australia have a high commission (suruhanjaya tinggi) instead.\n\nMalay has a neat way to say that something bad happened to you: ke- ... -an around a word. Kehilangan (from hilang, lost) is to suffer a loss: \"Saya kehilangan pasport\" (I've lost my passport: kehilangan already says it was yours). Kecurian (from curi, steal) is to be robbed: \"Saya kecurian\". You can also use the plain verb: \"Dompet saya hilang\" (My wallet is gone), \"Telefon saya dicuri\" (My phone was stolen)."
          },
          "examples": [
           {

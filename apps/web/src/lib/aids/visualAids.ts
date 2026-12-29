@@ -5,6 +5,8 @@
 // only on a Japanese word that an installed pitch pack has, a gender colour only on a German noun with an article line,
 // a case colour only in a declension table.
 
+import { profileOf } from '#lib/languages/profiles.ts';
+
 export const AID_KEYS = [
 	'pictures',
 	'toneColors',
@@ -69,4 +71,31 @@ export function readVisualAids(settings: Record<string, unknown> | null | undefi
 /** visualAidPatch: the merge patch (settings contract) that sets one switch. */
 export function visualAidPatch(key: AidKey, on: boolean): Record<string, unknown> {
 	return { [VISUAL_AIDS_KEY]: { [key]: on } };
+}
+
+/** The languages whose declension tables have case rows (German's four cases, Russian's six). */
+const CASE_LANGUAGES: readonly string[] = ['de', 'ru'];
+
+/**
+ * aidsFor: the aids that can show anything in a workspace of `language`, in AID_KEYS order, for Settings to list only
+ * those. Pictures everywhere; tone colours and contour where the language has tones; anatomy, grammar diagrams and
+ * word maps for Han characters; the pitch line for kana; gender colours where nouns have a gender aid; case colours
+ * for declension tables. A language without a profile (or none) lists every aid. The switches of the others stay
+ * stored as they are.
+ */
+export function aidsFor(language: string | null | undefined): readonly AidKey[] {
+	const p = profileOf(language ?? '');
+	if (p.code === '*') return AID_KEYS;
+	const applies: Record<AidKey, boolean> = {
+		pictures: true,
+		toneColors: p.tones,
+		toneContour: p.tones,
+		anatomy: p.script === 'han',
+		grammarDiagrams: p.script === 'han',
+		wordMaps: p.script === 'han',
+		pitchAccent: p.kana,
+		genderColors: p.genderAid !== '',
+		caseColors: CASE_LANGUAGES.includes(p.code)
+	};
+	return AID_KEYS.filter((key) => applies[key]);
 }

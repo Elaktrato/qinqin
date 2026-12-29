@@ -1,0 +1,2193 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Trapassato prossimo: prošlost prije prošlosti",
+			"lesson": {
+				"id": "b1-trapassato-prossimo",
+				"level": "b1",
+				"title": "Trapassato prossimo: prošlost prije prošlosti",
+				"summary": "Trapassato prossimo (avevo finito, ero uscita) stavlja jedan prošli događaj prije drugoga: quando siamo arrivati, il treno era già partito. Tvori se kao passato prossimo, ali s pomoćnim glagolom u imperfettu.",
+				"pattern": [
+					"imperfetto glagola avere ili essere + particip: avevo finito, eri partita, erano usciti",
+					"Quando siamo arrivati, il treno era già partito. (prvo partito, zatim arrivati)",
+					"già, mai, ancora, appena između dvaju dijelova: non avevo mai visto il mare"
+				],
+				"body": [
+					"Trapassato prossimo je passato prossimo pomaknut jedan korak unatrag. Uzmi isti pomoćni glagol koji bi upotrijebio u passatu prossimu, stavi ga u imperfetto i dodaj particip: avevo, avevi, aveva, avevamo, avevate, avevano + finito; ero, eri, era, eravamo, eravate, erano + partito. Sve što znaš o passatu prossimu i dalje vrijedi: većina glagola kretanja prema nekom mjestu ili promjene stanja te svi povratni glagoli idu s essere, a uz essere se particip slaže sa subjektom u rodu i broju (le ragazze erano già uscite, mi ero addormentata). Uz avere se particip slaže samo sa zamjenicom koja stoji ispred njega: l'avevo già vista.",
+					"Rabi ga za događaj koji je već bio završen u nekom prošlom trenutku o kojem govoriš. Quando siamo arrivati alla stazione, il treno era già partito: prvo je otišao vlak, a onda smo mi stigli. Usporedi Quando siamo arrivati, il treno è partito, gdje vlak kreće nakon našeg dolaska, baš u trenutku kad smo stigli. Trapassato kazuje i razlog neke prošle situacije (Ero stanchissima perché la notte prima non avevo dormito), prvi put da se nešto dogodilo (Non avevo mai visto il mare prima di quel viaggio) te ono što je netko rekao ili shvatio o nekom ranijem događaju (Marta mi ha detto che aveva perso le chiavi).",
+					"Kratki prilozi stoje između pomoćnog glagola i participa, kao i u passatu prossimu: avevo già mangiato, non era ancora tornato, non l'avevo mai sentito, ero appena uscito (upravo sam bio izašao). U romanima i povijesnim knjigama naići ćeš i na trapassato remoto, ebbi finito, fu partito, koji se rabi samo u vremenskim rečenicama (nakon appena, dopo che, quando) uz passato remoto u glavnoj rečenici: Dopo che ebbe finito, uscì. Dovoljno je da ga prepoznaš; u govoru ga nitko ne rabi.",
+					"Hrvatski ima pluskvamperfekt (bio sam zaboravio), ali se danas rijetko rabi: redoslijed događaja kod nas obično pokazuju perfekt, svršeni vid i riječi poput „već“ ili „prije toga“. Zato hrvatski govornici lako ostanu u passatu prossimu i kažu Mi sono accorto che ho dimenticato il portafoglio, pa redoslijed događaja postane nejasan. Talijanski ovdje traži trapassato: Mi sono accorto che avevo dimenticato il portafoglio. Pazi i na pomoćni glagol: hrvatski se pluskvamperfekt uvijek tvori s „biti“, a talijanski pomoćni glagol bira kao u passatu prossimu: avevo nuotato i avevo camminato, ali mi era piaciuto i era costato molto."
+				],
+				"examples": [
+					{
+						"id": "b1-trapassato-prossimo-1",
+						"text": "Quando siamo arrivati alla stazione, il treno era già partito.",
+						"translation": "Kad smo stigli na kolodvor, vlak je već bio otišao.",
+						"focus": "era",
+						"distractors": [
+							"aveva",
+							"ha",
+							"fosse"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-trapassato-prossimo-2",
+						"text": "Ero stanchissima perché la notte prima non avevo dormito.",
+						"translation": "Bila sam strašno umorna jer prethodne noći nisam spavala.",
+						"focus": "avevo dormito",
+						"distractors": [
+							"ero dormita",
+							"avevo dormita",
+							"avevo dormire"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-trapassato-prossimo-3",
+						"text": "Marta mi ha detto che aveva perso le chiavi di casa.",
+						"translation": "Marta mi je rekla da je izgubila ključeve od kuće.",
+						"focus": "aveva perso",
+						"distractors": [
+							"era persa",
+							"aveva perdere",
+							"avevo persa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-trapassato-prossimo-4",
+						"text": "Non avevo mai visto il mare prima di quel viaggio.",
+						"reading": "/non aˈvevo ˈmai ˈvisto il ˈmare ˈprima di kwel ˈvjadd͡ʒo/",
+						"translation": "Nikad prije tog putovanja nisam bio vidio more.",
+						"focus": "avevo",
+						"distractors": [
+							"ero",
+							"abbia",
+							"avuto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-trapassato-prossimo-5",
+						"text": "Le ragazze erano già uscite quando ho chiamato.",
+						"translation": "Djevojke su već bile izašle kad sam nazvao.",
+						"focus": "uscite",
+						"distractors": [
+							"uscito",
+							"uscita",
+							"usciti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-trapassato-prossimo-6",
+						"text": "Mi sono accorto che avevo dimenticato il portafoglio a casa.",
+						"translation": "Shvatio sam da sam novčanik zaboravio kod kuće.",
+						"focus": "avevo dimenticato",
+						"distractors": [
+							"ero dimenticato",
+							"avevo dimenticata",
+							"avevo dimenticare"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-trapassato-prossimo-7",
+						"text": "Avevo già letto quel libro, quindi non l'ho comprato.",
+						"translation": "Tu sam knjigu već bio pročitao, pa je nisam kupio.",
+						"focus": "già",
+						"distractors": [
+							"mai",
+							"ancora",
+							"niente"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Passato remoto: kako ga prepoznati i kada ga Talijani rabe",
+			"lesson": {
+				"id": "b1-passato-remoto",
+				"level": "b1",
+				"title": "Passato remoto: prepoznati ga u knjigama i na jugu",
+				"summary": "Passato remoto (parlò, fu, nacque) pripovijeda završene događaje u povijesti, romanima i bajkama. U svakodnevnom govoru većina Talijana rabi passato prossimo; na jugu ljudi passato remoto rabe i u govoru.",
+				"pattern": [
+					"-are: parlai, parlasti, parlò, parlammo, parlaste, parlarono",
+					"-ere: credei (credetti), credé (credette), crederono (credettero) / -ire: partii, partì, partirono",
+					"nepravilni u 1., 3. i 6. licu: ebbi, ebbe, ebbero; feci, fece, fecero; nacqui, nacque, nacquero"
+				],
+				"body": [
+					"Passato remoto je vrijeme pisanih priča. Pravilni glagoli dodaju -ai, -asti, -ò, -ammo, -aste, -arono (-are), -ei, -esti, -é, -emmo, -este, -erono (-ere, mnogi i -etti, -ette, -ettero: credetti, credette) te -ii, -isti, -ì, -immo, -iste, -irono (-ire). Mnogi česti glagoli su nepravilni, ali gotovo uvijek u ista tri lica, io, lui/lei i loro, dok su ostala lica pravilna: ebbi, avesti, ebbe, avemmo, aveste, ebbero. Nauči oblik za io i ostalo slijedi: feci (fece, fecero), dissi (disse, dissero), vidi, venni, volli, presi, misi, scrissi, lessi, scelsi, nacqui, diedi, stetti. Essere je nepravilan u svim licima: fui, fosti, fu, fummo, foste, furono.",
+					"Gdje ćeš ga sresti: u povijesti (Dante nacque a Firenze nel 1265; Nel 1946 gli italiani scelsero la repubblica), u biografijama, u novinskim tekstovima o prošlosti te u svakom romanu i bajci (C'era una volta un re... Il principe salì sul cavallo e partì). Primijeti da imperfetto zadržava svoju ulogu pozadine i opisa: C'era una volta, era un periodo difficile. Vrijeme mijenjaju samo događaji. Po ulozi podsjeća na hrvatski aorist (dođe, reče, ode), koji također živi ponajprije u pripovijedanju i pisanom jeziku.",
+					"U govoru slika ovisi o regiji. Na sjeveru je passato remoto praktički nestao iz razgovora: ieri ho visto un film. U Toskani govornici rabe oba vremena, passato remoto za događaje koje doživljavaju kao daleke. U velikom dijelu juga, na Siciliji, u Kalabriji ili Apuliji, mnogi rabe passato remoto za svaki završeni događaj, čak i uz ieri: Ieri andai al mare. To je regionalna uporaba. Ti svakodnevne priče pričaj u passatu prossimu, a passato remoto čuvaj za pisanje, povijest i čitanje.",
+					"Pazi na naglasak. U pravilnom obliku za loro on pada na samoglasnik ispred -rono: parlàrono, arrivàrono, finìrono, credérono, a ne kao u prezentu pàrlano. Nepravilni oblici za loro naglašavaju osnovu: èbbero, fécero, dìssero. Oblici na -ò, -é, -ì imaju naglasni znak koji mijenja značenje: parlo znači „govorim“, a parlò „govorio je“. Učenici često ne prepoznaju nepravilne oblike kao što su fu (essere), fece (fare) ili ebbe (avere), pa ih treba učiti kao riječi. Usporedba s aoristom pomaže pri čitanju, ali u talijanskom razgovoru posao hrvatskog perfekta obavljaju ero, avevo i sono stato, a ne fui i ebbi."
+				],
+				"examples": [
+					{
+						"id": "b1-passato-remoto-1",
+						"text": "Dante nacque a Firenze nel 1265.",
+						"translation": "Dante se rodio u Firenci 1265. godine.",
+						"focus": "nacque",
+						"distractors": [
+							"naque",
+							"nascè",
+							"nascì"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-2",
+						"text": "Il principe salì sul cavallo e partì.",
+						"translation": "Princ se popeo na konja i odjahao.",
+						"focus": "partì",
+						"distractors": [
+							"partò",
+							"partiò",
+							"partette"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-3",
+						"text": "Quando lo vide, capì subito che qualcosa non andava.",
+						"translation": "Kad ga je ugledao, odmah je shvatio da nešto nije u redu.",
+						"focus": "vide",
+						"distractors": [
+							"vedì",
+							"vise",
+							"vedò"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-4",
+						"text": "Gli invitati arrivarono tardi e mangiarono in silenzio.",
+						"reading": "/ʎi inviˈtati arriˈvarono ˈtardi e manˈd͡ʒarono in siˈlɛnt͡sjo/",
+						"translation": "Uzvanici su stigli kasno i jeli u tišini.",
+						"focus": "arrivarono",
+						"distractors": [
+							"arrivorono",
+							"arrivarano",
+							"arrivettero"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-5",
+						"text": "Nel 1946 gli italiani scelsero la repubblica.",
+						"translation": "Talijani su 1946. izabrali republiku.",
+						"focus": "scelsero",
+						"distractors": [
+							"scegliettero",
+							"scelserono",
+							"sceglirono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-6",
+						"text": "Ieri sera ho visto un film bellissimo.",
+						"translation": "Sinoć sam gledao prekrasan film.",
+						"focus": "ho visto",
+						"distractors": [
+							"ho vista",
+							"ho vedere",
+							"sono visto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-7",
+						"text": "Fu un periodo difficile, ma ebbero il coraggio di ricominciare.",
+						"translation": "Bilo je to teško razdoblje, ali imali su hrabrosti početi iznova.",
+						"focus": "ebbero",
+						"distractors": [
+							"ebberono",
+							"averono",
+							"abbero"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-8",
+						"text": "Mi dissero che era tutto pronto.",
+						"translation": "Rekli su mi da je sve spremno.",
+						"focus": "dissero",
+						"distractors": [
+							"dicerono",
+							"disserono",
+							"dicettero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Gerund: stare + gerund u prošlosti, gerund za način i vrijeme",
+			"lesson": {
+				"id": "b1-gerund-periphrases",
+				"level": "b1",
+				"title": "Gerund: stavo facendo, stavo per i sbagliando s'impara",
+				"summary": "Stavo facendo je radnja koja je bila u tijeku u prošlosti i koju prekida druga; stavo per fare znači „upravo sam se spremao nešto učiniti“. Sam gerund kazuje kako (tako što), kada (dok) ili zašto: sbagliando s'impara, essendo stanco.",
+				"pattern": [
+					"imperfetto glagola stare + gerund: stavo uscendo quando ha squillato il telefono",
+					"stare per + infinitiv: stavamo per partire (upravo smo trebali krenuti)",
+					"sam gerund, isti subjekt: imparo guardando film / tornando a casa, ho incontrato Luca"
+				],
+				"body": [
+					"Gerund završava na -ando kod glagola na -are, a na -endo kod ostalih: parlando, leggendo, partendo, finendo. Neki uzimaju staru osnovu, onu iz imperfetta: facendo, dicendo, bevendo. Sto facendo već rabiš za ono što se događa sada. U prošlosti ista konstrukcija stoji u imperfettu, za radnju koja je bila u tijeku kad se dogodilo nešto drugo: Stavo uscendo di casa quando ha squillato il telefono. Hrvatski za to jednostavno uzima nesvršeni vid (upravo sam izlazio), a talijanski stavo uscendo. Ta konstrukcija ne može u passato prossimo: za završeno vremensko razdoblje talijanski rabi obični passato prossimo, Ieri ho studiato tutto il pomeriggio, nikad sono stato studiando. Glagoli stanja kao sapere, avere ili essere uopće ne dolaze sa stare + gerund.",
+					"Stare per + infinitiv znači „upravo se spremati nešto učiniti“, radnja samo što se nije dogodila: Stavamo per partire quando ha cominciato a piovere; Sto per uscire, ti richiamo dopo. U Rimu i velikom dijelu središnje Italije čut ćeš stare a + infinitiv za radnju u tijeku, sto a mangià umjesto sto mangiando; to je regionalno, zato se drži stare + gerund.",
+					"Sam gerund zamjenjuje cijelu zavisnu rečenicu, a subjekt mu je subjekt glavnog glagola. Kazuje kako se nešto radi, gdje hrvatski kaže „tako što“ ili rabi glagolski prilog sadašnji: Ho imparato l'italiano guardando film in lingua originale (gledajući filmove), i poslovica Sbagliando s'impara (na greškama se uči). Kazuje kada, gdje hrvatski kaže „dok“ ili „na putu“: Tornando a casa, ho incontrato Luca. I daje razlog: Essendo stanco, sono rimasto a casa. Zamjenice se dodaju na kraj: Ascoltandolo parlare, ho capito che era nervoso; uz stare mogu stajati ispred ili na kraju, lo stavo guardando ili stavo guardandolo.",
+					"Talijanski gerund dobro odgovara hrvatskom glagolskom prilogu sadašnjem (gledajući, vraćajući se), i kao kod nas subjekt mu je subjekt glavne rečenice: L'ho visto uscendo znači „vidio sam ga dok sam ja izlazio“, a ne „dok je on izlazio“. Razlika je u tome što ga talijanski rabi mnogo češće, i u običnom govoru, gdje hrvatski radije kaže „dok“ ili „tako što“; veznik pritom ne treba: Sbagliando s'impara. Ne stavljaj ga ondje gdje talijanski traži infinitiv: „volim plivati“ je mi piace nuotare, „prije odlaska“ je prima di partire, „hvala što si došao“ je grazie di essere venuto. Sto andando ne izriče ni budućnost: „idem sutra“ je vado domani."
+				],
+				"examples": [
+					{
+						"id": "b1-gerund-periphrases-1",
+						"text": "Stavo uscendo di casa quando ha squillato il telefono.",
+						"translation": "Upravo sam izlazio iz kuće kad je zazvonio telefon.",
+						"focus": "Stavo uscendo",
+						"distractors": [
+							"Sono stato uscendo",
+							"Stavo uscito",
+							"Sto uscendo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-2",
+						"text": "Sbagliando s'impara.",
+						"translation": "Na greškama se uči.",
+						"focus": "Sbagliando",
+						"distractors": [
+							"Sbagliato",
+							"Sbagliare",
+							"Sbaglando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-3",
+						"text": "Ho imparato l'italiano guardando film in lingua originale.",
+						"translation": "Naučio sam talijanski gledajući filmove na izvornom jeziku.",
+						"focus": "guardando",
+						"distractors": [
+							"guardare",
+							"guardato",
+							"guardendo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-4",
+						"text": "Ieri ho studiato tutto il pomeriggio.",
+						"translation": "Jučer sam cijelo poslijepodne učio.",
+						"focus": "ho studiato",
+						"distractors": [
+							"sono stato studiando",
+							"stavo studiato",
+							"ho stato studiando"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-5",
+						"text": "Essendo stanco, sono rimasto a casa.",
+						"translation": "Budući da sam bio umoran, ostao sam kod kuće.",
+						"focus": "Essendo",
+						"distractors": [
+							"Essente",
+							"Essere",
+							"Essuto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-6",
+						"text": "Tornando a casa, ho incontrato Luca.",
+						"reading": "/torˈnando a ˈkasa ɔ iŋkonˈtrato ˈluka/",
+						"translation": "Vraćajući se kući, sreo sam Lucu.",
+						"focus": "Tornando",
+						"distractors": [
+							"Tornare",
+							"Tornendo",
+							"Tornante"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-7",
+						"text": "Stavamo per partire quando ha cominciato a piovere.",
+						"translation": "Upravo smo trebali krenuti kad je počela kiša.",
+						"focus": "per",
+						"distractors": [
+							"di",
+							"da",
+							"che"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-8",
+						"text": "Ascoltandolo parlare, ho capito che era nervoso.",
+						"translation": "Slušajući ga kako govori, shvatio sam da je nervozan.",
+						"focus": "Ascoltandolo",
+						"distractors": [
+							"Lo ascoltando",
+							"Ascoltandogli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Futuro anteriore: nakon nečega i pretpostavka o prošlosti",
+			"lesson": {
+				"id": "b1-futuro-anteriore",
+				"level": "b1",
+				"title": "Futuro anteriore: quando avrai finito i sarà uscito",
+				"summary": "Futuro anteriore (avrò finito, sarà uscito) izriče budući događaj završen prije nekog drugog, quando avrai finito, i pretpostavku o prošlosti: non risponde, sarà già uscito.",
+				"pattern": [
+					"futuro glagola avere ili essere + particip: avrò finito, sarai arrivata, saranno usciti",
+					"quando, appena, dopo che + futuro anteriore, zatim futuro: appena sarò arrivata, ti scriverò",
+					"pretpostavka: sarà a casa (sada) / sarà uscito (u prošlosti) / avrà avuto ottant'anni"
+				],
+				"body": [
+					"Futuro anteriore se tvori kao passato prossimo, s pomoćnim glagolom u futuru: avrò, avrai, avrà, avremo, avrete, avranno + finito; sarò, sarai, sarà, saremo, sarete, saranno + partito, sa slaganjem koje poznaješ uz essere. Prva mu je uloga buduća radnja koja će biti završena prije neke druge buduće radnje, obično nakon quando, appena (čim) i dopo che: Quando avrai finito i compiti, potrai uscire; Appena sarò arrivata a Roma, ti scriverò. Ovdje ti hrvatski pomaže: to je mjesto našeg futura drugog: „kad budeš završio“, „čim budem stigla“. S entro izriče rok: Entro venerdì avremo finito il lavoro.",
+					"U opuštenom govoru mnogi Talijani pojednostavnjuju i kažu quando finisci, chiamami ili appena arrivo, ti scrivo, s prezentom, kao što i mi kažemo „kad završiš, javi se“. To je normalno i ispravno; futuro anteriore je njegovanija inačica i ona koju ćeš čitati. Čut ćeš i passato prossimo, quando hai finito, chiamami; čest je u govoru, ali u pisanju zadrži futuro anteriore.",
+					"Druga mu je uloga vrlo česta u razgovoru: pretpostavka o prošlosti. Kao što futuro izriče pretpostavku o sadašnjosti (Sarà a casa, a quest'ora: sad je valjda kod kuće), futuro anteriore izriče pretpostavku o nečemu što se već dogodilo: Non risponde al telefono: sarà già uscito (sigurno je već izašao); Quando l'ho conosciuto, avrà avuto più di ottant'anni. Tako Talijani i naglas razmišljaju: Dove avrò messo gli occhiali? (Gdje li sam stavio naočale?) Deve essere uscito kaže otprilike isto, i oba su oblika česta u govoru.",
+					"Hrvatski futur drugi ne izriče pretpostavku: sarà uscito se ne prevodi s „budem izašao“, nego sa „sigurno je izašao“, „mora da je izašao“ ili „bit će da je izašao“. Zato hrvatski govornici ovaj oblik lako izbjegavaju i svaki put posežu za dovere; a sarà uscito je barem jednako čest, pa ga nemoj izbjegavati. S druge strane, nakon quando i appena za budućnost u pisanju ne stavljaj passato prossimo (quando hai finito), nego futuro anteriore, kao što i na hrvatskom pišeš „kad budeš završio“. U oba slučaja zadrži pomoćni glagol iz passata prossima: sarà uscito, avrà mangiato."
+				],
+				"examples": [
+					{
+						"id": "b1-futuro-anteriore-1",
+						"text": "Quando avrai finito i compiti, potrai uscire.",
+						"translation": "Kad budeš završio zadaću, moći ćeš izaći.",
+						"focus": "avrai finito",
+						"distractors": [
+							"sarai finito",
+							"avrai finita",
+							"avrai finire"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-anteriore-2",
+						"text": "Non risponde al telefono: sarà già uscito.",
+						"translation": "Ne javlja se na telefon: sigurno je već izašao.",
+						"focus": "sarà",
+						"distractors": [
+							"avrà",
+							"sia",
+							"è stato"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-anteriore-3",
+						"text": "Dove avrò messo gli occhiali?",
+						"translation": "Gdje li sam stavio naočale?",
+						"focus": "avrò messo",
+						"distractors": [
+							"sarò messo",
+							"avrò mettuto",
+							"avrò messi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-anteriore-4",
+						"text": "Appena sarò arrivata a Roma, ti scriverò.",
+						"translation": "Čim budem stigla u Rim, pisat ću ti.",
+						"focus": "sarò arrivata",
+						"distractors": [
+							"avrò arrivata",
+							"avrò arrivato",
+							"sarò arrivare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-anteriore-5",
+						"text": "Sarà a casa, a quest'ora.",
+						"reading": "/saˈra a ˈkasa a kwesˈtora/",
+						"translation": "U ovo je doba sigurno kod kuće.",
+						"focus": "Sarà",
+						"distractors": [
+							"Sia",
+							"Sarrà",
+							"Avrà"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-anteriore-6",
+						"text": "Quando l'ho conosciuto, avrà avuto più di ottant'anni.",
+						"translation": "Kad sam ga upoznao, imao je valjda više od osamdeset godina.",
+						"focus": "avrà avuto",
+						"distractors": [
+							"sarà avuto",
+							"avrà stato",
+							"avrà avere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-anteriore-7",
+						"text": "Entro venerdì avremo finito il lavoro.",
+						"translation": "Do petka ćemo završiti posao.",
+						"focus": "avremo finito",
+						"distractors": [
+							"saremo finiti",
+							"avremo finire",
+							"avessimo finito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Condizionale passato: žaljenje i budućnost u prošlosti",
+			"lesson": {
+				"id": "b1-condizionale-passato",
+				"level": "b1",
+				"title": "Condizionale passato: avrei voluto i ha detto che sarebbe venuto",
+				"summary": "Condizionale passato (avrei fatto, sarei venuto) kazuje što bi se bilo dogodilo ili što je trebalo učiniti. Talijanski ga rabi i za budućnost gledanu iz prošlosti: ha detto che sarebbe venuto, gdje hrvatski kaže „rekao je da će doći“.",
+				"pattern": [
+					"condizionale glagola avere ili essere + particip: avrei voluto, saresti venuta, avrebbero vinto",
+					"žaljenje i prijekor: avrei voluto, avrei potuto, avresti dovuto dirmelo",
+					"budućnost u prošlosti: Marco ha detto che sarebbe venuto (ne verrebbe)"
+				],
+				"body": [
+					"Stavi pomoćni glagol u condizionale i dodaj particip: avrei, avresti, avrebbe, avremmo, avreste, avrebbero + fatto; sarei, saresti, sarebbe, saremmo, sareste, sarebbero + venuto, uz uobičajeno slaganje. Kazuje što bi se bilo dogodilo, a nije: Al tuo posto, avrei accettato subito; Sarei venuto volentieri, ma avevo la febbre. Odgovara hrvatskom kondicionalu prošlom (bio bih došao), koji se u govoru obično zamjenjuje kondicionalom prvim (došao bih); talijanski ovdje nema izbora i traži prošli oblik. S modalnim glagolima izriče žaljenje i prijekor: Avrei voluto studiare medicina (rado bih bio studirao); Avrei potuto aiutarti (mogao sam ti pomoći); Avresti dovuto dirmelo prima! (trebao si mi to reći).",
+					"Njegova druga uloga iznenadi svakoga tko uči talijanski: to je budućnost gledana iz nekog prošlog trenutka. Marco ha detto che sarebbe venuto alla festa; Ero sicura che avrebbero vinto loro. Hrvatski ovdje zadržava futur (rekao je da će doći, bila sam sigurna da će pobijediti), a standardni talijanski uzima condizionale passato, čak i ako se zabava još nije održala: Ieri mi ha detto che domani sarebbe passato. U govoru ćeš čuti i imperfetto, ha detto che veniva, što je neformalno, ali često.",
+					"Novine ga rabe za vijest koja nije potvrđena: Secondo i giornali, il ladro sarebbe fuggito in Svizzera (lopov je navodno pobjegao). Glagolski oblik drži novinara na distanci od tvrdnje; hrvatski za to dodaje „navodno“. Pogodbene rečenice koje idu s njim (se avessi saputo, sarei venuto) dolaze kasnije, s congiuntivom trapassato.",
+					"Hrvatski govornici ovdje najčešće griješe tako što „rekao je da će doći“ prevode doslovno, ha detto che verrà, ili posegnu za jednostavnim kondicionalom, ha detto che verrebbe. Verrebbe je pogrešno, a verrà ide samo ako je dolazak i sada još pred nama; sigurni izbor je sarebbe venuto, pa ga uvježbavaj dok ne dođe samo od sebe. Druga zamka su „trebao si reći“ i „mogao sam učiniti“: dovresti avere detto na talijanskom je samo pretpostavka (dovresti averlo già ricevuto, „trebao bi ga već imati“), a za prijekor talijanski u prošlost stavlja sam modalni glagol: avresti dovuto dire, avrei potuto fare. Pomoćni se glagol obično ravna prema infinitivu: avrei dovuto studiare, ali sarei dovuto partire. Avere ili essere biraj kao u passatu prossimu: avrei camminato, ali mi sarebbe piaciuto."
+				],
+				"examples": [
+					{
+						"id": "b1-condizionale-passato-1",
+						"text": "Avrei voluto studiare medicina, ma non ho superato il test d'ingresso.",
+						"translation": "Htio sam studirati medicinu, ali nisam prošao prijemni ispit.",
+						"focus": "Avrei voluto",
+						"distractors": [
+							"Vorrei avuto",
+							"Avrei volere",
+							"Sarei voluto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-condizionale-passato-2",
+						"text": "Avresti dovuto dirmelo prima!",
+						"translation": "Trebao si mi to reći prije!",
+						"focus": "Avresti dovuto",
+						"distractors": [
+							"Dovresti avere",
+							"Avresti dovere",
+							"Saresti dovuto"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-condizionale-passato-3",
+						"text": "Sarei venuto volentieri, ma avevo la febbre.",
+						"translation": "Rado bih bio došao, ali imao sam temperaturu.",
+						"focus": "Sarei venuto",
+						"distractors": [
+							"Avrei venuto",
+							"Verrei stato",
+							"Sarei venire"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-condizionale-passato-4",
+						"text": "Marco ha detto che sarebbe venuto alla festa.",
+						"reading": "/ˈmarko a ˈdetto ke saˈrɛbbe veˈnuto alla ˈfɛsta/",
+						"translation": "Marco je rekao da će doći na zabavu.",
+						"focus": "sarebbe venuto",
+						"distractors": [
+							"verrebbe",
+							"avrebbe venuto",
+							"sarebbe venire"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-condizionale-passato-5",
+						"text": "Ero sicura che avrebbero vinto loro.",
+						"translation": "Bila sam sigurna da će oni pobijediti.",
+						"focus": "avrebbero vinto",
+						"distractors": [
+							"vincerebbero",
+							"sarebbero vinti",
+							"avrebbero vincere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-condizionale-passato-6",
+						"text": "Al tuo posto, avrei accettato subito.",
+						"translation": "Ja bih na tvom mjestu odmah prihvatio.",
+						"focus": "avrei accettato",
+						"distractors": [
+							"avrei accettare",
+							"sarei accettato",
+							"accetterei avuto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-condizionale-passato-7",
+						"text": "Secondo i giornali, il ladro sarebbe fuggito in Svizzera.",
+						"translation": "Prema pisanju novina, lopov je navodno pobjegao u Švicarsku.",
+						"focus": "sarebbe fuggito",
+						"distractors": [
+							"avrebbe fuggito",
+							"sarebbe fuggire",
+							"sarebbe fuggita"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Congiuntivo presente: oblici",
+			"lesson": {
+				"id": "b1-subjunctive-present-forms",
+				"level": "b1",
+				"title": "Congiuntivo presente: oblici",
+				"summary": "Congiuntivo presente zamjenjuje samoglasnike: glagoli na -are dobivaju -i (parli), glagoli na -ere i -ire dobivaju -a (prenda, parta, finisca). Nepravilni glagoli polaze od oblika za io u prezentu: faccio, faccia; vengo, venga.",
+				"pattern": [
+					"parlare: parli, parli, parli, parliamo, parliate, parlino",
+					"prendere: prenda, prenda, prenda, prendiamo, prendiate, prendano / finire: finisca, finiscano",
+					"essere sia, avere abbia, andare vada, fare faccia, stare stia, dare dia, sapere sappia"
+				],
+				"body": [
+					"Congiuntivo je glagolski način koji talijanski rabi nakon glagola mišljenja, želje i osjećaja te nakon nekih veznika; sljedeće lekcije pokazuju gdje. Hrvatski nema takav način: kažemo „mislim da govori“ i „želim da dođeš“, s običnim prezentom, pa congiuntivo treba učiti kao nešto novo. Najprije oblici. Kod pravilnih glagola uzmi osnovu i zamijeni samoglasnik iz prezenta: glagoli na -are dobivaju -i, ostali -a. Parlare: che io parli, che tu parli, che lui parli, che noi parliamo, che voi parliate, che loro parlino. Prendere: prenda, prenda, prenda, prendiamo, prendiate, prendano. Partire: parta, partiamo, partiate, partano. Glagoli s -isc- zadržavaju -isc- ondje gdje ga ima i prezent: finisca, finiamo, finiate, finiscano.",
+					"Tri stvari olakšavaju učenje tih oblika. Sva tri lica jednine jednaka su, pa dodaj subjekt kad nije jasan: è meglio che tu prenda un taxi. Oblik za noi jednak je onome u prezentu (che andiamo, che parliamo). Oblik za voi uvijek završava na -iate. Pravopis slijedi izgovor: cercare daje cerchi, pagare paghi, paghino; mangiare daje mangi, a studiare studi, s jednim i.",
+					"Većina nepravilnih glagola gradi congiuntivo na obliku za io u prezentu: faccio, che faccia; vengo, venga; dico, dica; esco, esca; bevo, beva; posso, possa; voglio, voglia; devo, debba; piaccio, piaccia; rimango, rimanga. Oblici za noi i voi dolaze od osnove oblika za noi u prezentu: facciamo, facciate; veniamo, veniate. Šest glagola jednostavno naučiš napamet: essere (sia, siamo, siate, siano), avere (abbia, abbiamo, abbiate, abbiano), andare (vada, andiamo, andiate, vadano), stare (stia), dare (dia) i sapere (sappia).",
+					"Nemoj se obeshrabriti ako čuješ Talijane kako kažu che io vadi, che lui abbi ili che tu venghi: ti su pučki oblici pogrešni u standardnom talijanskom i nastavnici ih ispravljaju. Budući da hrvatski nakon „da“ redovito ima običan indikativ, hrvatski govornici lako zadrže indikativ (penso che parla). Nauči oblike zajedno s che ispred, che io sia, che tu abbia, kao cjelinu."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-present-forms-1",
+						"text": "Penso che Luca parli bene il tedesco.",
+						"translation": "Mislim da Luca dobro govori njemački.",
+						"focus": "parli",
+						"distractors": [
+							"parle",
+							"parlia",
+							"parlo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-2",
+						"text": "È meglio che tu prenda un taxi.",
+						"translation": "Bolje da uzmeš taksi.",
+						"focus": "prenda",
+						"distractors": [
+							"prende",
+							"prendia",
+							"prendessi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-3",
+						"text": "Voglio che i bambini finiscano i compiti prima di cena.",
+						"translation": "Želim da djeca napišu zadaću prije večere.",
+						"focus": "finiscano",
+						"distractors": [
+							"finino",
+							"finiscono",
+							"finischino"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-4",
+						"text": "Spero che tu abbia ragione.",
+						"reading": "/ˈspɛro ke tu ˈabbja raˈd͡ʒone/",
+						"translation": "Nadam se da si u pravu.",
+						"focus": "abbia",
+						"distractors": [
+							"abbi",
+							"avi",
+							"abbii"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-5",
+						"text": "Bisogna che andiamo subito.",
+						"translation": "Moramo odmah ići.",
+						"focus": "andiamo",
+						"distractors": [
+							"vadiamo",
+							"andiammo",
+							"andassimo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-6",
+						"text": "Non credo che sia una buona idea.",
+						"translation": "Mislim da to nije dobra ideja.",
+						"focus": "sia",
+						"distractors": [
+							"sii",
+							"sie",
+							"esse"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-7",
+						"text": "Il professore vuole che facciate attenzione.",
+						"translation": "Profesor želi da budete pažljivi.",
+						"focus": "facciate",
+						"distractors": [
+							"faciate",
+							"facete",
+							"faccete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-8",
+						"text": "Mi sembra strano che non paghino mai il conto.",
+						"translation": "Čudno mi je što nikad ne plate račun.",
+						"focus": "paghino",
+						"distractors": [
+							"pagino",
+							"paghano",
+							"pagini"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Congiuntivo: mišljenje i uvjerenje",
+			"lesson": {
+				"id": "b1-subjunctive-opinion",
+				"level": "b1",
+				"title": "Congiuntivo nakon mišljenja: penso che, credo che, mi sembra che",
+				"summary": "Glagoli koji izriču mišljenje ili uvjerenje traže congiuntivo: penso che abbia ragione, mi sembra che sia tardi. Secondo me ide s indikativom, a uz isti subjekt talijanski radije kaže penso di + infinitiv.",
+				"pattern": [
+					"penso, credo, immagino, suppongo che + congiuntivo: credo che sia vero",
+					"mi sembra, mi pare, ho l'impressione, non sono sicuro che + congiuntivo",
+					"secondo me, per me + indicativo / isti subjekt: penso di avere ragione"
+				],
+				"body": [
+					"Kad nešto iznosiš kao svoje mišljenje, uvjerenje ili dojam, a ne kao činjenicu, talijanski glagol nakon che stavlja u congiuntivo: Penso che Giulia abbia ragione; Credo che sia una buona idea; Mi sembra che il treno sia in ritardo; Immagino che siate stanchi dopo il viaggio; Ho l'impressione che non ci dica la verità. Isto vrijedi za pitanja o nečijem mišljenju, Credi che domani piova?, i za sumnju: Non sono sicuro che Paolo venga stasera; Dubito che sia vero.",
+					"Secondo me i per me također izriču mišljenje, ali nisu glagoli i ne uvode che: glagol je u indikativu. Secondo me, questo ristorante è troppo caro. Ako počneš s penso che, prijeđi na congiuntivo: Penso che questo ristorante sia troppo caro. Za budući događaj nakon penso che i credo che standardan je i futuro: Credo che domani pioverà jednako je ispravno kao Credo che domani piova.",
+					"Kad je subjekt u oba dijela isti, talijanski radije rabi di + infinitiv: Penso di avere ragione (mislim da sam u pravu), Credo di aver capito, Mi sembra di conoscerlo. Hrvatski i ovdje kaže „da“ + prezent, ali Penso che io abbia ragione na talijanskom zvuči teško i neobično. Mi sembra di + infinitiv rabi se kad je osoba iz mi subjekt drugog glagola: mi sembra di sognare.",
+					"Hrvatski ovdje ima običan prezent: „mislim da je u pravu“. Zato učenici pišu penso che ha ragione. To ćeš čuti i u opuštenom govoru, ali u pisanju, na poslu i na svakom ispitu to se računa kao pogreška; lekcija o indikativu i congiuntivu vraća se na to. Jednako je česta obrnuta pogreška: kad nauče pravilo, učenici stavljaju congiuntivo i uz secondo me i uz sono sicuro che. Zapamti: congiuntivo pokreće glagol mišljenja, a ne sama ideja mišljenja."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-opinion-1",
+						"text": "Penso che Giulia abbia ragione.",
+						"translation": "Mislim da je Giulia u pravu.",
+						"focus": "abbia",
+						"distractors": [
+							"abbi",
+							"avia",
+							"abbiamo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-2",
+						"text": "Secondo me, questo ristorante è troppo caro.",
+						"translation": "Po mom mišljenju, ovaj je restoran preskup.",
+						"focus": "è",
+						"distractors": [
+							"sia",
+							"essere",
+							"sii"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-3",
+						"text": "Mi sembra che il treno sia in ritardo.",
+						"translation": "Čini mi se da vlak kasni.",
+						"focus": "sia",
+						"distractors": [
+							"sii",
+							"sie",
+							"siano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-4",
+						"text": "Credi che domani piova?",
+						"reading": "/ˈkredi ke doˈmani ˈpjɔva/",
+						"translation": "Misliš li da će sutra padati kiša?",
+						"focus": "piova",
+						"distractors": [
+							"piovi",
+							"piovia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-5",
+						"text": "Non sono sicuro che Paolo venga stasera.",
+						"translation": "Nisam siguran da Paolo dolazi večeras.",
+						"focus": "venga",
+						"distractors": [
+							"vienga",
+							"venghi",
+							"vena"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-6",
+						"text": "Penso di avere ragione.",
+						"translation": "Mislim da sam u pravu.",
+						"focus": "di",
+						"distractors": [
+							"che",
+							"per",
+							"da"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-7",
+						"text": "Immagino che siate stanchi dopo il viaggio.",
+						"translation": "Pretpostavljam da ste umorni nakon putovanja.",
+						"focus": "siate",
+						"distractors": [
+							"sieste",
+							"sate",
+							"siato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-8",
+						"text": "Ho l'impressione che non ci dica la verità.",
+						"translation": "Imam dojam da nam ne govori istinu.",
+						"focus": "dica",
+						"distractors": [
+							"dichi",
+							"dicia",
+							"disca"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Congiuntivo: želje, molbe i osjećaji",
+			"lesson": {
+				"id": "b1-subjunctive-will-emotion",
+				"level": "b1",
+				"title": "Congiuntivo nakon želja i osjećaja: voglio che, spero che, sono contento che",
+				"summary": "Nakon glagola htijenja, nadanja, strahovanja i osjećaja drugi subjekt traži che + congiuntivo: voglio che tu venga, sono contenta che tu sia qui. Uz isti subjekt talijanski rabi infinitiv: voglio venire, spero di vederti.",
+				"pattern": [
+					"voglio, preferisco, spero, ho paura che + congiuntivo: voglio che tu venga",
+					"sono contento, mi dispiace, mi fa piacere, non vedo l'ora che + congiuntivo",
+					"isti subjekt: voglio venire, spero di vederti, sono contento di essere qui"
+				],
+				"body": [
+					"Htijenje i davanje prednosti traže che + congiuntivo kad osoba koja želi i osoba koja djeluje nisu iste: Voglio che tu venga con me; I miei genitori preferiscono che io torni a casa prima di mezzanotte; Il professore vuole che facciate attenzione. Isto vrijedi za nadanje i strah (Spero che vi piaccia la torta; Ho paura che il negozio chiuda prima delle sette) te za osjećaje prema onome što netko drugi čini ili što se događa: Sono contenta che tu sia qui; Mi dispiace che tu non possa venire alla festa; Mi fa piacere che ti trovi bene; Non vedo l'ora che arrivi l'estate.",
+					"Kad je subjekt isti, nema ni che ni congiuntiva, samo infinitiv. Volere, preferire i desiderare uzimaju ga izravno: Voglio venire con te; Preferisco restare a casa. Sperare, avere paura i glagoli osjećaja uzimaju di: Spero di vederti presto; Ho paura di sbagliare; Sono contento di essere qui; Mi dispiace di non poter venire. Voglio che io venga nije talijanski.",
+					"Kad nekoga moliš ili mu kažeš da nešto učini, obično rabiš a + osoba + di + infinitiv: Ti chiedo di aspettare; Gli ho detto di stare zitto. Chiedere che + congiuntivo postoji, ali pripada službenim zahtjevima: Chiedo che la riunione sia rinviata. Nakon spero che za nešto što je jasno u budućnosti možeš upotrijebiti i futuro: Spero che domani farà bel tempo.",
+					"Hrvatski kaže „želim da dođeš“, s „da“ i prezentom, pa je put do Voglio che tu venga kratak: „da“ postaje che. Pazi samo na glagol: hrvatski govornici lako zadrže indikativ i kažu voglio che vieni, a glagol mora biti u congiuntivu. Druga zamka je isti subjekt: hrvatski kaže i „želim da dođem“, ali talijanski ovdje ne trpi che, nego kaže Voglio venire. Učenici zaboravljaju i di nakon sperare: spero di vederti, a ne spero vederti."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-will-emotion-1",
+						"text": "Voglio che tu venga con me.",
+						"translation": "Želim da pođeš sa mnom.",
+						"focus": "venga",
+						"distractors": [
+							"venghi",
+							"vienga",
+							"venire"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-2",
+						"text": "Voglio venire con te.",
+						"translation": "Želim poći s tobom.",
+						"focus": "venire",
+						"distractors": [
+							"vengo",
+							"venuto",
+							"di venire"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-3",
+						"text": "Spero che vi piaccia la torta.",
+						"reading": "/ˈspɛro ke vi ˈpjatt͡ʃa la ˈtorta/",
+						"translation": "Nadam se da vam se torta sviđa.",
+						"focus": "piaccia",
+						"distractors": [
+							"piacia",
+							"piaccie",
+							"piacca"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-4",
+						"text": "Sono contenta che tu sia qui.",
+						"translation": "Drago mi je da si ovdje.",
+						"focus": "sia",
+						"distractors": [
+							"sii",
+							"sie",
+							"essa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-5",
+						"text": "Mi dispiace che tu non possa venire alla festa.",
+						"translation": "Žao mi je što ne možeš doći na zabavu.",
+						"focus": "possa",
+						"distractors": [
+							"potia",
+							"posse",
+							"possi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-6",
+						"text": "Ho paura che il negozio chiuda prima delle sette.",
+						"translation": "Bojim se da trgovina zatvara prije sedam.",
+						"focus": "chiuda",
+						"distractors": [
+							"chiudi",
+							"chiudia",
+							"chiusa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-7",
+						"text": "Spero di vederti presto.",
+						"translation": "Nadam se da ću te uskoro vidjeti.",
+						"focus": "di",
+						"distractors": [
+							"che",
+							"a",
+							"da"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-8",
+						"text": "I miei genitori preferiscono che io torni a casa prima di mezzanotte.",
+						"translation": "Moji roditelji više vole da se vratim kući prije ponoći.",
+						"focus": "torni",
+						"distractors": [
+							"torna",
+							"tornia",
+							"tornare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Congiuntivo nakon bezličnih izraza",
+			"lesson": {
+				"id": "b1-subjunctive-impersonal",
+				"level": "b1",
+				"title": "Congiuntivo nakon bisogna che, è importante che, è meglio che",
+				"summary": "Bezlični izrazi potrebe, važnosti, mogućnosti i procjene traže che + congiuntivo kad imenuju subjekt: bisogna che tu dorma di più. Bez subjekta dolaze s običnim infinitivom: è importante dormire.",
+				"pattern": [
+					"bisogna, occorre, è necessario, è importante, è meglio che + congiuntivo",
+					"è possibile, è probabile, può darsi, è un peccato, è strano, basta che + congiuntivo",
+					"bez subjekta: è importante dormire (bez di) / sigurnost: è vero che + indicativo"
+				],
+				"body": [
+					"Mnoge rečenice počinju bezličnim izrazom: bisogna, occorre, è necessario, è importante, è meglio, è possibile, è probabile, può darsi (možda), è un peccato (šteta je), è strano, è normale, basta (samo da). Kad se odnose na određenu osobu, slijedi che + congiuntivo: Bisogna che tu dorma di più; È meglio che partiate presto, c'è traffico; È possibile che stasera nevichi; Può darsi che abbia ragione tu; È un peccato che non restiate a cena; Basta che tu mi avvisi prima.",
+					"Kad je rečenica općenita i nikoga ne imenuje, rabi infinitiv, i to bez prijedloga ispred njega, kao i u hrvatskom (važno je spavati): È importante dormire bene prima di un esame; Bisogna studiare; È meglio partire presto. È importante di dormire je pogreška. Uz è + pridjev osobu možeš imenovati i neizravnom zamjenicom te zadržati infinitiv (Mi è impossibile venire), ali che + congiuntivo je svakodnevni izbor.",
+					"Izrazi sigurnosti djeluju obrnuto i traže indikativ jer iznose činjenicu: è vero che, è chiaro che, è evidente che, è certo che. È vero che Marco si è trasferito a Milano. Čim se zaniječu ili dovedu u pitanje, prelaze na congiuntivo: Non è vero che sia partito. Lekcija o indikativu i congiuntivu donosi još takvih parova.",
+					"Hrvatski i ovdje kaže „da“ + prezent (važno je da spavaš), pa učenici zadrže indikativ: è importante che dormi je pogrešno, reci è importante che tu dorma. Bisogna che zaslužuje posebnu pozornost: znači „potrebno je“, i nakon njega dolazi congiuntivo čak i u brzom govoru, gdje indikativ Talijanima zvuči očito pogrešno."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-impersonal-1",
+						"text": "Bisogna che tu dorma di più.",
+						"translation": "Trebaš više spavati.",
+						"focus": "dorma",
+						"distractors": [
+							"dormi",
+							"dormisca",
+							"dormia"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-2",
+						"text": "È importante dormire bene prima di un esame.",
+						"translation": "Važno je dobro se naspavati prije ispita.",
+						"focus": "dormire",
+						"distractors": [
+							"di dormire",
+							"che dormire",
+							"dormendo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-3",
+						"text": "È meglio che partiate presto, c'è traffico.",
+						"translation": "Bolje da krenete rano, gužva je u prometu.",
+						"focus": "partiate",
+						"distractors": [
+							"partite",
+							"partiste",
+							"partiscate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-4",
+						"text": "È possibile che stasera nevichi.",
+						"reading": "/ɛ posˈsibile ke staˈsera ˈneviki/",
+						"translation": "Moguće je da večeras padne snijeg.",
+						"focus": "nevichi",
+						"distractors": [
+							"nevica",
+							"nevicchi",
+							"neva"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-5",
+						"text": "Basta che tu mi avvisi prima.",
+						"translation": "Samo da mi javiš unaprijed.",
+						"focus": "avvisi",
+						"distractors": [
+							"avvisa",
+							"avvisassi",
+							"avvischi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-6",
+						"text": "È vero che Marco si è trasferito a Milano.",
+						"translation": "Istina je da se Marco preselio u Milano.",
+						"focus": "si è trasferito",
+						"distractors": [
+							"si sia trasferito",
+							"si fosse trasferito",
+							"si ha trasferito"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-7",
+						"text": "Può darsi che abbia ragione tu.",
+						"translation": "Možda si ti u pravu.",
+						"focus": "abbia",
+						"distractors": [
+							"abbi",
+							"avia",
+							"abbiano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-8",
+						"text": "È un peccato che non restiate a cena.",
+						"translation": "Šteta što ne ostajete na večeri.",
+						"focus": "restiate",
+						"distractors": [
+							"restate",
+							"restiete",
+							"restaste"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Congiuntivo nakon veznika",
+			"lesson": {
+				"id": "b1-subjunctive-conjunctions",
+				"level": "b1",
+				"title": "Congiuntivo nakon veznika: benché, affinché, prima che, senza che, a patto che",
+				"summary": "Skupina veznika uvijek traži congiuntivo: benché i sebbene (iako), affinché (da bi), prima che, senza che, a patto che i purché (pod uvjetom da), a meno che (osim ako). Anche se ide s indikativom.",
+				"pattern": [
+					"benché, sebbene, nonostante + congiuntivo / anche se + indicativo",
+					"affinché, prima che, senza che, a patto che, purché, a meno che non + congiuntivo",
+					"isti subjekt: prima di partire, senza dire niente (infinitiv)"
+				],
+				"body": [
+					"Neki veznici sa sobom donose congiuntivo, bez obzira na glavni glagol. Dopuštanje: benché, sebbene, nonostante (iako, premda): Benché sia stanca, stasera esco con le amiche. Namjera: affinché, te perché kad znači „da bi“: Te lo ripeto affinché tu lo capisca bene. Vrijeme prije: prima che: Torniamo a casa prima che cominci a piovere. Izostanak: senza che: Esco di casa senza che i miei genitori se ne accorgano. Uvjet: a patto che, a condizione che, purché (pod uvjetom da): Ti presto la macchina a patto che tu me la riporti stasera. I a meno che (osim ako), obično s dodatnim non koji ništa ne niječe, kao „ne“ u hrvatskom „osim ako ne“: Domani vengo, a meno che non ci sia uno sciopero dei treni.",
+					"Anche se (čak i ako, iako) svakodnevna je zamjena za benché i ide s indikativom: Anche se piove, andiamo al mare. Miješanje tih dvaju veznika klasična je pogreška: pogrešni su i benché è i anche se sia. Perché je dvije riječi u jednoj: s indikativom znači „jer“ (Resto a casa perché sono stanco), s congiuntivom „da bi“ (Parlo piano perché il bambino dorma). Dopo che i quando idu s indikativom.",
+					"Prima che i senza che traže dva različita subjekta. Kad je subjekt isti, rabi prima di i senza + infinitiv: Prima di partire, chiudi bene le finestre; È uscito senza dire niente. Prima che tu parta ide samo ako glavnu radnju vrši netko drugi: Ti chiamo prima che tu parta.",
+					"Hrvatski nakon „iako“, „prije nego što“, „a da ne“ i „pod uvjetom da“ rabi običan prezent (iako pada kiša, prije nego što počne kiša), pa hrvatski govornici zaborave congiuntivo: „iako pada kiša“ je benché piova. Uči svaki veznik zajedno s glagolom: prima che cominci, a patto che tu riporti. Česta je i pogreška prima che partire umjesto prima di partire. Dobro pomagalo za pamćenje: ti veznici govore o nečemu što još nije stvarno, što se želi ili što vrijedi usprkos činjenicama."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-conjunctions-1",
+						"text": "Benché sia stanca, stasera esco con le amiche.",
+						"translation": "Iako sam umorna, večeras izlazim s prijateljicama.",
+						"focus": "sia",
+						"distractors": [
+							"sono",
+							"sii",
+							"essere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-2",
+						"text": "Anche se piove, andiamo al mare.",
+						"translation": "Čak i ako pada kiša, idemo na more.",
+						"focus": "piove",
+						"distractors": [
+							"piova",
+							"piovi",
+							"piovere"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-3",
+						"text": "Te lo ripeto affinché tu lo capisca bene.",
+						"translation": "Ponavljam ti to da bi to dobro razumio.",
+						"focus": "capisca",
+						"distractors": [
+							"capisci",
+							"capia",
+							"capiscia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-4",
+						"text": "Torniamo a casa prima che cominci a piovere.",
+						"reading": "/torˈnjamo a ˈkasa ˈprima ke koˈmint͡ʃi a ˈpjɔvere/",
+						"translation": "Vratimo se kući prije nego što počne kiša.",
+						"focus": "cominci",
+						"distractors": [
+							"comincia",
+							"cominca",
+							"cominciasse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-5",
+						"text": "Prima di partire, spegni la luce.",
+						"translation": "Prije nego što odeš, ugasi svjetlo.",
+						"focus": "di",
+						"distractors": [
+							"che",
+							"a",
+							"per"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-6",
+						"text": "Esco di casa senza che i miei genitori se ne accorgano.",
+						"translation": "Izlazim iz kuće a da moji roditelji to ne primijete.",
+						"focus": "accorgano",
+						"distractors": [
+							"accorgono",
+							"accorgino",
+							"accorghino"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-7",
+						"text": "Ti presto la macchina a patto che tu me la riporti stasera.",
+						"translation": "Posudit ću ti auto pod uvjetom da mi ga vratiš večeras.",
+						"focus": "riporti",
+						"distractors": [
+							"riporta",
+							"riportassi",
+							"riportare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-8",
+						"text": "Domani vengo, a meno che non ci sia uno sciopero dei treni.",
+						"translation": "Sutra dolazim, osim ako ne bude štrajka vlakova.",
+						"focus": "sia",
+						"distractors": [
+							"sii",
+							"essere",
+							"sarebbe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Congiuntivo passato",
+			"lesson": {
+				"id": "b1-subjunctive-passato",
+				"level": "b1",
+				"title": "Congiuntivo passato: penso che sia partito",
+				"summary": "Congiuntivo passato (abbia fatto, sia partito) je congiuntivo nečega što se već dogodilo: penso che sia partito ieri, sono contenta che tu sia venuto. Uz isti subjekt: penso di aver sbagliato.",
+				"pattern": [
+					"congiuntivo glagola avere ili essere + particip: abbia capito, sia partita, siano entrati",
+					"ranije: penso che sia partito ieri / istodobno ili kasnije: penso che parta domani",
+					"isti subjekt: penso di aver sbagliato, sono contento di essere venuto"
+				],
+				"body": [
+					"Congiuntivo passato se tvori kao passato prossimo, s pomoćnim glagolom u congiuntivu presente: abbia, abbia, abbia, abbiamo, abbiate, abbiano + capito; sia, sia, sia, siamo, siate, siano + partito. Izbor pomoćnog glagola i slaganje isti su kao u passatu prossimu: sia partita, siano entrati, abbiamo visto.",
+					"Rabi ga nakon istih okidača kao congiuntivo presente, kad je glavni glagol u prezentu, a događaj u rečenici s che dogodio se ranije. Usporedi Penso che Anna arrivi domani (kasnije) i Penso che Luca sia partito ieri sera (ranije). Isto je s osjećajima i sumnjom: Sono contenta che tu sia venuto; Mi dispiace che non abbiate potuto venire; Non credo che abbiano capito la domanda; Sembra che i ladri siano entrati dalla finestra.",
+					"Pojavljuje se i nakon superlativa ili nakon il primo, l'unico, koji u njegovanom talijanskom traže congiuntivo: È il film più bello che io abbia mai visto; Sei l'unica persona che mi abbia capito. Kad je subjekt u oba dijela isti, rabi di + infinitiv prošli, aver ili essere + particip: Penso di aver sbagliato strada; Sono contento di essere venuto; Mi sembra di averlo già visto. Aver često gubi završno e ispred participa.",
+					"Hrvatski govornici „mislim da je otišao“ prevode passatom prossimom (penso che è partito); u rečenici s che treba sia partito. Glagolsko vrijeme biraj prema tome kada se događaj zbio: ako je događaj prije trenutka mišljenja, passato; ako je istodoban ili kasniji, presente. Pučki oblici kao che abbino capito pogrešni su u standardnom talijanskom: oblik za loro je abbiano. Congiuntivo nakon glagola u prošlosti, pensavo che fosse partito, sljedeći je korak, s congiuntivom imperfetto i trapassato."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-passato-1",
+						"text": "Penso che Luca sia partito ieri sera.",
+						"translation": "Mislim da je Luca otišao sinoć.",
+						"focus": "sia partito",
+						"distractors": [
+							"abbia partito",
+							"sia partire",
+							"parta stato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-2",
+						"text": "Sono contenta che tu sia venuto.",
+						"translation": "Drago mi je što si došao.",
+						"focus": "sia venuto",
+						"distractors": [
+							"abbia venuto",
+							"sia venire",
+							"sii venuto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-3",
+						"text": "È il film più bello che io abbia mai visto.",
+						"reading": "/ɛ il ˈfilm ˈpju ˈbɛllo ke ˈio ˈabbja ˈmai ˈvisto/",
+						"translation": "To je najljepši film koji sam ikad gledao.",
+						"focus": "abbia",
+						"distractors": [
+							"sia",
+							"abbi",
+							"abbiamo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-4",
+						"text": "Penso che Anna arrivi domani.",
+						"translation": "Mislim da Anna dolazi sutra.",
+						"focus": "arrivi",
+						"distractors": [
+							"sia arrivata",
+							"abbia arrivato",
+							"arrivasse"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-5",
+						"text": "Non credo che abbiano capito la domanda.",
+						"translation": "Mislim da nisu razumjeli pitanje.",
+						"focus": "abbiano capito",
+						"distractors": [
+							"siano capiti",
+							"abbiano capita",
+							"abbino capito"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-6",
+						"text": "Mi dispiace che non abbiate potuto venire.",
+						"translation": "Žao mi je što niste mogli doći.",
+						"focus": "abbiate",
+						"distractors": [
+							"abbiete",
+							"avate",
+							"abbiati"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-7",
+						"text": "Penso di aver sbagliato strada.",
+						"translation": "Mislim da sam krenuo pogrešnim putem.",
+						"focus": "di",
+						"distractors": [
+							"che",
+							"a",
+							"da"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-8",
+						"text": "Sembra che i ladri siano entrati dalla finestra.",
+						"translation": "Čini se da su provalnici ušli kroz prozor.",
+						"focus": "siano entrati",
+						"distractors": [
+							"abbiano entrato",
+							"siano entrato",
+							"siano entrare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Indikativ ili congiuntivo? (so che, è vero che; govorna uporaba)",
+			"lesson": {
+				"id": "b1-indicative-or-subjunctive",
+				"level": "b1",
+				"title": "Indikativ ili congiuntivo? So che hai ragione, penso che tu abbia ragione",
+				"summary": "Činjenice i sigurnost traže indikativ (so che, sono sicuro che, è vero che, siccome); mišljenja, sumnje, želje i osjećaji traže congiuntivo. Opušteni govor nakon penso che često rabi indikativ, ali standardni talijanski ne.",
+				"pattern": [
+					"sigurnost + indicativo: so che hai ragione, sono sicura che farà bel tempo",
+					"mišljenje ili sumnja + congiuntivo: penso che tu abbia ragione, non è vero che sia così",
+					"non so se + indicativo ili congiuntivo: non so se è / sia arrivata"
+				],
+				"body": [
+					"Izbor ovisi o tome kako predstavljaš sadržaj: kao činjenicu ili kao nešto nesigurno, željeno ili kao osjećaj. Glagoli i izrazi znanja i sigurnosti traže indikativ: so che, sono sicuro che, è vero che, è chiaro che, vedo che, ho saputo che, ho sentito che. So che hai ragione, ali Penso che tu abbia ragione. Sono sicura che domani farà bel tempo; È chiaro che non vuole parlarne; Ho saputo che vi siete sposati! Uzročni i vremenski veznici također traže indikativ: siccome, perché (jer), quando, dopo che: Siccome è tardi, ti accompagno a casa.",
+					"Nijekanje i sumnja pretvaraju sigurnost u nesigurnost, pa slijedi congiuntivo: Non è vero che gli italiani mangino pasta tutti i giorni; Non sono sicuro che sia così. Neupravna pitanja sa se, dove ili come dopuštaju oboje: Non so se Marta è già arrivata svakodnevni je talijanski, Non so se Marta sia già arrivata njegovaniji. Dire traži indikativ kad prenosi činjenicu (Dice che è stanco), a congiuntivo ili di + infinitiv kad prenosi zapovijed (Digli di aspettare).",
+					"U opuštenom razgovoru diljem Italije čut ćeš indikativ nakon glagola mišljenja: penso che è giusto, credo che ha ragione. Mnogi Talijani to rade i ne primjećujući, ali smatra se nemarnim: u pisanju, na ispitu, na razgovoru za posao ili u službenom e-mailu rabi congiuntivo. Nakon volere che, bisogna che, benché i prima che indikativ se i u govoru računa kao jasna pogreška. A congiuntivo nikad nije način da zvučiš uljudnije: nakon so che ili siccome on je jednostavno pogreška.",
+					"Učenici svih jezika pretjeruju kad otkriju congiuntivo: so che abbia ragione, secondo me sia vero, anche se piova. Postavi si jednostavno pitanje: iznosi li govornik činjenicu ili mišljenje, sumnju, želju ili osjećaj? Gruba smjernica: gdje bi na hrvatskom mogao dodati „možda“ ili „vjerojatno“, talijanski će vjerojatno tražiti congiuntivo; gdje kažeš „znam“, indikativ. Budući da hrvatski nakon „da“ redovito ima indikativ, smatraj indikativ osnovnim izborom, a okidače congiuntiva uči kao popis."
+				],
+				"examples": [
+					{
+						"id": "b1-indicative-or-subjunctive-1",
+						"text": "So che hai ragione.",
+						"translation": "Znam da si u pravu.",
+						"focus": "hai",
+						"distractors": [
+							"abbia",
+							"avessi",
+							"abbi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-2",
+						"text": "Penso che tu abbia ragione.",
+						"translation": "Mislim da si u pravu.",
+						"focus": "abbia",
+						"distractors": [
+							"abbi",
+							"avi",
+							"avia"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-3",
+						"text": "Sono sicura che domani farà bel tempo.",
+						"translation": "Sigurna sam da će sutra biti lijepo vrijeme.",
+						"focus": "farà",
+						"distractors": [
+							"farei",
+							"facesse",
+							"fosse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-4",
+						"text": "Non è vero che gli italiani mangino pasta tutti i giorni.",
+						"translation": "Nije istina da Talijani svaki dan jedu tjesteninu.",
+						"focus": "mangino",
+						"distractors": [
+							"mangiono",
+							"mangiino",
+							"mangiare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-5",
+						"text": "È chiaro che non vuole parlarne.",
+						"translation": "Jasno je da ne želi o tome razgovarati.",
+						"focus": "vuole",
+						"distractors": [
+							"voglia",
+							"volesse",
+							"vuoli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-6",
+						"text": "Non so se Marta sia già arrivata.",
+						"translation": "Ne znam je li Marta već stigla.",
+						"focus": "sia",
+						"distractors": [
+							"sii",
+							"abbia",
+							"sei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-7",
+						"text": "Siccome è tardi, ti accompagno a casa.",
+						"reading": "/sikˈkome ɛ ˈtardi ti akkomˈpaɲɲo a ˈkasa/",
+						"translation": "Budući da je kasno, otpratit ću te kući.",
+						"focus": "è",
+						"distractors": [
+							"sia",
+							"fosse",
+							"essere"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-8",
+						"text": "Ho saputo che vi siete sposati!",
+						"translation": "Čuo sam da ste se vjenčali!",
+						"focus": "siete",
+						"distractors": [
+							"siate",
+							"foste",
+							"abbiate"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Odnosne zamjenice: il quale, chi, quello che, ciò che",
+			"lesson": {
+				"id": "b1-relative-extended",
+				"level": "b1",
+				"title": "Odnosne zamjenice: il quale, chi, quello che i ciò che",
+				"summary": "Il quale (la quale, i quali, le quali) zamjenjuje che i cui u njegovanom stilu i nakon prijedloga. Chi znači „tko god“ i ide s glagolom u jednini. Quello che i ciò che znače „ono što“.",
+				"pattern": [
+					"il quale, la quale, i quali, le quali: la ditta per la quale lavoro",
+					"chi + glagol u jednini = tko god, oni koji: chi trova un amico trova un tesoro",
+					"quello che, ciò che, tutto quello che = ono što, sve što"
+				],
+				"body": [
+					"Il quale je odnosna zamjenica koja pokazuje rod i broj, s članom ispred: il quale, la quale, i quali, le quali. Po tome nalikuje hrvatskom „koji, koja, koje“. Nakon prijedloga zamjenjuje cui, a član se stapa s di, a, da, in i su (del quale, alla quale): la ditta per la quale lavoro (per cui lavoro), i ragazzi con i quali vai in vacanza, il libro del quale ti ho parlato. Kao subjekt može zamijeniti che, uglavnom u pisanju, i korisna je kad bi che bio dvosmislen: La sorella di Marco, la quale vive a Londra, viene a trovarci a Natale jasno kaže da u Londonu živi sestra. U svakodnevnom govoru prirodniji su che i cui.",
+					"Chi znači „osoba koja“, „svatko tko“, „tko god“. U sebi sadrži i riječ na koju se odnosi, pa ispred njega nema imenice, a glagol mu je uvijek u jednini, čak i kad se odnosi na mnogo ljudi, baš kao hrvatski „tko“: Chi trova un amico trova un tesoro; Chi vuole venire in gita deve iscriversi entro venerdì; Chi ha finito può uscire. Ne miješaj ga s upitnom riječi: Chi è? pita „tko“; ovdje chi povezuje dva glagola.",
+					"Za „ono što“ rabi quello che, ili ciò che u pisanju: Non ho capito quello che hai detto; Ciò che conta è la salute. S tutto: tutto quello che, tutto ciò che: Puoi prendere tutto quello che vuoi. U neupravnim pitanjima mogući su i che cosa i cosa (non so cosa vuoi), ali kao subjekt ili objekt rečenice mogući su samo quello che i ciò che: Quello che mi piace è il mare.",
+					"Hrvatski kaže „ono što si rekao“ i „sve što želiš“, a „ono“ se u govoru lako izgubi, pa hrvatski govornici proizvode che hai detto ili tutto che vuoi; talijanski treba quello che i tutto quello che. Ne prevodi „što“ s che: „ono što ti treba“ je quello che ti serve. Kod chi samo nemoj skrenuti prema množini zbog smisla „oni koji“: chi vogliono je pogrešno, glagol ostaje u jednini. Il quale u govoru rabi štedljivo: zvuči svečano, gotovo birokratski, ondje gdje bi bio dovoljan che."
+				],
+				"examples": [
+					{
+						"id": "b1-relative-extended-1",
+						"text": "Chi trova un amico trova un tesoro.",
+						"translation": "Tko nađe prijatelja, nađe blago.",
+						"focus": "Chi",
+						"distractors": [
+							"Che",
+							"Cui",
+							"Il quale"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-2",
+						"text": "Ciò che conta è la salute.",
+						"reading": "/ˈt͡ʃɔ ke ˈkonta ɛ la saˈlute/",
+						"translation": "Ono što je važno jest zdravlje.",
+						"focus": "Ciò",
+						"distractors": [
+							"Che",
+							"Cui",
+							"Quale"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-3",
+						"text": "Non ho capito quello che hai detto.",
+						"translation": "Nisam razumio što si rekao.",
+						"focus": "quello",
+						"distractors": [
+							"quale",
+							"cui",
+							"chi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-4",
+						"text": "La sorella di Marco, la quale vive a Londra, viene a trovarci a Natale.",
+						"translation": "Marcova sestra, koja živi u Londonu, dolazi nam u posjet za Božić.",
+						"focus": "la quale",
+						"distractors": [
+							"le quali",
+							"cui",
+							"quale"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-5",
+						"text": "Questa è la ditta per la quale lavoro da dieci anni.",
+						"translation": "Ovo je tvrtka za koju radim već deset godina.",
+						"focus": "la quale",
+						"distractors": [
+							"che",
+							"il quale",
+							"chi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-6",
+						"text": "Chi vuole venire in gita deve iscriversi entro venerdì.",
+						"translation": "Tko želi ići na izlet, mora se prijaviti do petka.",
+						"focus": "vuole",
+						"distractors": [
+							"vogliono",
+							"volete",
+							"vuoi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-7",
+						"text": "Puoi prendere tutto quello che vuoi.",
+						"translation": "Možeš uzeti sve što želiš.",
+						"focus": "quello",
+						"distractors": [
+							"che",
+							"cui",
+							"quale"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-8",
+						"text": "Ho conosciuto i ragazzi con i quali vai in vacanza.",
+						"translation": "Upoznao sam dečke s kojima ideš na ljetovanje.",
+						"focus": "i quali",
+						"distractors": [
+							"le quali",
+							"il quale",
+							"che"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Ne i ci u passatu prossimu; andarsene, farcela, metterci, volerci",
+			"lesson": {
+				"id": "b1-ne-ci-advanced",
+				"level": "b1",
+				"title": "Ne i ci u složenim vremenima te andarsene, farcela, metterci, volerci",
+				"summary": "Uz ne se particip slaže s onim što ne zamjenjuje: ne ho fatte cento. Ci stoji ispred pomoćnog glagola: ci sono stato. Četiri svakodnevna glagola sadrže te zamjenice: me ne vado, ce l'ho fatta, ci metto un'ora, ci vuole un'ora.",
+				"pattern": [
+					"ne + particip koji se slaže: ne ho fatte cento / ci sono stato due volte",
+					"andarsene: me ne vado, se n'è andato / farcela: ce la faccio, ce l'ho fatta",
+					"metterci (osoba): ci metto mezz'ora / volerci (stvar): ci vuole un'ora, ci vogliono due ore"
+				],
+				"body": [
+					"U passatu prossimu ne i ci stoje ispred pomoćnog glagola, kao i ostale zamjenice. Kad ne zamjenjuje količinu, particip se slaže s imenicom koju zamjenjuje: Quante foto hai fatto? Ne ho fatte più di cento; Di pizza ne ho mangiata solo una fetta. Ne ovdje odgovara hrvatskom dijelnom genitivu (snimio sam ih više od sto). Čut ćeš i ne ho fatto, ali slaganje je njegovaniji oblik. Ci za mjesto ne mijenja ništa na participu osim uobičajenog slaganja uz essere: Sei mai stato a Napoli? Sì, ci sono stato due volte.",
+					"Andarsene znači „otići, maknuti se“: me ne vado, te ne vai, se ne va, ce ne andiamo, ve ne andate, se ne vanno. Povratna zamjenica ispred ne prelazi u me, te, se, ce, ve. U passatu prossimu ide s essere: me ne sono andata, se n'è andato senza salutare. Farcela znači „uspjeti, izaći na kraj“ i zadržava la: ce la faccio, ce la fai; u prošlosti se particip slaže s tim la, ce l'ho fatta, nikad ce l'ho fatto.",
+					"I metterci i volerci prevode se s „trebati“ (za nešto treba toliko vremena), a Talijani ih razlikuju po subjektu. Metterci ima za subjekt osobu (ili vozilo: il treno ci mette tre ore) i slaže se s njom: Ci metto mezz'ora per andare al lavoro; Quanto ci mettete? Volerci ima za subjekt vrijeme ili ono što je potrebno, pa je u jednini ili množini prema tome: Ci vuole un'ora; Per fare il ragù ci vogliono almeno tre ore; ci vuole pazienza. U prošlosti volerci ide s essere i slaže se: Ci sono voluti due anni per finire la casa; Ci è voluta un'ora.",
+					"Za „treba mi pola sata“ hrvatski govornici posežu za volerci i kažu mi ci vuole mezz'ora, što postoji, ali svakodnevni je odgovor ci metto mezz'ora. Zatim zaborave množinu, jer hrvatski kaže „treba tri sata“ u jednini: ci vuole tre ore je pogreška koju Talijani primijete, ispravno je ci vogliono tre ore. Ne ispuštaj ni male zamjenice, iako ih hrvatski na tim mjestima nema: vado znači „idem“, a me ne vado „odlazim“; faccio znači „radim“, a ce la faccio „uspijevam“."
+				],
+				"examples": [
+					{
+						"id": "b1-ne-ci-advanced-1",
+						"text": "Quante foto hai fatto? Ne ho fatte più di cento.",
+						"translation": "Koliko si fotografija snimio? Snimio sam ih više od sto.",
+						"focus": "fatte",
+						"distractors": [
+							"fatta",
+							"fatti",
+							"fare"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-2",
+						"text": "Sei mai stato a Napoli? Sì, ci sono stato due volte.",
+						"translation": "Jesi li ikad bio u Napulju? Da, bio sam ondje dvaput.",
+						"focus": "ci",
+						"distractors": [
+							"ne",
+							"si",
+							"gli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-3",
+						"text": "È tardi, me ne vado.",
+						"reading": "/ɛ ˈtardi me ne ˈvado/",
+						"translation": "Kasno je, odlazim.",
+						"focus": "me ne vado",
+						"distractors": [
+							"mi ne vado",
+							"me ne va",
+							"ne me vado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-4",
+						"text": "Ieri sera Luca se n'è andato senza salutare.",
+						"translation": "Sinoć je Luca otišao bez pozdrava.",
+						"focus": "se n'è andato",
+						"distractors": [
+							"se n'ha andato",
+							"si ne è andato",
+							"se ne andato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-5",
+						"text": "Ce l'ho fatta: ho passato l'esame!",
+						"translation": "Uspio sam: položio sam ispit!",
+						"focus": "Ce l'ho fatta",
+						"distractors": [
+							"Ce l'ho fatto",
+							"Ci l'ho fatta",
+							"La ce ho fatta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-6",
+						"text": "Quanto ci metti per andare al lavoro? Ci metto mezz'ora.",
+						"translation": "Koliko ti treba do posla? Treba mi pola sata.",
+						"focus": "metto",
+						"distractors": [
+							"voglio",
+							"vuoi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-7",
+						"text": "Per fare il ragù ci vogliono almeno tre ore.",
+						"translation": "Za ragù treba barem tri sata.",
+						"focus": "vogliono",
+						"distractors": [
+							"vuole",
+							"voglio",
+							"vogliamo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-8",
+						"text": "Ci sono voluti due anni per finire la casa.",
+						"translation": "Trebalo je dvije godine da se kuća dovrši.",
+						"focus": "voluti",
+						"distractors": [
+							"voluto",
+							"volute",
+							"voluta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

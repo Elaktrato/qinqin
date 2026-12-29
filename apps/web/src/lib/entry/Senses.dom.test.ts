@@ -264,3 +264,26 @@ describe('Senses of Brazil (#745)', () => {
 		expect(items[1].textContent).not.toContain('Brazil,');
 	});
 });
+
+describe('Senses of a dialect (#1041)', () => {
+	it('labels a JMdict sense tagged with a dialect', () => {
+		const group = (tags: string[], gloss: string): SenseGroup => ({
+			dictionaryId: 3,
+			dictionaryName: 'JMdict',
+			packId: 'jmdict',
+			license: '',
+			attribution: '',
+			pos: ['conj'],
+			tags,
+			glosses: [gloss],
+			xrefs: []
+		});
+		const senseGroups = [group([], 'to fix'), group(['dial:ksb'], 'to put away')];
+		const senses = [sense(3, 'JMdict', 'to fix'), sense(3, 'JMdict', 'to put away')];
+		const { container } = render(Senses, { props: { senses, senseGroups }, context: ctx.context });
+		const items = [...container.querySelectorAll('li')];
+		const chips = (li: Element) => [...li.querySelectorAll('.mark')].map((m) => m.textContent?.trim());
+		expect(chips(items[0])).toEqual([]);
+		expect(chips(items[1])).toEqual(['Kansai dialect']);
+	});
+});

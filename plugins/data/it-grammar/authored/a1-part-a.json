@@ -17,9 +17,9 @@
 					"Sono inglese (not Io sono inglese, unless you stress io)"
 				],
 				"body": [
-					"The subject pronouns are io (I), tu (you), lui (he), lei (she), noi (we), voi (you, to several people) and loro (they). Io has no capital letter, unlike English I. Loro is the same for men, women and mixed groups: Anna e Marco? Loro sono a casa. Italian has no word for it as a subject: you simply leave the subject out, so It's nice is È bello and It's raining is Piove. German speakers often look for a word for es: there is none. In older books and formal writing you will meet egli and ella (he, she) and esso, essa, essi, esse for things; in speech and in normal writing today people say lui, lei and loro.",
-					"To one person you choose between tu and Lei. Tu is for family, friends, children, young people of your age, classmates and, in many workplaces, colleagues. Lei is for adults you do not know, shop assistants, officials, a doctor, an older neighbour, a university professor. Lei is the same word as lei (she) and takes the same verb form, whoever you speak to: Come stai? (tu) but Come sta? (Lei), also to a man: Signor Rossi, Lei è di Milano? In letters and emails it is often written with a capital L. Italians say dare del tu and dare del Lei, and the older person or the boss usually proposes the switch: Ci diamo del tu? German speakers will find that Italians move to tu sooner than Germans move to du; English speakers have to learn to choose at all. To several people, even formally, use voi: Buongiorno, signori, che cosa prendete? The formal plural Loro survives only in very ceremonious service. In parts of the South older people still use voi to one person as a polite form; that is regional, and you should not copy it.",
-					"Because each verb ending shows the person, the pronoun is normally left out: Sono inglese. Parlo un po' di italiano. English and German speakers tend to put io before every verb, and it sounds insistent, as if you were stressing I each time. Use a pronoun for contrast (Io sono di Roma, lui è di Napoli), for emphasis, alone as an answer (Chi parla tedesco? Io!), after e in a short question (E tu?), after anche (anch'io, me too) and after the verb when you stress who does it: Pago io (I'll pay). It's me is Sono io, with the verb agreeing with io: È me is wrong, though English and German (Ich bin's) lead you that way."
+					"The subject pronouns are io (I), tu (you), lui (he), lei (she), noi (we), voi (you, to several people) and loro (they). Io has no capital letter, unlike English I. Loro is the same for men, women and mixed groups: Anna e Marco? Loro sono a casa. Italian has no word for it as a subject: you simply leave the subject out, so It's nice is È bello and It's raining is Piove. In older books and formal writing you will meet egli and ella (he, she) and esso, essa, essi, esse for things; in speech and in normal writing today people say lui, lei and loro.",
+					"To one person you choose between tu and Lei. Tu is for family, friends, children, young people of your age, classmates and, in many workplaces, colleagues. Lei is for adults you do not know, shop assistants, officials, a doctor, an older neighbour, a university professor. Lei is the same word as lei (she) and takes the same verb form, whoever you speak to: Come stai? (tu) but Come sta? (Lei), also to a man: Signor Rossi, Lei è di Milano? In letters and emails it is often written with a capital L. Italians say dare del tu and dare del Lei, and the older person or the boss usually proposes the switch: Ci diamo del tu? English has only you, so English speakers have to learn to choose. To several people, even formally, use voi: Buongiorno, signori, che cosa prendete? The formal plural Loro survives only in very ceremonious service. In parts of the South older people still use voi to one person as a polite form; that is regional, and you should not copy it.",
+					"Because each verb ending shows the person, the pronoun is normally left out: Sono inglese. Parlo un po' di italiano. English speakers tend to put io before every verb, and it sounds insistent, as if you were stressing I each time. Use a pronoun for contrast (Io sono di Roma, lui è di Napoli), for emphasis, alone as an answer (Chi parla tedesco? Io!), after e in a short question (E tu?), after anche (anch'io, me too) and after the verb when you stress who does it: Pago io (I'll pay). It's me is Sono io, with the verb agreeing with io: È me is wrong, though English leads you that way."
 				],
 				"examples": [
 					{
@@ -63,8 +63,8 @@
 						"focus": "Sono",
 						"distractors": [
 							"Sei",
-							"È",
-							"Siamo"
+							"Siamo",
+							"Siete"
 						],
 						"noOrder": true,
 						"contrast": false,
@@ -176,7 +176,7 @@
 				"body": [
 					"Essere is irregular: sono (I am), sei (you are), è (he, she, it is; and Lei è, you are), siamo (we are), siete (you are, to several people), sono (they are). Sono is both I am and they are; the context or the subject tells you which: Sono stanco (I'm tired), I bambini sono stanchi (the children are tired). È must have its accent, because e without it means and. The capital is È, not E' with an apostrophe, which you will see in careless writing and should not copy.",
 					"You use essere to say who you are and where you come from. For a city, essere di: Sono di Manchester, Siamo di Vienna. For a country you usually say the nationality, an adjective that agrees with you: a man says Sono italiano, tedesco, americano, spagnolo; a woman says Sono italiana, tedesca, americana, spagnola. Nationalities in -e have one form for both: inglese, francese, cinese, giapponese. Unlike English, nationalities and languages are written with a small letter: un ragazzo inglese, parlo inglese. For your job you usually leave the article out: Sono insegnante, Marta è medico; with an adjective you need it: È un bravo medico. Essere also describes people and things: La casa è grande, Gli esercizi sono facili.",
-					"Essere also says where someone or something is: Sono a casa, Marco è in ufficio, Dove sei? German speakers sometimes copy sein for more than Italian allows. Age uses avere (Ho trent'anni, never Sono trenta), and you ask how someone is with stare: Come stai? Come sei? asks what someone is like, not how they feel. As usual the pronoun is left out (Sono di Bari), except for contrast: Lei è di Bari, io sono di Lecce."
+					"Essere also says where someone or something is: Sono a casa, Marco è in ufficio, Dove sei? Age uses avere (Ho trent'anni, never Sono trenta), and you ask how someone is with stare: Come stai? Come sei? asks what someone is like, not how they feel. As usual the pronoun is left out (Sono di Bari), except for contrast: Lei è di Bari, io sono di Lecce."
 				],
 				"examples": [
 					{
@@ -291,7 +291,7 @@
 							"siamo",
 							"siete"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -337,7 +337,7 @@
 				"body": [
 					"Italian has two genders, masculine and feminine, and every noun has one, things and ideas included. The ending usually tells you: nouns in -o are masculine (il libro, il tavolo, il vino) and nouns in -a are feminine (la casa, la pizza, la lingua). Nouns in -e can be either: il pane (bread), il mare, il fiore (flower), il nome, but la notte (night), la chiave (key), la classe, la gente (people, which is singular in Italian). Learn these with their article. A few endings help: nouns in -ione are nearly always feminine (la stazione, la lezione, la televisione), nouns in -ore are masculine (il colore, il dottore, l'errore), and nouns in -tà and -tù are feminine (la città, l'università, la virtù).",
 					"Some very common words break the rule. La mano (hand) is feminine although it ends in -o. La foto, la moto and l'auto are short for la fotografia, la motocicletta and l'automobile, so they stay feminine; la radio is feminine too. Many nouns in -a that come from Greek are masculine: il problema, il programma, il sistema, il tema, il clima; il cinema is short for il cinematografo, and il papà (dad) is masculine for obvious reasons. Words borrowed from other languages are mostly masculine: il bar, lo sport, il computer, il weekend, il film.",
-					"For people, the ending often follows the sex: il ragazzo, la ragazza; l'amico, l'amica; il signore, la signora. Some nouns have one form and only the article changes: il cantante, la cantante; il turista, la turista (all nouns in -ista); others have their own feminine: lo studente, la studentessa; il dottore, la dottoressa. German speakers cannot rely on German gender: der Tisch is il tavolo, but die Sonne is il sole, der Mond is la luna, das Mädchen is la ragazza, and the neuter has to become one of the two. The adjective agrees with the noun, so gender shows all through the sentence: la mano fredda, il problema nuovo."
+					"For people, the ending often follows the sex: il ragazzo, la ragazza; l'amico, l'amica; il signore, la signora. Some nouns have one form and only the article changes: il cantante, la cantante; il turista, la turista (all nouns in -ista); others have their own feminine: lo studente, la studentessa; il dottore, la dottoressa. Do not guess the gender from the meaning: il sole, la luna, la ragazza and il tavolo have to be learnt with their article. The adjective agrees with the noun, so gender shows all through the sentence: la mano fredda, il problema nuovo."
 				],
 				"examples": [
 					{
@@ -490,7 +490,7 @@
 				],
 				"body": [
 					"With masculine nouns, il is the normal form (il libro, il treno, il caffè), and its plural is i (i libri, i treni). Lo is used before s followed by a consonant (lo studente, lo sport, lo zucchero), before z (lo zaino, lo zio), and before the rarer gn, ps and y (lo gnocco, lo psicologo, lo yogurt). Before a vowel lo becomes l' (l'amico, l'albero). The plural of both lo and l' is gli: gli studenti, gli zii, gli amici. With feminine nouns, la is used before a consonant (la casa, la scuola) and l' before a vowel (l'amica, l'acqua); the plural is always le, with no apostrophe: le case, le amiche.",
-					"The article follows the sound of the word right after it, not the noun itself. So it is lo zio but il mio zio, gli amici but i miei amici, l'altro giorno but il giorno. Write the apostrophe with no space after it: l'acqua, l'italiano. German speakers have to forget German gender (der, die, das) and look at the Italian noun's ending; English speakers have to get used to seven words where English has one.",
+					"The article follows the sound of the word right after it, not the noun itself. So it is lo zio but il vecchio zio, gli amici but i miei amici, l'altro giorno but il giorno. Write the apostrophe with no space after it: l'acqua, l'italiano. Look at the Italian noun's ending; English speakers have to get used to seven words where English has one.",
 					"Italian uses the definite article in many places where English has none. For things in general: Il vino italiano è famoso (Italian wine is famous), Gli italiani mangiano tardi. With titles when you talk about someone: Il signor Rossi abita qui, La dottoressa Neri è in ufficio; but not when you speak to them: Buongiorno, signor Rossi. With countries and regions: l'Italia, la Germania, la Toscana. You will meet more of these uses with possessives (il mio libro) and with the time (sono le tre)."
 				],
 				"examples": [
@@ -954,8 +954,8 @@
 				],
 				"body": [
 					"An adjective agrees with its noun in gender and number. Adjectives in -o have four forms: rosso, rossa, rossi, rosse (un libro rosso, una borsa rossa, i libri rossi, le borse rosse). Adjectives in -e have two, one for the singular and one for the plural: grande, grandi (un parco grande, una piazza grande, i parchi grandi, le piazze grandi). So the endings of adjective and noun do not always match: una casa grande, le chiavi nuove, il problema serio. When an adjective describes a mixed group, it takes the masculine plural: Marco e Anna sono stanchi. Adjectives in -co and -go behave like nouns: tedesco, tedeschi; simpatico, simpatici.",
-					"Agreement also applies after essere, where English and German adjectives do not change: Die Häuser sind klein is Le case sono piccole, and a woman says Sono stanca, a man Sono stanco. Nationalities and colours are adjectives like any other: due ragazze inglesi, gli occhi verdi.",
-					"Most adjectives come after the noun, the opposite of English and German: una macchina rossa, un ragazzo inglese, un esercizio difficile. Colours, nationalities and shapes always follow, and so, as a rule, do long adjectives. A few short, very common adjectives often come before the noun: bello, buono, brutto, grande, piccolo, nuovo, vecchio, bravo (una bella giornata, un piccolo problema, un bravo insegnante). Before the noun buono shortens to buon (un buon vino) and bello changes like the article (un bel film, un bell'albero, dei bei posti). Some adjectives change meaning with position: un vecchio amico is a friend of many years, un amico vecchio an elderly friend; un grande uomo is a great man, un uomo grande a big man. When in doubt, put the adjective after the noun."
+					"Agreement also applies after essere, where English adjectives do not change: Le case sono piccole, and a woman says Sono stanca, a man Sono stanco. Nationalities and colours are adjectives like any other: due ragazze inglesi, gli occhi verdi.",
+					"Most adjectives come after the noun, the opposite of English: una macchina rossa, un ragazzo inglese, un esercizio difficile. Colours, nationalities and shapes always follow, and so, as a rule, do long adjectives. A few short, very common adjectives often come before the noun: bello, buono, brutto, grande, piccolo, nuovo, vecchio, bravo (una bella giornata, un piccolo problema, un bravo insegnante). Before the noun buono shortens to buon (un buon vino) and bello changes like the article (un bel film, un bell'albero, dei bei posti). Some adjectives change meaning with position: un vecchio amico is a friend of many years, un amico vecchio an elderly friend; un grande uomo is a great man, un uomo grande a big man. When in doubt, put the adjective after the noun."
 				],
 				"examples": [
 					{
@@ -1019,7 +1019,7 @@
 							"stanco",
 							"stanca"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -1104,7 +1104,7 @@
 				"id": "a1-avere",
 				"level": "a1",
 				"title": "Avere: having, age and avere fame, sete, freddo (ho, hai, ha, abbiamo, avete, hanno)",
-				"summary": "Avere (to have) says what you have, and also your age and how you feel: Ho trent'anni, ho fame, ho freddo. Where English and German say I am 30 or I am cold, Italian says I have. The h of ho, hai, ha, hanno is silent and only tells them apart from o, ai, a, anno.",
+				"summary": "Avere (to have) says what you have, and also your age and how you feel: Ho trent'anni, ho fame, ho freddo. Where English says I am 30 or I am cold, Italian says I have. The h of ho, hai, ha, hanno is silent and only tells them apart from o, ai, a, anno.",
 				"pattern": [
 					"io ho, tu hai, lui / lei / Lei ha, noi abbiamo, voi avete, loro hanno",
 					"Quanti anni hai? Ho venticinque anni. (not Sono venticinque)",
@@ -1112,8 +1112,8 @@
 				],
 				"body": [
 					"Avere is irregular: ho (I have), hai (you have), ha (he, she has; Lei ha, you have), abbiamo, avete, hanno. The h is never pronounced: ho sounds like o (or), hai like ai (to the), ha like a (to), hanno like anno (year). It is there only to tell the words apart in writing, so do not forget it. You use avere for what you have: Ho una sorella, Hai una penna?, Abbiamo una casa in campagna.",
-					"Age is something you have in Italian: Quanti anni hai? (How old are you?), Ho trent'anni (I'm thirty), Mia figlia ha sei anni. English and German speakers say Sono trenta, which is wrong; the word anni is normally said, too. In writing, venti anni and trenta anni are usually joined with an apostrophe: vent'anni, trent'anni.",
-					"Many feelings and states that are adjectives in English are nouns with avere in Italian: avere fame (to be hungry), sete (thirsty), freddo (cold), caldo (hot), sonno (sleepy), paura (afraid), fretta (in a hurry), ragione (right), torto (wrong). Since fame, sete and paura are nouns, you strengthen them with molta, not molto: Ho molta fame. Freddo and caldo stay masculine, whoever speaks: a woman says Ho freddo, not Ho fredda. Keep three things apart: Ho freddo (I feel cold), Fa freddo (the weather is cold) and È freddo (said of a thing: Il caffè è freddo, the coffee is cold). German speakers find Ich habe Hunger familiar, but Mir ist kalt is Ho freddo, and Ich bin 30 is Ho 30 anni."
+					"Age is something you have in Italian: Quanti anni hai? (How old are you?), Ho trent'anni (I'm thirty), Mia figlia ha sei anni. English speakers say Sono trenta, which is wrong; the word anni is normally said, too. In writing, venti anni and trenta anni are usually joined with an apostrophe: vent'anni, trent'anni.",
+					"Many feelings and states that are adjectives in English are nouns with avere in Italian: avere fame (to be hungry), sete (thirsty), freddo (cold), caldo (hot), sonno (sleepy), paura (afraid), fretta (in a hurry), ragione (right), torto (wrong). Since fame, sete and paura are nouns, you strengthen them with molta, not molto: Ho molta fame. Freddo and caldo stay masculine, whoever speaks: a woman says Ho freddo, not Ho fredda. Keep three things apart: Ho freddo (I feel cold), Fa freddo (the weather is cold) and È freddo (said of a thing: Il caffè è freddo, the coffee is cold)."
 				],
 				"examples": [
 					{
@@ -1159,7 +1159,7 @@
 							"Mi",
 							"O"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -1270,9 +1270,9 @@
 					"Che cosa fai? Guardo la TV. (I'm watching)"
 				],
 				"body": [
-					"Most Italian verbs end in -are: parlare (to speak), abitare (to live), lavorare, studiare, mangiare, guardare, ascoltare, aspettare, cercare, pagare, comprare, cominciare. Take off -are and add the endings: parlo, parli, parla, parliamo, parlate, parlano. The third person plural keeps the stress of the first person: PAR-lo, PAR-la-no, A-bi-to, A-bi-ta-no. Saying parLAno is the commonest pronunciation mistake of English and German speakers. The ending shows the person, so the subject pronoun is usually left out: Lavoro in banca, Abitiamo a Pisa.",
+					"Most Italian verbs end in -are: parlare (to speak), abitare (to live), lavorare, studiare, mangiare, guardare, ascoltare, aspettare, cercare, pagare, comprare, cominciare. Take off -are and add the endings: parlo, parli, parla, parliamo, parlate, parlano. The third person plural keeps the stress of the first person: PAR-lo, PAR-la-no, A-bi-to, A-bi-ta-no. Saying parLAno is the commonest pronunciation mistake of English speakers. The ending shows the person, so the subject pronoun is usually left out: Lavoro in banca, Abitiamo a Pisa.",
 					"Two spelling rules keep the sound of the stem. Verbs in -care and -gare add h before i, so that c and g stay hard: cerco, cerchi, cerchiamo; pago, paghi, paghiamo. Verbs in -iare do not double the i: studio, studi, studiamo (not studii, studiiamo); mangio, mangi, mangiamo; comincio, cominci, cominciamo. Only the few that stress the i keep both in tu: sciare, scio, scii; inviare, invio, invii.",
-					"The Italian present covers both English presents: Lavoro a Milano (I work in Milan) and, when you ask someone what they are doing, Che cosa fai? Guardo un film (I'm watching a film). It also describes planned future events, as German does: Domani lavoro fino a tardi (I'm working late tomorrow). English speakers should note that aspettare (to wait for), ascoltare (to listen to), guardare (to look at) and cercare (to look for) take their object directly, with no preposition: Aspetto l'autobus, Ascolto la radio, Cerco le chiavi. Aspetto per l'autobus is wrong."
+					"The Italian present covers both English presents: Lavoro a Milano (I work in Milan) and, when you ask someone what they are doing, Che cosa fai? Guardo un film (I'm watching a film). It also describes planned future events: Domani lavoro fino a tardi (I'm working late tomorrow). English speakers should note that aspettare (to wait for), ascoltare (to listen to), guardare (to look at) and cercare (to look for) take their object directly, with no preposition: Aspetto l'autobus, Ascolto la radio, Cerco le chiavi. Aspetto per l'autobus is wrong."
 				],
 				"examples": [
 					{
@@ -1285,7 +1285,7 @@
 							"parli",
 							"parlano"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1588,7 +1588,7 @@
 				"body": [
 					"A large group of -ire verbs inserts -isc- between the stem and the ending in the singular and in the third person plural: capisco (I understand), capisci, capisce, capiscono. Noi and voi have no -isc-: capiamo, capite, exactly like dormiamo, dormite. If you draw the six forms in two columns, the -isc- forms make the shape of a boot. Verbs of this kind include capire, finire, preferire, pulire (to clean), spedire (to send), costruire (to build) and suggerire (to suggest). There is no way to tell from the infinitive: partire gives parto and dormire gives dormo, but finire gives finisco. Good dictionaries mark the -isc- verbs; learn them as you meet them.",
 					"The spelling sc is read sk before o and sh before i and e, so the pronunciation changes inside the verb: capisco and capiscono with sk, capisci and capisce with the sh of pesce. The stress falls on the i of -isc-: ca-PI-sco, ca-PI-sco-no, not ca-pi-SCO-no.",
-					"These verbs are everyday words. Non capisco (I don't understand) is the first sentence many learners need; with Lei, ask Scusi, può ripetere? A che ora finisci? asks when someone finishes, and finire di + infinitive is to finish doing something: Finisco di lavorare alle sei. Preferire takes a noun or an infinitive: Preferisco il mare, Preferisco restare a casa. German speakers may want to add io (Io non capisco), but as usual the plain verb is normal and io stresses I."
+					"These verbs are everyday words. Non capisco (I don't understand) is the first sentence many learners need; with Lei, ask Scusi, può ripetere? A che ora finisci? asks when someone finishes, and finire di + infinitive is to finish doing something: Finisco di lavorare alle sei. Preferire takes a noun or an infinitive: Preferisco il mare, Preferisco restare a casa. Learners may want to add io (Io non capisco), but as usual the plain verb is normal and io stresses I."
 				],
 				"examples": [
 					{
@@ -1751,7 +1751,7 @@
 				"body": [
 					"Italian makes a yes-no question with intonation alone: Parli inglese? is the statement Parli inglese with the voice rising at the end. There is nothing like English do and no inversion of subject and verb. A subject often moves to the end of the question: È a casa Marco?, or stays in front as the topic: Marco è a casa? Both are normal.",
 					"The question words are che cosa, che or cosa (what: all three are standard), chi (who), dove (where), quando (when), come (how), quanto (how much, how many), perché (why) and quale (which). Quanto agrees with its noun: Quanto costa?, Quanta pasta?, Quanti anni hai?, Quante persone? Quale becomes qual before è, with no apostrophe: Qual è il tuo numero? Dove becomes dov' before è: Dov'è la stazione? Perché also means because, so the answer can repeat it: Perché studi l'italiano? Perché lavoro a Roma. It is written with an acute accent, perché, not perchè. Come is also how you ask someone to repeat: Come? (Sorry?). Watch the name question: Come ti chiami?, literally How do you call yourself?, so English speakers' Cosa ti chiami? is wrong.",
-					"After a question word the verb comes next, and a subject follows the verb: Dove abita Marco?, Che cosa fa tuo fratello?, not Dove Marco abita? A preposition always goes in front of the question word, never at the end of the sentence as in English: Di dove sei? (Where are you from?), Con chi esci stasera? (Who are you going out with?), A che ora parte il treno? German speakers should not confuse wer (chi) and wo (dove), nor was (che cosa) and welcher (quale)."
+					"After a question word the verb comes next, and a subject follows the verb: Dove abita Marco?, Che cosa fa tuo fratello?, not Dove Marco abita? Perché is the exception: the subject may stay in front of the verb, so Perché Marco non viene? is normal. A preposition always goes in front of the question word, never at the end of the sentence as in English: Di dove sei? (Where are you from?), Con chi esci stasera? (Who are you going out with?), A che ora parte il treno?"
 				],
 				"examples": [
 					{
@@ -1908,7 +1908,7 @@
 				],
 				"body": [
 					"Non goes directly before the verb: Non parlo tedesco, Marco non lavora oggi. Object pronouns stay between non and the verb: Non lo so (I don't know), Non mi piace. No answers a question (No, grazie) and never goes before a verb: No parlo is wrong, a mistake English and Spanish speakers often make. Italian has no word like English do for the negative: Non capisco is I don't understand.",
-					"With the negative words mai (never), niente or nulla (nothing), nessuno (nobody) and più (no longer), Italian puts non before the verb and the negative word after it: Non mangio mai carne (I never eat meat), Non c'è niente nel frigo, Non conosco nessuno, Paolo non lavora più qui. English speakers have learnt that two negatives are bad grammar; in Italian, non... mai and non... niente are the only correct way, and Mangio mai carne is wrong. German speakers, used to one negative word (Ich sehe niemanden), need to add the non too: Non vedo nessuno.",
+					"With the negative words mai (never), niente or nulla (nothing), nessuno (nobody) and più (no longer), Italian puts non before the verb and the negative word after it: Non mangio mai carne (I never eat meat), Non c'è niente nel frigo, Non conosco nessuno, Paolo non lavora più qui. English speakers have learnt that two negatives are bad grammar; in Italian, non... mai and non... niente are the only correct way, and Mangio mai carne is wrong. English speakers, used to one negative word (I see nobody), need to add the non too: Non vedo nessuno.",
 					"When the negative word comes before the verb, there is no non: Nessuno parla inglese qui (Nobody speaks English here), Niente è impossibile. Used before a noun, nessuno is an adjective, has no plural and changes like the article un: nessun problema, nessuno studente, nessuna idea, as in Non ho nessuna idea (I have no idea). Mai, niente and nessuno can also stand alone as answers: Mai! Niente. Nessuno."
 				],
 				"examples": [
@@ -2058,7 +2058,7 @@
 					"1.500 (millecinquecento), 2,5 (due virgola cinque), 3,50 € (tre euro e cinquanta)"
 				],
 				"body": [
-					"From zero to twenty: zero, uno, due, tre, quattro, cinque, sei, sette, otto, nove, dieci, undici, dodici, tredici, quattordici, quindici, sedici, diciassette, diciotto, diciannove, venti. The tens are venti, trenta, quaranta, cinquanta, sessanta, settanta, ottanta, novanta, cento. Between them, the tens come first and the units are joined on: ventidue, trentacinque, quarantasette. German speakers must turn their order round: zweiundzwanzig is ventidue, never dueventi. Before uno and otto, which begin with a vowel, the ten loses its last vowel: ventuno, ventotto, trentuno, trentotto, novantotto. Compounds ending in -tre take an acute accent: ventitré, trentatré.",
+					"From zero to twenty: zero, uno, due, tre, quattro, cinque, sei, sette, otto, nove, dieci, undici, dodici, tredici, quattordici, quindici, sedici, diciassette, diciotto, diciannove, venti. The tens are venti, trenta, quaranta, cinquanta, sessanta, settanta, ottanta, novanta, cento. Between them, the tens come first and the units are joined on: ventidue, trentacinque, quarantasette. The units come last: ventidue, never dueventi. Before uno and otto, which begin with a vowel, the ten loses its last vowel: ventuno, ventotto, trentuno, trentotto, novantotto. Compounds ending in -tre take an acute accent: ventitré, trentatré.",
 					"Cento (100) and mille (1000) are used without un, unlike English a hundred: cento euro, mille persone. Cento does not change (duecento, trecento), but mille becomes mila in the plural: duemila, tremila. Milione is a noun, so it has a plural and takes di before a noun: un milione di abitanti, tre milioni di euro. Numbers are written as one word, however long: centocinquanta, duemilaventicinque (2025). English speakers say and after hundred; Italian does not: centotré (103).",
 					"In writing, Italian uses a point for thousands and a comma for decimals, the opposite of English: 1.500 is millecinquecento, 2,5 is due virgola cinque. Euro does not change in the plural: un euro, tre euro. Prices are said with e: 3,50 € is tre euro e cinquanta. Before a noun, uno and its compounds change like the article: un caffè, una birra, ventun anni or ventuno anni. Telephone numbers are usually read in single digits or in pairs."
 				],
@@ -2209,7 +2209,7 @@
 					"C'è un bagno? (is there one?) / Dov'è il bagno? Il bagno è lì. (where is it?)"
 				],
 				"body": [
-					"C'è is ci + è with the i dropped; ci sono stays as two words, and there is no apostrophe in it. C'è goes with a singular subject (C'è un bar qui vicino), ci sono with a plural one (Ci sono due bar). For a question just raise your voice: C'è un bancomat? For a negative put non in front: Non c'è latte, Non ci sono problemi. German speakers should not look for a word for es in es gibt, and English speakers should not translate there with là: C'è un problema (There's a problem), not Là è un problema.",
+					"C'è is ci + è with the i dropped; ci sono stays as two words, and there is no apostrophe in it. C'è goes with a singular subject (C'è un bar qui vicino), ci sono with a plural one (Ci sono due bar). For a question just raise your voice: C'è un bancomat? For a negative put non in front: Non c'è latte, Non ci sono problemi. English speakers should not translate there with là: C'è un problema (There's a problem), not Là è un problema.",
 					"C'è and ci sono introduce something new: they say that it exists or that it is there, so they usually go with un, una, numbers, molti or no article at all: C'è una farmacia?, Ci sono tre camere, Oggi non c'è lezione. When you already know the thing and say where it is, you use essere with the definite article: Dov'è la farmacia? La farmacia è in piazza. Compare C'è un bagno al piano terra? (Is there a bathroom on the ground floor?) and Il bagno è in fondo a destra (The bathroom is at the end on the right).",
 					"C'è is also used for people being in a place: C'è Giulia? asks whether Giulia is there, on the phone or at the door; the answer can be No, non c'è (No, she's not in). Chi c'è? means Who's there?, and Che cosa c'è? means What's up? or What's the matter? To point at something, Italian uses ecco, not c'è: Ecco il bagno (Here's the bathroom). In casual speech you will hear c'ho for ho (I have) in many regions; it is colloquial and not written in standard Italian."
 				],

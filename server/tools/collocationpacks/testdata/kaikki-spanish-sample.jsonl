@@ -1,0 +1,11 @@
+{"word": "llamar", "pos": "verb", "lang_code": "es", "forms": [{"form": "llamo"}, {"form": "llamó"}], "senses": [{"examples": [{"text": "llamar la atención", "type": "example", "tags": ["collocation"], "bold_text_offsets": [[0, 6]], "english": "to attract attention"}, {"text": "Me llamo Juan.", "type": "example", "english": "My name is Juan."}, {"text": "llamar la atención a alguien", "type": "quotation"}]}]}
+{"word": "atención", "pos": "noun", "lang_code": "es", "forms": [{"form": "atenciones"}], "senses": [{"examples": [{"text": "prestar atención", "type": "example", "english": "to pay attention"}]}]}
+{"word": "agua", "pos": "noun", "lang_code": "es", "forms": [{"form": "aguas"}], "senses": [{"examples": [{"text": "agua corriente", "type": "example", "english": "running water"}, {"text": "aguas mayores", "type": "example", "english": "shit"}]}]}
+{"word": "corriente", "pos": "adj", "lang_code": "es", "senses": [{"examples": [{"text": "una mesa de agua corriente", "type": "example"}]}]}
+{"word": "de", "pos": "prep", "lang_code": "es", "senses": [{"examples": [{"text": "una mesa de madera", "type": "example", "english": "a wooden table"}]}]}
+{"word": "mesa", "pos": "noun", "lang_code": "es", "senses": [{"tags": ["vulgar"], "examples": [{"text": "mesa caliente", "type": "example"}]}]}
+{"word": "excitosecretorio", "pos": "adj", "lang_code": "es", "senses": [{"examples": [{"text": "sistema excitosecretorio", "type": "example"}]}]}
+{"word": "llamas", "pos": "verb", "lang_code": "es", "senses": [{"form_of": [{"word": "llamar"}], "examples": [{"text": "te llamas Ana", "type": "example"}]}]}
+{"word": "París", "pos": "name", "lang_code": "es", "senses": [{"examples": [{"text": "ir a París", "type": "example"}]}]}
+{"word": "water", "pos": "noun", "lang_code": "en", "senses": [{"examples": [{"text": "running water", "type": "example"}]}]}
+not json

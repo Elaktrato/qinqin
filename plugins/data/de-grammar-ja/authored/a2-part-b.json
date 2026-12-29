@@ -1,0 +1,1922 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 16,
+      "label": "定冠詞のあとの形容詞語尾（der neue Tisch、den neuen Tisch）",
+      "lesson": {
+        "id": "a2-adj-definite",
+        "level": "a2",
+        "title": "定冠詞のあとの形容詞：der neue Tisch、den neuen Tisch",
+        "summary": "定冠詞der、die、dasのあとでは、形容詞の語尾は-eか-enの2つだけです。名詞の性と格は冠詞がすでに示しているので、形容詞の仕事は簡単です。",
+        "pattern": [
+          "der/die/das＋形容詞-e＋名詞（単数1格）",
+          "den/dem/der/die（複数）＋形容詞-en＋名詞"
+        ],
+        "body": [
+          "日本語の形容詞は、名詞の前で形が変わりません：「新しい机」「新しい机で」。ドイツ語では、名詞の前に置く形容詞にかならず語尾が付きます。語尾は名詞の性（男性・女性・中性）、数（単数・複数）、格で決まります。格とは文の中での名詞の役割で、日本語の助詞に近いものです。1格（主格）はおもに「が」、4格（対格）はおもに「を」、3格（与格）はおもに「に」にあたりますが、一対一ではありません。たとえばhelfen（手伝う）は3格をとります：Ich helfe der alten Frau（おばあさんを手伝う）。定冠詞der、die、dasのあとでは規則が比較的簡単です。冠詞が性・数・格の情報をすべて持っているので、形容詞の語尾は-eか-enの2つしかありません。",
+          "単数1格では、3つの性すべてが-eです（der neue Tisch、die neue Lampe、das neue Auto）。女性名詞と中性名詞の単数4格も、1格と同じ形なので-eです（die neue Lampe、das neue Auto）。それ以外はすべて-enです：男性4格（den neuen Tisch）、3格全部（dem neuen Tisch、der alten Frau）、複数全部（die roten Schuhe、den roten Schuhen）。覚えやすい規則：冠詞がdenやdemに変わったら、形容詞は-enで終わります。",
+          "よくある間違いは、形容詞にも性を示す語尾を付けて、der neuer Tischやdas neues Autoとすることです。こうした語尾は実際にありますが、性を示す冠詞が前にないときだけ使います（別の課で学びます）。der、die、dasのあとでは、性はもう示されています。",
+          "対比の例文は女性名詞の4格です：Siehst du die neue Lampe? dieは4格でも形が変わらないので、形容詞は-eのままです。男性名詞と比べてみましょう。冠詞がdenに変わり、形容詞は-enになります：Ich kaufe den neuen Tisch."
+        ],
+        "examples": [
+          {
+            "id": "a2-adj-definite-1",
+            "text": "Der neue Tisch ist sehr schön.",
+            "translation": "その新しい机はとてもすてきです。",
+            "focus": "neue",
+            "distractors": [
+              "neuen",
+              "neuer",
+              "neues"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-definite-2",
+            "text": "Ich kaufe den neuen Tisch.",
+            "translation": "その新しい机を買います。",
+            "focus": "neuen",
+            "distractors": [
+              "neue",
+              "neuer",
+              "neues"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-definite-3",
+            "text": "Ich helfe der alten Frau.",
+            "translation": "私はそのおばあさんを手伝っています。",
+            "focus": "alten",
+            "distractors": [
+              "alte",
+              "alter",
+              "altes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-definite-4",
+            "text": "Das kleine Kind schläft.",
+            "translation": "その小さな子どもは眠っています。",
+            "focus": "kleine",
+            "distractors": [
+              "kleinen",
+              "kleines",
+              "kleiner"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-definite-5",
+            "text": "Die roten Schuhe sind teuer.",
+            "translation": "その赤い靴は高いです。",
+            "focus": "roten",
+            "distractors": [
+              "rote",
+              "roter",
+              "rotes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-definite-6",
+            "text": "Siehst du die neue Lampe?",
+            "translation": "あの新しいランプ、見える？",
+            "focus": "neue",
+            "distractors": [
+              "neuen",
+              "neuer",
+              "neues"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "der"
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "不定冠詞・所有冠詞のあとの形容詞語尾（ein neuer Tisch、mein neues Auto）",
+      "lesson": {
+        "id": "a2-adj-indefinite",
+        "level": "a2",
+        "title": "不定冠詞と所有冠詞のあとの形容詞：ein neuer Tisch、mein neues Auto",
+        "summary": "ein、keinや所有冠詞（mein、dein、unser ...）のあとでは、3か所で形容詞自身が名詞の性を示します：ein neuer Tisch、ein neues Auto。それ以外の語尾は-eか-enです。",
+        "pattern": [
+          "ein＋形容詞-er（男性）、eine＋形容詞-e（女性）、ein＋形容詞-es（中性）",
+          "einen/einem/einer/meinen＋形容詞-en＋名詞"
+        ],
+        "body": [
+          "不定冠詞einは、男性1格（主格）と中性1格・4格（対格）では語尾がありません：ein Tisch、ein Auto。einだけでは、名詞が男性か中性か分かりません。そこで形容詞がその役目を引き受けます：ein neuer Tisch（der Tisch）、ein neues Auto（das Auto）。女性名詞は、定冠詞のあとと同じく-eです：eine schöne Jacke。keinや所有冠詞mein、dein、sein、ihr、unser、euer、Ihrのあとも同じです：mein neues Auto、kein alter Hund。",
+          "それ以外の形では、形容詞はすべて-enで終わります：男性4格（einen alten Hund）、3格（与格：in einem kleinen Haus、mit meiner neuen Jacke）、keinや所有冠詞のあとの複数（meine neuen Schuhe、keine kleinen Kinder）。便利な規則：冠詞が-en、-em、-erで終わるとき（einen、einem、einer、meinen）、形容詞は-enで終わります。複数全体も同じです（meine neuen Schuhe）。ただしunserとeuerには注意してください。この-erは語尾ではなく単語の一部なので、unser neuer Tischとなります。",
+          "いちばん難しいのは-erと-esの使い分けです。名詞の性を知っていなければならないからです。日本語の名詞には性がないので手がかりがなく、性は意味ともあまり関係がありません：Tisch（机）は男性、Auto（車）は中性、Jacke（ジャケット）は女性です。ですから、名詞はいつも冠詞といっしょに覚えましょう（der Tisch、das Auto）。そうすれば形容詞の語尾も分かります：derなら-er、dasなら-esです。",
+          "対比の例文には定冠詞があります：Das neue Auto gehört meinem Bruder. dasがすでに中性だと示しているので、形容詞は-eだけです。比べてみましょう：ein neues Autoに対してdas neue Auto、ein neuer Tischに対してder neue Tisch。"
+        ],
+        "examples": [
+          {
+            "id": "a2-adj-indefinite-1",
+            "text": "Das ist ein neuer Tisch.",
+            "translation": "これは新しい机です。",
+            "focus": "neuer",
+            "distractors": [
+              "neue",
+              "neuen",
+              "neues"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-indefinite-2",
+            "text": "Mein neues Auto ist rot.",
+            "translation": "私の新しい車は赤いです。",
+            "focus": "neues",
+            "distractors": [
+              "neue",
+              "neuer",
+              "neuen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-indefinite-3",
+            "text": "Ich habe einen alten Hund.",
+            "translation": "私は年をとった犬を飼っています。",
+            "focus": "alten",
+            "distractors": [
+              "alte",
+              "alter",
+              "altes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-indefinite-4",
+            "text": "Sie trägt eine schöne Jacke.",
+            "translation": "彼女はすてきなジャケットを着ています。",
+            "focus": "schöne",
+            "distractors": [
+              "schönen",
+              "schöner",
+              "schönes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-indefinite-5",
+            "text": "Wir wohnen in einem kleinen Haus.",
+            "translation": "私たちは小さな家に住んでいます。",
+            "focus": "kleinen",
+            "distractors": [
+              "kleine",
+              "kleines",
+              "kleiner"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-indefinite-6",
+            "text": "Meine neuen Schuhe sind sehr bequem.",
+            "translation": "私の新しい靴はとてもはき心地がいいです。",
+            "focus": "neuen",
+            "distractors": [
+              "neue",
+              "neuer",
+              "neues"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-indefinite-7",
+            "text": "Das neue Auto gehört meinem Bruder.",
+            "translation": "その新しい車は兄のものです。",
+            "focus": "neue",
+            "distractors": [
+              "neues",
+              "neuen",
+              "neuer"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ein",
+          "kein",
+          "mein"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "話法の助動詞の過去形（konnte、musste、wollte、durfte、sollte）",
+      "lesson": {
+        "id": "a2-modal-past",
+        "level": "a2",
+        "title": "話法の助動詞の過去形：konnte、musste、wollte、durfte、sollte",
+        "summary": "話法の助動詞で過去のことを言うとき、ドイツ語ではほぼいつも現在完了形ではなく過去形（Präteritum）を使います：Ich musste arbeiten. ウムラウトがなくなり、-teが付きます。",
+        "pattern": [
+          "können → konnte、müssen → musste、dürfen → durfte、wollen → wollte、sollen → sollte",
+          "ich/er konnte、du konntest、wir/sie konnten、ihr konntet"
+        ],
+        "body": [
+          "話法の助動詞（können、müssen、wollen、dürfen、sollen）で過去のことを言うときは、日常会話でも過去形（Präteritum）を使います。Ich habe arbeiten müssenのような現在完了形もありますが、長く、ずっとまれです。シンプルにGestern musste ich lange arbeiten.と言いましょう。日本語の「～しなければならなかった」「～できた」「～したかった」にあたる形です。",
+          "過去形は、不定詞の語幹からウムラウトを取り、-teを付けて作ります：könnenはkonnte、müssenはmusste、dürfenはdurfteになり、wollenとsollenはそのまま-teを付けます（wollte、sollte）。mögenはmochteです。人称語尾は次のとおりです：ich konnte、du konntest、er konnte、wir konnten、ihr konntet、sie konnten。ichとer/sie/esの形が同じで、最後に-tが付かないことに注意してください（ich musste、er musste）。",
+          "語順は現在形と同じです。話法の助動詞が2番目、不定詞が文のいちばん最後に来ます。よくある間違いは、ウムラウトを残してmüssteやkönnteと書くことです。これはまったく別の形、接続法第2式（「～しなければならないだろう」「～できるだろう、～できるかもしれない」）で、過去を表しません。",
+          "対比の例文は現在形です：Morgen muss ich um sechs Uhr aufstehen. morgen（明日）は未来を指すので、ここでmussteを使うと間違いです。比べてみましょう：heuteやmorgenならmuss ich、gesternならmusste ich。"
+        ],
+        "examples": [
+          {
+            "id": "a2-modal-past-1",
+            "text": "Gestern musste ich lange arbeiten.",
+            "translation": "昨日は遅くまで働かなければなりませんでした。",
+            "focus": "musste",
+            "distractors": [
+              "muss",
+              "musstest",
+              "mussten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-modal-past-2",
+            "text": "Als Kind konnte ich gut schwimmen.",
+            "translation": "子どものころ、私は上手に泳げました。",
+            "focus": "konnte",
+            "distractors": [
+              "kann",
+              "konntest",
+              "können"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-modal-past-3",
+            "text": "Warum wolltest du nicht mitkommen?",
+            "translation": "どうしていっしょに来たくなかったの？",
+            "focus": "wolltest",
+            "distractors": [
+              "wollte",
+              "wolltet",
+              "wollten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-modal-past-4",
+            "text": "Wir durften im Park nicht Fußball spielen.",
+            "translation": "私たちは公園でサッカーをしてはいけませんでした。",
+            "focus": "durften",
+            "distractors": [
+              "durfte",
+              "durftet",
+              "darfst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-modal-past-5",
+            "text": "Ana sollte gestern ihre Mutter anrufen.",
+            "translation": "アナは昨日、お母さんに電話することになっていました。",
+            "focus": "sollte",
+            "distractors": [
+              "sollten",
+              "solltest",
+              "sollst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-modal-past-6",
+            "text": "Morgen muss ich um sechs Uhr aufstehen.",
+            "translation": "明日は6時に起きなければなりません。",
+            "focus": "muss",
+            "distractors": [
+              "musste",
+              "müssen",
+              "musst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "können",
+          "müssen",
+          "wollen",
+          "dürfen",
+          "sollen"
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "sollenとdürfen（助言、規則、許可。nicht dürfenとnicht müssenの違い）",
+      "lesson": {
+        "id": "a2-sollen-duerfen",
+        "level": "a2",
+        "title": "sollenとdürfen：助言、規則、許可",
+        "summary": "dürfenは「～してもよい」（許可）、sollenはほかの人に求められたり勧められたりして「～することになっている」という意味です。注意：nicht dürfenは「～してはいけない」、nicht müssenは「～しなくてもいい」です。",
+        "pattern": [
+          "ich/er darf、du darfst、wir/sie dürfen、ihr dürft",
+          "ich/er soll、du sollst、wir/sie sollen、ihr sollt"
+        ],
+        "body": [
+          "dürfenは許可や禁止を表します：Darf ich das Fenster öffnen?（窓を開けてもいいですか？）、Hier darf man nicht rauchen.（ここでたばこを吸ってはいけません）。単数では母音が変わります：ich darf、du darfst、er darf。複数ではüのままです：wir dürfen、ihr dürft、sie dürfen。ほかの話法の助動詞と同じく、ichとer/sie/esの形には語尾がありません。",
+          "sollenは、ほかの人から何かを求められていることを表します。医者、上司、両親、規則などです：Der Arzt sagt, ich soll im Bett bleiben.（医者は、ベッドで安静にしているようにと言っています）。Du sollst mehr Wasser trinken.は指示で、多くの場合ほかの人の言葉を伝えています（たとえば医者がそう言った）。日本語の「～するように言われている」「～することになっている」に近い感覚です。形はich soll、du sollst、er soll、wir sollen、ihr sollt、sie sollenです。話し手自身が助言するときは、ふつう接続法の形sollteを使います（Du solltest mehr schlafen.＝もっと寝たほうがいいよ）が、これは別の課で扱います。",
+          "本当の落とし穴は否定です。nicht dürfenは「～してはいけない」、つまり禁止です：Kinder dürfen diesen Film nicht sehen. nicht müssenは「～しなくてもいい」、つまり義務がないだけで、したければしてもかまいません：Am Sonntag musst du nicht arbeiten. 日本語では「～してはいけない」と「～しなくてもいい」ははっきり違う言い方ですが、ドイツ語ではどちらもnichtを使うので混同しやすいのです。英語を学んだ人は、müssenが英語のmustに似ているので、nicht müssenを禁止だと思いがちですが、禁止はnicht dürfenです。",
+          "だから対比の例文は、müssenとnichtの組み合わせです：Am Sonntag musst du nicht arbeiten.（日曜日は働かなくてもいい。でも働いてもかまわない）。もしAm Sonntag darfst du nicht arbeiten.なら、日曜日に働くことは禁止されているという意味になります。"
+        ],
+        "examples": [
+          {
+            "id": "a2-sollen-duerfen-1",
+            "text": "Du sollst mehr Wasser trinken.",
+            "translation": "もっと水を飲まなきゃいけないんだって。",
+            "focus": "sollst",
+            "distractors": [
+              "sollt",
+              "soll",
+              "sollen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-sollen-duerfen-2",
+            "text": "Hier darf man nicht rauchen.",
+            "translation": "ここではたばこを吸ってはいけません。",
+            "focus": "darf",
+            "distractors": [
+              "dürfen",
+              "darfst",
+              "dürft"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-sollen-duerfen-3",
+            "text": "Darf ich das Fenster öffnen?",
+            "translation": "窓を開けてもいいですか？",
+            "focus": "Darf",
+            "distractors": [
+              "Darfst",
+              "Dürfen",
+              "Dürft"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-sollen-duerfen-4",
+            "text": "Der Arzt sagt, ich soll im Bett bleiben.",
+            "translation": "医者は、ベッドで安静にしているようにと言っています。",
+            "focus": "soll",
+            "distractors": [
+              "sollst",
+              "sollen",
+              "sollt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-sollen-duerfen-5",
+            "text": "Kinder dürfen diesen Film nicht sehen.",
+            "translation": "子どもはこの映画を見てはいけません。",
+            "focus": "dürfen",
+            "distractors": [
+              "darf",
+              "dürft",
+              "darfst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-sollen-duerfen-6",
+            "text": "Am Sonntag musst du nicht arbeiten.",
+            "translation": "日曜日は働かなくてもいいよ。",
+            "focus": "musst",
+            "distractors": [
+              "muss",
+              "müssen",
+              "müsst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sollen",
+          "dürfen",
+          "müssen"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "丁寧な依頼と願望の接続法第2式（würde、hätte、wäre、könnte）",
+      "lesson": {
+        "id": "a2-wuerde-polite",
+        "level": "a2",
+        "title": "丁寧な依頼と願望の接続法第2式：würde、hätte、wäre、könnte",
+        "summary": "丁寧な依頼や願望は、接続法第2式で表します：Könnten Sie mir helfen? Ich hätte gern einen Kaffee. Ich wäre gern am Meer. 日本語の「～していただけますか」「～をお願いします」「～したいなあ」にあたります。",
+        "pattern": [
+          "Könnten Sie / Könntest du / Würdest du ... bitte＋不定詞?",
+          "Ich hätte gern＋4格、Ich wäre gern＋場所、Ich würde gern＋不定詞"
+        ],
+        "body": [
+          "接続法第2式（Konjunktiv II）は、A2ではおもに2つのことに使います：丁寧な依頼と願望です。Kannst du mir helfen?（手伝ってくれる？）の代わりに、Könntest du mir helfen?（手伝ってもらえるかな？）やWürdest du mir bitte helfen?（手伝ってくれないかな？）と言うほうが丁寧です。日本語で「手伝ってくれる？」を「手伝ってもらえるかな？」とやわらげるのに似ています。ドイツ語では、敬語の語彙を使うのではなく、動詞を接続法第2式の形にして丁寧さを出します。Sieに対してはKönnten Sie mir bitte helfen?です。カフェや店では、Ich hätte gern einen Kaffee.（コーヒーをお願いします）と言います。",
+          "いちばん大切な形は、hätte（habenから）、wäre（seinから）、könnte（könnenから）、würde（werdenから）です。どれもウムラウトがあり、語尾は過去形と同じです：ich hätte、du hättest、er hätte、wir hätten、ihr hättet、sie hätten。過去形のwarと違って、wäreはichとer/sie/esの形に-eが付きます：ich wäre、er wäre（ich war、er warと比べてください）。du wär(e)st、wir wärenとなります。ほかの動詞は、würde＋文末の不定詞で表します：Wir würden gern nach Split fahren.（スプリトに行きたいです）。gernがあると願望だと分かり、日本語の「～したい」にあたります。",
+          "ウムラウトに注意してください。ないと過去形になってしまいます：hatteは「持っていた」、hätteは「持っているだろう」、warは「～だった」、wäreは「～だろう」、konnteは「～できた」、könnteは「～できるだろう、～できるかもしれない」です。2つの点を落とすだけで意味が変わります。キーボードにüやäがなければ、ueやaeと書きます（wuerde、haette）。",
+          "対比の例文は、ウムラウトのないwurdeです：Letztes Jahr wurde Marko Vater. これはwerdenの過去形で、「～になった」という意味です。実際に起きたことを述べている文なので、würdeにすると意味が通りません。"
+        ],
+        "examples": [
+          {
+            "id": "a2-wuerde-polite-1",
+            "text": "Ich hätte gern einen Kaffee.",
+            "translation": "コーヒーをお願いします。",
+            "focus": "hätte",
+            "distractors": [
+              "hättest",
+              "hätten",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wuerde-polite-2",
+            "text": "Könnten Sie mir bitte helfen?",
+            "translation": "手伝っていただけませんか？（丁寧な言い方）",
+            "focus": "Könnten",
+            "distractors": [
+              "Könntest",
+              "Konnten",
+              "Könnte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wuerde-polite-3",
+            "text": "Würdest du bitte das Fenster schließen?",
+            "translation": "窓を閉めてくれるかな？",
+            "focus": "Würdest",
+            "distractors": [
+              "Würde",
+              "Würden",
+              "Wurdest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-wuerde-polite-4",
+            "text": "Ich wäre jetzt gern am Meer.",
+            "translation": "今、海にいられたらいいのになあ。",
+            "focus": "wäre",
+            "distractors": [
+              "war",
+              "wären",
+              "wärst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-wuerde-polite-5",
+            "text": "Wir würden gern nach Split fahren.",
+            "translation": "私たちはスプリトに行きたいと思っています。",
+            "focus": "würden",
+            "distractors": [
+              "würde",
+              "wurden",
+              "würdet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-wuerde-polite-6",
+            "text": "Letztes Jahr wurde Marko Vater.",
+            "translation": "去年、マルコは父親になりました。",
+            "focus": "wurde",
+            "distractors": [
+              "würde",
+              "wurden",
+              "wird"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "werden",
+          "haben",
+          "sein",
+          "können"
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "werdenを使う未来形（と未来を表す現在形）",
+      "lesson": {
+        "id": "a2-futur",
+        "level": "a2",
+        "title": "werdenを使う未来形と、未来を表す現在形",
+        "summary": "未来形は、werdenと文末の不定詞で作ります：Ich werde dich anrufen. 未来のことだと文脈で分かるときは、ドイツ語ではふつう現在形を使います。",
+        "pattern": [
+          "werden（2番目）＋ ... ＋不定詞（文末）",
+          "ich werde、du wirst、er wird、wir werden、ihr werdet、sie werden"
+        ],
+        "body": [
+          "未来形（Futur I）は、助動詞werdenと不定詞で作ります。werdenは2番目に置き、不定詞は文のいちばん最後に来ます：Ich werde dich nächste Woche anrufen.（来週電話します）。werdenの形は不規則です：ich werde、du wirst、er wird、wir werden、ihr werdet、sie werden。",
+          "werdenの未来形は、計画や約束（Wir werden das Problem lösen.）、予測（Morgen wird es regnen.）、推測に使います。でも日常会話では、ドイツ語はとてもよく現在形で未来を表します。特にmorgen、nächste Woche、im Sommerのような語で時が分かるときです：Ich fahre morgen nach Zagreb. 日本語にも特別な未来形はなく、「明日ザグレブに行きます」とふだんの形で未来を言いますね。ドイツ語の現在形も、これと同じように使えます。",
+          "不定詞はwerdenのすぐあとではなく、主文の最後に置きます：Ich werde dich anrufen.と言い、Ich werde anrufen dichとは言いません。日本語も動詞が最後に来るので、この点はなじみやすいでしょう。まぎらわしい語が2つあります。werdenだけだと「～になる」という意味です（Er wird Arzt.＝彼は医者になります）。また、ドイツ語のwillはwollenの形で、「～したい」という意味です（Ich will＝私は～したい）。英語のwillと混同しないようにしましょう。",
+          "対比の例文は、現在形で未来を表しています：Ich fahre morgen nach Zagreb. 文にwerdenはありませんが、morgenが時を示しているので、明日のことだと分かります。予定を話すときは、これがいちばんよく使われる言い方です。"
+        ],
+        "examples": [
+          {
+            "id": "a2-futur-1",
+            "text": "Morgen wird es regnen.",
+            "translation": "明日は雨が降るでしょう。",
+            "focus": "wird",
+            "distractors": [
+              "werden",
+              "wirst",
+              "werde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-futur-2",
+            "text": "Ich werde dich nächste Woche anrufen.",
+            "translation": "来週、電話するね。",
+            "focus": "werde",
+            "distractors": [
+              "wird",
+              "werden",
+              "wirst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-futur-3",
+            "text": "Wirst du im Sommer nach Kroatien fahren?",
+            "translation": "夏はクロアチアに行くの？",
+            "focus": "Wirst",
+            "distractors": [
+              "Wird",
+              "Werdet",
+              "Werde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-futur-4",
+            "text": "Wir werden das Problem lösen.",
+            "translation": "私たちはその問題を解決します。",
+            "focus": "werden",
+            "distractors": [
+              "wird",
+              "werdet",
+              "wirst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-futur-5",
+            "text": "Nach dem Studium werden Ana und Luka heiraten.",
+            "translation": "大学を卒業したら、アナとルカは結婚します。",
+            "focus": "werden",
+            "distractors": [
+              "wird",
+              "werdet",
+              "werde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-futur-6",
+            "text": "Ich fahre morgen nach Zagreb.",
+            "translation": "明日ザグレブに行きます。",
+            "focus": "fahre",
+            "distractors": [
+              "fahren",
+              "fährt",
+              "fährst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "werden"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "welcher、welche、welchesとwas für ein",
+      "lesson": {
+        "id": "a2-welcher",
+        "level": "a2",
+        "title": "welcher、welche、welchesとwas für ein",
+        "summary": "welcher（どの）は決まった中からの選択をたずね、定冠詞derと同じ語尾が付きます。was für ein（どんな）は種類をたずね、その中のeinは不定冠詞と同じように変化します。",
+        "pattern": [
+          "welcher（男性）/ welche（女性、複数）/ welches（中性）＋名詞?",
+          "Was für ein / eine / einen＋名詞?"
+        ],
+        "body": [
+          "welcherは「どの」という意味で、分かっているグループの中からの選択をたずねます：Welcher Bus fährt zum Bahnhof? 日本語の「どの」は形が変わりませんが、welcherは語尾が変わり、その語尾は定冠詞と同じです：der Busならwelcher、die Farbeならwelche、das Buchならwelches。男性4格（対格）はwelchen（Welchen Film möchtest du sehen?）、3格（与格）はwelchemとwelcher（In welchem Hotel wohnt ihr?）、複数はwelcheです。",
+          "was für einは「どんな」という意味で、選択ではなく種類や性質をたずねます：Was für ein Auto hast du? 答えはたとえばEinen kleinen VW.です。ここでのfürは4格をとる前置詞として働いていないので、einの格はfürではなく、文の中での役割で決まります。Was für eine Wohnung sucht ihr?では、Wohnungが目的語なので、eineは女性4格です。複数ではeinを落とします：Was für Bücher liest du? 日本語の「どの」と「どんな」の区別が、そのままwelcherとwas für einの区別にあたります。",
+          "よくある間違いは、どの性にもwelcheを使ったり、男性4格の-enを忘れたりすることです。冠詞と比べてみましょう：den Filmだからwelchen Film。",
+          "対比の例文は、welcherの代わりにwas für einを使っています。Welches Autoは「（これらのうち）どの車」、was für ein Autoは「どんな車」です。だから、was für einの質問への答えには形容詞がよく入ります。"
+        ],
+        "examples": [
+          {
+            "id": "a2-welcher-1",
+            "text": "Welcher Bus fährt zum Bahnhof?",
+            "translation": "どのバスが駅へ行きますか？",
+            "focus": "Welcher",
+            "distractors": [
+              "Welche",
+              "Welches",
+              "Welchen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-welcher-2",
+            "text": "Welche Farbe magst du?",
+            "translation": "どの色が好き？",
+            "focus": "Welche",
+            "distractors": [
+              "Welcher",
+              "Welches",
+              "Welchen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-welcher-3",
+            "text": "Welches Buch liest du gerade?",
+            "translation": "今どの本を読んでるの？",
+            "focus": "Welches",
+            "distractors": [
+              "Welcher",
+              "Welche",
+              "Welchen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-welcher-4",
+            "text": "Welchen Film möchtest du sehen?",
+            "translation": "どの映画が見たい？",
+            "focus": "Welchen",
+            "distractors": [
+              "Welcher",
+              "Welches",
+              "Welchem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-welcher-5",
+            "text": "In welchem Hotel wohnt ihr?",
+            "translation": "どのホテルに泊まってるの？",
+            "focus": "welchem",
+            "distractors": [
+              "welchen",
+              "welcher",
+              "welches"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-welcher-6",
+            "text": "Was für ein Auto hast du?",
+            "translation": "どんな車に乗ってるの？",
+            "focus": "ein",
+            "distractors": [
+              "einen",
+              "eine",
+              "einer"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-welcher-7",
+            "text": "Was für eine Wohnung sucht ihr?",
+            "translation": "どんな住まいを探してるの？",
+            "focus": "eine",
+            "distractors": [
+              "einen",
+              "ein",
+              "einem"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "welcher",
+          "was",
+          "für"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "不定代名詞jemand、niemand、etwas、nichts、alle、viele",
+      "lesson": {
+        "id": "a2-indefinite-pronouns",
+        "level": "a2",
+        "title": "不定代名詞：jemand、niemand、etwas、nichts、alle、viele",
+        "summary": "jemand（誰か）、niemand（誰も～ない）、etwas（何か）、nichts（何も～ない）、alle（みんな、すべて）、viele（多くの人）。niemandやnichtsにnichtを足す必要はなく、否定の語は1つで十分です。",
+        "pattern": [
+          "jemand / niemand＋3人称単数の動詞",
+          "alle / viele＋複数の動詞、etwas / nichtsは形が変わらない"
+        ],
+        "body": [
+          "jemandは「誰か」、niemandは「誰も～ない」という意味です。どちらも3人称単数の動詞をとります：Ist jemand zu Hause? Niemand hat mich angerufen. 4格と3格では語尾が付くことがありますが（jemanden、niemandem）、話し言葉では付けないことも多いです。etwasは「何か」、nichtsは「何も～ない」という意味で、この2つは形が変わりません：Hast du etwas zu trinken? Es gibt nichts zu essen.",
+          "alleは「みんな、すべて」、vieleは「多くの人、たくさんの」という意味です。これらは複数の語なので、動詞も複数形にします：Alle sind schon da. 日本語の動詞は主語によって形が変わりませんが、ドイツ語では「みんな」は複数なので、istではなくsindです。複数名詞の前にも置けます：alle Kinder、viele Leute。単数のallesは「すべてのもの」、vielesは「多くのこと」です。",
+          "日本語では「誰も電話してこなかった」「何もない」のように、「誰も」「何も」のあとに否定の「～ない」が必要です。そのため、Niemand hat mich nicht angerufen.のようにnichtを足したくなりますが、これは間違いです。niemandとnichtsは、それだけで文を否定にします。ドイツ語では否定の語は1つで十分です。",
+          "対比の例文はnichtsではなくnichtです：Ich komme heute nicht. nichtは「～ない」にあたる語で、動詞や文全体を否定します（行きません）。nichtsは「何も（～ない）」という意味の代名詞で、名詞の位置、多くは目的語の位置に来ます：Ich esse nichts.（何も食べません）。"
+        ],
+        "examples": [
+          {
+            "id": "a2-indefinite-pronouns-1",
+            "text": "Ist jemand zu Hause?",
+            "translation": "誰か家にいますか？",
+            "focus": "jemand",
+            "distractors": [
+              "jemanden",
+              "alle",
+              "viele"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indefinite-pronouns-2",
+            "text": "Hast du etwas zu trinken?",
+            "translation": "何か飲むものある？",
+            "focus": "etwas",
+            "distractors": [
+              "jemand",
+              "niemand",
+              "alle"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indefinite-pronouns-3",
+            "text": "Es gibt nichts zu essen.",
+            "translation": "食べるものが何もありません。",
+            "focus": "nichts",
+            "distractors": [
+              "niemand",
+              "nicht",
+              "jemand"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indefinite-pronouns-4",
+            "text": "Niemand hat mich angerufen.",
+            "translation": "誰も私に電話してきませんでした。",
+            "focus": "Niemand",
+            "distractors": [
+              "Niemanden",
+              "Nichts",
+              "Alle"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indefinite-pronouns-5",
+            "text": "Alle sind schon da.",
+            "translation": "みんなもう来ています。",
+            "focus": "Alle",
+            "distractors": [
+              "Jeder",
+              "Jemand",
+              "Niemand"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indefinite-pronouns-6",
+            "text": "Viele Leute wohnen in der Stadt.",
+            "translation": "多くの人が街に住んでいます。",
+            "focus": "Viele",
+            "distractors": [
+              "Vieles",
+              "Jeder",
+              "Etwas"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indefinite-pronouns-7",
+            "text": "Ich komme heute nicht.",
+            "translation": "今日は行きません。",
+            "focus": "nicht",
+            "distractors": [
+              "nichts",
+              "niemand",
+              "kein"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "jemand",
+          "niemand",
+          "etwas",
+          "nichts",
+          "alle",
+          "viel"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "時を表すseit、vor、für（seit zwei Jahren、vor zwei Jahren）",
+      "lesson": {
+        "id": "a2-seit-vor",
+        "level": "a2",
+        "title": "時を表すseit、vor、für：seit zwei Jahren、vor zwei Jahren",
+        "summary": "seit（～から、～以来）＋3格は今も続いていることに使い、動詞は現在形です。vor（～前に）＋3格は終わった過去の出来事に使います。für（～の間）＋4格は予定している期間を表します。",
+        "pattern": [
+          "seit＋3格＋現在形：Ich wohne seit zwei Jahren hier.",
+          "vor＋3格＋現在完了形・過去形、für＋4格：für eine Woche"
+        ],
+        "body": [
+          "seitは、過去に始まって今も続いていることを表します。動詞は現在形です：Ich wohne seit zwei Jahren in Berlin.（2年前からベルリンに住んでいます）。日本語でも「住んでいます」と今の形で言うので、感覚は近いでしょう。seitは3格（与格）をとるので、複数には-nが付きます：seit zwei Jahren、seit drei Tagen、seit einer Woche。たずねるときはSeit wann ...?（いつから～？）です。",
+          "時の表現といっしょに使うvorは「～前に」という意味で、何かがいつ起きたかを言います。その行為は終わっているので、動詞は現在完了形か過去形です：Vor drei Tagen hat Ivana mich besucht. vorも3格をとります：vor einer Stunde、vor zwei Jahren。日本語の「前」は数のあとに来ますが（2年前）、vorは時の表現の前に置きます：vor zwei Jahren＝2年前。",
+          "日本語の「2年前から」の「前」につられて、今も続いていることにvorを使わないようにしましょう。vor zwei Jahrenは「2年前に（1回だけ、もう終わった）」、seit zwei Jahrenは「2年前から（今も続いている）」です。「2年間住んでいます」のように「～間」と言う場合も、今まで続いているならfürではなくseitです。また、seitと現在完了形を組み合わせて、Ich habe seit zwei Jahren in Berlin gewohnt.と言うのは間違いです。続いていることには現在形を使い、Ich wohne seit zwei Jahren in Berlin.と言います。",
+          "対比の例文はfürです：Wir fahren für eine Woche nach Wien. fürは始まりの時点を示すのではなく、何かがどのくらいの期間続く予定かを言います。多くは未来のことです（1週間の予定で行きます）。fürは4格をとるので、einer Wocheではなくeine Wocheです。"
+        ],
+        "examples": [
+          {
+            "id": "a2-seit-vor-1",
+            "text": "Ich wohne seit zwei Jahren in Berlin.",
+            "translation": "2年前からベルリンに住んでいます。",
+            "focus": "seit",
+            "distractors": [
+              "vor",
+              "für",
+              "ab"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-seit-vor-2",
+            "text": "Vor drei Tagen hat Ivana mich besucht.",
+            "translation": "3日前にイヴァナが私を訪ねてきました。",
+            "focus": "Vor",
+            "distractors": [
+              "Seit",
+              "Für"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-seit-vor-3",
+            "text": "Seit wann lernst du Deutsch?",
+            "translation": "いつからドイツ語を勉強しているの？",
+            "focus": "Seit",
+            "distractors": [
+              "Vor",
+              "Vom"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-seit-vor-4",
+            "text": "Der Film hat vor einer Stunde begonnen.",
+            "translation": "映画は1時間前に始まりました。",
+            "focus": "vor",
+            "distractors": [
+              "seit",
+              "für"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-seit-vor-5",
+            "text": "Petra ist seit einer Woche im Urlaub.",
+            "translation": "ペトラは1週間前から休暇中です。",
+            "focus": "seit",
+            "distractors": [
+              "vor",
+              "für"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-seit-vor-6",
+            "text": "Wir fahren für eine Woche nach Wien.",
+            "translation": "私たちは1週間の予定でウィーンに行きます。",
+            "focus": "für",
+            "distractors": [
+              "seit",
+              "vor"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "seit",
+          "vor",
+          "für"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "所有の表し方：Annas Buchとdas Buch von meinem Bruder",
+      "lesson": {
+        "id": "a2-genitive-names",
+        "level": "a2",
+        "title": "所有の表し方：Annas Buchとdas Buch von meinem Bruder",
+        "summary": "名前で持ち主を表すときは、アポストロフィなしで-sを付けます：Annas Buch（アンナの本）。それ以外では、話し言葉ではふつうvon＋3格を使います：das Auto von meinem Vater。",
+        "pattern": [
+          "名前＋s＋名詞（冠詞なし）：Annas Buch、Markos Wohnung",
+          "冠詞＋名詞＋von＋3格：das Auto von meinem Vater"
+        ],
+        "body": [
+          "持ち主が名前のある人のときは、名前に-sを付けて名詞の前に置きます：Annas Buch、Markos Wohnung、Lenas Bruder。日本語の「アンナの本」と同じ順番です。名詞には冠詞を付けません：das Annas Buchではなく、Annas Buchです。標準的な書き方ではアポストロフィを付けません：Anna's Buchではなく、Annas Buchです。名前がs、ss、ß、z、tz、xで終わるときだけ、-sの代わりにアポストロフィを書きます：Jonas' Fahrrad。",
+          "ほかの持ち主の場合、話し言葉ではたいてい名詞のあとにvon＋3格（与格）を置きます：das Auto von meinem Vater、das Handy von meiner Schwester。日本語の「父の車」とは順番が逆で、持ち主があとに来ます。名前にも使えます：die Freundin von Luka。書き言葉には2格（属格）もあります（das Auto meines Vaters）が、これは上のレベルでくわしく学びます。（Handyは「携帯電話」という意味です。）",
+          "よくある間違いは、vonがいつも3格をとることを忘れて、von mein Vaterと言うことです。von meinem Vater、von meiner Mutter、von meinen Elternと覚えましょう。また、ふつうの名詞に-sを付けて前に置くこともできません：「父の車」はdas Auto von meinem Vater（書き言葉ではdas Auto meines Vaters）で、mein Vaters Autoとは言いません。",
+          "対比の例文では、持ち主は名前ではなく、所有冠詞の付いた名詞です：Das ist das Auto von meinem Vater. この場合は名前のように-sを付けることはできず、vonと3格のmeinemを使います。"
+        ],
+        "examples": [
+          {
+            "id": "a2-genitive-names-1",
+            "text": "Das ist Annas Buch.",
+            "translation": "これはアンナの本です。",
+            "focus": "Annas",
+            "distractors": [
+              "Anna",
+              "Annes",
+              "Annen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-genitive-names-2",
+            "text": "Markos Wohnung ist sehr groß.",
+            "translation": "マルコの住まいはとても広いです。",
+            "focus": "Markos",
+            "distractors": [
+              "Marko",
+              "Markoes",
+              "Markon"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-genitive-names-3",
+            "text": "Wo ist Ivanas Tasche?",
+            "translation": "イヴァナのバッグはどこですか？",
+            "focus": "Ivanas",
+            "distractors": [
+              "Ivana",
+              "Ivanes",
+              "Ivanen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-genitive-names-4",
+            "text": "Das ist das Auto von meinem Vater.",
+            "translation": "それは父の車です。",
+            "focus": "meinem",
+            "distractors": [
+              "meinen",
+              "meines",
+              "mein"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-genitive-names-5",
+            "text": "Hier ist das Handy von meiner Schwester.",
+            "translation": "ここに姉の携帯電話があります。",
+            "focus": "meiner",
+            "distractors": [
+              "meine",
+              "meinem",
+              "meinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-genitive-names-6",
+            "text": "Die Freundin von Luka kommt aus Split.",
+            "translation": "ルカの彼女はスプリト出身です。",
+            "focus": "von",
+            "distractors": [
+              "aus",
+              "zum",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "von"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "倒置を起こす接続副詞：deshalb、trotzdem、dann、danach",
+      "lesson": {
+        "id": "a2-deshalb-trotzdem",
+        "level": "a2",
+        "title": "deshalb、trotzdem、dann、danach：動詞がすぐあとに来る",
+        "summary": "deshalb（だから）、trotzdem（それでも）、dann（それから）、danach（そのあと）で文を始めると、これが1番目の位置を占めます。そのため、すぐあとに動詞が来て、主語は動詞の後ろに置かれます。",
+        "pattern": [
+          "..., deshalb / trotzdem＋動詞＋主語＋ ...",
+          "Dann / Danach＋動詞＋主語＋ ..."
+        ],
+        "body": [
+          "deshalb（だから、そのため）、trotzdem（それでも、にもかかわらず）、dann（それから）、danach（そのあと）は2つの文をつなぎますが、文法上は接続詞ではなく副詞です。そのため、これらで文を始めると1番目の位置が埋まり、動詞はそのすぐあと、2番目に来ます。主語は動詞の後ろに回ります：Ich bin müde, deshalb gehe ich ins Bett. Es regnet, trotzdem fahren wir ans Meer.",
+          "これはHeute lerne ichと同じ規則です。主語以外のものが1番目に来ると、次に動詞、それから主語が来ます（これを倒置といいます）。文の残りはそのままで、過去分詞や不定詞は文末に置きます：Luka hat viel gelernt, deshalb hat er die Prüfung bestanden.",
+          "日本語では「だから」「それでも」のあとも語順は変わらず、動詞は最後のままです。そのため、deshalb ich geheのように主語を先に置いてしまいがちですが、これは間違いです。deshalb、trotzdem、dann、danachが先頭に来たら、動詞はかならずすぐあとに来ます。ほかの副詞と同じように、動詞のあとに置くこともできます：Ich bin müde, ich gehe deshalb ins Bett.",
+          "対比の例文はdennです：Ich bleibe zu Hause, denn ich bin krank. denn（というのは、～だから）は本当の接続詞です。0番目の位置に立つので、語順を変えません。だから、ふつうの平叙文と同じく主語、動詞の順になります。und、aber、oder、sondernも同じです。"
+        ],
+        "examples": [
+          {
+            "id": "a2-deshalb-trotzdem-1",
+            "text": "Ich bin müde, deshalb gehe ich ins Bett.",
+            "translation": "疲れたので、もう寝ます。",
+            "focus": "gehe ich",
+            "distractors": [
+              "ich gehe",
+              "gehen ich",
+              "ich gehen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-deshalb-trotzdem-2",
+            "text": "Es regnet, trotzdem fahren wir ans Meer.",
+            "translation": "雨が降っていますが、それでも私たちは海に行きます。",
+            "focus": "fahren wir",
+            "distractors": [
+              "wir fahren",
+              "fährt wir",
+              "wir fährt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-deshalb-trotzdem-3",
+            "text": "Zuerst essen wir, dann gehen wir ins Kino.",
+            "translation": "まず食事をして、それから映画に行きます。",
+            "focus": "gehen wir",
+            "distractors": [
+              "wir gehen",
+              "wir geht",
+              "geht wir"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-deshalb-trotzdem-4",
+            "text": "Luka hat viel gelernt, deshalb hat er die Prüfung bestanden.",
+            "translation": "ルカはたくさん勉強したので、試験に合格しました。",
+            "focus": "hat er",
+            "distractors": [
+              "er hat",
+              "er haben",
+              "haben er"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-deshalb-trotzdem-5",
+            "text": "Danach trinken wir einen Kaffee.",
+            "translation": "そのあとでコーヒーを飲みます。",
+            "focus": "trinken wir",
+            "distractors": [
+              "wir trinken",
+              "trinkt wir",
+              "wir trinkt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-deshalb-trotzdem-6",
+            "text": "Ich bleibe zu Hause, denn ich bin krank.",
+            "translation": "病気なので、家にいます。",
+            "focus": "ich bin",
+            "distractors": [
+              "bin ich",
+              "ich sind",
+              "sind ich"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "deshalb",
+          "trotzdem",
+          "dann",
+          "danach"
+        ]
+      }
+    },
+    {
+      "row": 27,
+      "label": "副詞句の順番：時、理由、方法、場所（temporal、kausal、modal、lokal）",
+      "lesson": {
+        "id": "a2-tekamolo",
+        "level": "a2",
+        "title": "副詞句の順番：時、理由、方法、場所（te-ka-mo-lo）",
+        "summary": "1つの文に副詞句がいくつかあるとき、ドイツ語ではふつう「いつ、なぜ、どのように、どこで・どこへ」の順に並べます。この規則はte-ka-mo-loと覚えます。",
+        "pattern": [
+          "temporal（wann?）＋kausal（warum?）＋modal（wie?）＋lokal（wo? wohin?）",
+          "Ich fahre morgen wegen der Arbeit mit dem Zug nach Wien."
+        ],
+        "body": [
+          "副詞句とは、何かがいつ、なぜ、どのように、どこで起きるかを表す文の部分です（mit dem Zugのような前置詞句も含みます）。ドイツ語では、これらにふつうの中立的な順番があります。te-ka-mo-loと覚えましょう：まず時（temporal、wann?）、次に理由（kausal、warum?）、次に方法（modal、wie? womit?）、最後に場所や方向（lokal、wo? wohin?）です。例：Ana bleibt heute wegen ihrer Erkältung zu Hause. Ich fahre morgen mit dem Zug nach Wien.",
+          "A2でいちばん大切なのは、時が場所より前に来ることです：Wir gehen heute ins Kino.と言い、Wir gehen ins Kino heute.とは言いません。場所や方向は、特に移動の動詞（fahren、gehen、kommen）といっしょのとき、動詞と強く結びついているので、文末にいちばん近い位置に来ます。4種類が1つの文にそろうことはまれですが、2つか3つはよくあります。",
+          "日本語でも「明日、仕事で、電車でウィーンへ行きます」のようにほぼ同じ順番で言えるので、並べ方そのものはなじみやすいでしょう。違うのは動詞の位置です。日本語では副詞句がすべて動詞の前に来ますが、ドイツ語では人称変化した動詞が2番目に立ち、副詞句はそのあとに続きます：Ich fahre morgen mit dem Zug nach Wien. また、ins Kino、zum Bäcker、in Graz、mit dem Zugのような句の前置詞にも注意しましょう。te-ka-mo-loは基本の順番です。強調したいときは何かを前に移すこともできますが、ここで説明したのは中立的な言い方です。",
+          "対比の例文では、時の句が1番目にあります：Am Montag fahre ich mit dem Bus zur Arbeit. それでも動詞は2番目のままで、主語は動詞のあとに来ます。残りの副詞句はte-ka-mo-loの順番を守り、方法、場所の順になります。"
+        ],
+        "examples": [
+          {
+            "id": "a2-tekamolo-1",
+            "text": "Wir gehen heute ins Kino.",
+            "translation": "今日は映画を見に行きます。",
+            "focus": "ins",
+            "distractors": [
+              "im",
+              "in",
+              "am"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-tekamolo-2",
+            "text": "Ich wohne jetzt in Graz.",
+            "translation": "私は今グラーツに住んでいます。",
+            "focus": "in",
+            "distractors": [
+              "nach",
+              "zu",
+              "im"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-tekamolo-3",
+            "text": "Ich fahre morgen mit dem Zug nach Wien.",
+            "translation": "明日、電車でウィーンに行きます。",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "der",
+              "das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-tekamolo-4",
+            "text": "Ana bleibt heute wegen ihrer Erkältung zu Hause.",
+            "translation": "アナは今日、風邪のため家にいます。",
+            "focus": "wegen",
+            "distractors": [
+              "weil",
+              "deshalb",
+              "denn"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-tekamolo-5",
+            "text": "Lena geht jeden Morgen schnell zum Bäcker.",
+            "translation": "レーナは毎朝、さっとパン屋に行きます。",
+            "focus": "zum",
+            "distractors": [
+              "zur",
+              "nach",
+              "im"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-tekamolo-6",
+            "text": "Am Montag fahre ich mit dem Bus zur Arbeit.",
+            "translation": "月曜日はバスで仕事に行きます。",
+            "focus": "fahre ich",
+            "distractors": [
+              "ich fahre",
+              "fahren ich",
+              "ich fahren"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ]
+      }
+    },
+    {
+      "row": 28,
+      "label": "分離動詞・非分離動詞の現在完了形（aufgestanden、verstanden、eingekauft）",
+      "lesson": {
+        "id": "a2-partizip-separable",
+        "level": "a2",
+        "title": "分離動詞と非分離動詞の現在完了形：aufgestanden、verstanden、eingekauft",
+        "summary": "分離動詞では、ge-が前つづりと語幹の間に入ります：aufgestanden、eingekauft。非分離動詞（be-、ver-、er-、ge-、ent-、emp-、zer-、miss-）にはge-が付きません：verstanden、bezahlt。",
+        "pattern": [
+          "分離動詞：前つづり＋ge＋語幹：auf-ge-standen、ein-ge-kauft、an-ge-rufen",
+          "非分離動詞：ge-なし：verstanden、bezahlt、bekommen"
+        ],
+        "body": [
+          "aufstehen、einkaufen、ankommen、anrufenのような分離動詞（trennbare Verben）は、現在形では前つづりが離れて文末に行きます。過去分詞（Partizip II）では前つづりは前に残り、ge-が前つづりと動詞の残りの部分の間に入ります：aufstehenはaufgestanden、einkaufenはeingekauft、ankommenはangekommen、anrufenはangerufenになります。残りの部分は、元の動詞と同じように作ります：stehen、gestandenなので、aufgestandenです。",
+          "非分離動詞は、be-、ver-、er-、ge-、ent-、emp-、zer-、miss-という前つづりを持ちます。これらは決して離れず、ふつうアクセントがありません（miss-は例外で、アクセントが置かれることが多いです）。過去分詞にはge-が付きません：verstehenはverstanden、bezahlenはbezahlt、bekommenはbekommenです。（bekommenは「もらう、受け取る」という意味です。英語のbecomeと混同しないように。）助動詞のふつうの規則はそのまま当てはまります：移動や状態の変化を表す動詞はsein（Ich bin aufgestanden、Der Zug ist angekommen）、それ以外はhaben（Wir haben eingekauft）です。",
+          "よくある間違いは、ge-を先頭に付けたgeaufstandenや、不要なge-を付けたgeverstandenです。アクセントが手がかりになります：分離動詞は前つづりを強く（AUFstehen）、非分離動詞は語幹を強く発音します（verSTEhen）。",
+          "対比の例文は、非分離動詞のverstehenとbezahlenです。verstandenはaufgestandenと同じ語幹ですが、ver-が非分離の前つづりなので、ge-はまったく付きません。比べてみましょう：aufgestandenに対してverstanden。"
+        ],
+        "examples": [
+          {
+            "id": "a2-partizip-separable-1",
+            "text": "Ich bin heute um sechs Uhr aufgestanden.",
+            "translation": "今日は6時に起きました。",
+            "focus": "aufgestanden",
+            "distractors": [
+              "geaufstanden",
+              "aufgesteht",
+              "aufstanden"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-partizip-separable-2",
+            "text": "Hast du alles verstanden?",
+            "translation": "全部わかった？",
+            "focus": "verstanden",
+            "distractors": [
+              "geverstanden",
+              "verstehen",
+              "verstandet"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-partizip-separable-3",
+            "text": "Wir haben im Supermarkt eingekauft.",
+            "translation": "私たちはスーパーで買い物をしました。",
+            "focus": "eingekauft",
+            "distractors": [
+              "geeinkauft",
+              "eingekaufen",
+              "einkauft"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-partizip-separable-4",
+            "text": "Der Zug ist pünktlich angekommen.",
+            "translation": "電車は時間どおりに着きました。",
+            "focus": "angekommen",
+            "distractors": [
+              "geankommen",
+              "angekommt",
+              "ankommen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-partizip-separable-5",
+            "text": "Wer hat das Essen bezahlt?",
+            "translation": "食事代は誰が払いましたか？",
+            "focus": "bezahlt",
+            "distractors": [
+              "gebezahlt",
+              "bezahlen",
+              "bezahlte"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-partizip-separable-6",
+            "text": "Mein Bruder hat mich gestern angerufen.",
+            "translation": "昨日、兄が電話をくれました。",
+            "focus": "angerufen",
+            "distractors": [
+              "geanrufen",
+              "angeruft",
+              "anrufen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "aufstehen",
+          "verstehen",
+          "einkaufen",
+          "ankommen",
+          "bezahlen",
+          "anrufen"
+        ]
+      }
+    },
+    {
+      "row": 29,
+      "label": "dieser、jeder、alle（定冠詞類）",
+      "lesson": {
+        "id": "a2-dieser-jeder",
+        "level": "a2",
+        "title": "dieser、jeder、alle",
+        "summary": "dieser（この）とjeder（どの～も、毎～）は、定冠詞derと同じ語尾をとります：dieser Rock、diese Jacke、dieses Kleid。jederは単数だけで、複数にはalleを使います。",
+        "pattern": [
+          "dieser / diese / dieses（der / die / dasと同じ）、男性4格はdiesen",
+          "jeder / jede / jedes＋単数、alle＋複数"
+        ],
+        "body": [
+          "dieserは「この」という意味で、特定のものを指します。日本語の「この」は形が変わりませんが、dieserは語尾が変わり、その語尾は定冠詞と同じです（このような語を定冠詞類と呼びます）：der Rockならdieser Rock、die Jackeならdiese Jacke、das Kleidならdieses Kleid。冠詞と同じく格によっても変わり、男性4格（対格）はdiesen（Ich nehme diesen Rock）、3格（与格）はdiesemまたはdieser、複数はdiese（これらの）です。",
+          "jederは「どの～も、毎～」という意味で、同じ語尾をとります：jeder Tag、jede Woche、jedes Jahr。男性4格はjedenです（Jeden Tag fahre ich mit dem Rad）。jederには複数がありません。「すべての～」と言うには、alleと複数名詞を使います：alle Kinder、alle Leute。dieser、jeder、alleのあとの形容詞は、derのあとと同じ語尾になります（dieser neue Rock、alle neuen Bücher）。",
+          "難しいのは性で、意味からは分かりません：「このスカート」はdieser Rock（男性）、「このワンピース」はdieses Kleid（中性）、「このジャケット」はdiese Jacke（女性）です。また、前置詞のないjederの時の表現は4格になることにも注意しましょう：jeden Tag（毎日）、jeden Morgen（毎朝）。",
+          "対比の例文では動詞に注目してください：Jeder Schüler hat ein Heft. jederは「一人ひとり全員」という意味なので、動詞は単数（hat）です。日本語の動詞は単数と複数で形が変わりませんが、ドイツ語では区別します。alleなら動詞は複数です：Alle Schüler haben ein Heft."
+        ],
+        "examples": [
+          {
+            "id": "a2-dieser-jeder-1",
+            "text": "Dieser Rock ist zu teuer.",
+            "translation": "このスカートは高すぎます。",
+            "focus": "Dieser",
+            "distractors": [
+              "Diese",
+              "Dieses",
+              "Diesen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dieser-jeder-2",
+            "text": "Ich nehme diese Jacke.",
+            "translation": "このジャケットにします。",
+            "focus": "diese",
+            "distractors": [
+              "dieser",
+              "dieses",
+              "diesen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dieser-jeder-3",
+            "text": "Jeden Tag fahre ich mit dem Rad.",
+            "translation": "毎日、自転車で出かけます。",
+            "focus": "Jeden",
+            "distractors": [
+              "Jeder",
+              "Jedes",
+              "Jedem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dieser-jeder-4",
+            "text": "Jedes Kind bekommt ein Geschenk.",
+            "translation": "どの子もプレゼントをもらいます。",
+            "focus": "Jedes",
+            "distractors": [
+              "Jeder",
+              "Jede",
+              "Jeden"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dieser-jeder-5",
+            "text": "Alle Kinder spielen im Garten.",
+            "translation": "子どもたちはみんな庭で遊んでいます。",
+            "focus": "Alle",
+            "distractors": [
+              "Jedes",
+              "Jeder",
+              "Alles"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dieser-jeder-6",
+            "text": "Jeder Schüler hat ein Heft.",
+            "translation": "どの生徒もノートを1冊持っています。",
+            "focus": "hat",
+            "distractors": [
+              "haben",
+              "habt",
+              "hast"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "dieser",
+          "jeder",
+          "alle"
+        ]
+      }
+    },
+    {
+      "row": 30,
+      "label": "冠詞のない形容詞語尾（kalter Kaffee、frisches Brot、mit kaltem Wasser）",
+      "lesson": {
+        "id": "a2-adj-no-article",
+        "level": "a2",
+        "title": "冠詞のない形容詞：kalter Kaffee、frisches Brot、mit kaltem Wasser",
+        "summary": "形容詞の前に冠詞がないときは、冠詞が持つはずだった語尾を形容詞が受け持ちます：derならkalter、dasならfrisches、demならkaltem。",
+        "pattern": [
+          "形容詞＋冠詞の語尾：kalter Kaffee（der）、kalte Milch（die）、frisches Brot（das）",
+          "男性・中性3格：形容詞-em（mit kaltem Wasser）、複数：deutsche Autos"
+        ],
+        "body": [
+          "冠詞がないと性と格を示す語がないので、形容詞がその役目を引き受けます。語尾は、定冠詞の最後の文字とほぼ同じになります：der Kaffeeだからkalter Kaffee、die Milchだからkalte Milch、das Brotだからfrisches Brot、den Fischだからfrischen Fisch、dem Wasserだからmit kaltem Wasser。複数はdeutsche Autos（die Autosと同じ）、複数3格はmit deutschen Autosです。",
+          "冠詞のない形容詞は、数えられない名詞（Kaffee、Milch、Wasser、Brot）、冠詞のない複数（deutsche Autos、frische Eier）、メニューや広告でよく使われます。日本語ではいつも冠詞なしで「冷たいコーヒー」「焼きたてのパン」と言うので、冠詞がないこと自体は自然に感じられるでしょう。でもドイツ語では、そのぶん形容詞が語尾で性と格を示します。覚える例外は男性・中性の2格だけですが、このレベルではほとんど必要ありません。",
+          "よくある間違いは、多くの表現で聞き慣れている-enをどこにでも付けて、mit kalten Wasserと言うことです。標準ドイツ語ではこれは間違いです。中性3格の冠詞はdemなので、形容詞はkaltemになります。冠詞を思い浮かべて、その語尾を形容詞に写すと、簡単に確かめられます。",
+          "対比の例文では、形容詞の前に定冠詞があります：Der kalte Kaffee steht auf dem Tisch. 冠詞derが男性名詞であることをすでに示しているので、形容詞は-eだけです。比べてみましょう：kalter Kaffeeに対してder kalte Kaffee。"
+        ],
+        "examples": [
+          {
+            "id": "a2-adj-no-article-1",
+            "text": "Kalter Kaffee schmeckt nicht gut.",
+            "translation": "冷めたコーヒーはおいしくありません。",
+            "focus": "Kalter",
+            "distractors": [
+              "Kalte",
+              "Kaltes",
+              "Kalten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-no-article-2",
+            "text": "Wir kaufen frisches Brot.",
+            "translation": "私たちは焼きたてのパンを買います。",
+            "focus": "frisches",
+            "distractors": [
+              "frische",
+              "frischer",
+              "frischen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-no-article-3",
+            "text": "Ich trinke gern kalte Milch.",
+            "translation": "私は冷たい牛乳を飲むのが好きです。",
+            "focus": "kalte",
+            "distractors": [
+              "kalter",
+              "kaltes",
+              "kalten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-adj-no-article-4",
+            "text": "Wasch das Obst mit kaltem Wasser!",
+            "translation": "果物は冷たい水で洗ってね！",
+            "focus": "kaltem",
+            "distractors": [
+              "kalten",
+              "kaltes",
+              "kalter"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-no-article-5",
+            "text": "Deutsche Autos sind teuer.",
+            "translation": "ドイツの車は高いです。",
+            "focus": "Deutsche",
+            "distractors": [
+              "Deutschen",
+              "Deutscher",
+              "Deutsches"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-no-article-6",
+            "text": "Ich esse gern frischen Fisch.",
+            "translation": "私は新鮮な魚を食べるのが好きです。",
+            "focus": "frischen",
+            "distractors": [
+              "frischer",
+              "frisches",
+              "frischem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-adj-no-article-7",
+            "text": "Der kalte Kaffee steht auf dem Tisch.",
+            "translation": "その冷めたコーヒーはテーブルの上にあります。",
+            "focus": "kalte",
+            "distractors": [
+              "kalter",
+              "kalten",
+              "kaltes"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

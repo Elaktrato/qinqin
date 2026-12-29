@@ -24,11 +24,9 @@
 </script>
 
 <div class="week-summary compact">
-	{#if view.summary.inProgress || view.summary.allVacation}
-		<p class="labels">
-			{#if view.summary.inProgress}<Tag>{t('weekly.badge.inProgress')}</Tag>{/if}
-			{#if view.summary.allVacation}<Tag>{t('weekly.badge.allVacation')}</Tag>{/if}
-		</p>
+	<!-- No "In progress" tag on Home: the week there is always the current one, and the line under says so. -->
+	{#if view.summary.allVacation}
+		<p class="labels"><Tag>{t('weekly.badge.allVacation')}</Tag></p>
 	{/if}
 	{#if offline !== null}
 		<p class="offline" role="status">

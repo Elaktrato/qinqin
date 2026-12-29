@@ -1,0 +1,1186 @@
+[
+	{
+		"id": "b1-medium-text-0001",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Trentside Rowing Club, Nottingham – Members' News, March\n\nDear members,\n\nSpring is finally here, and the river is getting busy again. Here is what is happening at the club over the next few weeks.\n\nOur new boat has arrived! Thanks to the money we raised at the quiz night in January, we were able to buy a second boat for four rowers. It is lighter than our old one and much easier to carry down to the water. We are going to give it a name at a small party at the boathouse on Saturday 21 March at 4 pm. Please send your ideas for a name to Femi Adebayo before 14 March.\n\nThe beginners' course starts on Sunday 12 April. It runs for six weeks, every Sunday from 9 to 11 am, and costs £60, which includes the hire of all equipment. You must be able to swim 50 metres, and we will ask you to show this at the pool on Carlton Road before the first lesson. If you know someone who might be interested, please tell them soon, because there are only twelve places.\n\nFinally, a reminder about safety. Because the water level has been high after all the rain, nobody may take a boat out alone until further notice. Always write your name and the time you leave in the book by the door.\n\nSee you on the river!\n\nInês Carvalho\nClub Secretary"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0001-1",
+				"stem": "How was the club able to buy the new boat?",
+				"choices": [
+					"By selling the old boat in January.",
+					"With money from a quiz night.",
+					"With money from a party at the boathouse."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The text says: “Thanks to the money we raised at the quiz night in January, we were able to buy a second boat.” The party at the boathouse is only to give the boat a name.",
+					"de": "Im Text steht: „Thanks to the money we raised at the quiz night in January“ – das Geld kam also vom Quizabend. Die Feier im Bootshaus ist nur für den Namen des Boots.",
+					"hr": "U tekstu piše: „Thanks to the money we raised at the quiz night in January“ – novac je, dakle, došao s kviza. Zabava u spremištu za čamce služi samo za davanje imena čamcu."
+				}
+			},
+			{
+				"id": "b1-medium-text-0001-2",
+				"stem": "What should members do before 14 March?",
+				"choices": [
+					"Send Femi an idea for the boat's name.",
+					"Tell Femi if they want to come to the party.",
+					"Tell Femi about friends who want to join the course."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Members should “send your ideas for a name to Femi Adebayo before 14 March”. Nothing is said about telling him who is coming to the party.",
+					"de": "Die Mitglieder sollen „your ideas for a name“ bis zum 14. März an Femi Adebayo schicken, also Namensvorschläge für das Boot.",
+					"hr": "Članovi trebaju poslati „your ideas for a name“ Femiju Adebayu prije 14. ožujka, to jest prijedloge imena za čamac."
+				}
+			},
+			{
+				"id": "b1-medium-text-0001-3",
+				"stem": "What must people do before their first lesson on the beginners' course?",
+				"choices": [
+					"Hire their equipment at the pool.",
+					"Pay £60 for the equipment.",
+					"Show that they can swim 50 metres."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“You must be able to swim 50 metres, and we will ask you to show this at the pool.” The £60 is for the whole course, and the equipment is included.",
+					"de": "„You must be able to swim 50 metres, and we will ask you to show this“: Man muss zeigen, dass man 50 Meter schwimmen kann. Die Ausrüstung ist in den £60 für den Kurs schon enthalten.",
+					"hr": "„You must be able to swim 50 metres, and we will ask you to show this“: treba pokazati da se može preplivati 50 metara. Oprema je već uključena u 60 funti za tečaj."
+				}
+			},
+			{
+				"id": "b1-medium-text-0001-4",
+				"stem": "What is the rule at the moment?",
+				"choices": [
+					"Nobody may go on the river after the rain.",
+					"Nobody may go out in a boat on their own.",
+					"Nobody may take a boat out before 9 am."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Because the water is high, “nobody may take a boat out alone”. Rowing is still allowed, but not on your own.",
+					"de": "Wegen des hohen Wassers gilt: „nobody may take a boat out alone“ – niemand darf allein rudern. Rudern an sich ist weiter erlaubt.",
+					"hr": "Zbog visoke vode vrijedi: „nobody may take a boat out alone“ – nitko ne smije veslati sam. Veslanje je i dalje dopušteno."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0002",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Castlegate Academy, Ipswich\n\nDear parents and carers of Year 10,\n\nAs you know, all Year 10 students will spend a week on work experience from Monday 29 June to Friday 3 July. This is a chance for them to see what working life is really like and to think about what they might want to do after school.\n\nMost students have already found a place, but about twenty still have not. If your child is one of them, please don't worry. Mrs Okafor, our careers adviser, has a list of local businesses that have offered places, including a garden centre, a vet's surgery and the town's radio station. She is in Room 14 every lunchtime until the Easter holidays.\n\nEvery student must bring a form signed by their employer to the school office by Friday 15 May. Without this form we cannot let your child go, because the school has to check that each workplace is safe.\n\nDuring the week, students should keep a short diary of what they do each day. They will need it in September, when each student will give a five-minute talk to their class about their experience.\n\nStudents should travel to their workplace as they would to school. If the journey costs more than £5 a day, you can ask the school for help with the cost; please speak to the office.\n\nIf you have any questions, please contact me at the school.\n\nYours faithfully,\n\nDaniel Rees\nHead of Year 10"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0002-1",
+				"stem": "What can Mrs Okafor do?",
+				"choices": [
+					"Check that each workplace is safe.",
+					"Find students a place at the radio station only.",
+					"Help students who have not found a place yet."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Mrs Okafor “has a list of local businesses that have offered places” for the students who still have not found one. The radio station is only one of the businesses on her list.",
+					"de": "Frau Okafor hat „a list of local businesses that have offered places“ für Schüler, die noch keinen Platz haben. Der Radiosender ist nur einer von mehreren Betrieben.",
+					"hr": "Gospođa Okafor ima „a list of local businesses that have offered places“ za učenike koji još nemaju mjesto. Radijska postaja samo je jedna od tvrtki na popisu."
+				}
+			},
+			{
+				"id": "b1-medium-text-0002-2",
+				"stem": "Why must the signed form be at the office by 15 May?",
+				"choices": [
+					"The school must check the workplace is safe.",
+					"Mrs Okafor needs it before the Easter holidays.",
+					"The students need it for their talk in September."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Without the form the student cannot go, “because the school has to check that each workplace is safe”. The diary, not the form, is needed for the talk.",
+					"de": "Ohne Formular darf niemand hin, „because the school has to check that each workplace is safe“. Für den Vortrag im September braucht man das Tagebuch, nicht das Formular.",
+					"hr": "Bez obrasca učenik ne smije ići „because the school has to check that each workplace is safe“. Za izlaganje u rujnu potreban je dnevnik, a ne obrazac."
+				}
+			},
+			{
+				"id": "b1-medium-text-0002-3",
+				"stem": "What will students do in September?",
+				"choices": [
+					"Give their diary to the school office.",
+					"Talk to their class about their week.",
+					"Write a diary of their week at work."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "In September “each student will give a five-minute talk to their class about their experience”. They write the diary during the work experience week.",
+					"de": "Im September hält jeder Schüler „a five-minute talk to their class“, also einen kurzen Vortrag vor der Klasse. Das Tagebuch schreiben sie schon während der Praktikumswoche.",
+					"hr": "U rujnu svaki učenik drži „a five-minute talk to their class“, kratko izlaganje pred razredom. Dnevnik pišu već tijekom tjedna prakse."
+				}
+			},
+			{
+				"id": "b1-medium-text-0002-4",
+				"stem": "Parents can ask the school for money if …",
+				"choices": [
+					"the journey to work costs more than £5 a day.",
+					"the workplace is further away than the school.",
+					"their child has to stay in Room 14 at lunchtime."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“If the journey costs more than £5 a day, you can ask the school for help with the cost.” The distance alone is not the point.",
+					"de": "„If the journey costs more than £5 a day, you can ask the school for help“: Hilfe gibt es, wenn die Fahrt mehr als £5 pro Tag kostet, nicht einfach, weil der Weg länger ist.",
+					"hr": "„If the journey costs more than £5 a day, you can ask the school for help“: pomoć postoji ako put stoji više od 5 funti na dan, a ne samo zato što je put duži."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0003",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Harbourside Lettings, Plymouth\n\nTo all residents of Anchor House\n\nDear residents,\n\nWe are pleased to tell you that the roof terrace on the seventh floor will open on Saturday 2 May. The work took longer than planned because of the wet winter, and we are sorry for the delay.\n\nThe terrace has tables and chairs for about twenty people, plants in large boxes and a small covered area in case it rains. You can reach it by the lift or the main stairs, and your normal front door key will open the door at the top.\n\nSo that everyone can enjoy the terrace, please follow these rules:\n– The terrace is open from 8 am to 10 pm every day.\n– Barbecues are not allowed because of the risk of fire, but you may bring food that is already cooked.\n– Please take all your rubbish with you. There are no bins on the roof.\n– Children under 12 must be with an adult.\n\nIf you would like to use the terrace for a private party, you can book it for up to three hours, but only on a weekday. Please email Bronwen Hughes in our office at least a week before. There is no charge, but we ask for a deposit of £50, which you will get back if the terrace is left clean.\n\nFinally, a gardener will water the plants every Tuesday and Friday morning, so the terrace may be closed for an hour then.\n\nKind regards,\n\nMarcus Bell\nProperty Manager"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0003-1",
+				"stem": "Why is the roof terrace opening later than planned?",
+				"choices": [
+					"Because the lift was not working.",
+					"Because of the bad weather in winter.",
+					"Because the plants arrived late."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“The work took longer than planned because of the wet winter.” The lift and the plants are mentioned, but not as reasons for the delay.",
+					"de": "„The work took longer than planned because of the wet winter“: Der nasse Winter hat die Arbeiten verzögert.",
+					"hr": "„The work took longer than planned because of the wet winter“: radove je usporila kišna zima."
+				}
+			},
+			{
+				"id": "b1-medium-text-0003-2",
+				"stem": "What are residents allowed to do on the terrace?",
+				"choices": [
+					"Cook food on a barbecue in the covered area.",
+					"Leave their rubbish in the bins by the door.",
+					"Eat food that they have cooked before."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Barbecues are not allowed, “but you may bring food that is already cooked”. There are no bins on the roof.",
+					"de": "Grillen ist verboten, „but you may bring food that is already cooked“ – fertig gekochtes Essen darf man mitbringen. Mülleimer gibt es oben keine.",
+					"hr": "Roštilj nije dopušten, „but you may bring food that is already cooked“ – smije se donijeti već skuhana hrana. Kanti za smeće na krovu nema."
+				}
+			},
+			{
+				"id": "b1-medium-text-0003-3",
+				"stem": "Residents who want to have a private party on the terrace must …",
+				"choices": [
+					"choose a day from Monday to Friday.",
+					"pay £50 that they will not get back.",
+					"finish the party before 8 pm."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A private party is possible “only on a weekday”, so from Monday to Friday. The £50 deposit is paid back if the terrace is left clean.",
+					"de": "Eine private Feier ist nur werktags möglich („only on a weekday“), also von Montag bis Freitag. Die £50 Kaution bekommt man zurück, wenn alles sauber ist.",
+					"hr": "Privatna zabava moguća je „only on a weekday“, dakle od ponedjeljka do petka. Polog od 50 funti vraća se ako terasa ostane čista."
+				}
+			},
+			{
+				"id": "b1-medium-text-0003-4",
+				"stem": "Why may the terrace be closed for a short time on Tuesdays?",
+				"choices": [
+					"The plants are being watered.",
+					"Bronwen Hughes checks that it is clean.",
+					"It is cleaned after the weekend."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“A gardener will water the plants every Tuesday and Friday morning, so the terrace may be closed for an hour then.”",
+					"de": "Dienstags und freitags gießt ein Gärtner die Pflanzen („a gardener will water the plants“), deshalb kann die Terrasse dann eine Stunde geschlossen sein.",
+					"hr": "Utorkom i petkom vrtlar zalijeva biljke („a gardener will water the plants“), pa terasa tada može biti zatvorena sat vremena."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0004",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Lowther & Price Insurance – Staff News, August\n\nA day to help\n\nFrom 1 September, every member of staff can take one paid day a year to do volunteer work. Last year a small group from the Leeds office tried this out, and the results were so good that the directors have decided to offer it to everyone in all three of our offices.\n\nHow does it work? First, choose a project. It can be with any charity or community group, as long as it is not one that you already help in your free time. Then ask your manager for the day off in the usual way, at least two weeks before. After the day, we would love you to write a few lines for this newsletter.\n\nKiran Malhotra from Customer Services was one of last year's volunteers. She spent a day at a farm near Wakefield where young people with learning difficulties learn to grow vegetables. 'I was a bit nervous at first because I know nothing about gardening,' she said, 'but the young people taught me everything. It was the best day of my year.' She is planning to go back in October, this time with three colleagues.\n\nIf you can't think of a project, Owen Sutherland in HR has a list of groups near each office that are happy to welcome volunteers. Some of them, like the food bank in Bradford, also need people who can help with computers or accounts, so your office skills may be useful too.\n\nFor questions, contact Owen on extension 2240."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0004-1",
+				"stem": "Why can all staff now take a volunteering day?",
+				"choices": [
+					"It went very well in one office last year.",
+					"The directors worked on a farm last year.",
+					"Staff in Leeds asked for more days off."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A group from the Leeds office tried it, “and the results were so good that the directors have decided to offer it to everyone”.",
+					"de": "Eine Gruppe aus dem Büro in Leeds hat es ausprobiert, „and the results were so good“ – deshalb bekommen jetzt alle den Tag.",
+					"hr": "Skupina iz ureda u Leedsu to je isprobala „and the results were so good“ – zato sada taj dan dobivaju svi."
+				}
+			},
+			{
+				"id": "b1-medium-text-0004-2",
+				"stem": "Which group can staff not choose for their day?",
+				"choices": [
+					"A group that is not on Owen's list.",
+					"A group that is far away from their office.",
+					"A group they already help in their free time."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The project can be with any group “as long as it is not one that you already help in your free time”. Owen's list is only for people who can't think of a project.",
+					"de": "Jede Gruppe ist möglich, „as long as it is not one that you already help in your free time“. Owens Liste ist nur eine Hilfe für alle, die keine Idee haben.",
+					"hr": "Moguća je svaka skupina „as long as it is not one that you already help in your free time“. Owenov popis samo je pomoć onima koji nemaju ideju."
+				}
+			},
+			{
+				"id": "b1-medium-text-0004-3",
+				"stem": "What does Kiran say about her day at the farm?",
+				"choices": [
+					"She was nervous because she had to teach.",
+					"The young people showed her what to do.",
+					"She already knew a lot about vegetables."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Kiran says she knew nothing about gardening, “but the young people taught me everything”.",
+					"de": "Kiran sagt, sie wusste nichts über Gartenarbeit, „but the young people taught me everything“ – die Jugendlichen haben ihr alles gezeigt.",
+					"hr": "Kiran kaže da nije znala ništa o vrtlarstvu, „but the young people taught me everything“ – mladi su joj sve pokazali."
+				}
+			},
+			{
+				"id": "b1-medium-text-0004-4",
+				"stem": "Why does the text mention the food bank in Bradford?",
+				"choices": [
+					"It is where Kiran will go in October.",
+					"It also needs help with computers or accounts.",
+					"It is the group nearest to the Leeds office."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The food bank is an example of a group that also needs “people who can help with computers or accounts”. Kiran is going back to the farm in October.",
+					"de": "Die Tafel in Bradford ist ein Beispiel für Gruppen, die auch „people who can help with computers or accounts“ brauchen. Kiran fährt im Oktober wieder auf den Bauernhof.",
+					"hr": "Banka hrane u Bradfordu primjer je skupine kojoj trebaju i „people who can help with computers or accounts“. Kiran se u listopadu vraća na farmu."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0005",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Cheltenham Borough Council\n\nNew residents' parking scheme in the Fairview area\n\nDear resident,\n\nMany people living in Fairview have told us that they often cannot park near their homes, especially on weekdays, when people who work in the town centre leave their cars in your streets all day. After asking residents for their opinions last autumn, we have decided to introduce a residents' parking scheme. It will start on Monday 1 June.\n\nFrom that date, only cars with a permit may park in the streets shown on the map between 8 am and 6 pm, Monday to Saturday. On Sundays and in the evenings, anyone may park there.\n\nEach home can have up to two permits. The first permit costs £30 a year and the second £55. If you are over 75, your first permit is free. To apply, visit our website, where you will need to upload a photo of your car's registration document and a recent bill with your address on it.\n\nVisitors can park with a day ticket. Each home gets 20 free day tickets a year, and more can be bought for £1.50 each.\n\nPlease apply before 15 May so that your permit arrives in time. During the first two weeks, our wardens will not give tickets to cars without a permit, but they will leave a note on the window.\n\nIf you have any questions, please call Parking Services. You will find the number on our website.\n\nYours sincerely,\n\nParking Services"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0005-1",
+				"stem": "Why is the council starting the parking scheme?",
+				"choices": [
+					"Residents want to park in the town centre.",
+					"Too many visitors park in Fairview on Sundays.",
+					"People working in town park there all day."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Residents cannot park near their homes because “people who work in the town centre leave their cars in your streets all day”.",
+					"de": "Die Anwohner finden keinen Parkplatz, weil „people who work in the town centre leave their cars in your streets all day“.",
+					"hr": "Stanari ne mogu parkirati blizu kuće jer „people who work in the town centre leave their cars in your streets all day“."
+				}
+			},
+			{
+				"id": "b1-medium-text-0005-2",
+				"stem": "From June, when can anyone park in the Fairview streets?",
+				"choices": [
+					"On Sunday afternoons.",
+					"On Saturday mornings.",
+					"On weekdays before 6 pm."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Permits are needed from 8 am to 6 pm, Monday to Saturday, but “on Sundays and in the evenings, anyone may park there”.",
+					"de": "Von Montag bis Samstag braucht man tagsüber eine Genehmigung, aber „on Sundays and in the evenings, anyone may park there“.",
+					"hr": "Od ponedjeljka do subote danju je potrebna dozvola, ali „on Sundays and in the evenings, anyone may park there“."
+				}
+			},
+			{
+				"id": "b1-medium-text-0005-3",
+				"stem": "What does the letter say about residents over 75?",
+				"choices": [
+					"They get more free day tickets.",
+					"They pay £30 for their first permit.",
+					"They do not pay for their first permit."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“If you are over 75, your first permit is free.” Other residents pay £30 for the first permit.",
+					"de": "„If you are over 75, your first permit is free“: Die erste Genehmigung ist für sie kostenlos. Alle anderen zahlen £30.",
+					"hr": "„If you are over 75, your first permit is free“: prva dozvola za njih je besplatna. Ostali plaćaju 30 funti."
+				}
+			},
+			{
+				"id": "b1-medium-text-0005-4",
+				"stem": "What will happen to cars without a permit in the first two weeks?",
+				"choices": [
+					"They will have to pay £1.50.",
+					"They will get a note on the window.",
+					"They will get a parking ticket."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "In the first two weeks the wardens “will not give tickets”, “but they will leave a note on the window”. The £1.50 is the price of an extra day ticket for visitors.",
+					"de": "In den ersten zwei Wochen gibt es keine Strafzettel, „but they will leave a note on the window“. £1.50 kostet ein zusätzliches Tagesticket für Besucher.",
+					"hr": "Prva dva tjedna nema kazni, „but they will leave a note on the window“. 1,50 funti stoji dodatna dnevna karta za posjetitelje."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0006",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Time is on his side\n\nWalk down South Street in Perth on a weekday morning and you might hear the sound of a hundred clocks through the open door of number 42. This is the workshop of Alasdair Grant, who has been repairing clocks and watches for nearly fifty years.\n\nAlasdair, now 71, did not plan to do this job. He left school at sixteen to work as a mechanic in a garage, but when his grandfather's old kitchen clock stopped, he decided to try to repair it himself. 'It took me three months,' he laughs, 'and when it finally started ticking again, I knew this was what I wanted to do.' He found a place on a course in Edinburgh and opened his own shop in 1981.\n\nToday most of his customers are not interested in the value of their clocks. 'People bring me a clock that belonged to their mother or their grandparents,' he explains. 'Often it isn't worth much money, but it means a lot to them.' He repairs about fifteen clocks a month, and there is usually a waiting list of six weeks.\n\nAlasdair does not want the skill to disappear. Since last year he has been teaching a young woman, Priya Nair, two afternoons a week. Priya, who studied engineering at university, says she loves the job because no two clocks are the same. Alasdair hopes she will take over the workshop when he retires, 'but not yet,' he says. 'I've still got too many clocks to look after.'"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0006-1",
+				"stem": "What made Alasdair want to repair clocks?",
+				"choices": [
+					"Repairing an old clock from his family.",
+					"His work as a mechanic in a garage.",
+					"A course that he did in Edinburgh."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "When his grandfather's clock started ticking again after three months of work, “I knew this was what I wanted to do”. He did the course only after that.",
+					"de": "Als die Uhr seines Großvaters nach drei Monaten wieder lief, wusste er: „this was what I wanted to do“. Den Kurs machte er erst danach.",
+					"hr": "Kad je djedov sat nakon tri mjeseca ponovno proradio, znao je: „this was what I wanted to do“. Tečaj je pohađao tek nakon toga."
+				}
+			},
+			{
+				"id": "b1-medium-text-0006-2",
+				"stem": "What does Alasdair say about most of the clocks people bring him?",
+				"choices": [
+					"They are worth a lot of money.",
+					"They usually take six weeks to repair.",
+					"They mean a lot to their owners."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Often it isn't worth much money, but it means a lot to them.” The six weeks is the waiting list, not the time a repair takes.",
+					"de": "„Often it isn't worth much money, but it means a lot to them“: Die Uhren sind oft nicht viel wert, aber den Besitzern wichtig. Die sechs Wochen sind die Wartezeit.",
+					"hr": "„Often it isn't worth much money, but it means a lot to them“: satovi često ne vrijede mnogo, ali vlasnicima su važni. Šest tjedana je vrijeme čekanja."
+				}
+			},
+			{
+				"id": "b1-medium-text-0006-3",
+				"stem": "What do we learn about Priya Nair?",
+				"choices": [
+					"She studied clock repair at university.",
+					"She learns from Alasdair two afternoons a week.",
+					"She will take over the workshop next year."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Alasdair has been teaching her “two afternoons a week”. At university she studied engineering, and he says he will not retire yet.",
+					"de": "Alasdair unterrichtet sie „two afternoons a week“. An der Universität hat sie Ingenieurwesen studiert, und er will noch nicht in Rente gehen.",
+					"hr": "Alasdair je podučava „two afternoons a week“. Na sveučilištu je studirala inženjerstvo, a on još ne želi u mirovinu."
+				}
+			},
+			{
+				"id": "b1-medium-text-0006-4",
+				"stem": "What does Alasdair say about retiring?",
+				"choices": [
+					"He will stop when Priya finishes university.",
+					"He wants to close the workshop soon.",
+					"He is not ready to stop working yet."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He hopes Priya will take over when he retires, “but not yet”, because he still has “too many clocks to look after”.",
+					"de": "Er hofft, dass Priya die Werkstatt übernimmt, „but not yet“ – er hat noch „too many clocks to look after“.",
+					"hr": "Nada se da će Priya preuzeti radionicu, „but not yet“ – još ima „too many clocks to look after“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0007",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Captain of the river\n\nEvery twenty minutes, from 7 am to 7 pm, a green boat called the Marigold crosses the river at Penwithy in Cornwall. The trip takes only four minutes, but for many people in the village it is an important part of their day. The person at the wheel is usually Ngozi Ajayi, 34.\n\nNgozi grew up in London and had never driven a boat until five years ago. She worked in an office in Truro then and took the Marigold every morning. One day the owner, Gerald Tremayne, asked her to replace his crew member, who was leaving. 'I said yes at once,' she laughs. 'I'd loved boats since my uncle took me sailing on holiday as a child.' Gerald trained her himself, and two years later she passed her exam and became the ferry's captain.\n\nThe Marigold carries up to twelve passengers and their bikes, and sometimes a dog or two. Most passengers are local: children going to school on the other side, workers going to the boatyard and older people going to the shops in the bigger village across the water. 'Without the ferry, they would have to take a bus for forty minutes,' she explains.\n\nIn summer the boat is full of tourists, and Ngozi enjoys telling them about the birds they can see on the river. Winter is harder. When the wind is too strong, she has to stop the service, and she then sends a message to the village's online group so that nobody waits by the river in the cold."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0007-1",
+				"stem": "Why was Ngozi happy to take the job?",
+				"choices": [
+					"Her office in Truro was going to close.",
+					"She had loved boats since she was a child.",
+					"Gerald offered her more money than the office."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She says: “I'd loved boats since my uncle took me sailing on holiday as a child.” The text says nothing about her office closing or about money.",
+					"de": "Sie sagt: „I'd loved boats since my uncle took me sailing on holiday as a child.“ Dass ihr Büro schließen sollte oder dass es um Geld ging, steht nicht im Text.",
+					"hr": "Ona kaže: „I'd loved boats since my uncle took me sailing on holiday as a child.“ O zatvaranju ureda ili o novcu u tekstu nema ništa."
+				}
+			},
+			{
+				"id": "b1-medium-text-0007-2",
+				"stem": "Who trained Ngozi to work on the ferry?",
+				"choices": [
+					"A teacher on a course in Truro.",
+					"The crew member who was leaving.",
+					"Gerald Tremayne, the owner."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Gerald trained her himself”: Gerald Tremayne is the owner. The crew member was leaving, and Truro is where she worked in an office.",
+					"de": "„Gerald trained her himself“: Der Besitzer Gerald Tremayne hat sie ausgebildet. In Truro hatte sie im Büro gearbeitet.",
+					"hr": "„Gerald trained her himself“: obučio ju je vlasnik Gerald Tremayne. U Truru je radila u uredu."
+				}
+			},
+			{
+				"id": "b1-medium-text-0007-3",
+				"stem": "Why, according to Ngozi, is the ferry important for local people?",
+				"choices": [
+					"The bus to the other side takes much longer.",
+					"It goes across the river every four minutes.",
+					"It is the only boat that carries bikes."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Without the ferry, they would have to take a bus for forty minutes.” The trip takes four minutes, but the boat goes every twenty minutes.",
+					"de": "„Without the ferry, they would have to take a bus for forty minutes“. Die Überfahrt dauert vier Minuten, die Fähre fährt aber nur alle zwanzig Minuten.",
+					"hr": "„Without the ferry, they would have to take a bus for forty minutes“. Vožnja traje četiri minute, ali trajekt vozi svakih dvadeset minuta."
+				}
+			},
+			{
+				"id": "b1-medium-text-0007-4",
+				"stem": "What does Ngozi do when the wind is too strong?",
+				"choices": [
+					"She waits by the river until the wind stops.",
+					"She takes the passengers to the shops by bus.",
+					"She posts a message online for the village."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She stops the service and “sends a message to the village's online group so that nobody waits by the river”.",
+					"de": "Sie stellt den Betrieb ein und „sends a message to the village's online group“, damit niemand am Fluss wartet.",
+					"hr": "Prekida vožnje i „sends a message to the village's online group“ da nitko ne bi čekao uz rijeku."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0008",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "All aboard the night train\n\nWhen my friend Ruth suggested travelling to Fort William on the sleeper train, I wasn't sure. I'd never slept on a train before, and I was worried I wouldn't sleep at all. But it was cheaper than flying to Glasgow and hiring a car, so in the end I said yes.\n\nWe left London Euston at 9.15 pm on a Friday in May. Our cabin was tiny, with two narrow beds, one above the other, and a small sink. Ruth took the top bed because I'm afraid of heights. Before going to bed, we had dinner in the lounge car: soup, fish and chips and a glass of Scottish apple juice. The food was simple but good, and we chatted with a retired teacher from Wales who takes the train every year.\n\nTo my surprise, I slept quite well, although I woke up twice when the train stopped. At about six I looked out of the window and saw mountains, a lake and some deer in the morning mist. It was the best view I've ever had at breakfast.\n\nWe arrived in Fort William just before 10 am. We spent three days walking in Glen Nevis, but we didn't climb Ben Nevis itself, because the top was covered in cloud. Next time, maybe.\n\nWould I do it again? Yes, definitely, but I'd bring earplugs. And I'd book earlier: we paid £190 each for the cabin, and friends who booked in January paid much less."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0008-1",
+				"stem": "Why did the writer agree to take the sleeper train?",
+				"choices": [
+					"It cost less than flying and hiring a car.",
+					"She wanted to try sleeping on a train.",
+					"Ruth had already booked the cabin in January."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“It was cheaper than flying to Glasgow and hiring a car, so in the end I said yes.” At first she was not sure about sleeping on a train.",
+					"de": "„It was cheaper than flying to Glasgow and hiring a car“ – deshalb hat sie zugesagt. Zuerst war sie unsicher, ob sie im Zug überhaupt schlafen könnte.",
+					"hr": "„It was cheaper than flying to Glasgow and hiring a car“ – zato je pristala. Spavanje u vlaku zapravo ju je brinulo."
+				}
+			},
+			{
+				"id": "b1-medium-text-0008-2",
+				"stem": "Why did Ruth sleep in the top bed?",
+				"choices": [
+					"The top bed was next to the window.",
+					"The writer is afraid of heights.",
+					"Ruth wanted to be near the sink."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Ruth took the top bed because I'm afraid of heights.”",
+					"de": "„Ruth took the top bed because I'm afraid of heights“: Die Schreiberin hat Höhenangst.",
+					"hr": "„Ruth took the top bed because I'm afraid of heights“: autorica se boji visine."
+				}
+			},
+			{
+				"id": "b1-medium-text-0008-3",
+				"stem": "What does the writer say about the night?",
+				"choices": [
+					"She could not sleep because of the noise.",
+					"She slept better than she had expected.",
+					"She woke up at six when the train stopped."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“To my surprise, I slept quite well.” She woke up twice when the train stopped, but at six she just looked out of the window.",
+					"de": "„To my surprise, I slept quite well“: Sie hat besser geschlafen als gedacht. Um sechs Uhr hat sie nur aus dem Fenster geschaut.",
+					"hr": "„To my surprise, I slept quite well“: spavala je bolje nego što je očekivala. U šest je samo pogledala kroz prozor."
+				}
+			},
+			{
+				"id": "b1-medium-text-0008-4",
+				"stem": "Why didn't they climb Ben Nevis?",
+				"choices": [
+					"There was cloud at the top.",
+					"They only had three days.",
+					"They preferred walking in Glen Nevis."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "They didn't climb it “because the top was covered in cloud”.",
+					"de": "Sie sind nicht hinaufgestiegen, „because the top was covered in cloud“ – der Gipfel lag in den Wolken.",
+					"hr": "Nisu se popeli „because the top was covered in cloud“ – vrh je bio u oblacima."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0009",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Four weeks on the round\n\nIt's been exactly a month since I started my new job as a postwoman in the villages north of Brecon. Time for an update!\n\nBefore this, I worked for six years in a bank in Cardiff. I liked my colleagues, but I sat all day in front of a screen, and I wanted to be outside. When my partner Gareth got a job at a school near Brecon last year, we moved here, and I saw the advert in the post office.\n\nMy day starts at 6 am at the delivery office, where I sort the letters and parcels for my round. I'm usually on the road by 8.30. My round is 60 miles long and I drive a small red van, but I also walk a lot – about 15,000 steps a day. I finish at about 2.30 pm, so I have long afternoons free.\n\nThe hardest part so far has been finding the houses. Many farms don't have numbers, and the map on my phone often sends me down the wrong lane. Luckily, Mrs Pritchard at Tŷ Gwyn Farm drew me a map of the whole valley in my first week, and I keep it on the seat next to me.\n\nThe best part is the people. Some of the older customers live alone, and I may be the only person they speak to all day. One of them, Mr Pugh, always leaves a flask of tea for me in his postbox on cold mornings.\n\nNext time: the dogs!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0009-1",
+				"stem": "What did the writer not like about her job at the bank?",
+				"choices": [
+					"Her colleagues were not friendly.",
+					"She had to sit at a screen all day.",
+					"She had to travel to Cardiff every day."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“I sat all day in front of a screen, and I wanted to be outside.” She says she liked her colleagues.",
+					"de": "„I sat all day in front of a screen“ – sie saß den ganzen Tag vor dem Bildschirm. Ihre Kollegen mochte sie.",
+					"hr": "„I sat all day in front of a screen“ – cijeli je dan sjedila pred ekranom. Kolege su joj se sviđali."
+				}
+			},
+			{
+				"id": "b1-medium-text-0009-2",
+				"stem": "The writer usually starts driving her round at …",
+				"choices": [
+					"8.30 am.",
+					"6 am.",
+					"2.30 pm."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“I'm usually on the road by 8.30.” At 6 am she starts sorting letters, and at 2.30 pm she finishes.",
+					"de": "„I'm usually on the road by 8.30“: Um 8.30 Uhr fährt sie los. Um 6 Uhr sortiert sie Briefe, um 14.30 Uhr hat sie Feierabend.",
+					"hr": "„I'm usually on the road by 8.30“: u 8.30 kreće na put. U 6 sati razvrstava pisma, a u 14.30 završava."
+				}
+			},
+			{
+				"id": "b1-medium-text-0009-3",
+				"stem": "How has Mrs Pritchard helped the writer?",
+				"choices": [
+					"She put numbers on the farms in the valley.",
+					"She showed her the way to the delivery office.",
+					"She drew her a map of the valley."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Mrs Pritchard at Tŷ Gwyn Farm drew me a map of the whole valley in my first week.”",
+					"de": "„Mrs Pritchard … drew me a map of the whole valley“: Sie hat ihr eine Karte vom ganzen Tal gezeichnet.",
+					"hr": "„Mrs Pritchard … drew me a map of the whole valley“: nacrtala joj je kartu cijele doline."
+				}
+			},
+			{
+				"id": "b1-medium-text-0009-4",
+				"stem": "What does Mr Pugh do on cold mornings?",
+				"choices": [
+					"He leaves her some tea in his postbox.",
+					"He invites her into his house for tea.",
+					"He waits at his gate to talk to her."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He “always leaves a flask of tea for me in his postbox on cold mornings”.",
+					"de": "Er „always leaves a flask of tea for me in his postbox“ – er legt ihr Tee in den Briefkasten.",
+					"hr": "On „always leaves a flask of tea for me in his postbox“ – ostavlja joj čaj u poštanskom sandučiću."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0010",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Westgate Language School, Cambridge – Student Newsletter, October\n\nHello everyone,\n\nWelcome to all the new students who joined us this month! We now have students from 23 countries, which is a record for our school.\n\nConversation Club\nOur popular Conversation Club now meets on Wednesdays at 5.30 pm instead of Thursdays, because many of you told us that Thursday evenings were too busy. It still takes place in the café on the ground floor, and it's still free. Each week a different teacher chooses a topic. On Wednesday 21 October it will be 'food from home', so please bring a photo of your favourite dish.\n\nExams in December\nIf you are planning to take an English exam in December, please register at reception by Friday 30 October. After that date we cannot promise you a place. Remember that the exam fee is not included in your course fee.\n\nA new face\nWe are happy to welcome Mr Oluwaseun Bakare, who will teach the evening classes for advanced students. Before coming to Cambridge, he taught English in Seoul for eight years, so our Korean students may find that he understands their mistakes very well!\n\nTrip to Ely\nOn Saturday 7 November we are going by train to Ely to explore the old town and walk along the river. Tickets cost £18, which includes the train and a guided tour. Lunch is not included. There are 30 places, so sign up soon on the list next to the lift.\n\nSee you around the school!\n\nHannah Whitfield\nStudent Services"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0010-1",
+				"stem": "Why has the Conversation Club changed its day?",
+				"choices": [
+					"The café is closed on Thursday evenings.",
+					"A new teacher can only come on Wednesdays.",
+					"Many students were too busy on Thursdays."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "It moved “because many of you told us that Thursday evenings were too busy”.",
+					"de": "Der Club ist umgezogen, „because many of you told us that Thursday evenings were too busy“.",
+					"hr": "Klub je promijenio dan „because many of you told us that Thursday evenings were too busy“."
+				}
+			},
+			{
+				"id": "b1-medium-text-0010-2",
+				"stem": "What should students bring to the club on 21 October?",
+				"choices": [
+					"Some food from their own country.",
+					"A photo of a dish they like.",
+					"An idea for the next week's topic."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The topic is “food from home”, but students should “bring a photo of your favourite dish”, not the food itself.",
+					"de": "Das Thema ist „food from home“, aber man soll nur „a photo of your favourite dish“ mitbringen, kein Essen.",
+					"hr": "Tema je „food from home“, ali treba donijeti samo „a photo of your favourite dish“, a ne hranu."
+				}
+			},
+			{
+				"id": "b1-medium-text-0010-3",
+				"stem": "What does the newsletter say about the exams in December?",
+				"choices": [
+					"Students have to pay for the exam separately.",
+					"Students must register by 7 November.",
+					"Only advanced students can take them."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“The exam fee is not included in your course fee”, so it is paid on top. The date to register is 30 October.",
+					"de": "„The exam fee is not included in your course fee“: Die Prüfung kostet extra. Anmeldeschluss ist der 30. Oktober.",
+					"hr": "„The exam fee is not included in your course fee“: ispit se plaća posebno. Rok za prijavu je 30. listopada."
+				}
+			},
+			{
+				"id": "b1-medium-text-0010-4",
+				"stem": "What is true about the trip to Ely?",
+				"choices": [
+					"There are places for 23 students.",
+					"Lunch is not part of the £18.",
+					"Students will travel there by coach."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The £18 “includes the train and a guided tour”, but “lunch is not included”. There are 30 places.",
+					"de": "Die £18 enthalten Zug und Führung, aber „lunch is not included“. Es gibt 30 Plätze.",
+					"hr": "U 18 funti uključeni su vlak i vođenje, ali „lunch is not included“. Ima 30 mjesta."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0011",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Kingsley Court Student Residences, Sheffield\n\nMoving out at the end of the year – important information\n\nDear residents,\n\nThe academic year is nearly over, and we hope you have enjoyed living at Kingsley Court. Please read the following information carefully before you move out.\n\nAll rooms must be empty by 10 am on Saturday 20 June. If you need to stay longer, for example because of a late exam, please speak to the reception team before 1 June. We may be able to offer you a room in Block C until the end of the month for £25 a night.\n\nBefore you leave, please clean your room and your part of the kitchen. Our staff will check every room after you go. If they find a room that is dirty or damaged, the cost of cleaning or repairs will be taken from your deposit. Deposits are usually returned within four weeks.\n\nLast year students left behind more than two tonnes of things they no longer wanted. This year we are working with a local charity, Second Chance Sheffield. You will find large boxes in the entrance of each block from Monday 8 June. You can leave clothes, books, kitchen items and anything else in good condition there. Please do not put food in the boxes; there is a separate table for unopened food in the reception area.\n\nWhen you leave, please return your key card to reception. If you lose it, you will be charged £15.\n\nWe wish you a good summer and every success in the future.\n\nThe Residences Team"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0011-1",
+				"stem": "What should a student with a late exam do?",
+				"choices": [
+					"Speak to reception before 1 June.",
+					"Move into Block C on 20 June.",
+					"Leave their room before 10 am on 1 June."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Students who need to stay longer should “speak to the reception team before 1 June”. A room in Block C is only possible, not certain.",
+					"de": "Wer länger bleiben muss, soll „speak to the reception team before 1 June“. Ein Zimmer in Block C ist nur vielleicht möglich.",
+					"hr": "Tko mora ostati dulje, treba „speak to the reception team before 1 June“. Soba u bloku C samo je moguća, nije sigurna."
+				}
+			},
+			{
+				"id": "b1-medium-text-0011-2",
+				"stem": "What happens if a room is left dirty?",
+				"choices": [
+					"The student has to come back and clean it.",
+					"The student pays £25 a night until it is clean.",
+					"Money for cleaning is taken from the deposit."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“The cost of cleaning or repairs will be taken from your deposit.” The £25 a night is for a room in Block C.",
+					"de": "„The cost of cleaning or repairs will be taken from your deposit“: Die Kosten werden von der Kaution abgezogen. £25 pro Nacht kostet ein Zimmer in Block C.",
+					"hr": "„The cost of cleaning or repairs will be taken from your deposit“: trošak se oduzima od pologa. 25 funti na noć stoji soba u bloku C."
+				}
+			},
+			{
+				"id": "b1-medium-text-0011-3",
+				"stem": "What can students put in the large boxes?",
+				"choices": [
+					"Food that has not been opened.",
+					"Clothes and books they don't want.",
+					"Things that are broken or damaged."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "In the boxes “you can leave clothes, books, kitchen items” in good condition. Unopened food goes on a table in reception.",
+					"de": "In die Kisten kommen „clothes, books, kitchen items“ in gutem Zustand. Ungeöffnete Lebensmittel kommen auf einen Tisch am Empfang.",
+					"hr": "U kutije idu „clothes, books, kitchen items“ u dobrom stanju. Neotvorena hrana stavlja se na stol na recepciji."
+				}
+			},
+			{
+				"id": "b1-medium-text-0011-4",
+				"stem": "What must students do with their key card?",
+				"choices": [
+					"Leave it in their room.",
+					"Put it in a box in the entrance.",
+					"Give it back at reception."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“When you leave, please return your key card to reception.”",
+					"de": "„Please return your key card to reception“: Die Schlüsselkarte gibt man am Empfang ab.",
+					"hr": "„Please return your key card to reception“: ključ-karticu treba vratiti na recepciju."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0012",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "The Lantern Players, Mold – Newsletter, January\n\nHappy New Year, everyone!\n\nOur Christmas show, 'The Snow Queen', was a great success. All five performances were sold out, and we raised £1,240 towards the new lights we need for the hall. A big thank you to Sioned Parry, who made more than forty costumes, and to everyone who sold tickets and made tea.\n\nOur next play\nIn May we are going to perform a comedy, 'The Wrong Wedding', written by our own member Rahul Desai. It's about two families who arrive at the same hotel on the same day, each expecting to have the only wedding there. Rahul has been working on it for two years, and we are very proud to perform it for the first time.\n\nAuditions\nAuditions will take place in the community hall on Tuesday 3 February and Thursday 5 February, from 7 to 9 pm. There are parts for twelve actors, aged from about 16 to 80. You don't need to learn anything before you come: we will give you a page of the play to read. If you can't come on either evening, please email Rahul and he will try to find another time.\n\nNot an actor?\nWe also need people to help backstage, paint the set and look after the website. No experience is necessary.\n\nMembership\nMembership for 2026 is still £20 a year (£10 for students). Please pay by the end of February.\n\nBest wishes from the committee"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0012-1",
+				"stem": "What will the money from the Christmas show pay for?",
+				"choices": [
+					"New lights for the hall.",
+					"Forty new costumes.",
+					"A new website for the group."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The group “raised £1,240 towards the new lights we need for the hall”. Sioned made the costumes.",
+					"de": "Das Geld ist für Licht: „we raised £1,240 towards the new lights we need for the hall“. Die Kostüme hat Sioned genäht.",
+					"hr": "Novac je za rasvjetu: „we raised £1,240 towards the new lights we need for the hall“. Kostime je izradila Sioned."
+				}
+			},
+			{
+				"id": "b1-medium-text-0012-2",
+				"stem": "What do we learn about 'The Wrong Wedding'?",
+				"choices": [
+					"It is about a hotel where Rahul works.",
+					"It was first performed two years ago.",
+					"A member of the group wrote it."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "It was “written by our own member Rahul Desai” and will be performed for the first time in May.",
+					"de": "Das Stück wurde „written by our own member Rahul Desai“ und wird im Mai zum ersten Mal aufgeführt.",
+					"hr": "Komad je „written by our own member Rahul Desai“ i u svibnju će biti izveden prvi put."
+				}
+			},
+			{
+				"id": "b1-medium-text-0012-3",
+				"stem": "At the auditions, people will …",
+				"choices": [
+					"act a short scene they have learnt at home.",
+					"read a page from the play.",
+					"need to show that they have acted before."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“You don't need to learn anything before you come: we will give you a page of the play to read.”",
+					"de": "„We will give you a page of the play to read“: Man liest eine Seite aus dem Stück vor und muss nichts auswendig lernen.",
+					"hr": "„We will give you a page of the play to read“: čita se jedna stranica komada i ništa se ne mora učiti napamet."
+				}
+			},
+			{
+				"id": "b1-medium-text-0012-4",
+				"stem": "What is true about membership?",
+				"choices": [
+					"It costs the same as before.",
+					"Students do not have to pay.",
+					"Members must pay by the end of January."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Membership “is still £20 a year”, so the price has not changed. Students pay £10, by the end of February.",
+					"de": "Der Beitrag ist „still £20 a year“, also unverändert. Studierende zahlen £10, und zwar bis Ende Februar.",
+					"hr": "Članarina je „still £20 a year“, dakle nije se promijenila. Studenti plaćaju 10 funti, do kraja veljače."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0013",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Stirling Council – Keep the heat in this winter\n\nIs your home cold even when the heating is on? Are your energy bills higher every year? From Monday 7 September the council is offering every household in the Stirling area a free home energy visit.\n\nDuring the visit, which takes about an hour, a trained adviser will look at your windows, doors, loft and heating. They will then explain where your home is losing heat and what you can do about it. Many ideas cost little or nothing, like moving furniture away from radiators or closing the curtains as soon as it gets dark.\n\nThe adviser can also fit some small things on the same day, free of charge: tape for windows and doors that let cold air in, a cover for your letterbox and special foil to put behind radiators. Bigger jobs, such as new insulation in the loft, are not part of the visit, but if you are over 70 or receive certain benefits, the council may pay for them. The adviser will tell you how to apply.\n\nVisits take place from Monday to Friday between 9 am and 5 pm, and on Saturday mornings. You can book one on our website or by calling 01786 404040. Please book early: last winter more than 3,000 households asked for a visit, and some had to wait six weeks.\n\nAll our advisers carry a council card with their photo. If you are not sure who is at your door, please call us before you let them in."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0013-1",
+				"stem": "What will the adviser do during the visit?",
+				"choices": [
+					"Repair the heating if it is not working.",
+					"Fit new windows and doors where needed.",
+					"Explain where heat is escaping from your home."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The adviser “will then explain where your home is losing heat and what you can do about it”. They only fit small things such as tape, not new windows or doors.",
+					"de": "Der Berater „will then explain where your home is losing heat“ – er erklärt, wo die Wohnung Wärme verliert. Neue Fenster oder Türen baut er nicht ein, nur Kleinigkeiten wie Klebeband.",
+					"hr": "Savjetnik „will then explain where your home is losing heat“ – objasnit će gdje dom gubi toplinu. Ne ugrađuje nove prozore ni vrata, nego samo sitnice poput trake."
+				}
+			},
+			{
+				"id": "b1-medium-text-0013-2",
+				"stem": "Which of these can the adviser fit on the day without charge?",
+				"choices": [
+					"new insulation in the loft",
+					"a cover for the letterbox",
+					"new curtains for the windows"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The adviser can fit “a cover for your letterbox” free of charge. New insulation in the loft is “not part of the visit”.",
+					"de": "Kostenlos angebracht wird zum Beispiel „a cover for your letterbox“. Neue Dämmung im Dachboden ist „not part of the visit“.",
+					"hr": "Besplatno se postavlja npr. „a cover for your letterbox“. Nova izolacija tavana „not part of the visit“, nije dio posjeta."
+				}
+			},
+			{
+				"id": "b1-medium-text-0013-3",
+				"stem": "Who may get help from the council to pay for bigger jobs?",
+				"choices": [
+					"people aged over 70",
+					"every household that has a visit",
+					"people whose energy bills went up"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“If you are over 70 or receive certain benefits, the council may pay for them.” The visit itself is free for every household, but bigger jobs are not part of it.",
+					"de": "„If you are over 70 or receive certain benefits, the council may pay for them“: Hilfe gibt es für Menschen über 70 oder mit bestimmten Sozialleistungen.",
+					"hr": "„If you are over 70 or receive certain benefits, the council may pay for them“: pomoć dobivaju osobe starije od 70 godina ili one koje primaju određene naknade."
+				}
+			},
+			{
+				"id": "b1-medium-text-0013-4",
+				"stem": "Why does the council ask people to book early?",
+				"choices": [
+					"The offer ends on 7 September.",
+					"Advisers only visit on Saturdays.",
+					"Last winter some people waited weeks."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Last winter more than 3,000 households asked for a visit, and some had to wait six weeks.” The visits start on 7 September and also take place on weekdays.",
+					"de": "„Last winter more than 3,000 households asked for a visit, and some had to wait six weeks“ – manche mussten sechs Wochen warten. Die Besuche beginnen am 7. September.",
+					"hr": "„Last winter more than 3,000 households asked for a visit, and some had to wait six weeks“ – neki su čekali šest tjedana. Posjeti počinju 7. rujna."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0014",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Brennan Morris Architects – Office News, February\n\nNew desk booking system\n\nAs most of you now work from home two or three days a week, our office in Manchester is often half empty, but on Tuesdays and Wednesdays there are not enough desks for everyone. To solve this problem, we are introducing a desk booking system from Monday 2 March.\n\nHow it works\nUsing the app on your phone or computer, you can book a desk up to two weeks ahead, for a whole day or for a morning or afternoon only. If your plans change, please cancel your booking as soon as possible so that someone else can use the desk.\n\nThe third floor will become a quiet floor, with no phone calls or meetings. If you need to concentrate on drawings, this is the place for you. Desks on the second floor are for people who need to talk to colleagues, and the two meeting rooms can also be booked through the app.\n\nLockers\nBecause nobody will have their own desk any more, please clear your desk by Friday 27 February. Each of you will get a locker in the kitchen area for your personal things. Plants can stay – Natasha Zielińska from reception has kindly offered to water them.\n\nTeam days\nEach team will have one fixed day a week when everyone comes to the office. Your manager will tell you which day it is.\n\nIf you have any problems with the app, please contact Jamal Hussain in IT."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0014-1",
+				"stem": "Why is the company introducing desk booking?",
+				"choices": [
+					"Staff want to work from home more often.",
+					"There are not enough desks on some days.",
+					"The office is moving to a smaller building."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The office is often half empty, “but on Tuesdays and Wednesdays there are not enough desks for everyone”.",
+					"de": "Das Büro ist oft halb leer, „but on Tuesdays and Wednesdays there are not enough desks for everyone“.",
+					"hr": "Ured je često poluprazan, „but on Tuesdays and Wednesdays there are not enough desks for everyone“."
+				}
+			},
+			{
+				"id": "b1-medium-text-0014-2",
+				"stem": "What should staff do if they no longer need a desk they have booked?",
+				"choices": [
+					"Give the desk to someone in their team.",
+					"Tell Jamal Hussain in IT.",
+					"Cancel the booking as soon as they can."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“If your plans change, please cancel your booking as soon as possible.” Jamal is only for problems with the app.",
+					"de": "„Please cancel your booking as soon as possible“: Man soll die Buchung schnell stornieren. Jamal hilft nur bei Problemen mit der App.",
+					"hr": "„Please cancel your booking as soon as possible“: rezervaciju treba što prije otkazati. Jamal pomaže samo kod problema s aplikacijom."
+				}
+			},
+			{
+				"id": "b1-medium-text-0014-3",
+				"stem": "Where should someone work who needs quiet to work on drawings?",
+				"choices": [
+					"On the third floor.",
+					"In one of the meeting rooms.",
+					"On the second floor."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“The third floor will become a quiet floor … If you need to concentrate on drawings, this is the place for you.” The second floor is for talking to colleagues.",
+					"de": "„The third floor will become a quiet floor“ – dort kann man in Ruhe zeichnen. Der zweite Stock ist für Gespräche mit Kollegen.",
+					"hr": "„The third floor will become a quiet floor“ – ondje se može u miru crtati. Drugi kat je za razgovore s kolegama."
+				}
+			},
+			{
+				"id": "b1-medium-text-0014-4",
+				"stem": "What will happen to the plants on the desks?",
+				"choices": [
+					"Staff must take them home by 27 February.",
+					"They will go into the lockers in the kitchen.",
+					"Someone at reception will look after them."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Plants can stay – Natasha Zielińska from reception has kindly offered to water them.”",
+					"de": "„Plants can stay“ – die Pflanzen bleiben, und Natasha vom Empfang gießt sie.",
+					"hr": "„Plants can stay“ – biljke ostaju, a Natasha s recepcije zalijevat će ih."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0015",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ashcroft High School, Lancaster\n\nDear parents and carers,\n\nAs you may have read in our last newsletter, the school council has spent several months discussing mobile phones in school. After listening to students, teachers and parents, we have decided to make a change. From Monday 7 September, students will no longer be able to use their phones during the school day.\n\nStudents may still bring a phone to school, as many of you want your children to be able to contact you on the way home. However, when they arrive, they must turn it off and put it in a special bag, which stays locked until 3.15 pm. Each student will get a bag free of charge in the first week of term. If a bag is lost or damaged, a new one costs £8.\n\nWe know that some parents are worried about not being able to reach their children. If you need to contact your child urgently, please call the school office, and we will pass on your message straight away. Students who need their phone for medical reasons should bring a letter from their doctor to Mr Kerr, our deputy head.\n\nIn a small test with Year 8 last term, teachers noticed that students talked to each other more at lunchtime and that there were fewer problems with arguments online. We hope to see the same across the whole school.\n\nWe will look at the new rule again at the end of the autumn term, and we would welcome your comments.\n\nYours sincerely,\n\nDr Nisha Raman\nHeadteacher"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0015-1",
+				"stem": "Why may students still bring their phones to school?",
+				"choices": [
+					"Because they need them in some lessons.",
+					"Because the school council asked for it.",
+					"Because parents want to reach them."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Students may bring a phone “as many of you want your children to be able to contact you on the way home”.",
+					"de": "Handys dürfen mit, „as many of you want your children to be able to contact you on the way home“.",
+					"hr": "Mobiteli se smiju donijeti „as many of you want your children to be able to contact you on the way home“."
+				}
+			},
+			{
+				"id": "b1-medium-text-0015-2",
+				"stem": "What must students do with their phones when they arrive?",
+				"choices": [
+					"Switch them off and lock them in a bag.",
+					"Give them to the school office.",
+					"Pay £8 for a bag to keep them in."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "They “must turn it off and put it in a special bag, which stays locked until 3.15 pm”. The first bag is free; £8 is only for a new one.",
+					"de": "Sie „must turn it off and put it in a special bag“, die bis 15.15 Uhr verschlossen bleibt. Die erste Tasche ist kostenlos.",
+					"hr": "Moraju ga „turn it off and put it in a special bag“, koja ostaje zaključana do 15.15. Prva torbica je besplatna."
+				}
+			},
+			{
+				"id": "b1-medium-text-0015-3",
+				"stem": "A parent who needs to speak to their child urgently should …",
+				"choices": [
+					"send the child a text message.",
+					"phone the school office.",
+					"write a letter to Mr Kerr."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“If you need to contact your child urgently, please call the school office.” Mr Kerr receives doctors' letters.",
+					"de": "„Please call the school office“: Man ruft im Sekretariat an. Herr Kerr bekommt nur die Atteste vom Arzt.",
+					"hr": "„Please call the school office“: treba nazvati tajništvo škole. Gospodin Kerr prima samo liječničke potvrde."
+				}
+			},
+			{
+				"id": "b1-medium-text-0015-4",
+				"stem": "What did teachers notice during the test with Year 8?",
+				"choices": [
+					"There were more arguments online.",
+					"Students talked more to each other at lunchtime.",
+					"Many students lost their bags."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Teachers saw “that students talked to each other more at lunchtime” and that there were fewer, not more, arguments online.",
+					"de": "Die Lehrer merkten, „that students talked to each other more at lunchtime“, und es gab weniger Streit online, nicht mehr.",
+					"hr": "Učitelji su primijetili „that students talked to each other more at lunchtime“, a svađa na internetu bilo je manje, ne više."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-medium-text-0016",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Puffins and porridge: four days on Mull\n\nI've wanted to see puffins since I was a child, so when my brother Kwabena offered to drive us to the Isle of Mull in June, I said yes before he'd finished the sentence.\n\nWe took the ferry from Oban, which takes about 45 minutes. In summer it's a good idea to book a place for your car in advance – we met a couple who had to wait for three ferries because they hadn't. We stayed in a small guest house in Tobermory, the island's main town, which is famous for its brightly painted houses. Our host, Morag, made the best porridge I've ever eaten, with honey from her own bees.\n\nOn the second day we went on a boat trip to Lunga, a tiny island where thousands of puffins come every summer to have their young. The boat left at 9.30 am, and the whole trip took six hours. The puffins weren't afraid of us at all; some walked to within a metre of my feet. I took about 400 photos, but I must admit that only ten are any good.\n\nThe weather was typical for Scotland: sun, rain and wind, sometimes all in one hour. On our last day we drove to Calgary Bay, a beach with white sand. The water was far too cold for me, but Kwabena went in for about thirty seconds and came out shouting.\n\nIf you love nature, Mull is perfect. Just pack a warm jumper, even in June."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-medium-text-0016-1",
+				"stem": "Why did the writer say yes to the trip so quickly?",
+				"choices": [
+					"Her brother had already booked the ferry.",
+					"She wanted to see the colourful houses in Tobermory.",
+					"She had wanted to see puffins for many years."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“I've wanted to see puffins since I was a child”, so she said yes at once.",
+					"de": "„I've wanted to see puffins since I was a child“: Sie wollte schon als Kind Papageitaucher sehen.",
+					"hr": "„I've wanted to see puffins since I was a child“: još je kao dijete htjela vidjeti morske papige."
+				}
+			},
+			{
+				"id": "b1-medium-text-0016-2",
+				"stem": "What advice does the writer give about the ferry?",
+				"choices": [
+					"Take the first ferry of the day from Oban.",
+					"Book a place for your car before you travel.",
+					"Wait for a later ferry in the summer."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“In summer it's a good idea to book a place for your car in advance.” The couple who did not book had to wait.",
+					"de": "„In summer it's a good idea to book a place for your car in advance“: Man soll den Autoplatz vorher buchen.",
+					"hr": "„In summer it's a good idea to book a place for your car in advance“: mjesto za auto treba rezervirati unaprijed."
+				}
+			},
+			{
+				"id": "b1-medium-text-0016-3",
+				"stem": "What does the writer say about her photos of the puffins?",
+				"choices": [
+					"Most of them are not very good.",
+					"She only took ten of them.",
+					"The puffins were too far away."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She took about 400 photos, “but … only ten are any good”. The puffins came very close to her.",
+					"de": "Sie hat etwa 400 Fotos gemacht, „but … only ten are any good“ – die meisten sind also nicht gut.",
+					"hr": "Snimila je oko 400 fotografija, „but … only ten are any good“ – većina, dakle, nije dobra."
+				}
+			},
+			{
+				"id": "b1-medium-text-0016-4",
+				"stem": "What happened at Calgary Bay?",
+				"choices": [
+					"The writer swam for thirty seconds.",
+					"They stayed in the car because of the rain.",
+					"Her brother had a very short swim."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The water was too cold for the writer, “but Kwabena went in for about thirty seconds”.",
+					"de": "Für die Schreiberin war das Wasser zu kalt, „but Kwabena went in for about thirty seconds“.",
+					"hr": "Autorici je voda bila prehladna, „but Kwabena went in for about thirty seconds“."
+				}
+			}
+		]
+	}
+]

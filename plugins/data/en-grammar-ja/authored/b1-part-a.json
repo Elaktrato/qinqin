@@ -1,0 +1,1502 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "現在完了進行形：I have been waiting for an hour",
+      "lesson": {
+        "id": "b1-perfect-continuous",
+        "level": "b1",
+        "title": "現在完了進行形：I have been waiting",
+        "summary": "have/has been＋ing形は、過去に始まって今も続いている動作や、ついさっきまで続いていて跡が残っている動作を表します。日本語なら「10時から待っている」と「～ている」で言うところで、英語ではfor、since、How long...?といっしょにこの形を使います。",
+        "pattern": [
+          "have/has＋been＋動詞のing形：I've been waiting、she's been working",
+          "for＋期間（for an hour）、since＋起点（since ten o'clock）；How long have you been...?",
+          "どれだけやったか：I've written ten emails／どれだけの間か：I've been writing emails all morning"
+        ],
+        "body": [
+          "現在完了進行形（present perfect continuous）は、haveまたはhasのあとにbeen、そして動詞のing形を続けて作ります。I have been waiting、短縮するとI've been waiting（ずっと待っています）、she has been working、短縮するとshe's been working（彼女はずっと働いています）です。過去に始まって今まで続いている動作に使います。日本語では「10時からバスを待っている」のように「～ている」の現在の形で言えるので、日本語話者はI'm waiting since ten o'clockやI wait since ten o'clockと言ってしまいがちですが、これは誤りです。正しくはI've been waiting since ten o'clockです。ある期間が今まで続いているときは、英語では完了形が必要です。",
+          "日本語の「～から」「～前から」「～間」にあたる語は、英語ではforとsinceに分かれます。forは期間の長さの前に置きます：for twenty minutes（20分間）、for two years（2年間）、for ages（ずいぶん長い間）。sinceは始まった時点の前に置きます：since ten o'clock、since 2019、since Monday、since I was a child（子どものころから）。ですから「2年前から」はWe've been living in Bristol for two years（私たちは2年前からブリストルに住んでいます）で、since two yearsやfrom two yearsとは言いません。期間をたずねるときはHow long...?（どのくらいの間）を使います：How long have you been learning English?（英語を勉強してどのくらいになりますか？）。「どのくらいの間勉強していますか」を現在形のまま訳したHow long do you learn English?は誤りです。",
+          "この形は、動作がついさっき終わって、その結果がまだ見えたり感じられたりするときにも使います：I'm hot. I've been running.（暑いです。ずっと走っていたんです）、My hands are dirty because I've been working in the garden（庭仕事をしていたので、手が汚れています）。ここで大事なのは動作そのもので、できあがった結果ではありません。反対に、どれだけの量や回数をこなしたかを言うときは、ふつうの現在完了形を使います：I've written ten emails this morning（今朝はメールを10通書きました）、それに対してI've been writing emails all morning（午前中ずっとメールを書いています）。数や量があればhave＋過去分詞、all morning（午前中ずっと）やfor hours（何時間も）のような長さがあれば進行形と覚えましょう。",
+          "know（知っている）、like（好きだ）、belong（属している）、believe（信じている）、own（所有している）、understand（理解している）のような状態動詞（stative verbs）は、ここでも進行形にしません。日本語では「知っている」と「～ている」の形になりますが、英語のknowはそれだけで状態を表します。I've known Sarah for ten years（サラのことは10年前から知っています）が正しく、I've been knowing Sarahとは言いません。I know Sarah since ten yearsはなおさら誤りです。"
+        ],
+        "examples": [
+          {
+            "id": "b1-perfect-continuous-1",
+            "text": "I've been waiting for the bus since ten o'clock.",
+            "translation": "10時からずっとバスを待っています。",
+            "focus": "I've been waiting",
+            "distractors": [
+              "I'm waiting",
+              "I wait",
+              "I was waiting"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-perfect-continuous-2",
+            "text": "How long have you been learning English?",
+            "translation": "英語を勉強してどのくらいになりますか？",
+            "focus": "have you been learning",
+            "distractors": [
+              "do you learn",
+              "you have been learning",
+              "have you learning"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-perfect-continuous-3",
+            "text": "We've been living in Bristol for two years.",
+            "translation": "私たちは2年前からブリストルに住んでいます。",
+            "focus": "for",
+            "distractors": [
+              "since",
+              "from",
+              "during"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-perfect-continuous-4",
+            "text": "She's been working at the hospital since 2019.",
+            "translation": "彼女は2019年からその病院で働いています。",
+            "focus": "since",
+            "distractors": [
+              "for",
+              "from",
+              "in"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-perfect-continuous-5",
+            "text": "It's been raining since lunchtime, so the grass is wet.",
+            "translation": "昼から雨が降り続いているので、芝生がぬれています。",
+            "focus": "It's been raining",
+            "distractors": [
+              "It's raining",
+              "It rains",
+              "It was raining"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-perfect-continuous-6",
+            "text": "I've written ten emails this morning.",
+            "translation": "今朝はメールを10通書きました。",
+            "focus": "written",
+            "distractors": [
+              "been writing",
+              "wrote",
+              "writing"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-perfect-continuous-7",
+            "text": "How many cups of coffee have you drunk today?",
+            "translation": "今日はコーヒーを何杯飲みましたか？",
+            "focus": "have you drunk",
+            "distractors": [
+              "have you been drinking",
+              "do you drink",
+              "have you drank"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-perfect-continuous-8",
+            "text": "I've known Sarah for ten years.",
+            "translation": "サラのことは10年前から知っています。",
+            "focus": "I've known",
+            "distractors": [
+              "I know",
+              "I've been knowing",
+              "I'm knowing"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wait",
+          "since",
+          "for",
+          "how",
+          "long",
+          "rain",
+          "know"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "過去完了形：I had already left",
+      "lesson": {
+        "id": "b1-past-perfect",
+        "level": "b1",
+        "title": "過去完了形：I had already left",
+        "summary": "had＋過去分詞（過去完了形）は、過去のある時点よりもさらに前に起きたことを表します（When we arrived, the film had started）。出来事を起きた順に語るだけなら、過去形（past simple）で十分です。",
+        "pattern": [
+          "had＋過去分詞：I had left、she had already eaten、they hadn't seen it",
+          "When we arrived, the film had already started.／By the time...、before、after、already",
+          "had been＋ing形（見て分かれば十分）：She was tired because she had been working all day."
+        ],
+        "body": [
+          "過去完了形（past perfect）は、hadと過去分詞（past participle、動詞の3つ目の活用形）で作ります：I had left（私は出発していました）、she had eaten（彼女は食べ終えていました）、短縮するとI'd left、she'd eatenです。否定はhadn't、疑問文はHad you...?で、hadはすべての人称で同じ形です。日本語には過去完了形という決まった形はなく、「もう始まっていた」のように「～ていた」や「もう」で前後関係を表します。英語では、過去の話をしていて、それよりさらに前のことを振り返るときにこの形が必要です：When we got to the cinema, the film had already started（映画館に着いたときには、映画はもう始まっていました）。まず映画が始まり、そのあとで私たちが着いたのです。経験も、過去のある時点までの経験ならhad beenで表します：Had you ever been to London before you moved there?（引っ越す前に、ロンドンに行ったことはありましたか？）。",
+          "比べてみましょう：When we got to the cinema, the film started（着いたとき、ちょうどその瞬間に映画が始まりました）とthe film had started（映画はもう始まっていました）。よくいっしょに使われる語は、already（もう）、by the time（～するころには）、before（～する前に）、after（～したあとで）です：By the time the police arrived, the thieves had escaped（警察が着いたころには、泥棒たちはもう逃げていました）、I didn't recognise him because he had grown a beard（ひげを生やしていたので、彼だと分かりませんでした）。",
+          "出来事を起きた順に語るだけなら、過去完了形はいらず、過去形で十分です：I got up, had a shower and left the house（起きて、シャワーを浴びて、家を出ました）。また、過去完了形は「ずっと前のこと」らしく聞かせるための形ではありません。日本語の「～していた」にひかれてI had gone to Spain last summerと言ってしまう人がいますが、あとに来る別の過去の時点がなければ、単にI went to Spain last summer（去年の夏、スペインに行きました）です。",
+          "ほかに過去完了進行形（past perfect continuous）、had been＋ing形もあり、過去のある時点まで続いていた動作を表します：She was tired because she had been working all day（一日中働いていたので、彼女は疲れていました）、I had been waiting for an hour when the bus finally came（やっとバスが来たとき、私はもう1時間待っていました）。この形は、見て意味が分かれば十分です。"
+        ],
+        "examples": [
+          {
+            "id": "b1-past-perfect-1",
+            "text": "When we got to the cinema, the film had already started.",
+            "translation": "映画館に着いたときには、映画はもう始まっていました。",
+            "focus": "had",
+            "distractors": [
+              "has",
+              "have",
+              "is"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-perfect-2",
+            "text": "I got up, had a shower and left the house.",
+            "translation": "起きて、シャワーを浴びて、家を出ました。",
+            "focus": "left",
+            "distractors": [
+              "had left",
+              "have left",
+              "leave"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-perfect-3",
+            "text": "By the time the police arrived, the thieves had escaped.",
+            "translation": "警察が着いたころには、泥棒たちはもう逃げていました。",
+            "focus": "had escaped",
+            "distractors": [
+              "have escaped",
+              "has escaped",
+              "escape"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-perfect-4",
+            "text": "I didn't recognise him because he had grown a beard.",
+            "translation": "ひげを生やしていたので、彼だと分かりませんでした。",
+            "focus": "had grown",
+            "distractors": [
+              "had grew",
+              "have grown",
+              "grows"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-perfect-5",
+            "text": "I wasn't hungry because I had already eaten.",
+            "translation": "もう食べていたので、おなかはすいていませんでした。",
+            "focus": "eaten",
+            "distractors": [
+              "ate",
+              "eat",
+              "eating"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-perfect-6",
+            "text": "Had you ever been to London before you moved there?",
+            "translation": "引っ越す前に、ロンドンに行ったことはありましたか？",
+            "focus": "Had",
+            "distractors": [
+              "Have",
+              "Did",
+              "Were"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-perfect-7",
+            "text": "She was tired because she had been working all day.",
+            "translation": "一日中働いていたので、彼女は疲れていました。",
+            "focus": "had been working",
+            "distractors": [
+              "has been working",
+              "have been working",
+              "is working"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-past-perfect-8",
+            "text": "I went to Spain last summer.",
+            "translation": "去年の夏、スペインに行きました。",
+            "focus": "went",
+            "distractors": [
+              "had gone",
+              "have gone",
+              "had been"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "already",
+          "before",
+          "after",
+          "time",
+          "arrive",
+          "start",
+          "escape"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "未来進行形と未来完了形：will be doing、will have done",
+      "lesson": {
+        "id": "b1-future-forms",
+        "level": "b1",
+        "title": "未来進行形と未来完了形：I'll be flying、I'll have finished",
+        "summary": "will be＋ing形（未来進行形）は、未来のある時点でちょうど進行中のことを表し、相手の予定を丁寧にたずねるときにも使います。will have＋過去分詞（未来完了形）は、未来のある時点までに終わっていることを表し、ふつうbyといっしょに使います。",
+        "pattern": [
+          "will be＋動詞のing形：This time tomorrow I'll be flying. Will you be using the car?",
+          "will have＋過去分詞：By June I'll have finished my course.",
+          "by＋時点（～までに）とuntil＋時点（～まで、ずっと）"
+        ],
+        "body": [
+          "未来進行形（future continuous）は、will beと動詞のing形で作ります：I'll be flying（飛行機に乗っているところでしょう）、we'll be having dinner（夕食を食べているところでしょう）。未来の決まった時点で、ちょうど進行している動作を表します：This time tomorrow I'll be lying on a beach（明日の今ごろはビーチで寝転んでいるよ）、Don't phone at eight – we'll be having dinner（8時には電話しないで。夕食中だから）。日本語では「夕食中だ」「寝転んでいる」と今と同じ形で言えますが、英語では未来のことなので、willを入れた進行形が必要です。もっと長い期間にも使えます：In ten years' time we'll be living in the countryside（10年後には、私たちは田舎に住んでいるでしょう）。",
+          "未来進行形は、相手の予定を丁寧にたずねる言い方としてもよく使われます：Will you be using the car this evening?（今晩、車を使う予定はある？）。すでに決まっている予定を知りたいだけなので、押しつけがましくない中立的な響きになります。これに対してWill you use the car?は、お願いや指示のように聞こえることがあります。店員やウェイターもこの形でたずねます：Will you be paying by card?（お支払いはカードですか？）。英語には日本語の敬語のような特別な動詞の形はありませんが、このような形の選び方で丁寧さを表します。",
+          "未来完了形（future perfect）は、will haveと過去分詞で作ります：I'll have finished（終わっているはずです）。未来のある時点より前に、遅くともその時点までに完了していることを表します：By June I'll have finished my course（6月までには講座を修了しているはずです）、The film will have started by the time we get there（私たちが着くころには、映画はもう始まっているでしょう）。ほとんどの場合、by＋時点（～までに）といっしょに使います：by Friday（金曜日までに）、by the end of the year（年末までに）、by the time we get there（私たちが着くころには）。",
+          "byとuntilの区別は、日本語の「までに」と「まで」の区別とちょうど同じです。byは「～までに」で、いつまでに終わるかという期限を表します：I'll have saved enough money by the end of the year（年末までには十分なお金が貯まっているはずです）。until（またはtill）は「～まで」で、その時点までずっと続くことを表します：I'll be working until six（6時まで仕事をしています）。「年末までに」のつもりでI'll have saved enough money until the end of the yearと言うのは誤りです。"
+        ],
+        "examples": [
+          {
+            "id": "b1-future-forms-1",
+            "text": "This time tomorrow I'll be lying on a beach.",
+            "translation": "明日の今ごろはビーチで寝転んでいるよ。",
+            "focus": "I'll be lying",
+            "distractors": [
+              "I lie",
+              "I'll lying",
+              "I'll be lie"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-forms-2",
+            "text": "Don't phone at eight – we'll be having dinner.",
+            "translation": "8時には電話しないで。夕食中だから。",
+            "focus": "be having",
+            "distractors": [
+              "having",
+              "be have",
+              "been having"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-forms-3",
+            "text": "Will you be using the car this evening?",
+            "translation": "今晩、車を使う予定はある？",
+            "focus": "Will you be using",
+            "distractors": [
+              "Will you using",
+              "Do you use",
+              "Will you be use"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-forms-4",
+            "text": "By June I'll have finished my course.",
+            "translation": "6月までには講座を修了しているはずです。",
+            "focus": "have finished",
+            "distractors": [
+              "has finished",
+              "finished",
+              "have finish"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-forms-5",
+            "text": "The film will have started by the time we get there.",
+            "translation": "私たちが着くころには、映画はもう始まっているでしょう。",
+            "focus": "will have started",
+            "distractors": [
+              "has started",
+              "had started",
+              "will has started"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-forms-6",
+            "text": "I'll have saved enough money by the end of the year.",
+            "translation": "年末までには十分なお金が貯まっているはずです。",
+            "focus": "by",
+            "distractors": [
+              "until",
+              "till",
+              "since"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-forms-7",
+            "text": "I'll be working until six, so let's meet at seven.",
+            "translation": "6時まで仕事だから、7時に会おう。",
+            "focus": "until",
+            "distractors": [
+              "by",
+              "since"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-future-forms-8",
+            "text": "In ten years' time, we'll be living in the countryside.",
+            "translation": "10年後には、私たちは田舎に住んでいるでしょう。",
+            "focus": "we'll be living",
+            "distractors": [
+              "we live",
+              "we'll living",
+              "we're living"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "tomorrow",
+          "by",
+          "until",
+          "finish",
+          "use"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "第2条件文：If I had more time, I would...",
+      "lesson": {
+        "id": "b1-second-conditional",
+        "level": "b1",
+        "title": "第2条件文（second conditional）：If I had more time, I would...",
+        "summary": "if＋過去形、そしてwould＋動詞の原形で、今の事実とは違うことや、起こりそうにないことを話します（If I won the lottery, I'd travel）。if節にはwouldを入れません。助言をするときはIf I were you...と言います。",
+        "pattern": [
+          "If＋過去形、would＋動詞の原形：If I had more time, I would learn the piano.",
+          "If I were you, I'd...（私があなたなら～）；wouldの代わりにcould／might",
+          "ありそう：If it rains, we'll stay.／ありそうにない：If I won, I'd buy..."
+        ],
+        "body": [
+          "第2条件文（second conditional）は、今は事実でないことや、これから起こりそうにないことについて話す形です。日本の学校文法でいう、if節に仮定法過去を使う文です。2つの部分からなり、if節（もし～なら）には過去形、主節にはwould（～するだろう）と動詞の原形を使います：If I won the lottery, I'd buy a house by the sea（もし宝くじに当たったら、海辺に家を買うんですけどね）。I'dはI wouldの短縮形です。if節の動詞（won、had、knew）は過去形ですが、話しているのは今やこれからのことです：If she had more time, she would learn to play the piano（もっと時間があれば、彼女はピアノを習うのですが。実際には時間がありません）。",
+          "よくある誤りは、if節にもwouldを入れてしまうことです。If I would have more timeは誤りです。条件を表す文では、wouldは主節に置き、ifのあとには置きません。例外はif you would like（もしよろしければ）のような丁寧な決まった言い方だけです。ですからI'd help you if I knew the answer（答えを知っていれば、手伝ってあげるんだけど）であり、if I would knowではありません。2つの部分の順序は自由で、if節が前に来るときはふつうコンマで区切ります。主節ではwouldの代わりにcould（～できるだろう）やmight（～するかもしれない）も使えます：If we lived nearer, we could visit you more often（もっと近くに住んでいれば、もっと頻繁に会いに行けるのですが）。",
+          "助言をするときはIf I were you, I'd...（私があなたなら～）と言います：If I were you, I'd take the job（私があなたなら、その仕事を引き受けるよ）。ここではI、he、she、itのあとでもwereを使います。話し言葉ではIf I was youも聞かれますが、wereで覚えましょう。では、第1条件文（first conditional）と第2条件文はどう使い分けるのでしょうか。決め手は、それが起こる可能性です。日本語の「もし～たら」はどちらにも使えますが、英語では形が変わります。If it rains tomorrow, we'll stay at home（明日雨が降ったら、家にいます）は十分ありうることなので、if＋現在形とwillを使います。If I won the lottery, I'd travel（宝くじに当たったら、旅行するのですが）はまず起こらないことなので、if＋過去形とwouldを使います。"
+        ],
+        "examples": [
+          {
+            "id": "b1-second-conditional-1",
+            "text": "If I won the lottery, I'd buy a house by the sea.",
+            "translation": "もし宝くじに当たったら、海辺に家を買うんですけどね。",
+            "focus": "won",
+            "distractors": [
+              "would win",
+              "win",
+              "will win"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-second-conditional-2",
+            "text": "If I were you, I'd take the job.",
+            "translation": "私があなたなら、その仕事を引き受けるよ。",
+            "focus": "were",
+            "distractors": [
+              "am",
+              "would be",
+              "will be"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-second-conditional-3",
+            "text": "If she had more time, she would learn to play the piano.",
+            "translation": "もっと時間があれば、彼女はピアノを習うのですが。",
+            "focus": "had",
+            "distractors": [
+              "would have",
+              "has",
+              "will have"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-second-conditional-4",
+            "text": "If we lived nearer, we could visit you more often.",
+            "translation": "もっと近くに住んでいれば、もっと頻繁に会いに行けるのですが。",
+            "focus": "could",
+            "distractors": [
+              "can",
+              "will"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-second-conditional-5",
+            "text": "What would you do if you lost your job?",
+            "translation": "もし仕事を失ったら、どうしますか？",
+            "focus": "would you do",
+            "distractors": [
+              "will you do",
+              "do you do",
+              "you would do"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-second-conditional-6",
+            "text": "I'd help you if I knew the answer.",
+            "translation": "答えを知っていれば、手伝ってあげるんだけど。",
+            "focus": "knew",
+            "distractors": [
+              "would know",
+              "know",
+              "will know"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-second-conditional-7",
+            "text": "They'd be happier if they didn't work so much.",
+            "translation": "そんなに働かなければ、彼らはもっと幸せでしょうに。",
+            "focus": "didn't work",
+            "distractors": [
+              "wouldn't work",
+              "don't work",
+              "won't work"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-second-conditional-8",
+            "text": "If it rains tomorrow, we'll stay at home.",
+            "translation": "明日雨が降ったら、家にいます。",
+            "focus": "we'll stay",
+            "distractors": [
+              "we'd stay",
+              "we stayed",
+              "we would have stayed"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "if",
+          "would",
+          "could",
+          "might",
+          "lottery",
+          "win"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "第3条件文：If I had known, I would have come",
+      "lesson": {
+        "id": "b1-third-conditional",
+        "level": "b1",
+        "title": "第3条件文（third conditional）：If I had known, I would have come",
+        "summary": "if＋過去完了形、そしてwould have＋過去分詞で、実際とは違っていたかもしれない過去について話します。後悔を表すことがよくあります（If I had left earlier, I wouldn't have missed the train）。if節にwould haveは決して入りません。",
+        "pattern": [
+          "If＋had＋過去分詞、would have＋過去分詞：If I had known, I would have come.",
+          "would haveの代わりにcould have／might have：She might have passed if she had studied.",
+          "話し言葉：If I'd known, I'd have come（if節のI'd＝I had、主節のI'd＝I would）"
+        ],
+        "body": [
+          "第3条件文（third conditional）は、過去に実際には起こらなかったことについて話す形です。日本の学校文法でいう、if節に仮定法過去完了を使う文です。「もしあのとき違っていたら」と想像するので、後悔や非難を表すことがよくあります。if節には過去完了形（had＋過去分詞）、主節にはwould have＋過去分詞を使います：If I had left earlier, I wouldn't have missed the train（もっと早く出ていれば、電車に乗り遅れずに済んだのですが）。実際には出るのが遅すぎて、電車に乗り遅れたのです。日本語では「～ていれば、～たのに」の「のに」で残念な気持ちを表しますが、英語ではwould haveの形がその役目をします。",
+          "第2条件文と同じく、wouldはif節に入れません。「彼が電話してくれていなかったら」をIf he wouldn't have called meとするのは誤りで、正しくはIf he hadn't called me, I would have forgotten（彼が電話してくれていなかったら、忘れていたでしょう）です。主節ではwould haveの代わりにcould have（～できただろう）やmight have（～したかもしれない）も使えます：We could have gone to the beach if it hadn't rained（雨が降っていなければ、ビーチに行けたのですが）、She might have passed the exam if she had studied harder（もっと一生懸命勉強していたら、彼女は試験に受かったかもしれません）。",
+          "話し言葉では、ほとんどが短縮されます：If I'd known you were coming, I'd have baked a cake（あなたが来ると知っていたら、ケーキを焼いておいたのに）。最初のI'dはI had、2つ目のI'dはI wouldです。どちらなのかは、次の語で分かります。I hadのあとには過去分詞（known）が、I wouldのあとにはhaveが来ます。今のことを話す第2条件文と比べてみましょう：If I had more money, I would travel more（もっとお金があれば、もっと旅行するのですが。実際にはありません）と、If I had had more money, I would have travelled more（あのときもっとお金があったら、もっと旅行したのですが）。"
+        ],
+        "examples": [
+          {
+            "id": "b1-third-conditional-1",
+            "text": "If I had left earlier, I wouldn't have missed the train.",
+            "translation": "もっと早く出ていれば、電車に乗り遅れずに済んだのですが。",
+            "focus": "had left",
+            "distractors": [
+              "would have left",
+              "have left",
+              "left"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-third-conditional-2",
+            "text": "If you'd told me, I would have helped you.",
+            "translation": "言ってくれていたら、手伝ったのに。",
+            "focus": "would have helped",
+            "distractors": [
+              "will have helped",
+              "had helped",
+              "would helped"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-third-conditional-3",
+            "text": "We could have gone to the beach if it hadn't rained.",
+            "translation": "雨が降っていなければ、ビーチに行けたのですが。",
+            "focus": "hadn't rained",
+            "distractors": [
+              "wouldn't have rained",
+              "didn't rain",
+              "hasn't rained"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-third-conditional-4",
+            "text": "If I'd known you were coming, I'd have baked a cake.",
+            "translation": "あなたが来ると知っていたら、ケーキを焼いておいたのに。",
+            "focus": "I'd known",
+            "distractors": [
+              "I would have known",
+              "I'd know",
+              "I've known"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-third-conditional-5",
+            "text": "She might have passed the exam if she had studied harder.",
+            "translation": "もっと一生懸命勉強していたら、彼女は試験に受かったかもしれません。",
+            "focus": "might have passed",
+            "distractors": [
+              "might had passed",
+              "might passed",
+              "may passed"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-third-conditional-6",
+            "text": "If he hadn't called me, I would have forgotten.",
+            "translation": "彼が電話してくれていなかったら、忘れていたでしょう。",
+            "focus": "hadn't",
+            "distractors": [
+              "wouldn't have",
+              "didn't",
+              "hasn't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-third-conditional-7",
+            "text": "What would you have done if you had lost your passport?",
+            "translation": "もしパスポートをなくしていたら、どうしていましたか？",
+            "focus": "would you have done",
+            "distractors": [
+              "will you have done",
+              "did you do",
+              "had you done"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-third-conditional-8",
+            "text": "If I had more money, I would travel more.",
+            "translation": "もっとお金があれば、もっと旅行するのですが。",
+            "focus": "would travel",
+            "distractors": [
+              "will travel",
+              "travel",
+              "would travelled"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "if",
+          "would",
+          "could",
+          "might",
+          "know",
+          "miss"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "unless、in caseとゼロ条件文",
+      "lesson": {
+        "id": "b1-zero-conditional-unless",
+        "level": "b1",
+        "title": "ゼロ条件文、unlessとin case",
+        "summary": "if＋現在形、現在形（ゼロ条件文、zero conditional）は、いつも成り立つことを表します（If you heat ice, it melts）。unlessは「～しない限り」、in caseは「～するといけないから（念のため）」、as long asとprovided thatは「～という条件で、～さえすれば」という意味です。",
+        "pattern": [
+          "If/When＋現在形、現在形：If you heat ice, it melts.",
+          "unless＝if not：I won't go unless you come.／in case＝念のため：in case it rains",
+          "as long as／provided (that)＝～という条件で：as long as you bring it back"
+        ],
+        "body": [
+          "ゼロ条件文（zero conditional）は、一般的な真理や自然の法則、いつも決まって起こることを表します。一方が起これば、必ずもう一方が起こるという関係です。どちらの部分にも現在形を使います：If you heat ice, it melts（氷を熱すると溶けます）。ここではifの代わりにwhen（～するといつも）を使っても、意味は変わりません：When you mix red and yellow, you get orange（赤と黄色を混ぜるとオレンジになります）。日本語の「～と」の文によく似ています。ただし、日本語では「溶ける」だけで済みますが、英語では主語を省略できないので、it meltsのitが必要です。youは目の前の相手ではなく「誰でも」という意味です。第1条件文（first conditional）との違いは、ある特定の場面ではなく、いつでも成り立つことを話している点です。",
+          "unlessはif not（～しない限り、～でなければ）という意味です：I won't go unless you come with me（あなたがいっしょに来てくれない限り、私は行きません）。unlessのあとの動詞は肯定の形にします。否定の意味はunlessの中にすでに含まれているからです：You can't come in unless you have a ticket（チケットがなければ中には入れません）。ifと同じく、unlessのあとでも未来のことに現在形を使い、willは使いません。",
+          "in case（～するといけないから、念のため）は、ifと同じ意味ではありません。日本語の「～の場合は」につられて、in caseをifと同じように使ってしまう人が多いので注意しましょう。in caseは用心のための行動を表します。何かが起きたときに備えて、今のうちに何かをしておくのです。Take an umbrella in case it rains（雨が降るといけないから、傘を持っていきなさい）は、雨が降っても降らなくても、今傘を持っていくという意味です。ifは、そのことが起きて初めて行動するという意味です：I'll call you if I hear anything（何か聞いたら電話するね）は、何か聞いたときだけ電話するということです。形にも注意しましょう。in caseのあとには文が続き（in case it rains）、in case ofのあとには名詞が続きます（in case of fire、火事の際は）。in case of it rainsとは言いません。",
+          "as long asとprovided (that)は「～という条件で、～さえすれば」という意味で、満たされなければならない条件を表します：You can borrow my bike as long as you bring it back tomorrow（明日返してくれるなら、自転車を貸してあげるよ）、We'll do the walk provided that the weather is good（天気がよければ、ハイキングに行きます）。provided thatのほうが少しかたい言い方で、日常会話ではas long asのほうがよく使われます。これらのあとも現在形です。"
+        ],
+        "examples": [
+          {
+            "id": "b1-zero-conditional-unless-1",
+            "text": "If you heat ice, it melts.",
+            "translation": "氷を熱すると溶けます。",
+            "focus": "melts",
+            "distractors": [
+              "melted",
+              "would melt",
+              "melting"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zero-conditional-unless-2",
+            "text": "When you mix red and yellow, you get orange.",
+            "translation": "赤と黄色を混ぜるとオレンジになります。",
+            "focus": "get",
+            "distractors": [
+              "got",
+              "would get",
+              "getting"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zero-conditional-unless-3",
+            "text": "I won't go unless you come with me.",
+            "translation": "あなたがいっしょに来てくれない限り、私は行きません。",
+            "focus": "unless",
+            "distractors": [
+              "except",
+              "without",
+              "if not"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zero-conditional-unless-4",
+            "text": "You can't come in unless you have a ticket.",
+            "translation": "チケットがなければ中には入れません。",
+            "focus": "unless",
+            "distractors": [
+              "without",
+              "except",
+              "in case"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zero-conditional-unless-5",
+            "text": "Take an umbrella in case it rains.",
+            "translation": "雨が降るといけないから、傘を持っていきなさい。",
+            "focus": "in case",
+            "distractors": [
+              "in case of",
+              "unless",
+              "so that"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zero-conditional-unless-6",
+            "text": "I'll call you if I hear anything.",
+            "translation": "何か聞いたら電話するね。",
+            "focus": "if",
+            "distractors": [
+              "in case",
+              "in case of",
+              "as long"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zero-conditional-unless-7",
+            "text": "You can borrow my bike as long as you bring it back tomorrow.",
+            "translation": "明日返してくれるなら、自転車を貸してあげるよ。",
+            "focus": "as long as",
+            "distractors": [
+              "unless",
+              "in case",
+              "as soon"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zero-conditional-unless-8",
+            "text": "We'll do the walk provided that the weather is good.",
+            "translation": "天気がよければ、ハイキングに行きます。",
+            "focus": "provided that",
+            "distractors": [
+              "unless",
+              "in case",
+              "in case of"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "unless",
+          "case",
+          "provided",
+          "long",
+          "heat",
+          "melt",
+          "umbrella"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "受動態：It was built in 1900",
+      "lesson": {
+        "id": "b1-passive",
+        "level": "b1",
+        "title": "受動態：It was built in 1900",
+        "summary": "受動態はbe＋過去分詞で作ります（English is spoken here、The bridge was built in 1900）。動作をする人が分からない、言わなくても明らか、または重要でないときに使い、その人を言う必要があるときだけbyで示します。",
+        "pattern": [
+          "am/is/are＋過去分詞：English is spoken here.／was/were＋過去分詞：It was built in 1900.",
+          "by＋動作をする人（大事なときだけ）：This picture was painted by my grandmother.",
+          "疑問文：Where was it made? Are these vegetables grown locally?"
+        ],
+        "body": [
+          "受動態（the passive）は、beの形と過去分詞（past participle）で作ります：English is spoken here（ここでは英語が話されています）、The bridge was built in 1900（その橋は1900年に建てられました）。日本語の受け身は動詞に「れる・られる」をつけますが、英語ではbeと過去分詞を組み合わせ、時制はbeが表します。能動態のPeople speak English here（現在形）は、受動態でもEnglish is spoken hereと現在形になり、They built the bridge in 1900（過去形）はThe bridge was built in 1900になります。現在ならam、is、are、過去ならwas、wereを使い、過去分詞はいつも同じ形です。",
+          "受動態を使うのは、誰がするかより何が起きるかのほうが大事なときです。動作をする人が分からないとき（My car was stolen last night、昨夜、車が盗まれました）、言わなくても明らかなとき（Breakfast is served from seven to ten、朝食は7時から10時までです。出すのはもちろんホテルです）、重要でないときです。ここで日本語話者がよく間違えるのが、「私は車を盗まれた」のような、被害を受けた人を主語にする日本語の受け身です。これをそのまま訳したI was stolen my carは誤りで、英語では盗まれた物を主語にしてMy car was stolenと言います。動作をする人をあえて言うときは、by（～によって）を使います：This picture was painted by my grandmother（この絵は祖母が描いたものです）。日本語の「祖母に描かれた」の「に」や「先生からほめられた」の「から」にひかれて、toやfromとしないようにしましょう。動作をする人に注目するなら、能動態のほうが自然です（My grandmother painted this picture）。",
+          "疑問文では、doを使わずに、beの形を主語の前に出します：Where was your jacket made?（そのジャケットはどこで作られたの？）、Are these vegetables grown locally?（この野菜は地元で育てられたものですか？）。否定文ではbeのあとにnotを置きます（It wasn't built in 1900）。ほかの時制や助動詞といっしょに使う受動態は、次の課で学びます。"
+        ],
+        "examples": [
+          {
+            "id": "b1-passive-1",
+            "text": "English is spoken all over the world.",
+            "translation": "英語は世界中で話されています。",
+            "focus": "is spoken",
+            "distractors": [
+              "speaks",
+              "is speaking",
+              "spoke"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-2",
+            "text": "The bridge was built in 1900.",
+            "translation": "その橋は1900年に建てられました。",
+            "focus": "was built",
+            "distractors": [
+              "built",
+              "is built",
+              "was build"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-3",
+            "text": "Where was your jacket made?",
+            "translation": "そのジャケットはどこで作られたの？",
+            "focus": "was",
+            "distractors": [
+              "did",
+              "has",
+              "were"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-4",
+            "text": "This picture was painted by my grandmother.",
+            "translation": "この絵は祖母が描いたものです。",
+            "focus": "by",
+            "distractors": [
+              "from",
+              "of",
+              "through"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-5",
+            "text": "My grandmother painted this picture.",
+            "translation": "祖母がこの絵を描きました。",
+            "focus": "painted",
+            "distractors": [
+              "was painted",
+              "is painted",
+              "painting"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-6",
+            "text": "My car was stolen last night.",
+            "translation": "昨夜、車が盗まれました。",
+            "focus": "was stolen",
+            "distractors": [
+              "stole",
+              "was stealing",
+              "is stolen"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-7",
+            "text": "Breakfast is served from seven to ten.",
+            "translation": "朝食は7時から10時まで提供されます。",
+            "focus": "is served",
+            "distractors": [
+              "serves",
+              "is serving",
+              "was serve"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-8",
+            "text": "Are these vegetables grown locally?",
+            "translation": "この野菜は地元で育てられたものですか？",
+            "focus": "grown",
+            "distractors": [
+              "grow",
+              "growed",
+              "grew"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "build",
+          "speak",
+          "by",
+          "make",
+          "steal",
+          "serve"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "いろいろな時制と助動詞の受動態",
+      "lesson": {
+        "id": "b1-passive-forms",
+        "level": "b1",
+        "title": "いろいろな時制・助動詞と受動態",
+        "summary": "受動態はどの時制でも使えます（has been sold、is being repaired、will be finished、must be done、can be seen）。目的語が2つある動詞では、ふつう人が主語になります（I was given a prize）。話し言葉ではgetも使います（got stolen）。また、I was bornと言い、I am bornとは言いません。",
+        "pattern": [
+          "has been sold、is being repaired、will be finished、must be done、can be seen",
+          "目的語が2つ：They gave me a prize.→I was given a prize.",
+          "話し言葉：My bike got stolen.／生まれた年：I was born in 1990."
+        ],
+        "body": [
+          "受動態では、時制はいつもbeが表し、そのあとに過去分詞が続きます。こうしてどの時制でも作れます。現在完了形はhas/have been＋過去分詞（Our house has been sold、私たちの家は売れました）、現在進行形はam/is/are being＋過去分詞（My car is being repaired、車は今、修理中です）、未来はwill be＋過去分詞（The work will be finished by Friday、仕事は金曜日までに終わります）です。助動詞のあとでは、beは原形のままです：must be signed（署名されなければならない）、can be seen（見ることができる、見える）、should be done（されるべきだ）。細かい形に注意しましょう。is being repairedはbeing、has been soldはbeenで、is been repairedやhas being soldという形はありません。",
+          "give（与える）、send（送る）、offer（申し出る）、show（見せる）、tell（話す、伝える）のように目的語を2つとる動詞は、受動態にするとふつう人が主語になります。They gave me a prize（彼らは私に賞をくれました）は、I was given a prize（私は賞をもらいました）になります。日本語でも「私は賞を与えられた」と人を主語にした受け身は言えますが、ふつうは「賞をもらった」と言うでしょう。英語ではI was given...がごく普通の言い方で、She was offered the job（彼女はその仕事をオファーされました）も同じです。A prize was given to meも可能ですが、かたい響きになります。",
+          "話し言葉では、beの代わりにgetをよく使います。特に、思いがけないことや嫌なことに使います：My bike got stolen（自転車を盗まれました）、He got hurt（彼はけがをしました）。書き言葉ではbeを使うほうがよいでしょう。もう一つ、間違えやすい形があります。生まれたことは、英語では受動態の過去形で言います：I was born in 1990（私は1990年に生まれました）。日本語の「生まれた」は受け身ではないので、I born in 1990のようにwasを落としがちですが、これは誤りです。生まれたのは過去の出来事なので、I am bornも誤りです。たずねるときもWhere were you born?（どこで生まれたのですか？）と言います。"
+        ],
+        "examples": [
+          {
+            "id": "b1-passive-forms-1",
+            "text": "Our house has been sold.",
+            "translation": "私たちの家は売れました。",
+            "focus": "has been sold",
+            "distractors": [
+              "is been sold",
+              "has being sold",
+              "have been sold"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-forms-2",
+            "text": "My car is being repaired at the moment.",
+            "translation": "車は今、修理中です。",
+            "focus": "is being repaired",
+            "distractors": [
+              "is repairing",
+              "is been repaired",
+              "being repaired"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-forms-3",
+            "text": "The work will be finished by Friday.",
+            "translation": "仕事は金曜日までに終わります。",
+            "focus": "will be finished",
+            "distractors": [
+              "will finished",
+              "will being finished",
+              "will be finish"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-forms-4",
+            "text": "This form must be signed by both parents.",
+            "translation": "この用紙には、両親とも署名しなければなりません。",
+            "focus": "must be signed",
+            "distractors": [
+              "must signed",
+              "must sign",
+              "must be sign"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-forms-5",
+            "text": "The castle can be seen from the motorway.",
+            "translation": "その城は高速道路から見えます。",
+            "focus": "can be seen",
+            "distractors": [
+              "can see",
+              "can be see",
+              "can seen"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-forms-6",
+            "text": "I was given a prize for my essay.",
+            "translation": "作文で賞をもらいました。",
+            "focus": "was given",
+            "distractors": [
+              "was gave",
+              "was give",
+              "is given"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-forms-7",
+            "text": "My bike got stolen outside the station.",
+            "translation": "駅の前で自転車を盗まれました。",
+            "focus": "got stolen",
+            "distractors": [
+              "got stole",
+              "got stealing",
+              "was steal"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-forms-8",
+            "text": "I was born in 1990.",
+            "translation": "私は1990年に生まれました。",
+            "focus": "was born",
+            "distractors": [
+              "am born",
+              "have been born",
+              "born"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sell",
+          "repair",
+          "give",
+          "born",
+          "get",
+          "must"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "間接話法：She said she was tired",
+      "lesson": {
+        "id": "b1-reported-statements",
+        "level": "b1",
+        "title": "間接話法：She said she was tired",
+        "summary": "間接話法では、伝える動詞が過去形のとき、時制が1つ過去にずれます（時制の一致）：amはwas、willはwould、have doneはhad done、canはcouldになります。sayは相手の人をとらず、tellは人をとります：She said that...、She told me that...",
+        "pattern": [
+          "She said (that) she was tired.／She told me (that) she was tired.",
+          "am/is→was、will→would、can→could、have done/did→had done",
+          "today→that day、tomorrow→the next day、here→there、this→that"
+        ],
+        "body": [
+          "間接話法（reported speech）は、人が言ったことを伝える言い方です。いちばん大事な動詞はsayとtellで、どちらも日本語では「言う」ですが、使い方が違います。sayは相手の人を目的語にとりません：She said (that) she was tired（彼女は疲れていると言いました）。tellはここでは必ず、話した相手を目的語にとります：She told me (that) she was tired（彼女は私に、疲れていると言いました）。She said meやShe told thatは誤りです。日本語の「私に言った」にひかれてsaid meとしやすいので、注意しましょう。sayで相手を言いたいときはtoが必要ですが（She said to me...）、あまり使いません。sayやtellのあとのthat（～と）は省略でき、話し言葉ではたいてい省略します。",
+          "日本語では、人の発言を伝えるときも、元の発言の時制をそのまま使います。「疲れている」は「疲れていると言った」になります。英語では時制をずらします。伝える動詞が過去形（said、told）のとき、伝える内容の時制が1つ過去にずれるのです（backshift、時制の一致）。I'm tiredはshe said she was tired、I will call youはshe said she would call me、I can't comeはhe said he couldn't come、I have lost my keysやI lost my keysはhe said he had lost his keys（彼はかぎをなくしたと言いました）になります。she was tiredは「疲れていた」ではなく、言ったときに「疲れている」という意味なので、日本語にするときも注意しましょう。今でも本当のことなら、特に一般的な真理なら、時制をそのままにしてもかまいません：The teacher told us that the Earth goes round the Sun（先生は、地球は太陽の周りを回っていると教えてくれました）。",
+          "時と場所が変わるので、それを表す語も変わります。これは日本語でも同じです：today（今日）はthat day（その日）、tomorrow（明日）はthe next dayまたはthe following day（次の日）、next week（来週）はthe following week（その翌週）、yesterday（昨日）はthe day before（その前の日）、here（ここ）はthere（そこ）、this（この）はthat（その）、now（今）はthen（そのとき）になります。たとえばJackのI'm starting a new job next week（来週から新しい仕事を始めます）という発言は、1か月後に伝えるとJack said he was starting a new job the following weekになります。"
+        ],
+        "examples": [
+          {
+            "id": "b1-reported-statements-1",
+            "text": "She said that she was tired.",
+            "translation": "彼女は疲れていると言いました。",
+            "focus": "said",
+            "distractors": [
+              "told",
+              "say",
+              "said me"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-statements-2",
+            "text": "He told me he was leaving the next morning.",
+            "translation": "彼は私に、翌朝出発すると言いました。",
+            "focus": "was",
+            "distractors": [
+              "is",
+              "were",
+              "has"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-statements-3",
+            "text": "Anna said she would call me, but she never did.",
+            "translation": "アンナは電話すると言ったのに、結局一度もかけてきませんでした。",
+            "focus": "would",
+            "distractors": [
+              "will",
+              "shall",
+              "can"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-statements-4",
+            "text": "Tom said he had lost his keys the day before.",
+            "translation": "トムは、前の日にかぎをなくしたと言いました。",
+            "focus": "had lost",
+            "distractors": [
+              "has lost",
+              "have lost",
+              "loses"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-statements-5",
+            "text": "Last week Mark told me he couldn't come to the party, but in the end he came.",
+            "translation": "先週マークはパーティーに来られないと言っていましたが、結局来ました。",
+            "focus": "couldn't",
+            "distractors": [
+              "can't",
+              "won't",
+              "doesn't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-statements-6",
+            "text": "The teacher told us that the Earth goes round the Sun.",
+            "translation": "先生は、地球は太陽の周りを回っていると教えてくれました。",
+            "focus": "goes",
+            "distractors": [
+              "go",
+              "going",
+              "gone"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-statements-7",
+            "text": "Last year Jack said he was starting a new job the following week.",
+            "translation": "去年ジャックは、翌週から新しい仕事を始めると言っていました。",
+            "focus": "the following week",
+            "distractors": [
+              "next week",
+              "last week"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-statements-8",
+            "text": "Yesterday Lucy told me that she was moving to Edinburgh.",
+            "translation": "昨日ルーシーが、エディンバラに引っ越すと教えてくれました。",
+            "focus": "told me",
+            "distractors": [
+              "said me",
+              "told to me"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "say",
+          "tell",
+          "that",
+          "next",
+          "following"
+        ]
+      }
+    }
+  ]
+}

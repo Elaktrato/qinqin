@@ -4,12 +4,12 @@ A checklist for a server on the internet (HTTPS, the proxy, secrets, backups, up
 
 ## Email (Admin → Email)
 
-Email is optional and lives in the server itself. A mail server lets people reset passwords, confirm addresses and get sign-in codes, lets you require two-step sign-in, and lets accounts that opt in get [study reminders](Reminders) by email (one digest a day at most, with a one-click unsubscribe link and the `List-Unsubscribe` headers). The form has: **Server**, **Port**, **Connection security**, **User name** and **Password**, **Sender address**, **Sender name**, and **Address of this site** (the address people use to reach qinqin; it goes into reset links). When `QINQIN_PUBLIC_URL` is set, it wins: every link and the site name in mails and push reminders come from it, and the form's address is only the fallback (the form still asks for one).
+Email is optional and lives in the server itself. A mail server lets people reset passwords, confirm addresses and get sign-in codes, lets you require two-step sign-in, and lets accounts that opt in get [study reminders](Reminders) by email (one digest a day at most, with a one-click unsubscribe link and the `List-Unsubscribe` headers). The form starts with **Web address of this site** (the address people use to reach qinqin; it goes into reset links), then **Server**, **Port**, **Connection security**, **User name** and **SMTP password**, **Sender address** and **Sender name**. Saving with a required field empty marks each empty one with "Fill this in." and moves to the first. When `QINQIN_PUBLIC_URL` is set, it wins: every link and the site name in mails and push reminders come from it, and the form's address is only the fallback (the form still asks for one).
 
 - **Connection security**: STARTTLS (port 587, the default; it must succeed and is never silently downgraded), TLS (port 465), or None (port 25, plain text, allowed only without a user name and password). Certificates are always verified.
 - **The password** is encrypted with `QINQIN_SECRET`, never shown again and never logged: the form says "A password is saved" and offers **Replace** and **Remove**. Without a usable secret a password cannot be stored; a relay without a password still works. Changing the server, port, security, user name or the site address makes you type the password again, so a session cannot send it somewhere else.
 - **Saving and removing** ask for your own password again and, if you have an authenticator app, a code from it: every reset link and sign-in code goes through these settings. **Remove email setup…** turns off password reset by email, email codes and required two-step sign-in; personal authenticator apps keep working.
-- **Send test mail** (to your own address by default) reports a category (`connect`, `blocked`, `tls`, `auth`, `sender`, `recipient`, `timeout`, `protocol`) and the SMTP reply code, never the mail server's own text. At most 10 test mails an hour.
+- **Send test mail** (to your own address by default; it waits until the settings are saved) reports a category (`connect`, `blocked`, `tls`, `auth`, `sender`, `recipient`, `timeout`, `protocol`) and the SMTP reply code, never the mail server's own text. At most 10 test mails an hour.
 - Mail goes out in the background through one queue, at most 200 mails an hour for the whole server; no address or code is ever logged. Each mail is written in the recipient's interface language (their setting, else the language of the browser that triggered it, else English; a reminder mail uses the language its workspaces share, else the account's).
 - By default the server may not connect to loopback or private addresses; set `QINQIN_SMTP_ALLOW_PRIVATE=1` for a relay in your LAN or in the same stack. Cloud-metadata and link-local addresses are never allowed.
 
@@ -21,7 +21,7 @@ Without email these features are hidden, not broken: forgot-password by mail, ad
 
 ## Two-step sign-in
 
-Everyone may add an **authenticator app** (TOTP, RFC 6238, 6 digits, 30 seconds) in Settings → Account, with 10 single-use recovery codes. It needs `QINQIN_SECRET`, not email. An authenticator code works once (a replay is refused). Where email works, an **emailed code** is a second method. Each code can be tried 5 times and lives 10 minutes; at most 10 wrong codes per account per 15 minutes (and 30 a day) count across all sign-ins.
+Everyone may add an **authenticator app** (TOTP, RFC 6238, 6 digits, 30 seconds) in Settings → Profile and sign-in, with 10 single-use recovery codes. It needs `QINQIN_SECRET`, not email. An authenticator code works once (a replay is refused). Where email works, an **emailed code** is a second method. Each code can be tried 5 times and lives 10 minutes; at most 10 wrong codes per account per 15 minutes (and 30 a day) count across all sign-ins.
 
 In **Admin → Security** an administrator can:
 
@@ -36,7 +36,7 @@ Locked-out users: a recovery code, an administrator's **Reset two-step sign-in**
 
 ## Passkeys
 
-People can add passkeys (WebAuthn) in Settings → Account and sign in with them; a passkey always checks the person's
+People can add passkeys (WebAuthn) in Settings → Profile and sign-in and sign in with them; a passkey always checks the person's
 fingerprint, face or PIN, so it is a complete sign-in and also the second step after a password (it satisfies
 "Require two-factor authentication for everyone"). Attestation is not asked for, so any authenticator works.
 

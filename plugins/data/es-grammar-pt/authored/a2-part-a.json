@@ -1,0 +1,2237 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Perfecto: particípios irregulares, experiências",
+			"lesson": {
+				"id": "a2-perfecto-experiences",
+				"level": "a2",
+				"title": "Pretérito perfecto: particípios irregulares e experiências de vida",
+				"summary": "Uma dúzia de verbos frequentes tem particípio irregular: abierto, escrito, puesto, vuelto, roto, muerto, cubierto, descubierto, resuelto, hecho, visto, dicho. O perfecto serve também para experiências sem data: ¿Has estado alguna vez en Galicia?",
+				"pattern": [
+					"abrir → abierto, escribir → escrito, poner → puesto, volver → vuelto, romper → roto",
+					"morir → muerto, (des)cubrir → (des)cubierto, resolver → resuelto; hecho, visto, dicho",
+					"¿Has + particípio + alguna vez...? — Sí, dos veces. / No, nunca he..."
+				],
+				"body": [
+					"O pretérito perfecto já é conhecido: he, has, ha, hemos, habéis, han + um particípio em -ado ou -ido, e os três irregulares hecho (hacer), visto (ver) e dicho (decir). Um pequeno grupo de verbos muito frequentes tem também particípio irregular, que é preciso aprender de cor: abrir → abierto (aberto), escribir → escrito (escrito), poner → puesto (posto), volver → vuelto (voltado), romper → roto (partido, estragado), morir → muerto (morto), cubrir → cubierto (coberto), descubrir → descubierto (descoberto) e resolver → resuelto (resolvido). Muitos coincidem com o português, o que ajuda; atenção, porém, a vuelto e resuelto, que em português são regulares (voltado, resolvido). Os verbos derivados mantêm a mesma forma: devolver → devuelto, describir → descrito, deshacer → deshecho. Depois de haber, o particípio nunca muda de terminação: Marta ha abierto la ventana, nunca ha abierta.",
+					"O perfecto é também o tempo das experiências de vida até ao momento presente, quando não se diz quando aconteceram: ¿Has estado alguna vez en Galicia? (Já alguma vez estiveste na Galiza?) — Sí, he estado dos veces (Sim, já estive duas vezes). Nunca he comido percebes (Nunca comi percebes). As palavras habituais são alguna vez (alguma vez), nunca, una vez, dos veces, muchas veces. «Nunca» pode ir antes do bloco verbal (nunca he comido) ou depois dele, com «no» à frente (no he comido nunca), uma dupla negação que o português também conhece (não comi nunca). Logo que se indica uma data, como en 2019 ou el verano pasado, o espanhol usa outro pretérito, o indefinido, que aparece mais adiante neste nível.",
+					"Em Espanha, o perfecto é também o tempo do dia a dia para tudo o que aconteceu hoje, mesmo há poucas horas: Esta mañana he desayunado churros (Hoje de manhã comi churros ao pequeno-almoço), ¿Qué has hecho hoy? (O que fizeste hoje?). Na América Latina, e também na Galiza, nas Astúrias e nas Canárias, usa-se aqui um pretérito simples, como em português; mas em Madrid e na maior parte de Espanha o perfecto é o normal, e é o que este curso segue.",
+					"Há dois erros típicos. Primeiro, haber e o particípio formam um bloco que nada pode separar. Quem fala português tende a pôr o pronome depois do verbo, como em levantei-me, e a usar o pretérito perfeito simples onde Espanha usa o perfecto, porque o português tenho comido significa outra coisa (uma ação repetida até agora) e não serve de modelo. Em espanhol, os pronomes vão antes de haber (me he levantado, nunca he me levantado) e palavras como «nunca» vão antes do bloco inteiro (nunca he comido) ou depois dele com «no» à frente (no he comido nunca); He ya comido e He nunca estado estão errados. Segundo, há a tentação de regularizar os particípios: escribido, rompido, abrido, ponido e volvido não existem; diz-se escrito, roto, abierto, puesto, vuelto."
+				],
+				"examples": [
+					{
+						"id": "a2-perfecto-experiences-1",
+						"text": "Chicos, ¿habéis estado alguna vez en Galicia?",
+						"translation": "Pessoal, já alguma vez estiveram na Galiza?",
+						"focus": "habéis",
+						"distractors": [
+							"habés",
+							"sois",
+							"estáis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-experiences-2",
+						"text": "Yo nunca he comido percebes.",
+						"translation": "Eu nunca comi percebes.",
+						"focus": "nunca he comido",
+						"distractors": [
+							"he nunca comido",
+							"nunca comido he",
+							"nunca he comiendo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-experiences-3",
+						"text": "¿Quién ha abierto la ventana?",
+						"translation": "Quem abriu a janela?",
+						"focus": "abierto",
+						"distractors": [
+							"abrido",
+							"abierta",
+							"abriendo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-experiences-4",
+						"text": "Esta mañana he desayunado churros con chocolate.",
+						"translation": "Hoje de manhã comi churros com chocolate ao pequeno-almoço.",
+						"focus": "he desayunado",
+						"distractors": [
+							"hay desayunado",
+							"he desayunando",
+							"soy desayunado"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-experiences-5",
+						"text": "¿Dónde has puesto las llaves del coche?",
+						"translation": "Onde puseste as chaves do carro?",
+						"focus": "puesto",
+						"distractors": [
+							"ponido",
+							"puesta",
+							"pongado"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-experiences-6",
+						"text": "El niño ha roto un vaso.",
+						"translation": "O menino partiu um copo.",
+						"focus": "roto",
+						"distractors": [
+							"rompido",
+							"rota",
+							"rompiendo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-experiences-7",
+						"text": "Hoy me he levantado a las siete.",
+						"translation": "Hoje levantei-me às sete.",
+						"focus": "me he levantado",
+						"distractors": [
+							"he me levantado",
+							"he levantado me",
+							"me he levantada"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Ya, todavía e todavía no",
+			"lesson": {
+				"id": "a2-ya-todavia",
+				"level": "a2",
+				"title": "Ya, todavía e todavía no: já, ainda, ainda não",
+				"summary": "Ya significa já; todavía no e aún no significam ainda não; todavía e aún sozinhos significam ainda; ya no significa já não. Com o perfecto, perguntam e respondem se algo já aconteceu: ¿Ya has terminado? — Todavía no.",
+				"pattern": [
+					"ya + verbo = já: Ya he comido. ¿Ya has terminado? / ¿Has terminado ya?",
+					"todavía no / aún no + verbo = ainda não; também no + verbo + todavía",
+					"todavía / aún + verbo = ainda; ya no + verbo = já não"
+				],
+				"body": [
+					"Ya corresponde ao português já e funciona quase da mesma maneira. Vai normalmente antes do verbo e, no perfecto, antes do bloco inteiro: Ya he comido (Já comi), ¿Ya has terminado? (Já acabaste?). Nas perguntas aparece muitas vezes também no fim: ¿Has terminado ya? Nunca se coloca entre haber e o particípio: He ya comido está errado. As respostas curtas são Sí, ya (Sim, já) ou Todavía no (Ainda não). Na fala, ya pode significar também neste momento: ¡Ya voy! (Já vou!).",
+					"Todavía no e aún no significam ainda não: Todavía no he comido (Ainda não comi), Aún no han llegado (Ainda não chegaram). Também se pode pôr «no» antes do verbo e «todavía» no fim: No he comido todavía. Sem «no», todavía e aún significam ainda: Todavía vivo con mis padres (Ainda vivo com os meus pais), ¿Aún estás en la oficina? (Ainda estás no escritório?). Aún com acento gráfico significa o mesmo que todavía; aun sem acento significa até, mesmo, e por agora não é necessário.",
+					"Ya no significa já não: Ya no vivo en Madrid (Já não vivo em Madrid), Ya no fumo (Já não fumo, ou seja, deixei de fumar). É o contrário de todavía: Todavía vivo aquí (Ainda vivo aqui) e Ya no vivo aquí (Já não vivo aqui). Neste ponto o português funciona exatamente como o espanhol e pode servir de guia.",
+					"O grande perigo para quem fala português é o falso amigo todavía: o português «todavia» quer dizer contudo, no entanto, ao passo que o espanhol todavía quer dizer ainda. Todavía vivo con mis padres não tem nada de adversativo: é Ainda vivo com os meus pais. De resto, é a palavra «no» que distingue ainda de ainda não, tal como em português: Todavía he comido não significa nada; Ainda não comi é Todavía no he comido. E ya no não deve confundir-se com todavía no: Ya no vivo en Berlín é Já não vivo em Berlim; Todavía no vivo en Berlín significaria que se vai viver para lá, mas que a mudança ainda não aconteceu."
+				],
+				"examples": [
+					{
+						"id": "a2-ya-todavia-1",
+						"text": "Tengo mucha hambre: son las tres y todavía no he comido.",
+						"translation": "Tenho muita fome: são três horas e ainda não comi.",
+						"focus": "todavía no",
+						"distractors": [
+							"todavía",
+							"no todavía",
+							"aún sí"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ya-todavia-2",
+						"text": "Tengo treinta años y todavía vivo con mis padres.",
+						"translation": "Tenho trinta anos e ainda vivo com os meus pais.",
+						"focus": "todavía",
+						"distractors": [
+							"no todavía",
+							"ya todavía",
+							"todavía ya"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ya-todavia-3",
+						"text": "Ya no vivo en Berlín: ahora vivo en Sevilla.",
+						"translation": "Já não vivo em Berlim: agora vivo em Sevilha.",
+						"focus": "Ya no",
+						"distractors": [
+							"No ya",
+							"Más no",
+							"No todavía"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ya-todavia-4",
+						"text": "¿Habéis comprado ya los billetes?",
+						"translation": "Já compraram os bilhetes?",
+						"focus": "ya",
+						"distractors": [
+							"todavía",
+							"no ya"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ya-todavia-5",
+						"text": "No he terminado todavía.",
+						"translation": "Ainda não acabei.",
+						"focus": "todavía",
+						"distractors": [
+							"todavía no",
+							"aún no",
+							"ya sí"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ya-todavia-6",
+						"text": "—¿Ha llegado Pablo? —No, todavía no.",
+						"translation": "O Pablo já chegou? Não, ainda não.",
+						"focus": "todavía no",
+						"distractors": [
+							"todavía",
+							"ya",
+							"ya sí"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ya",
+					"todavía",
+					"aún"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Pronomes de complemento direto: lo, la, los, las",
+			"lesson": {
+				"id": "a2-direct-object-pronouns",
+				"level": "a2",
+				"title": "Pronomes de complemento direto: me, te, lo, la, nos, os, los, las",
+				"summary": "Os pronomes de complemento direto substituem a pessoa ou a coisa sobre a qual recai a ação. Vão antes do verbo conjugado (lo compro, no la veo) e podem juntar-se ao infinitivo ou ao gerúndio (voy a comprarlo = lo voy a comprar). Uma pessoa como complemento direto leva «a»: veo a María → la veo.",
+				"pattern": [
+					"me, te, lo / la, nos, os, los / las",
+					"(no) + pronome + verbo conjugado: Lo compro. No la veo. Lo he comprado.",
+					"Voy a comprarlo. = Lo voy a comprar. Estoy leyéndolo. = Lo estoy leyendo."
+				],
+				"body": [
+					"O complemento direto é a pessoa ou a coisa sobre a qual recai a ação do verbo: em Compro el pan, el pan é o complemento direto. Para não o repetir, usa-se um pronome: ¿El pan? Lo compro yo (O pão? Compro-o eu). As formas são: me e te (como em português; te para tú), lo (o: ele, uma coisa masculina, ou usted quando é um homem), la (a: ela, uma coisa feminina, ou usted quando é uma mulher), nos (nos), os (vos, o plural de Espanha para vosotros: Os veo mañana, Vejo-vos amanhã), los (os: eles, masculino ou misto, ou ustedes) e las (as: elas). Atenção a «os»: em espanhol é o pronome de vosotros, nunca o português os (eles), que em espanhol é los. Para as coisas, o pronome segue o género e o número do nome: el libro → lo, la casa → la, los zapatos → los, las llaves → las.",
+					"O pronome vai imediatamente antes do verbo conjugado, depois de «no» se houver: Lo compro. No la veo. ¿Me oyes? Com o perfecto, vai antes de haber: Lo he comprado. Com um infinitivo ou um gerúndio há escolha: junta-se ao fim, sem hífen (Voy a comprarlo, Estoy leyéndolo, este último com acento gráfico para manter a sílaba tónica), ou põe-se antes do grupo inteiro (Lo voy a comprar, Lo estoy leyendo). As duas formas são igualmente corretas. Nunca fica no meio (voy lo a comprar) nem depois de um verbo conjugado (compro lo).",
+					"Quando o complemento direto é uma pessoa concreta, o espanhol põe-lhe à frente a preposição «a», a chamada «a» pessoal: Veo a María. Conozco a tu hermano. Busco a mi hijo. Com coisas não há «a» (Veo la tele) e normalmente também não depois de tener (Tengo dos hermanos). O pronome substitui o grupo inteiro, incluindo a preposição: Veo a María → La veo. Lo pode também representar uma ideia inteira, como o português o: ¿Sabes dónde está Pablo? — No, no lo sé (Não, não sei).",
+					"Para quem fala português europeu, o erro mais frequente é a posição: o português diz compro-o, vejo-a, e daí saem compro lo ou veo la, que em espanhol não existem. Com um verbo conjugado, o espanhol põe sempre o pronome antes: lo compro, la veo, como o português faz depois de não (não a vejo). Com o infinitivo, o espanhol junta o pronome sem hífen e sem mudar o verbo: comprarlo, verla, nunca comprá-lo. A preposição pessoal também engana: em Veo a María, «a» não é o artigo do português a Maria, é uma preposição, e aparece também antes de nomes masculinos (Veo a Pablo); o espanhol, aliás, não põe artigo antes de nomes de pessoas. No centro de Espanha ouve-se muitas vezes le em vez de lo para um homem (le veo); é o tema da próxima lição."
+				],
+				"examples": [
+					{
+						"id": "a2-direct-object-pronouns-1",
+						"text": "¿El pan? Lo compro yo.",
+						"translation": "O pão? Compro-o eu.",
+						"focus": "Lo compro",
+						"distractors": [
+							"Compro lo",
+							"La compro",
+							"Compro la"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-2",
+						"text": "¿Las llaves? No las encuentro.",
+						"translation": "As chaves? Não as encontro.",
+						"focus": "No las encuentro",
+						"distractors": [
+							"No encuentro las",
+							"Las no encuentro",
+							"No los encuentro"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-3",
+						"text": "Este libro es muy bueno. Voy a comprarlo.",
+						"translation": "Este livro é muito bom. Vou comprá-lo.",
+						"focus": "comprarlo",
+						"distractors": [
+							"comprar lo",
+							"comprarla",
+							"comprarlos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-4",
+						"text": "¿La tortilla? La estoy haciendo ahora.",
+						"translation": "A tortilha? Estou a fazê-la agora.",
+						"focus": "La estoy haciendo",
+						"distractors": [
+							"Estoy la haciendo",
+							"Estoy haciendo la",
+							"La estoy haciéndola"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-5",
+						"text": "Mañana veo a María en el centro.",
+						"translation": "Amanhã vejo a María no centro.",
+						"focus": "a María",
+						"distractors": [
+							"María",
+							"de María",
+							"en María"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-6",
+						"text": "Chicos, ¿os veo mañana en la fiesta?",
+						"translation": "Pessoal, vejo-vos amanhã na festa?",
+						"focus": "os veo",
+						"distractors": [
+							"vos veo",
+							"vosotros veo",
+							"veo os"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-7",
+						"text": "—¿Sabes a qué hora abre el museo? —No, no lo sé.",
+						"translation": "Sabes a que horas abre o museu? Não, não sei.",
+						"focus": "lo sé",
+						"distractors": [
+							"sé lo",
+							"la sé",
+							"le sé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Leísmo de persona em Espanha",
+			"lesson": {
+				"id": "a2-leismo-de-persona",
+				"level": "a2",
+				"title": "Leísmo: le para um homem em Espanha",
+				"summary": "No centro e no norte de Espanha, muita gente usa le em vez de lo como complemento direto para um homem: ¿A Juan? No le conozco. A RAE aceita-o para uma só pessoa do sexo masculino, e lo também é correto. Para mulheres e coisas é sempre la e lo.",
+				"pattern": [
+					"um homem: Le veo. = Lo veo. (ambos corretos em Espanha)",
+					"uma mulher: La veo. (nunca le) / uma coisa: ¿El libro? Lo tengo yo. (nunca le)",
+					"usted: Le acompaño, señor. / La acompaño, señora."
+				],
+				"body": [
+					"No sistema padrão da lição anterior, lo e la são complementos diretos e le é complemento indireto (lhe). Em Madrid e em boa parte do centro e do norte de Espanha, porém, usa-se também le como complemento direto para um homem: A Juan le veo mañana (Vejo o Juan amanhã), ¿A tu hermano? No le conozco (O teu irmão? Não o conheço). Chama-se a isto leísmo. A Real Academia Española aceita-o para uma só pessoa do sexo masculino, e lo continua a ser correto em toda a parte: No lo conozco. Este le para homens aparece constantemente em livros, jornais e na televisão de Espanha, por isso convém saber reconhecê-lo; no espanhol que se produz, pode usar-se qualquer dos dois. Na América Latina, na Andaluzia e nas Canárias diz-se lo. Quando o complemento vem primeiro, como em A Juan le veo, o espanhol repete-o com um pronome.",
+					"O leísmo fica por aqui. Para uma mulher, o complemento direto é sempre la: ¿A Ana? La veo mañana, nunca le veo. Para coisas é sempre lo ou la, mesmo em Madrid: ¿El coche? Lo tengo en el garaje, nunca le tengo. Para vários homens ouve-se les (a mis primos les veo), mas isso não é aceite no espanhol cuidado: escreve-se los (a mis primos los veo). O hábito contrário, o laísmo, também existe na fala de Madrid: la como complemento indireto para uma mulher, como em La digo la verdad. Não é aceite; com decir, dar e outros verbos de dar e de dizer, uma mulher recebe le: A mi madre le digo la verdad.",
+					"O leísmo é muito frequente com usted, sobretudo em lojas, restaurantes e repartições: Le acompaño, señor (Eu acompanho-o, senhor), ¿Le ayudo? (Posso ajudá-lo?). Lo acompaño, señor também é correto. Para uma mulher usa-se la: La acompaño, señora. Em fórmulas fixas de cortesia aparece também le para uma mulher tratada por usted (Le saludo atentamente); no espanhol que se produz, la acompaño, señora é a opção segura.",
+					"Quem repara no «le» para pessoas nos textos espanhóis tende a generalizá-lo: a María le veo e el coche le tengo estão ambos errados. Para quem fala português, convém lembrar que este le corresponde ao o de conheço-o, e não ao lhe português. Uma regra simples: le como complemento direto só onde também se poderia dizer lo e o complemento é um só homem. Em caso de dúvida, lo e la estão sempre corretos."
+				],
+				"examples": [
+					{
+						"id": "a2-leismo-de-persona-1",
+						"text": "¿A tu hermano? No le conozco.",
+						"translation": "O teu irmão? Não o conheço.",
+						"focus": "le",
+						"distractors": [
+							"la",
+							"les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-leismo-de-persona-2",
+						"text": "¿A tu hermana? No la conozco.",
+						"translation": "A tua irmã? Não a conheço.",
+						"focus": "la",
+						"distractors": [
+							"le",
+							"lo",
+							"les"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-leismo-de-persona-3",
+						"text": "¿El coche? Lo tengo en el garaje.",
+						"translation": "O carro? Tenho-o na garagem.",
+						"focus": "Lo",
+						"distractors": [
+							"Le",
+							"La",
+							"Les"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-leismo-de-persona-4",
+						"text": "A Juan le veo mañana en la oficina.",
+						"translation": "Vejo o Juan amanhã no escritório.",
+						"focus": "le veo",
+						"distractors": [
+							"veo le",
+							"la veo",
+							"les veo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-leismo-de-persona-5",
+						"text": "Buenos días, señor. ¿Le acompaño a su mesa?",
+						"translation": "Bom dia, senhor. Acompanho-o à sua mesa?",
+						"focus": "Le acompaño",
+						"distractors": [
+							"La acompaño",
+							"Acompaño le",
+							"Les acompaño"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-leismo-de-persona-6",
+						"text": "A mis primos los veo en Navidad.",
+						"translation": "Vejo os meus primos no Natal.",
+						"focus": "los veo",
+						"distractors": [
+							"las veo",
+							"lo veo",
+							"veo los"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-leismo-de-persona-7",
+						"text": "A mi madre le digo siempre la verdad.",
+						"translation": "À minha mãe digo sempre a verdade.",
+						"focus": "le digo",
+						"distractors": [
+							"la digo",
+							"lo digo",
+							"digo le"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Pronomes de complemento indireto: le, les",
+			"lesson": {
+				"id": "a2-indirect-object-pronouns",
+				"level": "a2",
+				"title": "Pronomes de complemento indireto: me, te, le, nos, os, les",
+				"summary": "Os pronomes de complemento indireto indicam a quem ou para quem se faz algo: me, te, le, nos, os, les. O espanhol costuma manter le ou les mesmo quando a pessoa é nomeada: Le doy el libro a mi madre. Ocupam as mesmas posições que os de complemento direto.",
+				"pattern": [
+					"me, te, le, nos, os, les",
+					"Le doy el libro a mi madre. A mis amigos les mando un mensaje.",
+					"dar, decir, regalar, mandar, preguntar, explicar, enseñar + a alguien"
+				],
+				"body": [
+					"O complemento indireto é a pessoa que recebe algo, ou a quem se diz, pergunta ou mostra algo: em Doy el libro a mi madre, a mi madre é o complemento indireto. Os pronomes são: me e te (como em português; te para tú), le (lhe: a ele, a ela, ou a usted), nos, os (vos, o plural de Espanha para vosotros: Os explico el plan) e les (lhes: a eles, a elas, ou a ustedes). Le e les não têm género, tal como lhe e lhes: le doy pode significar dou-lhe a ele, a ela ou ao senhor. Seguem as mesmas regras de posição que lo e la: antes do verbo conjugado (Le doy el libro), junto ao infinitivo ou ao gerúndio, ou antes do grupo inteiro (Voy a decirle la verdad = Le voy a decir la verdad).",
+					"O espanhol mantém o pronome mesmo quando a pessoa também é nomeada: Le doy el libro a mi madre. Les mando un mensaje a mis amigos. Esta duplicação é a forma normal com dar, decir, regalar (oferecer), mandar (enviar), preguntar (perguntar), explicar (explicar) e enseñar (mostrar, ensinar), e é obrigatória quando a pessoa vem primeiro: A mi madre le doy el libro. Quem recebe leva «a», não «para»: para mi madre indica que algo se destina a ela (Este regalo es para mi madre), não a quem se entrega.",
+					"Alguns verbos merecem atenção. Preguntar leva a pessoa como complemento indireto, por isso é le: Le pregunto a la profesora (Pergunto à professora), não la pregunto, tal como em português se diz pergunto-lhe. Ayudar, pelo contrário, leva complemento direto, por isso é «la» para uma mulher: ¿Tu madre? La ayudo en la tienda, como o português ajudo-a. Para um homem, lo ayudo ou, em Espanha, le ayudo (o leísmo da lição anterior). Llamar (telefonar) também leva complemento direto: La llamo esta noche. Aqui o português engana, porque telefonar leva complemento indireto (telefono-lhe); para uma mulher, em espanhol é la llamo.",
+					"Para quem fala português, o erro típico é omitir o le de duplicação, porque o português não o usa (Dou o livro à minha mãe): doy el libro a mi madre soa pouco natural no espanhol do dia a dia, onde o normal é le doy el libro a mi madre. O segundo erro é, mais uma vez, a posição: a dou-lhe corresponde le doy, nunca doy le. E atenção a «os»: é o pronome de vosotros (vos), não o português os. Dois pronomes juntos, como em «se lo doy», são o tema da próxima lição."
+				],
+				"examples": [
+					{
+						"id": "a2-indirect-object-pronouns-1",
+						"text": "Le doy el libro a mi madre.",
+						"translation": "Dou o livro à minha mãe.",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Lo",
+							"Les"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-2",
+						"text": "¿Qué le regalas a tu novio?",
+						"translation": "O que ofereces ao teu namorado?",
+						"focus": "le",
+						"distractors": [
+							"lo",
+							"la",
+							"les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-3",
+						"text": "Chicos, ahora os explico el plan.",
+						"translation": "Bem, pessoal, agora explico-vos o plano.",
+						"focus": "os explico",
+						"distractors": [
+							"vos explico",
+							"explico os",
+							"vosotros explico"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-4",
+						"text": "Voy a preguntarle a la profesora.",
+						"translation": "Vou perguntar à professora.",
+						"focus": "preguntarle",
+						"distractors": [
+							"preguntarla",
+							"preguntar la",
+							"preguntarles"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-5",
+						"text": "¿Tu madre? La ayudo los sábados en la tienda.",
+						"translation": "A tua mãe? Ajudo-a na loja aos sábados.",
+						"focus": "La ayudo",
+						"distractors": [
+							"Ayudo la",
+							"Ayudo a ella",
+							"Las ayudo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-6",
+						"text": "Pablo me ha dicho la verdad.",
+						"translation": "O Pablo disse-me a verdade.",
+						"focus": "me",
+						"distractors": [
+							"mí",
+							"yo",
+							"a mí"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-7",
+						"text": "A mis abuelos les mando una postal cada verano.",
+						"translation": "Aos meus avós mando um postal todos os verões.",
+						"focus": "les mando",
+						"distractors": [
+							"los mando",
+							"se mando",
+							"mando les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Dois pronomes: me lo, se lo",
+			"lesson": {
+				"id": "a2-double-pronouns",
+				"level": "a2",
+				"title": "Dois pronomes juntos: me lo, te la, se lo",
+				"summary": "Quando um verbo tem um pronome indireto e um direto, o indireto vem primeiro: me lo das, te la compro, nos los traen. Le e les passam a «se» antes de lo, la, los, las: se lo doy, nunca le lo.",
+				"pattern": [
+					"indireto + direto + verbo: ¿Me lo das? Te la compro. Nos los traen.",
+					"le / les + lo, la, los, las → se lo, se la, se los, se las",
+					"Voy a dártelo. = Te lo voy a dar. Ya se lo he dado."
+				],
+				"body": [
+					"Quando aparecem os dois pronomes, o indireto (a pessoa) vem antes do direto (a coisa): ¿Me das el libro? → ¿Me lo das? (Dás-mo?). Te compro la camiseta → Te la compro. Nos traen los platos → Nos los traen. Os doy las llaves → Os las doy. A ordem é a mesma do português (mo = me + o, to = te + o), mas o espanhol não contrai: escreve os dois pronomes separados, me lo, te la, nos los. A pessoa vem primeiro, por isso me, te, nos e «os» vão sempre antes de lo, la, los e las.",
+					"Le e les não podem ficar antes de lo, la, los ou las: passam a «se». Le doy el libro → Se lo doy (Dou-lho, a ele, a ela ou ao senhor). Les mando las fotos → Se las mando. Le lo e les las não existem. Este «se» não é o dos verbos reflexos; só substitui le e les, e corresponde ao português lho, lha, lhos, lhas. Como «se» pode significar a ele, a ela, a usted ou a eles, pode acrescentar-se a él, a ella, a usted ou a ellos para ser claro: Se lo doy a ella.",
+					"O par move-se como um bloco e segue as regras de posição habituais. Vai antes do verbo conjugado, incluindo o perfecto: Se lo he dado. Com um infinitivo ou um gerúndio, os dois pronomes podem juntar-se ao verbo pela mesma ordem, sem hífen, e o verbo leva acento gráfico para manter a sílaba tónica: dar + te + lo → dártelo, explicar + se + lo → explicárselo, contando + te + lo → contándotelo. Ou vão os dois antes do grupo inteiro: Te lo voy a dar. Nunca se separam: te voy a darlo está errado. Ao responder a uma pergunta, a pessoa e a coisa passam ambas a pronome: ¿Le has dado el regalo a tu hermana? — Sí, ya se lo he dado. Lo é masculino porque el regalo é masculino.",
+					"Para quem fala português, há três riscos: contrair os pronomes à portuguesa (formas como mo das ou lho doy não existem), pô-los depois do verbo conjugado (das me lo, à maneira de dás-mo) e dizer «le lo» em vez de «se lo». Em espanhol diz-se me lo das, te la compro, se lo doy. As ordens como dámelo, em que os pronomes vão depois do verbo, vêm mais tarde, com o imperativo."
+				],
+				"examples": [
+					{
+						"id": "a2-double-pronouns-1",
+						"text": "¿El libro? Mañana te lo doy.",
+						"translation": "O livro? Amanhã dou-to.",
+						"focus": "te lo",
+						"distractors": [
+							"lo te",
+							"te le",
+							"lo a ti"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-double-pronouns-2",
+						"text": "—¿Le has dado el regalo a tu hermana? —Sí, ya se lo he dado.",
+						"translation": "Já deste o presente à tua irmã? Sim, já lho dei.",
+						"focus": "se lo he dado",
+						"distractors": [
+							"le lo he dado",
+							"lo le he dado",
+							"se la he dado"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-double-pronouns-3",
+						"text": "¿La bici nueva? Me la han regalado mis padres.",
+						"translation": "A bicicleta nova? Ofereceram-ma os meus pais.",
+						"focus": "Me la",
+						"distractors": [
+							"La me",
+							"Me lo",
+							"Me le"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-double-pronouns-4",
+						"text": "¿Las fotos? Se las mando ahora a tus padres.",
+						"translation": "As fotos? Mando-as já aos teus pais.",
+						"focus": "Se las",
+						"distractors": [
+							"Les las",
+							"Las les",
+							"Se los"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-double-pronouns-5",
+						"text": "Es una historia muy bonita. Voy a contártela.",
+						"translation": "É uma história muito bonita. Vou contar-ta.",
+						"focus": "contártela",
+						"distractors": [
+							"contarte la",
+							"contárlate",
+							"contarlate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-double-pronouns-6",
+						"text": "No te lo voy a explicar otra vez.",
+						"translation": "Não te vou explicar isto outra vez.",
+						"focus": "te lo voy a explicar",
+						"distractors": [
+							"te voy a explicarlo",
+							"lo te voy a explicar",
+							"voy te lo a explicar"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-double-pronouns-7",
+						"text": "¿Las llaves? Ya os las he dejado en la mesa.",
+						"translation": "As chaves? Já as deixei em cima da mesa para vocês.",
+						"focus": "os las",
+						"distractors": [
+							"las os",
+							"os les",
+							"vos las"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Mais verbos como gustar",
+			"lesson": {
+				"id": "a2-gustar-type-verbs",
+				"level": "a2",
+				"title": "Mais verbos como gustar: doler, apetecer, parecer, quedar",
+				"summary": "Muitos verbos funcionam como gustar: a coisa é o sujeito e a pessoa é um pronome de complemento indireto. O verbo concorda com a coisa: me duele la cabeza, me duelen los pies, ¿te apetece un café?",
+				"pattern": [
+					"(a mí) me / te / le / nos / os / les + verbo que concorda com a coisa",
+					"Me duele la cabeza. Me duelen los pies. Nos interesa el arte. ¿Qué te parece?",
+					"interesar, molestar, preocupar, importar, doler, parecer, quedar, faltar, apetecer"
+				],
+				"body": [
+					"Gustar já é conhecido: me gusta el café, me gustan las tapas. Ao contrário do português gostar de, em que quem gosta é o sujeito, em gustar o sujeito é a coisa, e muitos outros verbos se constroem assim. O verbo fica no singular para uma coisa ou um infinitivo e no plural para várias coisas, e a pessoa é um pronome de complemento indireto: Me interesa la historia (Interessa-me a história), Me interesan los idiomas, Me apetece salir. Para realçar ou esclarecer a pessoa, junta-se «a» + pronome ou nome: A Luis le molesta el ruido (O barulho incomoda o Luis). Os verbos mais úteis são interesar (interessar), molestar (incomodar), preocupar (preocupar), importar (importar-se: ¿Te importa cerrar la ventana?), faltar (faltar: Me faltan dos euros), doler (doer, com a mudança de radical o → ue: duele, duelen), parecer (parecer, achar: ¿Qué te parece el piso? Me parece caro) e quedar (ficar bem ou mal: Esa camisa te queda bien; Los zapatos me quedan pequeños).",
+					"Apetecer é uma das palavras mais típicas de Espanha e, felizmente para quem fala português europeu, funciona como o apetecer português: ¿Te apetece un café? (Apetece-te um café?), Hoy no me apetece salir (Hoje não me apetece sair), ¿Os apetece ir al cine? Na América Latina diz-se mais tener ganas de ou querer.",
+					"Com doler e as partes do corpo, o espanhol usa o artigo e não o possessivo, porque «me» já diz de quem é a cabeça: Me duele la cabeza (Dói-me a cabeça), Me duelen las piernas. É exatamente o que faz o português, que aqui pode servir de guia: dói-me a cabeça, e não dói a minha cabeça; em espanhol, me duele mi cabeza também está errado. Só muda a posição do pronome: me duele, nunca duele me.",
+					"Os falsos amigos são um risco. Molestar quer dizer incomodar, aborrecer, sem o sentido mais forte do português molestar (maltratar, ofender). Quedar, neste sentido, corresponde ao português ficar (bem, mal, grande, pequeno). Importar tem a pessoa como complemento indireto e não é pronominal: diz-se ¿Te importa cerrar la ventana?, sem copiar o português importas-te de fechar a janela? (nada de «te importas de»). O erro mais comum com todos estes verbos é, ainda assim, a concordância: o verbo concorda com a coisa, não com a pessoa. Me duelen los pies, não me duele los pies; nos preocupa el precio, não «nos preocupamos el precio». Frases como «me molesta que» + outro verbo aparecem no B1."
+				],
+				"examples": [
+					{
+						"id": "a2-gustar-type-verbs-1",
+						"text": "Me duelen mucho los pies.",
+						"translation": "Doem-me muito os pés.",
+						"focus": "duelen",
+						"distractors": [
+							"duele",
+							"dolen",
+							"duelo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gustar-type-verbs-2",
+						"text": "Me duele la cabeza: no voy a salir.",
+						"translation": "Dói-me a cabeça: não vou sair.",
+						"focus": "la",
+						"distractors": [
+							"mi",
+							"mía",
+							"una"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gustar-type-verbs-3",
+						"text": "¿Te apetece un café?",
+						"translation": "Apetece-te um café?",
+						"focus": "apetece",
+						"distractors": [
+							"apeteces",
+							"apetezco",
+							"apetecen"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gustar-type-verbs-4",
+						"text": "¿Qué os parece el piso nuevo?",
+						"translation": "O que acham do apartamento novo?",
+						"focus": "os parece",
+						"distractors": [
+							"parecéis",
+							"os parecen",
+							"vos parece"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gustar-type-verbs-5",
+						"text": "Esa camisa te queda muy bien.",
+						"translation": "Essa camisa fica-te muito bem.",
+						"focus": "te queda",
+						"distractors": [
+							"quedas",
+							"te quedas",
+							"tú quedas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gustar-type-verbs-6",
+						"text": "A mis padres les preocupa el precio de los pisos.",
+						"translation": "O preço das casas preocupa os meus pais.",
+						"focus": "les preocupa",
+						"distractors": [
+							"preocupan",
+							"les preocupan",
+							"se preocupa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gustar-type-verbs-7",
+						"text": "Solo me faltan dos euros.",
+						"translation": "Só me faltam dois euros.",
+						"focus": "me faltan",
+						"distractors": [
+							"me falta",
+							"falto",
+							"me faltas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"interesar",
+					"molestar",
+					"preocupar",
+					"importar",
+					"doler",
+					"parecer",
+					"quedar",
+					"faltar",
+					"apetecer"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Comparativos: más que, tan como",
+			"lesson": {
+				"id": "a2-comparatives",
+				"level": "a2",
+				"title": "Comparativos: más que, menos que, tan como, tanto como",
+				"summary": "Para comparar: más ou menos + adjetivo, nome ou advérbio + que; tan + adjetivo ou advérbio + como; tanto, tanta, tantos, tantas + nome + como; verbo + tanto como. Mejor, peor, mayor e menor são irregulares, e com números diz-se más de.",
+				"pattern": [
+					"más / menos + adjetivo, nome ou advérbio + que: El AVE es más rápido que el coche.",
+					"tan + adjetivo / advérbio + como; tanto/a/os/as + nome + como; verbo + tanto como",
+					"bueno → mejor, malo → peor, mayor / menor (idade); más de / menos de + número"
+				],
+				"body": [
+					"Para mais e menos, põe-se más ou menos antes do adjetivo, do nome ou do advérbio, e «que» antes do segundo termo: El AVE es más rápido que el coche (O AVE é mais rápido do que o carro), Tengo menos tiempo que tú (Tenho menos tempo do que tu), Vivo más lejos que Ana. Depois de um verbo, más que e menos que vão juntos: Mi hermano trabaja más que yo. Onde o português diz do que, o espanhol diz apenas «que». Depois de «que» usam-se os pronomes sujeito yo e tú, como o português eu e tu: más alto que yo, nunca que mí.",
+					"Para tão... como há três formas. Com um adjetivo ou um advérbio é tan... como: Toledo es tan bonito como Segovia, Hablo tan rápido como tú. Com um nome é tanto... como, e «tanto» concorda com o nome: tanto dinero, tanta gente, tantos amigos, tantas horas como. Com um verbo é «tanto como», depois do verbo: Mi padre trabaja tanto como mi madre. Até aqui o português funciona da mesma maneira (tão bonito como, tanta gente como, trabalha tanto como), mas a variante portuguesa tão... quanto não serve: em espanhol é sempre «como». Há dois erros típicos: tan gente como (diz-se tanta gente como) e tan... que, que significa tão... que, com valor de consequência (es tan caro que no lo compro).",
+					"Quatro comparativos são irregulares: bueno e bien → mejor (melhor), malo e mal → peor (pior) e, para a idade, mayor (mais velho) e menor (mais novo): Este restaurante es mejor que el otro, Mi hermana es mayor que yo. Atenção: o português maior fala do tamanho, mas o espanhol mayor, a comparar pessoas, fala da idade; para o tamanho diz-se más grande e más pequeño: Mi piso es más grande que el de Ana. Mejor já é comparativo, por isso más mejor está sempre errado, como mais melhor em português. Para a qualidade diz-se mejor (este coche es mejor), não más bueno; más bueno só se ouve para uma pessoa bondosa ou para comida saborosa (este pan está más bueno), e mejor é sempre seguro.",
+					"Com números, mais de e menos de são más de e menos de, tal como em português: Hay más de veinte personas, Cuesta menos de diez euros. Aqui o português ajuda; o que convém evitar é levar o «que» das comparações para os números (más que veinte está errado) e dizer tan... que em vez de tan... como. Os superlativos (el más caro) são o tema da próxima lição."
+				],
+				"examples": [
+					{
+						"id": "a2-comparatives-1",
+						"text": "Mi hermano es mayor que yo.",
+						"translation": "O meu irmão é mais velho do que eu.",
+						"focus": "que yo",
+						"distractors": [
+							"que mí",
+							"como yo",
+							"de yo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-2",
+						"text": "El AVE es más rápido que el coche.",
+						"translation": "O AVE (o comboio de alta velocidade) é mais rápido do que o carro.",
+						"focus": "más rápido que",
+						"distractors": [
+							"más rápido de",
+							"tan rápido que",
+							"más rápido como"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-3",
+						"text": "En mi clase hay más de veinte personas.",
+						"translation": "Na minha turma há mais de vinte pessoas.",
+						"focus": "más de",
+						"distractors": [
+							"más que",
+							"más como",
+							"mucho que"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-4",
+						"text": "Toledo es tan bonito como Segovia.",
+						"translation": "Toledo é tão bonita como Segóvia.",
+						"focus": "tan bonito como",
+						"distractors": [
+							"tan bonito que",
+							"tanto bonito como",
+							"más bonito como"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-5",
+						"text": "No tengo tanto tiempo como tú.",
+						"translation": "Não tenho tanto tempo como tu.",
+						"focus": "tanto",
+						"distractors": [
+							"tan",
+							"tanta",
+							"tantos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-6",
+						"text": "En verano hay tanta gente como en Navidad.",
+						"translation": "No verão há tanta gente como no Natal.",
+						"focus": "tanta",
+						"distractors": [
+							"tan",
+							"tanto",
+							"tantas"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-7",
+						"text": "Este restaurante es mejor que el de mi barrio.",
+						"translation": "Este restaurante é melhor do que o do meu bairro.",
+						"focus": "mejor",
+						"distractors": [
+							"más mejor",
+							"más bien",
+							"bueno"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-8",
+						"text": "Mi padre trabaja tanto como mi madre.",
+						"translation": "O meu pai trabalha tanto como a minha mãe.",
+						"focus": "tanto como",
+						"distractors": [
+							"tan como",
+							"tanto que",
+							"tan mucho como"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"más",
+					"menos",
+					"tan",
+					"tanto",
+					"mejor",
+					"peor",
+					"mayor",
+					"menor"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Superlativos: el más, -ísimo",
+			"lesson": {
+				"id": "a2-superlatives",
+				"level": "a2",
+				"title": "Superlativos: el más caro, la mejor, buenísimo",
+				"summary": "O superlativo é el, la, los ou las + nome + más ou menos + adjetivo + de: el piso más caro del barrio. Mejor e peor vão antes do nome: la mejor paella de Valencia. Para extremamente, junta-se -ísimo: carísimo, buenísimo, riquísimo.",
+				"pattern": [
+					"el / la / los / las + nome + más / menos + adjetivo + de: el piso más caro del barrio",
+					"el mejor, la peor + nome + de: la mejor paella de Valencia",
+					"adjetivo + -ísimo: caro → carísimo, rico → riquísimo, largo → larguísimo"
+				],
+				"body": [
+					"Para o mais ou o menos, o espanhol usa o artigo e o comparativo, exatamente como o português: el piso más caro (o apartamento mais caro), la calle más bonita, los meses menos fríos. O nome fica entre o artigo e más, e não há segundo artigo: el piso más caro, não el piso el más caro. Sem nome é el más caro, la más alta: Lucía es la más alta de la clase. O grupo com que se compara é introduzido por «de» (com «del» e «de la»), como o português do, da: el piso más caro del barrio, el mejor día del año.",
+					"Mejor e peor vão normalmente antes do nome: la mejor paella de Valencia, el peor día de mi vida. Mayor e menor servem para a idade: mi hermano mayor (o meu irmão mais velho), la menor de la familia (a mais nova da família). Mejor já significa melhor, por isso más mejor está sempre errado: diz-se la mejor, nunca la más mejor.",
+					"Para muito ou extremamente, o espanhol junta -ísimo ao adjetivo, que concorda como qualquer adjetivo: caro → carísimo, guapa → guapísima, bueno → buenísimo, fácil → facilísimo, e -ble passa a -bilísimo: amable → amabilísimo. Algumas grafias mudam para manter o som: c → qu (rico → riquísimo, poco → poquísimo), g → gu (largo → larguísimo), z → c (feliz → felicísimo). Leva sempre acento gráfico no primeiro i de -ísimo. É mais forte do que muy (caro, muy caro, carísimo) e muito frequente em Espanha, sobretudo a falar de comida: ¡Está buenísimo! Nunca se combinam os dois: muy carísimo está errado.",
+					"O sufixo é o mesmo do português -íssimo, mas escreve-se com um só s: carísimo, riquísimo, nunca caríssimo. Também não se usam formas como o português facílimo: em espanhol é facilísimo. E buenísimo é a forma normal em Espanha, onde o português diria ótimo ou muito bom. Quanto ao resto, a estrutura coincide com a portuguesa e pode servir de guia: el más alto de la clase, como o mais alto da turma, com «de» e não «en»."
+				],
+				"examples": [
+					{
+						"id": "a2-superlatives-1",
+						"text": "Es el piso más caro del barrio.",
+						"translation": "É o apartamento mais caro do bairro.",
+						"focus": "del",
+						"distractors": [
+							"de el",
+							"que el",
+							"como el"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-2",
+						"text": "Esta es la mejor paella de Valencia.",
+						"translation": "Esta é a melhor paella de Valência.",
+						"focus": "la mejor",
+						"distractors": [
+							"la más mejor",
+							"la mejora",
+							"lo mejor"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-3",
+						"text": "Este jamón está riquísimo.",
+						"translation": "Este presunto está mesmo delicioso.",
+						"focus": "riquísimo",
+						"distractors": [
+							"ricísimo",
+							"riquísima",
+							"más riquísimo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-4",
+						"text": "Lucía es la más alta de la clase.",
+						"translation": "A Lucía é a mais alta da turma.",
+						"focus": "la más alta",
+						"distractors": [
+							"la alta más",
+							"más alta",
+							"la mayor alta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-5",
+						"text": "El viaje en autobús es larguísimo.",
+						"reading": "/el ˈβjaxe en awtoˈβus es laɾˈɣisimo/",
+						"translation": "A viagem de autocarro é longuíssima.",
+						"focus": "larguísimo",
+						"distractors": [
+							"largísimo",
+							"larguisimo",
+							"muy larguísimo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-6",
+						"text": "Diciembre y enero son los meses más fríos del año.",
+						"translation": "Dezembro e janeiro são os meses mais frios do ano.",
+						"focus": "los meses más fríos",
+						"distractors": [
+							"los más fríos meses",
+							"los meses los más fríos",
+							"los meses mayor fríos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-7",
+						"text": "La camarera ha sido amabilísima.",
+						"translation": "A empregada de mesa foi amabilíssima.",
+						"focus": "amabilísima",
+						"distractors": [
+							"amablísima",
+							"amabilísimo",
+							"muy amabilísima"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Possessivos tónicos: mío, el tuyo",
+			"lesson": {
+				"id": "a2-possessive-pronouns",
+				"level": "a2",
+				"title": "Possessivos tónicos: mío, tuyo, el nuestro",
+				"summary": "Os possessivos tónicos mío, tuyo, suyo, nuestro, vuestro e suyo concordam com a coisa possuída. Vão depois de ser (es mío), depois de um nome (un amigo mío) e, com artigo, substituem um nome (mi casa y la tuya).",
+				"pattern": [
+					"mío, tuyo, suyo, nuestro, vuestro, suyo + -o / -a / -os / -as",
+					"ser + possessivo: Es mío. ¿Es vuestra? / nome + possessivo: un amigo mío",
+					"artigo + possessivo: mi coche y el tuyo; ¿Este es el vuestro?"
+				],
+				"body": [
+					"Além dos possessivos curtos mi, tu, su, que vão antes do nome, o espanhol tem formas tónicas: mío (meu), tuyo (teu, para tú), suyo (dele, dela, deles, delas, e seu para usted e ustedes), nuestro (nosso) e vuestro (vosso, para vosotros). Como os adjetivos, concordam com a coisa possuída e não com o possuidor: mío, mía, míos, mías (com acento gráfico), tuyo, tuya, tuyos, tuyas, e assim por diante. Depois de ser vão normalmente sem artigo: ¿De quién es esta chaqueta? — Es mía (De quem é esta jaqueta? É minha). Chicos, ¿estas maletas son vuestras?",
+					"Depois de um nome, correspondem ao português um amigo meu: un amigo mío, una prima suya (uma prima dele ou dela), unos compañeros nuestros. Aqui o português coincide e pode servir de guia; o espanhol nunca diz un amigo de mí. Já se conhece também a exclamação fixa ¡Dios mío! (Meu Deus!).",
+					"Com artigo, substituem um nome já mencionado: Mi casa es pequeña y la tuya es grande (A minha casa é pequena e a tua é grande), Tu móvil es mejor que el mío, Nuestro piso tiene dos habitaciones y el vuestro tres. Aqui o artigo é necessário: mi coche es más pequeño que el tuyo, nunca que tuyo. Depois de ser são possíveis as duas formas, com uma pequena diferença: ¿Este coche es vuestro? pergunta quem é o dono, ¿Este coche es el vuestro? pergunta qual é o vosso. Como suyo pode significar tantas coisas, diz-se muitas vezes el de él, el de ella ou el de usted.",
+					"A grande diferença em relação ao português está antes do nome: o português diz o meu carro, a tua casa, com artigo, e o espanhol diz mi coche, tu casa, com as formas curtas e sem artigo; el mi coche e la tu casa estão errados. Além disso, o português usa a mesma forma antes e depois do nome (meu carro, um amigo meu), e o espanhol tem duas: mi antes do nome, mío depois dele ou sozinho. Por isso diz-se mi coche, mas un amigo mío, es mío e el mío, e nunca un amigo mi nem es mi."
+				],
+				"examples": [
+					{
+						"id": "a2-possessive-pronouns-1",
+						"text": "¿De quién es esta chaqueta? ¿Es tuya?",
+						"translation": "De quem é esta jaqueta? É tua?",
+						"focus": "tuya",
+						"distractors": [
+							"tuyo",
+							"tu",
+							"la tu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-2",
+						"text": "Esta noche viene a cenar un amigo mío.",
+						"translation": "Hoje à noite vem jantar um amigo meu.",
+						"focus": "un amigo mío",
+						"distractors": [
+							"un amigo de mí",
+							"un mío amigo",
+							"un amigo mi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-3",
+						"text": "Mi coche es más pequeño que el tuyo.",
+						"translation": "O meu carro é mais pequeno do que o teu.",
+						"focus": "el tuyo",
+						"distractors": [
+							"tuyo",
+							"tu",
+							"el tu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-4",
+						"text": "Chicos, ¿estas maletas son vuestras?",
+						"translation": "Pessoal, estas malas são vossas?",
+						"focus": "vuestras",
+						"distractors": [
+							"vuestros",
+							"vuestra",
+							"vosotras"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-5",
+						"text": "Nuestro piso tiene dos habitaciones y el vuestro tres.",
+						"translation": "O nosso apartamento tem dois quartos e o vosso tem três.",
+						"focus": "el vuestro",
+						"distractors": [
+							"vuestro",
+							"la vuestra",
+							"el vosotros"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-6",
+						"text": "Estas gafas no son mías.",
+						"translation": "Estes óculos não são meus.",
+						"focus": "mías",
+						"distractors": [
+							"mis",
+							"míos",
+							"mía"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-7",
+						"text": "Carlos y yo somos vecinos, pero mis padres viven en Bilbao y los suyos en Sevilla.",
+						"translation": "O Carlos e eu somos vizinhos, mas os meus pais vivem em Bilbau e os dele em Sevilha.",
+						"focus": "los suyos",
+						"distractors": [
+							"sus",
+							"los sus",
+							"las suyas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Indefinido: verbos regulares",
+			"lesson": {
+				"id": "a2-indefinido-regular",
+				"level": "a2",
+				"title": "Pretérito indefinido: verbos regulares",
+				"summary": "O indefinido é o pretérito das ações concluídas num tempo terminado: ayer, anoche, el lunes pasado, en 2019, hace dos años. Verbos em -ar: hablé, hablaste, habló, hablamos, hablasteis, hablaron; em -er e -ir: comí, comiste, comió, comimos, comisteis, comieron.",
+				"pattern": [
+					"-ar: hablé, hablaste, habló, hablamos, hablasteis, hablaron",
+					"-er / -ir: comí, comiste, comió, comimos, comisteis, comieron; viví, viviste, vivió...",
+					"ayer, anoche, el lunes pasado, la semana pasada, en 2019, hace dos años"
+				],
+				"body": [
+					"O pretérito indefinido (também chamado pretérito perfecto simple) conta o que aconteceu num tempo que já terminou e corresponde, em geral, ao pretérito perfeito simples português: Ayer hablé con mi madre (Ontem falei com a minha mãe), Anoche cenamos en un bar, En 2019 viví en Londres, Mis padres compraron un piso hace dos años. As expressões de tempo típicas são ayer (ontem), anoche (ontem à noite), anteayer (anteontem), el lunes pasado, la semana pasada, el año pasado, en agosto, en 2019 e hace dos años (há dois anos). Em Espanha, o perfecto já conhecido cobre o dia de hoje e as experiências sem data; a maneira como os dois tempos dividem o passado é tema de uma lição própria.",
+					"As terminações dos verbos em -ar são -é, -aste, -ó, -amos, -asteis, -aron: hablé, hablaste, habló, hablamos, hablasteis, hablaron. As dos verbos em -er e -ir são iguais para os dois grupos: -í, -iste, -ió, -imos, -isteis, -ieron: comí, comiste, comió, comimos, comisteis, comieron; viví, viviste, vivió, vivimos, vivisteis, vivieron. A forma de nosotros dos verbos em -ar e -ir coincide com a do presente (hablamos, vivimos), e o espanhol não tem a distinção do português europeu entre falamos e falámos: é a expressão de tempo que indica de que tempo verbal se trata: Ayer hablamos con Ana. Nos verbos em -er as formas são diferentes: comemos é presente, comimos é passado.",
+					"As formas de yo e de él são tónicas na terminação e levam sempre acento gráfico: hablé, habló, comí, comió. Sem ele, obtém-se outra palavra: hablo /ˈaβlo/ é falo, habló /aˈβlo/ é falou. A forma de vosotros termina em -steis: hablasteis, comisteis, vivisteis. Ouvem-se hablastes e comistes para tú, mas são erros: a forma de tú é hablaste, comiste, sem -s final, e a de vosotros é hablasteis, comisteis.",
+					"Para quem fala português, o paralelo ajuda muito: hablé, hablaste, habló correspondem a falei, falaste, falou, e o uso com ayer, el año pasado ou en 2019 é o mesmo. Os riscos são outros: esquecer o acento, que muda o sentido (hablo, habló), deixar entrar terminações portuguesas (hablou em vez de habló, comeu em vez de comió) e manter o hábito português de usar este tempo também para o dia de hoje, quando em Espanha se usa o perfecto (esta mañana he hablado con ella). Os verbos com mudanças ortográficas, como busqué, e os verbos irregulares vêm nas duas lições seguintes."
+				],
+				"examples": [
+					{
+						"id": "a2-indefinido-regular-1",
+						"text": "Ayer hablé con mi madre por teléfono.",
+						"reading": "/aˈʝeɾ aˈβle kom mi ˈmaðɾe poɾ teˈlefono/",
+						"translation": "Ontem falei com a minha mãe ao telefone.",
+						"focus": "hablé",
+						"distractors": [
+							"hablo",
+							"hablí",
+							"hablié"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-regular-2",
+						"text": "Juan llamó a su hermana anoche.",
+						"reading": "/xwan ʝaˈmo a su eɾˈmana aˈnot͡ʃe/",
+						"translation": "O Juan telefonou à irmã ontem à noite.",
+						"focus": "llamó",
+						"distractors": [
+							"llamo",
+							"llamé",
+							"llamaste"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-regular-3",
+						"text": "¿Vosotros cenasteis en casa el sábado pasado?",
+						"translation": "Vocês jantaram em casa no sábado passado?",
+						"focus": "cenasteis",
+						"distractors": [
+							"cenastes",
+							"cenáis",
+							"cenaste"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-regular-4",
+						"text": "En 2019 viví seis meses en Londres.",
+						"translation": "Em 2019 vivi seis meses em Londres.",
+						"focus": "viví",
+						"distractors": [
+							"vivé",
+							"vivo",
+							"vivi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-regular-5",
+						"text": "Mis padres compraron un piso hace dos años.",
+						"translation": "Os meus pais compraram um apartamento há dois anos.",
+						"focus": "compraron",
+						"distractors": [
+							"comprieron",
+							"compran",
+							"compró"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-regular-6",
+						"text": "Ayer comimos en un bar de tapas.",
+						"translation": "Ontem almoçámos num bar de tapas.",
+						"focus": "comimos",
+						"distractors": [
+							"comemos",
+							"comiemos",
+							"comímos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-regular-7",
+						"text": "¿A qué hora saliste ayer del trabajo?",
+						"translation": "A que horas saíste ontem do trabalho?",
+						"focus": "saliste",
+						"distractors": [
+							"salistes",
+							"saliestes",
+							"salaste"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Indefinido: verbos irregulares",
+			"lesson": {
+				"id": "a2-indefinido-irregular",
+				"level": "a2",
+				"title": "Indefinido: verbos irregulares (tuve, hice, dije, fui)",
+				"summary": "Muitos verbos frequentes têm no indefinido um radical irregular e terminações sem acento gráfico: tuve, estuve, pude, puse, supe, quise, vine, hice, dije, traje, conduje. Ser e ir partilham as mesmas formas (fui, fuiste, fue...), e dar tem di, dio.",
+				"pattern": [
+					"tener → tuv-, estar → estuv-, poder → pud-, poner → pus-, saber → sup-, querer → quis-, venir → vin-",
+					"terminações: -e, -iste, -o, -imos, -isteis, -ieron: hice, hiciste, hizo; decir, traer: dijeron, trajeron",
+					"ser / ir: fui, fuiste, fue, fuimos, fuisteis, fueron; dar: di, diste, dio, dimos, disteis, dieron"
+				],
+				"body": [
+					"Os verbos mais frequentes são irregulares no indefinido, como no pretérito perfeito simples português. Têm um radical especial e terminações próprias: -e, -iste, -o, -imos, -isteis, -ieron. As formas de yo e de él são tónicas no radical, por isso não levam acento gráfico: tener → tuve, tuviste, tuvo, tuvimos, tuvisteis, tuvieron. O mesmo padrão dá estar → estuve, poder → pude, poner → puse, saber → supe, querer → quise, venir → vine e hacer → hice, hiciste, hizo (com z para manter o som), hicimos, hicisteis, hicieron. Muitos radicais lembram os portugueses (tive, estive, pude, pus, quis, fiz), mas as vogais e as terminações são outras: tuve e não tive, hizo e não fez.",
+					"Os verbos cujo radical termina em j perdem o i da terminação de ellos: decir → dije, dijiste, dijo, dijimos, dijisteis, dijeron; traer → traje, trajeron; conducir → conduje, condujeron (e traducir → traduje, tradujeron). Dijieron e trajieron não existem. Aqui o português segue outro caminho (disse, trouxe, conduzi), e traje, que em português é um nome (o vestuário), é em espanhol a forma de yo de traer.",
+					"Ser e ir têm exatamente as mesmas formas, como em português: fui, fuiste, fue, fuimos, fuisteis, fueron. O contexto indica de que verbo se trata: Fue un concierto fantástico (Foi um concerto fantástico) é ser, Fue a Granada en tren (Foi a Granada de comboio) é ir, normalmente seguido de «a» e de um lugar. Note-se que a terceira pessoa é fue, e não foi. Dar leva as terminações dos verbos em -er e -ir, mas di e dio têm uma só sílaba e não levam acento: di, diste, dio, dimos, disteis, dieron.",
+					"Os erros típicos são pôr acento por analogia com os verbos regulares (tuvé, hizó, estuvó), formas que estão erradas, regularizar (tenió, hació) e dizer dijieron. Quem fala português deve ter ainda cuidado com a mistura das duas línguas: tive, fez, deu ou pôde em vez de tuve, hizo, dio, pudo; pude é igual nas duas línguas, mas a terceira pessoa espanhola é pudo. As formas de vosotros merecem treino, porque são longas mas regulares: estuvisteis, hicisteis, fuisteis, nunca fuistes. Os verbos com mudanças de radical e de grafia vêm a seguir."
+				],
+				"examples": [
+					{
+						"id": "a2-indefinido-irregular-1",
+						"text": "El verano pasado estuvimos en Asturias.",
+						"translation": "No verão passado estivemos nas Astúrias.",
+						"focus": "estuvimos",
+						"distractors": [
+							"estamos",
+							"estuvemos",
+							"estubimos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-2",
+						"text": "Ayer no pude ir a clase.",
+						"translation": "Ontem não pude ir à aula.",
+						"focus": "pude",
+						"distractors": [
+							"pudé",
+							"podí",
+							"puedo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-3",
+						"text": "¿Qué hicisteis el fin de semana?",
+						"translation": "O que fizeram no fim de semana?",
+						"focus": "hicisteis",
+						"distractors": [
+							"hicistes",
+							"hacisteis",
+							"hizisteis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-4",
+						"text": "Marta hizo una tarta de chocolate.",
+						"reading": "/ˈmaɾta ˈiθo ˈuna ˈtaɾta ðe t͡ʃokoˈlate/",
+						"translation": "A Marta fez um bolo de chocolate.",
+						"focus": "hizo",
+						"distractors": [
+							"hizó",
+							"hició",
+							"hació"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-5",
+						"text": "Mis amigos me dijeron la verdad.",
+						"translation": "Os meus amigos disseram-me a verdade.",
+						"focus": "dijeron",
+						"distractors": [
+							"dijieron",
+							"decieron",
+							"dicieron"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-6",
+						"text": "Fue un concierto fantástico.",
+						"translation": "Foi um concerto fantástico.",
+						"focus": "Fue",
+						"distractors": [
+							"Fué",
+							"Fui",
+							"Fuo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-7",
+						"text": "Anoche fuimos al cine y luego dimos un paseo.",
+						"translation": "Ontem à noite fomos ao cinema e depois demos um passeio.",
+						"focus": "dimos",
+						"distractors": [
+							"diemos",
+							"dímos",
+							"dieramos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-8",
+						"text": "¿Quién trajo el vino?",
+						"translation": "Quem trouxe o vinho?",
+						"focus": "trajo",
+						"distractors": [
+							"trajó",
+							"traió",
+							"traejo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tener",
+					"estar",
+					"poder",
+					"poner",
+					"saber",
+					"querer",
+					"venir",
+					"hacer",
+					"decir",
+					"traer",
+					"ser",
+					"ir"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Indefinido: mudanças de radical e de grafia",
+			"lesson": {
+				"id": "a2-indefinido-stem-spelling",
+				"level": "a2",
+				"title": "Indefinido: mudanças de radical, y e mudanças de grafia",
+				"summary": "Os verbos em -ir com mudança de radical passam «e» → «i» ou «o» → «u» nas formas de él e ellos: pidió, pidieron, durmió. Leer, oír e construir escrevem y nessas formas: leyó, oyeron. Os verbos em -car, -gar e -zar mudam a grafia na forma de yo: busqué, llegué, empecé.",
+				"pattern": [
+					"verbos em -ir, él / ellos: pedir → pidió, pidieron; sentir → sintió; dormir → durmió; morir → murieron",
+					"vogal + -er / -ir, él / ellos: leer → leyó, leyeron; oír → oyó, oyeron; construir → construyó",
+					"yo: buscar → busqué, llegar → llegué, empezar → empecé, cruzar → crucé"
+				],
+				"body": [
+					"Os verbos em -ir que mudam o radical no presente também o mudam no indefinido, mas só nas formas de él e de ellos, e de outra maneira: a vogal «e» passa a «i» e «o» passa a «u». Pedir: pedí, pediste, pidió, pedimos, pedisteis, pidieron. O mesmo acontece com sentir (sintió), preferir (prefirió), repetir (repitió), servir (sirvió), seguir (siguió), dormir (durmió, durmieron) e morir (murió, murieron). Os verbos em -ar e -er que mudam o radical no presente são regulares aqui: pensar → pensé, pensó; volver → volví, volvió; empezar → empezó; jugar → jugó.",
+					"Quando o radical termina em vogal, como em leer, creer, caer, oír e construir, o i de -ió e de -ieron passa a y: leyó, leyeron, creyó, cayó, oyó, oyeron, construyó, construyeron. As outras formas de leer, creer e oír levam acento gráfico no i: leí, leíste, leímos, leísteis; oí, oíste. As formas portuguesas (leu, leram, ouviu) não ajudam aqui: em espanhol o y é obrigatório.",
+					"Alguns verbos mudam a grafia na forma de yo para manter o som antes da terminação -é: c passa a qu (buscar → busqué, sacar → saqué, tocar → toqué), g passa a gu (llegar → llegué, pagar → pagué, jugar → jugué) e z passa a c (empezar → empecé, cruzar → crucé). É a mesma lógica do português (fiquei, cheguei, paguei, comecei), por isso é fácil de reter. Só muda a grafia; o som mantém-se: busqué /busˈke/, llegué /ʝeˈɣe/. As outras formas são regulares: buscó, llegó, empezó.",
+					"Estas formas aparecem constantemente nas biografias: Lorca nació en Fuente Vaqueros y murió en 1936. Os erros típicos são levar a mudança do presente para o passado (piensó, empiezó, vuelvió), esquecer o y (leió) ou usar o radical regular onde os verbos em -ir precisam da mudança (pedió, dormió). Quem fala português é especialmente tentado por este último erro, por causa de pediu, dormiu, morreu: em espanhol é pidió, durmió, murió. Esta lição não traz usos novos do tempo, só estas formas."
+				],
+				"examples": [
+					{
+						"id": "a2-indefinido-stem-spelling-1",
+						"text": "Federico García Lorca murió en 1936.",
+						"translation": "Federico García Lorca morreu em 1936.",
+						"focus": "murió",
+						"distractors": [
+							"morió",
+							"muerió",
+							"murío"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-2",
+						"text": "En el restaurante, Ana pidió una paella.",
+						"translation": "No restaurante, a Ana pediu uma paella.",
+						"focus": "pidió",
+						"distractors": [
+							"pedió",
+							"pidé",
+							"piedió"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-3",
+						"text": "Mi abuelo leyó todos los libros de Galdós.",
+						"translation": "O meu avô leu todos os livros de Galdós.",
+						"focus": "leyó",
+						"distractors": [
+							"leió",
+							"leó",
+							"leyió"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-4",
+						"text": "Ayer llegué tarde al trabajo.",
+						"reading": "/aˈʝeɾ ʝeˈɣe ˈtaɾðe al tɾaˈβaxo/",
+						"translation": "Ontem cheguei tarde ao trabalho.",
+						"focus": "llegué",
+						"distractors": [
+							"llegé",
+							"llegue",
+							"lleguí"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-5",
+						"text": "Los niños durmieron muy bien.",
+						"translation": "As crianças dormiram muito bem.",
+						"focus": "durmieron",
+						"distractors": [
+							"dormieron",
+							"duermieron",
+							"durmeron"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-6",
+						"text": "Picasso empezó a pintar muy joven.",
+						"translation": "Picasso começou a pintar muito novo.",
+						"focus": "empezó",
+						"distractors": [
+							"empiezó",
+							"empecó",
+							"empecé"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-7",
+						"text": "Los vecinos oyeron un ruido muy raro.",
+						"translation": "Os vizinhos ouviram um barulho muito estranho.",
+						"focus": "oyeron",
+						"distractors": [
+							"oieron",
+							"oyieron",
+							"oyron"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-8",
+						"text": "Empecé a estudiar español en 2022.",
+						"translation": "Comecei a estudar espanhol em 2022.",
+						"focus": "Empecé",
+						"distractors": [
+							"Empezé",
+							"Empiecé",
+							"Empecí"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Tempo no passado: hace, desde, durante",
+			"lesson": {
+				"id": "a2-past-time-markers",
+				"level": "a2",
+				"title": "Tempo no passado: hace, desde, desde hace, durante",
+				"summary": "Hace + tempo corresponde ao português há: llegué hace tres años. Com o presente, desde + data e desde hace + período dizem há quanto tempo algo é verdade e continua a ser: vivo aquí desde 2020, desde hace seis años. «Durante» indica a duração de um período terminado.",
+				"pattern": [
+					"indefinido + hace + tempo: Llegué a Madrid hace tres años.",
+					"presente + desde + data / desde hace + período: Vivo aquí desde 2020. Vivo aquí desde hace seis años.",
+					"durante dos años; de 2015 a 2019; al año siguiente; dos años después; ¿Cuánto tiempo hace que...?"
+				],
+				"body": [
+					"Hace + um período de tempo corresponde ao português há: Llegué a Madrid hace tres años (Cheguei a Madrid há três anos), Hace un rato vi a Pablo (Há bocado vi o Pablo). Pode também ir à frente: Hace tres años llegué a Madrid. Como resposta curta: ¿Cuándo llegaste? — Hace dos meses (Há dois meses). Note-se que o espanhol usa aqui o verbo hacer (hace), onde o português usa haver (há).",
+					"Para algo que começou no passado e ainda é verdade agora, o espanhol usa o presente, tal como o português. «Desde» vai, como em português, com um momento no tempo: Vivo en este piso desde 2020, desde enero, desde el lunes. Desde hace vai com um período: Estudio español desde hace seis meses (Estudo espanhol há seis meses). A pergunta habitual é ¿Cuánto tiempo hace que vives aquí? (Há quanto tempo vives aqui?) ou ¿Desde cuándo vives aquí?, e uma resposta possível é Hace seis años que vivo aquí (Há seis anos que vivo aqui).",
+					"Para um período terminado, usa-se «durante» ou só a duração: Viví en Berlín durante dos años, ou Viví dos años en Berlín. O intervalo exprime-se com «de... a», como em português: Trabajé en un banco de 2015 a 2019. Para contar uma história por ordem, usa-se al año siguiente (no ano seguinte), dos años después ou dos años más tarde (dois anos depois, dois anos mais tarde): Se casaron en 2010 y dos años después tuvieron una hija. Por dos años, para a duração, é frequente na América Latina; em Espanha diz-se durante dos años.",
+					"Há quem ponha o verbo no passado: Viví aquí desde hace dos años, quando ainda se vive lá. Se ainda é verdade, o verbo vai no presente: Vivo aquí desde hace dos años, como em português vivo aqui há dois anos. O que mais engana quem fala português é que o há português corresponde aqui a duas construções espanholas: desde hace, quando vem depois do verbo (vivo aqui há dois anos, Vivo aquí desde hace dos años), e hace... que, quando vem à frente (Hace dos años que vivo aquí). E não se usa o perfecto com «por», como em He vivido aquí por dos años: diz-se Vivo aquí desde hace dos años. Llevar + gerúndio (llevo dos años viviendo aquí) aparece no B1."
+				],
+				"examples": [
+					{
+						"id": "a2-past-time-markers-1",
+						"text": "Llegué a Madrid hace tres años.",
+						"translation": "Cheguei a Madrid há três anos.",
+						"focus": "hace",
+						"distractors": [
+							"desde hace",
+							"desde",
+							"durante"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-time-markers-2",
+						"text": "Vivo en este piso desde 2020.",
+						"translation": "Vivo neste apartamento desde 2020.",
+						"focus": "desde",
+						"distractors": [
+							"desde hace",
+							"hace",
+							"durante"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-time-markers-3",
+						"text": "Estudio español desde hace seis meses.",
+						"translation": "Estudo espanhol há seis meses.",
+						"focus": "Estudio",
+						"distractors": [
+							"Estudié",
+							"Estudiaré",
+							"Estudiando"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-time-markers-4",
+						"text": "Viví en Berlín durante dos años.",
+						"translation": "Vivi em Berlim durante dois anos.",
+						"focus": "durante",
+						"distractors": [
+							"desde hace",
+							"desde",
+							"en"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-time-markers-5",
+						"text": "¿Cuánto tiempo hace que trabajas aquí?",
+						"translation": "Há quanto tempo trabalhas aqui?",
+						"focus": "hace que",
+						"distractors": [
+							"hace de",
+							"es que",
+							"desde hace que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-time-markers-6",
+						"text": "Trabajé en un banco de 2015 a 2019.",
+						"translation": "Trabalhei num banco de 2015 a 2019.",
+						"focus": "de 2015 a 2019",
+						"distractors": [
+							"en 2015 a 2019",
+							"hace 2015 a 2019",
+							"durante 2015 a 2019"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-time-markers-7",
+						"text": "Se casaron en 2010 y dos años después tuvieron una hija.",
+						"translation": "Casaram-se em 2010 e dois anos depois tiveram uma filha.",
+						"focus": "después",
+						"distractors": [
+							"hace",
+							"desde",
+							"durante"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"hace",
+					"desde",
+					"durante",
+					"después"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Perfecto ou indefinido em Espanha",
+			"lesson": {
+				"id": "a2-perfecto-vs-indefinido",
+				"level": "a2",
+				"title": "Perfecto ou indefinido: a regra de Espanha",
+				"summary": "Em Espanha decide o tempo: o perfecto para um período que inclui o presente (hoy, esta mañana, este año, últimamente) e para experiências sem data; o indefinido para um tempo terminado (ayer, el año pasado, en agosto, hace un mes).",
+				"pattern": [
+					"hoy, esta mañana, esta semana, este verano, este año, últimamente → he ido",
+					"ayer, anoche, la semana pasada, el año pasado, en agosto, hace un mes → fui",
+					"Esta semana he ido al Prado. / La semana pasada fui al Prado."
+				],
+				"body": [
+					"Já se conhecem dois pretéritos. Em Espanha, a escolha depende sobretudo do tempo de que se fala. Se é um período que inclui o momento presente, como hoy, esta mañana, esta semana, este verano, este año ou últimamente (ultimamente), usa-se o perfecto, desde que o período se sinta ainda em curso (dito em outubro, este verano leva normalmente o indefinido): Esta semana he ido al Prado (Esta semana fui ao Prado). Se o período terminou, como ayer, anoche, la semana pasada, el año pasado, en agosto ou hace un mes, usa-se o indefinido: La semana pasada fui al Prado (Na semana passada fui ao Prado). A mesma ação, no mesmo lugar, muda de tempo verbal com a expressão de tempo. O português diria fui nos dois casos, e é precisamente aqui que está a dificuldade.",
+					"Sem expressão de tempo, é preciso pensar no que se quer dizer. Para experiências de vida até agora, com alguna vez, nunca ou dos veces, usa-se o perfecto: ¿Has estado alguna vez en Japón? (Já alguma vez estiveste no Japão?). Para uma ocasião num momento conhecido e terminado, usa-se o indefinido: Estuve en Japón en 2018. Para notícias que acabaram de acontecer, Espanha usa também o perfecto, mesmo sem expressão de tempo: ¡Se ha roto la tele! (A televisão avariou!), ¡Ha ganado el Madrid! (O Madrid ganhou!). «Ya» e «todavía no» vão normalmente com o perfecto quando não se refere um tempo terminado: Todavía no he terminado.",
+					"Este é o sistema de Madrid e da maior parte de Espanha. Na Galiza, nas Astúrias, nas Canárias e na América Latina prefere-se o indefinido mesmo para hoje: Esta mañana fui al médico. Isso é normal nessas regiões, e é também o que sai naturalmente a quem fala português. Em Madrid, o perfecto é a escolha normal para hoje; o indefinido com esta mañana ouve-se quando a manhã se sente terminada, mas soa menos natural, por isso neste curso segue-se o sistema de Espanha.",
+					"Quem fala português escolhe pelo português, e o pretérito perfeito simples cobre os dois tempos espanhóis: fui ao médico esta manhã dá fui al médico esta mañana, que é uso latino-americano ou galego, e não de Madrid (em Madrid: he ido al médico esta mañana). O pretérito perfeito composto português também não serve de guia: tenho ido exprime algo repetido até agora e não corresponde ao perfecto espanhol, embora às vezes coincidam (Últimamente he dormido muy mal, Ultimamente tenho dormido muito mal). Para o que começou no passado e continua, o espanhol usa o presente, não o perfecto: vivo aquí desde..., e não he vivido. O erro contrário, usar o perfecto para tudo, também existe: Ayer he ido al cine está errado em Espanha; diz-se Ayer fui al cine."
+				],
+				"examples": [
+					{
+						"id": "a2-perfecto-vs-indefinido-1",
+						"text": "La semana pasada fui al Prado con mis padres.",
+						"translation": "Na semana passada fui ao Prado com os meus pais.",
+						"focus": "fui",
+						"distractors": [
+							"he ido",
+							"voy",
+							"iré"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-2",
+						"text": "Esta semana he ido dos veces al gimnasio.",
+						"translation": "Esta semana fui duas vezes ao ginásio.",
+						"focus": "he ido",
+						"distractors": [
+							"he fui",
+							"he iba",
+							"hay ido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-3",
+						"text": "¡Se ha roto la tele!",
+						"translation": "A televisão avariou!",
+						"focus": "ha roto",
+						"distractors": [
+							"ha rompido",
+							"ha rota",
+							"es roto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-4",
+						"text": "Estuve en Japón en 2018.",
+						"translation": "Estive no Japão em 2018.",
+						"focus": "Estuve",
+						"distractors": [
+							"He estado",
+							"Estoy",
+							"Estuvé"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-5",
+						"text": "¿Habéis probado alguna vez el pulpo a la gallega?",
+						"translation": "Já alguma vez provaram polvo à galega?",
+						"focus": "alguna vez",
+						"distractors": [
+							"ayer",
+							"el año pasado",
+							"en 2019"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-6",
+						"text": "Últimamente he dormido muy mal.",
+						"translation": "Ultimamente tenho dormido muito mal.",
+						"focus": "Últimamente",
+						"distractors": [
+							"Ayer",
+							"El mes pasado",
+							"Hace un año"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-7",
+						"text": "Hace un mes empecé un curso de cocina.",
+						"translation": "Há um mês comecei um curso de cozinha.",
+						"focus": "empecé",
+						"distractors": [
+							"he empezado",
+							"empiezo",
+							"empezé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-8",
+						"text": "Este verano hemos estado en Menorca.",
+						"translation": "Este verão estivemos em Menorca.",
+						"focus": "hemos estado",
+						"distractors": [
+							"habemos estado",
+							"hemos estados",
+							"somos estado"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

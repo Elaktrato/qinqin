@@ -343,7 +343,7 @@
 		grammarLoading = true;
 		grammarError = '';
 		try {
-			grammarPacks = await listGrammar();
+			grammarPacks = await listGrammar(undefined, { credits: true });
 		} catch (err) {
 			grammarPacks = [];
 			grammarError = message(err, t('sources.error.grammar'));
@@ -534,8 +534,10 @@
 						<th scope="col">{t('sources.themes.colOrigin')}</th>
 					{/snippet}
 					{#snippet cells(row: PackRow)}
-						<td>{themes.themeNames[row.key]}</td>
-						<td>{themes.builtin[row.key] ? t('sources.themes.builtin') : t('sources.themes.installed')}</td>
+						<td data-label={t('sources.themes.colThemes')}>{themes.themeNames[row.key]}</td>
+						<td data-label={t('sources.themes.colOrigin')}>
+							{themes.builtin[row.key] ? t('sources.themes.builtin') : t('sources.themes.installed')}
+						</td>
 					{/snippet}
 				</PackTableView>
 				<PackNotes table={themes.table} />
@@ -585,7 +587,11 @@
 					licenseRel="noopener"
 				>
 					{#snippet cells(row: PackRow)}
-						<td title={(images.languages[row.key] ?? []).join(', ')}>
+						<td
+							role="cell"
+							data-label={t('sources.col.language')}
+							title={(images.languages[row.key] ?? []).join(', ')}
+						>
 							{(images.languages[row.key] ?? []).map((code) => languageLabel(code)).join(', ')}
 						</td>
 					{/snippet}
@@ -632,7 +638,7 @@
 			>
 				{#snippet tailHead()}<th scope="col">{t('sources.col.credits')}</th>{/snippet}
 				{#snippet tailCell(row: PackRow)}
-					<td>
+					<td data-label={t('sources.col.credits')}>
 						{#each audio.creditsPages[row.key] ?? [] as link (link.href)}
 							<a href={link.href}>{link.label}</a>{' '}
 						{/each}

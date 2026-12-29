@@ -93,9 +93,10 @@ describe('the course roadmap (#222)', () => {
 		const step = screen.getByRole('link', { name: 'Script, Next' });
 		expect(step.getAttribute('aria-current')).toBe('step');
 		expect(step.getAttribute('href')).toBe('/courses/play/zh-test/hello/script');
-		// A locked unit: its row shows it on the stream, where its test can be taken.
+		// A locked unit: its row shows it on the stream, where its test can be taken. Its section says Locked once;
+		// the row does not repeat it (a course of 40 units printed it 50 times).
 		const study = screen.getByRole('button', { name: /^study/ });
-		expect(study.textContent).toContain('Locked');
+		expect(study.textContent).not.toContain('Locked');
 		expect(study.textContent).toContain('2 lessons · 1 word');
 		await fireEvent.click(study);
 		expect(await screen.findByRole('heading', { level: 2, name: 'study' })).toBeTruthy();

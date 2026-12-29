@@ -1,0 +1,1366 @@
+{
+  "level": {
+    "id": "b2"
+  },
+  "rows": [
+    {
+      "row": 12,
+      "label": "기능동사구 (Funktionsverbgefüge): zur Verfügung stellen, in Frage kommen, eine Entscheidung treffen",
+      "lesson": {
+        "id": "b2-funktionsverben",
+        "level": "b2",
+        "title": "기능동사구: eine Entscheidung treffen, zur Verfügung stellen",
+        "summary": "기능동사구(Funktionsverbgefüge)는 명사와 동사가 굳어진 짝으로, 합쳐서 동사 하나와 거의 같은 뜻을 나타내요(eine Entscheidung treffen = entscheiden, 결정하다). 격식 있는 글과 업무 독일어에 자주 나오니 표현 전체를 통째로 외우세요.",
+        "pattern": [
+          "eine Entscheidung treffen = entscheiden",
+          "주어 + 기능동사(두 번째 자리) + ... + zur Verfügung / in Frage / in Kraft",
+          "etwas zur Verfügung stellen / zur Verfügung stehen"
+        ],
+        "body": [
+          "기능동사구(Funktionsverbgefüge)는 동사가 원래 뜻을 거의 잃고 명사가 내용을 담는 굳어진 결합이에요. eine Entscheidung treffen은 entscheiden(결정하다)과 같은 뜻인데, treffen만 따로 쓰면 ‘만나다’, ‘맞히다’라는 뜻이에요. 이런 표현은 단순한 동사보다 격식 있게 들리기 때문에 신문, 직장, 공문서에 아주 많이 나와요. 한국어에도 ‘결정을 내리다’, ‘질문을 던지다’, ‘효력이 발생하다’처럼 비슷한 표현이 있지만, 동사가 독일어와 맞는 경우는 드물어요. 그러니 동사를 한 단어씩 옮기지 마세요.",
+          "종류는 두 가지예요. 첫째, 명사가 4격(대격) 목적어인 경우예요: eine Entscheidung treffen, eine Frage stellen, Kritik üben, Bescheid geben. 둘째, 명사가 전치사와 함께 오는 경우예요: zur Verfügung stellen(제공하다, 쓸 수 있게 해 주다), in Frage kommen(고려 대상이 되다), in Kraft treten(효력이 발생하다, 시행되다), zum Ausdruck bringen(표현하다). 인칭에 따라 변하는 동사는 두 번째 자리에 오고, 명사 부분은 분리동사의 전철처럼 문장 끝으로 가요: Die Firma stellt den Mitarbeitern neue Laptops zur Verfügung. 이렇게 독일어 특유의 문장 틀(Satzklammer)이 생겨요. 부정할 때는 전치사 부분 앞에 nicht를 두고(Das kommt nicht in Frage), 부정관사 ein이 올 명사에는 kein을 써요(keine Entscheidung treffen).",
+          "흔한 실수는 한국어 동사를 그대로 옮기는 거예요. ‘결정을 하다’는 eine Entscheidung machen이 아니라 eine Entscheidung treffen이에요. ‘질문을 하다’도 eine Frage machen이나 eine Frage fragen이 아니라 eine Frage stellen이에요. ‘법이 시행되다’도 kommen이 아니라 treten을 써서 in Kraft treten이라고 해요. 그러니 명사, 동사, 전치사를 한 덩어리로 외우세요.",
+          "대조 예문은 zur Verfügung stellen과 zur Verfügung stehen의 짝을 보여 줘요. stellen은 행위예요: 누군가가 무엇을 쓸 수 있게 내주는 것이므로 동사에 4격 목적어가 있어요(Die Firma stellt neue Laptops zur Verfügung). stehen은 상태예요: 무엇을 쓸 수 있는 상태이고, 그것을 쓸 수 있는 사람은 3격(여격)으로 나타내요(Der Raum steht Ihnen zur Verfügung). 한국어 ‘제공하다’와 ‘이용할 수 있다’의 차이와 비슷하고, 공간에서 쓰는 stellen(세우다, 놓다)과 stehen(서 있다)의 관계와 같아요."
+        ],
+        "examples": [
+          {
+            "id": "b2-funktionsverben-1",
+            "text": "Die Firma stellt den Mitarbeitern neue Laptops zur Verfügung.",
+            "translation": "회사는 직원들에게 새 노트북을 제공해요.",
+            "focus": "stellt",
+            "distractors": [
+              "steht",
+              "legt",
+              "macht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-funktionsverben-2",
+            "text": "Wir müssen bis Freitag eine Entscheidung treffen.",
+            "translation": "우리는 금요일까지 결정을 내려야 해요.",
+            "focus": "treffen",
+            "distractors": [
+              "bringen",
+              "nehmen",
+              "geben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-funktionsverben-3",
+            "text": "Das kommt nicht in Frage.",
+            "translation": "그건 절대 안 돼요.",
+            "focus": "kommt",
+            "distractors": [
+              "geht",
+              "stellt",
+              "bringt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-funktionsverben-4",
+            "text": "Der Konferenzraum steht Ihnen ab Montag zur Verfügung.",
+            "translation": "회의실은 월요일부터 사용하실 수 있습니다. (존댓말)",
+            "focus": "steht",
+            "distractors": [
+              "stellt",
+              "kommt",
+              "bringt"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-funktionsverben-5",
+            "text": "Darf ich Ihnen eine Frage stellen?",
+            "translation": "질문 하나 드려도 될까요? (존댓말)",
+            "focus": "stellen",
+            "distractors": [
+              "fragen",
+              "machen",
+              "geben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-funktionsverben-6",
+            "text": "Das neue Gesetz tritt im Januar in Kraft.",
+            "translation": "새 법은 1월에 시행돼요.",
+            "focus": "tritt",
+            "distractors": [
+              "kommt",
+              "geht",
+              "stellt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "Verfügung",
+          "Entscheidung",
+          "Frage",
+          "Kraft",
+          "stellen",
+          "stehen",
+          "treffen",
+          "kommen",
+          "treten"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "양태 불변화사 doch, ja, mal, eben, halt, wohl",
+      "lesson": {
+        "id": "b2-modal-particles",
+        "level": "b2",
+        "title": "양태 불변화사: doch, ja, mal, eben, halt, wohl",
+        "summary": "양태 불변화사(Modalpartikeln)는 문장의 내용을 바꾸지 않고 말하는 사람의 태도를 보여 줘요: 상기시키기, 친근함, 체념, 추측. 구어에서 아주 자주 쓰고, 이것이 없으면 독일어가 딱딱하게 들릴 수 있어요.",
+        "pattern": [
+          "Komm doch vorbei! / Du weißt ja, ... / Hilf mir mal!",
+          "Das ist eben/halt so. / Er ist wohl krank.",
+          "Wo warst du denn? (denn은 의문문에만)"
+        ],
+        "body": [
+          "양태 불변화사(Modalpartikeln)는 doch, ja, mal, eben, halt, wohl 같은 짧은 말이에요. 문장의 내용은 바꾸지 않고 놀람, 조바심, 친근함, 체념, 추측 같은 말하는 사람의 태도를 더해요. 없어도 문법적으로는 맞지만, 대화에서는 차갑거나 퉁명스럽게 들릴 수 있어요. 한국어는 이런 일을 주로 어미와 짧은 말로 해요: ‘알잖아’의 ‘-잖아’, ‘좀’, ‘그냥’, ‘-겠-’. 비슷한 점은 있지만 일대일로 맞지는 않으니 전형적인 상황과 함께 익히세요. 불변화사는 강세 없이 문장 가운데, 동사 뒤에, 보통 대명사 뒤에 오고 첫 번째 자리에는 절대 오지 않아요.",
+          "doch는 평서문에서 상대도 아는 사실을 일깨우거나 가벼운 핀잔을 담고, 명령문에서는 초대나 권유를 더 따뜻하게 만들어요: Komm doch vorbei!(놀러 와!). ja는 두 사람이 이미 아는 것을 가리키거나 놀람을 나타내요: Du weißt ja ...(너도 알잖아 ...). mal은 부탁이나 명령을 부드럽고 가볍게 만들어서 한국어 ‘좀’과 비슷해요: Kannst du mir mal helfen?(나 좀 도와줄래?). eben과 halt는 바꿀 수 없으니 받아들여야 한다는 뜻으로, ‘그냥’, ‘-지 뭐’에 가까워요. halt는 독일 남부와 오스트리아에서, eben은 북부에서 더 많이 써요. wohl은 ‘아마 -ㄹ 거예요’, ‘-나 봐요’ 같은 추측이에요: Sie wird wohl im Stau stehen.",
+          "문장 종류에 주의하세요. ja는 평서문에, eben과 halt는 평서문과 가끔 명령문에(Dann frag halt!), mal은 주로 부탁과 명령에, doch는 평서문과 명령문에 쓰고 보통 의문문에는 쓰지 않아요. 학습자는 불변화사를 아예 빼는 경우가 많아서 의도보다 엄하게 들리곤 해요. 대답하는 말과도 헷갈리지 마세요. 문장 맨 앞의 ja는 ‘네’라는 뜻이고, 부정 의문문에 대한 대답 Doch!(Hast du keinen Hunger? Doch!)는 ‘아니, 배고파’라는 뜻이에요. 한국어로는 ‘아니’로 시작하지만 독일어로는 Doch예요. 이것들은 양태 불변화사가 아니에요.",
+          "대조 예문은 의문문에 쓰는 불변화사 denn을 보여 줘요: Wo warst du denn so lange? denn은 질문을 더 자연스럽게 만들고 관심이나 놀람을 보여 줘요. 한국어 ‘도대체’, ‘그런데’와 비슷하지만 그보다 훨씬 가벼워요. 의문문에는 ja, eben, halt를 넣을 수 없고, 평범한 평서문의 denn은 불변화사가 아니라 ‘왜냐하면’이라는 뜻의 접속사예요."
+        ],
+        "examples": [
+          {
+            "id": "b2-modal-particles-1",
+            "text": "Komm doch heute Abend vorbei!",
+            "translation": "오늘 저녁에 놀러 와!",
+            "focus": "doch",
+            "distractors": [
+              "denn",
+              "wohl",
+              "nämlich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-modal-particles-2",
+            "text": "Du weißt ja, dass ich kein Fleisch esse.",
+            "translation": "나 고기 안 먹는 거 알잖아.",
+            "focus": "ja",
+            "distractors": [
+              "mal",
+              "denn",
+              "etwa"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modal-particles-3",
+            "text": "Kannst du mir mal das Salz geben?",
+            "translation": "소금 좀 줄래?",
+            "focus": "mal",
+            "distractors": [
+              "ja",
+              "halt",
+              "doch"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-modal-particles-4",
+            "text": "Dann nehmen wir eben den Bus.",
+            "translation": "그럼 그냥 버스 타지 뭐.",
+            "focus": "eben",
+            "distractors": [
+              "denn",
+              "etwa"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-modal-particles-5",
+            "text": "Er hat halt keine Lust.",
+            "translation": "그 사람은 그냥 하기 싫은 거예요.",
+            "focus": "halt",
+            "distractors": [
+              "denn",
+              "etwa",
+              "bitte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modal-particles-6",
+            "text": "Sie wird wohl im Stau stehen.",
+            "translation": "그 사람은 아마 길이 막혀서 차 안에 있을 거예요.",
+            "focus": "wohl",
+            "distractors": [
+              "denn",
+              "etwa",
+              "bitte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-modal-particles-7",
+            "text": "Wo warst du denn so lange?",
+            "translation": "도대체 그렇게 오래 어디 있었어?",
+            "focus": "denn",
+            "distractors": [
+              "ja",
+              "halt",
+              "nämlich"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "doch",
+          "ja",
+          "mal",
+          "eben",
+          "halt",
+          "wohl",
+          "denn"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "wer, was, wo(r)-로 시작하는 관계문 (Wer ..., der ...; alles, was ...)",
+      "lesson": {
+        "id": "b2-wer-was-relative",
+        "level": "b2",
+        "title": "wer, was, wo(r)-로 시작하는 관계문: Wer ..., der ...; alles, was ...",
+        "summary": "관계문이 가리킬 명사가 없으면 독일어는 wer(-는 사람)나 was(-는 것)를 써요. was는 alles, nichts, etwas, 최상급, 문장 전체 뒤에도 쓰고, 전치사가 필요하면 wo(r) + 전치사가 돼요.",
+        "pattern": [
+          "Wer/Wem ... + 동사(끝에), (der/dem) + 동사 + ...",
+          "alles / nichts / etwas / das Beste, was ...",
+          "nichts, worüber / wofür / woran ..."
+        ],
+        "body": [
+          "관계문 앞에 가리킬 명사가 없으면 독일어는 der, die, das가 아니라 wer(-는 사람)와 was(-는 것)를 써요. wer는 ‘-는 사람은 누구나’라는 뜻이에요: Wer zu spät kommt, muss draußen warten(늦게 오는 사람은 밖에서 기다려야 해요). 한국어는 ‘사람’, ‘것’ 같은 명사를 넣어 말하지만, 독일어는 wer 하나가 그 명사까지 나타내요. 이런 문장은 보통 맨 앞에 오고 그 안의 동사는 끝으로 가요. 그다음 주문장(주절)은 동사나 앞을 가리키는 말 der, den, dem으로 시작해요.",
+          "wer는 격에 따라 변해요: wer, wen, wem, wessen. 격은 관계문 안의 동사가 정해요: Wem das Essen nicht schmeckt, ...(schmecken은 3격(여격)을 요구해요). 주문장의 가리키는 말은 주문장 동사가 요구하는 격을 써요: Wer mir hilft, dem helfe ich auch(helfen도 3격을 요구해요). 한국어로는 ‘나를 돕다’처럼 을/를을 쓰지만, helfen은 4격(대격)이 아니라 3격이라는 점에 주의하세요. 둘 다 1격(주격)이면 der는 보통 빼요: Wer viel arbeitet, braucht Urlaub.",
+          "was는 구체적인 것을 가리키지 않는 말 뒤에 와요: alles, nichts, etwas, vieles, das. 명사처럼 쓴 최상급 뒤에도 오고(das Beste, was ...), 앞 문장 전체를 받을 때도 써요: Er hat die Prüfung bestanden, was mich sehr freut(그가 시험에 합격했는데, 그게 정말 기뻐요). was에 전치사가 필요한 자리에서는 대신 wo(r) + 전치사를 써요: nichts, worüber ich mich freue; alles, wofür er kämpft. 모음으로 시작하는 전치사 앞에는 r을 넣어요(worüber, woran, worauf). alles나 nichts 뒤에 was 대신 das나 dass를 쓰는 것이 흔한 실수예요.",
+          "대조 예문에서는 관계문이 구체적인 명사 뒤에 와요: Ich kenne den Mann, der dort wartet. 이때는 B1 과에서 배운 보통 관계대명사 der, die, das를 그 명사의 성과 수에 맞춰 써요. wer와 was는 그런 명사가 없을 때, 또는 alles, nichts, etwas나 문장 전체 뒤에서만 써요."
+        ],
+        "examples": [
+          {
+            "id": "b2-wer-was-relative-1",
+            "text": "Wer zu spät kommt, muss draußen warten.",
+            "translation": "늦게 오는 사람은 밖에서 기다려야 해요.",
+            "focus": "Wer",
+            "distractors": [
+              "Der",
+              "Wen",
+              "Wem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-wer-was-relative-2",
+            "text": "Wem das Essen nicht schmeckt, der kann etwas anderes bestellen.",
+            "translation": "음식이 입에 맞지 않는 사람은 다른 걸 주문해도 돼요.",
+            "focus": "Wem",
+            "distractors": [
+              "Wer",
+              "Wen",
+              "Wessen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-wer-was-relative-3",
+            "text": "Wer mir hilft, dem helfe ich auch.",
+            "translation": "나를 도와주는 사람은 나도 도와줘요.",
+            "focus": "dem",
+            "distractors": [
+              "der",
+              "den",
+              "wem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-wer-was-relative-4",
+            "text": "Das ist alles, was ich weiß.",
+            "translation": "제가 아는 건 그게 전부예요.",
+            "focus": "was",
+            "distractors": [
+              "dass",
+              "der",
+              "wo"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-wer-was-relative-5",
+            "text": "Er hat die Prüfung bestanden, was mich sehr freut.",
+            "translation": "그가 시험에 합격했는데, 그게 정말 기뻐요.",
+            "focus": "was",
+            "distractors": [
+              "das",
+              "dass",
+              "welche"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-wer-was-relative-6",
+            "text": "Das ist etwas, woran ich oft denke.",
+            "translation": "그건 제가 자주 생각하는 거예요.",
+            "focus": "woran",
+            "distractors": [
+              "daran",
+              "wofür",
+              "wovon"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-wer-was-relative-7",
+            "text": "Ich kenne den Mann, der dort wartet.",
+            "translation": "저기서 기다리는 남자를 알아요.",
+            "focus": "der",
+            "distractors": [
+              "wer",
+              "was",
+              "den"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wer",
+          "was",
+          "woran",
+          "worüber",
+          "alles",
+          "nichts",
+          "etwas"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "뒤에 오는 문장을 미리 받는 es (Es freut mich, dass ...; Ich finde es gut, dass ...)",
+      "lesson": {
+        "id": "b2-es-correlate",
+        "level": "b2",
+        "title": "문장을 예고하는 es: Es freut mich, dass ...; Ich finde es gut, dass ...",
+        "summary": "주어나 목적어가 뒤에 오는 문장 전체일 때, 주문장(주절)에서는 es가 그 자리를 대신 채우는 경우가 많아요. 그 문장이 맨 앞에 오면 es는 빠져요.",
+        "pattern": [
+          "Es freut mich / Es ist wichtig, dass ... / ... zu ...",
+          "Ich finde es gut, dass ... / Mir fällt es schwer, ... zu ...",
+          "Dass ..., freut mich. (es 없음)"
+        ],
+        "body": [
+          "독일어 평서문에서는 동사 앞 첫 번째 자리를 비워 둘 수 없고, 어떤 동사는 목적어도 꼭 말해야 해요. 진짜 주어나 목적어가 뒤에 오는 문장 전체(dass 문장, ob 문장, zu + 동사 원형)일 때는 주문장(주절)에서 es가 그 자리를 채워요. Es freut mich, dass du gekommen bist는 ‘네가 와서 기뻐’라는 뜻이에요. 여기서 es는 아무 뜻이 없고 뒤에 올 문장을 예고할 뿐이에요. 한국어는 이런 말이 필요 없고 주어도 자주 빼기 때문에 한국어 화자는 es를 빠뜨리기 쉬워요. 한국어로는 아무것도 없는 자리에 es가 필요한 경우도 있어요: Ich kann es kaum erwarten, ... zu ...는 그냥 ‘-기를 손꼽아 기다려요’예요.",
+          "가장 많이 쓰는 형태는 다음과 같아요: Es ist wichtig, schön 또는 schwer, ... zu ...; Es freut mich 또는 Es ärgert mich, dass ...; Mir fällt es schwer, ... zu ...(-기가 힘들어요); Ich finde es gut, dass ...; Ich kann es kaum erwarten, ... zu ... finden, schaffen, satt haben과 함께 쓸 때는 표준 독일어에서 목적어 es가 꼭 있어야 해요. es는 항상 중성이고 주어든 목적어든 형태가 변하지 않으니 er, ihn, ihm으로 바꾸지 마세요.",
+          "흔한 실수는 첫 번째 자리가 빈 문장이에요: Ist wichtig, dass ...나 Freut mich, dass ... 대화에서 Freut mich!는 짧은 대답으로 들리지만, 완전한 평서문은 동사로 시작할 수 없어요: Es ist wichtig, regelmäßig Sport zu treiben. es와 das의 차이에도 주의하세요. das는 이미 말한 것을 가리키고, es는 앞으로 올 것을 예고해요.",
+          "대조 예문에서는 부문장(종속절)이 맨 앞에 와요: Dass du gekommen bist, freut mich sehr. 이제 부문장 자체가 첫 번째 자리를 채우므로 es를 쓰지 않아요. Dass du gekommen bist, freut es mich는 틀려요. zu + 동사 원형도 마찬가지예요: Regelmäßig Sport zu treiben ist wichtig. es는 뒤에 오는 문장의 자리를 대신 채우는 말일 뿐이에요."
+        ],
+        "examples": [
+          {
+            "id": "b2-es-correlate-1",
+            "text": "Es freut mich, dass du gekommen bist.",
+            "translation": "네가 와서 기뻐.",
+            "focus": "Es",
+            "distractors": [
+              "Er",
+              "Ihn",
+              "Ihm"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-es-correlate-2",
+            "text": "Ich finde es gut, dass ihr zusammenarbeitet.",
+            "translation": "너희가 함께 일하는 건 좋은 일이라고 생각해.",
+            "focus": "es",
+            "distractors": [
+              "er",
+              "ihn",
+              "sie"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-es-correlate-3",
+            "text": "Es ist wichtig, regelmäßig Sport zu treiben.",
+            "translation": "규칙적으로 운동하는 것이 중요해요.",
+            "focus": "Es",
+            "distractors": [
+              "Er",
+              "Sie",
+              "Ihm"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-es-correlate-4",
+            "text": "Mir fällt es schwer, früh aufzustehen.",
+            "translation": "일찍 일어나는 게 힘들어요.",
+            "focus": "es",
+            "distractors": [
+              "er",
+              "ihn",
+              "ihm"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-es-correlate-5",
+            "text": "Ich kann es kaum erwarten, dich wiederzusehen.",
+            "translation": "너를 다시 만날 날이 너무 기다려져.",
+            "focus": "es",
+            "distractors": [
+              "er",
+              "ihn",
+              "sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-es-correlate-6",
+            "text": "Dass du gekommen bist, freut mich sehr.",
+            "translation": "네가 와서 정말 기뻐.",
+            "focus": "Dass",
+            "distractors": [
+              "Es",
+              "Das",
+              "Ob"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "es",
+          "dass",
+          "freuen",
+          "finden",
+          "wichtig"
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "현재완료의 화법조동사: 동사 원형 두 개 (Ich habe arbeiten müssen.)와 부문장의 어순",
+      "lesson": {
+        "id": "b2-double-infinitive",
+        "level": "b2",
+        "title": "현재완료의 화법조동사: Ich habe arbeiten müssen",
+        "summary": "현재완료(Perfekt)에서 다른 동사와 함께 쓰는 화법조동사는 과거분사가 아니라 동사 원형으로 와요: habe arbeiten müssen. 부문장(종속절)에서는 완료 조동사가 두 동사 원형 앞에 와요: dass er hat kommen können.",
+        "pattern": [
+          "haben + ... + 동사 원형 + 화법조동사(동사 원형)",
+          "..., dass + 주어 + ... + hat + 동사 원형 + 화법조동사",
+          "다른 동사가 없을 때: Das habe ich nicht gewollt."
+        ],
+        "body": [
+          "화법조동사(können, müssen, dürfen, wollen, sollen)를 현재완료(Perfekt)에서 다른 동사와 함께 쓰면, 과거분사 gekonnt나 gemusst가 아니라 화법조동사의 동사 원형을 써요. 그래서 동사 원형 두 개가 나란히 서요(이 형태를 Ersatzinfinitiv라고 해요): Ich habe gestern lange arbeiten müssen(어제 늦게까지 일해야 했어요). 완료 조동사는 항상 haben이에요. 본동사가 원래 sein으로 현재완료를 만들어도 마찬가지예요: Wir haben nicht kommen können. lassen도 같고, sehen과 hören도 자주 그래요: Ich habe dich warten lassen. lassen의 과거분사 gelassen도 가끔 들리지만 표준 형태는 동사 원형이에요.",
+          "구어에서는 화법조동사의 과거를 보통 더 짧은 과거(Präteritum)로 말해요(ich musste arbeiten, wir konnten nicht kommen). 그래도 동사 원형 두 개를 쓴 현재완료는 자주 듣고 읽게 돼요. 학습자는 보통의 현재완료처럼 과거분사를 넣어 habe arbeiten gemusst라고 하기 쉬운데, 이건 틀린 형태예요. 한국어 ‘-아야 했어요’, ‘-ㄹ 수 없었어요’로는 이 차이를 느낄 수 없으니 형태 자체를 외우세요.",
+          "부문장(종속절)에서는 일반 규칙과 달리 완료 조동사가 맨 끝이 아니라 두 동사 원형 앞에 와요: ..., dass er gestern nicht hat kommen können. 순서는 완료 조동사 + 본동사 + 화법조동사예요. lassen도 같아요: Es tut mir leid, dass ich dich habe warten lassen. 부문장에서는 동사가 끝에 온다는 규칙만 생각하면 kommen können hat이라고 하기 쉽지만, 표준 독일어에서는 틀린 것으로 봐요.",
+          "대조 예문에서는 화법조동사가 다른 동사 원형 없이 혼자 쓰였어요: Das habe ich nicht gewollt. 이때는 진짜 과거분사를 써요: gewollt, gekonnt, gemusst, gedurft. 규칙은 간단해요. 문장에 다른 동사 원형이 있으면 화법조동사도 동사 원형이고, 없으면 과거분사예요."
+        ],
+        "examples": [
+          {
+            "id": "b2-double-infinitive-1",
+            "text": "Ich habe gestern lange arbeiten müssen.",
+            "translation": "어제 늦게까지 일해야 했어요.",
+            "focus": "müssen",
+            "distractors": [
+              "gemusst",
+              "muss",
+              "musste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-double-infinitive-2",
+            "text": "Wir haben das Konzert nicht sehen können.",
+            "translation": "우리는 그 콘서트를 볼 수 없었어요.",
+            "focus": "können",
+            "distractors": [
+              "gekonnt",
+              "konnten",
+              "kann"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-double-infinitive-3",
+            "text": "Das habe ich nicht gewollt.",
+            "translation": "그러려던 건 아니었어요.",
+            "focus": "gewollt",
+            "distractors": [
+              "wollen",
+              "will",
+              "wollte"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-double-infinitive-4",
+            "text": "Er sagt, dass er gestern nicht hat kommen können.",
+            "translation": "그는 어제 올 수 없었다고 말해요.",
+            "focus": "hat kommen können",
+            "distractors": [
+              "kommen können hat",
+              "hat kommen gekonnt",
+              "hat gekommen können"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-double-infinitive-5",
+            "text": "Es tut mir leid, dass ich dich habe warten lassen.",
+            "translation": "기다리게 해서 미안해.",
+            "focus": "habe warten lassen",
+            "distractors": [
+              "warten lassen habe",
+              "habe gewartet lassen",
+              "habe warten gelassen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-double-infinitive-6",
+            "text": "Leider haben wir den Vertrag noch nicht unterschreiben dürfen.",
+            "translation": "아쉽게도 우리는 아직 계약서에 서명해도 된다는 허락을 받지 못했어요.",
+            "focus": "dürfen",
+            "distractors": [
+              "gedurft",
+              "durften",
+              "darf"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "können",
+          "müssen",
+          "dürfen",
+          "wollen",
+          "lassen",
+          "haben"
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "양보문: auch wenn, selbst wenn, wenn auch, zwar ... aber",
+      "lesson": {
+        "id": "b2-concessive",
+        "level": "b2",
+        "title": "양보문: auch wenn, selbst wenn, wenn auch, zwar ... aber",
+        "summary": "auch wenn과 selbst wenn은 ‘-더라도’, ‘설령 -더라도’라는 뜻으로 가능한 상황을 말할 때가 많아요. wenn auch는 제한을 덧붙이고(비록 -지만), zwar ... aber는 ‘-기는 하지만’에 해당해요.",
+        "pattern": [
+          "Auch wenn / Selbst wenn + ... + 동사(끝에), 동사 + 주어 ...",
+          "..., wenn auch + ...",
+          "주어 + 동사 + zwar ..., aber ..."
+        ],
+        "body": [
+          "양보문(Konzessivsatz)은 어떤 상황에도 불구하고 무엇이 사실임을 말해요. B1에서 obwohl(-는데도)을 배웠죠. auch wenn과 selbst wenn은 ‘-더라도’, ‘-아/어도’라는 뜻이에요: Auch wenn es regnet, gehen wir spazieren. 부문장(종속절)을 이끌기 때문에 동사가 끝에 와요. 실제 사실을 말하는 obwohl과 달리, auch wenn과 selbst wenn은 가능하거나 상상한 상황을 말할 때가 많아서 접속법 2식(Konjunktiv II)과 함께 쓸 수 있어요: Selbst wenn ich Zeit hätte, würde ich nicht mitkommen(설령 시간이 있더라도 같이 가지 않을 거예요). selbst wenn이 auch wenn보다 조금 더 강해요.",
+          "양보문이 앞에 오면 주문장(주절)은 보통 동사로 시작해요(gehen wir spazieren). auch wenn과 selbst wenn 뒤에서는 주문장이 따로 떨어진 말처럼 느껴져서 주어가 먼저 오는 평소 어순도 가능해요: Auch wenn es regnet, wir gehen spazieren. wenn auch는 더 격식 있는 말로, 양보 부분을 동사 없이 몇 단어로 줄이는 경우가 많아요: Er hat die Stelle bekommen, wenn auch mit etwas Glück(운이 조금 따르긴 했지만 그 자리를 얻었어요). 두 단어의 순서에 주의하세요. auch wenn은 문장 전체를 이끌고, wenn auch는 보통 주문장 뒤에 와서 제한을 덧붙여요.",
+          "zwar ... aber는 두 부분으로 된 연결어예요. 앞부분의 zwar가 한 가지 사실을 인정하고, 뒷부분의 aber(또는 doch)가 반대되는 내용을 말해요: Das Hotel war zwar teuer, aber sehr schön(호텔이 비싸긴 했지만 아주 좋았어요). 한국어 ‘-기는 하지만’과 아주 잘 맞아요. zwar는 부사라서 어순을 바꾸지 않아요. 동사 뒤에 오거나 첫 번째 자리에 오는데, 첫 번째 자리에 오면 바로 뒤에 동사가 와요(Zwar spricht sie gut Deutsch, ...). aber 대신 sondern을 쓰는 것이 흔한 실수예요. sondern(-가 아니라)은 부정 뒤에만 와요.",
+          "대조 예문은 obwohl을 써요: Obwohl es geregnet hat, sind wir spazieren gegangen. obwohl은 실제로 일어난 사실(정말로 비가 왔어요)을 이끌고, 주문장은 동사로 시작해요. trotz는 2격(속격)을 요구하는 전치사이고(trotz des Regens, 비에도 불구하고), trotzdem은 주문장에 쓰는 부사(그런데도)라서 둘 다 부문장을 이끌 수 없어요."
+        ],
+        "examples": [
+          {
+            "id": "b2-concessive-1",
+            "text": "Auch wenn es regnet, gehen wir spazieren.",
+            "translation": "비가 오더라도 우리는 산책하러 가요.",
+            "focus": "Auch wenn",
+            "distractors": [
+              "Trotz",
+              "Damit",
+              "Zwar"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-concessive-2",
+            "text": "Selbst wenn ich Zeit hätte, würde ich nicht mitkommen.",
+            "translation": "설령 시간이 있더라도 같이 가지 않을 거예요.",
+            "focus": "Selbst wenn",
+            "distractors": [
+              "Selbst ob",
+              "Selbst dass",
+              "Trotz"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-concessive-3",
+            "text": "Das Hotel war zwar teuer, aber sehr schön.",
+            "translation": "호텔이 비싸긴 했지만 아주 좋았어요.",
+            "focus": "zwar",
+            "distractors": [
+              "obwohl",
+              "sondern",
+              "weder"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-concessive-4",
+            "text": "Er hat die Stelle bekommen, wenn auch mit etwas Glück.",
+            "translation": "그는 운이 조금 따르긴 했지만 그 자리를 얻었어요.",
+            "focus": "wenn auch",
+            "distractors": [
+              "zwar auch",
+              "als ob",
+              "ob auch"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-concessive-5",
+            "text": "Zwar spricht sie gut Deutsch, aber sie versteht keinen Dialekt.",
+            "translation": "그녀는 독일어를 잘하긴 하지만 사투리는 전혀 못 알아들어요.",
+            "focus": "aber",
+            "distractors": [
+              "sondern",
+              "oder",
+              "sodass"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-concessive-6",
+            "text": "Obwohl es geregnet hat, sind wir spazieren gegangen.",
+            "translation": "비가 왔는데도 우리는 산책하러 갔어요.",
+            "focus": "Obwohl",
+            "distractors": [
+              "Trotz",
+              "Trotzdem",
+              "Damit"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "auch",
+          "wenn",
+          "selbst",
+          "zwar",
+          "aber",
+          "obwohl"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "원인과 결과의 격식 있는 연결어: da, folglich, infolgedessen, somit, nämlich",
+      "lesson": {
+        "id": "b2-causal-connectors",
+        "level": "b2",
+        "title": "원인과 결과: da, folglich, infolgedessen, somit, nämlich",
+        "summary": "da는 동사를 끝으로 보내는 격식 있는 원인 접속사예요. folglich, infolgedessen, somit은 결과를 나타내는 부사로 첫 번째 자리에 올 수 있고, nämlich는 이유를 나중에 덧붙이며 절대 맨 앞에 오지 않아요.",
+        "pattern": [
+          "Da + ... + 동사(끝에), 동사 + 주어 ...",
+          "..., folglich / infolgedessen / somit + 동사 + 주어 ...",
+          "..., 주어 + 동사 + nämlich ..."
+        ],
+        "body": [
+          "글이나 공식적인 독일어에서는 원인과 결과를 더 격식 있는 접속사와 부사로 나타내는 경우가 많아요. da(-기 때문에, -(으)므로)는 weil처럼 부문장(종속절)을 이끌어서 동사가 끝에 와요: Da der Zug Verspätung hatte, kam ich zu spät. 이유가 이미 알려져 있거나 덜 중요할 때 주로 쓰기 때문에, da 문장은 보통 앞에 와요. warum?(왜?)이라는 질문에 대답할 때는 da가 아니라 weil을 써요. 이 da를 부사 da(거기, 그때)와 헷갈리지 마세요. 동사를 끝으로 보내는 것은 접속사 da뿐이에요.",
+          "folglich(따라서), infolgedessen(그 결과), somit(그러므로, 이로써)은 결과를 이끄는 부사예요. deshalb처럼 주문장(주절)의 첫 번째 자리에 올 수 있고, 그러면 바로 뒤에 동사가 와요(folglich müssen wir ...). 동사 뒤에 올 수도 있어요(wir müssen folglich ...). 접속사가 아니므로 뒤에 부문장 어순이 오지 않아요. 한국어 ‘따라서 우리는’처럼 주어를 먼저 두고 싶어지지만, 독일어에서는 folglich 바로 뒤에 동사가 와요. infolgedessen은 아주 격식 있는 말로 뉴스에 자주 나오고, somit은 논의를 마무리할 때 자주 써요: Alle Unterlagen liegen vor, somit können wir den Antrag prüfen.",
+          "nämlich는 방금 한 말의 이유를 덧붙여요. 한국어 ‘-거든요’와 아주 비슷해요: Ich kann heute nicht kommen, ich muss nämlich arbeiten(오늘 못 가요, 일해야 하거든요). 첫 번째 자리에는 절대 오지 않고 문장 가운데, 보통 동사와 대명사 뒤에 와요. Nämlich ...로 문장을 시작하는 것은 틀려요. ‘왜냐하면’으로 시작하는 한국어 문장을 옮길 때는 nämlich가 아니라 denn을 쓰세요.",
+          "대조 예문은 denn을 써요. 뜻은 nämlich와 거의 같지만 denn은 접속사예요. 두 번째 주문장의 맨 앞에 오지만 자리를 차지하지 않아서 어순을 바꾸지 않아요(denn ich bin krank). ..., denn ich bin krank와 ..., ich bin nämlich krank를 비교해 보세요. denn 문장은 항상 주문장 뒤에 오고, 절대 앞에 오지 않아요."
+        ],
+        "examples": [
+          {
+            "id": "b2-causal-connectors-1",
+            "text": "Da der Zug Verspätung hatte, kam ich zu spät zur Sitzung.",
+            "translation": "기차가 연착해서 회의에 늦었어요.",
+            "focus": "Da",
+            "distractors": [
+              "Denn",
+              "Deshalb",
+              "Nämlich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-causal-connectors-2",
+            "text": "Die Kosten sind gestiegen, folglich müssen wir die Preise erhöhen.",
+            "translation": "비용이 올랐으므로 가격을 인상해야 해요.",
+            "focus": "folglich",
+            "distractors": [
+              "denn",
+              "weil",
+              "nämlich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-causal-connectors-3",
+            "text": "Es hat stark geschneit, infolgedessen fielen viele Flüge aus.",
+            "translation": "눈이 많이 내렸고, 그 결과 많은 항공편이 취소됐어요.",
+            "focus": "infolgedessen",
+            "distractors": [
+              "weil",
+              "denn",
+              "nämlich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-causal-connectors-4",
+            "text": "Alle Unterlagen liegen vor, somit können wir den Antrag prüfen.",
+            "translation": "모든 서류가 갖춰졌으니, 이제 신청서를 검토할 수 있어요.",
+            "focus": "somit",
+            "distractors": [
+              "weil",
+              "denn",
+              "nämlich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-causal-connectors-5",
+            "text": "Ich kann heute nicht kommen, ich muss nämlich arbeiten.",
+            "translation": "오늘은 못 가요, 일해야 하거든요.",
+            "focus": "nämlich",
+            "distractors": [
+              "denn",
+              "weil",
+              "obwohl"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-causal-connectors-6",
+            "text": "Ich bleibe zu Hause, denn ich bin krank.",
+            "translation": "몸이 아파서 집에 있을게요.",
+            "focus": "denn",
+            "distractors": [
+              "nämlich",
+              "da",
+              "folglich"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "da",
+          "folglich",
+          "infolgedessen",
+          "somit",
+          "nämlich",
+          "denn"
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "haben/sein + zu + 동사 원형 (Du hast das zu erledigen. Das ist nicht zu ändern.)",
+      "lesson": {
+        "id": "b2-haben-zu",
+        "level": "b2",
+        "title": "haben/sein + zu + 동사 원형: Du hast das zu erledigen. Das ist nicht zu ändern.",
+        "summary": "haben + zu + 동사 원형은 müssen과 같은 뜻으로, 사람이 무엇을 해야 한다는 말이에요. sein + zu + 동사 원형은 수동의 뜻으로, 무엇이 되어야 하거나 될 수 있다는 말이에요.",
+        "pattern": [
+          "사람 + haben + ... + zu + 동사 원형 (= müssen)",
+          "사물 + sein + ... + zu + 동사 원형 (= muss/kann ... werden)",
+          "abgeben → abzugeben, anrufen → anzurufen"
+        ],
+        "body": [
+          "haben + zu + 동사 원형은 의무를 나타내고 müssen과 거의 같은 뜻이에요: Du hast das bis morgen zu erledigen(내일까지 그걸 처리해야 해). müssen보다 엄하고 공식적으로 들려서 안내문, 규칙, 지시에 자주 나와요. 주어는 무엇을 해야 하는 사람이므로 뜻은 능동이에요. nicht나 nichts와 함께 쓰면 그럴 권리나 자격이 없다는 뜻이 되는 경우가 많아요: Du hast hier nichts zu sagen(넌 여기서 말할 자격이 없어). Ich habe noch viel zu tun은 ‘아직 할 일이 많아요’라는 굳어진 일상 표현이에요.",
+          "sein + zu + 동사 원형은 수동의 뜻으로, müssen이나 können이 들어간 수동태와 같아요(수동태를 대신하는 표현을 다룬 과에서 배웠죠). Die Formulare sind bis Freitag abzugeben은 Die Formulare müssen bis Freitag abgegeben werden(서류는 금요일까지 제출해야 해요)과 같은 뜻이에요. Das ist nicht zu ändern은 Das kann nicht geändert werden(그건 바꿀 수 없어요)이라는 뜻이에요. ‘해야 한다’인지 ‘할 수 있다’인지는 문맥으로 알 수 있어요. 분리동사에서는 zu가 전철과 동사 사이에 들어가요: abzugeben, anzurufen.",
+          "학습자는 두 군데에서 자주 틀려요. 첫째, haben과 sein을 헷갈려요. 무엇을 해야 하는 사람에게는 haben을, 처리되어야 하거나 처리될 수 있는 사물에는 sein을 써요. 둘째, müssen처럼 생각해서 zu를 빼요. 이 구문에서 zu가 없으면 틀린 문장이에요. 한국어 ‘-아야 하다’에는 zu에 해당하는 말이 없으니 특히 주의하세요.",
+          "대조 예문은 보통의 화법조동사를 써요: Du musst das bis morgen erledigen. müssen, können 같은 화법조동사 뒤에는 zu 없이 동사 원형이 오지만, 이 구문의 haben과 sein 뒤에는 항상 zu가 필요해요. Du musst das erledigen과 Du hast das zu erledigen을 비교해 보세요. 뜻은 비슷하지만 zu는 두 번째 문장에만 있어요."
+        ],
+        "examples": [
+          {
+            "id": "b2-haben-zu-1",
+            "text": "Du hast das bis morgen zu erledigen.",
+            "translation": "내일까지 그걸 처리해야 해.",
+            "focus": "zu erledigen",
+            "distractors": [
+              "erledigen",
+              "zu erledigt",
+              "um zu erledigen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-haben-zu-2",
+            "text": "Das ist leider nicht zu ändern.",
+            "translation": "아쉽게도 그건 바꿀 수 없어요.",
+            "focus": "zu ändern",
+            "distractors": [
+              "ändern",
+              "zu geändert",
+              "ändernd"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-haben-zu-3",
+            "text": "Die Formulare sind bis Freitag abzugeben.",
+            "translation": "서류는 금요일까지 제출해야 해요.",
+            "focus": "abzugeben",
+            "distractors": [
+              "zu abgeben",
+              "abgeben",
+              "abgeben zu"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-haben-zu-4",
+            "text": "Die Mitarbeiter haben die Regeln zu beachten.",
+            "translation": "직원은 규칙을 지켜야 합니다.",
+            "focus": "haben",
+            "distractors": [
+              "sind",
+              "werden",
+              "müssen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-haben-zu-5",
+            "text": "Ich habe noch viel zu tun.",
+            "translation": "아직 할 일이 많아요.",
+            "focus": "zu tun",
+            "distractors": [
+              "tun",
+              "zu getan",
+              "um zu tun"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-haben-zu-6",
+            "text": "Diese Aufgabe ist leicht zu lösen.",
+            "translation": "이 문제는 쉽게 풀 수 있어요.",
+            "focus": "ist",
+            "distractors": [
+              "hat",
+              "wird",
+              "muss"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-haben-zu-7",
+            "text": "Du musst das bis morgen erledigen.",
+            "translation": "내일까지 그걸 끝내야 해.",
+            "focus": "erledigen",
+            "distractors": [
+              "zu erledigen",
+              "erledigt",
+              "erledigst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "haben",
+          "sein",
+          "zu",
+          "müssen"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "je nachdem, ob/wie와 ob ... oder (선택지)",
+      "lesson": {
+        "id": "b2-je-nachdem",
+        "level": "b2",
+        "title": "je nachdem, ob/wie와 ob ... oder: -에 따라, -든 -든",
+        "summary": "Je nachdem, ob/wie ...는 ‘-는지에 따라’, ‘어떤지에 따라’라는 뜻이에요. Ob ... oder (nicht)는 어느 쪽이든 상관없다는 뜻이고, 그 뒤의 주문장(주절)은 보통 평소 어순을 유지해요.",
+        "pattern": [
+          "je nachdem, ob / wie / wann + ... + 동사(끝에)",
+          "Ob ... oder nicht, 주어 + 동사 + ...",
+          "Ob jung oder alt, ..."
+        ],
+        "body": [
+          "je nachdem은 ‘-에 따라’라는 뜻이고 ob, wie나 다른 의문사(wann, wo, wie viel)로 시작하는 부문장(종속절)을 이끌어요: Je nachdem, wie das Wetter ist, fahren wir ans Meer oder bleiben zu Hause(날씨가 어떠냐에 따라 바다에 가거나 집에 있을 거예요). je nachdem 뒤에는 보통 쉼표를 찍고, 부문장의 동사는 끝으로 가요. 선택지가 둘(예 또는 아니요)일 때는 ob(-는지)를, 방식이나 정도를 말할 때는 wie(어떻게, 얼마나)를 써요: je nachdem, ob genug Leute kommen; je nachdem, wie stark der Verkehr ist.",
+          "je nachdem 문장은 주문장(주절) 앞에 올 수도 있고 뒤에 올 수도 있어요. 앞에 오면 주문장은 동사로 시작해요. 대화에서는 je nachdem만 짧은 대답으로 자주 써요: Kommst du morgen? Je nachdem.(상황 봐서.) 둘 다 je로 시작하지만 비례를 나타내는 je ... desto(-ㄹ수록 더)와 헷갈리지 마세요.",
+          "Ob ... oder (nicht)는 어느 쪽이 사실이든 상관없다는 뜻으로, 한국어 ‘-든 안 -든’, ‘-든 -든’에 해당해요: Ob du mitkommst oder nicht, wir fahren morgen los. 이런 문장은 보통 주문장 앞에 오고, 그 뒤의 주문장은 대개 주어가 먼저 오는 평소 어순을 유지해요. 동사 없는 짧은 형태도 같아요: Ob jung oder alt, alle hatten Spaß(젊은 사람이든 나이 든 사람이든 모두 즐거웠어요). ob 대신 wenn이나 falls(-면)를 쓰는 것이 흔한 실수예요. 이 구문의 뜻은 ‘-면’이 아니라 ‘-든’이므로 ob를 써야 해요.",
+          "대조 예문은 je 없이 nachdem만 써요: Nachdem wir gegessen hatten, gingen wir spazieren. 이것은 B1에서 배운 시간 접속사(-한 후에)로, ‘-에 따라’와는 아무 관계가 없어요. je nachdem은 항상 두 단어가 함께 오고, 문장을 이끌 때는 뒤에 ob나 의문사가 와요. nachdem 혼자일 때는 보통 과거완료(Plusquamperfekt)와 함께 쓰고 먼저 일어난 일을 말해요."
+        ],
+        "examples": [
+          {
+            "id": "b2-je-nachdem-1",
+            "text": "Je nachdem, wie das Wetter ist, fahren wir ans Meer oder bleiben zu Hause.",
+            "translation": "날씨에 따라 바다에 가거나 집에 있을 거예요.",
+            "focus": "Je nachdem",
+            "distractors": [
+              "Je desto",
+              "Nachdem",
+              "Wie nachdem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-je-nachdem-2",
+            "text": "Wir entscheiden das je nachdem, ob genug Leute kommen.",
+            "translation": "사람이 충분히 오는지에 따라 결정할 거예요.",
+            "focus": "ob",
+            "distractors": [
+              "dass",
+              "wenn",
+              "weil"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-je-nachdem-3",
+            "text": "Die Fahrt dauert zwei bis drei Stunden, je nachdem, wie stark der Verkehr ist.",
+            "translation": "차가 얼마나 막히느냐에 따라 가는 데 두세 시간 걸려요.",
+            "focus": "wie",
+            "distractors": [
+              "ob",
+              "was",
+              "dass"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-je-nachdem-4",
+            "text": "Ob du mitkommst oder nicht, wir fahren morgen los.",
+            "translation": "네가 같이 가든 안 가든, 우리는 내일 출발해.",
+            "focus": "Ob",
+            "distractors": [
+              "Wenn",
+              "Dass",
+              "Falls"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-je-nachdem-5",
+            "text": "Ob es dir gefällt oder nicht, die Regeln gelten für alle.",
+            "translation": "네 마음에 들든 안 들든, 규칙은 모두에게 적용돼.",
+            "focus": "oder",
+            "distractors": [
+              "und",
+              "aber",
+              "noch"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-je-nachdem-6",
+            "text": "Nachdem wir gegessen hatten, gingen wir spazieren.",
+            "translation": "우리는 밥을 먹은 후에 산책하러 갔어요.",
+            "focus": "Nachdem",
+            "distractors": [
+              "Je nachdem",
+              "Je",
+              "Ob"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "nachdem",
+          "je",
+          "ob",
+          "oder",
+          "wie"
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "전치사가 정해진 형용사 (stolz auf, zufrieden mit, abhängig von)",
+      "lesson": {
+        "id": "b2-adjective-prepositions",
+        "level": "b2",
+        "title": "전치사가 정해진 형용사: stolz auf, zufrieden mit, abhängig von",
+        "summary": "많은 형용사는 정해진 전치사와 격을 요구해요(stolz auf + 4격, zufrieden mit + 3격, abhängig von + 3격). 이 전치사는 한국어 조사로 짐작할 수 없으니 형용사와 함께 외우세요.",
+        "pattern": [
+          "sein + (전치사 + 명사) + 형용사",
+          "stolz auf + 4격 / zufrieden mit + 3격 / abhängig von + 3격",
+          "Worauf bist du stolz? / Ich bin stolz darauf, dass ..."
+        ],
+        "body": [
+          "많은 독일어 형용사는 B1에서 배운 전치사가 정해진 동사(warten auf, denken an)처럼 특정한 전치사를 요구해요. 전치사도 격도 규칙으로 알아낼 수 없으니 형용사와 함께 외우세요(4격은 대격, 3격은 여격이에요): stolz auf + 4격(자랑스러운), zufrieden mit + 3격(만족한), abhängig von + 3격(의존하는, 달린), interessiert an + 3격(관심 있는), bekannt für + 4격(유명한), gespannt auf + 4격(앞으로 올 일이 기대되는, 궁금한), dankbar für + 4격(감사하는).",
+          "전치사구가 있는 형용사는 보통 sein이나 werden과 함께 써요. 전치사구는 형용사 앞에 올 수도 있고(Ich bin mit meinem Job zufrieden) 뒤에 올 수도 있어요(Ich bin zufrieden mit meinem Job). 앞에 오는 쪽이 더 중립적이고, 뒤에 오는 쪽은 구어에서 아주 흔해요. 사물을 물을 때는 wo(r) + 전치사를 쓰고(Worauf bist du gespannt? Wovon ist das abhängig?), 뒤에 오는 문장을 예고할 때는 da(r) + 전치사를 써요: Ich bin stolz darauf, dass ...",
+          "한국어 조사로는 전치사를 알 수 없어요. ‘직장에 만족하다’, ‘관광에 의존하다’, ‘미술에 관심이 있다’는 모두 ‘에’를 쓰지만, 독일어로는 zufrieden mit, abhängig von, interessiert an으로 전치사가 모두 달라요. 그러니 ‘에’를 보고 in이나 an을 고르지 말고 표현 전체를 외우세요. ‘-로 유명하다’도 mit이 아니라 bekannt für예요. 격에도 주의하세요. 이 형용사들과 함께 쓰는 mit, von, an은 3격, auf와 für는 4격을 요구해요.",
+          "대조 예문은 재귀동사 sich interessieren für를 보여 줘요: Ich interessiere mich sehr für moderne Kunst. 동사는 für + 4격을, 형용사 interessiert는 an + 3격을 요구해요: Ich bin an moderner Kunst sehr interessiert. 뜻은 같지만 전치사와 격이 바뀌니 두 형태를 함께 외우세요."
+        ],
+        "examples": [
+          {
+            "id": "b2-adjective-prepositions-1",
+            "text": "Die Eltern sind sehr stolz auf ihre Tochter.",
+            "translation": "부모는 딸을 무척 자랑스러워해요.",
+            "focus": "auf",
+            "distractors": [
+              "von",
+              "an",
+              "mit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-adjective-prepositions-2",
+            "text": "Bist du mit deinem neuen Job zufrieden?",
+            "translation": "새 직장에 만족해?",
+            "focus": "mit",
+            "distractors": [
+              "von",
+              "auf",
+              "an"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-adjective-prepositions-3",
+            "text": "Viele Regionen sind vom Tourismus abhängig.",
+            "translation": "많은 지역이 관광에 의존하고 있어요.",
+            "focus": "vom",
+            "distractors": [
+              "am",
+              "zum",
+              "beim"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-adjective-prepositions-4",
+            "text": "Ich bin an moderner Kunst sehr interessiert.",
+            "translation": "저는 현대 미술에 관심이 많아요.",
+            "focus": "an",
+            "distractors": [
+              "für",
+              "auf",
+              "über"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-adjective-prepositions-5",
+            "text": "Ich interessiere mich sehr für moderne Kunst.",
+            "translation": "저는 현대 미술에 큰 관심을 가지고 있어요.",
+            "focus": "für",
+            "distractors": [
+              "an",
+              "auf",
+              "über"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-adjective-prepositions-6",
+            "text": "Worauf bist du so gespannt?",
+            "translation": "뭐가 그렇게 기대돼?",
+            "focus": "Worauf",
+            "distractors": [
+              "Wovon",
+              "Woran",
+              "Womit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-adjective-prepositions-7",
+            "text": "Wovon ist der Preis abhängig?",
+            "translation": "가격은 무엇에 따라 달라져요?",
+            "focus": "Wovon",
+            "distractors": [
+              "Worauf",
+              "Woran",
+              "Wofür"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "stolz",
+          "zufrieden",
+          "abhängig",
+          "interessiert",
+          "bekannt",
+          "gespannt"
+        ]
+      }
+    }
+  ]
+}

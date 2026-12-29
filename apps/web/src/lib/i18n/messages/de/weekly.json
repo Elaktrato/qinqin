@@ -1,6 +1,5 @@
 {
 	"weekly.badge.allVacation": "Die ganze Woche im Urlaub",
-	"weekly.badge.inProgress": "Läuft",
 	"weekly.coach.days": "{count, plural, one {Nimm dir für nächste Woche # Lerntag vor (diese Woche: {active}).} other {Nimm dir für nächste Woche # Lerntage vor (diese Woche: {active}).}}",
 	"weekly.coach.daysEvery": "Lerne weiter jeden Tag.",
 	"weekly.coach.intro": "Ein Plan aus deiner Woche: dein Tempo, Problemkarten, Fehlerheft und Tagebuch.",

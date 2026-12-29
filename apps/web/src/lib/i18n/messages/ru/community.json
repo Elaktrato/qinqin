@@ -1,0 +1,9 @@
+{
+	"community.lately": "Недавно",
+	"community.shared.anonymous": "аноним",
+	"community.shared.byVotes": "{name} · ▲ {votes}",
+	"community.shared.decks": "Колоды",
+	"community.shared.mnemonics": "Мнемонические подсказки к вашим словам",
+	"community.shared.noDecks": "Общих колод на этом языке пока нет.",
+	"community.shared.words": "{count, plural, one {# слово} few {# слова} many {# слов} other {# слова}}"
+}

@@ -1,0 +1,1922 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 16,
+      "label": "Adjetivos depois do artigo definido (der neue Tisch, den neuen Tisch)",
+      "lesson": {
+        "id": "a2-adj-definite",
+        "level": "a2",
+        "title": "Adjetivos depois do artigo definido: der neue Tisch, den neuen Tisch",
+        "summary": "Depois do artigo definido (der, die, das), o adjetivo só tem duas terminações: -e ou -en. O artigo já mostra o género e o caso, por isso o adjetivo tem a vida facilitada.",
+        "pattern": [
+          "der/die/das + adjetivo-e + nome (nominativo singular)",
+          "den/dem/der/die (plural) + adjetivo-en + nome"
+        ],
+        "body": [
+          "Em português o adjetivo concorda em género e número (a mesa nova, as mesas novas), mas não muda conforme a função na frase. Em alemão, o adjetivo antes de um nome leva sempre uma terminação, que depende também do caso (o nominativo marca o sujeito, o acusativo o complemento direto e o dativo o complemento indireto). Depois do artigo definido der, die, das é bastante simples, porque o artigo já tem toda a informação sobre género, número e caso. Por isso o adjetivo só tem duas terminações possíveis: -e ou -en.",
+          "A terminação é -e no nominativo singular dos três géneros (der neue Tisch, die neue Lampe, das neue Auto) e no acusativo singular feminino e neutro, porque essas formas são iguais às do nominativo (die neue Lampe, das neue Auto). Em todos os outros casos é -en: no acusativo masculino (den neuen Tisch), em todo o dativo (dem neuen Tisch, der alten Frau) e em todo o plural (die roten Schuhe, den roten Schuhen). Uma regra útil: onde o artigo mudou para den ou dem, o adjetivo termina em -en.",
+          "Um erro frequente é dar ao adjetivo uma terminação que mostra também o género, como em der neuer Tisch ou das neues Auto. Essas terminações existem, mas só quando não há à frente um artigo que já mostre o género (vês isso noutras lições). Depois de der, die, das o género já está marcado. Repara também na ordem: em alemão o adjetivo vem antes do nome (die neue Lampe), e não depois, como costuma acontecer em português (o candeeiro novo).",
+          "O exemplo de contraste tem um nome feminino no acusativo: Siehst du die neue Lampe? O adjetivo fica com -e porque die não muda no acusativo. Compara com um masculino, em que o artigo muda para den e o adjetivo leva -en: Ich kaufe den neuen Tisch."
+        ],
+        "examples": [
+          {
+            "id": "a2-adj-definite-1",
+            "text": "Der neue Tisch ist sehr schön.",
+            "translation": "A mesa nova é muito bonita.",
+            "focus": "neue",
+            "distractors": [
+              "neuen",
+              "neuer",
+              "neues"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-definite-2",
+            "text": "Ich kaufe den neuen Tisch.",
+            "translation": "Vou comprar a mesa nova.",
+            "focus": "neuen",
+            "distractors": [
+              "neue",
+              "neuer",
+              "neues"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-definite-3",
+            "text": "Ich helfe der alten Frau.",
+            "translation": "Estou a ajudar a senhora idosa.",
+            "focus": "alten",
+            "distractors": [
+              "alte",
+              "alter",
+              "altes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-definite-4",
+            "text": "Das kleine Kind schläft.",
+            "translation": "A criança pequena está a dormir.",
+            "focus": "kleine",
+            "distractors": [
+              "kleinen",
+              "kleines",
+              "kleiner"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-definite-5",
+            "text": "Die roten Schuhe sind teuer.",
+            "translation": "Os sapatos vermelhos são caros.",
+            "focus": "roten",
+            "distractors": [
+              "rote",
+              "roter",
+              "rotes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-definite-6",
+            "text": "Siehst du die neue Lampe?",
+            "translation": "Estás a ver o candeeiro novo?",
+            "focus": "neue",
+            "distractors": [
+              "neuen",
+              "neuer",
+              "neues"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "der"
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "Adjetivos depois do artigo indefinido e dos possessivos (ein neuer Tisch, mein neues Auto)",
+      "lesson": {
+        "id": "a2-adj-indefinite",
+        "level": "a2",
+        "title": "Adjetivos depois do artigo indefinido e dos possessivos: ein neuer Tisch, mein neues Auto",
+        "summary": "Depois de ein, kein e dos possessivos (mein, dein, unser...), o adjetivo mostra ele próprio o género em três formas: ein neuer Tisch, ein neues Auto. Nas outras termina em -e ou -en.",
+        "pattern": [
+          "ein + adjetivo-er (m.), eine + adjetivo-e (f.), ein + adjetivo-es (n.)",
+          "einen/einem/einer/meinen + adjetivo-en + nome"
+        ],
+        "body": [
+          "O artigo ein não tem terminação no nominativo masculino nem no nominativo e acusativo neutro: ein Tisch, ein Auto. Só com ein não sabes se o nome é masculino ou neutro: em português um e uma já distinguem o género, mas o alemão tem três géneros e ein serve para dois. Por isso é o adjetivo que mostra o género: ein neuer Tisch (der Tisch), ein neues Auto (das Auto). O feminino leva -e, tal como depois do artigo definido: eine schöne Jacke. O mesmo vale para kein (nenhum) e para os possessivos mein, dein, sein, ihr, unser, euer, Ihr: mein neues Auto, kein alter Hund.",
+          "Em todas as outras formas o adjetivo termina em -en: no acusativo masculino (einen alten Hund), no dativo (in einem kleinen Haus, mit meiner neuen Jacke) e no plural depois de kein e dos possessivos (meine neuen Schuhe, keine kleinen Kinder). Uma regra prática: quando o artigo termina em -en, -em ou -er (einen, einem, einer, meinen), o adjetivo termina em -en, e o mesmo acontece em todo o plural (meine neuen Schuhe). Só tens de ter cuidado com unser e euer: aí o -er faz parte da própria palavra e não é uma terminação, por isso diz-se unser neuer Tisch.",
+          "O mais difícil é escolher entre -er e -es, porque tens de saber o género do nome, e o português ajuda pouco: o carro é masculino, mas das Auto é neutro; a mesa é feminina, mas der Tisch é masculino. Por isso aprende sempre os nomes com o artigo (der Tisch, das Auto); assim ficas a saber também a terminação do adjetivo: der dá -er, das dá -es.",
+          "O exemplo de contraste tem artigo definido: Das neue Auto gehört meinem Bruder. Depois de das o adjetivo só leva -e, porque das já mostra que o nome é neutro. Compara: ein neues Auto, mas das neue Auto; ein neuer Tisch, mas der neue Tisch."
+        ],
+        "examples": [
+          {
+            "id": "a2-adj-indefinite-1",
+            "text": "Das ist ein neuer Tisch.",
+            "translation": "Isto é uma mesa nova.",
+            "focus": "neuer",
+            "distractors": [
+              "neue",
+              "neuen",
+              "neues"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-indefinite-2",
+            "text": "Mein neues Auto ist rot.",
+            "translation": "O meu carro novo é vermelho.",
+            "focus": "neues",
+            "distractors": [
+              "neue",
+              "neuer",
+              "neuen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-indefinite-3",
+            "text": "Ich habe einen alten Hund.",
+            "translation": "Tenho um cão velho.",
+            "focus": "alten",
+            "distractors": [
+              "alte",
+              "alter",
+              "altes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-indefinite-4",
+            "text": "Sie trägt eine schöne Jacke.",
+            "translation": "Ela traz um casaco bonito.",
+            "focus": "schöne",
+            "distractors": [
+              "schönen",
+              "schöner",
+              "schönes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-indefinite-5",
+            "text": "Wir wohnen in einem kleinen Haus.",
+            "translation": "Vivemos numa casa pequena.",
+            "focus": "kleinen",
+            "distractors": [
+              "kleine",
+              "kleines",
+              "kleiner"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-indefinite-6",
+            "text": "Meine neuen Schuhe sind sehr bequem.",
+            "translation": "Os meus sapatos novos são muito confortáveis.",
+            "focus": "neuen",
+            "distractors": [
+              "neue",
+              "neuer",
+              "neues"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-indefinite-7",
+            "text": "Das neue Auto gehört meinem Bruder.",
+            "translation": "O carro novo é do meu irmão.",
+            "focus": "neue",
+            "distractors": [
+              "neues",
+              "neuen",
+              "neuer"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ein",
+          "kein",
+          "mein"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "Verbos modais no Präteritum (konnte, musste, wollte, durfte, sollte)",
+      "lesson": {
+        "id": "a2-modal-past",
+        "level": "a2",
+        "title": "Verbos modais no Präteritum: konnte, musste, wollte, durfte, sollte",
+        "summary": "Para falar do passado com um verbo modal, em alemão usa-se quase sempre o Präteritum e não o Perfekt: Ich musste arbeiten. O trema (Umlaut) desaparece e junta-se -te.",
+        "pattern": [
+          "können → konnte, müssen → musste, dürfen → durfte, wollen → wollte, sollen → sollte",
+          "ich/er konnte, du konntest, wir/sie konnten, ihr konntet"
+        ],
+        "body": [
+          "Quando falas do passado com um verbo modal (können, müssen, wollen, dürfen, sollen), o alemão usa o passado simples, o Präteritum, também na língua falada. Um Perfekt como Ich habe arbeiten müssen existe, mas é comprido e muito menos frequente. Diz simplesmente: Gestern musste ich lange arbeiten. Aqui uma só forma alemã cobre o pretérito perfeito e o pretérito imperfeito do português: musste pode ser tive de ou tinha de, e konnte pode ser pude ou podia.",
+          "Para formar o Präteritum, pega na raiz do infinitivo, tira o trema e junta -te: können dá konnte, müssen dá musste, dürfen dá durfte, e wollen e sollen só juntam -te (wollte, sollte). Mögen dá mochte. As terminações de pessoa são: ich konnte, du konntest, er konnte, wir konnten, ihr konntet, sie konnten. Repara que a forma de ich e a de er/sie/es são iguais e não têm -t no fim (ich musste, er musste), tal como no imperfeito português (eu tinha, ele tinha).",
+          "A ordem das palavras é a mesma do presente: o verbo modal em segunda posição e o infinitivo no fim da frase. Um erro frequente é manter o trema e escrever müsste ou könnte. Essas são formas completamente diferentes, do Konjunktiv II (teria de, poderia), e não se referem ao passado.",
+          "O exemplo de contraste está no presente: Morgen muss ich um sechs Uhr aufstehen. Morgen (amanhã) aponta para o futuro, por isso musste estaria errado aqui. Compara: heute ou morgen muss ich, mas gestern musste ich."
+        ],
+        "examples": [
+          {
+            "id": "a2-modal-past-1",
+            "text": "Gestern musste ich lange arbeiten.",
+            "translation": "Ontem tive de trabalhar até tarde.",
+            "focus": "musste",
+            "distractors": [
+              "muss",
+              "musstest",
+              "mussten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-modal-past-2",
+            "text": "Als Kind konnte ich gut schwimmen.",
+            "translation": "Em criança, sabia nadar bem.",
+            "focus": "konnte",
+            "distractors": [
+              "kann",
+              "konntest",
+              "können"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-modal-past-3",
+            "text": "Warum wolltest du nicht mitkommen?",
+            "translation": "Porque é que não quiseste vir connosco?",
+            "focus": "wolltest",
+            "distractors": [
+              "wollte",
+              "wolltet",
+              "wollten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-modal-past-4",
+            "text": "Wir durften im Park nicht Fußball spielen.",
+            "translation": "Não podíamos jogar futebol no parque.",
+            "focus": "durften",
+            "distractors": [
+              "durfte",
+              "durftet",
+              "darfst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-modal-past-5",
+            "text": "Ana sollte gestern ihre Mutter anrufen.",
+            "translation": "Ontem a Ana devia telefonar à mãe.",
+            "focus": "sollte",
+            "distractors": [
+              "sollten",
+              "solltest",
+              "sollst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-modal-past-6",
+            "text": "Morgen muss ich um sechs Uhr aufstehen.",
+            "translation": "Amanhã tenho de me levantar às seis.",
+            "focus": "muss",
+            "distractors": [
+              "musste",
+              "müssen",
+              "musst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "können",
+          "müssen",
+          "wollen",
+          "dürfen",
+          "sollen"
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "sollen e dürfen (conselhos, regras, autorização; nicht dürfen e nicht müssen)",
+      "lesson": {
+        "id": "a2-sollen-duerfen",
+        "level": "a2",
+        "title": "sollen e dürfen: conselhos, regras, autorização",
+        "summary": "Dürfen é poder no sentido de ter autorização; sollen é dever quando outra pessoa o pede ou aconselha. Atenção: nicht dürfen quer dizer não poder (é proibido), mas nicht müssen quer dizer não ter de.",
+        "pattern": [
+          "ich/er darf, du darfst, wir/sie dürfen, ihr dürft",
+          "ich/er soll, du sollst, wir/sie sollen, ihr sollt"
+        ],
+        "body": [
+          "Dürfen exprime autorização ou proibição: Darf ich das Fenster öffnen? (Posso abrir a janela?), Hier darf man nicht rauchen (Aqui não se pode fumar). O português usa poder tanto para a capacidade como para a autorização; o alemão distingue können (ser capaz) e dürfen (ter autorização). No singular a vogal muda: ich darf, du darfst, er darf; no plural fica o ü: wir dürfen, ihr dürft, sie dürfen. Como em todos os verbos modais, as formas de ich e de er/sie/es não têm terminação.",
+          "Sollen quer dizer que outra pessoa espera algo de ti: um médico, o chefe, os pais, uma regra. Der Arzt sagt, ich soll im Bett bleiben (O médico diz que devo ficar na cama). Du sollst mehr Wasser trinken é uma indicação, muitas vezes transmitida de outra pessoa (por exemplo, foi o médico que o disse). As formas são ich soll, du sollst, er soll, wir sollen, ihr sollt, sie sollen. Quando é a própria pessoa que fala a dar um conselho, o alemão usa normalmente a forma do Konjunktiv sollte (Du solltest mehr schlafen, Devias dormir mais), mas isso fica para outra lição.",
+          "A armadilha está na negação. Nicht dürfen quer dizer não poder, não ter autorização: é uma proibição. Kinder dürfen diesen Film nicht sehen. Nicht müssen quer dizer não ter de, não precisar de: não há obrigação, mas podes fazê-lo se quiseres. Am Sonntag musst du nicht arbeiten. Por isso, quando em português dizes que algo é proibido (não podes fumar aqui), em alemão usas nicht dürfen, nunca nicht müssen.",
+          "É por isso que o exemplo de contraste tem müssen com nicht: Am Sonntag musst du nicht arbeiten (ao domingo não tens de trabalhar, mas podes). Se a frase fosse Am Sonntag darfst du nicht arbeiten, significaria que é proibido trabalhar ao domingo."
+        ],
+        "examples": [
+          {
+            "id": "a2-sollen-duerfen-1",
+            "text": "Du sollst mehr Wasser trinken.",
+            "translation": "Deves beber mais água.",
+            "focus": "sollst",
+            "distractors": [
+              "sollt",
+              "soll",
+              "sollen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-sollen-duerfen-2",
+            "text": "Hier darf man nicht rauchen.",
+            "translation": "Aqui não se pode fumar.",
+            "focus": "darf",
+            "distractors": [
+              "dürfen",
+              "darfst",
+              "dürft"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-sollen-duerfen-3",
+            "text": "Darf ich das Fenster öffnen?",
+            "translation": "Posso abrir a janela?",
+            "focus": "Darf",
+            "distractors": [
+              "Darfst",
+              "Dürfen",
+              "Dürft"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-sollen-duerfen-4",
+            "text": "Der Arzt sagt, ich soll im Bett bleiben.",
+            "translation": "O médico diz que devo ficar na cama.",
+            "focus": "soll",
+            "distractors": [
+              "sollst",
+              "sollen",
+              "sollt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-sollen-duerfen-5",
+            "text": "Kinder dürfen diesen Film nicht sehen.",
+            "translation": "As crianças não podem ver este filme.",
+            "focus": "dürfen",
+            "distractors": [
+              "darf",
+              "dürft",
+              "darfst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-sollen-duerfen-6",
+            "text": "Am Sonntag musst du nicht arbeiten.",
+            "translation": "Ao domingo não tens de trabalhar.",
+            "focus": "musst",
+            "distractors": [
+              "muss",
+              "müssen",
+              "müsst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sollen",
+          "dürfen",
+          "müssen"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "Konjunktiv II para a cortesia e os desejos (würde, hätte, wäre, könnte)",
+      "lesson": {
+        "id": "a2-wuerde-polite",
+        "level": "a2",
+        "title": "Konjunktiv II para a cortesia e os desejos: würde, hätte, wäre, könnte",
+        "summary": "Os pedidos educados e os desejos exprimem-se com o Konjunktiv II: Könnten Sie mir helfen? Ich hätte gern einen Kaffee. Ich wäre gern am Meer. Funciona de forma parecida com o condicional português (podia, gostava).",
+        "pattern": [
+          "Könnten Sie / Könntest du / Würdest du ... bitte + infinitivo?",
+          "Ich hätte gern + acusativo. Ich wäre gern + lugar. Ich würde gern + infinitivo."
+        ],
+        "body": [
+          "O Konjunktiv II faz muitas das funções do condicional português e do imperfeito de cortesia (poderia ou podia, gostaria ou gostava, queria). No nível A2 precisas dele para duas coisas: pedidos educados e desejos. Em vez de Kannst du mir helfen? (Podes ajudar-me?) é mais educado dizer Könntest du mir helfen? (Podias ajudar-me?) ou Würdest du mir bitte helfen? (Ajudavas-me, por favor?). Com um desconhecido usas Sie, como o senhor ou a senhora: Könnten Sie mir bitte helfen? Num café ou numa loja diz-se Ich hätte gern einen Kaffee (Queria um café).",
+          "As formas mais importantes são hätte (de haben), wäre (de sein), könnte (de können) e würde (de werden). Todas têm trema, e as terminações são as mesmas do Präteritum: ich hätte, du hättest, er hätte, wir hätten, ihr hättet, sie hätten. Ao contrário do passado war, wäre tem -e nas formas de ich e de er/sie/es: ich wäre, er wäre (mas ich war, er war); depois du wär(e)st, wir wären. Para os outros verbos usa-se würde + infinitivo no fim: Wir würden gern nach Split fahren (Gostávamos de ir a Split). A palavra gern mostra que é um desejo, como gostava de.",
+          "Cuidado com o trema, porque sem ele tens o passado: hatte quer dizer tinha ou teve, hätte quer dizer teria; war quer dizer era ou estava, wäre quer dizer seria ou estaria; konnte quer dizer podia ou pôde, könnte quer dizer poderia. Se tirares os dois pontos, o significado muda. O ü e o ä não existem em português: diz ü com os lábios arredondados como para u, mas a língua na posição de i. Se o teu teclado não tiver ü nem ä, escreve ue ou ae (wuerde, haette).",
+          "O exemplo de contraste tem wurde sem trema: Letztes Jahr wurde Marko Vater. É o Präteritum de werden e quer dizer tornou-se (aqui: foi pai). Com würde a frase não faria sentido, porque descreve algo que aconteceu mesmo."
+        ],
+        "examples": [
+          {
+            "id": "a2-wuerde-polite-1",
+            "text": "Ich hätte gern einen Kaffee.",
+            "translation": "Queria um café, por favor.",
+            "focus": "hätte",
+            "distractors": [
+              "hättest",
+              "hätten",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wuerde-polite-2",
+            "text": "Könnten Sie mir bitte helfen?",
+            "translation": "Podia ajudar-me, por favor? (formal)",
+            "focus": "Könnten",
+            "distractors": [
+              "Könntest",
+              "Konnten",
+              "Könnte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-wuerde-polite-3",
+            "text": "Würdest du bitte das Fenster schließen?",
+            "translation": "Fechavas a janela, por favor?",
+            "focus": "Würdest",
+            "distractors": [
+              "Würde",
+              "Würden",
+              "Wurdest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-wuerde-polite-4",
+            "text": "Ich wäre jetzt gern am Meer.",
+            "translation": "Agora gostava de estar à beira-mar.",
+            "focus": "wäre",
+            "distractors": [
+              "war",
+              "wären",
+              "wärst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-wuerde-polite-5",
+            "text": "Wir würden gern nach Split fahren.",
+            "translation": "Gostávamos de ir a Split.",
+            "focus": "würden",
+            "distractors": [
+              "würde",
+              "wurden",
+              "würdet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-wuerde-polite-6",
+            "text": "Letztes Jahr wurde Marko Vater.",
+            "translation": "No ano passado, o Marko foi pai.",
+            "focus": "wurde",
+            "distractors": [
+              "würde",
+              "wurden",
+              "wird"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "werden",
+          "haben",
+          "sein",
+          "können"
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "O futuro com werden (e o presente com valor de futuro)",
+      "lesson": {
+        "id": "a2-futur",
+        "level": "a2",
+        "title": "O futuro com werden e o presente com valor de futuro",
+        "summary": "O futuro forma-se com werden e um infinitivo no fim: Ich werde dich anrufen. Quando o contexto já deixa claro que falas do futuro, em alemão usa-se normalmente o presente, tal como em português.",
+        "pattern": [
+          "werden (posição 2) + ... + infinitivo (no fim)",
+          "ich werde, du wirst, er wird, wir werden, ihr werdet, sie werden"
+        ],
+        "body": [
+          "O futuro (Futur I) forma-se com o verbo auxiliar werden mais um infinitivo. O futuro simples português é uma só palavra (telefonarei); o alemão precisa de duas, um pouco como ir + infinitivo (vou telefonar), mas com outra ordem: werden fica em segunda posição e o infinitivo vai para o fim da frase. Ich werde dich nächste Woche anrufen quer dizer Vou ligar-te na próxima semana. As formas de werden são irregulares: ich werde, du wirst, er wird, wir werden, ihr werdet, sie werden.",
+          "O futuro com werden usa-se para planos e promessas (Wir werden das Problem lösen), para previsões (Morgen wird es regnen) e para suposições, como o futuro português em Estará em casa. Mas, ao falar, usa-se muitíssimo o presente com valor de futuro, sobretudo quando uma palavra como morgen, nächste Woche ou im Sommer já indica o tempo: Ich fahre morgen nach Zagreb. O português faz o mesmo: Amanhã vou a Zagreb.",
+          "Um erro frequente é pôr o infinitivo logo a seguir a werden, como em vou ligar-te, e dizer Ich werde anrufen dich. Em alemão o infinitivo fica sempre no fim da oração principal: Ich werde dich anrufen. Além disso, werden sozinho, sem infinitivo, quer dizer tornar-se: Er wird Arzt quer dizer Vai ser médico (à letra, torna-se médico). E se sabes inglês, atenção: o alemão will é uma forma de wollen e quer dizer quer (Ich will quer dizer quero).",
+          "No exemplo de contraste o futuro é expresso com o presente: Ich fahre morgen nach Zagreb. Na frase não há werden, mas fala de amanhã, porque a palavra morgen indica o tempo. É a forma mais habitual de falar de planos."
+        ],
+        "examples": [
+          {
+            "id": "a2-futur-1",
+            "text": "Morgen wird es regnen.",
+            "translation": "Amanhã vai chover.",
+            "focus": "wird",
+            "distractors": [
+              "werden",
+              "wirst",
+              "werde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-futur-2",
+            "text": "Ich werde dich nächste Woche anrufen.",
+            "translation": "Vou ligar-te na próxima semana.",
+            "focus": "werde",
+            "distractors": [
+              "wird",
+              "werden",
+              "wirst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-futur-3",
+            "text": "Wirst du im Sommer nach Kroatien fahren?",
+            "translation": "Vais à Croácia no verão?",
+            "focus": "Wirst",
+            "distractors": [
+              "Wird",
+              "Werdet",
+              "Werde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-futur-4",
+            "text": "Wir werden das Problem lösen.",
+            "translation": "Vamos resolver o problema.",
+            "focus": "werden",
+            "distractors": [
+              "wird",
+              "werdet",
+              "wirst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-futur-5",
+            "text": "Nach dem Studium werden Ana und Luka heiraten.",
+            "translation": "Depois do curso, a Ana e o Luka vão casar-se.",
+            "focus": "werden",
+            "distractors": [
+              "wird",
+              "werdet",
+              "werde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-futur-6",
+            "text": "Ich fahre morgen nach Zagreb.",
+            "translation": "Amanhã vou a Zagreb.",
+            "focus": "fahre",
+            "distractors": [
+              "fahren",
+              "fährt",
+              "fährst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "werden"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "welcher, welche, welches e was für ein",
+      "lesson": {
+        "id": "a2-welcher",
+        "level": "a2",
+        "title": "welcher, welche, welches e was für ein",
+        "summary": "Welcher (qual, de um grupo) tem as mesmas terminações que o artigo der. Was für ein (que tipo de) pergunta pela espécie, e o seu ein muda como o artigo indefinido.",
+        "pattern": [
+          "welcher (m.) / welche (f., pl.) / welches (n.) + nome?",
+          "Was für ein / eine / einen + nome?"
+        ],
+        "body": [
+          "Welcher quer dizer que ou qual e pede uma escolha dentro de um grupo conhecido: Welcher Bus fährt zum Bahnhof? (Que autocarro vai para a estação?). Ao contrário de qual, que só muda no plural (quais), welcher muda a terminação conforme o género e o caso, tal como o artigo definido: der Bus dá welcher, die Farbe dá welche, das Buch dá welches. No acusativo masculino é welchen (Welchen Film möchtest du sehen?), no dativo welchem e welcher (In welchem Hotel wohnt ihr?) e no plural welche.",
+          "Was für ein quer dizer que tipo de ou que espécie de e pergunta pela espécie ou pelas características, não por uma escolha: Was für ein Auto hast du? Uma resposta poderia ser Einen kleinen VW. Repara que aqui für não funciona como preposição de acusativo, por isso o caso de ein depende da sua função na frase e não de für. Em Was für eine Wohnung sucht ihr? a palavra eine está no acusativo feminino porque Wohnung é o complemento direto. No plural tira-se o ein: Was für Bücher liest du?",
+          "Em português podes perguntar com que nos dois casos (Que carro tens?), mas em alemão tens de escolher: welcher se há opções concretas, was für ein se perguntas pelo tipo. Um erro típico é usar welche para todos os géneros ou esquecer o -en do acusativo masculino. Compara com o artigo: den Film, portanto welchen Film.",
+          "Os exemplos de contraste usam was für ein em vez de welcher. Welches Auto quer dizer qual destes carros, enquanto was für ein Auto quer dizer que tipo de carro. É por isso que a resposta a uma pergunta com was für ein tem muitas vezes um adjetivo."
+        ],
+        "examples": [
+          {
+            "id": "a2-welcher-1",
+            "text": "Welcher Bus fährt zum Bahnhof?",
+            "translation": "Que autocarro vai para a estação?",
+            "focus": "Welcher",
+            "distractors": [
+              "Welche",
+              "Welches",
+              "Welchen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-welcher-2",
+            "text": "Welche Farbe magst du?",
+            "translation": "De que cor gostas?",
+            "focus": "Welche",
+            "distractors": [
+              "Welcher",
+              "Welches",
+              "Welchen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-welcher-3",
+            "text": "Welches Buch liest du gerade?",
+            "translation": "Que livro estás a ler neste momento?",
+            "focus": "Welches",
+            "distractors": [
+              "Welcher",
+              "Welche",
+              "Welchen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-welcher-4",
+            "text": "Welchen Film möchtest du sehen?",
+            "translation": "Que filme queres ver?",
+            "focus": "Welchen",
+            "distractors": [
+              "Welcher",
+              "Welches",
+              "Welchem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-welcher-5",
+            "text": "In welchem Hotel wohnt ihr?",
+            "translation": "Em que hotel estão alojados?",
+            "focus": "welchem",
+            "distractors": [
+              "welchen",
+              "welcher",
+              "welches"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-welcher-6",
+            "text": "Was für ein Auto hast du?",
+            "translation": "Que tipo de carro tens?",
+            "focus": "ein",
+            "distractors": [
+              "einen",
+              "eine",
+              "einer"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-welcher-7",
+            "text": "Was für eine Wohnung sucht ihr?",
+            "translation": "Que tipo de apartamento estão a procurar?",
+            "focus": "eine",
+            "distractors": [
+              "einen",
+              "ein",
+              "einem"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "welcher",
+          "was",
+          "für"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "Pronomes indefinidos jemand, niemand, etwas, nichts, alle, viele",
+      "lesson": {
+        "id": "a2-indefinite-pronouns",
+        "level": "a2",
+        "title": "Pronomes indefinidos: jemand, niemand, etwas, nichts, alle, viele",
+        "summary": "Jemand (alguém), niemand (ninguém), etwas (algo), nichts (nada), alle (todos), viele (muitos). Ao contrário do português (Não há nada), em alemão não há dupla negação: basta uma palavra negativa.",
+        "pattern": [
+          "jemand / niemand + verbo na 3.ª pessoa do singular",
+          "alle / viele + verbo no plural; etwas / nichts nunca mudam"
+        ],
+        "body": [
+          "Jemand quer dizer alguém e niemand quer dizer ninguém. Os dois levam o verbo na terceira pessoa do singular: Ist jemand zu Hause? Niemand hat mich angerufen. No acusativo e no dativo podem ter terminação (jemanden, niemandem), mas na fala usam-se muitas vezes sem ela. Etwas quer dizer algo ou alguma coisa, e nichts quer dizer nada. Estas duas palavras nunca mudam: Hast du etwas zu trinken? Es gibt nichts zu essen.",
+          "Alle quer dizer todos e viele quer dizer muitos. São palavras no plural, por isso o verbo também vai para o plural: Alle sind schon da (Já cá estão todos). Também podem vir antes de um nome no plural: alle Kinder, viele Leute. O singular alles quer dizer tudo, e vieles quer dizer muitas coisas. Atenção: em português toda a gente leva o verbo no singular (toda a gente está cá), mas alle leva-o sempre no plural.",
+          "A grande diferença em relação ao português está na negação. Em português, quando a palavra negativa vem depois do verbo, junta-se não: Não me telefonou ninguém, Não há nada. Em alemão basta uma negação: Niemand hat mich nicht angerufen está errado, e não há nada diz-se Es gibt nichts, sem nicht. Niemand e nichts já tornam a frase negativa sozinhos.",
+          "O exemplo de contraste tem nicht e não nichts: Ich komme heute nicht. Nicht quer dizer não e nega um verbo ou a frase inteira (não venho), enquanto nichts é um pronome que quer dizer nada e ocupa o lugar de um nome, muitas vezes o de complemento direto: Ich esse nichts (Não como nada)."
+        ],
+        "examples": [
+          {
+            "id": "a2-indefinite-pronouns-1",
+            "text": "Ist jemand zu Hause?",
+            "translation": "Está alguém em casa?",
+            "focus": "jemand",
+            "distractors": [
+              "jemanden",
+              "alle",
+              "viele"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indefinite-pronouns-2",
+            "text": "Hast du etwas zu trinken?",
+            "translation": "Tens alguma coisa para beber?",
+            "focus": "etwas",
+            "distractors": [
+              "jemand",
+              "niemand",
+              "alle"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indefinite-pronouns-3",
+            "text": "Es gibt nichts zu essen.",
+            "translation": "Não há nada para comer.",
+            "focus": "nichts",
+            "distractors": [
+              "niemand",
+              "nicht",
+              "jemand"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indefinite-pronouns-4",
+            "text": "Niemand hat mich angerufen.",
+            "translation": "Ninguém me telefonou.",
+            "focus": "Niemand",
+            "distractors": [
+              "Niemanden",
+              "Nichts",
+              "Alle"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indefinite-pronouns-5",
+            "text": "Alle sind schon da.",
+            "translation": "Já cá estão todos.",
+            "focus": "Alle",
+            "distractors": [
+              "Jeder",
+              "Jemand",
+              "Niemand"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indefinite-pronouns-6",
+            "text": "Viele Leute wohnen in der Stadt.",
+            "translation": "Muitas pessoas vivem na cidade.",
+            "focus": "Viele",
+            "distractors": [
+              "Vieles",
+              "Jeder",
+              "Etwas"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indefinite-pronouns-7",
+            "text": "Ich komme heute nicht.",
+            "translation": "Hoje não venho.",
+            "focus": "nicht",
+            "distractors": [
+              "nichts",
+              "niemand",
+              "kein"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "jemand",
+          "niemand",
+          "etwas",
+          "nichts",
+          "alle",
+          "viel"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "O tempo com seit, vor e für (seit zwei Jahren, vor zwei Jahren)",
+      "lesson": {
+        "id": "a2-seit-vor",
+        "level": "a2",
+        "title": "O tempo com seit, vor e für: seit zwei Jahren, vor zwei Jahren",
+        "summary": "Seit (há, desde) + dativo para algo que ainda dura, com o verbo no presente. Vor (há) + dativo para algo já terminado. Für (durante, por) + acusativo para um período previsto.",
+        "pattern": [
+          "seit + dativo + presente: Ich wohne seit zwei Jahren hier.",
+          "vor + dativo + passado; für + acusativo: für eine Woche"
+        ],
+        "body": [
+          "Seit descreve algo que começou no passado e ainda continua. O alemão usa aqui o presente, tal como o português: Ich wohne seit zwei Jahren in Berlin quer dizer Vivo em Berlim há dois anos. Seit rege o dativo, por isso o plural leva um -n: seit zwei Jahren, seit drei Tagen, seit einer Woche. A pergunta é Seit wann ...? (Desde quando...? Há quanto tempo...?).",
+          "Vor com uma expressão de tempo quer dizer há e indica quando algo aconteceu. A ação está terminada, por isso o verbo vai para o Perfekt ou para o Präteritum: Vor drei Tagen hat Ivana mich besucht. Vor também rege o dativo: vor einer Stunde, vor zwei Jahren. Vem antes da expressão de tempo, como há em português: vor zwei Jahren, há dois anos.",
+          "Cuidado, porque o português usa há nos dois casos: vivo cá há dois anos é seit zwei Jahren (e continua), mas cheguei há dois anos é vor zwei Jahren (uma vez, já terminado). Um erro típico é traduzir só a palavra há e dizer vor quando a ação ainda continua. Outro erro é usar seit com o Perfekt: Ich habe seit zwei Jahren in Berlin gewohnt em vez de Ich wohne seit zwei Jahren in Berlin. Se a ação continua, usa o presente, como em português. E não uses für (durante, por) para algo que continua até hoje: isso é seit, não für.",
+          "O exemplo de contraste tem für: Wir fahren für eine Woche nach Wien. Für não marca um ponto de partida, mas quanto tempo algo vai durar, normalmente no futuro (vamos uma semana). Für rege o acusativo, por isso é eine Woche e não einer Woche."
+        ],
+        "examples": [
+          {
+            "id": "a2-seit-vor-1",
+            "text": "Ich wohne seit zwei Jahren in Berlin.",
+            "translation": "Vivo em Berlim há dois anos.",
+            "focus": "seit",
+            "distractors": [
+              "vor",
+              "für",
+              "ab"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-seit-vor-2",
+            "text": "Vor drei Tagen hat Ivana mich besucht.",
+            "translation": "A Ivana visitou-me há três dias.",
+            "focus": "Vor",
+            "distractors": [
+              "Seit",
+              "Für"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-seit-vor-3",
+            "text": "Seit wann lernst du Deutsch?",
+            "translation": "Há quanto tempo estás a aprender alemão?",
+            "focus": "Seit",
+            "distractors": [
+              "Vor",
+              "Vom"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-seit-vor-4",
+            "text": "Der Film hat vor einer Stunde begonnen.",
+            "translation": "O filme começou há uma hora.",
+            "focus": "vor",
+            "distractors": [
+              "seit",
+              "für"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-seit-vor-5",
+            "text": "Petra ist seit einer Woche im Urlaub.",
+            "translation": "A Petra está de férias há uma semana.",
+            "focus": "seit",
+            "distractors": [
+              "vor",
+              "für"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-seit-vor-6",
+            "text": "Wir fahren für eine Woche nach Wien.",
+            "translation": "Vamos uma semana a Viena.",
+            "focus": "für",
+            "distractors": [
+              "seit",
+              "vor"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "seit",
+          "vor",
+          "für"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "A posse: Annas Buch e das Buch von meinem Bruder",
+      "lesson": {
+        "id": "a2-genitive-names",
+        "level": "a2",
+        "title": "A posse: Annas Buch e das Buch von meinem Bruder",
+        "summary": "Com nomes próprios, o alemão mostra a posse com -s e sem apóstrofo: Annas Buch (o livro da Anna). Nos outros casos, na fala usa-se normalmente von + dativo, como de em português: das Auto von meinem Vater.",
+        "pattern": [
+          "nome + s + nome comum (sem artigo): Annas Buch, Markos Wohnung",
+          "artigo + nome + von + dativo: das Auto von meinem Vater"
+        ],
+        "body": [
+          "Quando o dono é uma pessoa com nome, o alemão junta -s ao nome e põe-no antes da coisa possuída: Annas Buch (o livro da Anna), Markos Wohnung, Lenas Bruder. A ordem é a inversa do português: primeiro quem possui, depois o que é possuído. A coisa possuída não leva artigo: diz-se Annas Buch, e não das Annas Buch (em português, o livro da Anna tem dois artigos). Na ortografia normal não há apóstrofo: Annas Buch, e não Anna's Buch como em inglês. Só quando o nome termina em s, ss, ß, z, tz ou x se escreve um apóstrofo em vez do -s: Jonas' Fahrrad.",
+          "Para todos os outros donos, na fala usa-se sobretudo von + dativo depois do nome, muito parecido com o de do português: das Auto von meinem Vater (o carro do meu pai), das Handy von meiner Schwester. Também funciona com nomes próprios: die Freundin von Luka. Na língua escrita existe ainda o genitivo (das Auto meines Vaters), que vais estudar a fundo num nível mais alto. (Handy parece inglês, mas é um falso anglicismo: em inglês não tem este sentido. Em alemão quer dizer telemóvel.)",
+          "Um erro frequente é esquecer que von rege sempre o dativo e dizer von mein Vater. Lembra-te: von meinem Vater, von meiner Mutter, von meinen Eltern. E não juntes -s a um nome comum: o carro do meu pai é das Auto von meinem Vater (ou, por escrito, das Auto meines Vaters), nunca mein Vaters Auto.",
+          "No exemplo de contraste o dono não é um nome próprio, mas um nome comum com possessivo: Das ist das Auto von meinem Vater. Aqui não podes juntar -s como com um nome próprio; usas von e o dativo meinem."
+        ],
+        "examples": [
+          {
+            "id": "a2-genitive-names-1",
+            "text": "Das ist Annas Buch.",
+            "translation": "Este é o livro da Anna.",
+            "focus": "Annas",
+            "distractors": [
+              "Anna",
+              "Annes",
+              "Annen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-genitive-names-2",
+            "text": "Markos Wohnung ist sehr groß.",
+            "translation": "O apartamento do Marko é muito grande.",
+            "focus": "Markos",
+            "distractors": [
+              "Marko",
+              "Markoes",
+              "Markon"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-genitive-names-3",
+            "text": "Wo ist Ivanas Tasche?",
+            "translation": "Onde está a mala da Ivana?",
+            "focus": "Ivanas",
+            "distractors": [
+              "Ivana",
+              "Ivanes",
+              "Ivanen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-genitive-names-4",
+            "text": "Das ist das Auto von meinem Vater.",
+            "translation": "Este é o carro do meu pai.",
+            "focus": "meinem",
+            "distractors": [
+              "meinen",
+              "meines",
+              "mein"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-genitive-names-5",
+            "text": "Hier ist das Handy von meiner Schwester.",
+            "translation": "Aqui está o telemóvel da minha irmã.",
+            "focus": "meiner",
+            "distractors": [
+              "meine",
+              "meinem",
+              "meinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-genitive-names-6",
+            "text": "Die Freundin von Luka kommt aus Split.",
+            "translation": "A namorada do Luka é de Split.",
+            "focus": "von",
+            "distractors": [
+              "aus",
+              "zum",
+              "der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "von"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "Conectores com inversão: deshalb, trotzdem, dann, danach",
+      "lesson": {
+        "id": "a2-deshalb-trotzdem",
+        "level": "a2",
+        "title": "deshalb, trotzdem, dann, danach: o verbo vem logo a seguir",
+        "summary": "Quando deshalb (por isso), trotzdem (mesmo assim), dann (depois, então) ou danach (a seguir) abrem uma oração, ocupam a primeira posição; por isso o verbo vem logo a seguir e o sujeito vem depois do verbo.",
+        "pattern": [
+          "..., deshalb / trotzdem + verbo + sujeito + ...",
+          "Dann / Danach + verbo + sujeito + ..."
+        ],
+        "body": [
+          "As palavras deshalb (por isso, portanto), trotzdem (mesmo assim, ainda assim), dann (depois, então) e danach (a seguir, depois disso) ligam duas orações, mas gramaticalmente não são conjunções: são advérbios. Por isso, quando uma delas abre a oração, ocupa a primeira posição, e o verbo tem de vir em segundo lugar, logo a seguir. O sujeito passa para depois do verbo: Ich bin müde, deshalb gehe ich ins Bett. Es regnet, trotzdem fahren wir ans Meer.",
+          "É a mesma regra de Heute lerne ich: quando a primeira posição é ocupada por algo que não é o sujeito, vem o verbo e depois o sujeito (a isto chama-se inversão). O resto da frase fica no seu lugar, e o particípio ou o infinitivo vai para o fim: Luka hat viel gelernt, deshalb hat er die Prüfung bestanden.",
+          "Em português a ordem é livre (por isso eu vou, por isso vou eu) e, além disso, o sujeito pode ficar subentendido. Em alemão, deshalb ich gehe está errado, e também não podes tirar o sujeito: deshalb gehe ins Bett está mal. Quando deshalb, trotzdem, dann ou danach vêm em primeiro lugar, o verbo vem sempre logo a seguir, e depois o sujeito. Também podem ficar depois do verbo, como outros advérbios: Ich bin müde, ich gehe deshalb ins Bett.",
+          "O exemplo de contraste tem denn: Ich bleibe zu Hause, denn ich bin krank. Denn (porque, pois) é uma verdadeira conjunção, que fica fora da oração e não muda a ordem: primeiro o sujeito e depois o verbo, como numa frase afirmativa normal. O mesmo acontece com und, aber, oder e sondern."
+        ],
+        "examples": [
+          {
+            "id": "a2-deshalb-trotzdem-1",
+            "text": "Ich bin müde, deshalb gehe ich ins Bett.",
+            "translation": "Estou cansado, por isso vou para a cama.",
+            "focus": "gehe ich",
+            "distractors": [
+              "ich gehe",
+              "gehen ich",
+              "ich gehen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-deshalb-trotzdem-2",
+            "text": "Es regnet, trotzdem fahren wir ans Meer.",
+            "translation": "Está a chover, mas mesmo assim vamos à praia.",
+            "focus": "fahren wir",
+            "distractors": [
+              "wir fahren",
+              "fährt wir",
+              "wir fährt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-deshalb-trotzdem-3",
+            "text": "Zuerst essen wir, dann gehen wir ins Kino.",
+            "translation": "Primeiro comemos, depois vamos ao cinema.",
+            "focus": "gehen wir",
+            "distractors": [
+              "wir gehen",
+              "wir geht",
+              "geht wir"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-deshalb-trotzdem-4",
+            "text": "Luka hat viel gelernt, deshalb hat er die Prüfung bestanden.",
+            "translation": "O Luka estudou muito, por isso passou no exame.",
+            "focus": "hat er",
+            "distractors": [
+              "er hat",
+              "er haben",
+              "haben er"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-deshalb-trotzdem-5",
+            "text": "Danach trinken wir einen Kaffee.",
+            "translation": "A seguir tomamos um café.",
+            "focus": "trinken wir",
+            "distractors": [
+              "wir trinken",
+              "trinkt wir",
+              "wir trinkt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-deshalb-trotzdem-6",
+            "text": "Ich bleibe zu Hause, denn ich bin krank.",
+            "translation": "Fico em casa, porque estou doente.",
+            "focus": "ich bin",
+            "distractors": [
+              "bin ich",
+              "ich sind",
+              "sind ich"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "deshalb",
+          "trotzdem",
+          "dann",
+          "danach"
+        ]
+      }
+    },
+    {
+      "row": 27,
+      "label": "Ordem dos complementos: tempo, causa, modo, lugar (temporal, kausal, modal, lokal)",
+      "lesson": {
+        "id": "a2-tekamolo",
+        "level": "a2",
+        "title": "Ordem dos complementos: tempo, causa, modo, lugar (te-ka-mo-lo)",
+        "summary": "Quando uma frase tem vários complementos circunstanciais, o alemão costuma pô-los por esta ordem: quando, porquê, como, onde ou para onde. A regra memoriza-se como te-ka-mo-lo.",
+        "pattern": [
+          "temporal (wann?) + kausal (warum?) + modal (wie?) + lokal (wo? wohin?)",
+          "Ich fahre morgen wegen der Arbeit mit dem Zug nach Wien."
+        ],
+        "body": [
+          "Os complementos circunstanciais são as partes da frase que dizem quando, porquê, como ou onde algo acontece. O alemão tem para eles uma ordem habitual e neutra. Memoriza-a como te-ka-mo-lo: primeiro o tempo (temporal, wann?, quando), depois a causa (kausal, warum?, porquê), a seguir o modo (modal, wie? womit?, como, com quê) e por fim o lugar ou a direção (lokal, wo? wohin?, onde, para onde). Por exemplo: Ana bleibt heute wegen ihrer Erkältung zu Hause. Ich fahre morgen mit dem Zug nach Wien.",
+          "O mais importante da regra no nível A2 é que o tempo vem antes do lugar: Wir gehen heute ins Kino, e não Wir gehen ins Kino heute. O lugar ou a direção, sobretudo com verbos de movimento (fahren, gehen, kommen), fica o mais perto possível do fim da frase, porque está muito ligado ao verbo. É raro aparecerem os quatro tipos numa frase, mas dois ou três são frequentes.",
+          "Em português a ordem é bastante livre, e é muito normal dizer Vamos ao cinema hoje, com o lugar antes do tempo. Por isso, quem fala português põe muitas vezes também em alemão o lugar primeiro. Repara ainda nas preposições destas expressões: ins Kino, zum Bäcker, in Graz, mit dem Zug. Te-ka-mo-lo é a ordem básica; podes mudar um elemento de lugar para o destacar, mas esta é a versão neutra.",
+          "No exemplo de contraste a expressão de tempo está na primeira posição: Am Montag fahre ich mit dem Bus zur Arbeit. O verbo continua em segunda posição, o sujeito vem depois dele e os outros complementos mantêm a ordem te-ka-mo-lo: primeiro o modo e depois o lugar."
+        ],
+        "examples": [
+          {
+            "id": "a2-tekamolo-1",
+            "text": "Wir gehen heute ins Kino.",
+            "translation": "Hoje vamos ao cinema.",
+            "focus": "ins",
+            "distractors": [
+              "im",
+              "in",
+              "am"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-tekamolo-2",
+            "text": "Ich wohne jetzt in Graz.",
+            "translation": "Agora vivo em Graz.",
+            "focus": "in",
+            "distractors": [
+              "nach",
+              "zu",
+              "im"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-tekamolo-3",
+            "text": "Ich fahre morgen mit dem Zug nach Wien.",
+            "translation": "Amanhã vou de comboio a Viena.",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "der",
+              "das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-tekamolo-4",
+            "text": "Ana bleibt heute wegen ihrer Erkältung zu Hause.",
+            "translation": "Hoje a Ana fica em casa por causa da constipação.",
+            "focus": "wegen",
+            "distractors": [
+              "weil",
+              "deshalb",
+              "denn"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-tekamolo-5",
+            "text": "Lena geht jeden Morgen schnell zum Bäcker.",
+            "translation": "Todas as manhãs a Lena vai num instante à padaria.",
+            "focus": "zum",
+            "distractors": [
+              "zur",
+              "nach",
+              "im"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-tekamolo-6",
+            "text": "Am Montag fahre ich mit dem Bus zur Arbeit.",
+            "translation": "Na segunda-feira vou de autocarro para o trabalho.",
+            "focus": "fahre ich",
+            "distractors": [
+              "ich fahre",
+              "fahren ich",
+              "ich fahren"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ]
+      }
+    },
+    {
+      "row": 28,
+      "label": "Perfekt dos verbos separáveis e inseparáveis (aufgestanden, verstanden, eingekauft)",
+      "lesson": {
+        "id": "a2-partizip-separable",
+        "level": "a2",
+        "title": "Perfekt dos verbos separáveis e inseparáveis: aufgestanden, verstanden, eingekauft",
+        "summary": "Nos verbos separáveis, o ge- fica entre o prefixo e a raiz: aufgestanden, eingekauft. Os inseparáveis (be-, ver-, er-, ge-, ent-, emp-, zer-, miss-) não levam ge-: verstanden, bezahlt.",
+        "pattern": [
+          "separáveis: prefixo + ge + raiz: auf-ge-standen, ein-ge-kauft, an-ge-rufen",
+          "inseparáveis: sem ge-: verstanden, bezahlt, bekommen"
+        ],
+        "body": [
+          "Os verbos separáveis (trennbare Verben), como aufstehen (levantar-se), einkaufen (fazer compras), ankommen (chegar) e anrufen (telefonar), separam o prefixo no presente e mandam-no para o fim da frase. No particípio passado (Partizip II) o prefixo fica à frente e o ge- mete-se entre o prefixo e o resto do verbo: aufstehen dá aufgestanden, einkaufen dá eingekauft, ankommen dá angekommen, anrufen dá angerufen. O resto do particípio forma-se como no verbo de base: stehen, gestanden, portanto aufgestanden.",
+          "Os verbos inseparáveis têm os prefixos be-, ver-, er-, ge-, ent-, emp-, zer- e miss-. Estes prefixos nunca se separam e normalmente não são acentuados (miss- é a exceção e muitas vezes é acentuado). O seu particípio não leva ge-: verstehen dá verstanden, bezahlen dá bezahlt, bekommen (receber) dá bekommen. Para o verbo auxiliar valem as regras de sempre: os verbos de movimento e de mudança de estado levam sein (Ich bin aufgestanden, Der Zug ist angekommen), os outros levam haben (Wir haben eingekauft). Nos tempos compostos o português usa sempre ter (tinha chegado, tinha-me levantado), por isso aqui tens de olhar para o verbo.",
+          "Os erros típicos são geaufstanden, com ge- no início, e geverstanden, com um ge- que não pertence lá. O acento ajuda: os verbos separáveis são acentuados no prefixo (AUFstehen) e os inseparáveis na raiz (verSTEhen).",
+          "Os exemplos de contraste usam os verbos inseparáveis verstehen e bezahlen. Verstanden tem a mesma raiz que aufgestanden, mas, como ver- é um prefixo inseparável, não se junta ge- nenhum. Compara: aufgestanden, mas verstanden."
+        ],
+        "examples": [
+          {
+            "id": "a2-partizip-separable-1",
+            "text": "Ich bin heute um sechs Uhr aufgestanden.",
+            "translation": "Hoje levantei-me às seis.",
+            "focus": "aufgestanden",
+            "distractors": [
+              "geaufstanden",
+              "aufgesteht",
+              "aufstanden"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-partizip-separable-2",
+            "text": "Hast du alles verstanden?",
+            "translation": "Percebeste tudo?",
+            "focus": "verstanden",
+            "distractors": [
+              "geverstanden",
+              "verstehen",
+              "verstandet"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-partizip-separable-3",
+            "text": "Wir haben im Supermarkt eingekauft.",
+            "translation": "Fizemos as compras no supermercado.",
+            "focus": "eingekauft",
+            "distractors": [
+              "geeinkauft",
+              "eingekaufen",
+              "einkauft"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-partizip-separable-4",
+            "text": "Der Zug ist pünktlich angekommen.",
+            "translation": "O comboio chegou a horas.",
+            "focus": "angekommen",
+            "distractors": [
+              "geankommen",
+              "angekommt",
+              "ankommen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-partizip-separable-5",
+            "text": "Wer hat das Essen bezahlt?",
+            "translation": "Quem pagou a refeição?",
+            "focus": "bezahlt",
+            "distractors": [
+              "gebezahlt",
+              "bezahlen",
+              "bezahlte"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-partizip-separable-6",
+            "text": "Mein Bruder hat mich gestern angerufen.",
+            "translation": "O meu irmão telefonou-me ontem.",
+            "focus": "angerufen",
+            "distractors": [
+              "geanrufen",
+              "angeruft",
+              "anrufen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "aufstehen",
+          "verstehen",
+          "einkaufen",
+          "ankommen",
+          "bezahlen",
+          "anrufen"
+        ]
+      }
+    },
+    {
+      "row": 29,
+      "label": "dieser, jeder, alle (demonstrativos e quantificadores)",
+      "lesson": {
+        "id": "a2-dieser-jeder",
+        "level": "a2",
+        "title": "dieser, jeder, alle",
+        "summary": "Dieser (este) e jeder (cada) têm as mesmas terminações que o artigo der: dieser Rock, diese Jacke, dieses Kleid. Jeder só se usa no singular; para o plural usa-se alle.",
+        "pattern": [
+          "dieser / diese / dieses (como der / die / das), acusativo masculino diesen",
+          "jeder / jede / jedes + singular; alle + plural"
+        ],
+        "body": [
+          "Dieser quer dizer este ou esta e aponta para algo concreto. Tal como o demonstrativo português, concorda com o nome, e as suas terminações são as do artigo definido: der Rock dá dieser Rock, die Jacke dá diese Jacke, das Kleid dá dieses Kleid. Como o artigo, muda também conforme o caso: o acusativo masculino é diesen (Ich nehme diesen Rock), o dativo é diesem ou dieser e o plural é diese (estes, estas).",
+          "Jeder quer dizer cada e tem as mesmas terminações: jeder Tag, jede Woche, jedes Jahr, com jeden no acusativo masculino (Jeden Tag fahre ich mit dem Rad). Jeder não tem plural: para dizer todos, usa alle com um nome no plural: alle Kinder, alle Leute. Um adjetivo depois de dieser, jeder e alle leva as mesmas terminações que depois de der (dieser neue Rock, alle neuen Bücher).",
+          "O difícil é o género, que muitas vezes não coincide com o português. Esta saia é dieser Rock (masculino), este vestido é dieses Kleid (neutro) e este casaco é diese Jacke (feminino). Repara também que, onde o português diz todos os dias, no plural, o alemão diz jeden Tag, no singular. Uma expressão de tempo com jeder e sem preposição fica no acusativo: jeden Tag (todos os dias), jeden Morgen (todas as manhãs).",
+          "No exemplo de contraste, repara no verbo: Jeder Schüler hat ein Heft. Jeder quer dizer cada um, por isso o verbo fica no singular (hat), tal como em português cada aluno tem. Com alle o verbo vai para o plural: Alle Schüler haben ein Heft."
+        ],
+        "examples": [
+          {
+            "id": "a2-dieser-jeder-1",
+            "text": "Dieser Rock ist zu teuer.",
+            "translation": "Esta saia é demasiado cara.",
+            "focus": "Dieser",
+            "distractors": [
+              "Diese",
+              "Dieses",
+              "Diesen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dieser-jeder-2",
+            "text": "Ich nehme diese Jacke.",
+            "translation": "Levo este casaco.",
+            "focus": "diese",
+            "distractors": [
+              "dieser",
+              "dieses",
+              "diesen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dieser-jeder-3",
+            "text": "Jeden Tag fahre ich mit dem Rad.",
+            "translation": "Todos os dias ando de bicicleta.",
+            "focus": "Jeden",
+            "distractors": [
+              "Jeder",
+              "Jedes",
+              "Jedem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dieser-jeder-4",
+            "text": "Jedes Kind bekommt ein Geschenk.",
+            "translation": "Cada criança recebe um presente.",
+            "focus": "Jedes",
+            "distractors": [
+              "Jeder",
+              "Jede",
+              "Jeden"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dieser-jeder-5",
+            "text": "Alle Kinder spielen im Garten.",
+            "translation": "Todas as crianças estão a brincar no jardim.",
+            "focus": "Alle",
+            "distractors": [
+              "Jedes",
+              "Jeder",
+              "Alles"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dieser-jeder-6",
+            "text": "Jeder Schüler hat ein Heft.",
+            "translation": "Cada aluno tem um caderno.",
+            "focus": "hat",
+            "distractors": [
+              "haben",
+              "habt",
+              "hast"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "dieser",
+          "jeder",
+          "alle"
+        ]
+      }
+    },
+    {
+      "row": 30,
+      "label": "Adjetivos sem artigo (kalter Kaffee, frisches Brot, mit kaltem Wasser)",
+      "lesson": {
+        "id": "a2-adj-no-article",
+        "level": "a2",
+        "title": "Adjetivos sem artigo: kalter Kaffee, frisches Brot, mit kaltem Wasser",
+        "summary": "Quando não há artigo antes do adjetivo, o adjetivo leva a terminação que o artigo teria: der dá kalter, das dá frisches, dem dá kaltem.",
+        "pattern": [
+          "adjetivo + terminação do artigo: kalter Kaffee (der), kalte Milch (die), frisches Brot (das)",
+          "dativo m. e n.: adjetivo-em (mit kaltem Wasser); plural: deutsche Autos"
+        ],
+        "body": [
+          "Sem artigo não há nenhuma palavra que mostre o género e o caso, por isso é o adjetivo que faz esse trabalho. A sua terminação é então quase igual à última letra do artigo definido: der Kaffee, portanto kalter Kaffee; die Milch, portanto kalte Milch; das Brot, portanto frisches Brot; den Fisch, portanto frischen Fisch; dem Wasser, portanto mit kaltem Wasser. No plural é deutsche Autos (como die Autos), e no dativo plural mit deutschen Autos.",
+          "Os adjetivos sem artigo são frequentes com nomes não contáveis (Kaffee, Milch, Wasser, Brot), com plurais sem artigo (deutsche Autos, frische Eier) e em ementas e anúncios. Muitas vezes são os mesmos casos em que o português também não usa artigo: café frio, pão fresco. Atenção ao género: a água é feminina em português, mas das Wasser é neutro, e por isso diz-se kaltes Wasser, mit kaltem Wasser. A única exceção a aprender é o genitivo masculino e neutro, mas neste nível quase não vais precisar dele.",
+          "Um erro frequente é pôr -en em todo o lado, porque soa familiar de tantas expressões, e dizer mit kalten Wasser. Em alemão padrão isto está errado: o artigo do dativo neutro é dem, por isso o adjetivo é kaltem. Um truque rápido ajuda: imagina o artigo e copia a sua terminação para o adjetivo.",
+          "No exemplo de contraste há um artigo definido antes do adjetivo: Der kalte Kaffee steht auf dem Tisch. O artigo der já mostra que o nome é masculino, por isso o adjetivo só leva -e. Compara: kalter Kaffee, mas der kalte Kaffee."
+        ],
+        "examples": [
+          {
+            "id": "a2-adj-no-article-1",
+            "text": "Kalter Kaffee schmeckt nicht gut.",
+            "translation": "Café frio não sabe bem.",
+            "focus": "Kalter",
+            "distractors": [
+              "Kalte",
+              "Kaltes",
+              "Kalten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-no-article-2",
+            "text": "Wir kaufen frisches Brot.",
+            "translation": "Vamos comprar pão fresco.",
+            "focus": "frisches",
+            "distractors": [
+              "frische",
+              "frischer",
+              "frischen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-no-article-3",
+            "text": "Ich trinke gern kalte Milch.",
+            "translation": "Gosto de beber leite frio.",
+            "focus": "kalte",
+            "distractors": [
+              "kalter",
+              "kaltes",
+              "kalten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-adj-no-article-4",
+            "text": "Wasch das Obst mit kaltem Wasser!",
+            "translation": "Lava a fruta com água fria!",
+            "focus": "kaltem",
+            "distractors": [
+              "kalten",
+              "kaltes",
+              "kalter"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-no-article-5",
+            "text": "Deutsche Autos sind teuer.",
+            "translation": "Os carros alemães são caros.",
+            "focus": "Deutsche",
+            "distractors": [
+              "Deutschen",
+              "Deutscher",
+              "Deutsches"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-no-article-6",
+            "text": "Ich esse gern frischen Fisch.",
+            "translation": "Gosto de comer peixe fresco.",
+            "focus": "frischen",
+            "distractors": [
+              "frischer",
+              "frisches",
+              "frischem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a2-adj-no-article-7",
+            "text": "Der kalte Kaffee steht auf dem Tisch.",
+            "translation": "O café frio está em cima da mesa.",
+            "focus": "kalte",
+            "distractors": [
+              "kalter",
+              "kalten",
+              "kaltes"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

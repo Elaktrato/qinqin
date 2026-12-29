@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "reader/word-states",
- "threshold": 80,
+ "threshold": 52,
  "_doc": "familiarity of a match by its first candidate (entries[0]). scores: entry -> best cardScore of its reviewed live vocab cards; carded: entries with a live vocab card (reviewed or not); marks: live known:<entryId> rows of the workspace. Other card kinds never enter scores or carded. rowCases: parseKnownMark(key, data) -> entry id or null.",
  "cases": [
   {

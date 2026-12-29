@@ -113,7 +113,7 @@ Adds a `notice` column to dictionaries, frequency packs and level schemes, empty
 
 ### The learner time zone (study day)
 
-The release that introduced each account's time zone recomputes XP totals and best streaks from the review log with local days instead of UTC dates, so they can change once by a few points or days; the upgrade day may record one extra `session` event. The first time a user signs in afterwards the web app sends the browser's zone as the default, and that first zone applies to the whole history ([Settings tour](Settings-tour#study)).
+The release that introduced each account's time zone recomputes XP totals and best streaks from the review log with local days instead of UTC dates, so they can change once by a few points or days; the upgrade day may record one extra `session` event. The first time a user signs in afterwards the web app sends the browser's zone as the default, and that first zone applies to the whole history ([Settings tour](Settings-tour#daily-study)).
 
 ### Migrations 018 to 023 (workspaces and the reader)
 

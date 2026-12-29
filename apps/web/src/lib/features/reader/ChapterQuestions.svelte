@@ -2,6 +2,7 @@
 	// The built-in questions of a graded text's chapter (stories read aloud, docs/contracts/graded/README.md): asked
 	// after the learner has read or heard the chapter (listen first), in the text's language with an English meaning on
 	// tap, each graded on the device when an option is picked. Nothing is sent or stored; Try again clears the picks.
+	// An English text's questions are already in English: no "Show in English".
 	//
 	// API: <ChapterQuestions questions textLang bind:heading />
 	import { tick } from 'svelte';
@@ -24,6 +25,8 @@
 
 	/** The language of the meanings: the text files write them in English only (docs/contracts/graded/). */
 	const MEANING_LANG = 'en';
+	/** The text is English, so its meanings repeat it. */
+	const english = $derived(textLang.toLowerCase().split('-')[0] === MEANING_LANG);
 
 	/** Per question (by index): the option picked, and whether the English meanings show; none before a pick. */
 	let picked = $state<Record<number, number>>({});
@@ -44,14 +47,16 @@
 		{#each questions as q, i (i)}
 			<li>
 				<p class="question" lang={textLang}>{q.question}</p>
-				<button
-					type="button"
-					class="link"
-					aria-expanded={shown[i] === true}
-					onclick={() => (shown[i] = !shown[i])}
-				>
-					{shown[i] ? t('reader.questions.hideEnglish') : t('reader.questions.showEnglish')}
-				</button>
+				{#if !english}
+					<button
+						type="button"
+						class="link"
+						aria-expanded={shown[i] === true}
+						onclick={() => (shown[i] = !shown[i])}
+					>
+						{shown[i] ? t('reader.questions.hideEnglish') : t('reader.questions.showEnglish')}
+					</button>
+				{/if}
 				{#if shown[i]}<p class="meaning" lang={MEANING_LANG}>{q.meaning}</p>{/if}
 				<div class="options" role="group" aria-label={t('reader.comprehension.options')}>
 					{#each q.options as option, o (o)}

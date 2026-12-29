@@ -1,0 +1,1477 @@
+{
+  "level": {
+    "id": "b2"
+  },
+  "rows": [
+    {
+      "row": 10,
+      "label": "強調：I do like it",
+      "lesson": {
+        "id": "b2-emphasis",
+        "level": "b2",
+        "title": "英語の強調表現：I do like it、the very same day、the manager himself",
+        "summary": "肯定文で動詞の原形の前に強く発音するdo、does、didを置くと、意味が強まります：I do like it。ほかにもthe very（まさにその）、-self形の代名詞（the manager himself）、疑問文のever（Why ever...?）、否定のあとのat allやwhatsoeverがあります。",
+        "pattern": [
+          "do / does / did（強く発音）+ 動詞の原形：I do like it. She did call.",
+          "the very + 名詞、名詞 + himself, herself...：the very same day, the manager himself",
+          "Why ever...? – not ... at all – no + 名詞 + whatsoever"
+        ],
+        "body": [
+          "日本語では「本当に」「ちゃんと」「～よ」「～ってば」などで気持ちを強めますが、英語には強調のdo（emphatic do）という独自の方法があります。現在形か過去形の肯定文で、動詞の原形の前にdo、does、didを置き、話すときにそこを強く発音します：I do like your new flat（新しい部屋、本当に気に入ったよ）、He does work hard（彼は本当によく働くんですよ）、She did call（彼女はちゃんと電話してきましたよ）。疑問文や否定文と同じく、後ろの動詞はいつも原形です：She did callが正しく、she did calledではありません。he does workが正しく、he does worksではありません。強調のdoは、相手の言うことを打ち消すとき、何かを強く言い切るとき、または一部を認めたうえで別の点を強調するときによく使います：I don't eat much meat, but I do like chicken（肉はあまり食べないけれど、鶏肉は好きなんです）。",
+          "文にすでに助動詞やbe動詞があるときは、doは要りません。その語をそのまま強く発音し、短縮形にはしません。You haven't finished yet（まだ終わっていないでしょう）と言われたら、haveを強く読んでI have finished（ちゃんと終わったよ）と答えます。同じようにI can swim（泳げるってば）、It is true（本当なんだってば）と言います。書き言葉では強調が見えないので、助動詞を斜体にすることもあります。",
+          "そのほかの方法：名詞の前のthe veryは「まさにその」「よりによって」という意味です：on the very day we moved house（ちょうど引っ越しをしたその日に）、the very same day（まさに同じ日に、その日のうちに）。名詞のすぐ後ろや文末に置いた-self形の代名詞（再帰代名詞）は「自分で」「本人が」という意味になります：The manager himself came to apologise（責任者本人が謝りに来ました）、I made it myself（自分で作りました）。代名詞は人称に合わせます：himself、herself、itself、themselves。疑問詞の後ろのeverは驚きやいら立ちを表し、日本語の「一体」に当たります：Why ever did you tell her?（一体どうして彼女に話したの？）。否定のあとではat all（まったく）と、さらに強くやや改まったwhatsoever（少しも、一切）が意味を強めます：I didn't enjoy it at all（まったく楽しめませんでした）、There is no reason whatsoever to worry（心配する理由はまったくありません）。whatsoeverはno／any + 名詞の後ろ（no reason whatsoever、not any reason whatsoever）か、nothing、noneの後ろに置きます。"
+        ],
+        "examples": [
+          {
+            "id": "b2-emphasis-1",
+            "text": "I do like your new flat.",
+            "translation": "新しい部屋、本当に気に入ったよ。",
+            "focus": "do like",
+            "distractors": [
+              "does like",
+              "am like",
+              "like do"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-emphasis-2",
+            "text": "She did call – she left a message.",
+            "translation": "彼女はちゃんと電話してきましたよ。メッセージを残していきました。",
+            "focus": "did call",
+            "distractors": [
+              "did called",
+              "does called",
+              "has call"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-emphasis-3",
+            "text": "A: You haven't finished yet. B: I have finished – look!",
+            "translation": "A：まだ終わってないでしょ。B：終わったってば、ほら！",
+            "focus": "have finished",
+            "distractors": [
+              "do finished",
+              "did finished",
+              "do finish"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-emphasis-4",
+            "text": "I don't eat much meat, but I do like chicken.",
+            "translation": "肉はあまり食べないけど、鶏肉は好きなんです。",
+            "focus": "do like",
+            "distractors": [
+              "like do",
+              "am liking",
+              "do likes"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-emphasis-5",
+            "text": "It happened on the very day we moved house.",
+            "translation": "それは、ちょうど私たちが引っ越したその日に起きました。",
+            "focus": "very",
+            "distractors": [
+              "much",
+              "most",
+              "too"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-emphasis-6",
+            "text": "The manager himself came to apologise.",
+            "translation": "責任者本人が謝りに来ました。",
+            "focus": "himself",
+            "distractors": [
+              "him",
+              "his",
+              "itself"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-emphasis-7",
+            "text": "Why ever did you tell her?",
+            "translation": "一体どうして彼女に話したの？",
+            "focus": "ever",
+            "distractors": [
+              "never",
+              "always",
+              "once"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-emphasis-8",
+            "text": "There is no reason whatsoever to worry.",
+            "translation": "心配する理由はまったくありません。",
+            "focus": "whatsoever",
+            "distractors": [
+              "something",
+              "somewhat",
+              "whoever"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "do",
+          "very",
+          "himself",
+          "myself",
+          "ever",
+          "whatsoever"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "総称の冠詞：The tiger、the rich",
+      "lesson": {
+        "id": "b2-articles-generic",
+        "level": "b2",
+        "title": "一般的に言うときの冠詞：the tiger、the rich、history、twice a day",
+        "summary": "種類全体について言うときは、ふつう冠詞なしの複数形（Tigers are...）、改まった文ではthe + 単数形（The tiger is...）を使います。the + 形容詞は人々の集団を表し、動詞は複数扱いです（the rich are）。抽象名詞は一般的な意味では冠詞なし、限定されるとtheがつきます。a/anは「～につき」：twice a day。",
+        "pattern": [
+          "冠詞なしの複数形、またはthe + 単数形：Tigers are in danger. The tiger is in danger.",
+          "the + 形容詞（人々の集団）+ 複数扱いの動詞：The rich are getting richer.",
+          "history（一般）、the history of Croatia（限定）；twice a day, 70 miles an hour"
+        ],
+        "body": [
+          "日本語には冠詞がなく、「虎は美しい動物です」の「虎」が1頭なのか種類全体なのかは文脈で決まります。英語ではそれを形で示します。種類全体について言うときは、ふつう冠詞なしの複数形を使います：Tigers are beautiful animals（虎は美しい動物です）。説明文などの改まった文では、the + 単数形で種類全体を表すこともあります：The tiger is in danger of extinction（虎は絶滅の危機にあります）。発明品や楽器も同じです：Who invented the telephone?（電話を発明したのは誰ですか？）、She plays the piano（彼女はピアノを弾きます）。楽器はイギリス英語ではplay the pianoと言います（アメリカ英語ではplay pianoも聞かれます）。冠詞のない単数形は間違いです：Tiger is in dangerとは言えません。英語では、数えられる名詞の単数形には、by carやgo to bedのような決まった言い方を除き、必ずa、the、myなどが必要です。",
+          "the + 形容詞は人々の集団を表します：the rich（お金持ちの人たち）、the poor（貧しい人たち）、the unemployed（失業者）、the elderly（お年寄り）。形容詞には複数の-sをつけず、動詞は複数扱いです：The rich are getting richer（お金持ちはますます豊かになっています）。1人を指すときは名詞が必要です：an unemployed manが正しく、an unemployedとは言いません。-sh、-ch、-eseで終わる国民名の多くも同じ使い方をします：the British（イギリス人）、the French（フランス人）、the Japanese（日本人）。ですからThe British drink a lot of tea（イギリス人は紅茶をよく飲みます）となります。日本人1人ならa Japanese personと言います。",
+          "抽象的な概念や教科は、一般的な意味では冠詞をつけません：History was my favourite subject（歴史は私のいちばん好きな教科でした）、Life is short（人生は短いものです）、nature（自然）。ofなどの語句で限定されるとtheがつきます：the history of Croatia（クロアチアの歴史）、the life of Mozart（モーツァルトの生涯）。ただ1つしかないものや最上級にもtheがつきます：the sun、the world、the highest mountain（いちばん高い山）。a/anには特別な働きが2つあります。1つは芸術家の作品1点を表すことです：a Picasso（ピカソの絵1点）。もう1つは「～につき」という意味です：twice a day（1日2回）、three times a week（週3回）、seventy miles an hour（時速70マイル。イギリスでは速度をマイルで表し、mphと略します）。hourのhは発音しないので、anになります。日本語の「1日に」につられてin dayやthe dayとしないようにしましょう。正しくはa dayです。"
+        ],
+        "examples": [
+          {
+            "id": "b2-articles-generic-1",
+            "text": "The tiger is in danger of extinction.",
+            "translation": "虎は絶滅の危機にあります。",
+            "focus": "The tiger",
+            "distractors": [
+              "Tiger",
+              "A tigers",
+              "The tigers"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-articles-generic-2",
+            "text": "Who invented the telephone?",
+            "translation": "電話を発明したのは誰ですか？",
+            "focus": "the telephone",
+            "distractors": [
+              "telephone",
+              "a telephones"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-articles-generic-3",
+            "text": "The rich are getting richer.",
+            "translation": "お金持ちはますます豊かになっています。",
+            "focus": "are",
+            "distractors": [
+              "is",
+              "gets"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-articles-generic-4",
+            "text": "The British drink a lot of tea.",
+            "translation": "イギリス人は紅茶をたくさん飲みます。",
+            "focus": "The British",
+            "distractors": [
+              "British",
+              "The Britishes",
+              "The Briton"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-articles-generic-5",
+            "text": "History was my favourite subject at school.",
+            "translation": "学校では歴史がいちばん好きな教科でした。",
+            "focus": "History",
+            "distractors": [
+              "The history",
+              "A history"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-articles-generic-6",
+            "text": "She is writing a book about the history of Croatia.",
+            "translation": "彼女はクロアチアの歴史についての本を書いています。",
+            "focus": "the history",
+            "distractors": [
+              "history",
+              "the histories"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-articles-generic-7",
+            "text": "Take one tablet three times a day.",
+            "translation": "1日3回、1錠ずつ飲んでください。",
+            "focus": "a day",
+            "distractors": [
+              "the day",
+              "in day",
+              "per the day"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-articles-generic-8",
+            "text": "Mount Everest is the highest mountain in the world.",
+            "translation": "エベレストは世界でいちばん高い山です。",
+            "focus": "the highest",
+            "distractors": [
+              "highest",
+              "a highest",
+              "the most high"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "tiger",
+          "telephone",
+          "piano",
+          "rich",
+          "unemployed",
+          "British",
+          "history",
+          "day",
+          "hour"
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "何を～しても：whatever、whoever、wherever",
+      "lesson": {
+        "id": "b2-whatever",
+        "level": "b2",
+        "title": "何を～しても、誰が～しても：whatever、whoever、wherever、however",
+        "summary": "whatever、whoever、whichever、wherever、wheneverは「何を～しても」「誰が～しても」「どれでも」「どこでも」「いつでも」の意味です。however + 形容詞は「どんなに～でも」：However hard I try...。no matter what/who/howも同じ意味です。ふつうの疑問文はwhat、who、whereだけで、whatever?は驚きを表します。",
+        "pattern": [
+          "Whatever / Whoever / Wherever / Whenever / Whichever + 節、主節：Whatever you do, don't panic.",
+          "However + 形容詞／副詞 + 節：However hard I try, I can't...",
+          "No matter what / who / how + 節：No matter what happens, I'll be there."
+        ],
+        "body": [
+          "疑問詞に-everをつけると、「何を～しても」「誰が～しても」という意味になります：whatever（何でも、何を～しても）、whoever（誰でも、誰が～しても）、whichever（どれでも、どちらでも）、wherever（どこでも、どこへ～しても）、whenever（いつでも、～するたびに）。このような節は文の初めに置き、コンマで主節と区切ることがよくあります：Whatever you do, don't panic（何をするにしても、慌てないでください）、Whoever wins, we'll celebrate（誰が勝っても、お祝いしよう）。節がそのまま目的語になることもあります：Take whichever you like（どれでも好きなものを取ってください）。限られた選択肢から選ぶときはwhichever、選択肢が決まっていないときはwhateverです。wheneverは「～するたびに」という意味にもなります：Whenever I visit my gran, she makes a cake（おばあちゃんを訪ねると、いつもケーキを焼いてくれます）。",
+          "however（どんなに～でも）は形容詞や副詞の直前に置きます：However hard I try, I can't remember his name（どんなにがんばっても、彼の名前が思い出せません）、However tired you are, ...（どんなに疲れていても～）。文頭でコンマを伴い「しかし」の意味になるhoweverと混同しないようにしましょう。-ever形の代わりに、no matter（～でも）+ 疑問詞と言うこともできます：No matter what happens, I'll be there（何があっても、必ず行くよ）、no matter who、no matter how hard。no matterの後ろには元の疑問詞を置き、-ever形は使いません：no matter whatが正しく、no matter whateverではありません。",
+          "ふつうの疑問文では元の疑問詞を使います：What time does the film start?（映画は何時に始まりますか？）、Who told you?（誰から聞いたのですか？）。Whatever、Whoever、Wherever、Howeverで始まる疑問文は、驚き、心配、いら立ちを表し、日本語の「一体」に近い響きになります：Whatever is that noise?（一体あの音は何？）、Wherever have you been?（一体どこに行っていたの？）。これは話し言葉で、たいてい場面から意味がわかります。ふつうの疑問文には-everを使いません。日本語の「何をするにしても」をそのまま訳してWhat you do, don't panicとするのは間違いで、Whatever you doと言います。"
+        ],
+        "examples": [
+          {
+            "id": "b2-whatever-1",
+            "text": "Whatever you do, don't panic.",
+            "translation": "何をするにしても、慌てないでください。",
+            "focus": "Whatever",
+            "distractors": [
+              "What",
+              "Which",
+              "However"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-whatever-2",
+            "text": "Take whichever you like – they're all the same price.",
+            "translation": "どれでも好きなものを取ってください。全部同じ値段です。",
+            "focus": "whichever",
+            "distractors": [
+              "however",
+              "whoever",
+              "wherever"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-whatever-3",
+            "text": "Whenever I visit my gran, she makes a cake.",
+            "translation": "おばあちゃんを訪ねると、いつもケーキを焼いてくれます。",
+            "focus": "Whenever",
+            "distractors": [
+              "Whatever",
+              "Whoever",
+              "Whichever"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-whatever-4",
+            "text": "However hard I try, I can't remember his name.",
+            "translation": "どんなにがんばっても、彼の名前が思い出せません。",
+            "focus": "However",
+            "distractors": [
+              "Whatever",
+              "How",
+              "No matter"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-whatever-5",
+            "text": "Whoever wins, we'll celebrate tonight.",
+            "translation": "誰が勝っても、今夜はお祝いしよう。",
+            "focus": "Whoever",
+            "distractors": [
+              "Who",
+              "Whom",
+              "Wherever"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-whatever-6",
+            "text": "No matter what happens, I'll be there.",
+            "translation": "何があっても、必ず行くよ。",
+            "focus": "what",
+            "distractors": [
+              "whatever",
+              "that",
+              "which"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-whatever-7",
+            "text": "We can sit wherever you like.",
+            "translation": "どこでも好きなところに座れますよ。",
+            "focus": "wherever",
+            "distractors": [
+              "whatever",
+              "whoever",
+              "whichever"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-whatever-8",
+            "text": "What time does the film start?",
+            "translation": "映画は何時に始まりますか？",
+            "focus": "What",
+            "distractors": [
+              "Whenever",
+              "Whichever"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "whatever",
+          "whoever",
+          "whichever",
+          "wherever",
+          "whenever",
+          "however",
+          "matter"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "提案・要求のthat節：I suggest that he should go",
+      "lesson": {
+        "id": "b2-subjunctive",
+        "level": "b2",
+        "title": "suggestやinsistの後ろ：I suggest that he should go",
+        "summary": "suggest、recommend、insist、demandやit's essential/important thatの後ろでは、イギリス英語ではふつうshould + 動詞の原形を使い、改まった文では原形だけ（that he go）も使います。suggestには-ing形やthat節が続きますが、suggest somebody to doとは言いません。",
+        "pattern": [
+          "suggest / recommend / insist / demand + that + 主語 + should + 動詞の原形",
+          "改まった言い方、特にアメリカ英語：that + 主語 + 動詞の原形：that he go, that it be paid",
+          "suggest + -ing形：She suggested going.（She suggested me to go.は誤り）"
+        ],
+        "body": [
+          "誰かが何かをするよう提案する、勧める、要求する、強く主張するとき、英語ではthat節を使い、その中で特別な動詞の形を使います。suggest（提案する）、recommend（勧める）、insist（強く主張する）、demand（要求する）や、it's essential/important/vital that（～することが絶対に必要だ、大切だ）の後ろがそうです。イギリス英語ではshould + 動詞の原形がいちばん一般的です：I suggest that he should see a doctor（彼には医者に診てもらうことを勧めます）、They insisted that I should stay for dinner（彼らはぜひ夕食を食べていくようにと言ってききませんでした）。このshouldは「～すべきだ」という意味ではなく、願いや要求の内容であることを示すだけです。くだけた話し言葉ではthatを省略できます。",
+          "さらに改まった言い方は、shouldを使わず動詞の原形だけを置くもので、仮定法現在（subjunctive）と呼ばれます。アメリカ英語ではこれがふつうで、イギリス英語でも改まった文書によく出てきます：She suggested that we take a taxi（彼女はタクシーで行こうと提案しました）、The landlord demands that the rent be paid on time（大家は家賃を期日どおりに払うよう求めています）。原形は主語がhe、she、itでも変わりません：that he goが正しく、that he goesではありません。beもどの主語でもbeのままです：that it be paid。日常のイギリス英語ではふつうの現在形（I suggest that he sees a doctor）も聞かれますが、この課ではshouldを使う形と原形の形を練習します。とても改まった文や古い文では、lest（～しないように）に出会うことがあります：lest we forget（忘れることのないように）。自分で使う必要はありません。",
+          "suggestにはよくある間違いがあります。日本語では「彼は私に応募するよう勧めた」と言えますが、suggestは「人 + to不定詞」をとりません：He suggested me to applyは間違いです。正しくはthat節を使ってHe suggested that I apply / should apply for the jobとするか、自分も一緒にする場合によく使うsuggest + -ing形にします：My sister suggested going to the cinema（姉が映画に行こうと提案しました）。suggest to goという形もありません。recommendもsuggestと同じように使いますが、recommend somebody to doも聞かれます。insistにはon + -ing形という言い方もあります：He insisted on paying（彼はどうしても自分が払うと言いました）。"
+        ],
+        "examples": [
+          {
+            "id": "b2-subjunctive-1",
+            "text": "I suggest that he should see a doctor.",
+            "translation": "彼には医者に診てもらうことを勧めます。",
+            "focus": "should see",
+            "distractors": [
+              "to see",
+              "should to see",
+              "should sees"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjunctive-2",
+            "text": "The doctor recommended that she should rest for a week.",
+            "translation": "医者は彼女に1週間安静にするよう勧めました。",
+            "focus": "should rest",
+            "distractors": [
+              "to rest",
+              "should rests",
+              "should resting"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjunctive-3",
+            "text": "My sister suggested going to the cinema.",
+            "translation": "姉が映画に行こうと提案しました。",
+            "focus": "going",
+            "distractors": [
+              "to go",
+              "go"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjunctive-4",
+            "text": "She suggested that we take a taxi.",
+            "translation": "彼女はタクシーで行こうと提案しました。",
+            "focus": "take",
+            "distractors": [
+              "to take",
+              "taking",
+              "takes"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjunctive-5",
+            "text": "It's essential that everyone should arrive on time.",
+            "translation": "全員が時間どおりに到着することが絶対に必要です。",
+            "focus": "should arrive",
+            "distractors": [
+              "should arrives",
+              "to arrive",
+              "arriving"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjunctive-6",
+            "text": "They insisted that I should stay for dinner.",
+            "translation": "彼らは私にぜひ夕食を食べていくようにと言ってききませんでした。",
+            "focus": "should stay",
+            "distractors": [
+              "to stay",
+              "should staying",
+              "staying"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjunctive-7",
+            "text": "He suggested that I apply for the job.",
+            "translation": "彼は私にその仕事に応募するよう勧めました。",
+            "focus": "that I apply",
+            "distractors": [
+              "me to apply",
+              "me apply",
+              "to me apply"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjunctive-8",
+            "text": "The landlord demands that the rent be paid on the first of the month.",
+            "translation": "大家は、家賃を毎月1日に払うよう求めています。",
+            "focus": "be paid",
+            "distractors": [
+              "to be paid",
+              "been paid",
+              "being paid"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "suggest",
+          "recommend",
+          "insist",
+          "demand",
+          "essential",
+          "important",
+          "should"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "代用と省略：I think so、I hope not",
+      "lesson": {
+        "id": "b2-substitution",
+        "level": "b2",
+        "title": "短い答え方：I think so、I hope not、so can I、I'd love to",
+        "summary": "文をくり返す代わりに、I think so、I hope so（肯定）やI hope not、I'm afraid not（否定）と答えます。thinkではふつうI don't think soです。助動詞の後ろではくり返しを省き（so can I、but I will）、不定詞はtoだけを残します（I'd love to）。",
+        "pattern": [
+          "think, hope, expect, suppose, be afraid + so / not：I hope so. I hope not. I'm afraid not.",
+          "助動詞だけを残す：She can swim and so can I. I haven't finished, but I will.",
+          "不定詞全体の代わりにto：Would you like to come? – I'd love to."
+        ],
+        "body": [
+          "英語はくり返しを嫌います。think（思う）、hope（願う）、expect（予想する）、suppose（推測する）、be afraid（残念ながら～と思う。I'm afraidはここでは「あいにく」の意味）の後ろでは、肯定の文全体をsoで代用します：Is the shop still open? – I think so（そう思うよ）。日本語の「そう思う」とよく似ています。否定にはnotを使います：Will it rain tomorrow? – I hope not（降らないといいね）、Have you passed? – I'm afraid not（残念ながらだめでした）。thinkでは、日常的にはほぼいつも動詞を否定します：I don't think so（そうは思わない）。I think notは改まった、またはきっぱりした響きです。expectとsupposeではどちらもふつうで、I don't suppose soもI suppose notも言えます。hopeとbe afraidではnotしか使えません：I hope notが正しく、I don't hope soとは言いません。I think yes、I hope no、I think itは間違いで、必ずsoかnotを使います。",
+          "助動詞の後ろでも、すでに言ったことは省略します。so + 助動詞 + 主語は「～もそうだ」という意味で、語順が逆になります：She can swim and so can I（彼女は泳げるし、私も泳げます）、I'm tired. – So am I（私も）。助動詞のない動詞にはdoを使います：She likes jazz and so do I。日本語の「私も」につられてalso can Iやso Iとしないようにしましょう。文末に助動詞だけを残すこともできます：I haven't finished yet, but I will soon（まだ終わっていないけど、もうすぐ終わります）。イギリス英語ではbut I will do soonも聞かれます。do so（そうする）は行為全体を代用し、特に書き言葉で使います：He asked me to close the window, and I did so at once（私はすぐにそうしました）。",
+          "すでに出てきた不定詞は、toだけに短縮します：Would you like to come with us? – I'd love to（ぜひ）。同じようにI don't want to、I'm trying to、You don't have toとも言います。toは省けません：I'd loveだけでは間違いです。日本語の「ぜひ」にはtoに当たる部分がないので、忘れやすいところです。too（～も）と書かないようにしましょう。これらの短縮はいい加減な言い方ではなく、改まった場面でも使うごくふつうの正しい英語です。"
+        ],
+        "examples": [
+          {
+            "id": "b2-substitution-1",
+            "text": "A: Will it rain tomorrow? B: I hope not.",
+            "translation": "A：明日は雨が降るかな？B：降らないといいね。",
+            "focus": "not",
+            "distractors": [
+              "no",
+              "don't",
+              "so not"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-substitution-2",
+            "text": "A: Is the shop still open? B: I think so.",
+            "translation": "A：お店はまだ開いてる？B：開いてると思うよ。",
+            "focus": "so",
+            "distractors": [
+              "it",
+              "yes",
+              "that"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-substitution-3",
+            "text": "A: Is Mark coming tonight? B: I don't think so.",
+            "translation": "A：マークは今夜来る？B：来ないと思うよ。",
+            "focus": "don't think so",
+            "distractors": [
+              "think not so",
+              "don't think it",
+              "don't think"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-substitution-4",
+            "text": "A: Have you passed? B: I'm afraid not.",
+            "translation": "A：合格した？B：残念ながら、だめだった。",
+            "focus": "afraid not",
+            "distractors": [
+              "afraid no",
+              "afraid don't",
+              "afraid not so"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-substitution-5",
+            "text": "She can swim and so can I.",
+            "translation": "彼女は泳げるし、私も泳げます。",
+            "focus": "so can I",
+            "distractors": [
+              "so do I",
+              "also can I",
+              "so I"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-substitution-6",
+            "text": "I haven't finished yet, but I will soon.",
+            "translation": "まだ終わっていないけど、もうすぐ終わります。",
+            "focus": "will",
+            "distractors": [
+              "do",
+              "have",
+              "am"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-substitution-7",
+            "text": "A: Would you like to come with us? B: I'd love to.",
+            "translation": "A：私たちと一緒に来ない？B：ぜひ行きたい。",
+            "focus": "love to",
+            "distractors": [
+              "love so",
+              "love do",
+              "love too"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-substitution-8",
+            "text": "He asked me to close the window, and I did so at once.",
+            "translation": "彼に窓を閉めるよう頼まれたので、私はすぐにそうしました。",
+            "focus": "did so",
+            "distractors": [
+              "did it so",
+              "made so",
+              "did that so"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "think",
+          "hope",
+          "expect",
+          "suppose",
+          "afraid",
+          "so",
+          "not"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "改まったつなぎの言葉：provided that、nevertheless、whereas",
+      "lesson": {
+        "id": "b2-linkers-formal",
+        "level": "b2",
+        "title": "改まったつなぎの言葉：provided that、nevertheless、whereas、owing to",
+        "summary": "改まったつなぎの言葉（linkers）は考えと考えを結びます：条件（provided that、as long as、otherwise）、対比（nevertheless、whereas、while）、追加（moreover、furthermore、besides）、理由と結果（owing to、due to、consequently、hence）。品詞に注意しましょう：owing to + 名詞、whereas + 節。",
+        "pattern": [
+          "節 + provided that / as long as / whereas + 節：You can go provided that...",
+          "文。Nevertheless / Moreover / Consequently, + 文。",
+          "owing to / due to / besides + 名詞または-ing形：owing to bad weather"
+        ],
+        "body": [
+          "linkers（つなぎの言葉）は文章にまとまりを与えます。改まったものは、特に手紙、報告書、小論文で使われます。条件を表すにはprovided thatやproviding that（～という条件で、～ならば）、as long as（～さえすれば、～する限り）、とても改まったon condition that（～という条件で）があります：You can borrow my car provided that you bring it back by six（6時までに返してくれるなら、車を貸してあげるよ）。ifの後ろと同じく、未来のことでも現在形を使い、willは使いません。otherwise（さもないと、そうしないと）は、何かが起きなかった場合の結果を導きます：Hurry up, otherwise we'll miss the train（急いで、さもないと電車に乗り遅れるよ）。",
+          "対比を表すneverthelessとnonetheless（それにもかかわらず、それでも）は、ふつう新しい文の始めに置いてコンマを続けます：The hotel was expensive. Nevertheless, we enjoyed our stay（ホテルは高かったです。それでも、滞在は楽しめました）。文の途中や文末に置くこともあります：We enjoyed our stay nevertheless。although（～だけれども）のように2つの節を1つの文につなぐことはできません。whereasとwhile（～である一方）は、1つの文の中で2つのことを対比させます：My brother loves football, whereas I prefer tennis。on the other hand（他方では）は議論の反対の側面を示します。追加にはmoreover、furthermore、in addition（さらに、その上）があり、ふつう文頭に置いてコンマを続けます：Moreover, it's far from the station。besides（～に加えて、～のほかに）は名詞か-ing形の前に置きます：Besides being cheap, the café is very friendly。文頭でコンマを伴うBesidesは「それに」という意味にもなり、ややくだけた言い方です：Besides, it's too late。beside（～のそばに）と混同しないようにしましょう。",
+          "理由と結果：owing toとdue to（～のために、～が原因で）は前置詞で、節ではなく名詞の前に置きます：The flight was cancelled owing to bad weather（悪天候のため、便は欠航になりました）。日本語の「～のため」は「悪天候のため」とも「雨が降ったため」とも言えるので注意が必要です。節の前ではbecauseを使います。consequentlyとas a result（その結果、そのため）は結果を導き、セミコロンやピリオドの後ろによく置きます。hence（それゆえ）はとても改まった語で、名詞の前によく置きます：hence the name（それがその名の由来です）。句読点について：文頭のnevertheless、moreover、consequentlyなどの副詞の後ろには、ふつうコンマを打ちます。nevertheless、moreover、consequentlyで2つの文をつなぐときは、ピリオドかセミコロンを使い、コンマではつなぎません。日常会話ではこれらの語は堅苦しく聞こえるので、but、also、so、stillなどを使いましょう。"
+        ],
+        "examples": [
+          {
+            "id": "b2-linkers-formal-1",
+            "text": "You can borrow my car provided that you bring it back by six.",
+            "translation": "6時までに返してくれるなら、車を貸してあげるよ。",
+            "focus": "provided that",
+            "distractors": [
+              "despite",
+              "owing to",
+              "whereas"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-linkers-formal-2",
+            "text": "Hurry up, otherwise we'll miss the train.",
+            "translation": "急いで。さもないと電車に乗り遅れるよ。",
+            "focus": "otherwise",
+            "distractors": [
+              "provided",
+              "whereas",
+              "nevertheless"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-linkers-formal-3",
+            "text": "The hotel was expensive. Nevertheless, we enjoyed our stay.",
+            "translation": "ホテルは高かったです。それでも、滞在は楽しめました。",
+            "focus": "Nevertheless",
+            "distractors": [
+              "Although",
+              "Despite",
+              "Whereas"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-linkers-formal-4",
+            "text": "My brother loves football, whereas I prefer tennis.",
+            "translation": "兄はサッカーが大好きな一方、私はテニスのほうが好きです。",
+            "focus": "whereas",
+            "distractors": [
+              "moreover",
+              "despite",
+              "therefore"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-linkers-formal-5",
+            "text": "The flat is too small. Moreover, it's far from the station.",
+            "translation": "そのアパートは狭すぎます。その上、駅から遠いです。",
+            "focus": "Moreover",
+            "distractors": [
+              "Whereas",
+              "Otherwise",
+              "Despite"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-linkers-formal-6",
+            "text": "The flight was cancelled owing to bad weather.",
+            "translation": "悪天候のため、便は欠航になりました。",
+            "focus": "owing to",
+            "distractors": [
+              "because",
+              "although",
+              "owing"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-linkers-formal-7",
+            "text": "The roads were icy; consequently, many schools were closed.",
+            "translation": "道路が凍結していました。その結果、多くの学校が休校になりました。",
+            "focus": "consequently",
+            "distractors": [
+              "despite",
+              "whereas",
+              "although"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-linkers-formal-8",
+            "text": "Besides being cheap, the café is very friendly.",
+            "translation": "そのカフェは安いうえに、とても感じがいいです。",
+            "focus": "Besides",
+            "distractors": [
+              "Beside",
+              "Except",
+              "Moreover"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "provided",
+          "otherwise",
+          "nevertheless",
+          "whereas",
+          "moreover",
+          "furthermore",
+          "besides",
+          "owing",
+          "consequently",
+          "hence"
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "動作を表す状態動詞：She is being silly",
+      "lesson": {
+        "id": "b2-stative-dynamic",
+        "level": "b2",
+        "title": "状態か動作か：I think / I'm thinking、she is being silly",
+        "summary": "ある意味では状態動詞（進行形にしない）で、別の意味では動作動詞になる動詞があります：think（思う／考える）、have（持っている／食べる、経験する）、see（わかる／会う）、taste、smell、be（She's being silly＝今ふざけている）。",
+        "pattern": [
+          "状態（単純形のみ）：I think you're right. They have a house. I see what you mean.",
+          "動作（進行形も可）：I'm thinking about it. We're having lunch. I'm seeing Anna tonight.",
+          "be + being + 形容詞＝今そのようにふるまっている：Why is Tom being so rude?"
+        ],
+        "body": [
+          "状態動詞（stative verbs）は状態、意見、所有を表し、ふつう進行形（continuous）にはしません：I think you're right（あなたの言うとおりだと思います）が正しく、I'm thinking you're rightとは言いません。日本語の「～ている」は英語の進行形と一致しないので注意しましょう。「知っている」はI know、「家を持っている」はThey have a houseで、I'm knowingやThey're having a houseとは言いません。ただし状態動詞の中には、動作を表す第2の意味を持ち、その意味では進行形にできるものがあります。つまり形を見れば、どちらの意味かがわかります。thinkは単純形（進行形でない形）ではたいてい「思う」（意見）、進行形では「考える、検討する」です：I'm thinking about what to do（どうしようか考えているところです）。日本語の「思う」と「考える」の違いに少し似ています。くり返し考えることを言うときは、think about（～について考える）を単純形でも使います：I often think about my childhood（よく子どもの頃のことを考えます）。haveは「持っている」の意味では単純形だけです：They have a lovely house（彼らはすてきな家を持っています）。食べる、飲む、経験するという意味の決まった言い方では、haveは動作動詞です：We're having lunch（今お昼を食べているところです）、I'm having a shower（今シャワーを浴びています）、Are you having a good time?（楽しんでる？）。",
+          "seeは「見える」「わかる」の意味では単純形のままです：I see what you mean（言いたいことはわかります）。進行形では「会う、会う約束がある」という意味になり、予定によく使います：I'm seeing Anna tonight（今夜アンナと会う予定です）。tasteとsmellは単純形では、物がどんな味や匂いかを表します：This soup tastes wonderful（このスープはすばらしい味です）。進行形では「味見する」「匂いをかぐ」という意図的な動作になります：The chef is tasting the sauce（シェフがソースの味見をしています）。lookも似ています：You look tired（疲れているように見えます）とI'm looking at the photos（写真を見ているところです）。feel（感じる）は、どちらの形でもほぼ同じ意味です：I feel illもI'm feeling ill（気分が悪いです）も正しい英語です。",
+          "beはふつうは純粋な状態動詞です：She is sillyは「彼女は（もともと）ばかなことをする人だ」という性格の意味です。進行形のbeing + 形容詞にすると、一時的に、またはわざと、今そのようにふるまっていることを表します：She's being silly（彼女は今ふざけています）、Why is Tom being so rude today?（トムは今日はどうしてあんなに失礼な態度なの？）。これはrude、silly、careful、niceのように本人が変えられる性質にだけ使い、tallやillには使いません。迷ったら、意見や状態のことか、今している行為のことかを考えましょう。"
+        ],
+        "examples": [
+          {
+            "id": "b2-stative-dynamic-1",
+            "text": "I think you're right.",
+            "translation": "あなたの言うとおりだと思います。",
+            "focus": "think",
+            "distractors": [
+              "am thinking",
+              "thinking"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-stative-dynamic-2",
+            "text": "I'm thinking about what to do, so please be quiet.",
+            "translation": "どうしようか考えているところだから、静かにしてね。",
+            "focus": "I'm thinking",
+            "distractors": [
+              "I think",
+              "I thinking"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-stative-dynamic-3",
+            "text": "We're having lunch at the moment – can I call you back?",
+            "translation": "今お昼を食べているところなんだ。折り返し電話してもいい？",
+            "focus": "We're having",
+            "distractors": [
+              "We have",
+              "We're have"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-stative-dynamic-4",
+            "text": "They have a lovely house in the country.",
+            "translation": "彼らは田舎にすてきな家を持っています。",
+            "focus": "have",
+            "distractors": [
+              "are having",
+              "having"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-stative-dynamic-5",
+            "text": "I'm seeing Anna tonight.",
+            "translation": "今夜アンナと会うんです。",
+            "focus": "I'm seeing",
+            "distractors": [
+              "I see",
+              "I'm see"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-stative-dynamic-6",
+            "text": "I see what you mean.",
+            "translation": "言いたいことはわかります。",
+            "focus": "see",
+            "distractors": [
+              "am seeing",
+              "seeing"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-stative-dynamic-7",
+            "text": "Why is Tom being so rude today?",
+            "translation": "トムは今日はどうしてあんなに失礼な態度なの？",
+            "focus": "being",
+            "distractors": [
+              "be",
+              "been"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-stative-dynamic-8",
+            "text": "This soup tastes wonderful.",
+            "translation": "このスープはすばらしい味です。",
+            "focus": "tastes",
+            "distractors": [
+              "is tasting",
+              "taste"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "think",
+          "have",
+          "see",
+          "taste",
+          "smell",
+          "look",
+          "feel",
+          "be"
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "数量の言葉：none of、each of、a number of",
+      "lesson": {
+        "id": "b2-quantifiers",
+        "level": "b2",
+        "title": "数量を表す言葉：none of、each of、a number of、most people",
+        "summary": "each of + 複数名詞やevery + 単数名詞の後ろでは、動詞は単数形です。a number of（いくつかの）は動詞が複数形、the number of（～の数）は単数形です。most peopleにはtheもofもつけません。all the dayではなくthe whole dayです。not anyかnoのどちらかを使い、両方は使いません。",
+        "pattern": [
+          "each of / every + 単数形の動詞；neither ofは2つ、none ofは3つ以上",
+          "a number of + 複数名詞 + 複数形の動詞；the number of + 複数名詞 + 単数形の動詞",
+          "most people（the most peopleではない）；the whole day；There isn't any... = There's no..."
+        ],
+        "body": [
+          "each、every one、neither、either、none、allは、冠詞や所有格のついた名詞、または代名詞の前でofをとります：each of the rooms（どの部屋も）、none of my friends（友達の誰も～ない）、all of us（私たち全員）。allの場合、名詞の前ではofを省くこともできます：all the rooms、all my friends。冠詞などがなければofはつけません：each room、every student。日本語には動詞の単数形・複数形の区別がありませんが、英語ではeach ofとevery one ofの後ろの動詞は単数形です：Each of the rooms has its own bathroom（どの部屋にも専用のバスルームがあります）。none of、neither of、either of + 複数名詞では、日常的には動詞を複数形にすることもふつうで（None of us are ready、改まった言い方ではNone of us is ready）、どちらも正しい英語です。neither（2つ、2人のどちらも～ない）とeither（2つ、2人のどちらか）はちょうど2つのものや2人の人、none（どれも～ない）は3つ以上について使います。everyとeachはどちらも「それぞれの、すべての」ですが、eachは1つ1つを、everyはグループ全体を意識させます。everyは単独でもofとも使えません：each of themやevery one of themは言えますが、every of themとは言いません。everyの後ろは単数形です：every studentが正しく、every studentsではありません。時間の間隔のときだけ、数字と複数形が続きます：every two weeks（2週間ごとに）。",
+          "A number of people（何人もの人、かなりの数の人）は人そのものを指すので、動詞は複数形です：A number of people have complained。The number of tourists（観光客の数）は数を指すので単数形です：The number of tourists has doubled。most（たいていの、ほとんどの）は、一般的に言うときtheをつけません：Most people enjoy a day at the seaside（たいていの人は海辺で過ごす1日を楽しみます）。日本語の「ほとんどの人」につられて、the most people、most of people、almost peopleとするのは、日本語話者によくある間違いです（almostは副詞なので、使うならalmost all people）。the mostは最上級（いちばん多く）でだけ使います。most ofは冠詞などのついた名詞や代名詞の前でだけ使います：most of my friends、most of them。halfも同じで、half of the classのほか、短くhalf the classとも言います。",
+          "whole（全体の）は冠詞と名詞の間に置きます：the whole day（丸1日）、my whole life（私の一生）。allでは語順が変わります：all day（1日中）、all the time（いつも、ずっと）。all the dayは間違いです。「1つも～ない」には2つの言い方があります：no + 名詞と肯定の動詞（There's no milk left）か、not any（There isn't any milk left）です。両方を一緒に使うと二重否定になり、標準英語では間違いです：There isn't no milk。"
+        ],
+        "examples": [
+          {
+            "id": "b2-quantifiers-1",
+            "text": "Each of the rooms has its own bathroom.",
+            "translation": "どの部屋にも専用のバスルームがあります。",
+            "focus": "has",
+            "distractors": [
+              "have",
+              "are having"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-quantifiers-2",
+            "text": "A number of people have complained.",
+            "translation": "何人もの人が苦情を言っています。",
+            "focus": "have",
+            "distractors": [
+              "has",
+              "is"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-quantifiers-3",
+            "text": "The number of tourists has doubled.",
+            "translation": "観光客の数は2倍になりました。",
+            "focus": "has",
+            "distractors": [
+              "have",
+              "are"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-quantifiers-4",
+            "text": "Every student gets a certificate.",
+            "translation": "生徒は全員、修了証をもらえます。",
+            "focus": "Every student",
+            "distractors": [
+              "Every students",
+              "Each students",
+              "All student"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-quantifiers-5",
+            "text": "Most people enjoy a day at the seaside.",
+            "translation": "たいていの人は海辺で過ごす1日を楽しみます。",
+            "focus": "Most people",
+            "distractors": [
+              "The most people",
+              "Most of people",
+              "The most of people"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-quantifiers-6",
+            "text": "Neither of my parents speaks French.",
+            "translation": "両親はどちらもフランス語を話しません。",
+            "focus": "Neither of",
+            "distractors": [
+              "Neither",
+              "Not of"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-quantifiers-7",
+            "text": "I spent the whole day in the garden.",
+            "translation": "丸1日、庭で過ごしました。",
+            "focus": "the whole day",
+            "distractors": [
+              "the all day",
+              "whole the day",
+              "all the whole day"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-quantifiers-8",
+            "text": "There isn't any milk left.",
+            "translation": "牛乳がもう残っていません。",
+            "focus": "isn't any",
+            "distractors": [
+              "isn't no",
+              "is any"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "none",
+          "neither",
+          "either",
+          "each",
+          "every",
+          "number",
+          "most",
+          "whole",
+          "half"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "集合名詞：The team areかthe team isか",
+      "lesson": {
+        "id": "b2-collective-nouns",
+        "level": "b2",
+        "title": "集合名詞：the team areか、the team isか？",
+        "summary": "イギリス英語では、team、family、government、staffのような集合名詞は、メンバーを考えるときは複数形の動詞、ひとまとまりの集団として考えるときは単数形の動詞をとれます。policeとpeopleはいつも複数扱いです。アメリカ英語ではたいてい単数扱いです。",
+        "pattern": [
+          "ひとまとまりの集団：The company was founded in 1950. Every family has its own traditions.",
+          "メンバーを考える（イギリス英語）：The team are in the changing room. They're getting changed.",
+          "いつも複数扱い：The police are... People are... 1人なら：a police officer"
+        ],
+        "body": [
+          "集合名詞（collective nouns）は人の集団を表します：team（チーム）、family（家族）、government（政府）、staff（職員、スタッフ）、company（会社）、committee（委員会）。日本語では名詞の単数・複数をふつう区別しませんが、イギリス英語では集合名詞に単数形の動詞も複数形の動詞も使え、どちらを選ぶかで見方が変わります。集団をひとまとまりと考えるなら、単数形とitを使います：The company was founded in 1950（その会社は1950年に設立されました）、Every family has its own traditions（どの家族にもそれぞれの伝統があります）。何かをしている一人一人のメンバーを考えるなら、複数形とtheyを使うことがよくあります：The team are in the changing room. They're getting changed（チームは更衣室にいます。選手たちは着替えているところです）、My family are all coming for Christmas（クリスマスには家族がみんな来ます）。大切なのは、1つの文の中ではどちらかの形にそろえることです。",
+          "アメリカ英語ではほぼいつも単数形を使います（The team is winning）。イギリス英語でも、集団全体を指すなら単数形が間違いになることはありません。ただしスポーツでは選手たちを指すので、イギリスの話し手は国名やクラブ名でもたいてい複数形を使います：England are winning（イングランドがリードしています）、Arsenal have scored（アーセナルが得点しました）。これに惑わされないようにしましょう：England is a country（イングランドは国です）はまったくふつうの文です。",
+          "police（警察）とpeople（人々）はいつも複数扱いです：The police are looking for the driver（警察が運転手を探しています）、People are very friendly here（ここの人たちはとても親切です）。the police isは間違いです。警察官1人はa police officerで、a policeとは言いません。1人の人はa personで、a peopleとは言いません。staffも同じです。日本語の「スタッフ」は1人の人も指しますが、英語のstaffは職員全体のことで、1人ならa member of staffと言い、a staffとは言いません。また、この意味でのstaffsという形もありません。data（データ）とmedia（メディア）はもともとラテン語の複数形ですが、今ではたいてい単数扱いで（The data shows...）、学術的な文体では複数扱いもします。どちらも正しい英語です。"
+        ],
+        "examples": [
+          {
+            "id": "b2-collective-nouns-1",
+            "text": "The police are looking for the driver.",
+            "translation": "警察はその運転手を探しています。",
+            "focus": "are",
+            "distractors": [
+              "is",
+              "was"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-collective-nouns-2",
+            "text": "People are very friendly here.",
+            "translation": "ここの人たちはとても親切です。",
+            "focus": "are",
+            "distractors": [
+              "is",
+              "does"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-collective-nouns-3",
+            "text": "A police officer stopped me on the motorway.",
+            "translation": "高速道路で警察官に止められました。",
+            "focus": "police officer",
+            "distractors": [
+              "police",
+              "polices"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-collective-nouns-4",
+            "text": "The team are in the changing room. They're getting changed.",
+            "translation": "チームは更衣室にいます。選手たちは着替えているところです。",
+            "focus": "They're",
+            "distractors": [
+              "It's",
+              "He's"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-collective-nouns-5",
+            "text": "The company was founded in 1950 by two brothers.",
+            "translation": "その会社は1950年に2人の兄弟によって設立されました。",
+            "focus": "was",
+            "distractors": [
+              "are",
+              "is"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-collective-nouns-6",
+            "text": "Every family has its own traditions.",
+            "translation": "どの家族にもそれぞれの伝統があります。",
+            "focus": "has",
+            "distractors": [
+              "have",
+              "are having"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-collective-nouns-7",
+            "text": "Two members of staff are off sick today.",
+            "translation": "今日は職員が2人、病気で休んでいます。",
+            "focus": "members of staff",
+            "distractors": [
+              "staffs",
+              "staff's",
+              "stuffs"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "team",
+          "family",
+          "government",
+          "staff",
+          "company",
+          "police",
+          "people",
+          "data",
+          "media"
+        ]
+      }
+    }
+  ]
+}

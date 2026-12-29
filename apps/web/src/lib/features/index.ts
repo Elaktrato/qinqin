@@ -23,6 +23,8 @@ export const COURSES_ID = 'courses';
 export const STATS_ID = 'stats';
 /** Every AI-powered part of the app (corrections, the AI partner, AI examples, AI voices...): a switch, no page. */
 export const AI_ID = 'ai';
+/** The Community place (friends, groups, challenges, the activity feed): a switch, its pages are the frame's. */
+export const COMMUNITY_FEATURE_ID = 'community';
 
 /** What the web build ships for a feature besides its page: widgets and third-party credits (by feature: ./defs.ts). */
 export interface FeatureDef {
@@ -92,6 +94,12 @@ export const switchOnlyFeatures: readonly SwitchOnlyFeature[] = [
 		get title() {
 			return t('features.ai.title');
 		}
+	},
+	{
+		id: COMMUNITY_FEATURE_ID,
+		get title() {
+			return t('features.community.title');
+		}
 	}
 ];
 
@@ -111,12 +119,13 @@ const SWITCHED_OFF: Readonly<Record<string, MessageKey>> = {
 	[PRACTICE_ID]: 'features.practice.switchedOff',
 	[COURSES_ID]: 'features.courses.switchedOff',
 	[STATS_ID]: 'features.stats.switchedOff',
-	[AI_ID]: 'features.ai.switchedOff'
+	[AI_ID]: 'features.ai.switchedOff',
+	[COMMUNITY_FEATURE_ID]: 'features.community.switchedOff'
 };
 
 /** switchedOffTitle: "Flashcards are switched off" for a core feature id (or the AI switch's). */
 export function switchedOffTitle(id: string): string {
-	return t(SWITCHED_OFF[id === AI_ID ? AI_ID : featureById(id).id]);
+	return t(SWITCHED_OFF[id === AI_ID || id === COMMUNITY_FEATURE_ID ? id : featureById(id).id]);
 }
 
 function stateOf(id: string, states: readonly FeatureSwitch[]): FeatureSwitch | undefined {

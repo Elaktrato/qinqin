@@ -2,7 +2,7 @@
 
 ## Search
 
-Search looks across written forms, readings and meanings and is scoped to the language of the current workspace. Hits are ranked in tiers: exact written form, exact reading, reading prefix, bopomofo prefix, and then a substring of a meaning. Within a tier, words that are usually written in kana and have a priority mark come first, then by priority. The server returns at most 50 hits by default.
+Results appear as you type, after a short pause (Enter searches at once); with an input method (pinyin, kana) the search waits until you have chosen the characters, and the rows shown stay until the next ones arrive. Search looks across written forms, readings and meanings and is scoped to the language of the current workspace. Hits are ranked in tiers: exact written form, exact reading, reading prefix, bopomofo prefix, and then a substring of a meaning. Within a tier, words that are usually written in kana and have a priority mark come first, then by priority. The server returns at most 50 hits by default.
 
 In a language written with an alphabet (German, Spanish, Korean, Russian) capitals do not matter: `haus` finds Haus and `Weg` finds weg, the word as you typed it first. From two letters the search also finds the words your query begins (`hau` finds Haus, Haut and Hauptbahnhof, the shortest first), after the exact matches. In German you can type ae, oe, ue and ss for ä, ö, ü and ß: `Strasse` finds Straße and `schoen` finds schön. Typed answers on flashcards and in dictation accept the same spelling in German (see [Flashcards](Flashcards-study-sessions)). In Russian, a word in the spelling from before 1918 finds today's word when it finds nothing as typed: `хлѣбъ` finds хлеб, `міръ` мир, `разсказъ` рассказ, `безполезный` бесполезный. In Korean you can search before you can type Hangul: the Revised Romanization finds the word (`saram` finds 사람, `gongbu hada` finds 공부하다, and from two letters `sar` finds the words whose romanization it begins), and initial consonants find the words that begin with them, as in every Korean dictionary (`ㅅㄹ` finds 사랑, 사람 and 서랍; a word half typed, `사ㄹ`, finds 사랑 and 사람). The romanization is only for searching: words are never shown romanized outside the Scripts trainer. Hangul pasted as separate letters (conjoining jamo) is searched as the syllables it spells. Hanja find the Korean words written with them: `學` finds 학교, 학생 and 대학, `學校` finds 학교 and 대학교 (the words whose Hanja begin with the query first), after the Hanja's own page; the search a device makes offline does not do this.
 
@@ -27,7 +27,7 @@ Readings you can search by: pinyin and bopomofo for Chinese, kana (and romaji) f
 
 On a wide screen the results stay on the left and the selected entry opens beside them; a row is one link, named by the word, with its reading, the first gloss your workspace does not hide and its kind and level. Choosing a row keeps the list in place. The address carries everything, so a search can be shared or reloaded: `/search?q=…&kind=…&scheme=…&level=…&e=<entry id>`. A new query drops the selected entry; changing a filter keeps it. On a phone the list and the entry are two views: tapping a result opens the entry, and **Back to results** returns to the list. A link with `e` shows that entry even when your filters or the result cap would hide its row, and the entry is still shown (with **Back to results**) when the search finds nothing or fails.
 
-The filters are text options: **All**, **Words** and **Characters**, and **Level: any**, which opens a menu of **Any level** and each installed level scheme's levels. **Clear filters** appears only while a filter is set. When the list is cut at the cap the page says "Showing the first 50 results. Add more of the word or a filter to narrow them." If the workspace's language has no dictionary installed, or no level lists, a line above the results says so (administrators get a pointer to Settings → Dictionaries and packs). You can also start a search from the box on the home page.
+The filters are text options: **All**, **Words** and **Characters**, and **Level: any**, which opens a menu of **Any level** and each installed level scheme's levels. **Clear filters** appears only while a filter is set. When the list is cut at the cap the page says "Showing the first 50 results. Add more of the word or a filter to narrow them." If the workspace's language has no dictionary installed, or no level lists, a line above the results says so (administrators get a pointer to Settings → Dictionaries). You can also start a search from the box on the home page.
 
 ## Search your own texts
 
@@ -40,7 +40,7 @@ Under the dictionary's results the search page also looks through **your own tex
 
 ## Find a character by radical or part
 
-In a Chinese or Japanese workspace, **By parts** next to the search field opens `/search/parts`, for a character you can see but cannot read or type (鯖, 锈).
+In a Chinese or Japanese workspace, **Radicals and parts** under the search field opens `/search/parts`, for a character you can see but cannot read or type (鯖, 锈).
 
 - **Radical**: the 214 Kangxi radicals in 17 groups by their classical stroke count. Each tile shows the radical with the shapes you meet in text (氵 for 水; 讠 in Chinese, 竜 in Japanese). Picking one lists the characters classified under it.
 - **Parts**: the parts you can see anywhere in the character, at any depth (語 has 言 口 吾 五 二). Every chosen part must be in the character. Parts that would leave nothing are greyed out; the list shows the common parts first, **Show all parts** lists the rest. Japanese has a bundled parts list (derived from KanjiVG); Chinese has radicals and strokes only, unless the server has a local components pack.
@@ -51,7 +51,7 @@ Results are grouped by total stroke count, at most 300 at first (**Show all N** 
 
 ## Find a character by drawing it
 
-In a Chinese or Japanese workspace, **Draw a character** (the icon next to **By parts** in the search field) opens `/search/draw`. Write the character on the pad with a finger, a pen or the mouse; after every stroke **Matching characters** lists up to ten characters, each with a short bar under it in the colour of your stage (as on the character map; no bar when you have not studied it), and tapping one opens its entry (a character the dictionary does not have opens a search for it). **Undo stroke** takes the last stroke back, **Clear** starts over.
+In a Chinese or Japanese workspace, **Draw a character** (the icon in the search field) opens `/search/draw`. Write the character on the pad with a finger, a pen or the mouse; after every stroke **Matching characters** lists up to ten characters, each with a short bar under it in the colour of your stage (as on the character map; no bar when you have not studied it), and tapping one opens its entry (a character the dictionary does not have opens a search for it). **Undo stroke** takes the last stroke back, **Clear** starts over.
 
 - **Stroke order and direction don't matter**: the strokes are compared as a set (a stroke drawn backwards costs a little), and characters with about as many strokes as you drew rank first. Two strokes run together or a missing stroke usually still find the character among the first five.
 - **The candidates** are the characters of the stroke-order packs installed for the workspace's language (Chinese: the Hanzi Writer data, about 9,600 characters; Japanese: KanjiVG, kana included, where it is installed, else the shared Hanzi Writer data). Without a stroke pack the page says so.
@@ -95,8 +95,13 @@ An entry is one dictionary headword, either a **word** or a **character** (kanji
   call)", "eat out"), and last one that holds it only inside a longer word ("heat"): searching `hello` in Spanish
   finds hola first, and `eat` in Korean finds 먹다, then 외식하다 (eat out), then 가열하다 (heat), on the device too
   (the device finds no meaning inside a longer word).
-- **Your dictionary order wins everywhere** (#503). The order you set in Settings → Dictionaries and packs decides
-  which dictionary answers first in the Reader's lookup, the browser add-on, on the word page and on every card face.
+- **The server's default dictionary order**: a server admin can set, per study language, which server dictionary
+  answers first (Server admin → Packs → Default dictionary order). Everyone without an order of their own sees it;
+  dictionaries it leaves out follow, those in your interface language first. **Use the default order** in Settings →
+  Dictionaries drops your own order and goes back to it.
+- **Your dictionary order wins everywhere** (#503). The order you set in Settings → Dictionaries decides
+  which dictionary answers first in search (a word found by a meaning in your first dictionary comes before one found
+  as well in a later one; how well the meaning matches still comes first), in the Reader's lookup, the browser add-on, on the word page and on every card face.
   The lookup shows your first dictionary's meanings (at most three) and the others, in your order, after **Show n more
   senses**; once several dictionaries show, each one's first meaning starts with its name. Cards show every
   dictionary at once, in your order, each under its name (the back may scroll on a phone); only vulgar and
@@ -117,7 +122,7 @@ An entry is one dictionary headword, either a **word** or a **character** (kanji
 - **Chinese**: one entry per simplified written form; traditional forms are forms of the same entry, so searching 學習 finds 学习. A written form with several readings (行 xíng, háng) is one entry with all readings.
 - **Japanese**: one entry per JMdict word, with all forms and readings and part-of-speech tags per sense. Homographs are separate entries.
 - **Japanese inflected forms**: looking up an inflected or contracted form finds the dictionary form and shows the inflection chain: 食べちゃった, 飲んでしまいました and 開けておいてください find 食べる, 飲む and 開ける. A word normally written in kanji is ranked below a common kana word when only its kana reading matched (しよう finds する before 使用), and a dictionary phrase that is just a verb's inflection (すれば) comes after the verb.
-- **Japanese headwords**: a word whose main meaning the dictionary marks as usually written in kana is shown in kana (こと, する, これ, わかる) in search results, on the entry page, in decks, on cards and in the Reader popup; its other spellings are listed on the entry page ("Also written: 事"), and searching for a kanji spelling shows that spelling. A spelling the dictionary keeps only for searching is never shown as the headword (の, not 乃). A card added before this rule keeps the form it was added with in the card browser until you add it again.
+- **Japanese headwords**: a word whose main meaning the dictionary marks as usually written in kana is shown in kana (こと, する, これ, わかる) in search results, on the entry page, in decks, on cards and in the Reader popup; its other spellings are listed on the entry page ("Also written: 事"), and searching for a kanji spelling shows that spelling. A meaning the dictionary marks as a dialect carries its label on the entry page and in the Reader popup: **Kansai dialect** (ほんま, あかん, なおす "to put away"), **Kyoto dialect**, **Osaka dialect**, **Tōhoku dialect** and the other regions JMdict names; a JMdict imported before this label existed shows none until it is imported again (Server admin → Packs). A spelling the dictionary keeps only for searching is never shown as the headword (の, not 乃). A card added before this rule keeps the form it was added with in the card browser until you add it again.
 - **Characters** show readings, radicals, variants and stroke counts. Chinese character entries add animated stroke order. A radical entry lists the characters classified under it. A word entry lists its Han characters in order with each character's reading, gloss, radical, stroke count and level, linked to the character entry; a Chinese word lets you pick which character the stroke player shows.
 - **Grammar line** (Russian, Portuguese, Spanish): under the headword, a noun's gender (in its colour with **Gender colours** on), whether
   it is animate, singular or plural only, or indeclinable; a verb's aspect, imperfective or perfective, with its
@@ -203,12 +208,14 @@ page says there are no sayings for the language yet and that an administrator ca
 
 ### Words that go together
 
-For Chinese, Japanese and German words the entry page shows **Words that go together**: the word's typical phrases,
+For Chinese, Japanese, German, Korean, Russian, English, French, Italian, Spanish, Lithuanian and Portuguese words
+the entry page shows **Words that go together**: the word's typical phrases,
 so you learn which words it is used with (*Entscheidung*: *eine Entscheidung treffen*, *eine falsche Entscheidung*;
 电话: 打电话, 接电话; 電話: 電話を切る, 電話をかける). The partner of each phrase is in bold, with the phrase's reading and
 meaning where the data has them; twelve show at first and up to 40 behind **Show n more**, with the count and the credit
-of the data. The phrases come from English Wiktionary's usage examples (Chinese), JMdict's expressions (Japanese) and
-German Wiktionary's "Charakteristische Wortkombinationen" (German) ([Data and licences](Data-and-licences#words-that-go-together-wiktionary-jmdict));
+of the data. The phrases come from English Wiktionary's usage examples (Chinese and the other word languages), JMdict's
+expressions (Japanese), German Wiktionary's "Charakteristische Wortkombinationen" (German) and the Basic Korean
+Dictionary's phrase examples (Korean) ([Data and licences](Data-and-licences#words-that-go-together-wiktionary-jmdict));
 they were picked by a program and may hold a stray idiom. The section needs a connection and a signed-in account, and
 shows nothing when the server has no collocation pack for the language. The [collocation drill](Practice-and-drills#words-that-go-together)
 practises them.
@@ -249,7 +256,7 @@ Press **+** (Add to deck, its name on hover) next to an entry's title. The card 
 
 ## Lookup history
 
-**Search → Lookup history** (`/lookups`, also linked as **Words you looked up** on the Decks page and from **Settings → Account → Your data**) lists the words you looked up in the current workspace, newest first, under the tabs **Today**, **This week** (Monday to Sunday) and **All**: each row shows the word, its first meaning, where you looked it up (book titles, lessons, search; a book you deleted reads "a removed book"), how often (`×4`) and the day of the last lookup, and whether it has **No card**, is **In study** or **Known**. The icon at the end of a row opens the entry.
+**Search → Lookup history** (`/lookups`, also linked as **Words you looked up** on the Decks page and from **Settings → Your data**) lists the words you looked up in the current workspace, newest first, under the tabs **Today**, **This week** (Monday to Sunday) and **All**: each row shows the word, its first meaning, where you looked it up (book titles, lessons, search; a book you deleted reads "a removed book"), how often (`×4`) and the day of the last lookup, and whether it has **No card**, is **In study** or **Known**. The icon at the end of a row opens the entry.
 
 What counts as a lookup:
 

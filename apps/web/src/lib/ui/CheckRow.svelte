@@ -46,7 +46,7 @@
 </script>
 
 <div class="check-row" class:checked class:disabled>
-	<label class="hit">
+	<label class="hit" class:stack={!text && sub}>
 		<span class="box">
 			<input
 				type="checkbox"
@@ -86,6 +86,27 @@
 		padding: var(--space-2) 0;
 		color: var(--text);
 		cursor: pointer;
+	}
+	/* Only a sub (no line beside the label): it goes under the label, full width, rather than squeezed beside it. */
+	.hit.stack {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		column-gap: var(--space-3);
+		row-gap: calc(var(--space-1) / 2);
+	}
+	.stack .box {
+		grid-row: 1;
+	}
+	.stack .label {
+		grid-column: 2;
+	}
+	.stack .text {
+		grid-column: 2;
+		grid-row: 2;
+	}
+	.stack .value {
+		grid-column: 3;
+		grid-row: 1 / span 2;
 	}
 	.disabled .hit {
 		cursor: not-allowed;

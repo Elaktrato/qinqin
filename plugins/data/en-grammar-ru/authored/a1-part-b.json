@@ -1,0 +1,1660 @@
+{
+  "level": {
+    "id": "a1"
+  },
+  "rows": [
+    {
+      "row": 11,
+      "label": "Present Simple: I work, she works",
+      "lesson": {
+        "id": "a1-present-simple",
+        "level": "a1",
+        "title": "Present Simple: I work, she works",
+        "summary": "Present Simple, простое настоящее время, употребляется для привычек, распорядка и фактов. Только при he, she и it глагол получает -s: I work, но she works. То, что происходит прямо сейчас, оно обычно не выражает.",
+        "pattern": [
+          "I / you / we / they work – he / she / it works",
+          "-es после s, x, sh, ch и o (watches, goes); согласная + y даёт -ies (studies); have становится has",
+          "привычки и факты: She works in a bank. Water boils at a hundred degrees."
+        ],
+        "body": [
+          "Present Simple (простое настоящее время) образуется от начальной формы глагола без to: I work (я работаю), you work (ты работаешь, вы работаете), we work (мы работаем), they work (они работают). В русском окончание глагола меняется почти в каждом лице, а в английском есть только одно изменение: в третьем лице единственного числа, то есть при he (он), she (она) и it (оно, он, она о предмете), глагол получает -s: she works (она работает). Так же и после имени собственного или существительного в единственном числе: Tom works (Том работает), my sister lives in Leeds (моя сестра живёт в Лидсе). Именно это -s учащиеся забывают чаще всего (she work) или ставят не туда (they works). Запомните: he, she, it, и в конце -s.",
+          "Правописание: после s, ss, x, sh и ch пишется -es: watch становится watches (смотрит), wash становится washes (моет), fix становится fixes (чинит), miss становится misses (скучает). Также go даёт goes (идёт), а do даёт does (делает). Если перед y стоит согласная, y превращается в -ies: study даёт studies (учится, изучает), carry даёт carries (несёт). Если перед y гласная, просто добавляется -s: play даёт plays (играет), buy даёт buys (покупает). Неправильный глагол have (иметь): he has (у него есть). Произношение: после глухих звуков p, t, k, f окончание звучит как «с» (works, stops, likes); после звонких звуков и гласных как «з» (lives, plays, goes); после шипящих и свистящих оно образует отдельный слог, iz (watches, washes, closes). Не оглушайте «з» в конце, как это привычно в русском: lives звучит с ясным звонким «з». Does звучит примерно как «даз», тоже со звонким «з», а says (говорит) произносится с коротким «э», sez, и не рифмуется с days.",
+          "Present Simple употребляется для привычек и распорядка (I get up at seven, я встаю в семь; she goes to the gym twice a week, она ходит в спортзал два раза в неделю), для того, что верно постоянно (He lives in Bristol, он живёт в Бристоле; my brother works in a hospital, мой брат работает в больнице), и для общих фактов (Water boils at a hundred degrees, вода кипит при ста градусах). Важно: русское «я работаю» может значить и «работаю вообще», и «работаю сейчас». Английский строго различает эти случаи. I work in a shop (я работаю в магазине) говорит о вашей работе, но не о том, что вы делаете в эту минуту. То, что происходит прямо сейчас, передаёт Present Continuous, I'm working (я сейчас работаю); ему посвящён отдельный урок. Вопросы и отрицания с do и does будут в следующем уроке."
+        ],
+        "examples": [
+          {
+            "id": "a1-present-simple-1",
+            "text": "My brother works in a hospital.",
+            "translation": "Мой брат работает в больнице.",
+            "focus": "works",
+            "distractors": [
+              "work",
+              "working",
+              "is work"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-2",
+            "text": "She watches the news every evening.",
+            "translation": "Она каждый вечер смотрит новости.",
+            "focus": "watches",
+            "distractors": [
+              "watchs",
+              "watch",
+              "is watch"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-3",
+            "text": "Tom studies French at university.",
+            "translation": "Том изучает французский в университете.",
+            "focus": "studies",
+            "distractors": [
+              "studys",
+              "study",
+              "studyes"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-4",
+            "text": "We live in a small flat near the station.",
+            "translation": "Мы живём в маленькой квартире недалеко от вокзала.",
+            "focus": "live",
+            "distractors": [
+              "lives",
+              "living",
+              "are live"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-5",
+            "text": "I usually walk to work, but today I'm taking the bus.",
+            "translation": "Обычно я хожу на работу пешком, но сегодня еду на автобусе.",
+            "focus": "walk",
+            "distractors": [
+              "walks",
+              "am walk",
+              "walking"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-6",
+            "text": "My sister has two children.",
+            "translation": "У моей сестры двое детей.",
+            "focus": "has",
+            "distractors": [
+              "have",
+              "haves",
+              "is have"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-7",
+            "text": "The shop opens at nine and closes at six.",
+            "translation": "Магазин открывается в девять и закрывается в шесть.",
+            "focus": "opens",
+            "distractors": [
+              "open",
+              "opening",
+              "to open"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-8",
+            "text": "He goes to the gym twice a week.",
+            "translation": "Он ходит в спортзал два раза в неделю.",
+            "focus": "goes",
+            "distractors": [
+              "go",
+              "gos",
+              "is go"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "work",
+          "go",
+          "watch",
+          "study",
+          "have",
+          "live"
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "Вопросы и отрицания в Present Simple: do и does",
+      "lesson": {
+        "id": "a1-present-simple-questions",
+        "level": "a1",
+        "title": "Вопросы и отрицания в Present Simple: do и does",
+        "summary": "Вопрос в Present Simple строится с do или does перед подлежащим, а отрицание строится с don't или doesn't перед глаголом. Глагол после них всегда в начальной форме: Does she work here? She doesn't work here. Be и can обходятся без do (как и have got).",
+        "pattern": [
+          "Do I / you / we / they + начальная форма...? – Does he / she / it + начальная форма...?",
+          "I / you / we / they don't + начальная форма – he / she / it doesn't + начальная форма",
+          "краткие ответы: Yes, I do. / No, she doesn't. – но: Are you...? Yes, I am. Can you...? No, I can't."
+        ],
+        "body": [
+          "В русском вопрос часто отличается от утверждения только интонацией: «Ты здесь работаешь?» Поэтому так и тянет сказать Work you here? или You work here? с вопросительной интонацией. Обычный английский вопрос так не строится: нужен вспомогательный глагол do (при he, she и it: does) перед подлежащим: Do you work here? (Ты здесь работаешь?), Does she like coffee? (Она любит кофе?). Своего значения у do здесь нет, это просто сигнал вопроса. С вопросительным словом всё так же: Where do you live? (Где ты живёшь?). Вопросительным словам посвящён отдельный урок.",
+          "В русском отрицание «не» стоит перед глаголом: «я не работаю». В английском на этом месте стоит don't (do not) или doesn't (does not): I don't work on Fridays (по пятницам я не работаю), he doesn't eat meat (он не ест мясо). Просто I not work неверно: без do не обойтись. В разговоре почти всегда говорят don't и doesn't; do not и does not звучат официально или с нажимом. Русское «у меня нет» часто передаётся через don't have или doesn't have: My parents don't have a car (у моих родителей нет машины).",
+          "Окончание -s третьего лица переходит к does: как только в предложении есть does или doesn't, -s стоит на does, а основной глагол остаётся в начальной форме. Правильно Does he live here? (Он здесь живёт?), а не Does he lives here?, и She doesn't know (она не знает), а не She doesn't knows. Has тоже снова становится have: Does she have a car? (У неё есть машина?), She doesn't have time (у неё нет времени). Это одна из самых частых ошибок; при каждом does проверяйте, что глагол после него стоит без -s.",
+          "На общий вопрос, то есть вопрос, требующий ответа «да» или «нет», в английском коротко отвечают вспомогательным глаголом, а не основным: Do you speak English? – Yes, I do. (Ты говоришь по-английски? – Да.) Does she work here? – No, she doesn't. (Она здесь работает? – Нет.) Русский ответ «Да, говорю» соблазняет сказать Yes, I speak, но это неверно, а просто Yes или No по-английски часто звучит резковато. Без do обходятся be (быть) и can (мочь, уметь), а также have got из урока про have got (Have you got a car?). С ними вопрос строится простой перестановкой: Are you tired? (Ты устал?) – Yes, I am. Can you swim? (Ты умеешь плавать?) – No, I can't. Do you are tired? и Do you can swim? неверны, а отрицание будет isn't, aren't или can't, а не doesn't be или don't can."
+        ],
+        "examples": [
+          {
+            "id": "a1-present-simple-questions-1",
+            "text": "Do you like spicy food?",
+            "translation": "Ты любишь острую еду?",
+            "focus": "Do",
+            "distractors": [
+              "Does",
+              "Are",
+              "Have"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-questions-2",
+            "text": "Does your sister live in Manchester?",
+            "translation": "Твоя сестра живёт в Манчестере?",
+            "focus": "live",
+            "distractors": [
+              "lives",
+              "living",
+              "lived"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-questions-3",
+            "text": "He doesn't eat meat.",
+            "translation": "Он не ест мясо.",
+            "focus": "doesn't",
+            "distractors": [
+              "don't",
+              "isn't",
+              "not"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-questions-4",
+            "text": "I don't work on Fridays.",
+            "translation": "По пятницам я не работаю.",
+            "focus": "don't",
+            "distractors": [
+              "doesn't",
+              "not",
+              "am not"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-questions-5",
+            "text": "My parents don't have a car.",
+            "translation": "У моих родителей нет машины.",
+            "focus": "have",
+            "distractors": [
+              "has",
+              "haves",
+              "having"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-questions-6",
+            "text": "Do you speak English? – Yes, I do.",
+            "translation": "Ты говоришь по-английски? – Да.",
+            "focus": "do",
+            "distractors": [
+              "am",
+              "does",
+              "have"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-questions-7",
+            "text": "Does she work here? – No, she doesn't.",
+            "translation": "Она здесь работает? – Нет.",
+            "focus": "doesn't",
+            "distractors": [
+              "don't",
+              "isn't",
+              "not work"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-questions-8",
+            "text": "Are you tired? – Yes, I am.",
+            "translation": "Ты устал? – Да.",
+            "focus": "Are",
+            "distractors": [
+              "Do",
+              "Does",
+              "Have"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "do",
+          "not"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "Вопросы с what, where, who и how",
+      "lesson": {
+        "id": "a1-question-words",
+        "level": "a1",
+        "title": "Вопросительные слова: what, where, who, how и другие",
+        "summary": "С вопросительными словами спрашивают о конкретных сведениях. После них обычно тот же порядок слов, что и в общем вопросе: вопросительное слово + вспомогательный глагол + подлежащее + глагол (Where do you live?). Предлоги стоят в конце: Where are you from? Who are you waiting for?",
+        "pattern": [
+          "вопросительное слово + do / does / am / is / are / can + подлежащее + глагол...?",
+          "Where do you live? What time does the film start? How old are you?",
+          "предлог в конце: Where are you from? Who are you waiting for?"
+        ],
+        "body": [
+          "Главные вопросительные слова: what (что, какой), where (где, куда), when (когда), who (кто, кого, кому), why (почему), how (как), which (который, какой из) и whose (чей): Whose bag is this? (Чья это сумка?). С how образуются и другие вопросы: how old (сколько лет), how often (как часто), how much и how many. В русском для обоих случаев одно слово «сколько», а в английском их два: how much для неисчисляемых существительных и для цены (How much is this jacket?, Сколько стоит эта куртка?), how many для исчисляемых во множественном числе (How many brothers and sisters have you got?, Сколько у тебя братьев и сестёр?). О времени спрашивают what time (во сколько, который час). Об имени спрашивают так: What's your name? (Как тебя зовут?), а не How is your name? и не How do they call you?, как подсказывает русское «как».",
+          "После вопросительного слова идёт тот же порядок слов, что и в общем вопросе (с ответом «да» или «нет»): сначала вспомогательный глагол, потом подлежащее, потом основной глагол. У обычных глаголов в Present Simple вспомогательный глагол do или does: Where do you live? (Где ты живёшь?), What does she do? (Кем она работает?), What time does the film start? (Во сколько начинается фильм?). В русском после «где» сразу идёт подлежащее или глагол в любом порядке («Где ты живёшь?», «Где живёшь ты?»), поэтому русскоязычные часто говорят Where you live? или Where live you?; оба варианта неверны. С be и can достаточно перестановки: Where is the station? (Где вокзал?), How old are you? (Сколько тебе лет?), How can I help? (Чем я могу помочь?). Обратите внимание: в Where is the station? нельзя пропустить is, хотя в русском «есть» здесь не говорят. Исключение: если who или what спрашивает о самом подлежащем, do не нужно: Who lives here? (Кто здесь живёт?), What happened? (Что случилось?).",
+          "What или which? Оба часто переводятся как «какой». What спрашивает в общем, без заданного выбора: What music do you like? (Какую музыку ты любишь?). Which берут, когда выбор небольшой и известный: Which colour do you want, red or blue? (Какой цвет ты хочешь, красный или синий?). При названном выборе what тоже часто возможно, но обычно говорят which.",
+          "Если в вопросе есть предлог, в английском он стоит в конце предложения, а не в начале, как в русском: Where are you from? (Откуда ты?), Who are you waiting for? (Кого ты ждёшь?), What are you looking at? (На что ты смотришь?). From where are you? неверно, а For whom are you waiting? звучит очень книжно и старомодно."
+        ],
+        "examples": [
+          {
+            "id": "a1-question-words-1",
+            "text": "Where do you live? – In Leeds.",
+            "translation": "Где ты живёшь? – В Лидсе.",
+            "focus": "Where",
+            "distractors": [
+              "Who",
+              "What",
+              "Which"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-2",
+            "text": "Who are you waiting for?",
+            "translation": "Кого ты ждёшь?",
+            "focus": "Who",
+            "distractors": [
+              "Where",
+              "How",
+              "Whose"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-3",
+            "text": "How many brothers and sisters have you got?",
+            "translation": "Сколько у тебя братьев и сестёр?",
+            "focus": "many",
+            "distractors": [
+              "much",
+              "often",
+              "old"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-4",
+            "text": "How much is this jacket?",
+            "translation": "Сколько стоит эта куртка?",
+            "focus": "much",
+            "distractors": [
+              "many",
+              "price",
+              "cost"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-5",
+            "text": "What time does the film start?",
+            "translation": "Во сколько начинается фильм?",
+            "focus": "does the film start",
+            "distractors": [
+              "the film starts",
+              "does the film starts",
+              "the film does start"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-6",
+            "text": "Where are you from? – I'm from Glasgow.",
+            "translation": "Откуда ты? – Я из Глазго.",
+            "focus": "Where are you from",
+            "distractors": [
+              "From where are you",
+              "Where from are you",
+              "Where you are from"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-7",
+            "text": "Which colour do you want, red or blue?",
+            "translation": "Какой цвет ты хочешь, красный или синий?",
+            "focus": "Which",
+            "distractors": [
+              "Who",
+              "Whose",
+              "How"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-8",
+            "text": "How often do you go swimming?",
+            "translation": "Как часто ты ходишь плавать?",
+            "focus": "often",
+            "distractors": [
+              "many",
+              "time",
+              "old"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "what",
+          "where",
+          "when",
+          "who",
+          "why",
+          "how",
+          "which",
+          "whose",
+          "much",
+          "many"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "always, usually, often, never",
+      "lesson": {
+        "id": "a1-frequency-adverbs",
+        "level": "a1",
+        "title": "Как часто? always, usually, often, sometimes, never",
+        "summary": "Наречия частоты always, usually, often, sometimes, rarely и never стоят перед основным глаголом (I often walk to work), но после be (She is always late). Never уже содержит отрицание. Выражения вроде once a week и every day обычно стоят в конце предложения.",
+        "pattern": [
+          "always, usually, often, sometimes, rarely, never + основной глагол: I often walk to work.",
+          "после am / is / are: She is always late. They are never at home.",
+          "once a week, twice a month, every day обычно в конце: I go swimming twice a week."
+        ],
+        "body": [
+          "Эти наречия говорят о том, как часто что-то происходит: always (всегда), usually (обычно), often (часто), sometimes (иногда), rarely (редко) и never (никогда). Их используют прежде всего с Present Simple, ведь речь идёт о привычках: I usually get up at seven (я обычно встаю в семь).",
+          "Обычно наречие стоит перед основным глаголом, как и в русском «я часто хожу»: I often walk to work (я часто хожу на работу пешком), we usually have dinner at seven (мы обычно ужинаем в семь). Русский порядок слов свободный, можно сказать и «хожу часто», но в английском I walk often to work неверно. Если же глагол употреблён в форме be (am, is, are), наречие ставится после неё: She is always late (она всегда опаздывает), they are never at home (их никогда не бывает дома). В русском настоящем времени глагол «быть» обычно опускают («она всегда занята»), поэтому легко сказать She always late; is здесь обязателен. В вопросах и отрицаниях наречие стоит после подлежащего и перед основным глаголом: Do you usually walk? (Ты обычно ходишь пешком?), I don't often eat meat (я нечасто ем мясо).",
+          "Never уже само является отрицанием. В русском говорят «он никогда не пьёт кофе», с двумя отрицаниями, а в английском отрицание только одно: He never drinks coffee. Вариант He doesn't never drink coffee в стандартном английском считается ошибкой. Так же I never have time (у меня никогда нет времени), а не I never have no time. Вместо never можно сказать not ever, это звучит чуть выразительнее, с нажимом: I don't ever drink coffee. В вопросах используют ever (когда-нибудь, вообще): Do you ever go to the cinema? (Ты вообще ходишь в кино?).",
+          "Sometimes и usually могут стоять и в начале предложения: Sometimes I take the bus (иногда я езжу на автобусе), Usually we eat at seven (обычно мы едим в семь). А always и never в начало утвердительного предложения не ставят: Always I take the bus неверно. В просьбах и призывах это возможно: Never give up (никогда не сдавайся). Точные указания вроде once a week (раз в неделю), twice a month (два раза в месяц), three times a year (три раза в год) и every day (каждый день) обычно стоят в конце предложения: I go swimming twice a week (я хожу плавать два раза в неделю). Не переводите русское «раз в неделю» дословно как one time in week. Спрашивают об этом How often...? (Как часто...?)."
+        ],
+        "examples": [
+          {
+            "id": "a1-frequency-adverbs-1",
+            "text": "I often walk to work.",
+            "translation": "Я часто хожу на работу пешком.",
+            "focus": "often walk",
+            "distractors": [
+              "walk often",
+              "often am walking",
+              "am often walk"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-frequency-adverbs-2",
+            "text": "She is always late for meetings.",
+            "translation": "Она всегда опаздывает на совещания.",
+            "focus": "is always",
+            "distractors": [
+              "always be",
+              "are always",
+              "does always"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-frequency-adverbs-3",
+            "text": "We usually have dinner at seven.",
+            "translation": "Мы обычно ужинаем в семь.",
+            "focus": "usually have",
+            "distractors": [
+              "have usually",
+              "are usually have",
+              "usually having"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-frequency-adverbs-4",
+            "text": "He never drinks coffee.",
+            "translation": "Он никогда не пьёт кофе.",
+            "focus": "never drinks",
+            "distractors": [
+              "doesn't never drink",
+              "never drink",
+              "drinks never"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-frequency-adverbs-5",
+            "text": "Do you ever go to the cinema?",
+            "translation": "Ты вообще ходишь в кино?",
+            "focus": "ever",
+            "distractors": [
+              "every",
+              "once",
+              "yet"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-frequency-adverbs-6",
+            "text": "Sometimes I take the bus, but I usually cycle.",
+            "translation": "Иногда я езжу на автобусе, но обычно на велосипеде.",
+            "focus": "Sometimes",
+            "distractors": [
+              "Always",
+              "Never",
+              "Ever"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-frequency-adverbs-7",
+            "text": "I go swimming twice a week.",
+            "translation": "Я хожу плавать два раза в неделю.",
+            "focus": "twice a week",
+            "distractors": [
+              "two times in week",
+              "twice in the week",
+              "twice the week"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-frequency-adverbs-8",
+            "text": "How often do you visit your parents? – Every Sunday.",
+            "translation": "Как часто ты навещаешь родителей? – Каждое воскресенье.",
+            "focus": "Every",
+            "distractors": [
+              "All",
+              "The every",
+              "Any"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "always",
+          "usually",
+          "often",
+          "sometimes",
+          "rarely",
+          "never",
+          "ever",
+          "once",
+          "twice",
+          "every"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "can и can't",
+      "lesson": {
+        "id": "a1-can",
+        "level": "a1",
+        "title": "can и can't: уметь, мочь и можно",
+        "summary": "Can выражает умение (I can swim) и разрешение (Can I sit here?), с ним же просят (Can you help me?). Форма одна для всех лиц, без -s и без to: She can drive. Отрицательная форма – can't или cannot. Can обычно звучит слабо, kən, а can't в британском английском как kɑːnt.",
+        "pattern": [
+          "подлежащее + can / can't + начальная форма: I can swim. She can't drive.",
+          "Can + подлежащее + начальная форма...? Can I sit here? Can you help me? – Yes, I can. / No, I can't.",
+          "произношение: can слабо kən, can't в британском kɑːnt (долгий а, как в car)"
+        ],
+        "body": [
+          "Can соответствует сразу нескольким русским словам. Когда речь идёт об умении, can переводится как «уметь» или «мочь»: I can swim (я умею плавать), my grandmother can speak three languages (моя бабушка говорит на трёх языках). Когда речь идёт о разрешении, ему соответствуют «можно» и «нельзя»: Can I sit here? (Можно здесь сесть?), we can't park here (здесь нельзя парковаться). В русском «можно» и «нельзя» обходятся без подлежащего, а в английском оно нужно всегда: Can I...?, we can't...",
+          "Can относится к модальным глаголам и ведёт себя не так, как обычные глаголы. Форма одна для всех лиц, и при he, she и it тоже нет -s: She can drive (она умеет водить машину), а не She cans drive. После can стоит начальная форма без to: She can drive, а не She can to drive или She can drives. С can не нужен do: вопрос строится перестановкой, Can you swim? (Ты умеешь плавать?), а не Do you can swim?, а отрицание образуется с can't: I can't swim (я не умею плавать), а не I don't can swim. На письме, особенно в официальных текстах, отрицание часто пишется cannot, одним словом. Краткие ответы: Yes, I can. No, I can't.",
+          "С Can you...? кого-то о чём-то просят: Can you help me with this bag, please? (Помоги мне, пожалуйста, с этой сумкой), Can you open the window? (Можешь открыть окно?). С Can I...? просят разрешения или заказывают: Can I have a coffee, please? (Можно мне кофе, пожалуйста?). С please это звучит дружелюбно и совершенно обычно.",
+          "Следите за произношением. В предложении can безударный и звучит слабо, kən, с коротким неясным гласным: I can swim. Can't, наоборот, всегда ударный и в британском английском имеет долгий а, как в car: kɑːnt. Русский а короче, поэтому тяните его. Конечное t часто почти не слышно, так что can't узнают по долгому ударному гласному. В американском английском can't звучит со звуком æ, как в cat, kænt (он открытее русского э и ближе к а); его часто слышно в американских фильмах. В кратком ответе Yes, I can слово can тоже ударное и звучит с полным гласным, как в cat."
+        ],
+        "examples": [
+          {
+            "id": "a1-can-1",
+            "text": "My daughter can swim, but she can't ride a bike yet.",
+            "translation": "Моя дочка умеет плавать, но кататься на велосипеде пока не умеет.",
+            "focus": "can't ride",
+            "distractors": [
+              "doesn't can ride",
+              "can't to ride",
+              "can't rides"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-can-2",
+            "text": "My grandmother can speak three languages.",
+            "translation": "Моя бабушка говорит на трёх языках.",
+            "focus": "can speak",
+            "distractors": [
+              "cans speak",
+              "can to speak",
+              "can speaks"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-can-3",
+            "text": "Can I sit here? – Yes, of course.",
+            "translation": "Можно здесь сесть? – Да, конечно.",
+            "focus": "Can I sit",
+            "distractors": [
+              "Do I can sit",
+              "Can I to sit",
+              "Can sit I"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-can-4",
+            "text": "Can you help me with this bag, please?",
+            "translation": "Помоги мне, пожалуйста, с этой сумкой.",
+            "focus": "Can you help",
+            "distractors": [
+              "Do you can help",
+              "Can help you",
+              "Can you to help"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-can-5",
+            "text": "I'm sorry, I can't come to your party on Saturday.",
+            "translation": "Извини, я не смогу прийти к тебе на вечеринку в субботу.",
+            "focus": "can't come",
+            "distractors": [
+              "don't can come",
+              "can't to come",
+              "can't coming"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-can-6",
+            "text": "Can he play the piano? – Yes, he can.",
+            "translation": "Он умеет играть на пианино? – Да.",
+            "focus": "can",
+            "distractors": [
+              "does",
+              "is",
+              "cans"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-can-7",
+            "text": "We cannot park here. It's a bus stop.",
+            "translation": "Здесь нельзя парковаться. Это автобусная остановка.",
+            "focus": "cannot",
+            "distractors": [
+              "can not to",
+              "don't can",
+              "not can"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "can",
+          "cannot"
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "Просьбы и указания: Open the door, Let's go",
+      "lesson": {
+        "id": "a1-imperatives",
+        "level": "a1",
+        "title": "Повелительное наклонение: Open the door, Don't worry, Let's go",
+        "summary": "Для указаний и приглашений берут начальную форму глагола без подлежащего: Sit down, Come in. Отрицание строится с Don't: Don't worry. Please делает фразу вежливее. С Let's + начальная форма предлагают сделать что-то вместе: Let's go, Let's not wait.",
+        "pattern": [
+          "начальная форма без подлежащего: Sit down. Come in. Open the window, please.",
+          "отрицание: Don't + начальная форма: Don't worry. Don't be late.",
+          "предложение: Let's + начальная форма: Let's go. Let's not wait."
+        ],
+        "body": [
+          "Повелительное наклонение в английском выражается просто начальной формой глагола без подлежащего: Sit down (садись, садитесь), Come in (входи, входите). В русском две формы, для «ты» и для «вы» (садись и садитесь), а в английском одна на все случаи. Повелительное наклонение используют для указаний, объяснения дороги и рецептов (Turn left at the traffic lights, на светофоре поверните налево) и для приглашений (Help yourself, угощайся).",
+          "Отрицание строится с Don't + начальная форма: Don't worry (не волнуйся), Don't touch that (не трогай это). Так же и с be (быть): Be careful (будь осторожен), но Don't be late (не опаздывай). Русское «не» перед глаголом подсказывает Not touch, но это неверно, как и Touch not и Be not late. Do not пишут на табличках и в официальных инструкциях: Do not enter (вход воспрещён).",
+          "Повелительное наклонение без please по-английски легко звучит как приказ, резче, чем русское «закройте окно». Please (пожалуйста) в начале или в конце делает его вежливее: Please sit down, Sit down, please. С незнакомыми людьми или коллегами часто лучше спросить Can you...? (Можете...?), об этом урок про can. Приглашения и добрые пожелания и без please звучат дружелюбно: Come in (заходи), Have a nice weekend (хороших выходных).",
+          "С Let's (сокращение от let us) + начальная форма предлагают что-то сделать вместе, как русское «давай» или «давайте»: Let's go (пойдём, давай пойдём), Let's have a coffee (давай выпьем кофе). Отрицание строится с Let's not + начальная форма: Let's not wait (давай не будем ждать). После Let's не бывает ни to, ни формы на -ing: Let's to go и Let's going неверны. Согласиться можно так: Yes, let's (давай) или Good idea (хорошая идея)."
+        ],
+        "examples": [
+          {
+            "id": "a1-imperatives-1",
+            "text": "Come in and sit down.",
+            "translation": "Заходи и садись.",
+            "focus": "sit",
+            "distractors": [
+              "sits",
+              "sitting",
+              "you sit"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-imperatives-2",
+            "text": "Don't worry, it's not your fault.",
+            "translation": "Не волнуйся, ты не виноват.",
+            "focus": "Don't",
+            "distractors": [
+              "Not",
+              "No",
+              "Doesn't"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-imperatives-3",
+            "text": "Don't be late tomorrow.",
+            "translation": "Не опаздывай завтра.",
+            "focus": "Don't be",
+            "distractors": [
+              "Be not",
+              "Not be",
+              "Don't are"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-imperatives-4",
+            "text": "Let's have a coffee before the meeting.",
+            "translation": "Давай выпьем кофе перед совещанием.",
+            "focus": "Let's have",
+            "distractors": [
+              "Let's to have",
+              "Let's having",
+              "Let us to have"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-imperatives-5",
+            "text": "It's raining. Let's not go for a walk today.",
+            "translation": "Идёт дождь. Давай сегодня не пойдём гулять.",
+            "focus": "Let's not go",
+            "distractors": [
+              "Let's no go",
+              "Not let's go",
+              "Let's not to go"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-imperatives-6",
+            "text": "Turn left at the traffic lights.",
+            "translation": "На светофоре поверните налево.",
+            "focus": "Turn",
+            "distractors": [
+              "Turns",
+              "Turning",
+              "You turning"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-imperatives-7",
+            "text": "Please close the window, children.",
+            "translation": "Дети, закройте, пожалуйста, окно.",
+            "focus": "close",
+            "distractors": [
+              "closes",
+              "to close",
+              "closing"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-imperatives-8",
+            "text": "Be careful, the plate is hot.",
+            "translation": "Осторожно, тарелка горячая.",
+            "focus": "Be",
+            "distractors": [
+              "Are",
+              "Is",
+              "You are"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "let",
+          "please",
+          "do"
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "Present Continuous: I am working",
+      "lesson": {
+        "id": "a1-present-continuous",
+        "level": "a1",
+        "title": "Present Continuous: I am working",
+        "summary": "Present Continuous (am, is, are + форма глагола на -ing) описывает то, что происходит сейчас или в этот период: She's working, I'm reading a good book. В вопросе am, is, are стоят перед подлежащим, без do. В русском здесь обычное настоящее время.",
+        "pattern": [
+          "am / is / are + глагол-ing: I'm working. She's reading. They're watching TV.",
+          "Are you working? Is it raining? – I'm not working. He isn't listening.",
+          "-ing: work → working, make → making, run → running, lie → lying"
+        ],
+        "body": [
+          "Present Continuous (настоящее длительное время) образуется из am, is или are и формы глагола на -ing: I am working (я сейчас работаю), you are working, he, she или it is working, we are working, they are working. В разговоре почти всегда сокращают: I'm, you're, he's, she's, it's, we're, they're. Форму be нельзя пропускать, даже если в русском никакого глагола «быть» нет: She working неверно, нужно She's working.",
+          "Present Continuous используют для того, что происходит прямо в эту минуту (Look, it's snowing!, смотри, идёт снег!), и для того, что идёт в этот период, даже если не в эту самую минуту: I'm reading a good book at the moment (я сейчас читаю хорошую книгу). В русском в обоих случаях обычное настоящее время, иногда со словами «сейчас» или «в данный момент». Поэтому русскоязычные часто говорят Sorry, I can't talk, I drive; правильно I'm driving (я за рулём). Не путайте Continuous с русским несовершенным видом: «я читаю» по-английски может быть и I read (вообще, обычно), и I'm reading (сейчас, в этот период); выбор зависит от того, когда идёт действие, а не от вида глагола. Типичные сигналы: now (сейчас), at the moment (в данный момент), Look! (Смотри!) и Listen! (Послушай!).",
+          "Правописание формы на -ing: обычно просто добавляется -ing, work даёт working, read даёт reading. Немое e на конце выпадает: make даёт making (делать), write даёт writing (писать); но be даёт being, а see даёт seeing. Если короткий глагол кончается на ударный краткий гласный и одну согласную, согласная удваивается: run даёт running (бежать), sit даёт sitting (сидеть), swim даёт swimming (плавать), stop даёт stopping. После x удвоения не бывает: fix даёт fixing (чинить). В британском английском удваивается и l в travel, travelling (путешествовать); в американском английском пишут traveling. Сочетание ie на конце превращается в y: lie даёт lying (лежать), die даёт dying (умирать).",
+          "В вопросе am, is или are ставят перед подлежащим, do не нужно: Are you listening? (Ты слушаешь?), Is it raining? (Идёт дождь?), What are you doing? (Что ты сейчас делаешь?). Краткие ответы: Yes, I am. No, it isn't. Отрицание строится с not после be: I'm not working (я сейчас не работаю), he isn't working (он сейчас не работает), they aren't coming (они не придут). Do you working? и I don't working неверны."
+        ],
+        "examples": [
+          {
+            "id": "a1-present-continuous-1",
+            "text": "Look! It's snowing.",
+            "translation": "Смотри! Идёт снег.",
+            "focus": "snowing",
+            "distractors": [
+              "snows",
+              "to snow",
+              "snowwing"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-continuous-2",
+            "text": "Sorry, I can't talk now. I'm driving.",
+            "translation": "Извини, я сейчас не могу говорить. Я за рулём.",
+            "focus": "I'm driving",
+            "distractors": [
+              "I drive",
+              "I driving",
+              "I'm driveing"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-continuous-3",
+            "text": "She's making dinner at the moment.",
+            "translation": "Она сейчас готовит ужин.",
+            "focus": "making",
+            "distractors": [
+              "makeing",
+              "make",
+              "makes"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-continuous-4",
+            "text": "The children are running in the garden.",
+            "translation": "Дети бегают в саду.",
+            "focus": "running",
+            "distractors": [
+              "runing",
+              "run",
+              "runs"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-continuous-5",
+            "text": "Are you listening to me?",
+            "translation": "Ты меня слушаешь?",
+            "focus": "Are",
+            "distractors": [
+              "Do",
+              "Is",
+              "Does"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-continuous-6",
+            "text": "He isn't working today. He's at home with a cold.",
+            "translation": "Он сегодня не работает. Он простудился и сидит дома.",
+            "focus": "isn't working",
+            "distractors": [
+              "doesn't working",
+              "not working",
+              "isn't work"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-continuous-7",
+            "text": "What are you reading at the moment?",
+            "translation": "Что ты сейчас читаешь?",
+            "focus": "are you reading",
+            "distractors": [
+              "do you reading",
+              "you are reading",
+              "are you read"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-continuous-8",
+            "text": "I'm lying on the sofa and watching TV.",
+            "translation": "Я лежу на диване и смотрю телевизор.",
+            "focus": "lying",
+            "distractors": [
+              "lieing",
+              "lie",
+              "lyeing"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "be",
+          "now",
+          "moment"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "I work или I am working?",
+      "lesson": {
+        "id": "a1-simple-or-continuous",
+        "level": "a1",
+        "title": "I work или I am working? Present Simple или Present Continuous",
+        "summary": "Present Simple описывает привычки и постоянные факты (I live in Zagreb), а Present Continuous описывает то, что происходит сейчас или временно (I'm staying with friends this week). Глаголы вроде know, like, want и need обычно не ставят в Continuous.",
+        "pattern": [
+          "Simple: привычка, постоянное: I live in Zagreb. I usually walk to work.",
+          "Continuous: сейчас, временно: I'm staying with friends this week. Listen! Someone is knocking.",
+          "обычно не в Continuous: know, like, want, need, believe, understand, belong (I know, а не I'm knowing)"
+        ],
+        "body": [
+          "В русском для настоящего времени одна форма, «я живу», «я работаю», а то, что это верно только сейчас, выражают словами вроде «сейчас» или «пока». Английский у каждого глагола выбирает одну из двух форм. Present Simple употребляется для привычек и того, что верно постоянно, а Present Continuous употребляется для того, что происходит прямо сейчас или только в течение ограниченного времени. I live in Zagreb, but I'm staying with friends this week (я живу в Загребе, но на этой неделе живу у друзей): в Загребе вы живёте постоянно, а у друзей только временно, одну неделю. Обратите внимание: в русском оба раза «живу», а в английском две разные формы.",
+          "Некоторые слова обычно сочетаются с одной из форм. С Present Simple идут always (всегда), usually (обычно), often (часто), never (никогда), every day (каждый день) и on Mondays (по понедельникам): I usually walk to work (я обычно хожу на работу пешком). С Present Continuous идут now (сейчас), at the moment (в данный момент), today (сегодня), this week (на этой неделе), Look! (Смотри!) и Listen! (Послушай!): Listen! Someone is knocking at the door (послушай, кто-то стучит в дверь). Слова помогают, но решает смысл: речь идёт об обычном или о том, что происходит сейчас?",
+          "Некоторые глаголы описывают не действие, а состояние: know (знать), like (нравиться, любить), want (хотеть), need (нуждаться, быть нужным), believe (верить), understand (понимать) и belong (принадлежать). Их обычно ставят в Present Simple, даже если речь именно о сейчас: I know the answer (я знаю ответ), а не I'm knowing; Do you understand? (Понимаешь?); This umbrella belongs to my sister (этот зонт принадлежит моей сестре); I don't need a bag (пакет мне не нужен). Если мысленно добавлять русское «сейчас», легко сказать I'm needing; это неверно.",
+          "Классическая пара: What do you do? (Кем ты работаешь? Чем ты занимаешься?) спрашивает о профессии, и отвечают в Present Simple, например I'm a nurse (я медсестра) или I work in a bank. What are you doing? (Что ты сейчас делаешь?) спрашивает, чем вы заняты в эту минуту: I'm cooking (я готовлю)."
+        ],
+        "examples": [
+          {
+            "id": "a1-simple-or-continuous-1",
+            "text": "I live in Zagreb, but I'm staying with friends this week.",
+            "translation": "Я живу в Загребе, но на этой неделе живу у друзей.",
+            "focus": "I'm staying",
+            "distractors": [
+              "I stay",
+              "I'm stay",
+              "I staying"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-simple-or-continuous-2",
+            "text": "What do you do? – I'm a nurse.",
+            "translation": "Кем ты работаешь? – Я медсестра.",
+            "focus": "do you do",
+            "distractors": [
+              "are you doing",
+              "you do",
+              "do you doing"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-simple-or-continuous-3",
+            "text": "Listen! Someone is knocking at the door.",
+            "translation": "Послушай! Кто-то стучит в дверь.",
+            "focus": "is knocking",
+            "distractors": [
+              "knocks",
+              "knock",
+              "is knock"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-simple-or-continuous-4",
+            "text": "Do you know the answer?",
+            "translation": "Ты знаешь ответ?",
+            "focus": "Do you know",
+            "distractors": [
+              "Are you knowing",
+              "Do you knowing",
+              "Know you"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-simple-or-continuous-5",
+            "text": "This umbrella belongs to my sister.",
+            "translation": "Этот зонт принадлежит моей сестре.",
+            "focus": "belongs",
+            "distractors": [
+              "is belonging",
+              "belong",
+              "belonging"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-simple-or-continuous-6",
+            "text": "She doesn't like coffee, but she loves tea.",
+            "translation": "Она не любит кофе, но обожает чай.",
+            "focus": "doesn't like",
+            "distractors": [
+              "isn't liking",
+              "doesn't likes",
+              "not like"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-simple-or-continuous-7",
+            "text": "It's raining, so take an umbrella.",
+            "translation": "Идёт дождь, так что возьми зонт.",
+            "focus": "It's raining",
+            "distractors": [
+              "It rains",
+              "It raining",
+              "It's rain"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-simple-or-continuous-8",
+            "text": "I don't need a bag, thanks.",
+            "translation": "Пакет не нужен, спасибо.",
+            "focus": "I don't need",
+            "distractors": [
+              "I'm not needing",
+              "I not need",
+              "I don't needing"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "know",
+          "like",
+          "want",
+          "need",
+          "believe",
+          "understand",
+          "belong"
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "Прилагательные: a big house",
+      "lesson": {
+        "id": "a1-adjectives",
+        "level": "a1",
+        "title": "Прилагательные: a big house, the house is big",
+        "summary": "Английские прилагательные никогда не меняются по роду, числу или падежу: a big house, big houses, in a big house. Они стоят перед существительным или после be (The house is big). Very и really их усиливают. Без существительного прилагательное обычно не употребляется: the red one.",
+        "pattern": [
+          "одна форма для всего: a big house, a big dog, big houses, in a big house",
+          "перед существительным или после be: an old car – The car is old.",
+          "very / really + прилагательное: a very good film, It's really cold."
+        ],
+        "body": [
+          "В русском прилагательное меняется по роду, числу и падежу: большой дом, большая собака, большие дома, в большом доме. В английском оно всегда одинаковое: a big house (большой дом), a big dog (большая собака), big houses (большие дома), in a big house (в большом доме). Никаких окончаний нет, и во множественном числе прилагательное тоже не получает -s: new shoes (новые туфли), а не news shoes. Это настоящее облегчение; нужно только не переносить в английский русские окончания.",
+          "Прилагательное стоит либо прямо перед существительным, an old car (старая машина), либо после формы be: The car is old (машина старая). В русском «машина старая» обходится без глагола, а в английском is обязателен: The car old неверно. В русском определение иногда может стоять и после существительного, а в английском так нельзя: a car old неверно. Несколько прилагательных стоят рядом перед существительным: She's got long dark hair (у неё длинные тёмные волосы). Учтите, что hair (волосы) в английском употребляется в единственном числе, хотя русское «волосы» стоит во множественном: Her hair is long.",
+          "Very (очень) и really (действительно, по-настоящему) усиливают прилагательное: a very good film (очень хороший фильм), It's really cold today (сегодня по-настоящему холодно). Really звучит чуть разговорнее, чем very. Much (много) здесь не подходит: much good или much cold неверны.",
+          "В английском прилагательное не стоит одно вместо существительного. Там, где по-русски говорят «я возьму красную», в английском нужно слово one (один, одна): I'll take the red one, I prefer the red one (мне больше нравится красная). Подробнее о слове one рассказано в одном из следующих уроков."
+        ],
+        "examples": [
+          {
+            "id": "a1-adjectives-1",
+            "text": "They live in a big house near the sea.",
+            "translation": "Они живут в большом доме у моря.",
+            "focus": "a big house",
+            "distractors": [
+              "a house big",
+              "a bigs house",
+              "big a house"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-2",
+            "text": "I need some new shoes.",
+            "translation": "Мне нужны новые туфли.",
+            "focus": "new",
+            "distractors": [
+              "news",
+              "newes",
+              "new's"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-3",
+            "text": "The coffee here is very good.",
+            "translation": "Кофе здесь очень хороший.",
+            "focus": "very good",
+            "distractors": [
+              "much good",
+              "very much good",
+              "good very"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-4",
+            "text": "Their garden is beautiful in summer.",
+            "translation": "Летом их сад прекрасен.",
+            "focus": "beautiful",
+            "distractors": [
+              "beautifully",
+              "beautifuls",
+              "beauty"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-5",
+            "text": "She's got long dark hair.",
+            "translation": "У неё длинные тёмные волосы.",
+            "focus": "long dark",
+            "distractors": [
+              "longe dark",
+              "longs darks",
+              "dark longs"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-6",
+            "text": "It's really cold today.",
+            "translation": "Сегодня по-настоящему холодно.",
+            "focus": "really cold",
+            "distractors": [
+              "really colds",
+              "much cold",
+              "cold really"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-7",
+            "text": "My grandparents have got two old cats.",
+            "translation": "У моих бабушки и дедушки две старые кошки.",
+            "focus": "old",
+            "distractors": [
+              "olds",
+              "olde",
+              "old's"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-8",
+            "text": "I don't like the blue shirt. I prefer the red one.",
+            "translation": "Мне не нравится синяя рубашка. Красная мне нравится больше.",
+            "focus": "one",
+            "distractors": [
+              "this",
+              "it",
+              "that"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "big",
+          "small",
+          "old",
+          "new",
+          "very",
+          "really"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "in, on, at: где что находится",
+      "lesson": {
+        "id": "a1-prepositions-place",
+        "level": "a1",
+        "title": "in, on, at и другие предлоги: где что находится",
+        "summary": "In означает «внутри» (in the box, in London). On указывает на поверхность (on the table, on the wall), его же берут с автобусом и поездом. At обозначает точку или место, где чем-то заняты (at the door, at home, at work). Кроме того: under, next to, between, behind, in front of, opposite и near.",
+        "pattern": [
+          "in: внутри, в городе и стране (in the box, in London); on: на поверхности (on the table, on the wall, on the bus)",
+          "at: в точке или там, где чем-то заняты (at the door, at home, at work, at school)",
+          "under, next to, between, behind, in front of, opposite, near"
+        ],
+        "body": [
+          "In (в) используют для того, что находится внутри чего-то: in the box (в коробке), in the kitchen (на кухне, но по-английски in, а не on), in London (в Лондоне), in Russia (в России), in the car (в машине). On (на) говорят о поверхности, в том числе вертикальной: on the table (на столе), on the floor (на полу), on the wall (на стене). Здесь русское «на» совпадает с on. Об автобусе, поезде и самолёте тоже говорят on: on the bus (в автобусе), on the train (в поезде), on the plane (в самолёте). В машине и в такси остаётся in: in the car, in a taxi. Русское «в автобусе» подсказывает in the bus; правильно on the bus.",
+          "At (у, в, на) обозначает точку или место, где чем-то занимаются: at the door (у двери), at the bus stop (на автобусной остановке), at a party (на вечеринке). Без артикля говорят at home (дома), at work (на работе) и at school (в школе): She's at work (она на работе). In home, at the work или on work неверны. Русское «на» соответствует то on, то at: «на столе» будет on the table, а «на работе» будет at work. Поэтому учите предлог вместе с существительным.",
+          "Другие предлоги места: under (под), next to (рядом с), between (между), behind (за, позади), in front of (перед), opposite (напротив) и near (около, недалеко от). Русское «перед» в значении места передаётся через in front of, а не before: Let's meet in front of the station (давай встретимся перед вокзалом). После opposite и near of не ставят, а русское «недалеко от» не превращается в near from: The bank is opposite the post office (банк напротив почты), We live near York (мы живём недалеко от Йорка). Next to, наоборот, всегда требует to: next to the window (рядом с окном).",
+          "Некоторые устойчивые выражения обходятся без the: in bed (в постели), at school, at work, at home, а в британском английском и in hospital (в больнице, как пациент). My grandmother is in hospital значит, что бабушка лежит там как пациентка. В американском английском говорят in the hospital."
+        ],
+        "examples": [
+          {
+            "id": "a1-prepositions-place-1",
+            "text": "The chemist's is between the bank and the café.",
+            "translation": "Аптека находится между банком и кафе.",
+            "focus": "between",
+            "distractors": [
+              "among",
+              "next",
+              "from"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-place-2",
+            "text": "There's a picture of my grandparents on the wall.",
+            "translation": "На стене висит фотография моих бабушки и дедушки.",
+            "focus": "on",
+            "distractors": [
+              "in",
+              "at",
+              "onto"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-place-3",
+            "text": "I'm sorry, she isn't here. She's at work.",
+            "translation": "Извините, её нет. Она на работе.",
+            "focus": "at work",
+            "distractors": [
+              "on work",
+              "at the work",
+              "by work"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-place-4",
+            "text": "We live in a small village near York.",
+            "translation": "Мы живём в маленькой деревне недалеко от Йорка.",
+            "focus": "in",
+            "distractors": [
+              "at",
+              "on",
+              "to"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-place-5",
+            "text": "Let's meet in front of the station at eight.",
+            "translation": "Давай встретимся в восемь перед вокзалом.",
+            "focus": "in front of",
+            "distractors": [
+              "before",
+              "in front",
+              "in the front of"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-place-6",
+            "text": "My grandmother is in hospital with a broken leg.",
+            "translation": "Моя бабушка лежит в больнице со сломанной ногой.",
+            "focus": "in hospital",
+            "distractors": [
+              "at hospital",
+              "on hospital",
+              "by hospital"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-place-7",
+            "text": "The bank is opposite the post office.",
+            "translation": "Банк находится напротив почты.",
+            "focus": "opposite",
+            "distractors": [
+              "opposite of",
+              "in front",
+              "against"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-place-8",
+            "text": "Sorry, I can't hear you. I'm on the bus.",
+            "translation": "Извини, я тебя не слышу. Я в автобусе.",
+            "focus": "on",
+            "distractors": [
+              "at",
+              "of",
+              "to"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "in",
+          "on",
+          "at",
+          "under",
+          "next",
+          "between",
+          "behind",
+          "front",
+          "opposite",
+          "near",
+          "hospital",
+          "bed"
+        ]
+      }
+    }
+  ]
+}

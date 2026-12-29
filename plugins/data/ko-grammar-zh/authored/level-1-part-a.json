@@ -1,0 +1,1449 @@
+{
+ "level": {
+  "id": "level-1"
+ },
+ "rows": [
+  {
+   "row": 1,
+   "label": "Polite present: -아요/어요/해요",
+   "lesson": {
+    "id": "l1-haeyo",
+    "level": "level-1",
+    "title": "礼貌语体：-아요、-어요、해요",
+    "summary": "日常礼貌的韩语里，动词和形容词以 -아요、-어요 或 해요 结尾。先取词干（去掉 -다 后剩下的部分），再根据词干最后一个元音选择词尾：ㅏ 或 ㅗ 接 -아요，其他元音接 -어요，하다 变成 해요。",
+    "pattern": [
+     "最后一个元音为 ㅏ/ㅗ 的词干 + 아요：가다 → 가요，보다 → 봐요",
+     "其他词干 + 어요：먹다 → 먹어요，마시다 → 마셔요",
+     "하다 → 해요：공부하다 → 공부해요"
+    ],
+    "body": [
+     "韩语的动词和形容词在词典里都以 -다 的形式出现：가다（去）、먹다（吃）、좋다（好）。去掉 -다 就得到词干。对陌生人、同事和年长的人，人们使用礼貌语体，这时词干后面要接 -아요 或 -어요。看词干的最后一个元音：如果是 ㅏ 或 ㅗ，就加 -아요（좋다 → 좋아요，앉다 → 앉아요）；如果是其他元音，就加 -어요（먹다 → 먹어요，읽다 → 읽어요）。所有以 하다 结尾的动词都变成 해요：공부하다 → 공부해요，일하다 → 일해요。汉语的动词本身没有形态变化，韩语却要在词干后加词尾，说话的礼貌程度就体现在词尾上。",
+     "词干以元音结尾时，两个元音通常会合并：가 + 아요 → 가요，보 + 아요 → 봐요，마시 + 어요 → 마셔요，배우 + 어요 → 배워요，되 + 어요 → 돼요。同一个形式既可以是陈述，也可以是疑问或提议，区别只在语调：가요.（我去。）가요?（你去吗？）。现在时也表示正在进行的动作，所以 먹어요 既是“我吃”，也是“我正在吃”；主语清楚时常常省略。"
+    ],
+    "examples": [
+     {
+      "id": "l1-haeyo-1",
+      "text": "저는 매일 커피를 마셔요.",
+      "translation": "我每天喝咖啡。",
+      "focus": "마셔요",
+      "distractors": [
+       "마시아요",
+       "마셔다"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-haeyo-2",
+      "text": "동생이 책을 읽어요.",
+      "reading": "동생이 채글 일거요.",
+      "translation": "弟弟（妹妹）在看书。",
+      "focus": "읽어요",
+      "distractors": [
+       "읽아요",
+       "읽어다"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-haeyo-3",
+      "text": "오늘 날씨가 좋아요.",
+      "reading": "오늘 날씨가 조아요.",
+      "translation": "今天天气很好。",
+      "focus": "좋아요",
+      "distractors": [
+       "좋어요",
+       "좋해요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-haeyo-4",
+      "text": "우리는 도서관에서 공부해요.",
+      "reading": "우리는 도서과네서 공부해요.",
+      "translation": "我们在图书馆学习。",
+      "focus": "공부해요",
+      "distractors": [
+       "공부하어요",
+       "공부하아요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-haeyo-5",
+      "text": "친구가 학교에 가요.",
+      "reading": "친구가 학꾜에 가요.",
+      "translation": "朋友去学校。",
+      "focus": "가요",
+      "distractors": [
+       "가아요",
+       "가어요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-haeyo-6",
+      "text": "언니가 한국어를 배워요.",
+      "reading": "언니가 한구거를 배워요.",
+      "translation": "姐姐在学韩语。",
+      "focus": "배워요",
+      "distractors": [
+       "배우아요",
+       "배우요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 2,
+   "label": "The copula: 이에요/예요",
+   "lesson": {
+    "id": "l1-ieyo",
+    "level": "level-1",
+    "title": "说“是什么”：이에요 和 예요",
+    "summary": "要说“A 是 B”，韩语在名词 B 后面加 이에요 或 예요：名词以辅音结尾用 이에요（학생이에요），以元音结尾用 예요（의사예요）。它是 이다 的礼貌形式，和名词连写。",
+    "pattern": [
+     "以辅音结尾的名词 + 이에요：학생이에요，책이에요",
+     "以元音结尾的名词 + 예요：의사예요，커피예요",
+     "疑问：학생이에요? 뭐예요?"
+    ],
+    "body": [
+     "이다（是）把名词和它的身份或所指联系起来，它像词尾一样和名词连写。这一点和汉语的“是”不同：“是”是独立的词，放在名词前面。在礼貌语体中，名词以辅音结尾时用 이에요（선생님이에요，한국 사람이에요），以元音结尾时用 예요（친구예요，가수예요）。加上问号、用升调说，同一个形式就成了疑问：이거 뭐예요?（这是什么？）",
+     "两个常见错误：一是形容词不加 이에요，形容词有自己的词尾（예뻐요，不说 예쁘이에요），正如汉语说“她很漂亮”而不说“她是漂亮”；二是 이에요 不表示“有”，“有”是 있어요。还要注意，名词末尾的辅音会连到 이 上去读：책이에요（读作 채기에요），집이에요（读作 지비에요）。书写时只写 이에요 和 예요，不能写 이예요（학생이에요，不写 학생이예요）。否定形式是 아니에요（见下一课）。"
+    ],
+    "examples": [
+     {
+      "id": "l1-ieyo-1",
+      "text": "저는 학생이에요.",
+      "reading": "저는 학쌩이에요.",
+      "translation": "我是学生。",
+      "focus": "학생이에요",
+      "distractors": [
+       "학생예요",
+       "학생이요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-ieyo-2",
+      "text": "제 언니는 의사예요.",
+      "translation": "我姐姐是医生。",
+      "focus": "의사예요",
+      "distractors": [
+       "의사이에요",
+       "의사이요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-ieyo-3",
+      "text": "이거 뭐예요?",
+      "translation": "这是什么？",
+      "focus": "뭐예요",
+      "distractors": [
+       "뭐이에요",
+       "뭐있어요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-ieyo-4",
+      "text": "여기가 우리 집이에요.",
+      "reading": "여기가 우리 지비에요.",
+      "translation": "这里就是我们家。",
+      "focus": "집이에요",
+      "distractors": [
+       "집예요",
+       "집있어요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-ieyo-5",
+      "text": "그 사람은 가수예요.",
+      "reading": "그 사라믄 가수예요.",
+      "translation": "那个人是歌手。",
+      "focus": "가수예요",
+      "distractors": [
+       "가수이에요",
+       "가수있어요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 3,
+   "label": "Negative copula: 아니에요",
+   "lesson": {
+    "id": "l1-anieyo",
+    "level": "level-1",
+    "title": "说“不是什么”：이/가 아니에요",
+    "summary": "이에요 的否定是另一个词：아니에요（来自 아니다）。它前面的名词要加主格助词，辅音后用 이，元音后用 가：학생이 아니에요，의사가 아니에요。",
+    "pattern": [
+     "名词（辅音结尾）+ 이 아니에요：학생이 아니에요",
+     "名词（元音结尾）+ 가 아니에요：커피가 아니에요",
+     "아니요 = 不（用于回答）"
+    ],
+    "body": [
+     "이에요 不能简单地加上 안 来否定。要说某物不是某物，就在名词后面用 아니에요，并给名词加上 이 或 가：저는 학생이 아니에요（我不是学生），이건 커피가 아니에요（这不是咖啡）。和 이에요 不同，아니에요 是一个独立的词，前面要空格。",
+     "不要把 아니에요 和 아니요 混为一谈，아니요 是回答问题时说的“不”。一段典型的对话：학생이에요? – 아니요, 학생이 아니에요. 회사원이에요.（你是学生吗？——不，我不是学生，我是公司职员。）口语中助词常常省略：학생 아니에요。"
+    ],
+    "examples": [
+     {
+      "id": "l1-anieyo-1",
+      "text": "저는 학생이 아니에요.",
+      "reading": "저는 학쌩이 아니에요.",
+      "translation": "我不是学生。",
+      "focus": "아니에요",
+      "distractors": [
+       "아니요",
+       "안이에요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-anieyo-2",
+      "text": "이건 커피가 아니에요.",
+      "translation": "这不是咖啡。",
+      "focus": "커피가",
+      "distractors": [
+       "커피이",
+       "커피를"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-anieyo-3",
+      "text": "그 사람은 의사가 아니에요.",
+      "reading": "그 사라믄 의사가 아니에요.",
+      "translation": "那个人不是医生。",
+      "focus": "의사가",
+      "distractors": [
+       "의사이",
+       "의사를"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-anieyo-4",
+      "text": "여기는 제 방이 아니에요.",
+      "translation": "这里不是我的房间。",
+      "focus": "방이",
+      "distractors": [
+       "방가",
+       "방을"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-anieyo-5",
+      "text": "아니요, 한국 사람이 아니에요.",
+      "reading": "아니요, 한국 싸라미 아니에요.",
+      "translation": "不，我不是韩国人。",
+      "focus": "아니요",
+      "distractors": [
+       "아니오",
+       "안요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "아니다"
+    ]
+   }
+  },
+  {
+   "row": 4,
+   "label": "Topic particle 은/는",
+   "lesson": {
+    "id": "l1-topic",
+    "level": "level-1",
+    "title": "话题：은 和 는",
+    "summary": "名词后加 은 或 는，表示这句话谈论的对象，相当于“至于 X”“X 嘛”。辅音后用 은，元音后用 는：저는，오늘은。它还可以表示对比：고기는 안 먹어요（肉嘛，我不吃）。",
+    "pattern": [
+     "名词（辅音结尾）+ 은：이름은，오늘은",
+     "名词（元音结尾）+ 는：저는，친구는",
+     "对比：고기는 안 먹어요，생선은 먹어요"
+    ],
+    "body": [
+     "韩语句子常常以话题开头，话题在辅音后用 은、在元音后用 는 来标记。저는 마리아예요 的意思是“我嘛，是玛丽亚”，这是自我介绍的常用说法。话题是已知的或正在谈论的事物，后面的部分对它加以说明：서울은 커요（首尔很大），오늘은 바빠요（今天我很忙）。汉语也常把话题放在句首，比如“这本书我看过”，只是汉语不用助词把它标出来。",
+     "第二种用法是对比。는/은 可以加在任何成分后面，不只是主语，用来把它和别的事物区分开：고기는 안 먹어요. 생선은 먹어요.（肉我不吃，鱼我吃。）은/는 和主格助词 이/가 有什么区别，见下一课；大致可以这样记：은/는 引出话题或表示对比，이/가 指出新信息。"
+    ],
+    "examples": [
+     {
+      "id": "l1-topic-1",
+      "text": "저는 마리아예요.",
+      "translation": "我是玛丽亚。",
+      "focus": "저는",
+      "distractors": [
+       "저은",
+       "저가"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-topic-2",
+      "text": "오늘은 날씨가 추워요.",
+      "reading": "오느른 날씨가 추워요.",
+      "translation": "今天天气很冷。",
+      "focus": "오늘은",
+      "distractors": [
+       "오늘는",
+       "오늘이"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-topic-3",
+      "text": "서울은 정말 커요.",
+      "reading": "서우른 정말 커요.",
+      "translation": "首尔真的很大。",
+      "focus": "서울은",
+      "distractors": [
+       "서울는",
+       "서울을"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-topic-4",
+      "text": "고기는 안 먹어요.",
+      "reading": "고기는 안 머거요.",
+      "translation": "肉我不吃。",
+      "focus": "고기는",
+      "distractors": [
+       "고기은",
+       "고기가"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-topic-5",
+      "text": "제 이름은 민수예요.",
+      "reading": "제 이르믄 민수예요.",
+      "translation": "我叫 Minsu。",
+      "focus": "이름은",
+      "distractors": [
+       "이름는",
+       "이름을"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 5,
+   "label": "Subject particle 이/가",
+   "lesson": {
+    "id": "l1-subject",
+    "level": "level-1",
+    "title": "主语：이 和 가",
+    "summary": "이 或 가 标记主语：辅音后用 이，元音后用 가。它指出新信息，或回答“谁？”“什么？”。나、너 和 저 在 가 前面会变形：내가，네가，제가。",
+    "pattern": [
+     "名词（辅音结尾）+ 이：책이，사람이",
+     "名词（元音结尾）+ 가：친구가，날씨가",
+     "저 + 가 → 제가，나 + 가 → 내가，누구 + 가 → 누가"
+    ],
+    "body": [
+     "이 和 가 标记做某事或处于某种状态的人或物：친구가 와요（有个朋友要来），비가 와요（下雨了，字面意思是“雨来”）。它们用于新信息、回答疑问词的句子，以及 있다/없다 和描写状态的形容词：누가 왔어요? – 민수가 왔어요.（谁来了？——Minsu 来了。）시간이 없어요.（我没有时间，字面意思是“时间不存在”。）汉语没有标记主语的助词，靠语序就能看出主语；韩语则要用助词把主语标出来。",
+     "有些代词在 가 前面会改变形式：저（我，谦称）变成 제가，나（我）变成 내가，너（你）变成 네가（口语中常说成 니가），누구（谁）变成 누가。和 은/는 比较一下：저는 학생이에요 是把“我”当作话题来介绍，而 제가 학생이에요 回答的是“你们当中哪位是学生？”——是我。"
+    ],
+    "examples": [
+     {
+      "id": "l1-subject-1",
+      "text": "친구가 집에 와요.",
+      "reading": "친구가 지베 와요.",
+      "translation": "有个朋友要来我家。",
+      "focus": "친구가",
+      "distractors": [
+       "친구이",
+       "친구를"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-subject-2",
+      "text": "시간이 없어요.",
+      "reading": "시가니 업써요.",
+      "translation": "我没有时间。",
+      "focus": "시간이",
+      "distractors": [
+       "시간가",
+       "시간을"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-subject-3",
+      "text": "누가 왔어요?",
+      "reading": "누가 와써요?",
+      "translation": "谁来了？",
+      "focus": "누가",
+      "distractors": [
+       "누구가",
+       "누구이"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-subject-4",
+      "text": "제가 할게요.",
+      "reading": "제가 할께요.",
+      "translation": "我来做吧。",
+      "focus": "제가",
+      "distractors": [
+       "저가",
+       "나가"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-subject-5",
+      "text": "비가 와요.",
+      "translation": "下雨了。",
+      "focus": "비가",
+      "distractors": [
+       "비이",
+       "비를"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-subject-6",
+      "text": "저는 학생이에요. 제가 아니라 민수가 선생님이에요.",
+      "reading": "저는 학쌩이에요. 제가 아니라 민수가 선생니미에요.",
+      "translation": "我是学生。不是我，Minsu 才是老师。",
+      "focus": "민수가",
+      "distractors": [
+       "민수는",
+       "민수이"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 6,
+   "label": "Object particle 을/를",
+   "lesson": {
+    "id": "l1-object",
+    "level": "level-1",
+    "title": "宾语：을 和 를",
+    "summary": "을 或 를 标记宾语，也就是动词所涉及的对象：辅音后用 을，元音后用 를。韩语的动词放在句末，所以宾语在动词前面：밥을 먹어요（我吃饭）。",
+    "pattern": [
+     "名词（辅音结尾）+ 을：밥을，책을",
+     "名词（元音结尾）+ 를：커피를，영화를",
+     "语序：主语 – 宾语 – 动词"
+    ],
+    "body": [
+     "韩语的语序是主语、宾语、动词：저는 사과를 먹어요（我吃苹果）。汉语说“吃苹果”，韩语却是“苹果吃”，动词总在最后。宾语在辅音后加 을（물을 마셔요，我喝水），在元音后加 를（영화를 봐요，我看电影）。由于助词标明了每个成分的作用，主语和宾语的位置可以互换而意思不变：사과를 저는 먹어요 虽然不常见，但能听懂。汉语则主要靠语序：把“我吃苹果”的主语和宾语对调，就成了“苹果吃我”，意思完全变了。",
+     "有些动词在汉语里要借助介词，韩语却直接用 을/를：汉语说“跟朋友见面”，韩语说 친구를 만나요（我见朋友）；버스를 타요（我坐公交车）也用 를，这一点和汉语一样，不需要介词。在随意的口语中，助词常常省略：밥 먹었어요?（吃饭了吗？）。元音后的 를 在口语中有时缩略成 ㄹ：날（= 나를，我）。"
+    ],
+    "examples": [
+     {
+      "id": "l1-object-1",
+      "text": "저는 사과를 먹어요.",
+      "reading": "저는 사과를 머거요.",
+      "translation": "我吃苹果。",
+      "focus": "사과를",
+      "distractors": [
+       "사과을",
+       "사과가"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-object-2",
+      "text": "물을 마셔요.",
+      "reading": "무를 마셔요.",
+      "translation": "我喝水。",
+      "focus": "물을",
+      "distractors": [
+       "물를",
+       "물이"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-object-3",
+      "text": "주말에 영화를 봐요.",
+      "reading": "주마레 영화를 봐요.",
+      "translation": "周末我看电影。",
+      "focus": "영화를",
+      "distractors": [
+       "영화을",
+       "영화가"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-object-4",
+      "text": "내일 친구를 만나요.",
+      "translation": "我明天要见朋友。",
+      "focus": "친구를",
+      "distractors": [
+       "친구에",
+       "친구가"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-object-5",
+      "text": "매일 버스를 타요.",
+      "translation": "我每天坐公交车。",
+      "focus": "버스를",
+      "distractors": [
+       "버스에서",
+       "버스가"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 7,
+   "label": "있어요/없어요",
+   "lesson": {
+    "id": "l1-itda",
+    "level": "level-1",
+    "title": "有、在：있어요 和 없어요",
+    "summary": "있다 意为“在、存在”，也表示“有”；它的反义词是 없다。存在的事物或拥有的东西加 이/가：시간이 있어요（我有时间），돈이 없어요（我没有钱）。",
+    "pattern": [
+     "N이/가 있어요：有 N（存在或拥有）",
+     "N이/가 없어요：没有 N",
+     "地点에 있어요：在某处"
+    ],
+    "body": [
+     "있어요 和 없어요 涵盖了“有”（存在和拥有）以及“在某处”的意思，这和汉语的“有”很相似：고양이가 있어요 既可以是“有一只猫”，也可以是“我有猫”。事物加 이 或 가；如果说出拥有者，拥有者通常加 은/는：저는 동생이 있어요，意思是“我有弟弟（妹妹）”。要说某物在哪里，就加上地点和 에：화장실이 어디에 있어요?（洗手间在哪里？）汉语这里用“在”，韩语仍然用 있어요。",
+     "“没有”不能用 아니에요，要用 없어요。很多常用词都是由这两个词构成的：재미있어요（有意思）和 재미없어요（没意思），맛있어요（好吃）和 맛없어요（不好吃），构词方式和汉语的“有意思”“没意思”如出一辙。发音：있어요 读作 이써요，없어요 读作 업써요，맛있어요 读作 마시써요。"
+    ],
+    "examples": [
+     {
+      "id": "l1-itda-1",
+      "text": "저는 동생이 있어요.",
+      "reading": "저는 동생이 이써요.",
+      "translation": "我有弟弟（妹妹）。",
+      "focus": "있어요",
+      "distractors": [
+       "이에요",
+       "있다요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-itda-2",
+      "text": "오늘은 시간이 없어요.",
+      "reading": "오느른 시가니 업써요.",
+      "translation": "我今天没有时间。",
+      "focus": "없어요",
+      "distractors": [
+       "아니에요",
+       "안 있어요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-itda-3",
+      "text": "화장실이 어디에 있어요?",
+      "reading": "화장시리 어디에 이써요?",
+      "translation": "洗手间在哪里？",
+      "focus": "있어요",
+      "distractors": [
+       "이에요",
+       "해요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-itda-4",
+      "text": "이 식당은 정말 맛있어요.",
+      "reading": "이 식땅은 정말 마시써요.",
+      "translation": "这家餐厅的菜真好吃。",
+      "focus": "맛있어요",
+      "distractors": [
+       "맛이에요",
+       "맛있어다"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-itda-5",
+      "text": "집에 고양이가 없어요.",
+      "reading": "지베 고양이가 업써요.",
+      "translation": "家里没有猫。",
+      "focus": "고양이가",
+      "distractors": [
+       "고양이를",
+       "고양이에"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "없다"
+    ]
+   }
+  },
+  {
+   "row": 8,
+   "label": "Place and destination: 에",
+   "lesson": {
+    "id": "l1-e-place",
+    "level": "level-1",
+    "title": "在哪里、去哪里：에",
+    "summary": "地点后加 에，表示某物所在的地方（与 있다/없다 连用）和去往的目的地（与 가다、오다 连用）：집에 있어요（我在家），학교에 가요（我去学校）。에 在辅音和元音后形式相同。",
+    "pattern": [
+     "地点 + 에 있어요/없어요：在（不在）某处",
+     "地点 + 에 가요/와요：去/来某处",
+     "어디에 가요? = 你去哪里？"
+    ],
+    "body": [
+     "에 在两种情况下标记地点：一是人或物所在的位置，与 있다 和 없다 连用（책이 가방에 있어요，书在包里）；二是移动的目的地，与 가다（去）、오다（来）、다니다（上学、上班，定期去某处）、도착하다（到达）等动词连用：내일 부산에 가요（明天我去釜山）。에 不论前面是辅音还是元音，形式都不变。",
+     "如果是在某个地方做某事，韩语要改用 에서（见 에서 一课）：도서관에 가요（我去图书馆），但 도서관에서 공부해요（我在图书馆学习）。汉语“在家”和“在图书馆学习”都用“在”，韩语却要区分 에 和 에서。方位词也和 에 结合：책상 위에（在桌子上），집 앞에（在房子前面），가방 안에（在包里），和汉语的“桌子上”“房子前面”一样，方位词放在名词后面。口语中 어디에 常常只说 어디：어디 가요?"
+    ],
+    "examples": [
+     {
+      "id": "l1-e-place-1",
+      "text": "저는 지금 집에 있어요.",
+      "reading": "저는 지금 지베 이써요.",
+      "translation": "我现在在家。",
+      "focus": "집에",
+      "distractors": [
+       "집에서",
+       "집을"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-e-place-2",
+      "text": "내일 부산에 가요.",
+      "reading": "내일 부사네 가요.",
+      "translation": "明天我去釜山。",
+      "focus": "부산에",
+      "distractors": [
+       "부산에서",
+       "부산이"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-e-place-3",
+      "text": "책이 가방 안에 있어요.",
+      "reading": "채기 가방 아네 이써요.",
+      "translation": "书在包里。",
+      "focus": "안에",
+      "distractors": [
+       "안에서",
+       "안을"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-e-place-4",
+      "text": "동생은 대학교에 다녀요.",
+      "reading": "동생은 대학꾜에 다녀요.",
+      "translation": "弟弟（妹妹）在上大学。",
+      "focus": "대학교에",
+      "distractors": [
+       "대학교가",
+       "대학교에서"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-e-place-5",
+      "text": "도서관에 가요. 거기에서 공부해요.",
+      "reading": "도서과네 가요. 거기에서 공부해요.",
+      "translation": "我去图书馆，在那里学习。",
+      "focus": "도서관에",
+      "distractors": [
+       "도서관에서",
+       "도서관을"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 9,
+   "label": "Place of action: 에서",
+   "lesson": {
+    "id": "l1-eseo",
+    "level": "level-1",
+    "title": "在哪里做事：에서",
+    "summary": "地点后加 에서，表示动作发生的地方：식당에서 먹어요（我在餐厅吃饭）。它也表示“从”某地：한국에서 왔어요（我从韩国来）。",
+    "pattern": [
+     "地点 + 에서 + 动作：집에서 쉬어요",
+     "地点 + 에서 왔어요：从某地来",
+     "에（在某处、去某处）↔ 에서（在某处做事、从某处来）"
+    ],
+    "body": [
+     "在某个地方做某事，用 에서：회사에서 일해요（我在公司工作），카페에서 친구를 만나요（我在咖啡馆见朋友）。比较一下 에，它和“在某处”“去某处”连用：집에 있어요（我在家），但 집에서 쉬어요（我在家休息）。这两句汉语都用“在”，所以要特别留意：只表示位置用 에，表示在那里进行某个动作用 에서。",
+     "第二个意思是起点，即“从”：어디에서 왔어요?（你是哪里人？字面意思是“你从哪里来？”），독일에서 왔어요（我是德国人）。和 까지 搭配表示范围，相当于汉语的“从……到……”：서울에서 부산까지（从首尔到釜山）。口语中，在 여기、거기、저기 和 어디 后面，에서 常常缩略为 서：어디서 왔어요?"
+    ],
+    "examples": [
+     {
+      "id": "l1-eseo-1",
+      "text": "저는 회사에서 일해요.",
+      "translation": "我在公司工作。",
+      "focus": "회사에서",
+      "distractors": [
+       "회사에",
+       "회사를"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-eseo-2",
+      "text": "주말에 집에서 쉬어요.",
+      "reading": "주마레 지베서 쉬어요.",
+      "translation": "周末我在家休息。",
+      "focus": "집에서",
+      "distractors": [
+       "집에",
+       "집을"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-eseo-3",
+      "text": "독일에서 왔어요.",
+      "reading": "도기레서 와써요.",
+      "translation": "我是从德国来的。",
+      "focus": "독일에서",
+      "distractors": [
+       "독일에",
+       "독일을"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-eseo-4",
+      "text": "카페에서 친구를 만나요.",
+      "translation": "我在咖啡馆见朋友。",
+      "focus": "카페에서",
+      "distractors": [
+       "카페에",
+       "카페가"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-eseo-5",
+      "text": "서울에서 부산까지 기차로 가요.",
+      "reading": "서우레서 부산까지 기차로 가요.",
+      "translation": "我坐火车从首尔去釜山。",
+      "focus": "서울에서",
+      "distractors": [
+       "서울에",
+       "서울로"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "에서"
+    ]
+   }
+  },
+  {
+   "row": 10,
+   "label": "Time: 에",
+   "lesson": {
+    "id": "l1-e-time",
+    "level": "level-1",
+    "title": "什么时候：时间后的 에",
+    "summary": "时间词后加 에，表示时间点：세 시에（三点），월요일에（星期一），아침에（早上）。少数时间词不加 에：오늘、내일、어제、지금、매일。",
+    "pattern": [
+     "时间 + 에：일곱 시에，주말에，2025년에",
+     "不加 에：오늘，어제，내일，지금，매일，언제",
+     "时间에 + 地点에 가요：세 시에 학교에 가요"
+    ],
+    "body": [
+     "标记地点的 에 也可以标记时间点：아홉 시에 일어나요（我九点起床），토요일에 만나요（我们星期六见吧），겨울에 추워요（冬天很冷）。时间词通常放在句子靠前的位置、地点的前面：저는 아침 여덟 시에 회사에 가요。这和汉语“我早上八点去公司”的顺序是一致的。",
+     "本身就以“现在”为参照的时间词不加 에：오늘（今天）、내일（明天）、어제（昨天）、지금（现在）、매일（每天）、언제（什么时候）。要说 내일 만나요，不说 내일에 만나요。저녁（晚上）和 아침（早上）加不加 에 都可以，但通常加 에：저녁에 운동해요。"
+    ],
+    "examples": [
+     {
+      "id": "l1-e-time-1",
+      "text": "저는 아홉 시에 일어나요.",
+      "reading": "저는 아홉 씨에 이러나요.",
+      "translation": "我九点起床。",
+      "focus": "시에",
+      "distractors": [
+       "시에서",
+       "시를"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-e-time-2",
+      "text": "토요일에 만나요.",
+      "reading": "토요이레 만나요.",
+      "translation": "我们星期六见吧。",
+      "focus": "토요일에",
+      "distractors": [
+       "토요일에서",
+       "토요일이"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-e-time-3",
+      "text": "내일 영화를 봐요.",
+      "translation": "我明天要看电影。",
+      "focus": "내일",
+      "distractors": [
+       "내일에",
+       "내일에서"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-e-time-4",
+      "text": "저녁에 운동해요.",
+      "reading": "저녀게 운동해요.",
+      "translation": "我晚上锻炼身体。",
+      "focus": "저녁에",
+      "distractors": [
+       "저녁에서",
+       "저녁을"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-e-time-5",
+      "text": "겨울에 한국은 추워요.",
+      "reading": "겨우레 한구근 추워요.",
+      "translation": "韩国的冬天很冷。",
+      "focus": "겨울에",
+      "distractors": [
+       "겨울에서",
+       "겨울을"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-e-time-6",
+      "text": "지금 바빠요.",
+      "translation": "我现在很忙。",
+      "focus": "지금",
+      "distractors": [
+       "지금에",
+       "지금에서"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 11,
+   "label": "Also: 도",
+   "lesson": {
+    "id": "l1-do",
+    "level": "level-1",
+    "title": "也：도",
+    "summary": "名词后加 도，意思是“也”，在否定句里是“也不”。它取代 이/가、은/는 和 을/를：저도 학생이에요（我也是学生），커피도 마셔요（我也喝咖啡）。",
+    "pattern": [
+     "名词 + 도（取代 이/가、은/는、을/를）：저도，물도",
+     "与其他助词连用：집에서도，친구에게도",
+     "用于否定：저도 안 가요 = 我也不去"
+    ],
+    "body": [
+     "도 把一个名词追加到前面说过的内容上：민수는 학생이에요. 저도 학생이에요.（Minsu 是学生，我也是学生。）도 取代助词 이/가、은/는 和 을/를，不能说 저는도 或 커피를도。这个名词可以是主语、宾语或其他成分：빵도 사요（我也买面包），주말에도 일해요（我周末也工作）。注意位置：汉语的“也”放在动词前面，韩语的 도 则直接加在名词后面。",
+     "에、에서、에게 等其他助词要保留，도 放在它们后面：학교에서도（在学校也……），동생에게도（对弟弟（妹妹）也……）。和否定的动词连用时，도 表示“也不”：저도 안 먹어요（我也不吃）。和表示“一个”或“一点”的词以及否定一起用时，意思是“连……都不”：하나도 없어요（一个都没有）。"
+    ],
+    "examples": [
+     {
+      "id": "l1-do-1",
+      "text": "저도 학생이에요.",
+      "reading": "저도 학쌩이에요.",
+      "translation": "我也是学生。",
+      "focus": "저도",
+      "distractors": [
+       "저는도",
+       "제가도"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-do-2",
+      "text": "빵도 사요.",
+      "translation": "我也买面包。",
+      "focus": "빵도",
+      "distractors": [
+       "빵을도",
+       "빵만"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-do-3",
+      "text": "주말에도 일해요.",
+      "reading": "주마레도 일해요.",
+      "translation": "我周末也工作。",
+      "focus": "주말에도",
+      "distractors": [
+       "주말도에",
+       "주말에를"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-do-4",
+      "text": "저도 고기를 안 먹어요.",
+      "reading": "저도 고기를 안 머거요.",
+      "translation": "我也不吃肉。",
+      "focus": "저도",
+      "distractors": [
+       "저만",
+       "저를"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-do-5",
+      "text": "돈이 하나도 없어요.",
+      "reading": "도니 하나도 업써요.",
+      "translation": "我一点钱都没有。",
+      "focus": "하나도",
+      "distractors": [
+       "하나를",
+       "하나만"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 12,
+   "label": "Only: 만",
+   "lesson": {
+    "id": "l1-man",
+    "level": "level-1",
+    "title": "只：만",
+    "summary": "名词后加 만，意思是“只、仅仅”。和 도 一样，它取代 이/가 和 을/를，而其他助词保留在它前面：물만 마셔요（我只喝水），주말에만（只在周末）。",
+    "pattern": [
+     "名词 + 만：물만，저만",
+     "助词 + 만：집에서만，친구에게만",
+     "后面还可以接 은/는 或 이/가：저만은，이것만이（少见）"
+    ],
+    "body": [
+     "만 把所说的内容限定在一个对象上：저는 물만 마셔요（我只喝水），동생만 왔어요（只有弟弟（妹妹）来了）。它取代 이/가 和 을/를，所以 물만 作宾语时是“只（喝）水”，동생만 作主语时是“只有弟弟（妹妹）”。表示地点和对象的助词要保留，만 跟在后面：주말에만 쉬어요（我只在周末休息），엄마에게만 말했어요（我只告诉了妈妈）。",
+     "如果“只”的意思是“不超过、比期望的少”，韩语则用 밖에 加否定的动词（后面的课会讲）：천 원밖에 없어요（我只有一千韩元）。比较：천 원만 주세요（给我一千韩元就行）。"
+    ],
+    "examples": [
+     {
+      "id": "l1-man-1",
+      "text": "저는 물만 마셔요.",
+      "translation": "我只喝水。",
+      "focus": "물만",
+      "distractors": [
+       "물을만",
+       "물도"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-man-2",
+      "text": "동생만 왔어요.",
+      "reading": "동생만 와써요.",
+      "translation": "只有弟弟（妹妹）来了。",
+      "focus": "동생만",
+      "distractors": [
+       "동생이만",
+       "동생도"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-man-3",
+      "text": "주말에만 쉬어요.",
+      "reading": "주마레만 쉬어요.",
+      "translation": "我只在周末休息。",
+      "focus": "주말에만",
+      "distractors": [
+       "주말만에",
+       "주말에도"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-man-4",
+      "text": "엄마에게만 말했어요.",
+      "reading": "엄마에게만 말해써요.",
+      "translation": "我只告诉了妈妈。",
+      "focus": "엄마에게만",
+      "distractors": [
+       "엄마만에게",
+       "엄마를만"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-man-5",
+      "text": "천 원만 주세요.",
+      "reading": "처눤만 주세요.",
+      "translation": "请给我一千韩元就行。",
+      "focus": "원만",
+      "distractors": [
+       "원을만",
+       "원밖에"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 13,
+   "label": "And/with nouns: 와/과, 하고, (이)랑",
+   "lesson": {
+    "id": "l1-and-with",
+    "level": "level-1",
+    "title": "和、跟：와/과、하고、(이)랑",
+    "summary": "有三个助词可以连接名词，表示“和”，也可以表示“跟、同”：와/과（书面、正式；元音后用 와，辅音后用 과）、하고（口语，任何名词后都不变）和 랑/이랑（随意；元音后用 랑，辅音后用 이랑）。",
+    "pattern": [
+     "A와/과 B：빵과 우유，커피와 차",
+     "A하고 B：빵하고 우유",
+     "A(이)랑 B：빵이랑 우유；친구랑 같이 = 和朋友一起"
+    ],
+    "body": [
+     "要列举两个名词，就在第一个名词后面加上其中一个助词：빵과 우유（面包和牛奶），커피와 차（咖啡和茶）。와/과 多用于书面语和正式场合；하고 语气中性，在口语中非常常用（사과하고 배）；랑/이랑 亲切随意（떡볶이랑 김밥）。辅音后用 과 和 이랑，元音后用 와 和 랑；하고 始终不变。",
+     "这些助词也表示和某人“一起”，后面常接 같이 或 함께（一起）：친구하고 같이 영화를 봐요（我和朋友一起看电影），가족과 함께 살아요（我和家人住在一起）。这和汉语的“和”“跟”很像，既能连接名词，也能引出同伴。不过，它们不能用来连接动词或句子，那要用 -고（后面的课会讲）：먹고 마셔요。"
+    ],
+    "examples": [
+     {
+      "id": "l1-and-with-1",
+      "text": "빵과 우유를 사요.",
+      "translation": "我买面包和牛奶。",
+      "focus": "빵과",
+      "distractors": [
+       "빵와",
+       "빵고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-and-with-2",
+      "text": "커피와 차가 있어요.",
+      "reading": "커피와 차가 이써요.",
+      "translation": "有咖啡和茶。",
+      "focus": "커피와",
+      "distractors": [
+       "커피과",
+       "커피고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-and-with-3",
+      "text": "친구하고 같이 영화를 봐요.",
+      "reading": "친구하고 가치 영화를 봐요.",
+      "translation": "我和朋友一起看电影。",
+      "focus": "친구하고",
+      "distractors": [
+       "친구고",
+       "친구를"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-and-with-4",
+      "text": "떡볶이랑 김밥 주세요.",
+      "reading": "떡뽀끼랑 김밥 쭈세요.",
+      "translation": "请给我炒年糕和紫菜包饭。",
+      "focus": "떡볶이랑",
+      "distractors": [
+       "떡볶이이랑",
+       "떡볶이과"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-and-with-5",
+      "text": "가족과 함께 살아요.",
+      "reading": "가족꽈 함께 사라요.",
+      "translation": "我和家人住在一起。",
+      "focus": "가족과",
+      "distractors": [
+       "가족와",
+       "가족랑"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-and-with-6",
+      "text": "동생이랑 같이 가요.",
+      "reading": "동생이랑 가치 가요.",
+      "translation": "我和弟弟（妹妹）一起去。",
+      "focus": "동생이랑",
+      "distractors": [
+       "동생랑",
+       "동생와"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "하고"
+    ]
+   }
+  }
+ ]
+}

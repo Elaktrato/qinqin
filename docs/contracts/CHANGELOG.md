@@ -5,6 +5,155 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Grammar lessons in many more explanation languages, up to 16 per course (contract 342)
+
+- **`courses/README.md`**: `grammarLanguages` holds at most 16 packs with 16 languages each (was 8), so a course can
+  name a grammar pack for every interface language. A course with more is refused as before.
+- **Bundled grammar twins** (`grammar/README.md`): packs that explain the lessons of an existing pack in another
+  language (`glossLanguage` the explanation language, `translationOf` the source pack, the same lesson ids and
+  study-language examples), each described by an `authored/twin.json`: Chinese and Japanese in German, Croatian, Korean and
+  each other's language; Korean in Croatian, Japanese and Chinese; Spanish, Portuguese, French and Italian in
+  Croatian and in each other; German, English, Russian, Lithuanian and Malay in more interface languages. The
+  courses name them in `grammarLanguages`. No change to the routes or the lesson format.
+
+## Audiobooks in nine languages, texts from more libraries (contract 341)
+
+- **[`audiobooks/`](audiobooks/README.md)**: a book's text may come from Project Gutenberg, Aozora Bunko or Wikisource.
+  The book file's `gutenberg` number is now `text` (`{library, url}`) and each chapter has its own `textUrl`; the
+  languages are de, en, es, fr, it, ja, pt, ru and zh (Chinese and Japanese are matched by sound, see the README).
+- **`GET /api/library/audiobooks`**: each book's `gutenbergUrl` is replaced by `textLibrary` and `textUrl`.
+
+## Settings and admin rework: a Community switch (contract 340)
+
+- **`features/switches.json`**: a new switch-only feature **`community`** (last in `features`, also in `switchOnly`).
+  `GET /api/features` lists it; `PUT /api/features/community` switches it. Off, the client leaves the Community
+  place (friends, groups, challenges, the activity feed) out of the navigation and the community pages say it is
+  switched off; the server keeps every community route and its data as they are, like every other switch.
+
+## French, Italian, Portuguese and Russian interface (contract 339)
+
+- **`i18n/README.md`**: the interface catalogues are now `en`, `de`, `es`, `fr`, `hr`, `it`, `ja`, `ko`, `lt`, `ms`,
+  `pt`, `ru`, `zh-Hans` and `zh-Hant`; `pt` holds European Portuguese.
+- **`i18n/plural-categories.json`**: a bare `pt` locale takes the pt-PT plural rules (0 is `other`), because the `pt`
+  catalogue is European Portuguese; `pt-BR` keeps CLDR's rule (0 is `one`). New cases for `pt`, `pt-PT` and `pt-BR`.
+- **`journal/entries.json`**: `interfaceLanguages` gains `fr`, `it`, `pt` and `ru`; the "language the interface lacks"
+  case now uses `nl`.
+
+## English clitics read as their full words (contract 338)
+
+- **Lookup and segmentation of English contractions** (`lemma/README.md`, English contractions): a clitic piece no
+  dictionary entry is written as reads as its full word, the part's offsets and `matched` still the clitic as written:
+  *n't* as *not*, *'re* as *are*, *'d* as *would* and *had* (the clitics en-words lacks). *didn't* is now *did* + *not*, *you're* *you* + *are*, *I'd* *I* + *would*; before,
+  the clitic had no part. A lookup at the clitic's offset (the web sends the apostrophe's) answers the full word. No
+  route or answer shape changes.
+
+## Search follows the person's dictionary order (contract 337)
+
+- **`GET /api/search`** takes `dicts`: the caller's dictionary order (dictionary ids, comma separated: their own, else
+  the server's default). Among the words a meaning finds equally well (the same gloss fit), those found in an earlier
+  dictionary come first, the dictionaries it leaves out after; a better fit still comes first, and the other tiers
+  (written forms, readings) are unchanged. Each hit's `glosses` follow the order. A malformed list (not positive
+  integers, more than 100) is 400 `bad_request`.
+- **`offline/search.json`**: a case may carry `dicts`; the device's search (`OfflineSearchQuery.dicts`) ranks its
+  gloss tier the same way. Three new `cash` cases over two Russian dictionaries.
+
+## Intermediate learner follow-ups: course start from cards, one-character words in words decks, Chinese word splits (contract 336)
+
+- **`courses/start.json`** (new, rule `courses/start`): a levelled course the learner has not started suggests a later
+  start from their cards. It is the first section with words whose share of known words is below **0.8**, once an
+  earlier section with words reaches 0.8; when every section reaches it, the last section. Sections without words are
+  skipped. No suggestion when the first section with words is below 0.8. Taking it records the existing `placement`
+  course event; the learner can still start at the beginning.
+- **Words decks** (`levels/README.md`, `levels/character-level-queue.json`, `dictionary/README.md`): a word scheme's
+  level studies the entries its pack lists, read with the new `GET /api/schemes/{id}/entries?level=…&direct=1`
+  (no derived characters), so HSK 1's one-character words (好, 是, 我) are in the HSK 1 words deck; the word-unit
+  fixture case now queues its character entry. A one-character word's vocab card is the one a characters deck
+  studies, so it never gets a second card. Characters decks are unchanged.
+- **Segment rules** (`segment/zh.json`): `splitWords` gains `中的` and `去国`, so `生活中的问题` reads `中 的` and
+  `去国外` reads `去 国 外` instead of the rare dictionary words.
+
+## Intermediate learner fixes: known words, month intervals, erhua pinyin, sentence starts (contract 335)
+
+- **Known words** (`frequency/known.json`, `reader/word-states.json`, `reader/display-settings.json`,
+  `stats/summary-numbers.json`): a word is known from a card score of **52** (`KNOWN_THRESHOLD`, the score of a
+  Mature word, 21 days of stability), not 80 (about 108 days). The reader's `smartThreshold` defaults to 52; a stored
+  value is kept. Character mastery and the deck "mastered" figure stay at 80.
+- **Interval text** (`scheduler/interval-text.json`): months carry one decimal like years (`1.6 mths` for 48 days,
+  `2 mths` for 59), so Hard, Good and Easy no longer share one label.
+- **Erhua pinyin** (`tones/pairs.json`): the server joins CC-CEDICT's `r5` to the syllable before it (`hao3 wan2 r5`
+  is `hǎo wánr`, bopomofo `ㄏㄠˇ ㄨㄢˊㄦ`) instead of keeping the numbered pinyin; it takes effect when CC-CEDICT is
+  imported again.
+- **Sentence starts** (`lemma/README.md`, word mode): at the start of a sentence the lower-case spelling ranks before
+  the written one (`Ich` → `ich` before the noun `Ich`, `Dort` → `dort` before `Dorn`).
+
+## Anki text import: column names in more languages (contract 334)
+
+- **`anki-import/`** (`csv.json`, `fields.json`, `README.md`): `writtenNames` and `readingNames` gain the word and
+  pronunciation names of German, Croatian, Spanish, French, Italian, Portuguese, Russian, Korean, Lithuanian and Malay (`wort`, `palabra`, `слово`, `aussprache`, `ipa`...). In a text
+  export without `#columns`, a first row of such names, or of meaning words and language names (`Wort;Bedeutung`,
+  `Deutsch\tKroatisch`), is the header when it has two non-empty cells or more, each a name of one same language;
+  `слово;Wort` or `Deutsch;njemački` stays a note. English, Chinese and Japanese names make a header from one cell as
+  before. The answers' shape is unchanged.
+
+## LibriVox audiobooks shelf (contract 333)
+
+- **A new contract, [`audiobooks/`](audiobooks/README.md)**: the shelf's book files (LibriVox recording, Project
+  Gutenberg text, one `[paragraph, start, end, startMs, endMs]` per word), the rights rule (authors dead over 70 years)
+  and the alignment method.
+- **New routes**: `GET /api/library/audiobooks?language=`, `GET /api/library/audiobooks/{id}/timing` and
+  `GET /api/library/audiobooks/{id}/chapters/{n}/audio` (the MP3, fetched from archive.org into the server's cache on
+  first use). The library source list gains `librivox`, importable like the other sources.
+- **Read aloud**: a book of source `librivox` plays its recording sentence by sentence, with the other voices behind
+  it for a sentence without timed words.
+
+## The server's default dictionary order (contract 332)
+
+- **`GET /api/dictionaries`**: a server dictionary the administrator placed in its language's default order carries
+  `defaultRank` (1 first), and those come first in the list (by rank), then the rest in install order.
+- **`PUT /api/admin/dictionaries/default-order`** (admin): `{language, order}` sets one study language's default order
+  (its installed server dictionaries' ids; empty clears it) and answers the dictionary list; another language's, a group
+  or personal dictionary, an unknown id or one twice is 400 `bad_request`. Audited `settings_changed` (field
+  `dictionaryDefaultOrder`).
+- **`settings/dictionary-prefs.json`** (the web rule): without a `dictionaryOrder` of its own, a workspace's order is
+  the placed dictionaries by `defaultRank`, then the rest with the interface language's first, then English, then the
+  others. Setup's meaning choice starts on the meaning language of the first dictionary of that order.
+
+## Kansai-ben: dialect tags, course and decks (contract 331)
+
+- **`senses/`** (`README.md`, "Dialect tags"): the JMdict import tags each sense with its `<dial>` entities as
+  `dial:<code>` (`dial:ksb` Kansai, `dial:kyb` Kyoto, `dial:osb` Osaka…), after the misc, reading and antonym tags; a
+  client shows each as a dialect label in the interface language ("Kansai dialect") on the word page and in the
+  lookup popup, never as a raw chip. A database imported before has none until JMdict is imported again.
+- **A bundled `ja-kansai` course** (`kind: "special"`, #1041): ten units on Kansai-ben, its words named by JMdict
+  entry key with course meanings. The course format is unchanged.
+- **A bundled deck pack, `ja-decks`**: two theme decks (Kansai-ben everyday words, Kyoto speech) in the `decks-json`
+  format of `deck-packs/`, each word a JMdict entry key (`j:<ent_seq>`) whose first sense JMdict tags as Kansai,
+  Osaka or Kyoto dialect. No change to the routes or the format.
+
+## Faster grammar list and Health page (contract 330)
+
+- **`GET /api/grammar`**: `lessons=0` leaves the lesson summaries out (the credits, levels and explanation language
+  stay), for a page that lists only who made the packs. The answer is gzip-compressed when the request allows it and
+  carries a weak `ETag` with `Cache-Control: private, max-age=0, must-revalidate`, like `GET /api/characters`: a
+  revalidation over unchanged packs gets a bodyless 304.
+- **`GET /api/admin/health`** (`health/README.md`): a full answer shows the slow checks' findings of a full run of the
+  last 24 hours again instead of reading the whole database at every visit (not after a repair or a pack change; the
+  server refreshes them in the background about once a day);
+  `?fresh=1` runs them now. The answer has a new key, `slowCheckedAt` (RFC 3339, UTC; `""` in a fast answer): when
+  the slow checks ran.
+## Collocation, word family and saved explanation limits (contract 329)
+
+- **`collocations/`**: a pack with more than 1,000 phrases of one word is refused, and a lookup by key reads at most
+  1,000 phrases. `POST /api/drills/collocations/words` tries an entry's first 12 phrases for its 3 and spends a token
+  of the caller's `lookup` bucket, like `GET /api/lookup`: `429 rate_limited` without one.
+- **`families/`**: a lookup starts from at most 64 spellings of the word's key and weighs its first 24 roots by code
+  point.
+- **`explain/`**: a user keeps at most 10,000 saved answers (the oldest go first). **`backup/`**: a personal export
+  carries them as the `explanations` family (manifest count `explanations`), for information only; a restore keeps
+  this server's.
+- **Pack uploads**: word family, saying and collocation packs are parsed at the upload's review, as exam and
+  phrasebook packs are, so a broken one is refused before the licence review.
+
 ## French theme decks, course and topic labels (contract 328)
 
 - **A bundled deck pack, `fr-decks`**: eight theme decks of the French of France in the `decks-json` format of

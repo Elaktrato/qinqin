@@ -1,0 +1,12 @@
+{
+	"of": "ja",
+	"heading": "# Japanese grammar explained in Chinese — coverage",
+	"source": "Japanese grammar explained in Chinese (Simplified), for Chinese speakers. The JLPT publishes no grammar list. The selection and order of grammar points per level are\nqinqin’s own (docs/superpowers/specs/2026-11-21-ja-grammar-pack-design.md), not taken from JLPT\npreparation books or other published lists; the levels are estimates. Explanations, examples and\nexercises are qinqin’s own.",
+	"levels": {
+		"n5": "N5 · 入门句型",
+		"n4": "N4 · 日常日语",
+		"n3": "N3 · 连贯表达",
+		"n2": "N2 · 语气与态度",
+		"n1": "N1 · 融会贯通"
+	}
+}

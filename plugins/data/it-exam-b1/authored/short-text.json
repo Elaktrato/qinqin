@@ -1,0 +1,1570 @@
+[
+	{
+		"id": "b1-short-text-0001",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Condominio di via Carducci 17\nAvviso\nVenerdì 20 marzo cambiamo la serratura del portone principale. Da lunedì 9 marzo le nuove chiavi si ritirano dal portiere, il signor Gentile, dalle 8 alle 12; ogni appartamento ne riceve due. Le vecchie chiavi funzionano fino a venerdì 20 marzo. Chi ha bisogno di altre chiavi può ordinarle in portineria: costano 15 euro l'una. Dopo il 20 marzo, per favore, riportate le vecchie chiavi al portiere.\nGrazie per la collaborazione,\nl'amministratore"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0001-1",
+				"stem": "Che cosa fa il signor Gentile in questi giorni?",
+				"choices": [
+					"consegna le nuove chiavi",
+					"apre il portone principale ogni mattina",
+					"cambia la serratura con il fabbro"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The new keys \"si ritirano dal portiere, il signor Gentile\". The text does not say that he opens the door or changes the lock himself.",
+					"de": "Die neuen Schlüssel „si ritirano dal portiere, il signor Gentile“. Dass er die Tür öffnet oder das Schloss selbst wechselt, steht nicht im Text."
+				}
+			},
+			{
+				"id": "b1-short-text-0001-2",
+				"stem": "Fino a quando funzionano le vecchie chiavi?",
+				"choices": [
+					"fino a lunedì 9 marzo",
+					"fino a venerdì 20 marzo",
+					"fino alle 12"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Le vecchie chiavi funzionano fino a venerdì 20 marzo.\" From Monday 9 March you can collect the new keys.",
+					"de": "„Le vecchie chiavi funzionano fino a venerdì 20 marzo.“ Ab Montag, dem 9. März, kann man die neuen Schlüssel abholen."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0002",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao Edoardo,\nstasera torno tardi, verso le nove. Ho tirato fuori dal congelatore il pesce per la cena: lascialo in frigo, non sul tavolo. Prima delle 19.30, per favore, passa in farmacia a prendere le medicine della nonna: ho già pagato io e la ricetta ce l'hanno loro. Se ti avanza tempo, compra anche il pane, ma non quello integrale, che a papà non piace.\nUn bacio,\nmamma"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0002-1",
+				"stem": "Che cosa deve fare Edoardo in farmacia?",
+				"choices": [
+					"pagare le medicine",
+					"portare la ricetta del medico",
+					"prendere le medicine"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "His mother asks him to \"prendere le medicine della nonna\". She has already paid, and the pharmacy already has the prescription.",
+					"de": "Die Mutter bittet ihn, „prendere le medicine della nonna“. Bezahlt hat sie schon, und das Rezept hat die Apotheke bereits."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0003",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Oggetto: cambio password\nCari colleghi,\nper motivi di sicurezza tutti devono cambiare la password del computer entro venerdì 6 febbraio. La nuova password deve avere almeno dodici caratteri, tra lettere e numeri, e non può essere uguale a una delle ultime tre. Chi lavora da casa deve prima collegarsi alla rete dell'azienda. Se avete problemi, chiamate l'assistenza al numero interno 4410: non scrivete mail, perché in questi giorni ne riceviamo troppe.\nUfficio informatico"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0003-1",
+				"stem": "Come bisogna contattare l'assistenza in caso di problemi?",
+				"choices": [
+					"con una mail",
+					"per telefono",
+					"di persona in ufficio"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The email says \"chiamate l'assistenza al numero interno 4410\" and asks people not to write emails.",
+					"de": "In der Mail steht „chiamate l'assistenza al numero interno 4410“; man soll gerade keine Mails schreiben."
+				}
+			},
+			{
+				"id": "b1-short-text-0003-2",
+				"stem": "Che cosa deve fare prima chi lavora da casa?",
+				"choices": [
+					"collegarsi alla rete dell'azienda",
+					"venire in ufficio venerdì",
+					"scrivere all'ufficio informatico"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "People working from home \"deve prima collegarsi alla rete dell'azienda\". Nobody is asked to come to the office.",
+					"de": "Wer von zu Hause arbeitet, „deve prima collegarsi alla rete dell'azienda“. Ins Büro kommen muss niemand."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0004",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Buongiorno signora Dumitru, sono Giada dell'autonoleggio Sprint di Cagliari. La chiamo per la macchina che ha noleggiato fino a domenica. Purtroppo domenica il nostro ufficio in centro è chiuso, quindi deve riportare l'auto all'aeroporto, al parcheggio P2. Le chiavi le lasci nella cassetta vicino all'ingresso. Si ricordi di fare il pieno prima, altrimenti dobbiamo farle pagare la benzina. Grazie e buona giornata."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0004-1",
+				"stem": "Dove deve lasciare la macchina la signora Dumitru?",
+				"choices": [
+					"al parcheggio dell'aeroporto",
+					"all'ufficio in centro",
+					"alla stazione dei treni di Cagliari"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Giada says she must bring the car back \"all'aeroporto, al parcheggio P2\", because the office in the centre is closed on Sunday.",
+					"de": "Giada sagt, sie muss das Auto „all'aeroporto, al parcheggio P2“ zurückbringen, weil das Büro im Zentrum am Sonntag geschlossen ist."
+				}
+			},
+			{
+				"id": "b1-short-text-0004-2",
+				"stem": "Che cosa succede se la macchina non ha il pieno?",
+				"choices": [
+					"la signora deve tornare in centro",
+					"l'autonoleggio la chiama di nuovo",
+					"la signora paga la benzina"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Without a full tank \"dobbiamo farle pagare la benzina\": she will have to pay for the petrol.",
+					"de": "Ohne vollen Tank gilt: „dobbiamo farle pagare la benzina“ – sie muss das Benzin bezahlen."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0005",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Banca Valsesia: Gentile cliente, la Sua nuova carta di debito è arrivata nella filiale di Varallo. Può ritirarla entro il 30 aprile, dal lunedì al venerdì, 8.30–13.15, con un documento d'identità. La vecchia carta funziona ancora fino al 15 maggio: dopo questa data non potrà più usarla. Il codice PIN non cambia. Non risponda a questo messaggio."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0005-1",
+				"stem": "Che cosa deve portare il cliente in banca?",
+				"choices": [
+					"la vecchia carta",
+					"un documento d'identità",
+					"il nuovo codice PIN"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The card can be collected \"con un documento d'identità\". The PIN does not change, and the old card is not mentioned as something to bring.",
+					"de": "Die Karte holt man „con un documento d'identità“ ab. Die PIN ändert sich nicht, und die alte Karte muss man nicht mitbringen."
+				}
+			},
+			{
+				"id": "b1-short-text-0005-2",
+				"stem": "Fino a quando si può usare la vecchia carta?",
+				"choices": [
+					"fino al 15 maggio",
+					"fino al 30 aprile",
+					"fino al prossimo lunedì"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The message says \"La vecchia carta funziona ancora fino al 15 maggio\". 30 April is the last day to collect the new one.",
+					"de": "In der Nachricht steht „La vecchia carta funziona ancora fino al 15 maggio“. Der 30. April ist der letzte Tag, um die neue abzuholen."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0006",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Persa sciarpa!\nMercoledì 14 ottobre, verso le 18, ho dimenticato una sciarpa sul tram numero 4, tra la fermata Porta Nuova e piazza Castello. È di lana, verde scuro, con piccole righe gialle. Non ha molto valore, ma me l'ha fatta mia nonna e ci tengo moltissimo. Chi la trova può lasciarla al bar Gianduia di via Roma 12 oppure scrivermi al 347 806 3319. Offro una piccola ricompensa.\nAgnese"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0006-1",
+				"stem": "Perché Agnese vuole ritrovare la sciarpa?",
+				"choices": [
+					"perché è costata moltissimi soldi",
+					"perché è di lana",
+					"perché gliel'ha fatta la nonna"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Agnese writes that the scarf is not worth much, \"ma me l'ha fatta mia nonna\". That it is wool only describes it.",
+					"de": "Agnese schreibt, der Schal sei nicht viel wert, „ma me l'ha fatta mia nonna“. Dass er aus Wolle ist, beschreibt ihn nur."
+				}
+			},
+			{
+				"id": "b1-short-text-0006-2",
+				"stem": "Che cosa può fare chi trova la sciarpa?",
+				"choices": [
+					"portarla al bar di via Roma",
+					"lasciarla alla fermata Porta Nuova",
+					"darla all'autista del tram"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The finder \"può lasciarla al bar Gianduia di via Roma 12\" or send her a message. Porta Nuova is only where she lost it.",
+					"de": "Der Finder „può lasciarla al bar Gianduia di via Roma 12“ oder ihr schreiben. Porta Nuova ist nur die Haltestelle, wo sie ihn verloren hat."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0007",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ufficio turistico di Bressanone\nOrario invernale (dal 2 novembre al 20 marzo)\nlunedì–venerdì: 9.00–12.30 e 14.30–18.00\nsabato: 9.00–12.30\ndomenica e festivi: chiuso\nNel periodo di Natale, dal 5 dicembre al 6 gennaio, siamo aperti anche la domenica mattina.\nLe cartine della città sono gratuite. I biglietti per le visite guidate si comprano solo qui, non online."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0007-1",
+				"stem": "Quando è aperto l'ufficio una domenica di dicembre?",
+				"choices": [
+					"la mattina",
+					"il pomeriggio",
+					"tutto il giorno"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "From 5 December to 6 January the office is \"aperti anche la domenica mattina\", so only in the morning.",
+					"de": "Vom 5. Dezember bis 6. Januar ist das Büro „aperti anche la domenica mattina“, also nur vormittags."
+				}
+			},
+			{
+				"id": "b1-short-text-0007-2",
+				"stem": "Dove si comprano i biglietti per le visite guidate?",
+				"choices": [
+					"su internet",
+					"all'ufficio turistico",
+					"in albergo"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The tickets \"si comprano solo qui, non online\": only at the tourist office.",
+					"de": "Die Karten „si comprano solo qui, non online“, also nur im Tourismusbüro."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0008",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Gentili genitori,\nda lunedì 12 gennaio cambia il menù della mensa della scuola primaria Collodi. Chi vuole il menù vegetariano per il proprio figlio deve compilare il modulo sul sito della scuola entro mercoledì 7 gennaio. Per le allergie, invece, serve anche un certificato del medico, da consegnare in segreteria. I bambini che non mangiano a scuola possono uscire alle 12.30 e rientrare alle 14.\nLa direzione"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0008-1",
+				"stem": "Che cosa serve in più per un bambino con un'allergia?",
+				"choices": [
+					"un secondo modulo sul sito",
+					"una telefonata alla mensa",
+					"un certificato del medico"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "For allergies \"serve anche un certificato del medico\", which parents hand in at the school office.",
+					"de": "Bei Allergien „serve anche un certificato del medico“, das man im Sekretariat abgibt."
+				}
+			},
+			{
+				"id": "b1-short-text-0008-2",
+				"stem": "A che ora tornano a scuola i bambini che pranzano a casa?",
+				"choices": [
+					"alle 14",
+					"alle 12.30",
+					"alle 13"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Children who do not eat at school leave at 12.30 and \"rientrare alle 14\".",
+					"de": "Kinder, die nicht in der Schule essen, gehen um 12.30 Uhr und „rientrare alle 14“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0009",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Oggetto: test di livello\nGentile Rahima Begum,\nLa ringraziamo per l'iscrizione al corso di italiano del Centro linguistico. Prima dell'inizio del corso bisogna fare un test di livello. Il test si terrà giovedì 17 settembre alle 10 nell'aula 3B, al secondo piano. Dura circa un'ora e mezza: la prima parte è scritta, poi c'è un breve colloquio. Porti una penna e il tesserino universitario. Se non può venire, scriva a questo indirizzo entro martedì.\nCordiali saluti,\nla segreteria"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0009-1",
+				"stem": "Che cosa deve portare Rahima al test?",
+				"choices": [
+					"la penna e il tesserino",
+					"un dizionario e una penna",
+					"una foto e il tesserino"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The office writes \"Porti una penna e il tesserino universitario\". A dictionary or a photo is not mentioned.",
+					"de": "Das Sekretariat schreibt „Porti una penna e il tesserino universitario“. Ein Wörterbuch oder ein Foto wird nicht genannt."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0010",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao Bilal! Hai visto? Domani c'è lo sciopero dei treni dalle 9 alle 21, quindi il regionale delle 7.40 forse parte, ma quello del ritorno no. Ti propongo questo: vengo a prenderti io in macchina alle 6.50 davanti alla farmacia di piazza Garibaldi, e torniamo insieme alle 18. Così almeno in viaggio parliamo un po' del progetto per il cliente di Brescia. Se preferisci restare a casa a lavorare, avvisami stasera.\nNoemi"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0010-1",
+				"stem": "Perché Noemi propone di andare in macchina?",
+				"choices": [
+					"perché il treno delle 7.40 è troppo presto",
+					"perché il treno del ritorno non parte",
+					"perché Bilal non ha la macchina"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Because of the strike the morning train may run, \"ma quello del ritorno no\": there is no train back.",
+					"de": "Wegen des Streiks fährt der Zug am Morgen vielleicht, „ma quello del ritorno no“: Es gibt keinen Zug zurück."
+				}
+			},
+			{
+				"id": "b1-short-text-0010-2",
+				"stem": "Dove si incontrano Noemi e Bilal domani mattina?",
+				"choices": [
+					"alla stazione",
+					"a casa di Bilal",
+					"davanti alla farmacia"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Noemi will pick him up \"davanti alla farmacia di piazza Garibaldi\" at 6.50.",
+					"de": "Noemi holt ihn um 6.50 Uhr „davanti alla farmacia di piazza Garibaldi“ ab."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0011",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Vendo gomme da neve\nQuattro gomme invernali, misura 195/65 R15, usate solo due inverni. Erano sulla mia Fiat Punto, ma ho cambiato macchina e alla nuova non vanno bene. Chiedo 160 euro per tutte e quattro; non le vendo separate. Sono in garage a Belluno, zona ospedale: si possono vedere la sera dopo le 19 o il sabato. Niente spedizioni.\nTelefonare a Ottavio, 340 227 8816"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0011-1",
+				"stem": "Perché Ottavio vende le gomme?",
+				"choices": [
+					"perché sono troppo vecchie",
+					"perché non vanno bene sull'auto nuova",
+					"perché d'inverno non usa più la macchina"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Ottavio has changed his car \"e alla nuova non vanno bene\". The tyres have been used for only two winters.",
+					"de": "Ottavio hat ein neues Auto, „e alla nuova non vanno bene“. Die Reifen sind erst zwei Winter alt."
+				}
+			},
+			{
+				"id": "b1-short-text-0011-2",
+				"stem": "Chi vuole comprare le gomme deve…",
+				"choices": [
+					"pagare anche la spedizione.",
+					"comprarne solo due.",
+					"andarle a prendere a Belluno."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He writes \"Niente spedizioni\" and the tyres are in his garage in Belluno, so the buyer must collect them there. He sells all four together only.",
+					"de": "Er schreibt „Niente spedizioni“, und die Reifen stehen in seiner Garage in Belluno – man muss sie dort abholen. Er verkauft sie nur alle vier zusammen."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0012",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Stiro io per te!\nMi chiamo Yesenia, sono peruviana e abito a Pavia da otto anni. Stiro camicie, lenzuola e tovaglie con cura. Potete portarmi i vestiti a casa, in via Cardano 5, oppure vengo a prenderli io con la macchina, ma solo in città. Prezzo: 1,50 euro a camicia, 12 euro all'ora per il resto. Riporto tutto pulito e stirato entro due giorni.\nTel. 389 405 7721"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0012-1",
+				"stem": "Quanto si paga a Yesenia per stirare cinque camicie?",
+				"choices": [
+					"12 euro",
+					"7,50 euro",
+					"10 euro"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Shirts cost \"1,50 euro a camicia\", so five shirts cost 7.50 euros. The 12 euros an hour are for the other things.",
+					"de": "Hemden kosten „1,50 euro a camicia“, fünf Hemden also 7,50 Euro. Die 12 Euro pro Stunde gelten für alles andere."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0013",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Libreria Il Segnalibro\nChiuso per inventario\ngiovedì 2 e venerdì 3 luglio\nRiapriamo sabato 4 luglio con il solito orario.\nI libri ordinati si possono ritirare in questi due giorni nel nostro secondo negozio di corso Mazzini 40, aperto dalle 10 alle 19. Per i buoni regalo scaduti a giugno abbiamo deciso di prolungare la validità fino al 31 luglio.\nCi scusiamo per il disturbo!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0013-1",
+				"stem": "Dove si può ritirare un libro ordinato giovedì 2 luglio?",
+				"choices": [
+					"in questa libreria, dalle 10 alle 19",
+					"nel negozio di corso Mazzini",
+					"da nessuna parte"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "On the two closing days ordered books \"si possono ritirare… nel nostro secondo negozio di corso Mazzini 40\". The opening hours 10–19 belong to that shop.",
+					"de": "An den beiden Schließtagen kann man bestellte Bücher „nel nostro secondo negozio di corso Mazzini 40“ abholen. Die Zeiten 10–19 Uhr gelten für dieses Geschäft."
+				}
+			},
+			{
+				"id": "b1-short-text-0013-2",
+				"stem": "Che cosa succede ai buoni regalo scaduti a giugno?",
+				"choices": [
+					"non valgono più",
+					"valgono solo in corso Mazzini",
+					"valgono fino al 31 luglio"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The shop has decided to \"prolungare la validità fino al 31 luglio\" for these vouchers.",
+					"de": "Die Buchhandlung hat beschlossen, für diese Gutscheine „prolungare la validità fino al 31 luglio“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0014",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ambulatorio del dott. Pasquale Esposito\nDal 10 al 28 agosto il dottore è in ferie.\nLo sostituisce la dott.ssa Nicoletta Barone, che riceve nel suo studio di via Toledo 85, secondo piano, il lunedì, il mercoledì e il venerdì dalle 9 alle 12. Per le ricette delle medicine che prendete sempre non serve andare in studio: basta mandare un messaggio al 333 902 6614.\nDal 31 agosto il dott. Esposito riceve di nuovo qui con il solito orario."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0014-1",
+				"stem": "Che cosa si fa ad agosto per avere la ricetta di una medicina che si prende sempre?",
+				"choices": [
+					"si manda un messaggio",
+					"si va in via Toledo",
+					"si aspetta il 31 agosto"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "For these prescriptions \"non serve andare in studio: basta mandare un messaggio\".",
+					"de": "Für diese Rezepte gilt: „non serve andare in studio: basta mandare un messaggio“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0015",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "A tutto il personale\nMartedì 20 ottobre alle 11 ci sarà una prova di evacuazione dell'edificio. Quando sentite l'allarme, lasciate subito il vostro posto senza prendere borse o cappotti, non usate l'ascensore e scendete dalle scale di emergenza. Il punto di raccolta è il parcheggio dietro la mensa, non quello davanti all'ingresso. La prova durerà circa venti minuti. Chi quel giorno riceve clienti è pregato di spostare gli appuntamenti.\nUfficio sicurezza"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0015-1",
+				"stem": "Dove devono andare tutti dopo l'allarme?",
+				"choices": [
+					"nel parcheggio davanti all'ingresso",
+					"nella mensa",
+					"nel parcheggio dietro la mensa"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The meeting point is \"il parcheggio dietro la mensa, non quello davanti all'ingresso\".",
+					"de": "Der Sammelpunkt ist „il parcheggio dietro la mensa, non quello davanti all'ingresso“."
+				}
+			},
+			{
+				"id": "b1-short-text-0015-2",
+				"stem": "Che cosa devono fare le persone che quel giorno hanno appuntamenti con clienti?",
+				"choices": [
+					"portare i clienti al punto di raccolta",
+					"spostare gli appuntamenti",
+					"finire gli appuntamenti prima delle 11"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Whoever receives clients that day \"è pregato di spostare gli appuntamenti\".",
+					"de": "Wer an dem Tag Kunden empfängt, „è pregato di spostare gli appuntamenti“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0016",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Cari condòmini,\nda lunedì 27 aprile a giovedì 30 aprile il cortile sarà chiuso perché rifanno il pavimento. Le biciclette che si trovano lì vanno spostate entro domenica 26 sera: potete metterle in cantina, nella stanza vicino alle caldaie, che resterà aperta. Le bici che restano nel cortile lunedì mattina non potranno uscire fino alla fine dei lavori, perché il cancello resterà chiuso.\nL'amministratrice, Carla Spina"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0016-1",
+				"stem": "Dove si possono mettere le biciclette?",
+				"choices": [
+					"nel cortile, vicino alle caldaie",
+					"davanti al portone",
+					"in una stanza della cantina"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Bikes can go \"in cantina, nella stanza vicino alle caldaie\". The courtyard is closed.",
+					"de": "Fahrräder kann man „in cantina, nella stanza vicino alle caldaie“ abstellen. Der Hof ist gesperrt."
+				}
+			},
+			{
+				"id": "b1-short-text-0016-2",
+				"stem": "Che cosa succede alle bici rimaste nel cortile?",
+				"choices": [
+					"restano chiuse nel cortile fino a giovedì",
+					"si possono riprendere lunedì sera",
+					"l'amministratrice le porta in cantina"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Bikes still there on Monday morning \"non potranno uscire fino alla fine dei lavori\", which end on Thursday 30 April.",
+					"de": "Fahrräder, die am Montagmorgen noch dort stehen, „non potranno uscire fino alla fine dei lavori“, also bis Donnerstag, den 30. April."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0017",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Buonasera signor Lin, sono Massimo del mobilificio Arredo Casa di Treviso. L'armadio che ha ordinato è arrivato. Possiamo consegnarlo martedì 10 novembre tra le 14 e le 17. Ci deve essere qualcuno a casa, perché i nostri operai lo montano direttamente nella camera. Se martedì non va bene, il giorno dopo abbiamo posto solo la mattina presto. Mi richiami allo 0422 318 745 per confermare, grazie."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0017-1",
+				"stem": "Perché martedì qualcuno deve essere a casa?",
+				"choices": [
+					"perché bisogna pagare alla consegna",
+					"perché gli operai montano l'armadio in camera",
+					"perché l'armadio arriva molto presto di mattina"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Someone must be at home \"perché i nostri operai lo montano direttamente nella camera\". Early morning is only the other possible day.",
+					"de": "Jemand muss zu Hause sein, „perché i nostri operai lo montano direttamente nella camera“. Früh am Morgen gilt nur für den Ersatztag."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0018",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao a tutti! Sono Fatima, la mamma di Yassin. La maestra Ornella mi ha chiesto di ricordarvi che per lo spettacolo di fine anno ogni bambino deve avere una maglietta bianca senza scritte e dei pantaloni scuri. I cappelli da marinaio li prepara la scuola, quindi non serve comprarli. Portate tutto in classe entro venerdì 29 maggio in una busta con il nome. Lo spettacolo è giovedì 4 giugno alle 17 nel cortile."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0018-1",
+				"stem": "Che cosa prepara la scuola per lo spettacolo?",
+				"choices": [
+					"le magliette bianche",
+					"le buste con il nome",
+					"i cappelli da marinaio"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Fatima writes \"I cappelli da marinaio li prepara la scuola\". The T-shirts and trousers come from the families.",
+					"de": "Fatima schreibt „I cappelli da marinaio li prepara la scuola“. T-Shirts und Hosen bringen die Familien mit."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0019",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Torneo di pallavolo d'estate – Polisportiva Aurora, Pesaro\nSquadre miste di sei giocatori, con almeno due donne in campo. Le partite si giocano in spiaggia, al Bagno 22, ogni sabato di luglio dalle 16. Iscrizione: 60 euro a squadra, da pagare in segreteria entro il 26 giugno. Per i soci della polisportiva il prezzo è la metà. Il premio per la squadra vincitrice è una cena per tutti alla trattoria Da Gigetto."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0019-1",
+				"stem": "Quanto paga una squadra di soci della polisportiva?",
+				"choices": [
+					"30 euro",
+					"60 euro",
+					"120 euro"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The fee is 60 euros, but \"Per i soci della polisportiva il prezzo è la metà\", so 30 euros.",
+					"de": "Die Gebühr beträgt 60 Euro, aber „Per i soci della polisportiva il prezzo è la metà“, also 30 Euro."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0020",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Gentile signora Kaur,\nLe scrivo per avvisarLa che giovedì 22 ottobre la ditta Vetri Puliti laverà dall'esterno le finestre di tutto il palazzo, con una piattaforma. Gli operai lavoreranno tra le 8.30 e le 13. Quella mattina tenga chiuse le finestre e tolga i vasi di fiori dai davanzali, perché potrebbero cadere. Non serve essere a casa: gli operai non entrano negli appartamenti. Il lavoro è gratuito per Lei, lo pago io.\nCordiali saluti,\nRenato Fumagalli"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0020-1",
+				"stem": "Che cosa deve fare la signora Kaur giovedì mattina?",
+				"choices": [
+					"togliere i vasi dai davanzali",
+					"lasciare le chiavi al signor Fumagalli",
+					"restare a casa fino alle 13"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Mr Fumagalli asks her to keep the windows shut and \"tolga i vasi di fiori dai davanzali\". She does not need to be at home.",
+					"de": "Herr Fumagalli bittet sie, die Fenster zu schließen und „tolga i vasi di fiori dai davanzali“. Zu Hause sein muss sie nicht."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0021",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Benvenuti a casa nostra!\nLa password del wi-fi è sul frigorifero. La spazzatura si divide: carta il martedì, plastica il giovedì, il resto ogni sera nel bidone grigio in cortile. Il giorno della partenza dovete lasciare l'appartamento entro le 10.30; le chiavi mettetele nella cassetta della posta, non sotto il tappeto. Se volete usare le biciclette in garage, chiedetemi prima il lucchetto.\nBuona vacanza!\nGraziella"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0021-1",
+				"stem": "Dove bisogna lasciare le chiavi il giorno della partenza?",
+				"choices": [
+					"sotto il tappeto",
+					"sul frigorifero",
+					"nella cassetta della posta"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Graziella writes \"le chiavi mettetele nella cassetta della posta, non sotto il tappeto\".",
+					"de": "Graziella schreibt „le chiavi mettetele nella cassetta della posta, non sotto il tappeto“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0022",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Oggetto: buoni pasto\nCare colleghe e cari colleghi,\ndal 1° marzo i buoni pasto di carta non ci saranno più: li riceverete sull'app Pausa Pranzo, che va scaricata sul telefono. Ogni mese avrete 20 buoni da 8 euro. Si possono usare in quasi tutti i bar e ristoranti della zona, ma non nei supermercati. I buoni di carta che vi restano vanno usati entro il 31 marzo.\nUfficio del personale"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0022-1",
+				"stem": "Dove non si possono usare i nuovi buoni pasto?",
+				"choices": [
+					"nei bar",
+					"nei supermercati",
+					"nei ristoranti della zona"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The vouchers work in almost all bars and restaurants, \"ma non nei supermercati\".",
+					"de": "Die Gutscheine gelten in fast allen Bars und Restaurants, „ma non nei supermercati“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0023",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Supermercati Primavera\nCaro cliente, i punti della tua carta fedeltà scadono il 31 gennaio! Con 500 punti hai uno sconto di 10 euro sulla spesa, con 1000 punti puoi scegliere un regalo dal catalogo. Per avere lo sconto basta dire alla cassa che vuoi usare i punti. I regali, invece, si ordinano al banco informazioni e arrivano in negozio dopo circa due settimane."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0023-1",
+				"stem": "Come si ottiene un regalo del catalogo?",
+				"choices": [
+					"lo si ordina al banco informazioni",
+					"lo si chiede alla cassa",
+					"arriva a casa per posta dopo due settimane"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Gifts \"si ordinano al banco informazioni\" and arrive in the shop. Telling the cashier is for the discount.",
+					"de": "Geschenke „si ordinano al banco informazioni“ und kommen in den Laden. An der Kasse bekommt man nur den Rabatt."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0024",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "ATM Trapani – Nuova linea notturna N2\nDal 3 luglio al 30 agosto, il venerdì e il sabato, la linea N2 collega il centro alle spiagge di San Giuliano. Primo autobus alle 22.30, ultimo alle 3.00, ogni 30 minuti. Il biglietto normale vale anche sulla N2, ma deve essere comprato prima di salire: a bordo non si vendono biglietti. Le biciclette non sono ammesse."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0024-1",
+				"stem": "Quando si deve comprare il biglietto per la N2?",
+				"choices": [
+					"sull'autobus, dall'autista",
+					"alla fermata di arrivo",
+					"prima di salire sull'autobus"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The ticket \"deve essere comprato prima di salire: a bordo non si vendono biglietti\".",
+					"de": "Die Fahrkarte „deve essere comprato prima di salire: a bordo non si vendono biglietti“."
+				}
+			},
+			{
+				"id": "b1-short-text-0024-2",
+				"stem": "Ogni quanto passa l'autobus N2?",
+				"choices": [
+					"ogni ora",
+					"ogni mezz'ora",
+					"ogni tre ore"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The buses run \"ogni 30 minuti\", that is every half hour. 3.00 is the time of the last bus.",
+					"de": "Die Busse fahren „ogni 30 minuti“, also jede halbe Stunde. 3.00 Uhr ist die Zeit des letzten Busses."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0025",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Buongiorno, sono Rosaria della farmacia San Lorenzo. Cerco il signor Radović. La crema che ha ordinato lunedì è arrivata stamattina. Può passare a prenderla quando vuole, ma si ricordi di portare la ricetta del dermatologo, perché senza non posso dargliela. Oggi chiudiamo alle 19.30; domani, sabato, siamo aperti solo fino alle 13. Arrivederci."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0025-1",
+				"stem": "Che cosa deve portare il signor Radović in farmacia?",
+				"choices": [
+					"lo scontrino di lunedì",
+					"la crema vecchia",
+					"la ricetta del dermatologo"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Rosaria says \"si ricordi di portare la ricetta del dermatologo, perché senza non posso dargliela\".",
+					"de": "Rosaria sagt „si ricordi di portare la ricetta del dermatologo, perché senza non posso dargliela“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0026",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao Ilaria,\nscusami se ti scrivo così tardi, ma mia figlia ha la febbre e domani devo restare a casa con lei. Potresti presentare tu i dati delle vendite alla riunione delle 9.30? Ho messo le slide nella cartella comune \"Vendite 2026\". La parte più importante è quella sui clienti tedeschi: il direttore ha chiesto proprio quella. Resto raggiungibile al telefono tutta la mattina.\nGrazie mille, ti devo un favore!\nAlessio"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0026-1",
+				"stem": "Che cosa chiede Alessio a Ilaria?",
+				"choices": [
+					"di parlare al suo posto alla riunione",
+					"di chiamarlo dopo la riunione",
+					"di preparare le slide sui clienti tedeschi"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He asks \"Potresti presentare tu i dati delle vendite alla riunione?\" The slides are already in the shared folder.",
+					"de": "Er fragt „Potresti presentare tu i dati delle vendite alla riunione?“ Die Folien liegen schon im gemeinsamen Ordner."
+				}
+			},
+			{
+				"id": "b1-short-text-0026-2",
+				"stem": "Secondo Alessio, che cosa interessa di più al direttore?",
+				"choices": [
+					"le vendite di tutto l'anno",
+					"la parte sui clienti tedeschi",
+					"le slide della cartella comune"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Alessio writes that the most important part is the one on German clients: \"il direttore ha chiesto proprio quella\".",
+					"de": "Alessio schreibt, der wichtigste Teil sei der über die deutschen Kunden: „il direttore ha chiesto proprio quella“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0027",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Cari vicini,\nsabato 21 novembre festeggio la mia laurea con alcuni amici qui in appartamento (interno 9). Cercheremo di non fare troppo rumore, ma è possibile che dalle 21 a mezzanotte ci sia un po' di musica. Dopo mezzanotte, promesso, spegniamo tutto. Se avete problemi, suonate pure alla mia porta o scrivetemi al 351 660 4182. E se avete voglia di passare per una fetta di torta, siete i benvenuti!\nKhadija"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0027-1",
+				"stem": "Che cosa promette Khadija ai vicini?",
+				"choices": [
+					"di spegnere la musica dopo mezzanotte",
+					"di non mettere musica",
+					"di portare una fetta di torta a tutti"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She writes \"Dopo mezzanotte, promesso, spegniamo tutto\". There may be some music from 9 p.m. to midnight, and the neighbours can come by for cake.",
+					"de": "Sie schreibt „Dopo mezzanotte, promesso, spegniamo tutto“. Von 21 Uhr bis Mitternacht kann es Musik geben, und die Nachbarn dürfen auf ein Stück Torte vorbeikommen."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0028",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hotel Belvedere – Comunicazione agli ospiti\nGentili ospiti, dal 7 al 9 giugno la nostra piscina resta chiusa per pulizia. In questi giorni potete usare gratis la piscina dell'Hotel Miramare, a 200 metri, dalle 10 alle 18: basta mostrare la chiave della camera alla reception. Gli asciugamani da piscina li trovate da noi, al bar, e non al Miramare. Ci scusiamo per il disagio."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0028-1",
+				"stem": "Dove si prendono gli asciugamani da piscina in questi giorni?",
+				"choices": [
+					"alla reception del Miramare",
+					"al bar dell'Hotel Belvedere",
+					"nella propria camera"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The towels \"li trovate da noi, al bar, e non al Miramare\": at the Belvedere's bar.",
+					"de": "Die Handtücher „li trovate da noi, al bar, e non al Miramare“ – also an der Bar des Belvedere."
+				}
+			},
+			{
+				"id": "b1-short-text-0028-2",
+				"stem": "Che cosa bisogna mostrare all'Hotel Miramare?",
+				"choices": [
+					"un documento d'identità",
+					"un asciugamano del Belvedere",
+					"la chiave della camera"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Guests only need to show their key: \"basta mostrare la chiave della camera alla reception\".",
+					"de": "Die Gäste müssen nur den Schlüssel zeigen: „basta mostrare la chiave della camera alla reception“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0029",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Gelateria Polare: Ciao Francesca, la tua torta gelato (nocciola e fragola, per 12 persone) è pronta! Puoi ritirarla domani dalle 15 in poi. Ricorda di portare una borsa frigo, perché il viaggio fino a Rovereto è lungo e con questo caldo il gelato si scioglie in fretta. Devi ancora pagare 28 euro: gli altri 10 li hai lasciati quando hai ordinato. A domani!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0029-1",
+				"stem": "Perché Francesca deve portare una borsa frigo?",
+				"choices": [
+					"perché la torta è per 12 persone",
+					"perché deve fare un viaggio lungo",
+					"perché la gelateria non ha scatole"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The shop explains that \"il viaggio fino a Rovereto è lungo\" and the ice cream melts quickly in the heat.",
+					"de": "Die Eisdiele erklärt, „il viaggio fino a Rovereto è lungo“, und bei der Hitze schmilzt das Eis schnell."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0030",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Scambio di vestiti – Biblioteca di quartiere San Donato\nDomenica 15 marzo, dalle 10 alle 13\nPorta fino a cinque vestiti puliti e in buono stato (niente scarpe né biancheria) e scegline altrettanti tra quelli portati dagli altri. Non si usano soldi. I vestiti che restano alla fine vanno a un'associazione che aiuta le famiglie del quartiere. Non serve iscriversi, ma i vestiti vanno consegnati entro le 11."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0030-1",
+				"stem": "Che cosa succede ai vestiti che nessuno sceglie?",
+				"choices": [
+					"si regalano a un'associazione",
+					"li riprende chi li ha portati",
+					"si vendono la domenica dopo"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The clothes left at the end \"vanno a un'associazione che aiuta le famiglie del quartiere\".",
+					"de": "Die übrigen Kleider „vanno a un'associazione che aiuta le famiglie del quartiere“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0031",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Cara signora Ferraris,\nsono Hana, la studentessa giapponese che starà da voi a Novara per il corso di settembre. Volevo dirLe che il mio volo arriva a Milano Malpensa domenica 30 agosto alle 16.40. Poi prendo il treno per Novara: dovrei essere in stazione verso le 19. Non c'è bisogno di venire a prendermi all'aeroporto. Un'ultima domanda: in casa c'è un asciugacapelli, o devo portarlo?\nA presto,\nHana"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0031-1",
+				"stem": "Che cosa vuole sapere Hana?",
+				"choices": [
+					"a che ora parte il treno per Novara",
+					"se qualcuno va a prenderla all'aeroporto",
+					"se deve portare l'asciugacapelli"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Her last question is \"in casa c'è un asciugacapelli, o devo portarlo?\" She says nobody needs to pick her up at the airport.",
+					"de": "Ihre letzte Frage ist „in casa c'è un asciugacapelli, o devo portarlo?“ Abholen am Flughafen muss man sie nicht."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0032",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Comune di Lucca – Servizi scolastici\nMensa scolastica 2026/2027\nDal 1° settembre la tessera della mensa si ricarica sul sito del Comune o con l'app ScuolaLucca. Ogni pasto costa 4,80 euro; per il terzo figlio la mensa è gratuita. Chi non usa internet può ricaricare la tessera all'ufficio di piazza San Michele, ma paga 2 euro in più per ogni ricarica, qualunque sia il numero dei pasti. Il menù del mese si trova sul sito."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0032-1",
+				"stem": "Una famiglia ricarica la tessera per 10 pasti all'ufficio di piazza San Michele. Quanto paga?",
+				"choices": [
+					"48 euro",
+					"50 euro",
+					"68 euro"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Ten meals cost 48 euros, and at the office you pay \"2 euro in più per ogni ricarica\": 50 euros. The 2 euros are per top-up, not per meal.",
+					"de": "Zehn Mahlzeiten kosten 48 Euro, und im Büro zahlt man „2 euro in più per ogni ricarica“: 50 Euro. Die 2 Euro gelten pro Aufladung, nicht pro Mahlzeit."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0033",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Autoscuola Ponte Vecchio: Ciao Darius, il tuo esame di guida è fissato per lunedì 22 giugno alle 8.15. Il ritrovo è in via Ostiense, davanti all'ufficio della Motorizzazione, non qui in autoscuola. Porta la carta d'identità e gli occhiali: nel tuo certificato medico c'è scritto che devi guidare con gli occhiali. Venerdì 19 hai l'ultima lezione alle 17: non mancare!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0033-1",
+				"stem": "Dove deve andare Darius il giorno dell'esame?",
+				"choices": [
+					"davanti all'autoscuola",
+					"dal suo medico",
+					"in via Ostiense"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The meeting point \"è in via Ostiense… non qui in autoscuola\". The doctor is only mentioned because of the certificate.",
+					"de": "Treffpunkt „è in via Ostiense… non qui in autoscuola“. Der Arzt wird nur wegen des Attests erwähnt."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0034",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "SpediVeloce – Avviso di mancata consegna\nGentile Martina Ruggeri, oggi, venerdì 4 dicembre, il nostro corriere non L'ha trovata a casa. Il Suo pacco è nel nostro punto di ritiro: la tabaccheria di via Dante 3, aperta dalle 7 alle 20. Può ritirarlo da domani, sabato 5 dicembre. Il pacco resta in tabaccheria per 10 giorni, poi viene rimandato a chi l'ha spedito. Se va un'altra persona al Suo posto, deve portare una delega firmata da Lei e il Suo documento."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0034-1",
+				"stem": "Che cosa succede se nessuno ritira il pacco entro 10 giorni?",
+				"choices": [
+					"viene portato di nuovo a casa",
+					"torna a chi l'ha spedito",
+					"resta in tabaccheria un altro mese"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After 10 days the parcel \"viene rimandato a chi l'ha spedito\".",
+					"de": "Nach 10 Tagen „viene rimandato a chi l'ha spedito“ – das Paket geht an den Absender zurück."
+				}
+			},
+			{
+				"id": "b1-short-text-0034-2",
+				"stem": "Che cosa serve a un'altra persona per ritirare il pacco?",
+				"choices": [
+					"solo il proprio documento",
+					"l'avviso del corriere",
+					"una delega e il documento di Martina"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Another person \"deve portare una delega firmata da Lei e il Suo documento\", that is Martina's signed authorisation and her ID.",
+					"de": "Eine andere Person „deve portare una delega firmata da Lei e il Suo documento“, also Martinas unterschriebene Vollmacht und ihren Ausweis."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0035",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Cerco compagni di corsa!\nSono Gianmarco, ho 41 anni e corro tre volte alla settimana al parco del Valentino, ma da solo mi annoio. Corro piano, circa 6 minuti al chilometro, per 8–10 km. Esco il martedì e il giovedì alle 6.45, prima del lavoro, e la domenica alle 9. Non cerco atleti, solo persone che hanno voglia di chiacchierare un po' mentre corrono.\nScrivetemi: gm.corre@email.it"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0035-1",
+				"stem": "Che tipo di persone cerca Gianmarco?",
+				"choices": [
+					"persone che corrono molto veloci",
+					"persone che vogliono parlare mentre corrono",
+					"persone che possono correre solo la domenica"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He writes \"Non cerco atleti, solo persone che hanno voglia di chiacchierare un po' mentre corrono\".",
+					"de": "Er schreibt „Non cerco atleti, solo persone che hanno voglia di chiacchierare un po' mentre corrono“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0036",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Cinema sotto le stelle – Cortile di Palazzo Ducale, Massa\nDal 1° luglio al 31 agosto, ogni sera tranne il lunedì, alle 21.30. Biglietto 6 euro, ridotto 4 euro per i ragazzi sotto i 14 anni. Le sedie ci sono, ma i cuscini no: portatevi il vostro! In caso di pioggia il film si vede nella sala del cinema Astra, in via Roma, con lo stesso biglietto. Non si accettano carte, solo contanti."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0036-1",
+				"stem": "Che cosa succede se piove?",
+				"choices": [
+					"si restituiscono i soldi del biglietto",
+					"bisogna comprare un altro biglietto",
+					"il film si vede al cinema Astra"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "If it rains \"il film si vede nella sala del cinema Astra… con lo stesso biglietto\", so no new ticket is needed.",
+					"de": "Bei Regen „il film si vede nella sala del cinema Astra… con lo stesso biglietto“ – eine neue Karte braucht man nicht."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0037",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Gentile signor Mahmoud,\ngrazie per aver scelto il B&B Le Mura di Montepulciano. Ci ha scritto che domenica 13 settembre partirà alle 6, prima della colazione: nessun problema. Prima di uscire lasci le chiavi nella cassetta grigia accanto al portone e chiuda bene la porta della camera. La tassa di soggiorno, 2 euro a notte, non è compresa nel prezzo: La preghiamo di pagarla sabato sera alla reception, in contanti o con la carta. Se vuole, Le prepariamo un sacchetto con la colazione da portare via.\nBuon viaggio!\nElena"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0037-1",
+				"stem": "Quando deve pagare la tassa di soggiorno il signor Mahmoud?",
+				"choices": [
+					"domenica mattina, prima di partire",
+					"sabato sera, alla reception",
+					"insieme al prezzo della camera"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Elena asks him to pay it \"sabato sera alla reception\". On Sunday he leaves at 6, and the tax is not included in the price.",
+					"de": "Elena bittet ihn, sie „sabato sera alla reception“ zu bezahlen. Am Sonntag fährt er um 6 Uhr ab, und die Steuer ist nicht im Preis enthalten."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0038",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Comune di Rieti\nAvviso ai cittadini\nPer la neve prevista nella notte, domani, martedì 3 febbraio, tutte le scuole della città resteranno chiuse. Gli uffici comunali sono aperti, ma solo la mattina. Gli autobus urbani funzionano con orario ridotto: passa un autobus ogni ora. Si consiglia di non usare la macchina se non è necessario; chi deve uscire in auto deve montare le catene. Notizie aggiornate sul sito del Comune."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0038-1",
+				"stem": "Quando sono aperti domani gli uffici comunali?",
+				"choices": [
+					"solo la mattina",
+					"tutto il giorno",
+					"solo il pomeriggio"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The notice says \"Gli uffici comunali sono aperti, ma solo la mattina\".",
+					"de": "In der Mitteilung steht „Gli uffici comunali sono aperti, ma solo la mattina“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0039",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "CAF Lavoratori – Sede di Lecco\nGentile signor Okafor, Le confermiamo l'appuntamento per la dichiarazione dei redditi giovedì 14 maggio alle 16.20 con l'operatrice Simona. Si ricordi di portare il codice fiscale, il documento che Le ha mandato il datore di lavoro e gli scontrini delle spese mediche del 2025. Se non può venire, ci avvisi almeno un giorno prima, così possiamo dare il posto a un'altra persona."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0039-1",
+				"stem": "Perché il signor Okafor deve avvisare se non può venire?",
+				"choices": [
+					"per pagare di meno",
+					"per ricevere un nuovo documento",
+					"per lasciare il posto a un'altra persona"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The office wants to know a day before \"così possiamo dare il posto a un'altra persona\".",
+					"de": "Das Büro möchte es einen Tag vorher wissen, „così possiamo dare il posto a un'altra persona“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0040",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Piscina comunale di Parma – Nuove tariffe\nDal 1° aprile cambiano i prezzi della piscina. Ingresso singolo: 6 euro. Carnet da 10 ingressi: 45 euro, valido sei mesi. Dopo le 19 il biglietto singolo costa 4 euro. I bambini sotto i 6 anni entrano gratis, ma sempre con un adulto. La cuffia è obbligatoria: chi l'ha dimenticata la può comprare alla cassa per 3 euro."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0040-1",
+				"stem": "Quanto paga un adulto che entra in piscina alle 20 e ha dimenticato la cuffia?",
+				"choices": [
+					"6 euro",
+					"7 euro",
+					"9 euro"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After 19 the ticket costs 4 euros, and a cap \"la può comprare alla cassa per 3 euro\": 7 euros in all.",
+					"de": "Nach 19 Uhr kostet die Karte 4 Euro, und eine Badekappe „la può comprare alla cassa per 3 euro“: zusammen 7 Euro."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0041",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Officina Bertoldi – Promemoria\nGentile cliente, la revisione della Sua Panda targata FM 418 TR scade a fine luglio. Può prenotarla da noi chiamando lo 0541 772 309 oppure passando in officina. La revisione dura circa 40 minuti e costa 79 euro. Se la fa insieme al cambio dell'olio, Le facciamo uno sconto di 10 euro sul totale. Il sabato l'officina è chiusa."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0041-1",
+				"stem": "In quale caso il cliente ha uno sconto?",
+				"choices": [
+					"se cambia anche l'olio",
+					"se prenota per telefono",
+					"se viene prima di fine luglio"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The garage gives 10 euros off \"Se la fa insieme al cambio dell'olio\". The end of July is only when the inspection expires.",
+					"de": "Die Werkstatt gibt 10 Euro Rabatt, „Se la fa insieme al cambio dell'olio“. Ende Juli läuft nur die Hauptuntersuchung ab."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0042",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Farmacia Comunale 2 – Bergamo\nVaccino contro l'influenza\nQuest'anno il vaccino si può fare anche in farmacia, dal 19 ottobre al 18 dicembre, solo con prenotazione. È gratuito per chi ha più di 60 anni; per gli altri costa 15 euro. Si prenota al banco o sul nostro sito, non per telefono. Il giorno del vaccino portate la tessera sanitaria e arrivate 10 minuti prima. Dopo il vaccino bisogna aspettare un quarto d'ora in farmacia."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0042-1",
+				"stem": "Come si prenota il vaccino?",
+				"choices": [
+					"per telefono",
+					"al banco o sul sito",
+					"non serve prenotare"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The pharmacy writes \"Si prenota al banco o sul nostro sito, non per telefono\", and booking is required.",
+					"de": "Die Apotheke schreibt „Si prenota al banco o sul nostro sito, non per telefono“, und ohne Termin geht es nicht."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0043",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Gentile Lorenzo,\nsono Emine, la studentessa turca del corso B1 del lunedì sera. Le scrivo perché il corso per me è un po' troppo facile: capisco quasi tutto e mi annoio. Sarebbe possibile passare al corso B2 del giovedì? So che è cominciato già da tre settimane, ma posso recuperare da sola le lezioni che ho perso, se mi dice quali pagine del libro studiare.\nGrazie e cordiali saluti,\nEmine Yıldız"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0043-1",
+				"stem": "Che cosa chiede Emine all'insegnante?",
+				"choices": [
+					"di passare a un corso di livello più alto",
+					"di spostare il suo corso B1 dal lunedì al giovedì",
+					"di ripetere per lei le lezioni perse"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Emine asks \"Sarebbe possibile passare al corso B2 del giovedì?\" because B1 is too easy. She will catch up on the missed lessons alone.",
+					"de": "Emine fragt „Sarebbe possibile passare al corso B2 del giovedì?“, weil B1 zu leicht ist. Die verpassten Stunden holt sie allein nach."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0044",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao Arturo! Finalmente ho trovato casa: sabato 24 ottobre trasloco a Ostia. Mi daresti una mano? Il furgone lo prendo io a noleggio, ma da solo non riesco a portare giù il frigorifero e la lavatrice. Cominciamo alle 8, così finiamo prima di pranzo. Per ringraziarti ti offro il pranzo in quel ristorante di pesce sul lungomare che ti piace tanto. Fammi sapere entro giovedì!\nTeodoro"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0044-1",
+				"stem": "Perché Teodoro ha bisogno di Arturo?",
+				"choices": [
+					"perché non ha un furgone",
+					"perché non conosce bene la strada per arrivare a Ostia",
+					"perché da solo non può portare giù frigo e lavatrice"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Teodoro writes \"da solo non riesco a portare giù il frigorifero e la lavatrice\". He is renting the van himself.",
+					"de": "Teodoro schreibt „da solo non riesco a portare giù il frigorifero e la lavatrice“. Den Transporter mietet er selbst."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0045",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Oggetto: sala riunioni\nCiao a tutti,\nda lunedì la sala riunioni del terzo piano si prenota solo dal calendario online, non più con il foglio appeso alla porta. Si può prenotare al massimo per due ore di seguito. Se una riunione viene annullata, cancellate subito la prenotazione, così la sala resta libera per gli altri. Alla fine, per favore, spegnete il proiettore e lasciate la sala in ordine.\nMonica, segreteria"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0045-1",
+				"stem": "Come si prenota la sala riunioni da lunedì?",
+				"choices": [
+					"con il foglio sulla porta",
+					"con il calendario online",
+					"con una mail a Monica"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "From Monday the room \"si prenota solo dal calendario online, non più con il foglio appeso alla porta\".",
+					"de": "Ab Montag „si prenota solo dal calendario online, non più con il foglio appeso alla porta“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0046",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Laboratorio analisi Salus – Cosenza\nGentile paziente, i risultati delle Sue analisi del sangue saranno pronti da venerdì 16 gennaio. Può vederli online sul nostro sito con il codice che trova sul foglio dell'accettazione. Se preferisce la copia di carta, può ritirarla in laboratorio dal lunedì al venerdì, dalle 11 alle 13. Per i risultati non serve prendere appuntamento. Si ricordi di mostrarli al Suo medico."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0046-1",
+				"stem": "Che cosa serve per vedere i risultati online?",
+				"choices": [
+					"il codice sul foglio dell'accettazione",
+					"un appuntamento in laboratorio dalle 11 alle 13",
+					"una mail del medico"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The results can be seen online \"con il codice che trova sul foglio dell'accettazione\". No appointment is needed.",
+					"de": "Online sieht man die Ergebnisse „con il codice che trova sul foglio dell'accettazione“. Einen Termin braucht man nicht."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0047",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Cercasi aiuto per i compiti\nSiamo la famiglia Ndiaye e abitiamo a Mestre, vicino alla stazione. Cerchiamo uno studente o una studentessa universitaria per aiutare nostro figlio Moussa, 13 anni, con la matematica e l'inglese. Servono due pomeriggi alla settimana, il martedì e il venerdì, dalle 15 alle 17. Paghiamo 12 euro all'ora. È importante avere un po' di esperienza con i ragazzi.\nChiamare la sera: 342 118 6650"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0047-1",
+				"stem": "Quando bisogna telefonare alla famiglia Ndiaye?",
+				"choices": [
+					"di sera",
+					"il martedì e il venerdì",
+					"dalle 15 alle 17"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The ad ends with \"Chiamare la sera\". Tuesday and Friday from 3 to 5 p.m. are the times of the help with homework.",
+					"de": "Die Anzeige endet mit „Chiamare la sera“. Dienstag und Freitag von 15 bis 17 Uhr sind die Zeiten der Hausaufgabenhilfe."
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-short-text-0048",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Navigazione Toscana: Gentili passeggeri, a causa del mare mosso il traghetto delle 14.30 da Piombino a Portoferraio di oggi, sabato 7 novembre, è cancellato. Chi ha il biglietto per questa corsa può partire senza pagare niente in più con il traghetto delle 17.15, oppure chiedere il rimborso alla biglietteria del porto entro 7 giorni. Le auto devono essere all'imbarco 45 minuti prima della partenza."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-short-text-0048-1",
+				"stem": "Che cosa può fare chi ha il biglietto per le 14.30?",
+				"choices": [
+					"partire domani mattina con lo stesso biglietto di oggi",
+					"prendere il traghetto delle 17.15 senza pagare di più",
+					"chiedere il rimborso solo su internet"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Passengers \"può partire senza pagare niente in più con il traghetto delle 17.15\"; a refund is given at the port ticket office.",
+					"de": "Fahrgäste „può partire senza pagare niente in più con il traghetto delle 17.15“; eine Erstattung gibt es am Fahrkartenschalter im Hafen."
+				}
+			}
+		]
+	}
+]

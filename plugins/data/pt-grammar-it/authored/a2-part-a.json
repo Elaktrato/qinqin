@@ -1,0 +1,2219 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Pronomi oggetto: «o», «a», «os», «as»",
+			"lesson": {
+				"id": "a2-direct-pronouns",
+				"level": "a2",
+				"title": "Pronomi oggetto diretto: «o», «a», «os», «as» (e «lo», «no»)",
+				"summary": "I pronomi oggetto diretto indicano la persona o la cosa su cui agisce il verbo: «me», «te», «o», «a», «nos», «vos», «os», «as». Nella frase affermativa seguono il verbo con un trattino, e «o», «a», «os», «as» diventano «lo», «la», «los», «las» oppure «no», «na», «nos», «nas» dopo certe terminazioni.",
+				"pattern": [
+					"me, te, o / a, nos, vos, os / as",
+					"verbo + trattino + pronome: Conheço-o. Vejo-as amanhã.",
+					"comprar + o = comprá-lo; comemos + o = comemo-lo; compram + o = compram-no"
+				],
+				"body": [
+					"Il complemento oggetto è la persona o la cosa su cui agisce il verbo: in Vejo a Ana (vedo Ana), «a Ana» è il complemento oggetto (qui «a» è l'articolo femminile, non una preposizione). Per non ripeterlo si usa un pronome: Vejo-a (la vedo). Le forme sono: «me» (mi), «te» (ti, a chi dai del tu), «o» (lo: lui, una cosa maschile, oppure La di cortesia con «o senhor» e «você»), «a» (la: lei, una cosa femminile, oppure La con «a senhora» e «você»), «nos» (ci), «vos» (vi: in Portogallo è la forma oggetto quotidiana per vocês, Vejo-vos amanhã, vi vedo domani; la forma brasiliana è Vejo vocês), «os» (li: maschile o misto, oppure voi con os senhores e, in modo più formale, con vocês) e «as» (le: femminile, oppure voi con as senhoras e, in modo più formale, con vocês). Per le cose, «o» e «a» seguono il genere del nome, come lo e la in italiano: «o livro» diventa «o», «a mala» diventa «a». La grande differenza è la posizione: in italiano il pronome sta prima del verbo coniugato (lo conosco), mentre nella frase affermativa del portoghese europeo va dopo il verbo, unito da un trattino: Conheço-o (lo conosco), Vejo-as amanhã (le vedo domani).",
+					"I pronomi «o», «a», «os», «as» cambiano forma dopo alcune terminazioni. Se il verbo finisce in -r, -s o -z, questa lettera cade e il pronome diventa «lo», «la», «los», «las»: comprar + o dà comprá-lo (Vou comprá-lo, lo compro). Somiglia all'italiano comprarlo, ma in portoghese c'è il trattino e spesso un accento. L'accento segue una sola regola: se il verbo ora termina in «a», «e» oppure «o» tonica, si scrive l'accento, acuto sulla a e circonflesso sulla e e sulla o: comprá-lo, vendê-lo, fazê-lo, pô-lo, e anche forme brevi come faz → fá-lo, traz → trá-lo, fez → fê-lo. Una i finale tonica non prende accento: abri-lo, pedi-lo, diz → di-lo, fiz → fi-lo. Solo i verbi in -air e -uir, dove la i segue un'altra vocale, scrivono í: construí-lo, traí-lo. Neppure una terminazione atona prende l'accento: comemos + o = comemo-lo, compras + o = compra-lo (da tu compras; comprá-lo viene dall'infinito comprar). Se il verbo finisce in un suono nasale (-am, -em, -ão, -õe), il pronome diventa «no», «na», «nos», «nas»: Compram-no (lo comprano), Dão-na (la danno). Attenzione: questi «no», «na», «nos», «nas» sono solo «o», «a», «os», «as» sotto un'altra forma (niente a che vedere con il no italiano), quindi Compram-nos può significare sia li comprano sia ci comprano; decide il contesto. «Me», «te», «nos» e «vos» non cambiano mai, ma davanti a «nos» un verbo in -mos perde la -s: Vemo-nos amanhã (ci vediamo domani), non Vemos-nos.",
+					"Due errori sono molto frequenti. Il primo è conservare la -r e scrivere comprar-o: quando «o» segue -r, -s o -z diventa sempre «lo», e il verbo perde l'ultima lettera, quindi Vou comprá-lo. Il secondo è usare ele o ela come complemento oggetto. In italiano lui e lei possono fare da oggetto quando si vuole dare enfasi (conosco lei, non lui), e in Brasile nel parlato si dice spesso Eu vi ele; ma in Portogallo è semplicemente sbagliato: si dice Conheço-a (la conosco), mai Conheço ela."
+				],
+				"examples": [
+					{
+						"id": "a2-direct-pronouns-1",
+						"text": "O Tiago espera-te à porta.",
+						"translation": "Tiago ti aspetta alla porta.",
+						"focus": "espera-te",
+						"distractors": [
+							"espera-tu",
+							"espera-ti",
+							"espera-lhe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-pronouns-2",
+						"text": "As tuas amigas? Vejo-as amanhã.",
+						"translation": "Le tue amiche? Le vedo domani.",
+						"focus": "Vejo-as",
+						"distractors": [
+							"Vejo-os",
+							"Vejo-a",
+							"Vejo-lhes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-pronouns-3",
+						"text": "Este bolo parece ótimo. Vou comprá-lo.",
+						"translation": "Questa torta sembra ottima. La compro.",
+						"focus": "comprá-lo",
+						"distractors": [
+							"comprar-o",
+							"comprá-o",
+							"comprar-lo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-pronouns-4",
+						"text": "O peixe? Comemo-lo amanhã ao jantar.",
+						"translation": "Il pesce? Lo mangiamo domani a cena.",
+						"focus": "Comemo-lo",
+						"distractors": [
+							"Comemos-o",
+							"Comemos-lo",
+							"Comemo-la"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-pronouns-5",
+						"text": "O jornal? Os meus pais compram-no todos os dias.",
+						"translation": "Il giornale? I miei genitori lo comprano tutti i giorni.",
+						"focus": "compram-no",
+						"distractors": [
+							"compram-o",
+							"compram-lo",
+							"compram-na"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-pronouns-6",
+						"text": "A Inês? Eu conheço-a da escola.",
+						"translation": "Inês? La conosco dai tempi della scuola.",
+						"focus": "conheço-a",
+						"distractors": [
+							"conheço ela",
+							"conheço-o",
+							"conheço-la"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Complemento di termine: lhe, lhes",
+			"lesson": {
+				"id": "a2-indirect-pronouns",
+				"level": "a2",
+				"title": "Pronomi indiretti: lhe, lhes (gli, le, Le)",
+				"summary": "I pronomi indiretti dicono a chi o per chi si fa qualcosa: me, te, lhe, nos, vos, lhes. «Lhe» vale gli, le e anche il Le di cortesia (o senhor, a senhora, você); nella frase affermativa va dopo il verbo con un trattino.",
+				"pattern": [
+					"me, te, lhe, nos, vos, lhes",
+					"Dou o livro à Ana. → Dou-lhe o livro. (Le do il libro.)",
+					"dar, dizer, perguntar, mostrar, escrever, telefonar + a alguém"
+				],
+				"body": [
+					"Il complemento di termine indica chi riceve qualcosa o a chi si dice qualcosa: in Dou o livro à Ana (do il libro ad Ana), «à Ana» è il complemento di termine. Come pronome diventa «lhe»: Dou-lhe o livro (le do il libro). Le forme sono: «me» (mi, a me), «te» (ti, a te), «lhe» (gli, le, Le), «nos» (ci, a noi), «vos» (vi, a voi: in Portogallo è la forma quotidiana per vocês, Mostro-vos a casa, vi mostro la casa) e «lhes» (a loro, oppure a voi quando ci si rivolge a os senhores / as senhoras). A differenza dell'italiano, che distingue gli (a lui) e le (a lei), «lhe» e «lhes» non hanno genere; e, come il Le di cortesia italiano, «lhe» serve anche per il Lei: O senhor está perdido? Eu mostro-lhe o caminho (si è perso? Le mostro la strada). Come i pronomi diretti, nella frase affermativa vanno dopo il verbo con un trattino, non prima come in italiano.",
+					"Molti verbi d'uso quotidiano reggono la persona con «a»: dar (dare), dizer (dire), perguntar (chiedere, domandare), mostrar (mostrare), escrever (scrivere) e telefonar (telefonare). Qui puoi fidarti dell'italiano: come si telefona a qualcuno, in portoghese si dice telefonar a alguém (oppure ligar a alguém, il sinonimo quotidiano), quindi il pronome è «lhe»: Telefono-lhe amanhã (le telefono domani). «Lhe» e «lhes» non cambiano mai il verbo: la -r e la -s restano, come in Vou dar-lhe o livro (gli do il libro) e Telefonamos-lhes (telefoniamo loro), a differenza di comprá-lo e comemo-lo. Siccome «lhe» può voler dire gli, le o Le, si può aggiungere «a ele» oppure «a ela» per chiarezza o per enfasi, e «lhe» resta: Dou-lhe o livro a ele, não a ela. Con «o senhor» e «a senhora», invece, usa «lhe» oppure «ao senhor» / «à senhora», non tutti e due: Dou-lhe o livro oppure Dou o livro ao senhor.",
+					"Il verbo gostar (piacere) funziona al contrario dell'italiano. In italiano la cosa che piace è il soggetto e la persona è complemento di termine (mi piace, gli piace); in portoghese chi prova il piacere è il soggetto, e la persona o la cosa che piace è introdotta da «de». Perciò gostar non prende né un pronome diretto («o», «a») né «lhe»: si dice Gosto dele (lui mi piace) e Gosto dela (lei mi piace), dove dele e dela sono de + ele e de + ela. Gosto-o, Gosto-lhe e Gosto ele sono tutti sbagliati, e lo è anche Gosta-me, ricalcato su mi piace. Ricorda poi che «lhe» serve solo con i verbi che reggono la persona con «a». Verbi come ajudar (aiutare), ver (vedere), conhecer (conoscere) e convidar (invitare) hanno un complemento oggetto, esattamente come in italiano (La posso aiutare?), quindi anche con «o senhor» e «a senhora» si usa «o» oppure «a»: Posso ajudá-lo? / Posso ajudá-la? (posso aiutarLa?), non Posso ajudar-lhe?"
+				],
+				"examples": [
+					{
+						"id": "a2-indirect-pronouns-7",
+						"text": "A Sofia está em Paris. Escrevo-lhe uma carta.",
+						"translation": "Sofia è a Parigi. Le scrivo una lettera.",
+						"focus": "Escrevo-lhe",
+						"distractors": [
+							"Escrevo-a",
+							"Escrevo-la",
+							"Escrevo-lhes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-pronouns-2",
+						"text": "O senhor está perdido? Eu mostro-lhe o caminho.",
+						"translation": "Si è perso? Le mostro la strada.",
+						"focus": "mostro-lhe",
+						"distractors": [
+							"mostro-o",
+							"mostro-lhes",
+							"mostro-te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-pronouns-3",
+						"text": "Os avós? Telefonamos-lhes ao domingo.",
+						"translation": "I nonni? Gli telefoniamo la domenica.",
+						"focus": "Telefonamos-lhes",
+						"distractors": [
+							"Telefonamo-lhes",
+							"Telefonamos-os",
+							"Telefonamos-lhe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-pronouns-4",
+						"text": "A minha mãe? Telefono-lhe amanhã.",
+						"translation": "Mia mamma? Le telefono domani.",
+						"focus": "Telefono-lhe",
+						"distractors": [
+							"Telefono-a",
+							"Telefono-la",
+							"Telefono-lhes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-pronouns-5",
+						"text": "Dou-lhe o livro a ele, não a ela.",
+						"translation": "Il libro lo do a lui, non a lei.",
+						"focus": "a ele",
+						"distractors": [
+							"lhe",
+							"ele",
+							"a lhe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-pronouns-6",
+						"text": "O Rui é simpático. Gosto muito dele.",
+						"translation": "Rui è simpatico. Mi piace molto.",
+						"focus": "dele",
+						"distractors": [
+							"lhe",
+							"o",
+							"ele"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Prima o dopo il verbo: dove va il pronome",
+			"lesson": {
+				"id": "a2-clitic-placement",
+				"level": "a2",
+				"title": "Prima o dopo il verbo: dove va il pronome",
+				"summary": "In portoghese europeo il pronome atono di norma va dopo il verbo con un trattino (Chamo-me Rui). Alcune parole lo attirano davanti al verbo: não e le altre negazioni, le parole interrogative, avverbi come já e também, e que, quando, «se» (= se ipotetico), porque.",
+				"pattern": [
+					"Frase affermativa: Chamo-me Rui. O João conhece-me. Due verbi: Quero ver-te / Quero-te ver.",
+					"Negazioni e interrogativi: não, nunca, nada, ninguém, quem, onde, como + pronome + verbo",
+					"Anche: já, também, ainda, sempre, só, alguém, todos, tudo, que, quando, se (= se ipotetico), porque + pronome + verbo"
+				],
+				"body": [
+					"Per chi parla italiano questa è la lezione più insidiosa, perché la regola di base è quasi l'opposto della sua. In italiano il pronome atono sta davanti al verbo coniugato (mi chiamo, mi conosce); in Portogallo, nella frase affermativa normale, va dopo il verbo e gli si unisce con un trattino. Vale con o senza un soggetto comune (un nome, eu, tu, ele ecc.) davanti al verbo: Chamo-me Beatriz (mi chiamo Beatriz), O João conhece-me (João mi conosce), Eu dou-te o livro (ti do il libro). Solo pochi soggetti, come alguém, todos e tudo, si comportano diversamente (vedi sotto). Lo stesso accade nelle domande a cui si risponde sì o no: Ajudas-me? (mi aiuti?).",
+					"Alcune parole, però, attirano il pronome davanti al verbo, senza trattino, come in italiano. Sono le parole negative (não, nunca, ninguém, nada: Não o conheço, non lo conosco), le parole interrogative (quem, onde, como, quando, «o que»: Quem te ajuda?, chi ti aiuta?), alcuni avverbi messi prima del verbo (já, também, ainda, sempre, só: Já te digo, te lo dico subito; Também me lembro, me lo ricordo anch'io), soggetti come alguém, todos e tudo (Alguém me ajuda?, qualcuno mi aiuta?; Todos o conhecem, tutti lo conoscono) e le parole che introducono una frase subordinata (que, quando, «se» con il valore di se ipotetico, porque: Acho que se chama Rui, credo che si chiami Rui). Il pronome allora sta subito prima del verbo. Nell'ultimo esempio a far scattare la regola è «que»; il «se» davanti a chama è il pronome di chamar-se.",
+					"Con due verbi, come querer, poder o ir seguiti da un infinito, c'è una scelta, proprio come in italiano (voglio vederti / ti voglio vedere): il pronome può attaccarsi all'infinito oppure al primo verbo. Quero ver-te e Quero-te ver significano entrambi voglio vederti. Se in testa c'è una parola come não, questa attira il pronome davanti al primo verbo, oppure il pronome resta sull'infinito: Não te quero ver oppure Não quero ver-te. Nota il trattino in Quero-te ver: anche sul primo verbo il pronome si appoggia dopo. Quero te ver, con il pronome staccato tra i due verbi, è lo schema brasiliano.",
+					"L'errore tipico di chi parla italiano è anteporre il pronome per abitudine: Me chamo Ana, Ele me conhece. Sono costruzioni brasiliane (in Brasile il pronome va davanti al verbo quasi ovunque), ma in Portogallo una frase non comincia mai con un pronome atono, e la frase affermativa lo tiene dopo il verbo: Chamo-me Beatriz, Ele conhece-me, con il trattino. Al contrario, dopo não il pronome deve tornare davanti: Não o conheço, non Não conheço-o. Quando il pronome si sposta davanti al verbo ha sempre la forma semplice «o», «a», «os», «as»: Vou comprá-lo, ma Não o compro e Não o vou comprar."
+				],
+				"examples": [
+					{
+						"id": "a2-clitic-placement-1",
+						"text": "Chamo-me Beatriz e sou de Braga.",
+						"translation": "Mi chiamo Beatriz e sono di Braga.",
+						"focus": "Chamo-me",
+						"distractors": [
+							"Me chamo",
+							"Chamo-se",
+							"Chamo-mim"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-clitic-placement-2",
+						"text": "O Pedro? Não o conheço.",
+						"translation": "Pedro? Non lo conosco.",
+						"focus": "o conheço",
+						"distractors": [
+							"conheço-o",
+							"conheço o",
+							"lhe conheço"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-clitic-placement-8",
+						"text": "Quem te ensina português?",
+						"translation": "Chi ti insegna il portoghese?",
+						"focus": "te ensina",
+						"distractors": [
+							"ensina-te",
+							"ti ensina",
+							"te ensinas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-clitic-placement-4",
+						"text": "Já te digo.",
+						"translation": "Te lo dico subito.",
+						"focus": "te digo",
+						"distractors": [
+							"digo-te",
+							"tu digo",
+							"ti digo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-clitic-placement-5",
+						"text": "Acho que se chama Rui.",
+						"translation": "Credo che si chiami Rui.",
+						"focus": "se chama",
+						"distractors": [
+							"chama-se",
+							"chama-me",
+							"se chamo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-clitic-placement-6",
+						"text": "Ninguém me telefona ao domingo.",
+						"translation": "Nessuno mi telefona la domenica.",
+						"focus": "me telefona",
+						"distractors": [
+							"telefona-me",
+							"mim telefona",
+							"me telefonas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-clitic-placement-7",
+						"text": "Sofia, não te quero ver triste.",
+						"translation": "Sofia, non voglio vederti triste.",
+						"focus": "te quero",
+						"distractors": [
+							"quero-te",
+							"ti quero",
+							"lhe quero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Pronomi dopo le preposizioni: mim, ti, comigo",
+			"lesson": {
+				"id": "a2-prepositional-pronouns",
+				"level": "a2",
+				"title": "Pronomi dopo le preposizioni: mim, ti, comigo, connosco",
+				"summary": "Dopo una preposizione eu e tu diventano mim e ti, e il Lei di cortesia (o senhor, a senhora) è «si»; le altre persone restano come il soggetto (para ele, para nós). Con com: comigo, contigo, consigo, connosco, convosco, ma com ele, com ela, com eles, com elas.",
+				"pattern": [
+					"para mim, para ti, para si (Lei), para ele / ela, para nós, para vocês, para eles / elas",
+					"com: comigo, contigo, connosco, convosco, consigo (con Lei; con sé), com ele / ela / eles / elas",
+					"de + ele = dele, em + ela = nela"
+				],
+				"body": [
+					"Dopo una preposizione come para (per), de (di, da), sem (senza), a (a) o por (per, da), i pronomi di io e tu hanno forme speciali: mim e ti, così come in italiano si dice per me e per te e non per io. Isto é para ti (questo è per te), Gosto muito de ti (ti voglio molto bene), Não saio sem ti (non esco senza di te). Attenzione: è mim, con la i, e non me come in italiano. Per il Lei di cortesia (o senhor, a senhora, você) in Portogallo si usa «si»: Isto é para si (questo è per Lei). Non confonderlo con il sé riflessivo italiano: qui si indica la persona a cui dai del Lei. Para você è normale in Brasile; in Portogallo si sente, ma può suonare brusco, e il registro cortese preferisce para si. Si può anche ripetere «o senhor» o «a senhora»: para o senhor. Tutte le altre persone hanno la stessa forma del soggetto: para ele, sem ela, a nós (nota l'accento: dopo una preposizione è nós, non nos, il pronome oggetto di Ela vê-nos, lei ci vede), para vocês, por eles. Un'eccezione: dopo menos ed exceto (tranne, eccetto) si usano eu e tu, mentre l'italiano dice tranne me: Foram todos menos eu (sono andati tutti tranne me). Ricorda che de ed em si fondono con ele, ela, eles, elas: dele, dela, nele, nela.",
+					"La preposizione com (con) si fonde con alcuni pronomi in una sola parola: comigo (con me), contigo (con te), connosco (con noi), convosco (con voi; nel parlato quotidiano del Portogallo è comune anche com vocês). Connosco in Portogallo si scrive con la doppia n; in Brasile si scrive conosco, che somiglia all'italiano conosco ma non c'entra nulla. Consigo ha due usi: significa con Lei quando ti rivolgi a «o senhor», «a senhora» o «você» (Posso ir consigo? Posso venire con Lei?), e significa anche con sé (O Rui traz o livro consigo, Rui porta il libro con sé). Per lui, lei e loro come altre persone si dice semplicemente com ele, com ela, com eles, com elas. Non confondere questo consigo con la forma verbale consigo (riesco, ce la faccio) di conseguir: Não consigo abrir a porta (non riesco ad aprire la porta).",
+					"Chi parla italiano tende a dire para me, ricalcando per me, oppure com mim, ricalcando con me. Dopo una preposizione io è mim: Este presente é para mim? (questo regalo è per me?), non para me né para eu. (Para eu è corretto solo quando eu è il soggetto di un infinito che segue: Dá-me o livro para eu ler, dammi il libro perché io lo legga. Lo incontrerai più avanti.) E con com, io è sempre comigo (e tu è contigo): Vens comigo? (vieni con me?), mai com mim né com eu."
+				],
+				"examples": [
+					{
+						"id": "a2-prepositional-pronouns-1",
+						"text": "Este presente é para mim?",
+						"translation": "Questo regalo è per me?",
+						"focus": "mim",
+						"distractors": [
+							"eu",
+							"me",
+							"migo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositional-pronouns-2",
+						"text": "Vens ao cinema comigo?",
+						"translation": "Vieni al cinema con me?",
+						"focus": "comigo",
+						"distractors": [
+							"com mim",
+							"com eu",
+							"contigo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositional-pronouns-3",
+						"text": "A Rita vai ao Porto connosco.",
+						"translation": "Rita va a Porto con noi.",
+						"focus": "connosco",
+						"distractors": [
+							"com nos",
+							"com nós",
+							"connós"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositional-pronouns-4",
+						"text": "Gosto muito de ti.",
+						"translation": "Ti voglio molto bene.",
+						"focus": "ti",
+						"distractors": [
+							"tu",
+							"te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositional-pronouns-5",
+						"text": "Não vou sem ela.",
+						"translation": "Non vado senza di lei.",
+						"focus": "ela",
+						"distractors": [
+							"lhe",
+							"a",
+							"la"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositional-pronouns-6",
+						"text": "Senhor Costa, posso ir consigo?",
+						"translation": "Signor Costa, posso venire con Lei?",
+						"focus": "consigo",
+						"distractors": [
+							"com si",
+							"com se",
+							"comigo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositional-pronouns-7",
+						"text": "Dona Teresa, este café é para si.",
+						"translation": "Dona Teresa, questo caffè è per Lei.",
+						"focus": "si",
+						"distractors": [
+							"se",
+							"lhe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Passato: pretérito perfeito, verbi regolari",
+			"lesson": {
+				"id": "a2-perfeito-regular",
+				"level": "a2",
+				"title": "Pretérito perfeito: falei, comi, parti",
+				"summary": "Il pretérito perfeito (il passato semplice) dice ciò che è successo ed è concluso: Ontem comi peixe (ieri ho mangiato pesce). I verbi regolari hanno una serie di desinenze per i verbi in -ar e una ciascuno per quelli in -er e in -ir.",
+				"pattern": [
+					"falar: falei, falaste, falou, falámos, falaram",
+					"comer: comi, comeste, comeu, comemos, comeram",
+					"partir: parti, partiste, partiu, partimos, partiram"
+				],
+				"body": [
+					"Il pretérito perfeito (il passato semplice) è il tempo delle azioni avvenute e concluse. Per formarlo si toglie -ar, -er o -ir dall'infinito e si aggiungono le desinenze. Falar: falei, falaste, falou, falámos, falaram. Comer: comi, comeste, comeu, comemos, comeram. Partir: parti, partiste, partiu, partimos, partiram. Ele, ela, o senhor, a senhora e você prendono tutti la forma di terza persona (falou, comeu, partiu), ed eles, elas e vocês prendono falaram, comeram, partiram. La forma di eu ha sempre l'accento tonico sull'ultima sillaba: falei, comi, parti. Attenzione: parti e comi sembrano parole italiane, ma qui sono la prima persona del passato (sono partito, ho mangiato).",
+					"Tutti i verbi in -car, -gar e -çar cambiano grafia nella forma di eu, perché la consonante mantenga il suo suono davanti a -ei: chegar diventa cheguei e pagar diventa paguei (g → gu), ficar diventa fiquei e tocar diventa toquei (c → qu), começar diventa comecei e almoçar diventa almocei (ç → c). È lo stesso principio dell'italiano pagare → paghi, cercare → cerchi. Tutte le altre persone sono regolari: chegaste, ficou, pagámos, começaram. Usa il pretérito perfeito con espressioni di tempo come ontem (ieri), ontem à noite (ieri sera), no sábado (sabato), na semana passada (la settimana scorsa) ed em 2019. Nella forma somiglia al passato remoto italiano (parlai, parlò), ma nell'uso copre anche il passato prossimo: per un'azione conclusa, dove l'italiano parlato dice ho parlato, ho mangiato, il portoghese usa questa forma semplice, anche quando l'azione è recente: Já almocei (ho già pranzato). Non tradurre ho mangiato con tenho comido: quella forma significa un'altra cosa, che incontrerai più avanti.",
+					"Attenzione alla forma di nós dei verbi in -ar. In portoghese europeo falamos senza accento è il presente, pronunciato con una a chiusa: /fɐˈlɐmuʃ/ (parliamo). Falámos con l'accento è il pretérito perfeito, pronunciato con una a aperta: /fɐˈlamuʃ/ (abbiamo parlato). Quindi Ontem nós falámos com o professor si scrive con l'accento: è la norma in Portogallo, e gli esaminatori se l'aspettano. In Brasile falamos si pronuncia allo stesso modo nei due tempi, e perciò si scrive senza accento in entrambi (l'accordo ortografico del 1990 rende l'accento facoltativo; il Portogallo lo mantiene, e senza accento la parola si legge come un presente). Per i verbi in -er e -ir non c'è questa differenza: comemos e partimos sono uguali al presente e al pretérito perfeito, e parole come ontem indicano quale dei due si intende."
+				],
+				"examples": [
+					{
+						"id": "a2-perfeito-regular-1",
+						"text": "Eu falei com a Rita ontem à noite.",
+						"translation": "Ieri sera ho parlato con Rita.",
+						"focus": "falei",
+						"distractors": [
+							"falou",
+							"falaste",
+							"falo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-regular-2",
+						"text": "Ontem o João comeu peixe ao almoço.",
+						"translation": "Ieri João ha mangiato pesce a pranzo.",
+						"focus": "comeu",
+						"distractors": [
+							"comi",
+							"comeram",
+							"comeste"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-regular-3",
+						"text": "Os meus amigos partiram para o Porto no sábado.",
+						"translation": "I miei amici sono partiti per Porto sabato.",
+						"focus": "partiram",
+						"distractors": [
+							"partiu",
+							"partimos",
+							"parti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-regular-4",
+						"text": "Ontem eu cheguei a casa muito tarde.",
+						"translation": "Ieri sono arrivato a casa molto tardi.",
+						"focus": "cheguei",
+						"distractors": [
+							"chegei",
+							"chegou",
+							"chego"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-regular-5",
+						"text": "Tu compraste os bilhetes para o comboio?",
+						"translation": "Hai comprato i biglietti del treno?",
+						"focus": "compraste",
+						"distractors": [
+							"comprou",
+							"comprei",
+							"compraram"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-regular-6",
+						"text": "Ontem nós falámos com o professor.",
+						"reading": "/ˈõtɐ̃j̃ ˈnɔʃ fɐˈlamuʃ kõ u pɾufɨˈsoɾ/",
+						"translation": "Ieri abbiamo parlato con il professore.",
+						"focus": "falámos",
+						"distractors": [
+							"falamos",
+							"falaram",
+							"falei"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Passato: pretérito perfeito irregolare",
+			"lesson": {
+				"id": "a2-perfeito-irregular",
+				"level": "a2",
+				"title": "Pretérito perfeito irregolare: fui, tive, fiz, disse",
+				"summary": "Molti verbi d'uso quotidiano hanno un pretérito perfeito irregolare: fui, tive, estive, fiz, disse, vim, vi. Ser e ir hanno le stesse forme, quindi fui significa sia sono stato sia sono andato.",
+				"pattern": [
+					"ser e ir: fui, foste, foi, fomos, foram",
+					"ter: tive, tiveste, teve, tivemos, tiveram; estar: estive, estiveste, esteve",
+					"fazer: fiz, fez; dizer: disse; poder: pude, pôde; vir: vim, veio, vieram; ver: vi, viu, viram"
+				],
+				"body": [
+					"Molti dei verbi più comuni sono irregolari al pretérito perfeito (il passato semplice), quindi conviene impararli come una lista. Ser (essere) e ir (andare) hanno esattamente le stesse forme: fui, foste, foi, fomos, foram. Fui ao Porto significa sono andato a Porto, e Fui professor significa sono stato professore; il resto della frase dice di quale verbo si tratta. Il fui italiano (passato remoto di essere) aiuta a ricordarlo, ma in portoghese vale anche per andare. Attenzione anche a foste: in italiano è voi foste, in portoghese è tu foste (sei stato, sei andato). La maggior parte degli altri verbi irregolari ha una radice speciale. A differenza di falei o comi, la forma di eu ha l'accento tonico sulla radice, non sulla desinenza (tive /ˈtivɨ/, pude /ˈpudɨ/), e la forma di ele ha spesso un'altra vocale: tive, ele teve (ter); estive, ele esteve (estar); fiz, ele fez (fazer); pude, ele pôde (poder); pus, ele pôs (pôr); vim, ele veio (vir).",
+					"In alcuni verbi le forme di eu e di ele sono uguali: disse (dizer), quis (querer), soube (saber), trouxe (trazer). Disse somiglia all'italiano disse, ma in portoghese vale sia io dissi sia lui disse. Trouxe si pronuncia /ˈtɾosɨ/, con un suono s. Le altre persone aggiungono -este, -emos ed -eram alla radice: tiveste, tivemos, tiveram; fizeste, fizemos, fizeram; disseste, dissemos, disseram. In Portogallo la e di queste desinenze è aperta: fizeram /fiˈzɛɾɐ̃w̃/, tiveste /tiˈvɛʃtɨ/, a differenza del regolare comeram /kuˈmeɾɐ̃w̃/. Vir segue la stessa regola: vim, vieste, veio, viemos, vieram. Non confonderlo con ver, che è corto: vi, viste, viu, vimos, viram. Quindi vieram significa sono venuti, e viram significa hanno visto; e «vi» qui è ho visto, non il pronome italiano vi. Dar ha «dei» nella forma di eu e le desinenze in -er nelle altre: deste, deu, demos, deram. Houve (ci fu, ci furono) è il passato di há. Chi impara costruisce spesso per sbaglio forme regolari (fazi, dizeu, trazeu): non esistono. Distingui poi estive e fui per i luoghi, anche se l'italiano dice sono stato in entrambi i casi: Estive no Porto (sono stato a Porto, ci ho trascorso del tempo), ma Fui ao Porto (sono andato a Porto).",
+					"Poder ha una coppia di forme quasi identiche. Pôde, con l'accento circonflesso, è il pretérito perfeito: ele pôde /ˈpodɨ/ (ha potuto, è riuscito, in quell'occasione). Pode, senza accento, è il presente: ele pode /ˈpɔdɨ/ (può). L'accento segnala la o chiusa del passato. In Ontem o Pedro não pôde vir à festa la parola ontem richiede il passato, quindi si scrive pôde; pode vorrebbe dire può, e pude è la forma di eu (ho potuto)."
+				],
+				"examples": [
+					{
+						"id": "a2-perfeito-irregular-1",
+						"text": "No sábado, a Rita foi ao cinema.",
+						"translation": "Sabato Rita è andata al cinema.",
+						"focus": "foi",
+						"distractors": [
+							"fui",
+							"foram",
+							"foste"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-irregular-2",
+						"text": "Ontem eu fiz o jantar para os meus pais.",
+						"translation": "Ieri ho preparato la cena per i miei genitori.",
+						"focus": "fiz",
+						"distractors": [
+							"fez",
+							"fazi",
+							"faço"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-irregular-3",
+						"text": "O João não disse nada.",
+						"translation": "João non ha detto niente.",
+						"focus": "disse",
+						"distractors": [
+							"dizeu",
+							"dissemos",
+							"disseram"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-irregular-4",
+						"text": "Nós estivemos em Coimbra no fim de semana passado.",
+						"translation": "Lo scorso fine settimana siamo stati a Coimbra.",
+						"focus": "estivemos",
+						"distractors": [
+							"esteve",
+							"estiveram",
+							"estamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-irregular-5",
+						"text": "Os meus tios vieram de Braga de comboio.",
+						"translation": "I miei zii sono venuti da Braga in treno.",
+						"focus": "vieram",
+						"distractors": [
+							"veio",
+							"viemos",
+							"viram"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-irregular-6",
+						"text": "A Inês trouxe um bolo de chocolate.",
+						"reading": "/ɐ iˈneʃ ˈtɾosɨ ũ ˈbolu dɨ ʃukuˈlatɨ/",
+						"translation": "Inês ha portato una torta al cioccolato.",
+						"focus": "trouxe",
+						"distractors": [
+							"trazeu",
+							"trouxeram",
+							"trouxemos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-irregular-7",
+						"text": "Ontem o Pedro não pôde vir à festa.",
+						"reading": "/ˈõtɐ̃j̃ u ˈpedɾu ˈnɐ̃w̃ ˈpodɨ ˈviɾ a ˈfɛʃtɐ/",
+						"translation": "Ieri Pedro non è potuto venire alla festa.",
+						"focus": "pôde",
+						"distractors": [
+							"pode",
+							"pude",
+							"podeu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Passato: pretérito imperfeito",
+			"lesson": {
+				"id": "a2-imperfeito",
+				"level": "a2",
+				"title": "Pretérito imperfeito: falava, comia, era",
+				"summary": "Il pretérito imperfeito (l'imperfetto) descrive il passato, quasi come in italiano: abitudini, persone e luoghi, l'età e l'ora, ciò che stava succedendo. Quando era criança, ia à praia todos os dias (da bambino andavo al mare tutti i giorni).",
+				"pattern": [
+					"-ar: falava, falavas, falava, falávamos, falavam",
+					"-er e -ir: comia, comias, comia, comíamos, comiam",
+					"irregolari: ser era, ter tinha, pôr punha, vir vinha"
+				],
+				"body": [
+					"Il pretérito imperfeito (l'imperfetto) è il tempo passato più facile da formare. Per i verbi in -ar si toglie -ar e si aggiunge -ava: falava, falavas, falava, falávamos, falavam. Per i verbi in -er e -ir si toglie -er o -ir e si aggiunge -ia: comia, comias, comia, comíamos, comiam; partia, partias, partia, partíamos, partiam. La forma di nós ha l'accento: falávamos, comíamos. Le forme di eu e di ele sono uguali (eu falava, ele falava), mentre l'italiano distingue parlavo e parlava; aggiungi quindi il soggetto quando non è chiaro. Ir è regolare: ia, ias, ia, íamos, iam. Solo quattro verbi sono irregolari, insieme ai loro composti (manter → mantinha): ser (era, eras, era, éramos, eram), ter (tinha, tinhas, tinha, tínhamos, tinham), pôr (punha, punhas, punha, púnhamos, punham) e vir (vinha, vinhas, vinha, vínhamos, vinham). Era ed eram somigliano all'italiano, ma attenzione: «era» vale sia io ero sia lui era, ed eras è tu eri.",
+					"Il pretérito imperfeito serve a descrivere il passato più che a raccontare che cosa è successo, e qui l'italiano ti aiuta: lo si usa quasi sempre dove useresti l'imperfetto. È il tempo delle abitudini: Quando era pequena, ia à praia todos os dias (da piccola andavo al mare tutti i giorni; un uomo dice pequeno). Descrive persone, luoghi e il tempo atmosferico: A casa era grande (la casa era grande), Estava frio (faceva freddo). Indica l'età e l'ora: Tinha dez anos (avevo dieci anni), Eram cinco horas (erano le cinque). E con estar a + infinito dice ciò che stava succedendo: Estava a ler (stavo leggendo). Attenzione: l'italiano usa stare + gerundio, ma in Portogallo si usa estar a + infinito. Estava lendo, che ricalca l'italiano, è la forma del Brasile (e di alcune parlate regionali del sud del Portogallo e delle Azzorre); il portoghese europeo standard dice estava a ler.",
+					"Per l'ora, ser concorda con le ore come nel presente, esattamente come in italiano: Eram cinco horas (erano le cinque) è plurale perché le ore sono cinque; solo le ore costruite su uma (una), meio-dia o meia-noite sono singolari: Era uma hora, Era uma e meia, Era meio-dia, Era meia-noite (era l'una, l'una e mezza, mezzogiorno, mezzanotte). Quindi in Eram cinco horas quando o Rui chegou, «era» sarebbe sbagliato. Nota anche come i due tempi passati si dividono il lavoro: l'ora fa da sfondo e prende il pretérito imperfeito (eram), mentre ciò che è successo prende il pretérito perfeito (chegou)."
+				],
+				"examples": [
+					{
+						"id": "a2-imperfeito-1",
+						"text": "Quando era pequena, a Sofia brincava na rua todos os dias.",
+						"translation": "Da piccola, Sofia giocava in strada tutti i giorni.",
+						"focus": "brincava",
+						"distractors": [
+							"brincavam",
+							"brinca",
+							"brincávamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfeito-2",
+						"text": "Antigamente nós morávamos no Porto.",
+						"translation": "Una volta abitavamo a Porto.",
+						"focus": "morávamos",
+						"distractors": [
+							"moravamos",
+							"moramos",
+							"moravam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfeito-3",
+						"text": "A casa dos meus avós era muito grande.",
+						"translation": "La casa dei miei nonni era molto grande.",
+						"focus": "era",
+						"distractors": [
+							"eram",
+							"éramos",
+							"eras"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfeito-4",
+						"text": "Em 2015, o Tiago tinha vinte anos.",
+						"translation": "Nel 2015 Tiago aveva vent'anni.",
+						"focus": "tinha",
+						"distractors": [
+							"tinham",
+							"tinhas",
+							"tem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfeito-5",
+						"text": "O Miguel estava a ler quando a Ana ligou.",
+						"translation": "Miguel stava leggendo quando Ana ha telefonato.",
+						"focus": "estava a ler",
+						"distractors": [
+							"está a ler",
+							"estavam a ler",
+							"era a ler"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfeito-6",
+						"text": "Os meus pais vinham sempre a Lisboa no verão.",
+						"translation": "I miei genitori venivano sempre a Lisbona d'estate.",
+						"focus": "vinham",
+						"distractors": [
+							"vinha",
+							"vínhamos",
+							"vinhas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfeito-7",
+						"text": "Eram cinco horas quando o Rui chegou.",
+						"translation": "Erano le cinque quando è arrivato Rui.",
+						"focus": "Eram",
+						"distractors": [
+							"Era",
+							"Foram",
+							"Estavam"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Perfeito o imperfeito?",
+			"lesson": {
+				"id": "a2-perfeito-imperfeito",
+				"level": "a2",
+				"title": "Perfeito o imperfeito? Fatti e sfondo",
+				"summary": "Usa il pretérito perfeito per un fatto concluso: Ontem jantei fora (ieri ho cenato fuori). Usa il pretérito imperfeito per lo sfondo, cioè abitudini, descrizioni e ciò che stava succedendo: Estava a ler quando o telefone tocou (stavo leggendo quando è squillato il telefono).",
+				"pattern": [
+					"fatto (perfeito): Ontem fui ao cinema.",
+					"abitudine (imperfeito): Antigamente ia ao cinema todos os sábados.",
+					"sfondo + fatto: Estava a ler quando o telefone tocou."
+				],
+				"body": [
+					"Quando racconti qualcosa al passato ti servono entrambi i tempi, e la logica è quella che conosci dall'italiano: il pretérito perfeito fa la parte del passato prossimo (o remoto), il pretérito imperfeito quella dell'imperfetto. Il pretérito perfeito (il passato semplice) dà i fatti: cose successe e concluse, che fanno avanzare la storia. Il pretérito imperfeito (l'imperfetto) dipinge lo sfondo: com'erano le cose, che cosa si faceva di solito, che cosa stava succedendo quando è accaduto qualcosa. Estava a ler quando o telefone tocou (stavo leggendo quando è squillato il telefono): estava a ler è lo sfondo, tocou è il fatto che lo interrompe. Ontem jantei fora (ieri ho cenato fuori) è un fatto; Antigamente jantava fora todos os sábados (una volta cenavo fuori tutti i sabati) è un'abitudine.",
+					"Alcune espressioni di tempo pendono da una parte. Ontem (ieri), «no ano passado» (l'anno scorso), em 2019, uma vez (una volta) e de repente (all'improvviso) vanno di solito con il pretérito perfeito. Antigamente (un tempo), todos os dias (tutti i giorni), sempre, normalmente (di solito) e «quando era pequeno» (da piccolo) vanno di solito con il pretérito imperfeito. Aiutano, ma decide il significato: Ontem estava cansado (ieri ero stanco) descrive uno stato, quindi normalmente prende il pretérito imperfeito, mentre Sempre vivi em Lisboa (ho sempre vissuto a Lisbona) riassume tutto il periodo fino a oggi come un blocco unico, quindi prende il pretérito perfeito, anche se a Lisbona ci vivi ancora. Anche qui l'italiano ragiona allo stesso modo: abitavo a Porto è Morava no Porto (lo sfondo, la mia vita di allora), ho abitato tre anni a Porto è Morei três anos no Porto (un periodo concluso, visto nel suo insieme). Cambia solo la forma: dove l'italiano dice ho vissuto, ho abitato, il portoghese usa il tempo semplice (vivi, morei), non tenho vivido.",
+					"Alcuni verbi cambiano significato con il tempo, proprio come in italiano. Conheci a Ana em 2020 significa ho conosciuto Ana nel 2020: il primo incontro è un fatto. Conhecia a Ana significa conoscevo Ana: è uno stato, qualcosa che era già vero. Quindi in Eu conheci a Ana numa festa em 2020 serve conheci, e in Quando cheguei a Lisboa, eu já conhecia a Ana serve conhecia, perché la conoscevi già prima di arrivare. Saber funziona allo stesso modo: Soube a notícia ontem (ho saputo la notizia ieri), ma Já sabia (lo sapevo già)."
+				],
+				"examples": [
+					{
+						"id": "a2-perfeito-imperfeito-1",
+						"text": "O Pedro estava a ler quando o telefone tocou.",
+						"translation": "Pedro stava leggendo quando è squillato il telefono.",
+						"focus": "estava a ler",
+						"distractors": [
+							"esteve a ler",
+							"está a ler",
+							"estiveram a ler"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-imperfeito-2",
+						"text": "Ontem a Inês jantou num restaurante italiano e depois foi ao cinema.",
+						"translation": "Ieri Inês ha cenato in un ristorante italiano e poi è andata al cinema.",
+						"focus": "jantou",
+						"distractors": [
+							"jantava",
+							"janta",
+							"jantei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-imperfeito-3",
+						"text": "Antigamente, o meu avô ia sempre a pé para o trabalho.",
+						"translation": "Un tempo mio nonno andava sempre a piedi al lavoro.",
+						"focus": "ia",
+						"distractors": [
+							"vai",
+							"iam",
+							"fui"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-imperfeito-4",
+						"text": "De repente, começou a chover.",
+						"translation": "All'improvviso ha cominciato a piovere.",
+						"focus": "começou",
+						"distractors": [
+							"começava",
+							"comecei",
+							"começaram"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-imperfeito-5",
+						"text": "Eu conheci a Ana numa festa em 2020.",
+						"translation": "Ho conosciuto Ana a una festa nel 2020.",
+						"focus": "conheci",
+						"distractors": [
+							"conhecia",
+							"conheço",
+							"conheceu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-imperfeito-6",
+						"text": "Quando cheguei a Lisboa, eu já conhecia a Ana.",
+						"translation": "Quando sono arrivato a Lisbona, conoscevo già Ana.",
+						"focus": "conhecia",
+						"distractors": [
+							"conheci",
+							"conheço",
+							"conheceu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Tenho feito: il pretérito perfeito composto",
+			"lesson": {
+				"id": "a2-perfeito-composto",
+				"level": "a2",
+				"title": "Tenho feito: il pretérito perfeito composto (ciò che succede ultimamente)",
+				"summary": "Ter al presente più un participio passato (tenho trabalhado) dice ciò che si è ripetuto o è andato avanti dal passato fino a ora. Non è il passato prossimo italiano: per un fatto concluso si usa il pretérito perfeito simples (comi, estive).",
+				"pattern": [
+					"ter (presente) + participio passato: tenho trabalhado, tens dormido, tem chovido, temos saído, têm estudado",
+					"il participio non cambia mai: a Rita tem estudado, os meus pais têm viajado",
+					"ultimamente, nos últimos dias, esta semana, este mês + tenho ...ado / ...ido"
+				],
+				"body": [
+					"Il pretérito perfeito composto si forma con ter al presente e il participio passato del verbo: tenho trabalhado, tens dormido, tem chovido, temos saído, têm estudado. Sembra il passato prossimo italiano (ho lavorato), ma non lo è, come vedrai nel paragrafo seguente. Solo ter cambia secondo la persona. Il participio finisce sempre in -o e non cambia mai, qualunque sia il soggetto: a Rita tem estudado, os meus pais têm viajado. In Portogallo tem e têm si pronunciano diversamente: tem /ˈtɐ̃j̃/, têm /ˈtɐ̃j̃ɐ̃j̃/ (il suono nasale si ripete due volte). I participi regolari finiscono in -ado per i verbi in -ar (trabalhado) e in -ido per quelli in -er e -ir (comido). Quando subito prima di -ido c'è un suono vocalico, la i prende l'accento, così si pronuncia come una sillaba a sé, tonica: sair → saído (sa-í-do), cair → caído, construir → construído. In «seguido» non c'è accento, perché la u di gu non si pronuncia. Alcuni verbi comuni hanno participi irregolari, come feito (fatto, da fazer) e visto (visto, da ver): tenho feito, tenho visto. La prossima lezione li elenca.",
+					"In portoghese europeo questo tempo descrive qualcosa che si è ripetuto più volte, o che è andato avanti, da un certo momento del passato fino a ora, e che probabilmente continua: Tenho trabalhado muito (ultimamente sto lavorando molto). Tem chovido todos os dias (in questo periodo piove tutti i giorni). In italiano lo rendi spesso con il presente o con stare + gerundio, accompagnati da ultimamente o in questo periodo. Per questo si accompagna bene alle espressioni di tempo che arrivano fino al presente: ultimamente, nos últimos dias (negli ultimi giorni), esta semana (questa settimana), este mês (questo mese). Usalo per un'abitudine o una situazione del periodo recente, mai per un singolo fatto.",
+					"La trappola per chi parla italiano è proprio il passato prossimo. Quando intendi un'azione conclusa, o un'esperienza della tua vita, il portoghese usa il pretérito perfeito simples, anche con já (già) o nunca (mai): Já comeste? Sim, já comi. (Hai già mangiato? Sì.) Nunca estive em Paris. (Non sono mai stato a Parigi.) Já tenho comido e nunca tenho estado em Paris qui sono sbagliati: tenho comido vuol dire ultimamente mangio, come in Tenho comido muita fruta (ultimamente mangio molta frutta). Chiediti quindi: un fatto solo, o qualcosa che si ripete fino a ora? Solo il secondo caso vuole tenho + participio. Per dire da quanto tempo dura qualcosa, invece, il portoghese fa come l'italiano: presente più há, che corrisponde a da: Moro em Lisboa há dois anos (abito a Lisbona da due anni), non tenho morado."
+				],
+				"examples": [
+					{
+						"id": "a2-perfeito-composto-1",
+						"text": "Tenho trabalhado muito ultimamente.",
+						"translation": "Ultimamente sto lavorando molto.",
+						"focus": "trabalhado",
+						"distractors": [
+							"trabalhada",
+							"trabalhar",
+							"trabalhando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-composto-2",
+						"text": "Tem chovido muito este mês.",
+						"translation": "Questo mese sta piovendo molto.",
+						"focus": "Tem chovido",
+						"distractors": [
+							"Tem chovida",
+							"Têm chovido",
+							"Tenho chovido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-composto-3",
+						"text": "A Rita tem estudado todas as noites.",
+						"translation": "In questo periodo Rita studia tutte le sere.",
+						"focus": "tem estudado",
+						"distractors": [
+							"têm estudado",
+							"tenho estudado",
+							"tem estudada"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-composto-4",
+						"text": "Nos últimos dias, temos saído pouco.",
+						"translation": "Negli ultimi giorni usciamo poco.",
+						"focus": "temos saído",
+						"distractors": [
+							"temos saídos",
+							"temos sair",
+							"temos saindo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-composto-5",
+						"text": "Os meus pais têm viajado muito.",
+						"reading": "/uʒ ˈmewʃ ˈpajʃ ˈtɐ̃j̃ɐ̃j̃ viɐˈʒadu ˈmũj̃tu/",
+						"translation": "Ultimamente i miei genitori viaggiano molto.",
+						"focus": "têm viajado",
+						"distractors": [
+							"tem viajado",
+							"têm viajados",
+							"temos viajado"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-composto-6",
+						"text": "Já comeste? Sim, já comi.",
+						"translation": "Hai già mangiato? Sì, ho già mangiato.",
+						"focus": "comi",
+						"distractors": [
+							"tenho comido",
+							"comeu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-composto-7",
+						"text": "Eu nunca estive em Paris.",
+						"translation": "Non sono mai stato a Parigi.",
+						"focus": "estive",
+						"distractors": [
+							"tenho estado",
+							"esteve",
+							"estiveste"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Participi passati",
+			"lesson": {
+				"id": "a2-participles",
+				"level": "a2",
+				"title": "Participi passati: falado, comido, feito, aberto",
+				"summary": "Il participio passato è la forma in -ado o -ido del verbo (falado, comido); alcuni verbi comuni lo hanno irregolare (feito, visto, aberto). Dopo estar descrive un risultato e concorda con il nome; subito dopo ter non cambia mai.",
+				"pattern": [
+					"-ar → -ado (falado), -er e -ir → -ido (comido, partido)",
+					"irregolari: feito, dito, escrito, visto, posto, aberto, vindo, ganho, gasto, pago",
+					"estar + participio concorda: a porta está aberta; subito dopo ter non cambia: a Inês tem escrito muitas cartas"
+				],
+				"body": [
+					"Il participio passato è la forma del verbo che significa fatto, mangiato, aperto. I verbi regolari sono facili: quelli in -ar prendono -ado (falar → falado, fechar → fechado), quelli in -er e -ir prendono -ido (comer → comido, partir → partido). Nota che dove l'italiano ha spesso -uto (venduto, conosciuto), il portoghese ha -ido (vendido, conhecido). Un piccolo gruppo di verbi comuni ha un participio irregolare, ed è meglio impararli come parole: fazer → feito (fatto), dizer → dito (detto), escrever → escrito (scritto), ver → visto (visto), pôr → posto (messo), abrir → aberto (aperto), vir → vindo (venuto), ganhar → ganho (vinto, guadagnato), gastar → gasto (speso), pagar → pago (pagato). Molti somigliano a quelli italiani, e questo aiuta. Attenzione a vindo: per vir il participio e il gerundio sono la stessa parola, vindo. Dopo ter è il participio: Tenho vindo cá muitas vezes (ultimamente vengo qui spesso).",
+					"Con estar, il participio descrive uno stato, il risultato di un'azione: A porta está aberta (la porta è aperta). As janelas estão fechadas (le finestre sono chiuse). A cama está feita (il letto è fatto). Dove l'italiano dice è aperta, il portoghese usa estar, non ser. Qui il participio funziona come un aggettivo, quindi concorda con il nome in genere e numero, come in italiano: aberto, aberta, abertos, abertas; pago, paga, pagos, pagas. Con ter, nel pretérito perfeito composto della lezione precedente, il participio non cambia mai: tenho feito, temos visto, têm gasto. In Portogallo ganho, gasto e pago sono le forme abituali anche dopo ter.",
+					"Non confondere i due schemi. Dopo estar fai concordare il participio: as cartas estão escritas, mai as cartas estão escrito. Subito dopo ter, invece, tieni la forma in -o anche quando l'oggetto è femminile o plurale: A Inês tem escrito muitas cartas (ultimamente Inês scrive molte lettere), mai tem escritas. Qui l'italiano può ingannarti, perché con un pronome davanti fa concordare il participio (le ho scritte); nel tempo composto con ter il portoghese non lo fa mai. Si sente anche ter con il nome prima del participio, come in Já tenho as malas feitas (ho già le valigie pronte, alla lettera ho già le valigie fatte). È un'altra costruzione, la stessa dell'italiano ho le valigie fatte: descrive un risultato che si possiede, quindi il participio concorda con il nome, come dopo estar. Attenzione anche ai verbi irregolari: chi impara dice spesso fazido o escrevido, ma esistono solo feito ed escrito."
+				],
+				"examples": [
+					{
+						"id": "a2-participles-1",
+						"text": "A porta está aberta.",
+						"translation": "La porta è aperta.",
+						"focus": "aberta",
+						"distractors": [
+							"aberto",
+							"abrida",
+							"abertas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participles-2",
+						"text": "As janelas estão fechadas.",
+						"translation": "Le finestre sono chiuse.",
+						"focus": "fechadas",
+						"distractors": [
+							"fechado",
+							"fechada",
+							"fechados"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participles-3",
+						"text": "A cama está feita.",
+						"translation": "Il letto è fatto.",
+						"focus": "feita",
+						"distractors": [
+							"fazido",
+							"feito",
+							"feitas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participles-4",
+						"text": "Os bilhetes estão pagos.",
+						"translation": "I biglietti sono pagati.",
+						"focus": "pagos",
+						"distractors": [
+							"pago",
+							"pagados",
+							"pagas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participles-5",
+						"text": "Tenho visto o Pedro no café.",
+						"translation": "Ultimamente vedo spesso Pedro al bar.",
+						"focus": "visto",
+						"distractors": [
+							"vido",
+							"vista"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participles-6",
+						"text": "Eles têm gasto muito dinheiro.",
+						"translation": "Ultimamente spendono un sacco di soldi.",
+						"focus": "gasto",
+						"distractors": [
+							"gastos",
+							"gastido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participles-7",
+						"text": "A Inês tem escrito muitas cartas.",
+						"translation": "Ultimamente Inês scrive molte lettere.",
+						"focus": "escrito",
+						"distractors": [
+							"escritas",
+							"escrevido"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Já, ainda, ainda não, já não",
+			"lesson": {
+				"id": "a2-ja-ainda",
+				"level": "a2",
+				"title": "Já, ainda, ainda não, já não: già, ancora, non ancora, non più",
+				"summary": "Já significa già (nelle domande anche mai; in Já vou, subito) e ainda significa ancora; ainda não significa non ancora e já não significa non più. Di solito vanno prima del verbo e servono anche come risposte brevi: Já. Ainda não.",
+				"pattern": [
+					"já + verbo = già (nelle domande: mai, già); ainda + verbo = ancora",
+					"ainda não + verbo = non ancora; já não + verbo = non più",
+					"Já comeste? Já. / Ainda não. — Esse filme? Já o vi."
+				],
+				"body": [
+					"Já e ainda sono due parolette che sentirai di continuo. Já significa già: Já almocei (ho già pranzato). Nelle domande con il pretérito perfeito (il passato semplice) significa mai o già: Já estiveste no Porto? (sei mai stato a Porto?) Já jantaste? (hai già cenato?) Ainda significa ancora nel senso di tuttora: Ainda moro em Braga (abito ancora a Braga). Attenzione al falso amico: «ainda» non vuol dire ancora nel senso di di nuovo, un'altra volta; per quello si dice outra vez oppure de novo. Tutte e due le parole di solito vanno prima del verbo.",
+					"Aggiungendo não si ottengono due idee diverse. Ainda não significa non ancora, qualcosa che ci si aspetta più tardi: Ainda não jantei (non ho ancora cenato). Já não significa non più, qualcosa che era vero e ha smesso di esserlo: Já não moro em Lisboa (non abito più a Lisbona). Queste parole fanno anche le risposte più brevi: Já jantaste? Já. oppure Ainda não. Ainda vives em Faro? Ainda vivo. oppure Já não. E quando qualcuno ti chiama, Já vou! significa arrivo! (subito).",
+					"Due cose fanno inciampare chi parla italiano. La prima è l'ordine delle parole: l'italiano dice non ancora e non più, con non davanti, ma il portoghese dice ainda não e já não, con não al secondo posto: não ainda e não já qui sono sbagliati. (Ainda può anche stare dopo il verbo, come in Não jantei ainda, ma in Portogallo l'ordine abituale è ainda não jantei.) E non tradurre non più con não mais: Não fumo mais si sente, ma è soprattutto brasiliano. In Portogallo si dice Já não fumo: O Pedro fumava, mas já não fuma (Pedro fumava, ma non fuma più). La seconda è il pronome. Nella frase affermativa il pronome va dopo il verbo (Vi-o ontem), ma já lo attira davanti: Esse filme? Já o vi. (Quel film? L'ho già visto.) Já vi-o è un errore tipico. Ainda fa lo stesso, con o senza não, e così fa já não: Ainda me lembro dele (mi ricordo ancora di lui). Ainda não o vi (non l'ho ancora visto). Já não a vejo (non la vedo più)."
+				],
+				"examples": [
+					{
+						"id": "a2-ja-ainda-1",
+						"text": "Já jantaste? Ainda não, vou jantar agora.",
+						"translation": "Hai già cenato? Non ancora, ceno adesso.",
+						"focus": "Ainda não",
+						"distractors": [
+							"Já não",
+							"Não ainda",
+							"Já"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ja-ainda-2",
+						"text": "O Pedro fumava, mas já não fuma.",
+						"translation": "Pedro fumava, ma non fuma più.",
+						"focus": "já não",
+						"distractors": [
+							"ainda não",
+							"não já"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ja-ainda-3",
+						"text": "A minha avó tem noventa anos, mas ainda trabalha.",
+						"translation": "Mia nonna ha novant'anni, ma lavora ancora.",
+						"focus": "ainda",
+						"distractors": [
+							"ainda não",
+							"não ainda"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ja-ainda-4",
+						"text": "Ainda vives em Faro? Já não, agora moro em Lisboa.",
+						"translation": "Abiti ancora a Faro? Non più, adesso abito a Lisbona.",
+						"focus": "Já não",
+						"distractors": [
+							"Ainda não",
+							"Ainda"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ja-ainda-5",
+						"text": "— O jantar está pronto, Rui! — Já vou!",
+						"translation": "«La cena è pronta, Rui!» «Arrivo!»",
+						"focus": "Já vou",
+						"distractors": [
+							"Ainda vou",
+							"Não já vou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ja-ainda-6",
+						"text": "Esse filme? Já o vi.",
+						"translation": "Quel film? L'ho già visto.",
+						"focus": "o vi",
+						"distractors": [
+							"vi-o",
+							"a vi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"já",
+					"ainda"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Il futuro: futuro simples",
+			"lesson": {
+				"id": "a2-futuro",
+				"level": "a2",
+				"title": "Il futuro: futuro simples (falarei, farei, estará)",
+				"summary": "Il futuro simples aggiunge -ei, -ás, -á, -emos, -ão all'infinito (falarei, falará). Si trova nello scritto, nei notiziari e nelle previsioni, e nelle supposizioni sul presente (Onde estará o Rui?); nella conversazione è più comune ir + infinito.",
+				"pattern": [
+					"infinito + -ei, -ás, -á, -emos, -ão: falarei, falarás, falará, falaremos, falarão",
+					"irregolari: fazer → farei, dizer → direi, trazer → trarei",
+					"Onde estará o Rui? = dove sarà Rui?"
+				],
+				"body": [
+					"Il futuro simples (il futuro semplice) è uno dei tempi più facili da formare: si prende l'infinito intero e si aggiunge -ei, -ás, -á, -emos, -ão. Le desinenze sono le stesse per i verbi in -ar, -er e -ir: falarei, comerás, partirá, abriremos, ficarão. Il meccanismo è quello del futuro italiano (parlerò, partirà), ma in portoghese l'infinito resta intero, senza cambiare la a in e: falarei, non falerei. Solo fazer, dizer e trazer (e i loro composti, come desfazer → desfarei) cambiano radice: fazer → farei, dizer → direi, trazer → trarei. Attenzione al falso amico: farei e direi qui significano farò e dirò, non il condizionale italiano farei, direi. Tutti gli altri, anche ser, ter e ir, sono regolari: serei, terá, iremos. Pôr perde solo l'accento: porei, porá. L'accento tonico cade sulla desinenza, quindi falarão /fɐlɐˈɾɐ̃w̃/ (parleranno) si distingue dal passato falaram /fɐˈlaɾɐ̃w̃/ (hanno parlato).",
+					"Nella conversazione quotidiana, in Portogallo questo tempo si usa poco per i progetti, molto meno che in italiano: si dice Vou jantar fora (vado a cenare fuori) con ir + infinito, oppure si usa semplicemente il presente (Amanhã trabalho, domani lavoro). Il futuro simples si incontra nello scritto, nei notiziari, negli annunci e nel parlato formale: Amanhã choverá no norte (domani pioverà al nord). O comboio partirá às dez (il treno partirà alle dieci). Con i pronomi atoni, lo scritto formale mette il pronome in mezzo al verbo (dir-lhe-ei, gli dirò, le dirò, Le dirò); dopo não e le altre parole che attirano il pronome, questo va davanti al verbo: não lhe direi. Per ora basta riconoscerlo; parlando diresti vou dizer-lhe oppure vou-lhe dizer.",
+					"Nella conversazione il futuro simples ha un altro uso frequentissimo, che l'italiano conosce bene: la supposizione sul presente. Onde estará o Rui agora? non chiede dove si troverà Rui in futuro, ma corrisponde esattamente all'italiano dove sarà Rui adesso?, cioè mi chiedo dove sia. Allo stesso modo Que horas serão? significa che ore saranno? Qui puoi fidarti dell'italiano. Per la stessa idea sentirai continuamente anche Será que…?: Será que o Rui está em casa? (chissà se Rui è a casa)."
+				],
+				"examples": [
+					{
+						"id": "a2-futuro-1",
+						"text": "Amanhã choverá no norte do país.",
+						"translation": "Domani pioverà nel nord del paese.",
+						"focus": "choverá",
+						"distractors": [
+							"choverão",
+							"choverei",
+							"chovará"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futuro-2",
+						"text": "O comboio para o Porto partirá às dez.",
+						"translation": "Il treno per Porto partirà alle dieci.",
+						"focus": "partirá",
+						"distractors": [
+							"partirão",
+							"partirei",
+							"partará"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futuro-3",
+						"text": "O ministro fará uma visita ao Porto.",
+						"translation": "Il ministro farà una visita a Porto.",
+						"focus": "fará",
+						"distractors": [
+							"fazerá",
+							"farão",
+							"farei"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futuro-8",
+						"text": "O festival trará muitos turistas a Lisboa.",
+						"translation": "Il festival porterà molti turisti a Lisbona.",
+						"focus": "trará",
+						"distractors": [
+							"trazerá",
+							"trarão",
+							"trarei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futuro-5",
+						"text": "Os alunos falarão com o diretor.",
+						"reading": "/uz‿ɐˈlunuʃ fɐlɐˈɾɐ̃w̃ kõ u diɾɛˈtoɾ/",
+						"translation": "Gli studenti parleranno con il preside.",
+						"focus": "falarão",
+						"distractors": [
+							"falarem",
+							"falará",
+							"falarei"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futuro-6",
+						"text": "Onde estará o Rui agora?",
+						"translation": "Dove sarà Rui adesso?",
+						"focus": "estará",
+						"distractors": [
+							"estarão",
+							"estarei",
+							"estarás"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futuro-7",
+						"text": "Que horas serão?",
+						"translation": "Che ore saranno?",
+						"focus": "serão",
+						"distractors": [
+							"seremos",
+							"serei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Richieste cortesi: queria, podia, gostava",
+			"lesson": {
+				"id": "a2-polite-requests",
+				"level": "a2",
+				"title": "Richieste cortesi: queria, podia, gostava",
+				"summary": "Per chiedere qualcosa con cortesia, in Portogallo si usa il pretérito imperfeito di querer, poder e gostar: Queria um café, Podia ajudar-me?, Gostava de reservar uma mesa. Aggiungi «por favor» oppure «se faz favor», e di' «Faz favor» per chiamare il cameriere.",
+				"pattern": [
+					"Queria + nome o infinito: Queria um café, por favor.",
+					"Podia + infinito: Podia ajudar-me?",
+					"Gostava de + infinito: Gostava de reservar uma mesa."
+				],
+				"body": [
+					"In un caffè o in un negozio in Portogallo si dice di solito Queria (vorrei) invece di Quero (voglio). Queria è il pretérito imperfeito (l'imperfetto) di querer. Qui non parla del passato: rende la richiesta più gentile, come l'imperfetto di cortesia dell'italiano (volevo un caffè) o il condizionale vorrei. Poder e gostar funzionano allo stesso modo: Podia ajudar-me? (potrebbe aiutarmi?), Gostava de reservar uma mesa (vorrei prenotare un tavolo). La forma è la stessa per eu e per «o senhor», «a senhora» e «você»: queria, podia, gostava. Con tu si aggiunge -s: Podias abrir a porta? (potresti aprire la porta?). Quero non è sbagliato, ma in una richiesta può suonare brusco.",
+					"Queria regge un nome o un infinito (Queria um galão, un caffellatte servito in un bicchiere alto; Queria pagar). Podia regge un infinito. Gostava de regge un infinito (Gostava de reservar uma mesa). Per chiedere una cosa usa Queria, oppure Queríamos quando ordini per due o più persone: Queríamos uma mesa perto da janela, se faz favor. Aggiungi «por favor» oppure «se faz favor» (significano entrambi per favore), di solito alla fine ma anche all'inizio: Por favor, queria a conta. Anche il presente di poder è cortese e molto comune: Pode ajudar-me? In un caffè sentirai anche Era um galão, se faz favor, con «era», l'imperfeito di ser. Per chiamare un cameriere o attirare l'attenzione al banco, di' Faz favor! Per rivolgerti a uno sconosciuto comincia con Desculpe (mi scusi): Desculpe, sabe onde é a farmácia?",
+					"Sentirai anche il condicional (il condizionale): gostaria, poderia. È corretto e cortese, e a un italiano viene spontaneo, ma in Portogallo suona più formale o da lingua scritta, ed è molto più comune in Brasile. Nel portoghese europeo di tutti i giorni la scelta normale è queria, podia e gostava, non il condizionale come in italiano (vorrei, potrebbe).",
+					"Sono vere forme dell'imperfeito, quindi possono avere anche il loro normale significato passato. Quando era pequena, a Rita queria ser médica significa da piccola Rita voleva fare il medico. Qui queria dice che cosa qualcuno voleva in un periodo del passato. Non è una richiesta cortese. Gostava funziona allo stesso modo: Quando era pequeno, o Rui gostava de futebol significa da piccolo a Rui piaceva il calcio. Il contesto ti dice quale significato ha. Un'espressione di tempo passato come «quando era pequena» oppure «ontem» indica il passato. Una richiesta alla persona che hai davanti, spesso con por favor, è l'uso cortese."
+				],
+				"examples": [
+					{
+						"id": "a2-polite-requests-1",
+						"text": "Queria um café, por favor.",
+						"translation": "Vorrei un caffè, per favore.",
+						"focus": "Queria",
+						"distractors": [
+							"Querer",
+							"Quis",
+							"Querendo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-polite-requests-2",
+						"text": "Podia ajudar-me, se faz favor?",
+						"translation": "Potrebbe aiutarmi, per favore?",
+						"focus": "Podia",
+						"distractors": [
+							"Poder",
+							"Pude",
+							"Podido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-polite-requests-3",
+						"text": "Gostava de reservar uma mesa para quatro.",
+						"translation": "Vorrei prenotare un tavolo per quattro.",
+						"focus": "Gostava de",
+						"distractors": [
+							"Gostava a",
+							"Gostava em",
+							"Gostar de"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-polite-requests-4",
+						"text": "Faz favor, podia trazer-me a conta?",
+						"translation": "Scusi, potrebbe portarmi il conto?",
+						"focus": "podia",
+						"distractors": [
+							"poder",
+							"pude",
+							"podido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-polite-requests-5",
+						"text": "Rita, podias emprestar-me o teu livro?",
+						"translation": "Rita, potresti prestarmi il tuo libro?",
+						"focus": "podias",
+						"distractors": [
+							"podia",
+							"poder",
+							"podido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-polite-requests-6",
+						"text": "Quando era pequena, a Rita queria ser médica.",
+						"translation": "Da piccola Rita voleva fare il medico.",
+						"focus": "queria",
+						"distractors": [
+							"quer",
+							"querer",
+							"queres"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"querer",
+					"poder",
+					"gostar"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Il condizionale: faria, diria",
+			"lesson": {
+				"id": "a2-condicional",
+				"level": "a2",
+				"title": "Il condizionale: falaria, faria, diria",
+				"summary": "Il condicional corrisponde al condizionale italiano: infinito + -ia (falaria, comeria), con faria, diria e traria irregolari. Si usa per situazioni immaginate, per i consigli e per il futuro visto dal passato (Disse que viria), dove l'italiano vuole il condizionale passato.",
+				"pattern": [
+					"infinito + -ia: falaria, comeria, partiria",
+					"eu falaria, tu falarias, ele falaria, nós falaríamos, eles falariam",
+					"fazer → faria, dizer → diria, trazer → traria"
+				],
+				"body": [
+					"Il condicional (il condizionale) corrisponde a forme come parlerei, farei: falaria (parlerei, parlerebbe). Si prende l'infinito intero e si aggiunge -ia, -ias, -ia, -íamos, -iam: eu falaria, tu falarias, ele falaria, nós falaríamos, eles falariam. Lo stesso vale per comeria e partiria. L'accento tonico cade sulla i della desinenza: falaria /fɐlɐˈɾiɐ/. Solo tre verbi comuni sono irregolari. Come nel futuro, perdono il -ze- dell'infinito: fazer → faria, dizer → diria, trazer → traria (confronta farei, direi, trarei, che in portoghese sono futuri). Faria e diria valgono sia io farei, io direi sia lui farebbe, lui direbbe. Anche pôr segue la regola, ma perde l'accento: poria, porias, poríamos. Eu ed ele hanno la stessa forma, quindi aggiungi il soggetto o un nome quando il senso non è chiaro.",
+					"Si usa per cose immaginate, non reali, come in italiano. Dice che cosa faresti (No lugar dela, eu faria o mesmo, al posto suo farei lo stesso) o che cosa succederebbe in altre condizioni (Com mais tempo, a Sofia aprenderia alemão). In un periodo ipotetico completo il condicional resta nella principale, mentre la parte con «se» vuole un'altra forma, il conjuntivo (il congiuntivo), che studierai più avanti, proprio come in italiano: Se eu tivesse tempo, aprenderia alemão (se avessi tempo, imparerei il tedesco). Per ora usa espressioni come «com mais tempo», «no teu lugar» oppure «no lugar dela». Il condicional serve anche per i consigli: Eu, no teu lugar, falaria com ele (io, al posto tuo, gli parlerei). Con diria que attenua un'opinione: Eu diria que o Pedro tem razão (direi che Pedro ha ragione). Rende inoltre molto cortese e formale una richiesta: Gostaria de falar com o diretor (vorrei parlare con il direttore).",
+					"Una differenza importante riguarda il futuro visto dal passato. Dopo «disse que», «pensava que» oppure «sabia que» l'italiano usa il condizionale passato (ha detto che sarebbe venuto), il portoghese il condicional semplice: O Tiago disse que viria à festa (Tiago ha detto che sarebbe venuto alla festa). Non cercare un tempo composto: viria basta. Con un pronome atono, poi, non metterlo mai alla fine del condicional: niente falaria-lhe né diria-lhe. Se nulla davanti al verbo attira il pronome, la lingua scritta curata lo mette dentro il verbo, tra l'infinito (o la forma breve far-, dir-, trar-) e la desinenza: falar-lhe-ia, dir-lhe-ia (gli parlerei, gli direi). Suona molto formale, quindi nel parlato si usa l'imperfeito, come spiega il paragrafo seguente: Eu falava-lhe. Dopo não, dopo «que» e dopo parole come também, já oppure nunca il pronome va davanti: Eu não lhe diria nada. O Tiago disse que me telefonaria.",
+					"Nel parlato quotidiano del Portogallo il pretérito imperfeito (l'imperfetto) sostituisce molto spesso il condicional: Eu, no teu lugar, ia ao médico (io, al posto tuo, andrei dal medico), Ela disse que vinha (ha detto che sarebbe venuta). Sono corretti entrambi; il condicional suona più curato ed è la scelta abituale nello scritto. L'italiano colloquiale conosce qualcosa di simile (ha detto che veniva), ma in portoghese l'uso è molto più ampio. Per le abitudini del passato, invece, si usa solo l'imperfeito, come in italiano: Em criança, o Rui jogava à bola todos os dias (da bambino Rui giocava a calcio tutti i giorni). Jogaria indicherebbe una partita immaginata, quindi qui è sbagliato."
+				],
+				"examples": [
+					{
+						"id": "a2-condicional-1",
+						"text": "Eu, no teu lugar, falaria com ele.",
+						"reading": "/ˈew nu ˈtew luˈɡaɾ fɐlɐˈɾiɐ kõ ˈelɨ/",
+						"translation": "Io, al posto tuo, gli parlerei.",
+						"focus": "falaria",
+						"distractors": [
+							"falarias",
+							"falaste",
+							"falar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-2",
+						"text": "No lugar dela, eu faria o mesmo.",
+						"translation": "Al posto suo, farei lo stesso.",
+						"focus": "faria",
+						"distractors": [
+							"fazeria",
+							"farias",
+							"faríamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-3",
+						"text": "Com mais tempo, a Sofia aprenderia alemão.",
+						"translation": "Con più tempo, Sofia imparerebbe il tedesco.",
+						"focus": "aprenderia",
+						"distractors": [
+							"aprenderiam",
+							"aprender",
+							"aprenderias"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-4",
+						"text": "O Tiago disse que viria à festa.",
+						"translation": "Tiago ha detto che sarebbe venuto alla festa.",
+						"focus": "viria",
+						"distractors": [
+							"vieria",
+							"vir",
+							"vindo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-5",
+						"text": "A Inês disse que traria o bolo.",
+						"translation": "Inês ha detto che avrebbe portato la torta.",
+						"focus": "traria",
+						"distractors": [
+							"trazeria",
+							"trazer",
+							"trazendo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-6",
+						"text": "Eu diria que o Pedro tem razão.",
+						"translation": "Direi che Pedro ha ragione.",
+						"focus": "diria",
+						"distractors": [
+							"dizeria",
+							"diriam",
+							"dirias"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-7",
+						"text": "Eu, no teu lugar, ia ao médico.",
+						"translation": "Io, al posto tuo, andrei dal medico.",
+						"focus": "ia",
+						"distractors": [
+							"vais",
+							"foste",
+							"ir"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-8",
+						"text": "Em criança, o Rui jogava à bola todos os dias.",
+						"translation": "Da bambino Rui giocava a calcio tutti i giorni.",
+						"focus": "jogava",
+						"distractors": [
+							"jogaria",
+							"joga",
+							"jogar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "L'imperativo con tu",
+			"lesson": {
+				"id": "a2-imperative-tu",
+				"level": "a2",
+				"title": "L'imperativo con tu: «fala», «come», «abre»",
+				"summary": "Per dire a chi dai del tu di fare qualcosa, si usa la forma di ele del presente, con i pronomi dopo il trattino: Fala!, Abre!, Senta-te! L'imperativo negativo ha un'altra forma, con il pronome davanti: Não fales, Não te sentes.",
+				"pattern": [
+					"fala, come, abre = la forma di ele del presente",
+					"faz, diz, traz, vai, vem, tem, põe, dá, vê; ma ser → sê",
+					"Fala! ma Não fales! Senta-te! ma Não te sentes!"
+				],
+				"body": [
+					"Per dire a un amico, a un bambino o a chiunque tratti con il tu di fare qualcosa si usa l'imperativo. La forma affermativa di tu è uguale alla forma di ele del presente: falar → fala, comer → come, abrir → abre. Per i verbi in -ar coincide con l'italiano (parla), per quelli in -er e -ir no: l'italiano dice apri, prendi, il portoghese «abre», «come», cioè la forma di lui. E attenzione: qui «come» è l'imperativo di comer (mangia), non l'avverbio italiano. Fala mais devagar! significa «parla più piano!». Sono la situazione e il tono a mostrare che è un ordine e non un'affermazione. Anche la maggior parte dei verbi irregolari usa semplicemente la forma di ele: faz, diz, traz, vai, vem, tem, põe, dá, vê. L'unica vera eccezione è ser, il cui imperativo è sê (sii): Sê simpático!",
+					"I pronomi oggetto e i riflessivi vanno dopo l'imperativo, come in italiano (dimmi, siediti), ma uniti con un trattino e senza raddoppiare consonanti: Diz-me (dimmi), Dá-me isso (dammi quello), Ajuda-me (aiutami), Senta-te (siediti), Levanta-te (alzati). Con «o», «a», «os» e «as» il pronome cambia dopo certe forme. Dopo la z, la z cade e «o» diventa «lo»: faz + o → fá-lo, diz + o → di-lo, traz + o → trá-lo. Dopo un suono nasale «o» diventa «no»: põe + o → põe-no. Dopo una vocale orale non cambia nulla: Compra-o, Abre-a, Dá-o. In Portogallo un imperativo affermativo non comincia mai con il pronome: Me diz e Te senta sono brasiliani. Il pronome riflessivo di tu è te, quindi si dice Senta-te e mai Senta-se, che significa si siede (o anche Lei si siede, detto come affermazione a «o senhor» oppure a «você»). Un imperativo secco può suonare autoritario. Aggiungi por favor, oppure chiedi con podes, podias: Podes fechar a porta?",
+					"L'imperativo negativo è la vera trappola: l'italiano usa non + infinito (non parlare), il portoghese no. Dopo não serve un'altra forma, il conjuntivo (il congiuntivo), che studierai più avanti. Per ora impara lo schema: i verbi in -ar finiscono in -es, quelli in -er e -ir in -as: fala → não fales, come → não comas, abre → não abras. Não falar, ricalcato sull'italiano, non si usa rivolgendosi a una persona (lo trovi solo nei cartelli: Não fumar). La forma parte dalla forma di eu del presente: faço → não faças, digo → não digas, ponho → não ponhas, venho → não venhas, tenho → não tenhas. Alcuni verbi cambiano grafia per mantenere il suono: ficar → não fiques, pagar → não pagues, chegar → não chegues, começar → não comeces. Alcuni vanno semplicemente imparati: não vás, não sejas, não estejas, não dês. Dopo não anche il pronome passa davanti al verbo: Levanta-te! ma Não te levantes! Per esempio: Não te preocupes, eu ajudo-te (non preoccuparti, ti aiuto io). Não fala tão alto si sente nel brasiliano colloquiale, ma in Portogallo non funziona come imperativo. A un amico si dice Não fales tão alto."
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-tu-1",
+						"text": "Fala mais devagar, por favor.",
+						"translation": "Parla più piano, per favore.",
+						"focus": "Fala",
+						"distractors": [
+							"Falo",
+							"Falei",
+							"Falaste"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-2",
+						"text": "Rita, abre a janela, por favor.",
+						"translation": "Rita, apri la finestra, per favore.",
+						"focus": "abre",
+						"distractors": [
+							"abriu",
+							"abrir",
+							"abriste"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-3",
+						"text": "Diz-me o teu número de telemóvel.",
+						"translation": "Dimmi il tuo numero di cellulare.",
+						"focus": "Diz-me",
+						"distractors": [
+							"Me diz",
+							"Diz-te",
+							"Dizer-me"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-4",
+						"text": "Pedro, senta-te aqui ao pé da tua irmã.",
+						"translation": "Pedro, siediti qui accanto a tua sorella.",
+						"focus": "senta-te",
+						"distractors": [
+							"te senta",
+							"senta-se",
+							"sentar-te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-5",
+						"text": "Põe o casaco, está frio lá fora.",
+						"translation": "Mettiti il cappotto, fuori fa freddo.",
+						"focus": "Põe",
+						"distractors": [
+							"Pôr",
+							"Ponhe",
+							"Pondo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-6",
+						"text": "Tiago, sê simpático com a tua irmã.",
+						"translation": "Tiago, sii gentile con tua sorella.",
+						"focus": "sê",
+						"distractors": [
+							"sejas",
+							"ser",
+							"sês"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-7",
+						"text": "Não fales tão alto, o bebé está a dormir.",
+						"translation": "Non parlare così forte, il bambino sta dormendo.",
+						"focus": "fales",
+						"distractors": [
+							"fala",
+							"falares",
+							"falando"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-8",
+						"text": "Não te preocupes, eu ajudo-te.",
+						"translation": "Non preoccuparti, ti aiuto io.",
+						"focus": "te preocupes",
+						"distractors": [
+							"preocupa-te",
+							"preocupes-te",
+							"te preocupar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "L'imperativo con «o senhor», «você» e «vocês»",
+			"lesson": {
+				"id": "a2-imperative-polite",
+				"level": "a2",
+				"title": "L'imperativo con «o senhor», «você» e «vocês»: fale, coma, abra",
+				"summary": "Con «o senhor», «a senhora», «você» e «vocês» l'imperativo scambia la vocale (fale, coma, abra; falem, comam, abram), e molte forme partono da quella di eu: faço → faça. I pronomi vanno dopo il verbo (Sente-se), ma dopo não vanno davanti (Não se preocupe).",
+				"pattern": [
+					"fale, coma, abra (o senhor, a senhora, você); falem, comam, abram (vocês)",
+					"faço → faça, digo → diga, venho → venha, tenho → tenha, ponho → ponha",
+					"vá, seja, esteja, dê; Sente-se! ma Não se preocupe!"
+				],
+				"body": [
+					"Quando ti rivolgi a una persona con «o senhor», «a senhora», «você», oppure a più persone con «vocês», l'imperativo ha forme proprie: fale, coma, abra per una persona e falem, comam, abram per più persone. Il sistema è quello del Lei italiano (parli, prenda, apra), che viene anch'esso dal congiuntivo: si scambia la vocale. Attenzione però ai verbi in -ar: in italiano la vocale è i (parli), in portoghese è «e» (fale); i verbi in -er e -ir prendono «a», come in italiano (coma, abra). La maggior parte delle forme parte dalla forma di eu del presente: falo → fale, faço → faça, digo → diga, trago → traga, venho → venha, tenho → tenha, ponho → ponha, vejo → veja. Alcuni verbi cambiano grafia per mantenere il suono: ficar → fique, pagar → pague, chegar → chegue, começar → comece. Alcuni vanno semplicemente imparati: ir → vá (vão), ser → seja, estar → esteja, dar → dê (deem). Sono forme del conjuntivo (il congiuntivo), che incontrerai più avanti. Qui funzionano come imperativo.",
+					"Si usano nei negozi, dal medico, per dare indicazioni e nelle istruzioni. In Portogallo vocês è il normale voi, per amici e sconosciuti: Meninos, abram os livros. Qui c'è una differenza con l'italiano: per il voi l'italiano usa le forme dell'indicativo (aprite), il portoghese usa con vocês la forma del congiuntivo (abram). In situazioni formali, per esempio nei negozi e negli uffici, si sente anche os senhores oppure as senhoras, con la stessa forma verbale: Os senhores façam favor de entrar. Con una persona sola, in Portogallo di solito si omette você e si usa solo la forma del verbo, oppure si dice «o senhor», «a senhora». Dare del você a uno sconosciuto può suonare scortese.",
+					"I pronomi vanno dopo il verbo con un trattino, e qui l'italiano inganna, perché con il Lei li mette davanti (si sieda, mi dica): in portoghese si dice Sente-se (si sieda), Diga-me (mi dica). Dopo não vanno davanti al verbo, come in italiano: Não se preocupe (non si preoccupi), Não me diga! (ma non mi dica!). A differenza di tu, la forma del verbo non cambia con não: Fale! e Não fale! Sentirai ovunque Faça favor: significa prego, si accomodi oppure ecco a Lei, e Faça favor de entrar significa prego, entri. Faça favor è quello che ti dice spesso un cameriere o un commesso. Non confonderlo con Faz favor e Se faz favor, che si usano per chiamare il cameriere o per aggiungere per favore a una richiesta. Qui faz è il presente di você (se faz favor è alla lettera se fa il favore), non un imperativo di tu, quindi è una formula fissa di cortesia che puoi usare con chiunque. Sentirai anche Diga! (prego, mi dica) al banco o quando qualcuno risponde al telefono.",
+					"Chi impara tiene spesso la vocale dell'infinito. Fala mais devagar va bene con un amico, ma come imperativo a uno sconosciuto serve fale. (Per chiedere invece di ordinare, usa poder: Pode falar mais devagar, por favor?) Anche Desculpe è questa forma, quindi le due si accordano: Desculpe, fale mais devagar, por favor. Allo stesso modo il cortese si sieda è Sente-se e non Senta-se. Senta-se è il presente: si siede, o anche Lei si siede detto come affermazione, non come ordine. Per un italiano Senta-se inganna due volte, perché senta suona come il Lei italiano (senta!). Attenzione anche al fatto che sente-se è pure il presente di sentir-se (sentirsi): Ele sente-se cansado (si sente stanco). Il contesto dice di quale si tratta. Ricorda: i verbi in -ar prendono «e», quelli in -er e -ir prendono «a»."
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-polite-1",
+						"text": "Desculpe, fale mais devagar, por favor.",
+						"translation": "Mi scusi, parli più piano, per favore.",
+						"focus": "fale",
+						"distractors": [
+							"fala",
+							"falas",
+							"falou"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-2",
+						"text": "Meninos, abram os livros na página dez.",
+						"translation": "Bambini, aprite i libri a pagina dieci.",
+						"focus": "abram",
+						"distractors": [
+							"abriu",
+							"abre",
+							"abras"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-3",
+						"text": "Diga-me o seu nome, por favor.",
+						"translation": "Mi dica il Suo nome, per favore.",
+						"focus": "Diga-me",
+						"distractors": [
+							"Me diga",
+							"Digas-me",
+							"Diga-se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-4",
+						"text": "Vá sempre em frente e vire à esquerda.",
+						"translation": "Vada sempre dritto e giri a sinistra.",
+						"focus": "Vá",
+						"distractors": [
+							"Vais",
+							"Vás",
+							"Ir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-5",
+						"text": "Não se preocupe, está tudo bem.",
+						"translation": "Non si preoccupi, va tutto bene.",
+						"focus": "se preocupe",
+						"distractors": [
+							"preocupe-se",
+							"preocupa-se",
+							"lhe preocupe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-6",
+						"text": "Faça favor de entrar.",
+						"translation": "Prego, entri.",
+						"focus": "Faça",
+						"distractors": [
+							"Fazer",
+							"Fiz",
+							"Faço"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-7",
+						"text": "Esteja à vontade, a casa é sua.",
+						"translation": "Faccia come se fosse a casa Sua.",
+						"focus": "Esteja",
+						"distractors": [
+							"Esteje",
+							"Seja",
+							"Estar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-8",
+						"text": "Sente-se, por favor, o médico já vem.",
+						"translation": "Si sieda, per favore, il medico arriva subito.",
+						"focus": "Sente-se",
+						"distractors": [
+							"Senta-se",
+							"Se sente",
+							"Sente-te"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

@@ -10,6 +10,7 @@
 	import { aiReady } from '#lib/features/aiReady.svelte.ts';
 	import { aiOn } from '#lib/features/index.ts';
 	import { readAiVoice } from '#lib/audio/aiVoice.ts';
+	import { languageLabel } from '#lib/languages/index.ts';
 	import { PageHead, Row, Section, StateNote } from '#lib/ui/index.ts';
 	import SettingsList from '#lib/settings/SettingsList.svelte';
 	import {
@@ -18,6 +19,8 @@
 		parseSettingsScreen,
 		screenLabel,
 		screenParentHref,
+		screenParentLabel,
+		screenSub,
 		settingsHref,
 		settingsTitleParts
 	} from '#lib/settings/tabs.ts';
@@ -34,16 +37,21 @@
 	let { data }: PageProps = $props();
 	const loaded = $derived(data.loaded !== null && data.loaded.screen === screen ? data.loaded : null);
 
-	// The rows that open a screen under another one (Study → What you know, Scheduling, Time off and More; Reading
-	// aids → Visual aids); Account and Appearance list their own.
-	const child = (s: SettingsScreen) => ({ label: screenLabel(s), href: settingsHref(s) });
+	// The rows that open a screen under another one (Reading aids → Visual aids, Your data → Storage used); Account
+	// and Appearance list their own.
+	const child = (s: SettingsScreen) => ({ label: screenLabel(s), sub: screenSub(s), href: settingsHref(s) });
 	const below = {
-		known: child('known'),
-		scheduling: child('scheduling'),
-		timeoff: child('timeoff'),
-		studymore: child('studymore'),
-		aids: child('aids')
+		aids: child('aids'),
+		files: child('files'),
+		// Offline copies on this device live with the app install under About; Your data points there (designer review).
+		offline: { label: t('pwa.device.title'), sub: t('settings.yourdata.offlineSub'), href: settingsHref('about') }
 	};
+
+	/** "Chinese (Novels)", or the language alone for an unnamed workspace (the Language screen's hint names it). */
+	function workspaceName(workspace: { language: string; name?: string | null }): string {
+		const language = languageLabel(workspace.language);
+		return workspace.name ? t('settings.workspaces.labelNamed', { language, name: workspace.name }) : language;
+	}
 
 	// Home and navigation's old links (`?tab=layout`, `?tab=home`) open Home in edit mode (#493), `#bottom-bar` at the
 	// bottom bar; the old address is replaced.
@@ -69,9 +77,12 @@
 	</nav>
 
 	{#if screen !== null}
-		<div class="screen">
+		<!-- top: a screen of the list itself (not the admin area, whose pages bring their own head). On a wide screen the list
+		     stands beside it, so its back link is left out. -->
+		<div class="screen" class:top={screen !== 'admin' && screenParentLabel(screen) === undefined}>
 			<!-- The admin area brings its own head per page (#367). -->
-			{#if screen !== 'admin'}<PageHead title={screenLabel(screen)} back={screenParentHref(screen)} />{/if}
+			<!-- The screen's name in the large size, so it stands above its section headings. -->
+			{#if screen !== 'admin'}<PageHead title={screenLabel(screen)} back={screenParentHref(screen)} big />{/if}
 			{#key screen}
 				<div class="body">
 					{#if loaded?.screen === 'account'}
@@ -98,20 +109,20 @@
 					{:else if loaded?.screen === 'yourdata'}
 						{@const [{ default: YourData }, { default: AccountDelete }] = loaded.parts}
 						<YourData />
+						<Section>
+							<Row {...below.files} />
+							<Row {...below.offline} />
+						</Section>
 						<AccountDelete />
 					{:else if loaded?.screen === 'privacy'}
 						{@const { default: BlockedPeople } = loaded.parts}
 						<BlockedPeople />
 					{:else if loaded?.screen === 'study'}
 						{@const [{ default: StudySettings }, { default: StudyDaySettings }] = loaded.parts}
+						<!-- Daily study: the limits first, the settings people change most (designer review); What you
+						     know, Time off, Scheduling and Cards and hints are rows of the list itself. -->
 						<StudySettings part="study" />
 						<StudyDaySettings />
-						<Section>
-							<Row {...below.known} />
-							<Row {...below.scheduling} />
-							<Row {...below.timeoff} />
-							<Row {...below.studymore} />
-						</Section>
 					{:else if loaded?.screen === 'known'}
 						{@const [{ default: KnownSettings }, { default: LevelCheck }] = loaded.parts}
 						<KnownSettings fromSetup={page.url.searchParams.get('from') === 'setup'} />
@@ -195,6 +206,12 @@
 					{:else if loaded?.screen === 'ai'}
 						{@const { default: AiSettings } = loaded.parts}
 						<AiSettings />
+					{:else if loaded?.screen === 'language'}
+						{@const [{ default: InterfaceLanguage }, { default: WorkspaceLanguageSettings }] = loaded.parts}
+						<InterfaceLanguage />
+						{#if session.workspaces.current}
+							<WorkspaceLanguageSettings label={workspaceName(session.workspaces.current)} />
+						{/if}
 					{:else if loaded?.screen === 'appearance'}
 						{@const { default: AppearanceSettings } = loaded.parts}
 						<AppearanceSettings part="look" />
@@ -276,6 +293,10 @@
 			display: block;
 			position: sticky;
 			top: calc(var(--space-4) + var(--safe-top));
+		}
+
+		.screen.top :global(.page-head .bar) {
+			display: none;
 		}
 	}
 </style>

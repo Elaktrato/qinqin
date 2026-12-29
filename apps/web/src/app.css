@@ -72,13 +72,12 @@
 	   row next to the list without them (a switched-off place) keeps the same space, so the switches line up. */
 	--sort-controls: calc(3 * var(--hit) + var(--space-1));
 	/* The v0.11.0 type and sizes (design §5, #354): titles and big numbers up
-	   to 800, upper-case 12px section headings, the 52px primary and 48px
+	   to 800, 17px sentence-case section headings, the 52px primary and 48px
 	   secondary buttons, 46px rows; button and sheet corners follow the
 	   person's corner setting (18px and 28px with the default). */
 	--weight-bold: 700;
 	--weight-heavy: 800;
-	--font-size-section: 0.75rem;
-	--tracking-section: 0.06em;
+	--font-size-section: 1.0625rem;
 	--control-primary: 3.25rem;
 	--control-secondary: 3rem;
 	--row-min: 2.875rem;
@@ -267,6 +266,12 @@ html {
 	margin: 0 auto;
 	max-width: 48rem;
 	padding: 3rem 1.5rem;
+}
+/* On a phone the top bar is right above: 1rem of air there, not 3rem (it cost an eighth of the first screen). */
+@media (max-width: 45rem) {
+	.page-body {
+		padding-top: var(--space-4);
+	}
 }
 
 /* The signed-out and forced pages (#106): one narrow column at the panel's
@@ -489,10 +494,11 @@ fieldset {
 	border: 0;
 }
 
+/* A group's name reads like a field's label (Field, Select): 14px, 600, the text colour. */
 legend {
-	font-size: var(--font-size-label);
-	font-weight: var(--weight-medium);
-	color: var(--readable-muted);
+	font-size: var(--font-size-s);
+	font-weight: var(--weight-strong);
+	color: var(--text);
 }
 
 /* The one-time code input is the one text control the pages keep raw (#106,

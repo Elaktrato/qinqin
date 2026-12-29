@@ -18,7 +18,7 @@
 
 **Does a vacation hurt my streak?** No. Vacation days neither extend nor break it, and no reviews pile up ([Decks, limits and vacation](Flashcards-decks-limits-vacation)).
 
-**Why does my "today" look wrong?** Set your time zone in Settings → Study.
+**Why does my "today" look wrong?** Set your time zone in Settings → Daily study.
 
 **Can I move to another server?** Yes: download your data and restore it there ([Your data](Your-data)); administrators can move the whole server with a backup and the same `QINQIN_SECRET` ([Backup, recovery and the command line](Admin-backup-and-recovery)).
 
@@ -30,8 +30,8 @@
 
 **Which version should I run?** Pin a release tag such as `ghcr.io/elaktrato/qinqin:v0.15.0`; every release has notes on the repository's Releases page ([Deploying](Admin-deploying#release-images-and-versions)).
 
-**Can I translate the interface?** Yes: the interface speaks English, German, Spanish, Croatian, Japanese, Korean, Lithuanian, Malay and Simplified Chinese, and a new language is one catalogue folder ([Translating qinqin](Translating-qinqin)). The Simplified Chinese texts were translated and reviewed by AI agents acting as native teachers; no person has reviewed them yet, so corrections are welcome.
+**Can I translate the interface?** Yes: the interface speaks English, German, Spanish, French, Italian, European Portuguese, Russian, Croatian, Japanese, Korean, Lithuanian, Malay, Simplified Chinese and Traditional Chinese, and a new language is one catalogue folder ([Translating qinqin](Translating-qinqin)). The Simplified Chinese texts were translated and reviewed by AI agents acting as native teachers; no person has reviewed them yet, so corrections are welcome.
 
-**Which interface language do I get?** Your browser's or phone's language when qinqin has it (a browser set to mainland Chinese gets Simplified Chinese), else English. Choose another in Settings → Account (**Interface language**), or per workspace in Settings → Workspaces.
+**Which interface language do I get?** Your browser's or phone's language when qinqin has it (a browser set to mainland Chinese gets Simplified Chinese), else English. Choose another in Settings → Profile and sign-in (**Interface language**), or per workspace in Settings → Workspaces.
 
 **Where do I report a bug?** On the repository's [issue tracker](https://github.com/Elaktrato/qinqin/issues).

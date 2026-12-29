@@ -1,7 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/health/report.json';
 import type { HealthAnswer, HealthFinding } from '#lib/api/adminHealth.ts';
-import { AREA_LABELS, FINDING_KEYS, REPAIR_LABELS, areas, findingText, fixOf, summaryLine } from './healthView';
+import {
+	AREA_LABELS,
+	FINDING_KEYS,
+	REPAIR_LABELS,
+	areas,
+	findingText,
+	fixOf,
+	keptLine,
+	summaryLine
+} from './healthView';
 
 // docs/contracts/health/report.json: the checks, codes and answers the server sends.
 const answer = fixture.answer as unknown as HealthAnswer;
@@ -142,5 +151,18 @@ describe('the post-quantum check (#449)', () => {
 		expect(fixOf({ ...pq, fix: { command: '', settings: '', repair: '', docs: '../x' } })).toEqual({});
 		expect(fixOf({ ...pq, level: 'ok' })).toEqual({});
 		expect(fixOf({ ...pq, fix: { command: '', settings: '', repair: '' } })).toEqual({}); // an older server
+	});
+});
+
+describe('keptLine', () => {
+	it('names the age of slow checks kept from an earlier run', () => {
+		expect(keptLine('2026-12-01T07:00:00Z', '2026-12-01T10:00:00Z')).toBe('3 hours ago');
+		expect(keptLine('2026-11-30T10:00:00Z', '2026-12-01T09:00:00Z')).toBe('23 hours ago');
+	});
+
+	it('says nothing for this run, a run seconds ago or a missing time', () => {
+		expect(keptLine('2026-12-01T10:00:00Z', '2026-12-01T10:00:00Z')).toBe('');
+		expect(keptLine('2026-12-01T09:59:30Z', '2026-12-01T10:00:00Z')).toBe('');
+		expect(keptLine('', '2026-12-01T10:00:00Z')).toBe('');
 	});
 });

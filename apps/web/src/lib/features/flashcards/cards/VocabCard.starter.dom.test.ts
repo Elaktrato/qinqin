@@ -102,6 +102,38 @@ describe('the Starter front of a Japanese word', () => {
 	});
 });
 
+describe('the Starter card of a Chinese word at its pinyin stage', () => {
+	const tea = {
+		...entry,
+		language: 'zh',
+		written: '茶',
+		readings: [{ type: 'pinyin', value: 'chá', plain: 'cha2', ord: 0 }],
+		senses: [{ ...entry.senses[0], dictionaryName: 'CC-CEDICT', gloss: 'tea' }]
+	} as unknown as Entry;
+	const show = (revealed: boolean) =>
+		render(CardHarness, {
+			card: VocabCard,
+			cardProps: {
+				item,
+				entry: tea,
+				revealed,
+				onDone: vi.fn(),
+				starter: { front: starterFront('zh', 1, plain, tea), note: null }
+			}
+		});
+
+	it('asks with the pinyin alone and shows the character with the answer', () => {
+		show(false);
+		expect(screen.getByTestId('starter-front').textContent?.trim()).toBe('chá');
+		expect(screen.queryByText('茶')).toBeNull();
+		cleanup();
+		show(true);
+		const written = screen.getByTestId('starter-written');
+		expect(written.textContent?.trim()).toBe('茶');
+		expect(written.getAttribute('lang')).toMatch(/^zh/);
+	});
+});
+
 describe('the Starter front of a Lithuanian noun', () => {
 	const lt = {
 		...entry,

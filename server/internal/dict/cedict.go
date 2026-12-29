@@ -23,6 +23,11 @@ const cedictFile = "dictionary.txt"
 // traditional simplified [pinyin] /gloss/gloss/…/ — exactly.
 var cedictLine = regexp.MustCompile(`^(\S+) (\S+) \[([^\]]+)\] /(.*)/$`)
 
+// withdrawnGloss matches HanDeDict's deletion marker ("*** löschen (X)"): an editor flagged the line to be deleted,
+// usually for a wrong reading (大学 [tai4 xue2]). Such a gloss is no meaning; a line left with none is dropped
+// quietly, so its wrong reading never joins the word.
+var withdrawnGloss = regexp.MustCompile(`^\*+\s*löschen\s*\(X\)$`)
+
 // ParseCedict parses CC-CEDICT lines from r strictly. Comment lines
 // (starting with #) and blank lines are skipped; any other line that
 // does not match the entry shape, or matches it without a gloss, is an
@@ -82,9 +87,12 @@ func parseCedictLenient(r io.Reader) (cedictParse, error) {
 		}
 		var glosses []string
 		for _, g := range strings.Split(m[4], "/") {
-			if g != "" {
+			if g != "" && !withdrawnGloss.MatchString(strings.TrimSpace(g)) {
 				glosses = append(glosses, g)
 			}
+		}
+		if len(glosses) == 0 && withdrawnGloss.MatchString(strings.TrimSpace(m[4])) {
+			continue
 		}
 		if len(glosses) == 0 {
 			skip(fmt.Sprintf("line %d (%q) carries no glosses", lineNo, line))

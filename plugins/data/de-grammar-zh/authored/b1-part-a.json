@@ -1,0 +1,1754 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "规则动词和不规则动词的过去时，用于叙述（machte, ging, kam）",
+      "lesson": {
+        "id": "b1-praeteritum",
+        "level": "b1",
+        "title": "过去时（Präteritum）：machte, ging, kam",
+        "summary": "过去时（Präteritum）是书面叙述用的过去时态：故事、小说、新闻报道。规则动词加 -te（machte），不规则动词改变词干元音（ging, kam），这些形式必须背下来。",
+        "pattern": [
+          "规则动词：mach-en → ich machte, du machtest, wir machten",
+          "不规则动词：gehen → ging, kommen → kam, schreiben → schrieb",
+          "ich/er/sie/es：没有词尾（ich ging, er ging）"
+        ],
+        "body": [
+          "过去时（Präteritum）是一种不带助动词的过去时态：只用一个动词形式。德语主要在书面叙述中用它：小说、报道和报纸。口语里，大多数动词德国人都用现在完成时（ich habe gemacht, ich bin gegangen），只有 sein、haben、情态动词和少数很常用的动词才常用过去时（war, hatte, konnte, musste, gab, wusste）。汉语说“我昨天去看电影了”，在什么场合都一样；德国人跟朋友聊天时通常说 Ich bin gestern ins Kino gegangen，小说里却会写 Er ging ins Kino。注意：汉语的“了”并不对应德语的某一个时态；德语的过去必须在动词形式上表示出来。",
+          "规则动词（弱变化动词）在词干和词尾之间加 -te-：machen → ich machte, du machtest, er machte, wir machten, ihr machtet, sie machten。词干以 -t 或 -d 结尾，或者以某些带 n、m 的辅音组合结尾时（öffnen, regnen, rechnen, atmen；但 lernen → lernte），要多加一个 -e-：arbeiten → arbeitete, reden → redete, öffnen → öffnete。不规则动词（强变化动词）改变词干元音，不加 -te-：gehen → ging, kommen → kam, fahren → fuhr, schreiben → schrieb, sehen → sah。混合变化动词既改变元音，又加 -te：denken → dachte, bringen → brachte, wissen → wusste。记住：ich 和 er/sie/es 的形式没有词尾：ich ging, er ging, ich kam, sie kam。",
+          "典型错误是 kommte、fahrte、schreibte 这样的形式：不规则动词永远不加 -te。所以不规则动词的过去时要和不定式、过去分词一起背，三个形式记成一组（gehen, ging, gegangen）。另一个错误是在 ich 的形式后面加 -e（ich ginge）：这其实是第二虚拟式（“我会去”）。",
+          "对比例句用的是现在完成时（Was hast du am Wochenende gemacht?）。像这样口头提问时，德国人几乎总是用现在完成时，而不用过去时 machtest。经验法则：跟朋友说话用现在完成时，写故事或报道用过去时。"
+        ],
+        "examples": [
+          {
+            "id": "b1-praeteritum-1",
+            "text": "Gestern ging Marko früh ins Bett.",
+            "translation": "马尔科昨天很早就上床睡觉了。",
+            "focus": "ging",
+            "distractors": [
+              "gehte",
+              "gang",
+              "gingen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-praeteritum-2",
+            "text": "Plötzlich kam ein Mann in die Küche.",
+            "translation": "突然，一个男人走进了厨房。",
+            "focus": "kam",
+            "distractors": [
+              "kommte",
+              "kamen",
+              "kamt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-praeteritum-3",
+            "text": "Wir machten eine lange Pause.",
+            "translation": "我们休息了很长时间。",
+            "focus": "machten",
+            "distractors": [
+              "machtet",
+              "machte",
+              "gemacht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-praeteritum-4",
+            "text": "Ivana schrieb ihrer Mutter einen langen Brief.",
+            "translation": "伊万娜给她妈妈写了一封长信。",
+            "focus": "schrieb",
+            "distractors": [
+              "schreibte",
+              "schrieben",
+              "schriebt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-praeteritum-5",
+            "text": "Der Zug fuhr pünktlich um acht Uhr ab.",
+            "translation": "火车八点准时开出了。",
+            "focus": "fuhr",
+            "distractors": [
+              "fahrte",
+              "fuhren",
+              "fuhrst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-praeteritum-6",
+            "text": "Ich wusste die Antwort nicht.",
+            "translation": "我当时不知道答案。",
+            "focus": "wusste",
+            "distractors": [
+              "wisste",
+              "wusstest",
+              "wussten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-praeteritum-7",
+            "text": "Was hast du am Wochenende gemacht?",
+            "translation": "你周末做什么了？",
+            "focus": "gemacht",
+            "distractors": [
+              "machte",
+              "machen",
+              "gemachen"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "machen",
+          "gehen",
+          "kommen",
+          "fahren",
+          "schreiben",
+          "wissen",
+          "denken"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "过去完成时（hatte gemacht, war gegangen）",
+      "lesson": {
+        "id": "b1-plusquamperfekt",
+        "level": "b1",
+        "title": "过去完成时（Plusquamperfekt）：hatte gemacht, war gegangen",
+        "summary": "过去完成时（Plusquamperfekt）表示在另一件过去的事之前就已经发生的事。它的构成和现在完成时一样，只是助动词用过去时：hatte 或 war + 过去分词。",
+        "pattern": [
+          "hatte / war + ... + 过去分词（Partizip II，放在句末）",
+          "ich hatte gegessen / ich war gegangen"
+        ],
+        "body": [
+          "过去完成时是“过去的过去”。讲一件过去的事时，如果要说另一件事发生得更早，较早的那件事就用过去完成时：Als wir ankamen, hatte der Film schon begonnen（我们到的时候，电影已经开始了）。先是电影开始，然后我们才到。汉语靠“已经”“早就”“之前”这样的词表示先后，动词本身不变；德语却要用动词形式把先后标出来。",
+          "如果你会现在完成时，构成就很简单：把助动词的现在时（habe, bin）换成它的过去时（hatte, war），过去分词（Partizip II）不变，仍放在句末。Ich habe gegessen 变成 ich hatte gegessen，er ist gegangen 变成 er war gegangen。用 haben 还是 sein，规则和现在完成时一样：表示位置移动和状态变化的动词（gehen, fahren, kommen, einschlafen）以及 sein 和 bleiben 用 sein，其他大多数动词用 haben。所以“（那时）他已经走了”要说 er war gegangen，不是 er hatte gegangen。",
+          "过去完成时常和连词 nachdem（在……之后）一起用：Nachdem sie gegessen hatte, rief sie ihre Schwester an。它也常和 schon、vorher、bereits（已经，之前）连用。典型错误是把它和被动态混淆：war gegangen 是过去完成时，而 wurde gebaut 是过去时的被动态（“被建造了”）。助动词也要用对：Luka war gegangen，不是 Luka hatte gegangen。",
+          "对比例句 Zuerst duschte er, dann frühstückte er 里，两个动作按讲述的顺序一个接一个发生。这时不需要过去完成时：两个动词都用过去时。只有当较早的事在叙述中后提到，或者要强调某事当时已经结束时，才用过去完成时。"
+        ],
+        "examples": [
+          {
+            "id": "b1-plusquamperfekt-1",
+            "text": "Als wir ankamen, hatte der Film schon begonnen.",
+            "translation": "我们到的时候，电影已经开始了。",
+            "focus": "hatte",
+            "distractors": [
+              "war",
+              "haben",
+              "hatten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-plusquamperfekt-2",
+            "text": "Luka war schon nach Hause gegangen.",
+            "translation": "卢卡那时已经回家了。",
+            "focus": "war",
+            "distractors": [
+              "hatte",
+              "wurde",
+              "waren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-plusquamperfekt-3",
+            "text": "Nachdem sie gegessen hatte, rief sie ihre Schwester an.",
+            "translation": "她吃完饭以后，给她姐姐打了电话。",
+            "focus": "hatte",
+            "distractors": [
+              "war",
+              "ist",
+              "habe"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-plusquamperfekt-4",
+            "text": "Ich hatte meinen Schlüssel vergessen.",
+            "translation": "我当时忘了带钥匙。",
+            "focus": "vergessen",
+            "distractors": [
+              "vergaß",
+              "vergesse",
+              "vergessene"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-plusquamperfekt-5",
+            "text": "Waren die Gäste schon gegangen?",
+            "translation": "客人们那时已经走了吗？",
+            "focus": "Waren",
+            "distractors": [
+              "Hatten",
+              "Wurden",
+              "War"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-plusquamperfekt-6",
+            "text": "Zuerst duschte er, dann frühstückte er.",
+            "translation": "他先洗了个澡，然后吃了早饭。",
+            "focus": "frühstückte",
+            "distractors": [
+              "gefrühstückt",
+              "frühstücken",
+              "frühstückten"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "haben",
+          "sein",
+          "nachdem",
+          "schon"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "第一格和第四格的关系从句（der Mann, der/den ...）",
+      "lesson": {
+        "id": "b1-relative-nom-acc",
+        "level": "b1",
+        "title": "第一格和第四格的关系从句：der Mann, der / den ...",
+        "summary": "关系从句用来说明一个名词，相当于汉语放在名词前面的“……的”。关系代词（der, die, das, die）的性和数取决于它所指的名词，格取决于它在关系从句里的作用。动词放在句末。",
+        "pattern": [
+          "名词 + , + der/die/das/die + ... + 动词（放在句末）+ ,",
+          "第四格：den（阳性），die（阴性），das（中性），die（复数）"
+        ],
+        "body": [
+          "关系从句（Relativsatz）对一个名词作补充说明，比如“站在那儿的那个男人”“我们看过的那部电影”。汉语把这种说明放在名词前面，用“的”连接；德语正好相反，关系从句放在名词后面，由关系代词引导：Der Mann, der dort steht, ist mein Onkel（站在那儿的那个男人是我叔叔）。德语的关系代词和定冠词几乎一模一样：der, die, das，复数是 die。指人还是指物都一样，只看名词的语法性别。关系从句是从句，所以前面一定要用逗号隔开，动词放在句末。如果关系从句在主句中间，后面还要再加一个逗号。",
+          "关系代词的性和数取决于它所指的名词：der Mann → der，die Frau → die，das Hotel → das，die Leute → die。但它的格只取决于它在关系从句里的作用。如果它在从句里是主语，就用第一格（主格）：der Mann, der dort steht。如果它是宾语，就用第四格（宾格）：der Film, den wir gesehen haben。和冠词一样，第四格里只有阳性会变：der → den。",
+          "常见错误是照搬主句里的格。在对比例句 Ich kenne den Lehrer, der hier unterrichtet 中，den Lehrer 是第四格，因为它是 kennen 的宾语；可是关系代词用 der，因为在自己的从句里它是主语（他在这里教书）。所以每次都要问自己：在关系从句里，谁做什么？另外，德语的关系代词绝对不能省略：der Film, den wir gesehen haben，这里的 den 一定要有。",
+          "还要注意拼写：关系代词 das 只有一个 s，连词 dass（引导“……这件事”的从句）有两个 s。在 Ich suche ein Hotel, das nicht zu teuer ist 里，das 指的是 Hotel。如果能把 das 换成 welches（意思相同的另一个关系代词），它就是关系代词。"
+        ],
+        "examples": [
+          {
+            "id": "b1-relative-nom-acc-1",
+            "text": "Der Mann, der dort steht, ist mein Onkel.",
+            "translation": "站在那边的那个男人是我叔叔。",
+            "focus": "der",
+            "distractors": [
+              "den",
+              "dem",
+              "die"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-nom-acc-2",
+            "text": "Das ist die Frau, die ich gestern getroffen habe.",
+            "translation": "这就是我昨天遇见的那个女人。",
+            "focus": "die ich",
+            "distractors": [
+              "der ich",
+              "den ich",
+              "das ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-nom-acc-3",
+            "text": "Der Film, den wir gesehen haben, war sehr spannend.",
+            "translation": "我们看的那部电影非常紧张刺激。",
+            "focus": "den",
+            "distractors": [
+              "der",
+              "dem",
+              "die"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-nom-acc-4",
+            "text": "Ich suche ein Hotel, das nicht zu teuer ist.",
+            "translation": "我在找一家不太贵的酒店。",
+            "focus": "das",
+            "distractors": [
+              "der",
+              "die",
+              "dass"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-nom-acc-5",
+            "text": "Kennst du die Leute, die neben uns wohnen?",
+            "translation": "你认识住在我们隔壁的那些人吗？",
+            "focus": "die neben",
+            "distractors": [
+              "der neben",
+              "denen neben",
+              "den neben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-nom-acc-6",
+            "text": "Ich kenne den Lehrer, der hier unterrichtet.",
+            "translation": "我认识在这里教书的那位老师。",
+            "focus": "der",
+            "distractors": [
+              "den",
+              "dem",
+              "die"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "der",
+          "die",
+          "das"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "第三格的关系从句和介词后的关系从句（dem, denen, mit dem）",
+      "lesson": {
+        "id": "b1-relative-dat-prep",
+        "level": "b1",
+        "title": "第三格的关系从句和带介词的关系从句：dem, denen, mit dem",
+        "summary": "第三格（与格）的关系代词是 dem, der, dem，复数是 denen。如果动词要求一个介词，介词就放在关系代词前面：die Freundin, mit der ich fahre。",
+        "pattern": [
+          "第三格：dem（阳性），der（阴性），dem（中性），denen（复数）",
+          "名词 + , + 介词 + 关系代词 + ... + 动词（放在句末）"
+        ],
+        "body": [
+          "关系代词在关系从句里作间接宾语，或者动词要求第三格（与格）时（helfen, danken, gefallen, gehören），就用第三格：Das ist der Kollege, dem ich oft helfe（这就是我常帮助的那位同事）。形式是：阳性和中性 dem，阴性 der，复数 denen。和定冠词真正不同的只有 denen（冠词是 den Kindern，关系代词是 denen）：Die Kinder, denen wir Geschenke gegeben haben, waren glücklich。注意 helfen 要求第三格，虽然汉语“帮助他”看起来像普通的宾语。",
+          "如果关系从句里的动词或词组需要介词（fahren mit, arbeiten bei, wohnen in），介词就放在关系从句的最前面，在关系代词之前：die Freundin, mit der ich in Urlaub fahre；die Firma, bei der mein Bruder arbeitet。关系代词的格由介词决定：mit 和 bei 总是要求第三格，für 和 ohne 要求第四格（宾格），in、an、auf 表示位置（wo?）时用第三格，表示方向（wohin?）时用第四格。汉语说“我和她一起去度假的那个朋友”，“和”留在名词前面的说明里；德语则把 mit 放在从句的开头。",
+          "常见错误是把介词放到句末或者干脆省掉：die Freundin, der ich mit fahre 是错的。德语关系从句里的介词不能单独留在句末，也不能省略。另一个常见错误是把 denen 用错格：denen 只是复数第三格，复数第四格是 die。",
+          "对比例句 Wie heißt der Mann, den du angerufen hast? 里，动词 anrufen 要求第四格（ich rufe ihn an），所以关系代词是 den，不是 dem。汉语说“给他打电话”，有个“给”，容易让人想到第三格，但 anrufen 要求的是第四格。每个德语动词要求什么格都得记住：folgen（跟随）和 begegnen（遇见）这样的动词要求第三格：der Mann, dem ich begegnet bin（我遇见的那个男人）。"
+        ],
+        "examples": [
+          {
+            "id": "b1-relative-dat-prep-1",
+            "text": "Das ist der Kollege, dem ich oft helfe.",
+            "translation": "这就是我经常帮助的那位同事。",
+            "focus": "dem",
+            "distractors": [
+              "den",
+              "der",
+              "denen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-dat-prep-2",
+            "text": "Die Kinder, denen wir Geschenke gegeben haben, waren glücklich.",
+            "translation": "我们送了礼物的那些孩子都很高兴。",
+            "focus": "denen",
+            "distractors": [
+              "den",
+              "die",
+              "dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-dat-prep-3",
+            "text": "Die Freundin, mit der ich in Urlaub fahre, heißt Petra.",
+            "translation": "和我一起去度假的那个朋友叫佩特拉。",
+            "focus": "mit der",
+            "distractors": [
+              "mit die",
+              "mit dem",
+              "mit den"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-dat-prep-4",
+            "text": "Das ist die Firma, bei der mein Bruder arbeitet.",
+            "translation": "这就是我哥哥工作的那家公司。",
+            "focus": "bei der",
+            "distractors": [
+              "bei die",
+              "bei dem",
+              "bei denen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-dat-prep-5",
+            "text": "Wie heißt das Restaurant, in dem wir letzte Woche gegessen haben?",
+            "translation": "我们上周吃饭的那家餐馆叫什么名字？",
+            "focus": "in dem",
+            "distractors": [
+              "in das",
+              "in den",
+              "in der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-relative-dat-prep-6",
+            "text": "Wie heißt der Mann, den du angerufen hast?",
+            "translation": "你给他打过电话的那个男人叫什么名字？",
+            "focus": "den",
+            "distractors": [
+              "dem",
+              "der",
+              "denen"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "der",
+          "die",
+          "das",
+          "mit",
+          "bei",
+          "in"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "现在时和过去时的被动态（wird gebaut, wurde gebaut）",
+      "lesson": {
+        "id": "b1-passive-present",
+        "level": "b1",
+        "title": "现在时和过去时的被动态：wird gebaut, wurde gebaut",
+        "summary": "被动态把重点放在动作上，而不是做动作的人。它由 werden 加过去分词构成：Das Haus wird gebaut（现在时），Das Haus wurde gebaut（过去时）。如果要说出施动者，用 von + 第三格。",
+        "pattern": [
+          "werden（现在时）+ ... + 过去分词：Die Schule wird gebaut.",
+          "wurde（过去时）+ ... + 过去分词：Die Schule wurde gebaut.",
+          "施动者：von + 第三格"
+        ],
+        "body": [
+          "当发生了什么比谁做的更重要时，就用被动态（Passiv）：Hier wird eine neue Schule gebaut（这里正在建一所新学校）。谁在建并不重要，或者不知道。德语用 werden 构成的被动态表示一个过程，由 werden 的变位形式加放在句末的过去分词（Partizip II）构成。现在时：ich werde, du wirst, er wird, wir werden, ihr werdet, sie werden + gebaut。过去时：ich wurde, du wurdest, er wurde, wir wurden, ihr wurdet, sie wurden + gebaut。和现在完成时一样，werden 在第二位，分词在句末。",
+          "主动句的第四格（宾格）宾语变成被动句的主语：Man liefert das Paket → Das Paket wird geliefert。所以动词要和新的主语一致：Die Briefe werden verteilt（复数）。如果要说出是谁做的，用 von + 第三格（与格），相当于汉语的“被……”或“由……”：Der Dieb wurde von der Polizei gefasst（小偷被警察抓住了）。实际上，德语被动句里常常不提施动者。",
+          "汉语表示被动常用“被”，但更多时候根本不标：“学校建好了”“信每天早上送”。德语却必须用 werden 标出来。另一个陷阱是 sein：Das Haus ist gebaut 表示动作结束后的状态（房子已经建好了），而过程是 wird gebaut。所以“房子正在建”是 wird gebaut，“房子是 1990 年建的”（一次事件）是 wurde gebaut，ist gebaut 只描述完成后的状态。还要记住，这里的 werden 不是“将要”的意思，而是被动态的助动词。被动态从来不用 haben。",
+          "对比例句 Der Arzt untersucht den Patienten 是主动句：做动作的 der Arzt 是主语，动词是普通的现在时，病人是第四格宾语。同样的情况用被动态说是 Der Patient wird untersucht。施动者已知而且重要时，德语用主动句更自然。"
+        ],
+        "examples": [
+          {
+            "id": "b1-passive-present-1",
+            "text": "Hier wird eine neue Schule gebaut.",
+            "translation": "这里正在建一所新学校。",
+            "focus": "wird",
+            "distractors": [
+              "werden",
+              "hat",
+              "wurden"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-passive-present-2",
+            "text": "Das Paket wurde gestern geliefert.",
+            "translation": "包裹昨天送到了。",
+            "focus": "wurde",
+            "distractors": [
+              "wird",
+              "wurden",
+              "hatte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-present-3",
+            "text": "Die Briefe werden jeden Morgen verteilt.",
+            "translation": "信件每天早上派送。",
+            "focus": "werden",
+            "distractors": [
+              "wird",
+              "wurde",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-present-4",
+            "text": "Der Dieb wurde von der Polizei gefasst.",
+            "translation": "小偷被警察抓住了。",
+            "focus": "von",
+            "distractors": [
+              "mit",
+              "bei",
+              "aus"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-passive-present-5",
+            "text": "Wann wurde das Rathaus gebaut?",
+            "translation": "市政厅是什么时候建的？",
+            "focus": "wurde",
+            "distractors": [
+              "hat",
+              "wurden",
+              "hatte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-present-6",
+            "text": "In Deutschland wird viel Brot gegessen.",
+            "translation": "在德国，人们吃很多面包。",
+            "focus": "wird",
+            "distractors": [
+              "werden",
+              "ist",
+              "hat"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-passive-present-7",
+            "text": "Der Arzt untersucht den Patienten.",
+            "translation": "医生正在给病人做检查。",
+            "focus": "untersucht",
+            "distractors": [
+              "wird untersucht",
+              "untersuchen",
+              "untersuchst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "werden",
+          "von"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "带情态动词的被动态和现在完成时的被动态（muss repariert werden, ist gebaut worden）",
+      "lesson": {
+        "id": "b1-passive-modal",
+        "level": "b1",
+        "title": "带情态动词的被动态和现在完成时的被动态：muss repariert werden, ist gebaut worden",
+        "summary": "带情态动词时，被动态是：情态动词 + 过去分词 + werden（muss repariert werden）。现在完成时的被动态是：sein + 过去分词 + worden（ist gebaut worden），worden 没有 ge-。",
+        "pattern": [
+          "情态动词 + ... + 过去分词 + werden",
+          "sein + ... + 过去分词 + worden",
+          "注意：worden（被动态）≠ geworden（成为）"
+        ],
+        "body": [
+          "被动态和情态动词（können, müssen, dürfen, sollen）一起用时，情态动词在第二位，随人称变位，被动不定式放在句末：过去分词 + werden。Das Auto muss repariert werden 意思是这辆车必须修理，也就是车该修了。Das Problem konnte schnell gelöst werden 意思是这个问题很快就得到了解决。在主句里，不定式 werden 总是在最后，分词紧挨在它前面。",
+          "被动态的现在完成时由助动词 sein、主要动词的过去分词和 worden 构成：Die Brücke ist 1990 gebaut worden（这座桥建于 1990 年）。worden 是 werden 的一个特殊过去分词，只用于被动态，没有 ge-。口语里常用这种结构讲过去；书面语里更常用过去时的被动态（wurde gebaut）。现在完成时的被动态总是用 sein，从不用 haben，因为 werden 的现在完成时是用 sein 构成的。",
+          "最容易错的是词序。汉语说“必须被修理”，“被”在动词前面；德语却把 werden 放在最后：muss repariert werden。现在完成时的句末也一样：gebaut worden，不是 worden gebaut。现在完成时的被动态也不能用 haben：“信已经寄出去了”是 Der Brief ist schon abgeschickt worden，不是 hat ... abgeschickt worden。",
+          "对比例句 Meine Schwester ist Ärztin geworden 里，werden 不是助动词，而是“成为”的意思。这时现在完成时用完整的过去分词 geworden，带 ge-。记住区别：Sie ist Ärztin geworden（她当上了医生），但 Das Haus ist gebaut worden（房子建好了）。"
+        ],
+        "examples": [
+          {
+            "id": "b1-passive-modal-1",
+            "text": "Das Auto muss repariert werden.",
+            "translation": "这辆车得修了。",
+            "focus": "werden",
+            "distractors": [
+              "worden",
+              "wird",
+              "wurde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-modal-2",
+            "text": "Die Rechnung muss bis Freitag bezahlt werden.",
+            "translation": "账单必须在周五之前付清。",
+            "focus": "bezahlt werden",
+            "distractors": [
+              "bezahlen werden",
+              "bezahlt worden",
+              "bezahlt wird"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-passive-modal-3",
+            "text": "Die Brücke ist 1990 gebaut worden.",
+            "translation": "这座桥建于 1990 年。",
+            "focus": "worden",
+            "distractors": [
+              "geworden",
+              "werden",
+              "wurde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-modal-4",
+            "text": "Der Brief ist schon abgeschickt worden.",
+            "translation": "信已经寄出去了。",
+            "focus": "ist",
+            "distractors": [
+              "hat",
+              "wird",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-modal-5",
+            "text": "Hier darf nicht geraucht werden.",
+            "translation": "这里禁止吸烟。",
+            "focus": "darf",
+            "distractors": [
+              "dürfen",
+              "darfst",
+              "dürft"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-modal-6",
+            "text": "Das Problem konnte schnell gelöst werden.",
+            "translation": "这个问题很快就得到了解决。",
+            "focus": "gelöst",
+            "distractors": [
+              "lösen",
+              "gelösen",
+              "löste"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-modal-7",
+            "text": "Meine Schwester ist Ärztin geworden.",
+            "translation": "我姐姐当上了医生。",
+            "focus": "geworden",
+            "distractors": [
+              "worden",
+              "werden",
+              "gewurden"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "werden",
+          "müssen",
+          "können",
+          "dürfen",
+          "sein"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "带 zu 的不定式（Ich habe keine Lust, ... zu ...；es ist wichtig, ... zu ...）",
+      "lesson": {
+        "id": "b1-zu-infinitive",
+        "level": "b1",
+        "title": "带 zu 的不定式：Ich habe keine Lust, ... zu ...",
+        "summary": "很多名词、形容词和动词（Lust haben, es ist wichtig, vergessen, versprechen）后面跟带 zu 的不定式，放在句末。可分动词的 zu 放在中间：abzuschließen。",
+        "pattern": [
+          "..., + ... + zu + 不定式",
+          "Ich habe keine Lust, heute zu kochen.",
+          "可分动词：ab + zu + schließen = abzuschließen"
+        ],
+        "body": [
+          "带 zu 的不定式是一种没有主语的简化从句，比如“我今天不想做饭”“多喝水很重要”。德语里 zu 紧挨在不定式前面，整个词组放在句末：Ich habe keine Lust, heute zu kochen。Es ist wichtig, genug Wasser zu trinken。其他成分（宾语、时间、地点）都放在 zu 前面。注意和汉语词序的区别：汉语说“喝足够的水”，动词在前，宾语在后；德语说 genug Wasser zu trinken，动词在最后。",
+          "带 zu 的不定式跟在这些词组后面：Lust haben, Zeit haben, keine Angst haben, es ist wichtig, es ist schwer, es macht Spaß，也跟在 vergessen, versuchen, versprechen, anfangen, aufhören, vorhaben, sich freuen 这样的动词后面。如果不定式依附于名词（Lust, Zeit），或者主句里用 es 预先引出（es ist wichtig, es macht Spaß），就必须加逗号；在普通动词（vergessen, versprechen）后面，逗号可加可不加，建议加上。可分动词的 zu 放在前缀和动词之间，连在一起写：abschließen → abzuschließen，anrufen → anzurufen，einkaufen → einzukaufen。",
+          "典型错误：漏掉 zu（Ich habe keine Lust kochen），用带人称词尾的动词（zu kochst），可分动词把 zu 分开写（zu abschließen）。汉语“我喜欢学德语”里两个动词直接连用，德语不能照搬：要说 Es macht mir Spaß, Deutsch zu lernen，或者用 gern：Ich lerne gern Deutsch。还要注意 zum：zum Lernen 是介词加名词，Lernen 要大写，它不是带 zu 的不定式。",
+          "对比例句 Ich muss heute lange arbeiten 里有情态动词。在情态动词（müssen, können, wollen, dürfen, sollen, möchten）和 werden 后面，不定式不带 zu。记住：Ich muss heute arbeiten，但 Ich habe keine Lust, heute zu arbeiten。"
+        ],
+        "examples": [
+          {
+            "id": "b1-zu-infinitive-1",
+            "text": "Ich habe keine Lust, heute zu kochen.",
+            "translation": "我今天不想做饭。",
+            "focus": "zu kochen",
+            "distractors": [
+              "kochen",
+              "zu kochst",
+              "zu gekocht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-zu-infinitive-2",
+            "text": "Es ist wichtig, genug Wasser zu trinken.",
+            "translation": "喝足够的水很重要。",
+            "focus": "zu trinken",
+            "distractors": [
+              "trinken",
+              "zu trinkt",
+              "zum trinken"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zu-infinitive-3",
+            "text": "Vergiss nicht, die Tür abzuschließen.",
+            "translation": "别忘了锁门。",
+            "focus": "abzuschließen",
+            "distractors": [
+              "zu abschließen",
+              "abschließen",
+              "abzuschließt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zu-infinitive-4",
+            "text": "Marko hat versprochen, morgen pünktlich zu kommen.",
+            "translation": "马尔科答应明天准时来。",
+            "focus": "zu kommen",
+            "distractors": [
+              "kommen",
+              "zu kommt",
+              "gekommen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-zu-infinitive-5",
+            "text": "Hast du Zeit, mir beim Umzug zu helfen?",
+            "translation": "你有时间帮我搬家吗？",
+            "focus": "zu helfen",
+            "distractors": [
+              "helfen",
+              "zu hilfst",
+              "zu geholfen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zu-infinitive-6",
+            "text": "Es macht mir Spaß, Deutsch zu lernen.",
+            "translation": "学德语让我觉得很有意思。",
+            "focus": "zu lernen",
+            "distractors": [
+              "lernen",
+              "zu lerne",
+              "zum lernen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-zu-infinitive-7",
+            "text": "Ich muss heute lange arbeiten.",
+            "translation": "我今天得工作到很晚。",
+            "focus": "arbeiten",
+            "distractors": [
+              "zu arbeiten",
+              "arbeite",
+              "gearbeitet"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "zu",
+          "Lust",
+          "wichtig",
+          "vergessen",
+          "versprechen"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "目的：um ... zu 和 damit",
+      "lesson": {
+        "id": "b1-um-zu-damit",
+        "level": "b1",
+        "title": "目的：um ... zu 和 damit",
+        "summary": "要说某人做某事的目的（“为了”“以便”“好让”），两部分主语相同时用 um ... zu + 不定式，主语不同时用 damit + 从句。",
+        "pattern": [
+          "..., um + ... + zu + 不定式",
+          "..., damit + 主语 + ... + 动词（放在句末）"
+        ],
+        "body": [
+          "说某人为什么、为了什么做某事，德语有两种办法。如果主句的主语也是要实现目的的人，就用 um ... zu 加不定式：Ich lerne Deutsch, um in Deutschland zu arbeiten（学德语的是我，将来在德国工作的也是我）。um 放在词组开头，zu 和不定式放在最后，其他成分都放在中间。可分动词的 zu 放在中间：um früh aufzustehen。",
+          "如果主语不同，就要用连词 damit 和一个完整的从句，动词放在句末：Ich spare Geld, damit meine Kinder studieren können（攒钱的是我，上大学的是我的孩子）。这相当于汉语的“好让”“以便”。主语相同时也可以用 damit（Ich lerne, damit ich die Prüfung bestehe），但这时 um ... zu 更简短，也更自然。",
+          "汉语一个“为了”两种情况都能用，所以要先看主语是否相同。典型错误是把“为了”直译成 für：für in Deutschland zu arbeiten 是错的；漏掉 um 也是错的（Ich lerne Deutsch, in Deutschland zu arbeiten）。für 只能放在名词或代词前面，不能放在不定式前面。还要注意：连词 damit（以便）把动词送到句末，副词 damit（用它，对此）则不会：Damit bin ich zufrieden（我对此很满意）。",
+          "对比例句 Ich brauche das Geld für eine neue Wohnung 里，目的用一个名词表达，而不是动词。这时不需要从句，只要介词 für + 第四格（宾格）就行。比较：für eine neue Wohnung，但 um eine neue Wohnung zu kaufen。"
+        ],
+        "examples": [
+          {
+            "id": "b1-um-zu-damit-1",
+            "text": "Ich lerne Deutsch, um in Deutschland zu arbeiten.",
+            "translation": "我学德语是为了在德国工作。",
+            "focus": "um",
+            "distractors": [
+              "damit",
+              "für",
+              "zu"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-um-zu-damit-2",
+            "text": "Ich spare Geld, damit meine Kinder studieren können.",
+            "translation": "我攒钱是为了让我的孩子能上大学。",
+            "focus": "damit",
+            "distractors": [
+              "um",
+              "für",
+              "zu"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-um-zu-damit-3",
+            "text": "Luka steht früh auf, um den Bus nicht zu verpassen.",
+            "translation": "卢卡起得很早，为的是不错过公交车。",
+            "focus": "um",
+            "distractors": [
+              "damit",
+              "dass",
+              "für"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-um-zu-damit-4",
+            "text": "Mach das Fenster auf, damit frische Luft hereinkommt.",
+            "translation": "把窗户打开，好让新鲜空气进来。",
+            "focus": "damit",
+            "distractors": [
+              "um",
+              "dafür",
+              "zu"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-um-zu-damit-5",
+            "text": "Wir fahren nach Split, um Freunde zu besuchen.",
+            "translation": "我们去斯普利特看朋友。",
+            "focus": "zu besuchen",
+            "distractors": [
+              "besuchen",
+              "zu besuchten",
+              "besuchen zu"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-um-zu-damit-6",
+            "text": "Ich erkläre es dir noch einmal, damit du es verstehst.",
+            "translation": "我再给你解释一遍，好让你明白。",
+            "focus": "damit",
+            "distractors": [
+              "um",
+              "zu",
+              "für"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-um-zu-damit-7",
+            "text": "Ich brauche das Geld für eine neue Wohnung.",
+            "translation": "这笔钱我需要用在新公寓上。",
+            "focus": "für",
+            "distractors": [
+              "um",
+              "damit",
+              "zu"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "um",
+          "zu",
+          "damit",
+          "für"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "obwohl（让步），对比 trotzdem",
+      "lesson": {
+        "id": "b1-obwohl",
+        "level": "b1",
+        "title": "obwohl（虽然）和 trotzdem（还是，尽管如此）",
+        "summary": "连词 obwohl（虽然，尽管）引导从句，动词放在句末。副词 trotzdem（还是，仍然）属于主句，放在句首时，动词紧跟在它后面。",
+        "pattern": [
+          "..., obwohl + 主语 + ... + 动词（放在句末）",
+          "Obwohl ..., 动词 + 主语 + ...",
+          "..., trotzdem + 动词 + 主语 + ..."
+        ],
+        "body": [
+          "obwohl 表示出乎意料的事，相当于汉语的“虽然”“尽管”：Er kommt zur Arbeit, obwohl er krank ist（他虽然病了，还是来上班）。obwohl 是从属连词，所以和 weil、dass 一样，动词放在句末。如果 obwohl 从句在前，它整个算作全句的第一位，所以主句以动词开头：Obwohl Ivana wenig Zeit hat, hilft sie uns。汉语说“虽然……，她还是帮我们”，主语在动词前面，所以中国学生常写成 sie hilft，但在德语里这是错的：动词必须留在第二位。",
+          "trotzdem 的意思是“还是”“仍然”“尽管如此”。它不是连词，而是副词，属于表达意外结果的主句。trotzdem 放在句首时，动词紧跟其后，主语放在动词后面：Es regnet. Trotzdem gehen wir spazieren。trotzdem 也可以放在句子中间：Wir gehen trotzdem spazieren。",
+          "对比例句用的是 trotzdem。同样的意思两种说法都可以：Obwohl es regnet, gehen wir spazieren 和 Es regnet, trotzdem gehen wir spazieren 意思相同。区别在语法上：obwohl 引出障碍（本该阻止这个动作的事），把动词送到句末；trotzdem 引出意外的结果，放在句首时要倒装（trotzdem lerne ich）。常见错误是 obwohl 后面倒装（obwohl ist er krank），或者 trotzdem 后面把动词放到句末。汉语“虽然……但是……”常常成对出现，但德语的 obwohl 从句后面不能再接 aber：不说 Obwohl es regnet, aber wir gehen spazieren。",
+          "还要注意几个看起来相似的连词：weil 和 denn 表示原因，不表示转折；aber 连接两个主句，不改变词序（Es regnet, aber wir gehen spazieren）。"
+        ],
+        "examples": [
+          {
+            "id": "b1-obwohl-1",
+            "text": "Obwohl es regnet, gehen wir spazieren.",
+            "translation": "虽然在下雨，我们还是去散步。",
+            "focus": "Obwohl",
+            "distractors": [
+              "Trotzdem",
+              "Denn",
+              "Aber"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-obwohl-2",
+            "text": "Er kommt zur Arbeit, obwohl er krank ist.",
+            "translation": "他虽然病了，还是来上班。",
+            "focus": "obwohl",
+            "distractors": [
+              "trotzdem",
+              "denn",
+              "aber"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-obwohl-3",
+            "text": "Obwohl Ivana wenig Zeit hat, hilft sie uns.",
+            "translation": "虽然伊万娜时间不多，她还是在帮我们。",
+            "focus": "hilft sie",
+            "distractors": [
+              "sie hilft",
+              "hilft",
+              "sie"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-obwohl-4",
+            "text": "Wir haben das Spiel verloren, obwohl wir gut gespielt haben.",
+            "translation": "虽然我们踢得很好，还是输了比赛。",
+            "focus": "obwohl",
+            "distractors": [
+              "trotzdem",
+              "denn",
+              "deshalb"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-obwohl-5",
+            "text": "Es regnet. Trotzdem gehen wir spazieren.",
+            "translation": "下雨了。我们还是去散步。",
+            "focus": "Trotzdem",
+            "distractors": [
+              "Obwohl",
+              "Weil",
+              "Denn"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-obwohl-6",
+            "text": "Ich bin müde, trotzdem lerne ich weiter.",
+            "translation": "我很累，但还是继续学习。",
+            "focus": "lerne ich",
+            "distractors": [
+              "ich lerne",
+              "lernen ich",
+              "lerne"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "obwohl",
+          "trotzdem"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "过去的 als 和 wenn（一次和多次）",
+      "lesson": {
+        "id": "b1-als-wenn-past",
+        "level": "b1",
+        "title": "过去的 als 和 wenn：一次还是多次",
+        "summary": "讲过去的事，汉语都说“……的时候”，德语却必须选择：过去的一次事件或一段时期用 als，过去反复发生的事用 wenn（immer wenn）。两者都把动词送到句末。",
+        "pattern": [
+          "Als + ... + 动词 + , + 动词 + 主语 ...（一次）",
+          "(Immer) wenn + ... + 动词 + , + 动词 + 主语 ...（多次）"
+        ],
+        "body": [
+          "汉语的“……的时候”在德语里有几种说法，要看时间和发生的次数。过去的一次事件，或者不会重复的一段时期，用 als：Als Petra gestern in Berlin ankam, regnete es。Als ich zehn Jahre alt war, zogen wir nach Zagreb。童年或者你十岁那一年，都只是一段时期，所以用 als：Als wir Kinder waren, spielten wir oft im Park。",
+          "如果动作在过去重复发生（每次，每当），就用 wenn，常和 immer 或 jedes Mal 连用：Immer wenn wir Oma besuchten, backte sie einen Kuchen。Er war immer nervös, wenn er eine Prüfung hatte。一个好办法：如果汉语能说“每当……”或“每次……”，就用 wenn。讲现在和将来时，不管发生一次还是多次，都用 wenn（关于 wenn 的那一课已经讲过）。als 和 wenn 都是从属连词：动词放在句末，从句在前时，主句以动词开头。",
+          "典型错误是过去的一次事件用了 wenn（Wenn ich in Berlin ankam），因为汉语两种情况都说“……的时候”。问问自己：这件事发生了一次还是多次？一次用 als，多次用 wenn。",
+          "对比例句 Weißt du, wann der Zug ankommt? 里用的是 wann。wann 是疑问词（什么时候？几点？），用于直接疑问句和间接疑问句，从不作时间连词。汉语里“什么时候”和“……的时候”本来就不同，可以借此来记：wann 是提问的“什么时候”，als 和 wenn 是连接句子的“……的时候”。"
+        ],
+        "examples": [
+          {
+            "id": "b1-als-wenn-past-1",
+            "text": "Als ich zehn Jahre alt war, zogen wir nach Zagreb.",
+            "translation": "我十岁那年，我们搬到了萨格勒布。",
+            "focus": "Als",
+            "distractors": [
+              "Wenn",
+              "Wann",
+              "Ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-als-wenn-past-2",
+            "text": "Immer wenn wir Oma besuchten, backte sie einen Kuchen.",
+            "translation": "每次我们去看奶奶，她都会烤一个蛋糕。",
+            "focus": "wenn",
+            "distractors": [
+              "als",
+              "wann",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-als-wenn-past-3",
+            "text": "Als Petra gestern in Berlin ankam, regnete es.",
+            "translation": "佩特拉昨天到柏林的时候，正在下雨。",
+            "focus": "Als",
+            "distractors": [
+              "Wenn",
+              "Wann",
+              "Ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-als-wenn-past-4",
+            "text": "Er war immer nervös, wenn er eine Prüfung hatte.",
+            "translation": "他每次有考试的时候都很紧张。",
+            "focus": "wenn",
+            "distractors": [
+              "als",
+              "wann",
+              "ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-als-wenn-past-5",
+            "text": "Als wir Kinder waren, spielten wir oft im Park.",
+            "translation": "我们小时候常在公园里玩。",
+            "focus": "Als",
+            "distractors": [
+              "Wenn",
+              "Wann",
+              "Ob"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-als-wenn-past-6",
+            "text": "Weißt du, wann der Zug ankommt?",
+            "translation": "你知道火车什么时候到吗？",
+            "focus": "wann",
+            "distractors": [
+              "wenn",
+              "als"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "als",
+          "wenn",
+          "wann",
+          "immer"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "时间从句：bevor, nachdem, während, seit(dem), bis",
+      "lesson": {
+        "id": "b1-bevor-nachdem",
+        "level": "b1",
+        "title": "时间从句：bevor, nachdem, während, seit(dem), bis",
+        "summary": "连词 bevor（在……之前）、nachdem（在……之后）、während（在……的时候）、seit 或 seitdem（自从）和 bis（直到）引导从句，动词放在句末。nachdem 后面用更早的时态：现在完成时或过去完成时。",
+        "pattern": [
+          "bevor / nachdem / während / seit(dem) / bis + ... + 动词（放在句末）",
+          "Nachdem + ... + 过去分词 + hatte/war, 动词 + 主语 ...",
+          "nachdem：主句现在时 → 现在完成时，主句过去时 → 过去完成时"
+        ],
+        "body": [
+          "这些连词说明一个动作和另一个动作在时间上的关系。bevor 表示“在……之前”：Bevor ich frühstücke, gehe ich joggen。nachdem 表示“在……之后”：Nachdem wir gegessen hatten, gingen wir spazieren。während 表示“在……的时候”，指两个动作同时进行：Während Ana kocht, deckt Jonas den Tisch。seit 或 seitdem 表示“自从”：Seit Lena in Wien wohnt, ist sie viel glücklicher。bis 表示“直到”：Warte hier, bis ich zurückkomme。它们都是从属连词：动词放在句末，从句在前时，主句以动词开头（deckt Jonas，不是 Jonas deckt）。还要注意位置：汉语的“之前”“之后”放在从句末尾，德语的连词却放在从句开头。",
+          "用 nachdem 时要注意时态。nachdem 的动作发生得更早，所以时态要再往过去退一步：主句是现在时，nachdem 从句用现在完成时（Nachdem ich gegessen habe, gehe ich）；主句是过去时或现在完成时，nachdem 从句用过去完成时（Nachdem wir gegessen hatten, gingen wir）。汉语只说“吃完饭以后”，动词不变，德语却必须这样调整时态。用 seit 时，如果情况现在还在持续，德语用现在时：Seit Lena in Wien wohnt（自从莱娜住在维也纳以来；她现在还住在那里，所以用现在时 wohnt，不用现在完成时）。",
+          "典型错误是混淆连词和介词，因为汉语都说“……之前”：“早饭之前”和“我吃早饭之前”。对比例句 Vor dem Frühstück gehe ich joggen 用的是介词 vor 加第三格（与格）名词，不是从句。bevor 是连词，后面跟带动词的从句；vor 是介词，后面跟名词。nachdem 和 nach（nach dem Essen）也是这样。während 既可以作连词，也可以作介词，作介词时要求第二格（属格）：während des Films。",
+          "还要记住：nachdem 后面从不用和主句相同的时态，而 bevor 后面的动词通常和主句动词的时态相同。"
+        ],
+        "examples": [
+          {
+            "id": "b1-bevor-nachdem-1",
+            "text": "Bevor ich frühstücke, gehe ich joggen.",
+            "translation": "吃早饭之前，我去慢跑。",
+            "focus": "Bevor",
+            "distractors": [
+              "Vor",
+              "Nach",
+              "Nachdem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-bevor-nachdem-2",
+            "text": "Nachdem wir gegessen hatten, gingen wir spazieren.",
+            "translation": "我们吃完饭以后，去散步了。",
+            "focus": "hatten",
+            "distractors": [
+              "haben",
+              "waren",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-bevor-nachdem-3",
+            "text": "Während Ana kocht, deckt Jonas den Tisch.",
+            "translation": "安娜做饭的时候，约纳斯在摆餐桌。",
+            "focus": "deckt Jonas",
+            "distractors": [
+              "Jonas deckt",
+              "deckt",
+              "Jonas"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-bevor-nachdem-4",
+            "text": "Seit Lena in Wien wohnt, ist sie viel glücklicher.",
+            "translation": "自从莱娜住在维也纳以来，她快乐多了。",
+            "focus": "Seit",
+            "distractors": [
+              "Vor",
+              "Bis",
+              "Nach"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-bevor-nachdem-5",
+            "text": "Warte hier, bis ich zurückkomme.",
+            "translation": "在这儿等着，等我回来。",
+            "focus": "bis",
+            "distractors": [
+              "seit",
+              "vor",
+              "um"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-bevor-nachdem-6",
+            "text": "Vor dem Frühstück gehe ich joggen.",
+            "translation": "我早饭前去慢跑。",
+            "focus": "Vor",
+            "distractors": [
+              "Bevor",
+              "Vorher",
+              "Nachdem"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "bevor",
+          "nachdem",
+          "während",
+          "seit",
+          "seitdem",
+          "bis",
+          "vor"
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "双部连词：sowohl ... als auch, weder ... noch, entweder ... oder, nicht nur ... sondern auch",
+      "lesson": {
+        "id": "b1-two-part-conjunctions",
+        "level": "b1",
+        "title": "双部连词：sowohl ... als auch, weder ... noch, entweder ... oder, nicht nur ... sondern auch",
+        "summary": "双部连词连接句子的两个部分：sowohl ... als auch（既……又……），weder ... noch（既不……也不……），entweder ... oder（要么……要么……），nicht nur ... sondern auch（不仅……而且……）。",
+        "pattern": [
+          "sowohl A als auch B / weder A noch B",
+          "entweder A oder B / nicht nur A, sondern auch B"
+        ],
+        "body": [
+          "双部连词强调两个部分之间的关系，和汉语成对的关联词很像。sowohl ... als auch 意思是“既……又……”：Ich spreche sowohl Kroatisch als auch Deutsch。weder ... noch 意思是“既不……也不……”，本身已经是否定，所以不再加 nicht 或 kein：Er trinkt weder Kaffee noch Tee。entweder ... oder 意思是“要么……要么……”，两者选一：Wir fahren entweder mit dem Zug oder mit dem Auto。nicht nur ... sondern auch 意思是“不仅……而且……”：Sie ist nicht nur klug, sondern auch sehr nett。sondern auch 前面必须加逗号。",
+          "这些连词大多连接句子成分（两个名词、两个形容词），这时不改变词序。entweder 连接两个完整的句子时，可以不占句子的位置，后面仍是主语加动词（Entweder du hilfst mir, oder ich mache es allein），也可以占第一位，动词紧跟其后（Entweder hilfst du mir, oder ...）。oder 和 und、aber 一样，总是不占句子的位置，不改变词序。",
+          "中国学生常犯两个错误。一是把“既……又……”说成 sowohl ... und：后半部分是 als auch。二是把“不仅……而且……”里的“而且”译成 aber auch：nicht nur 后面要用 sondern auch，因为 sondern 是跟在否定后面的“而是”。还要注意，汉语“既不……也不……”里两半各有一个“不”，德语的 weder 和 noch 本身就带否定，句子里不能再加 nicht。",
+          "对比例句 Ich komme nicht heute, sondern morgen 里只有 sondern。nicht ... sondern 表示纠正：不是今天，而是明天，只有一件事是真的。nicht nur ... sondern auch 表示补充：两件事都是真的。所以对比例句里不能用 sondern auch。"
+        ],
+        "examples": [
+          {
+            "id": "b1-two-part-conjunctions-1",
+            "text": "Ich spreche sowohl Kroatisch als auch Deutsch.",
+            "translation": "我既会说克罗地亚语，也会说德语。",
+            "focus": "als auch",
+            "distractors": [
+              "und auch",
+              "noch",
+              "oder"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-two-part-conjunctions-2",
+            "text": "Er trinkt weder Kaffee noch Tee.",
+            "translation": "他既不喝咖啡，也不喝茶。",
+            "focus": "noch",
+            "distractors": [
+              "oder",
+              "und",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-two-part-conjunctions-3",
+            "text": "Wir fahren entweder mit dem Zug oder mit dem Auto.",
+            "translation": "我们要么坐火车去，要么开车去。",
+            "focus": "oder",
+            "distractors": [
+              "noch",
+              "als auch",
+              "und"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-two-part-conjunctions-4",
+            "text": "Sie ist nicht nur klug, sondern auch sehr nett.",
+            "translation": "她不仅聪明，而且人很好。",
+            "focus": "sondern auch",
+            "distractors": [
+              "aber auch",
+              "als auch",
+              "oder auch"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-two-part-conjunctions-5",
+            "text": "Entweder du hilfst mir, oder ich mache es allein.",
+            "translation": "要么你帮我，要么我自己做。",
+            "focus": "oder",
+            "distractors": [
+              "noch",
+              "sondern",
+              "als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-two-part-conjunctions-6",
+            "text": "Ich komme nicht heute, sondern morgen.",
+            "translation": "我不是今天来，而是明天来。",
+            "focus": "sondern",
+            "distractors": [
+              "aber",
+              "sondern auch",
+              "oder"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "sowohl",
+          "als",
+          "weder",
+          "noch",
+          "entweder",
+          "oder",
+          "sondern",
+          "auch"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "第二格（des Mannes, der Frau）以及 wegen, trotz, während",
+      "lesson": {
+        "id": "b1-genitive",
+        "level": "b1",
+        "title": "第二格：des Mannes, der Frau；wegen, trotz, während",
+        "summary": "第二格（属格）表示所属关系（das Auto meines Vaters），也用在介词 wegen、trotz 和 während 后面。阳性和中性：des / eines + 名词加 -s 或 -es；阴性和复数：der。",
+        "pattern": [
+          "阳性/中性：des / eines / meines + 名词-(e)s",
+          "阴性/复数：der / meiner + 名词（阴性也用 einer）",
+          "wegen / trotz / während + 第二格"
+        ],
+        "body": [
+          "第二格（属格）回答 wessen?（谁的？）这个问题，表示某物属于谁。它通常放在所修饰的名词后面：das Auto meines Vaters（我父亲的车），die Farbe der Tür（门的颜色），das Ende des Tages（一天的结束）。汉语正好相反，所有者在“的”前面，东西在后面，所以不能照着汉语的顺序说：“我父亲的车”是 das Auto meines Vaters。只有人名放在前面，加 -s，通常不加撇号：Annas Auto（安娜的车）；以 -s、-x 或 -z 结尾的人名只加撇号：Hans' Auto。口语里表示所属的第二格常被 von + 第三格（与格）代替，但书面语里第二格是标准用法。",
+          "形式：阳性和中性的冠词是 des（eines, meines, keines），名词加 -s 或 -es。单音节名词以及以 -s、-ß、-z 结尾的名词通常加 -es（des Mannes, des Tages, des Hauses），较长的名词加 -s（des Vaters, des Lehrers）。像 der Kollege 或 der Student 这样变格的名词（弱变化名词）加 -n 或 -en：des Kollegen, des Studenten。阴性和复数的冠词是 der（meiner；阴性还有 einer），名词不变：der Frau, der Pause, der Kinder。注意：阴性第二格的 der 和阳性第一格（主格）的 der 一模一样。",
+          "介词 wegen（因为）、trotz（尽管）和 während（在……期间）要求第二格：Wegen des Regens bleiben wir zu Hause。Trotz der Kälte gingen die Kinder schwimmen。Während der Pause trinke ich einen Kaffee。口语里也能听到 wegen dem Regen，但写作和考试时要用第二格。注意区别：trotz 是介词，后面跟名词；obwohl 是连词，后面跟从句。汉语的“尽管”后面既可以跟名词，也可以跟句子，德语却要分开：trotz der Kälte（尽管寒冷），obwohl es kalt war（尽管天很冷）。",
+          "对比例句 Das ist das Fahrrad von meinem Bruder 用 von 加第三格表示所属，这是日常德语里大多数人的说法。两种形式都对，但不能混用：要么 von meinem Bruder，要么 meines Bruders，绝不能说 von meines Bruders。"
+        ],
+        "examples": [
+          {
+            "id": "b1-genitive-1",
+            "text": "Das ist das Auto meines Vaters.",
+            "translation": "这是我父亲的车。",
+            "focus": "meines Vaters",
+            "distractors": [
+              "meinem Vater",
+              "meines Vater",
+              "meiner Vaters"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-genitive-2",
+            "text": "Die Farbe der Tür gefällt mir nicht.",
+            "translation": "我不喜欢这扇门的颜色。",
+            "focus": "der Tür",
+            "distractors": [
+              "die Tür",
+              "des Türs",
+              "dem Tür"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-genitive-3",
+            "text": "Wegen des Regens bleiben wir zu Hause.",
+            "translation": "因为下雨，我们待在家里。",
+            "focus": "des Regens",
+            "distractors": [
+              "der Regen",
+              "des Regen",
+              "dem Regens"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-genitive-4",
+            "text": "Trotz der Kälte gingen die Kinder schwimmen.",
+            "translation": "尽管天很冷，孩子们还是去游泳了。",
+            "focus": "Trotz",
+            "distractors": [
+              "Obwohl",
+              "Trotzdem",
+              "Weil"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-genitive-5",
+            "text": "Während der Pause trinke ich einen Kaffee.",
+            "translation": "休息的时候我喝杯咖啡。",
+            "focus": "der Pause",
+            "distractors": [
+              "die Pause",
+              "des Pause",
+              "dem Pause"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-genitive-6",
+            "text": "Am Ende des Tages war Ivana sehr müde.",
+            "translation": "一天结束时，伊万娜非常累。",
+            "focus": "des Tages",
+            "distractors": [
+              "der Tag",
+              "dem Tag",
+              "des Tag"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-genitive-7",
+            "text": "Das ist das Fahrrad von meinem Bruder.",
+            "translation": "这是我哥哥的自行车。",
+            "focus": "von meinem Bruder",
+            "distractors": [
+              "von meines Bruders",
+              "von mein Bruder",
+              "von meinen Bruder"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "der",
+          "wegen",
+          "trotz",
+          "während",
+          "von"
+        ]
+      }
+    }
+  ]
+}

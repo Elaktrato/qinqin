@@ -221,6 +221,9 @@ type Lang struct {
 	Budget *Budget
 	// Cache, when set, memoises the request's store reads (NewCache).
 	Cache *Cache
+	// StartKnown: SentenceStart says whether the text at the offset starts a sentence (Parts looks a word up out of
+	// its text); otherwise the text before the offset tells (atSentenceStart).
+	StartKnown, SentenceStart bool
 }
 
 // LangOf takes the pack and rule table of language now.

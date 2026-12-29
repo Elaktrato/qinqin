@@ -1,0 +1,1507 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Past continuous : I was working",
+      "lesson": {
+        "id": "a2-past-continuous",
+        "level": "a2",
+        "title": "Le past continuous : I was working",
+        "summary": "Le past continuous (was/were + -ing) décrit une action en cours à un moment du passé : At eight I was having dinner. Avec le prétérit, il montre une interruption : I was cooking when the phone rang.",
+        "pattern": [
+          "I / he / she / it was + -ing ; you / we / they were + -ing",
+          "négation : wasn't / weren't + -ing ; question : Was she working? Were you sleeping?",
+          "I was cooking (arrière-plan) when the phone rang (événement bref)."
+        ],
+        "body": [
+          "Le past continuous (le passé progressif) se forme avec was ou were et la forme en -ing du verbe : I was working (j’étais en train de travailler), they were sleeping (ils dormaient). Was s’emploie avec I, he, she et it, were avec you, we et they. La négation est wasn't ou weren't : I wasn't listening (je n’écoutais pas). Dans la question, le sujet et was/were changent de place : What were you doing at ten last night? (Qu’est-ce que tu faisais hier soir à dix heures ?). Cette forme correspond souvent à l’imparfait français ou à « être en train de » : At eight o'clock I was having dinner (À huit heures, j’étais en train de dîner). En revanche, I had dinner at eight (j’ai dîné à huit heures) dit que le repas a commencé à huit heures.",
+          "On rencontre très souvent le past continuous avec le prétérit (le past simple : I cooked, the phone rang). L’action plus longue, déjà en cours, est au past continuous ; l’événement bref qui l’interrompt est au prétérit : I was cooking when the phone rang (Je faisais la cuisine quand le téléphone a sonné). C’est le même partage qu’entre l’imparfait et le passé composé en français. Retenez : après when (quand), on trouve souvent l’événement bref au prétérit, après while (pendant que) l’action longue au past continuous : While we were walking home, it started to rain (Pendant que nous rentrions à pied, il s’est mis à pleuvoir).",
+          "Attention : l’imparfait français ne se traduit pas toujours par le past continuous. Pour une habitude du passé, l’anglais emploie le prétérit : I played tennis on Saturdays (je jouais au tennis le samedi). Dans un récit, le past continuous peint l’arrière-plan, le décor, avant le début de l’action : The sun was shining and the children were playing in the garden (Le soleil brillait et les enfants jouaient dans le jardin). Ensuite, l’histoire continue au prétérit : Suddenly a dog ran into the garden (Soudain, un chien est entré en courant dans le jardin). Les verbes d’état comme know (savoir), like (aimer bien) ou want (vouloir) ne se mettent normalement pas à la forme en -ing : I knew the answer (je connaissais la réponse), et non I was knowing the answer."
+        ],
+        "examples": [
+          {
+            "id": "a2-past-continuous-1",
+            "text": "At eight o'clock I was having dinner with my family.",
+            "translation": "À huit heures, j’étais en train de dîner avec ma famille.",
+            "focus": "was having",
+            "distractors": [
+              "were having",
+              "was have",
+              "am having"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-past-continuous-2",
+            "text": "I was cooking when the phone rang.",
+            "translation": "J’étais en train de faire la cuisine quand le téléphone a sonné.",
+            "focus": "rang",
+            "distractors": [
+              "ringed",
+              "rings",
+              "has rung"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-past-continuous-3",
+            "text": "While we were walking home, it started to rain.",
+            "translation": "Pendant que nous rentrions à pied, il s’est mis à pleuvoir.",
+            "focus": "were walking",
+            "distractors": [
+              "was walking",
+              "are walking",
+              "have walked"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-past-continuous-4",
+            "text": "What were you doing at ten last night?",
+            "translation": "Qu’est-ce que tu faisais hier soir à dix heures ?",
+            "focus": "were you doing",
+            "distractors": [
+              "was you doing",
+              "you were doing",
+              "are you doing"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-past-continuous-5",
+            "text": "Sorry, I wasn't listening. Can you say that again?",
+            "translation": "Pardon, je n’écoutais pas. Tu peux répéter ?",
+            "focus": "wasn't listening",
+            "distractors": [
+              "weren't listening",
+              "wasn't listen",
+              "not was listening"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-past-continuous-6",
+            "text": "The sun was shining and the children were playing in the garden.",
+            "translation": "Le soleil brillait et les enfants jouaient dans le jardin.",
+            "focus": "were playing",
+            "distractors": [
+              "was playing",
+              "were play",
+              "are playing"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-past-continuous-7",
+            "text": "Were you working yesterday afternoon?",
+            "translation": "Tu travaillais hier après-midi ?",
+            "focus": "Were",
+            "distractors": [
+              "Was",
+              "Did",
+              "Are"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "be",
+          "while",
+          "when"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Present perfect : I have seen",
+      "lesson": {
+        "id": "a2-present-perfect",
+        "level": "a2",
+        "title": "Le present perfect : I have seen",
+        "summary": "Le present perfect (have/has + participe passé) dit ce que vous avez déjà vécu, sans date précise : Have you ever been to Scotland? I've never eaten sushi. Avec les participes irréguliers les plus fréquents et la différence entre been et gone.",
+        "pattern": [
+          "I / you / we / they have ('ve) + participe passé ; he / she / it has ('s) + participe passé",
+          "Have you ever been to ...? I've never eaten ... She hasn't seen it.",
+          "He's been to Spain (il y est allé, il est revenu) / He's gone to Spain (il est parti, il y est encore)"
+        ],
+        "body": [
+          "Le present perfect se forme avec have ou has et le participe passé (la troisième forme du verbe) : I have seen (j’ai vu), she has worked (elle a travaillé). Has s’emploie avec he, she et it, have avec toutes les autres personnes. À l’oral, on contracte presque toujours : I've, you've, we've, they've, he's, she's, it's ; à la négation, haven't et hasn't : I haven't done my homework (Je n’ai pas fait mes devoirs). Attention : he's peut vouloir dire he is ou he has ; le verbe qui suit vous l’indique : he's working (il est en train de travailler), he's worked (il a travaillé). Contrairement au français, il n’y a qu’un seul auxiliaire : même avec les verbes de mouvement, on dit have, jamais be : She has arrived (elle est arrivée), et non she is arrived.",
+          "Les verbes réguliers forment le participe en -ed, comme le prétérit : work, worked ; play, played. Les verbes irréguliers les plus fréquents s’apprennent par cœur, avec leurs trois formes : be, was/were, been (être) ; do, did, done (faire) ; see, saw, seen (voir) ; go, went, gone (aller) ; make, made, made (faire, fabriquer) ; write, wrote, written (écrire) ; eat, ate, eaten (manger). Une erreur typique consiste à prendre la deuxième forme : I've never ate sushi est faux, il faut dire I've never eaten sushi (Je n’ai jamais mangé de sushis).",
+          "Le present perfect sert à parler des expériences de votre vie jusqu’à maintenant, quand le moment exact n’a pas d’importance. Il va bien avec ever (déjà, un jour) dans les questions et never (jamais) : Have you ever been to Scotland? (Tu es déjà allé en Écosse ?) We've seen that film three times (Nous avons vu ce film trois fois). Il ressemble au passé composé, mais dès que vous donnez un moment terminé comme yesterday ou last year, il faut le prétérit ; c’est le sujet de la leçon suivante.",
+          "Pour go, le present perfect offre deux possibilités de sens différent : gone et been, le participe de be. Been signifie que quelqu’un est allé quelque part et en est revenu : She's been to Spain (Elle est déjà allée en Espagne). Gone signifie que la personne est partie et s’y trouve encore : She's gone to Spain. She'll be back next week (Elle est partie en Espagne. Elle rentre la semaine prochaine). C’est pourquoi on demande Have you ever been to ...? pour parler de voyages, et pas gone."
+        ],
+        "examples": [
+          {
+            "id": "a2-present-perfect-1",
+            "text": "Have you ever been to Scotland?",
+            "translation": "Tu es déjà allé en Écosse ?",
+            "focus": "been",
+            "distractors": [
+              "was",
+              "go",
+              "went"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-present-perfect-2",
+            "text": "I've never eaten sushi.",
+            "translation": "Je n’ai jamais mangé de sushis.",
+            "focus": "eaten",
+            "distractors": [
+              "ate",
+              "eat",
+              "eated"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-present-perfect-3",
+            "text": "She's gone to Spain. She'll be back next week.",
+            "translation": "Elle est partie en Espagne. Elle rentre la semaine prochaine.",
+            "focus": "gone",
+            "distractors": [
+              "been",
+              "went",
+              "go"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-present-perfect-4",
+            "text": "We've seen that film three times.",
+            "translation": "Nous avons vu ce film trois fois.",
+            "focus": "seen",
+            "distractors": [
+              "saw",
+              "see",
+              "seed"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-present-perfect-5",
+            "text": "My brother has written two books.",
+            "translation": "Mon frère a écrit deux livres.",
+            "focus": "has written",
+            "distractors": [
+              "have written",
+              "has wrote",
+              "is written"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-present-perfect-6",
+            "text": "I haven't done my homework.",
+            "translation": "Je n’ai pas fait mes devoirs.",
+            "focus": "haven't done",
+            "distractors": [
+              "haven't did",
+              "hasn't done",
+              "don't have done"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-present-perfect-7",
+            "text": "They've made a cake for your birthday.",
+            "translation": "Ils ont fait un gâteau pour ton anniversaire.",
+            "focus": "made",
+            "distractors": [
+              "maked",
+              "make",
+              "makes"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "have",
+          "ever",
+          "never",
+          "be",
+          "go"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "I have seen ou I saw ?",
+      "lesson": {
+        "id": "a2-perfect-or-past",
+        "level": "a2",
+        "title": "I have seen ou I saw ? Present perfect ou prétérit",
+        "summary": "Le present perfect relie le passé au présent et ne donne pas de moment terminé (Have you ever met ...? So far we have had three tests). Avec un moment terminé ou dans une question avec when, on emploie le prétérit : I saw Anna yesterday. When did you arrive?",
+        "pattern": [
+          "pas de moment terminé, lien avec maintenant : Have you ever ...? I've lost my keys. so far this term",
+          "moment terminé : I saw it yesterday / last week / in 2019 / two days ago. When did you ...?",
+          "et non : I have seen him yesterday."
+        ],
+        "body": [
+          "En français, on dit tout naturellement « J’ai vu Anna hier », au passé composé. Le present perfect anglais lui ressemble, I have seen, mais il fonctionne autrement : il ne peut pas s’employer avec un moment terminé, révolu. I have seen Anna yesterday est faux. Dès que vous dites quand c’était, avec yesterday (hier), last week (la semaine dernière), in 2019 (en 2019), two days ago (il y a deux jours) ou at the weekend (le week-end, s’il est passé), il faut le prétérit : I saw Anna yesterday (J’ai vu Anna hier). Il en va de même pour les questions avec when (quand), qui demandent un moment terminé : When did you arrive? (Quand es-tu arrivé ?), et non When have you arrived?",
+          "Vous employez le present perfect quand le passé a un lien avec maintenant et qu’aucun moment terminé n’est donné. Ce sont les expériences de la vie jusqu’à aujourd’hui : Have you ever met a famous person? (Tu as déjà rencontré une personne célèbre ?). Ce sont des résultats qui comptent encore : I've lost my keys (J’ai perdu mes clés, et je ne les ai toujours pas retrouvées). Et ce sont des périodes qui ne sont pas encore finies, comme today (aujourd’hui), this week (cette semaine) ou so far (jusqu’à présent) : So far we have had three tests this term (Jusqu’à présent, nous avons eu trois contrôles ce trimestre).",
+          "Le prétérit s’emploie aussi pour les histoires terminées et pour les personnes et les choses qui n’existent plus : Shakespeare wrote Hamlet (Shakespeare a écrit Hamlet), car sa vie est finie. Souvent, une conversation commence au present perfect et passe au prétérit dès qu’on donne des détails : Have you ever been to Paris? Yes, we went there last summer (Vous êtes déjà allés à Paris ? Oui, nous y sommes allés l’été dernier). Demandez-vous donc : est-ce que je dis quand c’était, ou l’affaire est-elle close ? Alors, prétérit. Est-ce qu’il s’agit de « jusqu’à maintenant » ? Alors, present perfect."
+        ],
+        "examples": [
+          {
+            "id": "a2-perfect-or-past-1",
+            "text": "I saw Anna yesterday.",
+            "translation": "J’ai vu Anna hier.",
+            "focus": "saw",
+            "distractors": [
+              "have seen",
+              "see",
+              "am seeing"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfect-or-past-2",
+            "text": "When did you arrive?",
+            "translation": "Quand es-tu arrivé ?",
+            "focus": "did you arrive",
+            "distractors": [
+              "have you arrived",
+              "you arrived",
+              "did you arrived"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfect-or-past-3",
+            "text": "Have you ever met a famous person?",
+            "translation": "Tu as déjà rencontré une personne célèbre ?",
+            "focus": "Have",
+            "distractors": [
+              "Do",
+              "Are",
+              "Has"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfect-or-past-4",
+            "text": "We went to Paris last summer.",
+            "translation": "Nous sommes allés à Paris l’été dernier.",
+            "focus": "went",
+            "distractors": [
+              "have gone",
+              "have been",
+              "go"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfect-or-past-5",
+            "text": "Shakespeare wrote Hamlet.",
+            "translation": "Shakespeare a écrit Hamlet.",
+            "focus": "wrote",
+            "distractors": [
+              "has written",
+              "has wrote",
+              "was write"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfect-or-past-6",
+            "text": "So far we have had three tests this term.",
+            "translation": "Jusqu’à présent, nous avons eu trois contrôles ce trimestre.",
+            "focus": "have had",
+            "distractors": [
+              "had",
+              "were having",
+              "has had"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfect-or-past-7",
+            "text": "Did you see the match last night?",
+            "translation": "Tu as vu le match hier soir ?",
+            "focus": "Did",
+            "distractors": [
+              "Have",
+              "Do",
+              "Has"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "yesterday",
+          "when",
+          "ever",
+          "last"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "just, already et yet",
+      "lesson": {
+        "id": "a2-just-already-yet",
+        "level": "a2",
+        "title": "just, already et yet avec le present perfect",
+        "summary": "En anglais britannique, just (venir de), already (déjà) et yet (déjà, pas encore) vont avec le present perfect. Just et already se placent en général devant le participe, yet en fin de phrase dans les questions et les négations : Have you eaten yet? I haven't finished yet. I still haven't ...",
+        "pattern": [
+          "I've just arrived. We've already booked. (entre have et le participe)",
+          "Have you eaten yet? I haven't finished yet. (yet à la fin)",
+          "I still haven't found it. (still devant haven't)"
+        ],
+        "body": [
+          "En anglais britannique, just, already et yet s’emploient avec le present perfect, parce qu’il s’agit de ce qui s’est passé, ou pas, jusqu’à maintenant. Just correspond à « venir de », il y a très peu de temps : I've just arrived at the station (Je viens d’arriver à la gare). Notez que le français emploie le présent (je viens de), l’anglais le present perfect. Already signifie « déjà », plus tôt que prévu : We've already booked the tickets (Nous avons déjà réservé les billets). Les deux se placent en général entre have/has et le participe ; already se trouve aussi en fin de phrase : I've done it already (Je l’ai déjà fait). En anglais américain, on entend souvent le prétérit ici, I just arrived, did you eat yet? ; en anglais britannique, le present perfect est la norme.",
+          "Yet s’emploie dans les questions et les négations, à la fin de la phrase. Dans une question, il veut dire « déjà » : Have you eaten yet? (Tu as déjà mangé ?). Dans une négation, avec haven't, il veut dire « pas encore » : I haven't finished yet (Je n’ai pas encore fini). Voici un piège typique : le « déjà » d’une question française se dit normalement yet, et non already. Already dans une question exprime la surprise : Have you already finished? That was quick! (Tu as déjà fini ? C’était rapide !).",
+          "Still (toujours) se place devant haven't ou hasn't dans la négation et souligne que la chose aurait dû arriver depuis longtemps : I still haven't found my passport (Je n’ai toujours pas retrouvé mon passeport). Comparez : I haven't found it yet est neutre (pas encore), I still haven't found it a un ton impatient ou inquiet. Dans les réponses aussi, yet se met à la fin : Is Tom here? No, he hasn't arrived yet (Tom est là ? Non, il n’est pas encore arrivé)."
+        ],
+        "examples": [
+          {
+            "id": "a2-just-already-yet-1",
+            "text": "I've just arrived at the station.",
+            "translation": "Je viens d’arriver à la gare.",
+            "focus": "just",
+            "distractors": [
+              "yet",
+              "still",
+              "ever"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-just-already-yet-2",
+            "text": "Have you eaten yet?",
+            "translation": "Tu as déjà mangé ?",
+            "focus": "yet",
+            "distractors": [
+              "still",
+              "ever"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-just-already-yet-3",
+            "text": "I haven't finished yet.",
+            "translation": "Je n’ai pas encore fini.",
+            "focus": "yet",
+            "distractors": [
+              "already",
+              "still",
+              "since"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-just-already-yet-4",
+            "text": "We've already booked the tickets.",
+            "translation": "Nous avons déjà réservé les billets.",
+            "focus": "already",
+            "distractors": [
+              "yet",
+              "still",
+              "ever"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-just-already-yet-5",
+            "text": "I still haven't found my passport.",
+            "translation": "Je n’ai toujours pas retrouvé mon passeport.",
+            "focus": "still",
+            "distractors": [
+              "yet",
+              "already",
+              "since"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-just-already-yet-6",
+            "text": "Is Tom here? No, he hasn't arrived yet.",
+            "translation": "Tom est là ? Non, il n’est pas encore arrivé.",
+            "focus": "hasn't arrived",
+            "distractors": [
+              "has arrived",
+              "hasn't arrive",
+              "isn't arrived"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-just-already-yet-7",
+            "text": "Have you already finished? That was quick!",
+            "translation": "Tu as déjà fini ? C’était rapide !",
+            "focus": "already",
+            "distractors": [
+              "yet",
+              "still"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "just",
+          "already",
+          "yet",
+          "still"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "for, since et How long have you...?",
+      "lesson": {
+        "id": "a2-for-since",
+        "level": "a2",
+        "title": "for, since et How long have you ... ?",
+        "summary": "Pour ce qui a commencé dans le passé et dure encore, l’anglais emploie le present perfect, et non le présent comme le français : I've lived here for three years / since 2021. For précède une durée, since un point de départ ; ago dit quand une chose s’est passée.",
+        "pattern": [
+          "I've lived here for three years. (for + durée)",
+          "I've lived here since 2021 / since I was a child. (since + point de départ)",
+          "How long have you known her? / I met him ten years ago. (prétérit)"
+        ],
+        "body": [
+          "En français, on dit « J’habite ici depuis trois ans », au présent. En anglais, c’est impossible : I live here since three years est faux. Pour un état qui a commencé dans le passé et qui dure encore, il faut le present perfect : I've lived here for three years (J’habite ici depuis trois ans). Le présent I live here dit seulement où vous habitez maintenant ; en anglais, c’est le temps du verbe qui exprime le lien entre le passé et le présent. C’est l’une des erreurs les plus fréquentes des francophones.",
+          "Le français « depuis » a deux équivalents anglais. For précède une durée : for three years (depuis trois ans), for two weeks (depuis deux semaines), for ages (depuis une éternité). Since précède le moment où cela a commencé : since 2021 (depuis 2021), since Monday (depuis lundi), since last June (depuis juin dernier), since I was a child (depuis que je suis enfant). Attention : après since, le verbe est au prétérit, since I was a child, alors que le français dit « depuis que je suis enfant » au présent ; since I am a child est faux. Demandez-vous : combien de temps ? Alors for. Depuis quand ? Alors since. Et « pendant trois ans » se dit aussi for three years, et non during three years : during s’emploie devant un nom d’événement ou de période (during the summer, pendant l’été). La question sur la durée est How long have you ...? : How long have you known her? (Depuis combien de temps la connais-tu ?), et non How long do you know her?",
+          "Ago est différent : il se place après une durée et dit quand une chose terminée s’est passée, en comptant à partir d’aujourd’hui. C’est le « il y a » de « il y a dix ans », et il va donc avec le prétérit : I met him ten years ago (Je l’ai rencontré il y a dix ans). Comparez : I've known him for ten years (Je le connais depuis dix ans) décrit l’état jusqu’à aujourd’hui ; I met him ten years ago donne le moment où tout a commencé. For fonctionne aussi à la négation : I haven't seen Mark for ages (Ça fait une éternité que je n’ai pas vu Mark)."
+        ],
+        "examples": [
+          {
+            "id": "a2-for-since-1",
+            "text": "I've lived here for three years.",
+            "translation": "J’habite ici depuis trois ans.",
+            "focus": "for",
+            "distractors": [
+              "since",
+              "during",
+              "ago"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-for-since-2",
+            "text": "She's worked at the hospital since 2021.",
+            "translation": "Elle travaille à l’hôpital depuis 2021.",
+            "focus": "since",
+            "distractors": [
+              "for",
+              "from",
+              "ago"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-for-since-3",
+            "text": "How long have you known her?",
+            "translation": "Depuis combien de temps la connais-tu ?",
+            "focus": "have you known",
+            "distractors": [
+              "do you know",
+              "are you knowing",
+              "you have known"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-for-since-4",
+            "text": "They have had their dog since Christmas.",
+            "translation": "Ils ont leur chien depuis Noël.",
+            "focus": "have had",
+            "distractors": [
+              "have",
+              "are having",
+              "had"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-for-since-5",
+            "text": "I met him ten years ago.",
+            "translation": "Je l’ai rencontré il y a dix ans.",
+            "focus": "ago",
+            "distractors": [
+              "for",
+              "since"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-for-since-6",
+            "text": "I haven't seen Mark for ages.",
+            "translation": "Ça fait une éternité que je n’ai pas vu Mark.",
+            "focus": "for",
+            "distractors": [
+              "since",
+              "ago",
+              "during"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-for-since-7",
+            "text": "I've lived in London since I was a child.",
+            "translation": "J’habite à Londres depuis que je suis enfant.",
+            "focus": "I've lived",
+            "distractors": [
+              "I live",
+              "I'm living",
+              "I lived"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "for",
+          "since",
+          "ago",
+          "long"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "going to : projets et prévisions",
+      "lesson": {
+        "id": "a2-going-to",
+        "level": "a2",
+        "title": "going to : projets et prévisions",
+        "summary": "Be going to + base verbale dit ce que vous avez déjà prévu de faire (I'm going to study medicine) et annonce ce qu’on voit déjà venir (Look at those clouds, it's going to rain). Going to go est correct ; gonna ne s’entend qu’à l’oral.",
+        "pattern": [
+          "am / is / are + going to + base verbale : I'm going to study medicine.",
+          "négation : I'm not / she isn't / we aren't going to ... ; question : Are you going to ...?",
+          "Look at those clouds. It's going to rain."
+        ],
+        "body": [
+          "Going to se forme avec la forme de be qui convient (am, is, are), going to et la base verbale (l’infinitif sans to) : I'm going to study medicine (Je vais faire des études de médecine). C’est très proche du futur proche français, aller + infinitif. À la négation : We aren't going to move house this year (Nous n’allons pas déménager cette année) ; à la question : Are you going to watch the match tonight? (Tu vas regarder le match ce soir ?). Après to, on met toujours la base verbale, jamais la forme en -ing : going to study, et non going to studying. Et be ne doit pas manquer : I'm going to, et non I going to.",
+          "On emploie going to pour les projets décidés avant de parler : I've decided. I'm going to learn to drive (C’est décidé. Je vais passer le permis). On l’emploie aussi pour les prévisions qui s’appuient sur un signe visible dès maintenant : Look at those clouds. It's going to rain (Regarde ces nuages. Il va pleuvoir). Be careful! You're going to fall (Attention ! Tu vas tomber).",
+          "Going to go est tout à fait normal, comme « je vais aller » en français : She's going to go to Italy in the summer (Elle va aller en Italie cet été). Beaucoup de gens disent aussi plus court She's going to Italy in the summer, avec le present continuous pour les rendez-vous fixés. Gonna est la prononciation rapide de going to à l’oral (I'm gonna call her) ; vous l’entendrez dans les films et les chansons, mais on ne l’écrit pas dans un texte normal."
+        ],
+        "examples": [
+          {
+            "id": "a2-going-to-1",
+            "text": "I'm going to study medicine next year.",
+            "translation": "Je vais faire des études de médecine l’année prochaine.",
+            "focus": "going to study",
+            "distractors": [
+              "going study",
+              "going to studying",
+              "go to study"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-going-to-2",
+            "text": "Look at those clouds. It's going to rain.",
+            "translation": "Regarde ces nuages. Il va pleuvoir.",
+            "focus": "going to rain",
+            "distractors": [
+              "going to raining",
+              "going rain",
+              "go to rain"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-going-to-3",
+            "text": "Are you going to watch the match tonight?",
+            "translation": "Tu vas regarder le match ce soir ?",
+            "focus": "going to watch",
+            "distractors": [
+              "going watch",
+              "go to watch",
+              "going to watched"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-going-to-4",
+            "text": "We aren't going to move house this year.",
+            "translation": "Nous n’allons pas déménager cette année.",
+            "focus": "aren't",
+            "distractors": [
+              "don't",
+              "isn't",
+              "won't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-going-to-5",
+            "text": "She's going to go to Italy in the summer.",
+            "translation": "Elle va aller en Italie cet été.",
+            "focus": "going to go",
+            "distractors": [
+              "going go",
+              "going to going",
+              "go to go"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-going-to-6",
+            "text": "Be careful! You're going to fall.",
+            "translation": "Attention ! Tu vas tomber.",
+            "focus": "going to fall",
+            "distractors": [
+              "going to falling",
+              "going fall",
+              "go to fall"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-going-to-7",
+            "text": "I've decided. I'm going to learn to drive.",
+            "translation": "C’est décidé. Je vais passer le permis.",
+            "focus": "I'm going to learn",
+            "distractors": [
+              "I going to learn",
+              "I'm go to learn",
+              "I'm going learn"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "go",
+          "rain"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "will et shall",
+      "lesson": {
+        "id": "a2-will",
+        "level": "a2",
+        "title": "will et shall : I'll help you, Shall I ...?",
+        "summary": "Will ('ll) sert aux décisions prises en parlant (I'll take the green one), aux offres et aux promesses (I'll phone you tomorrow) et aux prévisions fondées sur votre avis (I think she'll win). Shall I ...? et Shall we ...? sont des offres et des propositions britanniques.",
+        "pattern": [
+          "will ('ll) + base verbale ; négation won't + base verbale",
+          "I'll take the green one. I think she'll win. He won't eat his vegetables.",
+          "Shall I open the window? Shall we go for a walk?"
+        ],
+        "body": [
+          "Will est le même à toutes les personnes et se place devant la base verbale : I will help, she will help. Il n’y a pas de terminaisons comme au futur français (j’aiderai, elle aidera), et pas de to après will : I will help, et non I will to help. À l’oral, on le contracte presque toujours en 'll : I'll, you'll, she'll, we'll. La négation est won't (will not) : I won't tell anyone, I promise (Je ne le dirai à personne, promis).",
+          "Vous employez will pour une décision que vous prenez au moment même où vous parlez : The green one or the blue one? I'll take the green one (Le vert ou le bleu ? Je prends le vert). Le français dit souvent ici le présent, « je prends » ; en anglais, I take serait faux. Si vous aviez décidé avant, vous prenez going to (voir la leçon sur going to). Will sert aussi aux offres et aux promesses : I'll phone you tomorrow (Je t’appelle demain), et aux prévisions fondées sur votre avis, souvent avec I think : I think she'll win the race (Je pense qu’elle va gagner la course). Won't peut aussi signifier que quelqu’un refuse de faire quelque chose : He won't eat his vegetables (Il ne veut pas manger ses légumes).",
+          "En anglais britannique, shall s’emploie surtout dans les questions avec I et we, pour offrir ou proposer quelque chose : Shall I open the window? (Voulez-vous que j’ouvre la fenêtre ?) Shall we go for a walk after lunch? (Et si on allait se promener après le déjeuner ?). Les tournures françaises « Je… ? », « Voulez-vous que je… ? » ou « On… ? » deviennent donc Shall I ...? et Shall we ...?. En anglais américain, on entend plutôt Should I ...? ou Do you want me to ...?."
+        ],
+        "examples": [
+          {
+            "id": "a2-will-1",
+            "text": "The green one or the blue one? I'll take the green one.",
+            "translation": "Le vert ou le bleu ? Je prends le vert.",
+            "focus": "I'll take",
+            "distractors": [
+              "I will to take",
+              "I taking",
+              "I'll taking"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-will-2",
+            "text": "I won't tell anyone, I promise.",
+            "translation": "Je ne le dirai à personne, promis.",
+            "focus": "won't",
+            "distractors": [
+              "willn't",
+              "not will",
+              "don't will"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-will-3",
+            "text": "I think she'll win the race.",
+            "translation": "Je pense qu’elle va gagner la course.",
+            "focus": "she'll win",
+            "distractors": [
+              "she will to win",
+              "she'll wins",
+              "she going to win"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-will-4",
+            "text": "Shall I make you a cup of tea?",
+            "translation": "Je te fais une tasse de thé ?",
+            "focus": "Shall",
+            "distractors": [
+              "Let",
+              "Am"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-will-5",
+            "text": "Shall we go for a walk after lunch?",
+            "translation": "Et si on allait se promener après le déjeuner ?",
+            "focus": "Shall we",
+            "distractors": [
+              "Shall us",
+              "Let we",
+              "Will we to"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-will-6",
+            "text": "I'll phone you tomorrow, I promise.",
+            "translation": "Je t’appelle demain, promis.",
+            "focus": "I'll phone",
+            "distractors": [
+              "I phone",
+              "I'm phone",
+              "I will phoning"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-will-7",
+            "text": "He won't eat his vegetables.",
+            "translation": "Il ne veut pas manger ses légumes.",
+            "focus": "won't",
+            "distractors": [
+              "willn't",
+              "not will",
+              "don't"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "will",
+          "shall",
+          "promise"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Parler du futur avec le présent",
+      "lesson": {
+        "id": "a2-future-present",
+        "level": "a2",
+        "title": "Le futur avec le présent : I'm meeting Tom, the train leaves",
+        "summary": "Les rendez-vous fixés se mettent au present continuous (I'm meeting Tom on Friday), les horaires et les programmes au present simple (The train leaves at six). Après when, if, as soon as, before et after, pas de will : When I get home, I'll call you.",
+        "pattern": [
+          "rendez-vous : I'm meeting Tom on Friday. horaire : The train leaves at six.",
+          "résumé : going to = projet, will = décision sur le moment, avis, promesse",
+          "When / If / As soon as / Before / After + présent, ... will : When I get home, I'll call you."
+        ],
+        "body": [
+          "Pour les rendez-vous fixés avec d’autres personnes, avec une heure, un jour ou un lieu, l’anglais emploie le present continuous (le présent progressif, am/is/are + -ing) : I'm meeting Tom on Friday (Je vois Tom vendredi). We're flying to Rome on Saturday morning (Nous prenons l’avion pour Rome samedi matin ; les billets sont réservés). Le français emploie ici le présent, « je vois » ; en anglais, I meet Tom on Friday sonne faux.",
+          "Pour les horaires, les emplois du temps et les programmes qui ne dépendent pas de vous, on emploie le present simple : The train leaves at six (Le train part à six heures). The film starts at half past eight (Le film commence à huit heures et demie). Dans la vie de tous les jours, les Britanniques disent souvent, plus court, half eight : cela veut dire 8 h 30. Petit résumé du futur : present continuous pour les rendez-vous, present simple pour les horaires, going to pour les projets et les prévisions visibles, will pour les décisions prises sur le moment, les offres, les promesses et les avis.",
+          "Une règle importante, et un vrai piège pour les francophones : après when (quand), if (si), as soon as (dès que), before (avant que) et after (après que), la subordonnée est au présent, même si elle parle du futur. Will ne va que dans la proposition principale : When I get home, I'll call you (Quand je rentrerai, je t’appellerai), et non when I will get home. Le français met ici le futur après « quand » et « dès que », l’anglais jamais. Avec if, c’est comme en français (si + présent) : If it rains tomorrow, we'll stay at home (S’il pleut demain, nous resterons à la maison). De même : I'll text you as soon as I arrive (Je t’enverrai un message dès que j’arriverai)."
+        ],
+        "examples": [
+          {
+            "id": "a2-future-present-1",
+            "text": "I'm meeting Tom on Friday.",
+            "translation": "Je vois Tom vendredi.",
+            "focus": "I'm meeting",
+            "distractors": [
+              "I meet",
+              "I'm meet",
+              "I meeting"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-future-present-2",
+            "text": "The train leaves at six.",
+            "translation": "Le train part à six heures.",
+            "focus": "leaves",
+            "distractors": [
+              "leave",
+              "will leaving",
+              "leaving"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-future-present-3",
+            "text": "When I get home, I'll call you.",
+            "translation": "Quand je rentrerai, je t’appellerai.",
+            "focus": "get",
+            "distractors": [
+              "will get",
+              "got",
+              "getting"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-future-present-4",
+            "text": "We're flying to Rome on Saturday morning.",
+            "translation": "Nous prenons l’avion pour Rome samedi matin.",
+            "focus": "We're flying",
+            "distractors": [
+              "We flying",
+              "We're fly",
+              "We'll flying"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-future-present-5",
+            "text": "If it rains tomorrow, we'll stay at home.",
+            "translation": "S’il pleut demain, nous resterons à la maison.",
+            "focus": "rains",
+            "distractors": [
+              "will rain",
+              "rain",
+              "raining"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-future-present-6",
+            "text": "The film starts at half past eight.",
+            "translation": "Le film commence à huit heures et demie.",
+            "focus": "starts",
+            "distractors": [
+              "start",
+              "is start",
+              "starting"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-future-present-7",
+            "text": "I'll text you as soon as I arrive.",
+            "translation": "Je t’envoie un message dès que j’arrive.",
+            "focus": "arrive",
+            "distractors": [
+              "will arrive",
+              "arrived",
+              "arriving"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "when",
+          "if",
+          "soon",
+          "before",
+          "after"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "Comparer : bigger, more expensive",
+      "lesson": {
+        "id": "a2-comparatives",
+        "level": "a2",
+        "title": "Comparer : bigger, more expensive, as ... as",
+        "summary": "Les adjectifs courts prennent -er (bigger, nicer, happier), les longs se construisent avec more (more expensive). Better, worse et further/farther sont irréguliers. Après le comparatif vient than (taller than me, than I am) ; l’égalité se dit as ... as, l’infériorité not as ... as.",
+        "pattern": [
+          "courts : tall, taller ; big, bigger ; nice, nicer ; happy, happier. longs : more expensive",
+          "good, better ; bad, worse ; far, further / farther. much / a bit + comparatif",
+          "taller than me / than I am ; as heavy as ; not as heavy as"
+        ],
+        "body": [
+          "Le français dit presque toujours « plus » devant l’adjectif (sauf meilleur et pire). En anglais, les adjectifs d’une syllabe prennent -er : tall, taller (grand, plus grand), cheap, cheaper (bon marché, moins cher). L’orthographe change parfois : si le mot se termine par -e, on ajoute seulement -r : nice, nicer (gentil, plus gentil). S’il se termine par une seule voyelle suivie d’une seule consonne, la consonne double : big, bigger (gros, plus gros), hot, hotter (chaud, plus chaud) ; mais cheap, cheaper et new, newer (nouveau, plus récent). Les adjectifs de deux syllabes en -y prennent -ier : happy, happier (heureux, plus heureux), easy, easier. La plupart des autres adjectifs de deux syllabes et tous ceux de trois syllabes ou plus se construisent avec more : more expensive (plus cher), more interesting (plus intéressant). Ne traduisez donc pas mot à mot « plus grand » : more tall est faux, il faut taller.",
+          "Trois adjectifs fréquents sont irréguliers : good, better (bon, meilleur), bad, worse (mauvais, pire) et far, further ou farther (loin, plus loin). En anglais britannique, further est la forme courante. Pour renforcer, on emploie much (beaucoup) ou a bit (un peu) : She feels much better now (Elle se sent beaucoup mieux maintenant). The flat is a bit smaller than our old one (L’appartement est un peu plus petit que l’ancien).",
+          "Le « que » de la comparaison se dit than, et non as ni then : My brother is taller than me (Mon frère est plus grand que moi). Après than, on met dans la conversation courante le pronom complément, me, him, her, us, them, ou une proposition entière : taller than I am. Pour l’égalité, on emploie as ... as (aussi ... que) : Tom is as tall as his dad (Tom est aussi grand que son père). À la négation, not as ... as : My bag isn't as heavy as yours (Mon sac n’est pas aussi lourd que le tien). Comme le français dit « que » dans les deux cas, les francophones confondent souvent : as heavy than et heavier as sont des erreurs typiques."
+        ],
+        "examples": [
+          {
+            "id": "a2-comparatives-1",
+            "text": "My brother is taller than me.",
+            "translation": "Mon frère est plus grand que moi.",
+            "focus": "taller",
+            "distractors": [
+              "more tall",
+              "tall",
+              "tallest"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-2",
+            "text": "This hotel is more expensive than the other one.",
+            "translation": "Cet hôtel est plus cher que l’autre.",
+            "focus": "more expensive",
+            "distractors": [
+              "expensiver",
+              "most expensive",
+              "more expensiver"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-3",
+            "text": "It's hotter today than yesterday.",
+            "translation": "Il fait plus chaud aujourd’hui qu’hier.",
+            "focus": "hotter",
+            "distractors": [
+              "hoter",
+              "more hot",
+              "hottest"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-4",
+            "text": "She feels much better now.",
+            "translation": "Elle se sent beaucoup mieux maintenant.",
+            "focus": "better",
+            "distractors": [
+              "gooder",
+              "more good",
+              "well"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-5",
+            "text": "The flat is a bit smaller than our old one.",
+            "translation": "L’appartement est un peu plus petit que l’ancien.",
+            "focus": "than",
+            "distractors": [
+              "as",
+              "then",
+              "like"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-6",
+            "text": "My bag isn't as heavy as yours.",
+            "translation": "Mon sac n’est pas aussi lourd que le tien.",
+            "focus": "as heavy as",
+            "distractors": [
+              "as heavy than",
+              "so heavy like",
+              "heavier as"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-7",
+            "text": "Is it further to Leeds or to York?",
+            "translation": "C’est plus loin pour aller à Leeds ou à York ?",
+            "focus": "further",
+            "distractors": [
+              "farer",
+              "more far",
+              "furthest"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparatives-8",
+            "text": "You're happier than you were last year.",
+            "translation": "Tu es plus heureux que l’année dernière.",
+            "focus": "happier",
+            "distractors": [
+              "happyer",
+              "happiest",
+              "more happier"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "than",
+          "more",
+          "good",
+          "bad",
+          "far",
+          "much"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "The best, the most expensive",
+      "lesson": {
+        "id": "a2-superlatives",
+        "level": "a2",
+        "title": "Le superlatif : the tallest, the most expensive, the best",
+        "summary": "Le superlatif se forme avec the + -est (the tallest) ou the most (the most expensive) ; the best, the worst et the furthest sont irréguliers. Après un lieu ou un groupe, on met in (the biggest city in the world), sinon souvent of (the youngest of the three).",
+        "pattern": [
+          "the tallest, the biggest, the happiest ; the most expensive ; the best, the worst, the furthest",
+          "in + lieu ou groupe : the best in the team ; of + nombre ou période : the youngest of the three",
+          "the second biggest ; the best film I've ever seen"
+        ],
+        "body": [
+          "Le superlatif fonctionne comme le comparatif : les adjectifs courts prennent -est, les longs se construisent avec most, et devant les deux on met presque toujours the. Tall, the tallest (le plus grand), big, the biggest (avec la consonne doublée), happy, the happiest ; expensive, the most expensive (le plus cher). Sont irréguliers good, the best (le meilleur), bad, the worst (le pire) et far, the furthest (le plus éloigné ; plus rarement farthest). Devant un nom, l’adjectif au superlatif se place avant le nom, avec un seul the : the most expensive restaurant (le restaurant le plus cher), et non the restaurant the most expensive. Expensivest n’existe pas en anglais, et des formes comme the most tall ou the baddest sont fausses.",
+          "Qu’est-ce qui suit le superlatif ? Après un lieu ou un groupe, on met in : It's the tallest building in the city (C’est le plus haut bâtiment de la ville), the biggest city in the world (la plus grande ville du monde), the best player in the team (le meilleur joueur de l’équipe). Les francophones disent souvent of ici, parce que le français dit « de » ; il faut in. Avec un nombre ou une période, en revanche, on met of : She was the youngest of the three sisters (C’était la plus jeune des trois sœurs), the worst day of the year (le pire jour de l’année).",
+          "Avec un nombre ordinal, vous dites à quel rang se trouve une chose : Birmingham is the second biggest city in the UK (Birmingham est la deuxième plus grande ville du Royaume-Uni) ; l’ordre des mots est le même qu’en français, the second biggest. Le superlatif est très souvent suivi d’une proposition avec ever et le present perfect : That was the best film I've ever seen (C’était le meilleur film que j’aie jamais vu). Ici, le « jamais » français se dit ever, au sens de « un jour, à un moment quelconque » ; never ne convient pas à cette place."
+        ],
+        "examples": [
+          {
+            "id": "a2-superlatives-1",
+            "text": "It's the tallest building in the city.",
+            "translation": "C’est le plus haut bâtiment de la ville.",
+            "focus": "tallest",
+            "distractors": [
+              "taller",
+              "most tall",
+              "tallst"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-2",
+            "text": "This is the most expensive restaurant in town.",
+            "translation": "C’est le restaurant le plus cher de la ville.",
+            "focus": "most expensive",
+            "distractors": [
+              "expensivest",
+              "more expensive",
+              "most expensivest"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-3",
+            "text": "It's the biggest city in the world.",
+            "translation": "C’est la plus grande ville du monde.",
+            "focus": "in",
+            "distractors": [
+              "of",
+              "at"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-4",
+            "text": "That was the best film I've ever seen.",
+            "translation": "C’était le meilleur film que j’aie jamais vu.",
+            "focus": "ever",
+            "distractors": [
+              "never",
+              "still"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-5",
+            "text": "Yesterday was the worst day of the year.",
+            "translation": "Hier, c’était le pire jour de l’année.",
+            "focus": "worst",
+            "distractors": [
+              "baddest",
+              "worse",
+              "most bad"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-6",
+            "text": "Birmingham is the second biggest city in the UK.",
+            "translation": "Birmingham est la deuxième plus grande ville du Royaume-Uni.",
+            "focus": "second biggest",
+            "distractors": [
+              "second bigger",
+              "biggest second",
+              "two biggest"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-7",
+            "text": "Which is the furthest planet from the sun?",
+            "translation": "Quelle est la planète la plus éloignée du Soleil ?",
+            "focus": "furthest",
+            "distractors": [
+              "farest",
+              "further",
+              "most far"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlatives-8",
+            "text": "She was the youngest of the three sisters.",
+            "translation": "C’était la plus jeune des trois sœurs.",
+            "focus": "of",
+            "distractors": [
+              "in",
+              "from",
+              "than"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "most",
+          "good",
+          "bad",
+          "far",
+          "ever"
+        ]
+      }
+    }
+  ]
+}

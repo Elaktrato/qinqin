@@ -19,8 +19,8 @@
 				"body": [
 					"The subject pronouns are je (I), tu (you), il (he), elle (she), on (one, people, we), nous (we), vous (you) and ils, elles (they). Je becomes j' before a vowel or a mute h: j'aime, j'habite. Unlike Italian or Spanish, French never leaves the subject pronoun out, because many verb forms sound alike: je parle, tu parles, il parle and ils parlent are all /paʁl/, and only the pronoun tells you who is speaking. Il and elle also stand for things, by their gender: le livre → il est sur la table; la voiture → elle est rouge. French has no separate word for it.",
 					"Ils is for men, for mixed groups (one man among ten women is enough) and for masculine things; elles is only for groups that are all feminine: Marie et Sophie? Elles sont au travail. In fast speech il and ils often sound like /i/ before a consonant (il vient /i vjɛ̃/); write them in full.",
-					"To one person you choose between tu and vous. Tu is for family, friends, children, animals, young people among themselves and many colleagues. Vous is for adults you do not know, shop staff, officials, a doctor, an older neighbour, a university teacher. To several people vous is always right, formal or not: Vous venez, les enfants? Vous takes the plural verb even to one person (vous êtes), but an adjective agrees with the real person: Vous êtes prêt, monsieur? Vous êtes prête, madame? The French say tutoyer and vouvoyer, and the older person or the boss usually offers the switch: On se tutoie? German speakers will find that tu and vous work much like du and Sie; English speakers have to learn to choose at all.",
-					"On takes the il form of the verb. In general statements it means one or people: En France, on dîne tard. In everyday speech it replaces nous almost everywhere: On va au cinéma ce soir? (We're going to the cinema tonight?) The verb stays singular: on est, never on sommes. Nous is still the norm in writing and careful speech. German man is close to the first use, but has no we meaning. For a pronoun standing alone or stressed, French uses moi, toi, lui: Qui parle allemand? Moi! It's me is C'est moi, never C'est je (see the lesson on stressed pronouns)."
+					"To one person you choose between tu and vous. Tu is for family, friends, children, animals, young people among themselves and many colleagues. Vous is for adults you do not know, shop staff, officials, a doctor, an older neighbour, a university teacher. To several people vous is always right, formal or not: Vous venez, les enfants? Vous takes the plural verb even to one person (vous êtes), but an adjective agrees with the real person: Vous êtes prêt, monsieur? Vous êtes prête, madame? The French say tutoyer and vouvoyer, and the older person or the boss usually offers the switch: On se tutoie? English has only you, so English speakers have to learn to choose.",
+					"On takes the il form of the verb. In general statements it means one or people: En France, on dîne tard. In everyday speech it replaces nous almost everywhere: On va au cinéma ce soir? (We're going to the cinema tonight?) The verb stays singular: on est, never on sommes. Nous is still the norm in writing and careful speech. For a pronoun standing alone or stressed, French uses moi, toi, lui: Qui parle allemand? Moi! It's me is C'est moi, never C'est je (see the lesson on stressed pronouns)."
 				],
 				"examples": [
 					{
@@ -84,7 +84,7 @@
 							"Le",
 							"Ils"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -101,7 +101,7 @@
 							"La",
 							"Elles"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -135,7 +135,7 @@
 							"Elle",
 							"Les"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -152,7 +152,7 @@
 							"Il",
 							"Les"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -188,9 +188,9 @@
 				],
 				"body": [
 					"Être is the most irregular verb in French, and you need all of it at once: je suis, tu es, il est, nous sommes, vous êtes, ils sont. Tu es and il est sound the same, /ɛ/. Vous êtes is said with a liaison, /vuz‿ɛt/. Listen for the difference between ils sont /il sɔ̃/ (they are) and ils ont /ilz‿ɔ̃/ (they have, from avoir): only the s or z sound tells them apart. C'est is ce + est, /sɛ/.",
-					"Être gives nationality and origin (Je suis anglaise. Il est de Lyon.), a job (Elle est avocate.), where someone or something is (Nous sommes à la gare. Où est la poste?) and what someone or something is like (Le café est chaud. Ils sont fatigués.). The adjective agrees with the subject: il est content, elle est contente. After être a job, a nationality or a religion takes no article: Mon frère est médecin, not est un médecin. German works the same way (Er ist Arzt); English needs a.",
+					"Être gives nationality and origin (Je suis anglaise. Il est de Lyon.), a job (Elle est avocate.), where someone or something is (Nous sommes à la gare. Où est la poste?) and what someone or something is like (Le café est chaud. Ils sont fatigués.). The adjective agrees with the subject: il est content, elle est contente. After être a job, a nationality or a religion takes no article: Mon frère est médecin, not est un médecin. English needs a.",
 					"To present someone or point at something, use c'est with a name or a noun that has an article: C'est Paul. C'est un bon médecin. C'est ma voiture. Il est and elle est go with a bare adjective or a bare job: Il est médecin, il est sympa. So he's a doctor is il est médecin, but he's a good doctor is c'est un bon médecin. C'est + masculine adjective also comments on a situation: C'est beau! C'est cher. In the plural, careful French says ce sont (ce sont mes parents); speech often keeps c'est.",
-					"Some things English says with be take another verb in French. Age, hunger, thirst, heat and cold take avoir: j'ai vingt ans, j'ai faim, j'ai froid. The weather takes faire: il fait beau, il fait froid. German speakers already say Ich habe Hunger; they still have to learn j'ai froid for mir ist kalt."
+					"Some things English says with be take another verb in French. Age, hunger, thirst, heat and cold take avoir: j'ai vingt ans, j'ai faim, j'ai froid. The weather takes faire: il fait beau, il fait froid."
 				],
 				"examples": [
 					{
@@ -349,7 +349,7 @@
 					"people: un ami, une amie; un vendeur, une vendeuse; un acteur, une actrice"
 				],
 				"body": [
-					"French has two genders, masculine and feminine, and no neuter: every noun is one or the other, whether it names a person, an animal, a thing or an idea. The gender belongs to the word, not to the thing: la table, le bureau; la personne, even for a man. It decides the article (le, la, un, une), the form of adjectives and the pronoun that replaces the noun (il, elle). Learn every noun with un or une rather than with le or la, because l' hides the gender: l'école is feminine, l'hôtel masculine. German speakers must not carry their genders over: der Tisch is la table, das Auto la voiture, das Mädchen la fille, die Sonne le soleil and der Mond la lune.",
+					"French has two genders, masculine and feminine, and no neuter: every noun is one or the other, whether it names a person, an animal, a thing or an idea. The gender belongs to the word, not to the thing: la table, le bureau; la personne, even for a man. It decides the article (le, la, un, une), the form of adjectives and the pronoun that replaces the noun (il, elle). Learn every noun with un or une rather than with le or la, because l' hides the gender: l'école is feminine, l'hôtel masculine. Do not guess the gender from the meaning: la table, la voiture, le soleil and la lune have to be learnt with their article.",
 					"Endings help. Usually masculine: -age (le fromage, le voyage), -ment (le moment, l'appartement), -eau (le bureau, le gâteau), -isme (le tourisme), -ier (le cahier). Usually feminine: -tion and -sion (la question, la télévision), -té (la santé, la liberté), -ure (la voiture, la culture), -ette (la baguette), -ance and -ence (la chance, la France), -ie (la boulangerie). Each rule has a few common exceptions worth learning: la plage, la page, l'image (feminine); l'eau, la peau (feminine); l'été, le côté (masculine); le silence. A final -e alone tells you nothing: le livre, le musée, le lycée are masculine.",
 					"Some groups have a fixed gender. Days, months, seasons and languages are masculine: le lundi, le printemps, le français. Most countries ending in -e are feminine (la France, la Chine) and the others masculine (le Japon, le Canada), with exceptions such as le Mexique.",
 					"For people and many animals the feminine is often the masculine plus -e: un ami, une amie (same sound); un étudiant, une étudiante (the t is heard). Other patterns: -eur → -euse (un vendeur, une vendeuse), -teur → -trice (un acteur, une actrice), -ien → -ienne (un musicien, une musicienne), -er → -ère (un boulanger, une boulangère). Some nouns change only the article: un ou une élève, un ou une journaliste, un ou une enfant. And some pairs are different words: un homme, une femme; un garçon, une fille; le père, la mère."
@@ -512,7 +512,7 @@
 				"body": [
 					"The definite article has three singular forms and one plural. Le goes with masculine nouns (le livre), la with feminine nouns (la table), and both become l' before a vowel or a mute h: l'ami, l'amie, l'école, l'hôtel, l'heure. Les is the plural of all of them: les livres, les tables, les écoles. A few words beginning with h block elision and liaison, the so-called aspirate h: le héros, le haricot, la honte, les héros /le eʁo/. Dictionaries mark them; there are not many at this level.",
 					"Since the plural -s of the noun is silent, the article is often the only thing you hear: le livre /lə livʁ/, les livres /le livʁ/. Say le with a short, light /ə/ and les with a clear /e/. Before a vowel les has a liaison: les‿enfants /lez‿ɑ̃fɑ̃/. With à and de, le and les contract: au, aux, du, des (see the lesson on contractions).",
-					"French uses le, la, les where English has no article at all. For things in general: Le sucre est mauvais pour la santé. Les Français aiment le pain. After verbs of liking and disliking: J'aime le café, je déteste les épinards, never j'aime café. For languages and countries: Le français est beau. La Suisse est petite. For parts of the body: Il a les yeux bleus (he has blue eyes). With a title: le docteur Martin. With a weekday it means every: le lundi, on Mondays. German is closer here (die Natur, der Mensch), but German says Ich mag Kaffee without an article; French needs it.",
+					"French uses le, la, les where English has no article at all. For things in general: Le sucre est mauvais pour la santé. Les Français aiment le pain. After verbs of liking and disliking: J'aime le café, je déteste les épinards, never j'aime café. For languages and countries: Le français est beau. La Suisse est petite. For parts of the body: Il a les yeux bleus (he has blue eyes). With a title: le docteur Martin. With a weekday it means every: le lundi, on Mondays. English leaves the article out here; French needs it.",
 					"With parler and a language the article is usually left out: je parle français. Do not confuse the general le with the partitive du (some): j'aime le pain (bread in general), but j'achète du pain (some bread)."
 				],
 				"examples": [
@@ -667,7 +667,7 @@
 				],
 				"body": [
 					"Un goes with masculine nouns and une with feminine nouns: un livre, une table, un hôtel, une école. Un is also the number one: un café et deux croissants. Un is /œ̃/ in the dictionary, though most speakers in France now say /ɛ̃/; une is /yn/. Before a vowel there is a liaison: un‿enfant /œ̃n‿ɑ̃fɑ̃/, des‿enfants /dez‿ɑ̃fɑ̃/.",
-					"Des is the plural of un and une, and it cannot be left out. English says I have children and German Ich habe Kinder, but French says J'ai des enfants. Il y a des pommes sur la table: there are apples on the table. Des means some, not specific ones; les means the, or all of them in general: J'achète des pommes (some apples), but J'aime les pommes (apples in general).",
+					"Des is the plural of un and une, and it cannot be left out. English says I have children, but French says J'ai des enfants. Il y a des pommes sur la table: there are apples on the table. Des means some, not specific ones; les means the, or all of them in general: J'achète des pommes (some apples), but J'aime les pommes (apples in general).",
 					"After être, a job or a nationality has no article (Elle est avocate), but un or une come back with an adjective or after c'est: C'est une avocate. C'est un très bon médecin. In careful written French des becomes de before an adjective placed in front of the noun: de bons amis; in speech des is common.",
 					"After a negative, un, une and des become de, or d' before a vowel: J'ai une voiture → Je n'ai pas de voiture. Il y a des enfants → Il n'y a pas d'enfants. With être the article stays: C'est un problème → Ce n'est pas un problème (see the lesson on negation)."
 				],
@@ -825,7 +825,7 @@
 					"Most French nouns form the plural by adding -s: un livre, des livres; une table, des tables; un enfant, des enfants. This -s is silent, so livre and livres sound the same. In speech you hear the plural in the article (le or la /lə, la/ against les /le/, un or une against des), in a liaison (les‿enfants /lez‿ɑ̃fɑ̃/) and sometimes in the verb. Listen to the little word in front of the noun.",
 					"Nouns in -eau and -eu add -x: un gâteau, des gâteaux; un oiseau, des oiseaux; un jeu, des jeux; un cheveu, des cheveux (but un pneu, des pneus). Most nouns in -ou add -s (des trous), but seven common ones take -x: bijou, caillou, chou, genou, hibou, joujou, pou. Most nouns in -al change to -aux, and this time you hear it: un journal /ʒuʁnal/, des journaux /ʒuʁno/; un animal, des animaux; un cheval, des chevaux. A few keep -als: des festivals, des bals, des carnavals. Some nouns in -ail also take -aux: le travail, les travaux.",
 					"Nouns that already end in -s, -x or -z do not change: un bus, des bus; le fils, les fils; un prix, des prix; une voix, des voix; un nez, des nez. A few plurals are irregular: un œil, des yeux /dez‿jø/; monsieur, messieurs; madame, mesdames. Family names take no -s: les Martin.",
-					"Some nouns are plural in French and singular in English: les cheveux (hair), les vacances (holiday), les gens (people, already plural). German speakers will find die Haare and die Ferien plural too. Gens takes a plural verb: les gens sont sympas."
+					"Some nouns are plural in French and singular in English: les cheveux (hair), les vacances (holiday), les gens (people, already plural). Gens takes a plural verb: les gens sont sympas."
 				],
 				"examples": [
 					{
@@ -986,7 +986,7 @@
 					"An adjective takes the gender and number of its noun, whether it stands next to it or after être: un petit garçon, une petite fille; la maison est grande; elles sont fatiguées. The basic rule is -e for the feminine and -s for the plural, -es for the feminine plural. The -s is silent, but the -e often changes what you hear, because it makes the consonant before it sound: petit /pəti/, petite /pətit/; grand /ɡʁɑ̃/, grande /ɡʁɑ̃d/; français /fʁɑ̃sɛ/, française /fʁɑ̃sɛz/. After a vowel or a pronounced consonant nothing changes in sound: vrai, vraie; noir, noire.",
 					"Adjectives that already end in -e do not add another: un jeune garçon, une jeune fille; un vélo rouge, une voiture rouge; facile, calme. Adjectives in -s or -x do not add -s in the masculine plural: un homme heureux, des hommes heureux; des vins français. Other regular changes in the feminine: -eux → -euse (heureux, heureuse), -if → -ive (sportif, sportive), -el → -elle (naturel, naturelle), -il → -ille (gentil, gentille /ʒɑ̃tij/), -en → -enne (italien, italienne), -on → -onne (bon, bonne), -er → -ère (cher, chère). Most adjectives in -al become -aux in the masculine plural: un problème national, des problèmes nationaux (but nationales).",
 					"Some feminines are irregular and simply have to be learnt: blanc, blanche; long, longue; frais, fraîche; doux, douce; beau, belle; nouveau, nouvelle; vieux, vieille (see the lesson on adjective position). A few colour words that come from nouns never change: des chaussures orange, des yeux marron.",
-					"When an adjective describes a mixed group, it takes the masculine plural, even if only one member is masculine: Paul et Marie sont contents. With vous said to one person, the adjective is singular and agrees with that person: Vous êtes prête, madame? English adjectives never change; German adjectives change before the noun but not after sein (die Frau ist groß), so German speakers often forget the agreement after être."
+					"When an adjective describes a mixed group, it takes the masculine plural, even if only one member is masculine: Paul et Marie sont contents. With vous said to one person, the adjective is singular and agrees with that person: Vous êtes prête, madame? English adjectives never change, so English speakers often forget the agreement, above all after être."
 				],
 				"examples": [
 					{
@@ -1144,7 +1144,7 @@
 					"beau / bel / belle, nouveau / nouvel / nouvelle, vieux / vieil / vieille"
 				],
 				"body": [
-					"In French the adjective normally follows the noun: une voiture rouge, une table ronde, un homme fatigué, la cuisine française, un film intéressant. Colours, shapes, nationalities and past participles always go after, and so do most long adjectives. English and German put adjectives in front (a red car, ein rotes Auto), so learners tend to say une rouge voiture: that is wrong.",
+					"In French the adjective normally follows the noun: une voiture rouge, une table ronde, un homme fatigué, la cuisine française, un film intéressant. Colours, shapes, nationalities and past participles always go after, and so do most long adjectives. English puts adjectives in front (a red car), so learners tend to say une rouge voiture: that is wrong.",
 					"A short list of very common adjectives come before the noun. A handy way to remember them is beauty, age, goodness and size: beau and joli; jeune, vieux and nouveau; bon and mauvais; grand, petit and gros. So: une jolie maison, un vieux monsieur, un bon restaurant, une grande ville, un petit appartement. In front of a vowel they link to the noun: un petit‿appartement /pətit‿apaʁtəmɑ̃/, un grand‿homme /ɡʁɑ̃t‿ɔm/. A noun can have one adjective on each side: une belle voiture rouge, une jolie petite maison.",
 					"Beau, nouveau and vieux have a second masculine singular form, used before a vowel or a mute h, so that the words run together: un bel appartement, un nouvel ami, un vieil homme. Bel, nouvel and vieil sound like the feminines belle, nouvelle and vieille. The plurals are regular: de beaux appartements, de nouveaux amis, de vieux amis. In careful written French des becomes de before an adjective in front of the noun: de beaux jardins; in speech you will hear des beaux jardins too.",
 					"A few adjectives change meaning with their place. Un grand homme is a great man, un homme grand a tall man; mon ancien professeur is my former teacher, une maison ancienne an old house; un pauvre homme is a man you pity, un homme pauvre a man with no money. At this level, keep to the rule and learn these as pairs."
@@ -1307,8 +1307,8 @@
 				],
 				"body": [
 					"Avoir is irregular: j'ai /ʒe/, tu as, il a, nous avons, vous avez, ils ont. Tu as and il a both sound /a/. Nous avons and vous avez have a liaison: /nuz‿avɔ̃/, /vuz‿ave/. The most important pair to hear is ils ont /ilz‿ɔ̃/ (they have) against ils sont /il sɔ̃/ (they are, from être): the z sound of the liaison is the whole difference. Do not confuse il a (he has) with il y a (there is).",
-					"Avoir means to have: J'ai deux frères. Tu as un stylo? Elle a une grande maison. In the negative, un, une and des become de: Je n'ai pas de voiture. Avoir gives age, always with ans: Quel âge as-tu? J'ai trente ans. English (I'm thirty) and German (Ich bin dreißig) both use be, so je suis trente is a typical mistake; ans cannot be left out either.",
-					"Many physical and mental states are avoir + a noun without an article: avoir faim (to be hungry), avoir soif (thirsty), avoir chaud (hot), avoir froid (cold), avoir peur (afraid), avoir sommeil (sleepy), avoir raison (right), avoir tort (wrong), avoir besoin de (to need), avoir mal à (to have a pain in): J'ai mal à la tête. Since faim and soif are nouns, very is très: j'ai très faim, not beaucoup. German speakers know Ich habe Hunger and Durst, but for cold they say mir ist kalt: in French it is j'ai froid.",
+					"Avoir means to have: J'ai deux frères. Tu as un stylo? Elle a une grande maison. In the negative, un, une and des become de: Je n'ai pas de voiture. Avoir gives age, always with ans: Quel âge as-tu? J'ai trente ans. English uses be (I'm thirty), so je suis trente is a typical mistake; ans cannot be left out either.",
+					"Many physical and mental states are avoir + a noun without an article: avoir faim (to be hungry), avoir soif (thirsty), avoir chaud (hot), avoir froid (cold), avoir peur (afraid), avoir sommeil (sleepy), avoir raison (right), avoir tort (wrong), avoir besoin de (to need), avoir mal à (to have a pain in): J'ai mal à la tête. Although faim and soif are nouns, very is très: j'ai très faim, not beaucoup.",
 					"Avoir chaud and avoir froid are about how a person feels. For the weather, use faire (il fait froid); for a thing, use être (la soupe est froide). Avoir is also the helper verb of most verbs in the passé composé: j'ai mangé (see that lesson)."
 				],
 				"examples": [
@@ -1472,7 +1472,7 @@
 				],
 				"body": [
 					"Nine French verbs in ten end in -er, and almost all of them are regular; aller is the one real exception. Take off -er and add -e, -es, -e, -ons, -ez, -ent: je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent. The -ent of ils parlent is silent, so parle, parles and parlent all sound /paʁl/: only nous and vous forms have an ending you hear. Je becomes j' before a vowel or a mute h: j'aime, j'habite. Before a vowel there is a liaison: nous‿aimons /nuz‿ɛmɔ̃/, ils‿habitent /ilz‿abit/.",
-					"French has one present tense for both English forms: je travaille is I work and I'm working; tu regardes la télé? is do you watch TV? or are you watching TV? Never build the English -ing form with être: je suis travaille is wrong. German speakers already work this way (ich arbeite).",
+					"French has one present tense for both English forms: je travaille is I work and I'm working; tu regardes la télé? is do you watch TV? or are you watching TV? Never build the English -ing form with être: je suis travaille is wrong.",
 					"Some verbs change their spelling to keep the sound of the stem. Verbs in -ger keep an e before -ons, so the g stays soft: nous mangeons, nous voyageons. Verbs in -cer write ç before -ons: nous commençons. Verbs with e or é in the last syllable of the stem change it to è when the ending is silent: acheter → j'achète, ils achètent, but nous achetons; préférer → je préfère, but vous préférez. Appeler and jeter double the consonant instead: j'appelle, je jette, but nous appelons.",
 					"Verbs in -yer change y to i before a silent ending: payer → je paie, envoyer → j'envoie, nettoyer → je nettoie, but nous payons. For payer, je paye is also correct."
 				],
@@ -1486,7 +1486,7 @@
 							"parles",
 							"parlons"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1632,10 +1632,10 @@
 					"but with être: C'est un problème. → Ce n'est pas un problème."
 				],
 				"body": [
-					"A negative sentence puts ne before the conjugated verb and pas after it: Je ne parle pas allemand. Nous ne travaillons pas le dimanche. Ne becomes n' before a vowel or a mute h: Il n'habite pas ici. Elle n'aime pas le froid. When the verb is followed by an infinitive, ne and pas go around the conjugated verb: Je ne vais pas sortir. In c'est, ne... pas goes around est: ce n'est pas. English uses do not and German nicht in one place; French needs both words.",
-					"After a negative, un, une, des and the partitive du, de la, de l' become de, or d' before a vowel, when the meaning is no or not any: J'ai une voiture → Je n'ai pas de voiture. Il y a du lait → Il n'y a pas de lait. Nous avons des enfants → Nous n'avons pas d'enfants. This is German kein: Ich habe kein Auto. The definite article does not change: Je n'aime pas le poisson (fish in general). After être, un and une stay too, because nothing is being denied to exist: Ce n'est pas un problème.",
+					"A negative sentence puts ne before the conjugated verb and pas after it: Je ne parle pas allemand. Nous ne travaillons pas le dimanche. Ne becomes n' before a vowel or a mute h: Il n'habite pas ici. Elle n'aime pas le froid. When the verb is followed by an infinitive, ne and pas go around the conjugated verb: Je ne vais pas sortir. In c'est, ne... pas goes around est: ce n'est pas. English uses not in one place; French needs both words.",
+					"After a negative, un, une, des and the partitive du, de la, de l' become de, or d' before a vowel, when the meaning is no or not any: J'ai une voiture → Je n'ai pas de voiture. Il y a du lait → Il n'y a pas de lait. Nous avons des enfants → Nous n'avons pas d'enfants. The definite article does not change: Je n'aime pas le poisson (fish in general). After être, un and une stay too, because nothing is being denied to exist: Ce n'est pas un problème.",
 					"In everyday speech, people of every age and class drop ne: Je sais pas /ʃɛ pa/. C'est pas grave. J'aime pas ça. You will hear it all the time, and you can use it in relaxed conversation, but write ne and keep it in careful speech. Pas also works on its own: pas moi (not me), pas encore (not yet), pas du tout (not at all), pas de problème.",
-					"To answer yes to a negative question, French uses si, not oui: Tu ne viens pas? Si, je viens. German speakers know this as doch. Other negatives such as ne... jamais, ne... rien and ne... plus follow the same pattern (see the A2 lesson)."
+					"To answer yes to a negative question, French uses si, not oui: Tu ne viens pas? Si, je viens. Other negatives such as ne... jamais, ne... rien and ne... plus follow the same pattern (see the A2 lesson)."
 				],
 				"examples": [
 					{
@@ -1790,7 +1790,7 @@
 					"The simplest question keeps the order of a statement and lets the voice rise at the end: Tu parles anglais? Vous avez une chambre? This is the usual question in conversation, in text messages and in informal emails. In writing, French puts a space before the question mark.",
 					"Est-ce que (literally is it that, said /ɛskə/) goes in front of a statement without changing anything else: Est-ce que tu parles anglais? Before a vowel it becomes est-ce qu': Est-ce qu'il pleut? Est-ce qu'elle travaille? It fits every situation, from the market to the office, and it is the safest choice for a learner.",
 					"Inversion puts the subject pronoun after the verb, joined by a hyphen: Parlez-vous français? Avez-vous une chambre? When the verb ends in a vowel and the pronoun is il, elle or on, a -t- is added for the sound: Parle-t-il anglais? A-t-elle des enfants? With a noun subject, the noun stays in front and a pronoun is added after the verb: Marie est-elle à la maison? Je is rarely inverted. Inversion is formal and written, but it lives in fixed everyday phrases: Comment allez-vous? Quelle heure est-il?",
-					"The answers are oui and non, but to agree with the opposite of a negative question you say si: Tu n'as pas faim? Si, un peu (Yes, I am, a little). German speakers know this as doch. To check something, add n'est-ce pas? at the end (Tu aimes le jazz, n'est-ce pas?); in speech people more often say non? or hein?"
+					"The answers are oui and non, but to agree with the opposite of a negative question you say si: Tu n'as pas faim? Si, un peu (Yes, I am, a little). To check something, add n'est-ce pas? at the end (Tu aimes le jazz, n'est-ce pas?); in speech people more often say non? or hein?"
 				],
 				"examples": [
 					{
@@ -1947,7 +1947,7 @@
 					"The question words are qui (who), que and quoi (what), où (where), quand (when), comment (how), combien (how much, how many) and pourquoi (why). Combien takes de before a noun: Combien de frères avez-vous? Combien ça coûte? Pourquoi is answered with parce que (because): Pourquoi tu ris? Parce que c'est drôle. Où has a grave accent; without it, ou means or. Comment? on its own asks someone to repeat; Pardon? is more polite.",
 					"A question word can be used in three ways, like the yes/no questions. Neutral: question word + est-ce que + normal order: Où est-ce que tu habites? Quand est-ce que le train arrive? Formal: question word + inversion: Où habites-tu? Quand arrive le train? Everyday speech: normal order with the question word at the end, Tu habites où? Tu pars quand?, or at the start without est-ce que, Où tu habites? When a noun subject is all that follows, a simple inversion is normal in every style: Où est la gare? Comment va ta mère?",
 					"What has several forms. At the start it is qu'est-ce que (Qu'est-ce que tu fais?) or, with inversion, que (Que fais-tu?). At the end of a question and after a preposition it becomes quoi: Tu fais quoi? De quoi tu parles? Quoi? alone sounds blunt. Who is qui everywhere: Qui est-ce? Qui parle? Tu cherches qui? For which or what + a noun, French uses quel: Quelle heure est-il? (see the A2 lesson on quel).",
-					"German speakers can match the list one for one: wer, was, wo, wann, wie, wie viel, warum. English speakers should remember that French never uses do: Où est-ce que tu travailles? (Where do you work?)"
+					"English speakers should remember that French never uses do: Où est-ce que tu travailles? (Where do you work?)"
 				],
 				"examples": [
 					{
@@ -2071,7 +2071,7 @@
 							"Que",
 							"Quoi"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -2266,10 +2266,10 @@
 					"il y a deux ans (two years ago)"
 				],
 				"body": [
-					"Il y a is a fixed phrase: il is an empty subject, y means there and a comes from avoir. It never changes for number: Il y a un chat dans le jardin. Il y a trois chambres dans l'appartement. German speakers will recognise es gibt, which does not change either; English speakers must not look for a plural form. In fast speech il y a often shrinks to /ja/ (y a pas de problème); write il y a.",
+					"Il y a is a fixed phrase: il is an empty subject, y means there and a comes from avoir. It never changes for number: Il y a un chat dans le jardin. Il y a trois chambres dans l'appartement. English speakers must not look for a plural form. In fast speech il y a often shrinks to /ja/ (y a pas de problème); write il y a.",
 					"In the negative ne... pas goes around y a, and un, une, des or du become de: Il n'y a pas de bus le dimanche. Il n'y a pas d'eau. The question can be Il y a un parking? (speech), Est-ce qu'il y a un parking? (neutral) or Y a-t-il un parking? (formal, with -t-). Qu'est-ce qu'il y a? means what is there? but also what's the matter? Combien de... est-ce qu'il y a? asks how many.",
 					"Il y a introduces something new into the conversation. When the thing is already known, use être with it as subject: Il y a un chat dans le jardin, but Le chat est dans le jardin. Il y a is not voilà, which points at something you can see: Voilà le bus! (There's the bus!)",
-					"Followed by a length of time, il y a means ago: il y a dix minutes, il y a deux ans. It usually goes with a past tense: Le film a commencé il y a dix minutes. German vor zwei Jahren works the same way. Do not confuse it with depuis (since, for), which is taught at A2."
+					"Followed by a length of time, il y a means ago: il y a dix minutes, il y a deux ans. It usually goes with a past tense: Le film a commencé il y a dix minutes. English two years ago works the same way. Do not confuse it with depuis (since, for), which is taught at A2."
 				],
 				"examples": [
 					{
@@ -2424,7 +2424,7 @@
 					"Aller is the one truly irregular -er verb, and a very common one: je vais, tu vas, il va, nous allons, vous allez, ils vont. Nous allons and vous allez have a liaison: /nuz‿alɔ̃/, /vuz‿ale/. Ils vont is never ils allent. It is also the verb of greetings: Comment allez-vous? Ça va? Ça va bien, merci.",
 					"Aller needs a destination: French does not say je vais on its own. With a place it takes à (je vais à Paris, à la plage, à l'école) and à + le becomes au (au cinéma, au marché); with a person, their home, shop or surgery it takes chez (je vais chez Julie, chez le médecin). Feminine countries take en: je vais en France (see the lessons on contractions and on places). When the place has just been mentioned, y replaces it: On y va? (Shall we go?) Allons-y! The means of transport: à pied, à vélo, en voiture, en train.",
 					"Aller in the present + an infinitive is the near future, the everyday way to talk about what is going to happen: Je vais partir demain. Ce soir, nous allons regarder un film. Attention, tu vas tomber! It is used far more in speech than the futur simple. In the negative, ne... pas goes around aller, not the infinitive: Je ne vais pas sortir. Je vais aller (I'm going to go) is perfectly correct French.",
-					"English has the same construction (I'm going to work). German has none, and uses the present or werden: Ich gehe heute Abend ins Kino or Ich werde arbeiten. The infinitive after aller ends in -er, -ir, -oir or -re (pleuvoir, faire); do not write the conjugated form: je vais regarder, not je vais regarde."
+					"English has the same construction (I'm going to work). The infinitive after aller ends in -er, -ir, -oir or -re (pleuvoir, faire); do not write the conjugated form: je vais regarder, not je vais regarde."
 				],
 				"examples": [
 					{
@@ -2578,9 +2578,9 @@
 				],
 				"body": [
 					"Faire is irregular: je fais, tu fais, il fait, nous faisons, vous faites, ils font. The first three sound the same, /fɛ/. In nous faisons the ai is said like a mute e, /fəzɔ̃/. Vous faites, like vous êtes and vous dites, does not end in -ez: vous faisez is a common mistake. Faire covers both do and make: Je fais mes devoirs (I'm doing my homework). Elle fait un gâteau (She's making a cake). Qu'est-ce que tu fais? asks what you are doing now, and Qu'est-ce que tu fais dans la vie? what you do for a living.",
-					"Sports and activities take faire + du, de la, de l' or des: faire du sport, du foot, du vélo, de la natation, de la danse, du piano. For games and instruments French also says jouer au foot, jouer du piano. In the negative the article becomes de: Je ne fais pas de sport. German speakers say Sport machen; English uses do, play or go (go swimming is faire de la natation).",
+					"Sports and activities take faire + du, de la, de l' or des: faire du sport, du foot, du vélo, de la natation, de la danse, du piano. For games and instruments French also says jouer au foot, jouer du piano. In the negative the article becomes de: Je ne fais pas de sport. English uses do, play or go (go swimming is faire de la natation).",
 					"Many household and daily tasks are faire + a noun: faire les courses (do the shopping), faire la cuisine (cook), faire le ménage (do the cleaning), faire la vaisselle (do the washing-up), faire une promenade (go for a walk), faire la queue (queue), faire attention (be careful). Faire also counts: Ça fait dix euros (That comes to ten euros).",
-					"The weather is il fait + an adjective: il fait beau, il fait mauvais, il fait chaud, il fait froid, il fait doux, and il fait vingt degrés. Quel temps fait-il? asks what the weather is like. English and German use be (it's cold, es ist kalt), but in French c'est froid or il est froid would describe a thing, such as the coffee. Rain and snow have their own verbs: il pleut, il neige; wind and sun take il y a: il y a du vent, il y a du soleil."
+					"The weather is il fait + an adjective: il fait beau, il fait mauvais, il fait chaud, il fait froid, il fait doux, and il fait vingt degrés. Quel temps fait-il? asks what the weather is like. English uses be (it's cold), but in French c'est froid or il est froid would describe a thing, such as the coffee. Rain and snow have their own verbs: il pleut, il neige; wind and sun take il y a: il y a du vent, il y a du soleil."
 				],
 				"examples": [
 					{

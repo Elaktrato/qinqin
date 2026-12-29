@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- French. app_name comes from identity.json (app/build.gradle resValue). -->
+    <string name="title_activity_main">qinqin</string>
+    <string name="shortcut_change_server">Changer de serveur</string>
+    <string name="lookup_in_qinqin">Rechercher dans qinqin</string>
+    <string name="shortcut_study">Étudier</string>
+    <string name="shortcut_look_up">Rechercher</string>
+    <string name="shortcut_add_word">Ajouter un mot</string>
+    <string name="widget_label">Étude du jour</string>
+    <string name="widget_description">Les cartes à réviser, les nouvelles cartes qui restent aujourd’hui et votre série, avec les boutons Rechercher et Ajouter un mot.</string>
+    <string name="widget_due">à réviser</string>
+    <string name="widget_new">nouvelles</string>
+    <string name="widget_streak_preview">jours d’affilée</string>
+    <string name="widget_open_to_update">Ouvrir pour mettre à jour</string>
+    <string name="widget_updated">Mis à jour %1$s</string>
+    <string name="widget_look_up">Rechercher</string>
+    <string name="widget_add_word">Ajouter un mot</string>
+    <string name="widget_a11y_counts">%1$s : %2$s, %3$s, %4$s. %5$s. Ouvre « Étudier ».</string>
+    <string name="widget_a11y_stale">%1$s : ouvrir pour mettre à jour. Ouvre « Étudier ».</string>
+    <plurals name="widget_streak">
+        <item quantity="one">jour d’affilée</item>
+        <item quantity="many">jours d’affilée</item>
+        <item quantity="other">jours d’affilée</item>
+    </plurals>
+    <plurals name="widget_a11y_due">
+        <item quantity="one">%d carte à réviser</item>
+        <item quantity="many">%d de cartes à réviser</item>
+        <item quantity="other">%d cartes à réviser</item>
+    </plurals>
+    <plurals name="widget_a11y_new">
+        <item quantity="one">%d nouvelle carte restante aujourd’hui</item>
+        <item quantity="many">%d de nouvelles cartes restantes aujourd’hui</item>
+        <item quantity="other">%d nouvelles cartes restantes aujourd’hui</item>
+    </plurals>
+    <plurals name="widget_a11y_streak">
+        <item quantity="one">Série : %d jour</item>
+        <item quantity="many">Série : %d de jours</item>
+        <item quantity="other">Série : %d jours</item>
+    </plurals>
+</resources>

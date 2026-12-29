@@ -41,6 +41,6 @@
     { "name": "Japanese field names", "fields": ["単語", "読み", "意味"], "sortField": 0, "cloze": false, "written": 0, "reading": 1 },
     { "name": "qinqin's own CSV columns", "fields": ["card_id", "entry_id", "kind", "written", "reading", "meaning"], "sortField": 0, "cloze": false, "written": 3, "reading": 4 }
   ],
-  "writtenNames": ["word", "expression", "vocab", "vocabulary", "kanji", "hanzi", "simplified", "traditional", "written", "term", "headword", "japanese", "chinese", "単語", "語彙", "漢字", "词", "单词", "詞", "單詞", "front"],
-  "readingNames": ["reading", "pinyin", "kana", "furigana", "hiragana", "yomi", "pronunciation", "zhuyin", "読み", "よみ", "かな", "拼音", "注音"]
+  "writtenNames": ["word", "expression", "vocab", "vocabulary", "kanji", "hanzi", "simplified", "traditional", "written", "term", "headword", "japanese", "chinese", "単語", "語彙", "漢字", "词", "单词", "詞", "單詞", "front", "vorderseite", "wort", "begriff", "vokabel", "riječ", "palabra", "mot", "parola", "palavra", "слово", "단어", "žodis", "perkataan"],
+  "readingNames": ["reading", "pinyin", "kana", "furigana", "hiragana", "yomi", "pronunciation", "zhuyin", "読み", "よみ", "かな", "拼音", "注音", "aussprache", "izgovor", "pronunciación", "prononciation", "pronuncia", "pronúncia", "произношение", "발음", "tarimas", "sebutan", "ipa"]
 }

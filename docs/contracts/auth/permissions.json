@@ -1510,6 +1510,24 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "GET /api/library/audiobooks",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/library/audiobooks/{id}/chapters/{n}/audio",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
+			"pattern": "GET /api/library/audiobooks/{id}/timing",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
 			"pattern": "GET /api/library/books",
 			"access": "user",
 			"token": {
@@ -3336,6 +3354,12 @@
 		},
 		{
 			"pattern": "PUT /api/admin/defaults",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "PUT /api/admin/dictionaries/default-order",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"

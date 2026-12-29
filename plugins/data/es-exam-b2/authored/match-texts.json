@@ -1,0 +1,978 @@
+[
+	{
+		"id": "b2-match-texts-0001",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Cata de vinos de La Rioja\nVisita a tres bodegas de la zona y degustación guiada por una enóloga. Viernes por la tarde, durante el mes de octubre. Solo para mayores de 18 años. Autobús desde la Universidad Popular incluido. 65 euros.",
+			"Portugués intermedio\nSi ya te defiendes en conversaciones sencillas y quieres ganar fluidez. Antes de matricularte tienes que hacer una prueba de nivel. Martes y jueves, de 19:00 a 20:30. 95 euros el trimestre.",
+			"Gestión del estrés en el trabajo\nTécnicas de respiración, organización del tiempo y pequeñas pausas que se pueden hacer en la oficina. Sesiones en línea de 45 minutos, los jueves a las 14:15, pensadas para la hora de la comida. 40 euros.",
+			"Crea tu propio pódcast\nDesde la idea hasta la publicación: guion, grabación, edición del sonido y difusión en plataformas. Trae tu ordenador portátil; los micrófonos los ponemos nosotros. Seis sábados, de 10:00 a 13:00. 80 euros.",
+			"Marroquinería artesanal\nAprenderás a cortar, coser y teñir piel para hacer carteras, cinturones y fundas de gafas únicas. Todo el material está incluido. Lunes y miércoles, de 10:00 a 12:30. 110 euros.",
+			"Portugués desde cero\nPara quienes nunca han estudiado la lengua: pronunciación, gramática básica y situaciones del día a día. Lunes y miércoles, de 19:00 a 20:30, del 5 de octubre al 16 de diciembre. 95 euros. Doce alumnos como máximo por grupo.",
+			"Inteligencia artificial para pequeños negocios\nHerramientas sencillas para redactar correos, preparar ofertas y responder a la clientela. Curso en línea en directo, los martes de 21:00 a 22:30. Las sesiones se graban por si algún día no puedes conectarte. 70 euros."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0001-1",
+				"stem": "Dentro de unos meses te trasladan a Lisboa y todavía no sabes ni una palabra del idioma que se habla allí.",
+				"answer": 5,
+				"explanation": {
+					"en": "The beginners’ Portuguese course is “para quienes nunca han estudiado la lengua”. The intermediate course needs some prior knowledge and a level test.",
+					"de": "Der Portugiesischkurs für Anfänger ist „para quienes nunca han estudiado la lengua“. Der Mittelstufenkurs setzt Vorkenntnisse und einen Einstufungstest voraus."
+				}
+			},
+			{
+				"id": "b2-match-texts-0001-2",
+				"stem": "Tienes una tienda de ropa y te gustaría que algún programa informático te ayudara a contestar los mensajes de tus compradores. Solo dispones de tiempo a última hora, ya en casa.",
+				"answer": 6,
+				"explanation": {
+					"en": "The AI course shows tools to “responder a la clientela” and runs online on Tuesday evenings from 21:00, so it can be followed from home late in the day.",
+					"de": "Der KI-Kurs zeigt Werkzeuge, um „responder a la clientela“, und läuft dienstags ab 21:00 online, also spätabends von zu Hause aus."
+				}
+			},
+			{
+				"id": "b2-match-texts-0001-3",
+				"stem": "Quieres registrar charlas con los vecinos más mayores del barrio para que cualquiera pueda escucharlas en internet. Las mañanas del fin de semana las tienes libres.",
+				"answer": 3,
+				"explanation": {
+					"en": "The podcast course covers recording and publishing audio (“grabación … difusión en plataformas”) and takes place on Saturday mornings.",
+					"de": "Der Podcast-Kurs behandelt Aufnahme und Veröffentlichung („grabación … difusión en plataformas“) und findet samstagvormittags statt."
+				}
+			},
+			{
+				"id": "b2-match-texts-0001-4",
+				"stem": "Te gustaría fabricar a mano monederos de cuero para regalarlos en Navidad. Por las tardes nunca puedes, porque trabajas en el turno de tarde.",
+				"answer": 4,
+				"explanation": {
+					"en": "In the leather-goods course you learn to “cortar, coser y teñir piel” to make wallets, and it is held in the morning, from 10:00 to 12:30.",
+					"de": "Im Lederwarenkurs lernt man, „cortar, coser y teñir piel“, um Geldbörsen herzustellen, und er findet vormittags von 10:00 bis 12:30 statt."
+				}
+			},
+			{
+				"id": "b2-match-texts-0001-5",
+				"stem": "Tu médica te ha recomendado que aprendas a relajarte, porque en la empresa vives con mucha tensión. El único hueco que tienes es la pausa del mediodía.",
+				"answer": 2,
+				"explanation": {
+					"en": "The stress-management course teaches relaxation techniques in short online sessions “pensadas para la hora de la comida”.",
+					"de": "Der Kurs zum Stressabbau vermittelt Entspannungstechniken in kurzen Online-Sitzungen, die „pensadas para la hora de la comida“ sind."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0002",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Apartamento en Santa Eulalia\nUn dormitorio, totalmente amueblado y equipado. Se alquila por meses, de febrero a junio, a profesores o investigadores visitantes. 620 euros con agua, luz e internet incluidos.",
+			"Bajo adaptado en El Carmen\nUn dormitorio amplio, puertas anchas y ducha a ras de suelo, sin un solo escalón desde la calle. Plaza de garaje incluida en el precio. 690 euros al mes. Disponible desde el 1 de noviembre.",
+			"Ático en Juan Carlos I\nDos dormitorios y terraza con vistas a la sierra. Alquiler con opción a compra: lo pagado durante los tres primeros años se descuenta del precio final. 900 euros al mes.",
+			"Casa adosada en Espinardo\nCuatro dormitorios, patio y trastero. Paredes insonorizadas: el dueño anterior era batería de un grupo de rock. 1050 euros al mes. Se admiten perros y gatos.",
+			"Habitación en piso compartido en Ronda Sur\nConvivirás con dos estudiantes de Medicina. Habitación exterior con escritorio y armario grande. 320 euros al mes, gastos aparte. Preferimos a alguien que no fume.",
+			"Piso en La Flota\nUn dormitorio, cocina reformada y terraza de 15 m². Tercera planta con ascensor. 750 euros al mes. Edificio muy silencioso: la comunidad ruega no tocar instrumentos después de las 20:00.",
+			"Piso en Vistabella\nTres dormitorios, uno de ellos pequeño, ideal como despacho. Fibra óptica ya instalada. Cuarta planta sin ascensor. 780 euros al mes. Contrato mínimo de un año. No se aceptan mascotas."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0002-1",
+				"stem": "Te desplazas en silla de ruedas y necesitas un sitio donde dejar tu coche.",
+				"answer": 1,
+				"explanation": {
+					"en": "The adapted ground-floor flat has no steps (“sin un solo escalón desde la calle”) and includes a parking space.",
+					"de": "Die barrierefreie Erdgeschosswohnung hat keine Stufen („sin un solo escalón desde la calle“) und einen Stellplatz."
+				}
+			},
+			{
+				"id": "b2-match-texts-0002-2",
+				"stem": "Eres pianista y tienes que ensayar varias horas al día, a menudo de noche, sin que nadie se queje.",
+				"answer": 3,
+				"explanation": {
+					"en": "The house in Espinardo has soundproofed walls (“Paredes insonorizadas”). The flat in La Flota does not allow playing instruments after 20:00.",
+					"de": "Das Haus in Espinardo hat schallisolierte Wände („Paredes insonorizadas“). In der Wohnung in La Flota darf man nach 20:00 kein Instrument spielen."
+				}
+			},
+			{
+				"id": "b2-match-texts-0002-3",
+				"stem": "Una universidad te ha concedido una beca para una estancia de investigación de casi medio año y no quieres comprar muebles.",
+				"answer": 0,
+				"explanation": {
+					"en": "The flat in Santa Eulalia is furnished and let from February to June to “profesores o investigadores visitantes”.",
+					"de": "Die Wohnung in Santa Eulalia ist möbliert und wird von Februar bis Juni an „profesores o investigadores visitantes“ vermietet."
+				}
+			},
+			{
+				"id": "b2-match-texts-0002-4",
+				"stem": "Teletrabajas, vives solo y buscas una vivienda con un cuarto extra para montar tu oficina y una buena conexión. No tienes animales y no puedes pagar más de 800 euros.",
+				"answer": 6,
+				"explanation": {
+					"en": "The flat in Vistabella has a small room “ideal como despacho”, fibre internet and costs 780 euros. The house with four bedrooms costs 1050 euros.",
+					"de": "Die Wohnung in Vistabella hat ein kleines Zimmer, das „ideal como despacho“ ist, Glasfaser und kostet 780 Euro. Das Haus mit vier Zimmern kostet 1050 Euro."
+				}
+			},
+			{
+				"id": "b2-match-texts-0002-5",
+				"stem": "Estás cansada de pagar cada mes a un casero sin recuperar nada y querrías que, dentro de unos años, la vivienda fuera tuya.",
+				"answer": 2,
+				"explanation": {
+					"en": "The penthouse is offered with an option to buy: the rent of the first three years “se descuenta del precio final”.",
+					"de": "Die Dachwohnung wird mit Kaufoption angeboten: Die Miete der ersten drei Jahre „se descuenta del precio final“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0003",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Tabla de pádel surf hinchable XL\nAguanta a dos adultos; con dos remos, bomba y mochila de transporte. La usamos solo unas vacaciones en la Costa Brava. 230 euros. La envío a toda España por 15 euros más.",
+			"Telescopio para principiantes\nMontura fácil de manejar y dos oculares. Con él se ven perfectamente los anillos de Saturno y los cráteres de la Luna. 140 euros. Lo entrego en mano en el centro de Girona; no hago envíos. Pregunta por Quirze.",
+			"Bicicleta eléctrica de montaña\nMotor potente para subir cualquier cuesta, ideal para caminos de tierra. Talla L. Pesa 24 kilos y no se pliega. 950 euros, negociables. Puedes probarla antes de decidirte, en Banyoles.",
+			"Máquina de remo plegable\nPara entrenar en casa sin molestar a nadie: es muy silenciosa. Pantalla con distancia, tiempo y calorías. 260 euros. Recogida en Figueres, en un segundo piso con ascensor.",
+			"Bicicleta eléctrica plegable\nAutonomía de 50 km. Plegada cabe debajo de una mesa y se puede subir al tren sin problemas. Batería nueva, cambiada en marzo. 520 euros. Solo venta en persona, en Salt.",
+			"Deshumidificador casi nuevo\nRetira hasta 20 litros de agua al día y evita las manchas de moho en paredes y armarios. Lo vendo porque me mudo a una casa más seca. 110 euros. Recogida en Olot.",
+			"Proyector con pantalla de dos metros\nPerfecto para montar un cine en el jardín o ver partidos con los amigos. Se conecta al móvil sin cables. 180 euros. Regalo un altavoz. Envío por mensajería a cualquier provincia."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0003-1",
+				"stem": "Cada mañana vas en cercanías a Barcelona y, desde la estación, aún te quedan cinco kilómetros hasta la oficina. Necesitas una bici con la que no llegues sudando y que puedas llevar contigo en el vagón.",
+				"answer": 4,
+				"explanation": {
+					"en": "The folding e-bike can be taken on the train (“se puede subir al tren sin problemas”). The mountain e-bike weighs 24 kilos and does not fold.",
+					"de": "Das faltbare E-Bike darf mit in den Zug („se puede subir al tren sin problemas“). Das E-Mountainbike wiegt 24 Kilo und lässt sich nicht falten."
+				}
+			},
+			{
+				"id": "b2-match-texts-0003-2",
+				"stem": "A tu hija le apasionan los planetas y quieres regalarle algo para observarlos desde la terraza. Vives en Girona y prefieres ver el aparato antes de pagarlo.",
+				"answer": 1,
+				"explanation": {
+					"en": "The telescope shows “los anillos de Saturno” and Quirze hands it over in person in Girona.",
+					"de": "Mit dem Teleskop sieht man „los anillos de Saturno“, und Quirze übergibt es persönlich in Girona."
+				}
+			},
+			{
+				"id": "b2-match-texts-0003-3",
+				"stem": "Vives en Madrid y este verano quieres explorar las calas del Mediterráneo por mar con tu pareja.",
+				"answer": 0,
+				"explanation": {
+					"en": "The inflatable paddle-surf board holds two adults and the seller sends it anywhere in Spain (“La envío a toda España”).",
+					"de": "Das aufblasbare SUP-Board trägt zwei Erwachsene, und der Verkäufer verschickt es in ganz Spanien („La envío a toda España“)."
+				}
+			},
+			{
+				"id": "b2-match-texts-0003-4",
+				"stem": "En tu piso bajo hay tanta humedad que en el dormitorio han empezado a salir puntos negros.",
+				"answer": 5,
+				"explanation": {
+					"en": "The dehumidifier removes water from the air and prevents “manchas de moho”, the black spots caused by damp.",
+					"de": "Der Luftentfeuchter entzieht der Luft Wasser und verhindert „manchas de moho“, also die schwarzen Flecken durch Feuchtigkeit."
+				}
+			},
+			{
+				"id": "b2-match-texts-0003-5",
+				"stem": "Quieres hacer ejercicio en casa por la noche, pero los vecinos de abajo ya se han quejado del ruido de tu cinta de correr.",
+				"answer": 3,
+				"explanation": {
+					"en": "The rowing machine is for training at home and is very quiet (“es muy silenciosa”).",
+					"de": "Das Rudergerät ist für das Training zu Hause und sehr leise („es muy silenciosa“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0004",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Asador El Encinar\nCordero y cochinillo asados en horno de leña. Amplio jardín con columpios y tobogán, donde los niños juegan mientras los mayores terminan el café. Solo comidas, de jueves a domingo.",
+			"Restaurante El Aljibe\nCocina extremeña de temporada. Menú degustación de nueve platos: 75 euros. Solo tenemos diez mesas, por lo que es imprescindible reservar con una semana de antelación. Abrimos de martes a sábado, únicamente por la noche.",
+			"La Huerta de Ana\nTodo vegetal: ni carne, ni pescado, ni huevos, ni lácteos. Menú del día a 13 euros, de lunes a viernes al mediodía. Tenemos una terraza tranquila en la que los perros son bienvenidos.",
+			"Tapería Vía Plata\nTapas para llevar y bocadillos calientes, al lado de la estación de autobuses. Abierto desde las 6:30. Si haces tu pedido por la aplicación, te lo tenemos listo en cinco minutos.",
+			"Mesón Los Caleros\nCarnes a la brasa y quesos de la tierra. La cocina está abierta hasta la una de la madrugada, a dos pasos del Gran Teatro. Raciones para compartir desde 9 euros.",
+			"Casa Leandra\nAdemás de servir comidas, organizamos talleres: cocinas con nuestro chef y después os sentáis a probar lo que habéis preparado. Sábados a las 11:00, 45 euros por persona. Plazas limitadas.",
+			"Bistró Cánovas\nSala privada para un máximo de 14 personas, con pantalla y proyector para presentaciones. Menús para empresas desde 30 euros. De lunes a sábado, al mediodía y por la noche."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0004-1",
+				"stem": "Sales de un concierto a medianoche con dos amigos y os apetece cenar algo antes de volver a casa.",
+				"answer": 4,
+				"explanation": {
+					"en": "Mesón Los Caleros serves food until one in the morning (“hasta la una de la madrugada”), so you can still eat after midnight.",
+					"de": "Im Mesón Los Caleros gibt es Essen bis ein Uhr nachts („hasta la una de la madrugada“), also auch nach Mitternacht noch."
+				}
+			},
+			{
+				"id": "b2-match-texts-0004-2",
+				"stem": "Tu jefe quiere presentar los resultados del año a once compañeros durante una comida, sin otros clientes alrededor.",
+				"answer": 6,
+				"explanation": {
+					"en": "Bistró Cánovas has a private room for up to 14 people “con pantalla y proyector para presentaciones”.",
+					"de": "Das Bistró Cánovas hat einen Privatraum für bis zu 14 Personen „con pantalla y proyector para presentaciones“."
+				}
+			},
+			{
+				"id": "b2-match-texts-0004-3",
+				"stem": "Eres vegano y un miércoles quieres comer al aire libre con tu perra.",
+				"answer": 2,
+				"explanation": {
+					"en": "La Huerta de Ana is fully plant-based (“Todo vegetal”), opens at lunchtime on weekdays and dogs are welcome on its terrace.",
+					"de": "La Huerta de Ana ist rein pflanzlich („Todo vegetal“), hat werktags mittags geöffnet, und Hunde sind auf der Terrasse willkommen."
+				}
+			},
+			{
+				"id": "b2-match-texts-0004-4",
+				"stem": "Quieres celebrar tu aniversario con una cena muy especial dentro de diez días y no te importa gastar bastante.",
+				"answer": 1,
+				"explanation": {
+					"en": "El Aljibe offers an expensive tasting menu in the evening, and you must book “con una semana de antelación”, which is still possible ten days ahead.",
+					"de": "El Aljibe bietet abends ein teures Degustationsmenü an; man muss „con una semana de antelación“ reservieren, was zehn Tage vorher noch geht."
+				}
+			},
+			{
+				"id": "b2-match-texts-0004-5",
+				"stem": "Un domingo quieres comer con tus sobrinos de seis y ocho años en un sitio donde los críos puedan entretenerse solos un rato.",
+				"answer": 0,
+				"explanation": {
+					"en": "Asador El Encinar opens for lunch from Thursday to Sunday and has a garden with swings where “los niños juegan”.",
+					"de": "Das Asador El Encinar hat von Donnerstag bis Sonntag mittags geöffnet und einen Garten mit Schaukeln, wo „los niños juegan“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0005",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Club de orientación Iparrorratza\nCarreras con mapa y brújula por los bosques de los Montes de Vitoria. Un sábado al mes hay competiciones para todas las edades. Cursillo de iniciación para nuevos socios el sábado 7 de marzo. 40 euros al año.",
+			"Grupo de observación de aves Txori\nUn domingo al mes salimos a los humedales de Salburua con guías de campo. Prestamos prismáticos a quien no tenga. Cuota anual: 20 euros. Ideal para quien sabe madrugar: quedamos a las 7:00.",
+			"Hilando Juntas\nGrupo de punto y ganchillo que se reúne los miércoles por la tarde en la biblioteca de Ibaiondo. Este año tejemos mantas para una residencia de mayores. Trae tus agujas; la lana la ponemos nosotras. Gratis.",
+			"Intercambio de idiomas Hitzetik\nCada jueves a las 19:30, en el bar del centro cívico Aldabe, se juntan personas de muchos países para charlar media hora en cada lengua. Sin inscripción ni cuota: solo pagas tu consumición. Ven cuando quieras.",
+			"Club de pelota vasca Ariznabarra: veteranos\nPartidos amistosos para mayores de 40 años los sábados por la mañana en el frontón municipal. Necesitas tener nivel: no damos clases para principiantes. 15 euros al mes.",
+			"Club de pelota vasca Ariznabarra: escuela\nPara chicos y chicas de 8 a 14 años. Entrenamientos los lunes y miércoles a las 18:00 en el frontón municipal. Las protecciones para las manos y las pelotas las pone el club. 25 euros al mes.",
+			"Cineclub Fotograma\nRodamos cortometrajes entre todos los socios: guion, cámara, sonido y montaje. Nos reunimos los martes por la tarde y algún sábado para grabar. No hace falta experiencia. 35 euros al año."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0005-1",
+				"stem": "Acabas de llegar de Polonia y quieres practicar español con gente de aquí, sin gastar casi nada y sin comprometerte a ir todas las semanas.",
+				"answer": 3,
+				"explanation": {
+					"en": "The language exchange has no registration or fee (“Sin inscripción ni cuota”) and you can come whenever you like.",
+					"de": "Der Sprachaustausch hat keine Anmeldung und keinen Beitrag („Sin inscripción ni cuota“), und man kann kommen, wann man will."
+				}
+			},
+			{
+				"id": "b2-match-texts-0005-2",
+				"stem": "Tu hijo de diez años se ha aficionado al deporte vasco que practica su tío, en el que se golpea la pelota con la mano contra una pared.",
+				"answer": 5,
+				"explanation": {
+					"en": "The pelota school is for children aged 8 to 14. The veterans’ group is only for people over 40 and gives no lessons to beginners.",
+					"de": "Die Pelota-Schule ist für Kinder von 8 bis 14 Jahren. Die Veteranengruppe ist nur für über 40-Jährige und unterrichtet keine Anfänger."
+				}
+			},
+			{
+				"id": "b2-match-texts-0005-3",
+				"stem": "Te encanta caminar por el monte, se te da bien orientarte con un mapa y te gustaría competir de vez en cuando.",
+				"answer": 0,
+				"explanation": {
+					"en": "The orienteering club runs races with a map and compass in the woods, with “competiciones” once a month.",
+					"de": "Der Orientierungslauf-Club veranstaltet Läufe mit Karte und Kompass im Wald, einmal im Monat mit „competiciones“."
+				}
+			},
+			{
+				"id": "b2-match-texts-0005-4",
+				"stem": "Te has comprado una videocámara y siempre has soñado con hacer una pequeña película junto a otros aficionados, aunque nunca lo has intentado.",
+				"answer": 6,
+				"explanation": {
+					"en": "Cineclub Fotograma makes short films together (“Rodamos cortometrajes”) and says “No hace falta experiencia”.",
+					"de": "Der Cineclub Fotograma dreht gemeinsam Kurzfilme („Rodamos cortometrajes“) und schreibt „No hace falta experiencia“."
+				}
+			},
+			{
+				"id": "b2-match-texts-0005-5",
+				"stem": "Te gustaría aprender a reconocer los pájaros de la zona, pero no tienes ningún material. Los fines de semana te levantas temprano sin problema.",
+				"answer": 1,
+				"explanation": {
+					"en": "The birdwatching group lends binoculars (“Prestamos prismáticos”) and meets early, at 7:00, on a Sunday.",
+					"de": "Die Vogelbeobachtungsgruppe verleiht Ferngläser („Prestamos prismáticos“) und trifft sich einmal im Monat sonntags früh um 7:00."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0006",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Fisioterapia Infantil Pequeños Pasos\nTratamos a bebés y niños con problemas de postura o que tardan en empezar a caminar. Juegos y ejercicios adaptados a cada edad. De lunes a viernes, por la tarde, de 16:00 a 20:00.",
+			"Centro de Vacunación Internacional\nInformación y vacunas para viajar a África, Asia o América del Sur. Pide cita al menos un mes antes de tu viaje, porque algunas vacunas necesitan varias dosis. Martes y jueves, de 9:00 a 13:00.",
+			"Unidad del Sueño Cabo de Gata\nEstudiamos por qué duermes mal o roncas: pasas una noche en la clínica conectado a unos sensores y al día siguiente te explicamos los resultados. Con cita previa. De lunes a jueves, ingreso a las 21:00.",
+			"Fisioterapia Deportiva Alcazaba\nRecuperación de lesiones de rodilla, tobillo y hombro en deportistas. Trabajamos con clubes de fútbol y de atletismo de la provincia. De lunes a sábado, de 8:00 a 14:00. Primera visita: 45 euros.",
+			"Dra. Simona Gherasim, alergóloga\nPruebas para descubrir a qué eres alérgico: polen, ácaros, alimentos o animales. Te damos los resultados en la misma visita. De lunes a viernes, de 16:00 a 20:00. Calle Real 41.",
+			"Clínica Dental Retamar: odontopediatría\nDentistas especializados en niños, con una sala de espera llena de juguetes para que los pequeños no pasen miedo. Revisión gratuita hasta los 12 años. De lunes a viernes, de 10:00 a 19:00.",
+			"Programa para dejar de fumar\nOcho sesiones en grupo con una psicóloga y una enfermera, una vez por semana. Te ayudamos a superar los primeros meses sin tabaco. Miércoles a las 18:30. Gratuito para los pacientes del centro de salud."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0006-1",
+				"stem": "Tu pareja se queja de tus ronquidos y te levantas agotado aunque te acuestes pronto.",
+				"answer": 2,
+				"explanation": {
+					"en": "The sleep unit studies “por qué duermes mal o roncas” with one night in the clinic.",
+					"de": "Das Schlaflabor untersucht, „por qué duermes mal o roncas“, mit einer Nacht in der Klinik."
+				}
+			},
+			{
+				"id": "b2-match-texts-0006-2",
+				"stem": "Dentro de seis semanas te vas a Tailandia de mochilero y quieres protegerte de las enfermedades de la zona.",
+				"answer": 1,
+				"explanation": {
+					"en": "The vaccination centre is for trips to Asia, among others, and asks you to come “al menos un mes antes”; six weeks is enough.",
+					"de": "Das Impfzentrum ist unter anderem für Reisen nach Asien da und bittet um einen Termin „al menos un mes antes“; sechs Wochen reichen."
+				}
+			},
+			{
+				"id": "b2-match-texts-0006-3",
+				"stem": "Cada primavera te pica la nariz y estornudas sin parar, y quieres saber exactamente qué te lo provoca. Solo puedes ir por la tarde.",
+				"answer": 4,
+				"explanation": {
+					"en": "The allergist tests for causes such as “polen” and works in the afternoon, from 16:00 to 20:00.",
+					"de": "Die Allergologin testet Auslöser wie „polen“ und arbeitet nachmittags von 16:00 bis 20:00."
+				}
+			},
+			{
+				"id": "b2-match-texts-0006-4",
+				"stem": "Te has torcido el pie jugando al baloncesto y quieres volver a entrenar cuanto antes. Trabajas por las tardes.",
+				"answer": 3,
+				"explanation": {
+					"en": "The sports physiotherapists treat ankle injuries in athletes (“lesiones de … tobillo”) and open in the morning. The other physiotherapy is for children and opens in the afternoon.",
+					"de": "Die Sportphysiotherapie behandelt Knöchelverletzungen bei Sportlern („lesiones de … tobillo“) und hat vormittags geöffnet. Die andere Praxis ist für Kinder und öffnet nachmittags."
+				}
+			},
+			{
+				"id": "b2-match-texts-0006-5",
+				"stem": "Tu hija de cuatro años tiene una caries y le aterra sentarse en el sillón del dentista.",
+				"answer": 5,
+				"explanation": {
+					"en": "The children’s dental clinic is specialised in children and tries to make sure “los pequeños no pasen miedo”.",
+					"de": "Die Kinderzahnklinik ist auf Kinder spezialisiert und sorgt dafür, dass „los pequeños no pasen miedo“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0007",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Cielo del Montsant\nViernes 23 de octubre, de 20:00 a 23:30. Un astrónomo nos enseña las constelaciones con telescopios, lejos de las luces de la ciudad. Incluye cena fría. Niños a partir de 6 años. 30 euros.",
+			"El Priorat entre viñas\nDomingo 18 de octubre. Visita a dos bodegas familiares con cata y almuerzo en Gratallops. Salida en autobús a las 9:00 desde la Rambla Nova. 62 euros. Solo para adultos.",
+			"Siurana, el pueblo sobre la roca\nSábado 17 de octubre. Ruta a pie de 9 km con 500 metros de desnivel, para personas acostumbradas a caminar. Vistas al embalse desde lo alto. Picnic: cada participante trae el suyo. 18 euros.",
+			"Andorra de compras\nSábado 24 de octubre. Salida a las 6:30 desde la estación de autobuses, cinco horas libres para recorrer tiendas y vuelta hacia las 21:00. No olvides el DNI o el pasaporte. 35 euros.",
+			"Vía Verde de la Terra Alta en bicicleta\nSábado 10 de octubre. 30 km por el trazado de un antiguo tren, siempre llano o cuesta abajo, con túneles y puentes de piedra. Bicicleta y casco incluidos. Comida en Horta de Sant Joan. 49 euros. No apto para menores de 12 años.",
+			"Escapada a Morella\nDel sábado 31 de octubre al domingo 1 de noviembre. Hotel con desayuno, visita guiada al castillo y cena típica en el casco antiguo. 165 euros por persona en habitación doble.",
+			"El Ebro en piragua\nDomingo 11 de octubre. Bajada tranquila de 8 km por el río desde Miravet, acompañados por monitores. Es obligatorio saber nadar. Apta para familias con niños a partir de 8 años. 38 euros."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0007-1",
+				"stem": "Te gustaría recorrer en bici el camino de un viejo ferrocarril sin tener que subir cuestas. Irías con tu hijo de 14 años.",
+				"answer": 4,
+				"explanation": {
+					"en": "The Vía Verde follows “el trazado de un antiguo tren”, is “siempre llano o cuesta abajo”, and children over 12 may join.",
+					"de": "Die Vía Verde folgt „el trazado de un antiguo tren“, ist „siempre llano o cuesta abajo“, und Kinder ab 12 dürfen mit."
+				}
+			},
+			{
+				"id": "b2-match-texts-0007-2",
+				"stem": "Queréis navegar por un río en una embarcación pequeña con vuestros hijos de 9 y 11 años, que se manejan muy bien en el agua.",
+				"answer": 6,
+				"explanation": {
+					"en": "The canoe trip on the Ebro is for families with children from 8 and requires swimming (“Es obligatorio saber nadar”).",
+					"de": "Die Kanutour auf dem Ebro ist für Familien mit Kindern ab 8 und verlangt Schwimmkenntnisse („Es obligatorio saber nadar“)."
+				}
+			},
+			{
+				"id": "b2-match-texts-0007-3",
+				"stem": "Haces senderismo a menudo y te apetece una excursión exigente por la montaña. Prefieres llevarte tu propia comida.",
+				"answer": 2,
+				"explanation": {
+					"en": "The Siurana walk has 500 metres of climb, is for people “acostumbradas a caminar”, and everyone brings their own picnic.",
+					"de": "Die Wanderung nach Siurana hat 500 Höhenmeter, ist für Leute, die „acostumbradas a caminar“ sind, und jeder bringt sein Picknick mit."
+				}
+			},
+			{
+				"id": "b2-match-texts-0007-4",
+				"stem": "Quieres pasar una noche fuera de casa con tu novia y conocer una fortaleza medieval.",
+				"answer": 5,
+				"explanation": {
+					"en": "The Morella trip includes a hotel night and a “visita guiada al castillo”.",
+					"de": "Der Ausflug nach Morella umfasst eine Hotelnacht und eine „visita guiada al castillo“."
+				}
+			},
+			{
+				"id": "b2-match-texts-0007-5",
+				"stem": "A tus hijos de siete y diez años les fascina el espacio, y el viernes por la noche no tenéis planes.",
+				"answer": 0,
+				"explanation": {
+					"en": "Cielo del Montsant is on a Friday evening, shows the stars with telescopes and accepts children from 6.",
+					"de": "Cielo del Montsant findet an einem Freitagabend statt, zeigt die Sterne mit Teleskopen und nimmt Kinder ab 6 mit."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0008",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Fotografía Analógica Prata\nRevelamos carretes en blanco y negro y en color, y digitalizamos tus negativos antiguos. Vendemos cámaras de película revisadas, con un año de garantía. De martes a sábado, por la mañana.",
+			"Zapatería Pé Grande\nZapatos de hombre de la talla 45 a la 50 y de mujer de la 41 a la 45. Si no tenemos tu modelo, lo pedimos a fábrica y lo recibes en una semana. De lunes a viernes, de 10:00 a 20:00.",
+			"A Esquerda, tienda para zurdos\nTijeras, sacacorchos, cuadernos con las anillas a la derecha y cuchillos pensados para quienes usan la mano izquierda. Ideal para niños que empiezan a escribir. Envíos gratis dentro de Lugo.",
+			"Maletas Camiño\nMochilas y bastones de senderismo, maletas de cabina y fundas. Reparamos ruedas y cremalleras de maletas en 48 horas en nuestro taller del centro. De lunes a sábado, de 10:00 a 14:00.",
+			"O Faiado, productos gallegos\nQuesos, embutidos, vinos y miel de pequeños productores de la provincia. Preparamos cestas de regalo y las enviamos a cualquier país de la Unión Europea en 72 horas.",
+			"Tostadero Café Miño\nTostamos el café cada martes y lo molemos al momento según tu cafetera. También vendemos cafeteras de segunda mano revisadas. De lunes a sábado, de 9:30 a 14:00 y de 17:00 a 20:30.",
+			"Música Muralla\nVenta y alquiler de instrumentos: violines, violonchelos y guitarras de todos los tamaños. Alquiler para niños desde 18 euros al mes, con la posibilidad de comprarlo más adelante. Partituras y cuerdas."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0008-1",
+				"stem": "Tu sobrino de nueve años empieza clases de violín, y sus padres no quieren gastar mucho por si lo deja a los tres meses.",
+				"answer": 6,
+				"explanation": {
+					"en": "Música Muralla rents instruments for children from 18 euros a month (“Alquiler para niños”), so the parents do not have to buy a violin.",
+					"de": "Música Muralla vermietet Instrumente für Kinder ab 18 Euro im Monat („Alquiler para niños“), die Eltern müssen also keine Geige kaufen."
+				}
+			},
+			{
+				"id": "b2-match-texts-0008-2",
+				"stem": "Tu hermana vive en Alemania y echa de menos los sabores de su tierra gallega. Quieres sorprenderla con un envío.",
+				"answer": 4,
+				"explanation": {
+					"en": "O Faiado sells Galician food and sends gift baskets “a cualquier país de la Unión Europea”, which includes Germany.",
+					"de": "O Faiado verkauft galicische Produkte und verschickt Geschenkkörbe „a cualquier país de la Unión Europea“, also auch nach Deutschland."
+				}
+			},
+			{
+				"id": "b2-match-texts-0008-3",
+				"stem": "Has encontrado en el desván los rollos de fotos que tus abuelos nunca llegaron a llevar a la tienda.",
+				"answer": 0,
+				"explanation": {
+					"en": "The analogue photo shop develops films (“Revelamos carretes”), which is what undeveloped rolls need.",
+					"de": "Das Fotogeschäft für Analogfotografie entwickelt Filme („Revelamos carretes“), genau das brauchen unentwickelte Filmrollen."
+				}
+			},
+			{
+				"id": "b2-match-texts-0008-4",
+				"stem": "Calzas un 47 y en las tiendas normales nunca encuentras nada de tu número.",
+				"answer": 1,
+				"explanation": {
+					"en": "Pé Grande sells men’s shoes in sizes 45 to 50 (“de la talla 45 a la 50”), so size 47 is included.",
+					"de": "Pé Grande verkauft Herrenschuhe in den Größen 45 bis 50 („de la talla 45 a la 50“), also auch Größe 47."
+				}
+			},
+			{
+				"id": "b2-match-texts-0008-5",
+				"stem": "Tu hija es zurda, empieza primaria este año y le cuesta usar el material del colegio.",
+				"answer": 2,
+				"explanation": {
+					"en": "A Esquerda sells items for left-handed people and is “Ideal para niños que empiezan a escribir”.",
+					"de": "A Esquerda verkauft Artikel für Linkshänder und ist „Ideal para niños que empiezan a escribir“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0009",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Ayudante en el puerto deportivo\nLimpieza y preparación de barcos de alquiler en julio y agosto. Horario de tarde, de 16:00 a 21:00. No pedimos ninguna titulación, pero sí saber nadar. 8,50 euros la hora.",
+			"Cuidado de caballos\nCentro hípico en Chiclana busca estudiantes para dar de comer, cepillar y limpiar las cuadras los fines de semana, de 8:00 a 13:00. Hace falta carné de conducir, porque no llega el autobús. 10 euros la hora.",
+			"Monitor de vela\nEscuela náutica de la bahía busca monitores para julio y agosto. Imprescindible tener el título de monitor de vela y el carné de socorrista. Por las mañanas, de 9:00 a 14:00. 1100 euros al mes.",
+			"Redes sociales para una pastelería\nPastelería familiar de la calle Ancha busca a alguien que haga fotos de nuestros dulces y las publique tres veces por semana. Cinco horas semanales, en el horario que tú elijas. 300 euros al mes.",
+			"Intérprete de chino en una feria\nEmpresa de aceite de oliva busca estudiante con buen nivel de chino mandarín para atender a compradores durante la Feria Internacional del Alimento, del 13 al 15 de mayo. 140 euros al día.",
+			"Transcripción de entrevistas\nUn grupo de investigación necesita pasar a texto 40 horas de entrevistas grabadas en español. Trabajo desde casa, con horario libre. Se valora escribir rápido en el teclado. 9 euros por cada hora de audio terminada.",
+			"Vendimia en Jerez\nBuscamos jóvenes para recoger uva del 1 al 20 de septiembre, de 7:00 a 14:00. Trabajo físico al aire libre. Alojamiento gratuito en la finca y 75 euros al día. No hace falta experiencia."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0009-1",
+				"stem": "Estudias Filología Hispánica, tecleas a gran velocidad y quieres ganar algo de dinero sin salir de tu piso.",
+				"answer": 5,
+				"explanation": {
+					"en": "The transcription job is done from home (“Trabajo desde casa”) and fast typing is valued.",
+					"de": "Die Transkription wird von zu Hause aus erledigt („Trabajo desde casa“), und schnelles Tippen ist erwünscht."
+				}
+			},
+			{
+				"id": "b2-match-texts-0009-2",
+				"stem": "Eres de Pekín, estudias Empresariales en Cádiz y buscas un trabajo de pocos días en primavera.",
+				"answer": 4,
+				"explanation": {
+					"en": "The olive-oil company needs someone who speaks Mandarin for a three-day fair in May (“del 13 al 15 de mayo”).",
+					"de": "Die Olivenölfirma sucht jemanden mit Mandarin für eine dreitägige Messe im Mai („del 13 al 15 de mayo“)."
+				}
+			},
+			{
+				"id": "b2-match-texts-0009-3",
+				"stem": "Este verano quieres trabajar junto al mar, pero no tienes ningún diploma de deportes náuticos. Por las mañanas vas a una academia de inglés.",
+				"answer": 0,
+				"explanation": {
+					"en": "The harbour job is in the afternoon and needs “ninguna titulación”. The sailing-instructor job requires a qualification and is in the morning.",
+					"de": "Der Job im Sporthafen ist nachmittags und verlangt „ninguna titulación“. Die Stelle als Segellehrer setzt einen Schein voraus und ist vormittags."
+				}
+			},
+			{
+				"id": "b2-match-texts-0009-4",
+				"stem": "Te encantan los animales y tienes coche. De lunes a viernes tienes clase todo el día.",
+				"answer": 1,
+				"explanation": {
+					"en": "The riding centre needs help with horses at weekends (“los fines de semana”), and a driving licence is required.",
+					"de": "Der Reiterhof sucht Hilfe mit Pferden am Wochenende („los fines de semana“), und ein Führerschein ist nötig."
+				}
+			},
+			{
+				"id": "b2-match-texts-0009-5",
+				"stem": "Se te da muy bien sacar imágenes con el móvil y quieres un trabajo de pocas horas que puedas organizar a tu manera.",
+				"answer": 3,
+				"explanation": {
+					"en": "The cake shop wants someone to take photos for social media, five hours a week “en el horario que tú elijas”.",
+					"de": "Die Konditorei sucht jemanden für Fotos in sozialen Netzwerken, fünf Stunden pro Woche „en el horario que tú elijas“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0010",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Concurso de tortilla de patata\nDomingo 17 de mayo, en el mercado central. Trae tu tortilla antes de las 12:00 y un jurado de cocineros elegirá la mejor. Después, degustación popular a 2 euros la tapa.",
+			"Ruta nocturna por el modernismo\nViernes 22 de mayo, a las 21:30. Una arquitecta nos enseña los edificios de principios del siglo XX del centro, iluminados para la ocasión. Grupos de 25 personas. 6 euros.",
+			"Micrófono abierto: monólogos\nViernes 8 de mayo, a las 22:00, en la Sala Zeta. Cualquiera puede subir al escenario y contar cinco minutos de humor. Apúntate antes del miércoles en nuestra web. Entrada para el público: 5 euros.",
+			"Jornada de puertas abiertas en el puerto\nSábado 9 de mayo, de 10:00 a 14:00. Visitas guiadas a la lonja y a un barco de pesca, con explicaciones adaptadas a los niños. Gratis, pero hay que reservar hora por teléfono.",
+			"Torneo de videojuegos clásicos\nSábado 16 de mayo, de 17:00 a 23:00, en el centro juvenil del Grau. Partidas en consolas de los años 80 y 90. Para mayores de 16 años. Inscripción: 3 euros. Premios para los tres primeros.",
+			"Feria de la Ciencia Joven\nDomingo 10 de mayo, en la Plaza Mayor. Estudiantes de secundaria presentan sus experimentos y los visitantes votan el mejor. Talleres de robótica para niños de 6 a 12 años. Gratis.",
+			"Desfile de moda sostenible\nJueves 21 de mayo, a las 20:00, en el Menador. Diseñadores locales presentan ropa hecha con tejidos reciclados. Al final hay un mercadillo donde se pueden comprar las prendas del desfile. Entrada: 8 euros."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0010-1",
+				"stem": "Te gustaría probar a hacer reír a una sala llena de desconocidos, aunque sea durante un ratito.",
+				"answer": 2,
+				"explanation": {
+					"en": "At the open-mic night anyone can go on stage and do “cinco minutos de humor”.",
+					"de": "Beim offenen Mikrofon darf jeder auf die Bühne und „cinco minutos de humor“ vortragen."
+				}
+			},
+			{
+				"id": "b2-match-texts-0010-2",
+				"stem": "Tus mellizos de nueve años quieren ver de cerca cómo trabajan los pescadores, y no podéis gastar dinero.",
+				"answer": 3,
+				"explanation": {
+					"en": "The port open day includes a visit to a fishing boat with explanations for children and is free (“Gratis”). The science fair is free too, but it is not about fishing.",
+					"de": "Der Tag der offenen Tür im Hafen zeigt ein Fischerboot mit Erklärungen für Kinder und ist kostenlos („Gratis“). Die Wissenschaftsmesse ist auch kostenlos, hat aber nichts mit Fischerei zu tun."
+				}
+			},
+			{
+				"id": "b2-match-texts-0010-3",
+				"stem": "Tu hija de once años monta pequeñas máquinas que se mueven solas y quiere aprender más. El fin de semana le viene bien cualquier día.",
+				"answer": 5,
+				"explanation": {
+					"en": "The science fair on Sunday offers “Talleres de robótica para niños de 6 a 12 años”.",
+					"de": "Die Wissenschaftsmesse am Sonntag bietet „Talleres de robótica para niños de 6 a 12 años“ an."
+				}
+			},
+			{
+				"id": "b2-match-texts-0010-4",
+				"stem": "Te fascinan las fachadas de hace cien años y prefieres pasear de noche, cuando hace menos calor.",
+				"answer": 1,
+				"explanation": {
+					"en": "The night walk shows buildings “de principios del siglo XX”, lit up in the evening.",
+					"de": "Der Nachtspaziergang zeigt Gebäude „de principios del siglo XX“, die abends beleuchtet sind."
+				}
+			},
+			{
+				"id": "b2-match-texts-0010-5",
+				"stem": "Quieres renovar tu armario sin perjudicar al planeta y antes de pagar te gusta ver cómo le sienta cada pieza a alguien que la lleva.",
+				"answer": 6,
+				"explanation": {
+					"en": "At the sustainable fashion show the clothes are made from recycled fabrics, worn on the catwalk and can be bought afterwards (“se pueden comprar las prendas del desfile”).",
+					"de": "Bei der nachhaltigen Modenschau ist die Kleidung aus recycelten Stoffen, wird vorgeführt und kann danach gekauft werden („se pueden comprar las prendas del desfile“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0011",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Pequeños Chefs\nTaller de cocina para niños de 8 a 14 años, los sábados de 11:00 a 13:00. Cada semana preparamos una receta sana y los niños se la llevan a casa para compartirla. 12 euros por sesión.",
+			"Campus de verano en inglés\nPara niños de 7 a 12 años, del 29 de junio al 24 de julio. Deportes, teatro y manualidades con monitores nativos. De 9:00 a 14:00, con comida incluida. 160 euros por semana.",
+			"Canguro bilingüe\nSoy Fiona, de Edimburgo, y estudio Magisterio. Cuido niños por las tardes hablándoles solo en inglés: juegos, cuentos y ayuda con los deberes. De lunes a jueves, de 16:00 a 20:00. 11 euros la hora.",
+			"Guardería del gimnasio Fit Llano\nMientras entrenas, cuidamos a tus hijos de 1 a 6 años en una sala junto a la piscina, hasta dos horas seguidas. Servicio gratuito para los socios. De lunes a sábado, de 9:00 a 13:00.",
+			"Días sin cole\nCuando hay fiesta escolar pero los padres trabajan, abrimos el centro cívico de 7:30 a 15:30 para niños de 3 a 12 años: juegos, cine y excursiones. 15 euros el día. Hay que apuntarse con una semana de antelación.",
+			"Au pair para familia\nBuscamos a una chica o un chico de 18 a 25 años que viva con nosotros de septiembre a junio para cuidar a nuestras dos hijas por las tardes. Habitación propia, comida y 280 euros al mes.",
+			"Enfermera de noche para recién nacidos\nTe ayudo durante las primeras semanas con tu bebé: lo cuido por la noche para que puedas descansar y te enseño a bañarlo. Muchos años de experiencia en hospital. De 22:00 a 7:00."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0011-1",
+				"stem": "Quieres que tu hijo de seis años se acostumbre a escuchar la lengua que se habla en Londres, pero no en vacaciones, sino durante el curso, al salir del colegio.",
+				"answer": 2,
+				"explanation": {
+					"en": "Fiona looks after children in the afternoons on school days, speaking only English. The English summer camp is in the holidays and starts at age 7.",
+					"de": "Fiona betreut Kinder an Schultagen nachmittags und spricht nur Englisch. Das englische Sommercamp ist in den Ferien und erst ab 7 Jahren."
+				}
+			},
+			{
+				"id": "b2-match-texts-0011-2",
+				"stem": "Vas a ir a nadar por la mañana tres veces por semana y no tienes con quién dejar a tu hija de tres años.",
+				"answer": 3,
+				"explanation": {
+					"en": "The gym nursery looks after children aged 1 to 6 “Mientras entrenas”, in the morning, next to the pool.",
+					"de": "Die Kinderbetreuung im Fitnessstudio passt auf Kinder von 1 bis 6 auf, „Mientras entrenas“, vormittags neben dem Schwimmbad."
+				}
+			},
+			{
+				"id": "b2-match-texts-0011-3",
+				"stem": "Acabas de ser madre, tu pareja viaja mucho por trabajo y llevas días sin pegar ojo.",
+				"answer": 6,
+				"explanation": {
+					"en": "The night nurse cares for newborns at night “para que puedas descansar”.",
+					"de": "Die Nachtschwester betreut Neugeborene nachts, „para que puedas descansar“."
+				}
+			},
+			{
+				"id": "b2-match-texts-0011-4",
+				"stem": "Dentro de diez días el colegio de tus hijos cierra por un festivo local, pero tú tienes que ir a la oficina por la mañana.",
+				"answer": 4,
+				"explanation": {
+					"en": "“Días sin cole” opens on school holidays when parents work, and you have to sign up a week before, which is possible with ten days left.",
+					"de": "„Días sin cole“ öffnet an schulfreien Tagen, wenn die Eltern arbeiten; man muss sich eine Woche vorher anmelden, was bei zehn Tagen noch geht."
+				}
+			},
+			{
+				"id": "b2-match-texts-0011-5",
+				"stem": "Tienes 21 años, te gustaría pasar un curso entero en España y no te importaría convivir con la gente para la que trabajes.",
+				"answer": 5,
+				"explanation": {
+					"en": "The family looking for an au pair wants someone aged 18 to 25 to live with them from September to June (“que viva con nosotros”).",
+					"de": "Die Familie sucht ein Au-pair zwischen 18 und 25, das von September bis Juni bei ihr wohnt („que viva con nosotros“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0012",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Joyería Mar de Plata\nArreglamos cadenas rotas, cambiamos el tamaño de los anillos y limpiamos joyas antiguas. Cambio de pilas de reloj al momento. De martes a sábado, por la mañana.",
+			"PlayFix\nReparamos consolas, mandos que no responden y pantallas de videoconsolas portátiles. Diagnóstico gratuito en 24 horas. Centro comercial Holea, planta alta. No reparamos móviles ni ordenadores.",
+			"Aire acondicionado Odiel\nInstalación, limpieza y recarga de gas de aparatos de aire acondicionado. En verano atendemos los avisos el mismo día, también los sábados. Presupuesto gratis y sin compromiso en toda la provincia.",
+			"Baños Accesibles Huelva\nCambiamos tu bañera por un plato de ducha antideslizante con asideros en un solo día y sin grandes obras. Ideal para personas mayores. Hay ayudas del ayuntamiento para mayores de 65 años.",
+			"El Afilador\nAfilamos cuchillos de cocina, tijeras de peluquería y herramientas de jardín. Recogemos y devolvemos las piezas a domicilio en Huelva capital. Desde 3 euros por pieza. Pedidos por teléfono.",
+			"Taller Voltio\nRevisión de motores, cambio y reparación de baterías de bicicletas y patinetes eléctricos. Si no puedes traernos el vehículo, lo recogemos en tu casa con nuestra furgoneta. De lunes a viernes.",
+			"Recuerdos Nítidos\nRestauramos fotografías antiguas dañadas: rotas, manchadas o borrosas. Las escaneamos, las arreglamos con el ordenador y te entregamos una copia nueva en papel y otra digital. Plazo: diez días."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0012-1",
+				"stem": "A tu abuelo de 78 años le cuesta mucho levantar la pierna por encima del borde para ducharse y tiene miedo de resbalar.",
+				"answer": 3,
+				"explanation": {
+					"en": "Baños Accesibles replaces the bathtub with a non-slip shower tray (“plato de ducha antideslizante”), designed for older people.",
+					"de": "Baños Accesibles ersetzt die Badewanne durch eine rutschfeste Duschwanne („plato de ducha antideslizante“), gedacht für ältere Menschen."
+				}
+			},
+			{
+				"id": "b2-match-texts-0012-2",
+				"stem": "El patinete eléctrico de tu hija se queda sin carga a los diez minutos y en casa no tenéis coche.",
+				"answer": 5,
+				"explanation": {
+					"en": "Taller Voltio repairs e-scooter batteries and collects the vehicle from your home (“lo recogemos en tu casa”).",
+					"de": "Taller Voltio repariert Akkus von E-Scootern und holt das Fahrzeug zu Hause ab („lo recogemos en tu casa“)."
+				}
+			},
+			{
+				"id": "b2-match-texts-0012-3",
+				"stem": "Tienes una foto de la boda de tus padres, de hace cuarenta años, partida por la mitad, y quieres regalársela perfecta en su aniversario, dentro de dos semanas.",
+				"answer": 6,
+				"explanation": {
+					"en": "Recuerdos Nítidos restores damaged old photos (“rotas, manchadas o borrosas”) within ten days, so it is ready in time.",
+					"de": "Recuerdos Nítidos restauriert beschädigte alte Fotos („rotas, manchadas o borrosas“) innerhalb von zehn Tagen, also rechtzeitig."
+				}
+			},
+			{
+				"id": "b2-match-texts-0012-4",
+				"stem": "Uno de los mandos de tu consola ya no obedece cuando pulsas los botones.",
+				"answer": 1,
+				"explanation": {
+					"en": "PlayFix repairs “mandos que no responden”, controllers that no longer react.",
+					"de": "PlayFix repariert „mandos que no responden“, also Controller, die nicht mehr reagieren."
+				}
+			},
+			{
+				"id": "b2-match-texts-0012-5",
+				"stem": "La sortija que heredaste de tu abuela te baila en el dedo.",
+				"answer": 0,
+				"explanation": {
+					"en": "The jeweller changes the size of rings (“cambiamos el tamaño de los anillos”), so a ring that is too loose can be made smaller.",
+					"de": "Der Juwelier ändert die Größe von Ringen („cambiamos el tamaño de los anillos“), ein zu weiter Ring kann also enger gemacht werden."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0013",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Museo de la Imprenta, Baeza\nMáquinas de imprimir de los siglos XIX y XX que todavía funcionan. Los domingos a las 12:00, taller en el que cada visitante compone e imprime su nombre con tipos de plomo. Cerrado los lunes. Entrada: 4 euros.",
+			"Museo del Cómic, Linares\nMás de 3000 viñetas originales de autores españoles y una sala donde puedes leer tebeos sin límite de tiempo. Abierto hasta las 21:00. Menores de 14 años, gratis; adultos, 5 euros.",
+			"Museo del Aceite, Martos\nRecorrido por un antiguo molino y cata de aceites de oliva de la comarca. Visitas guiadas en inglés y en francés los sábados a las 11:00. Tienda con productos locales. Entrada con cata: 8 euros.",
+			"Casa del Encaje, Úbeda\nExposición de bordados y encajes hechos a mano en la comarca durante tres siglos. Los jueves por la tarde, unas artesanas enseñan a bordar a quien quiera probar. Entrada: 2 euros.",
+			"Museo de la Música Mecánica, Cazorla\nPianolas, cajas de música y órganos de feria que suenan durante la visita. Recorrido adaptado para personas ciegas, en el que se pueden tocar las piezas. Solo fines de semana. 6 euros.",
+			"Museo de la Moto, Jaén\nMás de 120 motocicletas, desde 1910 hasta hoy, y un simulador en el que puedes conducir una moto de carreras. El simulador es solo para mayores de 12 años. Abierto de martes a domingo. 7 euros.",
+			"Salinas de San Carlos\nAntiguas salinas al aire libre donde se explica cómo se obtenía la sal. El recorrido es de 3 km a pie y sin sombra, por lo que no se recomienda a mediodía en julio y agosto. Entrada gratuita."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0013-1",
+				"stem": "Tu hijo de nueve años y sus amigos se pasan el día leyendo historietas, y no queréis gastar mucho en entradas para ellos.",
+				"answer": 1,
+				"explanation": {
+					"en": "The comic museum has a reading room for comics and is free for children: “Menores de 14 años, gratis”.",
+					"de": "Das Comicmuseum hat einen Leseraum für Comics und ist für Kinder kostenlos: „Menores de 14 años, gratis“."
+				}
+			},
+			{
+				"id": "b2-match-texts-0013-2",
+				"stem": "Recibes la visita de un amigo de Lyon que no habla español y le interesa todo lo relacionado con el olivo.",
+				"answer": 2,
+				"explanation": {
+					"en": "The oil museum is about olive oil and offers guided tours “en inglés y en francés”.",
+					"de": "Das Ölmuseum dreht sich um Olivenöl und bietet Führungen „en inglés y en francés“ an."
+				}
+			},
+			{
+				"id": "b2-match-texts-0013-3",
+				"stem": "Tu tía no ve y le encantaría un lugar que pueda disfrutar con el oído y con las manos. Solo puede ir un sábado.",
+				"answer": 4,
+				"explanation": {
+					"en": "The mechanical music museum has instruments that play during the visit and a tour for blind people where “se pueden tocar las piezas”; it opens at weekends.",
+					"de": "Im Museum für mechanische Musik spielen die Instrumente während des Besuchs, und bei der Führung für Blinde „se pueden tocar las piezas“; es hat am Wochenende geöffnet."
+				}
+			},
+			{
+				"id": "b2-match-texts-0013-4",
+				"stem": "Quieres que tu sobrina descubra cómo se hacían antes los periódicos con letras de metal, y el único día que tenéis libre es el domingo.",
+				"answer": 0,
+				"explanation": {
+					"en": "The printing museum has old presses and a Sunday workshop where visitors print their name “con tipos de plomo”.",
+					"de": "Das Druckereimuseum hat alte Druckmaschinen und sonntags eine Werkstatt, in der man seinen Namen „con tipos de plomo“ druckt."
+				}
+			},
+			{
+				"id": "b2-match-texts-0013-5",
+				"stem": "A tu hijo de quince años le apasiona la velocidad y quiere saber qué se siente al pilotar en un circuito.",
+				"answer": 5,
+				"explanation": {
+					"en": "The motorbike museum has a racing simulator for visitors “mayores de 12 años”, so a fifteen-year-old can use it.",
+					"de": "Das Motorradmuseum hat einen Rennsimulator für Besucher „mayores de 12 años“, ein Fünfzehnjähriger darf ihn also benutzen."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0014",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Agroturismo Can Toni\nCasa de campo con huerto propio y cocina vegetariana preparada con lo que cultivamos. Se aceptan perros y gatos sin coste adicional. Sin televisión ni wifi en las habitaciones: queremos que desconectes.",
+			"Apartamentos Es Pujols, Formentera\nEstudios con cocina a 50 metros del mar, ideales para estancias largas. Se alquilan por semanas, de sábado a sábado. En la recepción se pueden alquilar bicicletas y motos.",
+			"Hostal Sa Penya\nRecepción abierta día y noche, a cinco minutos del puerto. Habitaciones dobles sencillas desde 75 euros. Servimos el desayuno a partir de las 5:30 para quienes cogen el primer barco a Formentera.",
+			"Hotel Familiar Portinatx\nApartamentos de dos dormitorios, piscina infantil y club para niños de 4 a 12 años por las mañanas. Régimen de pensión completa. Abierto de mayo a octubre. Recepción de 8:00 a 23:00.",
+			"Hotel Ses Salines Ciclista\nGaraje cerrado para bicicletas, taller con herramientas y lavandería para ropa deportiva. Cada mañana proponemos una ruta por la isla. Desayuno energético desde las 7:00. Abierto solo de octubre a mayo.",
+			"Hotel Mirador de Dalt Vila\nSuites con vistas al casco antiguo, spa y restaurante con estrella. Solo para mayores de 16 años. Los clientes tienen traslado gratuito desde el aeropuerto y hacia él.",
+			"Hotel Cala Llonga Trabajo y Mar\nHabitaciones con escritorio, una sala de trabajo abierta las 24 horas e internet de alta velocidad. Descuento del 30 % en estancias de más de dos semanas. A diez minutos a pie de la playa."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0014-1",
+				"stem": "Tu vuelo aterriza a las dos de la madrugada y necesitas dormir cerca del muelle, porque al día siguiente cruzas muy temprano a la isla vecina.",
+				"answer": 2,
+				"explanation": {
+					"en": "Hostal Sa Penya has a reception open “día y noche”, is near the port and serves breakfast from 5:30 for the first boat. The family hotel’s reception closes at 23:00.",
+					"de": "Das Hostal Sa Penya hat eine Rezeption, die „día y noche“ geöffnet ist, liegt am Hafen und serviert ab 5:30 Frühstück für das erste Schiff. Die Rezeption des Familienhotels schließt um 23:00."
+				}
+			},
+			{
+				"id": "b2-match-texts-0014-2",
+				"stem": "Eres diseñadora gráfica y vas a pasar veinte días en la isla sin dejar de atender a tus clientes de Berlín.",
+				"answer": 6,
+				"explanation": {
+					"en": "The hotel in Cala Llonga has desks, a work room and “internet de alta velocidad”, plus a discount for stays over two weeks. Can Toni has no wifi.",
+					"de": "Das Hotel in Cala Llonga hat Schreibtische, einen Arbeitsraum und „internet de alta velocidad“, dazu Rabatt ab zwei Wochen. Can Toni hat kein WLAN."
+				}
+			},
+			{
+				"id": "b2-match-texts-0014-3",
+				"stem": "No comes carne y quieres pasar unas vacaciones con tu gato, lejos de las pantallas.",
+				"answer": 0,
+				"explanation": {
+					"en": "Can Toni serves vegetarian food, accepts cats and has “Sin televisión ni wifi” in the rooms.",
+					"de": "Can Toni bietet vegetarisches Essen, nimmt Katzen auf und hat „Sin televisión ni wifi“ in den Zimmern."
+				}
+			},
+			{
+				"id": "b2-match-texts-0014-4",
+				"stem": "En noviembre vas a entrenar con tu bici de carretera y necesitas un sitio seguro donde guardarla.",
+				"answer": 4,
+				"explanation": {
+					"en": "The cyclists’ hotel has a locked bike garage (“Garaje cerrado para bicicletas”) and is open from October to May.",
+					"de": "Das Radfahrerhotel hat eine abschließbare Fahrradgarage („Garaje cerrado para bicicletas“) und ist von Oktober bis Mai geöffnet."
+				}
+			},
+			{
+				"id": "b2-match-texts-0014-5",
+				"stem": "En agosto viajas con tus padres y tu hijo de diez años, y queréis tener todas las comidas resueltas.",
+				"answer": 3,
+				"explanation": {
+					"en": "The family hotel is open in August, has a kids’ club for ages 4 to 12 and “pensión completa”. The Dalt Vila hotel accepts nobody under 16.",
+					"de": "Das Familienhotel ist im August geöffnet, hat einen Kinderclub für 4 bis 12 Jahre und „pensión completa“. Das Hotel in Dalt Vila nimmt niemanden unter 16 auf."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0015",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Lectores electrónicos\nCon tu carné puedes llevarte durante tres semanas un lector de libros electrónicos con más de 500 novelas y guías de viaje ya cargadas. Hay que dejar una fianza de 20 euros, que se devuelve al traer el aparato.",
+			"Libros a domicilio\nSi tienes más de 70 años o no puedes salir de casa por una enfermedad, te llevamos cada quince días los libros que hayas elegido por teléfono. Servicio gratuito.",
+			"Impresora 3D\nImprime tus propios diseños en plástico reciclado. Antes hay que hacer un curso de dos horas, que se ofrece el primer sábado de cada mes. Coste: 5 céntimos por gramo de material.",
+			"Hemeroteca digital\nConsulta gratis más de 200 periódicos y revistas de todo el mundo en tableta, en la sala de prensa o desde casa con tu carné. Incluye diarios de Marruecos, Rumanía y Ecuador.",
+			"Ayuda digital\nUn voluntario te ayuda a pedir cita médica por internet, rellenar formularios de la administración o usar el banco desde el móvil. Lunes y jueves, de 10:00 a 12:00, con cita previa.",
+			"Préstamo interbibliotecario\n¿No tenemos el libro que buscas? Lo pedimos a otra biblioteca de España y te avisamos cuando llegue, normalmente en dos o tres semanas. 3 euros por libro.",
+			"Lectura fácil\nClub de lectura con libros adaptados: frases cortas y letra grande. Pensado para personas que están aprendiendo español o a las que les cuesta leer. Martes a las 11:00, en la sala polivalente. Gratis."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0015-1",
+				"stem": "Te vas tres semanas de viaje con muy poco equipaje y quieres leer muchas novelas sin cargar con libros de papel.",
+				"answer": 0,
+				"explanation": {
+					"en": "You can borrow an e-reader “con más de 500 novelas … ya cargadas” for three weeks.",
+					"de": "Man kann für drei Wochen einen E-Reader „con más de 500 novelas … ya cargadas“ ausleihen."
+				}
+			},
+			{
+				"id": "b2-match-texts-0015-2",
+				"stem": "Tu vecina de 82 años adora las novelas, pero desde que la operaron de la cadera no sale del piso.",
+				"answer": 1,
+				"explanation": {
+					"en": "The home delivery service brings books to people over 70 or who cannot leave home (“no puedes salir de casa”).",
+					"de": "Der Lieferdienst bringt Bücher zu Menschen über 70 oder zu denen, die nicht aus dem Haus können („no puedes salir de casa“)."
+				}
+			},
+			{
+				"id": "b2-match-texts-0015-3",
+				"stem": "Tu padre no sabe manejar el ordenador y tiene que reservar una consulta con su doctora.",
+				"answer": 4,
+				"explanation": {
+					"en": "“Ayuda digital” helps you to “pedir cita médica por internet”.",
+					"de": "„Ayuda digital“ hilft dabei, „pedir cita médica por internet“."
+				}
+			},
+			{
+				"id": "b2-match-texts-0015-4",
+				"stem": "Llevas un año en España y entiendes bastante, pero los textos largos todavía te agotan. Por las mañanas no trabajas.",
+				"answer": 6,
+				"explanation": {
+					"en": "The easy-reading club uses adapted books for people learning Spanish and meets on Tuesday mornings at 11:00.",
+					"de": "Der Leseclub für einfache Sprache nutzt angepasste Bücher für Spanischlernende und trifft sich dienstagvormittags um 11:00."
+				}
+			},
+			{
+				"id": "b2-match-texts-0015-5",
+				"stem": "Para tu tesis necesitas un ensayo de 1985 que no está en esta biblioteca ni se vende ya en ninguna librería, y tienes un mes de plazo.",
+				"answer": 5,
+				"explanation": {
+					"en": "Interlibrary loan gets a book from another library “en dos o tres semanas”, within your month.",
+					"de": "Die Fernleihe besorgt ein Buch aus einer anderen Bibliothek „en dos o tres semanas“, also innerhalb deines Monats."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0016",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Correctores para una ONG\nUna asociación necesita revisar la ortografía y la gramática de sus folletos y su página web en español y catalán. Trabajo en línea, unas dos horas a la semana, cuando te venga bien.",
+			"Café de reparación\nUna vez al mes nos juntamos para arreglar gratis tostadoras, lámparas o ropa de los vecinos. Buscamos personas que sepan de electricidad o de costura. Primer sábado de cada mes, por la tarde.",
+			"Acompañamiento a consultas\nBuscamos personas que acompañen a mayores que viven solos a sus citas médicas y les ayuden a entender lo que les explican. Mañanas, de lunes a viernes. Es necesario tener coche.",
+			"Fruta que no se tira\nLos sábados de verano recogemos en los campos de la comarca la fruta que no se vende y la llevamos al comedor social. Salimos a las 7:00 en furgoneta desde la plaza de Sant Joan. Trae ropa cómoda y gorra.",
+			"Deporte adaptado\nUn club de baloncesto en silla de ruedas busca voluntarios para los partidos de los domingos: montar la pista, llevar el marcador y acompañar al equipo en los viajes. No hace falta saber de baloncesto. Sin límite de edad.",
+			"Paseos en triciclo\nCon nuestro triciclo eléctrico de dos plazas llevamos de paseo por la orilla del río a personas de la residencia de mayores. Buscamos voluntarios en buena forma física, martes y jueves por la tarde.",
+			"Carrera solidaria del Segre\nDomingo 27 de septiembre. Necesitamos 60 voluntarios para repartir agua, indicar el recorrido y entregar medallas. Camiseta y desayuno de regalo. Edad mínima: 16 años."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0016-1",
+				"stem": "Eres maestra jubilada, escribes sin una falta y quieres colaborar desde casa.",
+				"answer": 0,
+				"explanation": {
+					"en": "The NGO needs proofreaders for spelling and grammar, working online (“Trabajo en línea”).",
+					"de": "Die Organisation sucht Korrekturleser für Rechtschreibung und Grammatik, online („Trabajo en línea“)."
+				}
+			},
+			{
+				"id": "b2-match-texts-0016-2",
+				"stem": "Se te da bien reparar aparatos eléctricos y te gustaría que la gente tirara menos cosas a la basura.",
+				"answer": 1,
+				"explanation": {
+					"en": "At the repair café people fix toasters and lamps for free and look for volunteers “que sepan de electricidad”.",
+					"de": "Im Reparaturcafé werden Toaster und Lampen kostenlos repariert, und man sucht Freiwillige, „que sepan de electricidad“."
+				}
+			},
+			{
+				"id": "b2-match-texts-0016-3",
+				"stem": "Tienes 15 años y te gustaría echar una mano los domingos en un acontecimiento deportivo, aunque no entiendas mucho de reglas.",
+				"answer": 4,
+				"explanation": {
+					"en": "The wheelchair basketball club needs helpers on Sundays, with no age limit and no need to know the sport. The charity run requires a minimum age of 16.",
+					"de": "Der Rollstuhlbasketballverein sucht sonntags Helfer, ohne Altersgrenze und ohne Vorkenntnisse. Beim Spendenlauf muss man mindestens 16 sein."
+				}
+			},
+			{
+				"id": "b2-match-texts-0016-4",
+				"stem": "Trabajas por las tardes, tienes vehículo propio y te preocupa que algunos ancianos del barrio vayan sin compañía al hospital.",
+				"answer": 2,
+				"explanation": {
+					"en": "The volunteers accompany older people living alone to their medical appointments in the mornings, and need a car (“Es necesario tener coche”).",
+					"de": "Die Freiwilligen begleiten alleinlebende ältere Menschen vormittags zu Arztterminen und brauchen ein Auto („Es necesario tener coche“)."
+				}
+			},
+			{
+				"id": "b2-match-texts-0016-5",
+				"stem": "Quieres luchar contra el desperdicio de alimentos y no te importa madrugar los fines de semana de julio.",
+				"answer": 3,
+				"explanation": {
+					"en": "“Fruta que no se tira” collects unsold fruit for a soup kitchen on summer Saturdays, leaving at 7:00.",
+					"de": "„Fruta que no se tira“ sammelt an Sommersamstagen unverkauftes Obst für eine Suppenküche, Abfahrt um 7:00."
+				}
+			}
+		]
+	}
+]

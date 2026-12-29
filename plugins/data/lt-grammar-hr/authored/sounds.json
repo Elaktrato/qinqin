@@ -1,0 +1,317 @@
+{
+  "level": {
+    "id": "sounds"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Čitanje litavskog: slova i glasovi",
+      "lesson": {
+        "id": "sounds-letters",
+        "level": "sounds",
+        "title": "Čitanje litavskog: slova i glasovi",
+        "summary": "Litavski se piše gotovo onako kako se izgovara, a mnoga su ti slova poznata iz hrvatskog. Nauči dodatna slova (ą ę į ų ė y ū), skupove ch, dz i dž te i koje samo umekšava suglasnik ispred sebe, kao u ačiū.",
+        "pattern": [
+          "č, š, ž, c i dž kao u hrvatskom; ch = hrvatsko h; dz = zvučni parnjak glasa c",
+          "ą ę į ų ū y ė dugi su samoglasnici; į i y zvuče jednako",
+          "suglasnik + i + drugi samoglasnik: i samo umekšava (ačiū, šiuo, kiaušinis)"
+        ],
+        "body": [
+          "Litavski se piše latinicom s nekoliko dodatnih slova, a pravopis mu je vrlo pravilan: kad znaš koji glas stoji iza kojeg slova, možeš naglas pročitati gotovo svaku riječ. Hrvatskom govorniku tu mnogo toga ide lako, jer su mnoga slova ista kao u hrvatskom. č zvuči kao hrvatsko č (čia, ovdje), š kao hrvatsko š (šuo, pas), a ž kao hrvatsko ž (žmona, žena). Slovo c uvijek je hrvatsko c (centras, centar), nikad k. Dva slova zajedno mogu označavati jedan glas: ch je hrvatsko h (choras, zbor; litavski ima i zasebno slovo h, pa choras nikad ne piši s h), dž je hrvatsko dž (džiaugsmas, radost), a dz je d i z izgovoreni zajedno, kao jedan glas. U hrvatskom taj glas ne postoji kao zaseban glas sa svojim slovom: dz je prema c ono što je dž prema č, dakle zvučni parnjak (dzūkas, čovjek iz pokrajine Dzūkije).",
+          "Kao i hrvatski, litavski ima kratke i duge samoglasnike, a duljina može razlikovati dvije riječi. Razlika je u tome što litavski duljinu velikim dijelom i piše, pa svaki samoglasnik čitaj pažljivo. Slova s kvačicom ispod, ą, ę, į i ų, nekoć su bila nosni samoglasnici, kao u poljskom; danas su to samo dugo a, dugo e, dugo i i dugo u. ą u knygą (knjigu, u akuzativu) dugo je a bez ikakvog nosnog prizvuka. I slovo y dugo je i, pa su y u gyventi (živjeti) i į u įdomus (zanimljiv) isti glas. ū je dugo u, kao u ačiū (hvala) i sūnus (sin), a slovo u bez crtice označava kratak glas. ė je dugo, zatvoreno e, nešto bliže glasu i nego hrvatsko e (upė, rijeka). Slovo e bez točke otvoreno je, otvorenije od hrvatskog e, često negdje između hrvatskog e i a (medis, stablo), a o je obično dugo (namo, kući).",
+          "Svaki suglasnik ima tvrdu i meku inačicu. Ispred i, y, į, e, ę i ė suglasnik je mek: izgovara se sa srednjim dijelom jezika podignutim prema nepcu, otprilike kao što su hrvatski lj i nj mekši od l i n. Na tome rijetko moraš posebno raditi, jer mekoću donosi sam samoglasnik. Primijeti samo da su meki č i dž (čia, ačiū, džiaugsmas) mekši od hrvatskih č i dž, otprilike između č i ć, odnosno dž i đ, ali se i dalje pišu č i dž. Pažnju traži pravopis. Da bi suglasnik bio mek i ispred a, o, u ili ū, litavski piše i koje nije zaseban samoglasnik. U ačiū (hvala) taj i samo umekšava č: izgovori riječ u dva sloga, a-čū, a ne a-či-ū. Isto i za umekšavanje nalaziš u šiuo (ovim), u kiaušinis (jaje), koje se izgovara otprilike kjau-ši-nis, i u mnogim nastavcima, kao u broliai (braća) i tikiu (vjerujem).",
+          "Osim tog i za umekšavanje, litavski nema nijemih slova, pa izgovori svako slovo koje vidiš, kao u hrvatskom: laikraštis (novine) ima tri sloga i u njemu se izgovara svaki suglasnik. Neki se parovi samoglasnika čitaju kao jedan slog: ai kao hrvatsko aj (laikas, vrijeme), ei kao ej (eiti, ići), au kao a i u stopljeni u jedan slog (autobusas, autobus), ie počinje kao i i prelazi u e, slično dvoglasu ije u hrvatskom mlijeko (pienas, mlijeko), a uo počinje kao u i prelazi u o (duona, kruh). Slova ne pokazuju koji je slog naglašen; naglasak ima zasebnu lekciju."
+        ],
+        "examples": [
+          {
+            "id": "sounds-letters-1",
+            "text": "Ačiū, labai skanu.",
+            "translation": "Hvala, jako je ukusno.",
+            "focus": "Ačiū",
+            "distractors": [
+              "Aciu",
+              "Ačių",
+              "Aču"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-2",
+            "text": "Čia mano šuo.",
+            "translation": "Ovo je moj pas.",
+            "focus": "šuo",
+            "distractors": [
+              "suo",
+              "šiuo"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-3",
+            "text": "Kiaušinis yra šaldytuve.",
+            "translation": "Jaje je u hladnjaku.",
+            "focus": "Kiaušinis",
+            "distractors": [
+              "Kaušinis",
+              "Kiausinis"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-4",
+            "text": "Mano draugas gyvena Vilniuje.",
+            "translation": "Moj prijatelj živi u Vilniusu.",
+            "focus": "gyvena",
+            "distractors": [
+              "givena",
+              "gyvęna"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-5",
+            "text": "Mano žmona geria arbatą.",
+            "translation": "Moja žena pije čaj.",
+            "focus": "žmona",
+            "distractors": [
+              "zmona",
+              "šmona"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-6",
+            "text": "Vaikai žaidžia kieme.",
+            "translation": "Djeca se igraju u dvorištu.",
+            "focus": "žaidžia",
+            "distractors": [
+              "žaidzia",
+              "žaidčia"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-7",
+            "text": "Centras yra netoli.",
+            "translation": "Centar nije daleko.",
+            "focus": "Centras",
+            "distractors": [
+              "Tsentras",
+              "Čentras",
+              "Kentras"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-letters-8",
+            "text": "Choras dainuoja bažnyčioje.",
+            "translation": "Zbor pjeva u crkvi.",
+            "focus": "Choras",
+            "distractors": [
+              "Koras",
+              "Horas"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "tags": [
+          "pronunciation"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Naglasak i naglasni znakovi",
+      "lesson": {
+        "id": "sounds-accents",
+        "level": "sounds",
+        "title": "Naglasak i naglasni znakovi",
+        "summary": "Litavski je naglasak slobodan: može pasti na bilo koji slog, i na zadnji, te se može pomicati među oblicima iste riječi. Rječnici i ova aplikacija označavaju ga trima znakovima, akutom, gravisom i tildom; u običnom ih tekstu nema.",
+        "pattern": [
+          "naglasak je slobodan: može pasti na bilo koji slog riječi, i na zadnji",
+          "može se pomicati među oblicima iste riječi",
+          "znakovi su u rječnicima i u ovoj aplikaciji, nikad u običnom pisanju"
+        ],
+        "body": [
+          "Svaka litavska riječ od više slogova ima jedan naglašeni slog, koji se izgovara jače od ostalih, ali običan pravopis ne pokazuje koji je to slog. Naglasak je slobodan: može pasti na prvi slog, kao u vyras (muškarac), na zadnji, kao u ranka (ruka), ili u sredinu duže riječi. Tu pazi: u hrvatskom standardnom jeziku naglasak gotovo nikad ne stoji na zadnjem slogu, a u litavskom je to sasvim obično (ranka, namo, vaikai). Naglasak je i pomičan, što znači da ga ista riječ u drugim oblicima može premjestiti na drugi slog. Nešto slično poznaješ iz hrvatskog (govoriti, ali govorim), samo što u litavskom naglasak može skočiti i na zadnji slog. Vaikas (dijete) naglašava se na prvom slogu, a množina vaikai (djeca) na zadnjem. Tako se ponaša mnogo imenica i glagola, pa iz naglaska jednog oblika ne možeš zaključiti naglasak ostalih.",
+          "Budući da običan tekst ništa od toga ne pokazuje, rječnici, udžbenici i ova aplikacija označavaju naglasak trima znakovima. Akut stoji na dugom naglašenom samoglasniku ili dvoglasu: výras (muškarac). Gravis stoji na kratkom naglašenom samoglasniku: rankà (ruka), knygà (knjiga), žmogùs (čovjek). Tilda također označava dug naglašeni slog, kao u vaĩkas (dijete) i namõ (kući, prema kući), a kad iza samoglasnika u istom slogu stoji l, m, n ili r, tilda može stajati na tom suglasniku: vil̃kas (vuk). U množini se naglasak riječi vaĩkas pomiče na kraj: vaikaĩ (djeca).",
+          "I akut i tilda govore ti da slog naglasiš i produljiš. Razlika među njima je u tonu: kod akuta glas počinje visoko i pada, a kod tilde se penje. To podsjeća na hrvatske silazne i uzlazne naglaske, ali znakove ne čitaj po hrvatskim pravilima: u hrvatskim rječnicima znak ´ označava dugouzlazni naglasak, a litavski akut označava silazni ton, dakle upravo obrnuto. Ni gravis nije hrvatski kratkouzlazni naglasak: u litavskom samo označava kratak naglašeni samoglasnik. Lingvistima je ta razlika važna i objašnjava neke promjene nastavaka, ali učenika i bez nje savršeno razumiju. Važno je naglasiti pravi slog te duge samoglasnike izgovarati dugo, a kratke kratko. Kad učiš novu riječ, pogledaj gdje stoji znak i nekoliko je puta izgovori naglas s tim naglaskom.",
+          "Kao ni u običnom hrvatskom tekstu, naglasni se znakovi u litavskom ne pišu: ni u knjigama, ni u novinama, ni na natpisima, ni u porukama, pa ih ne dodaji kad pišeš. U ovoj su aplikaciji rečenice napisane na uobičajen način, a aplikacija sama iscrtava naglasne znakove iznad riječi, prema svojim rječnicima. Služi se njima kao pomoći pri čitanju, a ne kao dijelom pravopisa."
+        ],
+        "examples": [
+          {
+            "id": "sounds-accents-1",
+            "text": "Tas vyras yra mano tėvas.",
+            "translation": "Taj je muškarac moj otac.",
+            "focus": "vyras",
+            "distractors": [
+              "vyrą",
+              "vyro"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-accents-2",
+            "text": "Mano ranka šalta.",
+            "translation": "Ruka mi je hladna.",
+            "focus": "ranka",
+            "distractors": [
+              "ranką",
+              "rankos"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-accents-3",
+            "text": "Vaikas miega.",
+            "translation": "Dijete spava.",
+            "focus": "Vaikas",
+            "distractors": [
+              "Vaiką",
+              "Vaiko"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-accents-4",
+            "text": "Vaikai jau miega.",
+            "translation": "Djeca već spavaju.",
+            "focus": "Vaikai",
+            "distractors": [
+              "Vaikų",
+              "Vaikus"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-accents-5",
+            "text": "Miške gyvena vilkas.",
+            "translation": "U šumi živi vuk.",
+            "focus": "vilkas",
+            "distractors": [
+              "vilką",
+              "vilko"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-accents-6",
+            "text": "Vakare einu namo.",
+            "translation": "Navečer idem kući.",
+            "focus": "namo",
+            "distractors": [
+              "namuose",
+              "namas"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-accents-7",
+            "text": "Ši knyga labai įdomi.",
+            "translation": "Ova je knjiga jako zanimljiva.",
+            "focus": "knyga",
+            "distractors": [
+              "knygą",
+              "knygos"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-accents-8",
+            "text": "Jis geras žmogus.",
+            "translation": "On je dobar čovjek.",
+            "focus": "žmogus",
+            "distractors": [
+              "žmogų",
+              "žmonės"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "tags": [
+          "pronunciation"
+        ]
+      }
+    }
+  ]
+}

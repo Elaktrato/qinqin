@@ -1,0 +1,2121 @@
+{
+  "level": {
+    "id": "a1"
+  },
+  "rows": [
+    {
+      "row": 17,
+      "label": "möchten으로 공손하게 바라기 (Ich möchte einen Kaffee.)",
+      "lesson": {
+        "id": "a1-moechten",
+        "level": "a1",
+        "title": "공손한 바람을 나타내는 möchten (Ich möchte einen Kaffee.)",
+        "summary": "möchten(~하고 싶어요, ~을 원해요)으로 원하는 것을 공손하게 말해요. 뒤에는 4격(대격) 명사가 오거나, 문장 끝에 동사 원형이 와요.",
+        "pattern": [
+          "ich möchte / du möchtest / er, sie, es möchte",
+          "wir möchten / ihr möchtet / sie, Sie möchten",
+          "주어 + möchte (두 번째 자리) + ... + 동사 원형 (문장 끝)"
+        ],
+        "body": [
+          "möchten은 ‘~하고 싶어요’, ‘~을 원해요’라는 뜻이에요. 카페, 가게, 창구에서 원하는 것을 공손하게 말할 때 써요. 뒤에는 4격(대격) 명사가 오거나(Ich möchte einen Kaffee. 커피 한 잔 주세요.) 문장 끝에 동사 원형(Infinitiv)이 와요(Ich möchte nach Hause gehen. 집에 가고 싶어요.). 동사 원형과 함께 쓰면 möchten은 화법조동사와 같은 방식으로 쓰여요: 두 번째 자리에 서고, 동사 원형이 문장 끝에서 문장을 닫아요. 이렇게 두 부분이 문장을 감싸는 구조를 문장 틀(Satzklammer)이라고 해요. 한국어도 ‘가고 싶어요’처럼 동사가 끝에 오니까, 문장 끝의 gehen은 오히려 익숙하게 느껴질 거예요.",
+          "형태는 ich möchte, du möchtest, er, sie, es möchte, wir möchten, ihr möchtet, sie와 Sie möchten이에요. ich와 er의 형태가 같고 -t가 붙지 않는다는 점에 주의하세요. 화법조동사와 같아요(ich kann, er kann). er möchtet, ich möchtest는 자주 하는 실수예요. 예/아니요 의문문에서는 동사가 맨 앞에 오고(Möchtest du ein Glas Wasser?), 의문사가 있으면 두 번째 자리에 와요(Was möchten Sie trinken?).",
+          "영어를 배운 사람은 ich will을 영어 will(~할 것이다)로 오해하기 쉬워요. ich will은 ‘원해요’라는 뜻이고, 주문할 때 쓰면 아주 직설적이고 무례하게까지 들려요. 카페나 가게에서는 ich möchte라고 하세요. 대조 예문에는 동사 mögen(ich mag, du magst)이 나와요. möchten은 원래 mögen에서 나온 형태지만 뜻이 달라요: mögen은 무언가를 평소에 좋아한다는 뜻이고(Ich mag Kaffee mit Milch. 저는 우유 넣은 커피를 좋아해요.), möchten은 지금 바라는 것을 말해요(커피 한 잔 마시고 싶어요)."
+        ],
+        "examples": [
+          {
+            "id": "a1-moechten-1",
+            "text": "Ich möchte einen Kaffee.",
+            "translation": "커피 한 잔 주세요.",
+            "focus": "möchte",
+            "distractors": [
+              "möchtest",
+              "möchten",
+              "möchtet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-moechten-2",
+            "text": "Möchtest du ein Glas Wasser?",
+            "translation": "물 한 잔 마실래요?",
+            "focus": "Möchtest",
+            "distractors": [
+              "Möchte",
+              "Möchten",
+              "Möchtet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-moechten-3",
+            "text": "Wir möchten heute Abend ins Kino gehen.",
+            "translation": "저희는 오늘 저녁에 영화관에 가고 싶어요.",
+            "focus": "möchten",
+            "distractors": [
+              "möchte",
+              "möchtest",
+              "möchtet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-moechten-4",
+            "text": "Was möchten Sie trinken?",
+            "translation": "뭘 드시겠어요? (공손하게)",
+            "focus": "möchten",
+            "distractors": [
+              "möchte",
+              "möchtest",
+              "möchtet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-moechten-5",
+            "text": "Lena möchte eine Pizza bestellen.",
+            "translation": "레나는 피자를 주문하고 싶어 해요.",
+            "focus": "möchte",
+            "distractors": [
+              "möchtest",
+              "möchten",
+              "möchtet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-moechten-6",
+            "text": "Ich mag Kaffee mit Milch.",
+            "translation": "저는 우유 넣은 커피를 좋아해요.",
+            "focus": "mag",
+            "distractors": [
+              "magst",
+              "mögen",
+              "möchtest"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "möchten",
+          "mögen"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "분리동사 (aufstehen: Ich stehe um 7 Uhr auf.)",
+      "lesson": {
+        "id": "a1-separable",
+        "level": "a1",
+        "title": "분리동사: Ich stehe um 7 Uhr auf.",
+        "summary": "분리동사(aufstehen, anrufen, anfangen, fernsehen)는 현재형에서 둘로 나뉘어요. 인칭 변화한 동사는 두 번째 자리에, 전철은 문장 끝에 와요.",
+        "pattern": [
+          "주어 + stehe (두 번째 자리) + ... + auf (문장 끝)",
+          "주어 + muss (두 번째 자리) + ... + aufstehen (문장 끝, 한 단어로)"
+        ],
+        "body": [
+          "독일어에는 앞부분이 떨어져 나갈 수 있는 동사가 많아요: aufstehen(일어나다), anrufen(전화하다), anfangen(시작하다), einkaufen(장을 보다), fernsehen(텔레비전을 보다), aussteigen(차에서 내리다), mitkommen(같이 가다). 이런 동사를 분리동사(trennbare Verben)라고 하고, 떨어지는 앞부분을 전철이라고 해요. 사전에는 한 단어로 실려 있고, 강세는 항상 전철에 있어요: auf-, an-, ein-, fern-. 전철은 동사의 뜻을 바꿔요: stehen은 ‘서 있다’지만 aufstehen은 ‘일어나다’예요.",
+          "현재형 주문장에서는 동사가 둘로 나뉘어요. 인칭 변화한 부분(stehe, rufst, fängt)은 두 번째 자리에 서고, 전철은 문장 맨 끝으로 가요: Ich stehe um sieben Uhr auf. 화법조동사와 같은 문장 틀(Satzklammer)이 생기는 거예요. 의문문도 마찬가지예요: Steigt Marko in Zagreb aus? 전철을 빼먹거나(Ich stehe um sieben Uhr) 동사에 붙여 두는 것(Ich aufstehe)이 흔한 실수예요. 전철이 없으면 뜻이 달라져서 Ich stehe um sieben Uhr는 ‘7시에 서 있어요’가 돼요. 한국어처럼 뜻을 완성하는 말이 문장 끝에 온다고 생각하고, 마지막 auf까지 꼭 들으세요.",
+          "대조 예문에는 화법조동사가 있어요: Ich muss morgen früh aufstehen. 이때는 아무것도 나뉘지 않아요. 동사 원형 전체가 한 단어로 문장 끝에 가기 때문이에요. 또 be-, ver-, er-로 시작하는 동사(besuchen, verstehen, erklären)는 절대 나뉘지 않아요. 그래서 Ich verstehe dich라고 해요."
+        ],
+        "examples": [
+          {
+            "id": "a1-separable-1",
+            "text": "Ich stehe um sieben Uhr auf.",
+            "translation": "저는 7시에 일어나요.",
+            "focus": "stehe",
+            "distractors": [
+              "aufstehe",
+              "stehst",
+              "aufstehen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-separable-2",
+            "text": "Der Film fängt um acht Uhr an.",
+            "translation": "영화는 8시에 시작해요.",
+            "focus": "fängt",
+            "distractors": [
+              "anfängt",
+              "fangen",
+              "fängst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-separable-3",
+            "text": "Ich rufe dich morgen an.",
+            "translation": "내일 전화할게요.",
+            "focus": "rufe",
+            "distractors": [
+              "anrufe",
+              "ruft",
+              "rufen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-separable-4",
+            "text": "Wir sehen am Abend fern.",
+            "translation": "우리는 저녁에 텔레비전을 봐요.",
+            "focus": "sehen",
+            "distractors": [
+              "fernsehen",
+              "seht",
+              "sieht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-separable-5",
+            "text": "Ich muss morgen früh aufstehen.",
+            "translation": "저는 내일 일찍 일어나야 해요.",
+            "focus": "aufstehen",
+            "distractors": [
+              "stehen auf",
+              "aufstehe",
+              "stehe auf"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-separable-6",
+            "text": "Steigt Marko in Zagreb aus?",
+            "translation": "마르코는 자그레브에서 내려요?",
+            "focus": "Steigt",
+            "distractors": [
+              "Aussteigt",
+              "Steigst",
+              "Steigen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "aufstehen",
+          "anfangen",
+          "anrufen",
+          "fernsehen",
+          "aussteigen"
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "명령형 (Komm! Kommt! Kommen Sie!)",
+      "lesson": {
+        "id": "a1-imperative",
+        "level": "a1",
+        "title": "명령형: Komm! Kommt! Kommen Sie!",
+        "summary": "명령형으로 지시, 부탁, 조언을 해요. 독일어 명령형은 세 가지예요: du에게 하는 말(Komm!), ihr에게 하는 말(Kommt!), Sie에게 하는 말(Kommen Sie!).",
+        "pattern": [
+          "du: Komm! / Lies! / Steh auf!",
+          "ihr: Kommt! / Lest! / Steht auf!",
+          "Sie: Kommen Sie! / Lesen Sie! / Stehen Sie auf!"
+        ],
+        "body": [
+          "명령형은 지시, 부탁, 조언, 명령을 할 때 쓰는 형태예요. 동사가 맨 앞에 오고, 문장 끝에 느낌표를 자주 붙여요. bitte(좀, 부디)를 넣으면 부탁이 더 부드러워져요: Nehmen Sie bitte Platz!(앉으세요.) 한국어는 ‘와’, ‘와요’, ‘오세요’처럼 어미로 높임의 정도를 나타내요. 독일어도 상대에 따라 형태를 고르는데, 높임뿐 아니라 듣는 사람의 수도 구별해요: du로 부르는 한 사람, du로 부르는 여러 사람(ihr), 그리고 한 사람이든 여러 사람이든 존칭 Sie예요.",
+          "du 형태는 현재형에서 du와 어미 -st를 빼서 만들어요(어간이 -s로 끝나면 -t만 빼요: du liest, Lies!). du kommst는 Komm!, du machst는 Mach!가 돼요. e가 i나 ie로 바뀌는 동사는 그 변화를 유지해요: du liest, Lies!; du nimmst, Nimm!; du isst, Iss! a가 ä로 바뀌는 동사는 명령형에서 ä가 없어져요: du fährst, 하지만 Fahr! ihr 형태는 현재형과 같고 ihr만 빼요: ihr kommt, Kommt! Sie 형태는 현재형을 그대로 쓰고 Sie를 동사 뒤에 놓아요: Kommen Sie! 어간이 -t나 -d로 끝나면 du 형태에 -e를 붙여요: Warte! Arbeite! 분리동사는 전철이 끝으로 가요: Steh auf! sein은 불규칙해요: Sei leise!, Seid leise!, Seien Sie leise!",
+          "흔한 실수는 e가 ie로 바뀌는 것을 잊고 Les!라고 하거나, -st를 남겨 Kommst!라고 하는 거예요. Sie 형태에서는 Sie를 꼭 남겨야 해요. 대조 예문은 의문문이에요: Kommst du heute mit? 여기서도 동사가 맨 앞에 오지만, 명령이 아니라 질문이라서 어미 -st와 대명사 du가 있어요."
+        ],
+        "examples": [
+          {
+            "id": "a1-imperative-1",
+            "text": "Luka, komm bitte her!",
+            "translation": "루카, 이리 좀 와!",
+            "focus": "komm",
+            "distractors": [
+              "kommst",
+              "kommt",
+              "kommen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-imperative-2",
+            "text": "Petra, lies bitte den Text!",
+            "translation": "페트라, 그 글 좀 읽어 줘!",
+            "focus": "lies",
+            "distractors": [
+              "liest",
+              "les",
+              "lest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-imperative-3",
+            "text": "Kinder, seid bitte leise!",
+            "translation": "얘들아, 조용히 좀 해!",
+            "focus": "seid",
+            "distractors": [
+              "sind",
+              "sei",
+              "seien"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-imperative-4",
+            "text": "Öffnen Sie das Fenster!",
+            "translation": "창문을 열어 주세요! (공손하게)",
+            "focus": "Öffnen",
+            "distractors": [
+              "Öffne",
+              "Öffnet",
+              "Öffnest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-imperative-5",
+            "text": "Steh jetzt auf!",
+            "translation": "지금 일어나!",
+            "focus": "Steh",
+            "distractors": [
+              "Stehst",
+              "Aufsteh",
+              "Stehen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-imperative-6",
+            "text": "Kommst du heute mit?",
+            "translation": "오늘 같이 갈래요?",
+            "focus": "Kommst",
+            "distractors": [
+              "Komm",
+              "Kommt",
+              "Kommen"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "kommen",
+          "lesen",
+          "sein",
+          "öffnen",
+          "aufstehen",
+          "bitte"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "시간 전치사 am, um, im (am Montag, um acht Uhr, im Mai)",
+      "lesson": {
+        "id": "a1-time-prepositions",
+        "level": "a1",
+        "title": "시간 전치사: am Montag, um acht Uhr, im Mai",
+        "summary": "요일과 하루의 때에는 am(am Montag), 시각에는 um(um acht Uhr), 달과 계절에는 im(im Mai, im Winter)을 써요.",
+        "pattern": [
+          "am + 요일 / 하루의 때 / 날짜: am Montag, am Abend, am 3. Mai",
+          "um + 시각: um acht Uhr, um halb neun",
+          "im + 달 / 계절: im Mai, im Winter"
+        ],
+        "body": [
+          "한국어는 시간 뒤에 거의 항상 조사 ‘에’를 붙여요: 월요일에, 8시에, 5월에. 독일어는 시간의 종류에 따라 세 전치사를 나눠 써요: am, um, im. 전치사는 조사와 달리 명사 앞에 온다는 점도 기억하세요. am은 an dem, im은 in dem의 줄임말이지만, 지금은 고정된 형태로 외워 두세요.",
+          "am은 요일(am Montag, am Wochenende), 하루의 때(am Morgen, am Vormittag, am Nachmittag, am Abend), 날짜(am 3. Mai)와 함께 써요. um은 시각에 써요: um acht Uhr, um halb neun(8시 반), um Mitternacht(자정에). im은 달(im Mai, im August)과 계절(im Sommer, im Winter)에 써요. 연도에는 전치사를 쓰지 않거나(Ich fahre 2026 nach Wien.) im Jahr를 써요(im Jahr 2026). 영어처럼 in 2026이라고 하면 틀려요. 시간 표현은 첫 번째 자리에 올 수도 있는데, 그러면 동사는 그대로 두 번째 자리에 있어요: Im Winter ist es kalt.",
+          "대조 예문은 예외인 in der Nacht(밤에)를 보여 줘요. 밤도 하루의 때지만 am Nacht라고 하지 않아요. 또 heute, morgen, gestern에는 전치사가 필요 없어요. 한국어에서도 ‘오늘에’라고 하지 않고 ‘오늘’이라고 하는 것과 같아요: Ich arbeite heute."
+        ],
+        "examples": [
+          {
+            "id": "a1-time-prepositions-1",
+            "text": "Ich habe am Montag einen Termin.",
+            "translation": "저는 월요일에 약속이 있어요.",
+            "focus": "am",
+            "distractors": [
+              "um",
+              "im",
+              "in"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-time-prepositions-2",
+            "text": "Der Kurs beginnt um acht Uhr.",
+            "translation": "수업은 8시에 시작해요.",
+            "focus": "um",
+            "distractors": [
+              "am",
+              "im",
+              "in"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-time-prepositions-3",
+            "text": "Wir fahren im August nach Kroatien.",
+            "translation": "우리는 8월에 크로아티아에 가요.",
+            "focus": "im",
+            "distractors": [
+              "am",
+              "um",
+              "in"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-time-prepositions-4",
+            "text": "Im Winter ist es kalt.",
+            "translation": "겨울에는 추워요.",
+            "focus": "Im",
+            "distractors": [
+              "Am",
+              "Um",
+              "In"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-time-prepositions-5",
+            "text": "Petra lernt am Abend Deutsch.",
+            "translation": "페트라는 저녁에 독일어를 공부해요.",
+            "focus": "am",
+            "distractors": [
+              "um",
+              "im",
+              "in"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-time-prepositions-6",
+            "text": "Das Baby schläft in der Nacht nicht.",
+            "translation": "아기가 밤에 잠을 안 자요.",
+            "focus": "in",
+            "distractors": [
+              "am",
+              "um",
+              "im"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "an",
+          "um",
+          "in"
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "어디로, 어디에: in, nach, zu, aus (Ich fahre nach Berlin. Ich komme aus Kroatien.)",
+      "lesson": {
+        "id": "a1-place-in-nach-zu",
+        "level": "a1",
+        "title": "어디로, 어디에, 어디에서: in, nach, zu, aus",
+        "summary": "도시와 대부분의 나라로 갈 때는 nach(nach Berlin), 사람과 여러 장소로 갈 때는 zu(zum Arzt), 건물 안으로 들어갈 때는 in(ins Kino)을 쓰고, 출신은 aus(aus Kroatien)로 나타내요.",
+        "pattern": [
+          "Wohin? nach Berlin / nach Kroatien / nach Hause",
+          "Wohin? zum Arzt / zur Arbeit / ins Kino / in die Türkei",
+          "Wo? in Berlin / zu Hause; Woher? aus Kroatien"
+        ],
+        "body": [
+          "한국어는 가는 곳에도 있는 곳에도 ‘에’를 써요: 베를린에 가요, 베를린에 살아요. 독일어는 여기서 서로 다른 전치사를 골라요. wohin?(어디로?)이라는 질문에는 관사 없는 도시와 나라에 nach를 써요: nach Berlin, nach Zagreb, nach Kroatien, nach Österreich. ‘집에 가요’도 nach Hause라고 해요. wo?(어디에?)라는 질문에는 도시와 나라에 in을 써요: Ich wohne in Berlin, Wir sind in Kroatien.",
+          "관사가 있는 나라(die Schweiz, die Türkei)에는 in을 써요: Petra fliegt in die Türkei. 안으로 들어가는 건물과 공간에도 in을 써요: ins Kino, ins Büro(ins는 in das의 줄임말이에요). 사람과 여러 장소에는 zu를 써요: zu Ana, zum Arzt, zum Bahnhof, zur Arbeit, zur Schule. 사람에게 갈 때는 한국어의 ‘아나한테 가요’와 비슷하게 생각하면 돼요. zum은 남성과 중성 명사에, zur는 여성 명사에 써요. woher?(어디에서?)라는 질문에는 aus로 답해요: Ich komme aus Kroatien(저는 크로아티아에서 왔어요), Ana kommt aus Split.",
+          "가장 흔한 실수는 어디로 가는지 말할 때 in Berlin이라고 하는 거예요. 맞는 문장은 Ich fahre nach Berlin이에요. 대조 예문은 zu Hause를 보여 줘요. ‘집에(서)’라는 뜻으로 wo?에 답해요(Ich bleibe zu Hause.). nach Hause는 ‘집으로’라는 뜻으로 wohin?에 답해요(Ich gehe nach Hause.). 한국어에서는 둘 다 ‘집에’라서 헷갈리기 쉬우니, 있는 곳이면 zu Hause, 가는 곳이면 nach Hause로 기억하세요. 이 전치사 뒤의 격은 나중에 배워요. 지금은 표현을 덩어리로 외워 두세요."
+        ],
+        "examples": [
+          {
+            "id": "a1-place-in-nach-zu-1",
+            "text": "Ich fliege morgen nach Zagreb.",
+            "translation": "저는 내일 비행기로 자그레브에 가요.",
+            "focus": "nach",
+            "distractors": [
+              "zu",
+              "ins",
+              "zum"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-place-in-nach-zu-2",
+            "text": "Ana kommt aus Kroatien.",
+            "translation": "아나는 크로아티아 출신이에요.",
+            "focus": "aus",
+            "distractors": [
+              "zu",
+              "ins",
+              "im"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-place-in-nach-zu-3",
+            "text": "Ich gehe heute zum Arzt.",
+            "translation": "저는 오늘 병원에 가요.",
+            "focus": "zum",
+            "distractors": [
+              "nach",
+              "ins",
+              "zur"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-place-in-nach-zu-4",
+            "text": "Wir gehen am Samstag ins Kino.",
+            "translation": "우리는 토요일에 영화관에 가요.",
+            "focus": "ins",
+            "distractors": [
+              "nach",
+              "im",
+              "in"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-place-in-nach-zu-5",
+            "text": "Am Sonntag bleibe ich zu Hause.",
+            "translation": "일요일에 저는 집에 있어요.",
+            "focus": "zu",
+            "distractors": [
+              "nach",
+              "in",
+              "bei"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-place-in-nach-zu-6",
+            "text": "Luka geht nach Hause.",
+            "translation": "루카는 집에 가요.",
+            "focus": "nach",
+            "distractors": [
+              "zu",
+              "in",
+              "zum"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-place-in-nach-zu-7",
+            "text": "Petra fliegt in die Türkei.",
+            "translation": "페트라는 비행기로 튀르키예에 가요.",
+            "focus": "in",
+            "distractors": [
+              "nach",
+              "zu",
+              "aus"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "in",
+          "nach",
+          "zu",
+          "aus"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "es gibt + 4격",
+      "lesson": {
+        "id": "a1-es-gibt",
+        "level": "a1",
+        "title": "es gibt + 4격: ~이/가 있어요",
+        "summary": "es gibt로 무언가가 있다는 것, 즉 존재하거나 구할 수 있다는 것을 말해요. 단수든 복수든 동사는 항상 gibt이고, 뒤에는 4격(대격)이 와요.",
+        "pattern": [
+          "Es gibt + 4격: Es gibt einen Park.",
+          "Hier gibt es + 4격: Hier gibt es keinen Parkplatz.",
+          "Gibt es + 4격 ...? Gibt es hier ein Café?"
+        ],
+        "body": [
+          "es gibt는 한국어의 ‘~이/가 있어요’에 해당해요: In Zagreb gibt es einen Zoo(자그레브에는 동물원이 있어요). 글자 그대로는 ‘그것이 준다’라는 뜻이에요. es는 형식상의 주어라서 바뀌지 않고, 동사 geben은 항상 3인칭 단수 gibt예요. 한국어 ‘있어요’처럼 복수에도 그대로 써요: Es gibt viele Parks. es geben이라고 하지 않아요.",
+          "있는 것은 주어가 아니라 목적어라서 4격(대격, 직접 목적어의 격)을 써요. 한국어에서는 ‘동물원이 있어요’처럼 ‘이/가’를 붙이지만, 독일어 구조는 ‘(그것이) 동물원을 준다’에 가까워요. 그래서 남성 명사에는 einen이나 keinen을 써요: Es gibt einen Zoo, Es gibt keinen Parkplatz. 여성과 중성 명사는 형태가 바뀌지 않아요(eine Bank, ein Café). In Zagreb나 Hier처럼 다른 말이 첫 번째 자리에 오면 동사는 두 번째 자리에 남고 es는 바로 그 뒤에 와요: In Zagreb gibt es ... 의문문에서는 gibt가 맨 앞에 와요: Gibt es hier ein Café? 메뉴에 나오는 음식에도 es gibt를 써요: Heute gibt es Fisch(오늘은 생선이 나와요).",
+          "흔한 실수는 두 가지예요. 1격(주격)을 쓰는 것(Es gibt ein Zoo)과, es가 맨 앞에 없을 때 es를 빼먹는 것(In Zagreb gibt einen Zoo)이에요. 독일어는 한국어와 달리 주어를 뺄 수 없어요. 대조 예문은 Wo ist der Bahnhof?라는 질문이에요. 정해진 하나가 어디에 있는지 말할 때는 sein과 1격을 써요. 한국어는 ‘역이 어디에 있어요?’처럼 여기에도 ‘있어요’를 쓰지만, 독일어는 나눠요: es gibt는 무언가가 아예 있는지를, sein은 정해진 것이 어디에 있는지를 말해요."
+        ],
+        "examples": [
+          {
+            "id": "a1-es-gibt-1",
+            "text": "In Zagreb gibt es einen Zoo.",
+            "translation": "자그레브에는 동물원이 있어요.",
+            "focus": "einen",
+            "distractors": [
+              "ein",
+              "eine",
+              "einem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-es-gibt-2",
+            "text": "Es gibt hier keinen Parkplatz.",
+            "translation": "여기에는 주차장이 없어요.",
+            "focus": "keinen",
+            "distractors": [
+              "kein",
+              "keine",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-es-gibt-3",
+            "text": "Gibt es hier ein Café?",
+            "translation": "여기 카페가 있어요?",
+            "focus": "Gibt",
+            "distractors": [
+              "Gibst",
+              "Geben",
+              "Sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-es-gibt-4",
+            "text": "In der Stadt gibt es viele Parks.",
+            "translation": "그 도시에는 공원이 많아요.",
+            "focus": "gibt es",
+            "distractors": [
+              "es gibt",
+              "geben es",
+              "es geben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-es-gibt-5",
+            "text": "Heute gibt es Fisch mit Reis.",
+            "translation": "오늘은 생선과 밥이 나와요.",
+            "focus": "gibt",
+            "distractors": [
+              "geben",
+              "gibst",
+              "gebt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-es-gibt-6",
+            "text": "Wo ist der Bahnhof?",
+            "translation": "역이 어디에 있어요?",
+            "focus": "ist",
+            "distractors": [
+              "gibt",
+              "gibt es",
+              "hat"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "geben",
+          "es"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "동사와 함께 쓰는 gern, lieber, am liebsten (Ich spiele gern Tennis.)",
+      "lesson": {
+        "id": "a1-gern",
+        "level": "a1",
+        "title": "gern, lieber, am liebsten: Ich spiele gern Tennis.",
+        "summary": "동사에 gern을 붙이면 그 일을 하는 걸 좋아한다는 뜻이 돼요. lieber는 ‘더 좋아하다’, am liebsten은 ‘가장 좋아하다’라는 뜻이에요.",
+        "pattern": [
+          "주어 + 동사 + gern + ...: Ich spiele gern Tennis.",
+          "lieber ... als ...: Ich trinke lieber Tee als Kaffee.",
+          "Am liebsten + 동사 + 주어 + ...: Am liebsten lese ich."
+        ],
+        "body": [
+          "한국어는 ‘수영하는 걸 좋아해요’라고 하지만, 독일어는 동사 옆에 부사 gern을 넣어서 말해요: Ich schwimme gern. 동사는 무엇을 하는지, gern은 그 일을 즐겨 한다는 것을 말해요. ‘즐겨 수영해요’라고 생각하면 쉬워요. gern은 동사 뒤, 보통 목적어 명사 앞에 와요: Ich spiele gern Tennis. 부정은 nicht gern이에요: Ich koche nicht gern(요리하는 걸 안 좋아해요). 말할 때는 같은 뜻의 gerne도 많이 써요.",
+          "gern의 비교 형태는 불규칙해요: gern, lieber(더 즐겨, 차라리), am liebsten(가장 즐겨). lieber는 als(~보다)와 자주 함께 써요: Marko isst lieber Fisch als Fleisch(마르코는 고기보다 생선을 더 좋아해요). 한국어는 ‘고기보다’가 앞에 오지만, 독일어는 als Fleisch가 뒤에 와요. am liebsten은 첫 번째 자리에 자주 오고, 그러면 동사는 두 번째 자리에 남아요: Am liebsten trinke ich Kaffee. mehr gern, am gernsten 같은 형태는 없어요.",
+          "‘좋아하다’를 그대로 옮겨서 Ich mag Tennis spielen이나 Ich liebe Tennis spielen이라고 하기 쉬운데, 부자연스럽게 들려요. 어떤 활동을 좋아한다고 할 때 자연스러운 독일어는 Ich spiele gern Tennis예요. 대조 예문에는 동사 mögen이 나와요: Ich mag Schokolade. mögen은 명사와 함께 써서 무언가나 누군가를 좋아한다는 뜻이고, gern은 동사와 함께 써요. 비교해 보세요: Ich mag Tee, 하지만 Ich trinke gern Tee."
+        ],
+        "examples": [
+          {
+            "id": "a1-gern-1",
+            "text": "Ich spiele gern Tennis.",
+            "translation": "저는 테니스 치는 걸 좋아해요.",
+            "focus": "gern",
+            "distractors": [
+              "mag",
+              "liebe",
+              "gefällt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-gern-2",
+            "text": "Marko isst lieber Fisch als Fleisch.",
+            "translation": "마르코는 고기보다 생선을 더 좋아해요.",
+            "focus": "lieber",
+            "distractors": [
+              "gern",
+              "am liebsten",
+              "mehr gern"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-gern-3",
+            "text": "Am liebsten trinke ich Kaffee.",
+            "translation": "저는 커피 마시는 걸 가장 좋아해요.",
+            "focus": "Am liebsten",
+            "distractors": [
+              "Am gernsten",
+              "Am lieber",
+              "Am meisten gern"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gern-4",
+            "text": "Trinkst du gern Tee?",
+            "translation": "차 마시는 걸 좋아해요?",
+            "focus": "gern",
+            "distractors": [
+              "mag",
+              "liebst",
+              "gefällt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-gern-5",
+            "text": "Ich koche nicht gern.",
+            "translation": "저는 요리하는 걸 안 좋아해요.",
+            "focus": "nicht gern",
+            "distractors": [
+              "gern nicht",
+              "kein gern",
+              "nicht mag"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gern-6",
+            "text": "Ich mag Schokolade.",
+            "translation": "저는 초콜릿을 좋아해요.",
+            "focus": "mag",
+            "distractors": [
+              "gern",
+              "mögen",
+              "magst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "gern",
+          "lieber",
+          "am liebsten",
+          "mögen"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "접속사 und, aber, oder, denn, sondern (0번 자리, 어순 변화 없음)",
+      "lesson": {
+        "id": "a1-und-aber-oder",
+        "level": "a1",
+        "title": "접속사 und, aber, oder, denn, sondern",
+        "summary": "접속사 und, aber, oder, denn, sondern은 두 주문장을 이어요. 0번 자리에 서기 때문에 뒤의 어순은 바뀌지 않고, 동사는 그대로 두 번째 자리에 있어요.",
+        "pattern": [
+          "주문장 + und / aber / oder / denn + 주어 + 동사 + ...",
+          "Ich bleibe zu Hause, denn ich bin krank.",
+          "nicht / kein ..., sondern ..."
+        ],
+        "body": [
+          "이 다섯 접속사는 두 주문장이나 문장의 두 부분을 이어요: und(그리고), aber(하지만), oder(또는), denn(왜냐하면, ~니까), sondern(~이 아니라). 한국어는 ‘-고’, ‘-지만’, ‘-거나’처럼 동사 어미로 문장을 잇지만, 독일어는 두 문장 사이에 접속사를 따로 넣어요. 이 접속사는 문장 안의 자리로 세지 않아서, 0번 자리에 있다고 말해요. 그래서 뒤에는 보통의 주문장이 와요. 대개 주어가 먼저 오고, 동사는 두 번째 자리에 있어요: Ich bleibe zu Hause, denn ich bin krank.",
+          "aber, denn, sondern 앞에는 쉼표를 찍어요. 두 문장 사이의 und와 oder 앞에는 쉼표를 찍어도 되고 안 찍어도 되며, 두 단어 사이에는 찍지 않아요(Tee oder Kaffee). denn은 이유를 말하고, denn 문장은 항상 뒤에 와요. 문장을 denn으로 시작할 수는 없어요. sondern은 부정(nicht, kein) 뒤에서 앞의 말을 고칠 때만 써요: Lena wohnt nicht in Wien, sondern in Graz(레나는 빈이 아니라 그라츠에 살아요). 한국어의 ‘A가 아니라 B’와 같아요. aber는 단순히 대조를 더해요: Das Hotel ist klein, aber sehr schön. ‘하지만’은 aber, ‘A가 아니라 B’는 sondern이라고 기억하세요.",
+          "denn과 weil은 둘 다 ‘왜냐하면’, ‘~니까’라는 뜻이라 헷갈리기 쉬워요. weil 뒤에서는 동사가 문장 끝으로 가지만, denn 뒤에서는 두 번째 자리에 남아요(weil은 나중에 배워요). 대조 예문에는 부사 dann(그다음에)이 있어요: Wir essen zuerst, dann gehen wir ins Kino. dann은 접속사가 아니라 문장 성분이라서 첫 번째 자리를 차지해요. 그래서 바로 뒤에 동사가 오고, 주어는 동사 뒤에 와요. 비교해 보세요: und wir gehen, 하지만 dann gehen wir."
+        ],
+        "examples": [
+          {
+            "id": "a1-und-aber-oder-1",
+            "text": "Ich trinke Kaffee und Ana trinkt Tee.",
+            "translation": "저는 커피를 마시고 아나는 차를 마셔요.",
+            "focus": "und",
+            "distractors": [
+              "sondern",
+              "weil",
+              "dass"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-und-aber-oder-2",
+            "text": "Das Hotel ist klein, aber sehr schön.",
+            "translation": "그 호텔은 작지만 아주 좋아요.",
+            "focus": "aber",
+            "distractors": [
+              "sondern",
+              "denn",
+              "weil"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-und-aber-oder-3",
+            "text": "Möchtest du Tee oder Kaffee?",
+            "translation": "차 마실래요, 커피 마실래요?",
+            "focus": "oder",
+            "distractors": [
+              "aber",
+              "sondern",
+              "denn"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-und-aber-oder-4",
+            "text": "Ich bleibe zu Hause, denn ich bin krank.",
+            "translation": "저는 아파서 집에 있어요.",
+            "focus": "denn",
+            "distractors": [
+              "dass",
+              "sondern",
+              "deshalb"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-und-aber-oder-5",
+            "text": "Lena wohnt nicht in Wien, sondern in Graz.",
+            "translation": "레나는 빈이 아니라 그라츠에 살아요.",
+            "focus": "sondern",
+            "distractors": [
+              "aber",
+              "oder",
+              "denn"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-und-aber-oder-6",
+            "text": "Wir essen zuerst, dann gehen wir ins Kino.",
+            "translation": "우리는 먼저 밥을 먹고, 그다음에 영화관에 가요.",
+            "focus": "gehen wir",
+            "distractors": [
+              "wir gehen",
+              "wir geht",
+              "geht wir"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "und",
+          "aber",
+          "oder",
+          "denn",
+          "sondern"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "haben을 쓰는 현재완료 (Ich habe gearbeitet.)",
+      "lesson": {
+        "id": "a1-perfekt-haben",
+        "level": "a1",
+        "title": "haben을 쓰는 현재완료: Ich habe gearbeitet.",
+        "summary": "현재완료(Perfekt)는 대화에서 과거를 말할 때 가장 많이 쓰는 시제예요. 대부분의 동사는 두 번째 자리의 조동사 haben과 문장 끝의 과거분사(Partizip II)로 만들어요.",
+        "pattern": [
+          "주어 + haben (두 번째 자리) + ... + Partizip II (문장 끝)",
+          "ich habe, du hast, er hat, wir haben, ihr habt, sie haben + gemacht"
+        ],
+        "body": [
+          "독일어로 말할 때 과거의 일은 보통 현재완료(Perfekt)로 말해요: Ich habe gestern gearbeitet(어제 일했어요). 한국어에서 ‘-았/었-’을 쓰는 자리에, 대화에서는 대부분 현재완료를 쓴다고 생각하면 돼요. 현재완료는 두 부분으로 되어 있어요: 현재형 조동사 haben과 본동사의 과거분사(Partizip II)예요. haben은 인칭에 따라 바뀌지만(ich habe, du hast, er hat, wir haben, ihr habt, sie haben), 과거분사는 항상 그대로예요.",
+          "haben은 두 번째 자리에 서고, 과거분사는 목적어와 부사 뒤, 문장 끝으로 가요. 그래서 문장 틀(Satzklammer)이 생겨요: Wir haben am Wochenende Fußball gespielt. 예/아니요 의문문에서는 haben이 맨 앞에 오고(Hast du schon gegessen?), 의문사가 있으면 두 번째 자리에 와요(Was habt ihr am Samstag gemacht?). 과거분사 만드는 법은 따로 한 과에서 배워요.",
+          "Ich habe gearbeitet는 영어 I have worked와 비슷해 보이지만 쓰임이 달라요. 영어에서는 yesterday와 현재완료를 함께 쓸 수 없지만, 독일어는 쓸 수 있어요: Ich habe gestern gearbeitet. 4격(대격) 목적어가 있는 동사는 거의 다, 그리고 다른 동사도 대부분 haben을 써요. 대조 예문에는 동사 gehen이 있어요: Ich bin nach Hause gegangen. 한 곳에서 다른 곳으로 움직이는 동사는 sein으로 현재완료를 만들고, 이건 다음 과에서 배워요."
+        ],
+        "examples": [
+          {
+            "id": "a1-perfekt-haben-1",
+            "text": "Ich habe viel gearbeitet.",
+            "translation": "저는 일을 많이 했어요.",
+            "focus": "habe",
+            "distractors": [
+              "bin",
+              "hat",
+              "hast"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-haben-2",
+            "text": "Hast du schon gegessen?",
+            "translation": "밥 먹었어요?",
+            "focus": "Hast",
+            "distractors": [
+              "Bist",
+              "Hat",
+              "Habe"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-haben-3",
+            "text": "Wir haben am Wochenende Fußball gespielt.",
+            "translation": "우리는 주말에 축구를 했어요.",
+            "focus": "gespielt",
+            "distractors": [
+              "spielen",
+              "gespielen",
+              "spielt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-perfekt-haben-4",
+            "text": "Marko hat eine Pizza bestellt.",
+            "translation": "마르코는 피자를 주문했어요.",
+            "focus": "hat",
+            "distractors": [
+              "ist",
+              "habe",
+              "hast"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-haben-5",
+            "text": "Was habt ihr am Samstag gemacht?",
+            "translation": "다들 토요일에 뭐 했어요? (여러 사람에게)",
+            "focus": "habt",
+            "distractors": [
+              "seid",
+              "haben",
+              "hat"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-haben-6",
+            "text": "Ana hat heute Deutsch gelernt.",
+            "translation": "아나는 오늘 독일어를 공부했어요.",
+            "focus": "gelernt",
+            "distractors": [
+              "lernt",
+              "gelernen",
+              "lernen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-perfekt-haben-7",
+            "text": "Ich bin nach Hause gegangen.",
+            "translation": "저는 집에 갔어요.",
+            "focus": "bin",
+            "distractors": [
+              "habe",
+              "hat",
+              "ist"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "haben"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "sein을 쓰는 현재완료 (Ich bin gefahren. Er ist gekommen.)",
+      "lesson": {
+        "id": "a1-perfekt-sein",
+        "level": "a1",
+        "title": "sein을 쓰는 현재완료: Ich bin gefahren. Er ist gekommen.",
+        "summary": "한 곳에서 다른 곳으로 움직이는 동사와 상태가 바뀌는 동사는 조동사 sein으로 현재완료(Perfekt)를 만들어요. sein, bleiben, passieren도 마찬가지예요.",
+        "pattern": [
+          "주어 + sein (두 번째 자리) + ... + Partizip II (문장 끝)",
+          "ich bin, du bist, er ist, wir sind, ihr seid, sie sind + gefahren"
+        ],
+        "body": [
+          "haben 대신 sein으로 현재완료를 만드는 동사가 조금 있어요. 첫째는 4격(대격) 목적어 없이 한 곳에서 다른 곳으로 움직이는 동사예요: gehen(gegangen), kommen(gekommen), fahren(gefahren), fliegen(geflogen), laufen(gelaufen). 둘째는 상태의 변화를 나타내는 동사예요: werden(geworden), einschlafen(잠들다), aufwachen(잠에서 깨다), sterben(죽다). 셋째는 sein(gewesen), bleiben(geblieben), passieren(passiert)이에요.",
+          "어순은 haben과 같아요. sein의 형태가 두 번째 자리에, 과거분사가 문장 끝에 와요: Er ist gestern spät gekommen. Seid ihr nach Wien geflogen? 한국어에는 이런 구별이 없고 영어도 모든 동사에 have를 써서, Ich habe gefahren이라고 하기 쉬워요. Ich bin gegangen의 bin을 ‘~이다’라는 뜻으로 읽지 마세요. 이 문장은 그냥 ‘갔어요’라는 뜻이에요. 새 동사를 배울 때는 조동사도 함께 외우세요. 사전에도 나와 있어요.",
+          "대조 예문에는 동사 schlafen이 있어요: Ich habe gut geschlafen. 자는 것은 움직임도 상태 변화도 아니라서 haben을 써요. 비교해 보세요: einschlafen(잠들다)은 상태 변화라서 sein을 쓰고, schlafen(자다)은 haben을 써요. 또 bleiben(머무르다)은 움직이지 않는데도 sein을 써요: Wir sind zu Hause geblieben."
+        ],
+        "examples": [
+          {
+            "id": "a1-perfekt-sein-1",
+            "text": "Ich bin mit dem Zug gefahren.",
+            "translation": "저는 기차를 타고 갔어요.",
+            "focus": "bin",
+            "distractors": [
+              "habe",
+              "ist",
+              "bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-sein-2",
+            "text": "Er ist gestern spät gekommen.",
+            "translation": "그는 어제 늦게 왔어요.",
+            "focus": "ist",
+            "distractors": [
+              "hat",
+              "bist",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-perfekt-sein-3",
+            "text": "Seid ihr nach Wien geflogen?",
+            "translation": "다들 빈에 비행기로 갔어요? (여러 사람에게)",
+            "focus": "Seid",
+            "distractors": [
+              "Habt",
+              "Sind",
+              "Ist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-sein-4",
+            "text": "Wir sind zu Hause geblieben.",
+            "translation": "우리는 집에 있었어요.",
+            "focus": "sind",
+            "distractors": [
+              "haben",
+              "seid",
+              "ist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-sein-5",
+            "text": "Was ist passiert?",
+            "translation": "무슨 일이 있었어요?",
+            "focus": "ist",
+            "distractors": [
+              "hat",
+              "sind",
+              "bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-sein-6",
+            "text": "Petra ist letztes Jahr Mutter geworden.",
+            "translation": "페트라는 작년에 엄마가 됐어요.",
+            "focus": "ist",
+            "distractors": [
+              "hat",
+              "habe",
+              "bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-sein-7",
+            "text": "Ich habe gut geschlafen.",
+            "translation": "저는 잘 잤어요.",
+            "focus": "habe",
+            "distractors": [
+              "bin",
+              "hat",
+              "hast"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sein",
+          "gehen",
+          "kommen",
+          "fahren",
+          "fliegen",
+          "bleiben",
+          "passieren",
+          "werden"
+        ]
+      }
+    },
+    {
+      "row": 27,
+      "label": "과거분사 만들기 (ge-...-t, ge-...-en; -ieren과 be-/ver-에는 ge- 없음)",
+      "lesson": {
+        "id": "a1-partizip",
+        "level": "a1",
+        "title": "과거분사(Partizip II): gemacht, gefahren, studiert, besucht",
+        "summary": "규칙동사는 ge-와 어미 -t로, 불규칙동사는 ge-와 어미 -en으로 과거분사(Partizip II)를 만들어요. -ieren으로 끝나는 동사와 전철 be-, ver-, er-가 있는 동사에는 ge-가 붙지 않아요.",
+        "pattern": [
+          "규칙: ge + 어간 + t: machen, gemacht; arbeiten, gearbeitet",
+          "불규칙: ge + 어간 + en: fahren, gefahren; schreiben, geschrieben",
+          "ge- 없음: studieren, studiert; besuchen, besucht; verstehen, verstanden"
+        ],
+        "body": [
+          "규칙(약변화) 동사는 어간 앞에 ge-, 뒤에 -t를 붙여 과거분사를 만들어요: machen, gemacht; kochen, gekocht; spielen, gespielt; kaufen, gekauft. 어간(동사 원형에서 -en을 뺀 부분)이 -t나 -d로 끝나면 발음하기 쉽도록 -et를 붙여요: arbeiten, gearbeitet; warten, gewartet. öffnen, geöffnet처럼 -n으로 끝나는 일부 어간도 마찬가지예요.",
+          "불규칙(강변화) 동사는 ge-와 -en을 붙이고, 어간이 자주 바뀌어요: fahren, gefahren; kommen, gekommen; sehen, gesehen; schreiben, geschrieben; trinken, getrunken; gehen, gegangen. 모음이 어떻게 바뀔지는 짐작할 수 없으니, 불규칙동사는 동사 원형과 과거분사를 함께 외우세요. 영어의 write, written을 외우는 것과 같아요. 두 유형이 섞인 동사도 있어요. 어간은 바뀌지만 -t가 붙어요: bringen, gebracht; denken, gedacht; wissen, gewusst.",
+          "ge-가 붙지 않는 두 무리가 있어요. 첫째는 -ieren으로 끝나는 동사예요: studieren, studiert; telefonieren, telefoniert; passieren, passiert. 둘째는 강세 없는 전철 be-, ver-, er-, ent-, ge-, zer-가 있는 동사예요: besuchen, besucht; bezahlen, bezahlt; verstehen, verstanden; erzählen, erzählt; gehören, gehört. gestudiert, geverstanden은 흔한 실수예요. 분리동사는 ge-가 가운데, 전철과 어간 사이에 들어가요(eingekauft, aufgestanden).",
+          "대조 예문에는 화법조동사가 있어요: Ich kann heute nicht kommen. 화법조동사 뒤에는 과거분사가 아니라 동사 원형이 문장 끝에 와요. 과거분사는 현재완료에서 조동사 haben, sein과 함께 써요: Ich bin gekommen, 하지만 Ich kann kommen."
+        ],
+        "examples": [
+          {
+            "id": "a1-partizip-1",
+            "text": "Ich habe das Abendessen gekocht.",
+            "translation": "저는 저녁을 만들었어요.",
+            "focus": "gekocht",
+            "distractors": [
+              "gekochen",
+              "kochen",
+              "kocht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-partizip-2",
+            "text": "Wir haben drei Stunden gearbeitet.",
+            "translation": "우리는 세 시간 동안 일했어요.",
+            "focus": "gearbeitet",
+            "distractors": [
+              "gearbeitt",
+              "gearbeiten",
+              "arbeitet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-partizip-3",
+            "text": "Ana hat einen Brief geschrieben.",
+            "translation": "아나는 편지를 썼어요.",
+            "focus": "geschrieben",
+            "distractors": [
+              "geschreibt",
+              "geschriebt",
+              "schreibt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-partizip-4",
+            "text": "Luka hat in Zagreb Medizin studiert.",
+            "translation": "루카는 자그레브에서 의학을 공부했어요.",
+            "focus": "studiert",
+            "distractors": [
+              "gestudiert",
+              "studieren",
+              "gestudieren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-partizip-5",
+            "text": "Hast du die Frage verstanden?",
+            "translation": "질문을 이해했어요?",
+            "focus": "verstanden",
+            "distractors": [
+              "geverstanden",
+              "verstehen",
+              "verstandet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-partizip-6",
+            "text": "Am Sonntag haben wir meine Oma besucht.",
+            "translation": "일요일에 우리는 할머니를 찾아뵀어요.",
+            "focus": "besucht",
+            "distractors": [
+              "gebesucht",
+              "besuchen",
+              "besuchte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-partizip-7",
+            "text": "Ich kann heute nicht kommen.",
+            "translation": "저는 오늘 갈 수 없어요.",
+            "focus": "kommen",
+            "distractors": [
+              "gekommen",
+              "komme",
+              "kommt"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "machen",
+          "arbeiten",
+          "schreiben",
+          "studieren",
+          "verstehen",
+          "besuchen"
+        ]
+      }
+    },
+    {
+      "row": 28,
+      "label": "sein과 haben의 과거 (war, hatte)",
+      "lesson": {
+        "id": "a1-war-hatte",
+        "level": "a1",
+        "title": "sein과 haben의 과거(Präteritum): war, hatte",
+        "summary": "sein과 haben의 과거는 대화에서도 보통 현재완료(Perfekt)가 아니라 과거(Präteritum)로 말해요: Ich war krank. Wir hatten keine Zeit.",
+        "pattern": [
+          "ich war, du warst, er war, wir waren, ihr wart, sie waren",
+          "ich hatte, du hattest, er hatte, wir hatten, ihr hattet, sie hatten"
+        ],
+        "body": [
+          "대화에서 대부분의 동사는 현재완료로 말하지만, sein과 haben은 예외예요. 이 두 동사는 말할 때도 보통 과거(Präteritum, 단순 과거)를 써요. Ich war gestern krank가 Ich bin gestern krank gewesen보다, Wir hatten keine Zeit가 Wir haben keine Zeit gehabt보다 자연스러워요. 이 동사들의 현재완료도 있고 틀린 것은 아니지만, 덜 써요. 영어를 배웠다면 war와 hatte가 was, had와 비슷해서 외우기 쉬울 거예요.",
+          "형태는 ich war, du warst, er, sie, es war, wir waren, ihr wart, sie와 Sie waren이에요. 그리고 ich hatte, du hattest, er, sie, es hatte, wir hatten, ihr hattet, sie와 Sie hatten이에요. ich와 er의 형태가 같다는 점에 주의하세요(ich war, er war, ich hatte, er hatte). 현재형과 달리 er에 -t가 붙지 않아요. ihr wart를 ihr wartet와 헷갈리지 마세요. wartet는 동사 warten(기다리다)의 형태예요.",
+          "과거(Präteritum)는 두 번째 자리의 동사 하나뿐이고, 문장 끝에 과거분사가 없어요: Wo warst du am Wochenende? 대조 예문은 morgen이 있는 현재형이에요: Morgen habe ich keine Zeit. 한국어도 ‘내일은 시간이 없어요’라고 하듯이, 현재와 미래에는 현재형(bin, habe)을 그대로 써요. war와 hatte는 과거에만 쓰고, gestern, letztes Jahr, am Wochenende 같은 말과 자주 함께 와요."
+        ],
+        "examples": [
+          {
+            "id": "a1-war-hatte-1",
+            "text": "Ich war gestern krank.",
+            "translation": "저는 어제 아팠어요.",
+            "focus": "war",
+            "distractors": [
+              "bin",
+              "warst",
+              "waren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-war-hatte-2",
+            "text": "Wo warst du am Wochenende?",
+            "translation": "주말에 어디 있었어요?",
+            "focus": "warst",
+            "distractors": [
+              "war",
+              "wart",
+              "waren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-war-hatte-3",
+            "text": "Wir hatten keine Zeit.",
+            "translation": "우리는 시간이 없었어요.",
+            "focus": "hatten",
+            "distractors": [
+              "hatte",
+              "hattet",
+              "habt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-war-hatte-4",
+            "text": "Hattest du gestern Geburtstag?",
+            "translation": "어제 생일이었어요?",
+            "focus": "Hattest",
+            "distractors": [
+              "Hatte",
+              "Hattet",
+              "Hast"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-war-hatte-5",
+            "text": "Die Kinder waren sehr müde.",
+            "translation": "아이들은 아주 피곤했어요.",
+            "focus": "waren",
+            "distractors": [
+              "war",
+              "wart",
+              "warst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-war-hatte-6",
+            "text": "Ihr wart gestern nicht im Kurs.",
+            "translation": "다들 어제 수업에 없었어요. (여러 사람에게)",
+            "focus": "wart",
+            "distractors": [
+              "wartet",
+              "waren",
+              "war"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-war-hatte-7",
+            "text": "Morgen habe ich keine Zeit.",
+            "translation": "내일은 시간이 없어요.",
+            "focus": "habe",
+            "distractors": [
+              "hatte",
+              "hat",
+              "hattest"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sein",
+          "haben"
+        ]
+      }
+    },
+    {
+      "row": 29,
+      "label": "고정 표현 속 3격 인칭대명사 (Wie geht es dir? Das gefällt mir.)",
+      "lesson": {
+        "id": "a1-dative-pronouns",
+        "level": "a1",
+        "title": "자주 쓰는 표현 속 3격 대명사: Wie geht es dir?",
+        "summary": "Wie geht es dir?, Das gefällt mir 같은 표현에서는 인칭대명사가 3격(여격)이에요: mir, dir, ihm, ihr, uns, euch, ihnen, Ihnen.",
+        "pattern": [
+          "mir, dir, ihm, ihr, ihm / uns, euch, ihnen, Ihnen",
+          "Wie geht es dir / Ihnen? Mir geht es gut.",
+          "Das gefällt mir. Schmeckt dir die Suppe?"
+        ],
+        "body": [
+          "아주 자주 쓰는 몇몇 표현에는 3격(여격, 간접 목적어의 격) 대명사가 필요해요. 대략 한국어의 ‘~에게’에 해당해요. 안부를 물을 때는 Wie geht es dir?(잘 지내요?) 또는 공손하게 Wie geht es Ihnen?(어떻게 지내세요?)라고 하고, Mir geht es gut, danke(잘 지내요, 고마워요)라고 대답해요. 글자 그대로는 ‘너에게 어떻게 되어 가? 나에게는 잘 되어 가.’라는 뜻이에요.",
+          "3격 형태는 ich, mir; du, dir; er, ihm; sie, ihr; es, ihm; wir, uns; ihr, euch; sie, ihnen; Sie, Ihnen이에요. 동사 gefallen(마음에 들다: Die Jacke gefällt mir, 그 재킷이 마음에 들어요)과 schmecken(맛있다: Schmeckt dir die Suppe?), 그리고 표현 es geht mir gut이 3격을 써요. 주의하세요: 마음에 드는 것이 주어라서 동사는 그것에 맞춰요: Die Schuhe gefallen mir(그 신발이 마음에 들어요). 한국어 ‘신발이 마음에 들어요’에서도 좋아하는 사람이 아니라 신발에 ‘이’가 붙는 것과 같아요.",
+          "mich(4격)와 mir(3격), dich와 dir는 비슷해서 자주 헷갈려요. 한국어 조사로 생각하면 도움이 돼요. dich는 대략 ‘너를’, dir는 ‘너에게’예요. 다만 일대일로 맞지는 않으니 동사마다 외우세요. 대조 예문에는 4격(대격)이 있어요: Ich besuche dich morgen. besuchen은 4격 직접 목적어를 쓰니까 dir가 아니라 dich예요. ihr도 조심하세요. sie의 3격(그녀에게)이기도 하고, 대명사 ihr(너희)이기도 해요."
+        ],
+        "examples": [
+          {
+            "id": "a1-dative-pronouns-1",
+            "text": "Wie geht es dir?",
+            "translation": "잘 지내요?",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "du",
+              "dein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-dative-pronouns-2",
+            "text": "Mir geht es gut, danke.",
+            "translation": "잘 지내요, 고마워요.",
+            "focus": "Mir",
+            "distractors": [
+              "Ich",
+              "Mich",
+              "Mein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-dative-pronouns-3",
+            "text": "Die Jacke gefällt mir.",
+            "translation": "그 재킷이 마음에 들어요.",
+            "focus": "mir",
+            "distractors": [
+              "mich",
+              "ich",
+              "mein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-dative-pronouns-4",
+            "text": "Wie geht es Ihnen, Frau Horvat?",
+            "translation": "호르바트 씨, 어떻게 지내세요? (공손하게)",
+            "focus": "Ihnen",
+            "distractors": [
+              "Sie",
+              "Ihre"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-dative-pronouns-5",
+            "text": "Schmeckt dir die Suppe?",
+            "translation": "수프 맛있어요?",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "du",
+              "deine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-dative-pronouns-6",
+            "text": "Das Buch gefällt ihm nicht.",
+            "translation": "그는 그 책을 마음에 들어 하지 않아요.",
+            "focus": "ihm",
+            "distractors": [
+              "ihn",
+              "er",
+              "sein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-dative-pronouns-7",
+            "text": "Ich besuche dich morgen.",
+            "translation": "내일 찾아갈게요.",
+            "focus": "dich",
+            "distractors": [
+              "dir",
+              "du",
+              "dein"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "gefallen",
+          "schmecken",
+          "gehen"
+        ]
+      }
+    },
+    {
+      "row": 30,
+      "label": "합성명사는 마지막 부분의 성을 따라요 (das Haus + die Tür = die Haustür)",
+      "lesson": {
+        "id": "a1-compounds",
+        "level": "a1",
+        "title": "합성명사: 마지막 부분이 성을 정해요 (die Haustür)",
+        "summary": "독일어 합성명사는 두 개 이상의 단어를 이어 한 명사로 만들어요. 성과 복수형은 항상 마지막 부분을 따라요: das Haus + die Tür = die Haustür.",
+        "pattern": [
+          "das Haus + die Tür = die Haustür",
+          "die Bahn + der Hof = der Bahnhof",
+          "die Arbeit + s + der Tag = der Arbeitstag"
+        ],
+        "body": [
+          "독일어는 단어를 이어 긴 명사 하나로 만드는 일이 아주 많아요. 이것을 합성명사(Kompositum)라고 해요. 마지막 부분이 기본 단어로서 그것이 무엇인지 말하고, 앞부분은 어떤 종류인지 말해요: die Haustür는 집의 현관문이고, die Kaffeemaschine는 커피 머신이에요. 한국어도 ‘현관문’, ‘기차역’처럼 뒤의 말이 무엇인지 정하니까 원리는 익숙할 거예요. 독일어는 합성명사를 한 단어로 붙여 쓰고, 명사이니 첫 글자는 대문자로 써요.",
+          "성 규칙은 간단해요: 합성명사는 마지막 부분의 성을 따라요. die Bahn과 der Hof는 der Bahnhof, der Kaffee와 die Maschine는 die Kaffeemaschine, fahren과 die Karte는 die Fahrkarte, die Wörter와 das Buch는 das Wörterbuch가 돼요. 복수형도 마찬가지예요: die Bahnhöfe, die Wörterbücher. 강세는 보통 앞부분에 있어요.",
+          "부분 사이에 연결음 -s-나 -n-이 들어가기도 해요: der Arbeitstag(die Arbeit와 der Tag), die Straßenbahn(die Straße와 die Bahn). 앞부분이 먼저 들리니까 그 성을 따라 das Haustür라고 하는 것이 흔한 실수예요. 대조 예문에서는 Haus가 혼자 쓰여서 자기 성을 가져요: das Haus. 합성명사의 앞부분이 되면 더 이상 성을 정하지 않아요."
+        ],
+        "examples": [
+          {
+            "id": "a1-compounds-1",
+            "text": "Die Haustür ist offen.",
+            "translation": "현관문이 열려 있어요.",
+            "focus": "Die",
+            "distractors": [
+              "Das",
+              "Der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-compounds-2",
+            "text": "Der Bahnhof ist nicht weit.",
+            "translation": "기차역은 멀지 않아요.",
+            "focus": "Der",
+            "distractors": [
+              "Die",
+              "Das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-compounds-3",
+            "text": "Ich kaufe eine Fahrkarte.",
+            "translation": "저는 승차권을 한 장 사요.",
+            "focus": "eine",
+            "distractors": [
+              "einen",
+              "ein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-compounds-4",
+            "text": "Wir brauchen ein Wörterbuch.",
+            "translation": "우리는 사전이 하나 필요해요.",
+            "focus": "ein",
+            "distractors": [
+              "eine",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-compounds-5",
+            "text": "Die Kaffeemaschine ist kaputt.",
+            "translation": "커피 머신이 고장 났어요.",
+            "focus": "Die",
+            "distractors": [
+              "Der",
+              "Das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-compounds-6",
+            "text": "Mein Arbeitstag beginnt um acht.",
+            "translation": "제 일과는 8시에 시작해요.",
+            "focus": "Mein",
+            "distractors": [
+              "Meine",
+              "Meinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-compounds-7",
+            "text": "Das Haus hat einen Garten.",
+            "translation": "그 집에는 정원이 있어요.",
+            "focus": "Das",
+            "distractors": [
+              "Die",
+              "Der"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "Haustür",
+          "Bahnhof",
+          "Fahrkarte",
+          "Wörterbuch",
+          "Kaffeemaschine",
+          "Arbeitstag"
+        ]
+      }
+    },
+    {
+      "row": 31,
+      "label": "대명사 man (Hier spricht man Deutsch.)",
+      "lesson": {
+        "id": "a1-man",
+        "level": "a1",
+        "title": "대명사 man: Hier spricht man Deutsch.",
+        "summary": "누가 하는지 중요하지 않을 때 man으로 사람들 일반을 가리켜요. man과 함께 쓰는 동사는 3인칭 단수예요. 한국어에서는 이럴 때 주어를 아예 말하지 않는 경우가 많아요.",
+        "pattern": [
+          "man + 동사 (3인칭 단수): man spricht, man isst, man kann",
+          "Hier spricht man Deutsch. / Kann man hier ...?"
+        ],
+        "body": [
+          "man은 사람들 일반, 누군가, 또는 모든 사람을 뜻해요. 누가 하는지 중요하지 않을 때 써요: In Deutschland isst man viel Brot(독일에서는 빵을 많이 먹어요). 한국어에서는 이럴 때 ‘여기서는 독일어를 써요’, ‘카드로 계산할 수 있어요?’처럼 주어를 빼거나 ‘사람들’이라고 해요. 하지만 독일어 문장에는 주어가 꼭 있어야 해서, 그 자리에 man을 넣어요.",
+          "man과 함께 쓰는 동사는 er나 sie처럼 항상 3인칭 단수예요: man spricht, man sagt, man muss, man kann. man은 주어니까 다른 주어가 오는 자리에 와요. 첫 번째 자리나 동사 바로 뒤예요(Hier spricht man Deutsch. Kann man hier mit Karte bezahlen?). 주어로 쓸 때 man은 형태가 바뀌지 않고, n을 하나만 쓰며 소문자로 써요(문장 첫머리만 빼고요).",
+          "man이 여러 사람을 가리키니까 복수 동사를 쓰는 것(man sprechen)이 흔한 실수예요. 대조 예문에는 명사 der Mann(남자)이 있어요. 대문자로 쓰고 n이 두 개이며 관사가 있어요. Der Mann spricht Deutsch는 특정한 한 남자 이야기이고, Hier spricht man Deutsch는 사람들 일반 이야기예요. 영어 man(남자)에 속지 마세요. 대명사 man은 남자와 상관이 없어요."
+        ],
+        "examples": [
+          {
+            "id": "a1-man-1",
+            "text": "Hier spricht man Deutsch.",
+            "translation": "여기서는 독일어를 써요.",
+            "focus": "man",
+            "distractors": [
+              "Mann",
+              "wir",
+              "ihr"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-man-2",
+            "text": "Wie sagt man das auf Deutsch?",
+            "translation": "그건 독일어로 어떻게 말해요?",
+            "focus": "sagt",
+            "distractors": [
+              "sagen",
+              "sagst",
+              "sage"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-man-3",
+            "text": "Im Museum muss man leise sein.",
+            "translation": "박물관에서는 조용히 해야 해요.",
+            "focus": "muss",
+            "distractors": [
+              "müssen",
+              "musst",
+              "müsst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-man-4",
+            "text": "Kann man hier mit Karte bezahlen?",
+            "translation": "여기서 카드로 계산할 수 있어요?",
+            "focus": "Kann",
+            "distractors": [
+              "Können",
+              "Kannst",
+              "Könnt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-man-5",
+            "text": "In Deutschland isst man viel Brot.",
+            "translation": "독일에서는 빵을 많이 먹어요.",
+            "focus": "isst",
+            "distractors": [
+              "essen",
+              "esst",
+              "isse"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-man-6",
+            "text": "Der Mann spricht Deutsch.",
+            "translation": "그 남자는 독일어를 해요.",
+            "focus": "Mann",
+            "distractors": [
+              "man",
+              "Männer",
+              "Mannes"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "man"
+        ]
+      }
+    },
+    {
+      "row": 32,
+      "label": "sie(그녀), sie(그들), Sie(존칭): 동사로 구별하기",
+      "lesson": {
+        "id": "a1-sie-sie-sie",
+        "level": "a1",
+        "title": "sie, sie, Sie: 그녀, 그들, 아니면 존칭 Sie?",
+        "summary": "독일어에는 sie가 세 가지 있어요: -t로 끝나는 동사와 쓰는 sie(그녀), -en으로 끝나는 동사와 쓰는 sie(그들)와 Sie(존칭: 높여 부르는 상대). 동사 형태와 대문자로 구별해요.",
+        "pattern": [
+          "sie (그녀) + 동사 -t: sie wohnt, sie hat, sie ist",
+          "sie (그들) + 동사 -en: sie wohnen, sie haben (하지만: sie sind)",
+          "Sie (존칭) + 동사 -en: Sie wohnen, Haben Sie ...?"
+        ],
+        "body": [
+          "sie라는 단어에는 세 가지 뜻이 있어요. ‘그녀’라는 뜻의 sie는 3인칭 단수 동사, 즉 -t로 끝나는 동사와 써요: Ivana ist krank, sie hat Fieber. ‘그들’이라는 뜻의 sie는 3인칭 복수 동사, 즉 -en으로 끝나는 동사와 써요: Meine Eltern sind in Rente, sie wohnen jetzt in Split. 대문자로 쓰는 Sie는 존댓말로 상대를 부르는 말이고, 동사는 복수와 같은 형태예요: Haben Sie Zeit? 한국어는 ‘있으세요?’처럼 어미로 높임을 나타내지만, 독일어는 상대를 Sie라고 부르고 동사는 3인칭 복수 형태를 써요.",
+          "어떻게 구별할까요? 먼저 동사를 보세요. kommt나 hat이면 ‘그녀’, kommen이나 haben이면 ‘그들’이나 존칭 Sie예요. 이런 규칙적인 어미가 없는 동사도 있지만(-t 없는 sie kann, -en 없는 sie sind), 이런 동사에서도 ‘그녀’의 형태는 ‘그들’이나 Sie의 형태와 달라요. 다음으로 글자를 보세요. 문장 가운데에서 대문자 Sie는 항상 존칭 Sie예요. 문장 첫머리에서는 모든 단어가 대문자로 시작하니, 누구에게 말하는지, 누구에 대해 말하는지 문맥으로 판단해요. Sie는 존댓말로 부르는 한 사람에게도, 여러 사람에게도 써요.",
+          "한 여자를 말하면서 sie kommen이라고 하거나, 존댓말로 부르면서 Sie kommt라고 하는 것이 흔한 실수예요. 대조 예문에는 대명사 ihr(너희: du로 부르는 사이인 두 사람 이상에게 말할 때)가 있어요: Ana und Marko, kommt ihr heute mit? ihr는 -t, Sie는 -en으로 끝나요: kommt ihr, 하지만 kommen Sie."
+        ],
+        "examples": [
+          {
+            "id": "a1-sie-sie-sie-1",
+            "text": "Meine Schwester ist Ärztin, sie arbeitet in Graz.",
+            "translation": "제 여자 형제는 의사인데, 그라츠에서 일해요.",
+            "focus": "arbeitet",
+            "distractors": [
+              "arbeiten",
+              "arbeitest",
+              "arbeite"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-sie-sie-sie-2",
+            "text": "Meine Eltern sind in Rente, sie wohnen jetzt in Split.",
+            "translation": "저희 부모님은 은퇴하셔서 지금 스플리트에 사세요.",
+            "focus": "wohnen",
+            "distractors": [
+              "wohnt",
+              "wohnst",
+              "wohne"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-sie-sie-sie-3",
+            "text": "Frau Kovač, haben Sie heute Zeit?",
+            "translation": "코바치 씨, 오늘 시간 있으세요? (공손하게)",
+            "focus": "haben",
+            "distractors": [
+              "hat",
+              "hast",
+              "habt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-sie-sie-sie-4",
+            "text": "Herr Novak, sprechen Sie Englisch?",
+            "translation": "노바크 씨, 영어 하세요? (공손하게)",
+            "focus": "sprechen",
+            "distractors": [
+              "spricht",
+              "sprichst",
+              "sprecht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-sie-sie-sie-5",
+            "text": "Ivana ist krank, sie hat Fieber.",
+            "translation": "이바나는 아파요. 열이 나요.",
+            "focus": "hat",
+            "distractors": [
+              "haben",
+              "hast",
+              "habt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-sie-sie-sie-6",
+            "text": "Ana und Marko, kommt ihr heute mit?",
+            "translation": "아나, 마르코, 오늘 같이 갈래요?",
+            "focus": "kommt",
+            "distractors": [
+              "kommen",
+              "kommst",
+              "komme"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "sie",
+          "Sie",
+          "ihr"
+        ]
+      }
+    }
+  ]
+}

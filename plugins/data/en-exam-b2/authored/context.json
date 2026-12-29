@@ -1,0 +1,2114 @@
+[
+	{
+		"id": "b2-context-0001",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Will the builders finish the kitchen by Friday?\nB: I （　　） they'll need at least another week, judging by how slowly they work.",
+		"choices": [
+			"pretend",
+			"deny",
+			"reckon"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“Reckon” means think or guess: B gives an opinion. You “pretend” something that isn't true, and “deny” doesn't fit an opinion about how slowly they work.",
+			"de": "„Reckon“ heißt hier „glauben, schätzen“: B sagt seine Meinung. „Pretend“ heißt „so tun, als ob“, „deny“ „abstreiten“.",
+			"hr": "„Reckon“ ovdje znači „misliti, procijeniti“: B iznosi svoje mišljenje. „Pretend“ znači „pretvarati se“, a „deny“ „poricati“."
+		},
+		"tests": {
+			"word": {
+				"form": "reckon"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0002",
+		"section": "vocab",
+		"type": "context",
+		"stem": "After months of night shifts at the hospital, Priya really （　　） a proper holiday.",
+		"choices": [
+			"owes",
+			"claims",
+			"deserves"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You “deserve” something good when you have worked hard for it. If you “owe” something, you have to give it back to someone.",
+			"de": "„Deserve“ heißt „verdienen“ (weil man hart gearbeitet hat). „Owe“ heißt „schulden“.",
+			"hr": "„Deserve“ znači „zaslužiti“ (jer je netko naporno radio). „Owe“ znači „dugovati“."
+		},
+		"tests": {
+			"word": {
+				"form": "deserve"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0003",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Thanks for paying for my train ticket – how much do I （　　） you?",
+		"choices": [
+			"charge",
+			"lend",
+			"owe"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "When someone has paid for you, you “owe” them the money. You “lend” money to someone, and a shop “charges” you.",
+			"de": "Wenn jemand für dich bezahlt hat, „schuldest“ du ihm Geld: „owe“. „Lend“ heißt „leihen“, „charge“ „berechnen“.",
+			"hr": "Kad je netko platio umjesto tebe, „duguješ“ mu novac: „owe“. „Lend“ znači „posuditi nekome“, a „charge“ „naplatiti“."
+		},
+		"tests": {
+			"word": {
+				"form": "owe"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0004",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Kwame （　　） his job at the bank last spring to train as a primary school teacher.",
+		"choices": [
+			"denied",
+			"refused",
+			"quit"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To “quit” a job is to leave it by your own choice. You “refuse” an offer, not a job you already have.",
+			"de": "„Quit“ heißt „kündigen, aufhören“. „Refuse“ heißt „ablehnen“ – das passt zu einem Angebot, nicht zu einer Stelle, die man schon hat.",
+			"hr": "„Quit“ znači „dati otkaz, napustiti posao“. „Refuse“ znači „odbiti“ – to ide uz ponudu, a ne uz posao koji već imaš."
+		},
+		"tests": {
+			"word": {
+				"form": "quit"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0005",
+		"section": "vocab",
+		"type": "context",
+		"stem": "We argued for weeks about where to go on holiday, but in the end we （　　） on a cottage in Pembrokeshire.",
+		"choices": [
+			"settled",
+			"depended",
+			"counted"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "To “settle on” something is to choose it after a long discussion. “Depend on” and “count on” mean rely on.",
+			"de": "„Settle on“ heißt „sich (nach langer Diskussion) für etwas entscheiden“. „Depend on“ und „count on“ heißen „sich verlassen auf“.",
+			"hr": "„Settle on“ znači „odlučiti se za nešto (nakon duge rasprave)“. „Depend on“ i „count on“ znače „osloniti se na“."
+		},
+		"tests": {
+			"word": {
+				"form": "settle"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0006",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Sorry, I （　　） you'd already eaten, so I didn't save you any pasta.",
+		"choices": [
+			"pretended",
+			"assumed",
+			"denied"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To “assume” is to think something is true without checking. To “pretend” is to act as if something were true when you know it isn't.",
+			"de": "„Assume“ heißt „annehmen, davon ausgehen“, ohne es zu prüfen. „Pretend“ heißt „so tun, als ob“.",
+			"hr": "„Assume“ znači „pretpostaviti“, bez provjere. „Pretend“ znači „pretvarati se“."
+		},
+		"tests": {
+			"word": {
+				"form": "assume"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0007",
+		"section": "vocab",
+		"type": "context",
+		"stem": "（　　）, the new leisure centre won't open until September – that's what Emrys heard at the council meeting.",
+		"choices": [
+			"Gradually",
+			"Apparently",
+			"Deliberately"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“Apparently” shows that you are passing on something you have heard. “Deliberately” means on purpose.",
+			"de": "„Apparently“ heißt „anscheinend, angeblich“: Man gibt etwas Gehörtes weiter. „Deliberately“ heißt „absichtlich“.",
+			"hr": "„Apparently“ znači „navodno, čini se“: prenosi se nešto što si čuo. „Deliberately“ znači „namjerno“."
+		},
+		"tests": {
+			"word": {
+				"form": "apparently"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0008",
+		"section": "vocab",
+		"type": "context",
+		"stem": "I haven't seen much of Meenakshi （　　） – she's been busy with her driving lessons.",
+		"choices": [
+			"lately",
+			"afterwards",
+			"beforehand"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“Lately” means in the recent past and goes well with the present perfect. “Beforehand” and “afterwards” refer to a time before or after a particular event.",
+			"de": "„Lately“ heißt „in letzter Zeit“ und passt zum present perfect. „Beforehand“ heißt „vorher“, „afterwards“ „danach“.",
+			"hr": "„Lately“ znači „u posljednje vrijeme“ i slaže se s present perfectom. „Beforehand“ znači „unaprijed, prije toga“, a „afterwards“ „poslije“."
+		},
+		"tests": {
+			"word": {
+				"form": "lately"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0009",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The fog was so thick on the M6 that we could （　　） see the car in front of us.",
+		"choices": [
+			"barely",
+			"nearly",
+			"mostly"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“Barely” means almost not: the fog was very thick. “Could nearly see” makes no sense here.",
+			"de": "„Barely“ heißt „kaum“: Der Nebel war sehr dicht. „Nearly“ heißt „fast“ und ergibt hier keinen Sinn.",
+			"hr": "„Barely“ znači „jedva“: magla je bila jako gusta. „Nearly“ znači „skoro“ i ovdje nema smisla."
+		},
+		"tests": {
+			"word": {
+				"form": "barely"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0010",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The sea was too （　　） for the boat trip to Lundy, so it was cancelled.",
+		"choices": [
+			"steep",
+			"harsh",
+			"rough"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A “rough” sea has big waves. A hill is “steep”, and words or weather can be “harsh”, but not the sea in this sense.",
+			"de": "„Rough“ beschreibt eine raue See mit hohen Wellen. „Steep“ heißt „steil“ (ein Hügel), „harsh“ „hart, streng“.",
+			"hr": "„Rough“ opisuje uzburkano more s velikim valovima. „Steep“ znači „strm“ (brdo), a „harsh“ „oštar, strog“."
+		},
+		"tests": {
+			"word": {
+				"form": "rough"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0011",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Many young people leave the village because of the （　　） of jobs.",
+		"choices": [
+			"range",
+			"lack",
+			"waste"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A “lack” of jobs means there are not enough jobs, a good reason to leave. A “range” of jobs would be a reason to stay.",
+			"de": "„Lack“ heißt „Mangel“: Es gibt zu wenige Jobs. Eine „range“ (Auswahl) an Jobs wäre ein Grund zu bleiben.",
+			"hr": "„Lack“ znači „nedostatak“: nema dovoljno poslova. „Range“ (izbor) poslova bio bi razlog da se ostane."
+		},
+		"tests": {
+			"word": {
+				"form": "lack"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0012",
+		"section": "vocab",
+		"type": "context",
+		"stem": "It took Chinyere ages to find a （　　） flat in Leeds that she could actually afford.",
+		"choices": [
+			"polite",
+			"decent",
+			"grateful"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A “decent” flat is good enough. People, not flats, are “polite” or “grateful”.",
+			"de": "„Decent“ heißt „ordentlich, anständig“: eine Wohnung, die gut genug ist. „Polite“ (höflich) und „grateful“ (dankbar) beschreiben Menschen.",
+			"hr": "„Decent“ znači „pristojan, solidan“: stan koji je dovoljno dobar. „Polite“ (pristojan u ponašanju) i „grateful“ (zahvalan) opisuju ljude."
+		},
+		"tests": {
+			"word": {
+				"form": "decent"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0013",
+		"section": "vocab",
+		"type": "context",
+		"stem": "If any problems （　　） while I'm away, please ring Malcolm on extension 214.",
+		"choices": [
+			"retire",
+			"occur",
+			"suffer"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Problems “occur”, which means they happen. People “retire” or “suffer”, not problems.",
+			"de": "„Occur“ heißt „auftreten, vorkommen“. „Retire“ (in Rente gehen) und „suffer“ (leiden) passen nicht zu Problemen.",
+			"hr": "„Occur“ znači „pojaviti se, dogoditi se“. „Retire“ (otići u mirovinu) i „suffer“ (patiti) ne idu uz probleme."
+		},
+		"tests": {
+			"word": {
+				"form": "occur"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0014",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The Golden Lantern on Castle Street has a great （　　） for its dumplings, so it's always busy.",
+		"choices": [
+			"attitude",
+			"reputation",
+			"opinion"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A place has a “reputation for” something when many people know it is good at it. An “opinion” is what one person thinks.",
+			"de": "„Reputation for“ heißt „Ruf für etwas“. „Opinion“ ist eine Meinung, „attitude“ eine Einstellung.",
+			"hr": "„Reputation for“ znači „ugled, glas po nečemu“. „Opinion“ je mišljenje, a „attitude“ stav."
+		},
+		"tests": {
+			"word": {
+				"form": "reputation"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0015",
+		"section": "vocab",
+		"type": "context",
+		"stem": "There's a （　　） under the bathroom sink – could you put a bowl there until the plumber comes?",
+		"choices": [
+			"stain",
+			"smell",
+			"leak"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A “leak” is a hole or crack that water comes out of, so you put a bowl under it. A bowl won't help with a “stain” or a “smell”.",
+			"de": "„Leak“ ist eine undichte Stelle, aus der Wasser tropft. Bei einem „stain“ (Fleck) oder „smell“ (Geruch) hilft keine Schüssel.",
+			"hr": "„Leak“ je mjesto gdje curi voda, pa se ispod stavi zdjela. Kod „stain“ (mrlja) ili „smell“ (miris) zdjela ne pomaže."
+		},
+		"tests": {
+			"word": {
+				"form": "leak"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0016",
+		"section": "vocab",
+		"type": "context",
+		"stem": "I can't （　　） where I parked the car – was it level two or level three?",
+		"choices": [
+			"decide",
+			"recall",
+			"mention"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To “recall” is to remember. You can't “decide” where you parked after you have done it.",
+			"de": "„Recall“ heißt „sich erinnern“. „Decide“ (entscheiden) passt nicht zu etwas, das man schon getan hat.",
+			"hr": "„Recall“ znači „sjetiti se“. „Decide“ (odlučiti) ne ide uz nešto što si već napravio."
+		},
+		"tests": {
+			"word": {
+				"form": "recall"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0017",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The tenants pay a small fee each month to （　　） the shared garden.",
+		"choices": [
+			"contain",
+			"maintain",
+			"obtain"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To “maintain” a garden is to keep it in good condition. “Obtain” means get, and “contain” means have inside.",
+			"de": "„Maintain“ heißt „instand halten, pflegen“. „Obtain“ heißt „erhalten, bekommen“, „contain“ „enthalten“.",
+			"hr": "„Maintain“ znači „održavati“. „Obtain“ znači „dobiti, pribaviti“, a „contain“ „sadržavati“."
+		},
+		"tests": {
+			"word": {
+				"form": "maintain"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0018",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The council （　　） our plan for a bigger kitchen because it would block the neighbours' light.",
+		"choices": [
+			"removed",
+			"accused",
+			"rejected"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To “reject” a plan is to say no to it. You “accuse” a person of doing something wrong.",
+			"de": "„Reject“ heißt „ablehnen“. „Accuse“ heißt „beschuldigen“ und passt zu Personen.",
+			"hr": "„Reject“ znači „odbiti“. „Accuse“ znači „optužiti“ i ide uz osobe."
+		},
+		"tests": {
+			"word": {
+				"form": "reject"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0019",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Leaving the freezer door open all night may seem a small thing, but the （　　） can be expensive.",
+		"choices": [
+			"ingredients",
+			"consequences",
+			"intentions"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The “consequences” are the results of an action. “Ingredients” are what you use to cook, and “intentions” are plans.",
+			"de": "„Consequences“ sind die Folgen einer Handlung. „Ingredients“ sind Zutaten, „intentions“ Absichten.",
+			"hr": "„Consequences“ su posljedice nekog postupka. „Ingredients“ su sastojci, a „intentions“ namjere."
+		},
+		"tests": {
+			"word": {
+				"form": "consequence"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0020",
+		"section": "vocab",
+		"type": "context",
+		"stem": "There was an （　　） silence when Owain realised he'd called his new boss by the wrong name.",
+		"choices": [
+			"awkward",
+			"eager",
+			"absent"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "An “awkward” silence is uncomfortable and embarrassing. “Absent” means not there, and “eager” means keen.",
+			"de": "„Awkward“ heißt „peinlich, unangenehm“. „Absent“ heißt „abwesend“, „eager“ „eifrig“.",
+			"hr": "„Awkward“ znači „neugodan, nespretan“. „Absent“ znači „odsutan“, a „eager“ „željan, revan“."
+		},
+		"tests": {
+			"word": {
+				"form": "awkward"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0021",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Jadwiga wanted a beach holiday and Declan wanted the mountains, so as a （　　） they booked a cabin by a lake in the Lake District.",
+		"choices": [
+			"compromise",
+			"reminder",
+			"punishment"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A “compromise” is a solution where each person gets part of what they want. A “punishment” or a “reminder” doesn't solve a disagreement.",
+			"de": "„Compromise“ heißt „Kompromiss“: Jeder bekommt einen Teil von dem, was er will. „Punishment“ ist eine Strafe, „reminder“ eine Erinnerung.",
+			"hr": "„Compromise“ znači „kompromis“: svatko dobije dio onoga što želi. „Punishment“ je kazna, a „reminder“ podsjetnik."
+		},
+		"tests": {
+			"word": {
+				"form": "compromise"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0022",
+		"section": "vocab",
+		"type": "context",
+		"stem": "I've got a （　　） headache, but it's nothing a cup of tea won't fix.",
+		"choices": [
+			"severe",
+			"steep",
+			"slight"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A “slight” headache is a small one, which fits “nothing a cup of tea won't fix”. A “severe” headache is very bad.",
+			"de": "„Slight“ heißt „leicht, gering“ – das passt zu einer Tasse Tee. „Severe“ heißt „stark, schwer“.",
+			"hr": "„Slight“ znači „blag, lagan“ – to se slaže sa šalicom čaja. „Severe“ znači „jak, težak“."
+		},
+		"tests": {
+			"word": {
+				"form": "slight"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0023",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A short walk after lunch can help to （　　） the stress of a long working day.",
+		"choices": [
+			"relieve",
+			"refuse",
+			"reveal"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "To “relieve” stress or pain is to make it less. To “reveal” is to show something hidden.",
+			"de": "„Relieve“ heißt „lindern, verringern“ (Stress, Schmerzen). „Reveal“ heißt „enthüllen“, „refuse“ „ablehnen“.",
+			"hr": "„Relieve“ znači „ublažiti, olakšati“ (stres, bol). „Reveal“ znači „otkriti“, a „refuse“ „odbiti“."
+		},
+		"tests": {
+			"word": {
+				"form": "relieve"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0024",
+		"section": "vocab",
+		"type": "context",
+		"stem": "If you want a table by the window on Saturday evening, you'd better （　　） one in advance.",
+		"choices": [
+			"deserve",
+			"reserve",
+			"preserve"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To “reserve” a table is to book it. To “preserve” is to keep something from being damaged or lost.",
+			"de": "„Reserve“ heißt „reservieren“. „Preserve“ heißt „erhalten, bewahren“, „deserve“ „verdienen“.",
+			"hr": "„Reserve“ znači „rezervirati“. „Preserve“ znači „sačuvati, očuvati“, a „deserve“ „zaslužiti“."
+		},
+		"tests": {
+			"word": {
+				"form": "reserve"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0025",
+		"section": "vocab",
+		"type": "context",
+		"stem": "If you dry that red T-shirt in strong sunlight, the colour will （　　）.",
+		"choices": [
+			"fade",
+			"melt",
+			"shrink"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A colour “fades” when it becomes paler. A T-shirt can “shrink”, but a colour can't.",
+			"de": "Eine Farbe „fades“, wenn sie verblasst. Ein T-Shirt kann „shrink“ (einlaufen), eine Farbe nicht.",
+			"hr": "Boja „fades“ kad izblijedi. Majica se može „shrink“ (skupiti), ali boja ne može."
+		},
+		"tests": {
+			"word": {
+				"form": "fade"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0026",
+		"section": "vocab",
+		"type": "context",
+		"stem": "To rent the flat, Oliwia had to pay a （　　） of £900, which she'll get back when she moves out.",
+		"choices": [
+			"deposit",
+			"discount",
+			"budget"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A “deposit” is money you pay at the start and get back later. You don't pay a “discount”: it is money taken off a price.",
+			"de": "„Deposit“ ist eine Kaution, die man später zurückbekommt. Ein „discount“ ist ein Rabatt, ein „budget“ ein Etat.",
+			"hr": "„Deposit“ je polog (jamčevina) koji se kasnije vraća. „Discount“ je popust, a „budget“ proračun."
+		},
+		"tests": {
+			"word": {
+				"form": "deposit"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0027",
+		"section": "vocab",
+		"type": "context",
+		"stem": "My grandad is so （　　） – he refuses to wear his new hearing aid, even though it works perfectly.",
+		"choices": [
+			"generous",
+			"stubborn",
+			"modest"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A “stubborn” person refuses to change their mind. “Generous” means happy to give, and “modest” means not proud.",
+			"de": "„Stubborn“ heißt „stur“: Er will seine Meinung nicht ändern. „Generous“ heißt „großzügig“, „modest“ „bescheiden“.",
+			"hr": "„Stubborn“ znači „tvrdoglav“: ne želi promijeniti mišljenje. „Generous“ znači „velikodušan“, a „modest“ „skroman“."
+		},
+		"tests": {
+			"word": {
+				"form": "stubborn"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0028",
+		"section": "vocab",
+		"type": "context",
+		"stem": "With exams in three weeks, revision is Chiara's top （　　） at the moment.",
+		"choices": [
+			"priority",
+			"variety",
+			"quality"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Your top “priority” is the most important thing you must do. “Top quality” describes products, not tasks.",
+			"de": "„Top priority“ ist das Wichtigste, was man tun muss. „Quality“ heißt „Qualität“, „variety“ „Vielfalt“.",
+			"hr": "„Top priority“ je ono najvažnije što treba napraviti. „Quality“ znači „kvaliteta“, a „variety“ „raznolikost“."
+		},
+		"tests": {
+			"word": {
+				"form": "priority"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0029",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Keep your receipt: you can return any （　　） within 28 days.",
+		"choices": [
+			"purchase",
+			"budget",
+			"recipe"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A “purchase” is something you have bought, so you can return it with the receipt. A “recipe” tells you how to cook.",
+			"de": "„Purchase“ ist ein Kauf, also etwas Gekauftes. „Recipe“ heißt „Rezept“, „budget“ „Etat“.",
+			"hr": "„Purchase“ je kupnja, nešto kupljeno. „Recipe“ znači „recept“, a „budget“ „proračun“."
+		},
+		"tests": {
+			"word": {
+				"form": "purchase"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0030",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The bridge is closed for repairs, so there's a （　　） footpath along the river until June.",
+		"choices": [
+			"permanent",
+			"frequent",
+			"temporary"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“Temporary” means for a limited time only, which fits “until June”. “Permanent” means for ever.",
+			"de": "„Temporary“ heißt „vorübergehend“ – das passt zu „until June“. „Permanent“ heißt „dauerhaft“.",
+			"hr": "„Temporary“ znači „privremen“ – to se slaže s „until June“. „Permanent“ znači „trajan“."
+		},
+		"tests": {
+			"word": {
+				"form": "temporary"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0031",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Please knock before you come in – your brother needs some （　　） while he's getting changed.",
+		"choices": [
+			"privacy",
+			"patience",
+			"pressure"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“Privacy” means being alone without other people seeing you. “Patience” is being able to wait calmly.",
+			"de": "„Privacy“ heißt „Privatsphäre“: allein sein, ohne gesehen zu werden. „Patience“ heißt „Geduld“, „pressure“ „Druck“.",
+			"hr": "„Privacy“ znači „privatnost“: biti sam, a da te nitko ne vidi. „Patience“ znači „strpljenje“, a „pressure“ „pritisak“."
+		},
+		"tests": {
+			"word": {
+				"form": "privacy"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0032",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The （　　） noise from the building site next door made it impossible to work from home.",
+		"choices": [
+			"gentle",
+			"vague",
+			"constant"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“Constant” noise goes on all the time, so you can't work. A “gentle” noise is soft and quiet.",
+			"de": "„Constant“ heißt „ständig“: Der Lärm hört nie auf. „Gentle“ heißt „sanft, leise“, „vague“ „vage“.",
+			"hr": "„Constant“ znači „stalan“: buka ne prestaje. „Gentle“ znači „blag, tih“, a „vague“ „nejasan“."
+		},
+		"tests": {
+			"word": {
+				"form": "constant"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0033",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Because of （　　） weather warnings, all ferries to the Isle of Arran were cancelled.",
+		"choices": [
+			"modest",
+			"severe",
+			"mild"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“Severe” weather is very bad and dangerous, a reason to cancel ferries. “Mild” weather is pleasant and not extreme.",
+			"de": "„Severe“ heißt „schwer, extrem“ – ein Grund, Fähren abzusagen. „Mild“ heißt „mild“.",
+			"hr": "„Severe“ znači „jak, ekstreman“ – razlog da se otkažu trajekti. „Mild“ znači „blag“."
+		},
+		"tests": {
+			"word": {
+				"form": "severe"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0034",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Please don't make a （　　） – it's only a tiny scratch on the car door.",
+		"choices": [
+			"profit",
+			"fuss",
+			"promise"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To “make a fuss” is to get too upset or excited about something small. You “make a profit” in business.",
+			"de": "„Make a fuss“ heißt „viel Aufhebens machen“. „Make a profit“ heißt „Gewinn machen“, „make a promise“ „versprechen“.",
+			"hr": "„Make a fuss“ znači „dizati frku, praviti dramu“. „Make a profit“ znači „ostvariti dobit“, a „make a promise“ „obećati“."
+		},
+		"tests": {
+			"word": {
+				"form": "fuss"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0035",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Wash this silk scarf by hand – the material is very （　　）.",
+		"choices": [
+			"solid",
+			"delicate",
+			"thick"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“Delicate” material is easily damaged, so you wash it by hand. “Solid” means hard and strong.",
+			"de": "„Delicate“ heißt „empfindlich, zart“, darum wäscht man von Hand. „Solid“ heißt „fest, stabil“, „thick“ „dick“.",
+			"hr": "„Delicate“ znači „osjetljiv, nježan“, pa se pere ručno. „Solid“ znači „čvrst“, a „thick“ „debeo“."
+		},
+		"tests": {
+			"word": {
+				"form": "delicate"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0036",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Emlyn thought the referee's decision was rather （　　） – a red card for such a small foul?",
+		"choices": [
+			"harsh",
+			"mild",
+			"accurate"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A “harsh” decision is too strict or unkind. Emlyn is surprised by a red card for a small foul, so “mild” or “accurate” don't fit.",
+			"de": "„Harsh“ heißt „hart, zu streng“. Emlyn findet die rote Karte übertrieben, also passen „mild“ und „accurate“ (genau) nicht.",
+			"hr": "„Harsh“ znači „oštar, prestrog“. Emlyn smatra crveni karton pretjeranim, pa „mild“ (blag) i „accurate“ (točan) ne odgovaraju."
+		},
+		"tests": {
+			"word": {
+				"form": "harsh"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0037",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Please （　　） that all the windows are closed before you leave the office.",
+		"choices": [
+			"ensure",
+			"assume",
+			"admit"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "To “ensure” something is to make sure of it. To “assume” is to think it is true without checking.",
+			"de": "„Ensure“ heißt „sicherstellen, dafür sorgen“. „Assume“ heißt „annehmen“, „admit“ „zugeben“.",
+			"hr": "„Ensure“ znači „osigurati, pobrinuti se“. „Assume“ znači „pretpostaviti“, a „admit“ „priznati“."
+		},
+		"tests": {
+			"word": {
+				"form": "ensure"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0038",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The library has （　　） its opening hours, so it's now open until eight on Thursdays.",
+		"choices": [
+			"delayed",
+			"prevented",
+			"extended"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To “extend” opening hours is to make them longer. To “delay” is to make something happen later.",
+			"de": "„Extend“ heißt „verlängern“. „Delay“ heißt „verzögern“, „prevent“ „verhindern“.",
+			"hr": "„Extend“ znači „produžiti“. „Delay“ znači „odgoditi, zakasniti“, a „prevent“ „spriječiti“."
+		},
+		"tests": {
+			"word": {
+				"form": "extend"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0039",
+		"section": "vocab",
+		"type": "context",
+		"stem": "If the chair is too low, you can （　　） the height with this lever.",
+		"choices": [
+			"prove",
+			"adjust",
+			"measure"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To “adjust” something is to change it a little so that it fits. A lever doesn't “measure” height.",
+			"de": "„Adjust“ heißt „einstellen, anpassen“. Mit einem Hebel kann man die Höhe nicht „measure“ (messen).",
+			"hr": "„Adjust“ znači „podesiti, prilagoditi“. Polugom se visina ne može „measure“ (izmjeriti)."
+		},
+		"tests": {
+			"word": {
+				"form": "adjust"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0040",
+		"section": "vocab",
+		"type": "context",
+		"stem": "If you have any questions about the course, don't （　　） to contact me.",
+		"choices": [
+			"hesitate",
+			"deserve",
+			"refuse"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“Don't hesitate to contact me” means contact me without waiting or worrying. “Don't refuse to contact me” makes no sense here.",
+			"de": "„Don't hesitate“ heißt „zögern Sie nicht“. „Refuse“ heißt „sich weigern“ und passt hier nicht.",
+			"hr": "„Don't hesitate“ znači „ne oklijevajte“. „Refuse“ znači „odbiti“ i ovdje ne paše."
+		},
+		"tests": {
+			"word": {
+				"form": "hesitate"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0041",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Jun hasn't had much of an （　　） since he caught that cold – he hardly touches his dinner.",
+		"choices": [
+			"appetite",
+			"opinion",
+			"attitude"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Your “appetite” is your wish to eat, which fits “hardly touches his dinner”. An “attitude” is the way you think about something.",
+			"de": "„Appetite“ heißt „Appetit“ – das passt zu „hardly touches his dinner“. „Attitude“ heißt „Einstellung“, „opinion“ „Meinung“.",
+			"hr": "„Appetite“ znači „apetit“ – to se slaže s „hardly touches his dinner“. „Attitude“ znači „stav“, a „opinion“ „mišljenje“."
+		},
+		"tests": {
+			"word": {
+				"form": "appetite"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0042",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The garage gave us an （　　） of £350 for the repair, but the final bill was higher.",
+		"choices": [
+			"effort",
+			"estimate",
+			"example"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "An “estimate” is a guess at how much something will cost, so the final bill can be different. An “example” or an “effort” has no price.",
+			"de": "„Estimate“ heißt „Kostenvoranschlag, Schätzung“, darum kann die Rechnung anders sein. „Example“ heißt „Beispiel“, „effort“ „Mühe“.",
+			"hr": "„Estimate“ znači „procjena (troškova)“, pa konačni račun može biti drukčiji. „Example“ znači „primjer“, a „effort“ „trud“."
+		},
+		"tests": {
+			"word": {
+				"form": "estimate"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0043",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The handbag looked like an expensive designer one, but it wasn't （　　） – it was a cheap copy.",
+		"choices": [
+			"genuine",
+			"honest",
+			"fake"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“Genuine” means real, not a copy, so “it wasn't genuine” fits “a cheap copy”. “Fake” means a copy, which would contradict the sentence.",
+			"de": "„Genuine“ heißt „echt“ – die Tasche war nicht echt, sondern eine Kopie. „Fake“ heißt „gefälscht“ und widerspricht dem Satz.",
+			"hr": "„Genuine“ znači „pravi, originalan“ – torba nije bila prava, nego kopija. „Fake“ znači „lažan, krivotvoren“ i proturječi rečenici."
+		},
+		"tests": {
+			"word": {
+				"form": "genuine"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0044",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Gabriela finally （　　） that she'd made a mistake with the booking and said sorry to everyone.",
+		"choices": [
+			"doubted",
+			"denied",
+			"acknowledged"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To “acknowledge” something is to accept that it is true, which fits “said sorry”. If she had “denied” it, she wouldn't say sorry.",
+			"de": "„Acknowledge“ heißt „zugeben, anerkennen“ – das passt zu „said sorry“. „Deny“ heißt „abstreiten“, „doubt“ „bezweifeln“.",
+			"hr": "„Acknowledge“ znači „priznati, prihvatiti“ – to se slaže s „said sorry“. „Deny“ znači „poricati“, a „doubt“ „sumnjati“."
+		},
+		"tests": {
+			"word": {
+				"form": "acknowledge"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0045",
+		"section": "vocab",
+		"type": "context",
+		"stem": "You need to （　　） a permit from the council before you can park on this street.",
+		"choices": [
+			"retain",
+			"contain",
+			"obtain"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To “obtain” a permit is to get it. To “retain” something is to keep what you already have.",
+			"de": "„Obtain“ heißt „bekommen, erhalten“. „Retain“ heißt „behalten“, „contain“ „enthalten“.",
+			"hr": "„Obtain“ znači „dobiti, pribaviti“. „Retain“ znači „zadržati“, a „contain“ „sadržavati“."
+		},
+		"tests": {
+			"word": {
+				"form": "obtain"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0046",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Good walking boots are （　　） if you're planning to climb Ben Nevis.",
+		"choices": [
+			"obvious",
+			"essential",
+			"ordinary"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“Essential” means absolutely necessary. Boots can't be “obvious” if you're planning a climb.",
+			"de": "„Essential“ heißt „unbedingt nötig“. „Ordinary“ heißt „gewöhnlich“, „obvious“ „offensichtlich“.",
+			"hr": "„Essential“ znači „neophodan, nužan“. „Ordinary“ znači „običan“, a „obvious“ „očit“."
+		},
+		"tests": {
+			"word": {
+				"form": "essential"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0047",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The weather app isn't very （　　） – it said sunny and we got soaked.",
+		"choices": [
+			"generous",
+			"patient",
+			"accurate"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Something “accurate” is correct: the app gave the wrong forecast. People, not apps, are “generous” or “patient”.",
+			"de": "„Accurate“ heißt „genau, zutreffend“: Die Vorhersage war falsch. „Generous“ (großzügig) und „patient“ (geduldig) beschreiben Menschen.",
+			"hr": "„Accurate“ znači „točan“: prognoza je bila pogrešna. „Generous“ (velikodušan) i „patient“ (strpljiv) opisuju ljude."
+		},
+		"tests": {
+			"word": {
+				"form": "accurate"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0048",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The plans for the new extension can't go ahead without the council's （　　）.",
+		"choices": [
+			"approval",
+			"ambition",
+			"apology"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“Approval” is official permission, which a plan needs before it goes ahead. An “apology” is saying sorry.",
+			"de": "„Approval“ heißt „Genehmigung“. „Apology“ heißt „Entschuldigung“, „ambition“ „Ehrgeiz“.",
+			"hr": "„Approval“ znači „odobrenje“. „Apology“ znači „isprika“, a „ambition“ „ambicija“."
+		},
+		"tests": {
+			"word": {
+				"form": "approval"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0049",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The concert hall has a （　　） of only 400, so the tickets sold out within an hour.",
+		"choices": [
+			"population",
+			"distance",
+			"capacity"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A hall's “capacity” is the number of people it can hold. Towns, not halls, have a “population”.",
+			"de": "„Capacity“ heißt „Fassungsvermögen“: wie viele Menschen hineinpassen. Eine „population“ (Bevölkerung) hat eine Stadt.",
+			"hr": "„Capacity“ znači „kapacitet“: koliko ljudi stane unutra. „Population“ (stanovništvo) ima grad."
+		},
+		"tests": {
+			"word": {
+				"form": "capacity"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0050",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The new apprentices are （　　） to learn and ask lots of good questions.",
+		"choices": [
+			"unable",
+			"eager",
+			"ashamed"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“Eager” means very keen, which fits asking lots of questions. “Unable” would mean they can't learn.",
+			"de": "„Eager“ heißt „eifrig, begierig“ – das passt zu vielen Fragen. „Unable“ heißt „unfähig“, „ashamed“ „beschämt“.",
+			"hr": "„Eager“ znači „željan, revan“ – to se slaže s mnogo pitanja. „Unable“ znači „nesposoban“, a „ashamed“ „posramljen“."
+		},
+		"tests": {
+			"word": {
+				"form": "eager"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0051",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Please accept our （　　） apologies for the delay to your order.",
+		"choices": [
+			"sensitive",
+			"sincere",
+			"sensible"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“Sincere” apologies are honest and meant. “Sensible” means reasonable, and “sensitive” means easily upset.",
+			"de": "„Sincere“ heißt „aufrichtig“. „Sensible“ heißt „vernünftig“, „sensitive“ „empfindlich“.",
+			"hr": "„Sincere“ znači „iskren“. „Sensible“ znači „razuman“, a „sensitive“ „osjetljiv“."
+		},
+		"tests": {
+			"word": {
+				"form": "sincere"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0052",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Sales of paper maps have （　　） sharply since everyone started using phones.",
+		"choices": [
+			"succeeded",
+			"declined",
+			"risen"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To “decline” is to become less: people use phones instead of maps. “Risen” would mean more maps are sold.",
+			"de": "„Decline“ heißt „zurückgehen, sinken“: Man benutzt Handys statt Karten. „Rise“ heißt „steigen“.",
+			"hr": "„Decline“ znači „opadati, smanjiti se“: ljudi koriste mobitele umjesto karata. „Rise“ znači „porasti“."
+		},
+		"tests": {
+			"word": {
+				"form": "decline"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0053",
+		"section": "vocab",
+		"type": "context",
+		"stem": "My old car isn't very （　　） – it broke down twice last month.",
+		"choices": [
+			"sensible",
+			"curious",
+			"reliable"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Something “reliable” works when you need it, which this car doesn't. A person, not a car, is “sensible” or “curious”.",
+			"de": "„Reliable“ heißt „zuverlässig“. „Sensible“ (vernünftig) und „curious“ (neugierig) beschreiben Menschen.",
+			"hr": "„Reliable“ znači „pouzdan“. „Sensible“ (razuman) i „curious“ (znatiželjan) opisuju ljude."
+		},
+		"tests": {
+			"word": {
+				"form": "reliable"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0054",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The village holds its （　　） flower show on the first Saturday in August.",
+		"choices": [
+			"entire",
+			"previous",
+			"annual"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "An “annual” event happens once a year. “Previous” means the one before, which doesn't fit “holds”.",
+			"de": "„Annual“ heißt „jährlich“. „Previous“ heißt „vorherig“, „entire“ „ganz“.",
+			"hr": "„Annual“ znači „godišnji“, koji se održava jednom godišnje. „Previous“ znači „prethodni“, a „entire“ „cijeli“."
+		},
+		"tests": {
+			"word": {
+				"form": "annual"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0055",
+		"section": "vocab",
+		"type": "context",
+		"stem": "It took the family a few months to （　　） to life in rural Wales after years in London.",
+		"choices": [
+			"object",
+			"adapt",
+			"refer"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To “adapt to” something is to get used to a new situation. To “object to” something is to say you don't like it.",
+			"de": "„Adapt to“ heißt „sich anpassen an“. „Object to“ heißt „etwas einwenden gegen“, „refer to“ „sich beziehen auf“.",
+			"hr": "„Adapt to“ znači „prilagoditi se“. „Object to“ znači „protiviti se“, a „refer to“ „odnositi se na“."
+		},
+		"tests": {
+			"word": {
+				"form": "adapt"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0056",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Everyone in the office （　　） £5 towards a leaving present for Mrs Okafor.",
+		"choices": [
+			"owed",
+			"contributed",
+			"charged"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To “contribute” money is to give it together with other people. You “charge” money for something you sell.",
+			"de": "„Contribute“ heißt „beitragen, beisteuern“. „Charge“ heißt „berechnen“, „owe“ „schulden“.",
+			"hr": "„Contribute“ znači „pridonijeti, dati svoj dio“. „Charge“ znači „naplatiti“, a „owe“ „dugovati“."
+		},
+		"tests": {
+			"word": {
+				"form": "contribute"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0057",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The landlord has to give the （　　） at least two months' notice before selling the house.",
+		"choices": [
+			"tourists",
+			"tenants",
+			"owners"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“Tenants” are the people who rent a home from a landlord. The landlord is the “owner”.",
+			"de": "„Tenants“ sind die Mieter. Der Vermieter selbst ist der „owner“ (Eigentümer).",
+			"hr": "„Tenants“ su stanari, podstanari. Sam stanodavac je „owner“ (vlasnik)."
+		},
+		"tests": {
+			"word": {
+				"form": "tenant"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0058",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Only include work experience that is （　　） to the job you're applying for.",
+		"choices": [
+			"grateful",
+			"sensitive",
+			"relevant"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“Relevant to” means connected with and useful for. You are “grateful to” a person, not to a job.",
+			"de": "„Relevant to“ heißt „wichtig für, relevant“. „Grateful“ heißt „dankbar“, „sensitive“ „empfindlich“.",
+			"hr": "„Relevant to“ znači „bitan za, relevantan“. „Grateful“ znači „zahvalan“, a „sensitive“ „osjetljiv“."
+		},
+		"tests": {
+			"word": {
+				"form": "relevant"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0059",
+		"section": "vocab",
+		"type": "context",
+		"stem": "I'm sure Hamza didn't break the vase （　　） – he just tripped over the rug.",
+		"choices": [
+			"accidentally",
+			"deliberately",
+			"gradually"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“Deliberately” means on purpose: he didn't mean to break it. “Accidentally” would contradict “he just tripped”.",
+			"de": "„Deliberately“ heißt „absichtlich“. „Accidentally“ heißt „aus Versehen“ und widerspricht „he just tripped“.",
+			"hr": "„Deliberately“ znači „namjerno“. „Accidentally“ znači „slučajno“ i proturječi „he just tripped“."
+		},
+		"tests": {
+			"word": {
+				"form": "deliberately"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0060",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The old cinema on Mill Road was （　　） for years before a local charity restored it.",
+		"choices": [
+			"prevented",
+			"expected",
+			"neglected"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A building that is “neglected” is not looked after, so it needed restoring. You can't “prevent” or “expect” a building.",
+			"de": "„Neglect“ heißt „vernachlässigen“: Um das Kino hat sich niemand gekümmert, darum musste es renoviert werden. Ein Gebäude kann man nicht „prevent“ (verhindern) oder „expect“ (erwarten).",
+			"hr": "„Neglect“ znači „zanemariti“: nitko se nije brinuo o kinu, pa ga je trebalo obnoviti. Zgradu ne možeš „prevent“ (spriječiti) ni „expect“ (očekivati)."
+		},
+		"tests": {
+			"word": {
+				"form": "neglect"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0061",
+		"section": "vocab",
+		"type": "context",
+		"stem": "I wouldn't call Nuala a close friend – she's more of an （　　） from my running club.",
+		"choices": [
+			"employer",
+			"acquaintance",
+			"ancestor"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "An “acquaintance” is someone you know a little but not well. An “ancestor” is a family member who lived long ago.",
+			"de": "„Acquaintance“ heißt „Bekannte(r)“: jemand, den man nur ein wenig kennt. „Employer“ heißt „Arbeitgeber“, „ancestor“ „Vorfahr“.",
+			"hr": "„Acquaintance“ znači „poznanik, poznanica“: netko koga malo poznaješ. „Employer“ znači „poslodavac“, a „ancestor“ „predak“."
+		},
+		"tests": {
+			"word": {
+				"form": "acquaintance"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0062",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Despite winning the regional cooking prize, Waqar is very （　　） and hardly ever talks about it.",
+		"choices": [
+			"proud",
+			"nosy",
+			"modest"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A “modest” person doesn't talk much about their successes. A “proud” person might talk about the prize a lot.",
+			"de": "„Modest“ heißt „bescheiden“: Er spricht kaum über seinen Erfolg. „Proud“ heißt „stolz“, „nosy“ „neugierig, aufdringlich“.",
+			"hr": "„Modest“ znači „skroman“: jedva govori o svom uspjehu. „Proud“ znači „ponosan“, a „nosy“ „znatiželjan, nametljiv“."
+		},
+		"tests": {
+			"word": {
+				"form": "modest"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0063",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The lifts will be out of use on Tuesday morning for routine （　　）.",
+		"choices": [
+			"maintenance",
+			"assistance",
+			"attendance"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“Maintenance” is the work of checking and repairing machines such as lifts. “Attendance” is being present somewhere.",
+			"de": "„Maintenance“ heißt „Wartung“. „Attendance“ heißt „Anwesenheit“, „assistance“ „Hilfe“.",
+			"hr": "„Maintenance“ znači „održavanje“. „Attendance“ znači „prisutnost“, a „assistance“ „pomoć“."
+		},
+		"tests": {
+			"word": {
+				"form": "maintenance"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0064",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Rosheen only had time to （　　） at the menu before the waiter came back.",
+		"choices": [
+			"shout",
+			"glance",
+			"wink"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To “glance at” something is to look at it very quickly. You “wink at” a person, not at a menu.",
+			"de": "„Glance at“ heißt „einen kurzen Blick werfen auf“. „Wink at“ heißt „jemandem zuzwinkern“, „shout at“ „anschreien“.",
+			"hr": "„Glance at“ znači „kratko pogledati“. „Wink at“ znači „namignuti nekome“, a „shout at“ „vikati na“."
+		},
+		"tests": {
+			"word": {
+				"form": "glance"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0065",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The new boiler is much more （　　） than the old one, so our heating bills have gone down.",
+		"choices": [
+			"efficient",
+			"expensive",
+			"attractive"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "An “efficient” boiler uses less energy, so the bills go down. A more “expensive” boiler wouldn't lower the bills.",
+			"de": "„Efficient“ heißt „effizient, sparsam“, darum sinken die Rechnungen. „Expensive“ heißt „teuer“, „attractive“ „hübsch“.",
+			"hr": "„Efficient“ znači „učinkovit, štedljiv“, pa su računi manji. „Expensive“ znači „skup“, a „attractive“ „privlačan“."
+		},
+		"tests": {
+			"word": {
+				"form": "efficient"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0066",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Our hotel room （　　） the harbour, so we could watch the fishing boats come in.",
+		"choices": [
+			"overlooked",
+			"avoided",
+			"ignored"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A room that “overlooks” a place has a view of it. To “ignore” something is to pay no attention to it.",
+			"de": "„Overlook“ heißt hier „Blick haben auf“. „Ignore“ heißt „nicht beachten“, „avoid“ „meiden“.",
+			"hr": "„Overlook“ ovdje znači „gledati na, imati pogled na“. „Ignore“ znači „ne obazirati se“, a „avoid“ „izbjegavati“."
+		},
+		"tests": {
+			"word": {
+				"form": "overlook"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0067",
+		"section": "vocab",
+		"type": "context",
+		"stem": "It really （　　） me when people talk loudly on their phones on the train.",
+		"choices": [
+			"satisfies",
+			"encourages",
+			"irritates"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "If something “irritates” you, it makes you a little angry. Loud phone calls don't “encourage” or “satisfy” you.",
+			"de": "„Irritate“ heißt „ärgern, nerven“. „Encourage“ heißt „ermutigen“, „satisfy“ „zufriedenstellen“.",
+			"hr": "„Irritate“ znači „iritirati, živcirati“. „Encourage“ znači „ohrabriti“, a „satisfy“ „zadovoljiti“."
+		},
+		"tests": {
+			"word": {
+				"form": "irritate"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0068",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Łukasz's English improved （　　） over the year, and by summer he could follow the news easily.",
+		"choices": [
+			"barely",
+			"suddenly",
+			"gradually"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“Gradually” means slowly, step by step, which fits “over the year”. “Suddenly” means all at once.",
+			"de": "„Gradually“ heißt „allmählich, nach und nach“ – das passt zu „over the year“. „Suddenly“ heißt „plötzlich“.",
+			"hr": "„Gradually“ znači „postupno“ – to se slaže s „over the year“. „Suddenly“ znači „iznenada“."
+		},
+		"tests": {
+			"word": {
+				"form": "gradually"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0069",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ironing is the household （　　） I hate most – I'd rather clean the oven.",
+		"choices": [
+			"product",
+			"budget",
+			"chore"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A “chore” is a boring job you do at home, like ironing or cleaning. A household “budget” is the money you plan to spend.",
+			"de": "„Chore“ heißt „Hausarbeit, lästige Pflicht“. „Budget“ heißt „Haushaltsgeld“, „product“ „Produkt“.",
+			"hr": "„Chore“ znači „kućanski posao“. „Budget“ znači „kućni proračun“, a „product“ „proizvod“."
+		},
+		"tests": {
+			"word": {
+				"form": "chore"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0070",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The seagulls in St Ives are a real （　　） – one stole my chips right out of my hand!",
+		"choices": [
+			"attraction",
+			"delight",
+			"nuisance"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A “nuisance” is something annoying. A bird that steals your chips is not a “delight”.",
+			"de": "„Nuisance“ heißt „Plage, Ärgernis“. „Attraction“ heißt „Sehenswürdigkeit“, „delight“ „Freude“.",
+			"hr": "„Nuisance“ znači „gnjavaža, napast“. „Attraction“ znači „atrakcija“, a „delight“ „užitak“."
+		},
+		"tests": {
+			"word": {
+				"form": "nuisance"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0071",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Please （　　） of your rubbish in the bins provided.",
+		"choices": [
+			"dispose",
+			"approve",
+			"consist"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "To “dispose of” something is to throw it away. To “approve of” something is to think it is good.",
+			"de": "„Dispose of“ heißt „entsorgen“. „Approve of“ heißt „gutheißen“, „consist of“ „bestehen aus“.",
+			"hr": "„Dispose of“ znači „odložiti, riješiti se (otpada)“. „Approve of“ znači „odobravati“, a „consist of“ „sastojati se od“."
+		},
+		"tests": {
+			"word": {
+				"form": "dispose"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0072",
+		"section": "vocab",
+		"type": "context",
+		"stem": "My phone is five years old, so I'm thinking of （　　） to a newer model.",
+		"choices": [
+			"upgrading",
+			"objecting",
+			"referring"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "To “upgrade to” something is to change to a newer or better one. To “refer to” is to mention.",
+			"de": "„Upgrade to“ heißt „auf ein besseres Modell wechseln“. „Refer to“ heißt „sich beziehen auf“, „object to“ „einwenden gegen“.",
+			"hr": "„Upgrade to“ znači „prijeći na noviji, bolji model“. „Refer to“ znači „odnositi se na“, a „object to“ „protiviti se“."
+		},
+		"tests": {
+			"word": {
+				"form": "upgrade"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0073",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Check your baggage （　　） before you fly – this airline only lets you take one small bag on board.",
+		"choices": [
+			"reception",
+			"attendance",
+			"allowance"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A baggage “allowance” is the amount of luggage you are allowed to take. A “reception” is where you check in at a hotel.",
+			"de": "„Baggage allowance“ heißt „Freigepäck“: wie viel Gepäck erlaubt ist. „Reception“ heißt „Rezeption“, „attendance“ „Anwesenheit“.",
+			"hr": "„Baggage allowance“ znači „dopuštena količina prtljage“. „Reception“ znači „recepcija“, a „attendance“ „prisutnost“."
+		},
+		"tests": {
+			"word": {
+				"form": "allowance"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0074",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Getting a visa used to be a real （　　）, but now you can do it all online in ten minutes.",
+		"choices": [
+			"luxury",
+			"bargain",
+			"hassle"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A “hassle” is something annoying that takes a lot of effort, the opposite of ten minutes online. A “bargain” is something cheap.",
+			"de": "„Hassle“ heißt „Umstand, Ärger, Aufwand“. „Bargain“ heißt „Schnäppchen“, „luxury“ „Luxus“.",
+			"hr": "„Hassle“ znači „gnjavaža, muka“. „Bargain“ znači „dobra kupnja, prilika“, a „luxury“ „luksuz“."
+		},
+		"tests": {
+			"word": {
+				"form": "hassle"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0075",
+		"section": "vocab",
+		"type": "context",
+		"stem": "We had so much food at the barbecue that we're still eating the （　　） three days later.",
+		"choices": [
+			"flavours",
+			"leftovers",
+			"recipes"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“Leftovers” are the food that is not eaten at a meal. You can't eat “recipes”: they tell you how to cook.",
+			"de": "„Leftovers“ sind Essensreste. „Recipes“ heißt „Rezepte“, „flavours“ „Geschmacksrichtungen“.",
+			"hr": "„Leftovers“ su ostaci hrane. „Recipes“ znači „recepti“, a „flavours“ „okusi“."
+		},
+		"tests": {
+			"word": {
+				"form": "leftover"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0076",
+		"section": "vocab",
+		"type": "context",
+		"stem": "My passport runs out in March, so I need to （　　） it before our trip to Portugal in April.",
+		"choices": [
+			"repeat",
+			"refund",
+			"renew"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To “renew” a passport is to get a new one when the old one runs out. You “refund” money, not a passport.",
+			"de": "„Renew“ heißt „verlängern, erneuern“. „Refund“ heißt „Geld zurückerstatten“, „repeat“ „wiederholen“.",
+			"hr": "„Renew“ znači „obnoviti, produljiti“. „Refund“ znači „vratiti novac“, a „repeat“ „ponoviti“."
+		},
+		"tests": {
+			"word": {
+				"form": "renew"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0077",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The instructions for the flat-pack wardrobe were so （　　） that it took us all afternoon to put it together.",
+		"choices": [
+			"polite",
+			"clear",
+			"vague"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“Vague” instructions are not clear or exact, so it took a long time. “Clear” instructions would make it quick.",
+			"de": "„Vague“ heißt „vage, ungenau“, darum dauerte es lange. „Clear“ heißt „klar, deutlich“.",
+			"hr": "„Vague“ znači „nejasan, neodređen“, pa je trajalo dugo. „Clear“ znači „jasan“."
+		},
+		"tests": {
+			"word": {
+				"form": "vague"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0078",
+		"section": "vocab",
+		"type": "context",
+		"stem": "We apologise for any （　　） caused by the roadworks on Station Road.",
+		"choices": [
+			"inconvenience",
+			"intelligence",
+			"independence"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“Inconvenience” means trouble or problems, which roadworks cause. “Independence” means being free.",
+			"de": "„Inconvenience“ heißt „Unannehmlichkeit“. „Independence“ heißt „Unabhängigkeit“, „intelligence“ „Intelligenz“.",
+			"hr": "„Inconvenience“ znači „neugodnost, smetnja“. „Independence“ znači „neovisnost“, a „intelligence“ „inteligencija“."
+		},
+		"tests": {
+			"word": {
+				"form": "inconvenience"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0079",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Be （　　） when you drive across the moor at night – sheep often wander onto the road.",
+		"choices": [
+			"cautious",
+			"curious",
+			"generous"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“Cautious” means careful to avoid danger. “Curious” means wanting to know things.",
+			"de": "„Cautious“ heißt „vorsichtig“. „Curious“ heißt „neugierig“, „generous“ „großzügig“.",
+			"hr": "„Cautious“ znači „oprezan“. „Curious“ znači „znatiželjan“, a „generous“ „velikodušan“."
+		},
+		"tests": {
+			"word": {
+				"form": "cautious"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0080",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ravi has a （　　） to leave everything until the last minute, so his essays always feel rushed.",
+		"choices": [
+			"purpose",
+			"tendency",
+			"chance"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A “tendency” to do something is a habit of doing it often. Having a “chance” to do something means having the opportunity.",
+			"de": "„Tendency“ heißt „Neigung, Tendenz“. „Chance“ heißt „Gelegenheit“, „purpose“ „Zweck“.",
+			"hr": "„Tendency“ znači „sklonost, navika“. „Chance“ znači „prilika“, a „purpose“ „svrha“."
+		},
+		"tests": {
+			"word": {
+				"form": "tendency"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0081",
+		"section": "vocab",
+		"type": "context",
+		"stem": "It was very （　　） of Akinola to text us that he'd be late, so we didn't wait for him in the cold.",
+		"choices": [
+			"selfish",
+			"considerate",
+			"careless"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A “considerate” person thinks about other people's feelings, like Akinola sending a text. “Careless” and “selfish” describe bad behaviour.",
+			"de": "„Considerate“ heißt „rücksichtsvoll, aufmerksam“. „Careless“ heißt „nachlässig“, „selfish“ „egoistisch“.",
+			"hr": "„Considerate“ znači „obziran, pažljiv prema drugima“. „Careless“ znači „nemaran“, a „selfish“ „sebičan“."
+		},
+		"tests": {
+			"word": {
+				"form": "considerate"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0082",
+		"section": "vocab",
+		"type": "context",
+		"stem": "My manager is quite （　　） about working hours, so I can start at ten on Mondays.",
+		"choices": [
+			"flexible",
+			"nervous",
+			"strict"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A “flexible” manager is happy to change things, so you can start later. A “strict” manager wouldn't allow it.",
+			"de": "„Flexible“ heißt „flexibel, entgegenkommend“. „Strict“ heißt „streng“, „nervous“ „nervös“.",
+			"hr": "„Flexible“ znači „fleksibilan, popustljiv“. „Strict“ znači „strog“, a „nervous“ „nervozan“."
+		},
+		"tests": {
+			"word": {
+				"form": "flexible"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0083",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The queue at the castle was long, but the view from the top made it all （　　）.",
+		"choices": [
+			"worthwhile",
+			"worthless",
+			"careless"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“Worthwhile” means worth the time or effort. “Worthless” means having no value, which doesn't fit “but”.",
+			"de": "„Worthwhile“ heißt „lohnend, der Mühe wert“. „Worthless“ heißt „wertlos“ und passt nicht zu „but“.",
+			"hr": "„Worthwhile“ znači „vrijedan truda, isplativ“. „Worthless“ znači „bezvrijedan“ i ne slaže se s „but“."
+		},
+		"tests": {
+			"word": {
+				"form": "worthwhile"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0084",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The main road was flooded, so we had to make a （　　） through three small villages.",
+		"choices": [
+			"detour",
+			"profit",
+			"delay"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A “detour” is a longer way you take when the usual road is closed. You don't “make a delay” through villages.",
+			"de": "„Detour“ heißt „Umweg“. „Delay“ heißt „Verspätung“, „profit“ „Gewinn“.",
+			"hr": "„Detour“ znači „zaobilazni put“. „Delay“ znači „kašnjenje“, a „profit“ „dobit“."
+		},
+		"tests": {
+			"word": {
+				"form": "detour"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0085",
+		"section": "vocab",
+		"type": "context",
+		"stem": "These bananas are still green – they won't be （　　） until the weekend.",
+		"choices": [
+			"fresh",
+			"raw",
+			"ripe"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Fruit is “ripe” when it is ready to eat, so green bananas are not ripe yet. Green bananas are already “fresh”.",
+			"de": "„Ripe“ heißt „reif“. Grüne Bananen sind schon „fresh“ (frisch), aber noch nicht reif.",
+			"hr": "„Ripe“ znači „zreo“. Zelene banane već su „fresh“ (svježe), ali još nisu zrele."
+		},
+		"tests": {
+			"word": {
+				"form": "ripe"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0086",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Sorry I'm late – I got a （　　） on the motorway and had to change the tyre.",
+		"choices": [
+			"puncture",
+			"ticket",
+			"scratch"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A “puncture” is a small hole in a tyre, so you have to change it. A “scratch” on the car doesn't mean changing a tyre.",
+			"de": "„Puncture“ heißt „Reifenpanne, Loch im Reifen“. „Scratch“ heißt „Kratzer“, „ticket“ „Strafzettel“.",
+			"hr": "„Puncture“ znači „probušena guma“. „Scratch“ znači „ogrebotina“, a „ticket“ „kazna, karta“."
+		},
+		"tests": {
+			"word": {
+				"form": "puncture"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0087",
+		"section": "vocab",
+		"type": "context",
+		"stem": "You need your parents' （　　） to go on the Year 9 trip to Edinburgh.",
+		"choices": [
+			"admission",
+			"attention",
+			"permission"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“Permission” is when someone says you are allowed to do something. “Admission” is being allowed to enter a place, often for a fee.",
+			"de": "„Permission“ heißt „Erlaubnis“. „Admission“ heißt „Eintritt, Zulassung“, „attention“ „Aufmerksamkeit“.",
+			"hr": "„Permission“ znači „dopuštenje“. „Admission“ znači „ulaz, prijem“, a „attention“ „pažnja“."
+		},
+		"tests": {
+			"word": {
+				"form": "permission"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0088",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Living with a family in Seville gave Amara a great （　　） to practise her Spanish.",
+		"choices": [
+			"ability",
+			"opportunity",
+			"ambition"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "An “opportunity” is a chance to do something. Living with a family doesn't give you an “ability”: you build it yourself.",
+			"de": "„Opportunity“ heißt „Gelegenheit, Möglichkeit“. „Ability“ heißt „Fähigkeit“, „ambition“ „Ehrgeiz“.",
+			"hr": "„Opportunity“ znači „prilika“. „Ability“ znači „sposobnost“, a „ambition“ „ambicija“."
+		},
+		"tests": {
+			"word": {
+				"form": "opportunity"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0089",
+		"section": "vocab",
+		"type": "context",
+		"stem": "After two years of training, Innes finally （　　） his goal of running a marathon in under four hours.",
+		"choices": [
+			"achieved",
+			"preserved",
+			"received"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "To “achieve” a goal is to succeed in doing it. You “receive” a letter or a present, not a goal.",
+			"de": "„Achieve“ heißt „erreichen“ (ein Ziel). „Receive“ heißt „bekommen“, „preserve“ „bewahren“.",
+			"hr": "„Achieve“ znači „postići“ (cilj). „Receive“ znači „primiti“, a „preserve“ „sačuvati“."
+		},
+		"tests": {
+			"word": {
+				"form": "achieve"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0090",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The forecast （　　） drivers to expect icy roads in the Pennines tonight.",
+		"choices": [
+			"invited",
+			"allowed",
+			"warned"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To “warn” people is to tell them about a danger. A forecast doesn't “allow” or “invite” drivers to do anything.",
+			"de": "„Warn“ heißt „warnen“. „Allow“ heißt „erlauben“, „invite“ „einladen“.",
+			"hr": "„Warn“ znači „upozoriti“. „Allow“ znači „dopustiti“, a „invite“ „pozvati“."
+		},
+		"tests": {
+			"word": {
+				"form": "warn"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0091",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Snow is quite （　　） in Cornwall, so the children were thrilled when it settled overnight.",
+		"choices": [
+			"rare",
+			"common",
+			"normal"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“Rare” means not happening often, which is why the children were thrilled. If snow were “common”, it wouldn't be special.",
+			"de": "„Rare“ heißt „selten“, darum freuen sich die Kinder. „Common“ heißt „häufig“, „normal“ „normal“.",
+			"hr": "„Rare“ znači „rijedak“, zato su se djeca oduševila. „Common“ znači „čest“, a „normal“ „uobičajen“."
+		},
+		"tests": {
+			"word": {
+				"form": "rare"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0092",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Sorry to （　　） you, but could you tell me where the nearest cash machine is?",
+		"choices": [
+			"bother",
+			"offend",
+			"blame"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“Sorry to bother you” is a polite way to start when you interrupt a stranger. To “offend” someone is to upset them.",
+			"de": "„Sorry to bother you“ heißt „Entschuldigen Sie die Störung“. „Offend“ heißt „beleidigen“, „blame“ „beschuldigen“.",
+			"hr": "„Sorry to bother you“ znači „oprostite što smetam“. „Offend“ znači „uvrijediti“, a „blame“ „okriviti“."
+		},
+		"tests": {
+			"word": {
+				"form": "bother"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0093",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Be careful not to （　　） your coffee on the new carpet.",
+		"choices": [
+			"boil",
+			"melt",
+			"spill"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To “spill” a drink is to let it fall out of the cup by accident. You don't “boil” coffee on a carpet.",
+			"de": "„Spill“ heißt „verschütten“. „Boil“ heißt „kochen“, „melt“ „schmelzen“.",
+			"hr": "„Spill“ znači „proliti“. „Boil“ znači „kuhati, zakuhati“, a „melt“ „rastopiti“."
+		},
+		"tests": {
+			"word": {
+				"form": "spill"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0094",
+		"section": "vocab",
+		"type": "context",
+		"stem": "We really （　　） all the help you gave us when we moved house.",
+		"choices": [
+			"achieve",
+			"appreciate",
+			"arrange"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To “appreciate” help is to be thankful for it. You “arrange” something before it happens, not after.",
+			"de": "„Appreciate“ heißt „zu schätzen wissen, dankbar sein für“. „Achieve“ heißt „erreichen“, „arrange“ „organisieren“.",
+			"hr": "„Appreciate“ znači „cijeniti, biti zahvalan“. „Achieve“ znači „postići“, a „arrange“ „organizirati“."
+		},
+		"tests": {
+			"word": {
+				"form": "appreciate"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0095",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The train was delayed for two hours, but we （　　） arrived in Inverness just after midnight.",
+		"choices": [
+			"eventually",
+			"immediately",
+			"previously"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“Eventually” means in the end, after a long time. “Immediately” means at once, which doesn't fit a two-hour delay.",
+			"de": "„Eventually“ heißt „schließlich, endlich“. „Immediately“ heißt „sofort“, „previously“ „vorher“.",
+			"hr": "„Eventually“ znači „naposljetku, na kraju“. „Immediately“ znači „odmah“, a „previously“ „prethodno“."
+		},
+		"tests": {
+			"word": {
+				"form": "eventually"
+			}
+		}
+	},
+	{
+		"id": "b2-context-0096",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Over 300 people （　　） the open day at the new community garden in Bolton.",
+		"choices": [
+			"accepted",
+			"attended",
+			"attracted"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To “attend” an event is to go to it. The open day “attracted” people, not the other way round.",
+			"de": "„Attend“ heißt „teilnehmen an, besuchen“. „Attract“ heißt „anziehen“: Der Tag zog Leute an, nicht umgekehrt.",
+			"hr": "„Attend“ znači „prisustvovati“. „Attract“ znači „privući“: dan je privukao ljude, a ne obrnuto."
+		},
+		"tests": {
+			"word": {
+				"form": "attend"
+			}
+		}
+	}
+]

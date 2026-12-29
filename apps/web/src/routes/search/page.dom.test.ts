@@ -383,6 +383,68 @@ describe('search page', () => {
 		await waitFor(() => expect(input.value).toBe('ni'));
 	});
 
+	describe('search as you type', () => {
+		beforeEach(() => vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] }));
+		afterEach(() => vi.useRealTimers());
+
+		it('searches after a pause in typing: one navigation for the whole word, keeping focus', async () => {
+			render(Page, { context: ctx.context });
+			const input = screen.getByLabelText('Search entries');
+			for (const text of ['h', 'ha', 'hau']) {
+				await fireEvent.input(input, { target: { value: text } });
+				vi.advanceTimersByTime(200);
+			}
+			expect(goto).not.toHaveBeenCalled();
+			vi.advanceTimersByTime(200);
+			expect(vi.mocked(goto).mock.calls).toEqual([['/search?q=hau', { replace: false, reset: false }]]);
+		});
+
+		it('replaces the history entry once a search is shown, and skips the search already shown', async () => {
+			searchMock.mockResolvedValue([hit(1, 'a')]);
+			setUrl('/search?q=hau');
+			render(Page, { context: ctx.context });
+			const input = screen.getByLabelText('Search entries');
+			await fireEvent.input(input, { target: { value: 'hau ' } });
+			vi.advanceTimersByTime(400);
+			expect(goto).not.toHaveBeenCalled();
+			await fireEvent.input(input, { target: { value: 'haus' } });
+			vi.advanceTimersByTime(400);
+			expect(vi.mocked(goto).mock.calls[0]).toEqual(['/search?q=haus', { replace: true, reset: false }]);
+		});
+
+		it('waits for the end of an input-method composition (pinyin, kana)', async () => {
+			render(Page, { context: ctx.context });
+			const input = screen.getByLabelText('Search entries');
+			await fireEvent.compositionStart(input);
+			await fireEvent.input(input, { target: { value: 'ni' } });
+			vi.advanceTimersByTime(1000);
+			expect(goto).not.toHaveBeenCalled();
+			await fireEvent.input(input, { target: { value: '你' } });
+			await fireEvent.compositionEnd(input);
+			vi.advanceTimersByTime(400);
+			expect(vi.mocked(goto).mock.calls[0][0]).toBe('/search?q=%E4%BD%A0');
+		});
+
+		it('keeps letters typed while the URL catches up, and the old rows while the next search loads', async () => {
+			const next = deferred<SearchHit[]>();
+			searchMock.mockResolvedValueOnce([hit(1, 'Haus')]).mockReturnValueOnce(next.promise);
+			setUrl('/search?q=hau');
+			render(Page, { context: ctx.context });
+			await screen.findByText('Haus');
+			const input = screen.getByLabelText('Search entries') as HTMLInputElement;
+			await fireEvent.input(input, { target: { value: 'haus' } });
+			vi.advanceTimersByTime(400);
+			await fireEvent.input(input, { target: { value: 'hausa' } });
+			setUrl('/search?q=haus');
+			await tick();
+			expect(input.value).toBe('hausa');
+			expect(screen.getByText('Haus')).toBeTruthy();
+			expect(screen.queryByText('Searching…')).toBeNull();
+			next.resolve([hit(2, 'Hausaufgabe')]);
+			expect(await screen.findByText('Hausaufgabe')).toBeTruthy();
+		});
+	});
+
 	it('handles a rejected navigation on submit (no unhandled rejection)', async () => {
 		const rejected = Promise.reject(new Error('superseded'));
 		const handled = vi.spyOn(rejected, 'catch');
@@ -420,13 +482,13 @@ describe('search page', () => {
 
 	it('links the radical and part lookup in ja and zh workspaces only', async () => {
 		render(Page, { context: ctx.context });
-		const link = await screen.findByRole('link', { name: 'By parts' });
+		const link = await screen.findByRole('link', { name: 'Radicals and parts' });
 		expect(link.getAttribute('href')).toBe('/search/parts');
 		cleanup();
 		ctx.session.workspaces.set({ list: [], current: { id: 2, language: 'es', name: 'es' } as never });
 		render(Page, { context: ctx.context });
 		await tick();
-		expect(screen.queryByRole('link', { name: 'By parts' })).toBeNull();
+		expect(screen.queryByRole('link', { name: 'Radicals and parts' })).toBeNull();
 	});
 
 	it('records no lookup event for a query (#72)', async () => {

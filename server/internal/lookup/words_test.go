@@ -26,7 +26,9 @@ const deWords = `{"entries": [
  {"written": "E-Mail", "kind": "word", "glosses": ["e-mail"]},
  {"written": "Adresse", "kind": "word", "glosses": ["address"]},
  {"written": "Arbeit", "kind": "word", "glosses": ["work"]},
- {"written": "Zimmer", "kind": "word", "glosses": ["room"]}
+ {"written": "Zimmer", "kind": "word", "glosses": ["room"]},
+ {"written": "ich", "kind": "word", "glosses": ["I"]},
+ {"written": "Ich", "kind": "word", "glosses": ["the self"]}
 ]}`
 
 func deService(t *testing.T) lookup.Service {
@@ -62,7 +64,8 @@ func TestWordModeMatchesWholeWords(t *testing.T) {
 }
 
 // TestWordModeCase: a capital at the start of a sentence finds the lower-case
-// word, and the spelling as written ranks first (Essen the noun before essen).
+// word, and in the middle of a sentence the spelling as written ranks first
+// (Essen the noun before essen).
 func TestWordModeCase(t *testing.T) {
 	s := deService(t)
 	if rs := run(t, s, "xd", "Der Hund", 0); len(rs) != 1 || rs[0].Term != "der" || rs[0].Matched != "Der" {
@@ -74,6 +77,33 @@ func TestWordModeCase(t *testing.T) {
 	}
 	if rs := run(t, s, "xd", "ZIMMER", 2); len(rs) != 1 || rs[0].Term != "Zimmer" {
 		t.Errorf("ZIMMER = %v, want Zimmer", terms(rs))
+	}
+}
+
+// TestWordModeSentenceStart: at the start of a sentence the capital says nothing, so the lower-case word ranks first
+// (Ich the pronoun before the noun das Ich, learner test 2026-12-29); in the middle of one the spelling as written
+// still does. The start is read from the text before the word: a line break, an end of sentence or a colon, with
+// quotes between.
+func TestWordModeSentenceStart(t *testing.T) {
+	s := deService(t)
+	for _, c := range []struct {
+		text   string
+		offset int
+		want   string
+	}{
+		{"Ich esse.", 0, "ich"},
+		{"Gut. Ich esse.", 5, "ich"},
+		{"Er sagt: „Ich esse.“", 10, "ich"},
+		{"Hallo!\nIch esse.", 7, "ich"},
+		{"Essen ist fertig.", 0, "essen"},
+		{"das Ich", 4, "Ich"},
+		{"das Essen", 4, "Essen"},
+		{"Kinder essen.", 0, "Kinder"},
+	} {
+		rs := run(t, s, "xd", c.text, c.offset)
+		if len(rs) == 0 || rs[0].Term != c.want {
+			t.Errorf("%q at %d = %v, want %s first", c.text, c.offset, terms(rs), c.want)
+		}
 	}
 }
 

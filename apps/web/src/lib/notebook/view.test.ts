@@ -132,7 +132,7 @@ describe('the notebook view', () => {
 			title: '学习',
 			inStudyLanguage: true,
 			source: 'Card: Recognise',
-			wrong: 'Answered Again',
+			wrong: null,
 			mistakes: '2 mistakes',
 			href: '/entry/1'
 		});
@@ -144,7 +144,7 @@ describe('the notebook view', () => {
 		expect(rowOf(drillItem, ctx)).toMatchObject({
 			title: 'pair 3-4',
 			source: 'Tone pairs',
-			wrong: 'Answered wrong',
+			wrong: null,
 			href: '/practice/tone-pairs',
 			progress: null
 		});

@@ -1,0 +1,1346 @@
+[
+	{
+		"id": "b2-long-text-0001",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "«Un faro no es solo una luz: también puede ser un taller»\n\nEl faro de Punta Corveira, a pocos kilómetros de Ribadeo (Lugo), llevaba casi veinte años cerrado cuando el ayuntamiento decidió convertirlo en una residencia para artistas. Desde hace tres temporadas lo gestiona Uxío Outeiro, de 44 años, que antes trabajaba como cámara en una productora de televisión. Hablamos con él en la antigua sala de máquinas.\n\n—¿Cómo llegó usted a este proyecto?\n—Por casualidad. Vi el anuncio del concurso en el periódico y pensé que era una broma. Presenté una propuesta casi sin esperanzas, porque no tenía ninguna experiencia en gestión cultural. Creo que me eligieron precisamente por eso: no proponía un museo, sino un lugar donde la gente viniera a trabajar, no a mirar.\n\n—¿Quién puede alojarse en el faro?\n—Cualquier persona que tenga un proyecto creativo concreto: pintores, escritores, músicos, fotógrafos… Cada año recibimos unas trescientas solicitudes y elegimos a doce artistas, que se quedan un mes cada uno. No pagan el alojamiento, pero a cambio tienen que organizar al menos una actividad abierta para los vecinos, ya sea un taller, un concierto o una lectura.\n\n—¿No es duro pasar un mes en un lugar tan aislado?\n—Para muchos, sí. No hay problemas de convivencia, porque solo hay una persona cada vez; lo complicado es otra cosa. Muchos llegan pensando que el silencio les va a inspirar y, a los pocos días, se agobian. Aquí no hay cobertura en todas las habitaciones y el pueblo más cercano está a cuarenta minutos andando. Por eso, desde el segundo año, recomiendo a los artistas que no pasen todo el día dentro y que bajen al puerto a hablar con los pescadores. Varios de los mejores trabajos han salido de esas conversaciones.\n\n—¿Qué opinan los vecinos?\n—Al principio había desconfianza. Algunos temían que el faro acabara siendo un hotel de lujo con el que no se iban a sentir identificados. Lo que cambió las cosas fueron las actividades abiertas. Ahora hay señoras de ochenta años que no se pierden ni un taller de grabado y que me riñen si el programa sale tarde.\n\n—¿Cuál ha sido el mayor problema?\n—El mantenimiento, sin duda. El viento y la sal lo estropean todo: este invierno tuvimos que cambiar tres ventanas. El presupuesto del ayuntamiento cubre lo básico, pero para las reparaciones grandes dependemos de una asociación de amigos del faro, que organiza una cena benéfica cada verano.\n\n—¿Cómo ve el futuro?\n—Me gustaría que la residencia funcionara todo el año, también en invierno, que es cuando el faro resulta más impresionante. Pero para eso haría falta instalar calefacción, y no quiero que el edificio pierda su carácter. Si tuviera que elegir, preferiría seguir con doce artistas bien atendidos antes que tener treinta a los que no puedo dedicar tiempo."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0001-1",
+				"stem": "¿Por qué cree Uxío Outeiro que eligieron su propuesta?",
+				"choices": [
+					"Tenía mucha experiencia en la organización de actividades culturales.",
+					"Planteaba el faro como un espacio para crear, no para visitar.",
+					"Conocía bien el edificio porque había trabajado allí como técnico."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He thinks he was chosen because he did not propose a museum but a place where people “viniera a trabajar, no a mirar”. He actually had no experience in cultural management.",
+					"de": "Er glaubt, man habe ihn gewählt, weil er kein Museum vorschlug, sondern einen Ort, an den man kommt, „a trabajar, no a mirar“. Erfahrung im Kulturmanagement hatte er gerade nicht."
+				}
+			},
+			{
+				"id": "b2-long-text-0001-2",
+				"stem": "¿Qué tienen que hacer los artistas a cambio del alojamiento?",
+				"choices": [
+					"Pagar una parte de los gastos del mes que pasan en el faro.",
+					"Dejar en el faro una de las obras que han creado.",
+					"Preparar alguna actividad abierta a la gente del lugar."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "They do not pay for the stay, but they must organise “al menos una actividad abierta para los vecinos”. Nothing is said about leaving a work behind.",
+					"de": "Sie zahlen nichts für die Unterkunft, müssen aber „al menos una actividad abierta para los vecinos“ organisieren. Von einem Werk, das sie zurücklassen, ist nicht die Rede."
+				}
+			},
+			{
+				"id": "b2-long-text-0001-3",
+				"stem": "Según Uxío, ¿qué dificultad tienen muchos artistas al llegar?",
+				"choices": [
+					"Después de unos días les cuesta soportar tanta tranquilidad.",
+					"No se entienden bien con los demás artistas de la residencia.",
+					"Tardan mucho en acostumbrarse a hablar con los pescadores."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Many think the silence will inspire them and “a los pocos días, se agobian”. There are no conflicts with other artists, because only one stays at a time.",
+					"de": "Viele glauben, die Stille werde sie inspirieren, und „a los pocos días, se agobian“. Streit mit anderen Künstlern gibt es nicht, weil immer nur eine Person da ist."
+				}
+			},
+			{
+				"id": "b2-long-text-0001-4",
+				"stem": "¿Qué hizo cambiar de opinión a los vecinos?",
+				"choices": [
+					"Que el ayuntamiento renunciara a abrir allí un hotel.",
+					"Poder participar en lo que organizaban los artistas.",
+					"La cena benéfica que se celebra cada verano."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Uxío says “Lo que cambió las cosas fueron las actividades abiertas”. The hotel was only something people feared, and the dinner pays for repairs.",
+					"de": "Uxío sagt: „Lo que cambió las cosas fueron las actividades abiertas“. Das Hotel war nur eine Befürchtung, und das Abendessen finanziert Reparaturen."
+				}
+			},
+			{
+				"id": "b2-long-text-0001-5",
+				"stem": "¿Qué piensa Uxío sobre ampliar la residencia?",
+				"choices": [
+					"Quiere aumentar cuanto antes el número de artistas que recibe.",
+					"Cree que en invierno el faro tiene poco que ofrecer.",
+					"Le gustaría abrir en invierno, pero no a cualquier precio."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He would like to open all year, but not if the heating makes the building lose “su carácter”, and he prefers twelve well-looked-after artists to thirty.",
+					"de": "Er würde gern das ganze Jahr öffnen, aber nicht, wenn das Gebäude durch die Heizung „su carácter“ verliert; zwölf gut betreute Künstler sind ihm lieber als dreißig."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0002",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Nuevos puestos para un mercado de siempre\n\nHace solo cinco años, en el mercado municipal del barrio de San Lázaro, en Palencia, uno de cada dos puestos tenía la persiana bajada. Los clientes eran casi todos jubilados y muchos comerciantes, a punto de retirarse, no encontraban a nadie que quisiera continuar con el negocio. Hoy el panorama es muy diferente: quedan solo tres puestos libres y la edad media de los comerciantes ha bajado de 61 a 43 años.\n\nEl cambio empezó con una decisión del ayuntamiento que entonces muchos criticaron. En lugar de vender los puestos vacíos, decidió alquilarlos durante los dos primeros años por un precio simbólico a personas menores de 40 años que presentaran un plan de negocio. Las únicas condiciones eran que el producto tuviera relación con la alimentación y que el puesto abriera al menos cinco días por semana.\n\nXimena Cárdenas, colombiana de 34 años, fue una de las primeras en aprovechar la oportunidad. Trabajaba en una empresa de logística y soñaba con vender las arepas que preparaba los domingos para sus amigos. «Abrir un restaurante era imposible para mí; aquí podía empezar con muy poco dinero y ver si la idea funcionaba», cuenta. Su puesto tiene hoy cola casi todos los mediodías, sobre todo de empleados de las oficinas cercanas.\n\nPero no todos los nuevos comerciantes han apostado por la comida para llevar. Pol Cardona, de 29 años, recuperó la pescadería que su abuelo cerró en 2019. Mantiene el producto de siempre, aunque ha cambiado la forma de venderlo: prepara el pescado limpio y listo para cocinar y acepta pedidos por mensaje. «Mis clientes jóvenes no tienen tiempo de esperar mientras limpio una merluza, pero quieren calidad. Si les facilitas la vida, vuelven», explica.\n\nLa convivencia entre los comerciantes veteranos y los recién llegados no siempre ha sido fácil. Algunos de los mayores se quejaban de que los puestos de comida atraían a gente que no compraba nada más y que llenaba los pasillos. Para resolver el conflicto, la asociación de comerciantes acordó colocar mesas en una zona del fondo y organizar los sábados una ruta de degustación que pasa por todos los puestos, también por la carnicería o la frutería más tradicionales.\n\nLos datos parecen darles la razón. Según la asociación, las ventas de los puestos con más de veinte años de antigüedad han crecido un 15 % desde 2022. Aun así, no todo son buenas noticias. Varios vecinos lamentan que, con el éxito, algunos precios hayan subido y que el mercado haya perdido parte de su ambiente de barrio. El reto, coinciden todos, será crecer sin dejar de ser el lugar donde la gente hace la compra de cada día."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0002-1",
+				"stem": "¿Cuál era la situación del mercado hace cinco años?",
+				"choices": [
+					"Casi todos los puestos estaban cerrados porque el edificio estaba en obras.",
+					"La mayoría de sus clientes eran trabajadores jóvenes de las oficinas de alrededor.",
+					"Varios comerciantes querían jubilarse, pero nadie quería quedarse con su puesto."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Many stallholders about to retire “no encontraban a nadie que quisiera continuar con el negocio”. The customers were mostly pensioners then; the office workers come today.",
+					"de": "Viele Händler kurz vor der Rente „no encontraban a nadie que quisiera continuar con el negocio“. Die Kunden waren damals vor allem Rentner; die Büroangestellten kommen erst heute."
+				}
+			},
+			{
+				"id": "b2-long-text-0002-2",
+				"stem": "¿Qué ofreció el ayuntamiento a los jóvenes?",
+				"choices": [
+					"Un alquiler muy barato durante un tiempo limitado.",
+					"La posibilidad de comprar un puesto a un precio bajo.",
+					"Ayuda para abrir un local fuera del mercado."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Instead of selling the stalls, the town rented them “durante los dos primeros años por un precio simbólico”.",
+					"de": "Statt die Stände zu verkaufen, vermietete die Stadt sie „durante los dos primeros años por un precio simbólico“."
+				}
+			},
+			{
+				"id": "b2-long-text-0002-3",
+				"stem": "¿Por qué eligió Ximena el mercado para empezar?",
+				"choices": [
+					"Quería trabajar cerca de su antigua empresa de logística.",
+					"Le permitía probar su idea sin arriesgar demasiado.",
+					"Sus amigos ya vendían comida allí todos los domingos."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She says she could “empezar con muy poco dinero y ver si la idea funcionaba”, whereas a restaurant was impossible for her.",
+					"de": "Sie sagt, sie konnte dort „empezar con muy poco dinero y ver si la idea funcionaba“; ein Restaurant war für sie unmöglich."
+				}
+			},
+			{
+				"id": "b2-long-text-0002-4",
+				"stem": "¿Qué ha cambiado Pol en la pescadería de su abuelo?",
+				"choices": [
+					"Vende ahora un pescado distinto y más barato que antes.",
+					"Solo atiende a quienes hacen su pedido por mensaje.",
+					"Prepara el pescado para que los clientes ganen tiempo."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He keeps “el producto de siempre” but sells the fish “limpio y listo para cocinar”, because young customers have no time to wait. Orders by message are an extra option.",
+					"de": "Er behält „el producto de siempre“, verkauft den Fisch aber „limpio y listo para cocinar“, weil junge Kunden keine Zeit zum Warten haben. Bestellungen per Nachricht sind nur ein Zusatz."
+				}
+			},
+			{
+				"id": "b2-long-text-0002-5",
+				"stem": "¿Qué se dice al final del texto?",
+				"choices": [
+					"Los puestos más antiguos venden ahora menos de lo que vendían en 2022.",
+					"Algunos vecinos temen que el mercado deje de ser lo que era.",
+					"Los comerciantes quieren subir más los precios."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Some residents regret that the market “haya perdido parte de su ambiente de barrio”. The old stalls actually sell 15 % more since 2022.",
+					"de": "Einige Anwohner bedauern, dass der Markt „haya perdido parte de su ambiente de barrio“. Die alten Stände verkaufen seit 2022 sogar 15 % mehr."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0003",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "El correo de las once de la noche\n\nLo confieso: durante años contesté correos de trabajo desde el sofá, en la cola del supermercado y hasta en la playa. Lo hacía convencida de que era lo que se esperaba de una buena profesional. Trabajo en el departamento de compras de una empresa de material deportivo de Guadalajara y mi jefe, que es una persona encantadora, tiene la costumbre de escribir a cualquier hora. Nunca me exigió que respondiera enseguida, pero yo lo hacía igualmente, por si acaso.\n\nTodo cambió el pasado otoño, cuando la empresa aprobó un protocolo de desconexión digital. Desde entonces, los mensajes enviados después de las siete de la tarde o durante el fin de semana no llegan al destinatario hasta las ocho de la mañana del siguiente día laborable: el programa los guarda y los entrega más tarde. Mucha gente se rio de la idea al principio. ¿No era más fácil pedir que nadie escribiera fuera de horario?\n\nPues parece que no. Prohibirlo no habría servido de nada, porque a muchos de nosotros nos tranquiliza escribir una idea en el momento en que se nos ocurre. Lo que nos quitaba la paz no era escribir, sino recibir. Saber que en el buzón había algo pendiente bastaba para que yo no pudiera dejar de pensar en el trabajo.\n\nHan pasado seis meses y he notado diferencias que no esperaba. La primera es que vuelvo a leer novelas por la noche, algo que no hacía desde la universidad. La segunda, más sorprendente, es que las reuniones de los lunes son más cortas. Como ya no intentamos resolver los problemas a medias por correo a deshoras, llegamos con las ideas más claras.\n\nNo quiero pintar un cuadro perfecto. A algunos compañeros, sobre todo a los que trabajan con clientes de otros países, el sistema les complica la vida, y la empresa ha tenido que hacer excepciones. Tampoco se ha resuelto el problema de los grupos de mensajería del móvil, que siguen funcionando sin control y por los que ahora circula parte de lo que antes iba por correo. Si de verdad queremos desconectar, habrá que ponerse de acuerdo también sobre eso.\n\nAun así, creo que la lección va más allá de un programa informático. Durante años confundí estar disponible con ser responsable. Ahora sé que mi jefe, cuando me escribía a las once de la noche, no esperaba nada de mí: simplemente quería quitarse la tarea de la cabeza. Fui yo quien convirtió cada mensaje en una urgencia. Ojalá lo hubiera entendido antes; me habría ahorrado muchas cenas frías.\n\nNieves Albarrán"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0003-1",
+				"stem": "¿Por qué contestaba la autora los correos fuera de horario?",
+				"choices": [
+					"Su jefe le pedía que respondiera siempre de inmediato.",
+					"Creía que era lo que se esperaba de alguien responsable en su puesto.",
+					"Temía perder a los clientes importantes que la empresa tenía en otros países."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She did it “convencida de que era lo que se esperaba de una buena profesional”. Her boss “nunca me exigió que respondiera enseguida”.",
+					"de": "Sie tat es, „convencida de que era lo que se esperaba de una buena profesional“. Ihr Chef „nunca me exigió que respondiera enseguida“."
+				}
+			},
+			{
+				"id": "b2-long-text-0003-2",
+				"stem": "¿Cómo funciona el protocolo de la empresa?",
+				"choices": [
+					"Impide escribir mensajes después de las siete de la tarde.",
+					"Borra los mensajes que nadie ha leído durante el fin de semana.",
+					"Retrasa la entrega de los mensajes escritos fuera del horario."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Messages sent late are kept by the program, which “los entrega más tarde”, at eight the next working day. Writing them is still allowed.",
+					"de": "Spät geschriebene Nachrichten speichert das Programm und „los entrega más tarde“, um acht am nächsten Arbeitstag. Schreiben darf man sie weiterhin."
+				}
+			},
+			{
+				"id": "b2-long-text-0003-3",
+				"stem": "Según la autora, ¿por qué no habría funcionado una prohibición?",
+				"choices": [
+					"A mucha gente le calma anotar una idea en cuanto se le ocurre.",
+					"Los jefes de la empresa no la habrían respetado en ningún caso.",
+					"La empresa no tenía forma de saber quién escribía."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A ban would not work “porque a muchos de nosotros nos tranquiliza escribir una idea en el momento en que se nos ocurre”.",
+					"de": "Ein Verbot würde nichts nützen, „porque a muchos de nosotros nos tranquiliza escribir una idea en el momento en que se nos ocurre“."
+				}
+			},
+			{
+				"id": "b2-long-text-0003-4",
+				"stem": "¿Qué problema sigue sin resolverse?",
+				"choices": [
+					"Las reuniones de los lunes se han vuelto más largas.",
+					"Parte de la comunicación se ha trasladado a otros canales.",
+					"Nadie puede saltarse el sistema, aunque de verdad lo necesite."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Some of what used to go by e-mail now goes through mobile messaging groups, which “siguen funcionando sin control”. Monday meetings are shorter, and exceptions exist.",
+					"de": "Ein Teil dessen, was früher per E-Mail lief, geht jetzt über Messenger-Gruppen, die „siguen funcionando sin control“. Die Montagsbesprechungen sind kürzer, und es gibt Ausnahmen."
+				}
+			},
+			{
+				"id": "b2-long-text-0003-5",
+				"stem": "¿A qué conclusión llega la autora?",
+				"choices": [
+					"Era ella quien daba a los mensajes una urgencia que no tenían.",
+					"Su jefe debería haber dejado de escribirle tan tarde por la noche.",
+					"Un buen programa resuelve casi todos los problemas de horario."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She writes “Fui yo quien convirtió cada mensaje en una urgencia”; her boss only wanted to get the task off his mind. She says the lesson goes beyond a program.",
+					"de": "Sie schreibt: „Fui yo quien convirtió cada mensaje en una urgencia“; ihr Chef wollte die Aufgabe nur loswerden. Die Lehre gehe über ein Programm hinaus."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0004",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Escuela Municipal de Piragüismo Río Jerte (Plasencia)\nCurso de iniciación al kayak – verano de 2026: condiciones de participación\n\nFechas y grupos\nEl curso consta de ocho sesiones de dos horas y se ofrece en tres turnos: del 6 al 16 de julio, del 20 al 30 de julio y del 3 al 13 de agosto, de lunes a jueves. Los grupos de mañana (de 9:30 a 11:30) son para jóvenes de 12 a 17 años; los de tarde (de 18:00 a 20:00), para adultos. Cada grupo tiene un máximo de diez alumnos por monitor.\n\nRequisitos\nPara inscribirse es imprescindible saber nadar al menos cincuenta metros sin ayuda. No basta con declararlo: el primer día, antes de subir a la embarcación, todos los participantes harán una prueba en la piscina municipal. Quien no la supere podrá pasarse a un curso de natación del polideportivo o recibir la devolución completa del importe. Los menores necesitan además una autorización firmada por su padre, su madre o su tutor.\n\nPrecio e inscripción\nEl curso cuesta 85 euros para las personas empadronadas en Plasencia y 110 euros para el resto. El precio incluye el kayak, el remo, el chaleco salvavidas y un seguro de accidentes. Las inscripciones se abren el lunes 1 de junio a las 10:00 en la web municipal y las plazas se asignan por orden de llegada. Cuando un grupo se llene, se abrirá una lista de espera.\n\nCancelaciones\nQuien cancele su plaza con más de diez días de antelación recibirá el 80 % del importe. Después de ese plazo no se devolverá el dinero, salvo en caso de enfermedad justificada con un informe médico. Si la escuela suspende una sesión por mal tiempo o porque el río lleve demasiada agua, la recuperará el viernes de esa misma semana a la misma hora.\n\nQué llevar\nRopa que pueda mojarse, calzado cerrado que sujete bien el pie (no se permiten chanclas), crema solar, una gorra y una botella de agua. Recomendamos traer ropa de cambio y una bolsa para la ropa mojada. Los vestuarios del embarcadero tienen duchas, pero no taquillas, por lo que rogamos que no se traigan objetos de valor.\n\nNormas de seguridad\nEl chaleco es obligatorio en todo momento, también para quienes nadan muy bien. Nadie puede entrar en el agua sin que el monitor lo haya indicado, ni alejarse del grupo más allá de las boyas amarillas. Si alguien vuelca, debe sujetarse al kayak y esperar a que llegue el monitor; en la segunda sesión se practicará precisamente cómo actuar en ese caso.\n\nAl terminar\nLos alumnos que asistan al menos a siete de las ocho sesiones recibirán un certificado con el que podrán alquilar kayaks en el embarcadero municipal durante el resto del verano con un descuento del 30 %."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0004-1",
+				"stem": "¿Qué ocurre con quien no supera la prueba del primer día?",
+				"choices": [
+					"Puede seguir en el curso siempre que lleve puesto el chaleco salvavidas.",
+					"Recibe el 80 % del dinero, igual que quien cancela a tiempo.",
+					"Puede elegir otra actividad o que le devuelvan todo lo que pagó."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Whoever fails the swimming test can switch to a swimming course or get “la devolución completa del importe”. The 80 % applies only to early cancellations.",
+					"de": "Wer den Schwimmtest nicht besteht, kann in einen Schwimmkurs wechseln oder erhält „la devolución completa del importe“. Die 80 % gelten nur bei frühzeitiger Absage."
+				}
+			},
+			{
+				"id": "b2-long-text-0004-2",
+				"stem": "¿De qué depende el precio del curso?",
+				"choices": [
+					"De si el participante está empadronado en la ciudad.",
+					"De la edad del alumno y del grupo de horario que elija.",
+					"De si el alumno lleva su propio material."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "It costs 85 euros “para las personas empadronadas en Plasencia” and 110 for everyone else. The equipment is always included.",
+					"de": "Er kostet 85 Euro „para las personas empadronadas en Plasencia“ und 110 für alle anderen. Die Ausrüstung ist immer inbegriffen."
+				}
+			},
+			{
+				"id": "b2-long-text-0004-3",
+				"stem": "Si se suspende una sesión por el estado del río,…",
+				"choices": [
+					"se devuelve a los alumnos el precio de esa clase.",
+					"se recupera esa misma semana, a la misma hora.",
+					"se añade una sesión al final del turno siguiente."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A cancelled session is made up “el viernes de esa misma semana a la misma hora”.",
+					"de": "Eine ausgefallene Sitzung wird „el viernes de esa misma semana a la misma hora“ nachgeholt."
+				}
+			},
+			{
+				"id": "b2-long-text-0004-4",
+				"stem": "¿Qué se pide a los participantes?",
+				"choices": [
+					"Que no lleven cosas caras, porque no podrán guardarlas bajo llave.",
+					"Que vayan con chanclas para entrar y salir del agua más fácilmente.",
+					"Que vengan duchados de casa, porque en el embarcadero no hay duchas."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The changing rooms have showers “pero no taquillas”, so participants should not bring valuables. Flip-flops are not allowed.",
+					"de": "Die Umkleiden haben Duschen, „pero no taquillas“, deshalb sollen keine Wertsachen mitgebracht werden. Badelatschen sind nicht erlaubt."
+				}
+			},
+			{
+				"id": "b2-long-text-0004-5",
+				"stem": "¿Qué ventaja tienen quienes faltan como mucho a una sesión?",
+				"choices": [
+					"Podrán apuntarse gratis al turno siguiente.",
+					"Podrán remar más allá de las boyas amarillas.",
+					"Pagarán menos si después alquilan un kayak."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Those who attend at least seven of eight sessions get a certificate to rent kayaks “con un descuento del 30 %”.",
+					"de": "Wer mindestens sieben von acht Sitzungen besucht, bekommt eine Bescheinigung, mit der er Kajaks „con un descuento del 30 %“ mieten kann."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0005",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Caminar despacio para mirar mejor\n\nSon las diez de la mañana de un sábado de octubre y un grupo de once personas lleva veinte minutos recorriendo apenas cien metros de un hayedo cerca de Olot, en la comarca de la Garrotxa. Nadie habla. Una mujer toca la corteza de un árbol con los ojos cerrados; un chico se ha sentado en el suelo a escuchar un arroyo. No es una clase de meditación ni una excursión al uso, sino lo que sus organizadores llaman un «paseo de atención», una actividad que se ha puesto de moda en los últimos años con el nombre japonés de shinrin-yoku o «baño de bosque».\n\nLa guía, Ariadna Sancho, es bióloga y durante una década trabajó en un centro de educación ambiental. «Me di cuenta de que en las rutas con escolares y con adultos siempre pasaba lo mismo: la gente quería llegar a la cima, hacerse la foto y volver. Veían el bosque, pero no lo miraban», explica. En sus paseos, que duran unas tres horas, se recorren menos de dos kilómetros. Los participantes reciben pequeñas propuestas: buscar cinco tonos de verde distintos, distinguir el canto de tres pájaros o caminar descalzos un tramo sobre el musgo.\n\n¿Sirve para algo más que para pasar una mañana agradable? Sancho es prudente. Reconoce que se han publicado estudios que relacionan los paseos por la naturaleza con una bajada del estrés, pero advierte contra quienes venden la actividad como si fuera un tratamiento médico. «Hay quien promete que cura el insomnio o que refuerza las defensas. Yo no prometo nada de eso. Lo que sí veo es que la gente sale más tranquila y con ganas de volver a fijarse en las cosas», dice.\n\nEntre los participantes de esta mañana hay perfiles muy distintos. Bartomeu, un ingeniero de Girona de 52 años, ha venido porque sus hijas le regalaron la actividad por su cumpleaños. Reconoce que al principio le pareció «una tontería para gente con demasiado tiempo libre». Tres horas después admite que hacía años que no pasaba tanto rato sin mirar el móvil y que lo que más le ha sorprendido es lo difícil que le ha resultado no hablar.\n\nEl éxito de estos paseos también tiene su lado problemático. Los agentes forestales de la zona han detectado grupos de otras empresas que salen de los caminos marcados o que se meten en zonas protegidas para buscar rincones «más auténticos». Por eso, el parque natural está preparando una norma que limitará el número de grupos por día y obligará a los guías a tener una formación específica. Sancho la ve con buenos ojos: «Si de verdad queremos cuidar el bosque, lo primero es no tratarlo como un decorado»."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0005-1",
+				"stem": "¿Qué observó Ariadna Sancho en su trabajo anterior?",
+				"choices": [
+					"A la gente le importaba más llegar a la meta que el propio camino.",
+					"A los escolares no les interesaba en absoluto salir de excursión al bosque.",
+					"Los adultos preferían rutas cortas y sin demasiadas subidas."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She noticed that people wanted “llegar a la cima, hacerse la foto y volver”: they saw the forest but did not look at it.",
+					"de": "Sie merkte, dass die Leute „llegar a la cima, hacerse la foto y volver“ wollten: Sie sahen den Wald, schauten ihn aber nicht an."
+				}
+			},
+			{
+				"id": "b2-long-text-0005-2",
+				"stem": "¿Cómo son los paseos que organiza?",
+				"choices": [
+					"Se sube hasta lo más alto de la montaña para fotografiar el paisaje.",
+					"Se avanza muy poco y se hacen pequeños ejercicios de observación.",
+					"Se camina descalzo durante casi todo el recorrido."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "In three hours the group covers “menos de dos kilómetros” and gets small tasks such as finding shades of green. Walking barefoot is only for “un tramo”.",
+					"de": "In drei Stunden legt die Gruppe „menos de dos kilómetros“ zurück und bekommt kleine Aufgaben, etwa Grüntöne suchen. Barfuß geht man nur „un tramo“."
+				}
+			},
+			{
+				"id": "b2-long-text-0005-3",
+				"stem": "¿Qué opina Sancho sobre los efectos de la actividad?",
+				"choices": [
+					"Está demostrado que ayuda a dormir mejor a las personas que la practican.",
+					"Solo resulta útil para las personas que sufren mucho estrés.",
+					"No hay que presentarla como si fuera un remedio para la salud."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She warns against selling it “como si fuera un tratamiento médico” and promises nothing about insomnia; she only sees that people leave calmer.",
+					"de": "Sie warnt davor, es „como si fuera un tratamiento médico“ zu verkaufen, und verspricht nichts gegen Schlaflosigkeit; sie sieht nur, dass die Leute ruhiger gehen."
+				}
+			},
+			{
+				"id": "b2-long-text-0005-4",
+				"stem": "¿Qué es lo que más ha sorprendido a Bartomeu?",
+				"choices": [
+					"Lo mucho que le ha costado estar en silencio.",
+					"Que sus hijas le hayan regalado esta actividad.",
+					"Que haya tanta gente con tiempo libre en el grupo."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "What surprised him most was “lo difícil que le ha resultado no hablar”. The gift from his daughters is only why he came.",
+					"de": "Am meisten überraschte ihn, „lo difícil que le ha resultado no hablar“. Das Geschenk der Töchter ist nur der Grund, warum er kam."
+				}
+			},
+			{
+				"id": "b2-long-text-0005-5",
+				"stem": "¿Para qué prepara el parque natural una nueva norma?",
+				"choices": [
+					"Para prohibir a partir de ahora todos los paseos de este tipo.",
+					"Para evitar que algunos grupos estropeen zonas que deben protegerse.",
+					"Para que solo los biólogos puedan guiar a los grupos que visitan el hayedo."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Some groups leave the marked paths and enter “zonas protegidas”, so the park will limit groups and require specific training, not a degree in biology.",
+					"de": "Manche Gruppen verlassen die Wege und betreten „zonas protegidas“; daher begrenzt der Park die Gruppen und verlangt eine besondere Ausbildung, kein Biologiestudium."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0006",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Repartir sin motor: las bicis de carga ganan terreno en Lleida\n\nA las siete y media de la mañana, en un antiguo taller de coches del barrio de Cappont, en Lleida, ya hay movimiento. Seis repartidores cargan cajas en unas bicicletas eléctricas con un gran cajón delante, capaces de llevar hasta 150 kilos. Es la base de Pedalia, una pequeña empresa de reparto que fundó hace cuatro años Teodora Dumitrescu, una ingeniera rumana que llegó a Cataluña para hacer un máster.\n\nLa idea surgió de su propia experiencia. Durante sus primeros meses en la ciudad vivía en una calle del casco antiguo por la que pasaban furgonetas de reparto a todas horas. «Muchas iban casi vacías y tardaban más en aparcar que en entregar el paquete», recuerda. Hizo cuentas y llegó a la conclusión de que, para distancias de menos de cinco kilómetros, una bicicleta de carga podía ser más rápida que una furgoneta, sobre todo en el centro.\n\nHoy Pedalia tiene once empleados y reparte unos 900 paquetes diarios para tiendas, farmacias y dos grandes empresas de mensajería, que le dejan los envíos en su base para que haga el último tramo. Dumitrescu insiste en que su negocio no se basa en la buena conciencia de los clientes. «Nadie nos contrata solo por ser ecológicos. Nos contratan porque llegamos a la hora y porque así no pagan multas de aparcamiento», afirma.\n\nEl ayuntamiento ha contribuido al crecimiento del sector. Desde 2025, las furgonetas solo pueden entrar en el centro histórico de siete a once de la mañana, mientras que las bicicletas de carga pueden circular todo el día. Además, la ciudad ha cedido locales municipales vacíos para que funcionen como pequeños almacenes de barrio.\n\nNo todo el mundo está contento. Algunos comerciantes del centro se quejan de que ahora reciben la mercancía más tarde y de que los envíos voluminosos, como muebles o electrodomésticos, siguen necesitando un vehículo grande. También ha habido quejas de peatones por bicicletas que circulaban por las aceras. Dumitrescu reconoce el problema y explica que sus repartidores tienen prohibido hacerlo: «Si queremos que la ciudad nos acepte, tenemos que ser los primeros en respetar las normas».\n\nEl trabajo tampoco es para cualquiera. Aunque las bicicletas tienen motor eléctrico, los repartidores pasan buena parte de la jornada al aire libre, con calor en verano y con la niebla del invierno, tan frecuente en Lleida. Marc, de 26 años, lleva dos años en la empresa y asegura que no lo cambiaría por un trabajo de oficina, aunque confiesa que los días de lluvia se le hacen eternos. Pedalia, por su parte, ya estudia abrir una segunda base en Balaguer el año que viene."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0006-1",
+				"stem": "¿Cómo surgió la idea de Pedalia?",
+				"choices": [
+					"Teodora investigó el tema durante el máster que hizo.",
+					"Teodora había trabajado antes conduciendo furgonetas de reparto.",
+					"Teodora se fijó en cómo se repartía en la calle donde vivía."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The idea came from “su propia experiencia”: in her street in the old town she saw half-empty vans that took longer to park than to deliver.",
+					"de": "Die Idee kam aus „su propia experiencia“: In ihrer Straße in der Altstadt sah sie halb leere Lieferwagen, die länger zum Parken als zum Ausliefern brauchten."
+				}
+			},
+			{
+				"id": "b2-long-text-0006-2",
+				"stem": "Según Dumitrescu, ¿por qué la contratan sus clientes?",
+				"choices": [
+					"Porque su servicio es puntual y les evita gastos.",
+					"Porque quieren dar una imagen más ecológica.",
+					"Porque sus bicis cargan más que una furgoneta."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She says “Nadie nos contrata solo por ser ecológicos”: clients hire them because they arrive on time and avoid parking fines.",
+					"de": "Sie sagt: „Nadie nos contrata solo por ser ecológicos“. Man beauftragt sie, weil sie pünktlich sind und Parkstrafen vermeiden."
+				}
+			},
+			{
+				"id": "b2-long-text-0006-3",
+				"stem": "¿Qué ha hecho el ayuntamiento?",
+				"choices": [
+					"Prohibir del todo la entrada de las furgonetas al casco antiguo.",
+					"Limitar las horas en que las furgonetas entran en el centro.",
+					"Comprar bicicletas de carga para los comercios del centro."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Since 2025 vans may enter the historic centre only “de siete a once de la mañana”; they are not banned completely.",
+					"de": "Seit 2025 dürfen Lieferwagen nur „de siete a once de la mañana“ ins Zentrum; ganz verboten sind sie nicht."
+				}
+			},
+			{
+				"id": "b2-long-text-0006-4",
+				"stem": "¿Qué responde Dumitrescu a las quejas de los peatones?",
+				"choices": [
+					"Las quejas se deben a bicicletas de otras empresas.",
+					"Los peatones tendrían que respetar más a los ciclistas.",
+					"Sus repartidores no pueden circular por la acera."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She admits the problem and says her riders “tienen prohibido hacerlo”, i.e. riding on the pavement. She does not blame other firms or pedestrians.",
+					"de": "Sie gibt das Problem zu und sagt, ihre Fahrer „tienen prohibido hacerlo“, also auf dem Gehweg zu fahren. Andere Firmen oder Fußgänger beschuldigt sie nicht."
+				}
+			},
+			{
+				"id": "b2-long-text-0006-5",
+				"stem": "¿Qué dice Marc de su trabajo?",
+				"choices": [
+					"Le gusta, aunque con mal tiempo se le hace pesado.",
+					"Preferiría tener un puesto en la oficina de la empresa.",
+					"Piensa irse el año próximo a trabajar a Balaguer."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He would not swap it “por un trabajo de oficina”, but rainy days “se le hacen eternos”. The Balaguer base is the company’s plan, not his.",
+					"de": "Er würde ihn nicht „por un trabajo de oficina“ tauschen, aber Regentage „se le hacen eternos“. Die Basis in Balaguer ist ein Plan der Firma, nicht seiner."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0007",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "¿Deberes en primaria? Sí, pero no así\n\nLlevo veintidós años dando clase en un colegio público de Baeza y cada septiembre se repite la misma discusión. Un grupo de familias pide que los niños no tengan deberes, porque llegan a casa agotados y las tardes se convierten en una pelea; otro se queja de que, sin tareas, sus hijos no aprenden a organizarse. Los dos tienen parte de razón, y por eso creo que la pregunta está mal planteada. No se trata de deberes sí o deberes no, sino de qué tipo de deberes.\n\nDurante muchos años mandé lo que me habían mandado a mí: fichas de cuentas, copiar frases, ejercicios del libro. Hasta que una alumna de nueve años me preguntó, con toda la inocencia, para qué tenía que hacer en casa lo mismo que había hecho por la mañana. No supe qué responderle, y aquella pregunta me obligó a revisar lo que hacía.\n\nDesde hace tres cursos, en mi clase de cuarto solo hay tareas dos días por semana, y nunca duran más de veinte minutos. Además, procuro que no se puedan hacer solo con el libro: entrevistar a un abuelo sobre cómo era el pueblo cuando él era pequeño, medir la cocina para calcular cuántas baldosas tiene, leer una receta y prepararla con alguien de la familia. Después, los niños tienen que contar en clase lo que han descubierto.\n\nLos resultados no han sido espectaculares, pero sí interesantes. Las notas de matemáticas no han bajado, que era lo que más temían algunos compañeros. Lo que ha mejorado claramente es la expresión oral: los alumnos se han acostumbrado a explicar en voz alta lo que han hecho. Y las familias de las que más quejas recibía me dicen ahora que las tareas se han convertido en un rato que pasan juntos, no en una obligación.\n\nReconozco que este modelo tiene inconvenientes. No todas las familias disponen de tiempo por la tarde, y hay niños que no tienen a nadie en casa que pueda ayudarles. Para que no salgan perjudicados, el colegio abre la biblioteca de cuatro a seis y allí siempre hay un profesor disponible. Tampoco es fácil para nosotros: preparar estas tareas lleva mucho más tiempo que fotocopiar una ficha.\n\nLo que no comparto es la idea de que los deberes tradicionales enseñan disciplina. La disciplina se aprende cuando uno entiende el sentido de lo que hace. Un niño que copia cincuenta veces una palabra aprende, sobre todo, que estudiar es aburrido. Si conseguimos que nuestros alumnos lleguen a casa con ganas de contar algo, habremos ganado mucho más que con cualquier ficha.\n\nJacinto Bermejo, maestro"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0007-1",
+				"stem": "¿Qué piensa el autor de la discusión que se repite cada septiembre?",
+				"choices": [
+					"Que las familias que rechazan los deberes tienen razón.",
+					"Que los niños deben aprender a organizarse sin ayuda.",
+					"Que lo importante no es si hay tareas, sino cómo son."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "He says the question is badly put: “No se trata de deberes sí o deberes no, sino de qué tipo de deberes”. He thinks both sides are partly right.",
+					"de": "Er hält die Frage für falsch gestellt: „No se trata de deberes sí o deberes no, sino de qué tipo de deberes“. Beide Seiten haben für ihn teilweise recht."
+				}
+			},
+			{
+				"id": "b2-long-text-0007-2",
+				"stem": "¿Qué le llevó a cambiar su manera de trabajar?",
+				"choices": [
+					"Una alumna le preguntó qué sentido tenía repetir en casa lo de clase.",
+					"Varias familias se quejaron de que sus hijos llegaban a casa muy cansados.",
+					"Un compañero del colegio le propuso un tipo nuevo de ejercicios."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A nine-year-old asked him why she had to do at home “lo mismo que había hecho por la mañana”, and that question made him rethink.",
+					"de": "Eine Neunjährige fragte ihn, warum sie zu Hause „lo mismo que había hecho por la mañana“ machen solle; diese Frage brachte ihn zum Umdenken."
+				}
+			},
+			{
+				"id": "b2-long-text-0007-3",
+				"stem": "¿Cómo son ahora las tareas en su clase?",
+				"choices": [
+					"Diarias, aunque bastante más cortas que antes.",
+					"Breves y relacionadas con la vida diaria de los niños.",
+					"Basadas sobre todo en los ejercicios del libro de texto."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "There is homework only “dos días por semana”, never longer than twenty minutes, with tasks like measuring the kitchen or cooking a recipe.",
+					"de": "Hausaufgaben gibt es nur „dos días por semana“, nie länger als zwanzig Minuten, mit Aufgaben wie Küche ausmessen oder ein Rezept kochen."
+				}
+			},
+			{
+				"id": "b2-long-text-0007-4",
+				"stem": "¿Qué ha cambiado desde que aplica este sistema?",
+				"choices": [
+					"Sus alumnos han sacado notas mucho mejores en matemáticas que antes.",
+					"Las familias se quejan más porque les falta tiempo.",
+					"Sus alumnos explican mejor lo que han hecho delante de los demás."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "What clearly improved is “la expresión oral”. Maths marks only “no han bajado”, and the families who complained now enjoy the time together.",
+					"de": "Deutlich besser geworden ist „la expresión oral“. Die Mathenoten „no han bajado“ nur, und die Familien, die sich beschwerten, genießen jetzt die gemeinsame Zeit."
+				}
+			},
+			{
+				"id": "b2-long-text-0007-5",
+				"stem": "¿Qué hace el colegio por los niños que no tienen ayuda en casa?",
+				"choices": [
+					"Les permite saltarse las tareas que hay que hacer con alguien de la familia.",
+					"Les ofrece un lugar por la tarde con un profesor a su disposición.",
+					"Les prepara fichas que pueden resolver sin nadie al lado."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The school opens the library “de cuatro a seis” and there is always a teacher there.",
+					"de": "Die Schule öffnet die Bibliothek „de cuatro a seis“, und dort ist immer eine Lehrkraft da."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0008",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Huertos urbanos municipales de Puertollano: normas de uso\n\nEl Ayuntamiento de Puertollano pone a disposición de los vecinos 48 parcelas de cultivo junto al parque del Pilar. Cada parcela mide 30 metros cuadrados y cuenta con una toma de agua propia. Estas normas se aplican a todas las personas usuarias desde el 1 de marzo de 2026.\n\n¿Quién puede solicitar una parcela?\nCualquier persona mayor de edad empadronada en Puertollano que no tenga ya un huerto propio ni un terreno agrícola. Solo se concede una parcela por domicilio. Seis parcelas, las más cercanas a la entrada y con caminos más anchos, están reservadas a personas con movilidad reducida. Otras cuatro se destinan a los colegios del municipio, que las trabajan con sus alumnos durante el curso.\n\nDuración y cuota\nLa parcela se concede por dos años y puede renovarse una sola vez. Después, la persona usuaria deberá dejarla para que otros vecinos tengan la oportunidad de cultivar, aunque podrá presentar una nueva solicitud pasados dos años. La cuota es de 40 euros al año e incluye el agua. Las personas jubiladas y las desempleadas pagan la mitad.\n\nQué se puede cultivar\nHortalizas, verduras, plantas aromáticas y flores. No se permite plantar árboles ni construir casetas, invernaderos o vallas, aunque se pueden usar túneles de plástico bajos para proteger los cultivos en invierno. Los productos son para consumo propio y está prohibido venderlos. Sí se pueden regalar o intercambiar con otros usuarios.\n\nAgua y abonos\nEl riego se hará por goteo o con regadera; no se permiten las mangueras. Entre junio y septiembre solo se podrá regar antes de las diez de la mañana o después de las siete de la tarde. Únicamente se pueden usar abonos y productos naturales: en la caseta común hay una lista de los permitidos y un contenedor de compost que todos pueden usar.\n\nHorario y acceso\nEl recinto abre todos los días de 8:00 a 21:00 de abril a septiembre y de 9:00 a 18:00 el resto del año. Cada usuario recibe una llave de la puerta principal, que no puede prestar a nadie. Los familiares pueden acompañar a la persona usuaria, pero no entrar solos.\n\nCuidado de la parcela\nLa parcela debe estar cultivada y limpia. Si durante más de dos meses seguidos se encuentra abandonada sin una causa justificada, el ayuntamiento enviará un aviso, y si en quince días no hay cambios, la parcela pasará a la siguiente persona de la lista de espera. Quien vaya a estar fuera durante una temporada puede pedir a otro usuario que se encargue de su huerto, siempre que lo comunique antes en la oficina municipal.\n\nMás información en la Concejalía de Medio Ambiente, de lunes a viernes de 9:00 a 14:00."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0008-1",
+				"stem": "¿Quién no puede solicitar una parcela?",
+				"choices": [
+					"Una persona que ya dispone de tierra para cultivar.",
+					"Una persona jubilada o que se ha quedado sin trabajo.",
+					"Una persona que tiene dificultades para moverse."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Applicants must not already have “un huerto propio ni un terreno agrícola”. Pensioners and the unemployed pay half, and six plots are kept for people with reduced mobility.",
+					"de": "Bewerber dürfen nicht schon „un huerto propio ni un terreno agrícola“ haben. Rentner und Arbeitslose zahlen die Hälfte, und sechs Parzellen sind für Menschen mit eingeschränkter Mobilität reserviert."
+				}
+			},
+			{
+				"id": "b2-long-text-0008-2",
+				"stem": "¿Qué ocurre después de renovar la parcela una vez?",
+				"choices": [
+					"Se puede seguir con ella dos años más si se paga solamente la mitad de la cuota.",
+					"La parcela pasa a uno de los colegios del municipio.",
+					"Al terminar ese periodo, hay que esperar antes de volver a pedir una."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "A plot can be renewed “una sola vez”; then the user must give it up and may apply again only “pasados dos años”.",
+					"de": "Eine Parzelle kann „una sola vez“ verlängert werden; danach muss man sie abgeben und darf sich erst „pasados dos años“ wieder bewerben."
+				}
+			},
+			{
+				"id": "b2-long-text-0008-3",
+				"stem": "¿Qué está permitido hacer con lo que se cultiva?",
+				"choices": [
+					"Venderlo a los vecinos en el mercado del barrio.",
+					"Compartirlo con otras personas que tienen huerto allí.",
+					"Dejarlo en la caseta común para quien lo quiera."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Selling is forbidden, but the produce may be given away or swapped: “se pueden regalar o intercambiar con otros usuarios”. The shed holds the compost bin and a list of products.",
+					"de": "Verkaufen ist verboten, aber man darf die Ernte „regalar o intercambiar con otros usuarios“. In der Hütte stehen der Kompost und eine Liste der Mittel."
+				}
+			},
+			{
+				"id": "b2-long-text-0008-4",
+				"stem": "¿Qué norma se aplica al riego en verano?",
+				"choices": [
+					"Hay que regar fuera de las horas de más calor.",
+					"Solo se puede usar manguera a última hora del día.",
+					"El agua se paga aparte durante esos meses."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "From June to September watering is allowed only “antes de las diez de la mañana o después de las siete de la tarde”. Hoses are never allowed, and the fee includes water.",
+					"de": "Von Juni bis September darf man nur „antes de las diez de la mañana o después de las siete de la tarde“ gießen. Schläuche sind nie erlaubt, und das Wasser ist in der Gebühr enthalten."
+				}
+			},
+			{
+				"id": "b2-long-text-0008-5",
+				"stem": "¿Qué debe hacer quien va a pasar una temporada fuera?",
+				"choices": [
+					"Dejar su llave a un familiar para que pueda ir a regar.",
+					"Devolver la parcela y volver a solicitarla en cuanto regrese del viaje.",
+					"Avisar en la oficina si otro usuario va a ocuparse de su huerto."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Another user may look after the plot “siempre que lo comunique antes en la oficina municipal”. The key may not be lent, and relatives cannot enter alone.",
+					"de": "Ein anderer Nutzer darf sich um die Parzelle kümmern, „siempre que lo comunique antes en la oficina municipal“. Den Schlüssel darf man nicht verleihen, und Angehörige dürfen nicht allein hinein."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0009",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Nunca es tarde para perderle el miedo al agua\n\nEn la piscina municipal de Avilés, los martes y jueves a las nueve de la noche, la calle más cercana a la pared está reservada para un grupo especial. Sus ocho alumnos tienen entre 35 y 71 años y comparten algo que muchos han ocultado durante décadas: no saben nadar. Según una encuesta del propio ayuntamiento, casi uno de cada diez adultos de la ciudad reconoce que no es capaz de mantenerse a flote.\n\nEl curso nació hace tres años por iniciativa de Arantxa Urrutia, monitora de natación desde hace dos décadas. «Cada verano se me acercaban padres y madres que traían a sus hijos a clase y, casi en voz baja, me preguntaban si había algo para ellos», cuenta. Decidió entonces organizar un grupo a una hora en la que la piscina estuviera casi vacía. «La vergüenza es el primer obstáculo. Muchos no se atreven a apuntarse si creen que les va a ver todo el mundo».\n\nLas clases no se parecen a las de los niños. Durante las primeras semanas apenas se nada: los alumnos aprenden a meter la cara en el agua, a respirar con calma y a confiar en que el cuerpo flota. «Un adulto piensa demasiado. Un niño se tira al agua y ya está; un adulto necesita entender lo que está pasando antes de soltarse del borde», explica Urrutia. Por eso dedica parte de cada sesión a hablar de lo que sienten, y cada alumno avanza a su propio ritmo, sin compararse con los demás.\n\nLin Hao, farmacéutico de 47 años, llegó a Avilés desde Wenzhou cuando tenía veinte. En su ciudad natal nunca tuvo la oportunidad de aprender y, con los años, el asunto se convirtió en un pequeño secreto. «En la playa siempre ponía excusas: que el agua estaba fría, que me dolía la espalda… Mis hijos creían que simplemente no me gustaba el mar», cuenta riéndose. Lo que le decidió fue un viaje en barco con su familia: «Me pasé las dos horas agarrado a la barandilla. Pensé que no quería seguir viviendo así».\n\nDespués de un año de clases, Lin ya es capaz de nadar veinticinco metros seguidos. No es una marca para presumir, reconoce, pero para él significa mucho. Este verano, por primera vez, se bañó con sus hijos más allá de donde hacía pie.\n\nEl ayuntamiento ha decidido ampliar el programa: a partir de enero habrá un segundo grupo los sábados por la mañana. Urrutia lo celebra, aunque pide a los nuevos alumnos que tengan paciencia. «Lo que se tarda treinta años en temer no se olvida en dos semanas. Pero se olvida», asegura."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0009-1",
+				"stem": "¿Por qué se eligió ese horario para el curso?",
+				"choices": [
+					"Porque es cuando la mayoría de los alumnos sale del trabajo.",
+					"Porque entonces apenas hay gente en la piscina.",
+					"Porque coincide con las clases de los niños."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Urrutia chose a time when the pool “estuviera casi vacía”, because shame keeps many adults from signing up.",
+					"de": "Urrutia wählte eine Uhrzeit, zu der das Bad „estuviera casi vacía“, weil Scham viele Erwachsene von der Anmeldung abhält."
+				}
+			},
+			{
+				"id": "b2-long-text-0009-2",
+				"stem": "Según Urrutia, ¿en qué se diferencian los adultos de los niños?",
+				"choices": [
+					"Aprenden más deprisa porque piensan mucho más.",
+					"Se cansan antes y prefieren que las sesiones sean más cortas.",
+					"Necesitan comprender lo que ocurre antes de atreverse."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She says an adult “necesita entender lo que está pasando antes de soltarse del borde”, while a child just jumps in.",
+					"de": "Sie sagt, ein Erwachsener „necesita entender lo que está pasando antes de soltarse del borde“, während ein Kind einfach hineinspringt."
+				}
+			},
+			{
+				"id": "b2-long-text-0009-3",
+				"stem": "¿Por qué no se bañaba Lin en la playa?",
+				"choices": [
+					"No quería que se supiera que no había aprendido a nadar.",
+					"El agua fría de la playa le provocaba dolores de espalda.",
+					"Desde pequeño le desagradaba el mar."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Not being able to swim had become “un pequeño secreto”; the cold water and his back were only “excusas”.",
+					"de": "Nicht schwimmen zu können war „un pequeño secreto“ geworden; das kalte Wasser und der Rücken waren nur „excusas“."
+				}
+			},
+			{
+				"id": "b2-long-text-0009-4",
+				"stem": "¿Qué llevó a Lin a apuntarse al curso?",
+				"choices": [
+					"Que sus hijos descubrieran por fin su secreto.",
+					"Lo mal que lo pasó durante una excursión en barco.",
+					"Un consejo que le dio la monitora un día en la piscina."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "What decided him was “un viaje en barco”, which he spent holding on to the railing. His children only thought he disliked the sea.",
+					"de": "Den Ausschlag gab „un viaje en barco“, bei dem er sich die ganze Zeit an der Reling festhielt. Seine Kinder dachten nur, er möge das Meer nicht."
+				}
+			},
+			{
+				"id": "b2-long-text-0009-5",
+				"stem": "¿Qué quiere decir Urrutia con su última frase?",
+				"choices": [
+					"Superar el miedo lleva tiempo, pero se consigue.",
+					"El miedo de los adultos nunca se va del todo.",
+					"Con dos semanas basta para aprender lo básico."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A fear built up over thirty years “no se olvida en dos semanas. Pero se olvida”: it takes patience, but it works.",
+					"de": "Eine Angst aus dreißig Jahren „no se olvida en dos semanas. Pero se olvida“: Es braucht Geduld, aber es gelingt."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0010",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Marcelo Ibarra, localizador de videojuegos: «Mi trabajo consiste en que no se note que existo»\n\nMarcelo Ibarra nació en Mendoza (Argentina) hace 39 años y vive en Manresa desde 2014. Trabaja desde casa adaptando videojuegos del inglés y del japonés al español. En diez años ha participado en más de cuarenta títulos, desde juegos para el móvil hasta grandes aventuras con cientos de personajes.\n\n—¿Qué diferencia hay entre traducir y localizar?\n—Traducir es pasar un texto de una lengua a otra. Localizar es conseguir que el jugador sienta que el juego se hizo para él. Eso incluye los chistes, los nombres de los personajes, las referencias culturales y hasta el tamaño de las letras en pantalla. Si un personaje hace un juego de palabras en inglés que no funciona en español, tengo que inventar otro que provoque la misma reacción, aunque no se parezca en nada al original.\n\n—¿Cuál es la parte más difícil?\n—Trabajar a ciegas. Muchas veces recibo miles de frases en una hoja de cálculo, sin imágenes y sin saber quién habla ni en qué situación. Una palabra como «fire» puede ser una orden para disparar o el nombre de un hechizo. Si me equivoco, el error aparece luego delante de millones de jugadores. Por eso siempre pido acceso a una versión de prueba, aunque no siempre me la dan.\n\n—Usted es argentino. ¿Le costó escribir para el público de España?\n—Al principio, muchísimo. Los clientes me pedían español de España y yo creía que bastaba con usar «vosotros» en vez de «ustedes». Un revisor me devolvió mi primer encargo lleno de notas: palabras que aquí suenan raras, expresiones que nadie usa… Me sentó fatal, pero tenía razón. Desde entonces leo mucho, veo series españolas y, sobre todo, escucho cómo hablan mis vecinos en el bar.\n\n—¿Los jugadores valoran su trabajo?\n—Solo cuando algo sale mal. Una buena localización es invisible: si nadie habla de ella, es que ha funcionado. Pero cuando hay un error gracioso, circula por las redes en cuestión de horas. Hace años se me escapó una frase sin traducir en un menú y todavía hay gente que me la recuerda.\n\n—¿Le preocupa que las máquinas le quiten el trabajo?\n—Me preocupa más que los plazos sean cada vez más cortos. Hay empresas que quieren que un juego de doscientas mil palabras esté listo en un mes, y eso es imposible hacerlo bien. Las herramientas ayudan con lo repetitivo, pero no saben si un chiste tiene gracia.\n\n—¿Qué consejo daría a quien quiera dedicarse a esto?\n—Que juegue mucho, claro, pero que lea todavía más. Un localizador no necesita ser un experto en videojuegos; necesita escribir bien en su propia lengua. Eso es lo que más se nota."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0010-1",
+				"stem": "Según Marcelo, localizar un juego significa…",
+				"choices": [
+					"traducir cada frase lo más cerca posible del texto original.",
+					"cambiar solo los nombres de los personajes y el tamaño de las letras.",
+					"adaptarlo para que el jugador lo sienta como algo hecho para él."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Localising means making the player feel “que el juego se hizo para él”; a pun may be replaced by one that looks nothing like the original.",
+					"de": "Lokalisieren heißt, dass der Spieler das Gefühl hat, „que el juego se hizo para él“; ein Wortspiel darf durch ein ganz anderes ersetzt werden."
+				}
+			},
+			{
+				"id": "b2-long-text-0010-2",
+				"stem": "¿Qué es lo que más le complica el trabajo?",
+				"choices": [
+					"Recibir textos sin saber en qué situación aparecen.",
+					"Tener que traducir del inglés y del japonés a la vez.",
+					"Probar él mismo todas las versiones de cada juego."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The hardest part is “trabajar a ciegas”: thousands of lines without images, not knowing who speaks or when. He asks for a test version but often does not get one.",
+					"de": "Am schwierigsten ist „trabajar a ciegas“: Tausende Sätze ohne Bilder, ohne zu wissen, wer spricht. Eine Testversion bekommt er oft gar nicht."
+				}
+			},
+			{
+				"id": "b2-long-text-0010-3",
+				"stem": "¿Qué pasó con su primer encargo para España?",
+				"choices": [
+					"El cliente lo rechazó por usar «ustedes» en lugar de «vosotros».",
+					"Le hicieron muchas correcciones que, al final, aceptó.",
+					"Sus vecinos le ayudaron a cambiar las expresiones extrañas."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A reviewer sent it back “lleno de notas”; he was upset, “pero tenía razón”. Listening to his neighbours came later.",
+					"de": "Ein Korrektor schickte es „lleno de notas“ zurück; er ärgerte sich, „pero tenía razón“. Den Nachbarn zuzuhören kam erst später."
+				}
+			},
+			{
+				"id": "b2-long-text-0010-4",
+				"stem": "¿Cuándo se fijan los jugadores en su trabajo, según él?",
+				"choices": [
+					"Cuando un chiste les hace gracia.",
+					"Cuando el juego tiene mucho texto.",
+					"Cuando descubren algún fallo."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Players value it “solo cuando algo sale mal”; a good localisation is invisible, but a funny error spreads within hours.",
+					"de": "Spieler bemerken sie „solo cuando algo sale mal“; eine gute Lokalisierung ist unsichtbar, ein lustiger Fehler verbreitet sich in Stunden."
+				}
+			},
+			{
+				"id": "b2-long-text-0010-5",
+				"stem": "¿Qué le preocupa más del futuro de su profesión?",
+				"choices": [
+					"Que las máquinas acaben escribiendo chistes mejores que los suyos.",
+					"Que se exija terminar trabajos enormes en muy poco tiempo.",
+					"Que cada vez se publiquen menos juegos con mucho texto."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He worries more “que los plazos sean cada vez más cortos”, such as 200,000 words in a month, than about machines.",
+					"de": "Mehr als die Maschinen beunruhigt ihn, „que los plazos sean cada vez más cortos“, etwa 200 000 Wörter in einem Monat."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0011",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Una biblioteca donde se prestan semillas\n\nEn la biblioteca municipal de Écija, al lado de las estanterías de novelas, hay un mueble antiguo de madera con sesenta cajoncitos. En lugar de fichas, contiene sobres de papel con semillas de tomate, pimiento, calabaza, judía o melón. Desde hace dos años, cualquier persona con carné de la biblioteca puede llevarse hasta cinco sobres al mes, igual que se lleva un libro. Solo hay una condición: al final de la temporada, tiene que devolver semillas de las plantas que ha cultivado.\n\nEl proyecto fue idea de Saúl Valcárcel, bibliotecario y aficionado a la huerta desde niño. «Mi abuelo guardaba cada año las semillas de sus mejores tomates en un tarro de cristal. Un día me di cuenta de que ya casi nadie en el pueblo lo hacía y de que muchas variedades de la comarca estaban a punto de perderse», explica. Las semillas que se compran en las tiendas, añade, suelen ser de unas pocas variedades comerciales, pensadas para producir mucho, pero no siempre adaptadas al calor del valle del Genil.\n\nAl principio, la colección se formó con donaciones de hortelanos mayores de la zona, que llegaban a la biblioteca con bolsas de semillas y, sobre todo, con historias. Valcárcel decidió grabarlas: hoy cada sobre lleva un código que permite escuchar en el móvil a la persona que donó la variedad contando de dónde viene y cómo se cultiva. «Para mí, esa parte es tan importante como las semillas. Una variedad sin su historia es solo un nombre», dice.\n\nEl sistema funciona mejor de lo esperado, aunque no sin problemas. Aproximadamente la mitad de los usuarios devuelve semillas, lo que permite mantener la colección, pero no aumentarla tanto como les gustaría. Además, algunas semillas devueltas no son puras, porque las plantas se han cruzado con otras en el huerto. Para evitarlo, la biblioteca organiza cada primavera un taller gratuito en el que se enseña a separar las variedades y a guardar bien las semillas.\n\nEntre los usuarios más fieles está Rafaela Montilla, profesora jubilada que cultiva un pequeño huerto detrás de su casa. Lo que más le gusta, dice, no es ahorrar dinero, ya que las semillas son baratas, sino sentir que forma parte de algo. «Este año he devuelto semillas de un melón que me dio una vecina de noventa años. Me hace ilusión pensar que el año que viene lo plantará alguien a quien no conozco».\n\nLa iniciativa ha llamado la atención de otras bibliotecas de la provincia, y tres de ellas ya han pedido consejo para crear la suya. Valcárcel está dispuesto a ayudar, pero insiste en una idea: cada biblioteca debe trabajar con las variedades de su propia comarca."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0011-1",
+				"stem": "¿Qué tienen que hacer quienes se llevan semillas?",
+				"choices": [
+					"Pagar una pequeña cantidad por cada sobre que se llevan.",
+					"Entregar más adelante semillas de lo que han cultivado.",
+					"Devolver los sobres al cabo de un mes, como los libros."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The only condition is that “al final de la temporada, tiene que devolver semillas de las plantas que ha cultivado”. Five packets a month is only the limit.",
+					"de": "Die einzige Bedingung: „al final de la temporada, tiene que devolver semillas de las plantas que ha cultivado“. Fünf Tütchen im Monat sind nur die Höchstzahl."
+				}
+			},
+			{
+				"id": "b2-long-text-0011-2",
+				"stem": "¿Por qué empezó Saúl el proyecto?",
+				"choices": [
+					"Quería evitar que desaparecieran variedades de la zona.",
+					"Las semillas de las tiendas le parecían demasiado caras.",
+					"Su abuelo le pidió que conservara su tarro de semillas."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He noticed that many local varieties “estaban a punto de perderse”. The text says shop seeds are not adapted to the heat, not that they are expensive.",
+					"de": "Er bemerkte, dass viele Sorten der Gegend „estaban a punto de perderse“. Über Ladensaatgut heißt es, es sei nicht an die Hitze angepasst, nicht, es sei teuer."
+				}
+			},
+			{
+				"id": "b2-long-text-0011-3",
+				"stem": "¿Qué tiene de especial cada sobre?",
+				"choices": [
+					"Lleva escrito a mano el nombre de un hortelano de la comarca.",
+					"Contiene semillas de varias plantas distintas a la vez.",
+					"Permite oír de dónde procede la planta y cómo cultivarla."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Each packet has a code to listen on the phone to the donor “contando de dónde viene y cómo se cultiva”.",
+					"de": "Jedes Tütchen hat einen Code, mit dem man auf dem Handy den Spender hört, „contando de dónde viene y cómo se cultiva“."
+				}
+			},
+			{
+				"id": "b2-long-text-0011-4",
+				"stem": "¿Qué problema tiene la biblioteca de semillas?",
+				"choices": [
+					"Casi ninguno de los usuarios devuelve semillas al terminar la temporada.",
+					"Parte de lo que se devuelve está mezclado con otras variedades.",
+					"El taller de primavera apenas tiene participantes."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Some returned seeds “no son puras” because plants crossed in the garden. About half of the users do return seeds.",
+					"de": "Manche zurückgegebenen Samen „no son puras“, weil sich die Pflanzen gekreuzt haben. Etwa die Hälfte der Nutzer gibt Samen zurück."
+				}
+			},
+			{
+				"id": "b2-long-text-0011-5",
+				"stem": "¿Qué es lo que más valora Rafaela?",
+				"choices": [
+					"Gastar menos dinero en el pequeño huerto de su casa.",
+					"Conocer a quienes plantan sus semillas.",
+					"Sentirse parte de una cadena entre personas."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "What she likes is not saving money but “sentir que forma parte de algo”; she is pleased that someone she does not know will plant her melon.",
+					"de": "Ihr gefällt nicht das Sparen, sondern „sentir que forma parte de algo“; sie freut sich, dass jemand, den sie nicht kennt, ihre Melone pflanzt."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0012",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Turismo bajo las estrellas\n\nHace diez años, pocos fuera de Aragón habrían sabido situar en un mapa la sierra de Javalambre, en el sur de la provincia de Teruel. Hoy, cada fin de semana despejado, decenas de coches suben por sus carreteras al anochecer. Sus ocupantes no buscan restaurantes ni monumentos, sino algo cada vez más difícil de encontrar en Europa: un cielo verdaderamente oscuro.\n\nLa zona tiene una de las menores contaminaciones lumínicas de la península, gracias a la poca población y a la altitud. Aprovechando esa ventaja, varios pueblos han cambiado el alumbrado público por farolas que iluminan solo hacia el suelo y con una luz más cálida. Beñat Altuna, un guía donostiarra que se instaló aquí hace seis años, recuerda que el cambio no fue sencillo. «Algunos vecinos mayores pensaban que menos luz significaba menos seguridad. Hubo que explicar en cada pueblo que no se trataba de apagar las calles, sino de no iluminar el cielo».\n\nAltuna organiza rutas nocturnas para grupos pequeños. Empiezan con una caminata de media hora hasta un mirador, donde los participantes se tumban en esterillas mientras él va señalando constelaciones con un puntero láser. Después, con un telescopio, enseña planetas y galaxias lejanas. «Lo que más impresiona no es lo que se ve por el telescopio, sino el cielo a simple vista. La mayoría de la gente que vive en ciudades nunca ha visto la Vía Láctea», explica.\n\nEl turismo astronómico ha dado un respiro a la economía local. Las casas rurales tienen clientes también en invierno, cuando las noches son más largas, y un antiguo granero de uno de los pueblos se ha convertido en un pequeño centro de interpretación. Aun así, Altuna advierte de que esta actividad depende de algo frágil. «Basta con que se instale una nave industrial con focos potentes para que perdamos parte del cielo. Por eso pedimos que las nuevas construcciones cumplan unas normas de iluminación».\n\nPara quien quiera vivir la experiencia, el guía da algunos consejos. El primero, consultar el calendario lunar: con luna llena, muchas estrellas desaparecen. El segundo, llevar ropa de abrigo incluso en agosto, porque a más de 1.500 metros de altitud la temperatura baja mucho por la noche. Y el tercero, el que más cuesta: no mirar el móvil. «Los ojos tardan unos veinte minutos en adaptarse a la oscuridad. Si miras la pantalla un segundo, vuelves a empezar».\n\nAltuna reconoce que no todos los visitantes se van satisfechos. A veces las nubes aparecen sin avisar y el grupo regresa sin haber visto nada. En esos casos, él ofrece repetir la ruta otra noche sin coste. «El cielo no se puede programar», dice. «Y quizá eso es parte de lo que lo hace tan especial»."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0012-1",
+				"stem": "¿Qué buscan los visitantes que suben a la sierra?",
+				"choices": [
+					"Un lugar desde el que se vea bien el cielo de noche.",
+					"Los restaurantes y monumentos de los pueblos de Teruel.",
+					"Carreteras tranquilas para conducir al atardecer."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "They are not looking for restaurants or monuments but for “un cielo verdaderamente oscuro”.",
+					"de": "Sie suchen keine Restaurants oder Denkmäler, sondern „un cielo verdaderamente oscuro“."
+				}
+			},
+			{
+				"id": "b2-long-text-0012-2",
+				"stem": "¿Qué preocupaba a algunos vecinos del nuevo alumbrado?",
+				"choices": [
+					"Que las farolas nuevas costaran demasiado dinero al pueblo.",
+					"Que la luz más cálida molestara por la noche.",
+					"Que las calles fueran menos seguras con menos luz."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Some older residents thought “menos luz significaba menos seguridad”. Nothing is said about the cost.",
+					"de": "Einige ältere Bewohner meinten, „menos luz significaba menos seguridad“. Von den Kosten ist nicht die Rede."
+				}
+			},
+			{
+				"id": "b2-long-text-0012-3",
+				"stem": "Según Altuna, ¿qué impresiona más a los participantes?",
+				"choices": [
+					"Las galaxias que muestra el telescopio.",
+					"Lo que pueden ver sin ningún aparato.",
+					"La caminata hasta el mirador de noche."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He says the most impressive thing is “el cielo a simple vista”, not what the telescope shows.",
+					"de": "Er sagt, am meisten beeindrucke „el cielo a simple vista“, nicht das, was man im Teleskop sieht."
+				}
+			},
+			{
+				"id": "b2-long-text-0012-4",
+				"stem": "¿Por qué dice Altuna que esta actividad es frágil?",
+				"choices": [
+					"Una sola instalación muy iluminada puede estropearla.",
+					"Las casas rurales solo tienen clientes en invierno.",
+					"Cada vez hay menos guías dispuestos a trabajar de noche."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Basta con que se instale una nave industrial con focos potentes” for part of the sky to be lost. Rural houses now have guests in winter too.",
+					"de": "„Basta con que se instale una nave industrial con focos potentes“, und ein Teil des Himmels geht verloren. Die Landhäuser haben jetzt auch im Winter Gäste."
+				}
+			},
+			{
+				"id": "b2-long-text-0012-5",
+				"stem": "¿Qué hace Altuna si las nubes no dejan ver el cielo?",
+				"choices": [
+					"Devuelve el dinero a todos los participantes.",
+					"Propone al grupo volver otra noche sin pagar.",
+					"Enseña fotos del cielo en el centro de interpretación."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He offers “repetir la ruta otra noche sin coste”; no refund is mentioned.",
+					"de": "Er bietet an, „repetir la ruta otra noche sin coste“; von einer Rückerstattung ist keine Rede."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0013",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Campo de trabajo arqueológico «El Castillejo» (Sigüenza, Guadalajara) – verano de 2026\nInformación y condiciones para voluntarios\n\n¿En qué consiste?\nEl yacimiento de El Castillejo conserva los restos de un poblado de hace más de dos mil años. Desde 2019, un equipo de la universidad excava cada verano una parte del recinto con la ayuda de voluntarios. No se necesitan conocimientos previos: el primer día habrá una formación sobre técnicas de excavación, seguridad y manejo de los objetos encontrados.\n\nTurnos y horario\nHay dos turnos de catorce días: del 13 al 26 de julio y del 3 al 16 de agosto. Se trabaja de lunes a viernes de 7:00 a 13:30, para evitar las horas de más calor, con una pausa de media hora a las diez. Por la tarde, tres días por semana, se lava y se clasifica el material en el laboratorio del pueblo, de 17:00 a 19:00. Los fines de semana son libres, aunque la organización propone excursiones opcionales.\n\nRequisitos\nPueden participar personas de entre 18 y 35 años con buena salud. Se pide un compromiso: quedarse el turno completo. Quien abandone el campo antes de tiempo sin una causa justificada no podrá inscribirse en ediciones futuras. No es necesario hablar español con soltura, pero sí entenderlo a nivel intermedio, ya que las explicaciones se dan solo en esta lengua.\n\nAlojamiento y comida\nLos voluntarios se alojan en el antiguo colegio de Sigüenza, en habitaciones compartidas de cuatro a seis personas. Hay que traer saco de dormir y toalla. Las comidas se hacen en el comedor del albergue; quien siga una dieta especial debe indicarlo en la inscripción. La cuota, de 120 euros por turno, cubre alojamiento, comida, seguro y transporte diario al yacimiento, pero no el viaje hasta Sigüenza.\n\nQué está prohibido\nTodos los objetos encontrados forman parte del patrimonio público y se entregan el mismo día al responsable del sector. Está prohibido llevarse cualquier pieza, por pequeña que sea, y también publicar en redes sociales fotos de los hallazgos antes de que el equipo los haya estudiado. Sí se pueden compartir imágenes del trabajo diario y del paisaje.\n\nCómo inscribirse\nEl plazo se abre el lunes 4 de mayo y termina el domingo 31 de mayo. Junto con el formulario hay que enviar una breve carta, de una página como máximo, explicando por qué se quiere participar. Como hay más solicitudes que plazas, el coordinador, Neftalí Prieto, selecciona a los participantes intentando formar grupos variados en edad, origen y estudios; haber participado en otras ediciones no da prioridad. Las personas seleccionadas recibirán un correo antes del viernes 12 de junio.\n\nAl final del turno, cada voluntario recibe un certificado de 60 horas que algunas universidades reconocen como créditos."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0013-1",
+				"stem": "¿Qué hace falta saber para participar?",
+				"choices": [
+					"Técnicas de excavación aprendidas antes en algún curso universitario.",
+					"Hablar español con soltura, porque todo se explica en él.",
+					"Nada de arqueología, ya que se enseña lo básico al empezar."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“No se necesitan conocimientos previos”: there is training on the first day. Spanish must be understood at an intermediate level, not spoken fluently.",
+					"de": "„No se necesitan conocimientos previos“: Am ersten Tag gibt es eine Einführung. Spanisch muss man auf mittlerem Niveau verstehen, nicht fließend sprechen."
+				}
+			},
+			{
+				"id": "b2-long-text-0013-2",
+				"stem": "¿Por qué se trabaja en el yacimiento solo por la mañana?",
+				"choices": [
+					"Para no estar al aire libre cuando más calor hace.",
+					"Porque las tardes se dedican a hacer excursiones.",
+					"Porque el laboratorio solo abre por la mañana."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The site hours are chosen “para evitar las horas de más calor”. The laboratory work is in the afternoon, and excursions are at weekends.",
+					"de": "Die Arbeitszeit ist so gewählt, „para evitar las horas de más calor“. Im Labor arbeitet man nachmittags, Ausflüge gibt es am Wochenende."
+				}
+			},
+			{
+				"id": "b2-long-text-0013-3",
+				"stem": "¿Qué le ocurre a quien deja el campo antes de tiempo sin un buen motivo?",
+				"choices": [
+					"Tendrá que pagar otra vez la cuota completa del turno.",
+					"No le aceptarán en los campos de próximos años.",
+					"Perderá el derecho a viajar gratis a Sigüenza."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Whoever leaves early without good reason “no podrá inscribirse en ediciones futuras”. The trip to Sigüenza is never included.",
+					"de": "Wer ohne guten Grund früher abreist, „no podrá inscribirse en ediciones futuras“. Die Anreise nach Sigüenza ist ohnehin nie inbegriffen."
+				}
+			},
+			{
+				"id": "b2-long-text-0013-4",
+				"stem": "¿Qué pueden publicar los voluntarios en las redes sociales?",
+				"choices": [
+					"Imágenes de sus tareas diarias y del entorno.",
+					"Fotos de las piezas el mismo día en que aparecen.",
+					"Fotos de los hallazgos, si son muy pequeños."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Photos of finds are not allowed before the team has studied them, but “Sí se pueden compartir imágenes del trabajo diario y del paisaje”.",
+					"de": "Fotos von Funden sind verboten, bevor das Team sie untersucht hat, aber „Sí se pueden compartir imágenes del trabajo diario y del paisaje“."
+				}
+			},
+			{
+				"id": "b2-long-text-0013-5",
+				"stem": "¿Cómo se elige a los participantes?",
+				"choices": [
+					"Tienen preferencia quienes ya han estado allí otros años.",
+					"Se procura que cada grupo sea lo más diverso posible.",
+					"Se aceptan por orden de llegada de las solicitudes."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The coordinator tries to form “grupos variados en edad, origen y estudios”; having taken part before “no da prioridad”.",
+					"de": "Der Koordinator bildet „grupos variados en edad, origen y estudios“; frühere Teilnahme „no da prioridad“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0014",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Comprar a granel: ¿moda pasajera o cambio de hábitos?\n\nCuando Zineb Haddouch abrió su tienda de productos a granel en el centro de Linares, en la primavera de 2021, más de un vecino entró a preguntarle si aquello era una tienda de ultramarinos de las de antes. Las estanterías están llenas de grandes recipientes de cristal con legumbres, arroz, pasta, frutos secos, especias, café o aceite, y los clientes se llevan solo la cantidad que necesitan, en sus propios botes o bolsas. «Una señora me dijo que así compraba su madre en los años sesenta. Tenía toda la razón: no he inventado nada», reconoce entre risas.\n\nLa tienda, que se llama La Alacena, es una de las más de mil que hay ya en España, según una asociación del sector. La mayoría nacieron en los últimos ocho años, impulsadas por la preocupación por los residuos de plástico. Sin embargo, Haddouch asegura que ese no es el motivo principal de sus clientes. «Muchos vienen porque así no tiran comida. Si una receta lleva cien gramos de lentejas rojas, compras cien gramos y no se te queda medio paquete olvidado en el armario durante dos años».\n\nEl precio es otra cuestión. Algunos productos, como las especias, salen bastante más baratos que envasados, porque no se paga el envase ni la marca. Otros, en cambio, cuestan algo más que en un supermercado grande, que compra cantidades enormes y puede negociar mejores condiciones. Haddouch lo explica sin rodeos a quien pregunta: «No quiero que nadie venga engañado. Aquí no siempre se ahorra, pero se paga exactamente lo que se consume».\n\nDespués de unos años de crecimiento rápido, el sector atraviesa un momento más difícil. Varias tiendas de la provincia han cerrado desde 2024, en parte porque los grandes supermercados han empezado a ofrecer sus propias secciones a granel. Haddouch no cree que eso sea necesariamente malo: «Si más gente se acostumbra a comprar así, mejor para todos. Pero un supermercado no te explica cómo se cocina el trigo sarraceno ni te deja probar tres tipos de café antes de elegir».\n\nPrecisamente en ese trato personal ve su futuro. Además de vender, organiza una vez al mes un taller de cocina con productos de la tienda y ha creado un sistema de pedidos por mensaje para personas mayores del barrio, a las que lleva la compra a casa los viernes. También ha empezado a trabajar con agricultores de la comarca, a los que compra directamente garbanzos y aceite.\n\nComprar a granel exige, eso sí, cierta organización. Hay que acordarse de llevar recipientes limpios y, al principio, calcular las cantidades resulta extraño. Para quien olvide los botes, La Alacena vende por un precio simbólico frascos de vidrio usados que los propios clientes han devuelto."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0014-1",
+				"stem": "¿Qué le comentó una clienta a Zineb?",
+				"choices": [
+					"Que su madre había tenido una tienda muy parecida.",
+					"Que la tienda le recordaba cómo se compraba antes.",
+					"Que la tienda debería vender también productos de limpieza."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The woman said that “así compraba su madre en los años sesenta”; her mother was a customer, not a shop owner.",
+					"de": "Die Frau sagte, „así compraba su madre en los años sesenta“; ihre Mutter kaufte so ein, sie hatte keinen Laden."
+				}
+			},
+			{
+				"id": "b2-long-text-0014-2",
+				"stem": "Según Zineb, ¿por qué compran a granel muchos de sus clientes?",
+				"choices": [
+					"Para no desperdiciar comida.",
+					"Para usar menos plástico en casa.",
+					"Para pagar siempre menos."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Plastic waste drove the sector, but “ese no es el motivo principal”: many come “porque así no tiran comida”.",
+					"de": "Plastikmüll hat die Branche angetrieben, aber „ese no es el motivo principal“: Viele kommen, „porque así no tiran comida“."
+				}
+			},
+			{
+				"id": "b2-long-text-0014-3",
+				"stem": "¿Qué dice Zineb sobre los precios de su tienda?",
+				"choices": [
+					"Todo sale más barato porque no se paga ni el envase ni la marca.",
+					"Sus precios son los mismos que en un supermercado.",
+					"Algunos productos cuestan más que en otros comercios."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Spices are cheaper, but other products “cuestan algo más que en un supermercado grande”; she says “no siempre se ahorra”.",
+					"de": "Gewürze sind billiger, andere Produkte „cuestan algo más que en un supermercado grande“; sie sagt, „no siempre se ahorra“."
+				}
+			},
+			{
+				"id": "b2-long-text-0014-4",
+				"stem": "¿Qué opina Zineb de que los supermercados vendan a granel?",
+				"choices": [
+					"Le parece bien, pero cree que su trato es distinto.",
+					"Teme que por eso tenga que cerrar su tienda muy pronto.",
+					"Cree que ellos lo hacen mejor y a mejor precio."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She says “mejor para todos” if more people buy this way, but a supermarket does not explain recipes or let you taste coffee.",
+					"de": "Sie sagt „mejor para todos“, wenn mehr Leute so einkaufen, aber ein Supermarkt erklärt keine Rezepte und lässt keinen Kaffee probieren."
+				}
+			},
+			{
+				"id": "b2-long-text-0014-5",
+				"stem": "¿Qué ofrece La Alacena a quien olvida sus recipientes?",
+				"choices": [
+					"Bolsas de papel sin ningún coste.",
+					"Frascos nuevos con el nombre de la tienda.",
+					"Botes usados por muy poco dinero."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "It sells “por un precio simbólico frascos de vidrio usados” returned by other customers.",
+					"de": "Sie verkauft „por un precio simbólico frascos de vidrio usados“, die andere Kunden zurückgebracht haben."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0015",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Jóvenes que quieren ser pastores\n\nEn una nave a las afueras de Anguiano, en la sierra de la Demanda (La Rioja), once alumnos escuchan con atención a un veterinario que explica cómo saber si una oveja va a tener corderos en los próximos días. Ninguno de ellos se crio en el campo. Hay una diseñadora gráfica de Miranda de Ebro, un antiguo camarero de Arnedo y una pareja que trabajaba en un banco en Madrid. Todos están matriculados en la escuela de pastores de la comarca, que este año celebra su quinta edición.\n\nEl curso dura cinco meses. Los dos primeros son teóricos: alimentación y salud de los animales, elaboración de queso, normas sanitarias y gestión de una pequeña empresa. Después, cada alumno pasa tres meses con un pastor veterano y comparte su ritmo de trabajo, que empieza antes del amanecer y no entiende de fines de semana. «Ese es el momento de la verdad», dice la directora, Ainara Castells. «Hay gente que tiene una imagen muy romántica del oficio: el monte, el silencio, la libertad. Todo eso existe, pero también el barro, el frío y los animales enfermos a las tres de la mañana».\n\nLa escuela surgió por una necesidad concreta. En los últimos veinte años, el número de rebaños de la sierra se ha reducido a menos de la mitad, y la edad media de los pastores supera los sesenta años. Con ellos no solo desaparece una forma de vida, sino también una función importante para el paisaje: el ganado que pasta en el monte mantiene limpios los prados y reduce el riesgo de incendios en verano.\n\nDe los cuarenta y tres alumnos que han terminado el curso desde 2022, diecisiete se dedican hoy a la ganadería. Castells considera que es un buen resultado. «No queremos convencer a nadie. Prefiero que alguien descubra aquí que esto no es para él antes de que se gaste sus ahorros en un rebaño», explica.\n\nEl mayor obstáculo para quienes deciden quedarse no es el trabajo, sino el acceso a la tierra y a la vivienda. Comprar animales es relativamente asequible, pero encontrar pastos y una casa en los pueblos resulta mucho más complicado. Por eso, la escuela colabora con varios ayuntamientos que ceden terrenos municipales y con pastores que se jubilan y prefieren alquilar su explotación a alguien formado antes que venderla.\n\nIbai y Graciela, la pareja que dejó el banco, tienen claro su plan: quieren criar cabras y vender el queso directamente en los mercados de la zona. Saben que ganarán menos dinero que antes. «Allí teníamos un buen sueldo, pero pasábamos el día pendientes de cosas que nunca veíamos», dice Graciela. «Aquí, por lo menos, sabré para qué me levanto»."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0015-1",
+				"stem": "¿Qué tienen en común los alumnos de la escuela?",
+				"choices": [
+					"Todos trabajaban antes en empresas de Madrid.",
+					"Todos han pasado su vida en pueblos de la sierra.",
+					"Ninguno de ellos creció en un entorno rural."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Ninguno de ellos se crio en el campo”: they come from design, bars and a bank. Only the couple worked in Madrid.",
+					"de": "„Ninguno de ellos se crio en el campo“: Sie kommen aus Design, Gastronomie und einer Bank. Nur das Paar arbeitete in Madrid."
+				}
+			},
+			{
+				"id": "b2-long-text-0015-2",
+				"stem": "Según la directora, ¿qué ocurre durante los meses con un pastor veterano?",
+				"choices": [
+					"Los alumnos conocen la parte más dura del oficio.",
+					"Los alumnos aprenden a hacer queso por primera vez.",
+					"Los alumnos tienen libres todos los fines de semana."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She calls it “el momento de la verdad”: besides the romantic side there are mud, cold and sick animals at night. Cheese-making is taught in the theory months.",
+					"de": "Sie nennt es „el momento de la verdad“: Neben der romantischen Seite gibt es Schlamm, Kälte und nachts kranke Tiere. Käsen lernt man in den Theoriemonaten."
+				}
+			},
+			{
+				"id": "b2-long-text-0015-3",
+				"stem": "Además de ser una forma de vida, el pastoreo…",
+				"choices": [
+					"atrae a muchos turistas a los pueblos de la sierra.",
+					"ayuda a cuidar el monte y a prevenir incendios.",
+					"es la principal fuente de empleo de la comarca."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Grazing animals keep the meadows clear and “reduce el riesgo de incendios en verano”. Tourism and jobs are not mentioned.",
+					"de": "Weidende Tiere halten die Wiesen frei und „reduce el riesgo de incendios en verano“. Tourismus und Arbeitsplätze werden nicht erwähnt."
+				}
+			},
+			{
+				"id": "b2-long-text-0015-4",
+				"stem": "¿Qué piensa Castells de que muchos alumnos no se hagan pastores?",
+				"choices": [
+					"Es mejor que lo descubran antes de invertir sus ahorros.",
+					"La escuela tendría que convencer a más alumnos.",
+					"Es un fracaso que la escuela quiere corregir en las próximas ediciones."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "She calls seventeen out of forty-three “un buen resultado” and prefers people to find out the job is not for them before spending their savings on a flock.",
+					"de": "Sie nennt siebzehn von dreiundvierzig „un buen resultado“ und will lieber, dass man es merkt, bevor man seine Ersparnisse in eine Herde steckt."
+				}
+			},
+			{
+				"id": "b2-long-text-0015-5",
+				"stem": "¿Qué resulta más difícil para quienes deciden quedarse?",
+				"choices": [
+					"Reunir el dinero necesario para comprar los animales.",
+					"Conseguir pastos y una casa en los pueblos.",
+					"Acostumbrarse al horario de este trabajo."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The biggest obstacle is “el acceso a la tierra y a la vivienda”; buying animals is “relativamente asequible”.",
+					"de": "Das größte Hindernis ist „el acceso a la tierra y a la vivienda“; Tiere zu kaufen ist „relativamente asequible“."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-long-text-0016",
+		"section": "reading",
+		"type": "long-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mi casa por la tuya: viajar intercambiando vivienda\n\nEl verano pasado, mientras una familia de Montreal dormía en su piso de Irún, Jone Etxabe y Ovidiu Marinescu pasaban tres semanas con sus dos hijos en una casa de madera junto a un lago de Quebec. No pagaron alojamiento ni firmaron ningún contrato de alquiler: simplemente intercambiaron sus viviendas. Es la séptima vez que lo hacen.\n\nEl intercambio de casas no es nuevo, pero ha crecido mucho en la última década gracias a las plataformas digitales, que ponen en contacto a familias de todo el mundo a cambio de una cuota anual. El funcionamiento es sencillo: cada familia publica fotos y una descripción de su casa, busca destinos que le interesen y escribe a quienes viven allí. Si las dos partes se ponen de acuerdo en las fechas, cada una se instala en la casa de la otra.\n\nPara Jone, el principal atractivo no es el ahorro, aunque reconoce que es importante. «Con dos niños, tres semanas de hotel en Canadá habrían sido impensables. Pero lo que de verdad nos gusta es vivir como la gente del lugar: comprar en el mercado del barrio, usar la bicicleta de la familia, recibir consejos de los vecinos». En Quebec, los vecinos de la casa les invitaron a una barbacoa el primer fin de semana. «Un turista normal nunca habría tenido esa experiencia».\n\nLa primera vez, admite, le costó dejar su piso a unos desconocidos. «Pasé una semana limpiando y vaciando armarios. Tenía miedo de que rompieran algo». Con el tiempo ha aprendido que la confianza se construye antes del viaje: intercambian muchos mensajes, hacen alguna videollamada y dejan por escrito cuestiones prácticas como el riego de las plantas, el uso del coche o qué hacer si se estropea algo. «En siete intercambios, lo peor que nos ha pasado es un vaso roto. Y nosotros también hemos roto alguno», bromea.\n\nNo todo son ventajas. Ovidiu señala que encontrar un intercambio lleva tiempo, sobre todo si se quiere viajar en agosto. Además, quien vive en una ciudad poco conocida lo tiene más difícil que quien tiene un piso en Barcelona o en Madrid. «Irún no es el destino soñado de mucha gente», reconoce. «Lo que nos funciona es explicar que estamos a diez minutos de Francia y a media hora de San Sebastián». Desde hace dos años también hacen intercambios no simultáneos: otra familia usa su casa cuando ellos están fuera por otro motivo, y ellos viajan a la suya otro año.\n\nLos expertos recomiendan revisar el seguro del hogar antes de dar el paso, ya que algunas pólizas no cubren los daños causados por personas que no viven en la casa. Para Jone y Ovidiu, sin embargo, el mayor riesgo es otro: «Que te acostumbres y ya no quieras viajar de otra manera»."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b2-long-text-0016-1",
+				"stem": "¿Dónde se alojaron Jone y Ovidiu el verano pasado?",
+				"choices": [
+					"En la casa de una familia que estaba en la suya.",
+					"En una casa alquilada a una familia de Montreal.",
+					"Con una familia canadiense, en su casa junto al lago."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "While a Montreal family slept in their flat, they stayed in that family’s house: “simplemente intercambiaron sus viviendas”, with no rental contract.",
+					"de": "Während eine Familie aus Montreal in ihrer Wohnung schlief, wohnten sie in deren Haus: „simplemente intercambiaron sus viviendas“, ohne Mietvertrag."
+				}
+			},
+			{
+				"id": "b2-long-text-0016-2",
+				"stem": "¿Qué es lo que más valora Jone de esta forma de viajar?",
+				"choices": [
+					"Ahorrarse lo que costaría pasar semanas en un hotel.",
+					"Conocer a otras familias que también viajan con niños.",
+					"Vivir el lugar casi como si fuera una vecina más."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Saving money matters, but “lo que de verdad nos gusta es vivir como la gente del lugar”.",
+					"de": "Das Sparen ist wichtig, aber „lo que de verdad nos gusta es vivir como la gente del lugar“."
+				}
+			},
+			{
+				"id": "b2-long-text-0016-3",
+				"stem": "¿Cómo ha aprendido Jone a confiar en las otras familias?",
+				"choices": [
+					"Vaciando todos los armarios antes de cada viaje.",
+					"Hablando mucho con ellas antes de cada intercambio.",
+					"Pidiendo a sus vecinos que vigilen el piso mientras están fuera."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She learned that “la confianza se construye antes del viaje”: messages, video calls and written arrangements. Emptying cupboards was what she did the first time.",
+					"de": "Sie hat gelernt: „la confianza se construye antes del viaje“ – Nachrichten, Videoanrufe, schriftliche Absprachen. Schränke leeren tat sie nur beim ersten Mal."
+				}
+			},
+			{
+				"id": "b2-long-text-0016-4",
+				"stem": "Según Ovidiu, ¿qué dificultad tienen ellos en particular?",
+				"choices": [
+					"Su ciudad interesa a menos gente que otras.",
+					"No pueden hacer intercambios en verano.",
+					"Sus hijos se cansan de estar tanto tiempo fuera."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He admits “Irún no es el destino soñado de mucha gente”, so they stress how close it is to France and San Sebastián. August is harder, not impossible.",
+					"de": "Er gibt zu: „Irún no es el destino soñado de mucha gente“; deshalb betonen sie die Nähe zu Frankreich und San Sebastián. Der August ist schwieriger, nicht unmöglich."
+				}
+			},
+			{
+				"id": "b2-long-text-0016-5",
+				"stem": "¿Qué recomiendan los expertos?",
+				"choices": [
+					"Evitar los intercambios en los que las familias no viajan a la vez.",
+					"Dejar siempre el coche fuera del intercambio.",
+					"Comprobar qué daños cubre el seguro de la vivienda."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Experts advise checking home insurance, because some policies “no cubren los daños causados por personas que no viven en la casa”.",
+					"de": "Experten raten, die Hausratversicherung zu prüfen, weil manche Policen „no cubren los daños causados por personas que no viven en la casa“."
+				}
+			}
+		]
+	}
+]

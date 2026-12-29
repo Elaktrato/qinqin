@@ -23,6 +23,8 @@ export interface DictionaryPrefs {
 	lookupHidden: Set<number>;
 	/** The language of each known dictionary's meanings (empty when the installed dictionaries are not known). */
 	glossLanguages: ReadonlyMap<number, string>;
+	/** Each known dictionary's place in the administrator's default order (1 first); unplaced ones are absent. */
+	defaultRanks?: ReadonlyMap<number, number>;
 	/**
 	 * The interface language when `order` is the default one (no stored order, the installed dictionaries known or
 	 * still loading): entrySenses then also ranks the dictionaries the installed list does not name by the senses' own
@@ -36,6 +38,11 @@ export interface GlossDictionary {
 	id: number;
 	/** The language of its meanings; absent reads as English. */
 	glossLanguage?: string;
+	/**
+	 * Its place in the administrator's default order (GET /api/dictionaries `defaultRank`, 1 first); absent or 0: the
+	 * administrator has not placed it.
+	 */
+	defaultRank?: number;
 }
 
 /** The installed dictionaries and the interface language: what the default order is made of. */
@@ -55,12 +62,18 @@ export function glossLanguageOf(dictionary: GlossDictionary): string {
 	return dictionary.glossLanguage?.trim() || 'en';
 }
 
+/** rankOf: a dictionary's place in the administrator's default order, 0 when it has none. */
+function rankOf(dictionary: GlossDictionary): number {
+	const r = dictionary.defaultRank;
+	return typeof r === 'number' && Number.isSafeInteger(r) && r > 0 ? r : 0;
+}
+
 /**
- * defaultDictionaryOrder: the order without a stored one: the ids of the dictionaries whose meanings are in
- * `language` (the interface language) first, then those in English, then the rest, each part in the given (server)
- * order. The server ranks so too (lexicon.PreferGlossLanguage), and so does Setup's default (defaultGlossChoice).
+ * glossOrder: the dictionaries whose meanings are in `language` first, then those in English, then the rest, each
+ * part in the given (server) order. The server ranks so too (lexicon.PreferGlossLanguage), and so does a meaning
+ * choice in Setup (meaningOrder).
  */
-export function defaultDictionaryOrder(dictionaries: readonly GlossDictionary[], language: string): number[] {
+export function glossOrder(dictionaries: readonly GlossDictionary[], language: string): number[] {
 	const rank = (d: GlossDictionary) => {
 		const gloss = glossLanguageOf(d);
 		if (sameLanguage(gloss, language)) return 0;
@@ -70,6 +83,26 @@ export function defaultDictionaryOrder(dictionaries: readonly GlossDictionary[],
 		.map((d, i) => ({ d, i }))
 		.sort((a, b) => rank(a.d) - rank(b.d) || a.i - b.i)
 		.map((x) => x.d.id);
+}
+
+/**
+ * defaultDictionaryOrder: the order without a stored one. The dictionaries the administrator placed in the server's
+ * default order (`defaultRank`) come first, in that order; the rest follow in `glossOrder` for `language` (the
+ * interface language). Without an administrator's order, that is glossOrder alone.
+ */
+export function defaultDictionaryOrder(dictionaries: readonly GlossDictionary[], language: string): number[] {
+	const placed = dictionaries
+		.filter((d) => rankOf(d) > 0)
+		.map((d, i) => ({ d, i }))
+		.sort((a, b) => rankOf(a.d) - rankOf(b.d) || a.i - b.i)
+		.map((x) => x.d.id);
+	return [
+		...placed,
+		...glossOrder(
+			dictionaries.filter((d) => rankOf(d) === 0),
+			language
+		)
+	];
 }
 
 function ids(raw: unknown): number[] {
@@ -106,7 +139,10 @@ export function dictionaryPrefs(ws: Workspace | null | undefined, view?: GlossVi
 		order,
 		names: names(s[DICTIONARY_NAMES_KEY]),
 		lookupHidden: new Set(ids(s[LOOKUP_HIDDEN_KEY])),
-		glossLanguages: new Map((view?.dictionaries ?? []).map((d) => [d.id, glossLanguageOf(d)]))
+		glossLanguages: new Map((view?.dictionaries ?? []).map((d) => [d.id, glossLanguageOf(d)])),
+		defaultRanks: new Map(
+			(view?.dictionaries ?? []).flatMap((d): [number, number][] => (rankOf(d) > 0 ? [[d.id, rankOf(d)]] : []))
+		)
 	};
 	if (byDefault) prefs.defaultLanguage = view.language;
 	return prefs;
@@ -214,7 +250,11 @@ function senseOrder(
 	prefs: DictionaryPrefs
 ): number[] {
 	if (prefs.defaultLanguage === undefined) return prefs.order;
-	const known: GlossDictionary[] = prefs.order.map((id) => ({ id, glossLanguage: prefs.glossLanguages.get(id) }));
+	const known: GlossDictionary[] = prefs.order.map((id) => ({
+		id,
+		glossLanguage: prefs.glossLanguages.get(id),
+		defaultRank: prefs.defaultRanks?.get(id)
+	}));
 	for (const s of senses)
 		if (!known.some((d) => d.id === s.dictionaryId))
 			known.push({ id: s.dictionaryId, glossLanguage: s.glossLanguage });

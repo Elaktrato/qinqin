@@ -1,0 +1,2018 @@
+[
+	{
+		"id": "a1-context-0001",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il treno per Bologna parte alle 9:15. Andiamo alla （　　） in taxi.",
+		"choices": [
+			"stazione",
+			"spiaggia",
+			"farmacia"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Trains leave from the station: \"stazione\". You don't catch a train at the beach (\"spiaggia\") or the pharmacy.",
+			"de": "Züge fahren am Bahnhof ab: „stazione“. Am Strand („spiaggia“) oder in der Apotheke nimmt man keinen Zug."
+		},
+		"tests": {
+			"word": {
+				"form": "stazione"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0002",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Scusi, dove posso comprare il （　　） per l'autobus?\nB: Al bar della stazione.",
+		"choices": [
+			"biglietto",
+			"cellulare",
+			"orologio"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "For the bus you need a ticket: \"biglietto\". \"cellulare\" is a mobile phone, \"orologio\" a watch.",
+			"de": "Für den Bus braucht man eine Fahrkarte: „biglietto“. „cellulare“ ist ein Handy, „orologio“ eine Uhr."
+		},
+		"tests": {
+			"word": {
+				"form": "biglietto"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0003",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Non posso aprire la porta di casa: non trovo la （　　）.",
+		"choices": [
+			"penna",
+			"tazza",
+			"chiave"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You open a door with a key: \"chiave\". \"penna\" is a pen, \"tazza\" a cup.",
+			"de": "Eine Tür öffnet man mit dem Schlüssel: „chiave“. „penna“ ist ein Stift, „tazza“ eine Tasse."
+		},
+		"tests": {
+			"word": {
+				"form": "chiave"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0004",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ho mal di testa. Vado in （　　） a comprare qualcosa.",
+		"choices": [
+			"cucina",
+			"farmacia",
+			"classe"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With a headache you buy something at the pharmacy: \"farmacia\". You don't buy things in the kitchen (\"cucina\") or the classroom.",
+			"de": "Bei Kopfschmerzen kauft man etwas in der Apotheke: „farmacia“. In der Küche („cucina“) oder im Klassenzimmer kauft man nichts."
+		},
+		"tests": {
+			"word": {
+				"form": "farmacia"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0005",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Al ristorante il （　　） porta il menù e poi le pizze.",
+		"choices": [
+			"cameriere",
+			"poliziotto",
+			"nonno"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "In a restaurant the waiter brings the menu: \"cameriere\". \"poliziotto\" is a police officer.",
+			"de": "Im Restaurant bringt der Kellner die Speisekarte: „cameriere“. „poliziotto“ ist ein Polizist."
+		},
+		"tests": {
+			"word": {
+				"form": "cameriere"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0006",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Abbiamo finito di mangiare. Scusi, il （　　）, per favore!\nB: Subito, signora.",
+		"choices": [
+			"letto",
+			"vento",
+			"conto"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After the meal you ask for the bill: \"conto\". \"letto\" is a bed, \"vento\" the wind.",
+			"de": "Nach dem Essen bittet man um die Rechnung: „conto“. „letto“ ist ein Bett, „vento“ der Wind."
+		},
+		"tests": {
+			"word": {
+				"form": "conto"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0007",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Domani Giulia ha diciotto anni: è il suo （　　）!",
+		"choices": [
+			"compleanno",
+			"cognome",
+			"orologio"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The day you turn eighteen is your birthday: \"compleanno\". \"cognome\" is a surname.",
+			"de": "Der Tag, an dem man achtzehn wird, ist der Geburtstag: „compleanno“. „cognome“ ist der Nachname."
+		},
+		"tests": {
+			"word": {
+				"form": "compleanno"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0008",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ogni mattina alle sette Ahmed mangia un cornetto e beve un cappuccino a （　　）.",
+		"choices": [
+			"cena",
+			"colazione",
+			"pranzo"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A meal at seven in the morning is breakfast: \"colazione\". \"cena\" is dinner and \"pranzo\" lunch.",
+			"de": "Eine Mahlzeit um sieben Uhr morgens ist das Frühstück: „colazione“. „cena“ ist das Abendessen, „pranzo“ das Mittagessen."
+		},
+		"tests": {
+			"word": {
+				"form": "colazione"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0009",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ad agosto andiamo al mare: ogni giorno nuotiamo e prendiamo il sole in （　　）.",
+		"choices": [
+			"spiaggia",
+			"banca",
+			"classe"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "At the seaside you lie in the sun on the beach: \"spiaggia\". \"banca\" is a bank.",
+			"de": "Am Meer liegt man am Strand in der Sonne: „spiaggia“. „banca“ ist eine Bank."
+		},
+		"tests": {
+			"word": {
+				"form": "spiaggia"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0010",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il latte deve stare al freddo, quindi lo metto nel （　　）.",
+		"choices": [
+			"frigorifero",
+			"letto",
+			"bagno"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Milk must stay cold, so it goes in the fridge: \"frigorifero\". \"letto\" is a bed, \"bagno\" the bathroom.",
+			"de": "Milch muss kalt bleiben, also kommt sie in den Kühlschrank: „frigorifero“. „letto“ ist ein Bett, „bagno“ das Bad."
+		},
+		"tests": {
+			"word": {
+				"form": "frigorifero"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0011",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Qual è il tuo （　　）?\nB: Via Garibaldi 12, a Pavia.",
+		"choices": [
+			"compleanno",
+			"telefono",
+			"indirizzo"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Via Garibaldi 12, a Pavia\" is an address: \"indirizzo\". A birthday or a phone number would be an answer of another kind.",
+			"de": "„Via Garibaldi 12, a Pavia“ ist eine Adresse: „indirizzo“. Ein Geburtstag oder eine Telefonnummer sähe anders aus."
+		},
+		"tests": {
+			"word": {
+				"form": "indirizzo"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0012",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Come si chiama, signora?\nB: Mi chiamo Elena. Il mio （　　） è Russo.",
+		"choices": [
+			"indirizzo",
+			"lavoro",
+			"cognome"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Elena is her first name, Russo her surname: \"cognome\". \"Russo\" is not an address or a job.",
+			"de": "Elena ist der Vorname, Russo der Nachname: „cognome“. „Russo“ ist keine Adresse und kein Beruf."
+		},
+		"tests": {
+			"word": {
+				"form": "cognome"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0013",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Scusi, dov'è la （　　） dell'autobus numero 7?",
+		"choices": [
+			"sedia",
+			"cucina",
+			"fermata"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You wait for a bus at the stop: \"fermata\". \"sedia\" is a chair.",
+			"de": "Auf den Bus wartet man an der Haltestelle: „fermata“. „sedia“ ist ein Stuhl."
+		},
+		"tests": {
+			"word": {
+				"form": "fermata"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0014",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le camicie e i pantaloni sono nell'（　　） in camera da letto.",
+		"choices": [
+			"armadio",
+			"orologio",
+			"ufficio"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Clothes are kept in the wardrobe: \"armadio\". An office (\"ufficio\") is not in the bedroom.",
+			"de": "Kleidung liegt im Kleiderschrank: „armadio“. Ein Büro („ufficio“) ist nicht im Schlafzimmer."
+		},
+		"tests": {
+			"word": {
+				"form": "armadio"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0015",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Sono le undici di sera e Chen è molto stanco: va a （　　）.",
+		"choices": [
+			"letto",
+			"scuola",
+			"pranzo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Tired at eleven at night, Chen goes to bed: \"va a letto\". Nobody goes to school or to lunch at that hour.",
+			"de": "Müde um elf Uhr abends geht Chen ins Bett: „va a letto“. Um diese Zeit geht man nicht zur Schule oder zum Mittagessen."
+		},
+		"tests": {
+			"word": {
+				"form": "letto"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0016",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Marco gioca a calcio nel parco e torna a casa sporco, quindi fa la （　　）.",
+		"choices": [
+			"spesa",
+			"doccia",
+			"pizza"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "When you are dirty you take a shower: \"fa la doccia\". \"fare la spesa\" means to do the shopping.",
+			"de": "Wenn man schmutzig ist, duscht man: „fa la doccia“. „fare la spesa“ heißt einkaufen."
+		},
+		"tests": {
+			"word": {
+				"form": "doccia"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0017",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Non vedo bene da lontano: per guidare porto gli （　　）.",
+		"choices": [
+			"occhiali",
+			"spaghetti",
+			"esercizi"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "If you can't see well, you wear glasses: \"occhiali\".",
+			"de": "Wer schlecht sieht, trägt eine Brille: „occhiali“."
+		},
+		"tests": {
+			"word": {
+				"form": "occhiali"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0018",
+		"section": "vocab",
+		"type": "context",
+		"stem": "In cucina ci sono un tavolo e quattro （　　）, ma noi siamo in cinque.",
+		"choices": [
+			"finestre",
+			"porte",
+			"sedie"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Four chairs for five people are too few: \"sedie\". Windows and doors have nothing to do with the number of people.",
+			"de": "Vier Stühle für fünf Personen sind zu wenig: „sedie“. Fenster und Türen haben mit der Zahl der Personen nichts zu tun."
+		},
+		"tests": {
+			"word": {
+				"form": "sedia"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0019",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ho sete. Mi dai un （　　） d'acqua, per favore?",
+		"choices": [
+			"bicchiere",
+			"piatto",
+			"letto"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You drink water from a glass: \"un bicchiere d'acqua\". \"piatto\" is a plate.",
+			"de": "Wasser trinkt man aus einem Glas: „un bicchiere d'acqua“. „piatto“ ist ein Teller."
+		},
+		"tests": {
+			"word": {
+				"form": "bicchiere"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0020",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Per colazione Maria beve una （　　） di tè con un po' di latte.",
+		"choices": [
+			"sedia",
+			"borsa",
+			"tazza"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Tea is drunk from a cup: \"una tazza di tè\". \"borsa\" is a bag.",
+			"de": "Tee trinkt man aus einer Tasse: „una tazza di tè“. „borsa“ ist eine Tasche."
+		},
+		"tests": {
+			"word": {
+				"form": "tazza"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0021",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Stasera fa freddo, quindi metto la （　　） prima di uscire.",
+		"choices": [
+			"tazza",
+			"giacca",
+			"penna"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "When it is cold you put on a jacket: \"giacca\". You can't wear a cup or a pen.",
+			"de": "Wenn es kalt ist, zieht man eine Jacke an: „giacca“. Eine Tasse oder einen Stift zieht man nicht an."
+		},
+		"tests": {
+			"word": {
+				"form": "giacca"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0022",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Queste （　　） sono troppo piccole: io porto il 42, non il 40.",
+		"choices": [
+			"mele",
+			"finestre",
+			"scarpe"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Sizes like 42 are shoe sizes: \"scarpe\" (shoes). \"mele\" are apples.",
+			"de": "Größen wie 42 sind Schuhgrößen: „scarpe“ (Schuhe). „mele“ sind Äpfel."
+		},
+		"tests": {
+			"word": {
+				"form": "scarpa"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0023",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Non ho l'（　　）: sai che ore sono?",
+		"choices": [
+			"armadio",
+			"orologio",
+			"aeroporto"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Without a watch you have to ask the time: \"orologio\". \"armadio\" is a wardrobe.",
+			"de": "Ohne Uhr muss man nach der Uhrzeit fragen: „orologio“. „armadio“ ist ein Kleiderschrank."
+		},
+		"tests": {
+			"word": {
+				"form": "orologio"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0024",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Devo scrivere un numero di telefono, ma non ho una （　　）.",
+		"choices": [
+			"mela",
+			"penna",
+			"giacca"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To write something down you need a pen: \"penna\". \"mela\" is an apple.",
+			"de": "Zum Aufschreiben braucht man einen Stift: „penna“. „mela“ ist ein Apfel."
+		},
+		"tests": {
+			"word": {
+				"form": "penna"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0025",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il nostro aereo per Palermo parte alle sei, quindi arriviamo all'（　　） alle quattro e mezza.",
+		"choices": [
+			"aeroporto",
+			"ospedale",
+			"ufficio"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You catch a plane at the airport: \"aeroporto\". \"ospedale\" is a hospital.",
+			"de": "Ein Flugzeug nimmt man am Flughafen: „aeroporto“. „ospedale“ ist ein Krankenhaus."
+		},
+		"tests": {
+			"word": {
+				"form": "aeroporto"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0026",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il sabato mattina in piazza c'è il （　　）: compro frutta e verdura.",
+		"choices": [
+			"cinema",
+			"museo",
+			"mercato"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Fruit and vegetables are sold at the market in the square: \"mercato\". You don't buy them at the cinema or the museum.",
+			"de": "Obst und Gemüse kauft man auf dem Markt auf dem Platz: „mercato“. Im Kino oder im Museum kauft man sie nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "mercato"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0027",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Compro il biglietto ed entro nel （　　）: dentro ci sono cose molto vecchie e interessanti.",
+		"choices": [
+			"supermercato",
+			"ristorante",
+			"museo"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You buy a ticket to see old, interesting things in a museum: \"museo\". A supermarket or a restaurant has no entry ticket.",
+			"de": "Mit einer Eintrittskarte sieht man alte, interessante Dinge im Museum: „museo“. Supermarkt und Restaurant haben keine Eintrittskarte."
+		},
+		"tests": {
+			"word": {
+				"form": "museo"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0028",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Oggi c'è il sole: porto il cane al （　　） a giocare.",
+		"choices": [
+			"parco",
+			"cinema",
+			"museo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A dog plays outside in the park: \"parco\". Dogs don't play in a cinema or a museum.",
+			"de": "Ein Hund spielt draußen im Park: „parco“. Im Kino oder im Museum spielen Hunde nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "parco"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0029",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Non c'è il sole oggi: con questa （　　） prendo l'autobus e non la bicicletta.",
+		"choices": [
+			"piazza",
+			"pioggia",
+			"pizza"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "No sun today, so it rains: \"con questa pioggia\" (with this rain) you take the bus. \"piazza\" (square) and \"pizza\" only sound similar.",
+			"de": "Heute keine Sonne, es regnet: „con questa pioggia“ (bei diesem Regen) nimmt man den Bus. „piazza“ (Platz) und „pizza“ klingen nur ähnlich."
+		},
+		"tests": {
+			"word": {
+				"form": "pioggia"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0030",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A gennaio in montagna è tutto bianco: c'è tanta （　　）.",
+		"choices": [
+			"carne",
+			"frutta",
+			"neve"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "In the mountains in January everything is white because of the snow: \"neve\". \"carne\" is meat.",
+			"de": "Im Januar ist in den Bergen alles weiß vom Schnee: „neve“. „carne“ ist Fleisch."
+		},
+		"tests": {
+			"word": {
+				"form": "neve"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0031",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Oggi non ho mangiato niente e sono le tre: ho molta （　　）! Andiamo a mangiare un panino?",
+		"choices": [
+			"paura",
+			"fame",
+			"fretta"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "No food all day and wanting a sandwich: you are hungry, \"ho molta fame\". \"paura\" is fear, \"fretta\" a hurry.",
+			"de": "Den ganzen Tag nichts gegessen und Lust auf ein Brötchen: man hat Hunger, „ho molta fame“. „paura“ ist Angst, „fretta“ Eile."
+		},
+		"tests": {
+			"word": {
+				"form": "fame"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0032",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Fa molto caldo e ho （　　）: vorrei un bicchiere d'acqua fredda.",
+		"choices": [
+			"sonno",
+			"paura",
+			"sete"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You want water because you are thirsty: \"ho sete\". \"ho sonno\" means \"I'm sleepy\".",
+			"de": "Man möchte Wasser, weil man Durst hat: „ho sete“. „ho sonno“ heißt „ich bin müde“."
+		},
+		"tests": {
+			"word": {
+				"form": "sete"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0033",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ieri sera ho guardato un film fino alle due e oggi ho molto （　　）.",
+		"choices": [
+			"sonno",
+			"caldo",
+			"freddo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After a late night you are sleepy: \"ho sonno\". A late film doesn't make you hot or cold.",
+			"de": "Nach einer langen Nacht ist man müde: „ho sonno“. Ein später Film macht einem nicht heiß oder kalt."
+		},
+		"tests": {
+			"word": {
+				"form": "sonno"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0034",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Sono malato da tre giorni: domani vado dal （　　）.",
+		"choices": [
+			"cameriere",
+			"professore",
+			"medico"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "When you are ill you go to the doctor: \"dal medico\". \"cameriere\" is a waiter.",
+			"de": "Wer krank ist, geht zum Arzt: „dal medico“. „cameriere“ ist ein Kellner."
+		},
+		"tests": {
+			"word": {
+				"form": "medico"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0035",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Hana è （　　） in una scuola di Verona: i suoi studenti hanno quindici anni.",
+		"choices": [
+			"insegnante",
+			"cameriera",
+			"poliziotta"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Someone with students at a school is a teacher: \"insegnante\". A waitress or a police officer has no students.",
+			"de": "Wer an einer Schule Schüler hat, ist Lehrerin: „insegnante“. Eine Kellnerin oder Polizistin hat keine Schüler."
+		},
+		"tests": {
+			"word": {
+				"form": "insegnante"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0036",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ad agosto non lavoro: vado in （　　） in Sardegna per due settimane.",
+		"choices": [
+			"ufficio",
+			"banca",
+			"vacanza"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Not working and going to Sardinia for two weeks is a holiday: \"in vacanza\". You don't go to the office when you aren't working.",
+			"de": "Nicht arbeiten und zwei Wochen nach Sardinien fahren ist Urlaub: „in vacanza“. Ins Büro („ufficio“) geht man dann nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "vacanza"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0037",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Domani Lucia ha un （　　） di italiano all'università: oggi studia tutto il giorno.",
+		"choices": [
+			"viaggio",
+			"pranzo",
+			"esame"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You study all day before an exam: \"esame\". \"viaggio\" is a trip.",
+			"de": "Vor einer Prüfung lernt man den ganzen Tag: „esame“. „viaggio“ ist eine Reise."
+		},
+		"tests": {
+			"word": {
+				"form": "esame"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0038",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Ti telefono stasera. Qual è il numero del tuo （　　）?\nB: 347 2158890.",
+		"choices": [
+			"cognome",
+			"compleanno",
+			"cellulare"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To phone someone you need their mobile number: \"cellulare\". A surname has no number.",
+			"de": "Zum Anrufen braucht man die Handynummer: „cellulare“. Ein Nachname („cognome“) hat keine Nummer."
+		},
+		"tests": {
+			"word": {
+				"form": "cellulare"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0039",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Fa caldo in classe: apriamo la （　　）?",
+		"choices": [
+			"finestra",
+			"borsa",
+			"penna"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "When it is hot in a room you open the window: \"finestra\". Opening a bag doesn't help.",
+			"de": "Wenn es im Raum heiß ist, öffnet man das Fenster: „finestra“. Eine Tasche („borsa“) zu öffnen hilft nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "finestra"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0040",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Dopo colazione e dopo cena mi lavo i （　　）.",
+		"choices": [
+			"capelli",
+			"denti",
+			"piedi"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "After every meal you brush your teeth: \"mi lavo i denti\". Nobody washes their hair after each meal.",
+			"de": "Nach dem Essen putzt man sich die Zähne: „mi lavo i denti“. Die Haare wäscht man nicht nach jeder Mahlzeit."
+		},
+		"tests": {
+			"word": {
+				"form": "dente"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0041",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Non c'è più latte in casa: vado al （　　） a fare la spesa.",
+		"choices": [
+			"cinema",
+			"supermercato",
+			"parco"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You do the shopping at the supermarket: \"supermercato\". You can't buy milk at the cinema or in the park.",
+			"de": "Einkaufen geht man im Supermarkt: „supermercato“. Im Kino oder im Park kauft man keine Milch."
+		},
+		"tests": {
+			"word": {
+				"form": "supermercato"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0042",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Qual è il （　　） di questa giacca?\nB: Novanta euro.",
+		"choices": [
+			"prezzo",
+			"colore",
+			"nome"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Novanta euro\" is a price: \"prezzo\". A colour or a name is not given in euros.",
+			"de": "„Novanta euro“ ist ein Preis: „prezzo“. Eine Farbe oder ein Name wird nicht in Euro angegeben."
+		},
+		"tests": {
+			"word": {
+				"form": "prezzo"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0043",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Davide è il figlio di mio zio, quindi è mio （　　）.",
+		"choices": [
+			"cugino",
+			"nonno",
+			"fratello"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The son of your uncle is your cousin: \"cugino\". A brother (\"fratello\") is the son of your own parents.",
+			"de": "Der Sohn des Onkels ist der Cousin: „cugino“. Ein Bruder („fratello“) ist der Sohn der eigenen Eltern."
+		},
+		"tests": {
+			"word": {
+				"form": "cugino"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0044",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Paolo è sposato: sua （　　） si chiama Teresa e lavora in banca.",
+		"choices": [
+			"sorella",
+			"madre",
+			"moglie"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Paolo è sposato\" leads to his wife: \"moglie\". A sister or a mother has nothing to do with being married.",
+			"de": "„Paolo è sposato“ führt zu seiner Ehefrau: „moglie“. Schwester oder Mutter haben mit der Ehe nichts zu tun."
+		},
+		"tests": {
+			"word": {
+				"form": "moglie"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0045",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Hiroshi è giapponese, ma parla tre （　　）: giapponese, inglese e italiano.",
+		"choices": [
+			"città",
+			"lingue",
+			"classi"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Japanese, English and Italian are languages: \"lingue\". You can't speak cities.",
+			"de": "Japanisch, Englisch und Italienisch sind Sprachen: „lingue“. Städte („città“) kann man nicht sprechen."
+		},
+		"tests": {
+			"word": {
+				"form": "lingua"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0046",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Scusi, devo lavarmi le mani: dov'è il （　　）?",
+		"choices": [
+			"letto",
+			"divano",
+			"bagno"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You wash your hands in the bathroom: \"bagno\". \"divano\" is a sofa.",
+			"de": "Die Hände wäscht man im Bad: „bagno“. „divano“ ist ein Sofa."
+		},
+		"tests": {
+			"word": {
+				"form": "bagno"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0047",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Al mercato Fatima （　　） due chili di pomodori per la pasta.",
+		"choices": [
+			"legge",
+			"beve",
+			"compra"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "At the market you buy tomatoes: \"compra\". You can't read or drink two kilos of tomatoes.",
+			"de": "Auf dem Markt kauft man Tomaten: „compra“. Zwei Kilo Tomaten kann man nicht lesen oder trinken."
+		},
+		"tests": {
+			"word": {
+				"form": "comprare"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0048",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il negozio （　　） alle nove e chiude alle sette.",
+		"choices": [
+			"dorme",
+			"scende",
+			"apre"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A shop opens in the morning and closes in the evening: \"apre\". A shop doesn't sleep or get off.",
+			"de": "Ein Geschäft öffnet morgens und schließt abends: „apre“. Ein Geschäft schläft nicht und steigt nicht aus."
+		},
+		"tests": {
+			"word": {
+				"form": "aprire"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0049",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Fa freddo: puoi （　　） la porta, per favore?",
+		"choices": [
+			"leggere",
+			"chiudere",
+			"lavare"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "When it is cold you ask someone to close the door: \"chiudere\". Washing the door (\"lavare\") doesn't help.",
+			"de": "Wenn es kalt ist, bittet man, die Tür zu schließen: „chiudere“. Die Tür zu waschen („lavare“) hilft nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "chiudere"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0050",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il bambino ha sonno: alle due del pomeriggio vuole （　　） un'ora.",
+		"choices": [
+			"ballare",
+			"dormire",
+			"correre"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A sleepy child (\"ha sonno\") wants to sleep for an hour: \"dormire\". Dancing or running does not help when you are sleepy.",
+			"de": "Ein müdes Kind („ha sonno“) will eine Stunde schlafen: „dormire“. Tanzen oder Laufen passt nicht zur Müdigkeit."
+		},
+		"tests": {
+			"word": {
+				"form": "dormire"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0051",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Sono alla fermata da venti minuti e （　　） ancora l'autobus.",
+		"choices": [
+			"guido",
+			"aspetto",
+			"lavo"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Twenty minutes at the stop and the bus is still not there: you are waiting for it, \"aspetto\". \"guido\" means \"I drive\".",
+			"de": "Seit zwanzig Minuten an der Haltestelle und der Bus ist noch nicht da: man wartet, „aspetto“. „guido“ heißt „ich fahre (ein Auto)“."
+		},
+		"tests": {
+			"word": {
+				"form": "aspettare"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0052",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il caffè costa un euro e venti: posso （　　） con la carta?",
+		"choices": [
+			"pagare",
+			"parlare",
+			"pulire"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With a card you pay for the coffee: \"pagare con la carta\". You do not talk or clean with a card here.",
+			"de": "Mit der Karte bezahlt man den Kaffee: „pagare con la carta“. Sprechen oder Putzen passt nicht zur Karte."
+		},
+		"tests": {
+			"word": {
+				"form": "pagare"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0053",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi piace molto il mare: d'estate （　　） ogni mattina.",
+		"choices": [
+			"cucino",
+			"nuoto",
+			"scrivo"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Loving the sea, you swim every morning in summer: \"nuoto\". Cooking or writing has nothing to do with the sea.",
+			"de": "Wer das Meer liebt, schwimmt im Sommer jeden Morgen: „nuoto“. Kochen oder Schreiben hat mit dem Meer nichts zu tun."
+		},
+		"tests": {
+			"word": {
+				"form": "nuotare"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0054",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Stasera Rosa （　　） la pasta per tutta la famiglia.",
+		"choices": [
+			"beve",
+			"cucina",
+			"scrive"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Rosa cooks pasta for the family: \"cucina\". You can't drink or write pasta.",
+			"de": "Rosa kocht Nudeln für die Familie: „cucina“. Nudeln kann man nicht trinken oder schreiben."
+		},
+		"tests": {
+			"word": {
+				"form": "cucinare"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0055",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Wei vive a Torino da un mese e （　　） l'italiano in una scuola di lingue.",
+		"choices": [
+			"vende",
+			"impara",
+			"mangia"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "At a language school you learn a language: \"impara\". You can't sell or eat Italian.",
+			"de": "In einer Sprachschule lernt man eine Sprache: „impara“. Italienisch kann man nicht verkaufen oder essen."
+		},
+		"tests": {
+			"word": {
+				"form": "imparare"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0056",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: La farmacia di via Dante è aperta oggi?\nB: Non lo so. （　　） adesso e chiedo.",
+		"choices": [
+			"Nuoto",
+			"Telefono",
+			"Dormo"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To ask whether a shop is open, you phone: \"Telefono\". Swimming or sleeping doesn't get you an answer.",
+			"de": "Um zu fragen, ob ein Geschäft offen ist, ruft man an: „Telefono“. Schwimmen oder Schlafen bringt keine Antwort."
+		},
+		"tests": {
+			"word": {
+				"form": "telefonare"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0057",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mio fratello ha diciotto anni e adesso può （　　） la macchina di papà.",
+		"choices": [
+			"bere",
+			"leggere",
+			"guidare"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "At eighteen you may drive a car: \"guidare\". You can't drink or read a car.",
+			"de": "Mit achtzehn darf man Auto fahren: „guidare“. Ein Auto kann man nicht trinken oder lesen."
+		},
+		"tests": {
+			"word": {
+				"form": "guidare"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0058",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Dove devo （　　） dall'autobus per il museo?\nB: Alla terza fermata.",
+		"choices": [
+			"nuotare",
+			"scendere",
+			"ballare"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You get off a bus at a stop: \"scendere dall'autobus\".",
+			"de": "An einer Haltestelle steigt man aus dem Bus aus: „scendere dall'autobus“."
+		},
+		"tests": {
+			"word": {
+				"form": "scendere"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0059",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ecco l'autobus! （　　） subito, è l'ultimo della sera.",
+		"choices": [
+			"Saliamo",
+			"Balliamo",
+			"Cuciniamo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "When the last bus arrives, you get on it quickly: \"Saliamo\".",
+			"de": "Wenn der letzte Bus kommt, steigt man schnell ein: „Saliamo“."
+		},
+		"tests": {
+			"word": {
+				"form": "salire"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0060",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Dopo cena （　　） i piatti con l'acqua calda.",
+		"choices": [
+			"lavo",
+			"bevo",
+			"leggo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After dinner you wash the dishes with hot water: \"lavo\". You can't drink or read plates.",
+			"de": "Nach dem Abendessen spült man das Geschirr mit heißem Wasser: „lavo“. Teller kann man nicht trinken oder lesen."
+		},
+		"tests": {
+			"word": {
+				"form": "lavare"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0061",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Dove （　　）, Mihai?\nB: A Padova, in via Roma 8, con mia moglie e i miei figli.",
+		"choices": [
+			"mangi",
+			"abiti",
+			"giochi"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "An address and the family you live with answer \"Dove abiti?\" (Where do you live?).",
+			"de": "Eine Adresse und die Familie, mit der man wohnt, antworten auf „Dove abiti?“ (Wo wohnst du?)."
+		},
+		"tests": {
+			"word": {
+				"form": "abitare"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0062",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ogni mattina mi （　　） alle sei e mezza, perché il lavoro comincia alle otto.",
+		"choices": [
+			"sveglio",
+			"chiamo",
+			"diverto"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Early in the morning, before work, you wake up: \"mi sveglio\". \"mi chiamo\" means \"my name is\".",
+			"de": "Früh am Morgen vor der Arbeit wacht man auf: „mi sveglio“. „mi chiamo“ heißt „ich heiße“."
+		},
+		"tests": {
+			"word": {
+				"form": "svegliarsi"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0063",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Sabato sera Sara （　　） tutta la notte con le amiche: le piace molto la musica.",
+		"choices": [
+			"cucina",
+			"studia",
+			"balla"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Someone who loves music dances all night with friends: \"balla\".",
+			"de": "Wer Musik liebt, tanzt mit Freundinnen die ganze Nacht: „balla“."
+		},
+		"tests": {
+			"word": {
+				"form": "ballare"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0064",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Sotto la doccia mia figlia （　　） sempre.",
+		"choices": [
+			"dorme",
+			"canta",
+			"legge"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Many people sing in the shower: \"canta\". Nobody sleeps or reads in the shower.",
+			"de": "Viele singen unter der Dusche: „canta“. Unter der Dusche schläft oder liest man nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "cantare"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0065",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Non trovo il mio cellulare: lo （　　） da mezz'ora!",
+		"choices": [
+			"bevo",
+			"imparo",
+			"cerco"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "If you can't find your phone, you look for it: \"lo cerco\".",
+			"de": "Wenn man das Handy nicht findet, sucht man es: „lo cerco“."
+		},
+		"tests": {
+			"word": {
+				"form": "cercare"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0066",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La scuola （　　） all'una, poi i bambini tornano a casa a mangiare.",
+		"choices": [
+			"dorme",
+			"corre",
+			"finisce"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "School ends at one, then the children go home: \"finisce\".",
+			"de": "Die Schule endet um eins, dann gehen die Kinder nach Hause: „finisce“."
+		},
+		"tests": {
+			"word": {
+				"form": "finire"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0067",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Domenica andiamo a cena da Laura: io （　　） il dolce e tu il vino.",
+		"choices": [
+			"porto",
+			"leggo",
+			"chiudo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Guests bring something to dinner: \"io porto il dolce\" (I bring the dessert).",
+			"de": "Gäste bringen etwas zum Essen mit: „io porto il dolce“ (ich bringe den Nachtisch mit)."
+		},
+		"tests": {
+			"word": {
+				"form": "portare"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0068",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Non mi piace il caffè: la mattina （　　） un tè caldo.",
+		"choices": [
+			"leggo",
+			"bevo",
+			"apro"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Tea is something you drink: \"bevo\". You can't read a tea.",
+			"de": "Tee trinkt man: „bevo“. Einen Tee kann man nicht lesen."
+		},
+		"tests": {
+			"word": {
+				"form": "bere"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0069",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Quando cucino （　　） la musica: mi piace molto.",
+		"choices": [
+			"ascolto",
+			"guardo",
+			"leggo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Music is listened to: \"ascolto la musica\". \"guardare\" is for things you see, like the TV.",
+			"de": "Musik hört man: „ascolto la musica“. „guardare“ sagt man für Dinge, die man sieht, wie den Fernseher."
+		},
+		"tests": {
+			"word": {
+				"form": "ascoltare"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0070",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ogni mattina alle sette Simona （　　） nel parco per un'ora: fa molto sport.",
+		"choices": [
+			"dorme",
+			"corre",
+			"cucina"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Doing a lot of sport, Simona runs in the park: \"corre\".",
+			"de": "Simona treibt viel Sport und läuft im Park: „corre“."
+		},
+		"tests": {
+			"word": {
+				"form": "correre"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0071",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Oggi ho lavorato dodici ore: sono molto （　　）.",
+		"choices": [
+			"alto",
+			"stanco",
+			"biondo"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "After twelve hours of work you are tired: \"stanco\". Work doesn't make you tall or blond.",
+			"de": "Nach zwölf Stunden Arbeit ist man müde: „stanco“. Arbeit macht nicht groß oder blond."
+		},
+		"tests": {
+			"word": {
+				"form": "stanco"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0072",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ad agosto a Palermo fa molto （　　） e tutti vanno al mare.",
+		"choices": [
+			"caldo",
+			"freddo",
+			"male"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "In August in Palermo it is hot, so people go to the sea: \"fa caldo\". \"fa freddo\" means it is cold.",
+			"de": "Im August ist es in Palermo heiß, also geht man ans Meer: „fa caldo“. „fa freddo“ heißt, es ist kalt."
+		},
+		"tests": {
+			"word": {
+				"form": "caldo"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0073",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Oggi è domenica e la banca è （　　）: torno lunedì.",
+		"choices": [
+			"chiusa",
+			"aperta",
+			"sporca"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "On Sunday the bank is closed, so you come back on Monday: \"chiusa\". If it were open (\"aperta\"), you wouldn't wait.",
+			"de": "Am Sonntag ist die Bank geschlossen, also kommt man am Montag wieder: „chiusa“. Wäre sie offen („aperta“), würde man nicht warten."
+		},
+		"tests": {
+			"word": {
+				"form": "chiuso"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0074",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Questo ristorante è molto （　　）: una pizza costa solo cinque euro.",
+		"choices": [
+			"caro",
+			"economico",
+			"lontano"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A pizza for only five euros means the restaurant is cheap: \"economico\". \"caro\" means expensive.",
+			"de": "Eine Pizza für nur fünf Euro heißt, das Restaurant ist günstig: „economico“. „caro“ heißt teuer."
+		},
+		"tests": {
+			"word": {
+				"form": "economico"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0075",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Non compro questa borsa: costa trecento euro, è troppo （　　）!",
+		"choices": [
+			"cara",
+			"economica",
+			"nuova"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Three hundred euros is too expensive: \"cara\". \"economica\" means cheap, the opposite.",
+			"de": "Dreihundert Euro sind zu teuer: „cara“. „economica“ heißt günstig, das Gegenteil."
+		},
+		"tests": {
+			"word": {
+				"form": "caro"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0076",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ho lavato la camicia: ora è （　　）.",
+		"choices": [
+			"sporca",
+			"pulita",
+			"chiusa"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "After washing, the shirt is clean: \"pulita\". \"sporca\" means dirty.",
+			"de": "Nach dem Waschen ist das Hemd sauber: „pulita“. „sporca“ heißt schmutzig."
+		},
+		"tests": {
+			"word": {
+				"form": "pulito"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0077",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Oggi Andrei non va a scuola perché è （　　）: deve stare a letto.",
+		"choices": [
+			"malato",
+			"contento",
+			"bravo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A child who must stay in bed and miss school is ill: \"malato\". Being happy (\"contento\") is no reason to stay in bed.",
+			"de": "Ein Kind, das im Bett bleiben muss und nicht zur Schule geht, ist krank: „malato“. Froh sein („contento“) ist kein Grund dafür."
+		},
+		"tests": {
+			"word": {
+				"form": "malato"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0078",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La farmacia è molto （　　）: solo cinque minuti a piedi.",
+		"choices": [
+			"vicina",
+			"lontana",
+			"grande"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Five minutes on foot means the pharmacy is near: \"vicina\". \"lontana\" means far.",
+			"de": "Fünf Minuten zu Fuß heißt, die Apotheke ist nah: „vicina“. „lontana“ heißt weit weg."
+		},
+		"tests": {
+			"word": {
+				"form": "vicino"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0079",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mia sorella abita molto （　　）, in Australia: la vedo solo una volta all'anno.",
+		"choices": [
+			"vicino",
+			"bene",
+			"lontano"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Australia is far away, so you rarely see her: \"lontano\". \"vicino\" means near.",
+			"de": "Australien ist weit weg, deshalb sieht man sie selten: „lontano“. „vicino“ heißt nah."
+		},
+		"tests": {
+			"word": {
+				"form": "lontano"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0080",
+		"section": "vocab",
+		"type": "context",
+		"stem": "L'esercizio è molto （　　）: tutti gli studenti lo finiscono in due minuti.",
+		"choices": [
+			"difficile",
+			"lungo",
+			"facile"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "If everyone finishes in two minutes, the exercise is easy: \"facile\". A difficult or long exercise takes more time.",
+			"de": "Wenn alle in zwei Minuten fertig sind, ist die Übung leicht: „facile“. Eine schwierige oder lange Übung dauert länger."
+		},
+		"tests": {
+			"word": {
+				"form": "facile"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0081",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Questo film è molto （　　）: dopo dieci minuti mio marito dorme.",
+		"choices": [
+			"divertente",
+			"noioso",
+			"interessante"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Falling asleep after ten minutes means the film is boring: \"noioso\". \"divertente\" means fun.",
+			"de": "Wer nach zehn Minuten einschläft, findet den Film langweilig: „noioso“. „divertente“ heißt lustig."
+		},
+		"tests": {
+			"word": {
+				"form": "noioso"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0082",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il nostro nuovo vicino di casa è molto （　　）: parla con tutti e ci aiuta sempre.",
+		"choices": [
+			"antipatico",
+			"triste",
+			"simpatico"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Someone who talks to everyone and always helps is nice: \"simpatico\". \"antipatico\" is the opposite.",
+			"de": "Wer mit allen spricht und immer hilft, ist sympathisch: „simpatico“. „antipatico“ ist das Gegenteil."
+		},
+		"tests": {
+			"word": {
+				"form": "simpatico"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0083",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Questo treno è molto （　　）: da Milano a Roma ci sono solo tre ore di viaggio.",
+		"choices": [
+			"lento",
+			"veloce",
+			"vecchio"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Only three hours from Milan to Rome means the train is fast: \"veloce\". \"lento\" means slow.",
+			"de": "Nur drei Stunden von Mailand nach Rom heißt, der Zug ist schnell: „veloce“. „lento“ heißt langsam."
+		},
+		"tests": {
+			"word": {
+				"form": "veloce"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0084",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Carlos è （　　） con Ana da dieci anni e hanno due figli.",
+		"choices": [
+			"sposato",
+			"stanco",
+			"bravo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"sposato con Ana\" means married to Ana, which fits ten years and two children.",
+			"de": "„sposato con Ana“ heißt mit Ana verheiratet, das passt zu zehn Jahren und zwei Kindern."
+		},
+		"tests": {
+			"word": {
+				"form": "sposato"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0085",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mia figlia è （　　） perché la sua amica Sofia va a vivere a Milano.",
+		"choices": [
+			"bionda",
+			"triste",
+			"magra"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "When a friend moves away you are sad: \"triste\". Hair colour or weight has nothing to do with it.",
+			"de": "Wenn eine Freundin wegzieht, ist man traurig: „triste“. Haarfarbe oder Gewicht haben damit nichts zu tun."
+		},
+		"tests": {
+			"word": {
+				"form": "triste"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0086",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il viaggio da Napoli a Berlino in treno è molto （　　）: diciotto ore!",
+		"choices": [
+			"corto",
+			"lungo",
+			"veloce"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Eighteen hours is a long journey: \"lungo\". \"corto\" means short.",
+			"de": "Achtzehn Stunden sind eine lange Reise: „lungo“. „corto“ heißt kurz."
+		},
+		"tests": {
+			"word": {
+				"form": "lungo"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0087",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il gelato, il cioccolato e la frutta sono （　　）.",
+		"choices": [
+			"lenti",
+			"alti",
+			"dolci"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Ice cream, chocolate and fruit are sweet: \"dolci\". Food is not slow or tall.",
+			"de": "Eis, Schokolade und Obst sind süß: „dolci“. Essen ist nicht langsam oder groß."
+		},
+		"tests": {
+			"word": {
+				"form": "dolce"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0088",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Domani il mio treno parte alle sei: devo alzarmi （　　）.",
+		"choices": [
+			"tardi",
+			"presto",
+			"spesso"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A train at six means getting up early: \"presto\". \"tardi\" means late.",
+			"de": "Ein Zug um sechs heißt früh aufstehen: „presto“. „tardi“ heißt spät."
+		},
+		"tests": {
+			"word": {
+				"form": "presto"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0089",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il film comincia alle nove, ma Yusuf arriva alle nove e venti: arriva （　　）.",
+		"choices": [
+			"tardi",
+			"presto",
+			"sempre"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Arriving twenty minutes after the start is arriving late: \"tardi\". \"presto\" means early.",
+			"de": "Zwanzig Minuten nach Beginn kommt man spät: „tardi“. „presto“ heißt früh."
+		},
+		"tests": {
+			"word": {
+				"form": "tardi"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0090",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi piace molto il cinema: ci vado （　　）, due o tre volte alla settimana.",
+		"choices": [
+			"poco",
+			"tardi",
+			"spesso"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Two or three times a week is often: \"spesso\". \"poco\" (little) doesn't fit liking it so much.",
+			"de": "Zwei- oder dreimal pro Woche ist oft: „spesso“. „poco“ (wenig) passt nicht dazu, dass man es so mag."
+		},
+		"tests": {
+			"word": {
+				"form": "spesso"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0091",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Oggi è lunedì, quindi （　　） è martedì.",
+		"choices": [
+			"domani",
+			"ieri",
+			"stasera"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The day after Monday is Tuesday: \"domani\" (tomorrow). \"ieri\" (yesterday) was Sunday.",
+			"de": "Der Tag nach Montag ist Dienstag: „domani“ (morgen). „ieri“ (gestern) war Sonntag."
+		},
+		"tests": {
+			"word": {
+				"form": "domani"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0092",
+		"section": "vocab",
+		"type": "context",
+		"stem": "（　　） sera ho mangiato una pizza con Luca, ma stasera mangio a casa.",
+		"choices": [
+			"Ieri",
+			"Domani",
+			"Presto"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"ho mangiato\" is in the past, so it was yesterday evening: \"Ieri\". \"Domani\" is tomorrow.",
+			"de": "„ho mangiato“ steht in der Vergangenheit, also gestern Abend: „Ieri“. „Domani“ heißt morgen."
+		},
+		"tests": {
+			"word": {
+				"form": "ieri"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0093",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Cosa fai （　　）, dopo cena?\nB: Guardo un film a casa.",
+		"choices": [
+			"stamattina",
+			"presto",
+			"stasera"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"dopo cena\" (after dinner) is this evening: \"stasera\". \"stamattina\" is this morning.",
+			"de": "„dopo cena“ (nach dem Abendessen) ist heute Abend: „stasera“. „stamattina“ ist heute Morgen."
+		},
+		"tests": {
+			"word": {
+				"form": "stasera"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0094",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Fuori piove, quindi i bambini giocano （　　）.",
+		"choices": [
+			"fuori",
+			"lontano",
+			"dentro"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "When it rains outside, children play inside: \"dentro\". \"fuori\" means outside.",
+			"de": "Wenn es draußen regnet, spielen Kinder drinnen: „dentro“. „fuori“ heißt draußen."
+		},
+		"tests": {
+			"word": {
+				"form": "dentro"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0095",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ci vediamo alle dieci （　　） alla porta del museo.",
+		"choices": [
+			"sotto",
+			"davanti",
+			"sopra"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You meet in front of the door: \"davanti alla porta\". You can't wait under or on top of a door.",
+			"de": "Man trifft sich vor der Tür: „davanti alla porta“. Unter oder auf einer Tür kann man nicht warten."
+		},
+		"tests": {
+			"word": {
+				"form": "davanti"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0096",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Non mi piace il latte, quindi bevo il caffè （　　） latte.",
+		"choices": [
+			"con",
+			"per",
+			"senza"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "If you don't like milk, you drink your coffee without it: \"senza\". \"con\" means with.",
+			"de": "Wer keine Milch mag, trinkt den Kaffee ohne: „senza“. „con“ heißt mit."
+		},
+		"tests": {
+			"word": {
+				"form": "senza"
+			}
+		}
+	}
+]

@@ -685,11 +685,12 @@
 		gap: var(--space-1);
 	}
 
+	/* One line on a phone: the study status, then the icons close together (44px targets need no gap). */
 	.actions {
 		display: flex;
-		flex-wrap: wrap;
 		align-items: center;
-		gap: var(--space-3);
+		gap: 0;
+		min-width: 0;
 	}
 
 	.entry-view {

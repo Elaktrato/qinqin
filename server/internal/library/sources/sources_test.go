@@ -359,3 +359,38 @@ func TestHTTPClientContextCancelsBodyRead(t *testing.T) {
 		t.Errorf("took %v, want the 200ms cancellation", d)
 	}
 }
+
+// TestHTTPClientGetFile: the body is kept in the cache and its path returned, a second call within ttl makes no
+// request, a body over the cap is ErrTooLarge and a zero ttl is refused.
+func TestHTTPClientGetFile(t *testing.T) {
+	var hits atomic.Int32
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		hits.Add(1)
+		fmt.Fprint(w, "recording")
+	}))
+	defer srv.Close()
+	c, fc, _ := newClient(t, "ua")
+	ctx := context.Background()
+	for i := 0; i < 2; i++ {
+		path, err := c.GetFile(ctx, srv.URL+"/a.mp3", 100, time.Hour)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if b, err := os.ReadFile(path); err != nil || string(b) != "recording" {
+			t.Fatalf("file %q, %v", b, err)
+		}
+	}
+	if hits.Load() != 1 {
+		t.Fatalf("hits = %d, want 1", hits.Load())
+	}
+	fc.advance(2 * time.Hour)
+	if _, err := c.GetFile(ctx, srv.URL+"/a.mp3", 100, time.Hour); err != nil || hits.Load() != 2 {
+		t.Fatalf("after ttl: %v, hits %d", err, hits.Load())
+	}
+	if _, err := c.GetFile(ctx, srv.URL+"/b.mp3", 4, time.Hour); !errors.Is(err, sources.ErrTooLarge) {
+		t.Fatalf("over the cap: %v", err)
+	}
+	if _, err := c.GetFile(ctx, srv.URL+"/a.mp3", 100, 0); err == nil {
+		t.Fatal("ttl 0 accepted")
+	}
+}

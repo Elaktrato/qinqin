@@ -2,7 +2,7 @@
 
 ## Two kinds of backup
 
-- **Per user**, in the app: Settings → Account → Your data ([Your data](Your-data)). It holds one person's study data and never secrets, passwords or packs. A restore needs a proxy body limit of at least 130 MB, like pack uploads.
+- **Per user**, in the app: Settings → Your data ([Your data](Your-data)). It holds one person's study data and never secrets, passwords or packs. A restore needs a proxy body limit of at least 130 MB, like pack uploads.
 - **Whole server**, administrators only: Server admin → Backups, or `qinqin backup` from cron.
 - **Off-site, on a schedule**: the whole-server backup, encrypted and sent to S3-compatible storage, WebDAV or a mounted directory ([below](#off-site-backups)).
 

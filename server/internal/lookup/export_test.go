@@ -55,7 +55,7 @@ type WordProbe struct {
 func WordProbes(language string, rules *lemma.Table, window string) ([]WordProbe, int) {
 	l := Lang{Code: language, Rules: rules}
 	p := lang.ProfileOf(language)
-	ps, work := buildWordProbes(l.Rules, []rune(window), MaxWindowWork+MaxCompoundWork, !p.Compounds, p.Elision)
+	ps, work := buildWordProbes(l.Rules, []rune(window), MaxWindowWork+MaxCompoundWork, !p.Compounds, p.Elision, false)
 	ps = cliticProbes(l, []rune(window), ps, nil)
 	out := make([]WordProbe, len(ps))
 	for i, p := range ps {
@@ -73,3 +73,6 @@ func FormsRead(c *Cache, key string) bool {
 	_, ok := c.lemmaForms[key]
 	return ok
 }
+
+// AtSentenceStart is atSentenceStart.
+var AtSentenceStart = atSentenceStart

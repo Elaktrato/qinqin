@@ -280,7 +280,7 @@
           "在 + A 和 B + 中间"
         ],
         "body": [
-          "东 (dōng, east), 南 (nán, south), 西 (xī, west) and 北 (běi, north) are bound words. After a place noun they take 边: 学校的东边, 城市的北边. With 方 they name a direction or a large region: 北方 (the north of a country), 南方, 东方 (the east; also the East), 西方 (the west; also the West, Western countries). Compound directions put east or west first: 东南, 西北.",
+          "东 (dōng, east), 南 (nán, south), 西 (xī, west) and 北 (běi, north) do not stand alone as place nouns, though they can follow 往 or 向 (往东走, 向东流). After a place noun they take 边: 学校的东边, 城市的北边. With 方 they name a direction or a large region: 北方 (the north of a country), 南方, 东方 (the east; also the East), 西方 (the west; also the West, Western countries). Compound directions put east or west first: 东南, 西北.",
           "中间 (zhōngjiān) is the middle of something or the space between two things: 在超市和书店中间. 中 alone does not work as a place word here.",
           "The contrast example uses 右 (Level 2): 往右走. 左 and 右 give direction relative to the speaker, while the compass words give a fixed direction. Common mistake: using a bare compass word or 方 for a side of a small place (中国的北, 超市东方). Use 北方 for a region and 东边 for the side of a building."
         ],
@@ -2588,7 +2588,7 @@
         "id": "hsk3-yibian",
         "level": "hsk-3",
         "title": "一边……一边……: doing two things at once",
-        "summary": "一边 before each of two verbs says one person does both actions at the same time.",
+        "summary": "一边 before each of two verbs says two actions happen at the same time, usually done by one person.",
         "pattern": [
           "A + 一边 + V1 (+ O)，一边 + V2 (+ O)",
           "A + 边 + V1 + 边 + V2"
@@ -2596,7 +2596,7 @@
         "body": [
           "一边 (yìbiān) is used in pairs: 一边 + verb, 一边 + verb. It says one subject does two actions at the same time: 他一边听音乐，一边写作业. Both verbs must be actions that last for a while, such as 听, 看, 走, 唱, 聊. With one-syllable verbs and no objects, speech often shortens it to 边走边聊.",
           "The contrast example uses 着 (Level 2) between two verbs: 孩子们唱着歌回家了. With V1 + 着 + V2 the first action is only the manner of the main one; with 一边……一边…… the two actions have equal weight.",
-          "Common mistake: using 一边 with two different subjects (我一边做饭，他一边看电视) or with an action that is over in a moment (一边到, 一边开门). Use 一边……一边…… for one person and two lasting actions."
+          "Common mistake: using 一边 with an action that is over in a moment (一边到, 一边开门). Both actions must last for a while; usually one person does both, though two subjects are possible (老师一边说，我们一边写)."
         ],
         "examples": [
           {
@@ -4133,7 +4133,7 @@
             "id": "hsk3-budan-erqie-keshi-ranhou-1",
             "text": "我哥哥不但会做饭，而且做得很好吃。",
             "reading": "wǒ gēge búdàn huì zuò fàn, érqiě zuò de hěn hǎochī.",
-            "translation": "My elder brother not only can cook, his cooking is delicious.",
+            "translation": "Not only can my elder brother cook, but his cooking is also delicious.",
             "focus": "不但",
             "distractors": [
               "虽然",
@@ -4401,7 +4401,7 @@
           "一 + M + 一 + M (+ 地) + V"
         ],
         "body": [
-          "In an appositive phrase two parts name the same people or thing: 我们俩, 你们两个, 他们大家, 首都北京, 我的朋友小王. 俩 (liǎ) already means two people, so it never takes 个.",
+          "In an appositive phrase two parts name the same people or thing: 我们俩, 你们两个, 他们大家, 首都北京, 我的朋友小王. 俩 (liǎ) already means 两个, so it never takes 个.",
           "Verb-complement phrases at this level put 得 or 不 between the verb and its complement to say can or cannot (听得懂, 听不懂), or put 得 before a description of how the action turned out (说得太快, 写得很漂亮). A doubled number + measure means one after another, step by step: 一个一个进来, 一口一口地喝, 一天一天长大.",
           "The contrast example uses 个个 (row 11): 这些苹果个个都很甜. A doubled measure without a number means every one, all of them; 一个一个 with the number describes the manner, one at a time. Common mistake: 我们俩个. Say 我们俩 or 我们两个."
         ],

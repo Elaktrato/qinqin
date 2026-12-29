@@ -233,6 +233,7 @@ type syllable struct {
 	spelled string // typed spelling with tone removed and ü written as ü
 	tone    int    // 0 = no tone given, 1-4 tones, 5 neutral
 	special bool   // a special (see specials): final holds its spelling
+	erhua   bool   // an erhua r follows (CC-CEDICT's "r5" token after the syllable): hǎo wánr
 }
 
 func (s syllable) isApical() bool {
@@ -246,6 +247,9 @@ func (s syllable) bopomofo() string {
 	body := initialBopomofo[s.initial]
 	if !s.isApical() {
 		body += finalBopomofo[s.final]
+	}
+	if s.erhua {
+		return body + toneBopomofo[s.tone] + "ㄦ"
 	}
 	return body + toneBopomofo[s.tone]
 }
@@ -362,6 +366,15 @@ func parseAll(s string) ([]syllable, error) {
 	var syls []syllable
 	for _, tok := range strings.Fields(s) {
 		for _, piece := range strings.FieldsFunc(tok, isApostrophe) {
+			// CC-CEDICT writes the erhua suffix as its own neutral token (yi1 dian3 r5): it joins the syllable
+			// before it (yī diǎnr); alone it is the syllable er.
+			if isErhua(piece) {
+				if len(syls) > 0 && !syls[len(syls)-1].erhua {
+					syls[len(syls)-1].erhua = true
+					continue
+				}
+				piece = "er5"
+			}
 			syl, err := parse(piece)
 			if err != nil {
 				return nil, err
@@ -417,12 +430,16 @@ func (s syllable) marked() string {
 			}
 		}
 	}
+	r := ""
+	if s.erhua {
+		r = "r"
+	}
 	if s.tone < 1 || s.tone > 4 {
-		return string(spelled)
+		return string(spelled) + r
 	}
 	idx := markIndex(spelled)
 	spelled[idx] = markedVowels[baseVowel(spelled[idx])][s.tone-1]
-	return string(spelled)
+	return string(spelled) + r
 }
 
 // markIndex returns the position of the vowel that carries the tone mark:

@@ -1,0 +1,2121 @@
+{
+  "level": {
+    "id": "a1"
+  },
+  "rows": [
+    {
+      "row": 17,
+      "label": "möchten pour un souhait poli (Ich möchte einen Kaffee.)",
+      "lesson": {
+        "id": "a1-moechten",
+        "level": "a1",
+        "title": "möchten : exprimer un souhait poli (Ich möchte einen Kaffee.)",
+        "summary": "Avec möchten (je voudrais), on dit poliment ce qu’on veut. Il est suivi d’un nom à l’accusatif ou d’un infinitif placé à la fin de la phrase.",
+        "pattern": [
+          "ich möchte / du möchtest / er, sie, es möchte",
+          "wir möchten / ihr möchtet / sie, Sie möchten",
+          "sujet + möchte (2e position) + ... + infinitif (à la fin)"
+        ],
+        "body": [
+          "Möchten correspond au français « je voudrais ». C’est la façon polie de dire ce que l’on veut : au café, dans un magasin, à un guichet. Il est suivi soit d’un nom à l’accusatif (Ich möchte einen Kaffee. Je voudrais un café.), soit d’un infinitif à la fin de la phrase (Ich möchte nach Hause gehen. Je voudrais rentrer à la maison.). Avec un infinitif, möchten fonctionne comme un verbe de modalité : il est en deuxième position, et l’infinitif ne suit pas directement comme en français (je voudrais aller), il ferme la phrase tout à la fin. Ce cadre en deux parties s’appelle la Satzklammer (parenthèse verbale).",
+          "Les formes sont : ich möchte, du möchtest, er, sie, es möchte, wir möchten, ihr möchtet, sie et Sie möchten. Attention : ich et er ont la même forme, sans -t, comme pour les verbes de modalité (ich kann, er kann). Les fautes fréquentes sont er möchtet et ich möchtest. Dans une question fermée (réponse oui ou non), le verbe se place en premier (Möchtest du ein Glas Wasser?) ; avec un mot interrogatif, il est en deuxième position (Was möchten Sie trinken?).",
+          "Ich will einen Kaffee existe aussi, mais ich will veut dire « je veux ». Comme « je veux un café » en français, cela paraît très direct, presque impoli, quand on commande : au café ou dans un magasin, dites ich möchte. L’exemple de contraste utilise le verbe mögen (ich mag, du magst). Möchten vient bien de mögen, mais le sens n’est pas le même : mögen veut dire aimer quelque chose en général (Ich mag Kaffee mit Milch. J’aime le café avec du lait.), alors que möchten exprime un souhait pour maintenant (je voudrais un café)."
+        ],
+        "examples": [
+          {
+            "id": "a1-moechten-1",
+            "text": "Ich möchte einen Kaffee.",
+            "translation": "Je voudrais un café.",
+            "focus": "möchte",
+            "distractors": [
+              "möchtest",
+              "möchten",
+              "möchtet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-moechten-2",
+            "text": "Möchtest du ein Glas Wasser?",
+            "translation": "Tu voudrais un verre d’eau ?",
+            "focus": "Möchtest",
+            "distractors": [
+              "Möchte",
+              "Möchten",
+              "Möchtet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-moechten-3",
+            "text": "Wir möchten heute Abend ins Kino gehen.",
+            "translation": "Nous voudrions aller au cinéma ce soir.",
+            "focus": "möchten",
+            "distractors": [
+              "möchte",
+              "möchtest",
+              "möchtet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-moechten-4",
+            "text": "Was möchten Sie trinken?",
+            "translation": "Que désirez-vous boire ? (forme de politesse)",
+            "focus": "möchten",
+            "distractors": [
+              "möchte",
+              "möchtest",
+              "möchtet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-moechten-5",
+            "text": "Lena möchte eine Pizza bestellen.",
+            "translation": "Lena voudrait commander une pizza.",
+            "focus": "möchte",
+            "distractors": [
+              "möchtest",
+              "möchten",
+              "möchtet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-moechten-6",
+            "text": "Ich mag Kaffee mit Milch.",
+            "translation": "J’aime le café avec du lait.",
+            "focus": "mag",
+            "distractors": [
+              "magst",
+              "mögen",
+              "möchtest"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "möchten",
+          "mögen"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "Verbes à particule séparable (aufstehen : Ich stehe um 7 Uhr auf.)",
+      "lesson": {
+        "id": "a1-separable",
+        "level": "a1",
+        "title": "Les verbes à particule séparable : Ich stehe um 7 Uhr auf.",
+        "summary": "Les verbes à particule séparable (aufstehen, anrufen, anfangen, fernsehen) se coupent au présent : le verbe est en deuxième position et la particule va à la fin de la phrase.",
+        "pattern": [
+          "sujet + stehe (2e position) + ... + auf (à la fin)",
+          "sujet + muss (2e position) + ... + aufstehen (à la fin, en un seul mot)"
+        ],
+        "body": [
+          "Beaucoup de verbes allemands ont une particule (un préfixe) qui peut se détacher : aufstehen (se lever), anrufen (appeler, téléphoner à), anfangen (commencer), einkaufen (faire les courses), fernsehen (regarder la télévision), aussteigen (descendre d’un véhicule), mitkommen (venir avec quelqu’un). Ce sont les verbes à particule séparable (trennbare Verben). Le français n’a rien de comparable. Dans le dictionnaire, ils s’écrivent en un seul mot, et l’accent tombe toujours sur la particule : auf-, an-, ein-, fern-.",
+          "Dans une proposition principale au présent, le verbe se coupe en deux. La partie conjuguée (stehe, rufst, fängt) est en deuxième position, et la particule part tout à la fin de la phrase : Ich stehe um sieben Uhr auf. On obtient la même parenthèse verbale (Satzklammer) qu’avec les verbes de modalité. Les questions suivent la même règle : Steigt Marko in Zagreb aus? Les fautes fréquentes sont d’oublier la particule (Ich stehe um sieben Uhr) ou de la laisser collée au verbe (Ich aufstehe). Sans la particule, le verbe change de sens : stehen veut dire être debout, aufstehen veut dire se lever.",
+          "L’exemple de contraste contient un verbe de modalité : Ich muss morgen früh aufstehen. Ici, rien ne se coupe, car tout l’infinitif va à la fin, écrit en un seul mot. Retenez aussi que les verbes avec les préfixes be-, ver- et er- (besuchen, verstehen, erklären) ne se séparent jamais : on dit Ich verstehe dich."
+        ],
+        "examples": [
+          {
+            "id": "a1-separable-1",
+            "text": "Ich stehe um sieben Uhr auf.",
+            "translation": "Je me lève à sept heures.",
+            "focus": "stehe",
+            "distractors": [
+              "aufstehe",
+              "stehst",
+              "aufstehen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-separable-2",
+            "text": "Der Film fängt um acht Uhr an.",
+            "translation": "Le film commence à huit heures.",
+            "focus": "fängt",
+            "distractors": [
+              "anfängt",
+              "fangen",
+              "fängst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-separable-3",
+            "text": "Ich rufe dich morgen an.",
+            "translation": "Je t’appelle demain.",
+            "focus": "rufe",
+            "distractors": [
+              "anrufe",
+              "ruft",
+              "rufen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-separable-4",
+            "text": "Wir sehen am Abend fern.",
+            "translation": "Le soir, nous regardons la télévision.",
+            "focus": "sehen",
+            "distractors": [
+              "fernsehen",
+              "seht",
+              "sieht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-separable-5",
+            "text": "Ich muss morgen früh aufstehen.",
+            "translation": "Demain, je dois me lever tôt.",
+            "focus": "aufstehen",
+            "distractors": [
+              "stehen auf",
+              "aufstehe",
+              "stehe auf"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-separable-6",
+            "text": "Steigt Marko in Zagreb aus?",
+            "translation": "Marko descend à Zagreb ?",
+            "focus": "Steigt",
+            "distractors": [
+              "Aussteigt",
+              "Steigst",
+              "Steigen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "aufstehen",
+          "anfangen",
+          "anrufen",
+          "fernsehen",
+          "aussteigen"
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "L’impératif (Komm! Kommt! Kommen Sie!)",
+      "lesson": {
+        "id": "a1-imperative",
+        "level": "a1",
+        "title": "L’impératif : Komm! Kommt! Kommen Sie!",
+        "summary": "L’impératif sert à donner des consignes, demander quelque chose ou donner un conseil. L’allemand a trois formes : pour du (Komm!), pour ihr (Kommt!) et pour Sie (Kommen Sie!).",
+        "pattern": [
+          "du : Komm! / Lies! / Steh auf!",
+          "ihr : Kommt! / Lest! / Steht auf!",
+          "Sie : Kommen Sie! / Lesen Sie! / Stehen Sie auf!"
+        ],
+        "body": [
+          "L’impératif est la forme des consignes, des demandes, des conseils et des ordres. Le verbe est en première position, et la phrase se termine souvent par un point d’exclamation. Le mot bitte (s’il te plaît, s’il vous plaît) rend la demande plus aimable : Nehmen Sie bitte Platz! (Asseyez-vous, je vous prie.) Le français a deux formes pour s’adresser à quelqu’un (viens, venez), l’allemand en a trois : une pour une personne que l’on tutoie (du), une pour plusieurs personnes que l’on tutoie (ihr) et une pour le vouvoiement (Sie). Le « venez » français correspond donc soit à Kommt!, soit à Kommen Sie!",
+          "Pour du, on prend la forme du présent, on enlève du et la terminaison -st (seulement -t si le radical se termine par -s : du liest, Lies!) : du kommst devient Komm!, du machst devient Mach! Les verbes qui changent e en i ou ie gardent ce changement : du liest, Lies! ; du nimmst, Nimm! ; du isst, Iss! Les verbes qui changent a en ä le perdent à l’impératif : du fährst, mais Fahr! Pour ihr, l’impératif est identique au présent, simplement sans ihr : ihr kommt, Kommt! Pour Sie, on prend la forme du présent et on place Sie après le verbe : Kommen Sie! Si le radical se termine par -t ou -d, la forme de du ajoute -e : Warte! Arbeite! Avec les verbes à particule séparable, la particule va à la fin : Steh auf! Le verbe sein est irrégulier : Sei leise!, Seid leise!, Seien Sie leise!",
+          "Les fautes typiques sont Les! au lieu de Lies!, quand on oublie le changement de e en ie, et Kommst! au lieu de Komm!, quand on garde la terminaison -st. Pour Sie, n’oubliez pas que Sie reste dans la phrase, alors qu’en français le pronom disparaît (venez). L’exemple de contraste est une question : Kommst du heute mit? Ici aussi, le verbe est en premier, mais il a la terminaison -st et le pronom du, car c’est une question et non un impératif."
+        ],
+        "examples": [
+          {
+            "id": "a1-imperative-1",
+            "text": "Luka, komm bitte her!",
+            "translation": "Luka, viens ici, s’il te plaît !",
+            "focus": "komm",
+            "distractors": [
+              "kommst",
+              "kommt",
+              "kommen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-imperative-2",
+            "text": "Petra, lies bitte den Text!",
+            "translation": "Petra, lis le texte, s’il te plaît !",
+            "focus": "lies",
+            "distractors": [
+              "liest",
+              "les",
+              "lest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-imperative-3",
+            "text": "Kinder, seid bitte leise!",
+            "translation": "Les enfants, soyez silencieux, s’il vous plaît !",
+            "focus": "seid",
+            "distractors": [
+              "sind",
+              "sei",
+              "seien"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-imperative-4",
+            "text": "Öffnen Sie das Fenster!",
+            "translation": "Ouvrez la fenêtre ! (forme de politesse)",
+            "focus": "Öffnen",
+            "distractors": [
+              "Öffne",
+              "Öffnet",
+              "Öffnest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-imperative-5",
+            "text": "Steh jetzt auf!",
+            "translation": "Lève-toi maintenant !",
+            "focus": "Steh",
+            "distractors": [
+              "Stehst",
+              "Aufsteh",
+              "Stehen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-imperative-6",
+            "text": "Kommst du heute mit?",
+            "translation": "Tu viens avec nous aujourd’hui ?",
+            "focus": "Kommst",
+            "distractors": [
+              "Komm",
+              "Kommt",
+              "Kommen"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "kommen",
+          "lesen",
+          "sein",
+          "öffnen",
+          "aufstehen",
+          "bitte"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "Prépositions de temps am, um, im (am Montag, um acht Uhr, im Mai)",
+      "lesson": {
+        "id": "a1-time-prepositions",
+        "level": "a1",
+        "title": "Les prépositions de temps : am Montag, um acht Uhr, im Mai",
+        "summary": "On emploie am avec les jours et les moments de la journée (am Montag), um avec l’heure (um acht Uhr), et im avec les mois et les saisons (im Mai, im Winter).",
+        "pattern": [
+          "am + jour / moment de la journée / date : am Montag, am Abend, am 3. Mai",
+          "um + heure : um acht Uhr, um halb neun",
+          "im + mois / saison : im Mai, im Winter"
+        ],
+        "body": [
+          "Le français dit lundi sans préposition, à huit heures, en mai, au printemps. L’allemand utilise trois prépositions qui ne correspondent pas une à une aux mots français : am, um et im. Am est la contraction de an dem, et im celle de in dem ; pour l’instant, apprenez-les comme des formes toutes faites.",
+          "Am s’emploie avec les jours de la semaine (am Montag, am Wochenende), les moments de la journée (am Morgen, am Vormittag, am Nachmittag, am Abend) et les dates (am 3. Mai). Là où le français dit simplement lundi ou le soir, l’allemand a besoin de am : Ich habe am Montag einen Termin. Um s’emploie avec l’heure : um acht Uhr, um halb neun, um Mitternacht. Im s’emploie avec les mois (im Mai, im August) et les saisons (im Sommer, im Winter). Une année se dit sans préposition (Ich fahre 2026 nach Wien.) ou avec im Jahr (im Jahr 2026) ; ne traduisez jamais « en 2026 » par in 2026. Une expression de temps peut occuper la première position, et le verbe reste alors en deuxième : Im Winter ist es kalt.",
+          "L’exemple de contraste montre l’exception in der Nacht (la nuit) : bien que la nuit soit un moment de la journée, on ne dit pas am Nacht. Retenez aussi que heute, morgen et gestern s’emploient sans préposition, comme aujourd’hui, demain et hier : Ich arbeite heute."
+        ],
+        "examples": [
+          {
+            "id": "a1-time-prepositions-1",
+            "text": "Ich habe am Montag einen Termin.",
+            "translation": "Lundi, j’ai un rendez-vous.",
+            "focus": "am",
+            "distractors": [
+              "um",
+              "im",
+              "in"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-time-prepositions-2",
+            "text": "Der Kurs beginnt um acht Uhr.",
+            "translation": "Le cours commence à huit heures.",
+            "focus": "um",
+            "distractors": [
+              "am",
+              "im",
+              "in"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-time-prepositions-3",
+            "text": "Wir fahren im August nach Kroatien.",
+            "translation": "En août, nous allons en Croatie.",
+            "focus": "im",
+            "distractors": [
+              "am",
+              "um",
+              "in"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-time-prepositions-4",
+            "text": "Im Winter ist es kalt.",
+            "translation": "En hiver, il fait froid.",
+            "focus": "Im",
+            "distractors": [
+              "Am",
+              "Um",
+              "In"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-time-prepositions-5",
+            "text": "Petra lernt am Abend Deutsch.",
+            "translation": "Petra apprend l’allemand le soir.",
+            "focus": "am",
+            "distractors": [
+              "um",
+              "im",
+              "in"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-time-prepositions-6",
+            "text": "Das Baby schläft in der Nacht nicht.",
+            "translation": "Le bébé ne dort pas la nuit.",
+            "focus": "in",
+            "distractors": [
+              "am",
+              "um",
+              "im"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "an",
+          "um",
+          "in"
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "Où, vers où, d’où : in, nach, zu, aus (Ich fahre nach Berlin. Ich komme aus Kroatien.)",
+      "lesson": {
+        "id": "a1-place-in-nach-zu",
+        "level": "a1",
+        "title": "Vers où, où et d’où : in, nach, zu, aus",
+        "summary": "Pour la direction, on emploie nach avec les villes et la plupart des pays (nach Berlin), zu avec les personnes et beaucoup de lieux (zum Arzt), in avec les bâtiments (ins Kino), et aus pour l’origine (aus Kroatien).",
+        "pattern": [
+          "Wohin? nach Berlin / nach Kroatien / nach Hause",
+          "Wohin? zum Arzt / zur Arbeit / ins Kino / in die Türkei",
+          "Wo? in Berlin / zu Hause ; Woher? aus Kroatien"
+        ],
+        "body": [
+          "Le français utilise la même préposition pour la direction et pour le lieu : je vais à Berlin, j’habite à Berlin ; je vais en Croatie, je suis en Croatie. L’allemand, lui, choisit des prépositions différentes. À la question wohin? (vers où ?), on emploie nach avec les villes et les pays sans article : nach Berlin, nach Zagreb, nach Kroatien, nach Österreich. De la même façon, on dit nach Hause (à la maison, quand on y rentre). À la question wo? (où ?), on emploie in avec les villes et les pays : Ich wohne in Berlin, Wir sind in Kroatien.",
+          "Les pays qui ont un article (die Schweiz, die Türkei) prennent in : Petra fliegt in die Türkei. Les bâtiments et les pièces où l’on entre prennent aussi in : ins Kino, ins Büro (ins est la contraction de in das). Les personnes et beaucoup de lieux prennent zu, un peu comme « chez » : zu Ana (chez Ana), zum Arzt (chez le médecin), zum Bahnhof, zur Arbeit, zur Schule. Zum s’emploie avec les noms masculins et neutres, zur avec les noms féminins. À la question woher? (d’où ?), on répond avec aus : Ich komme aus Kroatien, Ana kommt aus Split.",
+          "La faute la plus fréquente est de dire in Berlin pour une direction, parce que le français dit à Berlin dans les deux cas : la forme correcte est Ich fahre nach Berlin. L’exemple de contraste montre zu Hause : cela veut dire à la maison au sens d’être chez soi et répond à la question wo? (Ich bleibe zu Hause.). Nach Hause veut dire à la maison au sens de rentrer et répond à wohin? (Ich gehe nach Hause.). Le français dit « à la maison » dans les deux cas, l’allemand non. Vous verrez plus tard les cas qui suivent ces prépositions ; pour l’instant, apprenez ces expressions en bloc."
+        ],
+        "examples": [
+          {
+            "id": "a1-place-in-nach-zu-1",
+            "text": "Ich fliege morgen nach Zagreb.",
+            "translation": "Demain, je prends l’avion pour Zagreb.",
+            "focus": "nach",
+            "distractors": [
+              "zu",
+              "ins",
+              "zum"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-place-in-nach-zu-2",
+            "text": "Ana kommt aus Kroatien.",
+            "translation": "Ana vient de Croatie.",
+            "focus": "aus",
+            "distractors": [
+              "zu",
+              "ins",
+              "im"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-place-in-nach-zu-3",
+            "text": "Ich gehe heute zum Arzt.",
+            "translation": "Aujourd’hui, je vais chez le médecin.",
+            "focus": "zum",
+            "distractors": [
+              "nach",
+              "ins",
+              "zur"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-place-in-nach-zu-4",
+            "text": "Wir gehen am Samstag ins Kino.",
+            "translation": "Samedi, nous allons au cinéma.",
+            "focus": "ins",
+            "distractors": [
+              "nach",
+              "im",
+              "in"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-place-in-nach-zu-5",
+            "text": "Am Sonntag bleibe ich zu Hause.",
+            "translation": "Dimanche, je reste à la maison.",
+            "focus": "zu",
+            "distractors": [
+              "nach",
+              "in",
+              "bei"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-place-in-nach-zu-6",
+            "text": "Luka geht nach Hause.",
+            "translation": "Luka rentre à la maison.",
+            "focus": "nach",
+            "distractors": [
+              "zu",
+              "in",
+              "zum"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-place-in-nach-zu-7",
+            "text": "Petra fliegt in die Türkei.",
+            "translation": "Petra prend l’avion pour la Turquie.",
+            "focus": "in",
+            "distractors": [
+              "nach",
+              "zu",
+              "aus"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "in",
+          "nach",
+          "zu",
+          "aus"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "es gibt + accusatif",
+      "lesson": {
+        "id": "a1-es-gibt",
+        "level": "a1",
+        "title": "es gibt + accusatif : il y a",
+        "summary": "On emploie es gibt pour dire que quelque chose existe ou qu’il y en a. Le verbe est toujours gibt, au singulier comme au pluriel, et il est suivi de l’accusatif.",
+        "pattern": [
+          "Es gibt + accusatif : Es gibt einen Park.",
+          "Hier gibt es + accusatif : Hier gibt es keinen Parkplatz.",
+          "Gibt es + accusatif ...? Gibt es hier ein Café?"
+        ],
+        "body": [
+          "Es gibt correspond au français « il y a » : In Zagreb gibt es einen Zoo (À Zagreb, il y a un zoo). Mot à mot, cela veut dire « ça donne ». Es est un sujet vide, comme le il de il y a, et ne change jamais ; le verbe geben est toujours à la troisième personne du singulier : es gibt. Comme « il y a », qui ne change pas au pluriel, es gibt reste le même devant un pluriel : Es gibt viele Parks, jamais es geben.",
+          "Ce qui existe n’est pas le sujet mais le complément, donc il est à l’accusatif (le cas du complément d’objet direct). C’est pourquoi les noms masculins prennent einen ou keinen : Es gibt einen Zoo, Es gibt keinen Parkplatz (il n’y a pas de parking). Les noms féminins et neutres ne changent pas (eine Bank, ein Café). Si vous mettez autre chose en tête, comme In Zagreb ou Hier, le verbe reste en deuxième position et es vient juste après lui : In Zagreb gibt es ... Dans une question, gibt se place en premier : Gibt es hier ein Café? On emploie aussi es gibt pour ce qu’il y a au menu : Heute gibt es Fisch (Aujourd’hui, il y a du poisson).",
+          "Deux fautes sont fréquentes : employer le nominatif (Es gibt ein Zoo) et oublier es quand il n’est pas en tête (In Zagreb gibt einen Zoo). L’exemple de contraste est la question Wo ist der Bahnhof? Quand on parle d’une chose précise et de l’endroit où elle se trouve, on emploie sein et le nominatif, comme en français on dit « où est la gare ? » et non « où y a-t-il la gare ? ». Es gibt dit si quelque chose existe ; sein dit où se trouve une chose précise."
+        ],
+        "examples": [
+          {
+            "id": "a1-es-gibt-1",
+            "text": "In Zagreb gibt es einen Zoo.",
+            "translation": "À Zagreb, il y a un zoo.",
+            "focus": "einen",
+            "distractors": [
+              "ein",
+              "eine",
+              "einem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-es-gibt-2",
+            "text": "Es gibt hier keinen Parkplatz.",
+            "translation": "Il n’y a pas de parking ici.",
+            "focus": "keinen",
+            "distractors": [
+              "kein",
+              "keine",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-es-gibt-3",
+            "text": "Gibt es hier ein Café?",
+            "translation": "Il y a un café ici ?",
+            "focus": "Gibt",
+            "distractors": [
+              "Gibst",
+              "Geben",
+              "Sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-es-gibt-4",
+            "text": "In der Stadt gibt es viele Parks.",
+            "translation": "En ville, il y a beaucoup de parcs.",
+            "focus": "gibt es",
+            "distractors": [
+              "es gibt",
+              "geben es",
+              "es geben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-es-gibt-5",
+            "text": "Heute gibt es Fisch mit Reis.",
+            "translation": "Aujourd’hui, il y a du poisson avec du riz.",
+            "focus": "gibt",
+            "distractors": [
+              "geben",
+              "gibst",
+              "gebt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-es-gibt-6",
+            "text": "Wo ist der Bahnhof?",
+            "translation": "Où est la gare ?",
+            "focus": "ist",
+            "distractors": [
+              "gibt",
+              "gibt es",
+              "hat"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "geben",
+          "es"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "gern, lieber, am liebsten avec un verbe (Ich spiele gern Tennis.)",
+      "lesson": {
+        "id": "a1-gern",
+        "level": "a1",
+        "title": "gern, lieber, am liebsten : Ich spiele gern Tennis.",
+        "summary": "On ajoute gern au verbe pour dire qu’on aime faire quelque chose. Lieber veut dire « préférer, plutôt » et am liebsten « ce qu’on aime le plus ».",
+        "pattern": [
+          "sujet + verbe + gern + ... : Ich spiele gern Tennis.",
+          "lieber ... als ... : Ich trinke lieber Tee als Kaffee.",
+          "Am liebsten + verbe + sujet + ... : Am liebsten lese ich."
+        ],
+        "body": [
+          "Le français dit « j’aime nager ». L’allemand exprime cela avec l’adverbe gern placé près du verbe : Ich schwimme gern. Le verbe dit ce que vous faites, et gern dit que vous aimez le faire. Gern se place après le verbe conjugué, en général avant le nom complément : Ich spiele gern Tennis. La forme négative est nicht gern : Ich koche nicht gern (Je n’aime pas faire la cuisine). Il existe aussi la forme gerne, qui a le même sens et qui est fréquente à l’oral.",
+          "Gern a des comparatifs irréguliers : gern, lieber (plutôt, de préférence), am liebsten (le plus volontiers, avant tout). Lieber s’emploie souvent avec als (que) : Marko isst lieber Fisch als Fleisch (Marko préfère le poisson à la viande). Am liebsten se met souvent en première position, et le verbe reste alors en deuxième : Am liebsten trinke ich Kaffee. Les formes mehr gern et am gernsten n’existent pas.",
+          "Les francophones traduisent souvent « j’aime » mot à mot et disent Ich liebe Tennis spielen ou Ich mag Tennis spielen, ce qui n’est pas naturel. Pour une activité, l’allemand naturel est Ich spiele gern Tennis. L’exemple de contraste utilise le verbe mögen : Ich mag Schokolade. Mögen s’emploie avec un nom et dit qu’on aime quelque chose ou quelqu’un ; gern s’emploie avec un verbe. Comparez : Ich mag Tee, mais Ich trinke gern Tee."
+        ],
+        "examples": [
+          {
+            "id": "a1-gern-1",
+            "text": "Ich spiele gern Tennis.",
+            "translation": "J’aime jouer au tennis.",
+            "focus": "gern",
+            "distractors": [
+              "mag",
+              "liebe",
+              "gefällt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-gern-2",
+            "text": "Marko isst lieber Fisch als Fleisch.",
+            "translation": "Marko préfère le poisson à la viande.",
+            "focus": "lieber",
+            "distractors": [
+              "gern",
+              "am liebsten",
+              "mehr gern"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-gern-3",
+            "text": "Am liebsten trinke ich Kaffee.",
+            "translation": "Ce que j’aime le plus, c’est boire du café.",
+            "focus": "Am liebsten",
+            "distractors": [
+              "Am gernsten",
+              "Am lieber",
+              "Am meisten gern"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gern-4",
+            "text": "Trinkst du gern Tee?",
+            "translation": "Tu aimes boire du thé ?",
+            "focus": "gern",
+            "distractors": [
+              "mag",
+              "liebst",
+              "gefällt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-gern-5",
+            "text": "Ich koche nicht gern.",
+            "translation": "Je n’aime pas faire la cuisine.",
+            "focus": "nicht gern",
+            "distractors": [
+              "gern nicht",
+              "kein gern",
+              "nicht mag"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gern-6",
+            "text": "Ich mag Schokolade.",
+            "translation": "J’aime le chocolat.",
+            "focus": "mag",
+            "distractors": [
+              "gern",
+              "mögen",
+              "magst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "gern",
+          "lieber",
+          "am liebsten",
+          "mögen"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "Conjonctions und, aber, oder, denn, sondern (position zéro, l’ordre des mots ne change pas)",
+      "lesson": {
+        "id": "a1-und-aber-oder",
+        "level": "a1",
+        "title": "Les conjonctions und, aber, oder, denn, sondern",
+        "summary": "Les conjonctions und, aber, oder, denn et sondern relient deux propositions principales. Elles sont en position zéro : l’ordre des mots qui suit ne change pas et le verbe reste en deuxième position.",
+        "pattern": [
+          "proposition principale + und / aber / oder / denn + sujet + verbe + ...",
+          "Ich bleibe zu Hause, denn ich bin krank.",
+          "nicht / kein ..., sondern ..."
+        ],
+        "body": [
+          "Ces cinq conjonctions relient deux propositions principales ou deux parties de phrase : und (et), aber (mais), oder (ou), denn (car), sondern (mais, au sens de « mais plutôt »). La conjonction ne compte pas comme une position dans la phrase ; on dit qu’elle est en position zéro. Après elle vient donc une proposition principale normale, en général le sujet puis le verbe en deuxième position : Ich bleibe zu Hause, denn ich bin krank. Sur ce point, elles se comportent comme et, mais, ou, car en français.",
+          "On met une virgule devant aber, denn et sondern. Devant und et oder entre deux propositions complètes, la virgule est facultative, et entre deux mots il n’y en a pas (Tee oder Kaffee). Denn donne une raison, et, exactement comme « car », la proposition avec denn vient toujours en second : elle ne peut pas ouvrir la phrase. Sondern s’emploie seulement après une négation (nicht, kein), pour corriger ce qui vient d’être dit : Lena wohnt nicht in Wien, sondern in Graz (pas à Vienne, mais à Graz). Aber ajoute simplement une opposition : Das Hotel ist klein, aber sehr schön. Le français dit « mais » dans les deux cas ; l’allemand les sépare : après nicht ou kein, quand on remplace une chose par une autre, « mais » se dit presque toujours sondern.",
+          "On confond souvent denn (car) et weil (parce que), qui expriment tous deux une cause. Après weil, le verbe va à la fin ; après denn, il reste en deuxième position (vous verrez weil plus tard). L’exemple de contraste contient l’adverbe dann (ensuite, puis) : Wir essen zuerst, dann gehen wir ins Kino. Dann n’est pas une conjonction mais un élément de la phrase, il occupe la première position : le verbe vient donc juste après lui, et le sujet après le verbe. Le français dit « ensuite nous allons », l’allemand dit dann gehen wir. Comparez : und wir gehen, mais dann gehen wir."
+        ],
+        "examples": [
+          {
+            "id": "a1-und-aber-oder-1",
+            "text": "Ich trinke Kaffee und Ana trinkt Tee.",
+            "translation": "Je bois du café et Ana boit du thé.",
+            "focus": "und",
+            "distractors": [
+              "sondern",
+              "weil",
+              "dass"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-und-aber-oder-2",
+            "text": "Das Hotel ist klein, aber sehr schön.",
+            "translation": "L’hôtel est petit, mais très joli.",
+            "focus": "aber",
+            "distractors": [
+              "sondern",
+              "denn",
+              "weil"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-und-aber-oder-3",
+            "text": "Möchtest du Tee oder Kaffee?",
+            "translation": "Tu veux du thé ou du café ?",
+            "focus": "oder",
+            "distractors": [
+              "aber",
+              "sondern",
+              "denn"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-und-aber-oder-4",
+            "text": "Ich bleibe zu Hause, denn ich bin krank.",
+            "translation": "Je reste à la maison, car je suis malade.",
+            "focus": "denn",
+            "distractors": [
+              "dass",
+              "sondern",
+              "deshalb"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-und-aber-oder-5",
+            "text": "Lena wohnt nicht in Wien, sondern in Graz.",
+            "translation": "Lena n’habite pas à Vienne, mais à Graz.",
+            "focus": "sondern",
+            "distractors": [
+              "aber",
+              "oder",
+              "denn"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-und-aber-oder-6",
+            "text": "Wir essen zuerst, dann gehen wir ins Kino.",
+            "translation": "Nous mangeons d’abord, ensuite nous allons au cinéma.",
+            "focus": "gehen wir",
+            "distractors": [
+              "wir gehen",
+              "wir geht",
+              "geht wir"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "und",
+          "aber",
+          "oder",
+          "denn",
+          "sondern"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "Le Perfekt avec haben (Ich habe gearbeitet.)",
+      "lesson": {
+        "id": "a1-perfekt-haben",
+        "level": "a1",
+        "title": "Le Perfekt avec haben : Ich habe gearbeitet.",
+        "summary": "Le Perfekt est le principal temps du passé à l’oral. La plupart des verbes le forment avec l’auxiliaire haben en deuxième position et le Partizip II à la fin de la phrase.",
+        "pattern": [
+          "sujet + haben (2e position) + ... + Partizip II (à la fin)",
+          "ich habe, du hast, er hat, wir haben, ihr habt, sie haben + gemacht"
+        ],
+        "body": [
+          "Pour parler du passé à l’oral, on emploie en général le Perfekt : Ich habe gestern gearbeitet. Le Perfekt ressemble beaucoup au passé composé : il a deux parties, l’auxiliaire haben (avoir) au présent et le Partizip II (participe passé) du verbe principal. Haben change selon la personne (ich habe, du hast, er hat, wir haben, ihr habt, sie haben), mais le participe reste toujours le même.",
+          "La grande différence est la place du participe. En français, il suit l’auxiliaire (j’ai joué au football) ; en allemand, haben est en deuxième position et le participe va tout à la fin de la phrase, après les compléments et les adverbes. On obtient la parenthèse verbale (Satzklammer) : Wir haben am Wochenende Fußball gespielt. Dans une question fermée, haben se place en premier (Hast du schon gegessen?) ; avec un mot interrogatif, il est en deuxième position (Was habt ihr am Samstag gemacht?). La formation du participe fait l’objet d’une leçon à part.",
+          "L’emploi ressemble beaucoup à celui du passé composé : Ich habe gestern gearbeitet se traduit par « j’ai travaillé hier ». Presque tous les verbes avec un complément à l’accusatif, et la plupart des autres verbes, prennent haben. L’exemple de contraste contient le verbe gehen : Ich bin nach Hause gegangen. Comme en français (je suis rentré), certains verbes de déplacement forment le Perfekt avec sein (être) ; c’est le sujet de la leçon suivante."
+        ],
+        "examples": [
+          {
+            "id": "a1-perfekt-haben-1",
+            "text": "Ich habe viel gearbeitet.",
+            "translation": "J’ai beaucoup travaillé.",
+            "focus": "habe",
+            "distractors": [
+              "bin",
+              "hat",
+              "hast"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-haben-2",
+            "text": "Hast du schon gegessen?",
+            "translation": "Tu as déjà mangé ?",
+            "focus": "Hast",
+            "distractors": [
+              "Bist",
+              "Hat",
+              "Habe"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-haben-3",
+            "text": "Wir haben am Wochenende Fußball gespielt.",
+            "translation": "Le week-end dernier, nous avons joué au football.",
+            "focus": "gespielt",
+            "distractors": [
+              "spielen",
+              "gespielen",
+              "spielt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-perfekt-haben-4",
+            "text": "Marko hat eine Pizza bestellt.",
+            "translation": "Marko a commandé une pizza.",
+            "focus": "hat",
+            "distractors": [
+              "ist",
+              "habe",
+              "hast"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-haben-5",
+            "text": "Was habt ihr am Samstag gemacht?",
+            "translation": "Qu’est-ce que vous avez fait samedi ? (à plusieurs personnes)",
+            "focus": "habt",
+            "distractors": [
+              "seid",
+              "haben",
+              "hat"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-haben-6",
+            "text": "Ana hat heute Deutsch gelernt.",
+            "translation": "Aujourd’hui, Ana a étudié l’allemand.",
+            "focus": "gelernt",
+            "distractors": [
+              "lernt",
+              "gelernen",
+              "lernen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-perfekt-haben-7",
+            "text": "Ich bin nach Hause gegangen.",
+            "translation": "Je suis rentré à la maison.",
+            "focus": "bin",
+            "distractors": [
+              "habe",
+              "hat",
+              "ist"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "haben"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "Le Perfekt avec sein (Ich bin gefahren. Er ist gekommen.)",
+      "lesson": {
+        "id": "a1-perfekt-sein",
+        "level": "a1",
+        "title": "Le Perfekt avec sein : Ich bin gefahren. Er ist gekommen.",
+        "summary": "Les verbes de déplacement d’un lieu à un autre et les verbes de changement d’état forment le Perfekt avec l’auxiliaire sein. C’est aussi le cas de sein, bleiben et passieren.",
+        "pattern": [
+          "sujet + sein (2e position) + ... + Partizip II (à la fin)",
+          "ich bin, du bist, er ist, wir sind, ihr seid, sie sind + gefahren"
+        ],
+        "body": [
+          "Un plus petit groupe de verbes forme le Perfekt avec sein au lieu de haben, comme les verbes qui prennent être en français. Ce sont surtout les verbes de déplacement d’un lieu à un autre, sans complément à l’accusatif : gehen (gegangen), kommen (gekommen), fahren (gefahren), fliegen (geflogen), laufen (gelaufen). Le deuxième groupe, ce sont les verbes qui expriment un changement d’état : werden (geworden), einschlafen (s’endormir), aufwachen (se réveiller), sterben (mourir). Le troisième groupe comprend sein (gewesen), bleiben (geblieben) et passieren (passiert).",
+          "L’ordre des mots est le même qu’avec haben : la forme de sein est en deuxième position et le participe à la fin. Er ist gestern spät gekommen. Seid ihr nach Wien geflogen? Les listes allemande et française se ressemblent (je suis venu, ich bin gekommen ; je suis resté, ich bin geblieben ; il est mort, er ist gestorben), mais elles ne sont pas identiques. Des verbes qui prennent avoir en français prennent sein en allemand : fahren, fliegen, laufen (ich bin gelaufen, j’ai couru), et même sein (ich bin gewesen, j’ai été). À l’inverse, les verbes pronominaux français prennent être, mais les verbes réfléchis allemands prennent haben. Autre différence : le participe allemand ne s’accorde jamais (sie ist gekommen, elle est venue). Apprenez l’auxiliaire avec chaque nouveau verbe ; les dictionnaires l’indiquent.",
+          "L’exemple de contraste contient le verbe schlafen : Ich habe gut geschlafen. Dormir n’est ni un déplacement ni un changement d’état, il prend donc haben, comme en français (j’ai dormi). Comparez : einschlafen (s’endormir) est un changement d’état et prend sein, alors que schlafen (dormir) prend haben. Notez aussi que bleiben (rester) prend sein, comme rester prend être, même si l’on ne bouge pas : Wir sind zu Hause geblieben."
+        ],
+        "examples": [
+          {
+            "id": "a1-perfekt-sein-1",
+            "text": "Ich bin mit dem Zug gefahren.",
+            "translation": "J’ai pris le train.",
+            "focus": "bin",
+            "distractors": [
+              "habe",
+              "ist",
+              "bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-sein-2",
+            "text": "Er ist gestern spät gekommen.",
+            "translation": "Il est arrivé tard hier.",
+            "focus": "ist",
+            "distractors": [
+              "hat",
+              "bist",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-perfekt-sein-3",
+            "text": "Seid ihr nach Wien geflogen?",
+            "translation": "Vous êtes allés à Vienne en avion ? (à plusieurs personnes)",
+            "focus": "Seid",
+            "distractors": [
+              "Habt",
+              "Sind",
+              "Ist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-sein-4",
+            "text": "Wir sind zu Hause geblieben.",
+            "translation": "Nous sommes restés à la maison.",
+            "focus": "sind",
+            "distractors": [
+              "haben",
+              "seid",
+              "ist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-sein-5",
+            "text": "Was ist passiert?",
+            "translation": "Qu’est-ce qui s’est passé ?",
+            "focus": "ist",
+            "distractors": [
+              "hat",
+              "sind",
+              "bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-sein-6",
+            "text": "Petra ist letztes Jahr Mutter geworden.",
+            "translation": "Petra est devenue mère l’année dernière.",
+            "focus": "ist",
+            "distractors": [
+              "hat",
+              "habe",
+              "bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-perfekt-sein-7",
+            "text": "Ich habe gut geschlafen.",
+            "translation": "J’ai bien dormi.",
+            "focus": "habe",
+            "distractors": [
+              "bin",
+              "hat",
+              "hast"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sein",
+          "gehen",
+          "kommen",
+          "fahren",
+          "fliegen",
+          "bleiben",
+          "passieren",
+          "werden"
+        ]
+      }
+    },
+    {
+      "row": 27,
+      "label": "La formation du Partizip II (ge-...-t, ge-...-en ; pas de ge- pour -ieren et be-/ver-)",
+      "lesson": {
+        "id": "a1-partizip",
+        "level": "a1",
+        "title": "Le Partizip II : gemacht, gefahren, studiert, besucht",
+        "summary": "Les verbes réguliers forment le Partizip II avec ge- et la terminaison -t, les verbes irréguliers avec ge- et la terminaison -en. Les verbes en -ieren et les verbes avec les préfixes be-, ver-, er- n’ont pas de ge-.",
+        "pattern": [
+          "réguliers : ge + radical + t : machen, gemacht ; arbeiten, gearbeitet",
+          "irréguliers : ge + radical + en : fahren, gefahren ; schreiben, geschrieben",
+          "sans ge- : studieren, studiert ; besuchen, besucht ; verstehen, verstanden"
+        ],
+        "body": [
+          "Les verbes réguliers (verbes faibles) forment le Partizip II en ajoutant ge- devant le radical et -t à la fin : machen, gemacht ; kochen, gekocht ; spielen, gespielt ; kaufen, gekauft. Ce -t joue le rôle du -é de parler, parlé. Si le radical se termine par -t ou -d, on ajoute -et pour faciliter la prononciation : arbeiten, gearbeitet ; warten, gewartet. C’est aussi le cas de certains radicaux en -n, comme öffnen, geöffnet.",
+          "Les verbes irréguliers (verbes forts) prennent ge- et -en, et leur radical change souvent : fahren, gefahren ; kommen, gekommen ; sehen, gesehen ; schreiben, geschrieben ; trinken, getrunken ; gehen, gegangen. Comme pour les participes français prendre, pris ou écrire, écrit, on ne peut pas deviner le changement de voyelle : apprenez le participe des verbes irréguliers en même temps que l’infinitif. Certains verbes mélangent les deux types : ils changent de radical mais prennent quand même -t : bringen, gebracht ; denken, gedacht ; wissen, gewusst.",
+          "Deux groupes n’ont pas de ge-. Le premier, ce sont les verbes en -ieren, dont beaucoup ressemblent à des verbes français : studieren, studiert ; telefonieren, telefoniert ; passieren, passiert. Le second, ce sont les verbes avec les préfixes non accentués be-, ver-, er-, ent-, ge-, zer- : besuchen, besucht ; bezahlen, bezahlt ; verstehen, verstanden ; erzählen, erzählt ; gehören, gehört. Les fautes fréquentes sont gestudiert et geverstanden. Les verbes à particule séparable placent ge- au milieu, entre la particule et le radical (eingekauft, aufgestanden).",
+          "L’exemple de contraste contient un verbe de modalité : Ich kann heute nicht kommen. Après un verbe de modalité, c’est l’infinitif qui va à la fin de la phrase, pas le participe, comme en français on dit je ne peux pas venir. Le Partizip II s’emploie avec les auxiliaires haben et sein au Perfekt : Ich bin gekommen, mais Ich kann kommen."
+        ],
+        "examples": [
+          {
+            "id": "a1-partizip-1",
+            "text": "Ich habe das Abendessen gekocht.",
+            "translation": "J’ai préparé le dîner.",
+            "focus": "gekocht",
+            "distractors": [
+              "gekochen",
+              "kochen",
+              "kocht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-partizip-2",
+            "text": "Wir haben drei Stunden gearbeitet.",
+            "translation": "Nous avons travaillé trois heures.",
+            "focus": "gearbeitet",
+            "distractors": [
+              "gearbeitt",
+              "gearbeiten",
+              "arbeitet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-partizip-3",
+            "text": "Ana hat einen Brief geschrieben.",
+            "translation": "Ana a écrit une lettre.",
+            "focus": "geschrieben",
+            "distractors": [
+              "geschreibt",
+              "geschriebt",
+              "schreibt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-partizip-4",
+            "text": "Luka hat in Zagreb Medizin studiert.",
+            "translation": "Luka a étudié la médecine à Zagreb.",
+            "focus": "studiert",
+            "distractors": [
+              "gestudiert",
+              "studieren",
+              "gestudieren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-partizip-5",
+            "text": "Hast du die Frage verstanden?",
+            "translation": "Tu as compris la question ?",
+            "focus": "verstanden",
+            "distractors": [
+              "geverstanden",
+              "verstehen",
+              "verstandet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-partizip-6",
+            "text": "Am Sonntag haben wir meine Oma besucht.",
+            "translation": "Dimanche, nous avons rendu visite à ma grand-mère.",
+            "focus": "besucht",
+            "distractors": [
+              "gebesucht",
+              "besuchen",
+              "besuchte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-partizip-7",
+            "text": "Ich kann heute nicht kommen.",
+            "translation": "Je ne peux pas venir aujourd’hui.",
+            "focus": "kommen",
+            "distractors": [
+              "gekommen",
+              "komme",
+              "kommt"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "machen",
+          "arbeiten",
+          "schreiben",
+          "studieren",
+          "verstehen",
+          "besuchen"
+        ]
+      }
+    },
+    {
+      "row": 28,
+      "label": "Le Präteritum de sein et haben (war, hatte)",
+      "lesson": {
+        "id": "a1-war-hatte",
+        "level": "a1",
+        "title": "Le Präteritum de sein et haben : war, hatte",
+        "summary": "Pour le passé de sein et haben, l’allemand emploie en général le Präteritum plutôt que le Perfekt, même à l’oral : Ich war krank. Wir hatten keine Zeit.",
+        "pattern": [
+          "ich war, du warst, er war, wir waren, ihr wart, sie waren",
+          "ich hatte, du hattest, er hatte, wir hatten, ihr hattet, sie hatten"
+        ],
+        "body": [
+          "À l’oral, on met la plupart des verbes au Perfekt, mais sein (être) et haben (avoir) font exception : pour eux, on emploie en général le Präteritum (prétérit), même dans la conversation. Ich war gestern krank est plus naturel que Ich bin gestern krank gewesen, et Wir hatten keine Zeit plus naturel que Wir haben keine Zeit gehabt. Le Perfekt de ces verbes existe et n’est pas faux, mais il est moins courant. Le Präteritum allemand n’a pas les nuances de l’imparfait et du passé composé français : war peut se traduire par « j’étais » ou par « j’ai été », hatte par « j’avais » ou par « j’ai eu ».",
+          "Les formes sont : ich war, du warst, er, sie, es war, wir waren, ihr wart, sie et Sie waren. Ich hatte, du hattest, er, sie, es hatte, wir hatten, ihr hattet, sie et Sie hatten. Attention : ich et er ont la même forme (ich war, er war, ich hatte, er hatte) ; contrairement au présent, er n’a pas de -t. Ne confondez pas ihr wart et ihr wartet : wartet est une forme du verbe warten (attendre).",
+          "Le Präteritum est un seul verbe en deuxième position, sans participe à la fin : Wo warst du am Wochenende? L’exemple de contraste est au présent, avec morgen : Morgen habe ich keine Zeit. Pour le présent et le futur, on garde le présent (bin, habe), comme en français (demain, je n’ai pas le temps) ; war et hatte servent uniquement pour le passé, souvent avec gestern, letztes Jahr ou am Wochenende."
+        ],
+        "examples": [
+          {
+            "id": "a1-war-hatte-1",
+            "text": "Ich war gestern krank.",
+            "translation": "J’étais malade hier.",
+            "focus": "war",
+            "distractors": [
+              "bin",
+              "warst",
+              "waren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-war-hatte-2",
+            "text": "Wo warst du am Wochenende?",
+            "translation": "Où étais-tu le week-end dernier ?",
+            "focus": "warst",
+            "distractors": [
+              "war",
+              "wart",
+              "waren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-war-hatte-3",
+            "text": "Wir hatten keine Zeit.",
+            "translation": "Nous n’avions pas le temps.",
+            "focus": "hatten",
+            "distractors": [
+              "hatte",
+              "hattet",
+              "habt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-war-hatte-4",
+            "text": "Hattest du gestern Geburtstag?",
+            "translation": "C’était ton anniversaire hier ?",
+            "focus": "Hattest",
+            "distractors": [
+              "Hatte",
+              "Hattet",
+              "Hast"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-war-hatte-5",
+            "text": "Die Kinder waren sehr müde.",
+            "translation": "Les enfants étaient très fatigués.",
+            "focus": "waren",
+            "distractors": [
+              "war",
+              "wart",
+              "warst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-war-hatte-6",
+            "text": "Ihr wart gestern nicht im Kurs.",
+            "translation": "Vous n’étiez pas en cours hier. (à plusieurs personnes)",
+            "focus": "wart",
+            "distractors": [
+              "wartet",
+              "waren",
+              "war"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-war-hatte-7",
+            "text": "Morgen habe ich keine Zeit.",
+            "translation": "Demain, je n’ai pas le temps.",
+            "focus": "habe",
+            "distractors": [
+              "hatte",
+              "hat",
+              "hattest"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sein",
+          "haben"
+        ]
+      }
+    },
+    {
+      "row": 29,
+      "label": "Pronoms personnels au datif dans des expressions courantes (Wie geht es dir? Das gefällt mir.)",
+      "lesson": {
+        "id": "a1-dative-pronouns",
+        "level": "a1",
+        "title": "Les pronoms au datif dans des expressions courantes : Wie geht es dir?",
+        "summary": "Dans des expressions comme Wie geht es dir? et Das gefällt mir, le pronom personnel est au datif : mir, dir, ihm, ihr, uns, euch, ihnen, Ihnen.",
+        "pattern": [
+          "mir, dir, ihm, ihr, ihm / uns, euch, ihnen, Ihnen",
+          "Wie geht es dir / Ihnen? Mir geht es gut.",
+          "Das gefällt mir. Schmeckt dir die Suppe?"
+        ],
+        "body": [
+          "Certaines expressions très courantes demandent un pronom au datif, le cas du complément d’objet indirect (en gros, le complément introduit par « à » en français). Pour demander à quelqu’un comment il va, on dit Wie geht es dir? (Comment vas-tu ?) ou, en vouvoyant, Wie geht es Ihnen? (Comment allez-vous ?), et on répond Mir geht es gut, danke. Mot à mot : « comment ça va à toi ? À moi, ça va bien ».",
+          "Les formes du datif sont : ich, mir ; du, dir ; er, ihm ; sie, ihr ; es, ihm ; wir, uns ; ihr, euch ; sie, ihnen ; Sie, Ihnen. Les verbes gefallen (plaire : Die Jacke gefällt mir) et schmecken (être bon, au goût : Schmeckt dir die Suppe?) se construisent avec le datif, tout comme l’expression es geht mir gut. Gefallen fonctionne exactement comme plaire à quelqu’un : Die Jacke gefällt mir, la veste me plaît. La chose qui plaît est le sujet, et le verbe s’accorde avec elle : Die Schuhe gefallen mir (Les chaussures me plaisent).",
+          "En français, me et te servent à la fois de complément direct et indirect (il me voit, il me parle) ; en allemand, ce sont deux formes différentes : mich et dich (accusatif), mir et dir (datif). Le français ne peut donc pas toujours vous guider. L’exemple de contraste est à l’accusatif : Ich besuche dich morgen. Attention au piège : en français, on dit rendre visite à quelqu’un, mais besuchen prend un complément direct à l’accusatif, donc dich et non dir. Notez aussi ihr : c’est le datif de sie (à elle), mais aussi le pronom ihr (vous, quand on tutoie plusieurs personnes)."
+        ],
+        "examples": [
+          {
+            "id": "a1-dative-pronouns-1",
+            "text": "Wie geht es dir?",
+            "translation": "Comment vas-tu ?",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "du",
+              "dein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-dative-pronouns-2",
+            "text": "Mir geht es gut, danke.",
+            "translation": "Je vais bien, merci.",
+            "focus": "Mir",
+            "distractors": [
+              "Ich",
+              "Mich",
+              "Mein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-dative-pronouns-3",
+            "text": "Die Jacke gefällt mir.",
+            "translation": "La veste me plaît.",
+            "focus": "mir",
+            "distractors": [
+              "mich",
+              "ich",
+              "mein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-dative-pronouns-4",
+            "text": "Wie geht es Ihnen, Frau Horvat?",
+            "translation": "Comment allez-vous, Madame Horvat ? (forme de politesse)",
+            "focus": "Ihnen",
+            "distractors": [
+              "Sie",
+              "Ihre"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-dative-pronouns-5",
+            "text": "Schmeckt dir die Suppe?",
+            "translation": "La soupe te plaît ?",
+            "focus": "dir",
+            "distractors": [
+              "dich",
+              "du",
+              "deine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-dative-pronouns-6",
+            "text": "Das Buch gefällt ihm nicht.",
+            "translation": "Le livre ne lui plaît pas.",
+            "focus": "ihm",
+            "distractors": [
+              "ihn",
+              "er",
+              "sein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-dative-pronouns-7",
+            "text": "Ich besuche dich morgen.",
+            "translation": "Je te rends visite demain.",
+            "focus": "dich",
+            "distractors": [
+              "dir",
+              "du",
+              "dein"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "gefallen",
+          "schmecken",
+          "gehen"
+        ]
+      }
+    },
+    {
+      "row": 30,
+      "label": "Les noms composés prennent le genre du dernier élément (das Haus + die Tür = die Haustür)",
+      "lesson": {
+        "id": "a1-compounds",
+        "level": "a1",
+        "title": "Les noms composés : le dernier élément décide du genre (die Haustür)",
+        "summary": "Les noms composés allemands réunissent deux mots ou plus en un seul nom. Le genre et le pluriel viennent toujours du dernier élément : das Haus + die Tür = die Haustür.",
+        "pattern": [
+          "das Haus + die Tür = die Haustür",
+          "die Bahn + der Hof = der Bahnhof",
+          "die Arbeit + s + der Tag = der Arbeitstag"
+        ],
+        "body": [
+          "L’allemand assemble très souvent des mots en un seul long nom, un nom composé (Kompositum). Le dernier élément est le mot de base et dit ce qu’est la chose ; le premier élément précise de quel type il s’agit : die Haustür est la porte d’entrée de la maison, die Kaffeemaschine est une machine à café. Le français fait l’inverse, avec une préposition : le mot principal vient en premier (machine à café, porte d’entrée). L’allemand met le mot principal à la fin et écrit le tout en un seul mot, avec une majuscule au début.",
+          "La règle du genre est simple : un nom composé a le genre de son dernier élément. Die Bahn et der Hof donnent der Bahnhof, der Kaffee et die Maschine donnent die Kaffeemaschine, fahren et die Karte donnent die Fahrkarte, die Wörter et das Buch donnent das Wörterbuch. Il en va de même pour le pluriel : die Bahnhöfe, die Wörterbücher. L’accent tombe en général sur le premier élément. Comme les genres allemands et français diffèrent souvent (la gare, der Bahnhof), apprenez chaque nom avec son article.",
+          "Parfois, un son de liaison -s- ou -n- s’intercale entre les éléments : der Arbeitstag (die Arbeit et der Tag), die Straßenbahn (die Straße et die Bahn). Une faute fréquente est de prendre le genre du premier élément, parce qu’on l’entend en premier : das Haustür. Dans l’exemple de contraste, le nom Haus est seul, il a donc son propre genre : das Haus. Dès qu’il devient le premier élément d’un composé, il ne décide plus du genre."
+        ],
+        "examples": [
+          {
+            "id": "a1-compounds-1",
+            "text": "Die Haustür ist offen.",
+            "translation": "La porte d’entrée est ouverte.",
+            "focus": "Die",
+            "distractors": [
+              "Das",
+              "Der"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-compounds-2",
+            "text": "Der Bahnhof ist nicht weit.",
+            "translation": "La gare n’est pas loin.",
+            "focus": "Der",
+            "distractors": [
+              "Die",
+              "Das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-compounds-3",
+            "text": "Ich kaufe eine Fahrkarte.",
+            "translation": "J’achète un billet.",
+            "focus": "eine",
+            "distractors": [
+              "einen",
+              "ein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-compounds-4",
+            "text": "Wir brauchen ein Wörterbuch.",
+            "translation": "Nous avons besoin d’un dictionnaire.",
+            "focus": "ein",
+            "distractors": [
+              "eine",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-compounds-5",
+            "text": "Die Kaffeemaschine ist kaputt.",
+            "translation": "La machine à café est en panne.",
+            "focus": "Die",
+            "distractors": [
+              "Der",
+              "Das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-compounds-6",
+            "text": "Mein Arbeitstag beginnt um acht.",
+            "translation": "Ma journée de travail commence à huit heures.",
+            "focus": "Mein",
+            "distractors": [
+              "Meine",
+              "Meinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-compounds-7",
+            "text": "Das Haus hat einen Garten.",
+            "translation": "La maison a un jardin.",
+            "focus": "Das",
+            "distractors": [
+              "Die",
+              "Der"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "Haustür",
+          "Bahnhof",
+          "Fahrkarte",
+          "Wörterbuch",
+          "Kaffeemaschine",
+          "Arbeitstag"
+        ]
+      }
+    },
+    {
+      "row": 31,
+      "label": "Le pronom man (Hier spricht man Deutsch.)",
+      "lesson": {
+        "id": "a1-man",
+        "level": "a1",
+        "title": "Le pronom man : Hier spricht man Deutsch.",
+        "summary": "On emploie man pour parler des gens en général, quand peu importe qui fait l’action. Le verbe est à la troisième personne du singulier. Man correspond souvent au « on » français, mais pas dans tous ses emplois.",
+        "pattern": [
+          "man + verbe (3e personne du singulier) : man spricht, man isst, man kann",
+          "Hier spricht man Deutsch. / Kann man hier ...?"
+        ],
+        "body": [
+          "Man désigne les gens en général, quelqu’un ou tout le monde. On l’emploie quand peu importe qui fait l’action : In Deutschland isst man viel Brot (En Allemagne, on mange beaucoup de pain). C’est le « on » général du français : ici, on parle allemand, comment dit-on ça ?",
+          "Le verbe avec man est toujours à la troisième personne du singulier, comme avec er ou sie, et comme avec « on » : man spricht, man sagt, man muss, man kann. Man est le sujet, il se place donc là où vont les autres sujets : en première position ou juste après le verbe (Hier spricht man Deutsch. Kann man hier mit Karte bezahlen?). Comme sujet, man ne change jamais de forme et s’écrit avec un seul n et une minuscule (sauf en début de phrase).",
+          "Attention : à l’oral, le français emploie très souvent « on » à la place de « nous » (on va au cinéma). Man ne s’emploie jamais ainsi : pour « nous », l’allemand dit wir (Wir gehen ins Kino). Une autre faute fréquente est le verbe au pluriel (man sprechen), parce que man pense à beaucoup de gens. L’exemple de contraste contient le nom der Mann (l’homme) : il s’écrit avec une majuscule et deux n, et il a un article. Der Mann spricht Deutsch parle d’un homme précis ; Hier spricht man Deutsch parle des gens en général."
+        ],
+        "examples": [
+          {
+            "id": "a1-man-1",
+            "text": "Hier spricht man Deutsch.",
+            "translation": "Ici, on parle allemand.",
+            "focus": "man",
+            "distractors": [
+              "Mann",
+              "wir",
+              "ihr"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-man-2",
+            "text": "Wie sagt man das auf Deutsch?",
+            "translation": "Comment dit-on ça en allemand ?",
+            "focus": "sagt",
+            "distractors": [
+              "sagen",
+              "sagst",
+              "sage"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-man-3",
+            "text": "Im Museum muss man leise sein.",
+            "translation": "Au musée, il faut être silencieux.",
+            "focus": "muss",
+            "distractors": [
+              "müssen",
+              "musst",
+              "müsst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-man-4",
+            "text": "Kann man hier mit Karte bezahlen?",
+            "translation": "On peut payer par carte ici ?",
+            "focus": "Kann",
+            "distractors": [
+              "Können",
+              "Kannst",
+              "Könnt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-man-5",
+            "text": "In Deutschland isst man viel Brot.",
+            "translation": "En Allemagne, on mange beaucoup de pain.",
+            "focus": "isst",
+            "distractors": [
+              "essen",
+              "esst",
+              "isse"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-man-6",
+            "text": "Der Mann spricht Deutsch.",
+            "translation": "L’homme parle allemand.",
+            "focus": "Mann",
+            "distractors": [
+              "man",
+              "Männer",
+              "Mannes"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "man"
+        ]
+      }
+    },
+    {
+      "row": 32,
+      "label": "sie (elle), sie (ils, elles) et Sie (vous de politesse) : les distinguer grâce au verbe",
+      "lesson": {
+        "id": "a1-sie-sie-sie",
+        "level": "a1",
+        "title": "sie, sie ou Sie : elle, ils ou vous (politesse)",
+        "summary": "L’allemand a trois sie : sie (elle) avec un verbe en -t, sie (ils, elles) et Sie (vous de politesse) avec un verbe en -en. Le verbe et la majuscule permettent de les distinguer.",
+        "pattern": [
+          "sie (elle) + verbe en -t : sie wohnt, sie hat, sie ist",
+          "sie (ils, elles) + verbe en -en : sie wohnen, sie haben (mais : sie sind)",
+          "Sie (vous de politesse) + verbe en -en : Sie wohnen, Haben Sie ...?"
+        ],
+        "body": [
+          "Le mot sie peut avoir trois sens. Sie au sens de « elle » prend un verbe à la troisième personne du singulier, en -t : Ivana ist krank, sie hat Fieber. Sie au sens de « ils » ou « elles » prend un verbe à la troisième personne du pluriel, en -en : Meine Eltern sind in Rente, sie wohnen jetzt in Split. Sie avec une majuscule est le vouvoiement et a la même forme verbale que le pluriel : Haben Sie Zeit? C’est une différence importante avec le français : le vous de politesse est une deuxième personne du pluriel, alors que Sie se conjugue comme une troisième personne du pluriel (mot à mot, « ont-ils du temps ? »).",
+          "Comment les distinguer ? Regardez d’abord le verbe : kommt ou hat veut dire « elle » ; kommen ou haben veut dire « ils, elles » ou « vous » de politesse. Certains verbes n’ont pas ces terminaisons régulières (sie kann sans -t, sie sind sans -en), mais même pour eux, la forme de « elle » est différente de celle de « ils » et de « vous ». Regardez ensuite la lettre : au milieu d’une phrase, Sie avec une majuscule est toujours le vouvoiement. En début de phrase, tout prend une majuscule, et c’est le contexte qui décide : à qui l’on parle et de qui l’on parle. Comme le vous de politesse, Sie s’emploie pour une seule personne et pour plusieurs personnes que l’on vouvoie.",
+          "Les fautes fréquentes sont sie kommen quand on parle d’une seule femme, et Sie kommt quand on vouvoie quelqu’un. L’exemple de contraste contient le pronom ihr (vous, quand on tutoie deux personnes ou plus) : Ana und Marko, kommt ihr heute mit? Le « vous » français correspond donc à deux pronoms allemands : ihr pour plusieurs personnes que l’on tutoie, Sie pour le vouvoiement. Ihr prend la terminaison -t, Sie la terminaison -en : kommt ihr, mais kommen Sie."
+        ],
+        "examples": [
+          {
+            "id": "a1-sie-sie-sie-1",
+            "text": "Meine Schwester ist Ärztin, sie arbeitet in Graz.",
+            "translation": "Ma sœur est médecin, elle travaille à Graz.",
+            "focus": "arbeitet",
+            "distractors": [
+              "arbeiten",
+              "arbeitest",
+              "arbeite"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-sie-sie-sie-2",
+            "text": "Meine Eltern sind in Rente, sie wohnen jetzt in Split.",
+            "translation": "Mes parents sont à la retraite, ils habitent maintenant à Split.",
+            "focus": "wohnen",
+            "distractors": [
+              "wohnt",
+              "wohnst",
+              "wohne"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-sie-sie-sie-3",
+            "text": "Frau Kovač, haben Sie heute Zeit?",
+            "translation": "Madame Kovač, vous avez du temps aujourd’hui ? (forme de politesse)",
+            "focus": "haben",
+            "distractors": [
+              "hat",
+              "hast",
+              "habt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-sie-sie-sie-4",
+            "text": "Herr Novak, sprechen Sie Englisch?",
+            "translation": "Monsieur Novak, vous parlez anglais ? (forme de politesse)",
+            "focus": "sprechen",
+            "distractors": [
+              "spricht",
+              "sprichst",
+              "sprecht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-sie-sie-sie-5",
+            "text": "Ivana ist krank, sie hat Fieber.",
+            "translation": "Ivana est malade, elle a de la fièvre.",
+            "focus": "hat",
+            "distractors": [
+              "haben",
+              "hast",
+              "habt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-sie-sie-sie-6",
+            "text": "Ana und Marko, kommt ihr heute mit?",
+            "translation": "Ana et Marko, vous venez avec nous aujourd’hui ?",
+            "focus": "kommt",
+            "distractors": [
+              "kommen",
+              "kommst",
+              "komme"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "sie",
+          "Sie",
+          "ihr"
+        ]
+      }
+    }
+  ]
+}

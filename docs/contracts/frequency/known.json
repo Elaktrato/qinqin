@@ -1,10 +1,10 @@
 {
  "version": 1,
  "rule": "frequency/known",
- "threshold": 80,
+ "threshold": 52,
  "cases": [
   {
-   "name": "known = a live vocab card scoring at least 80, best vocab card per entry",
+   "name": "known = a live vocab card scoring at least 52 (a Mature word), best vocab card per entry",
    "cards": [
     {
      "id": "c-vocab-2",
@@ -73,13 +73,13 @@
    "schedules": {
     "c-vocab-3": {
      "state": 2,
-     "stability": 108,
+     "stability": 19,
      "difficulty": 5,
      "due": "2027-01-01T00:00:00.000Z"
     },
     "c-vocab-4": {
      "state": 2,
-     "stability": 109,
+     "stability": 20,
      "difficulty": 5,
      "due": "2027-01-01T00:00:00.000Z"
     },
@@ -117,8 +117,8 @@
    "notes": {
     "1": "no card",
     "2": "vocab card never reviewed (no schedule)",
-    "3": "score 79",
-    "4": "score 80",
+    "3": "score 51",
+    "4": "score 52",
     "5": "only a writing card (score 90)",
     "6": "schedule of a tombstoned card (not in the live cards)",
     "7": "two vocab cards, the best scores 85",

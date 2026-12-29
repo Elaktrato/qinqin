@@ -1,0 +1,1444 @@
+{
+  "level": {
+    "id": "b2"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "seinによる状態受動（Die Tür ist geöffnet.）とwerdenによる動作受動",
+      "lesson": {
+        "id": "b2-zustandspassiv",
+        "level": "b2",
+        "title": "状態受動：Die Tür ist geöffnet",
+        "summary": "状態受動（Zustandspassiv）はseinと過去分詞で作り、ある行為の結果として続いている状態を表します。werdenを使う動作受動は、行為そのものを表します。",
+        "pattern": [
+          "主語 + sein + ... + 過去分詞",
+          "Die Tür ist geöffnet. / Die Tür wird geöffnet."
+        ],
+        "body": [
+          "ドイツ語の受動態には2種類あります。動作受動（Vorgangspassiv）はwerdenで作り、いま起きている出来事を表します：Die Tür wird geöffnetは、だれかがちょうどドアを開けているところを表します。状態受動（Zustandspassiv）はseinと過去分詞（Partizip II）で作ります：Die Tür ist geöffnetは、前に行われた行為の結果として、ドアが開いている状態を表します。seinの変化形は2番目に、過去分詞は文末に置きます。2つの部分からなる述語を持つドイツ語の文は、どれもこの形です。",
+          "状態受動は主に現在形（ist geöffnet）と過去形（war geöffnet）で使います。schon（もう）、noch（まだ）、seit acht Uhr（8時から）のような語は状態を表す文によく合うので、いっしょに使われることが多いです。状態受動を作れるのは、行為のあとに結果が残る動詞だけです：öffnen（開ける）、schließen（閉める）、reparieren（修理する）、reservieren（予約する）、putzen（掃除する、磨く）、kochen（料理する、ゆでる）。ここでは過去分詞が述語の一部なので、語尾は付きません。Die Tür ist offen（ドアは開いている）の形容詞offenと同じです。",
+          "日本語でも「窓はもう拭いてある」「ドアが開いている」は状態、「ドアが開けられる」は動作を表します。ですから、ドイツ語の受動態をいつも「～られる」で訳せるわけではありません。状態受動は「～てある」「～ている」に当たることが多く、Die Fenster sind schon geputztは「窓はもう拭いてあります」です。迷ったら、表したいのは動作か結果かを考えましょう。いま進行中の出来事ならwerdenを使います。vonで示す行為者は、ほぼいつもwerden受動と結びつきます。対比の例文Die Straße wird von einer Baufirma repariertでは、工事がまだ続いています。",
+          "2つ目の対比の例文Das Auto ist gestern repariert wordenは、werden受動の現在完了形（habenかseinで作る過去の時制）です：ist ... repariert worden。ここのistは現在完了形の一部で、wordenがあることで、昨日行われた行為だとわかります。wordenがなければ、状態を表すだけの文になります。注意：受動態ではgewordenではなくwordenと書きます。"
+        ],
+        "examples": [
+          {
+            "id": "b2-zustandspassiv-1",
+            "text": "Das Geschäft ist seit acht Uhr geöffnet.",
+            "translation": "その店は8時から開いています。",
+            "focus": "ist",
+            "distractors": [
+              "sind",
+              "werden",
+              "bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-zustandspassiv-2",
+            "text": "Die Fenster sind schon geputzt.",
+            "translation": "窓はもう拭いてあります。",
+            "focus": "sind",
+            "distractors": [
+              "haben",
+              "ist",
+              "seid"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-zustandspassiv-3",
+            "text": "Der Tisch ist für zwei Personen reserviert.",
+            "translation": "そのテーブルは2名で予約されています。",
+            "focus": "reserviert",
+            "distractors": [
+              "reservieren",
+              "reservierte",
+              "reservierst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-zustandspassiv-4",
+            "text": "Die Straße wird von einer Baufirma repariert.",
+            "translation": "その道路は建設会社によって修理されているところです。",
+            "focus": "wird",
+            "distractors": [
+              "werden",
+              "hat",
+              "wirst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-zustandspassiv-5",
+            "text": "Als wir ankamen, war das Essen schon gekocht.",
+            "translation": "私たちが着いたとき、料理はもうできていました。",
+            "focus": "war",
+            "distractors": [
+              "wart",
+              "waren",
+              "ist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-zustandspassiv-6",
+            "text": "Das Auto ist gestern repariert worden.",
+            "translation": "その車は昨日修理されました。",
+            "focus": "worden",
+            "distractors": [
+              "geworden",
+              "wurde",
+              "werden"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sein",
+          "werden"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "受動態の代わりの表現：man、sich lassen、-bar、sein + zu",
+      "lesson": {
+        "id": "b2-passive-alternatives",
+        "level": "b2",
+        "title": "受動態の代わりの表現：man、sich lassen、-bar、sein + zu",
+        "summary": "ドイツ語では、werdenを使う受動態の代わりに、man、sich lassen＋不定詞、-barで終わる形容詞、sein＋zu＋不定詞がよく使われます。",
+        "pattern": [
+          "man + 動詞（3人称単数）",
+          "主語 + lässt sich + ... + 不定詞",
+          "主語 + ist + ... + zu + 不定詞"
+        ],
+        "body": [
+          "werdenを使う受動態は硬く聞こえることが多いので、話し言葉でも書き言葉でも、ほかの言い方がよく使われます。いちばん簡単なのは、manと能動の動詞を使う形です：Hier spricht man Deutsch（ここではドイツ語が話されています）。manは特定のだれかではない「人は、人々は」を表す代名詞です。日本語では主語を言わずに「ここではドイツ語を話します」と言えますが、ドイツ語では主語を省けないので、manを入れます。manはいつも1格（主格）で、動詞は3人称単数の形になります。",
+          "「～できる」と言いたいときは、3つの形があります。1つ目はsich lassen＋不定詞です：Das Fenster lässt sich leicht öffnen（その窓は簡単に開けられます）。2つ目は-barで終わる形容詞で、他動詞から作ります。他動詞とは、4格（対格）の目的語をとる動詞のことです：lesbar（読める）、trinkbar（飲める）、machbar（実行可能な）。例：Diese Schrift ist kaum lesbar。日本語の「～可能な」「～できる」に近い意味です。3つ目はsein＋zu＋不定詞です：Das Problem ist leicht zu lösen（その問題は簡単に解けます）。3つともおおよそkann ... werden（～されうる）の意味です。",
+          "sein＋zu＋不定詞には、「～されなければならない」というもう1つの意味もあります：Der Antrag ist bis Freitag abzugebenは、申請書を金曜日までに提出しなければならない、という意味です。どちらの意味かは文脈で決まります。指示、規則、掲示では、たいてい義務の意味です。分離動詞では、zuを前つづりと語幹の間に入れて1語で書きます：abzugeben、anzumelden。zu abgebenとするのはよくある間違いです。",
+          "対比の例文Ich lasse das Fahrrad reparierenにはsichがありません。このlassenは「だれかに～してもらう、～させる」という意味です：自分で直すのではなく、自転車を修理してもらうのです。日本語の「～してもらう」「～させる」に近い使い方です。一方、lässt sichはだれかに頼むことではなく、「～できる」ということだけを表します：Das Fahrrad lässt sich reparieren（その自転車は修理できます）。"
+        ],
+        "examples": [
+          {
+            "id": "b2-passive-alternatives-1",
+            "text": "Hier spricht man Deutsch.",
+            "translation": "ここではドイツ語が話されています。",
+            "focus": "man",
+            "distractors": [
+              "es",
+              "sich",
+              "wird"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-alternatives-2",
+            "text": "Das Fenster lässt sich leicht öffnen.",
+            "translation": "その窓は簡単に開きます。",
+            "focus": "lässt sich",
+            "distractors": [
+              "lässt es",
+              "wird sich",
+              "ist sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-alternatives-3",
+            "text": "Diese Schrift ist kaum lesbar.",
+            "translation": "この字はほとんど読めません。",
+            "focus": "lesbar",
+            "distractors": [
+              "lesend",
+              "lesbaren",
+              "lesen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-alternatives-4",
+            "text": "Der Antrag ist bis Freitag abzugeben.",
+            "translation": "申請書は金曜日までに提出しなければなりません。",
+            "focus": "abzugeben",
+            "distractors": [
+              "zu abgeben",
+              "abgeben",
+              "abgibt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-alternatives-5",
+            "text": "Die Rechnung ist sofort zu bezahlen.",
+            "translation": "請求書はすぐに支払わなければなりません。",
+            "focus": "zu bezahlen",
+            "distractors": [
+              "bezahlen",
+              "zu bezahlt",
+              "bezahlt zu"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-alternatives-6",
+            "text": "Ich lasse das Fahrrad reparieren.",
+            "translation": "私は自転車を修理してもらいます。",
+            "focus": "lasse",
+            "distractors": [
+              "lässt",
+              "lassen",
+              "lasst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "man",
+          "lassen",
+          "sich",
+          "sein",
+          "zu"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "間接話法の接続法第1式（Er sagt, er sei krank / habe keine Zeit）",
+      "lesson": {
+        "id": "b2-konjunktiv-i",
+        "level": "b2",
+        "title": "間接話法の接続法第1式：er sei、er habe",
+        "summary": "接続法第1式を使うと、他人の発言を、その内容を保証せずに伝えられます。ニュースや公的な文章に典型的な形です：Er sagt, er sei krank.",
+        "pattern": [
+          "Er sagt, er sei / habe / komme ...",
+          "Er sagt, dass er krank sei.",
+          "Sie sagen, sie hätten ...（接続法第1式が直説法と同じ形のとき）"
+        ],
+        "body": [
+          "接続法第1式（Konjunktiv I）は間接話法（indirekte Rede）で使います。他人が言ったことを、それが本当だと主張せずに伝える形です。ニュース、新聞、公的な文章でよく見かけます。Er sagt, er sei krankは「彼は病気だと言っている」という意味ですが、伝える人はその内容を保証していません。日本語では「～だそうです」「～とのことです」のような言い方で表すことを、ドイツ語では動詞の形で表すのです。",
+          "接続法第1式は、不定詞の語幹に語尾-e、-est、-e、-en、-et、-enを付けて作ります。実際によく使うのは3人称単数です：er habe、er komme、er könne、er werde。seinは不規則です：ich sei、du seist、er sei、wir seien、ihr seiet、sie seien。接続詞dassは省略できます。省略すると、動詞は2番目に来ます（Er sagt, er sei krank）。dassを使うと副文になり、動詞は文末に来ます（Er sagt, dass er krank sei）。",
+          "接続法第1式の形が直説法の現在形と同じになるとき（複数でよく起こります：sie haben、wir kommen）は、代わりに接続法第2式を使います：Die Nachbarn behaupten, sie hätten nichts gehört。過去のことはseiかhabeと過去分詞で表します：Der Fahrer sei zu schnell gefahren。現在完了形をseinで作る動詞は、habeではなくseiを使います。未来のことはwerdeで表します：Die Firma werde neue Stellen schaffen。日本語の「病気だと言った」と同じように、ドイツ語でも伝える内容の時制はずらしません：er sagte, er sei krankであり、er warにはしません。",
+          "対比の例文Er sagte: „Ich bin heute krank.“は直接話法です。発言をそのまま引用符に入れて引用しているので、ふつうの形binを使います。接続法第1式を使うのは、その文を間接的に伝えるときだけです：Er sagte, er sei heute krank。日常会話では、間接話法でも直説法や接続法第2式がよく使われますが、書き言葉やニュースでは接続法第1式が求められます。"
+        ],
+        "examples": [
+          {
+            "id": "b2-konjunktiv-i-1",
+            "text": "Er sagt, er sei krank.",
+            "translation": "彼は病気だと言っています。",
+            "focus": "sei",
+            "distractors": [
+              "seie",
+              "sein",
+              "seist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-konjunktiv-i-2",
+            "text": "Die Ministerin erklärte, sie habe keine Zeit für Interviews.",
+            "translation": "大臣は、インタビューに応じる時間はないと述べました。",
+            "focus": "habe",
+            "distractors": [
+              "habest",
+              "habt",
+              "hättest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-konjunktiv-i-3",
+            "text": "Der Sprecher sagte, die Firma werde bald neue Stellen schaffen.",
+            "translation": "広報担当者は、会社が近く新たな雇用を生み出すだろうと述べました。",
+            "focus": "werde",
+            "distractors": [
+              "werden",
+              "wirst",
+              "würden"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-konjunktiv-i-4",
+            "text": "Die Nachbarn behaupten, sie hätten nichts gehört.",
+            "translation": "近所の人たちは、何も聞いていないと言い張っています。",
+            "focus": "hätten",
+            "distractors": [
+              "hättest",
+              "hättet",
+              "habt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-konjunktiv-i-5",
+            "text": "Marko meint, er könne morgen nicht kommen.",
+            "translation": "マルコは、明日は来られないと言っています。",
+            "focus": "könne",
+            "distractors": [
+              "können",
+              "könnest",
+              "konnte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-konjunktiv-i-6",
+            "text": "Die Polizei teilte mit, der Fahrer sei zu schnell gefahren.",
+            "translation": "警察は、運転手がスピードを出しすぎていたと発表しました。",
+            "focus": "sei",
+            "distractors": [
+              "habe",
+              "seien",
+              "sein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-konjunktiv-i-7",
+            "text": "Er sagte: „Ich bin heute krank.“",
+            "translation": "彼は「今日は具合が悪い」と言いました。",
+            "focus": "bin",
+            "distractors": [
+              "sei",
+              "ist",
+              "bist"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sein",
+          "haben",
+          "werden",
+          "können"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "形容詞として使う分詞（das schlafende Kind、das gekochte Ei）",
+      "lesson": {
+        "id": "b2-participle-adjectives",
+        "level": "b2",
+        "title": "形容詞として使う分詞：das schlafende Kind、das gekochte Ei",
+        "summary": "現在分詞（schlafend）は能動の意味を、過去分詞（gekocht）はふつう受動の意味を持ちます。名詞の前に置くと、どちらも形容詞と同じ語尾が付きます。",
+        "pattern": [
+          "冠詞 + 不定詞 + d + 語尾 + 名詞（das schlafende Kind）",
+          "冠詞 + 過去分詞 + 語尾 + 名詞（das gekochte Ei）"
+        ],
+        "body": [
+          "現在分詞（Partizip I）は、不定詞に-dを付けて作ります：schlafen → schlafend、lachen → lachend。能動の意味で、同時に進んでいることを表します：das schlafende Kindは「眠っている子ども」です。ドイツ語ではふつうの形容詞と同じように扱い、形容詞の語尾が付きます。",
+          "過去分詞（Partizip II）を形容詞として使うと、ふつうは受動で完了した意味になります：das gekochte Eiは「ゆでた卵」、das gestohlene Fahrradは「盗まれた自転車」です。ただし、現在完了形をseinで作り、状態の変化や完了した移動を表す動詞では、過去分詞が能動の意味になります：der angekommene Zugは「到着した列車」です。",
+          "日本語でも「眠っている子ども」「盗まれた自転車」のように、動詞の形をそのまま名詞の前に置けます。けれども、その形は後ろの名詞によって変わりません。ドイツ語では、名詞の前の分詞に、ほかの形容詞と同じ語尾が付きます：das schlafende Kind、ein schlafendes Kind、mit dem schlafenden Kind、die steigenden Preise。語尾を付け忘れたり、違う語尾を選んだりするのが、いちばん多い間違いです。また、現在分詞にはいつもdが入ることを忘れないでください：schlafeneではなくschlafendeです。",
+          "対比の例文Das Ei ist schon gekochtでは、分詞がseinの後に来て述語の一部になっています。この場合は語尾が付きません。Das Ei ist weich（卵は半熟です）の形容詞と同じです。語尾が付くのは、名詞の前にある分詞だけです：das gekochte Ei。"
+        ],
+        "examples": [
+          {
+            "id": "b2-participle-adjectives-1",
+            "text": "Weck das schlafende Kind nicht auf!",
+            "translation": "寝ている子を起こさないで！",
+            "focus": "schlafende",
+            "distractors": [
+              "geschlafene",
+              "schlafenden",
+              "schlafend"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-adjectives-2",
+            "text": "Zum Frühstück esse ich gern ein gekochtes Ei.",
+            "translation": "朝食にはゆで卵を食べるのが好きです。",
+            "focus": "gekochtes",
+            "distractors": [
+              "gekochte",
+              "gekochten",
+              "kochen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-adjectives-3",
+            "text": "Die steigenden Preise machen vielen Familien Sorgen.",
+            "translation": "上がり続ける物価が、多くの家庭を悩ませています。",
+            "focus": "steigenden",
+            "distractors": [
+              "gestiegene",
+              "steigende",
+              "steigend"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-adjectives-4",
+            "text": "Das gestohlene Fahrrad wurde im Park gefunden.",
+            "translation": "盗まれた自転車は公園で見つかりました。",
+            "focus": "gestohlene",
+            "distractors": [
+              "stehlende",
+              "gestohlenen",
+              "gestohlen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-adjectives-5",
+            "text": "Das Ei ist schon gekocht.",
+            "translation": "卵はもうゆであがっています。",
+            "focus": "gekocht",
+            "distractors": [
+              "gekochte",
+              "gekochtes",
+              "gekochten"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-adjectives-6",
+            "text": "Wir sprachen mit den streikenden Arbeitern.",
+            "translation": "私たちはストライキ中の労働者たちと話しました。",
+            "focus": "streikenden",
+            "distractors": [
+              "gestreikten",
+              "streikende",
+              "streikend"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "冠飾句（der seit Jahren geplante Bau）",
+      "lesson": {
+        "id": "b2-extended-attribute",
+        "level": "b2",
+        "title": "冠飾句：der seit Jahren geplante Bau",
+        "summary": "書き言葉のドイツ語では、分詞で終わる語句のまとまりを名詞の前に置くことができます。短くした関係文として読むと、わかりやすくなります。",
+        "pattern": [
+          "冠詞 + （補足語） + 分詞 + 語尾 + 名詞",
+          "der seit Jahren geplante Bau = der Bau, der seit Jahren geplant ist"
+        ],
+        "body": [
+          "書き言葉、特に新聞や専門的な文章では、名詞を説明する語句のまとまりを名詞の前に置くことがあります：der seit Jahren geplante Bau。これを冠飾句（erweitertes Partizipialattribut）と呼びます。冠詞と名詞の間に補足の情報が入り、最後に、名詞のすぐ前に、形容詞の語尾が付いた分詞が来ます。",
+          "日本語を話す人にとっては、実はなじみやすい形です。日本語では「何年も前から計画されている建設工事」「政府が決定した措置」のように、説明を名詞の前に置くのがふつうだからです。修飾する語句、分詞、名詞という順番も日本語に近いです。違うのは、ドイツ語では冠詞がいちばん前に来て、その冠詞が後ろの名詞と結びつく点です。読むときのコツ：冠詞の後に形容詞や名詞ではなく別の語（seit Jahren、von der Regierung）が来たら、先のほうにある分詞と名詞を探し、まずそれを冠詞と結びつけましょう。",
+          "関係文に書き換えると、意味がよくわかります：der seit Jahren geplante Bauは、der Bau, der seit Jahren geplant ist（何年も前から計画されている建設工事）のことです。過去分詞はふつう受動の意味（die von der Regierung beschlossenen Maßnahmen、政府が決定した措置）、現在分詞は能動の意味（der seit einer Stunde wartende Kunde、1時間前から待っている客）になります。分詞の語尾は、形容詞と同じく、冠詞、格、数によって決まります：der geplante Bau、mit dem wartenden Kunden、die beschlossenen Maßnahmen。",
+          "対比の例文は、同じ内容を関係文で表しています：Der Bau, der seit Jahren geplant ist, beginnt im Mai。関係文の中では、分詞がseinといっしょに述語の一部になるので、語尾は付きません。話し言葉では関係文のほうがずっとふつうで、冠飾句は書き言葉に典型的な形です。"
+        ],
+        "examples": [
+          {
+            "id": "b2-extended-attribute-1",
+            "text": "Der seit Jahren geplante Bau beginnt im Mai.",
+            "translation": "何年も前から計画されていた建設工事が、5月に始まります。",
+            "focus": "geplante",
+            "distractors": [
+              "planende",
+              "geplanten",
+              "geplant"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-extended-attribute-2",
+            "text": "Die von der Regierung beschlossenen Maßnahmen gelten ab Montag.",
+            "translation": "政府が決定した措置は、月曜日から適用されます。",
+            "focus": "beschlossenen",
+            "distractors": [
+              "beschlossene",
+              "beschließenden",
+              "beschlossen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-extended-attribute-3",
+            "text": "Wir sprechen mit dem seit einer Stunde wartenden Kunden.",
+            "translation": "私たちは、1時間前から待っているお客さんと話しています。",
+            "focus": "wartenden",
+            "distractors": [
+              "gewarteten",
+              "wartende",
+              "wartend"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-extended-attribute-4",
+            "text": "Das gestern im Bundestag diskutierte Gesetz ist umstritten.",
+            "translation": "昨日連邦議会で審議された法律は、賛否が分かれています。",
+            "focus": "diskutierte",
+            "distractors": [
+              "diskutierende",
+              "diskutierten",
+              "diskutiert"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-extended-attribute-5",
+            "text": "Die immer stärker steigenden Mieten sind ein großes Problem.",
+            "translation": "ますます急激に上がる家賃は、大きな問題です。",
+            "focus": "steigenden",
+            "distractors": [
+              "gestiegene",
+              "steigende",
+              "steigend"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-extended-attribute-6",
+            "text": "Der Bau, der seit Jahren geplant ist, beginnt im Mai.",
+            "translation": "その建設工事は何年も前から計画されていたもので、5月に始まります。",
+            "focus": "geplant",
+            "distractors": [
+              "geplante",
+              "geplanten",
+              "planende"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "名詞文体：動詞を名詞にする（bei der Ankunft = als wir ankamen）",
+      "lesson": {
+        "id": "b2-nominalisation",
+        "level": "b2",
+        "title": "名詞文体：als wir ankamenの代わりにbei der Ankunft",
+        "summary": "改まった文章や書き言葉では、副文の代わりに前置詞と名詞がよく使われます：als wir ankamenがbei der Ankunftになります。",
+        "pattern": [
+          "als / wenn ... → bei + 3格（与格）",
+          "nachdem ... → nach + 3格、während ... → während + 2格（属格）",
+          "動詞 + 主語 → 名詞 + 2格（die Ankunft des Zuges）"
+        ],
+        "body": [
+          "改まった文章や書き言葉では、副文の代わりに前置詞と名詞を使うことがよくあります。これを名詞文体（Nominalstil）と呼びます：Als wir ankamen, war es dunkelがBei der Ankunft war es dunkelになります。文は短くなりますが内容が詰まるので、ニュース、公的な手紙、専門的な文章に典型的です。日本語でも「私たちが着いたとき」の代わりに「到着時に」、「食べた後で」の代わりに「食後に」と言うので、考え方はなじみやすいでしょう。",
+          "動詞から名詞を作る方法はいくつかあります。名詞として使う不定詞はいつも中性で、大文字で書きます：das Essen、das Lesen。語尾-ungを付けると女性名詞になります：erhöhen → die Erhöhung、entscheiden → die Entscheidung。そのほかの形は1つずつ覚えるしかありません：ankommen → die Ankunft、abfahren → die Abfahrt、beginnen → der Beginn。動詞の主語や目的語は、ふつう2格（属格）になります：der Zug kommt anはdie Ankunft des Zuges（列車の到着）になります。日本語の「の」に近い働きです。",
+          "接続詞は前置詞に置き換えます：alsとwennはbei、nachdemはnach、bevorはvor、weilはwegenになります。währendはそのままですが、2格をとります。それぞれの前置詞がとる格に注意しましょう：nach dem Essen（3格、与格）、während des Studiums（2格）。話し言葉ではwährend dem Studiumも聞かれますが、標準的な形ではありません。",
+          "対比の例文Als wir ankamen, war es schon dunkelは、副文を使った動詞文体です。alsは接続詞で動詞を文末に送りますが、beiは前置詞なので、後には名詞しか来ません。混同しないでください：als der Ankunftもbei wir ankamenも成り立ちません。"
+        ],
+        "examples": [
+          {
+            "id": "b2-nominalisation-1",
+            "text": "Bei der Ankunft des Zuges war es schon dunkel.",
+            "translation": "列車が到着したとき、もう暗くなっていました。",
+            "focus": "der Ankunft",
+            "distractors": [
+              "die Ankunft",
+              "dem Ankunft",
+              "der Ankommen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-nominalisation-2",
+            "text": "Nach dem Essen machen wir einen Spaziergang.",
+            "translation": "食後に散歩をします。",
+            "focus": "dem Essen",
+            "distractors": [
+              "der Essen",
+              "das Essen",
+              "den Essen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-nominalisation-3",
+            "text": "Wegen der Erhöhung der Preise kaufen viele Leute weniger.",
+            "translation": "値上げのため、多くの人が買う量を減らしています。",
+            "focus": "Erhöhung",
+            "distractors": [
+              "Erhöhen",
+              "Erhöhte",
+              "Erhöhheit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-nominalisation-4",
+            "text": "Die Entscheidung des Gerichts wird morgen erwartet.",
+            "translation": "裁判所の判断は明日出る見込みです。",
+            "focus": "Entscheidung",
+            "distractors": [
+              "Entscheiden",
+              "Entschied",
+              "Entscheidungen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-nominalisation-5",
+            "text": "Während des Studiums arbeitete Ivana in einem Café.",
+            "translation": "イヴァナは大学在学中、カフェで働いていました。",
+            "focus": "des Studiums",
+            "distractors": [
+              "der Studium",
+              "das Studium",
+              "des Studium"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-nominalisation-6",
+            "text": "Als wir ankamen, war es schon dunkel.",
+            "translation": "私たちが着いたとき、もう暗くなっていました。",
+            "focus": "Als",
+            "distractors": [
+              "Wann",
+              "Bei",
+              "Nach"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "bei",
+          "nach",
+          "Ankunft",
+          "Entscheidung",
+          "Erhöhung"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "未来完了形と推量のwerden（Er wird schon angekommen sein.）",
+      "lesson": {
+        "id": "b2-futur-ii",
+        "level": "b2",
+        "title": "未来完了形と推量のwerden：Er wird schon angekommen sein",
+        "summary": "未来完了形（werden＋過去分詞＋haben/sein）は、ふつう過去のことについての推量を表します。未来のある時点までに終わっている行為を表すこともありますが、こちらはあまり多くありません。",
+        "pattern": [
+          "werden（2番目） + ... + 過去分詞 + haben/sein",
+          "Er wird schon angekommen sein.",
+          "Sie wird wohl zu Hause sein.（未来形）"
+        ],
+        "body": [
+          "未来完了形（Futur II）は、werdenの変化形、過去分詞、不定詞のhabenまたはseinで作ります：Er wird angekommen sein、Ich werde den Bericht geschrieben haben。werdenは2番目に置き、過去分詞とhabenまたはseinは文末に置きます。habenとseinのどちらを使うかは、現在完了形と同じです：angekommen sein、geschrieben haben。",
+          "実際には、未来完了形は過去のことについての推量に最もよく使われます：Er wird schon angekommen seinは「彼はもう着いているだろう」「たぶんもう着いたでしょう」という意味です。日本語の「～ただろう」「～ているはずだ」に当たります。wohl、schon、sicher、bestimmtといっしょに使うことがよくあります。それより少ないですが、未来のある時点までに完了している行為も表します：Bis Freitag werde ich den Bericht geschrieben haben（金曜日までには報告書を書き終えているでしょう）。話し言葉では、もっと簡単なBis Freitag habe ich den Bericht geschriebenのほうがよく使われます。",
+          "よくある間違いは、文末の助動詞の選び方です：angekommen seinとすべきところを、angekommen habenとしてしまうのです。現在完了形で確かめましょう：ist angekommenならangekommen sein、hat gelesenならgelesen habenです。",
+          "対比の例文Sie wird jetzt wohl zu Hause seinは未来形（Futur I）です。これも推量を表しますが、現在についての推量です：「彼女はいま家にいるでしょう」。未来形は不定詞（sein）だけ、未来完了形は過去分詞と不定詞（gewesen sein、gelesen haben）を使います。推量しているのが現在のことか、それともすでに起きたことかを考えましょう。"
+        ],
+        "examples": [
+          {
+            "id": "b2-futur-ii-1",
+            "text": "Er wird schon angekommen sein.",
+            "translation": "彼はもう着いているでしょう。",
+            "focus": "angekommen sein",
+            "distractors": [
+              "angekommen haben",
+              "ankommen sein",
+              "angekommen werden"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-futur-ii-2",
+            "text": "Bis Freitag werde ich den Bericht geschrieben haben.",
+            "translation": "金曜日までには報告書を書き終えているでしょう。",
+            "focus": "geschrieben haben",
+            "distractors": [
+              "geschrieben sein",
+              "schreiben haben",
+              "geschrieben werden"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-futur-ii-3",
+            "text": "Ana wird den Zug verpasst haben.",
+            "translation": "アナはたぶん電車に乗り遅れたのでしょう。",
+            "focus": "haben",
+            "distractors": [
+              "sein",
+              "werden",
+              "hat"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-futur-ii-4",
+            "text": "In zwei Jahren werden wir das Haus abbezahlt haben.",
+            "translation": "2年後には、私たちは家のローンを払い終えているでしょう。",
+            "focus": "werden",
+            "distractors": [
+              "werde",
+              "wird",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-futur-ii-5",
+            "text": "Sie wird jetzt wohl zu Hause sein.",
+            "translation": "彼女はいまごろ家にいるでしょう。",
+            "focus": "sein",
+            "distractors": [
+              "ist",
+              "seien",
+              "sind"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-futur-ii-6",
+            "text": "Der Chef wird die E-Mail wohl schon gelesen haben.",
+            "translation": "上司はもうそのメールを読んだでしょう。",
+            "focus": "gelesen haben",
+            "distractors": [
+              "gelesen sein",
+              "lesen haben",
+              "gelesen hat"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "werden",
+          "haben",
+          "sein",
+          "wohl"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "推量と主張を表す話法の助動詞（Er muss krank sein. Sie soll reich sein.）",
+      "lesson": {
+        "id": "b2-subjective-modals",
+        "level": "b2",
+        "title": "推量と主張を表す話法の助動詞：Er muss krank sein",
+        "summary": "話法の助動詞を使うと、話し手がどのくらい確信しているか（muss、dürfte、kann）を示したり、他人の主張を伝えたり（soll、will）できます。",
+        "pattern": [
+          "muss / dürfte / kann / könnte + ... + 不定詞",
+          "soll / will + ... + 不定詞（主張）",
+          "muss + ... + 過去分詞 + haben/sein（過去）"
+        ],
+        "body": [
+          "話法の助動詞には、基本の意味のほかに主観的な使い方があります。話し手がどのくらい確信しているかを示したり、他人の主張を伝えたりする使い方です。Er muss krank seinは「彼は病気でなければならない」ではなく、「彼は病気に違いない」という意味です。文の形はいつもと同じで、話法の助動詞が2番目、不定詞が文末に来ます。",
+          "確信の度合いは次のとおりです：muss（～に違いない）、dürfte（たぶん～だろう、接続法第2式の形）、kann（～かもしれない、ありうる）、kann nicht（～のはずがない：Das kann nicht stimmen、そんなはずはない）、könnte（もしかしたら～かもしれない）。sollenとwollenは主張を伝えます：Sie soll reich seinは「彼女はお金持ちだそうだ」、Der Minister will nichts gewusst habenは「大臣は何も知らなかったと言い張っている」という意味で、話し手はその言葉をあまり信じていません。wollenでは主語自身が主張し、sollenではほかの人が主張しています。sollは「～だそうだ、～らしい」、willは「～だと言い張っている」に近いと考えるとよいでしょう。このwillは英語のwill（未来）とは関係がないので、注意してください。",
+          "過去のことを推量するには、話法の助動詞の後に過去不定詞、つまり過去分詞＋habenまたはseinを置きます：Petra muss den Schlüssel verloren haben（ペトラは鍵をなくしたに違いない）。推量しているのは今なので、話法の助動詞は現在形のままで、過去であることは不定詞の部分で表します。日本語の「なくしたに違いない」でも、「違いない」は今の判断で、過去は「なくした」の部分が表しているのと同じです。",
+          "対比の例文Ich muss heute länger arbeitenでは、müssenは基本の意味で、推量ではなく義務を表します。どちらの意味かは文脈で判断します。主観的な意味はseinや過去不定詞といっしょに使われることが多く、基本の意味は、だれかがしなければならない、してもよい、したいと思う行為といっしょに使われます。"
+        ],
+        "examples": [
+          {
+            "id": "b2-subjective-modals-1",
+            "text": "Er muss krank sein, er hustet die ganze Zeit.",
+            "translation": "彼は病気に違いありません。ずっと咳をしています。",
+            "focus": "muss",
+            "distractors": [
+              "müsst",
+              "müssen",
+              "sollt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjective-modals-2",
+            "text": "Sie soll sehr reich sein.",
+            "translation": "彼女はとてもお金持ちだそうです。",
+            "focus": "soll",
+            "distractors": [
+              "sollt",
+              "sollst",
+              "solltest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjective-modals-3",
+            "text": "Das kann nicht stimmen.",
+            "translation": "そんなはずはありません。",
+            "focus": "kann",
+            "distractors": [
+              "könnt",
+              "können",
+              "kannst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjective-modals-4",
+            "text": "Er dürfte etwa vierzig Jahre alt sein.",
+            "translation": "彼はたぶん40歳くらいでしょう。",
+            "focus": "dürfte",
+            "distractors": [
+              "dürftet",
+              "dürften",
+              "durfte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjective-modals-5",
+            "text": "Der Minister will vom Skandal nichts gewusst haben.",
+            "translation": "大臣は、そのスキャンダルについて何も知らなかったと言い張っています。",
+            "focus": "will",
+            "distractors": [
+              "willst",
+              "wollen",
+              "wollt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-subjective-modals-6",
+            "text": "Petra muss den Schlüssel verloren haben.",
+            "translation": "ペトラは鍵をなくしたに違いありません。",
+            "focus": "verloren haben",
+            "distractors": [
+              "verloren sein",
+              "verlieren haben",
+              "verloren hat"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjective-modals-7",
+            "text": "Ich muss heute länger arbeiten.",
+            "translation": "今日は遅くまで働かなければなりません。",
+            "focus": "muss",
+            "distractors": [
+              "müsst",
+              "müssen",
+              "musst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "müssen",
+          "sollen",
+          "können",
+          "dürfen",
+          "wollen"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "接続法第2式を使うals ob / als wenn",
+      "lesson": {
+        "id": "b2-als-ob",
+        "level": "b2",
+        "title": "接続法第2式を使うals obとals wenn：まるで～かのように",
+        "summary": "als obとals wennは、事実ではない比較を表します。接続法第2式を使い、動詞は文末に来ます。短い形のalsでは、動詞がalsのすぐ後に来ます。",
+        "pattern": [
+          "..., als ob / als wenn + ... + 動詞（接続法第2式、文末）",
+          "..., als + 動詞（接続法第2式） + 主語 + ..."
+        ],
+        "body": [
+          "als obとals wennは「まるで～かのように」という意味で、事実ではない比較を表します。そう見えるけれども実際はそうではない、または本当かどうか話し手が知らない、という場合です。Er tut so, als ob er nichts wüssteは「彼は何も知らないふりをしている」という意味です。副文なので動詞は文末に来て、ふつう接続法第2式になります：wüsste、wäre、hätte、ginge、またはwürde＋不定詞。",
+          "alsだけを使う短い形もあります。その場合、動詞はalsのすぐ後に来て、その後に主語が続きます：Sie spricht Deutsch, als wäre sie in Berlin aufgewachsenは、als ob sie in Berlin aufgewachsen wäreと同じ意味です。主文の時点より前に起きたことには、接続法第2式の過去形を使います：als hättest du nicht geschlafen。主文の動詞としては、so tun、aussehen、sich fühlen、klingen、es scheintがよく使われます。",
+          "日本語の「まるで～かのように」「～みたいに」では動詞の形は変わりませんが、ドイツ語では接続法第2式を使って、事実ではないことをはっきり示します。くだけたドイツ語では直説法も聞かれますが、標準的なドイツ語では接続法第2式が求められます。語順に注意しましょう：als obなら動詞は文末、alsだけなら動詞はalsのすぐ後です。書き言葉では接続法第1式も使えます（als ob er nichts wisse）。",
+          "対比の例文Er arbeitet so schnell wie sein Kollegeでは、比較が事実です：2人とも本当に仕事が速いのです。この場合はwieを使い、副文も接続法も使いません。als obを使うのは、想像上の、事実ではない比較のときだけです。"
+        ],
+        "examples": [
+          {
+            "id": "b2-als-ob-1",
+            "text": "Er tut so, als ob er nichts wüsste.",
+            "translation": "彼はまるで何も知らないかのようにふるまっています。",
+            "focus": "wüsste",
+            "distractors": [
+              "wüsstest",
+              "wissen",
+              "weißt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-als-ob-2",
+            "text": "Sie spricht Deutsch, als wäre sie in Berlin aufgewachsen.",
+            "translation": "彼女はまるでベルリンで育ったかのようにドイツ語を話します。",
+            "focus": "wäre",
+            "distractors": [
+              "hätte",
+              "würde",
+              "ist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-als-ob-3",
+            "text": "Du siehst aus, als hättest du nicht geschlafen.",
+            "translation": "寝てないみたいな顔してるね。",
+            "focus": "hättest",
+            "distractors": [
+              "hast",
+              "wärst",
+              "hätte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-als-ob-4",
+            "text": "Marko lief, als ob es um sein Leben ginge.",
+            "translation": "マルコはまるで命がかかっているかのように走りました。",
+            "focus": "ginge",
+            "distractors": [
+              "gingen",
+              "gingest",
+              "gegangen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-als-ob-5",
+            "text": "Es sieht so aus, als würde es gleich regnen.",
+            "translation": "今にも雨が降りそうです。",
+            "focus": "würde",
+            "distractors": [
+              "wird",
+              "würden",
+              "wurde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-als-ob-6",
+            "text": "Lena tut so, als wenn sie krank wäre.",
+            "translation": "レーナは病気のふりをしています。",
+            "focus": "als wenn",
+            "distractors": [
+              "als dass",
+              "ob als",
+              "als wann"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-als-ob-7",
+            "text": "Er arbeitet so schnell wie sein Kollege.",
+            "translation": "彼は同僚と同じくらい仕事が速いです。",
+            "focus": "wie",
+            "distractors": [
+              "als ob",
+              "wenn",
+              "dass"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "als",
+          "ob",
+          "wenn"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "そのほかの2格支配の前置詞（aufgrund、innerhalb、außerhalb、statt、anhand、bezüglich）",
+      "lesson": {
+        "id": "b2-genitive-prepositions",
+        "level": "b2",
+        "title": "そのほかの2格支配の前置詞：aufgrund、innerhalb、außerhalb、statt",
+        "summary": "aufgrund、innerhalb、außerhalb、statt、anhand、bezüglichは2格（属格）をとる前置詞で、書き言葉や改まった場面に典型的です。",
+        "pattern": [
+          "aufgrund / innerhalb / außerhalb + 2格（属格）",
+          "statt / anhand / bezüglich + 2格",
+          "außer + 3格（与格）"
+        ],
+        "body": [
+          "wegen、trotz、währendのほかにも、2格（属格）をとる前置詞がいくつかあり、書き言葉や改まった場面でよく使われます。aufgrundは「～のために、～に基づいて」です（aufgrund des Regens、雨のために）。innerhalbは「～以内に、～の中で」、außerhalbは「～の外で」で、場所にも時間にも使います（innerhalb einer Woche、1週間以内に。außerhalb der Stadt、町の外で）。statt（anstatt）は「～の代わりに」、anhandは「～をもとに、～を手がかりに」（anhand der Daten）、bezüglichは「～に関して」（bezüglich Ihrer Anfrage、お問い合わせの件について）です。",
+          "これらの前置詞の後では、冠詞と形容詞が2格になります：des starken Regens、einer Woche、der Stadt、eines Autos。単数の男性名詞と中性名詞の多くは、名詞にも-sか-esが付きます：des Regens、eines Autos。日本語の訳には「町の外」「車の代わりに」のように「の」がよく出てきますが、「食事の後」（nach dem Essen）、「家の前」（vor dem Haus）のように3格（与格）をとる前置詞の訳にも「の」は出てきます。「の」から格を決めることはできないので、前置詞ごとに格を覚え、冠詞、形容詞、名詞の語尾を正しく変えましょう。",
+          "日常の話し言葉では、一部の2格支配の前置詞、特にstattとwegenの後に3格（与格）を使う人もいますが、書き言葉では2格が正しい形です。複数で冠詞も形容詞もなく、2格だとわからないときは、vonと3格を使います：innerhalb von zwei Wochen。",
+          "対比の例文Außer meinem Bruder waren alle daでは、前置詞außerが使われています。「～以外は、～を除いて」という意味で、außerhalbと形が似ていますが、3格をとります。außerhalb（～の外で）は2格：außerhalb der Stadt、außer（～以外）は3格：außer meinem Bruderです。"
+        ],
+        "examples": [
+          {
+            "id": "b2-genitive-prepositions-1",
+            "text": "Aufgrund des starken Regens wurde das Spiel abgesagt.",
+            "translation": "大雨のため、試合は中止になりました。",
+            "focus": "des starken Regens",
+            "distractors": [
+              "dem starken Regen",
+              "der starke Regen",
+              "des starken Regen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-genitive-prepositions-2",
+            "text": "Bitte bezahlen Sie die Rechnung innerhalb einer Woche.",
+            "translation": "1週間以内に請求書の代金をお支払いください。",
+            "focus": "einer Woche",
+            "distractors": [
+              "eine Woche",
+              "einem Woche",
+              "einen Woche"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-genitive-prepositions-3",
+            "text": "Außerhalb der Stadt sind die Mieten niedriger.",
+            "translation": "町の外のほうが家賃は安いです。",
+            "focus": "der Stadt",
+            "distractors": [
+              "die Stadt",
+              "den Stadt",
+              "dem Stadt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-genitive-prepositions-4",
+            "text": "Statt eines Autos kaufte Luka ein Fahrrad.",
+            "translation": "ルカは車の代わりに自転車を買いました。",
+            "focus": "eines Autos",
+            "distractors": [
+              "eines Auto",
+              "einen Autos",
+              "ein Autos"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-genitive-prepositions-5",
+            "text": "Anhand der Daten kann man den Trend gut erkennen.",
+            "translation": "データをもとにすると、傾向がよくわかります。",
+            "focus": "der Daten",
+            "distractors": [
+              "den Daten",
+              "die Daten",
+              "dem Daten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-genitive-prepositions-6",
+            "text": "Bezüglich Ihrer Anfrage melden wir uns morgen.",
+            "translation": "お問い合わせの件につきましては、明日ご連絡いたします。",
+            "focus": "Ihrer Anfrage",
+            "distractors": [
+              "Ihre Anfrage",
+              "Ihren Anfrage",
+              "Ihrem Anfrage"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-genitive-prepositions-7",
+            "text": "Außer meinem Bruder waren alle da.",
+            "translation": "兄以外はみんな来ていました。",
+            "focus": "meinem Bruder",
+            "distractors": [
+              "meines Bruders",
+              "meinen Bruder",
+              "meines Bruder"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "aufgrund",
+          "innerhalb",
+          "außerhalb",
+          "statt",
+          "anhand",
+          "bezüglich",
+          "außer"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "条件と時を表す接続詞：falls、sofern、solange、sobald、sooft",
+      "lesson": {
+        "id": "b2-falls-sobald",
+        "level": "b2",
+        "title": "条件と時を表す接続詞：falls、sofern、solange、sobald、sooft",
+        "summary": "fallsとsofernは条件を、sobald（～したらすぐに）、solange（～している間は）、sooft（～するたびに）は時を表します。どれも従属接続詞で、動詞は文末に来ます。",
+        "pattern": [
+          "falls / sofern / sobald / solange / sooft + ... + 動詞（文末）",
+          "Falls es regnet, bleiben wir zu Hause."
+        ],
+        "body": [
+          "fallsとsofernは、wennと同じように条件を表します。fallsは、条件が可能性の1つにすぎないことを強調し、「もし～なら、～の場合は」に当たります：Falls es regnet, bleiben wir zu Hause（もし雨が降ったら、家にいます）。sofernはもっと改まった言い方で、「～という条件で、～である限り」という意味です：Sofern das Wetter mitspielt, findet das Konzert draußen statt。",
+          "sobald、solange、sooftは時を表す接続詞です。sobaldは「～したらすぐに」：Ruf mich an, sobald du in Zagreb bist。solangeは「～している間は」：Solange du Fieber hast, solltest du nicht arbeiten。sooftは「～するたびに」：Sooft ich in Wien bin, besuche ich meine Tante。どれも従属接続詞なので、動詞は副文の最後に来ます。これは日本語の語順に近いので、なじみやすいでしょう。分離動詞は離れずに1語になります：sofern das Wetter mitspielt。",
+          "副文が先に来ると、副文全体が1番目の位置を占めるので、主文は動詞から始まります：Falls es regnet, bleiben wir zu Hause。日本語では「雨が降ったら、私たちは家にいる」のように、前に副文があっても主文の形は変わりません。そのため、主文をいつもどおり主語から始めてwir bleibenとしてしまいがちです。英語の「If it rains, we stay」の語順にも引きずられやすいところです。副文、コンマ、動詞、主語の順と覚えましょう。",
+          "対比の例文Ich rufe dich sofort anでは、接続詞sobaldではなく、副詞sofort（すぐに）が使われています。sofortは副文を導かず、語順も変えません。一方、sobaldは動詞が文末に来る副文を導きます。2語で書くso oftと1語で書くsooftも、同じような関係です：so oftは副詞（そんなに何度も）、sooftは接続詞です。"
+        ],
+        "examples": [
+          {
+            "id": "b2-falls-sobald-1",
+            "text": "Falls es regnet, bleiben wir zu Hause.",
+            "translation": "もし雨が降ったら、私たちは家にいます。",
+            "focus": "bleiben wir",
+            "distractors": [
+              "wir bleiben",
+              "bleiben uns",
+              "wir bleibt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-falls-sobald-2",
+            "text": "Ruf mich an, sobald du in Zagreb bist.",
+            "translation": "ザグレブに着いたらすぐ電話してね。",
+            "focus": "du in Zagreb bist",
+            "distractors": [
+              "bist du in Zagreb",
+              "du bist in Zagreb",
+              "in Zagreb du bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-falls-sobald-3",
+            "text": "Solange du Fieber hast, solltest du nicht arbeiten.",
+            "translation": "熱があるうちは、仕事をしないほうがいいよ。",
+            "focus": "solltest du",
+            "distractors": [
+              "du solltest",
+              "du sollst",
+              "sollt du"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-falls-sobald-4",
+            "text": "Sooft ich in Wien bin, besuche ich meine Tante.",
+            "translation": "ウィーンに行くたびに、おばを訪ねます。",
+            "focus": "Sooft",
+            "distractors": [
+              "Sofort",
+              "Wie oft",
+              "Oft"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-falls-sobald-5",
+            "text": "Sofern das Wetter mitspielt, findet das Konzert draußen statt.",
+            "translation": "天気がよければ、コンサートは屋外で行われます。",
+            "focus": "mitspielt",
+            "distractors": [
+              "spielt mit",
+              "mitspielen",
+              "mit spielt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-falls-sobald-6",
+            "text": "Ich rufe dich sofort an.",
+            "translation": "すぐに電話するね。",
+            "focus": "sofort",
+            "distractors": [
+              "sobald",
+              "sofern",
+              "falls"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "falls",
+          "sofern",
+          "solange",
+          "sobald",
+          "sooft"
+        ]
+      }
+    }
+  ]
+}

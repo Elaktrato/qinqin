@@ -165,7 +165,7 @@
 		backLabel={t('flashcards.list.ready')}
 		sub={entries === null
 			? undefined
-			: `${t('flashcards.system.words', { count: view.shown.length })} · ${t('flashcards.system.inYourDecks', { count: ownedCount })} · ${t('flashcards.system.notYetCount', { count: view.shown.length - ownedCount })}`}
+			: `${t('flashcards.system.words', { count: view.shown.length })} · ${t('flashcards.system.inYourDecks', { count: formatNumber(ownedCount) })} · ${t('flashcards.system.notYetCount', { count: formatNumber(view.shown.length - ownedCount) })}`}
 	/>
 	<p class="hint">
 		<span>{credit}</span> · <a href="/sources">{t('flashcards.system.dataLicences')}</a>
@@ -177,7 +177,7 @@
 		<Skeleton count={6} label={t('flashcards.system.loadingWords')} />
 	{:else}
 		<ProgressLine
-			label={t('flashcards.system.inYourDecks', { count: ownedCount })}
+			label={t('flashcards.system.inYourDecks', { count: formatNumber(ownedCount) })}
 			value={ownedCount}
 			max={Math.max(1, view.shown.length)}
 			text={`${formatNumber(ownedCount)} / ${formatNumber(view.shown.length)}`}

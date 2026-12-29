@@ -1,0 +1,1922 @@
+[
+	{
+		"id": "b2-grammar-form-0001",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "If Rhian had accepted the offer from the bank in Cardiff, she （　　） in Wales now.",
+		"choices": [
+			"would have lived",
+			"will live",
+			"would be living"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A past condition with a result in the present (“now”) takes would + base form: “would be living”. “would have lived” refers to the past and clashes with “now”.",
+			"de": "Eine Bedingung in der Vergangenheit mit Folge in der Gegenwart („now“) verlangt would + Grundform: „would be living“. „would have lived“ bezieht sich auf die Vergangenheit und passt nicht zu „now“.",
+			"hr": "Uvjet u prošlosti s posljedicom u sadašnjosti („now“) traži would + osnovni oblik: „would be living“. „would have lived“ odnosi se na prošlost i ne slaže se s „now“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-mixed-conditionals"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0002",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "If I （　　） so much coffee this afternoon, I wouldn't be wide awake now.",
+		"choices": [
+			"didn't drink",
+			"wouldn't drink",
+			"hadn't drunk"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The coffee was drunk earlier today (a past event), so the if-clause needs the past perfect: “hadn't drunk”. The result is in the present: “wouldn't be”.",
+			"de": "Der Kaffee wurde heute Nachmittag getrunken (vergangen), also steht im if-Satz das Past Perfect: „hadn't drunk“. Die Folge betrifft die Gegenwart: „wouldn't be“.",
+			"hr": "Kava je popijena poslijepodne (prošli događaj), pa u if-rečenici stoji past perfect: „hadn't drunk“. Posljedica je u sadašnjosti: „wouldn't be“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-mixed-conditionals"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0003",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "If Kojo weren't so afraid of flying, he （　　） to his cousin's wedding in Lagos last month.",
+		"choices": [
+			"would go",
+			"would have gone",
+			"had gone"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A present state (he is afraid of flying) with a past result (“last month”) takes would have + past participle: “would have gone”.",
+			"de": "Ein Zustand in der Gegenwart (er hat Flugangst) mit Folge in der Vergangenheit („last month“) verlangt would have + Partizip: „would have gone“.",
+			"hr": "Sadašnje stanje (boji se letenja) s posljedicom u prošlosti („last month“) traži would have + particip: „would have gone“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-mixed-conditionals"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0004",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "If you （　　） need any further information, please contact our office on Market Street.",
+		"choices": [
+			"would",
+			"should",
+			"shall"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Formal “If you should + base form” means “if by chance you need”: “If you should need”. “would” and “shall” are not used in this if-clause.",
+			"de": "Förmlich bedeutet „If you should + Grundform“ „falls Sie … sollten“: „If you should need“. „would“ und „shall“ stehen in diesem if-Satz nicht.",
+			"hr": "Formalno „If you should + osnovni oblik“ znači „ako slučajno zatrebate“: „If you should need“. „would“ i „shall“ ne stoje u ovoj if-rečenici."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-mixed-conditionals"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0005",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "If the council were （　　） close the library, many students would have nowhere quiet to work.",
+		"choices": [
+			"to",
+			"for",
+			"so"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The formal hypothetical pattern is “were to + base form”: “were to close”.",
+			"de": "Die förmliche hypothetische Form lautet „were to + Grundform“: „were to close“.",
+			"hr": "Formalni hipotetski oblik glasi „were to + osnovni oblik“: „were to close“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-mixed-conditionals"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0006",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "We （　　） lost in these hills right now if Obiageli hadn't brought a paper map.",
+		"choices": [
+			"had been",
+			"would be",
+			"will be"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Past condition (“hadn't brought”), present result (“now”): “would be”. “had been” and “will be” cannot express an unreal result.",
+			"de": "Bedingung in der Vergangenheit („hadn't brought“), Folge in der Gegenwart („now“): „would be“. „had been“ und „will be“ drücken keine irreale Folge aus.",
+			"hr": "Uvjet u prošlosti („hadn't brought“), posljedica u sadašnjosti („now“): „would be“. „had been“ i „will be“ ne izražavaju nestvarnu posljedicu."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-mixed-conditionals"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0007",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Rarely （　　） Mr Haverstock leave the office before seven in the evening.",
+		"choices": [
+			"is",
+			"has",
+			"does"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After “Rarely” at the start, the auxiliary comes before the subject; with the base form “leave” in the present simple this is “does”.",
+			"de": "Nach „Rarely“ am Satzanfang steht das Hilfsverb vor dem Subjekt; mit der Grundform „leave“ im Present Simple ist das „does“.",
+			"hr": "Nakon „Rarely“ na početku rečenice pomoćni glagol dolazi ispred subjekta; uz osnovni oblik „leave“ u present simpleu to je „does“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-inversion"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0008",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "No sooner had we spread out our towels on the beach （　　） it started to pour.",
+		"choices": [
+			"then",
+			"that",
+			"than"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The fixed pattern is “No sooner had … than …”: “than”.",
+			"de": "Die feste Verbindung lautet „No sooner had … than …“: „than“.",
+			"hr": "Stalna veza glasi „No sooner had … than …“: „than“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-inversion"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0009",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Not until the last guest had gone home （　　） we realise how tired we were.",
+		"choices": [
+			"had",
+			"were",
+			"did"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After “Not until …” the main clause is inverted with the auxiliary of the past simple: “did we realise”.",
+			"de": "Nach „Not until …“ wird der Hauptsatz mit dem Hilfsverb des Past Simple umgestellt: „did we realise“.",
+			"hr": "Nakon „Not until …“ glavna rečenica ima inverziju s pomoćnim glagolom past simplea: „did we realise“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-inversion"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0010",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） I known about the roadworks on the A38, I would have taken the train.",
+		"choices": [
+			"Have",
+			"Had",
+			"If"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "An if-clause without “if” starts with “Had” + subject + past participle: “Had I known”. “If I known” is not possible.",
+			"de": "Ein Bedingungssatz ohne „if“ beginnt mit „Had“ + Subjekt + Partizip: „Had I known“. „If I known“ ist falsch.",
+			"hr": "Uvjetna rečenica bez „if“ počinje s „Had“ + subjekt + particip: „Had I known“. „If I known“ nije moguće."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-inversion"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0011",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） you wish to change your appointment, please give us at least 24 hours' notice.",
+		"choices": [
+			"Would",
+			"Could",
+			"Should"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“Should you wish …” is a formal way of saying “If you wish …”. “Would” and “Could” cannot open a condition like this.",
+			"de": "„Should you wish …“ ist eine förmliche Form von „If you wish …“. Mit „Would“ und „Could“ kann man so keine Bedingung einleiten.",
+			"hr": "„Should you wish …“ formalni je način da se kaže „If you wish …“. S „Would“ i „Could“ ne može se tako započeti uvjet."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-inversion"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0012",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Not only （　　） the hotel lose our booking, but it also charged us twice.",
+		"choices": [
+			"did",
+			"had",
+			"was"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After “Not only” at the start, the past simple is inverted with “did”: “did the hotel lose”.",
+			"de": "Nach „Not only“ am Satzanfang wird das Past Simple mit „did“ umgestellt: „did the hotel lose“.",
+			"hr": "Nakon „Not only“ na početku rečenice past simple ima inverziju s „did“: „did the hotel lose“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-inversion"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0013",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "It was my sister Clíona （　　） suggested trying the new Thai restaurant.",
+		"choices": [
+			"who",
+			"what",
+			"which"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "In a cleft sentence about a person, “It was + person + who …”: “who”.",
+			"de": "In einem Spaltsatz über eine Person steht „It was + Person + who …“: „who“.",
+			"hr": "U rascijepljenoj rečenici o osobi stoji „It was + osoba + who …“: „who“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-cleft-sentences"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0014",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） I really need after this week is a long, quiet weekend.",
+		"choices": [
+			"That",
+			"Which",
+			"What"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“What I need is …” means “the thing that I need is …”. “That” and “Which” cannot begin this clause.",
+			"de": "„What I need is …“ bedeutet „das, was ich brauche, ist …“. „That“ und „Which“ können diesen Satz nicht einleiten.",
+			"hr": "„What I need is …“ znači „ono što mi treba jest …“. „That“ i „Which“ ne mogu započeti ovu rečenicu."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-cleft-sentences"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0015",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "All I （　　） is a bit of peace and quiet after work.",
+		"choices": [
+			"wants",
+			"want",
+			"to want"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“All I want is …”: the verb agrees with “I”, so “want”.",
+			"de": "„All I want is …“: Das Verb richtet sich nach „I“, also „want“.",
+			"hr": "„All I want is …“: glagol se slaže s „I“, dakle „want“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-cleft-sentences"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0016",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "The reason （　　） we moved to Harrogate was the good schools.",
+		"choices": [
+			"what",
+			"why",
+			"because"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "After “The reason” we use “why”: “The reason why we moved …”. “The reason because” is wrong.",
+			"de": "Nach „The reason“ steht „why“: „The reason why we moved …“. „The reason because“ ist falsch.",
+			"hr": "Nakon „The reason“ stoji „why“: „The reason why we moved …“. „The reason because“ nije ispravno."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-cleft-sentences"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0017",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "It wasn't until Thursday （　　） the parcel from my aunt finally arrived.",
+		"choices": [
+			"what",
+			"which",
+			"that"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The pattern “It wasn't until … that …” uses “that”.",
+			"de": "Die Struktur „It wasn't until … that …“ verlangt „that“.",
+			"hr": "Struktura „It wasn't until … that …“ traži „that“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-cleft-sentences"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0018",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） the report, Deepali switched off her computer and went home.",
+		"choices": [
+			"Finished",
+			"Having finished",
+			"Having been finished"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "She finished the report first, then went home: “Having finished” (active, earlier action). “Having been finished” would be passive.",
+			"de": "Sie beendete zuerst den Bericht und ging dann heim: „Having finished“ (aktiv, vorher). „Having been finished“ wäre Passiv.",
+			"hr": "Najprije je završila izvještaj, a zatim otišla kući: „Having finished“ (aktiv, ranija radnja). „Having been finished“ bio bi pasiv."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-participle-clauses"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0019",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） in 1874, the swimming baths in Moseley are now being restored.",
+		"choices": [
+			"Built",
+			"Building",
+			"Having built"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The baths were built (passive meaning), so the past participle “Built” is needed.",
+			"de": "Das Bad wurde gebaut (passive Bedeutung), also steht das Partizip „Built“.",
+			"hr": "Kupalište je izgrađeno (pasivno značenje), pa je potreban particip „Built“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-participle-clauses"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0020",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Not （　　） what to do, Idris rang his brother for advice.",
+		"choices": [
+			"known",
+			"knowing",
+			"to know"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "An -ing clause gives the reason: “Not knowing what to do” = because he didn't know.",
+			"de": "Ein -ing-Satz nennt den Grund: „Not knowing what to do“ = weil er nicht wusste, was er tun sollte.",
+			"hr": "Rečenica s -ing navodi razlog: „Not knowing what to do“ = jer nije znao što učiniti."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-participle-clauses"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0021",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） along the canal last Sunday, we spotted a family of swans.",
+		"choices": [
+			"Walking",
+			"Walked",
+			"Walk"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Two things happen at the same time, and we were the ones walking: “Walking”.",
+			"de": "Zwei Dinge geschehen gleichzeitig, und wir gingen selbst: „Walking“.",
+			"hr": "Dvije se stvari događaju istodobno, a mi smo hodali: „Walking“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-participle-clauses"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0022",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） by the noise from the street, Zuzanna couldn't concentrate on her book.",
+		"choices": [
+			"Disturbed",
+			"Disturbing",
+			"Having disturbed"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The noise disturbed Zuzanna, so she was disturbed: the passive participle “Disturbed by the noise”.",
+			"de": "Der Lärm störte Zuzanna, sie wurde also gestört; deshalb steht das passive Partizip: „Disturbed by the noise“.",
+			"hr": "Buka je ometala Zuzannu, dakle ona je bila ometana, pa treba pasivni particip: „Disturbed by the noise“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-participle-clauses"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0023",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） lived in Leeds for ten years, Przemek knows the city very well.",
+		"choices": [
+			"Having",
+			"Being",
+			"Had"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“Having + past participle” shows an earlier action that explains the present: “Having lived”.",
+			"de": "„Having + Partizip“ zeigt eine frühere Handlung, die die Gegenwart erklärt: „Having lived“.",
+			"hr": "„Having + particip“ pokazuje raniju radnju koja objašnjava sadašnjost: „Having lived“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-participle-clauses"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0024",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "The man （　　） by the window is our new head of department.",
+		"choices": [
+			"is sitting",
+			"sit",
+			"sitting"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A shortened relative clause uses the -ing form: “the man sitting by the window” = who is sitting.",
+			"de": "Ein verkürzter Relativsatz verwendet die -ing-Form: „the man sitting by the window“ = der am Fenster sitzt.",
+			"hr": "Skraćena odnosna rečenica koristi oblik -ing: „the man sitting by the window“ = koji sjedi kraj prozora."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-reduced-relatives"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0025",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Most of the vegetables （　　） by the traders at the Saturday market come from farms near Exeter.",
+		"choices": [
+			"selling",
+			"sold",
+			"sell"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The vegetables are sold (passive), so the past participle: “sold” = which are sold.",
+			"de": "Das Gemüse wird verkauft (Passiv), also das Partizip: „sold“ = das verkauft wird.",
+			"hr": "Povrće se prodaje (pasiv), dakle particip: „sold“ = koje se prodaje."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-reduced-relatives"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0026",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Jolanta was the first person in her family （　　） university.",
+		"choices": [
+			"to attend",
+			"attends",
+			"attend"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After “the first person” we use the to-infinitive: “the first person to attend”.",
+			"de": "Nach „the first person“ steht der to-Infinitiv: „the first person to attend“.",
+			"hr": "Nakon „the first person“ stoji infinitiv s to: „the first person to attend“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-reduced-relatives"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0027",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Passengers （　　） for the 9.15 service to Inverness should go to platform 4.",
+		"choices": [
+			"waited",
+			"waiting",
+			"wait"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The passengers are doing the waiting (active), so “waiting” = who are waiting.",
+			"de": "Die Fahrgäste warten selbst (aktiv), also „waiting“ = die warten.",
+			"hr": "Putnici sami čekaju (aktiv), dakle „waiting“ = koji čekaju."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-reduced-relatives"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0028",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "We found a box of letters （　　） by my great-grandmother in the 1920s.",
+		"choices": [
+			"written",
+			"writing",
+			"wrote"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The letters were written by her (passive): “letters written by …”. “wrote” is the past simple and cannot follow a noun like this.",
+			"de": "Die Briefe wurden von ihr geschrieben (Passiv): „letters written by …“. „wrote“ ist Past Simple und kann so nicht nach einem Substantiv stehen.",
+			"hr": "Pisma je napisala ona (pasiv): „letters written by …“. „wrote“ je past simple i ne može tako stajati iza imenice."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-reduced-relatives"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0029",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "The new footbridge is expected （　　） by next summer.",
+		"choices": [
+			"being finished",
+			"be finished",
+			"to be finished"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Subject + is expected + to-infinitive; the bridge is finished by others, so passive: “to be finished”.",
+			"de": "Subjekt + is expected + to-Infinitiv; die Brücke wird fertiggestellt, also Passiv: „to be finished“.",
+			"hr": "Subjekt + is expected + infinitiv s to; most će netko dovršiti, pa pasiv: „to be finished“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-passive-reporting"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0030",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "It （　　） by many people in the town that the old cinema on Bridge Street will reopen in the spring.",
+		"choices": [
+			"is said",
+			"has said",
+			"is saying"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“by many people” shows that a passive is needed: the impersonal passive “It is said that …” reports what people say.",
+			"de": "„by many people“ zeigt, dass ein Passiv nötig ist: Das unpersönliche Passiv „It is said that …“ gibt wieder, was man sagt.",
+			"hr": "„by many people“ pokazuje da treba pasiv: bezlični pasiv „It is said that …“ prenosi ono što ljudi govore."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-passive-reporting"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0031",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "The castle above the village is believed （　　） in the twelfth century.",
+		"choices": [
+			"to have been built",
+			"to be built",
+			"to have built"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The building happened in the past and the castle was built by people: “to have been built”.",
+			"de": "Der Bau liegt in der Vergangenheit, und die Burg wurde gebaut: „to have been built“.",
+			"hr": "Gradnja je bila u prošlosti, a dvorac je netko sagradio: „to have been built“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-passive-reporting"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0032",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mrs Oladipo is said （　　） over forty countries before she retired.",
+		"choices": [
+			"to have visited",
+			"to visit",
+			"to be visited"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The visits are in the past (“before she retired”), so “to have + past participle”: “to have visited”.",
+			"de": "Die Reisen liegen in der Vergangenheit („before she retired“), also „to have + Partizip“: „to have visited“.",
+			"hr": "Putovanja su u prošlosti („before she retired“), pa „to have + particip“: „to have visited“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-passive-reporting"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0033",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "The band （　　） to be planning a tour of Ireland next year.",
+		"choices": [
+			"thinks",
+			"is thinking",
+			"is thought"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "People think the band is planning a tour: “The band is thought to be planning …”.",
+			"de": "Man glaubt, dass die Band eine Tour plant: „The band is thought to be planning …“.",
+			"hr": "Ljudi misle da bend planira turneju: „The band is thought to be planning …“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-passive-reporting"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0034",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "It is （　　） that more than two thousand runners will take part in the race.",
+		"choices": [
+			"expecting",
+			"expected",
+			"expect"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“It is expected that …” is the passive: people expect it.",
+			"de": "„It is expected that …“ ist Passiv: Man erwartet es.",
+			"hr": "„It is expected that …“ je pasiv: to se očekuje."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-passive-reporting"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0035",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "We （　　） leave the house when the taxi company rang to cancel.",
+		"choices": [
+			"were about",
+			"would be to",
+			"were about to"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“were about to + base form” means something was going to happen very soon: “were about to leave”.",
+			"de": "„were about to + Grundform“ bedeutet, dass etwas gleich passieren sollte: „were about to leave“.",
+			"hr": "„were about to + osnovni oblik“ znači da se nešto upravo trebalo dogoditi: „were about to leave“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-future-in-past"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0036",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Murdo promised he （　　） the shed before the weekend, but he didn't.",
+		"choices": [
+			"will paint",
+			"would paint",
+			"paints"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Future seen from the past (a broken promise): “would paint”.",
+			"de": "Zukunft aus Sicht der Vergangenheit (ein nicht gehaltenes Versprechen): „would paint“.",
+			"hr": "Budućnost iz perspektive prošlosti (neispunjeno obećanje): „would paint“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-future-in-past"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0037",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "I （　　） ring you last night, but my phone battery died.",
+		"choices": [
+			"am going to",
+			"will",
+			"was going to"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A past plan that didn't happen: “was going to ring”.",
+			"de": "Ein Plan in der Vergangenheit, der nicht ausgeführt wurde: „was going to ring“.",
+			"hr": "Plan u prošlosti koji se nije ostvario: „was going to ring“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-future-in-past"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0038",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "At the time, nobody knew that the shy boy from Paisley （　　） one of Scotland's best-known chefs.",
+		"choices": [
+			"will become",
+			"would become",
+			"becomes"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Seen from the past (“nobody knew”), the later future is “would become”.",
+			"de": "Aus Sicht der Vergangenheit („nobody knew“) heißt die spätere Zukunft „would become“.",
+			"hr": "Iz perspektive prošlosti („nobody knew“) kasnija budućnost glasi „would become“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-future-in-past"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0039",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "The meeting （　　） to take place on Friday, but it was moved to Monday.",
+		"choices": [
+			"was",
+			"would",
+			"did"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“was to + base form” describes a past arrangement: “was to take place”.",
+			"de": "„was to + Grundform“ beschreibt eine Planung in der Vergangenheit: „was to take place“.",
+			"hr": "„was to + osnovni oblik“ opisuje dogovor u prošlosti: „was to take place“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-future-in-past"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0040",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "You （　　） bought any bread – we've already got two loaves.",
+		"choices": [
+			"didn't need",
+			"needn't have",
+			"mustn't have"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You bought it, but it was unnecessary: “needn't have + past participle”.",
+			"de": "Du hast es gekauft, aber es war unnötig: „needn't have + Partizip“.",
+			"hr": "Kupio si ga, ali nije bilo potrebno: „needn't have + particip“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-modals-advanced"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0041",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "It's going to rain later. You'd better （　　） an umbrella.",
+		"choices": [
+			"to take",
+			"take",
+			"taking"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“had better” is followed by the base form without “to”: “You'd better take”.",
+			"de": "Nach „had better“ steht die Grundform ohne „to“: „You'd better take“.",
+			"hr": "Nakon „had better“ stoji osnovni oblik bez „to“: „You'd better take“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-modals-advanced"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0042",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "We're supposed （　　） our bikes in the rack, not against the wall.",
+		"choices": [
+			"to leave",
+			"leave",
+			"leaving"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“be supposed to + base form”: “We're supposed to leave …”.",
+			"de": "„be supposed to + Grundform“: „We're supposed to leave …“.",
+			"hr": "„be supposed to + osnovni oblik“: „We're supposed to leave …“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-modals-advanced"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0043",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "With all these roadworks, there's bound （　　） heavy traffic on the ring road.",
+		"choices": [
+			"being",
+			"be",
+			"to be"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“be bound to + base form” means “certainly will”: “there's bound to be”.",
+			"de": "„be bound to + Grundform“ bedeutet „wird sicher“: „there's bound to be“.",
+			"hr": "„be bound to + osnovni oblik“ znači „sigurno će“: „there's bound to be“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-modals-advanced"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0044",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "I'd rather （　　） at home tonight – I'm exhausted.",
+		"choices": [
+			"to stay",
+			"stay",
+			"staying"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“would rather” is followed by the base form: “I'd rather stay”.",
+			"de": "Nach „would rather“ steht die Grundform: „I'd rather stay“.",
+			"hr": "Nakon „would rather“ stoji osnovni oblik: „I'd rather stay“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-modals-advanced"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0045",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Kwaku （　　） to bring his passport, but he left it at home.",
+		"choices": [
+			"should",
+			"was supposed",
+			"had better"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Only “be supposed” takes “to”: “was supposed to bring” (it was expected of him). “should” and “had better” are followed by the base form without “to”.",
+			"de": "Nur „be supposed“ steht mit „to“: „was supposed to bring“ (es wurde von ihm erwartet). Nach „should“ und „had better“ folgt die Grundform ohne „to“.",
+			"hr": "Samo „be supposed“ ide s „to“: „was supposed to bring“ (to se od njega očekivalo). Nakon „should“ i „had better“ dolazi osnovni oblik bez „to“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-modals-advanced"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0046",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "We didn't need （　　） a taxi in the end, because Leah gave us a lift.",
+		"choices": [
+			"take",
+			"to take",
+			"have taken"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“didn't need + to-infinitive” says something was unnecessary (and we didn't do it): “didn't need to take”.",
+			"de": "„didn't need + to-Infinitiv“ sagt, dass etwas unnötig war (und nicht getan wurde): „didn't need to take“.",
+			"hr": "„didn't need + infinitiv s to“ kaže da nešto nije bilo potrebno (i nije učinjeno): „didn't need to take“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-modals-advanced"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0047",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "I'd rather you （　　） your shoes off in the house, if you don't mind.",
+		"choices": [
+			"taking",
+			"to take",
+			"took"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“would rather + person + past simple” is a polite wish about someone else: “I'd rather you took”.",
+			"de": "„would rather + Person + Past Simple“ ist ein höflicher Wunsch an jemand anderen: „I'd rather you took“.",
+			"hr": "„would rather + osoba + past simple“ uljudna je želja upućena drugome: „I'd rather you took“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-unreal-past"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0048",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "It's high time the council （　　） the potholes on our street.",
+		"choices": [
+			"repairs",
+			"will repair",
+			"repaired"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After “It's high time + subject” we use the past simple with present meaning: “repaired”.",
+			"de": "Nach „It's high time + Subjekt“ steht das Past Simple mit Gegenwartsbedeutung: „repaired“.",
+			"hr": "Nakon „It's high time + subjekt“ stoji past simple sa sadašnjim značenjem: „repaired“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-unreal-past"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0049",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Imtiaz talks about Lisbon as if he （　　） there for years, but he's only been once.",
+		"choices": [
+			"would live",
+			"had lived",
+			"was living"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Unreal past after “as if”: it isn't true, and “for years” needs a perfect form, so “had lived”.",
+			"de": "Irreale Vergangenheit nach „as if“: Es stimmt nicht, und „for years“ verlangt eine Perfektform, also „had lived“.",
+			"hr": "Nestvarna prošlost nakon „as if“: to nije istina, a „for years“ traži perfektni oblik, dakle „had lived“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-unreal-past"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0050",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "If only we （　　） a bigger garden – the children need more space to play.",
+		"choices": [
+			"have",
+			"had",
+			"would have"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“If only + past simple” expresses a wish about the present: “If only we had”.",
+			"de": "„If only + Past Simple“ drückt einen Wunsch für die Gegenwart aus: „If only we had“.",
+			"hr": "„If only + past simple“ izražava želju o sadašnjosti: „If only we had“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-unreal-past"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0051",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "It's time you （　　） to bed, Maisie – it's nearly ten o'clock.",
+		"choices": [
+			"went",
+			"will go",
+			"going"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“It's time + subject + past simple”: “It's time you went to bed”.",
+			"de": "„It's time + Subjekt + Past Simple“: „It's time you went to bed“.",
+			"hr": "„It's time + subjekt + past simple“: „It's time you went to bed“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-unreal-past"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0052",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "I'd sooner you （　　） anyone about the surprise yet.",
+		"choices": [
+			"won't tell",
+			"didn't tell",
+			"not to tell"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“would sooner + person + past simple”, negative “didn't tell”.",
+			"de": "„would sooner + Person + Past Simple“, verneint „didn't tell“.",
+			"hr": "„would sooner + osoba + past simple“, niječno „didn't tell“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-unreal-past"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0053",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "I （　　） lock the back door this morning – I remember checking it twice.",
+		"choices": [
+			"was",
+			"had",
+			"did"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Stressed “did + base form” insists that something really happened: “I did lock”.",
+			"de": "Betontes „did + Grundform“ betont, dass etwas wirklich geschah: „I did lock“.",
+			"hr": "Naglašeni „did + osnovni oblik“ ističe da se nešto zaista dogodilo: „I did lock“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-emphasis"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0054",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "The head teacher （　　） came to the hall to congratulate the choir.",
+		"choices": [
+			"her",
+			"hers",
+			"herself"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A reflexive pronoun after the noun adds emphasis: “The head teacher herself”.",
+			"de": "Ein Reflexivpronomen nach dem Substantiv betont es: „The head teacher herself“.",
+			"hr": "Povratna zamjenica iza imenice daje naglasak: „The head teacher herself“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-emphasis"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0055",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "That's the （　　） jacket I was looking for in town last week!",
+		"choices": [
+			"much",
+			"such",
+			"very"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“the very + noun” means “exactly this one”: “the very jacket”.",
+			"de": "„the very + Substantiv“ bedeutet „genau dieses“: „the very jacket“.",
+			"hr": "„the very + imenica“ znači „baš ta“: „the very jacket“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-emphasis"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0056",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "There's no reason （　　） to worry about Monday's driving test.",
+		"choices": [
+			"anything",
+			"whatsoever",
+			"somewhat"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“no + noun + whatsoever” strengthens the negative: “no reason whatsoever”.",
+			"de": "„no + Substantiv + whatsoever“ verstärkt die Verneinung: „no reason whatsoever“.",
+			"hr": "„no + imenica + whatsoever“ pojačava nijekanje: „no reason whatsoever“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-emphasis"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0057",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "The new day centre in Bangor offers free lunches for （　　）.",
+		"choices": [
+			"the elderly",
+			"elderly",
+			"the elderlies"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“the + adjective” names a group of people: “the elderly”. The adjective takes no plural -s.",
+			"de": "„the + Adjektiv“ bezeichnet eine Gruppe von Menschen: „the elderly“. Das Adjektiv bekommt kein Plural-s.",
+			"hr": "„the + pridjev“ označava skupinu ljudi: „the elderly“. Pridjev ne dobiva množinski -s."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-articles-generic"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0058",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） is my favourite subject at school, especially the Victorians.",
+		"choices": [
+			"The history",
+			"A history",
+			"History"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A school subject in general takes no article: “History”.",
+			"de": "Ein Schulfach im Allgemeinen steht ohne Artikel: „History“.",
+			"hr": "Školski predmet općenito stoji bez člana: „History“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-articles-generic"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0059",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Take one tablet three times （　　） day, after meals.",
+		"choices": [
+			"the",
+			"per the",
+			"a"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "For frequency we say “three times a day”.",
+			"de": "Für Häufigkeit sagt man „three times a day“.",
+			"hr": "Za učestalost kaže se „three times a day“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-articles-generic"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0060",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） is one of the most intelligent birds in Britain.",
+		"choices": [
+			"Crow",
+			"The crow",
+			"Crows"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A whole species in general can be “the + singular”: “The crow is …”. “Crows” would need “are”.",
+			"de": "Eine ganze Art kann mit „the + Singular“ stehen: „The crow is …“. „Crows“ bräuchte „are“.",
+			"hr": "Cijela vrsta općenito može biti „the + jednina“: „The crow is …“. Uz „Crows“ trebalo bi „are“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-articles-generic"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0061",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "The young often （　　） more about new technology than their parents do.",
+		"choices": [
+			"knows",
+			"is knowing",
+			"know"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“the young” means young people, so the verb is plural: “know”.",
+			"de": "„the young“ bedeutet junge Leute, daher steht das Verb im Plural: „know“.",
+			"hr": "„the young“ znači mladi ljudi, pa je glagol u množini: „know“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-articles-generic"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0062",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） happens at the interview tomorrow, try to stay calm.",
+		"choices": [
+			"Whatever",
+			"However",
+			"Whichever"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“Whatever” = no matter what: “Whatever happens …”.",
+			"de": "„Whatever“ = egal, was: „Whatever happens …“.",
+			"hr": "„Whatever“ = bez obzira na to što: „Whatever happens …“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-whatever"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0063",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） hard I try, I can never remember people's names at parties.",
+		"choices": [
+			"However",
+			"Whatever",
+			"Although"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“However + adjective/adverb” = no matter how: “However hard I try”.",
+			"de": "„However + Adjektiv/Adverb“ = egal, wie: „However hard I try“.",
+			"hr": "„However + pridjev/prilog“ = koliko god: „However hard I try“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-whatever"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0064",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） finishes the crossword first wins a free coffee.",
+		"choices": [
+			"Whatever",
+			"Whoever",
+			"Wherever"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The person who finishes, no matter who: “Whoever”.",
+			"de": "Die Person, die fertig wird, egal wer: „Whoever“.",
+			"hr": "Osoba koja završi, bez obzira tko: „Whoever“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-whatever"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0065",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "No matter （　　） late it is, ring me when you get to Carlisle.",
+		"choices": [
+			"how",
+			"what",
+			"when"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“No matter how + adjective”: “No matter how late it is”.",
+			"de": "„No matter how + Adjektiv“: „No matter how late it is“.",
+			"hr": "„No matter how + pridjev“: „No matter how late it is“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-whatever"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0066",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Feel free to sit （　　） you like – there are plenty of seats.",
+		"choices": [
+			"wherever",
+			"whatever",
+			"whoever"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Any place you like: “wherever”.",
+			"de": "An jedem Ort, den du willst: „wherever“.",
+			"hr": "Na bilo kojem mjestu: „wherever“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-whatever"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0067",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Dr Mensah suggested （　　） more water during the day.",
+		"choices": [
+			"to drink",
+			"drinking",
+			"me to drink"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“suggest + -ing”: “suggested drinking”. “suggested me to drink” and “suggested to drink” are wrong.",
+			"de": "„suggest + -ing“: „suggested drinking“. „suggested me to drink“ und „suggested to drink“ sind falsch.",
+			"hr": "„suggest + -ing“: „suggested drinking“. „suggested me to drink“ i „suggested to drink“ nisu ispravni."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-subjunctive"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0068",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "The landlord insisted that the rent （　　） paid on the first of each month.",
+		"choices": [
+			"being",
+			"to be",
+			"be"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After “insist that” the subjunctive uses the base form: “that the rent be paid”.",
+			"de": "Nach „insist that“ steht im Konjunktiv die Grundform: „that the rent be paid“.",
+			"hr": "Nakon „insist that“ konjunktiv koristi osnovni oblik: „that the rent be paid“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-subjunctive"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0069",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "The guide recommended that we （　　） our tickets online.",
+		"choices": [
+			"to book",
+			"should book",
+			"booking"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“recommend that + subject + should + base form”: “that we should book”.",
+			"de": "„recommend that + Subjekt + should + Grundform“: „that we should book“.",
+			"hr": "„recommend that + subjekt + should + osnovni oblik“: „that we should book“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-subjunctive"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0070",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Customers are demanding that the company （　　） the faulty kettles free of charge.",
+		"choices": [
+			"replacing",
+			"to replace",
+			"replace"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After “demand that + subject” the base form follows: “that the company replace”.",
+			"de": "Nach „demand that + Subjekt“ folgt die Grundform: „that the company replace“.",
+			"hr": "Nakon „demand that + subjekt“ slijedi osnovni oblik: „that the company replace“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-subjunctive"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0071",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "The site manager insists that every visitor （　　） a hard hat at all times.",
+		"choices": [
+			"wearing",
+			"wear",
+			"to wear"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“insist that + subject + base form”: “that every visitor wear”.",
+			"de": "„insist that + Subjekt + Grundform“: „that every visitor wear“.",
+			"hr": "„insist that + subjekt + osnovni oblik“: „that every visitor wear“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-subjunctive"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0072",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "'Will the garden centre be open on Boxing Day?' 'I'm afraid （　　）.'",
+		"choices": [
+			"no",
+			"don't",
+			"not"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A short negative answer after “be afraid” is “I'm afraid not”.",
+			"de": "Eine kurze verneinte Antwort nach „be afraid“ lautet „I'm afraid not“.",
+			"hr": "Kratak niječni odgovor nakon „be afraid“ glasi „I'm afraid not“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-substitution"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0073",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "'Do you think the ferry to Mull will leave on time?' 'I hope （　　）.'",
+		"choices": [
+			"it",
+			"that",
+			"so"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“so” replaces the whole clause after “hope”: “I hope so”.",
+			"de": "„so“ ersetzt nach „hope“ den ganzen Satz: „I hope so“.",
+			"hr": "„so“ nakon „hope“ zamjenjuje cijelu rečenicu: „I hope so“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-substitution"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0074",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Sanjay can play the guitar, and so （　　） his little sister.",
+		"choices": [
+			"does",
+			"can",
+			"is"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“so + auxiliary + subject” repeats the auxiliary of the first clause: “can … so can”.",
+			"de": "„so + Hilfsverb + Subjekt“ wiederholt das Hilfsverb des ersten Satzes: „can … so can“.",
+			"hr": "„so + pomoćni glagol + subjekt“ ponavlja pomoćni glagol prve rečenice: „can … so can“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-substitution"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0075",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "'Would you like to join our quiz team on Friday?' 'I'd love （　　）!'",
+		"choices": [
+			"to",
+			"for",
+			"so"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“to” alone stands for the whole infinitive (to join the team): “I'd love to”.",
+			"de": "„to“ allein steht für den ganzen Infinitiv (to join the team): „I'd love to“.",
+			"hr": "Samo „to“ zamjenjuje cijeli infinitiv (to join the team): „I'd love to“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-substitution"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0076",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "I haven't read the report yet, but I （　　） before the meeting.",
+		"choices": [
+			"will",
+			"do",
+			"have"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The auxiliary alone avoids repeating the verb: “I will (read it)”.",
+			"de": "Das Hilfsverb allein vermeidet die Wiederholung des Verbs: „I will (read it)“.",
+			"hr": "Sam pomoćni glagol izbjegava ponavljanje glagola: „I will (read it)“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-substitution"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0077",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "You can use the church hall for your party （　　） you leave it clean and tidy.",
+		"choices": [
+			"provided that",
+			"unless",
+			"in case"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“provided that” = only if: you can use it on this condition.",
+			"de": "„provided that“ = nur wenn: Man darf ihn unter dieser Bedingung benutzen.",
+			"hr": "„provided that“ = samo ako: smijete je koristiti pod tim uvjetom."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-linkers-formal"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0078",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "The 7.40 to Birmingham was cancelled （　　） a signal fault near Crewe.",
+		"choices": [
+			"because",
+			"owing to",
+			"although"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A noun phrase follows “owing to”: “owing to a signal fault”. “because” would need “of”.",
+			"de": "Nach „owing to“ steht eine Nominalgruppe: „owing to a signal fault“. „because“ bräuchte „of“.",
+			"hr": "Nakon „owing to“ stoji imenska skupina: „owing to a signal fault“. Uz „because“ trebao bi „of“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-linkers-formal"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0079",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "The flat was small and rather noisy. （　　）, we were very happy there.",
+		"choices": [
+			"Consequently",
+			"Moreover",
+			"Nevertheless"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A contrast with the sentence before: “Nevertheless” = in spite of that.",
+			"de": "Ein Gegensatz zum vorigen Satz: „Nevertheless“ = trotzdem.",
+			"hr": "Suprotnost prethodnoj rečenici: „Nevertheless“ = ipak."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-linkers-formal"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0080",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "My brother loves big cities, （　　） I prefer quiet villages.",
+		"choices": [
+			"whereas",
+			"despite",
+			"due to"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“whereas” joins two clauses that contrast. “despite” and “due to” need a noun after them.",
+			"de": "„whereas“ verbindet zwei gegensätzliche Sätze. Nach „despite“ und „due to“ muss ein Substantiv stehen.",
+			"hr": "„whereas“ povezuje dvije suprotne rečenice. Nakon „despite“ i „due to“ mora doći imenica."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-linkers-formal"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0081",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "The roof of the sports hall was damaged in the storm. （　　）, the hall will stay closed until March.",
+		"choices": [
+			"Nevertheless",
+			"Consequently",
+			"Whereas"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The closure is a result of the damage: “Consequently” = as a result.",
+			"de": "Die Schließung ist eine Folge des Schadens: „Consequently“ = folglich.",
+			"hr": "Zatvaranje je posljedica štete: „Consequently“ = posljedično."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-linkers-formal"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0082",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） being a talented cook, Elspeth also makes her own bread and cheese.",
+		"choices": [
+			"Besides",
+			"Moreover",
+			"Whereas"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“Besides + -ing” = in addition to: “Besides being a talented cook”. “Moreover” starts a new sentence.",
+			"de": "„Besides + -ing“ = außer, zusätzlich zu: „Besides being a talented cook“. „Moreover“ leitet einen neuen Satz ein.",
+			"hr": "„Besides + -ing“ = osim toga što: „Besides being a talented cook“. „Moreover“ započinje novu rečenicu."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-linkers-formal"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0083",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "This lemon cake （　　） delicious. Did you make it yourself?",
+		"choices": [
+			"tastes",
+			"is tasting",
+			"has tasting"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“taste” describing a quality is a state verb, so the simple form: “tastes”.",
+			"de": "„taste“ als Eigenschaft ist ein Zustandsverb, also die einfache Form: „tastes“.",
+			"hr": "„taste“ kao svojstvo glagol je stanja, pa jednostavni oblik: „tastes“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-stative-dynamic"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0084",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Sorry, I can't talk right now – we （　　） dinner.",
+		"choices": [
+			"are having",
+			"have",
+			"has"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“have dinner” is an action happening now, so the continuous: “are having”.",
+			"de": "„have dinner“ ist eine Handlung, die gerade stattfindet, also die Verlaufsform: „are having“.",
+			"hr": "„have dinner“ radnja je koja se upravo događa, pa trajni oblik: „are having“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-stative-dynamic"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0085",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Why （　　） so unfriendly to the new neighbours today, Cathal?",
+		"choices": [
+			"do you be",
+			"are you being",
+			"have you being"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“be being + adjective” = behaving like this right now: “are you being”.",
+			"de": "„be being + Adjektiv“ = sich gerade so verhalten: „are you being“.",
+			"hr": "„be being + pridjev“ = upravo se tako ponašati: „are you being“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-stative-dynamic"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0086",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "I （　　） what you mean, but I still don't agree with you.",
+		"choices": [
+			"am seeing",
+			"seeing",
+			"see"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“see” meaning “understand” is a state verb: “I see”.",
+			"de": "„see“ im Sinne von „verstehen“ ist ein Zustandsverb: „I see“.",
+			"hr": "„see“ u značenju „razumjeti“ glagol je stanja: „I see“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-stative-dynamic"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0087",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "I （　　） about moving to Belfast, but I haven't decided yet.",
+		"choices": [
+			"think",
+			"thinking",
+			"'m thinking"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“think about” = consider, an activity in progress: “I'm thinking about …”.",
+			"de": "„think about“ = überlegen, eine laufende Tätigkeit: „I'm thinking about …“.",
+			"hr": "„think about“ = razmišljati, radnja u tijeku: „I'm thinking about …“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-stative-dynamic"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0088",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Each of the rooms at the guest house （　　） its own bathroom.",
+		"choices": [
+			"have",
+			"having",
+			"has"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“each of” takes a singular verb: “Each of the rooms has”.",
+			"de": "„each of“ verlangt ein Verb im Singular: „Each of the rooms has“.",
+			"hr": "„each of“ traži glagol u jednini: „Each of the rooms has“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-quantifiers"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0089",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "I invited three friends to the concert, but （　　） of them could come.",
+		"choices": [
+			"none",
+			"neither",
+			"no"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With three or more, “none of”: “none of them”. “neither” is for two.",
+			"de": "Bei drei oder mehr steht „none of“: „none of them“. „neither“ gilt für zwei.",
+			"hr": "Za tri ili više stoji „none of“: „none of them“. „neither“ je za dvoje."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-quantifiers"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0090",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A number of guests （　　） already complained about the noise from the bar.",
+		"choices": [
+			"have",
+			"has",
+			"is"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“a number of + plural noun” takes a plural verb: “have complained”.",
+			"de": "„a number of + Plural“ verlangt ein Verb im Plural: „have complained“.",
+			"hr": "„a number of + množina“ traži glagol u množini: „have complained“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-quantifiers"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0091",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "The number of cyclists in Cambridge （　　） grown every year since 2020.",
+		"choices": [
+			"has",
+			"have",
+			"are"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“the number of” takes a singular verb: “The number … has grown”.",
+			"de": "„the number of“ verlangt ein Verb im Singular: „The number … has grown“.",
+			"hr": "„the number of“ traži glagol u jednini: „The number … has grown“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-quantifiers"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0092",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） people in my village grow their own vegetables.",
+		"choices": [
+			"The most",
+			"Most of",
+			"Most"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "For the majority in general we say “most people”, without “the” or “of”.",
+			"de": "Für die Mehrheit allgemein sagt man „most people“, ohne „the“ oder „of“.",
+			"hr": "Za većinu općenito kaže se „most people“, bez „the“ ili „of“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-quantifiers"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0093",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "We spent （　　） day on the beach at Tenby and came home sunburnt.",
+		"choices": [
+			"the whole",
+			"whole",
+			"whole the"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“whole” needs a determiner before it: “the whole day”. “whole the day” has the wrong word order.",
+			"de": "Vor „whole“ muss ein Begleiter stehen: „the whole day“. „whole the day“ hat die falsche Wortstellung.",
+			"hr": "Ispred „whole“ mora stajati determinator: „the whole day“. „whole the day“ ima pogrešan red riječi."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-quantifiers"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0094",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "The police （　　） asking drivers to avoid the town centre during Saturday's carnival.",
+		"choices": [
+			"is",
+			"was",
+			"are"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“the police” always takes a plural verb: “The police are”.",
+			"de": "„the police“ steht immer mit Verb im Plural: „The police are“.",
+			"hr": "„the police“ uvijek ide s glagolom u množini: „The police are“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-collective-nouns"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0095",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Every family in the street （　　） its own way of celebrating New Year.",
+		"choices": [
+			"have",
+			"has",
+			"are having"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“every family” is seen as a unit and takes a singular verb (and “its”): “has”.",
+			"de": "„every family“ gilt als Einheit und steht mit Verb im Singular (und „its“): „has“.",
+			"hr": "„every family“ shvaća se kao cjelina i ide s glagolom u jednini (i „its“): „has“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-collective-nouns"
+		}
+	},
+	{
+		"id": "b2-grammar-form-0096",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "People （　　） queuing outside the new bakery since six o'clock this morning.",
+		"choices": [
+			"have been",
+			"has been",
+			"is"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "“people” is always plural: “People have been queuing”.",
+			"de": "„people“ ist immer Plural: „People have been queuing“.",
+			"hr": "„people“ je uvijek u množini: „People have been queuing“."
+		},
+		"tests": {
+			"grammar": "en-grammar-de:b2-collective-nouns"
+		}
+	}
+]

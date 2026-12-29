@@ -292,8 +292,14 @@
 						<li>
 							<Row
 								label={unit.title}
-								sub={`${t('courses.roadmap.lessonCount', { count: unit.lessons.length })} · ${t('courses.roadmap.wordCount', { count: unit.words })}`}
-								value={unit.skipped ? t('courses.status.skipped') : t(STATUS[unit.status])}
+								sub={unit.words > 0
+									? `${t('courses.roadmap.lessonCount', { count: unit.lessons.length })} · ${t('courses.roadmap.wordCount', { count: unit.words })}`
+									: t('courses.roadmap.lessonCount', { count: unit.lessons.length })}
+								value={unit.skipped
+									? t('courses.status.skipped')
+									: unit.status === 'locked'
+										? undefined
+										: t(STATUS[unit.status])}
 								tone={unit.current ? 'accent' : 'muted'}
 								onclick={() => show(unit.id)}
 							/>

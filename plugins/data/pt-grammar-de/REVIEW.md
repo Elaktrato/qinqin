@@ -482,3 +482,9 @@ Not applied, and why:
 - A per-workspace choice of the explanation language, so a learner sees only `pt-grammar` or only `pt-grammar-de`
   (today the Grammar page lists both packs, each under its own name).
 - Lingua Libre recordings for the sounds lessons' words come with P18 (#751).
+
+## Second teacher review (2026-12-29)
+
+One fresh agent acting as a native teacher of European Portuguese, who had not seen the material, read every item again for the owner's second review of all French, Italian, Spanish and Portuguese courses, grammar lessons and decks: the target language, the English and German explanations and translations, every check or distractor (exactly one right answer), the level and the readings. Blocking findings were fixed; minor ones were fixed where the reviewer was sure. The pack's version was raised so installed servers reimport it. The full log is kept with the project's review files (`second-review/pt-grammar-*.md` in the project files).
+
+Reviewed together with `pt-grammar` (see its REVIEW.md, which describes the drift between the two packs that this round removed). German-only fixes: the roles in *a1-address* (waiters call young women *a menina*), the *velho* / *espelho* readings in *sounds-ipa* and *sounds-lh-nh-ch*, „der … do conjuntivo“ throughout b1, and several translations.

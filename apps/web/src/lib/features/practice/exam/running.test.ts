@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { memoryStorage } from '#lib/testing/context.ts';
+import { memoryStorage, newSession, testContext } from '#lib/testing/context.ts';
 import type { ExamItem } from './pack';
 import {
 	clearRunning,
 	clockText,
+	forgetRunningExams,
 	loadRunning,
 	parseRunning,
 	RUNNING_TTL_MS,
@@ -99,5 +100,29 @@ describe('the running exam', () => {
 			['b', 1, 3],
 			['c', 4, 1]
 		]);
+	});
+});
+
+describe('forgetRunningExams', () => {
+	it('removes every running exam and nothing else', () => {
+		const storage = memoryStorage();
+		storage.setItem('qinqin.exam.running.1', '{}');
+		storage.setItem('qinqin.exam.running.2', '{}');
+		storage.setItem('qinqin.other', 'kept');
+		forgetRunningExams(storage);
+		expect(storage.getItem('qinqin.exam.running.1')).toBeNull();
+		expect(storage.getItem('qinqin.exam.running.2')).toBeNull();
+		expect(storage.getItem('qinqin.other')).toBe('kept');
+		forgetRunningExams(null);
+	});
+
+	it('an explicit sign-out drops the running exams; an expired session keeps them', () => {
+		const storage = memoryStorage();
+		const ctx = testContext({ deps: { local: () => storage } });
+		storage.setItem('qinqin.exam.running.5', '{}');
+		newSession(ctx, 'expired');
+		expect(storage.getItem('qinqin.exam.running.5')).toBe('{}');
+		newSession(ctx, 'signOut');
+		expect(storage.getItem('qinqin.exam.running.5')).toBeNull();
 	});
 });

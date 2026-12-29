@@ -1,0 +1,1393 @@
+{
+  "level": {
+    "id": "b2"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "혼합 가정법",
+      "lesson": {
+        "id": "b2-mixed-conditionals",
+        "level": "b2",
+        "title": "혼합 가정법: If I had studied, I would be...",
+        "summary": "혼합 가정법에서는 두 부분이 서로 다른 시간에 속해요. 과거의 조건에 현재의 결과가 따르거나, 늘 그런 현재의 조건에 과거의 결과가 따르죠. 각 부분의 형태는 그 부분이 가리키는 시간이 정해요.",
+        "pattern": [
+          "If + past perfect(과거완료), would + 동사원형: If I had taken the job, I would live in London now.",
+          "If + past simple(과거형), would have + 과거분사: If I spoke French, I would have applied.",
+          "격식체: If you were to / If you should + 동사원형: If you should need help, call me."
+        ],
+        "body": [
+          "두 가지 가정법(conditionals), 즉 가정법 과거와 가정법 과거완료는 이미 배웠어요. If I had more money, I would buy a car (돈이 더 있으면 차를 살 텐데)는 현재에 대한 이야기이고, If I had left earlier, I would have caught the train (더 일찍 나왔더라면 기차를 탔을 텐데)은 과거에 대한 이야기예요. 그런데 실제로는 조건과 결과가 서로 다른 시간에 속할 때가 많아요. 그럴 때는 두 패턴을 섞어서, 각 절에 그 절의 시간에 맞는 형태를 써요. 이런 문장을 mixed conditionals (혼합 가정법)라고 해요.",
+          "가장 흔한 경우는 과거의 조건에 지금도 이어지는 결과가 붙는 문장이에요. If I had studied medicine, I would be a doctor now (의학을 공부했더라면 지금 의사일 텐데). 공부는 과거의 일이라서 if절은 past perfect (had + 과거분사, 과거완료)를 쓰고, 주절은 지금 이야기라서 would + 동사원형을 써요. now (지금)나 today (오늘) 같은 말이 있으면 주절이 현재라는 신호인 경우가 많아요. 반대 경우는 그때도 지금도 늘 그런 조건에 과거의 결과가 붙는 문장이에요. If I spoke French, I would have applied for the job (프랑스어를 할 줄 안다면 그 일자리에 지원했을 텐데). 프랑스어를 못하는 건 그때나 지금이나 마찬가지라서 if절은 past simple (과거형)이고, 주절은 would have + 과거분사예요.",
+          "한국어도 결과의 시간을 구별해 줘요. ‘공부했더라면 지금 의사일 텐데’에서는 ‘-ㄹ 텐데’가 현재를, ‘지원했을 텐데’에서는 ‘-았을 텐데’가 과거를 가리키죠. 영어에서도 똑같이 생각하면 돼요. would + 동사원형은 지금, would have + 과거분사는 그때예요. 다만 흔한 실수 두 가지를 조심하세요. 첫째, if절에는 조건을 나타내는 would를 쓰지 않아요. If I would have known이 아니라 If I had known (알았더라면)이에요. if 뒤의 would는 If you would follow me (저를 따라와 주시겠어요) 같은 공손한 부탁이나, If it would help, I can stay longer (그게 도움이 된다면 더 있을 수 있어요)처럼 뒤따르는 결과를 말할 때만 특별히 써요. 둘째, would have + 과거분사는 now와 어울리지 않아요. If I had saved money, I would be rich now (돈을 모았더라면 지금 부자일 텐데)가 맞고, I would have been rich now는 틀려요.",
+          "격식 있는 영어에서는 if절에 were to와 should도 나와요. If you were to lose your passport, what would you do? (만약 여권을 잃어버린다면 어떻게 하겠어요?)는 가능성을 일부러 가정으로 만들어요. If you should have any questions (혹시 궁금한 점이 있으시면)는 조건을 더 조심스럽고 공손하게 만들어서 한국어의 ‘혹시’와 느낌이 비슷하고, 뒤에는 흔히 부탁이나 명령문이 와요. 이런 형태는 무엇보다 편지나 공문 같은 글에서 알아볼 수 있으면 돼요."
+        ],
+        "examples": [
+          {
+            "id": "b2-mixed-conditionals-1",
+            "text": "If I had studied medicine, I would be a doctor now.",
+            "translation": "의학을 공부했더라면 지금 의사일 텐데요.",
+            "focus": "would be",
+            "distractors": [
+              "will be",
+              "had been",
+              "am"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-mixed-conditionals-2",
+            "text": "If she weren't so shy, she would have spoken to him at the party last night.",
+            "translation": "그녀가 그렇게 수줍음이 많지 않다면 어젯밤 파티에서 그 사람한테 말을 걸었을 거예요.",
+            "focus": "would have spoken",
+            "distractors": [
+              "would speak",
+              "will have spoken",
+              "had spoken"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-mixed-conditionals-3",
+            "text": "If I spoke French, I would have applied for the job in Paris.",
+            "translation": "프랑스어를 할 줄 안다면 파리에 있는 그 일자리에 지원했을 거예요.",
+            "focus": "spoke",
+            "distractors": [
+              "speak",
+              "would speak",
+              "will speak"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-mixed-conditionals-4",
+            "text": "If we had left earlier this morning, we wouldn't be stuck in this traffic now.",
+            "translation": "오늘 아침에 더 일찍 출발했더라면 지금 이렇게 길에서 꼼짝 못 하고 있지는 않을 텐데요.",
+            "focus": "had left",
+            "distractors": [
+              "left",
+              "would have left",
+              "have left"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-mixed-conditionals-5",
+            "text": "If I had won the lottery last year, I wouldn't be working here now.",
+            "translation": "작년에 복권에 당첨됐더라면 지금 여기서 일하고 있지 않을 거예요.",
+            "focus": "wouldn't be working",
+            "distractors": [
+              "won't be working",
+              "wouldn't have worked",
+              "am not working"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-mixed-conditionals-6",
+            "text": "If you were to lose your passport, what would you do?",
+            "translation": "만약 여권을 잃어버린다면 어떻게 하겠어요?",
+            "focus": "were to",
+            "distractors": [
+              "would",
+              "will"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-mixed-conditionals-7",
+            "text": "If you should have any questions, please contact our office.",
+            "translation": "혹시 궁금한 점이 있으시면 저희 사무실로 연락해 주세요.",
+            "focus": "should",
+            "distractors": [
+              "would",
+              "shall"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "if",
+          "would",
+          "should",
+          "study",
+          "apply"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Never have I seen...: 도치",
+      "lesson": {
+        "id": "b2-inversion",
+        "level": "b2",
+        "title": "강조를 위한 도치: Never have I seen...",
+        "summary": "never, rarely, not only처럼 부정이나 제한의 뜻을 가진 부사가 문장 맨 앞에 오면 어순이 의문문처럼 바뀌어 조동사가 주어 앞에 와요. 강하고 격식 있게 들려요. if 없는 조건문도 이 어순을 써요: Had I known...",
+        "pattern": [
+          "Never / Rarely / Seldom + 조동사 + 주어 + 동사: Never have I seen such a mess.",
+          "No sooner had I... than / Hardly had I... when / Not until... did I...",
+          "Had I known... / Should you need... / Were it not for... (if 없는 조건)"
+        ],
+        "body": [
+          "보통 영어 평서문에서는 주어가 동사 앞에 와요. I have never seen such a beautiful sunset (이렇게 아름다운 노을은 한 번도 본 적이 없어요). never (한 번도 ~않다)를 특히 강조하고 싶으면 문장 맨 앞에 둘 수 있는데, 그때는 의문문처럼 주어와 조동사의 자리를 바꿔요. Never have I seen such a beautiful sunset. 이렇게 어순을 바꾸는 것을 inversion (도치)이라고 해요. 강하고 격조 있게 들려서 주로 글, 연설, 이야기에서 쓰고, 일상 대화에서는 보통 I've never seen...이라고 해요.",
+          "조동사가 없으면 의문문처럼 do, does, did를 넣어요. Rarely does she complain (그녀는 좀처럼 불평하지 않아요), Not only did he forget my birthday (그는 내 생일을 잊었을 뿐만 아니라). 도치는 never, rarely (좀처럼 ~않다), seldom (좀처럼 ~않다), little (거의 ~않다), not only... but also (~뿐만 아니라 ~도), under no circumstances (어떤 경우에도 ~않다), only then (그제야), not until (~하고 나서야) 뒤에서 일어나요. not until에서는 until이 이끄는 절이 아니라 그 뒤에 오는 주절의 어순이 바뀌어요. Not until I got home did I realise (집에 도착하고 나서야 깨달았어요). 짝으로 외워 둘 표현이 두 개 있어요. No sooner had we arrived than it started to rain (우리가 도착하자마자 비가 오기 시작했어요)은 than과 함께, Hardly had I sat down when the phone rang (앉자마자 전화가 울렸어요)은 when과 함께 써요.",
+          "한국어는 어순이 비교적 자유롭고, 의문문도 어순이 아니라 ‘-요?’ 같은 어미와 억양으로 만들어요. 그래서 도치가 낯설게 느껴지는데, Have you seen...? 같은 영어 의문문의 어순을 떠올리면 쉬워요. 다만 앞으로 나오는 건 조동사뿐이고, 본동사는 주어 뒤에 그대로 남아요. Never I have seen이나 Never saw I such a thing은 틀리고, Never have I seen이나 Never did I see such a thing이 맞아요. 또 한국어는 ‘한 번도 본 적이 없다’처럼 부사와 부정 서술어를 함께 쓰지만, 영어의 never는 그 자체로 부정이라서 뒤에 not을 또 붙이지 않아요. 반면에 yesterday (어제) 같은 평범한 부사가 앞에 와도 도치는 일어나지 않아요: Yesterday I saw Tom.",
+          "if 없이도 had, should, were를 앞으로 내면 조건을 나타낼 수 있어요. Had I known about the strike (파업이 있는 줄 알았더라면)는 If I had known about the strike와 같은 뜻이에요. Should you need help (도움이 필요하시면)는 If you should need help와, Were it not for your help (도움이 없다면)는 If it were not for your help와 같아요. 격식 있는 편지와 비즈니스 문서에서 자주 보는 표현이에요."
+        ],
+        "examples": [
+          {
+            "id": "b2-inversion-1",
+            "text": "Never have I seen such a beautiful sunset.",
+            "translation": "이렇게 아름다운 노을은 한 번도 본 적이 없어요.",
+            "focus": "have I",
+            "distractors": [
+              "I have",
+              "I did",
+              "I"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-inversion-2",
+            "text": "Rarely does she complain about her job.",
+            "translation": "그녀는 자기 일에 대해 좀처럼 불평하지 않아요.",
+            "focus": "does she",
+            "distractors": [
+              "she does",
+              "she",
+              "is she"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-inversion-3",
+            "text": "Not only did he forget my birthday, but he also lost the present I gave him.",
+            "translation": "그는 제 생일을 잊어버렸을 뿐만 아니라 제가 준 선물까지 잃어버렸어요.",
+            "focus": "did he",
+            "distractors": [
+              "he",
+              "he did",
+              "has he"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-inversion-4",
+            "text": "No sooner had we arrived than it started to rain.",
+            "translation": "우리가 도착하자마자 비가 오기 시작했어요.",
+            "focus": "had we",
+            "distractors": [
+              "we had",
+              "we",
+              "did we"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-inversion-5",
+            "text": "Hardly had I sat down when the phone rang.",
+            "translation": "자리에 앉자마자 전화가 울렸어요.",
+            "focus": "when",
+            "distractors": [
+              "than",
+              "then"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-inversion-6",
+            "text": "Under no circumstances should you open this door.",
+            "translation": "어떤 경우에도 이 문을 열면 안 돼요.",
+            "focus": "should you",
+            "distractors": [
+              "you should",
+              "you must",
+              "you"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-inversion-7",
+            "text": "Not until I got home did I realise I had lost my keys.",
+            "translation": "집에 도착하고 나서야 열쇠를 잃어버렸다는 걸 알았어요.",
+            "focus": "did I realise",
+            "distractors": [
+              "I realised",
+              "I did realise",
+              "had I realise"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-inversion-8",
+            "text": "Had I known about the strike, I would have taken the train.",
+            "translation": "파업이 있는 줄 알았더라면 기차를 탔을 거예요.",
+            "focus": "Had I known",
+            "distractors": [
+              "I had known",
+              "Did I know",
+              "Would I know"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "never",
+          "rarely",
+          "seldom",
+          "hardly",
+          "circumstance"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "It was Tom who...: 강조 구문",
+      "lesson": {
+        "id": "b2-cleft-sentences",
+        "level": "b2",
+        "title": "강조 구문(분열문): It was Tom who...",
+        "summary": "강조 구문(cleft sentence)으로 문장의 한 부분을 돋보이게 해요: It was Tom who broke it, What I need is a holiday, All I want is some sleep. 한국어는 억양이나 조사로도 강조하지만, 영어는 문장 자체를 다시 짜요.",
+        "pattern": [
+          "It is / It was + 강조할 부분 + who / that...: It was Tom who broke it.",
+          "What + 주어 + 동사 + is / was...: What I need is a holiday.",
+          "All I want is... / The reason why... / The place where..."
+        ],
+        "body": [
+          "한국어는 강조하고 싶은 말에 힘을 주거나, 조사를 바꾸거나, ‘창문을 깬 건 톰이에요’처럼 ‘-ㄴ 것은 ~이다’ 구문을 써요. 영어는 어순이 훨씬 고정되어 있어서 문장을 두 부분으로 나누는 방법을 즐겨 써요. 이것을 cleft sentence (강조 구문, 분열문)라고 해요. 가장 간단한 형태는 it is 또는 it was + 강조할 부분 + who 또는 that이에요. It was Tom who broke the window, not Anna (창문을 깬 건 애나가 아니라 톰이었어요). 사람에는 who나 that을, 그 밖의 것에는 that을 써요. It was in Paris that they first met (그들이 처음 만난 곳은 바로 파리였어요). 사물에 which를 쓰는 경우는 드물고, in Paris 같은 장소나 시간 표현 뒤에서는 틀려요. what은 절대 쓸 수 없어요. it도 빼면 안 돼요. 한국어는 주어 없이도 말이 되지만 영어 문장에는 주어가 꼭 있어야 하니까 Was Tom who...는 틀려요.",
+          "두 번째 형태는 what (~하는 것)으로 시작해서 중요한 내용을 끝에 둬요. What I need is a long holiday (내게 필요한 건 긴 휴가예요). What happened was that the car broke down (무슨 일이 있었냐면, 차가 고장 났어요)은 설명이 이어질 거라고 미리 알려 줘요. what이 이끄는 부분은 단수 주어라서 보통 is나 was가 뒤따라요. 이 구문은 한국어의 ‘-ㄴ 것은 ~이다’와 구조가 거의 같아요. 다만 ‘것’을 That이나 Which로 옮기기 쉬운데, 이 자리에는 what만 올 수 있어요.",
+          "all (~하는 것은 그저 ~뿐)도 비슷하게 써요. All I want is some sleep (내가 원하는 건 그저 잠을 좀 자는 거예요). ‘원하는 모든 것’을 그대로 옮겨 all what이라고 하면 틀려요. All I want나 All that I want가 맞아요. the reason why (~한 이유)와 the place where (~한 곳)도 무언가를 강조해요. The reason why I left was the noise (내가 떠난 이유는 소음이었어요). the reason 뒤에는 why나 that이 와요. 한국어 ‘이유는 ~때문이에요’를 떠올려 because를 쓰면 안 돼요. 말할 때는 강조하는 부분에 확실히 힘을 줘요: It was TOM who broke it. 그러면 듣는 사람이 무엇이 중요한지 바로 알아들어요."
+        ],
+        "examples": [
+          {
+            "id": "b2-cleft-sentences-1",
+            "text": "It was Tom who broke the window, not Anna.",
+            "translation": "창문을 깬 건 애나가 아니라 톰이었어요.",
+            "focus": "who",
+            "distractors": [
+              "which",
+              "what"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-cleft-sentences-2",
+            "text": "What I need is a long holiday.",
+            "translation": "제게 필요한 건 긴 휴가예요.",
+            "focus": "What",
+            "distractors": [
+              "That",
+              "Which",
+              "It"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-cleft-sentences-3",
+            "text": "All I want is some sleep.",
+            "translation": "제가 원하는 건 그저 잠을 좀 자는 거예요.",
+            "focus": "All",
+            "distractors": [
+              "All what",
+              "Everything what",
+              "What all"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-cleft-sentences-4",
+            "text": "What happened was that the car broke down on the motorway.",
+            "translation": "무슨 일이 있었냐면, 고속도로에서 차가 고장 났어요.",
+            "focus": "What happened",
+            "distractors": [
+              "That happened",
+              "It happened",
+              "Which happened"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-cleft-sentences-5",
+            "text": "It was in Paris that they first met.",
+            "translation": "그들이 처음 만난 곳은 바로 파리였어요.",
+            "focus": "that",
+            "distractors": [
+              "which",
+              "what",
+              "when"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-cleft-sentences-6",
+            "text": "The reason why I left was the noise.",
+            "translation": "제가 떠난 이유는 소음이었어요.",
+            "focus": "why",
+            "distractors": [
+              "because",
+              "what",
+              "for"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-cleft-sentences-7",
+            "text": "The place where we stayed was right next to the beach.",
+            "translation": "우리가 묵었던 곳은 바로 해변 옆이었어요.",
+            "focus": "where",
+            "distractors": [
+              "what",
+              "which",
+              "who"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "reason",
+          "place",
+          "need",
+          "happen",
+          "want"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "분사구문: Having finished, she left",
+      "lesson": {
+        "id": "b2-participle-clauses",
+        "level": "b2",
+        "title": "분사구문: Walking home..., Having finished..., Built in 1890...",
+        "summary": "분사구문은 부사절을 짧게 줄인 거예요: Walking home (집에 걸어가다가), Having finished the report (보고서를 다 끝내고 나서), Built in 1890 (1890년에 지어진). 분사구문의 주어는 주절의 주어와 같아야 해요.",
+        "pattern": [
+          "-ing: 동시 동작이나 이유: Walking home, I met Tom. Not knowing what to do, I waited.",
+          "Having + 과거분사: 주절보다 먼저 일어난 일: Having finished the report, she went home.",
+          "과거분사(수동): Built in 1890, the house needs a new roof."
+        ],
+        "body": [
+          "When I was walking home, I met an old friend (집에 걸어가다가 옛 친구를 만났어요) 대신 더 짧게 Walking home, I met an old friend라고 할 수 있어요. 이렇게 주어도 없고 시제를 나타내는 동사도 없는 부분을 participle clause (분사구문)라고 해요. -ing 형태는 주절의 동작과 동시에 일어나는 일이나 이유를 나타내요. Feeling tired, he went to bed early (그는 피곤해서 일찍 잤어요). 부정어 not은 맨 앞에 와요. Not knowing what to do, I waited (어떻게 해야 할지 몰라서 기다렸어요). Don't knowing은 틀려요. 이런 문장은 글말 느낌이 조금 있어서 소설, 보고서, 신문에서 자주 볼 수 있어요.",
+          "주절보다 먼저 일어난 일이면 having + past participle (과거분사)을 써요. Having finished the report, she went home (그녀는 보고서를 다 끝내고 나서 집에 갔어요). 수동의 뜻이면 과거분사만 써요. Built in 1890, the house needs a new roof (1890년에 지어진 이 집은 지붕을 새로 해야 해요). 집은 누군가가 지은 것이지 스스로 무언가를 지은 게 아니니까 Building in 1890도, Having built도 아니에요. Written in simple English, the book is ideal for beginners (쉬운 영어로 쓰여서 이 책은 초보자에게 딱 좋아요)도 마찬가지예요.",
+          "가장 중요한 규칙은 분사구문의 주어가 주절의 주어와 같아야 한다는 거예요. Walking to the station, I was caught in the rain (역으로 걸어가다가 비를 맞았어요)은 맞아요. 걷는 사람도 비를 맞는 사람도 ‘나’이니까요. Walking to the station, the rain started는 틀려요. 비가 역으로 걸어간다는 말이 되어 버려요. 영어 선생님들은 이것을 dangling participle (현수 분사, 주어가 맞지 않는 분사)이라고 불러요. 한국어는 주어를 자주 생략하고 ‘-다가’, ‘-아서’, ‘-고 나서’ 같은 연결 어미로 문장을 쉽게 이어서, 앞뒤 주어가 같은지 신경 쓰지 않게 되기 쉬워요. 영어에서는 이 실수가 바로 눈에 띄어요. 주어가 다르면 While I was walking to the station, it started to rain (역으로 걸어가는 동안 비가 오기 시작했어요)처럼 보통의 부사절을 쓰세요."
+        ],
+        "examples": [
+          {
+            "id": "b2-participle-clauses-1",
+            "text": "Walking home, I met an old friend.",
+            "translation": "집에 걸어가다가 옛 친구를 만났어요.",
+            "focus": "Walking",
+            "distractors": [
+              "Walk",
+              "Walked",
+              "To walk"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-clauses-2",
+            "text": "Not knowing what to do, I waited by the phone.",
+            "translation": "어떻게 해야 할지 몰라서 전화기 옆에서 기다렸어요.",
+            "focus": "Not knowing",
+            "distractors": [
+              "Knowing not",
+              "Don't knowing",
+              "No knowing"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-clauses-3",
+            "text": "Having finished the report, she went home.",
+            "translation": "그녀는 보고서를 다 끝내고 나서 집에 갔어요.",
+            "focus": "Having finished",
+            "distractors": [
+              "Have finished",
+              "Had finished",
+              "Having finish"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-clauses-4",
+            "text": "Built in 1890, the house needs a new roof.",
+            "translation": "1890년에 지어진 이 집은 지붕을 새로 해야 해요.",
+            "focus": "Built",
+            "distractors": [
+              "Building",
+              "Having built",
+              "Builds"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-clauses-5",
+            "text": "Feeling tired, he went to bed early.",
+            "translation": "그는 피곤해서 일찍 잠자리에 들었어요.",
+            "focus": "Feeling",
+            "distractors": [
+              "Felt",
+              "Feel",
+              "To feel"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-clauses-6",
+            "text": "Walking to the station, I was caught in the rain.",
+            "translation": "역으로 걸어가다가 비를 맞았어요.",
+            "focus": "I was caught in the rain",
+            "distractors": [
+              "the rain started",
+              "it started to rain",
+              "the rain caught"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-clauses-7",
+            "text": "Written in simple English, the book is ideal for beginners.",
+            "translation": "이 책은 쉬운 영어로 쓰여 있어서 초보자에게 딱 좋아요.",
+            "focus": "Written",
+            "distractors": [
+              "Writing",
+              "Wrote",
+              "Having written"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "walk",
+          "finish",
+          "build",
+          "write",
+          "feel"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "The man sitting there, the book written by: 명사 뒤의 분사",
+      "lesson": {
+        "id": "b2-reduced-relatives",
+        "level": "b2",
+        "title": "관계사절 줄이기: the woman standing there, a book written in 1900",
+        "summary": "많은 관계사절은 짧게 줄일 수 있어요: the woman standing by the door (문 옆에 서 있는 여자), a book written in 1900 (1900년에 쓰인 책), the first person to arrive (가장 먼저 도착한 사람). 다만 한 번에 끝난 능동의 동작은 -ing로 줄일 수 없어요.",
+        "pattern": [
+          "명사 + -ing(능동): the woman standing by the door = who is standing",
+          "명사 + 과거분사(수동): a book written in 1900 = which was written",
+          "the first / the last / the only + 명사 + to부정사: the first person to arrive"
+        ],
+        "body": [
+          "who나 which에 be동사가 붙은 관계사절은 줄일 수 있는 경우가 많아요. the woman who is standing by the door (문 옆에 서 있는 여자)에서 who is를 빼고 -ing 형태만 남기면 the woman standing by the door가 돼요. 관계사절에 상태나 계속되는 일을 나타내는 일반동사가 있을 때도 돼요. a box containing old letters (옛날 편지가 든 상자)는 a box which contains old letters와 같은 뜻이고, passengers travelling to Leeds (리즈로 가는 승객)는 passengers who are travelling to Leeds와 같아요. 관계사절이 수동의 뜻이면 past participle (과거분사)만 남아요. a book which was written in 1900 대신 a book written in 1900 (1900년에 쓰인 책), cars made in this factory (이 공장에서 만들어지는 자동차)처럼요.",
+          "한국어에서는 꾸미는 말이 언제나 명사 앞에 와요: ‘문 옆에 서 있는 여자’, ‘1900년에 쓰인 책’. 그래서 영어에서도 앞에 두고 싶어지지만, 다른 말이 딸린 분사는 반드시 명사 뒤에 와요. the woman standing by the door가 맞고, the by the door standing woman은 틀려요. 다른 말 없이 분사 하나만 있거나 짧은 부사 하나만 앞에 붙을 때만 명사 앞에 올 수 있어요: a broken window (깨진 창문), a recently built house (최근에 지은 집).",
+          "the first (첫 번째), the last (마지막), the only (유일한) 뒤와, 흔히 최상급 뒤에는 to부정사가 와요. Neil Armstrong was the first person to walk on the moon (닐 암스트롱은 달 위를 걸은 최초의 사람이었어요). 이것이 관계사절 who walked on the moon 전체를 대신해요. 한국어 ‘걸은’이 과거라서 the first person walked라고 하기 쉬운데, to walk나 완전한 관계사절 who walked가 맞아요.",
+          "-ing로 줄일 수 없는 경우도 있어요. 주절보다 먼저 한 번에 끝난 능동의 동작이 그래요. The man who stole my bike was arrested (내 자전거를 훔친 남자가 체포됐어요)는 그대로 둬야 해요. the man stealing my bike라고 하면 지금 훔치고 있는 중이라는 뜻이 돼요. 관계대명사가 목적어일 때도 분사로 줄일 수 없어요. the film that I saw yesterday (내가 어제 본 영화)는 the film I saw yesterday로만 줄일 수 있어요."
+        ],
+        "examples": [
+          {
+            "id": "b2-reduced-relatives-1",
+            "text": "The woman standing by the door is my aunt.",
+            "translation": "문 옆에 서 있는 여자분이 제 이모예요.",
+            "focus": "standing",
+            "distractors": [
+              "stands",
+              "is standing",
+              "to stand"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-reduced-relatives-2",
+            "text": "She gave me a book written by her grandfather.",
+            "translation": "그녀는 자기 할아버지가 쓰신 책을 저에게 줬어요.",
+            "focus": "written",
+            "distractors": [
+              "writing",
+              "wrote",
+              "was written"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-reduced-relatives-3",
+            "text": "Neil Armstrong was the first person to walk on the moon.",
+            "translation": "닐 암스트롱은 달 위를 걸은 최초의 사람이었어요.",
+            "focus": "to walk",
+            "distractors": [
+              "walked",
+              "who walk",
+              "walk"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-reduced-relatives-4",
+            "text": "Passengers travelling to Leeds should change at York.",
+            "translation": "리즈로 가시는 승객분들은 요크에서 갈아타셔야 해요.",
+            "focus": "travelling",
+            "distractors": [
+              "travelled",
+              "travel",
+              "who travelling"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-reduced-relatives-5",
+            "text": "The cars made in this factory are sold all over Europe.",
+            "translation": "이 공장에서 만들어지는 자동차는 유럽 전역에서 팔려요.",
+            "focus": "made",
+            "distractors": [
+              "making",
+              "make",
+              "are made"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-reduced-relatives-6",
+            "text": "The only person to help me was my neighbour.",
+            "translation": "저를 도와준 사람은 우리 이웃뿐이었어요.",
+            "focus": "to help",
+            "distractors": [
+              "helped",
+              "who help",
+              "help"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-reduced-relatives-7",
+            "text": "The man who stole my bike last week was arrested yesterday.",
+            "translation": "지난주에 제 자전거를 훔친 남자가 어제 체포됐어요.",
+            "focus": "who stole",
+            "distractors": [
+              "stealing",
+              "stolen",
+              "stole"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "stand",
+          "write",
+          "first",
+          "only",
+          "travel",
+          "make"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "It is said that...: 수동태로 전하기",
+      "lesson": {
+        "id": "b2-passive-reporting",
+        "level": "b2",
+        "title": "수동태로 전하는 말: It is said that..., He is said to be...",
+        "summary": "한국어가 ‘~라고 해요’, ‘~래요’로 남의 말을 전하는 자리에서 영어는 수동태를 써요: It is said that he is rich 또는 He is said to be rich (그는 부자라고 해요). 과거의 일에는 완료부정사를 써요: is believed to have been built.",
+        "pattern": [
+          "It is said / believed / thought / expected + that + 절: It is said that the hotel is haunted.",
+          "주어 + is said / believed + to + 동사원형: He is said to be very rich.",
+          "과거의 일: to have + 과거분사: The castle is believed to have been built in 1200."
+        ],
+        "body": [
+          "뉴스나 객관적인 글에서는 누가 그렇게 말하는지 밝히지 않고, 사람들이 흔히 말하거나 짐작하는 내용을 전할 때가 많아요. 한국어는 이럴 때 ‘~라고 해요’, ‘~래요’, ‘~로 알려져 있어요’, ‘~로 보여요’ 같은 표현을 써요. 영어는 say (말하다), believe (믿다), think (생각하다), expect (예상하다), report (보도하다), know (알다), consider (여기다) 같은 동사의 수동태를 써요. 첫 번째 형태는 it으로 시작해요. It is said that the hotel is haunted (그 호텔에는 귀신이 나온다고 해요), It is believed that the fire was started deliberately (그 불은 누군가 일부러 낸 것으로 보여요). 한국어 ‘~라고 해요’에는 주어가 없지만 영어 문장에는 주어가 있어야 해서, 여기에는 언제나 it을 써요. there나 one은 안 되고, 주어 없이 Is said that...이라고 해도 안 돼요.",
+          "두 번째 형태는 사람이나 사물을 주어로 삼고 to부정사를 이어요. He is said to be very rich (그는 굉장한 부자라고 해요), Prices are expected to rise again next year (내년에 물가가 또 오를 것으로 예상돼요). 한국어 ‘~라고 해요’, ‘~래요’를 영어로 옮길 때 가장 잘 맞는 형태예요. 이 형태 뒤에는 that절이 올 수 없어요. He is said that he is rich는 틀려요. 과거의 일이면 perfect infinitive (완료부정사), 즉 to have + 과거분사를 써요. The suspect is thought to have left the country (용의자는 출국한 것으로 추정돼요). 수동이면 to have been + 과거분사가 돼요. The castle is believed to have been built in 1200 (그 성은 1200년에 지어진 것으로 여겨져요).",
+          "일상 대화에서는 같은 뜻으로 be supposed to를 자주 들어요. The film is supposed to be very good (그 영화가 아주 좋대요), 즉 들은 바로는 그렇다는 말이에요. 말할 때는 supposed의 d 소리가 거의 들리지 않지만 쓸 때는 반드시 써요. supposed to가 맞고 suppose to는 틀려요. 나머지 형태는 꽤 격식 있게 들려서 뉴스, 보고서, 여행 안내서에 어울려요. 대화에서는 People say... (사람들이 그러는데)나 Apparently... (듣자 하니)를 쓰는 편이 자연스러워요."
+        ],
+        "examples": [
+          {
+            "id": "b2-passive-reporting-1",
+            "text": "It is said that the hotel is haunted.",
+            "translation": "그 호텔에는 귀신이 나온다고 해요.",
+            "focus": "said",
+            "distractors": [
+              "say",
+              "told",
+              "spoken"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-reporting-2",
+            "text": "He is said to be very rich.",
+            "translation": "그는 굉장한 부자라고 해요.",
+            "focus": "to be",
+            "distractors": [
+              "being",
+              "is",
+              "that he is"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-reporting-3",
+            "text": "The castle is believed to have been built in 1200.",
+            "translation": "그 성은 1200년에 지어진 것으로 여겨져요.",
+            "focus": "to have been built",
+            "distractors": [
+              "to be built",
+              "to have built",
+              "that it was built"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-reporting-4",
+            "text": "Prices are expected to rise again next year.",
+            "translation": "내년에 물가가 또 오를 것으로 예상돼요.",
+            "focus": "are expected to",
+            "distractors": [
+              "are expected that",
+              "expect to",
+              "are expecting to"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-reporting-5",
+            "text": "The suspect is thought to have left the country last week.",
+            "translation": "용의자는 지난주에 출국한 것으로 추정돼요.",
+            "focus": "to have left",
+            "distractors": [
+              "to leave",
+              "that he left",
+              "having left"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-reporting-6",
+            "text": "It is believed that the fire was started deliberately.",
+            "translation": "그 불은 누군가 일부러 낸 것으로 보여요.",
+            "focus": "It",
+            "distractors": [
+              "There",
+              "One",
+              "That"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-reporting-7",
+            "text": "The film is supposed to be very good.",
+            "translation": "그 영화가 아주 좋대요.",
+            "focus": "supposed",
+            "distractors": [
+              "suppose",
+              "supposing"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "say",
+          "believe",
+          "think",
+          "expect",
+          "suppose",
+          "report"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "was going to, would, was about to: 과거에서 본 미래",
+      "lesson": {
+        "id": "b2-future-in-past",
+        "level": "b2",
+        "title": "과거에서 본 미래: was going to, would, was about to",
+        "summary": "과거의 일을 이야기할 때는 will이 would로, am going to가 was going to로, am about to가 was about to로 바뀌어요. was going to는 결국 이루어지지 않은 계획을 말할 때가 많아요: I was going to call you, but...",
+        "pattern": [
+          "was / were going to + 동사원형: 과거의 계획(이루어지지 않은 경우가 많음)",
+          "would + 동사원형: She knew she would be late. Tom said he would help.",
+          "was / were about to (막 ~하려던 참): We were about to leave. 격식체: He was to become..."
+        ],
+        "body": [
+          "이야기를 하다 보면 과거의 한 시점에 서서 앞일을 바라볼 때가 있어요. 그럴 때는 미래 표현을 한 단계 과거로 옮겨요. will은 would가 돼요: She knew she would be late (그녀는 자기가 늦을 거라는 걸 알았어요). am going to는 was going to가 돼요: I thought it was going to rain (비가 올 거라고 생각했어요). am about to (막 ~하려고 하다)는 was about to가 돼요: We were about to leave when it started to snow (막 나가려던 참에 눈이 오기 시작했어요). 이런 형태를 future in the past (과거에서 본 미래)라고 해요.",
+          "한국어 화자가 가장 많이 틀리는 부분이에요. 한국어는 ‘늦을 거라는 걸 알았어요’, ‘도와주겠다고 했어요’, ‘비가 올 거라고 생각했어요’처럼 안긴문장 속 미래 표현을 그대로 둬요. 영어는 시제를 과거 쪽으로 옮기기 때문에 She knew she will be late는 틀리고 She knew she would be late가 맞아요. 주절이 knew, thought, said처럼 과거인데 한국어로 ‘-ㄹ 거’나 ‘-겠-’이 떠오르면 would나 was going to가 필요한지 확인하세요.",
+          "was going to는 결국 이루어지지 않은 계획을 말할 때 특히 쓸모 있어요. I was going to call you, but my battery ran out (전화하려고 했는데 배터리가 다 됐어요). 한국어의 ‘-려고 했는데’에 해당하고, 여기에 will을 쓰면 틀려요. I wanted to call you도 맞지만 바람을 강조하는 말이고, was going to는 정해 둔 계획을 나타내요. They were going to get married in June, but they split up (그들은 6월에 결혼할 예정이었는데 헤어졌어요).",
+          "간접화법에서도 will은 would로 바뀌어요. Tom said he would help us move, but he never turned up (톰은 우리 이사를 도와주겠다고 했는데 끝내 나타나지 않았어요). 약속이 아직 유효하면 will을 그대로 둬도 되지만, 이 예문처럼 이미 지나간 일이면 would만 써요. was to는 격식 있는 이야기체에서 나중에 실제로 일어난 일을, 흔히 운명처럼 나타내요. He was to become president ten years later (그는 10년 뒤 대통령이 될 운명이었어요). 한국어의 ‘훗날 ~하게 된다’나 ‘~할 운명이었다’와 비슷해요."
+        ],
+        "examples": [
+          {
+            "id": "b2-future-in-past-1",
+            "text": "I was going to call you, but my battery ran out.",
+            "translation": "전화하려고 했는데 배터리가 다 됐어요.",
+            "focus": "was going to",
+            "distractors": [
+              "will",
+              "am going to",
+              "would have"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-future-in-past-2",
+            "text": "When she missed the bus, she knew she would be late for the meeting.",
+            "translation": "버스를 놓쳤을 때 그녀는 회의에 늦을 거라는 걸 알았어요.",
+            "focus": "would",
+            "distractors": [
+              "will",
+              "is going to",
+              "shall"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-future-in-past-3",
+            "text": "We were about to leave when it started to snow.",
+            "translation": "막 나가려던 참에 눈이 오기 시작했어요.",
+            "focus": "were about to",
+            "distractors": [
+              "are about to",
+              "were about",
+              "will"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-future-in-past-4",
+            "text": "He was to become president ten years later.",
+            "translation": "그는 10년 뒤 대통령이 될 운명이었어요.",
+            "focus": "was to",
+            "distractors": [
+              "is to",
+              "was going",
+              "has to"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-future-in-past-5",
+            "text": "Tom said he would help us move, but he never turned up.",
+            "translation": "톰은 우리 이사를 도와주겠다고 했는데 끝내 나타나지 않았어요.",
+            "focus": "would",
+            "distractors": [
+              "will",
+              "is going to",
+              "shall"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-future-in-past-6",
+            "text": "I thought it was going to rain, so I took an umbrella.",
+            "translation": "비가 올 것 같아서 우산을 챙겼어요.",
+            "focus": "was going to",
+            "distractors": [
+              "is going to",
+              "will",
+              "goes to"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-future-in-past-7",
+            "text": "They were going to get married in June, but they split up.",
+            "translation": "그들은 6월에 결혼할 예정이었는데 헤어졌어요.",
+            "focus": "were going to",
+            "distractors": [
+              "are going to",
+              "will",
+              "were going"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "go",
+          "about",
+          "would",
+          "become",
+          "plan"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "needn't have, had better, be supposed to: 고급 조동사 표현",
+      "lesson": {
+        "id": "b2-modals-advanced",
+        "level": "b2",
+        "title": "고급 조동사 표현: needn't have, had better, be supposed to",
+        "summary": "needn't have done은 ‘했지만 할 필요가 없었다’는 뜻이에요. had better는 강한 충고나 경고예요. be supposed to는 기대와 규칙을, be bound to와 be likely to는 가능성을, would rather는 선호를 나타내요.",
+        "pattern": [
+          "needn't have + 과거분사(했지만 필요 없었음) / didn't need to + 동사원형(필요 없었음)",
+          "had better ('d better) + 동사원형: You'd better hurry. / be supposed to: We're supposed to...",
+          "be bound to / be likely to + 동사원형; would rather + 동사원형; would rather + 사람 + 과거형"
+        ],
+        "body": [
+          "needn't have + 과거분사는 누군가 굳이 할 필요가 없는 일을 했다는 뜻이에요. You needn't have brought a present (선물은 안 가져와도 됐는데)는 선물이 이미 탁자 위에 놓여 있을 때 하는 말이에요. didn't need to + 동사원형은 필요가 없었다는 것만 말하고, 보통 실제로도 하지 않았어요. We didn't need to queue, so we went straight in (줄을 설 필요가 없어서 바로 들어갔어요). 한국어 ‘-ㄹ 필요가 없었어요’는 두 경우에 다 쓰니까, 실제로 그 일을 했는지 따져 보세요. 했다면 needn't have예요. ‘안 가져와도 됐는데’처럼 ‘-지 않아도 됐는데’가 떠오르는 상황이 바로 그 경우예요.",
+          "had better는 거의 언제나 'd better로 줄여 쓰고, 흔히 경고가 담긴 강한 충고예요. You'd better hurry, or you'll miss the bus (서두르는 게 좋을 거예요, 안 그러면 버스를 놓쳐요). should (~하는 게 좋다)보다 강하고, had가 들어 있어도 지금이나 곧 일어날 일을 말해요. 한국어 ‘-는 게 좋겠어요’를 떠올려 부드러운 제안으로 쓰기 쉬운데, 윗사람에게 쓰면 무례하게 들릴 수 있어요. 뒤에는 to 없이 동사원형이 와요. better to hurry는 틀려요. 부정은 You'd better not...이에요. be supposed to (~하기로 되어 있다)는 기대되는 일이나 규칙을 말하고, 실제로는 그렇게 되지 않는 경우도 많아요. We're supposed to be at the station by six (우리는 늦어도 6시까지 역에 가 있어야 해요).",
+          "be bound to (틀림없이 ~하다)와 be likely to (~할 가능성이 높다)는 얼마나 확실한지 말해 줘요. It's bound to rain at the weekend (주말에 틀림없이 비가 올 거예요), She's likely to be late again (그녀는 또 늦을 것 같아요). 여기서 likely는 be와 함께 쓰는 형용사예요. probably (아마)는 부사라서 to와 함께 쓸 수 없어요: She'll probably be late. 한국어로는 둘 다 ‘아마’로 옮기기 쉬우니 형태에 주의하세요: be likely to 또는 will probably.",
+          "would rather, 줄여서 'd rather (차라리 ~하는 게 낫다)는 선호를 나타내고, 뒤에 to 없이 동사원형이 와요. I'd rather stay at home tonight (오늘 밤에는 그냥 집에 있을래요). 다른 사람이 어떻게 했으면 좋겠는지 말할 때는 사람과 과거형이 뒤따르는데, 뜻은 현재예요. I'd rather you didn't tell anyone (아무한테도 말하지 않았으면 좋겠어요). 한국어 ‘-았으면 좋겠어요’에도 과거를 나타내는 ‘-았-’이 들어가니 기억하기 쉬워요. I'd rather you not to tell이나 I'd rather you wouldn't tell은 틀려요."
+        ],
+        "examples": [
+          {
+            "id": "b2-modals-advanced-1",
+            "text": "You needn't have brought a present, but thank you!",
+            "translation": "선물은 안 가져와도 됐는데, 고마워요!",
+            "focus": "needn't have brought",
+            "distractors": [
+              "mustn't have brought",
+              "needn't brought",
+              "don't need brought"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modals-advanced-2",
+            "text": "You'd better hurry, or you'll miss the bus.",
+            "translation": "서두르는 게 좋을 거예요. 안 그러면 버스를 놓쳐요.",
+            "focus": "better hurry",
+            "distractors": [
+              "better to hurry",
+              "better hurried",
+              "better hurrying"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modals-advanced-3",
+            "text": "We're supposed to be at the station by six.",
+            "translation": "우리는 늦어도 6시까지 역에 가 있어야 해요.",
+            "focus": "supposed to",
+            "distractors": [
+              "suppose to",
+              "supposed",
+              "supposing to"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modals-advanced-4",
+            "text": "It's bound to rain at the weekend.",
+            "translation": "주말에 틀림없이 비가 올 거예요.",
+            "focus": "bound to",
+            "distractors": [
+              "bound",
+              "binding to",
+              "bound for"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modals-advanced-5",
+            "text": "I'd rather stay at home tonight.",
+            "translation": "오늘 밤에는 그냥 집에 있을래요.",
+            "focus": "stay",
+            "distractors": [
+              "to stay",
+              "staying",
+              "stayed"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modals-advanced-6",
+            "text": "I'd rather you didn't tell anyone.",
+            "translation": "아무한테도 말하지 않았으면 좋겠어요.",
+            "focus": "didn't tell",
+            "distractors": [
+              "not to tell",
+              "wouldn't tell",
+              "to not tell"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modals-advanced-7",
+            "text": "She's likely to be late again.",
+            "translation": "그녀는 또 늦을 것 같아요.",
+            "focus": "likely to",
+            "distractors": [
+              "likely",
+              "probably to",
+              "likely that"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modals-advanced-8",
+            "text": "We didn't need to queue, so we went straight in.",
+            "translation": "줄을 설 필요가 없어서 바로 들어갔어요.",
+            "focus": "didn't need to",
+            "distractors": [
+              "needn't",
+              "mustn't",
+              "hadn't to"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "need",
+          "better",
+          "suppose",
+          "bound",
+          "likely",
+          "rather"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "It's time we left, as if he knew: 사실과 반대되는 과거형",
+      "lesson": {
+        "id": "b2-unreal-past",
+        "level": "b2",
+        "title": "사실과 반대되는 과거형: It's time we left, as if he knew",
+        "summary": "it's time, would rather, as if, suppose, if only 뒤에는 현재 이야기인데도 과거형을 자주 써요. 과거형이 ‘실제로는 그렇지 않다’는 걸 보여 줘요. if only, as if, suppose 뒤에서는 격식을 갖춘 문체에서 모든 인칭에 were를 써요.",
+        "pattern": [
+          "It's (high) time + 주어 + 과거형: It's time we went home.",
+          "would rather / would sooner + 사람 + 과거형: I'd sooner you didn't smoke.",
+          "as if / as though, suppose, if only + 과거형: He talks as if he knew everything."
+        ],
+        "body": [
+          "If I had more time (시간이 더 있으면) 같은 문장에서 past simple (과거형)이 현재를 가리키며 사실이 아님을 나타낸다는 건 이미 배웠어요. 이런 unreal past (사실과 반대되는 과거)는 몇몇 고정 표현 뒤에도 와요. It's time이나 it's high time + 주어 + 과거형은 지금 해야 할 일, 사실은 벌써 늦은 일을 말해요. It's time we went home (이제 집에 갈 시간이에요), It's high time you found a job (이제 정말 일자리를 구할 때가 됐어요). 한국어 ‘갈 시간’, ‘구할 때’에는 과거가 없어서 It's time we go라고 하기 쉬운데, 영어로는 went가 맞아요. 주어 없이 It's time to go (갈 시간이에요)라고 해도 돼요.",
+          "would rather와 would sooner (차라리 ~하는 게 낫다) + 사람 뒤에도 과거형을 써요. I'd sooner you didn't smoke in the car (차 안에서는 담배를 안 피웠으면 좋겠어요). as if와 as though (마치 ~인 것처럼)에 과거형을 쓰면 사실이 아닌 일을 말해요. He talks as if he knew everything (그는 마치 모든 걸 아는 것처럼 말해요), 하지만 실제로 다 아는 건 아니에요. 사실일 수도 있으면 시제를 바꾸지 않고 원래대로 써요. It looks as if it's going to rain (곧 비가 올 것 같아요), 그리고 정말 곧 비가 올지도 몰라요. 한국어 ‘~인 것처럼’은 두 경우 모두 시제를 바꾸지 않지만, 영어에서는 사실일 수 있는지가 시제를 정해요. ‘처럼’을 like로 옮겨 like if라고 하면 틀려요.",
+          "suppose나 supposing (~라고 가정해 보면)에 과거형을 쓰면 가능성을 떠올려 보는 말이 돼요. Suppose you lost your job, what would you do? (만약 직장을 잃는다면 어떻게 하겠어요?). if only (~라면 좋을 텐데)는 지금 이루어지지 않은 바람을 나타내요. If only I had more time! (시간이 좀 더 있으면 좋을 텐데!) 격식을 갖춘 문체, 특히 글에서는 모든 인칭에 was 대신 were를 써요. If only she were here (그녀가 여기 있으면 좋을 텐데). 대화에서는 was도 들을 수 있어요. 상태를 바랄 때는 if only 뒤에 would를 쓰지 않아요. If only I would have more time은 틀려요. if only + would는 누군가 어떤 행동을 해 주기를 바랄 때만 써요. If only he would listen! (그가 내 말 좀 들어 주면 좋을 텐데!)"
+        ],
+        "examples": [
+          {
+            "id": "b2-unreal-past-1",
+            "text": "It's time we went home.",
+            "translation": "이제 집에 갈 시간이에요.",
+            "focus": "went",
+            "distractors": [
+              "will go",
+              "have gone",
+              "are going"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-unreal-past-2",
+            "text": "I'd sooner you didn't smoke in the car.",
+            "translation": "차 안에서는 담배를 안 피웠으면 좋겠어요.",
+            "focus": "didn't smoke",
+            "distractors": [
+              "not to smoke",
+              "won't smoke",
+              "wouldn't smoke"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-unreal-past-3",
+            "text": "He talks as if he knew everything.",
+            "translation": "그는 마치 모든 걸 아는 것처럼 말해요.",
+            "focus": "knew",
+            "distractors": [
+              "would know",
+              "has known",
+              "is knowing"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-unreal-past-4",
+            "text": "It looks as if it's going to rain.",
+            "translation": "곧 비가 올 것 같아요.",
+            "focus": "as if",
+            "distractors": [
+              "like if",
+              "as when",
+              "how if"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-unreal-past-5",
+            "text": "If only I had more time!",
+            "translation": "시간이 좀 더 있으면 좋을 텐데!",
+            "focus": "had",
+            "distractors": [
+              "have",
+              "would have",
+              "will have"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-unreal-past-6",
+            "text": "Suppose you lost your job, what would you do?",
+            "translation": "만약 직장을 잃는다면 어떻게 하겠어요?",
+            "focus": "lost",
+            "distractors": [
+              "will lose",
+              "would lose",
+              "have lost"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-unreal-past-7",
+            "text": "If only she were here!",
+            "translation": "그녀가 여기 있으면 좋을 텐데!",
+            "focus": "were",
+            "distractors": [
+              "is",
+              "be",
+              "would be"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-unreal-past-8",
+            "text": "It's high time you found a job.",
+            "translation": "이제 정말 일자리를 구할 때가 됐어요.",
+            "focus": "found",
+            "distractors": [
+              "will find",
+              "have found",
+              "would find"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "time",
+          "rather",
+          "sooner",
+          "suppose",
+          "only"
+        ]
+      }
+    }
+  ]
+}

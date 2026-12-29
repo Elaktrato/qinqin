@@ -179,7 +179,7 @@
 					"Dinge und Tiere: it (Where's my key? I can't find it.)"
 				],
 				"body": [
-					"Wer etwas tut, steht als Subjekt vor dem Verb: I (ich), you (du, ihr, Sie), he (er), she (sie), it (es), we (wir), they (sie, Plural). Ist die Person dagegen Objekt (meist nach dem Verb) oder steht sie nach einer Präposition wie with (mit) oder for (für), nimmst du die Objektform: me (mich, mir), you (dich, dir, euch, Ihnen), him (ihn, ihm), her (sie, ihr), it (es, ihn), us (uns), them (sie, ihnen). Das Englische unterscheidet also nicht zwischen Akkusativ und Dativ: Can you help me? (Kannst du mir helfen?) und She knows me (Sie kennt mich) haben beide me. I (ich) schreibt man immer groß, auch mitten im Satz: Can I sit here? (Darf ich mich hierhin setzen?).",
+					"Wer etwas tut, steht als Subjekt vor dem Verb: I (ich), you (du, ihr, Sie), he (er), she (sie), it (es), we (wir), they (sie, Plural). Ist die Person dagegen Objekt (meist nach dem Verb) oder steht sie nach einer Präposition wie with (mit) oder for (für), nimmst du die Objektform: me (mich, mir), you (dich, dir, euch, Ihnen), him (ihn, ihm), her (sie, ihr), it (es, ihn, sie), us (uns), them (sie, ihnen). Das Englische unterscheidet also nicht zwischen Akkusativ und Dativ: Can you help me? (Kannst du mir helfen?) und She knows me (Sie kennt mich) haben beide me. I (ich) schreibt man immer groß, auch mitten im Satz: Can I sit here? (Darf ich mich hierhin setzen?).",
 					"Ein englischer Satz braucht immer ein Subjekt; nur Aufforderungen wie Sit down! (Setz dich!) kommen ohne aus. Beim Wetter und bei der Uhrzeit steht it, wo das Deutsche es sagt: It's raining (es regnet), It's late (es ist spät). Das fällt Deutschsprachigen leicht. Im Englischen sagt die Verbform fast nichts über die Person, deshalb ist Is raining oder Am tired falsch.",
 					"You ist die einzige Anrede im Englischen: Es heißt du, ihr und Sie zugleich. Höflich oder vertraut wirst du durch Wörter wie please (bitte), Mr (Herr) oder den Vornamen, nicht durch das Pronomen. Children, are you ready? (Kinder, seid ihr fertig?) und Are you Mrs Brown? (Sind Sie Frau Brown?) haben dasselbe you. Auch die Verbform ist gleich: you are, ob eine Person oder zwanzig.",
 					"Im Deutschen hat jedes Ding ein Geschlecht, deshalb ist der Schlüssel er und die Tasche sie. Im Englischen sind Dinge immer it: Where's my key? I can't find it. (Wo ist mein Schlüssel? Ich finde ihn nicht.) Für eine Gruppe von Dingen oder Personen steht they und them. He (er) und she (sie) sind für Menschen da; für Tiere nimmt man it, außer man spricht über das eigene Haustier, das oft he oder she heißt. Meint das deutsche er oder sie eine Sache, sagst du im Englischen also nie he oder she, sondern it."
@@ -313,7 +313,7 @@
 							"hers"
 						],
 						"contrast": false,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"
@@ -679,7 +679,7 @@
 							"city"
 						],
 						"contrast": false,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"
@@ -1005,7 +1005,7 @@
 							"mine's"
 						],
 						"contrast": true,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"
@@ -1258,7 +1258,7 @@
 				"body": [
 					"Willst du sagen, dass es etwas gibt oder dass sich etwas irgendwo befindet, nimmst du there is oder there are. There is steht vor einem Nomen in der Einzahl oder vor etwas Unzählbarem wie milk (Milch) oder bread (Brot): There's a bank near here (Hier in der Nähe gibt es eine Bank), There's some bread on the table (Auf dem Tisch liegt Brot). There are steht vor einem Plural: There are two supermarkets in our street (In unserer Straße gibt es zwei Supermärkte). Im Gespräch zieht man there is zu there's zusammen. Das Verb richtet sich nach dem Nomen, das folgt.",
 					"Das deutsche es gibt darf nie wörtlich übersetzt werden: It gives a bank ist falsch, und auch It has, wie im Französischen oder in manchen deutschen Dialekten, gibt es im Englischen nicht. Auch dort ist oder da ist sagt man meist mit there is: In der Küche sind keine Stühle heißt There aren't any chairs in the kitchen.",
-					"Die Verneinung lautet there isn't (es gibt kein) und there aren't (es gibt keine): There isn't a lift in this building (In diesem Gebäude gibt es keinen Aufzug). Für Fragen stellst du um: Is there any milk? (Gibt es noch Milch?), Are there any good restaurants here? (Gibt es hier gute Restaurants?). Mit there is stehen gern a (ein), some (etwas, einige) in bejahten Sätzen und any (irgendein, etwas) in Fragen und verneinten Sätzen: There's some milk, aber Is there any milk? und There isn't any milk.",
+					"Die Verneinung lautet there isn't (vor Einzahl und Unzählbarem) und there aren't (vor Mehrzahl), beides es gibt kein, keine: There isn't a lift in this building (In diesem Gebäude gibt es keinen Aufzug). Für Fragen stellst du um: Is there any milk? (Gibt es noch Milch?), Are there any good restaurants here? (Gibt es hier gute Restaurants?). Mit there is stehen gern a (ein), some (etwas, einige) in bejahten Sätzen und any (irgendein, etwas) in Fragen und verneinten Sätzen: There's some milk, aber Is there any milk? und There isn't any milk.",
 					"There is stellt etwas Neues vor. Sprichst du danach über dieses Ding, nimmst du it oder they: There's a new café in town. It's very small. (In der Stadt gibt es ein neues Café. Es ist sehr klein.) Deutschsprachige verwechseln die beiden gern, weil das Deutsche in beiden Sätzen es sagt (Es gibt ein Café. Es ist klein.); im ersten Satz steht aber there's, im zweiten geht es um ein bestimmtes Café, also it."
 				],
 				"examples": [
@@ -1421,7 +1421,7 @@
 					"Für haben im Sinn von besitzen sagt man im britischen Alltag sehr oft have got: I've got a sister (ich habe eine Schwester), We've got a big garden (wir haben einen großen Garten), She's got a cold (sie hat eine Erkältung). Have got wird fast immer zusammengezogen: I've got, you've got, we've got, they've got, und in der dritten Person he's got, she's got, it's got, wobei das 's hier für has steht, nicht für is. Got bedeutet hier nichts Eigenes; have got heißt einfach haben. I got a sister ohne have ist falsch und klingt nach amerikanischer Umgangssprache.",
 					"Für Fragen stellst du have nach vorn: Have you got a pen? (Hast du einen Stift?), Has your flat got a balcony? (Hat deine Wohnung einen Balkon?). Die Kurzantwort wiederholt nur have, ohne got: Yes, I have (ja) oder No, I haven't (nein). Die Verneinung heißt haven't got und hasn't got: We haven't got a car (wir haben kein Auto).",
 					"Ebenso richtig, auch im britischen Englisch, ist have ohne got, mit do in Fragen und Verneinungen: Do you have any children? (Haben Sie Kinder?), I don't have a car (ich habe kein Auto). Im amerikanischen Englisch ist das die übliche Form. Mische die beiden nicht: Do you have got...? oder I don't have got sind falsch.",
-					"Have got gilt nur für haben im Sinn von besitzen oder an etwas leiden. Bezeichnet have eine Handlung, steht nie got: have breakfast (frühstücken), have a shower (duschen), have a party (eine Party feiern). Im Deutschen heißen diese Ausdrücke oft ganz anders, deshalb lohnt es sich, sie als Ganzes zu lernen. In der Vergangenheit verschwindet got ebenfalls: When I was a child, I had a dog (Als Kind hatte ich einen Hund)."
+					"Have got gilt nur für haben als Zustand: besitzen, Familie, einen Termin oder eine Krankheit haben (I've got a meeting at three). Bezeichnet have eine Handlung, steht nie got: have breakfast (frühstücken), have a shower (duschen), have a party (eine Party feiern). Im Deutschen heißen diese Ausdrücke oft ganz anders, deshalb lohnt es sich, sie als Ganzes zu lernen. In der Vergangenheit verschwindet got ebenfalls: When I was a child, I had a dog (Als Kind hatte ich einen Hund)."
 				],
 				"examples": [
 					{
@@ -1469,7 +1469,7 @@
 							"I got"
 						],
 						"contrast": false,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"

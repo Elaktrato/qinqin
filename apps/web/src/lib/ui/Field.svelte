@@ -1,10 +1,9 @@
 <script lang="ts">
-	// A text field (v0.11.0 design §5, #355): an underline (1.5px --line; 2.5px
-	// accent when focused), not a box, 44px high with 17px text. The label sits
-	// above in 12px, weight 700, muted (or is visually hidden, for a search
-	// field whose purpose the page already shows); the hint and the error are
-	// linked with aria-describedby; an error also has a --bad bar (a cue that
-	// does not depend on the text colour).
+	// A text field (v0.11.0 design §5, #355; boxed since the settings clean-up): a filled box with a full outline
+	// (the --raised fill and a muted edge; a 2px edge in the focus colour when focused), 44px high with 17px text, so a field never
+	// reads as a heading or a label. The label sits above in 14px, weight 600, in the text colour (or is visually
+	// hidden, for a search field whose purpose the page already shows); the hint and the error are linked with
+	// aria-describedby; an error also has a --bad bar (a cue that does not depend on the text colour).
 	//
 	// API: <Field label bind:value? type? hint? error? hideLabel? multiline? id? element? start? end? …rest />
 	//   label      the field's name (t(…)); always present
@@ -14,8 +13,8 @@
 	//   error      error text; sets aria-invalid
 	//   hideLabel  keeps the label for assistive tech only
 	//   multiline  a <textarea>
-	//   start      a snippet inside the underline before the text (SearchField's magnifier)
-	//   end        a snippet inside the underline after the text (a show-password or send IconButton)
+	//   start      a snippet inside the box before the text (SearchField's magnifier)
+	//   end        a snippet inside the box after the text (a show-password or send IconButton)
 	//   …rest      passed to the input (placeholder, autocomplete, required, …);
 	//              the component's own id, invalid state and descriptions win
 	import type { Snippet } from 'svelte';
@@ -100,32 +99,31 @@
 		min-width: 0;
 	}
 	.label {
-		font-size: var(--font-size-xs);
-		font-weight: var(--weight-bold);
-		color: var(--readable-muted);
+		font-size: var(--font-size-s);
+		font-weight: var(--weight-strong);
+		color: var(--text);
 	}
+	/* The box: the control holds the input and its adornments, so a magnifier or a show-password button sits inside. */
 	.control {
 		display: flex;
 		align-items: stretch;
 		min-width: 0;
-	}
-	input,
-	textarea,
-	.adorn {
 		box-sizing: border-box;
-		border: 0;
-		border-bottom: var(--outline-width) solid var(--line);
-		transition:
-			border-color var(--motion-fast) var(--ease-standard),
-			box-shadow var(--motion-fast) var(--ease-standard);
+		padding-inline: var(--space-3);
+		border: 1px solid color-mix(in srgb, var(--readable-muted) 60%, var(--line));
+		border-radius: var(--radius);
+		background: var(--raised);
+		transition: border-color var(--motion-fast) var(--ease-standard);
 	}
 	input,
 	textarea {
 		flex: 1;
+		box-sizing: border-box;
 		width: 100%;
 		min-width: 0;
 		min-height: var(--hit);
-		padding: var(--space-1) 0;
+		padding: var(--space-2) 0;
+		border: 0;
 		border-radius: 0;
 		background: transparent;
 		color: var(--text);
@@ -142,6 +140,9 @@
 	.adorn:first-child {
 		padding-inline-end: var(--space-2);
 	}
+	.adorn:last-child:not(:first-child) {
+		margin-inline-end: calc(-1 * var(--space-2));
+	}
 	textarea {
 		min-height: 5rem;
 		resize: vertical;
@@ -150,22 +151,19 @@
 	textarea::placeholder {
 		color: var(--readable-muted);
 	}
-	/* Focus: the underline becomes a 2.5px accent line (the field's focus cue). */
+	/* Focus: the edge becomes a 2px line in the focus colour all round (the accent, or the text colour where the accent is too faint). */
 	input:focus,
 	textarea:focus {
 		outline: none;
 	}
-	.control:focus-within input,
-	.control:focus-within textarea,
-	.control:focus-within .adorn {
-		border-bottom-color: var(--accent);
-		box-shadow: 0 1px 0 0 var(--accent);
+	.control:focus-within {
+		border-color: var(--focus-colour);
+		outline: 2px solid var(--focus-colour);
+		outline-offset: -1px;
 	}
-	/* An adornment's own button keeps its focus ring; the underline already shows focus. */
-	.invalid input,
-	.invalid textarea,
-	.invalid .adorn {
-		border-bottom-color: var(--bad);
+	/* An adornment's own button keeps its focus ring; the edge already shows focus. */
+	.invalid .control {
+		border-color: var(--bad);
 	}
 	.hint,
 	.error {
@@ -181,9 +179,16 @@
 		color: var(--readable-bad);
 		font-weight: var(--weight-medium);
 	}
+	@media (prefers-reduced-motion: reduce) {
+		.control {
+			transition: none;
+		}
+	}
 	@media (forced-colors: active) {
-		input:focus,
-		textarea:focus {
+		.control {
+			border-color: CanvasText;
+		}
+		.control:focus-within {
 			outline: 2px solid Highlight;
 			outline-offset: 2px;
 		}

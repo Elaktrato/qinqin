@@ -381,6 +381,35 @@ func (lx *lexicon) readIPA() {
 			l.ipa = lx.lang.taughtIPA(l.entry.Sounds, &lx.st.ipa)
 		}
 	}
+	lx.reflexiveIPA()
+}
+
+// reflexiveIPA gives a pronominal verb without a pronunciation of its own (s'appeler) the reflexive pronoun and the IPA
+// of its base verb (appeler /a.p(ə).le/ → /sa.p(ə).le/).
+func (lx *lexicon) reflexiveIPA() {
+	if len(lx.lang.ReflexiveIPA) == 0 {
+		return
+	}
+	base := map[string][]string{}
+	for _, l := range lx.lemmas {
+		if l.pos == "verb" && len(l.ipa) > 0 && base[l.word] == nil {
+			base[l.word] = l.ipa
+		}
+	}
+	for _, l := range lx.lemmas {
+		if l.pos != "verb" || len(l.ipa) > 0 || l.fromGerman || l.spelling != "" {
+			continue
+		}
+		for prefix, sound := range lx.lang.ReflexiveIPA {
+			rest, ok := strings.CutPrefix(l.word, prefix)
+			if !ok || len(base[rest]) == 0 || !strings.HasPrefix(base[rest][0], "/") {
+				continue
+			}
+			l.ipa = []string{"/" + sound + strings.TrimPrefix(base[rest][0], "/")}
+			lx.st.ipa.reflexive++
+			break
+		}
+	}
 }
 
 // sensesVariety is the variety every sense carries, else "".

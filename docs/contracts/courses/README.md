@@ -20,6 +20,7 @@ Web: `apps/web/src/lib/api/courses.ts` (the routes and a strict decoder), `apps/
 | `changes.json` | `courses/changes`: events recorded against an earlier course, replayed over the course as it is now | as `derive.json` |
 | `tests.json` | `courses/tests`: how a unit test or section exam is assembled, scored and judged, a placement exam's early stop, the placement chain (#224) | web: `lib/features/courses/tests.test.ts` (a client rule: the server only stores the events) |
 | `home.json` | `courses/home`: the model of Home's "Continue course" widget over a filled course and its state (#225) | web: `lib/features/courses/home.test.ts` |
+| `start.json` | `courses/start`: where a learner who already knows words from their cards could start (placement from card history) | web: `lib/features/courses/startFromCards.test.ts` (a client rule) |
 | `counting.json` | `courses/counting`: which events are course steps, their activity cells, EXP and the streak (#225) | Go: `stats/contract_courses_test.go` (`activity`); web: `lib/studycore/courseCounting.test.ts` (`steps`, `xp`, `streak`) |
 
 ## The pack
@@ -103,7 +104,7 @@ Unknown members are refused, and so are `words` in a unit of a levelled section:
 - **`skip`** (at most 2000): written forms (as a level list names them, no stress marks, at most 64 bytes each, each
   once) of level-list words the fill leaves out (a level that is a frequency band, such as ≈ B1 of `ru-levels`). The
   pack still holds no unit words; it only names the words it does not teach.
-- **`grammarLanguages`** (at most 8 packs, 8 languages each): per grammar pack the units' points name, the pack of
+- **`grammarLanguages`** (at most 16 packs, 16 languages each): per grammar pack the units' points name, the pack of
   the same lessons explained in another language (`{"ru-grammar": {"de": "ru-grammar-de"}}`).
 - **`build`** (at most 12): sentences to build, each 2–12 `tiles` in the right order, an optional `reading` and a
   `translation`.
@@ -354,4 +355,13 @@ The widget `course-continue` (first in Home's default layout, `settings/` `home-
   link); with every unit done, the first catch-up lesson in course order; null when done.
 - `units`: done of all; `words`: the state's `met` of all the course's words (the roadmap's "words met").
 - A client shows nothing for a workspace whose language has no course.
+
+**Start from cards** (`start.json`): before a levelled course is started (`status` `start`, a section with an exam),
+a learner who already studies with cards is offered a later start. The suggestion is the first section with words of
+which the learner knows less than 80% (`share`), once at least one section with words before it is known that well;
+with every section known that well, the last section with words; none when the first section with words is below
+it. A word is known by the shared predicate (`frequency/known.json`: a known mark, or a vocab card at
+`KNOWN_THRESHOLD`). The widget names the known words of the sections before (`known` of `total`) and offers "Start at
+{section}", which records a `placement` of that section (it skips every section before it, "Derivation"), beside
+starting at the beginning.
 

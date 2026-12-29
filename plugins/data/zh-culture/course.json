@@ -265,7 +265,7 @@
         },
         {
          "body": {
-          "en": "Among friends and colleagues, 老 + family name is warm and friendly between people of about the same age, or from an older person (老王); 小 + family name is for someone younger (小李). 老 here does not mean the person is old. Younger people often call a slightly older colleague or acquaintance 哥 or 姐 after the family name (张哥, 王姐): warm and respectful.\n\nWith a two-character name, friends often say the full name (张伟); the given name alone sounds very close. With a three-character name, friends often use the given name (小明). At home, children have a pet name (小名), often doubled: 乐乐, 明明. Classmates give each other nicknames (外号)."
+          "en": "Among friends and colleagues, 老 + family name is warm and friendly between people of about the same age (mostly from middle age on; young colleagues tend to use 小 with each other), or from an older person (老王); 小 + family name is for someone younger (小李). 老 here does not mean the person is old. Younger people often call a slightly older colleague or acquaintance 哥 or 姐 after the family name (张哥, 王姐): warm and respectful.\n\nWith a two-character name, friends often say the full name (张伟); the given name alone sounds very close. With a three-character name, friends often use the given name (小明). At home, children have a pet name (小名), often doubled: 乐乐, 明明. Classmates give each other nicknames (外号)."
          },
          "examples": [
           {
@@ -325,7 +325,7 @@
         },
         {
          "prompt": {
-          "en": "A colleague of the same age speaks warmly to 张伟. What does she call him?"
+          "en": "张伟 is forty. A colleague of the same age speaks warmly to him. What does she call him?"
          },
          "answer": {
           "en": "老张"
@@ -4695,10 +4695,10 @@
            }
           },
           {
-           "text": "北京的房价越来越高，我只能租房。",
-           "reading": "Běijīng de fángjià yuè lái yuè gāo, wǒ zhǐ néng zūfáng.",
+           "text": "北京的房价很高，我只能租房。",
+           "reading": "Běijīng de fángjià hěn gāo, wǒ zhǐ néng zūfáng.",
            "translation": {
-            "en": "Flat prices in Beijing keep rising, so I can only rent."
+            "en": "Flat prices in Beijing are very high, so I can only rent."
            }
           },
           {
@@ -4843,15 +4843,15 @@
       },
       {
        "tiles": [
-        "北京",
+        "租房",
         "的",
-        "房价",
+        "年轻人",
         "越来越",
-        "高。"
+        "多。"
        ],
-       "reading": "Běijīng de fángjià yuè lái yuè gāo.",
+       "reading": "Zūfáng de niánqīngrén yuè lái yuè duō.",
        "translation": {
-        "en": "Flat prices in Beijing keep rising."
+        "en": "More and more young people rent."
        }
       },
       {
@@ -4918,5 +4918,13 @@
     }
    ]
   }
- ]
+ ],
+ "grammarLanguages": {
+  "zh-grammar": {
+   "de": "zh-grammar-de",
+   "hr": "zh-grammar-hr",
+   "ja": "zh-grammar-ja",
+   "ko": "zh-grammar-ko"
+  }
+ }
 }

@@ -55,10 +55,12 @@ describe('Settings -> Features', () => {
 		expect(checked(/Journal/)).toBe(true);
 		expect(checked(/Grammar/)).toBe(false);
 		expect(checked(/Stats/)).toBe(true);
-		// The AI switch comes last: it is no page, but it is switched here like one.
+		// The AI and Community switches come last: no pages of their own, switched here like one.
 		const rows = [...document.querySelectorAll('.features li')];
-		expect(rows.at(-1)?.textContent).toMatch(/AI features/);
+		expect(rows.at(-2)?.textContent).toMatch(/AI features/);
+		expect(rows.at(-1)?.textContent).toMatch(/Community/);
 		expect(checked(/AI features/)).toBe(true);
+		expect(checked(/Community/)).toBe(true);
 	});
 
 	it('a switch PUTs {enabled} for the feature and refreshes the shared switches', async () => {
@@ -85,7 +87,7 @@ describe('Settings -> Features', () => {
 	it('the switches are hairline rows and the view has no primary action (#106)', () => {
 		render(FeatureSettings, { context: ctx.context });
 		// The eight core features, then the AI switch.
-		expect(document.querySelectorAll('.features li').length).toBe(9);
+		expect(document.querySelectorAll('.features li').length).toBe(10);
 		expect(primaryActions(document.body)).toHaveLength(0);
 	});
 

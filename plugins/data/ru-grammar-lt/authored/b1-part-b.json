@@ -1,0 +1,2181 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 16,
+      "label": "Veikslas neigiamuose liepimuose ir su не",
+      "lesson": {
+        "id": "b1-aspect-negation",
+        "level": "b1",
+        "title": "Veikslas su не: Не опа́здывай! Не забу́дь!",
+        "summary": "Po не liepiamoji nuosaka būna eigos veikslo (Не опа́здывай!), o įvykio veikslo tik kaip įspėjimas (Не забу́дь!). Būtajame laike не su eigos veikslu sako, kad veiksmo visai nebuvo (Я не чита́л э́ту кни́гу), su įvykio veikslu, kad laukto rezultato nėra (Я не успе́л).",
+        "pattern": [
+          "Не + eigos veikslo liepiamoji nuosaka = nedaryk: Не опа́здывай! Не говори́ ему́.",
+          "Не + įvykio veikslo liepiamoji nuosaka = žiūrėk, kad neatsitiktų: Не забу́дь! Не упади́!",
+          "не + eigos veikslo būtasis laikas = visai nedarė: Я не чита́л э́ту кни́гу."
+        ],
+        "body": [
+          "Rusų veiksmažodžiai turi du veikslus: eigos (опа́здывать, говори́ть) ir įvykio (опозда́ть, сказа́ть). Kai draudi ką nors daryti, vartok не su eigos veikslo liepiamąja nuosaka: Не опа́здывай! (nevėluok), Не говори́ ему́ (nesakyk jam), Не покупа́й э́тот телефо́н (nepirk šito telefono), Не открыва́йте окно́ (neatidarykite lango). Taip yra net tada, kai teigiamas liepimas būtų įvykio veikslo: Скажи́ ему́!, bet Не говори́ ему́! Купи́ хлеб!, bet Не покупа́й хлеб! Lietuviškai panašiai: „Nupirk duonos!“, bet „Nepirk duonos!“, priešdėlis su ne dingsta. Įvykio veikslas po не nėra įprastas draudimo būdas, todėl Не купи́ хлеб rusui skamba neteisingai. Atkreipk dėmesį ir į linksnį: lietuviškai po ne papildinys eina kilmininku (lango), o rusai čia dažniausiai palieka galininką (окно́, э́тот телефо́н).",
+          "Įvykio veikslo liepiamoji nuosaka su не irgi būna, bet tai įspėjimas: būk atsargus, kad tai neatsitiktų netyčia. Ji vartojama kalbant apie tai, ko niekas nedaro tyčia: Не забу́дь! (nepamiršk), Не упади́! (atsargiai, nenukrisk), Не урони́ ча́шку! (nenumesk puodelio), Не опозда́й на по́езд! (žiūrėk, nepavėluok į traukinį). Dažnai prieš tai pasakoma смотри́ arba осторо́жно: Смотри́, не потеря́й биле́т! Palygink Не опа́здывай! (prašymas ar taisyklė: nevėluok) ir Не опозда́й! (susirūpinęs įspėjimas dėl šio vieno karto).",
+          "Veikslas po не svarbus ir būtajame laike. Jei veiksmo visai nebuvo, vartok eigos veikslą: Я не чита́л э́ту кни́гу (neskaičiau šios knygos). O Я не прочита́л э́ту кни́гу (neperskaičiau šios knygos, nespėjau perskaityti) reiškia ką kita: pradėjai skaityti arba turėjai perskaityti, bet rezultato nėra. Lietuvių „neskaičiau“ ir „neperskaičiau“ skiriasi labai panašiai. Toks įvykio veikslo vartojimas ne mažiau dažnas: Он не пришёл (jis neatėjo, nors jo laukėme), Он обеща́л позвони́ть, но не позвони́л (jis žadėjo paskambinti, bet nepaskambino), Я не успе́л (nespėjau). Su никогда́ būtajame laike vartojamas eigos veikslas: Я никогда́ не чита́л э́ту кни́гу (niekada neskaičiau šios knygos), ne никогда́ не прочита́л. Tik pastovusis junginys так никогда́ и не („taip ir ne…“) eina su įvykio veikslu: Он так никогда́ и не позвони́л (jis taip ir nepaskambino). Sakinys su никогда́ не чита́л yra kontrastinis pavyzdys."
+        ],
+        "examples": [
+          {
+            "id": "b1-aspect-negation-1",
+            "text": "Не открывайте окно, здесь холодно.",
+            "reading": "Не открыва́йте окно́, здесь хо́лодно.",
+            "translation": "Neatidarykite lango, čia šalta.",
+            "focus": "открывайте",
+            "distractors": [
+              "откройте",
+              "открой"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-aspect-negation-2",
+            "text": "Не звони мне после десяти.",
+            "reading": "Не звони́ мне по́сле десяти́.",
+            "translation": "Neskambink man po dešimtos.",
+            "focus": "звони",
+            "distractors": [
+              "позвони",
+              "позвоните"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-aspect-negation-3",
+            "text": "Не покупай этот телефон, он плохой.",
+            "reading": "Не покупа́й э́тот телефо́н, он плохо́й.",
+            "translation": "Nepirk šito telefono, jis prastas.",
+            "focus": "покупай",
+            "distractors": [
+              "купи",
+              "купите"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-aspect-negation-4",
+            "text": "Осторожно, не урони чашку!",
+            "reading": "Осторо́жно, не урони́ ча́шку!",
+            "translation": "Atsargiai, nenumesk puodelio!",
+            "focus": "урони",
+            "distractors": [
+              "уронить",
+              "уроню"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-aspect-negation-5",
+            "text": "Смотри, не забудь паспорт!",
+            "reading": "Смотри́, не забу́дь па́спорт!",
+            "translation": "Žiūrėk, nepamiršk paso!",
+            "focus": "забудь",
+            "distractors": [
+              "забыть",
+              "забуду"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-aspect-negation-7",
+            "text": "Он обещал позвонить, но не позвонил.",
+            "reading": "Он обеща́л позвони́ть, но не позвони́л.",
+            "translation": "Jis žadėjo paskambinti, bet nepaskambino.",
+            "focus": "позвонил",
+            "distractors": [
+              "позвонила",
+              "позвони"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-aspect-negation-6",
+            "text": "Я никогда не читал эту книгу.",
+            "reading": "Я никогда́ не чита́л э́ту кни́гу.",
+            "translation": "Niekada neskaičiau šios knygos.",
+            "focus": "читал",
+            "distractors": [
+              "прочитал",
+              "читать"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "Veikslas bendratyje",
+      "lesson": {
+        "id": "b1-aspect-infinitive",
+        "level": "b1",
+        "title": "Veikslas bendratyje: начина́ть чита́ть, нельзя́ откры́ть",
+        "summary": "Po начина́ть, зака́нчивать, продолжа́ть ir переста́ть bendratis visada eigos veikslo, po люби́ть ir уме́ть paprastai irgi. Po нельзя́ ir на́до veikslas keičia prasmę: taisyklė ar neįmanomas dalykas, įprotis ar vienas konkretus darbas.",
+        "pattern": [
+          "начина́ть, зака́нчивать, продолжа́ть, переста́ть + eigos veikslas (visada); люби́ть, уме́ть + eigos veikslas (paprastai)",
+          "нельзя́ + eigos veikslas = draudžiama; нельзя́ + įvykio veikslas = dažniausiai neįmanoma",
+          "на́до, ну́жно + įvykio veikslas = vienas konkretus darbas; не на́до, не ну́жно + eigos veikslas"
+        ],
+        "body": [
+          "Bendratis (bendroji veiksmažodžio forma, kaip чита́ть, skaityti) po kito žodžio irgi turi veikslą, ir kartais jį parenka pirmasis veiksmažodis. Po начина́ть/нача́ть (pradėti), зака́нчивать/зако́нчить (baigti), продолжа́ть (tęsti), переста́ть ar бро́сить (liautis, mesti) bendratis visada eigos veikslo, nes šie veiksmažodžiai kalba apie procesą: Я на́чал чита́ть (pradėjau skaityti), Мы зако́нчили обе́дать (baigėme pietauti), Он переста́л кури́ть (jis metė rūkyti). Lietuviškai irgi sakome „pradėjau skaityti“, ne „pradėjau perskaityti“, tad čia nuojauta tau padės. Tas pats galioja стать reikšme „pradėti“ (Он стал рабо́тать бо́льше, jis ėmė daugiau dirbti) ir veiksmažodžiams уста́ть, надое́сть, привы́кнуть. Po šių veiksmažodžių niekada nedėk įvykio veikslo bendraties. Eigos veikslas įprastas ir po люби́ть bei уме́ть, nes jie kalba apie veiklą apskritai: Я люблю́ гото́вить (mėgstu gaminti valgį), Макси́м уме́ет пла́вать (Maksimas moka plaukti).",
+          "Po на́до, ну́жно, мо́жно, хоте́ть ir мочь veikslą renkiesi įprastai. Vienam konkrečiam darbui su rezultatu vartok įvykio veikslą: Мне на́до купи́ть хлеб (man reikia nupirkti duonos), Тебе́ ну́жно позвони́ть ма́ме (tau reikia paskambinti mamai). Įpročiui, pasikartojančiam veiksmui ar pačiai veiklai vartok eigos veikslą: Ка́ждый день на́до гуля́ть (kasdien reikia vaikščioti gryname ore). Taigi Я хочу́ посмотре́ть э́тот фильм kalba apie vieną filmą, o Я хочу́ смотре́ть фи́льмы на ру́сском apie įprotį, kurį norėtum turėti. Kai nori pasakyti, kad laikas ką nors pradėti dabar pat, eigos veikslas įprastas net vienam veiksmui: Уже́ во́семь, на́до встава́ть! (jau aštunta, reikia keltis!), Нам пора́ идти́ (mums laikas eiti). O po не на́до ir не ну́жно (nereikia) vartok eigos veikslą net vienam konkrečiam veiksmui: Не на́до покупа́ть хлеб, у нас есть (nereikia pirkti duonos, turime). Lietuviškai irgi: „nupirkti duonos“, bet „nereikia pirkti“.",
+          "Žodis нельзя́ turi dvi reikšmes, ir jas atskiria veikslas. Lietuvių „negalima“ tinka abiem, o rusiškai skirtumą parodo bendratis. Su eigos veikslo bendratimi tai taisyklė, draudimas: Здесь нельзя́ переходи́ть у́лицу (čia negalima eiti per gatvę), В музе́е нельзя́ фотографи́ровать (muziejuje fotografuoti draudžiama). Su įvykio veikslo bendratimi tai reiškia, kad neįmanoma, nepavyks: Ключа́ нет, поэ́тому дверь нельзя́ откры́ть (rakto nėra, todėl durų neįmanoma atidaryti). Jei taisyklei pavartosi įvykio veikslą, prasmė pasikeis: Здесь нельзя́ перейти́ у́лицу reiškia, kad čia fiziškai neįmanoma pereiti gatvės, nes trukdo tvora ar labai didelis eismas. Viena išimtis: su veiksmažodžiais apie tai, ko niekas nedaro tyčia, pavyzdžiui, опозда́ть, забы́ть ar потеря́ть, нельзя́ su įvykio veikslu reiškia „tai neturi atsitikti“: Нам нельзя́ опозда́ть на по́езд (mums negalima pavėluoti į traukinį)."
+        ],
+        "examples": [
+          {
+            "id": "b1-aspect-infinitive-1",
+            "text": "Анна начала учить русский язык в сентябре.",
+            "reading": "А́нна начала́ учи́ть ру́сский язы́к в сентябре́.",
+            "translation": "Ana pradėjo mokytis rusų kalbos rugsėjį.",
+            "focus": "учить",
+            "distractors": [
+              "выучить",
+              "учит",
+              "учила"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-aspect-infinitive-2",
+            "text": "Мы закончили обедать в два часа.",
+            "reading": "Мы зако́нчили обе́дать в два часа́.",
+            "translation": "Baigėme pietauti antrą valandą.",
+            "focus": "обедать",
+            "distractors": [
+              "пообедать",
+              "обедаем",
+              "обедали"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-aspect-infinitive-3",
+            "text": "Максим не умеет плавать.",
+            "reading": "Макси́м не уме́ет пла́вать.",
+            "translation": "Maksimas nemoka plaukti.",
+            "focus": "плавать",
+            "distractors": [
+              "поплавать",
+              "плавает",
+              "плавал"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-aspect-infinitive-4",
+            "text": "Он перестал курить два года назад.",
+            "reading": "Он переста́л кури́ть два го́да наза́д.",
+            "translation": "Jis metė rūkyti prieš dvejus metus.",
+            "focus": "курить",
+            "distractors": [
+              "покурить",
+              "курит",
+              "курил"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-aspect-infinitive-5",
+            "text": "Мне надо купить хлеб и молоко.",
+            "reading": "Мне на́до купи́ть хлеб и молоко́.",
+            "translation": "Man reikia nupirkti duonos ir pieno.",
+            "focus": "купить",
+            "distractors": [
+              "куплю",
+              "купил",
+              "купит"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-aspect-infinitive-6",
+            "text": "Здесь нельзя переходить улицу, это опасно.",
+            "reading": "Здесь нельзя́ переходи́ть у́лицу, э́то опа́сно.",
+            "translation": "Čia negalima eiti per gatvę, tai pavojinga.",
+            "focus": "переходить",
+            "distractors": [
+              "переходит",
+              "переходил",
+              "переходи"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-aspect-infinitive-7",
+            "text": "Ключа нет, поэтому дверь нельзя открыть.",
+            "reading": "Ключа́ нет, поэ́тому дверь нельзя́ откры́ть.",
+            "translation": "Rakto nėra, todėl durų neįmanoma atidaryti.",
+            "focus": "открыть",
+            "distractors": [
+              "открывать",
+              "открыла",
+              "откроет"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-aspect-infinitive-8",
+            "text": "Не надо покупать хлеб, у нас есть.",
+            "reading": "Не на́до покупа́ть хлеб, у нас есть.",
+            "translation": "Nereikia pirkti duonos, turime.",
+            "focus": "покупать",
+            "distractors": [
+              "купить",
+              "покупаю",
+              "покупал"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "Neveikiamoji rūšis su -ся",
+      "lesson": {
+        "id": "b1-passive-sya",
+        "level": "b1",
+        "title": "Neveikiamoji rūšis su -ся: Дом стро́ится",
+        "summary": "Eigos veikslo veiksmažodis su -ся gali nusakyti procesą to daikto, su kuriuo jis vyksta, požiūriu: Дом стро́ится (namas statomas). Vartok jį, kai veikėjas nežinomas ar nesvarbus: skelbimuose, instrukcijose ir aiškinimuose.",
+        "pattern": [
+          "Рабо́чие стро́ят дом. → Дом стро́ится.",
+          "daiktas vardininku + eigos veikslo veiksmažodis su -ся: биле́ты продаю́тся, сло́во пи́шется",
+          "veikėjas (retai, oficialiai) įnagininku: мост стро́ится иностра́нной компа́нией"
+        ],
+        "body": [
+          "Paimk eigos veikslo veiksmažodį, turintį tiesioginį papildinį, ir pridėk -ся: стро́ить virsta стро́иться, продава́ть virsta продава́ться, писа́ть virsta писа́ться. Tai, kas buvo papildinys, tampa veiksniu vardininku, ir veiksmažodis derinamas su juo. Taip būna, kai veiksnys yra daiktas. Kai veiksnys asmuo, -ся paprastai reiškia veiksmą sau, kaip lietuvių sangrąžos dalelytė -si: Ма́ма мо́ет ребёнка (mama prausia vaiką), bet Ребёнок мо́ется reiškia, kad vaikas prausiasi, o ne kad kas nors jį prausia. Esamajame laike beveik visada reikės tik trečiojo asmens: Дом стро́ится (namas statomas), Дома́ стро́ятся (namai statomi). Būtajame laike dedi įprastas būtojo laiko galūnes ir -ся, o po balsio -сь: Мост стро́ился два го́да (tiltas buvo statomas dvejus metus), Шко́ла стро́илась, Дома́ стро́ились.",
+          "Tokia neveikiamoji rūšis nusako procesą, įprotį ar bendrą faktą, todėl daroma iš eigos veikslo veiksmažodžių. Lietuviškai čia dažniausiai vartojame neveikiamąjį dalyvį su -mas (statomas, parduodami, rašomas), o rusai renkasi veiksmažodį su -ся. Jį sutiksi užrašuose ir aiškinimuose: Здесь продаю́тся биле́ты (čia parduodami bilietai), Как пи́шется э́то сло́во? (kaip rašomas šis žodis?), Э́тот суп гото́вится за час (ši sriuba išverdama per valandą). Paprastai veikėjas visai neminimas, nes jis nežinomas ar nesvarbus. Jei jo tikrai reikia, dėk jį įnagininku (lietuviškai jis eitų kilmininku: „įmonės statomas“), ir dažniausiai tai organizacija, ne žmogus: Мост стро́ится иностра́нной компа́нией. Tai skamba oficialiai, kaip ataskaitoje ar žiniose; pokalbyje geriau vartoti veikiamąją rūšį.",
+          "Palygink veikiamąjį sakinį Рабо́чие стро́ят но́вый мост (darbininkai stato naują tiltą) su neveikiamuoju Но́вый мост стро́ится. Pirmasis kalba apie darbininkus ir ką jie daro; antrasis pirmiausia pateikia tiltą ir kalba apie procesą. Kasdienėje kalboje rusai veikėją dažnai paslepia kitaip: vartoja veiksmažodžio они́ formą be они́, kaip Здесь продаю́т биле́ты (panašiai lietuviškai „čia parduoda bilietus“). Nepridėk -ся prie įvykio veikslo veiksmažodžio, norėdamas pasakyti, kad kas nors jau padaryta: baigtam rezultatui rusų kalba turi kitą formą, Мост постро́ен, apie kurią kalbama kitoje pamokoje."
+        ],
+        "examples": [
+          {
+            "id": "b1-passive-sya-1",
+            "text": "На нашей улице строится новая школа.",
+            "reading": "На на́шей у́лице стро́ится но́вая шко́ла.",
+            "translation": "Mūsų gatvėje statoma nauja mokykla.",
+            "focus": "строится",
+            "distractors": [
+              "строятся",
+              "строит",
+              "строим"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-sya-2",
+            "text": "Где здесь продаются билеты?",
+            "reading": "Где здесь продаю́тся биле́ты?",
+            "translation": "Kur čia parduodami bilietai?",
+            "focus": "продаются",
+            "distractors": [
+              "продаётся",
+              "продаёмся",
+              "продаёшься"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-sya-3",
+            "text": "Как пишется это слово?",
+            "reading": "Как пи́шется э́то сло́во?",
+            "translation": "Kaip rašomas šis žodis?",
+            "focus": "пишется",
+            "distractors": [
+              "пишутся",
+              "пишет",
+              "пишешься"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-sya-4",
+            "text": "Этот суп готовится за сорок минут.",
+            "reading": "Э́тот суп гото́вится за со́рок мину́т.",
+            "translation": "Ši sriuba išverdama per keturiasdešimt minučių.",
+            "focus": "готовится",
+            "distractors": [
+              "готовятся",
+              "готовит",
+              "готовлюсь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-sya-5",
+            "text": "Такие вопросы решаются очень быстро.",
+            "reading": "Таки́е вопро́сы реша́ются о́чень бы́стро.",
+            "translation": "Tokie klausimai išsprendžiami labai greitai.",
+            "focus": "решаются",
+            "distractors": [
+              "решается",
+              "решаемся",
+              "решаешься"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-sya-6",
+            "text": "Рабочие строят новый мост.",
+            "reading": "Рабо́чие стро́ят но́вый мост.",
+            "translation": "Darbininkai stato naują tiltą.",
+            "focus": "строят",
+            "distractors": [
+              "строятся",
+              "строится",
+              "строит"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "Trumpieji neveikiamieji dalyviai: закрыт, написано",
+      "lesson": {
+        "id": "b1-short-participles",
+        "level": "b1",
+        "title": "Trumpieji neveikiamieji dalyviai: закры́т, напи́сано",
+        "summary": "Trumpasis neveikiamasis dalyvis sako, kad kas nors padaryta ir rezultatas yra dabar: Магази́н закры́т (parduotuvė uždaryta), Письмо́ напи́сано (laiškas parašytas). Jis derinamas su veiksniu, o būtajam ir būsimajam laikui pridedama был, была́, бы́ло, бы́ли arba бу́дет, бу́дут.",
+        "pattern": [
+          "магази́н закры́т / дверь закры́та / окно́ закры́то / две́ри закры́ты",
+          "письмо́ напи́сано, зада́ча решена́, всё сде́лано",
+          "Магази́н был закры́т. Магази́н бу́дет закры́т."
+        ],
+        "body": [
+          "Šie dalyviai daromi iš įvykio veikslo veiksmažodžių. Veiksmažodžiai su -ать ir -ять paprastai gauna -н: написа́ть duoda напи́сан, сде́лать duoda сде́лан, прочита́ть duoda прочи́тан. Veiksmažodžiai su -ить ir -еть paprastai gauna -ен (kirčiuota rašoma -ён), dažnai su ta pačia priebalsių kaita kaip я formoje: реши́ть duoda решён, купи́ть duoda ку́плен (я куплю́), пригото́вить duoda пригото́влен (я пригото́влю); bet уви́деть duoda уви́ден, be ж, kuri yra я уви́жу formoje. Nedidelė grupė gauna -т: закры́ть duoda закры́т, откры́ть duoda откры́т, забы́ть duoda забы́т, taip pat приня́ть duoda при́нят, поня́ть duoda по́нят, заня́ть duoda за́нят, нача́ть duoda на́чат, взять duoda взят. Tada pridedamos trumpųjų būdvardžių galūnės, kaip гото́в, гото́ва, гото́во, гото́вы: vyriškajai giminei nieko, moteriškajai -а, bevardei -о, daugiskaitai -ы.",
+          "Trumpasis dalyvis yra sakinio tarinys: jis sako, kokios būsenos kas nors yra dėl ankstesnio veiksmo, labai panašiai kaip lietuvių dalyvis su -tas: Магази́н закры́т (parduotuvė uždaryta: kažkas ją uždarė), Всё сде́лано (viskas padaryta), Биле́ты уже́ ку́плены (bilietai jau nupirkti). Giminė ne visada sutampa su lietuviška: магази́н yra vyriškosios giminės, todėl закры́т, nors „parduotuvė uždaryta“; bevardės giminės daiktavardžiams (письмо́, окно́), kurių lietuvių kalba neturi, reikia -о. Esamajame laike veiksmažodžio nėra, kaip ir su trumpaisiais būdvardžiais. Būtajam laikui pridėk был, была́, бы́ло, бы́ли, būsimajam бу́дет arba бу́дут: Музе́й был закры́т, Рабо́та бу́дет зако́нчена в пя́тницу. Atkreipk dėmesį į kirtį: jei bendratis baigiasi kirčiuota -ать ar -ять, kirtis paprastai pasislenka vienu skiemeniu atgal: прочита́ть duoda прочи́тан, написа́ть duoda напи́сан, потеря́ть duoda поте́рян. Su -ить veiksmažodžiais žiūrėk į ты formą: jei kirtis galūnėje, dalyvis baigiasi kirčiuota -ён (реши́шь → решён); jei kamiene, dalyvis paprastai kirčiuojamas tame pačiame skiemenyje (ку́пишь → ку́плен, полу́чишь → полу́чен, пригото́вишь → пригото́влен). Kitose formose kirtis paprastai lieka vietoje (закры́т, закры́та; напи́сан, напи́сана), bet kai kurie dalyviai moteriškojoje giminėje jį perkelia į galūnę, pavyzdžiui, при́нят, принята́, при́няты; formose решён, решена́, решены́ kirtis visur galūnėje.",
+          "Palygink Ива́н закры́л окно́ (Ivanas uždarė langą) ir Окно́ закры́то (langas uždarytas). Pirmasis sakinys kalba apie Ivaną ir jo veiksmą; antrasis apie langą ir jo būseną dabar, ir niekas neminimas. Taip pat skirk Магази́н закры́т (parduotuvė uždaryta, būsena) ir Магази́н закрыва́ется (parduotuvė užsidaro dabar arba paprastai, procesas iš ankstesnės pamokos). Lietuviškai „uždaryta“ gali būti ir pažyminys, ir tarinys, o rusų kalba turi dvi formas: ilgąją (магази́н закры́тый) ir trumpąją. Sakinyje apie būseną įprasta trumpoji forma."
+        ],
+        "examples": [
+          {
+            "id": "b1-short-participles-1",
+            "text": "Извините, магазин уже закрыт.",
+            "reading": "Извини́те, магази́н уже́ закры́т.",
+            "translation": "Atsiprašau, parduotuvė jau uždaryta.",
+            "focus": "закрыт",
+            "distractors": [
+              "закрыта",
+              "закрыто",
+              "закрыты"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-short-participles-2",
+            "text": "Письмо написано, его можно отправить.",
+            "reading": "Письмо́ напи́сано, его́ мо́жно отпра́вить.",
+            "translation": "Laiškas parašytas, jį galima išsiųsti.",
+            "focus": "написано",
+            "distractors": [
+              "написан",
+              "написана",
+              "написаны"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-short-participles-3",
+            "text": "Все задачи решены, можно идти домой.",
+            "reading": "Все зада́чи решены́, мо́жно идти́ домо́й.",
+            "translation": "Visi uždaviniai išspręsti, galima eiti namo.",
+            "focus": "решены",
+            "distractors": [
+              "решён",
+              "решена",
+              "решено"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-short-participles-4",
+            "text": "Билеты уже куплены.",
+            "reading": "Биле́ты уже́ ку́плены.",
+            "translation": "Bilietai jau nupirkti.",
+            "focus": "куплены",
+            "distractors": [
+              "куплен",
+              "куплена",
+              "куплено"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-short-participles-5",
+            "text": "Вчера музей был закрыт весь день.",
+            "reading": "Вчера́ музе́й был закры́т весь день.",
+            "translation": "Vakar muziejus visą dieną buvo uždarytas.",
+            "focus": "был",
+            "distractors": [
+              "была",
+              "было",
+              "будет"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-short-participles-6",
+            "text": "Работа будет закончена в пятницу.",
+            "reading": "Рабо́та бу́дет зако́нчена в пя́тницу.",
+            "translation": "Darbas bus baigtas penktadienį.",
+            "focus": "закончена",
+            "distractors": [
+              "закончен",
+              "закончено",
+              "закончены"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-short-participles-7",
+            "text": "Иван закрыл окно, потому что было холодно.",
+            "reading": "Ива́н закры́л окно́, потому́ что бы́ло хо́лодно.",
+            "translation": "Ivanas uždarė langą, nes buvo šalta.",
+            "focus": "закрыл",
+            "distractors": [
+              "закрыт",
+              "закрыто",
+              "закрыта"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "Ilgieji neveikiamieji dalyviai: прочитанная книга",
+      "lesson": {
+        "id": "b1-long-passive-participles",
+        "level": "b1",
+        "title": "Ilgieji neveikiamieji dalyviai: прочи́танная кни́га, люби́мый",
+        "summary": "Ilgieji neveikiamieji dalyviai yra iš veiksmažodžių padaryti būdvardžiai: прочи́танная кни́га (perskaityta knyga), откры́тое окно́ (atviras langas), люби́мый фильм (mėgstamiausias filmas). Jie linksniuojami kaip būdvardžiai ir dažnai pakeičia šalutinį sakinį su кото́рый.",
+        "pattern": [
+          "напи́сан → напи́санный, ку́плен → ку́пленный, закры́т → закры́тый",
+          "(мы) лю́бим → люби́мый, (мы) уважа́ем → уважа́емый",
+          "кни́га, кото́рую я прочита́л = прочи́танная мной кни́га"
+        ],
+        "body": [
+          "Ilgasis būtojo laiko neveikiamasis dalyvis yra praeitos pamokos dalyvio ilgoji forma. Paimk trumpąją formą ir pridėk -ный po н arba -ый po т: напи́сан duoda напи́санный, ку́плен duoda ку́пленный, решён duoda решённый, закры́т duoda закры́тый. Atkreipk dėmesį į dvigubą н. Kirtis toks pat kaip vyriškosios giminės trumpojoje formoje: прочи́танная кни́га, откры́тое окно́, ку́пленные биле́ты. Šis dalyvis atitinka lietuvių dalyvį su -tas (perskaityta, nupirkti) ir nusako daiktą kaip baigto veiksmo rezultatą: Мы нашли́ поте́рянный ключ (radome pamestą raktą).",
+          "Esamojo laiko neveikiamasis dalyvis daromas iš eigos veikslo veiksmažodžių: paimk мы formą ir pridėk -ый: (мы) лю́бим duoda люби́мый, (мы) уважа́ем duoda уважа́емый, (мы) изуча́ем duoda изуча́емый. Jis atitinka lietuvių dalyvį su -mas (mylimas, gerbiamas). Ne kiekvienas eigos veikslo veiksmažodis turi šią formą (jos nėra iš писа́ть, пить ar брать), todėl dažniausius išmok kaip atskirus žodžius. Veiksmažodžiai kaip продава́ть išlaiko bendraties ва: (мы) продаём, bet продава́емый. Kirtis gali pasislinkti, kaip лю́бим, bet люби́мый. Šis dalyvis nusako, ką žmonės su daiktu daro reguliariai ar dabar. Kai kurie tapo paprastais būdvardžiais: люби́мый (mėgstamiausias, mylimas), уважа́емый (gerbiamas; taip pradedamas oficialus laiškas ir kreipiamasi į žmones skelbimuose: Уважа́емые пассажи́ры, gerbiamieji keleiviai). Abiejų rūšių dalyviai derinami su daiktavardžiu gimine, skaičiumi ir linksniu, lygiai kaip būdvardžiai: в откры́том окне́, с люби́мой ко́шкой, о прочи́танных кни́гах.",
+          "Ilgasis dalyvis dažnai atlieka tą patį darbą kaip šalutinis sakinys su кото́рый: кни́га, кото́рую я прочита́л reiškia tą patį, ką прочи́танная мной кни́га (mano perskaityta knyga). Veikėjas, jei minimas, eina įnagininku (мной), o lietuviškai kilmininku (mano). Pokalbyje rusai paprastai renkasi sakinį su кото́рый, o dalyviai būdingi knygoms, žinioms ir oficialiems tekstams, tad tau pirmiausia reikia juos atpažinti. Nesupainiok ilgosios ir trumposios formos: прочи́танная кни́га (perskaityta knyga) yra žodžių junginys, o Кни́га прочи́тана (knyga perskaityta) yra visas sakinys."
+        ],
+        "examples": [
+          {
+            "id": "b1-long-passive-participles-1",
+            "text": "Я поставил прочитанную книгу на полку.",
+            "reading": "Я поста́вил прочи́танную кни́гу на по́лку.",
+            "translation": "Perskaitytą knygą padėjau į lentyną.",
+            "focus": "прочитанную",
+            "distractors": [
+              "прочитанная",
+              "прочитанной",
+              "прочитана"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-long-passive-participles-2",
+            "text": "В открытое окно влетела птица.",
+            "reading": "В откры́тое окно́ влете́ла пти́ца.",
+            "translation": "Pro atvirą langą įskrido paukštis.",
+            "focus": "открытое",
+            "distractors": [
+              "открытая",
+              "открытом",
+              "открыто"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-long-passive-participles-3",
+            "text": "Это мой любимый фильм.",
+            "reading": "Э́то мой люби́мый фильм.",
+            "translation": "Tai mano mėgstamiausias filmas.",
+            "focus": "любимый",
+            "distractors": [
+              "любимая",
+              "любимое",
+              "любимым"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-long-passive-participles-4",
+            "text": "Уважаемые пассажиры, поезд отправляется через пять минут.",
+            "reading": "Уважа́емые пассажи́ры, по́езд отправля́ется че́рез пять мину́т.",
+            "translation": "Gerbiamieji keleiviai, traukinys išvyksta po penkių minučių.",
+            "focus": "Уважаемые",
+            "distractors": [
+              "Уважаемый",
+              "Уважаемая",
+              "Уважаемых"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-long-passive-participles-5",
+            "text": "Мы долго искали потерянные ключи.",
+            "reading": "Мы до́лго иска́ли поте́рянные ключи́.",
+            "translation": "Ilgai ieškojome pamestų raktų.",
+            "focus": "потерянные",
+            "distractors": [
+              "потерянный",
+              "потерянных",
+              "потеряны"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-long-passive-participles-6",
+            "text": "Купленные вчера билеты лежат на столе.",
+            "reading": "Ку́пленные вчера́ биле́ты лежа́т на столе́.",
+            "translation": "Vakar nupirkti bilietai guli ant stalo.",
+            "focus": "Купленные",
+            "distractors": [
+              "Куплены",
+              "Купленный",
+              "Купленных"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-long-passive-participles-7",
+            "text": "Книга, которую я прочитал, лежит на столе.",
+            "reading": "Кни́га, кото́рую я прочита́л, лежи́т на столе́.",
+            "translation": "Knyga, kurią perskaičiau, guli ant stalo.",
+            "focus": "которую",
+            "distractors": [
+              "которая",
+              "которой",
+              "который"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "Atpažink veikiamuosius dalyvius: читающий, читавший",
+      "lesson": {
+        "id": "b1-active-participles",
+        "level": "b1",
+        "title": "Atpažink veikiamuosius dalyvius: чита́ющий, чита́вший",
+        "summary": "Veikiamieji dalyviai yra iš veiksmažodžių padaryti būdvardžiai: чита́ющий (skaitantis) ir чита́вший (skaitęs). Jie pakeičia кото́рый su veiksmažodžiu, daugiausia rašytinėje kalboje, tad tau pirmiausia reikia juos atpažinti.",
+        "pattern": [
+          "чита́ют → чита́ющий, говоря́т → говоря́щий (kuris daro: skaitantis, kalbantis)",
+          "чита́л → чита́вший, пришёл → прише́дший (kuris darė, padarė: skaitęs, atėjęs)",
+          "студе́нт, кото́рый чита́ет = чита́ющий студе́нт"
+        ],
+        "body": [
+          "Veikiamasis dalyvis yra iš veiksmažodžio padarytas būdvardis, kaip lietuvių „skaitantis“ ar „skaitęs“. Jis nusako asmenį ar daiktą pagal tai, ką šis daro ar darė, turi įprastas būdvardžio galūnes ir derinamas su daiktavardžiu gimine, skaičiumi ir linksniu. Esamojo laiko veikiamasis dalyvis daromas iš esamojo laiko они́ formos: nuimk -т ir pridėk -щий. Taigi чита́ют duoda чита́ющий (skaitantis), пи́шут duoda пи́шущий (rašantis), говоря́т duoda говоря́щий (kalbantis), лежа́т duoda лежа́щий (gulintis). Pirmosios asmenuotės veiksmažodžių dalyviai baigiasi -ущий arba -ющий, antrosios -ащий arba -ящий. Šį dalyvį turi tik eigos veikslo veiksmažodžiai: прочита́ют yra būsimasis laikas, todėl прочита́ющий nėra. Antrosios asmenuotės veiksmažodžiuose kirtis gali pasislinkti: хо́дят → ходя́щий, у́чатся → уча́щийся. Veiksmažodžiai su -ся jį išlaiko, visada forma -ся: занима́ющийся (besimokantis).",
+          "Būtojo laiko veikiamasis dalyvis daromas iš būtojo laiko: nuimk -л ir pridėk -вший. Taigi чита́л duoda чита́вший, сказа́л duoda сказа́вший, прочита́л duoda прочита́вший. Идти́ ir jo vediniai su priešdėliais turi -ше́дший: прише́дший (atėjęs), уше́дший (išėjęs). Jei vyriškosios giminės būtajame laike nėra -л, pridėk -ший: принёс → принёсший, у́мер → уме́рший. Būtojo laiko dalyviai daromi iš abiejų veikslų: чита́вший sako, kad veiksmas vyko, прочита́вший, kad jis baigtas, kaip lietuvių „skaitęs“ ir „perskaitęs“. Dalyvis gali stovėti prieš daiktavardį (чита́ющий студе́нт) arba po jo, tarp kablelių, kartu su nuo jo priklausomais žodžiais: студе́нт, чита́ющий газе́ту.",
+          "Dalyvius nuolat sutiksi knygose, žiniose ir skelbimuose, bet pokalbyje rusai jų beveik nevartoja. Kalbėdami jie sako кото́рый su veiksmažodžiu: де́вушка, кото́рая пришла́ reiškia tą patį, ką прише́дшая де́вушка. Tad pamatęs žodį su -щий, -вший ar -ший (прише́дший), mintyse paversk jį кото́рый su veiksmažodžiu. Svarbus laikas: -щий nusako veiksmą, vykstantį tuo pačiu metu kaip pagrindinis veiksmažodis; -вший nusako praeities veiksmą, kuris įvyko prieš pagrindinį veiksmą arba, kai pagrindinis veiksmažodis yra būtojo laiko, vyko tuo pačiu metu: Я ви́дел де́вушку, сиде́вшую у окна́ (mačiau prie lango sėdinčią merginą). Kontrastiniame pavyzdyje Де́вушка, сиде́вшая у окна́, уже́ ушла́ mergina sėdėjo prie lango anksčiau, o dabar išėjo, todėl reikia būtojo laiko dalyvio сиде́вшая. Сидя́щая reikštų, kad ji ten sėdėjo tuo pačiu metu, kai išėjo, arba tebesėdi dabar, o tai beprasmiška."
+        ],
+        "examples": [
+          {
+            "id": "b1-active-participles-1",
+            "text": "Мальчик, читающий газету, — мой брат.",
+            "reading": "Ма́льчик, чита́ющий газе́ту, — мой брат.",
+            "translation": "Berniukas, skaitantis laikraštį, yra mano brolis.",
+            "focus": "читающий",
+            "distractors": [
+              "читающая",
+              "читающее",
+              "читающим"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-active-participles-2",
+            "text": "Я не знаю людей, живущих в этом доме.",
+            "reading": "Я не зна́ю люде́й, живу́щих в э́том до́ме.",
+            "translation": "Nepažįstu žmonių, gyvenančių šiame name.",
+            "focus": "живущих",
+            "distractors": [
+              "живущие",
+              "живущий",
+              "живущими"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-active-participles-3",
+            "text": "На столе лежит письмо, пришедшее вчера.",
+            "reading": "На столе́ лежи́т письмо́, прише́дшее вчера́.",
+            "translation": "Ant stalo guli vakar atėjęs laiškas.",
+            "focus": "пришедшее",
+            "distractors": [
+              "приходящее",
+              "пришедший",
+              "пришедшую"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-active-participles-4",
+            "text": "Девушка, сидевшая у окна, уже ушла.",
+            "reading": "Де́вушка, сиде́вшая у окна́, уже́ ушла́.",
+            "translation": "Mergina, sėdėjusi prie lango, jau išėjo.",
+            "focus": "сидевшая",
+            "distractors": [
+              "сидящая",
+              "сидевший",
+              "сидевшую"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-active-participles-5",
+            "text": "Студенты, сдавшие экзамен, могут идти домой.",
+            "reading": "Студе́нты, сда́вшие экза́мен, мо́гут идти́ домо́й.",
+            "translation": "Studentai, išlaikę egzaminą, gali eiti namo.",
+            "focus": "сдавшие",
+            "distractors": [
+              "сдавший",
+              "сдавших",
+              "сдавшими"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-active-participles-6",
+            "text": "Мы говорили с человеком, знающим пять языков.",
+            "reading": "Мы говори́ли с челове́ком, зна́ющим пять языко́в.",
+            "translation": "Kalbėjomės su žmogumi, mokančiu penkias kalbas.",
+            "focus": "знающим",
+            "distractors": [
+              "знающий",
+              "знающего",
+              "знающем"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "Padalyviai: читая, прочитав",
+      "lesson": {
+        "id": "b1-gerunds",
+        "level": "b1",
+        "title": "Padalyviai: чита́я, прочита́в",
+        "summary": "Padalyvis (rus. дееприча́стие) prideda antrą veiksmą, kurį atlieka tas pats veikėjas: чита́я reiškia „skaitydamas“, прочита́в „perskaitęs“. Padalyviai daugiausia būdingi rašytinei kalbai; pokalbyje paprastai sakoma когда́ arba du veiksmažodžiai jungiami su и.",
+        "pattern": [
+          "чита́ют → чита́я, говоря́т → говоря́ (darydamas: skaitydamas, kalbėdamas)",
+          "прочита́л → прочита́в, сде́лал → сде́лав (padaręs: perskaitęs, padaręs)",
+          "Прочита́в письмо́, она́ улыбну́лась. = Она́ прочита́ла письмо́ и улыбну́лась."
+        ],
+        "body": [
+          "Rusų padalyvis (дееприча́стие) yra nekaitoma veiksmažodžio forma: ji nesikeičia nei gimine, nei skaičiumi, kitaip nei lietuvių pusdalyvis „skaitydamas, skaitydama, skaitydami“. Jis prideda antrą veiksmą, kurį atlieka tas pats asmuo kaip ir pagrindinio veiksmažodžio. Lietuviškai jo vietoje dažniausiai vartotume pusdalyvį su -damas (skaitydamas) arba veikiamąjį būtojo laiko dalyvį (perskaitęs). Eigos veikslo padalyvis daromas iš esamojo laiko они́ formos: nuimk galūnę ir pridėk -я, o po ж, ш, ч, щ -а. Taigi чита́ют duoda чита́я (skaitydamas), говоря́т duoda говоря́ (kalbėdamas), слы́шат duoda слы́ша (girdėdamas). Sangrąžiniai veiksmažodžiai baigiasi -ясь, o po ж, ш, ч, щ -ась: улыба́ясь (šypsodamasis), держа́сь (laikydamasis). Veiksmažodžiai kaip дава́ть ir встава́ть išlaiko -ва-: дава́я, встава́я. Atkreipk dėmesį, kad formose лёжа (gulėdamas; они́ лежа́т, ir е virsta ё) ir си́дя (sėdėdamas; они́ сидя́т) kirtis pereina į kamieną. Eigos veikslo forma reiškia „darydamas“: abu veiksmai vyksta tuo pačiu metu. Kai kurie kasdieniai veiksmažodžiai, pavyzdžiui, писа́ть ir пить, šios formos visai neturi.",
+          "Įvykio veikslo padalyvis daromas iš būtojo laiko: nuimk -л ir pridėk -в. Taigi прочита́л duoda прочита́в (perskaitęs), сде́лал duoda сде́лав (padaręs), сказа́л duoda сказа́в (pasakęs). Sangrąžiniai veiksmažodžiai baigiasi -вшись: верну́вшись (grįžęs). Ši forma reiškia, kad veiksmas baigėsi prieš pagrindinį: Прочита́в письмо́, она́ улыбну́лась (perskaičiusi laišką, ji nusišypsojo). Priešdėliniai judėjimo veiksmažodžiai su -йти šią formą daro iš būsimojo laiko: приду́ duoda придя́ (atėjęs), уйду́ duoda уйдя́ (išėjęs).",
+          "Įsimink du dalykus. Pirma, padalyvis ir pagrindinis veiksmažodis turi turėti tą patį veiksnį: sakinyje Прочита́в письмо́, она́ позвони́ла ма́ме ji ir skaitė, ir skambino. Čia viskas kaip su lietuvių pusdalyviu; lietuvių padalyviui su kitu veikėju (mamai grįžus) rusų дееприча́стие netinka. Antra, šios formos skamba knygiškai. Pokalbyje rusai paprastai sako когда́ arba jungia du veiksmažodžius su и: Когда́ она́ прочита́ла письмо́, она́ позвони́ла ма́ме arba Она́ прочита́ла письмо́ и позвони́ла ма́ме. Kontrastinis pavyzdys yra apie veikslą, kurį besimokantieji dažnai painioja. Sakinyje Прочита́в кни́гу, он верну́л её в библиоте́ку skaitymas baigėsi pirmas, todėl reikia įvykio veikslo прочита́в. Чита́я reikštų, kad jis grąžindamas knygą dar tebeskaitė."
+        ],
+        "examples": [
+          {
+            "id": "b1-gerunds-1",
+            "text": "Гуляя по парку, мы говорили о работе.",
+            "reading": "Гуля́я по па́рку, мы говори́ли о рабо́те.",
+            "translation": "Vaikščiodami po parką, kalbėjomės apie darbą.",
+            "focus": "Гуляя",
+            "distractors": [
+              "Гуляли",
+              "Гулять",
+              "Гуляет"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerunds-2",
+            "text": "Он слушал музыку, лёжа на диване.",
+            "reading": "Он слу́шал му́зыку, лёжа на дива́не.",
+            "translation": "Jis klausėsi muzikos gulėdamas ant sofos.",
+            "focus": "лёжа",
+            "distractors": [
+              "лежать",
+              "лежащая",
+              "лежит"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerunds-3",
+            "text": "Вернувшись домой, Анна сразу легла спать.",
+            "reading": "Верну́вшись домо́й, А́нна сра́зу легла́ спать.",
+            "translation": "Grįžusi namo, Ana iškart atsigulė miegoti.",
+            "focus": "Вернувшись",
+            "distractors": [
+              "Возвращаясь",
+              "Вернулась",
+              "Вернуться"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerunds-4",
+            "text": "Сделав уроки, дети пошли гулять.",
+            "reading": "Сде́лав уро́ки, де́ти пошли́ гуля́ть.",
+            "translation": "Padarę namų darbus, vaikai išėjo į lauką.",
+            "focus": "Сделав",
+            "distractors": [
+              "Делая",
+              "Сделали",
+              "Сделать"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerunds-5",
+            "text": "Разговаривая по телефону, она готовила ужин.",
+            "reading": "Разгова́ривая по телефо́ну, она́ гото́вила у́жин.",
+            "translation": "Kalbėdama telefonu, ji gamino vakarienę.",
+            "focus": "Разговаривая",
+            "distractors": [
+              "Разговаривает",
+              "Разговаривать",
+              "Разговаривала"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerunds-6",
+            "text": "Прочитав книгу, он вернул её в библиотеку.",
+            "reading": "Прочита́в кни́гу, он верну́л её в библиоте́ку.",
+            "translation": "Perskaitęs knygą, jis grąžino ją į biblioteką.",
+            "focus": "Прочитав",
+            "distractors": [
+              "Читая",
+              "Прочитать",
+              "Прочитал"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "Daiktavardžiai ir būdvardžiai daugiskaitos linksniais",
+      "lesson": {
+        "id": "b1-plural-cases",
+        "level": "b1",
+        "title": "Daugiskaitos linksniai: но́вым студе́нтам, с но́выми студе́нтами, о но́вых студе́нтах",
+        "summary": "Daugiskaitos naudininke, įnagininke ir prielinksniniame linksnyje beveik visi daiktavardžiai turi tas pačias galūnes: -ам/-ям, -ами/-ями, -ах/-ях (bet с людьми́, с детьми́). Būdvardžiai gauna -ым/-им, -ыми/-ими, -ых/-их; žmonių ir gyvūnų daugiskaitos galininkas sutampa su kilmininku.",
+        "pattern": [
+          "naudininkas -ам/-ям: но́вым студе́нтам; įnagininkas -ами/-ями: с но́выми студе́нтами",
+          "prielinksninis -ах/-ях: о но́вых студе́нтах; gyvųjų galininkas = kilmininkas: ви́жу но́вых студе́нтов",
+          "лю́ди → с людьми́, де́ти → с детьми́"
+        ],
+        "body": [
+          "Gera žinia: daugiskaitos naudininke, įnagininke ir prielinksniniame linksnyje giminė nebesvarbi. Vyriškosios, moteriškosios ir bevardės giminės daiktavardžiai gauna tas pačias galūnes, kitaip nei lietuviškai (studentams, bet knygoms). Naudininkas (кому́? чему́?): -ам arba -ям: студе́нтам, кни́гам, о́кнам, гостя́м. Įnagininkas (кем? чем?): -ами arba -ями: студе́нтами, кни́гами, гостя́ми. Prielinksninis (о ком? о чём? где?): -ах arba -ях: о студе́нтах, в кни́гах, о гостя́х. Jis visada eina su prielinksniu: kur lietuviškai sakome vietininką (knygose) arba „apie“ su galininku (apie studentus), rusiškai būna в кни́гах, о студе́нтах. Rašyk -я-, kai kamienas baigiasi minkštuoju priebalsiu arba й (гость, музе́й, неде́ля, пла́тье: гостя́м, музе́ям, неде́лям, пла́тьям) ir po daugiskaitos su -ья (друзья́м, бра́тьям); kitur rašyk -а- (кни́гам). Po ж, ш, ч, щ, ц visada -а-, net jei daiktavardis baigiasi -ь: врача́м, ноча́м, веща́м. Kirtis paprastai lieka ten pat, kur daugiskaitos vardininke: города́, города́м; о́кна, о́кнам. Kai kurie daiktavardžiai jį perkelia į galūnę: го́сти, гостя́м; ве́щи, веща́м; две́ри, дверя́м.",
+          "Būdvardžiai šiais linksniais irgi vienodi visoms giminėms. Naudininkas: -ым arba -им (но́вым, хоро́шим, ру́сским). Įnagininkas: -ыми arba -ими (но́выми, хоро́шими). Prielinksninis, kaip kilmininkas: -ых arba -их (о но́вых, о хоро́ших). Rašyk -и- po к, г, х, ж, ш, ч, щ ir po minkštųjų kamienų: си́ним, ру́сскими, хоро́ших. Savybiniai įvardžiai ir э́тот keičiasi taip pat: на́шим, мои́ми, э́тих. Du labai dažni daiktavardžiai įnagininke netaisyklingi: лю́ди duoda людьми́, де́ти duoda детьми́ (с друзья́ми и детьми́). Jų naudininkas ir prielinksninis taisyklingi: лю́дям, о лю́дях, де́тям, о де́тях. Дочь įnagininke irgi turi -ьми: с дочерьми́.",
+          "Daugiskaitos galininkas turi dvi formas. Daiktų galininkas toks pat kaip vardininkas: Мы ви́дели ста́рые дома́. Žmonių ir gyvūnų, nesvarbu kokios giminės, galininkas sutampa su daugiskaitos kilmininku, ir būdvardis eina kartu: Я ви́жу но́вых студе́нтов, Она́ лю́бит ко́шек. Lietuvių kalboje tokio skirtumo tarp gyvų ir negyvų nėra (matau naujus studentus, matau senus namus), todėl lietuviai čia dažniausiai klysta ir žmonėms palieka vardininko formą. Kontrastiniame pavyzdyje На у́лице мы встре́тили ста́рых друзе́й draugai yra žmonės, todėl reikia ста́рых друзе́й, ne ста́рые друзья́. Paklausk savęs, ar papildinys yra žmogus arba gyvūnas; jei taip, vartok kilmininko formą."
+        ],
+        "examples": [
+          {
+            "id": "b1-plural-cases-1",
+            "text": "Я часто пишу письма своим друзьям.",
+            "reading": "Я ча́сто пишу́ пи́сьма свои́м друзья́м.",
+            "translation": "Dažnai rašau laiškus savo draugams.",
+            "focus": "своим друзьям",
+            "distractors": [
+              "своими друзьями",
+              "свои друзья",
+              "своих друзьях"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-plural-cases-2",
+            "text": "Мы гуляли с детьми в парке.",
+            "reading": "Мы гуля́ли с детьми́ в па́рке.",
+            "translation": "Vaikščiojome su vaikais parke.",
+            "focus": "детьми",
+            "distractors": [
+              "детями",
+              "детям",
+              "детях"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-plural-cases-3",
+            "text": "В больших городах много машин.",
+            "reading": "В больши́х города́х мно́го маши́н.",
+            "translation": "Dideliuose miestuose daug automobilių.",
+            "focus": "больших городах",
+            "distractors": [
+              "большим городам",
+              "большие города",
+              "большими городами"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-plural-cases-4",
+            "text": "Учитель объяснил правило новым ученикам.",
+            "reading": "Учи́тель объясни́л пра́вило но́вым ученика́м.",
+            "translation": "Mokytojas paaiškino taisyklę naujiems mokiniams.",
+            "focus": "новым ученикам",
+            "distractors": [
+              "новыми учениками",
+              "новых учениках",
+              "новые ученики"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-plural-cases-5",
+            "text": "Мы долго говорили о русских писателях.",
+            "reading": "Мы до́лго говори́ли о ру́сских писа́телях.",
+            "translation": "Ilgai kalbėjome apie rusų rašytojus.",
+            "focus": "русских писателях",
+            "distractors": [
+              "русским писателям",
+              "русские писатели",
+              "русскими писателями"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-plural-cases-6",
+            "text": "Она интересуется современными художниками.",
+            "reading": "Она́ интересу́ется совреме́нными худо́жниками.",
+            "translation": "Ji domisi šiuolaikiniais dailininkais.",
+            "focus": "современными художниками",
+            "distractors": [
+              "современным художникам",
+              "современных художниках",
+              "современные художники"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-plural-cases-7",
+            "text": "На улице мы встретили старых друзей.",
+            "reading": "На у́лице мы встре́тили ста́рых друзе́й.",
+            "translation": "Gatvėje sutikome senus draugus.",
+            "focus": "старых друзей",
+            "distractors": [
+              "старые друзья",
+              "старым друзьям",
+              "старыми друзьями"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "Skaitvardžiai kitais linksniais",
+      "lesson": {
+        "id": "b1-numerals-cases",
+        "level": "b1",
+        "title": "Skaitvardžiai kitais linksniais: с двумя́ друзья́ми, о пяти́ кни́гах",
+        "summary": "Vardininke ir daiktų galininke po два, три, четы́ре eina vienaskaitos kilmininkas, po пять daugiskaitos kilmininkas. Kitais linksniais skaitvardis ir daiktavardis būna to paties linksnio, o daiktavardis daugiskaitos: с двумя́ друзья́ми, о пяти́ кни́гах.",
+        "pattern": [
+          "kilmininkas ir prielinksninis: двух, трёх, четырёх, пяти́; naudininkas: двум, трём, четырём, пяти́",
+          "įnagininkas: двумя́, тремя́, четырьмя́, пятью́ + daugiskaitos daiktavardis tuo pačiu linksniu",
+          "с двумя́ друзья́ми, от трёх до пяти́, о пяти́ кни́гах"
+        ],
+        "body": [
+          "Jau žinai, kad vardininke ir galininke skaitvardis nulemia daiktavardžio linksnį: два студе́нта, пять студе́нтов. Lietuviškai kitaip: du studentai, penki studentai (skaitvardis derinamas su daiktavardžiu); kilmininkas eina tik nuo dešimties (dešimt studentų). Atsargiai su žmonėmis ir gyvūnais: galininke два, три, четы́ре gauna kilmininko formą, o daiktavardis eina daugiskaitos kilmininku: Я ви́жу двух студе́нтов, bet Я ви́жу два до́ма. Nuo пять niekas nesikeičia: Я ви́жу пять студе́нтов. Kitais keturiais linksniais skaitvardis linksnio nebenulemia. Kilmininke, naudininke, įnagininke ir prielinksniniame skaitvardis keičia savo galūnę, o daiktavardis tiesiog būna to paties linksnio, visada daugiskaitos: у двух студе́нтов, к трём студе́нтам, с пятью́ студе́нтами, о шести́ студе́нтах. Čia rusų kalba panaši į lietuvių (su dviem studentais, penkiems studentams). Būdvardžiai irgi eina to paties linksnio daugiskaita: с двумя́ но́выми друзья́ми.",
+          "Два (ir две), три, четы́ре formos primena daugiskaitos būdvardžio galūnes: двух, трёх, четырёх (kilmininkas ir prielinksninis), двум, трём, четырём (naudininkas), двумя́, тремя́, четырьмя́ (įnagininkas). Два ir две šias formas turi bendras: двух сестёр, с двумя́ сёстрами. Nuo пять iki два́дцать, taip pat три́дцать, kaitomi kaip moteriškosios giminės daiktavardis su -ь, pavyzdžiui, тетра́дь: пяти́, десяти́, двадцати́ kilmininke, naudininke ir prielinksniniame, ir пятью́, десятью́, двадцатью́ įnagininke. Kitaip nei тетра́ди, nuo пять iki де́сять, два́дцать ir три́дцать kirtis galūnėje, o 11–19 jį išlaiko kamiene: оди́ннадцати, пятна́дцати. Во́семь kilmininke, naudininke ir prielinksniniame netenka е: восьми́ (с восьми́ до пяти́); įnagininkas yra восемью́ (rečiau восьмью́). Оди́н kaitomas kaip э́тот ir eina su vienaskaitos daiktavardžiu: с одни́м дру́гом, в одно́й ко́мнате. О́ба (su vyriškosios ir bevardės giminės daiktavardžiais) ir о́бе (su moteriškosios) reiškia „abu“ ir „abi“, visai kaip lietuviškai: о́ба бра́та, о́бе сестры́; kitais linksniais formos yra обо́их, обо́им, обо́ими (vyriškoji ir bevardė giminė) ir обе́их, обе́им, обе́ими (moteriškoji): у обо́их бра́тьев, обе́им сёстрам, с обе́ими сёстрами.",
+          "Laiko ir atstumo junginiai po prielinksnių, kurie reikalauja šių linksnių, laikosi tos pačios taisyklės: с двух до четырёх (nuo dviejų iki keturių), от трёх до пяти́ лет (nuo trejų iki penkerių metų), к пяти́ часа́м (iki penktos valandos), в двух киломе́трах от до́ма (už dviejų kilometrų nuo namų). Bet в su galininku, kai sakai, kelintą valandą kas nors vyksta, išlaiko vardininko modelį, ir tai yra kontrastinis pavyzdys: По́езд прихо́дит в пять часо́в, ne в пяти́ часа́х. Atkreipk dėmesį: lietuviškai valandą sakome kelintiniu skaitvardžiu (penktą valandą), o rusiškai kiekiniu (пять часо́в). Palygink до пяти́ часо́в, kur до reikalauja kilmininko ir skaitvardis keičiasi. Besimokantieji arba palieka skaitvardį pagrindinės formos po kiekvieno prielinksnio, arba, išmokę taisyklę, keičia jį po kiekvieno; pirmiausia patikrink, kokio linksnio reikalauja prielinksnis."
+        ],
+        "examples": [
+          {
+            "id": "b1-numerals-cases-1",
+            "text": "Я снимаю квартиру с двумя друзьями.",
+            "reading": "Я снима́ю кварти́ру с двумя́ друзья́ми.",
+            "translation": "Nuomojuosi butą su dviem draugais.",
+            "focus": "двумя друзьями",
+            "distractors": [
+              "два друга",
+              "двумя друзей",
+              "двух друзьях"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-numerals-cases-2",
+            "text": "Библиотека работает с десяти до шести.",
+            "reading": "Библиоте́ка рабо́тает с десяти́ до шести́.",
+            "translation": "Biblioteka dirba nuo dešimtos iki šeštos.",
+            "focus": "десяти",
+            "distractors": [
+              "десять",
+              "десятью"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-numerals-cases-3",
+            "text": "Мы говорили о трёх новых фильмах.",
+            "reading": "Мы говори́ли о трёх но́вых фи́льмах.",
+            "translation": "Kalbėjome apie tris naujus filmus.",
+            "focus": "трёх новых фильмах",
+            "distractors": [
+              "три новых фильма",
+              "трём новым фильмам",
+              "трёх новых фильмов"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-numerals-cases-4",
+            "text": "Он помогает четырём студентам.",
+            "reading": "Он помога́ет четырём студе́нтам.",
+            "translation": "Jis padeda keturiems studentams.",
+            "focus": "четырём студентам",
+            "distractors": [
+              "четыре студента",
+              "четырёх студентов",
+              "четырьмя студентами"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-numerals-cases-5",
+            "text": "Я позвонила обеим сёстрам.",
+            "reading": "Я позвони́ла обе́им сёстрам.",
+            "translation": "Paskambinau abiem seserims.",
+            "focus": "обеим",
+            "distractors": [
+              "обе",
+              "обоим",
+              "обеих"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-numerals-cases-6",
+            "text": "Поезд приходит в пять часов.",
+            "reading": "По́езд прихо́дит в пять часо́в.",
+            "translation": "Traukinys atvyksta penktą valandą.",
+            "focus": "пять часов",
+            "distractors": [
+              "пяти часах",
+              "пятью часами",
+              "пяти часов"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "Laiko šalutiniai sakiniai: когда, пока, как только",
+      "lesson": {
+        "id": "b1-time-clauses",
+        "level": "b1",
+        "title": "Laiko šalutiniai sakiniai: когда́, пока́, как то́лько, по́сле того́ как",
+        "summary": "Laiko šalutiniai sakiniai sako, kada vyksta pagrindinis veiksmas: когда́ (kai), пока́ (kol), пока́ не (kol, iki), как то́лько (vos tik), по́сле того́ как (po to, kai), пе́ред тем как (prieš). Su когда́ veiksmažodžių veikslas parodo įvykių tvarką.",
+        "pattern": [
+          "Когда́ я чита́л письмо́, … (vienu metu) / Когда́ я прочита́л письмо́, я позвони́л … (vienas po kito)",
+          "Подожди́, пока́ я не приду́. (kol, iki)",
+          "как то́лько / по́сле того́ как + įvykio veikslas; пе́ред тем как + bendratis (tas pats veiksnys) ar sakinys"
+        ],
+        "body": [
+          "Laiko šalutinis sakinys sako, kada vyksta pagrindinis veiksmas. Dažniausias jungtukas yra когда́ (kai), ir su juo abiejų veiksmažodžių veikslas parodo įvykių tvarką. Du eigos veikslo veiksmažodžiai vienoje praeities scenoje reiškia, kad abu veiksmai vyko vienu metu: Когда́ я чита́л, брат смотре́л телеви́зор (kai skaičiau, brolis žiūrėjo televizorių). Pasikartojantiems veiksmams jie reiškia „kaskart, kai“: Когда́ он приходи́л, мы пи́ли чай (kai jis ateidavo, gerdavome arbatą). Lietuviškai pasikartojimą parodo būtasis dažninis laikas (ateidavo, gerdavome); rusų kalba tokio laiko neturi, ir šį darbą atlieka eigos veikslas. Du įvykio veikslo veiksmažodžiai reiškia, kad vienas veiksmas ėjo po kito: Когда́ я прочита́л письмо́, я позвони́л ма́ме (kai perskaičiau laišką, paskambinau mamai). Įvykio veikslas po когда́ su eigos veikslu pagrindiniame sakinyje paprastai reiškia, kad pagrindinis veiksmas jau vyko: Когда́ я пришёл домо́й, ма́ма гото́вила у́жин (kai parėjau namo, mama gamino vakarienę). Tai gali būti ir ilgesnis veiksmas, prasidėjęs vėliau: Когда́ он пришёл, мы до́лго разгова́ривали (kai jis atėjo, ilgai kalbėjomės). Eigos veikslas po когда́ su įvykio veikslu pagrindiniame sakinyje reiškia, kad kas nors įvyko ilgesnio veiksmo viduryje: Когда́ я шёл домо́й, я встре́тил дру́га (kai ėjau namo, sutikau draugą).",
+          "Пока́ (kol) veikia kaip когда́ su eigos veikslu: Пока́ ты спал, я пригото́вил обе́д (kol tu miegojai, aš paruošiau pietus). Pridėk не ir gausi пока́ не (kol, iki): Подожди́, пока́ я не приду́ (palauk, kol ateisiu). Šis не nieko nepaneigia; jis tik žymi tašką, kuriame laukimas baigiasi, o veiksmažodis paprastai būna įvykio veikslo. Lietuviškai neiginio čia nereikia, todėl rusiškai jį lengva pamiršti. Как то́лько (vos tik) ir по́сле того́ как (po to, kai) paprastai eina su įvykio veikslu, nes pirmasis veiksmas turi būti baigtas. Пе́ред тем как (prieš, dažnai prieš pat) ir до того́ как (prieš, bet kuriuo ankstesniu metu) abu reiškia „prieš“; kai abiejose dalyse tas pats veiksnys, po jų dėk bendratį: Пе́ред тем как вы́йти, вы́ключи свет (prieš išeidamas išjunk šviesą). Kai veiksniai skirtingi, vartok visą sakinį: Пе́ред тем как ты уйдёшь, я тебе́ всё объясню́ (prieš tau išeinant, viską paaiškinsiu). По́сле того́ как niekada neina su bendratimi: sakyk по́сле того́ как мы поу́жинали, ne по́сле того́ как поу́жинать.",
+          "Su būsimuoju laiku lietuviams lengva, nes rusų kalba elgiasi taip pat: jei veiksmas ateityje, veiksmažodis po когда́, как то́лько ar пока́ не irgi būna būsimojo laiko, dažniausiai įvykio veikslo. Kaip lietuviškai sakai „kai atvažiuosiu“, taip rusiškai Когда́ я прие́ду в Москву́, я тебе́ позвоню́ (kai atvažiuosiu į Maskvą, tau paskambinsiu), niekada ne когда́ я приезжа́ю, kai kalbama apie vieną būsimą atvykimą. Čia svarbiausia pasirinkti veikslą: vienkartiniam veiksmui ateityje reikia įvykio veikslo."
+        ],
+        "examples": [
+          {
+            "id": "b1-time-clauses-1",
+            "text": "Пока ты спал, я приготовил обед.",
+            "reading": "Пока́ ты спал, я пригото́вил обе́д.",
+            "translation": "Kol tu miegojai, aš paruošiau pietus.",
+            "focus": "спал",
+            "distractors": [
+              "спишь",
+              "будешь спать",
+              "спать"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-time-clauses-2",
+            "text": "Как только Максим пришёл, мы начали обедать.",
+            "reading": "Как то́лько Макси́м пришёл, мы на́чали обе́дать.",
+            "translation": "Vos tik Maksimas atėjo, pradėjome pietauti.",
+            "focus": "пришёл",
+            "distractors": [
+              "приходил",
+              "придёт",
+              "приходит"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-time-clauses-3",
+            "text": "Подожди, пока я не приду.",
+            "reading": "Подожди́, пока́ я не приду́.",
+            "translation": "Palauk, kol ateisiu.",
+            "focus": "приду",
+            "distractors": [
+              "пришёл",
+              "прихожу",
+              "приходил"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-time-clauses-4",
+            "text": "Перед тем как выйти, выключи свет.",
+            "reading": "Пе́ред тем как вы́йти, вы́ключи свет.",
+            "translation": "Prieš išeidamas išjunk šviesą.",
+            "focus": "выйти",
+            "distractors": [
+              "вышел",
+              "выходи",
+              "выйдя"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-time-clauses-5",
+            "text": "После того как мы поужинали, мы пошли гулять.",
+            "reading": "По́сле того́ как мы поу́жинали, мы пошли́ гуля́ть.",
+            "translation": "Po to, kai pavakarieniavome, išėjome pasivaikščioti.",
+            "focus": "поужинали",
+            "distractors": [
+              "ужинаем",
+              "поужинаем",
+              "поужинать"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-time-clauses-6",
+            "text": "Когда я приеду в Москву, я тебе позвоню.",
+            "reading": "Когда́ я прие́ду в Москву́, я тебе́ позвоню́.",
+            "translation": "Kai atvažiuosiu į Maskvą, tau paskambinsiu.",
+            "focus": "приеду",
+            "distractors": [
+              "приезжаю",
+              "приехал",
+              "приезжал"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-time-clauses-7",
+            "text": "Когда я пришёл домой, мама готовила ужин.",
+            "reading": "Когда́ я пришёл домо́й, ма́ма гото́вила у́жин.",
+            "translation": "Kai parėjau namo, mama gamino vakarienę.",
+            "focus": "готовила",
+            "distractors": [
+              "готовит",
+              "приготовит",
+              "готовлю"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "пока",
+          "как только",
+          "после того как",
+          "перед тем как",
+          "до того как"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "Priežastis ir nuolaida: „dėl“ ir „nors“",
+      "lesson": {
+        "id": "b1-cause-concession",
+        "level": "b1",
+        "title": "„Dėl“ ir „nors“: потому́ что, из-за, благодаря́, хотя́, несмотря́ на",
+        "summary": "Priežasčiai su sakiniu vartok потому́ что ar так как, su daiktavardžiu из-за (paprastai blogas rezultatas) arba благодаря́ (geras rezultatas). „Nors“ ir „nepaisant“ reikšme vartok хотя́ su sakiniu ir несмотря́ на su daiktavardžiu.",
+        "pattern": [
+          "потому́ что / так как / из-за того́, что / благодаря́ тому́, что + sakinys",
+          "из-за + kilmininkas (paprastai blogas rezultatas); благодаря́ + naudininkas (geras rezultatas)",
+          "хотя́ + sakinys (но nereikia); несмотря́ на + galininkas; несмотря́ на то что + sakinys"
+        ],
+        "body": [
+          "Priežasčiai su visu sakiniu vartok потому́ что (nes, todėl kad): Я не пришёл, потому́ что боле́л (neatėjau, nes sirgau). Так как reiškia tą patį, bet skamba kiek oficialiau, ir, kitaip nei потому́ что, lengvai gali pradėti sakinį: Так как бы́ло по́здно, мы взя́ли такси́ (kadangi buvo vėlu, važiavome taksi). Поэ́тому, kurį jau žinai, eina kita kryptimi: kaip lietuvių „todėl“, jis įveda pasekmę, ne priežastį.",
+          "Kai priežastis tėra daiktavardis, vartok prielinksnį. Из-за eina su kilmininku (из-за чего́?) ir vartojamas daugiausia, kai rezultatas blogas ar nepageidaujamas: Из-за дождя́ мы оста́лись до́ма (dėl lietaus likome namie). Čia viskas kaip lietuviškai: „dėl“ irgi eina su kilmininku. Благодаря́ eina su naudininku (благодаря́ кому́? чему́?) ir vartojamas, kai rezultatas geras: Благодаря́ дру́гу я нашёл рабо́ту (draugo dėka radau darbą). Atsargiai: lietuvių „dėka“ eina su kilmininku, o благодаря́ su naudininku. „Nors“ reikšme vartok хотя́ su sakiniu, o „nepaisant“ reikšme несмотря́ на su galininku (lietuvių „nepaisant“ eina su kilmininku): Несмотря́ на плоху́ю пого́ду, мы пошли́ гуля́ть (nepaisant blogo oro, išėjome pasivaikščioti). Jei toliau eina visas sakinys, vartok несмотря́ на то что: Несмотря́ на то что бы́ло хо́лодно, мы пошли́ гуля́ть (nors buvo šalta, išėjome pasivaikščioti). Tas pats būdas tinka priežasčiai: prieš visą sakinį sakyk из-за того́, что arba благодаря́ тому́, что, niekada ne vien из-за: Мы опозда́ли из-за того́, что слома́лся авто́бус (pavėlavome, nes sugedo autobusas).",
+          "Du dalykai pakiša koją. Pirma, хотя́ jau reiškia „nors“, todėl pagrindiniam sakiniui jokio papildomo žodžio nereikia: Хотя́ бы́ло хо́лодно, мы купа́лись (nors buvo šalta, maudėmės). Išgirsi ir хотя́…, но…: Хотя́ бы́ло хо́лодно, но мы купа́лись. Tai irgi taisyklinga rusų kalba, ir но prideda emfazės (knygose dažnai sutiksi хотя́ и…, но…). Bet jo niekada nereikia, todėl drąsiai gali jį praleisti. Lietuviškai „nors…, bet…“ irgi galima, tad ši konstrukcija tau bus pažįstama. Antra, из-за ir благодаря́ skiriasi ne tik reikšme, bet ir linksniu: Из-за Ива́на мы опозда́ли (dėl Ivano pavėlavome) eina su kilmininku ir jį kaltina, o благодаря́ Ива́ну eina su naudininku ir jam dėkoja."
+        ],
+        "examples": [
+          {
+            "id": "b1-cause-concession-1",
+            "text": "Я не пришёл, потому что болел.",
+            "reading": "Я не пришёл, потому́ что боле́л.",
+            "translation": "Neatėjau, nes sirgau.",
+            "focus": "потому что",
+            "distractors": [
+              "поэтому",
+              "из-за",
+              "благодаря"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-cause-concession-2",
+            "text": "Из-за дождя мы остались дома.",
+            "reading": "Из-за дождя́ мы оста́лись до́ма.",
+            "translation": "Dėl lietaus likome namie.",
+            "focus": "дождя",
+            "distractors": [
+              "дождь",
+              "дождю",
+              "дожде"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-cause-concession-3",
+            "text": "Благодаря другу я нашёл работу.",
+            "reading": "Благодаря́ дру́гу я нашёл рабо́ту.",
+            "translation": "Draugo dėka radau darbą.",
+            "focus": "другу",
+            "distractors": [
+              "друга",
+              "друг",
+              "другом"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-cause-concession-4",
+            "text": "Несмотря на плохую погоду, мы пошли гулять.",
+            "reading": "Несмотря́ на плоху́ю пого́ду, мы пошли́ гуля́ть.",
+            "translation": "Nepaisant blogo oro, išėjome pasivaikščioti.",
+            "focus": "плохую погоду",
+            "distractors": [
+              "плохая погода",
+              "плохой погоды",
+              "плохой погоде"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-cause-concession-5",
+            "text": "Так как было поздно, мы взяли такси.",
+            "reading": "Так как бы́ло по́здно, мы взя́ли такси́.",
+            "translation": "Kadangi buvo vėlu, važiavome taksi.",
+            "focus": "Так как",
+            "distractors": [
+              "Поэтому",
+              "Из-за",
+              "Несмотря на"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-cause-concession-6",
+            "text": "Хотя было холодно, мы купались.",
+            "reading": "Хотя́ бы́ло хо́лодно, мы купа́лись.",
+            "translation": "Nors buvo šalta, maudėmės.",
+            "focus": "Хотя",
+            "distractors": [
+              "Потому что",
+              "Несмотря на",
+              "Из-за"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-cause-concession-7",
+            "text": "Из-за Ивана мы опоздали.",
+            "reading": "Из-за Ива́на мы опозда́ли.",
+            "translation": "Dėl Ivano pavėlavome.",
+            "focus": "Из-за",
+            "distractors": [
+              "Благодаря",
+              "Потому что"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "так как",
+          "из-за",
+          "благодаря",
+          "хотя",
+          "несмотря на"
+        ]
+      }
+    },
+    {
+      "row": 27,
+      "label": "Daugiau apie palyginimą: чем…, тем…; всё лучше",
+      "lesson": {
+        "id": "b1-comparison-2",
+        "level": "b1",
+        "title": "Daugiau apie palyginimą: чем бо́льше…, тем лу́чше; всё лу́чше; как мо́жно скоре́е",
+        "summary": "Чем бо́льше…, тем лу́чше reiškia „kuo daugiau…, tuo geriau“. Всё su aukštesniuoju laipsniu reiškia „vis labiau“, как мо́жно su aukštesniuoju laipsniu „kuo…“ (kuo greičiau), o по- sušvelnina aukštesnįjį laipsnį: подеше́вле (kiek pigiau).",
+        "pattern": [
+          "Чем + aukštesnysis laipsnis…, тем + aukštesnysis laipsnis…",
+          "всё + aukštesnysis laipsnis: всё холодне́е; как мо́жно + aukštesnysis laipsnis: как мо́жно скоре́е",
+          "по- + aukštesnysis laipsnis: подеше́вле; -ейший: интере́снейший"
+        ],
+        "body": [
+          "Norėdami pasakyti „kuo daugiau…, tuo geriau“, rusai vartoja чем…, тем… su dviem aukštesniojo laipsnio formomis ir kableliu tarp dalių: Чем бо́льше ты чита́ешь, тем лу́чше ты пи́шешь (kuo daugiau skaitai, tuo geriau rašai). Чем pradeda pirmąją dalį, тем antrąją. Dalys gali būti labai trumpos: Чем ра́ньше, тем лу́чше (kuo anksčiau, tuo geriau). Tai tiksliai atitinka lietuvių „kuo…, tuo…“: чем yra „kuo“, тем yra „tuo“, ir jokių kitų žodžių nereikia.",
+          "Всё prieš aukštesnįjį laipsnį reiškia „vis labiau“, kaip lietuvių „vis“, paprastai su veiksmažodžiu, pavyzdžiui, станови́ться (darytis, tapti): Стано́вится всё холодне́е (darosi vis šalčiau). Как мо́жно su aukštesniuoju laipsniu reiškia „kiek tik įmanoma“: Приходи́ как мо́жно скоре́е (ateik kuo greičiau). Lietuviškai čia sakome „kuo“, todėl nepainiok: „kuo greičiau“ rusiškai yra как мо́жно скоре́е, o чем čia netinka. Priešdėlis по- sušvelnina aukštesnįjį laipsnį, „truputį labiau“, ir parduotuvėse jį girdėsi nuolat: У вас есть что́-нибудь подеше́вле? (ar turite ko nors pigesnio?). Galiausiai forma su -ейший, pavyzdžiui, интере́снейший (nepaprastai įdomus), reiškia „labiausiai, nepaprastai“; kamienai, kurie baigiasi к, г, х, šias raides keičia į ч, ж, ш ir gauna -а́йший: высо́кий → высоча́йший, стро́гий → строжа́йший. Ši forma skamba emfatiškai ar knygiškai, ir šiame lygyje tau daugiausia reikia ją atpažinti: интере́снейшая кни́га. Vieną tokią formą verta išmokti jau dabar: ближа́йший (artimiausias, iš бли́зкий): Где ближа́йшая апте́ка? (kur artimiausia vaistinė?)",
+          "Besimokantieji dažnai pakartoja чем abiejose dalyse, nes jis atrodo kaip чем, reiškiantis „negu“: Ле́том доро́же, чем зимо́й (vasarą brangiau negu žiemą). Modelyje „kuo daugiau, tuo geriau“ antroji dalis visada prasideda тем: Чем ра́ньше, тем лу́чше, niekada чем ра́ньше, чем лу́чше. Čia padeda lietuvių kalba: тем atitinka „tuo“. Чем nusako sąlygą, тем duoda rezultatą."
+        ],
+        "examples": [
+          {
+            "id": "b1-comparison-2-1",
+            "text": "Чем больше ты читаешь, тем лучше ты пишешь.",
+            "reading": "Чем бо́льше ты чита́ешь, тем лу́чше ты пи́шешь.",
+            "translation": "Kuo daugiau skaitai, tuo geriau rašai.",
+            "focus": "лучше",
+            "distractors": [
+              "хорошо",
+              "лучший",
+              "хороший"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-comparison-2-2",
+            "text": "В ноябре становится всё холоднее.",
+            "reading": "В ноябре́ стано́вится всё холодне́е.",
+            "translation": "Lapkritį darosi vis šalčiau.",
+            "focus": "холоднее",
+            "distractors": [
+              "холодно",
+              "холодный",
+              "холодная"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-comparison-2-3",
+            "text": "Приходи как можно скорее.",
+            "reading": "Приходи́ как мо́жно скоре́е.",
+            "translation": "Ateik kuo greičiau.",
+            "focus": "скорее",
+            "distractors": [
+              "скоро",
+              "скорый",
+              "скорая"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-comparison-2-4",
+            "text": "У вас есть что-нибудь подешевле?",
+            "reading": "У вас есть что́-нибудь подеше́вле?",
+            "translation": "Ar turite ko nors pigesnio?",
+            "focus": "подешевле",
+            "distractors": [
+              "дёшево",
+              "дешёвый",
+              "дешёвая"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-comparison-2-5",
+            "text": "Это интереснейшая книга.",
+            "reading": "Э́то интере́снейшая кни́га.",
+            "translation": "Tai nepaprastai įdomi knyga.",
+            "focus": "интереснейшая",
+            "distractors": [
+              "интереснейший",
+              "интереснейшее",
+              "интереснее"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-comparison-2-6",
+            "text": "Чем раньше, тем лучше.",
+            "reading": "Чем ра́ньше, тем лу́чше.",
+            "translation": "Kuo anksčiau, tuo geriau.",
+            "focus": "тем",
+            "distractors": [
+              "чем",
+              "так",
+              "то"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 28,
+      "label": "Beasmeniai sakiniai",
+      "lesson": {
+        "id": "b1-impersonal",
+        "level": "b1",
+        "title": "Beasmeniai sakiniai: мне хо́чется, стемне́ло, мне бы́ло хо́лодно",
+        "summary": "Beasmeniai sakiniai neturi veiksnio: veiksmažodis būna trečiojo asmens vienaskaitos, būtajame laike bevardės giminės, o tas, kuris ką nors jaučia, paprastai eina naudininku. Taip kalbama apie orą, jausmus ir būsenas: Мне хо́лодно, Стемне́ло, Мне хо́чется спать.",
+        "pattern": [
+          "Мне хо́чется спать. / Мне не спи́тся.",
+          "мне хо́лодно / мне бы́ло хо́лодно / мне бу́дет хо́лодно",
+          "Стемне́ло. (beasmenis) / Говоря́т, что… (be veiksnio, daugiskaita: „žmonės sako“)"
+        ],
+        "body": [
+          "Beasmenis sakinys neturi veiksnio vardininku. Veiksmažodis esamajame ir būsimajame laike būna trečiojo asmens vienaskaitos, o būtajame bevardės giminės: Темне́ет (temsta), Стемне́ло (sutemo). Lietuviams čia lengva, nes lietuvių kalboje beveik taip pat: „man šalta“, „man norisi miegoti“, „sutemo“. Rusai tokius sakinius dažnai vartoja kalbėdami apie orą, paros metą, kūno ir sielos būsenas. Kai dalyvauja asmuo, jis eina naudininku (кому́?): Мне хо́чется спать (man norisi miegoti). Мне хо́чется švelniau nei я хочу́: tai užplūstantis noras, o ne sprendimas. Keli veiksmažodžiai apie kūną vietoj to reikalauja galininko, kaip ir lietuviškai: Меня́ тошни́т (mane pykina). Su не ir -ся veiksmažodžiu gaunamas labai būdingas modelis apie tai, kas tau tiesiog nesiseka: Мне не спи́тся (man nesimiega), Сего́дня мне не рабо́тается (šiandien man nesidirba). Lietuvių „nesimiega“ ir „nesidirba“ sudaryti visai taip pat.",
+          "Jau žinai prieveiksminius tarinius, tokius kaip хо́лодно, ску́чно, на́до ir мо́жно: Мне хо́лодно (man šalta). Būtajame ir būsimajame laike pridedi бы́ло ir бу́дет, ir šios formos niekada nesikeičia, kad ir koks būtų asmuo: Мне бы́ло хо́лодно (man buvo šalta), Ей бу́дет ску́чно (jai bus nuobodu), Мне на́до бу́дет уйти́ пора́ньше (man reikės išeiti kiek anksčiau). Dar vienas sakinys be veiksnio vartoja trečiojo asmens daugiskaitą be они́: Говоря́т, что за́втра бу́дет снег (sako, kad rytoj snigs). Čia neturimas omenyje niekas konkretus, tai „žmonės“ apskritai; lietuviškai irgi sakome tiesiog „sako“.",
+          "Kadangi ir lietuviškai sakome „man šalta“, šiame modelyje lietuviai retai klysta. Tik atmink, kad я холо́дный reiškia, jog esi šaltas liečiant arba šaltaširdis. Asmuo eina naudininku: Мне хо́лодно — закро́й окно́. Kadangi veiksnio nėra, veiksmažodžiui nėra su kuo derintis: būtajame laike visada бы́ло, niekada был ar была́, nesvarbu, ar esi vyras, ar moteris: Вчера́ мне бы́ло хо́лодно. Lietuvių „buvo“ giminės nerodo, o rusų būtasis laikas rodo, todėl čia reikia būtent bevardės giminės бы́ло."
+        ],
+        "examples": [
+          {
+            "id": "b1-impersonal-1",
+            "text": "Мне хочется спать.",
+            "reading": "Мне хо́чется спать.",
+            "translation": "Man norisi miegoti.",
+            "focus": "хочется",
+            "distractors": [
+              "хочу",
+              "хочет",
+              "хочешь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-impersonal-2",
+            "text": "Вечером быстро стемнело.",
+            "reading": "Ве́чером бы́стро стемне́ло.",
+            "translation": "Vakare greitai sutemo.",
+            "focus": "стемнело",
+            "distractors": [
+              "стемнел",
+              "стемнела",
+              "стемнели"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-impersonal-3",
+            "text": "Сегодня мне не спится.",
+            "reading": "Сего́дня мне не спи́тся.",
+            "translation": "Šiandien man nesimiega.",
+            "focus": "спится",
+            "distractors": [
+              "сплю",
+              "спит",
+              "спишь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-impersonal-4",
+            "text": "Завтра мне надо будет уйти пораньше.",
+            "reading": "За́втра мне на́до бу́дет уйти́ пора́ньше.",
+            "translation": "Rytoj man reikės išeiti kiek anksčiau.",
+            "focus": "будет",
+            "distractors": [
+              "был",
+              "буду",
+              "будут"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-impersonal-5",
+            "text": "Говорят, что завтра будет снег.",
+            "reading": "Говоря́т, что за́втра бу́дет снег.",
+            "translation": "Sako, kad rytoj snigs.",
+            "focus": "Говорят",
+            "distractors": [
+              "Говоря",
+              "Говорить"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-impersonal-6",
+            "text": "Мне холодно — закрой окно.",
+            "reading": "Мне хо́лодно — закро́й окно́.",
+            "translation": "Man šalta, uždaryk langą.",
+            "focus": "Мне",
+            "distractors": [
+              "Я",
+              "Меня",
+              "Мой"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-impersonal-7",
+            "text": "Вчера мне было холодно.",
+            "reading": "Вчера́ мне бы́ло хо́лодно.",
+            "translation": "Vakar man buvo šalta.",
+            "focus": "было",
+            "distractors": [
+              "был",
+              "была",
+              "будет"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 29,
+      "label": "Šalutiniai sakiniai su то, что ir тот, кто",
+      "lesson": {
+        "id": "b1-tot-kto",
+        "level": "b1",
+        "title": "Šalutiniai sakiniai su то, что ir тот, кто",
+        "summary": "То, что (tai, ką) ir тот, кто (tas, kas) leidžia visam sakiniui atlikti daiktavardžio darbą: то ar тот gauna pagrindinio sakinio reikalaujamą linksnį, что ar кто savo sakinio linksnį. Так, как (taip, kaip) ir тако́й, как (toks kaip) sudaromi taip pat, bet как nekinta.",
+        "pattern": [
+          "Мне нра́вится то, что ты де́лаешь. / Я ду́маю о том, что ты сказа́л.",
+          "тот, кто… / те, кто… / все, кто… (tas, kas; tie, kurie; visi, kurie)",
+          "то/тот linksnis: pagrindinis sakinys; что/кто linksnis: jų pačių sakinys"
+        ],
+        "body": [
+          "Kartais visas sakinys atlieka daiktavardžio darbą, kaip lietuviškai „man patinka tai, ką darai“ arba „tas, kas atėjo pirmas“. Rusų kalba tai daro taip pat: rodomasis žodis ir klausiamasis žodis, то, что (tai, ką) ir тот, кто (tas, kas). Мне нра́вится то, что ты де́лаешь (man patinka tai, ką darai). Тот, кто сде́лал зада́ние, мо́жет идти́ домо́й (kas atliko užduotį, gali eiti namo). Apie kelis žmones sakyk те, кто (tie, kurie) arba все, кто (visi, kurie). Veiksmažodis po кто paprastai vienaskaitos: Все, кто хо́чет, мо́гут пойти́ с на́ми (visi, kas nori, gali eiti su mumis). Būtajame laike jis paprastai vyriškosios giminės, net jei grupėje yra moterų (те, кто не пришёл); tik su та, кто įprasta moteriškoji giminė: та, кто пришла́ пе́рвой (ta, kuri atėjo pirma). Ta pati idėja tinka būdui ir rūšiai: так, как reiškia „taip, kaip“, o тако́й, как reiškia „toks kaip“. Сде́лай так, как я сказа́л (padaryk taip, kaip sakiau). Она́ не така́я, как её сестра́ (ji ne tokia kaip jos sesuo).",
+          "Svarbiausia, kad kiekviena dalis turi savo linksnį, kaip ir lietuviškai (apie tai, ką; tiems, kurie). Pirma paklausk, ko reikia pagrindiniam sakiniui, ir dėk то ar тот tuo linksniu. Tada paklausk, ko reikia antrajam sakiniui, ir dėk что ar кто tuo linksniu. Ду́мать reikalauja о su prielinksniniu (о чём?), todėl sakai Я ду́маю о том, что ты сказа́л (galvoju apie tai, ką pasakei). Čia что yra сказа́л papildinys, todėl lieka galininko. Позвони́ть reikalauja naudininko (кому́?), o кто yra savo sakinio veiksnys: Я позвоню́ тем, кто не пришёл (paskambinsiu tiems, kurie neatėjo). Prielinksnis gali priklausyti ir antrajam sakiniui. Tada jis eina prieš что: Мне интере́сно то, о чём ты пи́шешь (man įdomu tai, apie ką rašai), nes писа́ть reikalauja о чём. Formos vardininko, kilmininko, naudininko, įnagininko ir prielinksninio tvarka: то, того́, тому́, тем, о том; тот, того́, тому́, тем, о том; те, тех, тем, те́ми, о тех; что, чего́, чему́, чем, о чём; кто, кого́, кому́, кем, о ком. Galininkas su то ir что sutampa su vardininku. Su кто jis visada sutampa su kilmininku, o su тот ir те taip pat, kai jie reiškia žmones: Спроси́ того́, кто зна́ет (paklausk to, kas žino). Besimokantieji kartais po prielinksnio praleidžia то ir sako „о что“ ar „с что“. Pagrindinio sakinio prielinksnis turi eiti prieš то: о том, что; с тем, что.",
+          "Nepainiok jų su trimis panašiais atvejais. Pirma, po paprasto daiktavardžio (ма́льчик, кни́га, го́род) reikia кото́рый, ne кто ar что: Ма́льчик, кото́рый сиди́т у окна́, — мой сын (berniukas, kuris sėdi prie lango, yra mano sūnus). Кто ir что eina po rodomųjų žodžių, tokių kaip тот, те, все, то ir всё. Antra, что gali būti paprastas jungtukas „kad“, jungiantis veiksmažodį su visu faktu; lietuvių kalba šiuos du что atskiria pati („kad“ ir „ką“). Po veiksmažodžių kaip знать ir сказа́ть то nėra: Я зна́ю, что Ива́н до́ма (žinau, kad Ivanas namie). Bet daug veiksmažodžių, kuriems reikia prielinksnio ar kito linksnio, jį išlaiko ant то: Он горди́тся тем, что сдал экза́мен (jis didžiuojasi tuo, kad išlaikė egzaminą). Я ду́маю о том, что за́втра экза́мен (galvoju apie tai, kad rytoj egzaminas), bet Я ду́маю, что за́втра экза́мен reiškia „manau, kad rytoj egzaminas“. Galiausiai po žinojimo, supratimo ir klausimo veiksmažodžių (знать, понима́ть, спроси́ть) sakinys su что ar кто gali būti netiesioginis klausimas, ir tada то visai nėra, net kai prieš что stovi prielinksnis: Я понима́ю, что ты говори́шь (suprantu, ką sakai). Я не зна́ю, о чём он ду́мает (nežinau, apie ką jis galvoja). Kuris tai что, galima išgirsti: įvardis что klausime ar netiesioginiame klausime kirčiuojamas (po то dažnai tik silpnai), o jungtukas что niekada. Taigi Я понима́ю, что ты говори́шь su kirčiuotu что reiškia „suprantu, ką sakai“; palygink Я зна́ю, что Ива́н до́ма (žinau, kad Ivanas namie), kur что nekirčiuotas. Raštu juos atskiria tik kontekstas: jei verčiant tinka „ką“, tai įvardis, jei „kad“, jungtukas. Мне интере́сно, о чём ты пи́шешь irgi netiesioginis klausimas: „įdomu, apie ką rašai“. Palygink Мне интере́сно то, о чём ты пи́шешь: „man įdomu tai, apie ką rašai“. То galima praleisti ir tada, kai jis būtų paprastas papildinys: Я сде́лаю, что смогу́ (padarysiu, ką galėsiu). Bet kai pats pagrindinis veiksmažodis reikalauja prielinksnio ar kito linksnio, то turi likti: о том, что; с тем, что."
+        ],
+        "examples": [
+          {
+            "id": "b1-tot-kto-1",
+            "text": "Мне нравится то, что ты делаешь.",
+            "reading": "Мне нра́вится то, что ты де́лаешь.",
+            "translation": "Man patinka tai, ką darai.",
+            "focus": "то, что",
+            "distractors": [
+              "тот, кто",
+              "того, что",
+              "то, кто"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-tot-kto-2",
+            "text": "Мы долго говорили о том, что случилось.",
+            "reading": "Мы до́лго говори́ли о том, что случи́лось.",
+            "translation": "Ilgai kalbėjome apie tai, kas nutiko.",
+            "focus": "о том",
+            "distractors": [
+              "о то",
+              "о тем",
+              "о тот"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-tot-kto-9",
+            "text": "Это тот, о ком я тебе рассказывал.",
+            "reading": "Э́то тот, о ком я тебе́ расска́зывал.",
+            "translation": "Tai tas, apie kurį tau pasakojau.",
+            "focus": "о ком",
+            "distractors": [
+              "о кто",
+              "о кого",
+              "о кем"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-tot-kto-4",
+            "text": "Мне интересно то, о чём ты пишешь.",
+            "reading": "Мне интере́сно то, о чём ты пи́шешь.",
+            "translation": "Man įdomu tai, apie ką rašai.",
+            "focus": "о чём",
+            "distractors": [
+              "о что",
+              "о чего",
+              "о чему"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-tot-kto-5",
+            "text": "Тот, кто сделал задание, может идти домой.",
+            "reading": "Тот, кто сде́лал зада́ние, мо́жет идти́ домо́й.",
+            "translation": "Kas atliko užduotį, gali eiti namo.",
+            "focus": "Тот",
+            "distractors": [
+              "То",
+              "Того",
+              "Тем"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-tot-kto-6",
+            "text": "Я позвоню тем, кто не пришёл на урок.",
+            "reading": "Я позвоню́ тем, кто не пришёл на уро́к.",
+            "translation": "Paskambinsiu tiems, kurie neatėjo į pamoką.",
+            "focus": "тем",
+            "distractors": [
+              "те",
+              "тех",
+              "том"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-tot-kto-7",
+            "text": "Сделай это так, как я сказал.",
+            "reading": "Сде́лай э́то так, как я сказа́л.",
+            "translation": "Padaryk tai taip, kaip sakiau.",
+            "focus": "так",
+            "distractors": [
+              "такой",
+              "то",
+              "тот"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-tot-kto-8",
+            "text": "Мальчик, который сидит у окна, — мой сын.",
+            "reading": "Ма́льчик, кото́рый сиди́т у окна́, — мой сын.",
+            "translation": "Berniukas, kuris sėdi prie lango, yra mano sūnus.",
+            "focus": "который",
+            "distractors": [
+              "кто",
+              "которая",
+              "которого"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 30,
+      "label": "Dalelytės же ir ведь",
+      "lesson": {
+        "id": "b1-particles",
+        "level": "b1",
+        "title": "Dalelytės же ir ведь: emfazė, „tas pats“ ir „juk“",
+        "summary": "Же sustiprina pasakymą (Я же говори́л!), o junginiuose тот же ir там же reiškia „tas pats“. Ведь pateikia priežastį ar faktą, kurį klausytojas jau žino („juk“); emfatinis же daugiausia šnekamasis, o ведь ir тот же tinka ir raštu.",
+        "pattern": [
+          "Я же говори́л! / Где же он? (emfazė)",
+          "тот же, та же, то же, те же; там же, тогда́ же (tas pats)",
+          "Возьми́ зонт, ведь идёт дождь. (abiem žinoma priežastis)"
+        ],
+        "body": [
+          "Же yra trumpas žodelis, kuris niekada nekirčiuojamas. Jis remiasi į prieš jį esantį žodį, todėl Я же говори́л tariama tarsi я же būtų vienas žodis. Jis turi dvi užduotis. Pirmoji yra emfazė: jis primygtinai pabrėžia, kad kas nors akivaizdu ar jau pasakyta, dažnai su šiek tiek nekantrumo, panašiai kaip lietuvių „juk“ ar „gi“: Я же говори́л! (juk sakiau!) Ты же зна́ешь, что я за́нят (juk žinai, kad esu užsiėmęs). Klausime jis reikalauja atsakymo: Где же он? (kur gi jis?) Antroji užduotis būna po тот, там, так, тогда́ ir panašių žodžių, kur же reiškia „tas pats“, kaip lietuvių „pat“ junginiuose „ten pat“, „tuo pat metu“: тот же челове́к (tas pats žmogus), в то же вре́мя (tuo pat metu), Мы живём там же, где и вы (gyvename ten pat, kur ir jūs). Atsargiai: сейча́с же turi emfatinį же, todėl reiškia „tuoj pat, nedelsiant“: Иди́ сюда́ сейча́с же! (tuoj pat eik čia!) Тот же kaitomas kaip тот: та же кни́га, те же лю́ди, в том же до́ме. Тот же ir там же reikia atskaitos taško: kažko jau paminėto arba sakinio su что и, где и ar как и, kaip то же, что и ты (tą patį, ką ir tu). Kai „tas pats“ reiškia „bendras keliems“, rusai vartoja оди́н, kaip ir lietuviškai: Мы живём в одно́м до́ме (gyvename viename name). Тако́й же reiškia „toks pat“: У меня́ тако́й же телефо́н (turiu tokį pat telefoną). Так же, rašomas dviem žodžiais, reiškia „tokiu pačiu būdu“: Де́лай так же, как я (daryk taip pat kaip aš). Nepainiok jo su та́кже (irgi, be to), rašomu vienu žodžiu. Lietuvių „taip pat“ gali reikšti abu dalykus, o rusiškai juos skiria rašyba.",
+          "Ведь paprastai stovi sakinio pradžioje arba iškart po pirmojo jo žodžio. Jis pateikia priežastį ar faktą, kurį klausytojas jau žino ar turėtų žinoti, todėl švelniai primena ar sušvelnina patarimą, kaip lietuvių „juk“: Возьми́ зонт, ведь идёт дождь (pasiimk skėtį, juk lyja). Ведь ты обеща́л! (juk žadėjai!) Klausime jis tikisi atsakymo „taip“: Вы ведь из Москвы́? (jūs juk iš Maskvos, ar ne?) Abi dalelytes tark lengvai: kirtis tenka gretimam žodžiui, ne pačiai dalelytei. Emfatinis же ir ведь būdingi pokalbiui, o ведь dažnas ir įprastame rašte, kai autorius kreipiasi į skaitytoją. Jie gali eiti net kartu: Ведь я же говори́л! Tik nedėk jų į kiekvieną sakinį: jei jų per daug, skambėsi įkyriai ar piktai. Тот же, там же ir в то же вре́мя yra neutralūs ir tinka bet kokiame tekste.",
+          "Nepainiok то же (tas pats), rašomo dviem žodžiais, su то́же (irgi, taip pat), rašomu vienu žodžiu. Jie skamba visiškai vienodai, bet reiškia skirtingus dalykus. Я то́же хочу́ ко́фе reiškia „aš irgi noriu kavos“. Я хочу́ то же, что и ты reiškia „noriu to paties, ko ir tu“. Čia то же yra rodomasis žodis то ir dalelytė же. Greitas patikrinimas: jei tinka „irgi“ ir žodį gali pakeisti та́кже, rašyk то́же. Jei tinka „tas pats“ ir gali pridėti са́мое (то же са́мое), rašyk то же; po jo paprastai eina что."
+        ],
+        "examples": [
+          {
+            "id": "b1-particles-1",
+            "text": "Где же Максим? Он обещал прийти.",
+            "reading": "Где же Макси́м? Он обеща́л прийти́.",
+            "translation": "Kur gi Maksimas? Jis žadėjo ateiti.",
+            "focus": "же",
+            "distractors": [
+              "ведь",
+              "тоже",
+              "то же"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-particles-2",
+            "text": "Мы живём в том же доме, что и Анна.",
+            "reading": "Мы живём в том же до́ме, что и А́нна.",
+            "translation": "Gyvename tame pačiame name kaip ir Ana.",
+            "focus": "том же",
+            "distractors": [
+              "тот же",
+              "той же",
+              "то же"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-particles-3",
+            "text": "Он опять сделал ту же ошибку.",
+            "reading": "Он опя́ть сде́лал ту же оши́бку.",
+            "translation": "Jis vėl padarė tą pačią klaidą.",
+            "focus": "ту же",
+            "distractors": [
+              "та же",
+              "тот же",
+              "те же"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-particles-4",
+            "text": "Я работаю там же, где и мой брат.",
+            "reading": "Я рабо́таю там же, где и мой брат.",
+            "translation": "Dirbu ten pat, kur ir mano brolis.",
+            "focus": "там же",
+            "distractors": [
+              "тот же",
+              "то же",
+              "так же"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-particles-5",
+            "text": "Возьми зонт, ведь идёт дождь.",
+            "reading": "Возьми́ зонт, ведь идёт дождь.",
+            "translation": "Pasiimk skėtį, juk lyja.",
+            "focus": "ведь",
+            "distractors": [
+              "же",
+              "тоже",
+              "поэтому"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-particles-6",
+            "text": "Не волнуйся, ведь ты всё знаешь.",
+            "reading": "Не волну́йся, ведь ты всё зна́ешь.",
+            "translation": "Nesijaudink, juk tu viską žinai.",
+            "focus": "ведь",
+            "distractors": [
+              "же",
+              "тоже",
+              "поэтому"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-particles-7",
+            "text": "Я тоже хочу кофе.",
+            "reading": "Я то́же хочу́ ко́фе.",
+            "translation": "Aš irgi noriu kavos.",
+            "focus": "тоже",
+            "distractors": [
+              "то же",
+              "тот же",
+              "та же"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "же",
+          "ведь"
+        ]
+      }
+    }
+  ]
+}

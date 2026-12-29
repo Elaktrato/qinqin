@@ -1,0 +1,1666 @@
+[
+	{
+		"id": "b1-text-grammar-0001",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Oonagh,\n\nSorry I haven't written for ages. I [1] to archery classes at a club in Sheffield since January, and I absolutely love it! I go three evenings a week after work. At first my arms hurt so much that I couldn't lift a cup of tea, but I've [2] used to it now. The coach, [3] name is Kenji, says I'm making good progress. Last Saturday I hit the middle of the target three times in a row for the first time, and everybody at the club clapped. If you [4] closer, I'd take you with me – I'm sure you'd enjoy it. Anyway, are you still coming to stay in March? Let me know which train you're catching so that I [5] meet you at the station. I'll cook you my famous vegetable curry.\n\nLove,\nKirsty"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0001-1",
+				"stem": "",
+				"choices": [
+					"have been going",
+					"am going",
+					"went"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“have been going”: an activity that started in the past (since January) and still goes on takes the present perfect continuous. “am going since” and “went since” are not possible in English.",
+					"de": "„have been going“: Eine Tätigkeit, die in der Vergangenheit begann (since January) und noch andauert, steht im Present Perfect Continuous. „am going since“ und „went since“ sind im Englischen nicht möglich.",
+					"hr": "„have been going“: radnja koja je počela u prošlosti (since January) i još traje stoji u present perfect continuousu. „am going since“ i „went since“ u engleskom nisu mogući."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-perfect-continuous"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0001-2",
+				"stem": "",
+				"choices": [
+					"get",
+					"got",
+					"getting"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“I've got used to it”: get used to + noun, here in the present perfect (have + past participle “got”).",
+					"de": "„I've got used to it“: get used to + Nomen, hier im Present Perfect (have + Partizip „got“).",
+					"hr": "„I've got used to it“: get used to + imenica, ovdje u present perfectu (have + particip „got“)."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-be-used-to"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0001-3",
+				"stem": "",
+				"choices": [
+					"whose",
+					"who",
+					"which"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“whose name is Kenji”: the name belongs to the coach, so the possessive relative pronoun “whose” is needed.",
+					"de": "„whose name is Kenji“: Der Name gehört dem Trainer, deshalb braucht man das besitzanzeigende Relativpronomen „whose“.",
+					"hr": "„whose name is Kenji“: ime pripada treneru, zato treba posvojna odnosna zamjenica „whose“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-relative-non-defining"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0001-4",
+				"stem": "",
+				"choices": [
+					"live",
+					"lived",
+					"would live"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Second conditional: “If you lived closer, I'd take you” – if + past simple, would + base form. “would” is not used in the if-clause.",
+					"de": "Second Conditional: „If you lived closer, I'd take you“ – if + Past Simple, would + Grundform. Im if-Satz steht kein „would“.",
+					"hr": "Drugi kondicional: „If you lived closer, I'd take you“ – if + past simple, would + osnovni oblik. U if-rečenici ne stoji „would“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-second-conditional"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0001-5",
+				"stem": "",
+				"choices": [
+					"to",
+					"can",
+					"for"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“so that I can meet you”: so that is followed by a subject and a modal verb such as “can”; “to” and “for” cannot follow “so that I”.",
+					"de": "„so that I can meet you“: Nach so that folgen ein Subjekt und ein Modalverb wie „can“; „to“ und „for“ passen nicht nach „so that I“.",
+					"hr": "„so that I can meet you“: nakon so that dolaze subjekt i modalni glagol kao „can“; „to“ i „for“ ne mogu stajati nakon „so that I“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-purpose-result"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0002",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Dear Auntie Rupi,\n\nHello from the Yorkshire Dales! Arjun and I hired a campervan in Skipton last week, and we've been driving round the Dales ever since. The views are amazing, [1] the terrible weather. On Tuesday it rained [2] hard that we couldn't open the door without getting wet. By the time we found a campsite, the little shop there [3] already closed, so we had crisps and biscuits for dinner. Yesterday was much better: a farmer [4] lives near Hawes showed us how she makes cheese, and we tried six different kinds. Tomorrow we're driving back to Skipton, and this time on Saturday we [5] sitting on the train home to Leicester. Don't worry – I've bought you some of that cheese!\n\nLots of love,\nSimran"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0002-1",
+				"stem": "",
+				"choices": [
+					"although",
+					"however",
+					"despite"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“despite the terrible weather”: “despite” is followed by a noun. “although” needs a whole clause, and “however” usually starts a new sentence.",
+					"de": "„despite the terrible weather“: Auf „despite“ folgt ein Nomen. „although“ braucht einen ganzen Satz, „however“ beginnt meist einen neuen Satz.",
+					"hr": "„despite the terrible weather“: nakon „despite“ dolazi imenica. „although“ traži cijelu rečenicu, a „however“ obično počinje novu rečenicu."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-contrast"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0002-2",
+				"stem": "",
+				"choices": [
+					"such",
+					"so",
+					"very"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“so hard that …”: so + adverb + that shows a result. “such” goes with a noun, and “very” cannot be followed by “that” here.",
+					"de": "„so hard that …“: so + Adverb + that drückt eine Folge aus. „such“ steht vor einem Nomen, und nach „very“ kann hier kein „that“ folgen.",
+					"hr": "„so hard that …“: so + prilog + that izražava posljedicu. „such“ stoji uz imenicu, a nakon „very“ ovdje ne može doći „that“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-so-such"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0002-3",
+				"stem": "",
+				"choices": [
+					"had",
+					"has",
+					"have"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“had already closed”: the shop closed before they found the campsite, so the past perfect (had + past participle) is used.",
+					"de": "„had already closed“: Der Laden schloss, bevor sie den Campingplatz fanden, deshalb steht das Past Perfect (had + Partizip).",
+					"hr": "„had already closed“: trgovina se zatvorila prije nego što su našli kamp, zato se koristi past perfect (had + particip)."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-past-perfect"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0002-4",
+				"stem": "",
+				"choices": [
+					"whose",
+					"what",
+					"who"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“a farmer who lives near Hawes”: “who” is the relative pronoun for a person and is the subject of “lives”. “what” cannot follow a noun like this.",
+					"de": "„a farmer who lives near Hawes“: „who“ ist das Relativpronomen für Personen und hier Subjekt von „lives“. „what“ kann so nicht nach einem Nomen stehen.",
+					"hr": "„a farmer who lives near Hawes“: „who“ je odnosna zamjenica za osobe i ovdje je subjekt glagola „lives“. „what“ ne može tako stajati iza imenice."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-relative-clauses"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0002-5",
+				"stem": "",
+				"choices": [
+					"will",
+					"would",
+					"will be"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“this time on Saturday we will be sitting”: the future continuous (will be + -ing) describes an action in progress at a time in the future.",
+					"de": "„this time on Saturday we will be sitting“: Das Future Continuous (will be + -ing) beschreibt eine Handlung, die zu einem Zeitpunkt in der Zukunft gerade abläuft.",
+					"hr": "„this time on Saturday we will be sitting“: future continuous (will be + -ing) opisuje radnju koja će biti u tijeku u određenom trenutku u budućnosti."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-future-forms"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0003",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Thursday 15 January\n\nWhat a cold day! When I woke up, the flat was freezing because the boiler had stopped [1] in the night. I rang my landlord, Mr Bhatti. He told me [2] worry and said he would send a plumber before lunch. While I was waiting, I wrapped myself in a blanket and tried to answer some emails, but my fingers were [3] cold to type. The plumber, a cheerful man called Declan, arrived at eleven. He fixed the problem in twenty minutes, but he said the boiler was fifteen years old and should [4] replaced soon. Mr Bhatti is going to have a new one [5] next month, so I'll have to stay at home for another morning. Tonight the radiators are warm again, and I'm sitting on the sofa with a hot chocolate."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0003-1",
+				"stem": "",
+				"choices": [
+					"to working",
+					"working",
+					"worked"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“stopped working”: stop + -ing means that something no longer happens. “stop” is not followed by “to working” or by a past form.",
+					"de": "„stopped working“: stop + -ing bedeutet, dass etwas nicht mehr passiert (aufhören). Nach „stop“ steht weder „to working“ noch eine Vergangenheitsform.",
+					"hr": "„stopped working“: stop + -ing znači da se nešto više ne događa (prestati). Nakon „stop“ ne dolazi „to working“ ni oblik prošlog vremena."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-ing-or-to-meaning"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0003-2",
+				"stem": "",
+				"choices": [
+					"don't",
+					"not to",
+					"no to"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“He told me not to worry”: a reported instruction is tell + person + (not) to + base form. “told me don't worry” is wrong in reported speech.",
+					"de": "„He told me not to worry“: Eine wiedergegebene Aufforderung ist tell + Person + (not) to + Grundform. „told me don't worry“ ist in der indirekten Rede falsch.",
+					"hr": "„He told me not to worry“: prenesena uputa glasi tell + osoba + (not) to + osnovni oblik. „told me don't worry“ u neupravnom govoru nije točno."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-reported-questions"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0003-3",
+				"stem": "",
+				"choices": [
+					"too",
+					"so",
+					"enough"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“too cold to type”: too + adjective + to-infinitive means that something is not possible. “enough” would come after the adjective, and “so cold to” is wrong.",
+					"de": "„too cold to type“: too + Adjektiv + to-Infinitiv bedeutet, dass etwas nicht möglich ist. „enough“ stünde nach dem Adjektiv, und „so cold to“ ist falsch.",
+					"hr": "„too cold to type“: too + pridjev + to-infinitiv znači da nešto nije moguće. „enough“ bi stajao iza pridjeva, a „so cold to“ nije točno."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-too-enough"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0003-4",
+				"stem": "",
+				"choices": [
+					"been",
+					"being",
+					"be"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“should be replaced”: the passive after a modal verb is modal + be + past participle.",
+					"de": "„should be replaced“: Das Passiv nach einem Modalverb ist Modalverb + be + Partizip Perfekt.",
+					"hr": "„should be replaced“: pasiv nakon modalnog glagola glasi modalni glagol + be + particip perfekta."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-passive-forms"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0003-5",
+				"stem": "",
+				"choices": [
+					"fits",
+					"fitting",
+					"fitted"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“have a new one fitted”: have + object + past participle means that somebody else does the job for you.",
+					"de": "„have a new one fitted“: have + Objekt + Partizip Perfekt bedeutet, dass jemand anderes die Arbeit für einen macht.",
+					"hr": "„have a new one fitted“: have + objekt + particip perfekta znači da posao za nekoga obavlja netko drugi."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-have-done"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0004",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "A year at the repair café\n\nEvery second Saturday, the old school hall in Stroud turns into a repair café. People bring broken things, and volunteers like me try to fix them for free. I joined last spring, [1] I'd always enjoyed repairing things at home. So far, more than 400 items [2] repaired by our team: lamps, toasters, jeans and even a wooden rocking horse. My favourite visitor is Mrs Ogunbiyi, [3] brings us something new almost every month. Last time it was a radio from the 1960s. It took me two hours, but in the end it worked! It must [4] worth quite a lot of money now, but she says she would never sell it. [5] things instead of throwing them away saves money, and it's good for the planet too. If you live nearby, come and see us – you don't need any special skills."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0004-1",
+				"stem": "",
+				"choices": [
+					"because",
+					"despite",
+					"however"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“because I'd always enjoyed …” gives the reason for joining. “despite” cannot be followed by a clause, and “however” does not join two clauses like this.",
+					"de": "„because I'd always enjoyed …“ nennt den Grund für den Beitritt. Nach „despite“ kann kein Satz folgen, und „however“ verbindet keine zwei Sätze auf diese Weise.",
+					"hr": "„because I'd always enjoyed …“ navodi razlog pridruživanja. Nakon „despite“ ne može doći rečenica, a „however“ ne povezuje dvije rečenice na taj način."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-and-but-because"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0004-2",
+				"stem": "",
+				"choices": [
+					"has been",
+					"have been",
+					"were being"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“more than 400 items have been repaired”: “so far” needs the present perfect passive, and the plural “items” takes “have”, not “has”.",
+					"de": "„more than 400 items have been repaired“: „so far“ verlangt das Passiv im Present Perfect, und der Plural „items“ braucht „have“, nicht „has“.",
+					"hr": "„more than 400 items have been repaired“: „so far“ traži pasiv u present perfectu, a množina „items“ traži „have“, ne „has“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-passive-forms"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0004-3",
+				"stem": "",
+				"choices": [
+					"which",
+					"who",
+					"whose"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Mrs Ogunbiyi, who brings us something”: “who” refers to a person and is the subject of “brings”. “which” is for things.",
+					"de": "„Mrs Ogunbiyi, who brings us something“: „who“ bezieht sich auf eine Person und ist Subjekt von „brings“. „which“ steht für Dinge.",
+					"hr": "„Mrs Ogunbiyi, who brings us something“: „who“ se odnosi na osobu i subjekt je glagola „brings“. „which“ se koristi za stvari."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-relative-non-defining"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0004-4",
+				"stem": "",
+				"choices": [
+					"be",
+					"being",
+					"been"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“It must be worth …”: a guess about the present is must + base form. “must been” and “must being” are not possible.",
+					"de": "„It must be worth …“: Eine Vermutung über die Gegenwart ist must + Grundform. „must been“ und „must being“ sind nicht möglich.",
+					"hr": "„It must be worth …“: pretpostavka o sadašnjosti glasi must + osnovni oblik. „must been“ i „must being“ nisu mogući."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-deduction-present"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0004-5",
+				"stem": "",
+				"choices": [
+					"Repair",
+					"Repairing",
+					"Repaired"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Repairing things … saves money”: an activity as the subject of a sentence takes the -ing form.",
+					"de": "„Repairing things … saves money“: Eine Tätigkeit als Subjekt des Satzes steht in der -ing-Form.",
+					"hr": "„Repairing things … saves money“: radnja kao subjekt rečenice stoji u -ing obliku."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-gerund-subject"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0005",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Dear Gwyneth and Huw,\n\nI'm writing because our daughter Ffion has just started learning the trumpet at school. She has to practise for half an hour every day, and I'm afraid it isn't always a beautiful sound! We've asked her to practise between five and six o'clock, so [1] you won't hear too much – you're usually still at work then. However, [2] the noise ever bothers you, please tell us. We won't be offended. If she [3] in the garage, it would be quieter, but it's far too cold in there in winter. Her teacher expects her [4] a short piece at the school concert on 26 March, so she's working very hard at the moment. You're both very welcome to come and listen, [5] you don't mind sitting on very small chairs!\n\nBest wishes,\nLowri (number 18)"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0005-1",
+				"stem": "",
+				"choices": [
+					"such",
+					"what",
+					"that"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“so that you won't hear too much”: so that + clause gives the purpose. “so such” and “so what” do not work here.",
+					"de": "„so that you won't hear too much“: so that + Satz nennt den Zweck. „so such“ und „so what“ passen hier nicht.",
+					"hr": "„so that you won't hear too much“: so that + rečenica izražava svrhu. „so such“ i „so what“ ovdje ne odgovaraju."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-purpose-result"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0005-2",
+				"stem": "",
+				"choices": [
+					"whether",
+					"if",
+					"unless"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“if the noise ever bothers you, please tell us”: a real possibility with if + present simple. “unless” means “if not”, and “whether” does not start a condition like this.",
+					"de": "„if the noise ever bothers you, please tell us“: eine reale Möglichkeit mit if + Present Simple. „unless“ bedeutet „if not“, und „whether“ leitet so keine Bedingung ein.",
+					"hr": "„if the noise ever bothers you, please tell us“: stvarna mogućnost s if + present simple. „unless“ znači „if not“, a „whether“ ne uvodi takav uvjet."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-first-conditional"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0005-3",
+				"stem": "",
+				"choices": [
+					"practises",
+					"would practise",
+					"practised"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“If she practised in the garage, it would be quieter”: an unreal situation takes if + past simple and would in the other clause.",
+					"de": "„If she practised in the garage, it would be quieter“: Eine nicht reale Situation hat if + Past Simple und would im anderen Satzteil.",
+					"hr": "„If she practised in the garage, it would be quieter“: nestvarna situacija ima if + past simple i would u drugoj surečenici."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-second-conditional"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0005-4",
+				"stem": "",
+				"choices": [
+					"play",
+					"playing",
+					"to play"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“expects her to play”: expect + object + to + base form.",
+					"de": "„expects her to play“: expect + Objekt + to + Grundform.",
+					"hr": "„expects her to play“: expect + objekt + to + osnovni oblik."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-verb-object-to"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0005-5",
+				"stem": "",
+				"choices": [
+					"as long as",
+					"unless",
+					"in spite of"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“as long as you don't mind …” means “on the condition that”. “unless you don't mind” would mean the opposite, and “in spite of” needs a noun.",
+					"de": "„as long as you don't mind …“ bedeutet „vorausgesetzt, dass“. „unless you don't mind“ hieße das Gegenteil, und nach „in spite of“ steht ein Nomen.",
+					"hr": "„as long as you don't mind …“ znači „pod uvjetom da“. „unless you don't mind“ značilo bi suprotno, a nakon „in spite of“ dolazi imenica."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-zero-conditional-unless"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0006",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "About me\n\nHello! I'm Bartosz, and I'm from Wrocław in Poland. I moved to Nottingham six years ago, and I work as an engineer for a company that builds trains. At first I found British accents hard to understand, but now I'm used to [1] them every day, even on the phone. I'm looking for a walking partner [2] enjoys long days in the hills, because my wife, Agnieszka, prefers her bike. I'm not very fast, but I never give up! [3] photos of old trains is my favourite hobby, and I'm also learning a bit of Spanish at the moment. Most weekends I go walking in [4] Peak District, and I love cooking for friends. If you're interested, send me a message. Let's meet for a coffee in town and see how it goes, [5]?"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0006-1",
+				"stem": "",
+				"choices": [
+					"hearing",
+					"hear",
+					"heard"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“I'm used to hearing them”: in “be used to”, “to” is a preposition, so it is followed by a noun or the -ing form.",
+					"de": "„I'm used to hearing them“: In „be used to“ ist „to“ eine Präposition, deshalb folgt ein Nomen oder die -ing-Form.",
+					"hr": "„I'm used to hearing them“: u „be used to“ riječ „to“ je prijedlog, zato slijedi imenica ili -ing oblik."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-be-used-to"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0006-2",
+				"stem": "",
+				"choices": [
+					"whose",
+					"who",
+					"which"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“a walking partner who enjoys long days in the hills”: “who” is used for a person and is the subject of “enjoys”.",
+					"de": "„a walking partner who enjoys long days in the hills“: „who“ steht für eine Person und ist Subjekt von „enjoys“.",
+					"hr": "„a walking partner who enjoys long days in the hills“: „who“ se koristi za osobu i subjekt je glagola „enjoys“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-relative-clauses"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0006-3",
+				"stem": "",
+				"choices": [
+					"Take",
+					"Taken",
+					"Taking"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Taking photos of old trains is my favourite hobby”: an activity as the subject of a sentence takes the -ing form.",
+					"de": "„Taking photos of old trains is my favourite hobby“: Eine Tätigkeit als Subjekt des Satzes steht in der -ing-Form.",
+					"hr": "„Taking photos of old trains is my favourite hobby“: radnja kao subjekt rečenice stoji u -ing obliku."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-gerund-subject"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0006-4",
+				"stem": "",
+				"choices": [
+					"a",
+					"the",
+					"an"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“the Peak District”: the names of some regions and mountain areas take “the”, like “the Alps” or “the Lake District”.",
+					"de": "„the Peak District“: Die Namen mancher Regionen und Gebirge stehen mit „the“, wie „the Alps“ oder „the Lake District“.",
+					"hr": "„the Peak District“: imena nekih regija i planinskih područja stoje uz „the“, kao „the Alps“ ili „the Lake District“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-articles"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0006-5",
+				"stem": "",
+				"choices": [
+					"shall we",
+					"will we",
+					"don't we"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After “Let's …” the question tag is always “shall we?”.",
+					"de": "Nach „Let's …“ lautet das Frageanhängsel immer „shall we?“.",
+					"hr": "Nakon „Let's …“ upitni dodatak uvijek glasi „shall we?“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-question-tags"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0007",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "My month without a smartphone\n\nIn October I decided to put my smartphone in a drawer for a month and use an old phone that could only make calls and send texts. My friends said it was [1] silly idea and that I wouldn't last a week. The first few days were hard. I kept reaching into my pocket, and when I got lost on the way to my cousin's flat in Coventry, I really wished I [2] a map. By the second week, though, I was sleeping better and reading more. I even finished three novels. If I [3] put the phone away, I would never have noticed how much time I spent on it. Now the month is over and I've got my smartphone back, but I've decided [4] it at the dinner table any more. My sister says I should [5] tried this years ago!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0007-1",
+				"stem": "",
+				"choices": [
+					"so",
+					"such",
+					"such a"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“such a silly idea”: such a + adjective + singular noun. “so” goes before an adjective alone, and “such” without “a” is for plural or uncountable nouns.",
+					"de": "„such a silly idea“: such a + Adjektiv + Nomen im Singular. „so“ steht nur vor einem Adjektiv, und „such“ ohne „a“ steht vor Plural oder Unzählbarem.",
+					"hr": "„such a silly idea“: such a + pridjev + imenica u jednini. „so“ stoji samo ispred pridjeva, a „such“ bez „a“ ispred množine ili nebrojivih imenica."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-so-such"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0007-2",
+				"stem": "",
+				"choices": [
+					"have",
+					"had",
+					"would have"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“I wished I had a map”: a wish about the situation at that moment takes the past simple after wish.",
+					"de": "„I wished I had a map“: Ein Wunsch über die damalige Situation steht nach wish im Past Simple.",
+					"hr": "„I wished I had a map“: želja o tadašnjoj situaciji nakon wish stoji u past simpleu."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-wish"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0007-3",
+				"stem": "",
+				"choices": [
+					"hadn't",
+					"didn't",
+					"wouldn't"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“If I hadn't put the phone away, I would never have noticed”: an unreal past takes if + past perfect and would have + past participle.",
+					"de": "„If I hadn't put the phone away, I would never have noticed“: Eine nicht reale Vergangenheit hat if + Past Perfect und would have + Partizip.",
+					"hr": "„If I hadn't put the phone away, I would never have noticed“: nestvarna prošlost ima if + past perfect i would have + particip."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-third-conditional"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0007-4",
+				"stem": "",
+				"choices": [
+					"not using",
+					"to not using",
+					"not to use"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“I've decided not to use it”: decide is followed by (not) to + base form, not by the -ing form.",
+					"de": "„I've decided not to use it“: Auf decide folgt (not) to + Grundform, nicht die -ing-Form.",
+					"hr": "„I've decided not to use it“: nakon decide dolazi (not) to + osnovni oblik, a ne -ing oblik."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-ing-or-to"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0007-5",
+				"stem": "",
+				"choices": [
+					"had",
+					"have",
+					"of"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“should have tried”: regret about the past is should have + past participle. “should of” is a common spelling mistake.",
+					"de": "„should have tried“: Bedauern über die Vergangenheit ist should have + Partizip. „should of“ ist ein häufiger Schreibfehler.",
+					"hr": "„should have tried“: žaljenje zbog prošlosti izražava se sa should have + particip. „should of“ je česta pravopisna pogreška."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-modals-past"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0008",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Desmond,\n\nI need your advice. I'm thinking of buying a second-hand car, and you know much more about cars than I do. Yesterday I went to see a little red hatchback in Swindon. The seller [1] me that it had only had one owner and that it had always been kept in a garage. When I asked him [2] the car had ever been in an accident, he said no. But there was a long scratch on the passenger door, so it must [3] hit something at some point. It costs £3,200, which seems quite cheap. Could you tell me [4] before I buy it? I'd also love you [5] come with me when I go back on Saturday, if you're free. I'll buy you lunch afterwards!\n\nThanks,\nMarcia"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0008-1",
+				"stem": "",
+				"choices": [
+					"told",
+					"said",
+					"asked"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“The seller told me that …”: tell is followed by the person (me); say is used without the person (he said that …).",
+					"de": "„The seller told me that …“: Nach tell steht die Person (me); say steht ohne Person (he said that …).",
+					"hr": "„The seller told me that …“: nakon tell dolazi osoba (me); say se koristi bez osobe (he said that …)."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-reported-statements"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0008-2",
+				"stem": "",
+				"choices": [
+					"that",
+					"if",
+					"what"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“I asked him if the car had ever been …”: a reported yes/no question uses if or whether.",
+					"de": "„I asked him if the car had ever been …“: Eine wiedergegebene Ja/Nein-Frage steht mit if oder whether.",
+					"hr": "„I asked him if the car had ever been …“: prenesena da/ne pitanja uvode se s if ili whether."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-reported-questions"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0008-3",
+				"stem": "",
+				"choices": [
+					"have",
+					"has",
+					"had"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“it must have hit something”: a sure guess about the past is must have + past participle.",
+					"de": "„it must have hit something“: Eine sichere Vermutung über die Vergangenheit ist must have + Partizip.",
+					"hr": "„it must have hit something“: sigurna pretpostavka o prošlosti glasi must have + particip."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-modals-past"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0008-4",
+				"stem": "",
+				"choices": [
+					"what should I check",
+					"what do I should check",
+					"what I should check"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Could you tell me what I should check”: in an indirect question the subject comes before the verb, as in a normal statement.",
+					"de": "„Could you tell me what I should check“: In einer indirekten Frage steht das Subjekt vor dem Verb wie in einem Aussagesatz.",
+					"hr": "„Could you tell me what I should check“: u neizravnom pitanju subjekt stoji ispred glagola kao u izjavnoj rečenici."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-indirect-questions"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0008-5",
+				"stem": "",
+				"choices": [
+					"to",
+					"for",
+					"that"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“I'd love you to come”: would love + object + to + base form.",
+					"de": "„I'd love you to come“: would love + Objekt + to + Grundform.",
+					"hr": "„I'd love you to come“: would love + objekt + to + osnovni oblik."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-verb-object-to"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0009",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Sunday 8 March\n\nMy first week of night shifts is over! I'm a nurse at the Royal Infirmary in Edinburgh, and before this week I'd only ever worked during the day. I'm still not used to [1] in the afternoon, so I've bought thick curtains for my bedroom. [2] the nights are long, the time goes quickly when the ward is busy. On Wednesday an elderly patient asked me [3] I ever got any sleep, which made me smile. The hardest thing is food: I'm never sure whether to have breakfast or dinner at seven in the morning. My colleague Adaeze says I'll soon get used to it. Next week I'm back on days, but by the end of the month I [4] twelve night shifts in all. I just wish the hospital café [5] open at night – I'd love a proper cup of coffee at 3 a.m."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0009-1",
+				"stem": "",
+				"choices": [
+					"sleep",
+					"slept",
+					"sleeping"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“I'm not used to sleeping”: after “be used to” comes a noun or the -ing form, because “to” is a preposition here.",
+					"de": "„I'm not used to sleeping“: Nach „be used to“ folgt ein Nomen oder die -ing-Form, weil „to“ hier eine Präposition ist.",
+					"hr": "„I'm not used to sleeping“: nakon „be used to“ dolazi imenica ili -ing oblik jer je „to“ ovdje prijedlog."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-be-used-to"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0009-2",
+				"stem": "",
+				"choices": [
+					"However",
+					"Despite",
+					"Although"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Although the nights are long, …”: although is followed by a clause (subject + verb). “Despite” needs a noun, and “However” cannot join two clauses.",
+					"de": "„Although the nights are long, …“: Auf although folgt ein Satz (Subjekt + Verb). „Despite“ braucht ein Nomen, und „However“ kann keine zwei Sätze verbinden.",
+					"hr": "„Although the nights are long, …“: nakon although dolazi rečenica (subjekt + glagol). „Despite“ traži imenicu, a „However“ ne može povezati dvije surečenice."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-contrast"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0009-3",
+				"stem": "",
+				"choices": [
+					"whether",
+					"that",
+					"what"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“asked me whether I ever got any sleep”: a reported yes/no question uses whether or if.",
+					"de": "„asked me whether I ever got any sleep“: Eine wiedergegebene Ja/Nein-Frage steht mit whether oder if.",
+					"hr": "„asked me whether I ever got any sleep“: prenesena da/ne pitanja uvode se s whether ili if."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-reported-questions"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0009-4",
+				"stem": "",
+				"choices": [
+					"will having done",
+					"have done",
+					"will have done"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“by the end of the month I will have done”: the future perfect (will have + past participle) says what will be finished by a time in the future.",
+					"de": "„by the end of the month I will have done“: Das Future Perfect (will have + Partizip) sagt, was bis zu einem Zeitpunkt in der Zukunft erledigt sein wird.",
+					"hr": "„by the end of the month I will have done“: future perfect (will have + particip) kaže što će biti gotovo do nekog trenutka u budućnosti."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-future-forms"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0009-5",
+				"stem": "",
+				"choices": [
+					"is",
+					"were",
+					"has been"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“I wish the café were open”: a wish about the present takes a past form (were or was) after wish.",
+					"de": "„I wish the café were open“: Ein Wunsch über die Gegenwart steht nach wish in einer Vergangenheitsform (were oder was).",
+					"hr": "„I wish the café were open“: želja o sadašnjosti nakon wish stoji u obliku prošlog vremena (were ili was)."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-wish"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0010",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Ewan,\n\nWe're halfway along Hadrian's Wall now, and my legs are tired but happy! We started in Newcastle on Saturday, and we've walked about sixty kilometres so far. Every night we stay in a different guest house, and our big bags [1] to the next one by a local company, so we only carry small rucksacks. Yesterday was a bit of a disaster, though. We set off late because Gemma couldn't find her boots. By the time we reached the village, the only pub [2] stopped serving food. If we [3] earlier, we would have had a hot meal! We'd also run [4] water, so it was a long, thirsty evening. Today the sun is shining and the views are fantastic. How's your new flat? It [5] be nice to have a garden at last! Send me some photos.\n\nSpeak soon,\nIsla"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0010-1",
+				"stem": "",
+				"choices": [
+					"are taken",
+					"take",
+					"are taking"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“our big bags are taken … by a local company”: the bags do not do the action, so the present simple passive (are + past participle) is needed.",
+					"de": "„our big bags are taken … by a local company“: Die Taschen tun nichts selbst, deshalb braucht man das Passiv im Present Simple (are + Partizip).",
+					"hr": "„our big bags are taken … by a local company“: torbe same ne vrše radnju, zato treba pasiv u present simpleu (are + particip)."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-passive"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0010-2",
+				"stem": "",
+				"choices": [
+					"had",
+					"has",
+					"was"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“the only pub had stopped serving food”: this happened before they reached the village, so the past perfect is used.",
+					"de": "„the only pub had stopped serving food“: Das geschah, bevor sie das Dorf erreichten, deshalb steht das Past Perfect.",
+					"hr": "„the only pub had stopped serving food“: to se dogodilo prije nego što su stigli u selo, zato se koristi past perfect."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-past-perfect"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0010-3",
+				"stem": "",
+				"choices": [
+					"left",
+					"would leave",
+					"had left"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“If we had left earlier, we would have had a hot meal”: an unreal past takes if + past perfect.",
+					"de": "„If we had left earlier, we would have had a hot meal“: Eine nicht reale Vergangenheit hat if + Past Perfect.",
+					"hr": "„If we had left earlier, we would have had a hot meal“: nestvarna prošlost ima if + past perfect."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-third-conditional"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0010-4",
+				"stem": "",
+				"choices": [
+					"out of",
+					"out",
+					"off"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“We'd run out of water”: the phrasal verb run out of + object means that nothing is left.",
+					"de": "„We'd run out of water“: Das Phrasal Verb run out of + Objekt bedeutet, dass nichts mehr übrig ist.",
+					"hr": "„We'd run out of water“: frazni glagol run out of + objekt znači da ništa više nije ostalo."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-phrasal-verbs"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0010-5",
+				"stem": "",
+				"choices": [
+					"need",
+					"must",
+					"has"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“It must be nice”: must + base form shows that you are sure something is true. “need be” and “has be” are not correct.",
+					"de": "„It must be nice“: must + Grundform zeigt, dass man sich sicher ist. „need be“ und „has be“ sind nicht korrekt.",
+					"hr": "„It must be nice“: must + osnovni oblik pokazuje da smo sigurni da je nešto istina. „need be“ i „has be“ nisu točni."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-deduction-present"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0011",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Zainab,\n\nYou know I always fall asleep on trains, [1]? Well, on Monday it finally caused a problem. I woke up just as the train from Leeds stopped at York and jumped off in a hurry. I'd walked halfway to the office before I realised my laptop bag was still on the seat. I phoned the station straight away. A very kind woman said that the bag [2] found by a cleaner and taken to lost property in Scarborough, at the end of the line. She [3] me I could collect it the next day. So yesterday I [4] take a day off work and travel to the seaside! At least the weather was lovely. Next time I'll set an alarm on my phone. I really wish I [5] fallen asleep!\n\nSee you on Friday,\nNkechi"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0011-1",
+				"stem": "",
+				"choices": [
+					"do you",
+					"aren't you",
+					"don't you"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“You know …, don't you?”: a positive sentence with the present simple takes a negative tag with do: “don't you”.",
+					"de": "„You know …, don't you?“: Ein bejahter Satz im Present Simple bekommt ein verneintes Frageanhängsel mit do: „don't you“.",
+					"hr": "„You know …, don't you?“: potvrdna rečenica u present simpleu dobiva niječni upitni dodatak s do: „don't you“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-question-tags"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0011-2",
+				"stem": "",
+				"choices": [
+					"had been",
+					"had",
+					"had being"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“the bag had been found by a cleaner”: the bag did not find anything, so the past perfect passive (had been + past participle) is needed.",
+					"de": "„the bag had been found by a cleaner“: Die Tasche hat nichts gefunden, deshalb braucht man das Passiv im Past Perfect (had been + Partizip).",
+					"hr": "„the bag had been found by a cleaner“: torba nije ništa pronašla, zato treba pasiv u past perfectu (had been + particip)."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-passive-forms"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0011-3",
+				"stem": "",
+				"choices": [
+					"said",
+					"asked",
+					"told"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“She told me I could …”: tell is followed by the person; “said me” is wrong, and “asked” is used for questions.",
+					"de": "„She told me I could …“: Nach tell steht die Person; „said me“ ist falsch, und „asked“ steht bei Fragen.",
+					"hr": "„She told me I could …“: nakon tell dolazi osoba; „said me“ nije točno, a „asked“ se koristi za pitanja."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-reported-statements"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0011-4",
+				"stem": "",
+				"choices": [
+					"must",
+					"had to",
+					"have to"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“yesterday I had to take a day off”: must has no past form, so the past of must and have to is “had to”.",
+					"de": "„yesterday I had to take a day off“: must hat keine Vergangenheitsform, deshalb ist die Vergangenheit von must und have to „had to“.",
+					"hr": "„yesterday I had to take a day off“: must nema oblik prošlog vremena, zato je prošlo vrijeme od must i have to „had to“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-must-have-to"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0011-5",
+				"stem": "",
+				"choices": [
+					"hadn't",
+					"didn't",
+					"wouldn't"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“I wish I hadn't fallen asleep”: regret about the past takes wish + past perfect.",
+					"de": "„I wish I hadn't fallen asleep“: Bedauern über die Vergangenheit steht mit wish + Past Perfect.",
+					"hr": "„I wish I hadn't fallen asleep“: žaljenje zbog prošlosti izražava se s wish + past perfect."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-wish"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0012",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "My first half marathon\n\nTwo years ago I couldn't even run for a bus. Last Sunday I finished the Cardiff Half Marathon! I [1] for this race since March, mostly early in the morning along the River Taff. Training wasn't easy, [2] I had a lot of help from my running club. It was [3] great day: thousands of people stood along the streets, shouting our names and handing out sweets. At about mile ten I felt so tired that I wanted to give up, but then a man dressed as a banana ran past me, and I couldn't help [4]. That gave me new energy, and I crossed the finish line after 2 hours and 14 minutes. Now my legs need a long rest, but I'm already looking forward to [5] it again next year."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0012-1",
+				"stem": "",
+				"choices": [
+					"have been trained",
+					"was training",
+					"had been training"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“I had been training since March”: the training went on until the race, a time in the past, so had been + -ing is used. “was training since” is not possible.",
+					"de": "„I had been training since March“: Das Training dauerte bis zum Lauf, einem Zeitpunkt in der Vergangenheit, deshalb steht had been + -ing. „was training since“ ist nicht möglich.",
+					"hr": "„I had been training since March“: trening je trajao do utrke, trenutka u prošlosti, zato se koristi had been + -ing. „was training since“ nije moguće."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-past-perfect"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0012-2",
+				"stem": "",
+				"choices": [
+					"but",
+					"despite",
+					"even"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Training wasn't easy, but I had a lot of help”: but joins two contrasting clauses. “despite” needs a noun, and “even” cannot join clauses.",
+					"de": "„Training wasn't easy, but I had a lot of help“: but verbindet zwei gegensätzliche Sätze. „despite“ braucht ein Nomen, und „even“ kann keine Sätze verbinden.",
+					"hr": "„Training wasn't easy, but I had a lot of help“: but povezuje dvije suprotne surečenice. „despite“ traži imenicu, a „even“ ne može povezivati surečenice."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-contrast"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0012-3",
+				"stem": "",
+				"choices": [
+					"so",
+					"such a",
+					"such"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“such a great day”: such a + adjective + singular countable noun.",
+					"de": "„such a great day“: such a + Adjektiv + zählbares Nomen im Singular.",
+					"hr": "„such a great day“: such a + pridjev + brojiva imenica u jednini."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-so-such"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0012-4",
+				"stem": "",
+				"choices": [
+					"laugh",
+					"laughing",
+					"to laugh"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“I couldn't help laughing”: the expression can't help is followed by the -ing form.",
+					"de": "„I couldn't help laughing“: Nach dem Ausdruck can't help steht die -ing-Form.",
+					"hr": "„I couldn't help laughing“: nakon izraza can't help dolazi -ing oblik."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-gerund-subject"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0012-5",
+				"stem": "",
+				"choices": [
+					"running",
+					"run",
+					"ran"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“looking forward to running”: in look forward to, “to” is a preposition, so the -ing form follows.",
+					"de": "„looking forward to running“: In look forward to ist „to“ eine Präposition, deshalb folgt die -ing-Form.",
+					"hr": "„looking forward to running“: u look forward to riječ „to“ je prijedlog, zato slijedi -ing oblik."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-phrasal-verbs"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0013",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Chiamaka,\n\nIt's been far too long! How's life in Lagos? I'm still in Bristol, but a lot has changed here. I [1] at a different school since September – I teach music to teenagers now, and I love it. I'm also doing an evening course in sound engineering. It finishes in July, so by the summer I [2] my certificate. My brother Kwame has just moved in with me. He's very tidy, [3] makes a nice change after living with you! (Only joking.) Do you remember our old flat on Gloucester Road? The landlord has [4] the whole outside painted bright green – you should see it. In your last email you said you were tired of the rain. Well, so [5] I – it has rained here every single day this month! Write soon and tell me all your news.\n\nLove,\nAbena"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0013-1",
+				"stem": "",
+				"choices": [
+					"have been working",
+					"am working",
+					"worked"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“I have been working … since September”: an action that started in the past and continues now takes the present perfect continuous with since.",
+					"de": "„I have been working … since September“: Eine Handlung, die in der Vergangenheit begann und noch andauert, steht mit since im Present Perfect Continuous.",
+					"hr": "„I have been working … since September“: radnja koja je počela u prošlosti i traje do sada stoji sa since u present perfect continuousu."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-perfect-continuous"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0013-2",
+				"stem": "",
+				"choices": [
+					"will have get",
+					"have got",
+					"will have got"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“by the summer I will have got my certificate”: the future perfect (will have + past participle) with by + a time in the future.",
+					"de": "„by the summer I will have got my certificate“: das Future Perfect (will have + Partizip) mit by + Zeitpunkt in der Zukunft.",
+					"hr": "„by the summer I will have got my certificate“: future perfect (will have + particip) uz by + trenutak u budućnosti."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-future-forms"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0013-3",
+				"stem": "",
+				"choices": [
+					"what",
+					"who",
+					"which"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“He's very tidy, which makes a nice change”: after a comma, “which” can refer to the whole idea before it. “what” cannot be used like this.",
+					"de": "„He's very tidy, which makes a nice change“: Nach einem Komma kann sich „which“ auf den ganzen vorigen Satz beziehen. „what“ geht so nicht.",
+					"hr": "„He's very tidy, which makes a nice change“: nakon zareza „which“ se može odnositi na cijelu prethodnu misao. „what“ se tako ne koristi."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-relative-non-defining"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0013-4",
+				"stem": "",
+				"choices": [
+					"had",
+					"made",
+					"let"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“The landlord has had the whole outside painted”: have + object + past participle means that he paid somebody to do it.",
+					"de": "„The landlord has had the whole outside painted“: have + Objekt + Partizip bedeutet, dass er jemanden dafür bezahlt hat.",
+					"hr": "„The landlord has had the whole outside painted“: have + objekt + particip znači da je nekome platio da to napravi."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-have-done"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0013-5",
+				"stem": "",
+				"choices": [
+					"do",
+					"am",
+					"have"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“you were tired of the rain … so am I”: so + auxiliary + subject; “be tired” uses be, so the answer is “am”.",
+					"de": "„you were tired of the rain … so am I“: so + Hilfsverb + Subjekt; „be tired“ hat das Verb be, deshalb „am“.",
+					"hr": "„you were tired of the rain … so am I“: so + pomoćni glagol + subjekt; „be tired“ ima glagol be, zato „am“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-so-neither"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0014",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Saturday 20 June\n\nMum and Dad finally moved into their new bungalow in Cromer today. They'd lived in the same house in Luton for forty years, so there was a lot to sort out. In the attic we found boxes of old records, and Dad said he couldn't remember [1] most of them. Last week about thirty boxes of books, clothes and toys [2] to charity shops. Dad wanted to keep all the records, of course. In the end Mum agreed he could keep them [3] he gave away the ones he never played. The removal van arrived at eight, and by six o'clock everything [4] unpacked except the kitchen things. The new place is much smaller, but it's only five minutes from the beach. Mum says she's looking forward to [5] along the sea front every morning, and Dad has already found a record shop in the town centre."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0014-1",
+				"stem": "",
+				"choices": [
+					"buy",
+					"buying",
+					"bought"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“he couldn't remember buying most of them”: remember + -ing is used for a memory of something you did in the past.",
+					"de": "„he couldn't remember buying most of them“: remember + -ing steht für die Erinnerung an etwas, das man früher getan hat.",
+					"hr": "„he couldn't remember buying most of them“: remember + -ing koristi se za sjećanje na nešto što smo učinili u prošlosti."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-ing-or-to-meaning"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0014-2",
+				"stem": "",
+				"choices": [
+					"gave",
+					"were giving",
+					"were given"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“boxes … were given to charity shops”: the boxes did not do the giving, so the past simple passive (were + past participle) is needed.",
+					"de": "„boxes … were given to charity shops“: Die Kisten haben nicht selbst etwas gegeben, deshalb braucht man das Passiv im Past Simple (were + Partizip).",
+					"hr": "„boxes … were given to charity shops“: kutije same nisu ništa dale, zato treba pasiv u past simpleu (were + particip)."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-passive"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0014-3",
+				"stem": "",
+				"choices": [
+					"unless",
+					"as long as",
+					"in case"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“he could keep them as long as he gave away …”: as long as gives the condition. “unless” would mean “if he didn't”, and “in case” means “to be safe”.",
+					"de": "„he could keep them as long as he gave away …“: as long as nennt die Bedingung. „unless“ hieße „wenn er nicht …“, und „in case“ bedeutet „für den Fall, dass“.",
+					"hr": "„he could keep them as long as he gave away …“: as long as izražava uvjet. „unless“ bi značilo „ako ne bi“, a „in case“ znači „za svaki slučaj“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-zero-conditional-unless"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0014-4",
+				"stem": "",
+				"choices": [
+					"has been",
+					"was being",
+					"had been"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“by six o'clock everything had been unpacked”: by + a past time takes the past perfect, here in the passive (had been + past participle).",
+					"de": "„by six o'clock everything had been unpacked“: by + ein Zeitpunkt in der Vergangenheit verlangt das Past Perfect, hier im Passiv (had been + Partizip).",
+					"hr": "„by six o'clock everything had been unpacked“: by + trenutak u prošlosti traži past perfect, ovdje u pasivu (had been + particip)."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-passive-forms"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0014-5",
+				"stem": "",
+				"choices": [
+					"walk",
+					"walking",
+					"walked"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“looking forward to walking”: “to” in look forward to is a preposition, so the -ing form follows.",
+					"de": "„looking forward to walking“: „to“ in look forward to ist eine Präposition, deshalb folgt die -ing-Form.",
+					"hr": "„looking forward to walking“: „to“ u look forward to je prijedlog, zato slijedi -ing oblik."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-phrasal-verbs"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0015",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi everyone,\n\nMy name's Gráinne, and I'm your newest member. I grew up in Cork, but I moved to Belfast in the summer because of my husband's job. Back in Cork I [1] a member of a book club for nearly ten years, so I really missed it when I left. A neighbour, [2] daughter goes to the same school as my son, told me about your group. I read almost anything, [3] I'm not a big fan of science fiction. At the moment I'm reading a novel set on [4] Isle of Mull, and it's so good that I keep reading until two in the morning. I know you meet on the first Thursday of the month, but could someone tell me [5]? I haven't been able to find it on the website.\n\nLooking forward to meeting you all,\nGráinne"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0015-1",
+				"stem": "",
+				"choices": [
+					"had been",
+					"have being",
+					"was been"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“I had been a member … for nearly ten years”: this was true for a long time before she moved, so the past perfect is used.",
+					"de": "„I had been a member … for nearly ten years“: Das galt lange vor ihrem Umzug, deshalb steht das Past Perfect.",
+					"hr": "„I had been a member … for nearly ten years“: to je dugo vrijedilo prije njezina preseljenja, zato se koristi past perfect."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-past-perfect"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0015-2",
+				"stem": "",
+				"choices": [
+					"who",
+					"which",
+					"whose"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“A neighbour, whose daughter goes to …”: the daughter belongs to the neighbour, so the possessive “whose” is needed.",
+					"de": "„A neighbour, whose daughter goes to …“: Die Tochter gehört zur Nachbarin, deshalb braucht man das besitzanzeigende „whose“.",
+					"hr": "„A neighbour, whose daughter goes to …“: kći pripada susjedi, zato treba posvojni „whose“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-relative-non-defining"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0015-3",
+				"stem": "",
+				"choices": [
+					"despite",
+					"although",
+					"however"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“I read almost anything, although I'm not a big fan …”: although is followed by a clause. “despite” needs a noun or -ing form, and “however” cannot join two clauses with a comma.",
+					"de": "„I read almost anything, although I'm not a big fan …“: Auf although folgt ein Satz. „despite“ braucht ein Nomen oder eine -ing-Form, und „however“ kann keine zwei Sätze mit Komma verbinden.",
+					"hr": "„I read almost anything, although I'm not a big fan …“: nakon although dolazi rečenica. „despite“ traži imenicu ili -ing oblik, a „however“ ne može zarezom povezati dvije surečenice."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-contrast"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0015-4",
+				"stem": "",
+				"choices": [
+					"a",
+					"an",
+					"the"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“the Isle of Mull”: names with “of”, like “the Isle of Skye” or “the Isle of Wight”, take “the”.",
+					"de": "„the Isle of Mull“: Namen mit „of“ wie „the Isle of Skye“ oder „the Isle of Wight“ stehen mit „the“.",
+					"hr": "„the Isle of Mull“: imena s „of“, kao „the Isle of Skye“ ili „the Isle of Wight“, stoje uz „the“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-articles"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0015-5",
+				"stem": "",
+				"choices": [
+					"where the meetings are",
+					"where are the meetings",
+					"where do the meetings are"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“could someone tell me where the meetings are?”: in an indirect question the subject comes before the verb, without do.",
+					"de": "„could someone tell me where the meetings are?“: In einer indirekten Frage steht das Subjekt vor dem Verb, ohne do.",
+					"hr": "„could someone tell me where the meetings are?“: u neizravnom pitanju subjekt stoji ispred glagola, bez do."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-indirect-questions"
+				}
+			}
+		]
+	},
+	{
+		"id": "b1-text-grammar-0016",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Rohan,\n\nGuess what? I was on a TV quiz show last week! It's called Brain Train, and it's filmed in a studio in Salford. Before the show, a producer asked me [1] I had ever been on television before. Then she explained that I [2] to look at the cameras – only at the host. The host was really friendly. He [3] that he'd been to my home town, Bolton, many times as a child. I answered eight questions correctly, but I got the last one wrong. I said the Eiffel Tower [4] in 1899, but the right answer was 1889. If I'd got it right, I [5] won £2,000! Still, I went home with a toaster with the show's name on it. The programme is on TV on Friday 11 December at seven o'clock – I hope you'll watch it!\n\nBest wishes,\nHelen"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "b1-text-grammar-0016-1",
+				"stem": "",
+				"choices": [
+					"that",
+					"whether",
+					"what"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“asked me whether I had ever been …”: a reported yes/no question uses whether or if.",
+					"de": "„asked me whether I had ever been …“: Eine wiedergegebene Ja/Nein-Frage steht mit whether oder if.",
+					"hr": "„asked me whether I had ever been …“: prenesena da/ne pitanja uvode se s whether ili if."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-reported-questions"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0016-2",
+				"stem": "",
+				"choices": [
+					"wasn't allowed",
+					"didn't allow",
+					"not allowed"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“I wasn't allowed to look”: the passive be allowed to + base form says what you may or may not do. “I didn't allow” would mean that she did not let somebody else do it.",
+					"de": "„I wasn't allowed to look“: Das Passiv be allowed to + Grundform sagt, was man (nicht) darf. „I didn't allow“ hieße, dass sie es jemand anderem nicht erlaubt hat.",
+					"hr": "„I wasn't allowed to look“: pasiv be allowed to + osnovni oblik kaže što se (ne) smije. „I didn't allow“ značilo bi da ona nekome drugome to nije dopustila."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-verb-object-to"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0016-3",
+				"stem": "",
+				"choices": [
+					"said",
+					"told",
+					"asked"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“He said that he'd been …”: say is used without a person after it; “told” needs a person (told me that …).",
+					"de": "„He said that he'd been …“: Nach say steht keine Person; „told“ braucht eine Person (told me that …).",
+					"hr": "„He said that he'd been …“: nakon say ne dolazi osoba; „told“ traži osobu (told me that …)."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-reported-statements"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0016-4",
+				"stem": "",
+				"choices": [
+					"built",
+					"was built",
+					"has built"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“the Eiffel Tower was built in 1899”: the tower did not build anything, so the past simple passive is needed.",
+					"de": "„the Eiffel Tower was built in 1899“: Der Turm hat nichts gebaut, deshalb braucht man das Passiv im Past Simple.",
+					"hr": "„the Eiffel Tower was built in 1899“: toranj nije ništa izgradio, zato treba pasiv u past simpleu."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-passive"
+				}
+			},
+			{
+				"id": "b1-text-grammar-0016-5",
+				"stem": "",
+				"choices": [
+					"would",
+					"will have",
+					"would have"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“If I'd got it right, I would have won”: an unreal past takes if + past perfect and would have + past participle.",
+					"de": "„If I'd got it right, I would have won“: Eine nicht reale Vergangenheit hat if + Past Perfect und would have + Partizip.",
+					"hr": "„If I'd got it right, I would have won“: nestvarna prošlost ima if + past perfect i would have + particip."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:b1-third-conditional"
+				}
+			}
+		]
+	}
+]

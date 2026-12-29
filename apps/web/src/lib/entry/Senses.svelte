@@ -3,7 +3,7 @@
 	import { tick } from 'svelte';
 	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import { languageName } from '#lib/i18n/format.ts';
-	import { glossLang } from '#lib/i18n/lang.ts';
+	import { glossLang, studyLang } from '#lib/i18n/lang.ts';
 	import { hiddenDictionaries } from '#lib/workspace/dictionaryVisibility.ts';
 	import { licenseUrl } from '#lib/sources/licenses.ts';
 	import { useSession } from '#lib/context/context.ts';
@@ -11,6 +11,8 @@
 	import { meaningLanguageOf, entrySenses as ownView, orderByDictionary } from '#lib/workspace/dictionaryPrefs.ts';
 	import { entrySenses, markLabel, pageGroups, scopeLabelKey, senseGlossLanguage } from './entrySenses';
 	import { glossVariety } from './glossVariety';
+	import { measureNote, shownGloss } from './cedictGloss';
+	import { dialectLabels } from './dialect';
 	import { parseSenseRich, richGlossesFor } from './richGloss';
 	import { tagTitle } from './richView';
 	import RichGloss from './RichGloss.svelte';
@@ -102,6 +104,8 @@
 					{#each group.units as unit, u (u)}
 						{@const rich = richGlossesFor(unit.of, unit.glosses)}
 						{@const extra = parseSenseRich(unit.of.rich)}
+						<!-- A meaning of a dialect (#1041, JMdict's "dial:ksb"): a label such as "Kansai dialect". -->
+						{@const dialects = dialectLabels(unit.of.tags)}
 						{#each unit.glosses as gloss, index (index)}
 							{@const tree = rich[index]}
 							<!-- A sense of Brazil (#745): its leading note's Brazil is a label in the interface language. -->
@@ -119,7 +123,12 @@
 													: 'entry.corrections.server'
 											)}
 										</Tag>
-									</span>{/if}{#if variety?.brazil}<span class="mark" lang={getLanguage()}>
+									</span>{/if}{#each dialects as dialect (dialect)}<span
+										class="mark"
+										lang={getLanguage()}
+									>
+										<Tag>{dialect}</Tag>
+									</span>{/each}{#if variety?.brazil}<span class="mark" lang={getLanguage()}>
 										<Tag>{t('entry.word.variety.brazil')}</Tag>
 									</span>{/if}{#if unit.of.pos.length > 0}<span
 										class="pos"
@@ -128,7 +137,13 @@
 										{unit.of.pos.join(', ')}
 									</span>{/if}{#if tree}<span class="rich">
 										<RichGloss nodes={tree} dictionaryId={group.dictionaryId} />
-									</span>{:else}{variety?.text ?? gloss}{/if}
+									</span>{:else}{@const measures = measureNote(gloss)}{#if measures}<span
+											class="measures"
+											lang={getLanguage()}
+										>
+											{t('practice.measureWords.title')}:
+											<span lang={studyLang('zh')}>{measures.join(' · ')}</span>
+										</span>{:else}{shownGloss(variety?.text ?? gloss)}{/if}{/if}
 								{#if index === 0 && unit.firstOfSense}<RichInfo
 										info={extra.info}
 										lang={session.workspaces.current?.language}
@@ -183,6 +198,9 @@
 		gap: var(--space-4);
 	}
 
+	.measures {
+		color: var(--readable-muted);
+	}
 	.glosses {
 		margin: 0;
 		padding-inline-start: 1.4em;

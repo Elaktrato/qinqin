@@ -1,6 +1,5 @@
 {
 	"weekly.badge.allVacation": "일주일 내내 휴가",
-	"weekly.badge.inProgress": "진행 중",
 	"weekly.coach.days": "{count, plural, other {다음 주에는 #일 학습을 목표로 해 보세요(이번 주: {active}일).}}",
 	"weekly.coach.daysEvery": "매일 꾸준히 학습해 보세요.",
 	"weekly.coach.intro": "이번 주를 바탕으로 한 계획이에요. 학습 속도, 거머리 카드, 오답 노트, 일기를 살펴봐요.",

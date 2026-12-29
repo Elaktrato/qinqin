@@ -8,7 +8,7 @@
 	import type { SourceInfo } from '#lib/api/types.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { languageLabel } from '#lib/languages/index.ts';
-	import { IconButton, Row, SectionHeading, StateNote } from '#lib/ui/index.ts';
+	import { PageHead, Row, SectionHeading, StateNote } from '#lib/ui/index.ts';
 	import ImportPanel from './ImportPanel.svelte';
 	import { apiErrorMessage } from './errors';
 	import { FEEDS_HREF, LIBRARY_HREF, VIDEO_HREF, sourceTabHref } from './route';
@@ -40,10 +40,7 @@
 </script>
 
 <div class="page-body import-view">
-	<div class="top">
-		<IconButton icon="back" label={t('reader.sources.back')} href={LIBRARY_HREF} />
-		<h1>{t('reader.import.heading')}</h1>
-	</div>
+	<PageHead title={t('reader.import.heading')} back={LIBRARY_HREF} backLabel={t('reader.sources.back')} />
 
 	{#if workspace}
 		<section aria-labelledby="own-heading">
@@ -92,18 +89,6 @@
 </div>
 
 <style>
-	.top {
-		display: flex;
-		align-items: center;
-		gap: var(--space-2);
-		margin-inline-start: calc(-1 * var(--space-2));
-	}
-
-	.top h1 {
-		margin: 0;
-		min-width: 0;
-	}
-
 	section {
 		margin-top: var(--space-6);
 	}

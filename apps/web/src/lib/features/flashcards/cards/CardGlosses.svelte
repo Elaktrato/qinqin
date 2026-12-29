@@ -6,7 +6,9 @@
 	// they carry their mark when shown. A Yomitan gloss shows its structured content, as in the popup (RichGloss).
 	// Uses FaceAnswer's .fa-glosses and .fa-source.
 	import { tick } from 'svelte';
-	import { t } from '#lib/i18n/index.ts';
+	import { getLanguage, t } from '#lib/i18n/index.ts';
+	import { measureNote, shownGloss } from '#lib/entry/cedictGloss.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
 	import { Tag } from '#lib/ui/index.ts';
 	import { foldedMark, markLabel } from '#lib/entry/entrySenses.ts';
 	import RichGloss from '#lib/entry/RichGloss.svelte';
@@ -42,7 +44,13 @@
 								<Tag>{markLabel(gloss.mark)}</Tag>
 							</span>{/if}{#if gloss.rich}<span class="rich">
 								<RichGloss nodes={gloss.rich} dictionaryId={gloss.dictionaryId ?? 0} />
-							</span>{:else}{gloss.text}{/if}
+							</span>{:else}{@const measures = measureNote(gloss.text)}{#if measures}<span
+									class="measures"
+									lang={getLanguage()}
+								>
+									{t('practice.measureWords.title')}:
+									<span lang={studyLang('zh')}>{measures.join(' · ')}</span>
+								</span>{:else}{shownGloss(gloss.text)}{/if}{/if}
 					</li>
 				{/each}
 			</ol>
@@ -65,6 +73,10 @@
 	.dictionary {
 		display: grid;
 		gap: var(--space-1);
+	}
+	.measures {
+		color: var(--readable-muted);
+		font-size: var(--font-size-s);
 	}
 	.mark {
 		margin-inline-end: var(--space-1);

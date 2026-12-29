@@ -214,7 +214,7 @@
 
 	{#snippet footer()}
 		{#if lost}
-			<Button variant="primary" wide onclick={reloadPage}>{t('app.setup.server.reload')}</Button>
+			<Button variant="primary" wide onclick={() => reloadPage()}>{t('app.setup.server.reload')}</Button>
 		{:else if !running}
 			<Button variant="primary" wide {busy} disabled={languages.length === 0} onclick={install}>
 				{t('app.setup.server.install')}

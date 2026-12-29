@@ -1,6 +1,5 @@
 {
 	"weekly.badge.allVacation": "On vacation all week",
-	"weekly.badge.inProgress": "In progress",
 	"weekly.coach.days": "{count, plural, one {Aim for # study day next week (this week: {active}).} other {Aim for # study days next week (this week: {active}).}}",
 	"weekly.coach.daysEvery": "Keep studying every day.",
 	"weekly.coach.intro": "A plan from your week: your pace, leeches, mistake notebook and journal.",

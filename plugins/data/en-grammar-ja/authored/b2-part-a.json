@@ -1,0 +1,1392 @@
+{
+  "level": {
+    "id": "b2"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "混合仮定法",
+      "lesson": {
+        "id": "b2-mixed-conditionals",
+        "level": "b2",
+        "title": "混合仮定法：If I had studied, I would be...",
+        "summary": "混合仮定法では、条件と結果が別々の時のことを表します。過去の条件と現在の結果、または今も変わらない条件と過去の結果を組み合わせます。それぞれの節の形は、その節が表す時で決まります。",
+        "pattern": [
+          "If + 過去完了形、would + 動詞の原形：If I had taken the job, I would live in London now.",
+          "If + 過去形、would have + 過去分詞：If I spoke French, I would have applied.",
+          "改まった言い方：If you were to / If you should + 動詞の原形：If you should need help, call me."
+        ],
+        "body": [
+          "現在の事実に反する第2条件文（仮定法過去）と、過去の事実に反する第3条件文（仮定法過去完了）は、もう学びましたね。If I had more money, I would buy a car（もっとお金があれば、車を買うでしょう）は現在の話、If I had left earlier, I would have caught the train（もっと早く出ていれば、電車に間に合ったでしょう）は過去の話です。けれども実際には、条件と結果が別々の時に属することがよくあります。そのときは二つの型を混ぜて、それぞれの節にその節の時に合った形を使います。これをmixed conditionals（混合仮定法）と呼びます。",
+          "いちばんよくあるのは、過去の条件と、今も続いている結果の組み合わせです：If I had studied medicine, I would be a doctor now（医学を勉強していたら、今ごろ医者になっているでしょう）。勉強は過去のことなので、if節は過去完了形（had + 過去分詞）です。結果は今のことなので、主節はwould + 動詞の原形です。now（今）やtoday（今日）のような語があれば、主節が現在の話だとわかります。逆の組み合わせは、いつでも当てはまる条件（当時も今も）と過去の結果です：If I spoke French, I would have applied for the job（フランス語が話せたら、その仕事に応募していたでしょう）。フランス語が話せないのは当時も今も同じなので、if節は過去形、主節はwould have + 過去分詞です。",
+          "日本語の「～していたら」「～だろう」は、形だけでは現在の話か過去の話かがはっきりしないことがあります。英語では、節ごとに時に合った形をはっきり選びます。よくある間違いが二つあります。一つ目は、条件を表すif節にwouldを使わないことです：If I would have knownではなく、If I had known（知っていたら）です。ifの後のwouldは特別な場合だけで、If you would follow me（こちらへどうぞ）のような丁寧な依頼や、If it would help, I can stay longer（そのほうが助かるなら、もう少し残れます）のように結果を表す場合です。二つ目は、would have + 過去分詞をnowと一緒に使わないことです：If I had saved money, I would be rich now（貯金していたら、今ごろお金持ちになっているでしょう）と言い、I would have been rich nowとは言いません。",
+          "改まった英語では、if節にwere toやshouldも使います。If you were to lose your passport, what would you do?（仮にパスポートをなくしたら、どうしますか？）は、ある可能性をあえて仮定の話にします。If you should have any questions（万一ご質問がございましたら）は、条件を控えめで丁寧にします。日本語の「万一」「もし～のようでしたら」に近い感じで、後には依頼や命令文がよく続きます。手紙や公的な文書でよく見かける形なので、まずは見て意味がわかるようにしましょう。"
+        ],
+        "examples": [
+          {
+            "id": "b2-mixed-conditionals-1",
+            "text": "If I had studied medicine, I would be a doctor now.",
+            "translation": "医学を勉強していたら、今ごろ医者になっているでしょう。",
+            "focus": "would be",
+            "distractors": [
+              "will be",
+              "had been",
+              "am"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-mixed-conditionals-2",
+            "text": "If she weren't so shy, she would have spoken to him at the party last night.",
+            "translation": "彼女があんなに内気でなければ、昨夜のパーティーで彼に話しかけていたでしょう。",
+            "focus": "would have spoken",
+            "distractors": [
+              "would speak",
+              "will have spoken",
+              "had spoken"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-mixed-conditionals-3",
+            "text": "If I spoke French, I would have applied for the job in Paris.",
+            "translation": "フランス語が話せたら、パリのその仕事に応募していたでしょう。",
+            "focus": "spoke",
+            "distractors": [
+              "speak",
+              "would speak",
+              "will speak"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-mixed-conditionals-4",
+            "text": "If we had left earlier this morning, we wouldn't be stuck in this traffic now.",
+            "translation": "今朝もっと早く出発していれば、今ごろこんな渋滞にはまっていないでしょう。",
+            "focus": "had left",
+            "distractors": [
+              "left",
+              "would have left",
+              "have left"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-mixed-conditionals-5",
+            "text": "If I had won the lottery last year, I wouldn't be working here now.",
+            "translation": "去年宝くじに当たっていたら、今ごろここで働いていないでしょう。",
+            "focus": "wouldn't be working",
+            "distractors": [
+              "won't be working",
+              "wouldn't have worked",
+              "am not working"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-mixed-conditionals-6",
+            "text": "If you were to lose your passport, what would you do?",
+            "translation": "仮にパスポートをなくしたら、どうしますか？",
+            "focus": "were to",
+            "distractors": [
+              "would",
+              "will"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-mixed-conditionals-7",
+            "text": "If you should have any questions, please contact our office.",
+            "translation": "万一ご質問がございましたら、当事務所までご連絡ください。",
+            "focus": "should",
+            "distractors": [
+              "would",
+              "shall"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "if",
+          "would",
+          "should",
+          "study",
+          "apply"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Never have I seen...：倒置",
+      "lesson": {
+        "id": "b2-inversion",
+        "level": "b2",
+        "title": "強調のための倒置：Never have I seen...",
+        "summary": "never、rarely、not onlyのような否定や制限を表す副詞が文頭に来ると、語順が疑問文と同じ「助動詞 + 主語」になります。強く、改まった響きになります。ifを使わない条件文も同じ倒置を使います：Had I known...",
+        "pattern": [
+          "Never / Rarely / Seldom + 助動詞 + 主語 + 動詞：Never have I seen such a mess.",
+          "No sooner had I... than / Hardly had I... when / Not until... did I...",
+          "Had I known... / Should you need... / Were it not for...（ifを使わない条件）"
+        ],
+        "body": [
+          "英語のふつうの平叙文では、主語が動詞の前に来ます：I have never seen such a beautiful sunset（こんなに美しい夕日は見たことがありません）。never（一度も～ない）を特に強めたいときは、文頭に出すことができます。ただしそのときは、疑問文と同じように主語と助動詞を入れ替えます：Never have I seen such a beautiful sunset。この語順の入れ替えをinversion（倒置）と呼びます。強く改まった響きがあり、主に書き言葉、スピーチ、物語で使います。日常会話ではふつうI've never seen...と言います。",
+          "助動詞がない文では、疑問文と同じようにdo、does、didを使います：Rarely does she complain（彼女はめったに文句を言いません）、Not only did he forget my birthday（彼は私の誕生日を忘れただけでなく）。倒置が起きるのは、never、rarely（めったに～ない）、seldom（めったに～ない）、little（ほとんど～ない）、not only... but also（～だけでなく、～も）、under no circumstances（どんな事情があっても～ない）、only then（そのとき初めて）、not until（～して初めて）の後です。not untilでは、untilの節ではなく、その後の主節を倒置します：Not until I got home did I realise（家に帰って初めて気づきました）。決まった組み合わせを二つ覚えましょう：No sooner had we arrived than it started to rain（着いたとたんに雨が降り出しました）はthanと、Hardly had I sat down when the phone rang（座ったとたんに電話が鳴りました）はwhenと組みます。",
+          "日本語の倒置法（「見たことがありません、こんなに美しい夕日は。」）は語句を文末に回すだけですが、英語の倒置は疑問文の語順を借りるもので、しくみが違います。前に出るのは助動詞だけで、本動詞は主語の後に残ります。Never saw I such a thingは誤りで、Never did I see such a thingが正しい形です。また、yesterday（昨日）のようなふつうの副詞が文頭に来ても倒置は起きません：Yesterday I saw Tom。",
+          "had、should、wereを文頭に出すと、ifを使わずに条件を表せます。Had I known about the strike（ストライキのことを知っていたら）はIf I had known about the strikeと同じ意味です。Should you need help（万一助けが必要でしたら）はIf you should need help、Were it not for your help（あなたの助けがなかったら）はIf it were not for your helpと同じです。学校で「ifの省略」として習う形で、改まった手紙やビジネス文書によく出てきます。"
+        ],
+        "examples": [
+          {
+            "id": "b2-inversion-1",
+            "text": "Never have I seen such a beautiful sunset.",
+            "translation": "こんなに美しい夕日は見たことがありません。",
+            "focus": "have I",
+            "distractors": [
+              "I have",
+              "I did",
+              "I"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-inversion-2",
+            "text": "Rarely does she complain about her job.",
+            "translation": "彼女は自分の仕事についてめったに文句を言いません。",
+            "focus": "does she",
+            "distractors": [
+              "she does",
+              "she",
+              "is she"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-inversion-3",
+            "text": "Not only did he forget my birthday, but he also lost the present I gave him.",
+            "translation": "彼は私の誕生日を忘れただけでなく、私があげたプレゼントまでなくしてしまいました。",
+            "focus": "did he",
+            "distractors": [
+              "he",
+              "he did",
+              "has he"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-inversion-4",
+            "text": "No sooner had we arrived than it started to rain.",
+            "translation": "私たちが着いたとたんに雨が降り出しました。",
+            "focus": "had we",
+            "distractors": [
+              "we had",
+              "we",
+              "did we"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-inversion-5",
+            "text": "Hardly had I sat down when the phone rang.",
+            "translation": "座ったとたんに電話が鳴りました。",
+            "focus": "when",
+            "distractors": [
+              "than",
+              "then"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-inversion-6",
+            "text": "Under no circumstances should you open this door.",
+            "translation": "どんな事情があっても、このドアを開けてはいけません。",
+            "focus": "should you",
+            "distractors": [
+              "you should",
+              "you must",
+              "you"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-inversion-7",
+            "text": "Not until I got home did I realise I had lost my keys.",
+            "translation": "家に帰って初めて、鍵をなくしたことに気づきました。",
+            "focus": "did I realise",
+            "distractors": [
+              "I realised",
+              "I did realise",
+              "had I realise"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-inversion-8",
+            "text": "Had I known about the strike, I would have taken the train.",
+            "translation": "ストライキのことを知っていたら、電車に乗っていたでしょう。",
+            "focus": "Had I known",
+            "distractors": [
+              "I had known",
+              "Did I know",
+              "Would I know"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "never",
+          "rarely",
+          "seldom",
+          "hardly",
+          "circumstance"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "It was Tom who...：強調構文",
+      "lesson": {
+        "id": "b2-cleft-sentences",
+        "level": "b2",
+        "title": "強調構文：It was Tom who...",
+        "summary": "強調構文（cleft sentence）を使うと、文の一部を目立たせることができます：It was Tom who broke it、What I need is a holiday、All I want is some sleep。日本語の「～のは～だ」に近く、英語では文の形を組み替えて強調します。",
+        "pattern": [
+          "It is / It was + 強調する部分 + who / that...：It was Tom who broke it.",
+          "What + 主語 + 動詞 + is / was...：What I need is a holiday.",
+          "All I want is... / The reason why... / The place where..."
+        ],
+        "body": [
+          "日本語では「窓を割ったのはトムだ」のように、「～のは～だ」の形で強調したい部分を文末に置けます。英語の語順は日本語よりずっと固定されているので、文を二つに分けて強調します。これをcleft sentence（強調構文、分裂文）と呼びます。いちばん簡単な形は、学校で習う「It is ... thatの強調構文」で、it isまたはit was + 強調する部分 + whoまたはthatです：It was Tom who broke the window, not Anna（窓を割ったのはアンナではなくトムです）。人にはwhoかthat、それ以外にはthatを使います：It was in Paris that they first met（二人が初めて出会ったのはパリでした）。この形でwhichを物に使うことはまれで、in Parisのような場所や時を表す語句の後では誤りです。whatはどの場合も使えません。",
+          "二つ目の形はwhat（～すること、～もの）で始め、大事な情報を文末に置きます：What I need is a long holiday（私に必要なのは長い休暇です）。What happened was that the car broke down（何があったかというと、車が故障したんです）は、これから説明することを予告します。what節は単数の主語として扱うので、ふつうisかwasが続きます。日本語の「私に必要なのは」の「の」にあたるのがwhatです。関係代名詞のthatやwhichと混同しやすいので注意しましょう。先行詞を含む関係代名詞はwhatだけで、この位置にthatやwhichは使えません。",
+          "all（～するすべて、～だけ）も同じように使えます：All I want is some sleep（私はただ少し眠りたいだけです）。ここでall whatとは決して言いません。正しいのはAll I wantかAll that I wantです。the reason why（～する理由）やthe place where（～する場所）も、ある部分を目立たせるのに使えます：The reason why I left was the noise（私が帰った理由は騒音でした）。the reasonの後にはwhyかthatを使い、becauseは使いません。話すときは、強調する部分をはっきり強く言います：It was TOM who broke it。こうすると、どこが大事なのかが相手にすぐ伝わります。"
+        ],
+        "examples": [
+          {
+            "id": "b2-cleft-sentences-1",
+            "text": "It was Tom who broke the window, not Anna.",
+            "translation": "窓を割ったのはアンナではなく、トムです。",
+            "focus": "who",
+            "distractors": [
+              "which",
+              "what"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-cleft-sentences-2",
+            "text": "What I need is a long holiday.",
+            "translation": "私に必要なのは長い休暇です。",
+            "focus": "What",
+            "distractors": [
+              "That",
+              "Which",
+              "It"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-cleft-sentences-3",
+            "text": "All I want is some sleep.",
+            "translation": "私が望むのは、少し眠ることだけです。",
+            "focus": "All",
+            "distractors": [
+              "All what",
+              "Everything what",
+              "What all"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-cleft-sentences-4",
+            "text": "What happened was that the car broke down on the motorway.",
+            "translation": "何があったかというと、高速道路で車が故障したんです。",
+            "focus": "What happened",
+            "distractors": [
+              "That happened",
+              "It happened",
+              "Which happened"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-cleft-sentences-5",
+            "text": "It was in Paris that they first met.",
+            "translation": "二人が初めて出会ったのはパリでした。",
+            "focus": "that",
+            "distractors": [
+              "which",
+              "what",
+              "when"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-cleft-sentences-6",
+            "text": "The reason why I left was the noise.",
+            "translation": "私が帰った理由は騒音でした。",
+            "focus": "why",
+            "distractors": [
+              "because",
+              "what",
+              "for"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-cleft-sentences-7",
+            "text": "The place where we stayed was right next to the beach.",
+            "translation": "私たちが泊まった場所は、ビーチのすぐそばでした。",
+            "focus": "where",
+            "distractors": [
+              "what",
+              "which",
+              "who"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "reason",
+          "place",
+          "need",
+          "happen",
+          "want"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "分詞構文：Having finished, she left",
+      "lesson": {
+        "id": "b2-participle-clauses",
+        "level": "b2",
+        "title": "分詞構文：Walking home..., Having finished..., Built in 1890...",
+        "summary": "分詞構文は、副詞節を短くした形です：Walking home（歩いて家に帰る途中で）、Having finished the report（報告書を書き終えてから）、Built in 1890（1890年に建てられて）。分詞構文の主語は、主節の主語と同じでなければなりません。",
+        "pattern": [
+          "-ing：同時・理由：Walking home, I met Tom. Not knowing what to do, I waited.",
+          "Having + 過去分詞：主節より前のこと：Having finished the report, she went home.",
+          "過去分詞（受け身）：Built in 1890, the house needs a new roof."
+        ],
+        "body": [
+          "When I was walking home, I met an old friend（歩いて家に帰る途中で、昔の友人に会いました）は、短くWalking home, I met an old friendとも言えます。このように主語も、時制を持つ動詞もない語句をparticiple clause（分詞構文）と呼びます。-ing形（現在分詞）は、主節の動作と同時に起きていることや、理由を表します：Feeling tired, he went to bed early（疲れていたので、彼は早く寝ました）。否定のnotは分詞の前に置きます：Not knowing what to do, I waited（どうしたらいいかわからなかったので、私は待ちました）。こうした文はやや書き言葉的で、物語、報告、新聞によく出てきます。",
+          "主節の動作より前に起きたことには、having + 過去分詞（完了形の分詞構文）を使います：Having finished the report, she went home（報告書を書き終えてから、彼女は家に帰りました）。受け身の意味なら、過去分詞だけを使います：Built in 1890, the house needs a new roof（1890年に建てられたその家は、屋根を新しくする必要があります）。家は建てられた側で、自分で何かを建てたわけではないので、Building in 1890やHaving builtにはなりません。同じように、Written in simple English, the book is ideal for beginners（やさしい英語で書かれているので、その本は初心者にぴったりです）とも言います。",
+          "いちばん大事な規則は、分詞構文の主語が主節の主語と同じだということです。Walking to the station, I was caught in the rain（駅へ歩いて行く途中で、私は雨に降られました）は正しい文です。歩いているのも、雨に降られたのも「私」だからです。Walking to the station, the rain startedは誤りで、これでは雨が駅へ歩いていることになってしまいます。英語の先生はこれをdangling participle（懸垂分詞）と呼びます。日本語では主語を言わないことが多いので、日本語話者は特にこの誤りをしやすいです。分詞の動作をするのが主節の主語になっているか、いつも確かめましょう。分詞構文を使いこなすと、文が簡潔で引き締まった印象になります。"
+        ],
+        "examples": [
+          {
+            "id": "b2-participle-clauses-1",
+            "text": "Walking home, I met an old friend.",
+            "translation": "歩いて家に帰る途中で、昔の友人に会いました。",
+            "focus": "Walking",
+            "distractors": [
+              "Walk",
+              "Walked",
+              "To walk"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-clauses-2",
+            "text": "Not knowing what to do, I waited by the phone.",
+            "translation": "どうしたらいいかわからなかったので、私は電話のそばで待っていました。",
+            "focus": "Not knowing",
+            "distractors": [
+              "Knowing not",
+              "Don't knowing",
+              "No knowing"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-clauses-3",
+            "text": "Having finished the report, she went home.",
+            "translation": "報告書を書き終えてから、彼女は家に帰りました。",
+            "focus": "Having finished",
+            "distractors": [
+              "Have finished",
+              "Had finished",
+              "Having finish"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-clauses-4",
+            "text": "Built in 1890, the house needs a new roof.",
+            "translation": "1890年に建てられたその家は、屋根を新しくする必要があります。",
+            "focus": "Built",
+            "distractors": [
+              "Building",
+              "Having built",
+              "Builds"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-clauses-5",
+            "text": "Feeling tired, he went to bed early.",
+            "translation": "疲れていたので、彼は早く寝ました。",
+            "focus": "Feeling",
+            "distractors": [
+              "Felt",
+              "Feel",
+              "To feel"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-clauses-6",
+            "text": "Walking to the station, I was caught in the rain.",
+            "translation": "駅へ歩いて行く途中で、私は雨に降られました。",
+            "focus": "I was caught in the rain",
+            "distractors": [
+              "the rain started",
+              "it started to rain",
+              "the rain caught"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-clauses-7",
+            "text": "Written in simple English, the book is ideal for beginners.",
+            "translation": "やさしい英語で書かれているので、その本は初心者にぴったりです。",
+            "focus": "Written",
+            "distractors": [
+              "Writing",
+              "Wrote",
+              "Having written"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "walk",
+          "finish",
+          "build",
+          "write",
+          "feel"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "The man sitting there, the book written by：名詞を後ろから修飾する分詞",
+      "lesson": {
+        "id": "b2-reduced-relatives",
+        "level": "b2",
+        "title": "関係詞節を短くする：the woman standing there, a book written in 1900",
+        "summary": "多くの関係詞節は短くできます：the woman standing by the door（ドアのそばに立っている女性）、a book written in 1900（1900年に書かれた本）、the first person to arrive（最初に着いた人）。ただし、一回で終わった能動の動作は-ing形では短くできません。",
+        "pattern": [
+          "名詞 + -ing（能動）：the woman standing by the door = who is standing",
+          "名詞 + 過去分詞（受け身）：a book written in 1900 = which was written",
+          "the first / the last / the only + 名詞 + to不定詞：the first person to arrive"
+        ],
+        "body": [
+          "whoやwhich + beの関係詞節は、よく短くできます。the woman who is standing by the door（ドアのそばに立っている女性）からwho isを取り、-ing形だけを残すと、the woman standing by the doorになります。関係詞節の動詞がbeを含まない場合でも、状態や続いていることを表すなら、同じように言えます：a box containing old letters（古い手紙の入った箱）はa box which contains old lettersと同じ意味です。Passengers travelling to Leeds（リーズへ行く乗客）も、passengers who are travelling to Leedsと同じです。受け身の意味なら、過去分詞だけが残ります：a book which was written in 1900の代わりにa book written in 1900（1900年に書かれた本）、cars made in this factory（この工場で作られる車）と言います。",
+          "日本語では「ドアのそばに立っている女性」「1900年に書かれた本」のように、名詞を修飾する語句はいつも名詞の前に来ます。英語では、ほかの語句を伴う分詞は名詞の後ろに置きます：the woman standing by the doorと言い、the by the door standing womanとは言いません。名詞の前に置けるのは、分詞が一語だけのときか、短い副詞が前に付くときだけです：a broken window（割れた窓）、a recently built house（最近建てられた家）。",
+          "the first（最初の）、the last（最後の）、the only（唯一の）の後や、多くの場合は最上級の後にも、to不定詞が来ます：Neil Armstrong was the first person to walk on the moon（ニール・アームストロングは月面を歩いた最初の人でした）。これはwho walked on the moonという関係詞節の代わりになっています。",
+          "-ing形で短くできないのは、主節の動作より前に一回で終わった能動の動作を表す関係詞節です。The man who stole my bike was arrested（私の自転車を盗んだ男が逮捕されました）はこのままです。the man stealing my bikeと言うと、今まさに盗んでいる最中という意味になってしまいます。また、関係代名詞が目的語のときも、分詞の形にはできません：the film that I saw yesterday（昨日見た映画）は、関係代名詞を省いてthe film I saw yesterdayとするしかありません。"
+        ],
+        "examples": [
+          {
+            "id": "b2-reduced-relatives-1",
+            "text": "The woman standing by the door is my aunt.",
+            "translation": "ドアのそばに立っている女性は、私のおばです。",
+            "focus": "standing",
+            "distractors": [
+              "stands",
+              "is standing",
+              "to stand"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-reduced-relatives-2",
+            "text": "She gave me a book written by her grandfather.",
+            "translation": "彼女は、自分の祖父が書いた本を私にくれました。",
+            "focus": "written",
+            "distractors": [
+              "writing",
+              "wrote",
+              "was written"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-reduced-relatives-3",
+            "text": "Neil Armstrong was the first person to walk on the moon.",
+            "translation": "ニール・アームストロングは、月面を歩いた最初の人でした。",
+            "focus": "to walk",
+            "distractors": [
+              "walked",
+              "who walk",
+              "walk"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-reduced-relatives-4",
+            "text": "Passengers travelling to Leeds should change at York.",
+            "translation": "リーズ方面へお越しのお客様は、ヨークでお乗り換えください。",
+            "focus": "travelling",
+            "distractors": [
+              "travelled",
+              "travel",
+              "who travelling"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-reduced-relatives-5",
+            "text": "The cars made in this factory are sold all over Europe.",
+            "translation": "この工場で作られる車は、ヨーロッパ中で売られています。",
+            "focus": "made",
+            "distractors": [
+              "making",
+              "make",
+              "are made"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-reduced-relatives-6",
+            "text": "The only person to help me was my neighbour.",
+            "translation": "私を助けてくれたのは、隣に住む人だけでした。",
+            "focus": "to help",
+            "distractors": [
+              "helped",
+              "who help",
+              "help"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-reduced-relatives-7",
+            "text": "The man who stole my bike last week was arrested yesterday.",
+            "translation": "先週私の自転車を盗んだ男が、昨日逮捕されました。",
+            "focus": "who stole",
+            "distractors": [
+              "stealing",
+              "stolen",
+              "stole"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "stand",
+          "write",
+          "first",
+          "only",
+          "travel",
+          "make"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "It is said that...：受け身で伝える",
+      "lesson": {
+        "id": "b2-passive-reporting",
+        "level": "b2",
+        "title": "受け身で伝える：It is said that..., He is said to be...",
+        "summary": "日本語で「～と言われている」「～だそうだ」と言うところを、英語では受け身で表します：It is said that he is richまたはHe is said to be rich（彼は金持ちだそうです）。過去のことには完了不定詞を使います：is believed to have been built。",
+        "pattern": [
+          "It is said / believed / thought / expected + that + 文：It is said that the hotel is haunted.",
+          "主語 + is said / believed + to + 動詞の原形：He is said to be very rich.",
+          "過去のこと：to have + 過去分詞：The castle is believed to have been built in 1200."
+        ],
+        "body": [
+          "ニュースや客観的な文章では、だれが言っているのかを示さずに、一般に言われていることや考えられていることを伝えたい場合がよくあります。日本語なら「～と言われている」「～と考えられている」「～だそうだ」と言うところです。英語では、say（言う）、believe（信じる）、think（考える）、expect（予想する）、report（報じる）、know（知っている）、consider（みなす）などの動詞を受け身にして使います。一つ目の形はitで始めます：It is said that the hotel is haunted（そのホテルには幽霊が出ると言われています）、It is believed that the fire was started deliberately（その火事は故意に起こされたと考えられています）。ここで使うのはいつもitで、thereやoneは使いません。",
+          "二つ目の形は、話題になっている人や物を主語にして、to不定詞を続けます：He is said to be very rich（彼は大金持ちだそうです）、Prices are expected to rise again next year（物価は来年また上がると予想されています）。日本語の「～だそうだ」「～らしい」に最もよく合うのがこの形です。この形の後にthat節は続きません：He is said that he is richとは言いません。過去のことを言うときは、完了不定詞（to have + 過去分詞）を使います：The suspect is thought to have left the country（容疑者は国外に出たと考えられています）。受け身ならto have been + 過去分詞です：The castle is believed to have been built in 1200（その城は1200年に建てられたと考えられています）。",
+          "日常会話では、同じ意味でbe supposed to（～だそうだ、～らしい）をよく耳にします：The film is supposed to be very good（その映画はとてもいいらしいです）は、聞いた話ではそうだ、という意味です。学校では「～することになっている」の意味で習うことが多いですが、ここでは「～らしい」の意味です。話すときはsupposedのdがほとんど聞こえませんが、書くときは必ずsupposed toで、suppose toとは書きません。そのほかの形はやや改まった響きで、ニュース、報告書、旅行ガイドで使われます。会話ではPeople say...やApparently...（どうやら～らしい）のほうが自然です。"
+        ],
+        "examples": [
+          {
+            "id": "b2-passive-reporting-1",
+            "text": "It is said that the hotel is haunted.",
+            "translation": "そのホテルには幽霊が出ると言われています。",
+            "focus": "said",
+            "distractors": [
+              "say",
+              "told",
+              "spoken"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-reporting-2",
+            "text": "He is said to be very rich.",
+            "translation": "彼は大金持ちだそうです。",
+            "focus": "to be",
+            "distractors": [
+              "being",
+              "is",
+              "that he is"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-reporting-3",
+            "text": "The castle is believed to have been built in 1200.",
+            "translation": "その城は1200年に建てられたと考えられています。",
+            "focus": "to have been built",
+            "distractors": [
+              "to be built",
+              "to have built",
+              "that it was built"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-reporting-4",
+            "text": "Prices are expected to rise again next year.",
+            "translation": "物価は来年また上がると予想されています。",
+            "focus": "are expected to",
+            "distractors": [
+              "are expected that",
+              "expect to",
+              "are expecting to"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-reporting-5",
+            "text": "The suspect is thought to have left the country last week.",
+            "translation": "容疑者は先週国外に出たと考えられています。",
+            "focus": "to have left",
+            "distractors": [
+              "to leave",
+              "that he left",
+              "having left"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-reporting-6",
+            "text": "It is believed that the fire was started deliberately.",
+            "translation": "その火事は故意に起こされたと考えられています。",
+            "focus": "It",
+            "distractors": [
+              "There",
+              "One",
+              "That"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-reporting-7",
+            "text": "The film is supposed to be very good.",
+            "translation": "その映画はとてもいいらしいですよ。",
+            "focus": "supposed",
+            "distractors": [
+              "suppose",
+              "supposing"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "say",
+          "believe",
+          "think",
+          "expect",
+          "suppose",
+          "report"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "was going to, would, was about to：過去から見た未来",
+      "lesson": {
+        "id": "b2-future-in-past",
+        "level": "b2",
+        "title": "過去から見た未来：was going to, would, was about to",
+        "summary": "過去の話をするとき、willはwouldに、am going toはwas going toに、am about toはwas about toになります。was going toは、実現しなかった予定によく使います：I was going to call you, but...",
+        "pattern": [
+          "was / were going to + 動詞の原形：過去の予定（実現しなかったことが多い）",
+          "would + 動詞の原形：She knew she would be late. Tom said he would help.",
+          "was / were about to（まさに～するところ）：We were about to leave.（改まった言い方：He was to become...）"
+        ],
+        "body": [
+          "過去の出来事を話しながら、その時点から見た先のことを言いたいときがあります。そのときは、未来の形を一つ過去にずらします。willはwouldになります：She knew she would be late（彼女は遅刻するとわかっていました）。am going toはwas going toになります：I thought it was going to rain（雨が降るだろうと思いました）。am about to（まさに～するところだ）はwas about toになります：We were about to leave when it started to snow（ちょうど出かけようとしたとき、雪が降り出しました）。これらをfuture in the past（過去から見た未来）と呼びます。日本語では「遅刻するとわかっていた」のように、過去の話でも「遅刻する」の部分は現在の形のままです。英語では、学校で習う時制の一致のとおり、主節が過去ならその中の未来もwouldやwas going toにします：She knew she will be lateとは言いません。",
+          "was going toは、実現しなかった計画を言うのに特に便利です：I was going to call you, but my battery ran out（電話するつもりだったけど、電池が切れてしまった）。日本語の「～するつもりだった」「～しようと思っていた」にあたり、ここでwillは使えません。I wanted to call youも正しい文ですが、こちらは「したかった」という気持ちを強調します。was going toは、はっきり決めていた予定を表します：They were going to get married in June, but they split up（二人は6月に結婚する予定でしたが、別れてしまいました）。",
+          "間接話法でも、willはwouldになります：Tom said he would help us move, but he never turned up（トムは引っ越しを手伝うと言ったのに、結局来ませんでした）。約束がまだ有効ならwillのままでもかまいませんが、この例のように話がもう済んでいるなら、wouldしか使えません。改まった物語調の英語では、was toで、のちに実際に起きたことを運命のように表します：He was to become president ten years later（彼は10年後に大統領になる運命でした）。日本語の「のちに～することになる」に近い言い方で、学校で習うbe to不定詞の「運命」の用法です。"
+        ],
+        "examples": [
+          {
+            "id": "b2-future-in-past-1",
+            "text": "I was going to call you, but my battery ran out.",
+            "translation": "電話するつもりだったけど、電池が切れてしまった。",
+            "focus": "was going to",
+            "distractors": [
+              "will",
+              "am going to",
+              "would have"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-future-in-past-2",
+            "text": "When she missed the bus, she knew she would be late for the meeting.",
+            "translation": "バスに乗り遅れたとき、彼女は会議に遅刻するとわかりました。",
+            "focus": "would",
+            "distractors": [
+              "will",
+              "is going to",
+              "shall"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-future-in-past-3",
+            "text": "We were about to leave when it started to snow.",
+            "translation": "ちょうど出かけようとしたとき、雪が降り出しました。",
+            "focus": "were about to",
+            "distractors": [
+              "are about to",
+              "were about",
+              "will"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-future-in-past-4",
+            "text": "He was to become president ten years later.",
+            "translation": "彼は10年後に大統領になる運命でした。",
+            "focus": "was to",
+            "distractors": [
+              "is to",
+              "was going",
+              "has to"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-future-in-past-5",
+            "text": "Tom said he would help us move, but he never turned up.",
+            "translation": "トムは私たちの引っ越しを手伝うと言ったのに、結局来ませんでした。",
+            "focus": "would",
+            "distractors": [
+              "will",
+              "is going to",
+              "shall"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-future-in-past-6",
+            "text": "I thought it was going to rain, so I took an umbrella.",
+            "translation": "雨が降るだろうと思ったので、傘を持っていきました。",
+            "focus": "was going to",
+            "distractors": [
+              "is going to",
+              "will",
+              "goes to"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-future-in-past-7",
+            "text": "They were going to get married in June, but they split up.",
+            "translation": "二人は6月に結婚する予定でしたが、別れてしまいました。",
+            "focus": "were going to",
+            "distractors": [
+              "are going to",
+              "will",
+              "were going"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "go",
+          "about",
+          "would",
+          "become",
+          "plan"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "needn't have, had better, be supposed to：上級の助動詞表現",
+      "lesson": {
+        "id": "b2-modals-advanced",
+        "level": "b2",
+        "title": "上級の助動詞表現：needn't have, had better, be supposed to",
+        "summary": "needn't have doneは「したけれど、その必要はなかった」という意味です。had betterは差し迫った忠告や警告です。be supposed toは期待や決まり、be bound toとbe likely toは可能性の高さ、would ratherは好みを表します。",
+        "pattern": [
+          "needn't have + 過去分詞（したが不要だった） / didn't need to + 動詞の原形（不要だった）",
+          "had better（'d better） + 動詞の原形：You'd better hurry. / be supposed to：We're supposed to...",
+          "be bound to / be likely to + 動詞の原形 / would rather + 動詞の原形 / would rather + 人 + 過去形"
+        ],
+        "body": [
+          "needn't have + 過去分詞は、だれかがしたことが実は必要なかったことを表します：You needn't have brought a present（プレゼントなんて持ってこなくてよかったのに）は、プレゼントがもう目の前にあるときに言います。didn't need to + 動詞の原形は、必要がなかったことだけを言い、たいていはその行動もしていません：We didn't need to queue, so we went straight in（並ぶ必要がなかったので、すぐに入りました）。日本語の「～しなくてもよかったのに」にあたるのが、needn't haveです。needn't haveはおもにイギリス英語で使われ、アメリカ英語ではYou didn't have to bring a presentのように言うことが多いです。",
+          "had betterは、ほとんどいつも'd betterと短くして使い、警告を含むことの多い、差し迫った忠告です：You'd better hurry, or you'll miss the bus（急いだほうがいいよ、でないとバスに乗り遅れるよ）。shouldより強く、hadが入っていても、今かすぐ後のことを言います。学校では「～したほうがいい」と習いますが、日本語の「～したほうがいい」よりずっと強く、目上の人に使うと命令や脅しのように聞こえることがあります。ふつうの助言にはshouldを使いましょう。後には動詞の原形が来て、toは付けません：better to hurryとは言いません。否定はYou'd better not...です。be supposed to（～することになっている）は、期待されていることや決まりを表し、実際にはそうなっていないことを含む場合もよくあります：We're supposed to be at the station by six（6時までに駅に着いていることになっています）。",
+          "be bound to（きっと～する）とbe likely to（～しそうだ）は、どのくらい確かかを表します：It's bound to rain at the weekend（週末はきっと雨が降ります）、She's likely to be late again（彼女はまた遅れそうです）。at the weekendはイギリス英語の言い方で、アメリカ英語ではon the weekendと言います。likelyはbeと一緒に使う形容詞です。一方、probably（たぶん）は副詞なので、toを続けられません：She'll probably be late。",
+          "would rather（短くすると'd rather、むしろ～したい）は好みを表し、後にはtoのない動詞の原形が来ます：I'd rather stay at home tonight（今夜はどちらかというと家にいたいです）。ほかの人にしてほしいことを言うときは、人 + 過去形が続きます。意味は現在のことでも過去形を使います：I'd rather you didn't tell anyone（だれにも言わないでほしいんだけど）。これは仮定法過去の一種で、現実ではないことを過去形で表しています。"
+        ],
+        "examples": [
+          {
+            "id": "b2-modals-advanced-1",
+            "text": "You needn't have brought a present, but thank you!",
+            "translation": "プレゼントなんて持ってこなくてよかったのに。でも、ありがとう！",
+            "focus": "needn't have brought",
+            "distractors": [
+              "mustn't have brought",
+              "needn't brought",
+              "don't need brought"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modals-advanced-2",
+            "text": "You'd better hurry, or you'll miss the bus.",
+            "translation": "急いだほうがいいよ。でないとバスに乗り遅れるよ。",
+            "focus": "better hurry",
+            "distractors": [
+              "better to hurry",
+              "better hurried",
+              "better hurrying"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modals-advanced-3",
+            "text": "We're supposed to be at the station by six.",
+            "translation": "私たちは6時までに駅に着いていることになっています。",
+            "focus": "supposed to",
+            "distractors": [
+              "suppose to",
+              "supposed",
+              "supposing to"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modals-advanced-4",
+            "text": "It's bound to rain at the weekend.",
+            "translation": "週末はきっと雨が降りますよ。",
+            "focus": "bound to",
+            "distractors": [
+              "bound",
+              "binding to",
+              "bound for"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modals-advanced-5",
+            "text": "I'd rather stay at home tonight.",
+            "translation": "今夜はどちらかというと家にいたいです。",
+            "focus": "stay",
+            "distractors": [
+              "to stay",
+              "staying",
+              "stayed"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modals-advanced-6",
+            "text": "I'd rather you didn't tell anyone.",
+            "translation": "だれにも言わないでほしいんだけど。",
+            "focus": "didn't tell",
+            "distractors": [
+              "not to tell",
+              "wouldn't tell",
+              "to not tell"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modals-advanced-7",
+            "text": "She's likely to be late again.",
+            "translation": "彼女はまた遅れそうです。",
+            "focus": "likely to",
+            "distractors": [
+              "likely",
+              "probably to",
+              "likely that"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-modals-advanced-8",
+            "text": "We didn't need to queue, so we went straight in.",
+            "translation": "並ぶ必要がなかったので、私たちはすぐに中に入りました。",
+            "focus": "didn't need to",
+            "distractors": [
+              "needn't",
+              "mustn't",
+              "hadn't to"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "need",
+          "better",
+          "suppose",
+          "bound",
+          "likely",
+          "rather"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "It's time we left, as if he knew：現実ではない過去形",
+      "lesson": {
+        "id": "b2-unreal-past",
+        "level": "b2",
+        "title": "現実ではない過去形：It's time we left, as if he knew",
+        "summary": "it's time、would rather、as if、suppose、if onlyの後には、現在のことでも過去形がよく来ます。過去形が「現実はそうではない」ことを示すのです。if only、as if、supposeの後では、改まった文体ではどの人称にもwereを使います。",
+        "pattern": [
+          "It's (high) time + 主語 + 過去形：It's time we went home.",
+          "would rather / would sooner + 人 + 過去形：I'd sooner you didn't smoke.",
+          "as if / as though, suppose, if only + 過去形：He talks as if he knew everything."
+        ],
+        "body": [
+          "過去形（past simple）が現在のことを表し、現実ではないことを示す使い方は、If I had more time（もっと時間があれば）のような文で、もう知っていますね。学校ではこれを仮定法過去と呼びます。この現実ではない過去形（unreal past）は、いくつかの決まった表現の後にも使います。it's timeやit's high time + 主語 + 過去形は、本当なら今すぐするべきことで、もう遅いくらいだということを表します：It's time we went home（もう家に帰る時間です）、It's high time you found a job（もういいかげん仕事を見つけてもいいころだ）。主語を置かずに、It's time to go（もう行く時間です）とも言えます。",
+          "would ratherやwould sooner（むしろ～のほうがいい） + 人の後にも、過去形が来ます：I'd sooner you didn't smoke in the car（車の中ではたばこを吸わないでほしいんだけど）。as ifやas though（まるで～のように） + 過去形は、事実ではないことを表します：He talks as if he knew everything（彼はまるで何でも知っているかのように話します）。実際には、彼は何でも知っているわけではありません。一方、本当にそうかもしれないときは、ふつうの時制を使います：It looks as if it's going to rain（今にも雨が降りそうです）。この場合は、たぶん本当にすぐ雨が降ります。英語では、本当である可能性があるかどうかで時制を選ぶのです。",
+          "supposeやsupposing（仮に～としたら） + 過去形は、ある可能性を考えてみるときに使います：Suppose you lost your job, what would you do?（仮に仕事を失ったら、どうしますか？）。if only（～でありさえすれば）は、今かなっていない願いを表します：If only I had more time!（もっと時間がありさえすればなあ！）。形はI wishの後と同じですが、I wishより強い気持ちを表します。改まった文体、特に書き言葉では、どの人称でもwasではなくwereを使います：If only she were here（彼女がここにいてくれたらなあ！）。会話ではwasも聞かれます。状態を願うときは、if onlyの後にwouldは使いません：If only I would have more timeとは言いません。if only + wouldは、だれかに何かをしてほしいと願うときだけです：If only he would listen!（彼が話を聞いてくれさえすればなあ！）"
+        ],
+        "examples": [
+          {
+            "id": "b2-unreal-past-1",
+            "text": "It's time we went home.",
+            "translation": "もう家に帰る時間です。",
+            "focus": "went",
+            "distractors": [
+              "will go",
+              "have gone",
+              "are going"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-unreal-past-2",
+            "text": "I'd sooner you didn't smoke in the car.",
+            "translation": "車の中ではたばこを吸わないでほしいんだけど。",
+            "focus": "didn't smoke",
+            "distractors": [
+              "not to smoke",
+              "won't smoke",
+              "wouldn't smoke"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-unreal-past-3",
+            "text": "He talks as if he knew everything.",
+            "translation": "彼はまるで何でも知っているかのように話します。",
+            "focus": "knew",
+            "distractors": [
+              "would know",
+              "has known",
+              "is knowing"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-unreal-past-4",
+            "text": "It looks as if it's going to rain.",
+            "translation": "今にも雨が降りそうです。",
+            "focus": "as if",
+            "distractors": [
+              "like if",
+              "as when",
+              "how if"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-unreal-past-5",
+            "text": "If only I had more time!",
+            "translation": "もっと時間がありさえすればなあ！",
+            "focus": "had",
+            "distractors": [
+              "have",
+              "would have",
+              "will have"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-unreal-past-6",
+            "text": "Suppose you lost your job, what would you do?",
+            "translation": "仮に仕事を失ったら、どうしますか？",
+            "focus": "lost",
+            "distractors": [
+              "will lose",
+              "would lose",
+              "have lost"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-unreal-past-7",
+            "text": "If only she were here!",
+            "translation": "彼女がここにいてくれたらなあ！",
+            "focus": "were",
+            "distractors": [
+              "is",
+              "be",
+              "would be"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-unreal-past-8",
+            "text": "It's high time you found a job.",
+            "translation": "もういいかげん仕事を見つけてもいいころだ。",
+            "focus": "found",
+            "distractors": [
+              "will find",
+              "have found",
+              "would find"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "time",
+          "rather",
+          "sooner",
+          "suppose",
+          "only"
+        ]
+      }
+    }
+  ]
+}

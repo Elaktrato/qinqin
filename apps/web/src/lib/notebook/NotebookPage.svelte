@@ -177,8 +177,8 @@
 						<div class="row">
 							<Row
 								href={row.href ?? undefined}
-								label={row.wrong}
-								sub={[row.source, row.progress ?? row.last].join(' · ')}
+								label={row.source}
+								sub={[row.wrong, row.progress ?? row.last].filter((x) => x !== null).join(' · ')}
 								value={row.mistakes}
 								tone="bad"
 								chevron={false}
@@ -232,7 +232,6 @@
 	.intro {
 		margin: 0 0 var(--space-2);
 		color: var(--readable-muted);
-		overflow-wrap: anywhere;
 	}
 	.status:empty {
 		display: none;

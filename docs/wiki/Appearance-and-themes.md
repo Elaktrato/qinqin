@@ -4,13 +4,13 @@ How qinqin looks is yours to choose: a colour theme for light and one for dark, 
 
 ## Where to change it
 
-- **Settings → Appearance and layout** (`/settings?tab=appearance`) holds the look: mode, themes, accents, the water, corners, spacing and the hanzi and kanji font; its row **Easier reading** (`/settings?tab=access`) holds the reading settings below. Each change is saved as you make it; **Reset to defaults** is text at the bottom.
+- **Settings → Look and feel** (`/settings?tab=appearance`) holds the look: mode, themes, accents, the water, corners, spacing and the hanzi and kanji font; its row **Easier reading** (`/settings?tab=access`) holds the reading settings below. Each change is saved as you make it; **Reset to defaults** is text at the bottom.
 - **Theme** in the account menu (your avatar, top right; in the phone drawer at the bottom) is a quick switch: it opens a list of the themes of the mode you see right now, each with a small swatch of its colours, plus **Appearance settings…**. Picking one saves it at once and keeps your accent when the new theme offers it. **Back** (or the left arrow key) returns to the account menu; Escape closes it.
 
 ## Mode, light theme and dark theme
 
 - **Mode**: **System** follows your device's light or dark setting and uses the two themes below; **Light** and **Dark** stay on one of them.
-- **Light theme** and **Dark theme**: one theme for each. The lists are grouped by family. Built in:
+- **Light theme** and **Dark theme**: one theme for each, shown as small tiles of the theme's colours with the name under each. With the mode on Light or Dark only that mode's tiles are shown; on System both rows are. Built in:
 
 | Family | Light | Dark |
 |---|---|---|
@@ -22,7 +22,7 @@ How qinqin looks is yours to choose: a colour theme for light and one for dark, 
 | Rosé Pine | Rosé Pine Dawn | Rosé Pine, Rosé Pine Moon |
 | Nord, Gruvbox, Dracula, Tokyo Night, Everforest, Kanagawa | | Nord, Gruvbox, Dracula, Tokyo Night, Everforest Dark, Kanagawa Wave |
 
-The first four families are qinqin's own house themes (qinqin Day, Night and Deep, and the Neon, Pigments and Pop extras); the rest follow well-known editor themes. Themes an administrator installed as a **theme pack** appear in their own family, and themes without one under **Other themes** ([installing packs](Admin-data-packs)). A list shows the themes made for its mode; a theme you chose for the other mode stays listed and selected, so you can see your choice.
+The first four families are qinqin's own house themes (qinqin Day, Night and Deep, and the Neon, Pigments and Pop extras); the rest follow well-known editor themes. Themes an administrator installed as a **theme pack** come after the built-in ones ([installing packs](Admin-data-packs)). A row shows the themes made for its mode; a theme you chose for the other mode stays in it and selected, so you can see your choice.
 
 - **Accent**: each theme has a few accent colours (the colour of links, the current section, primary buttons and the reader's word marks). Only accents that stand out at least 3:1 against the theme's background are offered. If your saved accent is not offered by a theme (after a theme change, or a choice made on another device), the theme's own default accent is used and your choice is kept.
 
@@ -41,7 +41,7 @@ Solarized Light and Dark are no longer built in (v0.11.0): the letter on a face 
 
 ## Reading
 
-Settings for reading comfort, for example with dyslexia or low vision (#234), on Settings → Appearance and layout → **Easier reading**. Like everything on this page they belong to your account and apply on every device.
+Settings for reading comfort, for example with dyslexia or low vision (#234), on Settings → Look and feel → **Easier reading**. Like everything on this page they belong to your account and apply on every device.
 
 - **Interface text size**: 100 %, 115 %, 130 % or 150 % of your browser's own text size: menus, buttons, meanings, everything. Browser zoom still works on top.
 - **Study text size**: 100 % to 200 %, for the Chinese and Japanese text you read: the reader, the study cards, the word in the lookup popup and on entry pages. A headword that is already large (a card's word, an entry page's head) grows at most 1.5 times. Lists and tags follow the interface size.
@@ -71,7 +71,7 @@ A theme switch you make fades the colours over briefly; with reduced motion aske
 
 ## Your own themes
 
-**Settings → Appearance and layout → Make your own theme** opens the theme editor (`/settings/themes`).
+**Settings → Look and feel → Make your own theme** opens the theme editor (`/settings/themes`).
 
 - **Start from** any theme: one of yours is changed in place; any other becomes a new copy ("Nord (my copy)").
 - Change each colour with the colour picker or by typing six hex digits (`#1e1e2e`; `#abc` and capitals are read too).

@@ -743,3 +743,11 @@ autobus, which in France is said le bus (the data gives bus common gender, so it
 
 **Follow-ups.** Many German first meanings of words outside the set are still definitions (das Tier jener Gattung…);
 the lines above fix the Starter words only.
+
+## Second teacher review (2026-12-29)
+
+A fresh round of agents acting as native-speaker teachers (one per file, not the earlier reviewers) read every item
+again, as part of a second review of all Chinese, Japanese and Korean content. They fixed only clear errors (wrong
+answers that were also right, false "always/never" claims, wrong readings or translations, wrong facts) and left
+matters of taste and larger changes as suggestions for the owner: 0 fixes applied, 18 suggestions not applied.
+Every change and suggestion is listed in [`ja/starter-ja.md`](../../../../docs/superpowers/reviews/2026-12-29-cjk-second-review/ja/starter-ja.md), [`ko/decks-starter-ko.md`](../../../../docs/superpowers/reviews/2026-12-29-cjk-second-review/ko/decks-starter-ko.md), [`zh/starter-zh.md`](../../../../docs/superpowers/reviews/2026-12-29-cjk-second-review/zh/starter-zh.md). Still not reviewed by a person.

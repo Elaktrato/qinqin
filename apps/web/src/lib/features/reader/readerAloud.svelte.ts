@@ -30,6 +30,8 @@ import { bookHref } from './route';
 import { columnDelta } from './vertical';
 import { reducedMotion } from './readerDisplay.svelte';
 import type { BookReader } from './bookReader.svelte';
+import { AUDIOBOOK_SOURCE, BookRecording } from './audiobooks/bookRecording.svelte';
+import { recordingVoice } from './audiobooks/recordingVoice';
 
 const ALOUD_HIGHLIGHT = 'reader-aloud';
 
@@ -40,6 +42,11 @@ const ALOUD_HIGHLIGHT = 'reader-aloud';
 export class ReaderAloud {
 	readonly #r: BookReader;
 	#voiceSource: VoiceSource | null = null;
+	#recordingSource: VoiceSource | null = null;
+	/** The open book's recording when it is an audiobook of the shelf: read aloud plays it instead of a voice. */
+	readonly recording = new BookRecording();
+	/** Read aloud plays the book's own recording (its timings are there). */
+	readonly recorded = $derived(this.recording.timing !== null);
 	mark = $state.raw<PlannedUtterance | null>(null);
 	// The chapter the plan was made for, and the one a turn is on its way to.
 	#chapter: number | null = null;
@@ -91,14 +98,21 @@ export class ReaderAloud {
 		this.player = new ReadAloudPlayer({
 			// The AI voice first when it is on (#301), the server's natural voice when the session knows it speaks the
 			// book's language (docs/contracts/speech/), the device voice behind them; asked again at each start.
+			// An audiobook of the shelf plays its recording first (a sentence without timing falls to the voices).
 			voice: () => {
 				const device = (this.#voiceSource ??= deviceVoice());
 				const behindAi = session.naturalVoice.usable(this.speechLang)
 					? withFallback(naturalVoiceSource(session.naturalVoice, session.player), device)
 					: device;
-				return session.aiVoice.on
+				const voices = session.aiVoice.on
 					? withFallback(aiVoiceSource(session.aiVoice, session.player), behindAi)
 					: behindAi;
+				if (!this.recorded) return voices;
+				const recording = (this.#recordingSource ??= recordingVoice({
+					timing: () => this.recording.chapterTiming(r.chapter),
+					audio: () => this.recording.audio(r.chapter)
+				}));
+				return withFallback(recording, voices);
 			},
 			keepAwake,
 			onSentence: (u) => {
@@ -157,6 +171,12 @@ export class ReaderAloud {
 				if (n !== this.#chapter) aloud.close();
 			});
 		});
+		// The open book's recording follows the book: a shelf audiobook's timings load, any other book has none.
+		$effect(() => {
+			const book = r.book;
+			const id = book && book.source === AUDIOBOOK_SOURCE ? book.sourceId : null;
+			untrack(() => this.recording.open(id));
+		});
 		// Another book, or the script changed under the plan's offsets: stop.
 		$effect(() => {
 			void r.openBookId;
@@ -192,6 +212,7 @@ export class ReaderAloud {
 				untrack(() => {
 					aloud.close();
 					this.draw(null, false);
+					this.recording.close();
 				})
 		);
 		// Focus: a problem replacing the controls takes focus into the bar; the bar closing gives it back to Read aloud.

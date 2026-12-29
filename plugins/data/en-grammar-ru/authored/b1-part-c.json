@@ -1,0 +1,1430 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 19,
+      "label": "stop doing or stop to do?",
+      "lesson": {
+        "id": "b1-ing-or-to-meaning",
+        "level": "b1",
+        "title": "Глаголы с -ing или to: stop doing или stop to do?",
+        "summary": "После remember, forget, stop, try, regret и go on смысл зависит от формы: remember doing – помнить о сделанном, remember to do – не забыть сделать; stop doing – перестать, stop to do – остановиться, чтобы что-то сделать.",
+        "pattern": [
+          "remember/forget doing (воспоминание) · remember/forget to do (дело, о котором нужно помнить)",
+          "stop doing (перестать) · stop to do (остановиться, чтобы) · try doing (попробовать) · try to do (стараться)",
+          "regret doing (сожалеть) · regret to say (с сожалением сообщить) · like doing · would like to do"
+        ],
+        "body": [
+          "Большинство глаголов требует либо -ing, либо to + инфинитив; после некоторых (begin, начинать; start, начинать) возможно и то и другое без разницы в смысле. Но у нескольких важных глаголов форма меняет значение. Общее правило: -ing смотрит на то, что уже произошло или происходит; to смотрит вперёд, на то, что ещё нужно сделать. I remember locking the door (Я помню, что запер дверь) говорит о прошлом. Remember to lock the door (Не забудьте запереть дверь) говорит о деле, которое ещё впереди. По-русски разница тоже видна: «помню, как запер» и «не забудь запереть». Так же с forget: I'll never forget seeing the sea for the first time (Никогда не забуду, как впервые увидел море) и I forgot to buy milk (Я забыл купить молоко). Forget doing почти всегда стоит с never; в обычной речи нужен forget to do.",
+          "Особенно велика разница у stop. Stop doing значит перестать что-то делать: My dad stopped smoking (Мой папа бросил курить). Stop to do значит остановиться, чтобы сделать что-то другое; to здесь значит «чтобы»: We stopped to have lunch (Мы остановились, чтобы пообедать). По-русски после «перестать» стоит инфинитив (перестал курить), поэтому русскоговорящие часто говорят stopped to smoke, а это значит, что человек остановился, чтобы покурить. У try тоже два значения. Try to do (стараться, пытаться) говорят о трудном деле, которое может не получиться: I tried to open the window, but it was stuck (Я пытался открыть окно, но его заело). Try doing значит попробовать что-то как способ, чтобы посмотреть, поможет ли: Try turning it off and on again (Попробуйте выключить и снова включить).",
+          "Regret doing значит сожалеть о том, что вы сделали (или не сделали): I regret not studying harder (Жалею, что не учился усерднее). Обороты regret to say, regret to tell и regret to inform – официальные формулы для плохой новости: We regret to inform you that your flight has been cancelled (С сожалением сообщаем, что ваш рейс отменён). Go on doing значит продолжать делать то же самое (She went on talking, Она продолжала говорить), а go on to do значит потом перейти к чему-то новому (He went on to become a doctor, Впоследствии он стал врачом). И наконец, I like cooking (Я люблю готовить) говорит о том, что вам вообще нравится, а I'd like to book a table (Я хотел бы заказать столик) вежливо выражает желание, и после would like всегда стоит to."
+        ],
+        "examples": [
+          {
+            "id": "b1-ing-or-to-meaning-1",
+            "text": "I clearly remember locking the door when we left.",
+            "translation": "Я точно помню, что запер дверь, когда мы уходили.",
+            "focus": "locking",
+            "distractors": [
+              "to lock",
+              "lock"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-2",
+            "text": "Please remember to post this letter on your way to work.",
+            "translation": "Пожалуйста, не забудь отправить это письмо по дороге на работу.",
+            "focus": "to post",
+            "distractors": [
+              "posting",
+              "post"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-3",
+            "text": "We were hungry, so we stopped to have lunch at a pub.",
+            "translation": "Мы проголодались и поэтому остановились пообедать в пабе.",
+            "focus": "to have",
+            "distractors": [
+              "having",
+              "have"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-4",
+            "text": "My dad stopped smoking ten years ago.",
+            "translation": "Мой папа бросил курить десять лет назад.",
+            "focus": "smoking",
+            "distractors": [
+              "to smoke",
+              "smoke"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-5",
+            "text": "I tried to open the window, but it was stuck.",
+            "translation": "Я пытался открыть окно, но его заело.",
+            "focus": "to open",
+            "distractors": [
+              "to opening",
+              "open"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-6",
+            "text": "We regret to inform you that your flight has been cancelled.",
+            "translation": "С сожалением сообщаем вам, что ваш рейс отменён.",
+            "focus": "to inform",
+            "distractors": [
+              "informing",
+              "inform"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-7",
+            "text": "I regret not studying harder at school.",
+            "translation": "Жалею, что не учился усерднее в школе.",
+            "focus": "studying",
+            "distractors": [
+              "to study",
+              "study"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-8",
+            "text": "I'd like to book a table for four, please.",
+            "translation": "Я хотел бы заказать столик на четверых, пожалуйста.",
+            "focus": "to book",
+            "distractors": [
+              "booking",
+              "book"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "remember",
+          "forget",
+          "stop",
+          "try",
+          "regret",
+          "like"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "Артикли: life, the life, a life",
+      "lesson": {
+        "id": "b1-articles",
+        "level": "b1",
+        "title": "Артикли: life, the life, a life. Когда артикль не нужен?",
+        "summary": "Когда говорят вообще, артикль в английском не ставят: Life is short, Dogs are loyal, I like music. The нужен только для чего-то определённого. Без артикля употребляются и go to bed, have breakfast, play tennis, а также многие названия: Britain, Mount Everest.",
+        "pattern": [
+          "вообще (без артикля): Life is short. Dogs need exercise. I like music.",
+          "определённое (the): the music in this film, the dogs next door",
+          "go to bed/school/work, in hospital · have breakfast · play tennis · the UK, the Alps, но Britain"
+        ],
+        "body": [
+          "В русском артиклей нет, поэтому, выучив the, многие начинают ставить его везде, даже когда говорят о чём-то вообще. Но «жизнь коротка» по-английски – Life is short, а не The life is short. «Я люблю музыку» будет I like music. Правило: если вы говорите вообще о неисчисляемом существительном (life, жизнь; music, музыка; love, любовь; money, деньги) или о целой группе во множественном числе (dogs, собаки; children, дети), артикля нет: Dogs need a lot of exercise (Собакам нужно много двигаться). The появляется, только когда имеется в виду что-то определённое, понятное из предложения или ситуации: The music in this film is wonderful (Музыка в этом фильме чудесная), the dogs next door (соседские собаки). Спросите себя: я говорю о вещи вообще или именно об этой?",
+          "С некоторыми местами всё зависит от цели. School (школа), university (университет), hospital (больница), prison (тюрьма), church (церковь), bed (кровать) и work (работа) стоят без the, когда речь об их прямом назначении: go to school (ходить в школу, как ученик), go to bed (ложиться спать), go to work (идти на работу), be in hospital (лежать в больнице, как пациент). Если вы просто приходите туда, например в гости или по делу, нужен the: I went to the school to talk to his teacher (Я пошёл в школу, чтобы поговорить с его учителем). В американском английском говорят in the hospital, в британском in hospital. Без артикля стоят и приёмы пищи, и виды спорта: have breakfast (завтракать), have lunch, have dinner, play tennis (играть в теннис), play football. Артикль появляется прежде всего, когда перед словом стоит прилагательное: We had a big breakfast (Мы плотно позавтракали).",
+          "С географическими названиями помогает простое деление. Без артикля стоят большинство стран, городов, континентов, отдельных гор и озёр: Britain (Великобритания), England, France, London, Europe, Mount Everest, Lake Geneva (Женевское озеро). С the стоят страны со словами Kingdom, States или Republic в названии и страны во множественном числе (the UK, the United States, the Netherlands), реки (the Thames), моря и океаны (the Atlantic) и горные цепи (the Alps, the Pyrenees). Русскоговорящие чаще забывают the в названиях вроде the UK, the Netherlands и the Alps, а в Mount Everest и Lake Geneva иногда добавляют лишний. Правильно Mount Everest, Lake Geneva и Switzerland (Швейцария), но the Alps."
+        ],
+        "examples": [
+          {
+            "id": "b1-articles-1",
+            "text": "Life is too short to worry about small things.",
+            "translation": "Жизнь слишком коротка, чтобы переживать из-за мелочей.",
+            "focus": "Life",
+            "distractors": [
+              "The life",
+              "A life"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-2",
+            "text": "The music in this film is wonderful.",
+            "translation": "Музыка в этом фильме чудесная.",
+            "focus": "The music",
+            "distractors": [
+              "Music",
+              "A music"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-3",
+            "text": "In general, dogs need more exercise than cats.",
+            "translation": "Вообще собакам нужно больше двигаться, чем кошкам.",
+            "focus": "dogs",
+            "distractors": [
+              "the dogs",
+              "a dog"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-4",
+            "text": "It's late, so I'm going to bed.",
+            "translation": "Уже поздно, так что я иду спать.",
+            "focus": "to bed",
+            "distractors": [
+              "to the bed",
+              "in bed"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-5",
+            "text": "We usually have breakfast at about seven.",
+            "translation": "Мы обычно завтракаем около семи.",
+            "focus": "breakfast",
+            "distractors": [
+              "the breakfast",
+              "a breakfast"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-6",
+            "text": "My sister plays tennis every Saturday.",
+            "translation": "Моя сестра играет в теннис каждую субботу.",
+            "focus": "tennis",
+            "distractors": [
+              "the tennis",
+              "a tennis"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-7",
+            "text": "We spent a week walking in the Alps.",
+            "translation": "Мы провели неделю в пеших походах по Альпам.",
+            "focus": "the Alps",
+            "distractors": [
+              "Alps",
+              "an Alps"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-8",
+            "text": "Mount Everest is the highest mountain in the world.",
+            "translation": "Эверест – самая высокая гора в мире.",
+            "focus": "Mount Everest",
+            "distractors": [
+              "The Mount Everest",
+              "A Mount Everest"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "life",
+          "music",
+          "dog",
+          "school",
+          "hospital",
+          "bed",
+          "breakfast",
+          "tennis"
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "although, however, despite",
+      "lesson": {
+        "id": "b1-contrast",
+        "level": "b1",
+        "title": "Противопоставление: although, however, despite",
+        "summary": "Although и even though вводят придаточное предложение, despite и in spite of стоят перед существительным или формой на -ing, а however связывает два предложения. Важно: после although в главной части не ставят but.",
+        "pattern": [
+          "although / even though + предложение: Although it was raining, we went out.",
+          "despite / in spite of + существительное или -ing: Despite the rain... · despite feeling ill",
+          "предложение. However, предложение. · but, yet · whereas, while (сравнение) · никогда although ... but"
+        ],
+        "body": [
+          "Although (хотя) и even though (хотя, даже несмотря на то что; чуть сильнее) вводят придаточное предложение с подлежащим и сказуемым: Although it was raining, we went for a walk (Хотя шёл дождь, мы пошли гулять). Придаточное может стоять и в конце: We went for a walk although it was raining. Despite и in spite of (несмотря на) значат то же самое, но после них идёт не предложение, а существительное или форма на -ing: Despite the rain (Несмотря на дождь), She went to work despite feeling ill (Она пошла на работу, хотя чувствовала себя плохо). Следите за формой: despite без of, а in spite of с of. Despite of не бывает, хотя русское «несмотря на» и подталкивает добавить предлог.",
+          "However (однако, тем не менее) связывает два самостоятельных предложения. Обычно оно стоит в начале второго предложения, после точки или точки с запятой, и после него ставят запятую: The hotel was lovely. However, it was very expensive (Отель был прекрасным. Однако он был очень дорогим). В разговоре проще сказать but (но): It was a cold day, but the sun was shining (День был холодный, но светило солнце). Yet (и всё же) звучит чуть книжнее и подчёркивает неожиданность: He's very rich, yet he's never happy (Он очень богат, и всё же никогда не бывает счастлив). Заметьте: в английском отрицание одно, he's never happy, а не he isn't never happy, как подсказывает русское «никогда не бывает». Whereas и while (тогда как, в то время как) сопоставляют две вещи, которые просто различаются: My brother loves football, whereas I prefer swimming (Мой брат обожает футбол, а я больше люблю плавание).",
+          "Самая частая ошибка русскоговорящих – соединять although и but, как в русском «хотя ..., но ...». В английском противопоставление выражает только одно слово: Although the flat is small, it's very comfortable (Хотя квартира маленькая, она очень уютная) или The flat is small, but it's very comfortable. Оба слова вместе нельзя. Не путайте также despite и although: целому предложению с глаголом нужен although (although it rained), существительному нужен despite (despite the rain). Если после despite всё же нужно целое предложение, помогает despite the fact that (несмотря на то, что): despite the fact that it rained."
+        ],
+        "examples": [
+          {
+            "id": "b1-contrast-1",
+            "text": "Although it was raining, we went for a walk.",
+            "translation": "Хотя шёл дождь, мы пошли гулять.",
+            "focus": "Although",
+            "distractors": [
+              "Despite",
+              "However"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-2",
+            "text": "Despite the rain, we went for a walk.",
+            "translation": "Несмотря на дождь, мы пошли гулять.",
+            "focus": "Despite",
+            "distractors": [
+              "Although",
+              "Even though"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-3",
+            "text": "She went to work despite feeling ill.",
+            "translation": "Она пошла на работу, хотя чувствовала себя плохо.",
+            "focus": "despite",
+            "distractors": [
+              "despite of",
+              "in spite"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-4",
+            "text": "The hotel was lovely. However, it was very expensive.",
+            "translation": "Отель был прекрасным. Однако он был очень дорогим.",
+            "focus": "However",
+            "distractors": [
+              "Even though",
+              "Despite"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-5",
+            "text": "Even though he's lived here for years, he still gets lost.",
+            "translation": "Хотя он живёт здесь уже много лет, он до сих пор плутает.",
+            "focus": "Even though",
+            "distractors": [
+              "Even",
+              "Despite"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-6",
+            "text": "Although the flat is small, it's very comfortable.",
+            "translation": "Хотя квартира маленькая, она очень уютная.",
+            "focus": "it's",
+            "distractors": [
+              "but it's",
+              "however it's"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-7",
+            "text": "My brother loves football, whereas I prefer swimming.",
+            "translation": "Мой брат обожает футбол, а я больше люблю плавание.",
+            "focus": "whereas",
+            "distractors": [
+              "despite",
+              "in spite of"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-8",
+            "text": "It was a cold day, but the sun was shining.",
+            "translation": "День был холодный, но светило солнце.",
+            "focus": "but",
+            "distractors": [
+              "despite",
+              "in spite of"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "although",
+          "however",
+          "despite",
+          "spite",
+          "whereas",
+          "yet"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "so that, in order to, so...that",
+      "lesson": {
+        "id": "b1-purpose-result",
+        "level": "b1",
+        "title": "Цель и следствие: to, in order to, so that и so ... that",
+        "summary": "Цель (зачем?) выражают с to, in order to, so as to или so that, но никогда с for + to. Перед существительным стоит for: for a coffee. Следствие выражают с so + прилагательное + that, such a + прилагательное + существительное + that, so или as a result.",
+        "pattern": [
+          "цель: to / in order to / so as to + инфинитив · so that + can/could/will/would · for + существительное",
+          "следствие: so + прилагательное + that · such (a) + прилагательное + существительное + that",
+          "следствие между предложениями: so · therefore · as a result"
+        ],
+        "body": [
+          "Чтобы сказать, зачем вы что-то делаете, в английском обычно достаточно to + инфинитив там, где по-русски стоит «чтобы»: I went to the shop to buy some bread (Я пошёл в магазин, чтобы купить хлеба). In order to и so as to (для того чтобы) значат то же самое, но звучат официальнее. Отрицательные формы – in order not to и so as not to: We spoke quietly in order not to wake the baby (Мы говорили тихо, чтобы не разбудить малыша). Русскоговорящие часто говорят for to buy или for buying, потому что думают «для того чтобы купить» или «для покупки». Это ошибка. В значении цели действия for стоит только перед существительным: Let's stop for a coffee (Давай остановимся выпить кофе), но I stopped to buy a coffee. For + -ing говорит лишь о том, для чего предназначен предмет: a knife for cutting bread (нож для хлеба).",
+          "So that (чтобы, так чтобы) нужно прежде всего тогда, когда в части с целью действует другой человек или нужен модальный глагол. После него идёт целое предложение, обычно с can или will для настоящего и с could или would для прошлого: I left early so that I could catch the train (Я вышел пораньше, чтобы успеть на поезд). I'll write it down so that I don't forget (Я запишу, чтобы не забыть). Русское «чтобы» здесь не подсказывает выбор, потому что переводит и to, и so that. Помогает такой ориентир: если после «чтобы» стоит инфинитив и действует тот же человек, обычно хватает to; если после «чтобы» стоит прошедшее время (чтобы он успел), нужен so that и полное предложение с подлежащим: so that he could, а не so that could. В разговоре that часто опускают: I left early so I could catch the train.",
+          "Для следствия (так ..., что) есть два устойчивых образца, и они во многом похожи на русские «так ..., что» и «такой ..., что». So, как «так», стоит перед прилагательным или наречием без существительного: It was so cold that the lake froze (Было так холодно, что озеро замёрзло). Such, как «такой», стоит перед существительным, причём с a, если это исчисляемое существительное в единственном числе: It was such a nice day that we had lunch in the garden (Был такой хороший день, что мы пообедали в саду). Артикль a здесь легко забыть, потому что в русском его нет, но без него предложение неправильно. Между двумя предложениями следствие выражают с so (так что, поэтому): The road was closed, so we had to take the motorway (Дорогу перекрыли, так что нам пришлось ехать по автостраде). Официальнее звучат therefore (поэтому) и as a result (в результате): The trains were cancelled. As a result, many people were late for work."
+        ],
+        "examples": [
+          {
+            "id": "b1-purpose-result-1",
+            "text": "I went to the shop to buy some bread.",
+            "translation": "Я пошёл в магазин, чтобы купить хлеба.",
+            "focus": "to buy",
+            "distractors": [
+              "for buying",
+              "for to buy"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-2",
+            "text": "I left early so that I could catch the train.",
+            "translation": "Я вышел пораньше, чтобы успеть на поезд.",
+            "focus": "so that",
+            "distractors": [
+              "for",
+              "in order to"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-3",
+            "text": "Let's stop for a coffee.",
+            "translation": "Давай остановимся выпить кофе.",
+            "focus": "for",
+            "distractors": [
+              "to",
+              "for to"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-4",
+            "text": "We spoke quietly in order not to wake the baby.",
+            "translation": "Мы говорили тихо, чтобы не разбудить малыша.",
+            "focus": "in order not to",
+            "distractors": [
+              "for not to",
+              "so that not to"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-5",
+            "text": "It was so cold that the lake froze.",
+            "translation": "Было так холодно, что озеро замёрзло.",
+            "focus": "so",
+            "distractors": [
+              "such",
+              "such a"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-6",
+            "text": "It was such a nice day that we had lunch in the garden.",
+            "translation": "Был такой хороший день, что мы пообедали в саду.",
+            "focus": "such a",
+            "distractors": [
+              "so",
+              "such"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-7",
+            "text": "The trains were cancelled. As a result, many people were late for work.",
+            "translation": "Поезда отменили. В результате многие опоздали на работу.",
+            "focus": "As a result",
+            "distractors": [
+              "So that",
+              "In order to"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-8",
+            "text": "The road was closed, so we had to take the motorway.",
+            "translation": "Дорогу перекрыли, так что нам пришлось ехать по автостраде.",
+            "focus": "so",
+            "distractors": [
+              "such",
+              "in order"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "order",
+          "so",
+          "such",
+          "therefore",
+          "result",
+          "for"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "be used to и get used to",
+      "lesson": {
+        "id": "b1-be-used-to",
+        "level": "b1",
+        "title": "be used to и get used to: привыкнуть к чему-то",
+        "summary": "I'm used to getting up early значит «я привык рано вставать»; get used to значит «привыкать, привыкнуть». После них стоит существительное или форма на -ing. Совсем другое дело used to + начальная форма глагола для прежних привычек: I used to smoke.",
+        "pattern": [
+          "be used to + существительное / -ing: I'm used to the noise. I'm used to getting up early.",
+          "get used to + существительное / -ing: You'll soon get used to it.",
+          "раньше: used to + начальная форма (привычки и состояния) · would + начальная форма (только действия)"
+        ],
+        "body": [
+          "Be used to (привык к чему-то) описывает состояние, когда что-то вам знакомо и уже не трудно: I'm used to getting up early (Я привык рано вставать). She isn't used to the British weather yet (Она ещё не привыкла к британской погоде). Get used to (привыкать, привыкнуть) описывает путь к этому состоянию, сам процесс: It took me months to get used to driving on the left (Мне понадобились месяцы, чтобы привыкнуть ездить по левой стороне). You'll soon get used to it (Ты скоро к этому привыкнешь). В русском и состояние, и процесс передаёт один глагол «привыкнуть», а в английском их два, и «я привык» в смысле «мне это знакомо» будет I'm used to, в настоящем времени. Оба выражения бывают в любом времени, потому что be и get спрягаются как обычно: I was used to, I've got used to, I'll get used to.",
+          "To в be used to и get used to – это предлог, а не часть инфинитива. Поэтому после него идёт существительное, местоимение или форма на -ing, но никогда не инфинитив: I'm used to getting up early, а не I'm used to get up early. По-русски после «привык» стоит инфинитив (привык вставать), и это подталкивает к ошибке. Помогает проверка: если вместо глагола можно поставить it (I'm used to it), то to предлог, и глаголу нужно -ing. В вопросах всё так же: Are you used to working at night? (Ты привык работать по ночам?)",
+          "Совсем другое дело used to + начальная форма глагола без be (раньше, бывало). Так рассказывают о привычках и состояниях в прошлом, которых сейчас уже нет; по-русски здесь обычно говорят «раньше» и ставят глагол несовершенного вида: We used to live in Manchester, but now we live in Leeds (Раньше мы жили в Манчестере, а теперь живём в Лидсе). I used to have long hair (Раньше у меня были длинные волосы). Для повторявшихся действий в рассказах и воспоминаниях можно употребить и would, по смыслу близкое к русскому «бывало»: Every summer we would go to the seaside (Каждое лето мы ездили на море). Но would подходит только для действий, а не для состояний вроде have, live, be или like. Поэтому вместо I used to have long hair нельзя сказать I would have long hair."
+        ],
+        "examples": [
+          {
+            "id": "b1-be-used-to-1",
+            "text": "I'm used to getting up early.",
+            "translation": "Я привык рано вставать.",
+            "focus": "getting",
+            "distractors": [
+              "get",
+              "got"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-2",
+            "text": "It took me months to get used to driving on the left.",
+            "translation": "Мне понадобились месяцы, чтобы привыкнуть ездить по левой стороне.",
+            "focus": "get used to",
+            "distractors": [
+              "be used to",
+              "use to"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-3",
+            "text": "We used to live in Manchester, but now we live in Leeds.",
+            "translation": "Раньше мы жили в Манчестере, а теперь живём в Лидсе.",
+            "focus": "used to live",
+            "distractors": [
+              "are used to living",
+              "use to live"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-4",
+            "text": "She isn't used to the British weather yet.",
+            "translation": "Она ещё не привыкла к британской погоде.",
+            "focus": "used to",
+            "distractors": [
+              "use to",
+              "using to"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-5",
+            "text": "Don't worry, you'll soon get used to it.",
+            "translation": "Не волнуйся, ты скоро к этому привыкнешь.",
+            "focus": "get used",
+            "distractors": [
+              "get use",
+              "used",
+              "use"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-6",
+            "text": "Every summer we would go to the seaside with our grandparents.",
+            "translation": "Каждое лето мы ездили с бабушкой и дедушкой на море.",
+            "focus": "would go",
+            "distractors": [
+              "are used to go",
+              "would going"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-7",
+            "text": "I used to have long hair when I was a student.",
+            "translation": "Когда я был студентом, у меня были длинные волосы.",
+            "focus": "used to",
+            "distractors": [
+              "would",
+              "was used to"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-8",
+            "text": "Are you used to working at night?",
+            "translation": "Ты привык работать по ночам?",
+            "focus": "working",
+            "distractors": [
+              "work",
+              "worked"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "used",
+          "get",
+          "would"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "I had my hair cut",
+      "lesson": {
+        "id": "b1-have-done",
+        "level": "b1",
+        "title": "Когда работу делает кто-то другой: I had my hair cut",
+        "summary": "То, что для вас делает другой человек, выражают с have или get + дополнение + причастие прошедшего времени: I had my hair cut (Я подстригся в парикмахерской). Так же говорят и о неприятном: He had his phone stolen (У него украли телефон).",
+        "pattern": [
+          "have / get + дополнение + Past Participle: I had my hair cut. We're having the kitchen painted.",
+          "неприятное: He had his phone stolen.",
+          "заставить, попросить кого-то: get somebody to do · have somebody do"
+        ],
+        "body": [
+          "Если вы делаете что-то не сами, а это для вас делает парикмахер, автосервис или мастер, по-английски говорят have + дополнение + причастие прошедшего времени (Past Participle): I had my hair cut yesterday (Вчера я подстригся). В разговоре так же часто говорят get: She got her car repaired (Ей починили машину). Have может стоять в любом времени, в том числе в Present Continuous для договорённостей: We're having the kitchen painted next week (На следующей неделе нам красят кухню). Вопросы и отрицания строят с do, did или со вспомогательным глаголом нужного времени: How often do you have your car serviced? (Как часто вы отдаёте машину на техобслуживание?)",
+          "По-русски говорят «я подстригся» или даже «я починил машину» и тогда, когда работу сделал мастер. Поэтому русскоговорящие часто говорят I cut my hair, а это значит, что вы подстриглись сами, и I repaired my car значит, что вы сами чинили машину. Let (позволить, разрешить) здесь не подходит: I let cut my hair по-английски не говорят. Следите и за порядком слов: дополнение стоит между have и причастием. I had cut my hair – это Past Perfect, и означает оно, что вы сами подстригли волосы раньше какого-то момента. Сравнение показывает разницу: I painted the flat myself (Я сам покрасил квартиру) и I had it painted (Мне её покрасили). Ещё одна частая фраза: You should get your eyes tested (Тебе стоит проверить зрение).",
+          "Тот же образец описывает и неприятное, что с вами случилось против вашей воли: He had his phone stolen on the bus (У него украли телефон в автобусе). She had her bag searched at the airport (В аэропорту у неё обыскали сумку). По смыслу он близок к русскому «у него украли», но в английском подлежащим становится сам пострадавший. Рядом стоят ещё два похожих образца, когда вы заставляете или просите кого-то что-то сделать: get somebody to do something (уговорить кого-то что-то сделать) с to, например I got my brother to help me (Я уговорил брата мне помочь), и have somebody do something без to, которое чаще слышно в гостиницах и магазинах: I'll have someone bring your bags up (Ваши вещи сейчас поднимут в номер)."
+        ],
+        "examples": [
+          {
+            "id": "b1-have-done-1",
+            "text": "I had my hair cut yesterday.",
+            "translation": "Вчера я подстригся.",
+            "focus": "had",
+            "distractors": [
+              "let",
+              "made"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-2",
+            "text": "We're having the kitchen painted next week.",
+            "translation": "На следующей неделе нам красят кухню.",
+            "focus": "painted",
+            "distractors": [
+              "paint",
+              "to paint"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-3",
+            "text": "She's getting her car repaired at the garage.",
+            "translation": "Ей чинят машину в автосервисе.",
+            "focus": "repaired",
+            "distractors": [
+              "repair",
+              "to repair"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-4",
+            "text": "He had his phone stolen on the bus.",
+            "translation": "У него украли телефон в автобусе.",
+            "focus": "stolen",
+            "distractors": [
+              "stole",
+              "steal"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-5",
+            "text": "I didn't paint the flat myself. I had it painted.",
+            "translation": "Я не сам красил квартиру. Мне её покрасили.",
+            "focus": "had it painted",
+            "distractors": [
+              "let it paint",
+              "had painted it"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-6",
+            "text": "You should get your eyes tested.",
+            "translation": "Тебе стоит проверить зрение.",
+            "focus": "tested",
+            "distractors": [
+              "test",
+              "testing"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-7",
+            "text": "I got my brother to help me move house.",
+            "translation": "Я уговорил брата помочь мне с переездом.",
+            "focus": "to help",
+            "distractors": [
+              "help",
+              "helped"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-8",
+            "text": "How often do you have your car serviced?",
+            "translation": "Как часто вы отдаёте машину на техобслуживание?",
+            "focus": "serviced",
+            "distractors": [
+              "service",
+              "to service"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "have",
+          "get",
+          "cut",
+          "repair",
+          "steal",
+          "service"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "Ещё фразовые глаголы: look forward to, get on with",
+      "lesson": {
+        "id": "b1-phrasal-verbs",
+        "level": "b1",
+        "title": "Фразовые глаголы из трёх частей: look forward to, get on with",
+        "summary": "У некоторых фразовых глаголов три части: look forward to, get on with, run out of, put up with, come up with. Дополнение никогда не стоит между частями, а только в конце, как и у look after или deal with. После look forward to идёт -ing: I look forward to hearing from you.",
+        "pattern": [
+          "глагол + частица + предлог + дополнение: run out of milk, put up with the noise",
+          "look forward to + -ing: I look forward to hearing from you.",
+          "не разделяются: look after the children (не look the children after)"
+        ],
+        "body": [
+          "Фразовый глагол (phrasal verb) – это глагол с короткой частицей вроде up, out или on; вместе они дают новое значение. В русском похожую роль играют приставки (писать, выписать, переписать, подписать), только в английском частица стоит после глагола. У некоторых даже три части: глагол, частица и предлог. Самые частые: look forward to (ждать с нетерпением, радоваться заранее), get on with (ладить с кем-то), run out of (израсходовать до конца, закончиться), put up with (терпеть, мириться) и come up with (придумать). Значение редко можно угадать по частям, поэтому учите их целиком: We've run out of milk (У нас закончилось молоко). I can't put up with this noise any longer (Я больше не могу терпеть этот шум). She came up with a brilliant idea (Она придумала блестящую идею).",
+          "У таких фразовых глаголов из трёх частей дополнение никогда не стоит между частями, а всегда в конце; между ними может встать только наречие вроде well (get on well with): Do you get on with your neighbours? (Ты ладишь с соседями?) То же верно для глаголов с одним предлогом, например look after (присматривать, заботиться) и deal with (заниматься чем-то, разбираться с чем-то): Could you look after the children on Saturday? (Не могли бы вы присмотреть за детьми в субботу?), а не look the children after. Не пропускайте ни одной части: run out milk или put up this noise неправильно, а put up без with значит «повесить» или «поставить, установить».",
+          "Особенно коварен look forward to. To здесь предлог, поэтому после него идёт существительное или форма на -ing: I look forward to hearing from you (Буду ждать вашего ответа); так заканчиваются многие официальные письма. Многие пишут look forward to hear, потому что обычно после to стоит инфинитив. О стиле: в разговорном английском фразовые глаголы совершенно обычны и часто звучат естественнее, чем один глагол. В официальных текстах вместо них нередко берут глаголы латинского происхождения: find out (узнать) в разговоре, discover в отчёте; put up with в разговоре, tolerate в официальном тексте. Русскоговорящие нередко говорят know в значении «узнать», но know значит «знать». В обычной речи I've just found out (Я только что узнал) звучит естественнее, чем I've just discovered."
+        ],
+        "examples": [
+          {
+            "id": "b1-phrasal-verbs-1",
+            "text": "I look forward to hearing from you.",
+            "translation": "Буду ждать вашего ответа.",
+            "focus": "hearing",
+            "distractors": [
+              "hear",
+              "to hear"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-2",
+            "text": "Do you get on with your neighbours?",
+            "translation": "Ты ладишь с соседями?",
+            "focus": "get on with",
+            "distractors": [
+              "get on",
+              "get with"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-3",
+            "text": "We've run out of milk.",
+            "translation": "У нас закончилось молоко.",
+            "focus": "out of",
+            "distractors": [
+              "out",
+              "of"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-4",
+            "text": "I can't put up with this noise any longer.",
+            "translation": "Я больше не могу терпеть этот шум.",
+            "focus": "put up with",
+            "distractors": [
+              "put with",
+              "put up"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-5",
+            "text": "She came up with a brilliant idea.",
+            "translation": "Она придумала блестящую идею.",
+            "focus": "came up with",
+            "distractors": [
+              "came up of",
+              "came up"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-6",
+            "text": "Could you look after the children on Saturday?",
+            "translation": "Не могли бы вы присмотреть за детьми в субботу?",
+            "focus": "look after the children",
+            "distractors": [
+              "look the children after",
+              "look after of the children"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-7",
+            "text": "Who deals with complaints in your company?",
+            "translation": "Кто в вашей компании занимается жалобами?",
+            "focus": "deals with",
+            "distractors": [
+              "deals",
+              "deals of"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-8",
+            "text": "I've just found out that the shop closes at six.",
+            "translation": "Я только что узнал, что магазин закрывается в шесть.",
+            "focus": "found out",
+            "distractors": [
+              "discovered out",
+              "found up"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "look",
+          "forward",
+          "run",
+          "put",
+          "come",
+          "deal",
+          "find"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "so, such и such a",
+      "lesson": {
+        "id": "b1-so-such",
+        "level": "b1",
+        "title": "so, such и such a: так холодно, такой день",
+        "summary": "So стоит перед прилагательным или наречием без существительного (so cold, so quickly), such перед существительным во множественном числе или неисчисляемым (such nice people), such a перед исчисляемым в единственном (such a long day). «Она такая красивая» без существительного – She's so beautiful.",
+        "pattern": [
+          "so + прилагательное / наречие: so cold, so well · so much / so many + существительное",
+          "such + (прилагательное +) мн. число или неисчисляемое: such nice people, such good weather",
+          "such a + (прилагательное +) ед. число: such a long day, such a mess"
+        ],
+        "body": [
+          "So и such различаются примерно как русские «так» и «такой». So, как «так», стоит перед прилагательным или наречием, за которым нет существительного: It's so cold today! (Сегодня так холодно!) You speak English so well (Вы так хорошо говорите по-английски). Don't drive so fast! (Не езди так быстро!) Если же дальше идёт существительное, нужен such, как «такой», даже если между ними есть прилагательное: They're such nice people (Они такие милые люди). We've had such good weather this week (На этой неделе у нас такая хорошая погода). Но если после «такой» нет существительного, нужен so: «он такой умный» – He's so clever, а не He's such clever. Перед множественным числом и неисчисляемыми существительными, такими как weather (погода), advice (совет) или music, such стоит без a. Помните, что advice неисчисляемое, хотя «совет» в русском исчисляемый: such good advice, а не such a good advice.",
+          "С исчисляемым существительным в единственном числе нужен such a, и a стоит после such: It was such a long day (Это был такой длинный день). I've never seen such a mess! (Никогда не видел такого беспорядка!) В русском артикля нет, поэтому русскоговорящие часто говорят such long day без a. Встречаются и so long day или a so long day. Всё это неправильно. Запомните порядок: such a + прилагательное + существительное.",
+          "Перед существительным стоят также so much и so many (так много, столько): so much work (столько работы) с неисчисляемыми, so many people (столько людей) с множественным числом: There were so many people at the party (На вечеринке было столько народу). В разговорном английском so и such прежде всего усиливают сказанное, выражают восторг или раздражение, часто с восклицательным знаком. С that после них они выражают следствие (so tired that, such a nice day that); об этом подробнее в уроке о цели и следствии."
+        ],
+        "examples": [
+          {
+            "id": "b1-so-such-1",
+            "text": "It's so cold today!",
+            "translation": "Сегодня так холодно!",
+            "focus": "so",
+            "distractors": [
+              "such",
+              "such a"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-2",
+            "text": "They're such nice people.",
+            "translation": "Они такие милые люди.",
+            "focus": "such",
+            "distractors": [
+              "so",
+              "such a"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-3",
+            "text": "It was such a long day.",
+            "translation": "Это был такой длинный день.",
+            "focus": "such a",
+            "distractors": [
+              "so",
+              "a so"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-4",
+            "text": "We've had such good weather this week.",
+            "translation": "На этой неделе у нас такая хорошая погода.",
+            "focus": "such",
+            "distractors": [
+              "such a",
+              "so"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-5",
+            "text": "You speak English so well!",
+            "translation": "Вы так хорошо говорите по-английски!",
+            "focus": "so",
+            "distractors": [
+              "such",
+              "such a"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-6",
+            "text": "There were so many people at the party.",
+            "translation": "На вечеринке было столько народу.",
+            "focus": "so many",
+            "distractors": [
+              "so much",
+              "such many"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-7",
+            "text": "I've never seen such a mess!",
+            "translation": "Никогда не видел такого беспорядка!",
+            "focus": "such a",
+            "distractors": [
+              "so a",
+              "so"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-8",
+            "text": "Don't drive so fast!",
+            "translation": "Не езди так быстро!",
+            "focus": "so",
+            "distractors": [
+              "such",
+              "so much"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "so",
+          "such",
+          "much",
+          "many"
+        ]
+      }
+    },
+    {
+      "row": 27,
+      "label": "Swimming is good for you: -ing как существительное",
+      "lesson": {
+        "id": "b1-gerund-subject",
+        "level": "b1",
+        "title": "Форма на -ing как существительное: Swimming is good for you",
+        "summary": "Форма на -ing может стоять как существительное: как подлежащее (Swimming is good for you), после предлогов (before leaving, good at cooking, by reading) и после устойчивых выражений It's no use, It's worth, There's no point in и I can't help.",
+        "pattern": [
+          "-ing как подлежащее: Swimming is good for you. Smoking is bad for you.",
+          "предлог + -ing: before leaving, without saying, good at cooking, instead of waiting, by reading",
+          "It's no use crying. It's worth seeing. There's no point in going. I can't help laughing."
+        ],
+        "body": [
+          "Форма глагола на -ing (герундий, gerund) может употребляться в английском как существительное, примерно как русские «плавание» или «курение». Она может быть подлежащим: Swimming is good for your back (Плавание полезно для спины). Smoking is bad for you (Курить вредно). Когда говорят вообще, артикль перед ней не ставят: не The swimming is good, а Swimming is good. Начальная форма здесь тоже не годится, хотя по-русски можно сказать «плавать полезно»: Swim is good неправильно (To swim is good for you грамматически возможно, но звучит книжно). В роли дополнения форма на -ing тоже встречается: I love cooking (Я люблю готовить).",
+          "После предлога в английском всегда стоит форма на -ing, никогда не начальная форма и никогда не to + инфинитив: before leaving (перед уходом), after eating (после еды), without saying goodbye (не попрощавшись), instead of waiting (вместо того чтобы ждать), good at cooking (хорошо готовит), interested in learning (интересуется учёбой). По-русски после «вместо того чтобы» и «перед тем как» стоит инфинитив, поэтому русскоговорящие нередко говорят instead of to wait или before to leave. По-английски правильно: He left without saying goodbye (Он ушёл, не попрощавшись). Способ, которым чего-то добиваются, выражают с by + -ing; по-русски здесь часто деепричастие: You can improve your English by reading a lot (Вы можете улучшить свой английский, много читая). With здесь не ставят.",
+          "Форму на -ing требуют и некоторые устойчивые выражения. It's no use crying (Бесполезно плакать). It's worth seeing (Это стоит посмотреть); также The museum is worth seeing (Этот музей стоит посетить). There's no point in waiting (Нет смысла ждать). I can't help laughing (Не могу не смеяться). Учите эти выражения целиком: в русском во всех них стоит инфинитив, и его легко перенести в английский."
+        ],
+        "examples": [
+          {
+            "id": "b1-gerund-subject-1",
+            "text": "Swimming is good for your back.",
+            "translation": "Плавание полезно для спины.",
+            "focus": "Swimming",
+            "distractors": [
+              "Swim",
+              "Swims"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-2",
+            "text": "Before leaving, please turn off the lights.",
+            "translation": "Пожалуйста, выключите свет перед уходом.",
+            "focus": "leaving",
+            "distractors": [
+              "leave",
+              "to leave"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-3",
+            "text": "He left without saying goodbye.",
+            "translation": "Он ушёл, не попрощавшись.",
+            "focus": "saying",
+            "distractors": [
+              "say",
+              "to say"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-4",
+            "text": "I'm not very good at cooking.",
+            "translation": "Я не очень хорошо готовлю.",
+            "focus": "cooking",
+            "distractors": [
+              "cook",
+              "to cook"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-5",
+            "text": "It's no use crying about it now.",
+            "translation": "Теперь уже бесполезно из-за этого плакать.",
+            "focus": "crying",
+            "distractors": [
+              "cry",
+              "cried"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-6",
+            "text": "The museum is really worth seeing.",
+            "translation": "Этот музей действительно стоит посетить.",
+            "focus": "seeing",
+            "distractors": [
+              "to see",
+              "see"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-7",
+            "text": "There's no point in waiting any longer.",
+            "translation": "Нет смысла ждать дольше.",
+            "focus": "waiting",
+            "distractors": [
+              "to wait",
+              "wait"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-8",
+            "text": "You can improve your English by reading a lot.",
+            "translation": "Вы можете улучшить свой английский, много читая.",
+            "focus": "by reading",
+            "distractors": [
+              "with reading",
+              "by read"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "swim",
+          "smoke",
+          "without",
+          "instead",
+          "worth",
+          "point",
+          "use",
+          "help"
+        ]
+      }
+    }
+  ]
+}

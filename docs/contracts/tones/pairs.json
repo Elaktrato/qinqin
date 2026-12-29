@@ -20,8 +20,8 @@
   {"name": "a reading of another length does not count against the pair", "written": "地方", "numbered": ["di4 fang5", "di4 fang1 zheng4 fu3"], "readings": ["dì fang", "dì fāng zhèng fǔ"], "expect": "4-5"},
   {"name": "a neutral first syllable: no pair", "written": "的话", "numbered": ["de5 hua4"], "readings": ["de huà"], "expect": null},
   {"name": "one syllable: no pair", "written": "好", "numbered": ["hao3"], "readings": ["hǎo"], "expect": null},
-  {"name": "three characters: no pair", "written": "一点儿", "numbered": ["yi1 dian3 r5"], "readings": ["yi1 dian3 r5"], "expect": null},
-  {"name": "erhua: CC-CEDICT's r5 does not convert and is sent as written, so the word has no clean reading", "written": "哪儿", "numbered": ["na3 r5"], "readings": ["na3 r5"], "expect": null},
+  {"name": "three characters: no pair", "written": "一点儿", "numbered": ["yi1 dian3 r5"], "readings": ["yī diǎnr"], "expect": null},
+  {"name": "erhua: CC-CEDICT's r5 joins the syllable before it (nǎr), one syllable: no pair", "written": "哪儿", "numbered": ["na3 r5"], "readings": ["nǎr"], "expect": null},
   {"name": "erhua written with a lone r folds into the syllable before it", "written": "哪儿", "numbered": [], "readings": ["nǎ r"], "expect": null},
   {"name": "three syllables: no pair", "written": "图书馆", "numbered": ["tu2 shu1 guan3"], "readings": ["tú shū guǎn"], "expect": null}
  ],

@@ -1,0 +1,3158 @@
+{
+ "version": 1,
+ "language": "it",
+ "scheme": "it-levels",
+ "levels": [
+  "≈ A1",
+  "≈ A2",
+  "≈ B1"
+ ],
+ "license": "CC-BY-SA-4.0",
+ "attribution": "Graded readers written for qinqin and reviewed by agents acting as teachers, not yet by a person. Credit: qinqin contributors, CC BY-SA 4.0.",
+ "humanReviewed": false,
+ "texts": [
+  {
+   "id": "it-a1-bar",
+   "level": 0,
+   "kind": "dialogue",
+   "title": "Al bar",
+   "paragraphs": [
+    "— Buongiorno! Cosa prende?",
+    "— Buongiorno. Un cappuccino e un cornetto, grazie.",
+    "— Il cornetto alla crema o al cioccolato?",
+    "— Al cioccolato.",
+    "— Prende il cappuccino al banco o al tavolo?",
+    "— Al banco. Ho poco tempo, devo prendere il treno tra dieci minuti.",
+    "— Ecco il cappuccino. E questo è il cornetto. Vuole anche un bicchiere d'acqua?",
+    "— Sì, grazie. Quanto costa?",
+    "— Due euro e ottanta.",
+    "— Ecco tre euro. Va bene così.",
+    "— Grazie mille, signora. Buon viaggio!",
+    "— Grazie, arrivederci!"
+   ],
+   "names": [],
+   "glosses": [
+    {
+     "word": "crema",
+     "reading": "la crema",
+     "meaning": "custard"
+    },
+    {
+     "word": "banco",
+     "reading": "il banco",
+     "meaning": "counter (at a bar)"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Cosa prende la signora?",
+     "meaning": "What does the woman order?",
+     "options": [
+      {
+       "text": "Un cappuccino e un cornetto.",
+       "meaning": "A cappuccino and a croissant."
+      },
+      {
+       "text": "Un caffè e un panino.",
+       "meaning": "A coffee and a sandwich."
+      },
+      {
+       "text": "Un tè e una pizza.",
+       "meaning": "A tea and a pizza."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Dove beve il cappuccino?",
+     "meaning": "Where does she drink the cappuccino?",
+     "options": [
+      {
+       "text": "Al tavolo.",
+       "meaning": "At a table."
+      },
+      {
+       "text": "Al banco.",
+       "meaning": "At the counter."
+      },
+      {
+       "text": "A casa.",
+       "meaning": "At home."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Quanto costa tutto?",
+     "meaning": "How much is everything?",
+     "options": [
+      {
+       "text": "Tre euro e venti.",
+       "meaning": "Three euros twenty."
+      },
+      {
+       "text": "Due euro e cinquanta.",
+       "meaning": "Two euros fifty."
+      },
+      {
+       "text": "Due euro e ottanta.",
+       "meaning": "Two euros eighty."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "it-a1-neighbour",
+   "level": 0,
+   "kind": "story",
+   "title": "La nuova vicina",
+   "paragraphs": [
+    "Mi chiamo Paolo. Abito a Bologna, in un piccolo appartamento vicino alla stazione.",
+    "Lunedì arriva una nuova vicina. Si chiama Giulia, è giovane e fa il medico in un grande ospedale.",
+    "Martedì sera qualcuno bussa alla porta. È Giulia.",
+    "— Ciao, scusa. Hai un po' di latte? Ho il caffè, ma non ho il latte.",
+    "— Sì, ecco.",
+    "Mercoledì sera Giulia è di nuovo alla mia porta. Questa volta vuole un po' di zucchero. Giovedì vuole il pane. Venerdì vuole la pasta.",
+    "Sabato busso io alla sua porta.",
+    "— Ciao, Giulia. Stasera vuoi venire a cena da me? Io cucino la pasta e tu porti il latte!",
+    "Giulia è molto contenta.",
+    "— Va bene. Porto il latte… e anche il vino!"
+   ],
+   "names": [
+    "Bologna",
+    "Giulia",
+    "Paolo"
+   ],
+   "glosses": [
+    {
+     "word": "vicina",
+     "reading": "la vicina",
+     "meaning": "neighbour (woman)"
+    },
+    {
+     "word": "zucchero",
+     "reading": "lo zucchero",
+     "meaning": "sugar"
+    },
+    {
+     "word": "bussa",
+     "reading": "bussare",
+     "meaning": "to knock"
+    },
+    {
+     "word": "busso",
+     "reading": "bussare",
+     "meaning": "to knock"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Dove lavora Giulia?",
+     "meaning": "Where does Giulia work?",
+     "options": [
+      {
+       "text": "In un ospedale.",
+       "meaning": "In a hospital."
+      },
+      {
+       "text": "In un bar.",
+       "meaning": "In a bar."
+      },
+      {
+       "text": "In una scuola.",
+       "meaning": "In a school."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Cosa vuole Giulia martedì?",
+     "meaning": "What does Giulia want on Tuesday?",
+     "options": [
+      {
+       "text": "Il pane.",
+       "meaning": "Bread."
+      },
+      {
+       "text": "Il latte.",
+       "meaning": "Milk."
+      },
+      {
+       "text": "Il vino.",
+       "meaning": "Wine."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Cosa porta Giulia sabato sera?",
+     "meaning": "What does Giulia bring on Saturday evening?",
+     "options": [
+      {
+       "text": "Il pane e il caffè.",
+       "meaning": "Bread and coffee."
+      },
+      {
+       "text": "La pasta e lo zucchero.",
+       "meaning": "Pasta and sugar."
+      },
+      {
+       "text": "Il latte e il vino.",
+       "meaning": "Milk and wine."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "it-a1-weather",
+   "level": 0,
+   "kind": "info",
+   "title": "Il tempo in Italia",
+   "paragraphs": [
+    "L'Italia è un paese molto lungo. Il tempo al nord non è come il tempo al sud.",
+    "Al nord, a Milano e a Torino, l'inverno è freddo e a volte c'è la neve. In montagna nevica molto, e in inverno molte famiglie ci vanno per il weekend.",
+    "Al sud l'inverno non è molto freddo. A gennaio, a Palermo, in Sicilia, c'è spesso il sole e a volte si mangia fuori, in piazza.",
+    "L'estate è calda in tutto il paese. A luglio e agosto fa molto caldo, anche trenta o quaranta gradi.",
+    "In primavera e in autunno piove spesso, ma ci sono anche belle giornate, con il sole e senza vento.",
+    "Agosto è il mese delle vacanze: molti italiani vanno al mare."
+   ],
+   "names": [
+    "Italia",
+    "Milano",
+    "Torino",
+    "Sicilia",
+    "Palermo"
+   ],
+   "glosses": [
+    {
+     "word": "nord",
+     "reading": "il nord",
+     "meaning": "north"
+    },
+    {
+     "word": "sud",
+     "reading": "il sud",
+     "meaning": "south"
+    },
+    {
+     "word": "gradi",
+     "reading": "il grado",
+     "meaning": "degree"
+    },
+    {
+     "word": "giornate",
+     "reading": "la giornata",
+     "meaning": "day"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Dove nevica molto?",
+     "meaning": "Where does it snow a lot?",
+     "options": [
+      {
+       "text": "In montagna.",
+       "meaning": "In the mountains."
+      },
+      {
+       "text": "Al mare.",
+       "meaning": "At the seaside."
+      },
+      {
+       "text": "A Palermo.",
+       "meaning": "In Palermo."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Com'è l'inverno al sud?",
+     "meaning": "What is winter like in the south?",
+     "options": [
+      {
+       "text": "Molto freddo.",
+       "meaning": "Very cold."
+      },
+      {
+       "text": "Non molto freddo.",
+       "meaning": "Not very cold."
+      },
+      {
+       "text": "Con tanta neve.",
+       "meaning": "With a lot of snow."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Dove vanno tante persone ad agosto?",
+     "meaning": "Where do many people go in August?",
+     "options": [
+      {
+       "text": "A Milano.",
+       "meaning": "To Milan."
+      },
+      {
+       "text": "In ufficio.",
+       "meaning": "To the office."
+      },
+      {
+       "text": "Al mare.",
+       "meaning": "To the seaside."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "it-a1-market",
+   "level": 0,
+   "kind": "story",
+   "title": "Al mercato",
+   "paragraphs": [
+    "Il sabato mattina la signora Rosa va al mercato in piazza. Rosa abita a Roma da sempre e conosce tutti.",
+    "Compra la frutta e la verdura da Marco, un ragazzo simpatico. Le sue mele sono buone e non costano molto.",
+    "— Buongiorno, signora Rosa! Cosa prende oggi?",
+    "— Un chilo di pomodori e due chili di patate.",
+    "— E le arance? Oggi sono molto dolci.",
+    "— No, grazie. Ho ancora tre arance a casa.",
+    "Poi Rosa compra il formaggio e il pane. Adesso la borsa è molto pesante.",
+    "Marco vede la signora e dice:",
+    "— Signora, aspetti! Le porto io la borsa alla macchina.",
+    "— Grazie, Marco. Sei un bravo ragazzo. E sai che ti dico? Adesso prendo anche le arance!"
+   ],
+   "names": [
+    "Rosa",
+    "Roma",
+    "Marco"
+   ],
+   "glosses": [
+    {
+     "word": "chilo",
+     "reading": "il chilo",
+     "meaning": "kilo"
+    },
+    {
+     "word": "chili",
+     "reading": "il chilo",
+     "meaning": "kilos"
+    },
+    {
+     "word": "pesante",
+     "reading": "",
+     "meaning": "heavy"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Quando va al mercato Rosa?",
+     "meaning": "When does Rosa go to the market?",
+     "options": [
+      {
+       "text": "Ogni domenica sera.",
+       "meaning": "Every Sunday evening."
+      },
+      {
+       "text": "Ogni sabato mattina.",
+       "meaning": "Every Saturday morning."
+      },
+      {
+       "text": "Ogni venerdì sera.",
+       "meaning": "Every Friday evening."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Cosa compra Rosa da Marco?",
+     "meaning": "What does Rosa buy from Marco?",
+     "options": [
+      {
+       "text": "Pesce e carne.",
+       "meaning": "Fish and meat."
+      },
+      {
+       "text": "Latte e uova.",
+       "meaning": "Milk and eggs."
+      },
+      {
+       "text": "Pomodori e patate.",
+       "meaning": "Tomatoes and potatoes."
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Chi porta la borsa alla macchina?",
+     "meaning": "Who carries the bag to the car?",
+     "options": [
+      {
+       "text": "Marco.",
+       "meaning": "Marco."
+      },
+      {
+       "text": "Rosa.",
+       "meaning": "Rosa."
+      },
+      {
+       "text": "Un amico di Rosa.",
+       "meaning": "A friend of Rosa's."
+      }
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "it-a1-hotel",
+   "level": 0,
+   "kind": "dialogue",
+   "title": "In albergo",
+   "paragraphs": [
+    "— Buonasera. Ho una prenotazione per due notti, a nome Anna Bianchi.",
+    "— Buonasera, signora Bianchi. Sì, una camera singola per due notti. È una bella camera, con la finestra sul giardino. Ha un documento?",
+    "— Sì, ecco.",
+    "— Grazie. La sua camera è la numero dodici, al primo piano. Ecco la chiave.",
+    "— C'è l'ascensore?",
+    "— Sì, è lì, a destra.",
+    "— A che ora è la colazione?",
+    "— Dalle sette alle dieci, qui vicino al bar.",
+    "— Va bene. E un'altra domanda: c'è un buon ristorante qui vicino?",
+    "— Sì, c'è il ristorante «Da Mario», in piazza. La pizza è molto buona e non costa molto.",
+    "— Grazie mille. Buonasera!",
+    "— Buonasera, signora. E buona cena!"
+   ],
+   "names": [
+    "Anna Bianchi",
+    "Bianchi",
+    "Mario"
+   ],
+   "glosses": [
+    {
+     "word": "prenotazione",
+     "reading": "la prenotazione",
+     "meaning": "booking, reservation"
+    },
+    {
+     "word": "singola",
+     "reading": "singolo",
+     "meaning": "single (camera singola: single room)"
+    },
+    {
+     "word": "documento",
+     "reading": "il documento",
+     "meaning": "ID document"
+    },
+    {
+     "word": "piano",
+     "reading": "il piano",
+     "meaning": "floor (of a building)"
+    },
+    {
+     "word": "ascensore",
+     "reading": "l'ascensore",
+     "meaning": "lift, elevator"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Per quante notti è la camera?",
+     "meaning": "For how many nights is the room?",
+     "options": [
+      {
+       "text": "Per una notte.",
+       "meaning": "For one night."
+      },
+      {
+       "text": "Per due notti.",
+       "meaning": "For two nights."
+      },
+      {
+       "text": "Per tre notti.",
+       "meaning": "For three nights."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "A che piano è la camera?",
+     "meaning": "On which floor is the room?",
+     "options": [
+      {
+       "text": "Al primo piano.",
+       "meaning": "On the first floor."
+      },
+      {
+       "text": "Al secondo piano.",
+       "meaning": "On the second floor."
+      },
+      {
+       "text": "Al terzo piano.",
+       "meaning": "On the third floor."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "A che ora comincia la colazione?",
+     "meaning": "At what time does breakfast start?",
+     "options": [
+      {
+       "text": "Alle sei.",
+       "meaning": "At six."
+      },
+      {
+       "text": "Alle otto.",
+       "meaning": "At eight."
+      },
+      {
+       "text": "Alle sette.",
+       "meaning": "At seven."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "it-a2-pharmacy",
+   "level": 1,
+   "kind": "dialogue",
+   "title": "In farmacia",
+   "paragraphs": [
+    "— Buongiorno. Mi dica.",
+    "— Buongiorno. Da ieri ho mal di gola e un po' di febbre.",
+    "— Ha anche la tosse?",
+    "— Sì, soprattutto di notte. Non riesco a dormire.",
+    "— Ha già preso qualcosa?",
+    "— No, niente. Ma domani ho un colloquio di lavoro molto importante e non posso stare male!",
+    "— Capisco. Allora, per la gola le do queste pastiglie: una ogni tre ore. Per la febbre può prendere questo medicinale, ma solo dopo i pasti.",
+    "— Devo andare dal medico?",
+    "— Se tra tre giorni sta ancora male, sì. E beva molto latte caldo con il miele.",
+    "— Va bene. Quanto le devo?",
+    "— Sono dodici euro e cinquanta.",
+    "— Ecco a lei.",
+    "— Grazie, signora. E in bocca al lupo per il colloquio!",
+    "— Crepi! Grazie mille."
+   ],
+   "names": [],
+   "glosses": [
+    {
+     "word": "mal di gola",
+     "reading": "il mal di gola",
+     "meaning": "sore throat"
+    },
+    {
+     "word": "lupo",
+     "reading": "il lupo",
+     "meaning": "wolf; in bocca al lupo: good luck"
+    },
+    {
+     "word": "Crepi",
+     "reading": "crepare",
+     "meaning": "reply to “in bocca al lupo” (literally: may it die)"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Che cosa ha la cliente da ieri?",
+     "meaning": "What has the customer had since yesterday?",
+     "options": [
+      {
+       "text": "Mal di denti e tosse.",
+       "meaning": "Toothache and a cough."
+      },
+      {
+       "text": "Mal di gola e febbre.",
+       "meaning": "A sore throat and a temperature."
+      },
+      {
+       "text": "Mal di testa e sonno.",
+       "meaning": "A headache and sleepiness."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Perché non può stare male?",
+     "meaning": "Why can't she be ill?",
+     "options": [
+      {
+       "text": "Domani ha un colloquio di lavoro.",
+       "meaning": "She has a job interview tomorrow."
+      },
+      {
+       "text": "Domani parte per le vacanze.",
+       "meaning": "She leaves on holiday tomorrow."
+      },
+      {
+       "text": "Domani ha una grande festa.",
+       "meaning": "She has a big party tomorrow."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Che cosa deve bere?",
+     "meaning": "What should she drink?",
+     "options": [
+      {
+       "text": "Acqua fredda con il limone.",
+       "meaning": "Cold water with lemon."
+      },
+      {
+       "text": "Caffè caldo con lo zucchero.",
+       "meaning": "Hot coffee with sugar."
+      },
+      {
+       "text": "Latte caldo con il miele.",
+       "meaning": "Hot milk with honey."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "it-a2-aperitivo",
+   "level": 1,
+   "kind": "info",
+   "title": "L'aperitivo",
+   "paragraphs": [
+    "In Italia l'aperitivo è un momento speciale della giornata, soprattutto nelle città del nord come Milano e Torino. Dopo il lavoro, verso le sei o le sette di sera, amici e colleghi si incontrano al bar per bere qualcosa insieme prima di cena.",
+    "La bevanda più famosa è lo spritz: è nato in Veneto, di solito è arancione e si prepara con il prosecco, un vino bianco con le bollicine, con l'Aperol (o il Campari, e allora è rosso) e con un po' di acqua frizzante. Ma molte persone preferiscono un bicchiere di vino, una birra o un succo di frutta.",
+    "Con le bevande il cameriere porta quasi sempre qualcosa da mangiare: patatine, piccoli panini o pezzi di pizza. In alcuni bar c'è un tavolo pieno di cibo e ognuno prende quello che vuole. Qualcuno mangia così tanto che dopo non ha più fame per la cena!",
+    "Per gli italiani l'aperitivo non significa solo bere: è anche un momento per chiacchierare, rilassarsi e salutare la fine della giornata di lavoro."
+   ],
+   "names": [
+    "Italia",
+    "Milano",
+    "Torino",
+    "Veneto",
+    "Aperol",
+    "Campari"
+   ],
+   "glosses": [
+    {
+     "word": "spritz",
+     "reading": "lo spritz",
+     "meaning": "spritz (an orange aperitif drink)"
+    },
+    {
+     "word": "bollicine",
+     "reading": "la bollicina",
+     "meaning": "bubble"
+    },
+    {
+     "word": "patatine",
+     "reading": "la patatina",
+     "meaning": "crisp, potato chip"
+    },
+    {
+     "word": "prosecco",
+     "reading": "il prosecco",
+     "meaning": "Italian sparkling white wine"
+    },
+    {
+     "word": "frizzante",
+     "reading": "",
+     "meaning": "sparkling (of water)"
+    },
+    {
+     "word": "aperitivo",
+     "reading": "l'aperitivo",
+     "meaning": "pre-dinner drink with snacks"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Quando si fa l'aperitivo?",
+     "meaning": "When do people have an aperitivo?",
+     "options": [
+      {
+       "text": "Dopo il lavoro, prima di cena.",
+       "meaning": "After work, before dinner."
+      },
+      {
+       "text": "La mattina, prima del lavoro.",
+       "meaning": "In the morning, before work."
+      },
+      {
+       "text": "A mezzanotte, dopo il cinema.",
+       "meaning": "At midnight, after the cinema."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Di che colore è di solito lo spritz?",
+     "meaning": "What colour is a spritz usually?",
+     "options": [
+      {
+       "text": "È blu.",
+       "meaning": "It is blue."
+      },
+      {
+       "text": "È verde.",
+       "meaning": "It is green."
+      },
+      {
+       "text": "È arancione.",
+       "meaning": "It is orange."
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Che cosa porta il cameriere con le bevande?",
+     "meaning": "What does the waiter bring with the drinks?",
+     "options": [
+      {
+       "text": "Il conto e un caffè.",
+       "meaning": "The bill and a coffee."
+      },
+      {
+       "text": "Qualcosa da mangiare.",
+       "meaning": "Something to eat."
+      },
+      {
+       "text": "Un giornale e una penna.",
+       "meaning": "A newspaper and a pen."
+      }
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "it-a2-umbrella",
+   "level": 1,
+   "kind": "story",
+   "title": "L'ombrello",
+   "paragraphs": [
+    "Luca è un ragazzo gentile, ma ha un problema: dimentica sempre l'ombrello.",
+    "A ottobre a Milano piove spesso. Lunedì Luca dimentica l'ombrello sul treno. Martedì lo lascia al bar vicino all'ufficio, mercoledì in palestra. Giovedì compra un ombrello nuovo, blu, molto bello.",
+    "Venerdì mattina piove forte. Luca prende la metropolitana e si siede vicino a una ragazza che legge un libro. Quando la metro arriva alla sua fermata, Luca scende di corsa.",
+    "— Scusi! Scusi! Il suo ombrello!",
+    "La ragazza corre dietro di lui con l'ombrello blu in mano.",
+    "— Grazie mille! Sa, è nuovo. Questa settimana ho già perso…",
+    "— Lo so — dice la ragazza e sorride. — Lavoro al bar vicino al suo ufficio. Martedì ne ha lasciato uno nero da noi. È ancora lì.",
+    "Luca diventa tutto rosso.",
+    "— Prendiamo un caffè insieme? Offro io, così la ringrazio.",
+    "— Va bene. Ma questa volta l'ombrello lo tengo io!"
+   ],
+   "names": [
+    "Luca",
+    "Milano"
+   ],
+   "glosses": [
+    {
+     "word": "di corsa",
+     "reading": "",
+     "meaning": "in a hurry, running"
+    },
+    {
+     "word": "Offro",
+     "reading": "offrire",
+     "meaning": "to offer; offro io: it's on me"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Che problema ha Luca?",
+     "meaning": "What problem does Luca have?",
+     "options": [
+      {
+       "text": "Arriva sempre tardi.",
+       "meaning": "He is always late."
+      },
+      {
+       "text": "Perde sempre le chiavi.",
+       "meaning": "He always loses his keys."
+      },
+      {
+       "text": "Dimentica sempre l'ombrello.",
+       "meaning": "He always forgets his umbrella."
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Dove lavora la ragazza?",
+     "meaning": "Where does the girl work?",
+     "options": [
+      {
+       "text": "In un bar.",
+       "meaning": "In a bar."
+      },
+      {
+       "text": "In una palestra.",
+       "meaning": "In a gym."
+      },
+      {
+       "text": "In un negozio.",
+       "meaning": "In a shop."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Che cosa propone Luca alla fine?",
+     "meaning": "What does Luca suggest at the end?",
+     "options": [
+      {
+       "text": "Di comprare un ombrello.",
+       "meaning": "To buy an umbrella."
+      },
+      {
+       "text": "Di prendere un caffè.",
+       "meaning": "To have a coffee."
+      },
+      {
+       "text": "Di andare al cinema.",
+       "meaning": "To go to the cinema."
+      }
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "it-a2-flat",
+   "level": 1,
+   "kind": "dialogue",
+   "title": "Una casa in affitto",
+   "paragraphs": [
+    "— Pronto?",
+    "— Buongiorno, chiamo per l'annuncio dell'appartamento in via Garibaldi. È ancora libero?",
+    "— Sì, sono il proprietario. È ancora libero.",
+    "— Mi può dire qualcosa sull'appartamento?",
+    "— Ci sono due camere, una cucina, un bagno e un piccolo balcone. È al quarto piano.",
+    "— Ci sono anche i mobili?",
+    "— Sì, in cucina e nelle camere ci sono i mobili, ma manca la lavatrice. Per il resto, è tutto nuovo.",
+    "— C'è l'ascensore?",
+    "— Purtroppo no. Ma le scale fanno bene alla salute!",
+    "— Certo… E quanto costa l'affitto?",
+    "— Seicento euro al mese, più le spese del condominio, circa cinquanta euro.",
+    "— Il riscaldamento è compreso?",
+    "— No, quello lo paga lei. E per il contratto servono anche due mesi di cauzione.",
+    "— Capisco. Posso vedere l'appartamento?",
+    "— Certo. Domani alle sei va bene?",
+    "— Benissimo. Allora a domani!"
+   ],
+   "names": [
+    "Garibaldi"
+   ],
+   "glosses": [
+    {
+     "word": "spese",
+     "reading": "la spesa",
+     "meaning": "costs, charges"
+    },
+    {
+     "word": "proprietario",
+     "reading": "il proprietario",
+     "meaning": "owner"
+    },
+    {
+     "word": "condominio",
+     "reading": "il condominio",
+     "meaning": "block of flats; spese del condominio: service charges"
+    },
+    {
+     "word": "riscaldamento",
+     "reading": "il riscaldamento",
+     "meaning": "heating"
+    },
+    {
+     "word": "compreso",
+     "reading": "",
+     "meaning": "included"
+    },
+    {
+     "word": "cauzione",
+     "reading": "la cauzione",
+     "meaning": "deposit (on a rental)"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Quante camere ha l'appartamento?",
+     "meaning": "How many bedrooms does the flat have?",
+     "options": [
+      {
+       "text": "Una camera.",
+       "meaning": "One bedroom."
+      },
+      {
+       "text": "Due camere.",
+       "meaning": "Two bedrooms."
+      },
+      {
+       "text": "Tre camere.",
+       "meaning": "Three bedrooms."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Quanto costa l'affitto?",
+     "meaning": "How much is the rent?",
+     "options": [
+      {
+       "text": "Seicento euro al mese.",
+       "meaning": "Six hundred euros a month."
+      },
+      {
+       "text": "Cinquecento euro al mese.",
+       "meaning": "Five hundred euros a month."
+      },
+      {
+       "text": "Ottocento euro al mese.",
+       "meaning": "Eight hundred euros a month."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Perché le scale non sono un problema, secondo il proprietario?",
+     "meaning": "Why are the stairs not a problem, according to the owner?",
+     "options": [
+      {
+       "text": "Perché c'è l'ascensore.",
+       "meaning": "Because there is a lift."
+      },
+      {
+       "text": "Perché l'appartamento è al primo piano.",
+       "meaning": "Because the flat is on the first floor."
+      },
+      {
+       "text": "Perché fanno bene alla salute.",
+       "meaning": "Because they are good for your health."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "it-a2-sunday",
+   "level": 1,
+   "kind": "story",
+   "title": "Il pranzo della domenica",
+   "paragraphs": [
+    "Ogni domenica i Russo vanno tutti a pranzo dalla nonna Teresa. La nonna abita in una vecchia casa in campagna, vicino a Bari, e comincia a cucinare il sabato sera.",
+    "All'una arrivano tutti: i figli, le nipoti, i cugini, e anche il cane. La tavola è lunga e piena di piatti: prima l'antipasto con il formaggio e il prosciutto, poi le orecchiette con il pomodoro, poi la carne con le patate, e alla fine la frutta e il dolce.",
+    "Questa domenica la nipote Chiara dice a tutti che è vegetariana. La nonna rimane in silenzio per un momento.",
+    "— Niente carne? Ma tesoro, sei così magra!",
+    "— Nonna, sto benissimo. Mangio le verdure, la pasta, il formaggio…",
+    "La nonna pensa un po', poi va in cucina e torna con una teglia enorme di parmigiana di melanzane.",
+    "— Era per stasera, ma questa non è carne — dice, contenta. — Mangia, mangia!",
+    "Chiara ride e mangia tutto. Alle cinque del pomeriggio la festa continua: qualcuno dorme sul divano, i bambini giocano in giardino, e la nonna chiede: — Chi vuole un altro caffè?"
+   ],
+   "names": [
+    "Russo",
+    "Teresa",
+    "Bari",
+    "Chiara"
+   ],
+   "glosses": [
+    {
+     "word": "orecchiette",
+     "reading": "le orecchiette",
+     "meaning": "ear-shaped pasta from Puglia"
+    },
+    {
+     "word": "vegetariana",
+     "reading": "vegetariano",
+     "meaning": "vegetarian"
+    },
+    {
+     "word": "teglia",
+     "reading": "la teglia",
+     "meaning": "baking dish"
+    },
+    {
+     "word": "parmigiana",
+     "reading": "la parmigiana",
+     "meaning": "parmigiana di melanzane: aubergine bake with tomato and cheese"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Dove abita la nonna Teresa?",
+     "meaning": "Where does Grandma Teresa live?",
+     "options": [
+      {
+       "text": "In un appartamento a Roma.",
+       "meaning": "In a flat in Rome."
+      },
+      {
+       "text": "In una casa in campagna.",
+       "meaning": "In a house in the countryside."
+      },
+      {
+       "text": "In una casa al mare.",
+       "meaning": "In a house by the sea."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Che cosa non mangia più Chiara?",
+     "meaning": "What does Chiara no longer eat?",
+     "options": [
+      {
+       "text": "La pasta.",
+       "meaning": "Pasta."
+      },
+      {
+       "text": "Il formaggio.",
+       "meaning": "Cheese."
+      },
+      {
+       "text": "La carne.",
+       "meaning": "Meat."
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Che cosa porta la nonna dalla cucina?",
+     "meaning": "What does Grandma bring from the kitchen?",
+     "options": [
+      {
+       "text": "La parmigiana di melanzane.",
+       "meaning": "Aubergine parmigiana."
+      },
+      {
+       "text": "Un piatto di carne e patate.",
+       "meaning": "A plate of meat and potatoes."
+      },
+      {
+       "text": "Una torta al cioccolato.",
+       "meaning": "A chocolate cake."
+      }
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "it-a2-sicily",
+   "level": 1,
+   "kind": "story",
+   "title": "Un viaggio in Sicilia",
+   "names": [
+    "Marta",
+    "Davide",
+    "Torino",
+    "Sicilia",
+    "Palermo",
+    "Catania",
+    "Ballarò",
+    "signor Salvo",
+    "Salvo",
+    "Cefalù",
+    "Duomo",
+    "Etna",
+    "Europa",
+    "Siracusa",
+    "Ortigia",
+    "Rosaria",
+    "Greci"
+   ],
+   "glosses": [],
+   "chapters": [
+    {
+     "title": "Arancina o arancino?",
+     "paragraphs": [
+      "Marta e Davide abitano a Torino. Quest'anno hanno deciso di passare le vacanze di agosto in Sicilia. Per Davide è il primo viaggio al sud, ma Marta conosce bene l'isola: sua nonna è nata a Catania.",
+      "Arrivano a Palermo in aereo un sabato mattina. Quando escono dall'aeroporto, fa un caldo incredibile.",
+      "— Più di trenta gradi alle dieci di mattina! — dice Davide. — A Torino adesso fa molto meno caldo.",
+      "Il loro albergo è piccolo, in centro, in una strada stretta vicino a una piazza. L'albergo è del signor Salvo, un uomo simpatico che parla molto e molto velocemente.",
+      "— Prima cosa: dovete andare al mercato di Ballarò. Lì si mangia il cibo di strada più buono di Palermo!",
+      "Al mercato c'è tanta gente. Si vendono pesce, frutta, verdura e formaggi, e tutti parlano forte. Davide prova subito un'arancina: una palla di riso fritta, con la carne e il pomodoro dentro.",
+      "— Buonissimo questo arancino! — dice.",
+      "Un signore vicino a lui lo guarda, serio.",
+      "— Arancina, ragazzo. Qui a Palermo si dice arancina.",
+      "Marta ride. — E a Catania dicono arancino. È una vecchia storia tra le due città!"
+     ],
+     "glosses": [
+      {
+       "word": "arancina",
+       "reading": "l'arancina",
+       "meaning": "fried rice ball (Palermo word)"
+      },
+      {
+       "word": "arancino",
+       "reading": "l'arancino",
+       "meaning": "fried rice ball (Catania word)"
+      },
+      {
+       "word": "fritta",
+       "reading": "fritto",
+       "meaning": "fried"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Perché Marta conosce bene la Sicilia?",
+       "meaning": "Why does Marta know Sicily well?",
+       "options": [
+        {
+         "text": "Ha studiato a Palermo.",
+         "meaning": "She studied in Palermo."
+        },
+        {
+         "text": "Sua nonna è nata a Catania.",
+         "meaning": "Her grandmother was born in Catania."
+        },
+        {
+         "text": "Lavora in un albergo siciliano.",
+         "meaning": "She works in a Sicilian hotel."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Com'è il signor Salvo?",
+       "meaning": "What is Mr Salvo like?",
+       "options": [
+        {
+         "text": "Simpatico, e parla molto.",
+         "meaning": "Friendly, and he talks a lot."
+        },
+        {
+         "text": "Serio, e parla poco.",
+         "meaning": "Serious, and he talks little."
+        },
+        {
+         "text": "Stanco, e parla piano.",
+         "meaning": "Tired, and he speaks slowly."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Che cosa c'è dentro l'arancina?",
+       "meaning": "What is inside the arancina?",
+       "options": [
+        {
+         "text": "Pesce e patate.",
+         "meaning": "Fish and potatoes."
+        },
+        {
+         "text": "Formaggio e frutta.",
+         "meaning": "Cheese and fruit."
+        },
+        {
+         "text": "Carne e pomodoro.",
+         "meaning": "Meat and tomato."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "Il mare di Cefalù",
+     "paragraphs": [
+      "Lunedì prendono il treno regionale per Cefalù, una piccola città sul mare, a un'ora da Palermo. Il treno è vecchio e fa molto caldo, ma dal finestrino si vede il mare per tutto il viaggio: blu, verde, bellissimo.",
+      "Cefalù è un posto speciale. Ha strade strette, case antiche e una grande chiesa, il Duomo, con una montagna dietro.",
+      "Marta vuole visitare il Duomo, Davide vuole andare in spiaggia. Alla fine decidono così: la mattina il Duomo, il pomeriggio il mare.",
+      "In spiaggia Davide si addormenta. Dorme per tre ore sotto il sole di agosto, senza cappello. Quando si sveglia, ha la faccia e la schiena rosse come un pomodoro.",
+      "— Non riesco neanche a mettermi la maglietta! — dice.",
+      "La sera cenano in un piccolo ristorante vicino al mare. Mangiano la pasta con le sarde, un piatto tipico di Palermo, e bevono un bicchiere di vino bianco. Il cameriere guarda Davide e sorride.",
+      "— Primo viaggio in Sicilia, vero?",
+      "— Come lo sa?",
+      "— Il nostro sole non è come il sole del nord, signore. Domani porti un cappello!"
+     ],
+     "glosses": [
+      {
+       "word": "regionale",
+       "reading": "",
+       "meaning": "regional; il regionale: the regional (stopping) train"
+      },
+      {
+       "word": "finestrino",
+       "reading": "il finestrino",
+       "meaning": "window (of a train or car)"
+      },
+      {
+       "word": "addormenta",
+       "reading": "addormentarsi",
+       "meaning": "to fall asleep"
+      },
+      {
+       "word": "mettermi",
+       "reading": "mettersi",
+       "meaning": "to put on (clothes)"
+      },
+      {
+       "word": "sarde",
+       "reading": "la sarda",
+       "meaning": "sardine"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Come vanno a Cefalù Marta e Davide?",
+       "meaning": "How do Marta and Davide get to Cefalù?",
+       "options": [
+        {
+         "text": "In macchina.",
+         "meaning": "By car."
+        },
+        {
+         "text": "In aereo.",
+         "meaning": "By plane."
+        },
+        {
+         "text": "In treno.",
+         "meaning": "By train."
+        }
+       ],
+       "answer": 2
+      },
+      {
+       "question": "Che cosa fa Davide in spiaggia?",
+       "meaning": "What does Davide do on the beach?",
+       "options": [
+        {
+         "text": "Dorme per tre ore al sole.",
+         "meaning": "He sleeps in the sun for three hours."
+        },
+        {
+         "text": "Legge un libro all'ombra.",
+         "meaning": "He reads a book in the shade."
+        },
+        {
+         "text": "Gioca a calcio con i bambini.",
+         "meaning": "He plays football with the children."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Che cosa mangiano la sera?",
+       "meaning": "What do they eat in the evening?",
+       "options": [
+        {
+         "text": "La pizza con il prosciutto.",
+         "meaning": "Pizza with ham."
+        },
+        {
+         "text": "La pasta con le sarde.",
+         "meaning": "Pasta with sardines."
+        },
+        {
+         "text": "Il pesce con le patate.",
+         "meaning": "Fish with potatoes."
+        }
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "title": "Sul vulcano",
+     "paragraphs": [
+      "Martedì Marta e Davide vanno in pullman a Catania, la città della nonna di Marta. È una città grande e piena di vita. Molti palazzi del centro sono di pietra nera: la pietra dell'Etna.",
+      "L'Etna è il vulcano attivo più alto d'Europa, e da Catania si vede sempre, grande e scuro sopra la città. Qualche volta, di notte, si vede anche il fuoco.",
+      "Mercoledì salgono sul vulcano: prima in autobus, poi con la funivia, poi a piedi con una guida. In città ci sono più di trenta gradi, ma in alto fa freddo e c'è un vento molto forte.",
+      "— Ma come? In agosto mi serve la giacca? — dice Davide.",
+      "— Te l'ho detto ieri sera! — risponde Marta, e gli dà il suo maglione.",
+      "La terra è nera e calda sotto i piedi. Dalla terra esce un po' di fumo. La guida spiega che l'Etna è sempre attivo e che spesso ci sono piccole eruzioni.",
+      "Per un po' Davide non dice niente. Guarda il mare, lontano, e la città piccola piccola sotto di loro.",
+      "— Non ho mai visto una cosa così bella — dice alla fine."
+     ],
+     "glosses": [
+      {
+       "word": "vulcano",
+       "reading": "il vulcano",
+       "meaning": "volcano"
+      },
+      {
+       "word": "funivia",
+       "reading": "la funivia",
+       "meaning": "cable car"
+      },
+      {
+       "word": "attivo",
+       "reading": "",
+       "meaning": "active"
+      },
+      {
+       "word": "eruzioni",
+       "reading": "l'eruzione",
+       "meaning": "eruption"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Di che colore è la pietra di molti palazzi di Catania?",
+       "meaning": "What colour is the stone of many buildings in Catania?",
+       "options": [
+        {
+         "text": "Bianca.",
+         "meaning": "White."
+        },
+        {
+         "text": "Nera.",
+         "meaning": "Black."
+        },
+        {
+         "text": "Rossa.",
+         "meaning": "Red."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Perché a Davide serve la giacca?",
+       "meaning": "Why does Davide need a jacket?",
+       "options": [
+        {
+         "text": "In alto fa freddo e c'è vento.",
+         "meaning": "It's cold and windy up high."
+        },
+        {
+         "text": "Piove forte tutto il giorno.",
+         "meaning": "It rains hard all day."
+        },
+        {
+         "text": "Nella funivia c'è l'aria fredda.",
+         "meaning": "There is cold air in the cable car."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Che cosa esce dalla terra?",
+       "meaning": "What comes out of the ground?",
+       "options": [
+        {
+         "text": "Un po' d'acqua.",
+         "meaning": "A little water."
+        },
+        {
+         "text": "Un po' di neve.",
+         "meaning": "A little snow."
+        },
+        {
+         "text": "Un po' di fumo.",
+         "meaning": "A little smoke."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "Granita a colazione",
+     "paragraphs": [
+      "Giovedì Marta e Davide vanno in treno a Siracusa. Lì dormono da Rosaria, una cugina della nonna di Marta. Rosaria è una signora piccola e allegra. Abita a Ortigia, la parte più antica della città: è una piccola isola, e dalla città ci si arriva a piedi, passando su un ponte.",
+      "La mattina Rosaria li porta al bar per una vera colazione d'estate: granita e brioche.",
+      "— La granita a colazione? — chiede Davide.",
+      "— Certo! D'estate qui tutti fanno così. Prova quella al limone, o quella al caffè.",
+      "Davide prova la granita al caffè e, dopo cinque minuti, ne ordina un'altra.",
+      "Poi visitano il teatro antico. L'hanno costruito i Greci, più di venti secoli fa, e ancora oggi, ogni anno, ci sono spettacoli.",
+      "La sera Rosaria cucina per loro: pesce fresco, insalata di pomodori e tanto pane. Mentre mangiano, racconta storie della nonna di Marta da giovane.",
+      "— Tua nonna era la ragazza più bella di Catania. E anche la più testarda!",
+      "Marta ride. — È ancora così, Rosaria. Non è cambiata per niente."
+     ],
+     "glosses": [
+      {
+       "word": "granita",
+       "reading": "la granita",
+       "meaning": "semi-frozen dessert of water, sugar and fruit or coffee"
+      },
+      {
+       "word": "brioche",
+       "reading": "la brioche",
+       "meaning": "soft sweet bun"
+      },
+      {
+       "word": "testarda",
+       "reading": "testardo",
+       "meaning": "stubborn"
+      },
+      {
+       "word": "costruito",
+       "reading": "costruire",
+       "meaning": "to build"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Dove abita Rosaria?",
+       "meaning": "Where does Rosaria live?",
+       "options": [
+        {
+         "text": "A Ortigia, la parte antica della città.",
+         "meaning": "In Ortigia, the old part of the town."
+        },
+        {
+         "text": "In campagna, lontano dal mare.",
+         "meaning": "In the country, far from the sea."
+        },
+        {
+         "text": "In un palazzo nuovo vicino alla stazione.",
+         "meaning": "In a new building near the station."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Che cosa mangiano a colazione?",
+       "meaning": "What do they have for breakfast?",
+       "options": [
+        {
+         "text": "Un cornetto e un cappuccino.",
+         "meaning": "A croissant and a cappuccino."
+        },
+        {
+         "text": "Pane, burro e marmellata.",
+         "meaning": "Bread, butter and jam."
+        },
+        {
+         "text": "Granita e brioche.",
+         "meaning": "Granita and brioche."
+        }
+       ],
+       "answer": 2
+      },
+      {
+       "question": "Com'era la nonna di Marta da giovane, secondo Rosaria?",
+       "meaning": "What was Marta's grandmother like when young, according to Rosaria?",
+       "options": [
+        {
+         "text": "Timida e molto seria.",
+         "meaning": "Shy and very serious."
+        },
+        {
+         "text": "Bella e testarda.",
+         "meaning": "Beautiful and stubborn."
+        },
+        {
+         "text": "Allegra ma pigra.",
+         "meaning": "Cheerful but lazy."
+        }
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "title": "Arrivederci, Sicilia",
+     "paragraphs": [
+      "L'ultimo giorno Marta e Davide tornano a Palermo, perché il loro aereo parte da lì. Le loro valigie sono troppo piene: dentro ci sono cannoli, biscotti, una bottiglia di vino dell'Etna e la marmellata di Rosaria.",
+      "Il signor Salvo li accompagna all'aeroporto in macchina e, alla fine, dà a Davide un sacchetto.",
+      "— Per il viaggio: due arancine. Arancine, non arancini!",
+      "All'aeroporto, però, c'è un problema. La valigia di Davide è troppo pesante.",
+      "— Può portare solo ventitré chili, signore, e la sua valigia ne ha due di più — dice l'impiegata.",
+      "Davide guarda Marta. Marta guarda la valigia. Poi decidono: i cannoli non possono viaggiare. Si siedono per terra, cominciano a mangiare e ne danno anche alle persone vicine.",
+      "Un signore anziano prende un cannolo e sorride.",
+      "— Allora, ragazzi, tornate l'anno prossimo?",
+      "— Sicuro — risponde Davide, con la bocca piena. — Ma la prossima volta porto una valigia più grande!"
+     ],
+     "glosses": [
+      {
+       "word": "cannoli",
+       "reading": "il cannolo",
+       "meaning": "fried pastry tube filled with ricotta"
+      },
+      {
+       "word": "arancine",
+       "reading": "l'arancina",
+       "meaning": "fried rice ball (Palermo word)"
+      },
+      {
+       "word": "arancini",
+       "reading": "l'arancino",
+       "meaning": "fried rice balls (Catania word)"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Che cosa c'è nelle valigie?",
+       "meaning": "What is in the suitcases?",
+       "options": [
+        {
+         "text": "Vestiti nuovi e scarpe.",
+         "meaning": "New clothes and shoes."
+        },
+        {
+         "text": "Libri e giornali siciliani.",
+         "meaning": "Sicilian books and newspapers."
+        },
+        {
+         "text": "Dolci, vino e marmellata.",
+         "meaning": "Sweets, wine and jam."
+        }
+       ],
+       "answer": 2
+      },
+      {
+       "question": "Che cosa regala il signor Salvo a Davide?",
+       "meaning": "What does Mr Salvo give Davide?",
+       "options": [
+        {
+         "text": "Due arancine.",
+         "meaning": "Two arancine."
+        },
+        {
+         "text": "Due cannoli.",
+         "meaning": "Two cannoli."
+        },
+        {
+         "text": "Una bottiglia di vino.",
+         "meaning": "A bottle of wine."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Che cosa fanno Marta e Davide con i cannoli?",
+       "meaning": "What do Marta and Davide do with the cannoli?",
+       "options": [
+        {
+         "text": "Li lasciano all'aeroporto.",
+         "meaning": "They leave them at the airport."
+        },
+        {
+         "text": "Li mangiano con le persone vicine.",
+         "meaning": "They eat them with the people nearby."
+        },
+        {
+         "text": "Li mettono nella valigia di Marta.",
+         "meaning": "They put them in Marta's suitcase."
+        }
+       ],
+       "answer": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "it-b1-ferragosto",
+   "level": 2,
+   "kind": "info",
+   "title": "Ferragosto",
+   "paragraphs": [
+    "Il quindici agosto in Italia è Ferragosto, uno dei giorni di festa più amati dell'estate. Il nome viene dal latino feriae Augusti, il riposo di Augusto: l'imperatore che più di venti secoli fa ha voluto dare ai contadini alcuni giorni di riposo dopo il duro lavoro nei campi. Più tardi la Chiesa ha fissato la festa al quindici agosto, il giorno dell'Assunzione della Madonna.",
+    "Oggi, però, per quasi tutti gli italiani Ferragosto significa soprattutto una cosa: vacanza. Molte fabbriche e molti uffici chiudono per una o due settimane, e nelle grandi città come Milano o Torino molti negozi restano chiusi. Chi rimane in città trova strade vuote e uno strano silenzio, e a volte deve camminare parecchio per trovare un bar aperto.",
+    "Chi parte, invece, deve avere pazienza: nei giorni prima di Ferragosto le autostrade sono piene di macchine dirette verso il mare e la montagna, e alla radio si sentono di continuo notizie sul traffico.",
+    "Il giorno di Ferragosto si passa con la famiglia o con gli amici. C'è chi fa una gita in montagna, chi organizza un lungo pranzo in spiaggia e chi prepara la carne alla griglia in campagna. In molti paesi la sera ci sono feste in piazza, musica e fuochi d'artificio, sul mare o sul lago.",
+    "Dopo Ferragosto l'estate comincia lentamente a finire. Arrivano i primi temporali, le giornate diventano più corte e, piano piano, gli italiani tornano in città, al lavoro e alle solite abitudini."
+   ],
+   "names": [
+    "Ferragosto",
+    "feriae Augusti",
+    "Augusto",
+    "Assunzione",
+    "Madonna",
+    "Italia",
+    "Milano",
+    "Torino"
+   ],
+   "glosses": [
+    {
+     "word": "imperatore",
+     "reading": "l'imperatore",
+     "meaning": "emperor"
+    },
+    {
+     "word": "contadini",
+     "reading": "il contadino",
+     "meaning": "farmer, peasant"
+    },
+    {
+     "word": "latino",
+     "reading": "il latino",
+     "meaning": "Latin"
+    },
+    {
+     "word": "griglia",
+     "reading": "la griglia",
+     "meaning": "grill"
+    },
+    {
+     "word": "fuochi d'artificio",
+     "reading": "il fuoco d'artificio",
+     "meaning": "fireworks"
+    },
+    {
+     "word": "abitudini",
+     "reading": "l'abitudine",
+     "meaning": "habit"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Da dove viene il nome Ferragosto?",
+     "meaning": "Where does the name Ferragosto come from?",
+     "options": [
+      {
+       "text": "Dal riposo di un imperatore, Augusto.",
+       "meaning": "From the rest of an emperor, Augustus."
+      },
+      {
+       "text": "Da una città vicino a Roma.",
+       "meaning": "From a town near Rome."
+      },
+      {
+       "text": "Da un santo molto amato al sud.",
+       "meaning": "From a saint much loved in the south."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Com'è Milano a Ferragosto, secondo il testo?",
+     "meaning": "What is Milan like at Ferragosto, according to the text?",
+     "options": [
+      {
+       "text": "Piena di turisti e di traffico.",
+       "meaning": "Full of tourists and traffic."
+      },
+      {
+       "text": "Quasi vuota e silenziosa.",
+       "meaning": "Almost empty and silent."
+      },
+      {
+       "text": "Piena di mercati e di negozi aperti.",
+       "meaning": "Full of markets and open shops."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Che cosa succede dopo Ferragosto?",
+     "meaning": "What happens after Ferragosto?",
+     "options": [
+      {
+       "text": "Comincia una seconda estate più calda.",
+       "meaning": "A second, hotter summer begins."
+      },
+      {
+       "text": "Tutte le scuole chiudono per un mese.",
+       "meaning": "All schools close for a month."
+      },
+      {
+       "text": "L'estate comincia piano piano a finire.",
+       "meaning": "Summer slowly starts to end."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "it-b1-befana",
+   "level": 2,
+   "kind": "info",
+   "title": "La Befana",
+   "paragraphs": [
+    "In Italia le feste di Natale finiscono il sei gennaio, con l'Epifania. Un vecchio proverbio dice infatti: «L'Epifania tutte le feste porta via».",
+    "La notte tra il cinque e il sei gennaio, però, succede ancora una cosa magica: arriva la Befana. È una vecchia signora brutta ma simpatica, con il naso lungo, un vestito pieno di buchi e le scarpe rotte. Vola sopra i tetti su una scopa e scende nelle case dal camino.",
+    "Prima di andare a letto i bambini appendono una calza vicino al camino o alla finestra. La mattina dopo la trovano piena: dentro ci sono cioccolato e dolci per chi si è comportato bene durante l'anno, e carbone per chi è stato cattivo. Ma nessuno deve preoccuparsi troppo: oggi quel carbone è quasi sempre di zucchero, nero ma dolcissimo.",
+    "Molte famiglie lasciano sul tavolo un bicchiere di vino e qualcosa da mangiare per la vecchia signora, perché il viaggio è lungo e la notte di gennaio è fredda.",
+    "In alcune zone del nord, la sera del cinque gennaio si accendono grandi fuochi nei campi. Si dice che la direzione del fumo indichi se l'anno nuovo sarà buono o difficile.",
+    "E anche gli adulti, spesso, ricevono una piccola calza: perché nessuno, in fondo, è sempre stato bravo."
+   ],
+   "names": [
+    "Italia",
+    "Natale",
+    "Epifania",
+    "Befana"
+   ],
+   "glosses": [
+    {
+     "word": "proverbio",
+     "reading": "il proverbio",
+     "meaning": "proverb, saying"
+    },
+    {
+     "word": "tutte",
+     "reading": "tutto",
+     "meaning": "all"
+    },
+    {
+     "word": "scopa",
+     "reading": "la scopa",
+     "meaning": "broom"
+    },
+    {
+     "word": "camino",
+     "reading": "il camino",
+     "meaning": "fireplace, chimney"
+    },
+    {
+     "word": "calza",
+     "reading": "la calza",
+     "meaning": "stocking, sock"
+    },
+    {
+     "word": "carbone",
+     "reading": "il carbone",
+     "meaning": "coal"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Quando arriva la Befana?",
+     "meaning": "When does the Befana come?",
+     "options": [
+      {
+       "text": "Il ventiquattro dicembre, di notte.",
+       "meaning": "On the night of the twenty-fourth of December."
+      },
+      {
+       "text": "Il trentuno dicembre, di notte.",
+       "meaning": "On the night of the thirty-first of December."
+      },
+      {
+       "text": "Il cinque gennaio, di notte.",
+       "meaning": "On the night of the fifth of January."
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Che cosa trova nella calza un bambino cattivo?",
+     "meaning": "What does a naughty child find in the stocking?",
+     "options": [
+      {
+       "text": "Il carbone.",
+       "meaning": "Coal."
+      },
+      {
+       "text": "Un regalo grande.",
+       "meaning": "A big present."
+      },
+      {
+       "text": "Niente.",
+       "meaning": "Nothing."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Perché le famiglie lasciano vino e cibo sul tavolo?",
+     "meaning": "Why do families leave wine and food on the table?",
+     "options": [
+      {
+       "text": "Perché arrivano ospiti per cena.",
+       "meaning": "Because guests are coming for dinner."
+      },
+      {
+       "text": "Perché il viaggio della Befana è lungo.",
+       "meaning": "Because the Befana's journey is long."
+      },
+      {
+       "text": "Perché è il compleanno della nonna.",
+       "meaning": "Because it is Grandma's birthday."
+      }
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "it-b1-doctor",
+   "level": 2,
+   "kind": "dialogue",
+   "title": "Dal medico di famiglia",
+   "paragraphs": [
+    "— Buongiorno, signor Conti. Si accomodi. Mi dica, che cosa succede?",
+    "— Buongiorno, dottoressa. Da circa due settimane ho un forte dolore alla schiena. La mattina mi alzo dal letto come un vecchio di cento anni.",
+    "— Ha fatto qualche sforzo particolare? Ha spostato mobili, ha sollevato qualcosa di pesante?",
+    "— No, niente del genere. Però da gennaio lavoro da casa.",
+    "— E dove lavora, di solito? Ha una scrivania, una sedia comoda?",
+    "— Ecco… a dire la verità lavoro sul divano, con il computer sulle ginocchia. A volte anche a letto.",
+    "— Capisco. Allora forse abbiamo trovato il colpevole. Quante ore al giorno?",
+    "— Otto, nove… a volte di più. Non faccio nemmeno la pausa pranzo, mangio davanti allo schermo.",
+    "— Signor Conti, la sua schiena non è vecchia, è stanca. Le scrivo un antidolorifico da prendere per qualche giorno, solo se il dolore è forte. Ma la vera cura è un'altra: una scrivania, una sedia da ufficio comoda e una pausa ogni ora. E le consiglio di camminare almeno mezz'ora al giorno.",
+    "— Mezz'ora? E il lavoro?",
+    "— Il lavoro aspetta. Se tra un mese il dolore non è passato, torni da me e facciamo qualche esame.",
+    "— D'accordo. Allora oggi stesso compro una sedia.",
+    "— Bravo. E il divano lo lasci per la televisione!"
+   ],
+   "names": [
+    "signor Conti",
+    "Signor Conti",
+    "Conti"
+   ],
+   "glosses": [
+    {
+     "word": "Si accomodi",
+     "reading": "accomodarsi",
+     "meaning": "please take a seat"
+    },
+    {
+     "word": "antidolorifico",
+     "reading": "l'antidolorifico",
+     "meaning": "painkiller"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Da quanto tempo il signor Conti ha mal di schiena?",
+     "meaning": "How long has Mr Conti had back pain?",
+     "options": [
+      {
+       "text": "Da circa due settimane.",
+       "meaning": "For about two weeks."
+      },
+      {
+       "text": "Da circa due anni.",
+       "meaning": "For about two years."
+      },
+      {
+       "text": "Da circa due giorni.",
+       "meaning": "For about two days."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Dove lavora di solito il signor Conti?",
+     "meaning": "Where does Mr Conti usually work?",
+     "options": [
+      {
+       "text": "In un ufficio in centro.",
+       "meaning": "In an office in the town centre."
+      },
+      {
+       "text": "A una scrivania in cucina.",
+       "meaning": "At a desk in the kitchen."
+      },
+      {
+       "text": "Sul divano o a letto.",
+       "meaning": "On the sofa or in bed."
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Che cosa gli consiglia la dottoressa?",
+     "meaning": "What does the doctor advise him?",
+     "options": [
+      {
+       "text": "Di dormire di più.",
+       "meaning": "To sleep more."
+      },
+      {
+       "text": "Di camminare ogni giorno.",
+       "meaning": "To walk every day."
+      },
+      {
+       "text": "Di cambiare lavoro.",
+       "meaning": "To change jobs."
+      }
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "it-b1-condominio",
+   "level": 2,
+   "kind": "story",
+   "title": "La riunione di condominio",
+   "paragraphs": [
+    "Quando Sara si è trasferita a Torino, non sapeva che cosa fosse un'assemblea di condominio. Lo ha scoperto a marzo, quando ha trovato un avviso vicino all'ascensore: «Assemblea di condominio: giovedì alle nove di sera, nella sala al piano terra».",
+    "Alle nove precise Sara era lì, con un quaderno e una penna. Gli altri sono arrivati con calma, uno dopo l'altro: il signor Ferri del secondo piano, la famiglia Esposito con il bambino in braccio, due studenti del quinto piano e, per ultima, la signora Gallo, la più anziana del palazzo, che vive lì da sempre.",
+    "L'amministratore ha cominciato a leggere la lista dei problemi: il portone che non si chiude bene, le biciclette nel cortile, la spazzatura. Ma ogni punto diventava una lunga discussione. Il signor Ferri si lamentava del rumore degli studenti, gli studenti si lamentavano del cane del signor Ferri, e tutti se la prendevano con l'amministratore, il povero uomo con la lista.",
+    "Dopo due ore nessuno aveva deciso niente. A un certo punto la signora Gallo si è alzata in piedi.",
+    "— Scusate, ma sono le undici passate, e io di solito vado a letto alle dieci. Propongo una cosa: il portone lo ripara mio nipote, che sa aggiustare tutto. Le biciclette restano nel cortile, ma in ordine. E il cane… il cane è l'unico che stasera non abbia fatto rumore.",
+    "Per un momento c'è stato silenzio. Poi tutti hanno riso, e in cinque minuti hanno votato tutto.",
+    "Uscendo, Sara ha pensato che forse vivere in un condominio non fosse poi così difficile. Bastava avere una signora Gallo."
+   ],
+   "names": [
+    "Sara",
+    "Torino",
+    "signor Ferri",
+    "Ferri",
+    "Esposito",
+    "Gallo"
+   ],
+   "glosses": [
+    {
+     "word": "condominio",
+     "reading": "il condominio",
+     "meaning": "block of flats (its owners and tenants)"
+    },
+    {
+     "word": "assemblea",
+     "reading": "l'assemblea",
+     "meaning": "meeting (of the owners of a building)"
+    },
+    {
+     "word": "avviso",
+     "reading": "l'avviso",
+     "meaning": "notice"
+    },
+    {
+     "word": "amministratore",
+     "reading": "l'amministratore",
+     "meaning": "property manager"
+    },
+    {
+     "word": "portone",
+     "reading": "il portone",
+     "meaning": "front door of a building"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Dove ha trovato Sara l'avviso della riunione?",
+     "meaning": "Where did Sara find the notice about the meeting?",
+     "options": [
+      {
+       "text": "Nella sua cassetta della posta.",
+       "meaning": "In her letterbox."
+      },
+      {
+       "text": "Vicino all'ascensore.",
+       "meaning": "Next to the lift."
+      },
+      {
+       "text": "Sulla porta del suo appartamento.",
+       "meaning": "On the door of her flat."
+      }
+     ],
+     "answer": 1
+    },
+    {
+     "question": "Di che cosa si lamentavano gli studenti?",
+     "meaning": "What were the students complaining about?",
+     "options": [
+      {
+       "text": "Del cane del signor Ferri.",
+       "meaning": "About Mr Ferri's dog."
+      },
+      {
+       "text": "Delle biciclette nel cortile.",
+       "meaning": "About the bicycles in the courtyard."
+      },
+      {
+       "text": "Del bambino degli Esposito.",
+       "meaning": "About the Esposito family's baby."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Chi ripara il portone, secondo la proposta della signora Gallo?",
+     "meaning": "Who will repair the front door, according to Mrs Gallo's proposal?",
+     "options": [
+      {
+       "text": "L'amministratore.",
+       "meaning": "The property manager."
+      },
+      {
+       "text": "La signora Gallo.",
+       "meaning": "Mrs Gallo herself."
+      },
+      {
+       "text": "Il nipote della signora Gallo.",
+       "meaning": "Mrs Gallo's grandson (or nephew)."
+      }
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "it-b1-train",
+   "level": 2,
+   "kind": "story",
+   "title": "Il regionale delle sette",
+   "paragraphs": [
+    "Ogni mattina, da cinque anni, Marco prende il treno regionale delle sette e dieci da Pavia a Milano. Ormai conosce di vista tutti i passeggeri: la studentessa che dorme con la testa appoggiata al finestrino, il signore che legge il giornale, la donna che telefona alla figlia ogni giorno alla stessa ora.",
+    "Per cinque anni non si sono mai parlati. Si salutano con un piccolo sorriso, e basta.",
+    "Un martedì di novembre, però, alla stazione c'è un annuncio: «Il treno regionale delle sette e dieci è in ritardo di quaranta minuti». Dopo dieci minuti il ritardo diventa di un'ora. Poi arriva la notizia peggiore: il treno è stato cancellato per un guasto.",
+    "Sul binario la gente sospira. Il signore del giornale guarda Marco e dice:",
+    "— Cinque anni che prendo questo treno, e oggi che ho una riunione importante…",
+    "— Anche io ho una riunione alle nove — risponde Marco.",
+    "La studentessa, ormai sveglia, propone: — E se prendessimo un taxi insieme fino a Milano? Da soli costa troppo, ma in quattro…",
+    "La donna del telefono è d'accordo, e così, dopo cinque anni di silenzio, i quattro salgono sullo stesso taxi. Nel traffico della tangenziale scoprono molte cose: il signore si chiama Franco e fa il notaio, la studentessa si chiama Elisa e studia medicina, la donna si chiama Lucia e la figlia vive in Australia.",
+    "Arrivano tutti in ritardo, naturalmente. Ma da quel giorno, sul regionale delle sette e dieci, nessuno legge più il giornale in silenzio."
+   ],
+   "names": [
+    "Marco",
+    "Pavia",
+    "Milano",
+    "Franco",
+    "Elisa",
+    "Lucia",
+    "Australia"
+   ],
+   "glosses": [
+    {
+     "word": "finestrino",
+     "reading": "il finestrino",
+     "meaning": "window (of a train or car)"
+    },
+    {
+     "word": "regionale",
+     "reading": "",
+     "meaning": "regional; il regionale: the regional (stopping) train"
+    },
+    {
+     "word": "guasto",
+     "reading": "il guasto",
+     "meaning": "breakdown, fault"
+    },
+    {
+     "word": "sospira",
+     "reading": "sospirare",
+     "meaning": "to sigh"
+    },
+    {
+     "word": "tangenziale",
+     "reading": "la tangenziale",
+     "meaning": "ring road, bypass"
+    },
+    {
+     "word": "notaio",
+     "reading": "il notaio",
+     "meaning": "notary"
+    }
+   ],
+   "questions": [
+    {
+     "question": "Da quanto tempo Marco prende il regionale delle sette e dieci?",
+     "meaning": "How long has Marco been taking the seven-ten regional train?",
+     "options": [
+      {
+       "text": "Da cinque mesi.",
+       "meaning": "For five months."
+      },
+      {
+       "text": "Da un anno.",
+       "meaning": "For a year."
+      },
+      {
+       "text": "Da cinque anni.",
+       "meaning": "For five years."
+      }
+     ],
+     "answer": 2
+    },
+    {
+     "question": "Perché quel martedì il treno non parte?",
+     "meaning": "Why does the train not leave that Tuesday?",
+     "options": [
+      {
+       "text": "Per un guasto.",
+       "meaning": "Because of a breakdown."
+      },
+      {
+       "text": "Per la neve.",
+       "meaning": "Because of the snow."
+      },
+      {
+       "text": "Per uno sciopero.",
+       "meaning": "Because of a strike."
+      }
+     ],
+     "answer": 0
+    },
+    {
+     "question": "Come arrivano a Milano i quattro viaggiatori?",
+     "meaning": "How do the four travellers get to Milan?",
+     "options": [
+      {
+       "text": "Con un altro treno.",
+       "meaning": "On another train."
+      },
+      {
+       "text": "Insieme, in taxi.",
+       "meaning": "Together, by taxi."
+      },
+      {
+       "text": "Con la macchina di Franco.",
+       "meaning": "In Franco's car."
+      }
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "it-b1-palio",
+   "level": 2,
+   "kind": "story",
+   "title": "Il Palio di Siena",
+   "names": [
+    "Chiara",
+    "Elena",
+    "Gino",
+    "Siena",
+    "Milano",
+    "Tartuca",
+    "Chiocciola",
+    "Piazza del Campo",
+    "Campo",
+    "Palio",
+    "Orione",
+    "San Martino"
+   ],
+   "glosses": [],
+   "chapters": [
+    {
+     "title": "Una città divisa",
+     "paragraphs": [
+      "Chiara vive a Milano e lavora in un ufficio. A giugno la sua amica Elena le scrive un messaggio: «Vieni a Siena per il Palio. Ma ti avverto: per quattro giorni la città diventa pazza».",
+      "Chiara arriva in treno un pomeriggio di fine giugno. In ogni strada ci sono bandiere di mille colori alle finestre, e la gente porta al collo fazzoletti di colori diversi.",
+      "Elena le spiega che Siena è divisa in diciassette contrade. Ogni contrada è come un piccolo paese dentro la città: ha un nome, un simbolo (quasi sempre un animale), i suoi colori, una chiesa e una sala dove la gente si incontra, mangia e canta. Elena è della Tartuca, come suo padre e suo nonno.",
+      "— La contrada non si sceglie — dice. — Ci nasci, e ci resti per sempre.",
+      "Il Palio si corre due volte all'anno, il due luglio e il sedici agosto, in Piazza del Campo. È una corsa di cavalli: dieci contrade, dieci cavalli, tre giri della piazza.",
+      "— E quanto dura? — chiede Chiara.",
+      "— Poco più di un minuto.",
+      "— Solo un minuto? E il resto dell'anno?",
+      "Elena la guarda, seria. — Il resto dell'anno lo aspettiamo."
+     ],
+     "glosses": [
+      {
+       "word": "ti avverto",
+       "reading": "avvertire",
+       "meaning": "I'm warning you"
+      },
+      {
+       "word": "bandiere",
+       "reading": "la bandiera",
+       "meaning": "flag"
+      },
+      {
+       "word": "fazzoletti",
+       "reading": "il fazzoletto",
+       "meaning": "scarf, neckerchief"
+      },
+      {
+       "word": "simbolo",
+       "reading": "il simbolo",
+       "meaning": "symbol, emblem"
+      },
+      {
+       "word": "contrade",
+       "reading": "la contrada",
+       "meaning": "contrada, one of Siena's districts"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Che cosa scrive Elena a Chiara?",
+       "meaning": "What does Elena write to Chiara?",
+       "options": [
+        {
+         "text": "Di venire a Siena per il Palio.",
+         "meaning": "To come to Siena for the Palio."
+        },
+        {
+         "text": "Di cercare un lavoro a Siena.",
+         "meaning": "To look for a job in Siena."
+        },
+        {
+         "text": "Di comprare un cavallo.",
+         "meaning": "To buy a horse."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Come si sceglie la contrada, secondo Elena?",
+       "meaning": "How do you choose your contrada, according to Elena?",
+       "options": [
+        {
+         "text": "Si sceglie a diciotto anni.",
+         "meaning": "You choose it at eighteen."
+        },
+        {
+         "text": "Si compra con una casa.",
+         "meaning": "You buy it with a house."
+        },
+        {
+         "text": "Non si sceglie: ci nasci.",
+         "meaning": "You don't choose it: you're born into it."
+        }
+       ],
+       "answer": 2
+      },
+      {
+       "question": "Quanto dura la corsa?",
+       "meaning": "How long does the race last?",
+       "options": [
+        {
+         "text": "Circa un'ora.",
+         "meaning": "About an hour."
+        },
+        {
+         "text": "Poco più di un minuto.",
+         "meaning": "A little over a minute."
+        },
+        {
+         "text": "Tutto il pomeriggio.",
+         "meaning": "The whole afternoon."
+        }
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "title": "Il cavallo della fortuna",
+     "paragraphs": [
+      "Tre giorni prima del Palio, la mattina presto, Piazza del Campo è già piena di gente. È il giorno in cui si decide quale cavallo corre per ogni contrada.",
+      "— Noi non scegliamo il cavallo — spiega Elena. — Lo decide la fortuna. Si estraggono i nomi, uno dopo l'altro, e ognuno prende quello che arriva.",
+      "Quando esce il cavallo della Tartuca, Elena chiude gli occhi e stringe la mano di Chiara. Si chiama Orione: è giovane e forte, ma non ha mai corso il Palio. Intorno a loro alcuni sono contenti, altri preoccupati.",
+      "Gli uomini della Tartuca prendono Orione e lo accompagnano verso la sua stalla, cantando per le strade. Da quel momento il cavallo è il re della Tartuca: c'è sempre qualcuno con lui, giorno e notte.",
+      "— E il fantino? — chiede Chiara. — Anche lui lo decide la fortuna?",
+      "— No, quello lo sceglie la contrada. Quasi mai è di Siena: è un professionista.",
+      "— E lo pagate molto?",
+      "Elena ride. — Questa è una domanda che a Siena non si fa.",
+      "La sera stessa cominciano le prove: sei piccole corse nella piazza, fino alla mattina del Palio, perché cavalli e fantini possano conoscere la terra e le curve del Campo. Chiara non ne perde una e, senza capire bene come, comincia anche lei a fare il tifo per Orione."
+     ],
+     "glosses": [
+      {
+       "word": "contrada",
+       "reading": "la contrada",
+       "meaning": "contrada, one of Siena's districts"
+      },
+      {
+       "word": "estraggono",
+       "reading": "estrarre",
+       "meaning": "to draw (by lot)"
+      },
+      {
+       "word": "stalla",
+       "reading": "la stalla",
+       "meaning": "stable"
+      },
+      {
+       "word": "fantino",
+       "reading": "il fantino",
+       "meaning": "jockey"
+      },
+      {
+       "word": "curve",
+       "reading": "la curva",
+       "meaning": "bend, curve"
+      },
+      {
+       "word": "tifo",
+       "reading": "il tifo",
+       "meaning": "fare il tifo: to cheer, support"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Come si decide il cavallo di ogni contrada?",
+       "meaning": "How is each contrada's horse decided?",
+       "options": [
+        {
+         "text": "Lo sceglie il fantino.",
+         "meaning": "The jockey chooses it."
+        },
+        {
+         "text": "Lo decide la fortuna.",
+         "meaning": "Chance decides it."
+        },
+        {
+         "text": "Lo compra la contrada.",
+         "meaning": "The contrada buys it."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Che cosa sappiamo di Orione?",
+       "meaning": "What do we know about Orione?",
+       "options": [
+        {
+         "text": "È giovane e non ha mai corso il Palio.",
+         "meaning": "He is young and has never run the Palio."
+        },
+        {
+         "text": "È vecchio e ha già vinto tre volte.",
+         "meaning": "He is old and has already won three times."
+        },
+        {
+         "text": "È malato e non può correre.",
+         "meaning": "He is ill and cannot run."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Perché Elena ride?",
+       "meaning": "Why does Elena laugh?",
+       "options": [
+        {
+         "text": "Per una caduta di Chiara.",
+         "meaning": "Because Chiara falls."
+        },
+        {
+         "text": "Per una canzone del fantino.",
+         "meaning": "Because of a song by the jockey."
+        },
+        {
+         "text": "Per la domanda di Chiara.",
+         "meaning": "Because of Chiara's question."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "La cena",
+     "paragraphs": [
+      "La sera prima del Palio ogni contrada che corre organizza una grande cena per le strade. Nella Tartuca ci sono tavole molto lunghe, e centinaia di persone mangiano, bevono e cantano sotto le luci.",
+      "Chiara è seduta tra Elena e il nonno di Elena, Gino, un signore di quasi novant'anni con gli occhi molto vivi.",
+      "— L'ultima volta che abbiamo vinto — racconta Gino — ho pianto come un bambino. E ho abbracciato persone che non conoscevo.",
+      "— E se questa volta non vincete? — chiede Chiara.",
+      "Gino ci pensa un momento.",
+      "— Per noi è importante vincere. Ma è quasi più importante che non vinca la Chiocciola.",
+      "— Perché?",
+      "— Perché la Chiocciola è la nostra avversaria. È sempre stato così, da secoli.",
+      "Chiara ride, ma vede che nessuno al tavolo sta scherzando. Poi il capitano si alza in piedi e parla del cavallo, del fantino e della fortuna. Alla fine tutti si alzano e cantano insieme, anche i bambini.",
+      "Prima di andare via, Gino le mette al collo un fazzoletto giallo e blu, i colori della Tartuca.",
+      "— Adesso sei una di noi. Ma solo per il Palio!"
+     ],
+     "glosses": [
+      {
+       "word": "contrada",
+       "reading": "la contrada",
+       "meaning": "contrada, one of Siena's districts"
+      },
+      {
+       "word": "fantino",
+       "reading": "il fantino",
+       "meaning": "jockey"
+      },
+      {
+       "word": "novant'anni",
+       "reading": "novanta anni",
+       "meaning": "ninety years (of age)"
+      },
+      {
+       "word": "avversaria",
+       "reading": "l'avversario",
+       "meaning": "rival (contrada)"
+      },
+      {
+       "word": "capitano",
+       "reading": "il capitano",
+       "meaning": "head of the contrada for the Palio"
+      },
+      {
+       "word": "fazzoletto",
+       "reading": "il fazzoletto",
+       "meaning": "scarf, neckerchief"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Dove si fa la cena della contrada?",
+       "meaning": "Where is the contrada dinner held?",
+       "options": [
+        {
+         "text": "Nelle strade della contrada.",
+         "meaning": "In the streets of the contrada."
+        },
+        {
+         "text": "In un grande ristorante.",
+         "meaning": "In a big restaurant."
+        },
+        {
+         "text": "Nella casa di Elena.",
+         "meaning": "In Elena's house."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Che cosa è quasi più importante di vincere, per Gino?",
+       "meaning": "What is almost more important than winning, for Gino?",
+       "options": [
+        {
+         "text": "Che il cavallo stia bene.",
+         "meaning": "That the horse is well."
+        },
+        {
+         "text": "Che la festa sia bella.",
+         "meaning": "That the party is good."
+        },
+        {
+         "text": "Che non vinca la Chiocciola.",
+         "meaning": "That the Chiocciola doesn't win."
+        }
+       ],
+       "answer": 2
+      },
+      {
+       "question": "Che cosa regala Gino a Chiara?",
+       "meaning": "What does Gino give Chiara?",
+       "options": [
+        {
+         "text": "Una bandiera della Chiocciola.",
+         "meaning": "A Chiocciola flag."
+        },
+        {
+         "text": "Un fazzoletto giallo e blu.",
+         "meaning": "A yellow and blue scarf."
+        },
+        {
+         "text": "Una foto di Orione.",
+         "meaning": "A photo of Orione."
+        }
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "title": "Un cavallo in chiesa",
+     "paragraphs": [
+      "Il giorno del Palio, nel primo pomeriggio, succede una cosa che Chiara non dimenticherà mai: il cavallo entra in chiesa.",
+      "La piccola chiesa della Tartuca è piena. Orione entra piano, tra la gente che trattiene il respiro. Il prete lo benedice e dice forte: «Va' e torna vincitore!»",
+      "In quel momento il cavallo, molto tranquillo, fa i suoi bisogni sul pavimento della chiesa. Chiara diventa rossa, ma intorno a lei tutti applaudono.",
+      "— Porta fortuna! — le dice Elena, felice. — È il segno migliore!",
+      "Poi comincia il corteo. Per più di due ore centinaia di persone in costumi antichi attraversano la città fino al Campo. I ragazzi lanciano le bandiere in alto e le riprendono al volo: non ne cade nemmeno una.",
+      "Le due amiche trovano un posto al centro della piazza, in mezzo a migliaia di persone. Fa caldo, si sta in piedi, non si può più uscire. Elena ha le mani fredde.",
+      "— Hai paura? — chiede Chiara.",
+      "— Paura no. Ho il cuore che batte a mille."
+     ],
+     "glosses": [
+      {
+       "word": "benedice",
+       "reading": "benedire",
+       "meaning": "to bless"
+      },
+      {
+       "word": "vincitore",
+       "reading": "il vincitore",
+       "meaning": "winner"
+      },
+      {
+       "word": "fa i suoi bisogni",
+       "reading": "fare i bisogni",
+       "meaning": "to relieve itself"
+      },
+      {
+       "word": "applaudono",
+       "reading": "applaudire",
+       "meaning": "to applaud"
+      },
+      {
+       "word": "corteo",
+       "reading": "il corteo",
+       "meaning": "procession"
+      },
+      {
+       "word": "bandiere",
+       "reading": "la bandiera",
+       "meaning": "flag"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Che cosa fa il prete in chiesa?",
+       "meaning": "What does the priest do in the church?",
+       "options": [
+        {
+         "text": "Benedice il cavallo.",
+         "meaning": "He blesses the horse."
+        },
+        {
+         "text": "Canta con i bambini.",
+         "meaning": "He sings with the children."
+        },
+        {
+         "text": "Parla con il fantino.",
+         "meaning": "He talks to the jockey."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Perché tutti applaudono?",
+       "meaning": "Why does everyone applaud?",
+       "options": [
+        {
+         "text": "Per le parole del fantino.",
+         "meaning": "Because of the jockey's words."
+        },
+        {
+         "text": "Per un segno di fortuna.",
+         "meaning": "Because of a sign of luck."
+        },
+        {
+         "text": "Per una battuta del prete.",
+         "meaning": "Because of the priest's joke."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Che cosa fanno i ragazzi durante il corteo?",
+       "meaning": "What do the young people do during the procession?",
+       "options": [
+        {
+         "text": "Corrono a cavallo.",
+         "meaning": "They ride horses."
+        },
+        {
+         "text": "Vendono bandiere ai turisti.",
+         "meaning": "They sell flags to tourists."
+        },
+        {
+         "text": "Lanciano le bandiere in alto.",
+         "meaning": "They throw the flags up high."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "Poco più di un minuto",
+     "paragraphs": [
+      "La sera, finalmente, i cavalli entrano in piazza. La partenza è lenta e nervosa: i cavalli devono stare fermi tra due corde, e a volte ci vuole molto tempo. Poi, di colpo, la corda cade e la corsa comincia.",
+      "Il rumore è incredibile. Al primo giro Orione è terzo. Al secondo giro, nella curva di San Martino, il fantino della Tartuca cade a terra. Elena grida. Ma Orione non si ferma: continua a correre da solo, sempre più veloce.",
+      "— Al Palio vince il cavallo, non il fantino! — urla Elena. — Può vincere anche senza di lui!",
+      "All'ultimo giro Orione supera tutti. Quando taglia il traguardo, la piazza esplode. La gente della Tartuca corre sulla pista, abbraccia il cavallo, piange, canta. Qualcuno prende il Palio, un grande drappo dipinto, e lo porta in alto verso il cielo.",
+      "Più tardi Chiara vede una cosa strana: molti adulti della Tartuca hanno in bocca un ciuccio da bambino.",
+      "— Vincere il Palio è come nascere di nuovo — spiega Elena, con gli occhi pieni di lacrime.",
+      "Nonno Gino, naturalmente, piange come un bambino. Poi guarda Chiara e sorride.",
+      "— Allora, milanese, torni per il Palio di agosto?"
+     ],
+     "glosses": [
+      {
+       "word": "curva",
+       "reading": "la curva",
+       "meaning": "bend, curve"
+      },
+      {
+       "word": "fantino",
+       "reading": "il fantino",
+       "meaning": "jockey"
+      },
+      {
+       "word": "traguardo",
+       "reading": "il traguardo",
+       "meaning": "finishing line"
+      },
+      {
+       "word": "drappo",
+       "reading": "il drappo",
+       "meaning": "silk banner (the prize)"
+      },
+      {
+       "word": "ciuccio",
+       "reading": "il ciuccio",
+       "meaning": "baby's dummy, pacifier"
+      },
+      {
+       "word": "milanese",
+       "reading": "",
+       "meaning": "person from Milan"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Che cosa succede al fantino della Tartuca?",
+       "meaning": "What happens to the Tartuca's jockey?",
+       "options": [
+        {
+         "text": "Arriva primo con Orione.",
+         "meaning": "He comes first with Orione."
+        },
+        {
+         "text": "Cade a terra al secondo giro.",
+         "meaning": "He falls to the ground on the second lap."
+        },
+        {
+         "text": "Non arriva in piazza in tempo.",
+         "meaning": "He doesn't get to the square in time."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Può vincere un cavallo senza fantino?",
+       "meaning": "Can a horse win without a jockey?",
+       "options": [
+        {
+         "text": "No, mai.",
+         "meaning": "No, never."
+        },
+        {
+         "text": "Solo ad agosto.",
+         "meaning": "Only in August."
+        },
+        {
+         "text": "Sì, al Palio vince il cavallo.",
+         "meaning": "Yes, at the Palio the horse wins."
+        }
+       ],
+       "answer": 2
+      },
+      {
+       "question": "Perché gli adulti hanno un ciuccio in bocca?",
+       "meaning": "Why do the adults have a dummy in their mouths?",
+       "options": [
+        {
+         "text": "Vincere è come nascere di nuovo.",
+         "meaning": "Winning is like being born again."
+        },
+        {
+         "text": "È un regalo per i bambini.",
+         "meaning": "It is a present for the children."
+        },
+        {
+         "text": "Non possono parlare dopo la corsa.",
+         "meaning": "They cannot speak after the race."
+        }
+       ],
+       "answer": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "it-b1-milano",
+   "level": 2,
+   "kind": "story",
+   "title": "Da Napoli a Milano",
+   "names": [
+    "Antonio",
+    "Carmela",
+    "Napoli",
+    "Milano",
+    "Giorgia",
+    "Matteo",
+    "Sardegna",
+    "Lecce",
+    "Federica",
+    "Bassi",
+    "Frecciarossa",
+    "Pino",
+    "Vesuvio",
+    "Porta Garibaldi",
+    "ingegner Bassi",
+    "Siberia"
+   ],
+   "glosses": [],
+   "chapters": [
+    {
+     "title": "La telefonata",
+     "paragraphs": [
+      "Antonio è un giovane ingegnere di Napoli. Da quasi un anno cerca un lavoro serio: ha mandato il suo curriculum a decine di aziende, ha fatto colloqui in molte città, ma niente.",
+      "Un martedì mattina, mentre fa colazione, squilla il telefono. È un'azienda di Milano.",
+      "— Buongiorno, ingegnere. Il colloquio della settimana scorsa è andato molto bene. Il posto è suo, se lo vuole. Può cominciare il primo ottobre?",
+      "Antonio dice di sì senza pensarci due volte. Poi chiude la telefonata e guarda sua madre, Carmela, che è in piedi davanti ai fornelli.",
+      "— Milano? — dice lei, spaventata. — Ma lì c'è sempre la nebbia! E chi ti fa da mangiare? E dove dormi? E il mare?",
+      "— Mamma, Milano non è in Siberia. Con il treno ci vogliono quattro ore e mezza.",
+      "Suo padre, Pino, posa il giornale. — Carmela, il ragazzo deve andare. È un'occasione importante. Anche io alla sua età volevo partire.",
+      "La sera Antonio esce con gli amici in pizzeria. Tutti scherzano: — Al nord non sanno fare la pizza! — Al nord mangiano solo riso! — Al nord non si saluta nessuno per strada!",
+      "Antonio ride con loro, ma quella notte non riesce a dormire. Dalla finestra guarda il Vesuvio, scuro contro il cielo, e pensa che tra un mese non lo vedrà più ogni mattina."
+     ],
+     "glosses": [
+      {
+       "word": "curriculum",
+       "reading": "il curriculum",
+       "meaning": "CV, résumé"
+      },
+      {
+       "word": "decine",
+       "reading": "la decina",
+       "meaning": "about ten; decine: dozens"
+      },
+      {
+       "word": "fornelli",
+       "reading": "il fornello",
+       "meaning": "stove, hob"
+      },
+      {
+       "word": "pizzeria",
+       "reading": "la pizzeria",
+       "meaning": "pizzeria"
+      },
+      {
+       "word": "squilla",
+       "reading": "squillare",
+       "meaning": "to ring (of a phone)"
+      },
+      {
+       "word": "pensarci",
+       "reading": "pensare a qualcosa",
+       "meaning": "to think about it"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Da dove chiama l'azienda?",
+       "meaning": "Where is the company calling from?",
+       "options": [
+        {
+         "text": "Da Napoli.",
+         "meaning": "From Naples."
+        },
+        {
+         "text": "Da Roma.",
+         "meaning": "From Rome."
+        },
+        {
+         "text": "Da Milano.",
+         "meaning": "From Milan."
+        }
+       ],
+       "answer": 2
+      },
+      {
+       "question": "Che cosa pensa la madre di Milano?",
+       "meaning": "What does his mother think of Milan?",
+       "options": [
+        {
+         "text": "Che ci sia sempre la nebbia.",
+         "meaning": "That it is always foggy."
+        },
+        {
+         "text": "Che sia troppo vicina.",
+         "meaning": "That it is too close."
+        },
+        {
+         "text": "Che sia una città di mare.",
+         "meaning": "That it is a seaside city."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Che cosa dice il padre?",
+       "meaning": "What does his father say?",
+       "options": [
+        {
+         "text": "Che Antonio deve restare a Napoli.",
+         "meaning": "That Antonio must stay in Naples."
+        },
+        {
+         "text": "Che è un'occasione importante.",
+         "meaning": "That it is an important opportunity."
+        },
+        {
+         "text": "Che anche lui vuole andare a Milano.",
+         "meaning": "That he wants to go to Milan too."
+        }
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    {
+     "title": "Una casa in tre",
+     "paragraphs": [
+      "Trovare casa a Milano non è facile. Antonio passa le serate davanti al computer a guardare annunci, e i prezzi lo spaventano: per un appartamento piccolo, una sola stanza con una cucina, chiedono più di mille euro al mese.",
+      "Alla fine sceglie una soluzione più economica: una camera in un appartamento con altre due persone, vicino a una fermata della metropolitana. Ci abitano già Giorgia, un'infermiera della Sardegna, e Matteo, uno studente di Lecce.",
+      "Il primo giorno Giorgia gli spiega le regole della casa. Ognuno ha il suo posto nel frigorifero, per la raccolta differenziata la spazzatura si divide in cinque tipi diversi, e la domenica c'è il turno delle pulizie.",
+      "— Cinque tipi? — chiede Antonio.",
+      "— Benvenuto a Milano — dice Matteo, ridendo.",
+      "Poi Antonio apre la sua valigia, e i due rimangono senza parole. Sotto le camicie e i maglioni ci sono una mozzarella enorme, due vasetti di sugo, un pacchetto di caffè e una scatola di dolci.",
+      "— Me li ha messi in valigia mia madre — spiega Antonio, un po' rosso in faccia. — Ha paura che qui io muoia di fame.",
+      "Giorgia prende un dolce e lo assaggia. Chiude gli occhi.",
+      "— Antonio, puoi restare quanto vuoi."
+     ],
+     "glosses": [
+      {
+       "word": "pulizie",
+       "reading": "le pulizie",
+       "meaning": "cleaning"
+      },
+      {
+       "word": "mozzarella",
+       "reading": "la mozzarella",
+       "meaning": "mozzarella cheese"
+      },
+      {
+       "word": "raccolta",
+       "reading": "la raccolta",
+       "meaning": "collection; raccolta differenziata: recycling"
+      },
+      {
+       "word": "differenziata",
+       "reading": "differenziato",
+       "meaning": "separated (of waste collection)"
+      },
+      {
+       "word": "vasetti",
+       "reading": "il vasetto",
+       "meaning": "small jar"
+      },
+      {
+       "word": "sugo",
+       "reading": "il sugo",
+       "meaning": "pasta sauce"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Perché Antonio non prende un appartamento solo per lui?",
+       "meaning": "Why doesn't Antonio take a flat just for himself?",
+       "options": [
+        {
+         "text": "Perché costa troppo.",
+         "meaning": "Because it costs too much."
+        },
+        {
+         "text": "Perché è troppo lontano.",
+         "meaning": "Because it is too far away."
+        },
+        {
+         "text": "Perché non vuole vivere solo.",
+         "meaning": "Because he doesn't want to live alone."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Chi è Giorgia?",
+       "meaning": "Who is Giorgia?",
+       "options": [
+        {
+         "text": "Una studentessa di Bergamo.",
+         "meaning": "A student from Bergamo."
+        },
+        {
+         "text": "Un'infermiera della Sardegna.",
+         "meaning": "A nurse from Sardinia."
+        },
+        {
+         "text": "Una collega di Antonio.",
+         "meaning": "A colleague of Antonio's."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Che cosa c'è nella valigia di Antonio, sotto i vestiti?",
+       "meaning": "What is in Antonio's suitcase, under the clothes?",
+       "options": [
+        {
+         "text": "Libri e giornali di Napoli.",
+         "meaning": "Books and newspapers from Naples."
+        },
+        {
+         "text": "Regali per i colleghi.",
+         "meaning": "Presents for his colleagues."
+        },
+        {
+         "text": "Cibo che gli ha dato la madre.",
+         "meaning": "Food his mother gave him."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "Il primo giorno",
+     "paragraphs": [
+      "L'ufficio di Antonio è al decimo piano di un palazzo di vetro, vicino alla stazione di Porta Garibaldi. Il primo giorno arriva con mezz'ora di anticipo, con la camicia nuova e il cuore che batte forte.",
+      "Il suo capo, l'ingegner Bassi, è un uomo gentile ma di poche parole. Gli presenta la squadra, gli dà un computer e una lista di cose da fare, e alle nove e cinque è già in riunione.",
+      "A Milano tutto va veloce. La gente cammina veloce, parla veloce, mangia veloce. Alle dieci e mezza Antonio propone ai colleghi di prendere un caffè.",
+      "— Andiamo — dice Federica, una collega della sua età. Al bar sotto l'ufficio paga alla cassa, ordina e beve in due minuti. Antonio ha appena cominciato a girare lo zucchero.",
+      "— A Napoli il caffè è una cosa seria — dice lui. — Ci vuole il tempo giusto.",
+      "— Anche qui è una cosa seria — risponde Federica, sorridendo. — Infatti lo prendiamo spesso. Ma lo prendiamo in fretta.",
+      "Anche la pausa pranzo è corta: molti mangiano un'insalata davanti al computer. Ma la sera, mentre spegne il computer, Antonio si accorge che la giornata è passata senza problemi. Il lavoro è interessante e i colleghi sono bravi.",
+      "Prima di andare via, Federica gli dice: — Se sabato non hai niente da fare, ti faccio vedere un po' la città. Così scopri che Milano non è solo uffici."
+     ],
+     "glosses": [
+      {
+       "word": "vetro",
+       "reading": "il vetro",
+       "meaning": "glass"
+      },
+      {
+       "word": "anticipo",
+       "reading": "l'anticipo",
+       "meaning": "advance; con mezz'ora di anticipo: half an hour early"
+      },
+      {
+       "word": "accorge",
+       "reading": "accorgersi",
+       "meaning": "to notice, realise"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Quando arriva Antonio il primo giorno?",
+       "meaning": "When does Antonio arrive on the first day?",
+       "options": [
+        {
+         "text": "In ritardo di un'ora.",
+         "meaning": "An hour late."
+        },
+        {
+         "text": "Con mezz'ora di anticipo.",
+         "meaning": "Half an hour early."
+        },
+        {
+         "text": "Alle dieci e mezza.",
+         "meaning": "At half past ten."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Come prende il caffè Federica?",
+       "meaning": "How does Federica drink her coffee?",
+       "options": [
+        {
+         "text": "In fretta, in due minuti.",
+         "meaning": "Quickly, in two minutes."
+        },
+        {
+         "text": "Seduta, con calma.",
+         "meaning": "Sitting down, calmly."
+        },
+        {
+         "text": "Con il latte e lo zucchero.",
+         "meaning": "With milk and sugar."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Che cosa propone Federica per sabato?",
+       "meaning": "What does Federica suggest for Saturday?",
+       "options": [
+        {
+         "text": "Di lavorare in ufficio.",
+         "meaning": "To work in the office."
+        },
+        {
+         "text": "Di andare a Napoli.",
+         "meaning": "To go to Naples."
+        },
+        {
+         "text": "Di fargli vedere la città.",
+         "meaning": "To show him the city."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "La nebbia di novembre",
+     "paragraphs": [
+      "A novembre arriva la nebbia. La mattina Antonio esce di casa e non vede la fine della strada. Alle cinque del pomeriggio è già buio, e il cielo è grigio per giorni e giorni.",
+      "Per la prima volta Antonio sente davvero la mancanza di Napoli: il sole, il mare, il rumore della sua strada, le voci dei vicini. Ogni sera telefona a sua madre, e ogni sera lei gli chiede la stessa cosa: — Ma mangi?",
+      "Un fine settimana decide di combattere la nebbia nel solo modo che conosce: con il ragù. Il sabato compra la carne in macelleria. La domenica si sveglia alle sette e mette la pentola sul fuoco. Il ragù napoletano non ha fretta: deve cuocere piano per sei, sette ore.",
+      "A mezzogiorno il profumo è in tutto il palazzo. Il vicino del piano di sotto suona alla porta per chiedere che cosa sta cucinando. Matteo e Giorgia girano intorno alla cucina come due gatti.",
+      "A pranzo Antonio invita anche Federica. Sono in cinque intorno al tavolo: lui, i suoi coinquilini, Federica e il vicino, che porta una bottiglia di vino. Mangiano, ridono e parlano fino a sera.",
+      "Quando gli ospiti sono andati via, Antonio lava i piatti e guarda fuori. C'è ancora la nebbia. Ma per la prima volta, oggi, non gli sembra così triste."
+     ],
+     "glosses": [
+      {
+       "word": "mancanza",
+       "reading": "la mancanza",
+       "meaning": "lack; sentire la mancanza: to miss"
+      },
+      {
+       "word": "ragù",
+       "reading": "il ragù",
+       "meaning": "slow-cooked meat sauce"
+      },
+      {
+       "word": "napoletano",
+       "reading": "",
+       "meaning": "Neapolitan"
+      },
+      {
+       "word": "coinquilini",
+       "reading": "il coinquilino",
+       "meaning": "flatmate"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Che cosa chiede ogni sera la madre di Antonio?",
+       "meaning": "What does Antonio's mother ask every evening?",
+       "options": [
+        {
+         "text": "Se ha trovato una ragazza.",
+         "meaning": "Whether he has found a girlfriend."
+        },
+        {
+         "text": "Se mangia.",
+         "meaning": "Whether he is eating."
+        },
+        {
+         "text": "Se ha freddo.",
+         "meaning": "Whether he is cold."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Quanto tempo deve cuocere il ragù napoletano?",
+       "meaning": "How long must Neapolitan ragù cook?",
+       "options": [
+        {
+         "text": "Sei o sette ore.",
+         "meaning": "Six or seven hours."
+        },
+        {
+         "text": "Venti minuti.",
+         "meaning": "Twenty minutes."
+        },
+        {
+         "text": "Due giorni.",
+         "meaning": "Two days."
+        }
+       ],
+       "answer": 0
+      },
+      {
+       "question": "Perché il vicino suona alla porta?",
+       "meaning": "Why does the neighbour ring the doorbell?",
+       "options": [
+        {
+         "text": "Per lamentarsi del rumore.",
+         "meaning": "To complain about the noise."
+        },
+        {
+         "text": "Per chiedere un po' di sale.",
+         "meaning": "To ask for some salt."
+        },
+        {
+         "text": "Per chiedere che cosa sta cucinando.",
+         "meaning": "To ask what he is cooking."
+        }
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    {
+     "title": "Natale a casa",
+     "paragraphs": [
+      "Il ventitré dicembre Antonio prende il Frecciarossa per Napoli. Il treno è pieno di gente del sud che torna a casa per le feste, con valigie enormi e pacchetti di regali.",
+      "Quando esce dalla stazione, il sole, il traffico e il rumore lo abbracciano come un vecchio amico. Sua madre lo aspetta sulla porta di casa e lo guarda dalla testa ai piedi.",
+      "— Sei dimagrito! Lo sapevo. Vieni, che è pronto.",
+      "La sera della vigilia la famiglia intera è intorno alla tavola. Come ogni anno, a Napoli, è una cena di pesce: spaghetti alle vongole, baccalà fritto, insalata e, alla fine, gli struffoli. Lo zio canta, i cugini piccoli corrono, e il padre racconta per la decima volta le stesse storie.",
+      "A un certo punto Carmela gli chiede, con la voce più dolce del mondo: — E allora, quando torni a casa per sempre?",
+      "Antonio apre la bocca per rispondere, e si accorge di una cosa strana. Da qualche settimana, quando parla di Milano, la chiama «casa». Casa è l'appartamento con Giorgia e Matteo, il bar sotto l'ufficio, la nebbia.",
+      "— Mamma — dice alla fine — adesso ho due case. Va bene così.",
+      "Carmela non risponde. Ma il giorno della partenza la valigia di Antonio è di nuovo piena di cose buone: questa volta per cinque persone."
+     ],
+     "glosses": [
+      {
+       "word": "Frecciarossa",
+       "reading": "il Frecciarossa",
+       "meaning": "Italian high-speed train"
+      },
+      {
+       "word": "dimagrito",
+       "reading": "dimagrire",
+       "meaning": "to lose weight"
+      },
+      {
+       "word": "vigilia",
+       "reading": "la vigilia",
+       "meaning": "the eve (of Christmas)"
+      },
+      {
+       "word": "vongole",
+       "reading": "la vongola",
+       "meaning": "clam"
+      },
+      {
+       "word": "baccalà",
+       "reading": "il baccalà",
+       "meaning": "salt cod"
+      },
+      {
+       "word": "struffoli",
+       "reading": "gli struffoli",
+       "meaning": "honey-coated fried dough balls"
+      }
+     ],
+     "questions": [
+      {
+       "question": "Come va a Napoli Antonio?",
+       "meaning": "How does Antonio get to Naples?",
+       "options": [
+        {
+         "text": "In aereo.",
+         "meaning": "By plane."
+        },
+        {
+         "text": "In treno.",
+         "meaning": "By train."
+        },
+        {
+         "text": "In macchina.",
+         "meaning": "By car."
+        }
+       ],
+       "answer": 1
+      },
+      {
+       "question": "Che cosa si mangia a Napoli la sera della vigilia?",
+       "meaning": "What do people eat in Naples on Christmas Eve?",
+       "options": [
+        {
+         "text": "La carne con le patate.",
+         "meaning": "Meat and potatoes."
+        },
+        {
+         "text": "La pizza con la mozzarella.",
+         "meaning": "Pizza with mozzarella."
+        },
+        {
+         "text": "Il pesce.",
+         "meaning": "Fish."
+        }
+       ],
+       "answer": 2
+      },
+      {
+       "question": "Che cosa risponde Antonio alla madre?",
+       "meaning": "What does Antonio answer his mother?",
+       "options": [
+        {
+         "text": "Che adesso ha due case.",
+         "meaning": "That he now has two homes."
+        },
+        {
+         "text": "Che torna a Napoli a gennaio.",
+         "meaning": "That he is coming back to Naples in January."
+        },
+        {
+         "text": "Che non vuole più tornare.",
+         "meaning": "That he never wants to come back."
+        }
+       ],
+       "answer": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

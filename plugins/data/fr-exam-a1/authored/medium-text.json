@@ -1,0 +1,1122 @@
+[
+	{
+		"id": "a1-medium-text-0001",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Club de natation « Les Dauphins » – Rennes\nNouvelles de mars 2026\n\nBonjour à tous,\n\nÀ partir du lundi 9 mars, les heures des cours changent. Les cours pour les enfants commencent maintenant à 17 h 30, et pas à 17 heures. Les cours pour les adultes sont le mardi et le jeudi soir, de 19 heures à 20 heures.\n\nNotre professeur Yannick ne travaille pas en mars : il est en vacances. En mars, c'est Leïla Haddad qui donne ses cours. Elle est très gentille et elle aime beaucoup les enfants.\n\nLe samedi 28 mars, il y a une fête à la piscine pour les familles. Les enfants peuvent nager avec leurs parents, et après, nous mangeons des gâteaux ensemble. Venez avec un gâteau ou des fruits, s'il vous plaît !\n\nAttention : le prix change aussi. Une année au club coûte maintenant 120 euros pour un adulte et 80 euros pour un enfant.\n\nÀ bientôt dans l'eau !\nLe bureau du club"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0001-1",
+				"stem": "À partir du 9 mars, les cours pour les enfants commencent à…",
+				"choices": [
+					"17 heures.",
+					"17 h 30.",
+					"19 heures."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Les cours pour les enfants commencent maintenant à 17 h 30, et pas à 17 heures.\" 19 heures is the start of the adults' class.",
+					"de": "„Les cours pour les enfants commencent maintenant à 17 h 30, et pas à 17 heures.“ Um 19 Uhr beginnt der Kurs für Erwachsene."
+				}
+			},
+			{
+				"id": "a1-medium-text-0001-2",
+				"stem": "Qui donne les cours en mars ?",
+				"choices": [
+					"Leïla Haddad.",
+					"Yannick.",
+					"Le bureau du club."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"En mars, c'est Leïla Haddad qui donne ses cours.\" Yannick is on holiday in March.",
+					"de": "„En mars, c'est Leïla Haddad qui donne ses cours.“ Yannick ist im März im Urlaub."
+				}
+			},
+			{
+				"id": "a1-medium-text-0001-3",
+				"stem": "Le samedi 28 mars, les familles…",
+				"choices": [
+					"paient 80 euros.",
+					"mangent au restaurant.",
+					"nagent ensemble."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "At the party \"les enfants peuvent nager avec leurs parents\". They eat cakes at the pool, not in a restaurant.",
+					"de": "Beim Fest „les enfants peuvent nager avec leurs parents“. Kuchen gibt es im Schwimmbad, nicht im Restaurant."
+				}
+			},
+			{
+				"id": "a1-medium-text-0001-4",
+				"stem": "Combien coûte une année au club pour un enfant ?",
+				"choices": [
+					"120 euros.",
+					"80 euros.",
+					"20 euros."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"80 euros pour un enfant\". 120 euros is the price for an adult.",
+					"de": "„80 euros pour un enfant“. 120 Euro kostet es für einen Erwachsenen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0002",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "École Jules-Verne – Nantes\nLe lundi 18 mai 2026\n\nChers parents,\n\nCette année, la classe de Madame Le Gall a un petit jardin derrière l'école. Les enfants y vont le mardi et le vendredi après-midi. Ils ont déjà des tomates, des salades et des fraises.\n\nLe jeudi 4 juin, Monsieur Riou, de la mairie, vient à l'école. Il va travailler au jardin avec les enfants.\n\nPour le jardin, votre enfant doit avoir un vieux tee-shirt et des bottes. Mettez-les dans un sac avec son nom, s'il vous plaît.\n\nLe vendredi 26 juin, les enfants vendent leurs légumes devant l'école, de 16 h 30 à 18 heures. Une salade coûte 1 euro. Avec l'argent, nous allons acheter des livres pour la classe.\n\nNous cherchons aussi deux parents pour venir au jardin avec nous le vendredi. Vous pouvez nous aider ? Écrivez un petit mot dans le cahier de votre enfant.\n\nMerci beaucoup et bonne journée !\nSophie Le Gall"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0002-1",
+				"stem": "Quand est-ce que les enfants vont au jardin ?",
+				"choices": [
+					"Le jeudi et le vendredi.",
+					"Le mardi et le vendredi.",
+					"Le lundi et le mardi."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Les enfants y vont le mardi et le vendredi après-midi.\" On Thursday 4 June Monsieur Riou comes to the school.",
+					"de": "„Les enfants y vont le mardi et le vendredi après-midi.“ Am Donnerstag, dem 4. Juni, kommt Monsieur Riou in die Schule."
+				}
+			},
+			{
+				"id": "a1-medium-text-0002-2",
+				"stem": "Pour le jardin, l'enfant doit avoir…",
+				"choices": [
+					"des fleurs et des fraises.",
+					"un livre et un cahier.",
+					"un vieux tee-shirt et des bottes."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Votre enfant doit avoir un vieux tee-shirt et des bottes.\" The strawberries grow in the garden.",
+					"de": "„Votre enfant doit avoir un vieux tee-shirt et des bottes.“ Die Erdbeeren wachsen im Garten."
+				}
+			},
+			{
+				"id": "a1-medium-text-0002-3",
+				"stem": "Une salade coûte…",
+				"choices": [
+					"1 euro.",
+					"4 euros.",
+					"16 euros."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Une salade coûte 1 euro.\" 4 is the date in June, 16 h 30 the time the sale starts.",
+					"de": "„Une salade coûte 1 euro.“ 4 ist das Datum im Juni, 16.30 Uhr der Beginn des Verkaufs."
+				}
+			},
+			{
+				"id": "a1-medium-text-0002-4",
+				"stem": "Madame Le Gall cherche…",
+				"choices": [
+					"des légumes pour la classe.",
+					"deux parents pour aider.",
+					"un sac pour le jardin."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Nous cherchons aussi deux parents pour venir au jardin avec nous.\"",
+					"de": "„Nous cherchons aussi deux parents pour venir au jardin avec nous.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0003",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Résidence du Parc – 14, rue Garibaldi, Lyon\nLe lundi 2 février 2026\n\nMadame, Monsieur,\n\nVoici quelques informations pour tous les habitants.\n\nLe mardi 10 février, il n'y a pas d'eau chaude dans l'immeuble de 9 heures à 15 heures. Pour la douche, il faut donc attendre 15 heures.\n\nDu lundi 16 au vendredi 20 février, on lave l'escalier. Ne mettez pas vos vélos et vos chaussures devant les portes, s'il vous plaît.\n\nNous avons aussi une nouvelle personne pour vous aider. Elle s'appelle Samia Bouzid. Elle est dans son bureau, à côté de la grande porte, du lundi au samedi, de 8 heures à midi. Vous avez un problème dans votre appartement ? Vous pouvez aussi lui téléphoner au 04 78 26 51 30.\n\nMerci et bonne journée à tous,\nAgnès Morel"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0003-1",
+				"stem": "Le mardi 10 février, il n'y a pas d'eau chaude…",
+				"choices": [
+					"de 9 heures à 15 heures.",
+					"le soir.",
+					"de 8 heures à midi."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Il n'y a pas d'eau chaude dans l'immeuble de 9 heures à 15 heures.\" After 15:00 there is hot water again; 8 to 12 are Samia Bouzid's hours.",
+					"de": "„Il n'y a pas d'eau chaude dans l'immeuble de 9 heures à 15 heures.“ Ab 15 Uhr gibt es wieder warmes Wasser; 8 bis 12 Uhr sind Samia Bouzids Zeiten."
+				}
+			},
+			{
+				"id": "a1-medium-text-0003-2",
+				"stem": "Du 16 au 20 février, qu'est-ce qu'il ne faut pas mettre devant les portes ?",
+				"choices": [
+					"Les sacs.",
+					"Les vélos.",
+					"Les clés."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Ne mettez pas vos vélos et vos chaussures devant les portes.\"",
+					"de": "„Ne mettez pas vos vélos et vos chaussures devant les portes.“"
+				}
+			},
+			{
+				"id": "a1-medium-text-0003-3",
+				"stem": "Qui est Samia Bouzid ?",
+				"choices": [
+					"La femme qui écrit la lettre.",
+					"Une femme qui lave l'escalier.",
+					"Une femme qui aide les habitants."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Nous avons aussi une nouvelle personne pour vous aider. Elle s'appelle Samia Bouzid.\" The letter is written by Agnès Morel, and no person is named for washing the stairs.",
+					"de": "„Nous avons aussi une nouvelle personne pour vous aider. Elle s'appelle Samia Bouzid.“ Den Brief schreibt Agnès Morel, und für das Putzen der Treppe wird niemand genannt."
+				}
+			},
+			{
+				"id": "a1-medium-text-0003-4",
+				"stem": "Quand est-ce qu'on peut aller au bureau de Samia Bouzid ?",
+				"choices": [
+					"Le dimanche matin.",
+					"Le samedi matin.",
+					"Le samedi après-midi."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "She is there \"du lundi au samedi, de 8 heures à midi\", so on Saturday morning, but not on Sunday or in the afternoon.",
+					"de": "Sie ist „du lundi au samedi, de 8 heures à midi“ da, also am Samstagvormittag, aber nicht am Sonntag oder nachmittags."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0004",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Société Garonne Informatique – Toulouse\nLe petit journal de l'entreprise – avril 2026\n\nChers collègues,\n\nBonne nouvelle : à partir du lundi 13 avril, nous avons un restaurant au troisième étage ! Il est ouvert du lundi au vendredi, de 11 h 45 à 14 heures. Un repas avec une entrée, un plat et un dessert coûte 6 euros. Il y a toujours un plat avec de la viande et un plat sans viande.\n\nLe café du deuxième étage reste ouvert. Là-bas, vous pouvez acheter un sandwich ou une salade.\n\nNous avons aussi deux nouveaux collègues ce mois-ci. Julien Moreau travaille avec nous dans le bureau 214 ; il aime le vélo et la musique. Thuy Nguyen est notre nouvelle secrétaire ; elle parle français, anglais et vietnamien.\n\nLe vendredi 24 avril, à 17 heures, nous faisons une petite fête dans le restaurant pour dire bienvenue à Julien et à Thuy. Tout le monde est invité !\n\nLa direction"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0004-1",
+				"stem": "Combien coûte un repas au restaurant ?",
+				"choices": [
+					"6 euros.",
+					"14 euros.",
+					"11 euros."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Un repas avec une entrée, un plat et un dessert coûte 6 euros.\" 11 h 45 and 14 heures are the opening hours.",
+					"de": "„Un repas avec une entrée, un plat et un dessert coûte 6 euros.“ 11.45 Uhr und 14 Uhr sind die Öffnungszeiten."
+				}
+			},
+			{
+				"id": "a1-medium-text-0004-2",
+				"stem": "Au café, on peut…",
+				"choices": [
+					"manger un plat avec de la viande.",
+					"acheter une salade.",
+					"faire une fête."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "At the café \"vous pouvez acheter un sandwich ou une salade\". The meat dish and the party are in the restaurant.",
+					"de": "Im Café „vous pouvez acheter un sandwich ou une salade“. Das Fleischgericht und das Fest gibt es im Restaurant."
+				}
+			},
+			{
+				"id": "a1-medium-text-0004-3",
+				"stem": "Thuy Nguyen…",
+				"choices": [
+					"aime le vélo et la musique.",
+					"travaille dans le bureau 214.",
+					"parle trois langues."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Elle parle français, anglais et vietnamien\": three languages. Cycling, music and office 214 are about Julien.",
+					"de": "„Elle parle français, anglais et vietnamien“: drei Sprachen. Fahrrad, Musik und Büro 214 gehören zu Julien."
+				}
+			},
+			{
+				"id": "a1-medium-text-0004-4",
+				"stem": "Le vendredi 24 avril, il y a une fête…",
+				"choices": [
+					"dans le restaurant.",
+					"au café.",
+					"dans le bureau 214."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Nous faisons une petite fête dans le restaurant.\"",
+					"de": "„Nous faisons une petite fête dans le restaurant.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0005",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mairie de Locmaria\nInformation aux habitants – juin 2026\n\nBonjour à tous,\n\nLe dimanche 21 juin, c'est la fête de la musique ! Cette année, la fête commence à 16 heures sur la place du marché et finit à minuit. Des musiciens de la ville jouent du rock, du jazz et de la musique bretonne.\n\nÀ 16 h 30, à l'école du centre, les enfants peuvent apprendre à chanter. Ce cours ne coûte rien.\n\nAttention : la rue du Port est fermée aux voitures de 14 heures à 1 heure du matin. Vous pouvez mettre votre voiture au parking de la gare. Le dernier bus part de la place à minuit et demi.\n\nVous voulez faire des crêpes ou des jus de fruits pour la fête ? Téléphonez à la mairie avant le 12 juin, au 02 97 41 18 60.\n\nBonne fête à tous !\nYann Le Bihan, maire de Locmaria"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0005-1",
+				"stem": "La fête de la musique commence…",
+				"choices": [
+					"à 16 h 30.",
+					"à minuit.",
+					"à 16 heures."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"La fête commence à 16 heures.\" At 16:30 the children can learn to sing, and the party ends at midnight.",
+					"de": "„La fête commence à 16 heures.“ Um 16.30 Uhr können die Kinder singen lernen, und um Mitternacht endet das Fest."
+				}
+			},
+			{
+				"id": "a1-medium-text-0005-2",
+				"stem": "À 16 h 30, à l'école du centre, …",
+				"choices": [
+					"les enfants apprennent à chanter.",
+					"les musiciens jouent du jazz.",
+					"les parents font des crêpes."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"À 16 h 30, à l'école du centre, les enfants peuvent apprendre à chanter.\" The musicians play on the market square.",
+					"de": "„À 16 h 30, à l'école du centre, les enfants peuvent apprendre à chanter.“ Die Musiker spielen auf dem Marktplatz."
+				}
+			},
+			{
+				"id": "a1-medium-text-0005-3",
+				"stem": "Les voitures ne peuvent pas aller…",
+				"choices": [
+					"au parking de la gare.",
+					"dans la rue du Port.",
+					"à l'école du centre."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"La rue du Port est fermée aux voitures.\" The car park at the station is where you can leave your car.",
+					"de": "„La rue du Port est fermée aux voitures.“ Am Parkplatz am Bahnhof kann man das Auto abstellen."
+				}
+			},
+			{
+				"id": "a1-medium-text-0005-4",
+				"stem": "Pourquoi est-ce qu'on téléphone à la mairie avant le 12 juin ?",
+				"choices": [
+					"Pour jouer de la musique.",
+					"Pour prendre le bus.",
+					"Pour faire des crêpes."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Vous voulez faire des crêpes ou des jus de fruits pour la fête ? Téléphonez à la mairie.\"",
+					"de": "„Vous voulez faire des crêpes ou des jus de fruits pour la fête ? Téléphonez à la mairie.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0006",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Albi : la nouvelle boulangerie de la rue Croix-Verte\n\nMariama Ndiaye a 34 ans. Elle vient de Cotonou, au Bénin, et elle habite à Albi avec sa famille. Avant, elle a travaillé dans un hôtel, mais elle aime beaucoup faire du pain. En janvier, elle a ouvert sa boulangerie dans la rue Croix-Verte.\n\nSa journée commence très tôt : elle se lève à 3 heures du matin ! La boulangerie est ouverte de 7 heures à 19 heures, mais elle est fermée le mercredi.\n\nLes gens de la rue adorent sa baguette et ses pains au chocolat. Le samedi, Mariama fait aussi un gâteau du Bénin avec des bananes. « Le samedi matin, il y a beaucoup de monde, dit-elle. Mon mari fait le café et ma fille de douze ans vend les croissants avec moi. »\n\nUne baguette coûte 1,20 euro, et le gâteau du samedi 3 euros."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0006-1",
+				"stem": "Mariama Ndiaye vient…",
+				"choices": [
+					"d'Albi.",
+					"de Cotonou.",
+					"de Paris."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Elle vient de Cotonou, au Bénin.\" She lives in Albi now.",
+					"de": "„Elle vient de Cotonou, au Bénin.“ In Albi wohnt sie heute."
+				}
+			},
+			{
+				"id": "a1-medium-text-0006-2",
+				"stem": "À quelle heure est-ce que Mariama se lève ?",
+				"choices": [
+					"À 3 heures.",
+					"À 7 heures.",
+					"À 12 heures."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Elle se lève à 3 heures du matin.\" At 7 o'clock the bakery opens.",
+					"de": "„Elle se lève à 3 heures du matin.“ Um 7 Uhr öffnet die Bäckerei."
+				}
+			},
+			{
+				"id": "a1-medium-text-0006-3",
+				"stem": "La boulangerie est fermée…",
+				"choices": [
+					"le samedi.",
+					"le dimanche.",
+					"le mercredi."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Elle est fermée le mercredi.\" On Saturday it is open and very busy.",
+					"de": "„Elle est fermée le mercredi.“ Am Samstag ist sie offen und voll."
+				}
+			},
+			{
+				"id": "a1-medium-text-0006-4",
+				"stem": "Le samedi, qui vend les croissants avec Mariama ?",
+				"choices": [
+					"Sa fille.",
+					"Son mari.",
+					"Sa mère."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Ma fille de douze ans vend les croissants avec moi.\" Her husband makes the coffee.",
+					"de": "„Ma fille de douze ans vend les croissants avec moi.“ Ihr Mann macht den Kaffee."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0007",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mon week-end à Marseille\n\nBonjour à tous ! Je m'appelle Magdalena, je suis polonaise et j'habite à Lyon. Le week-end dernier, j'ai visité Marseille avec mon amie Chloé. Nous avons pris le train le samedi à 7 heures, et à 9 h 40, nous avons vu la mer !\n\nLe samedi, nous avons marché sur le Vieux-Port et nous avons mangé une pizza dans un petit restaurant. Très bonne, mais chère : 18 euros pour une pizza ! L'après-midi, nous avons visité un musée. Le soir, nous avons dormi dans un petit hôtel près de la gare.\n\nLe dimanche, il a fait très chaud : 31 degrés ! Le matin, nous avons nagé à la plage, et l'après-midi, nous avons acheté des tee-shirts pour nos familles. Le soir, nous avons pris le train pour rentrer à Lyon.\n\nJe suis fatiguée, mais très contente. En juillet, je veux visiter Nice !"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0007-1",
+				"stem": "Magdalena habite…",
+				"choices": [
+					"à Lyon.",
+					"à Marseille.",
+					"à Nice."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"J'habite à Lyon.\" She visits Marseille, and she wants to visit Nice in July.",
+					"de": "„J'habite à Lyon.“ Marseille besucht sie, Nizza will sie im Juli besuchen."
+				}
+			},
+			{
+				"id": "a1-medium-text-0007-2",
+				"stem": "Le samedi, au restaurant, elles ont mangé…",
+				"choices": [
+					"du poisson.",
+					"de la viande.",
+					"une pizza."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Nous avons mangé une pizza dans un petit restaurant.\"",
+					"de": "„Nous avons mangé une pizza dans un petit restaurant.“"
+				}
+			},
+			{
+				"id": "a1-medium-text-0007-3",
+				"stem": "Où est-ce qu'elles ont dormi ?",
+				"choices": [
+					"Dans un hôtel près de la plage.",
+					"Chez une amie à Marseille.",
+					"Dans un hôtel près de la gare."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Nous avons dormi dans un petit hôtel près de la gare.\" They went to the beach on Sunday morning.",
+					"de": "„Nous avons dormi dans un petit hôtel près de la gare.“ Am Strand waren sie am Sonntagmorgen."
+				}
+			},
+			{
+				"id": "a1-medium-text-0007-4",
+				"stem": "Qu'est-ce qu'elles ont fait le dimanche matin ?",
+				"choices": [
+					"Elles ont visité un musée.",
+					"Elles ont nagé.",
+					"Elles ont pris le train."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Le matin, nous avons nagé à la plage.\" The museum was on Saturday, the train on Sunday evening.",
+					"de": "„Le matin, nous avons nagé à la plage.“ Das Museum war am Samstag, der Zug am Sonntagabend."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0008",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mon nouveau travail\n\nSalut ! C'est Tiago. Le 1er septembre, j'ai commencé un nouveau travail : je suis dans un hôtel à Bordeaux, près de la gare Saint-Jean. Je donne les clés des chambres aux clients et je sers le petit déjeuner.\n\nJe travaille cinq jours par semaine, du mercredi au dimanche. Je commence à 6 h 30 parce que beaucoup de clients prennent un café et un croissant avant le train. Je finis à 15 heures. Le lundi et le mardi, je ne travaille pas.\n\nL'hôtel est à Monsieur Garnier. Il est sympathique, mais il parle très vite ! Moi, je parle portugais, anglais et un peu français. À l'hôtel, j'apprends beaucoup de mots nouveaux.\n\nMa collègue Maëlys travaille aussi le matin. Elle a 22 ans et elle est étudiante à l'université. Après le travail, nous allons souvent au parc pour manger un sandwich.\n\nLe travail est difficile et je suis souvent fatigué, mais je suis content !"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0008-1",
+				"stem": "Où travaille Tiago ?",
+				"choices": [
+					"Dans un hôtel près de la gare.",
+					"Dans un café près du parc.",
+					"À l'université de Bordeaux."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Je suis dans un hôtel à Bordeaux, près de la gare Saint-Jean.\" The university is where Maëlys studies.",
+					"de": "„Je suis dans un hôtel à Bordeaux, près de la gare Saint-Jean.“ An der Universität studiert Maëlys."
+				}
+			},
+			{
+				"id": "a1-medium-text-0008-2",
+				"stem": "Quels jours est-ce que Tiago ne travaille pas ?",
+				"choices": [
+					"Le samedi et le dimanche.",
+					"Le lundi et le mardi.",
+					"Le mercredi et le dimanche."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Le lundi et le mardi, je ne travaille pas.\" He works from Wednesday to Sunday.",
+					"de": "„Le lundi et le mardi, je ne travaille pas.“ Er arbeitet von Mittwoch bis Sonntag."
+				}
+			},
+			{
+				"id": "a1-medium-text-0008-3",
+				"stem": "Le matin, Tiago commence…",
+				"choices": [
+					"à 15 heures.",
+					"à 7 heures.",
+					"à 6 h 30."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Je commence à 6 h 30.\" At 15 heures he finishes.",
+					"de": "„Je commence à 6 h 30.“ Um 15 Uhr hört er auf."
+				}
+			},
+			{
+				"id": "a1-medium-text-0008-4",
+				"stem": "Maëlys…",
+				"choices": [
+					"a un hôtel à Bordeaux.",
+					"est étudiante.",
+					"parle très vite."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Elle est étudiante à l'université.\" The hotel belongs to Monsieur Garnier, who speaks very fast.",
+					"de": "„Elle est étudiante à l'université.“ Das Hotel gehört Monsieur Garnier, und er spricht sehr schnell."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0009",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "École de langues Le Rhin – Strasbourg\nNouvelles pour les étudiants – octobre 2026\n\nBonjour à tous,\n\nLes cours de français du soir commencent le lundi 5 octobre. Le cours A1 est le lundi et le mercredi, de 18 h 30 à 20 heures, dans la classe 3. Le cours A2 est le mardi et le jeudi, à la même heure, dans la classe 5.\n\nCette année, nous avons une nouvelle professeure : Marine Kerjean. Elle vient de Brest et elle a habité trois ans en Allemagne, donc elle parle aussi allemand.\n\nLe livre du cours coûte 25 euros. Vous pouvez l'acheter au bureau de l'école, du lundi au vendredi, de 14 heures à 18 heures.\n\nLe vendredi 16 octobre, nous allons au cinéma ensemble pour voir un film français. Le ticket coûte 7 euros. Vous voulez venir ? Écrivez un e-mail à Karim avant le 12 octobre.\n\nÀ bientôt !\nKarim Benyahia"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0009-1",
+				"stem": "Le cours A1 est…",
+				"choices": [
+					"le mardi et le jeudi.",
+					"le lundi et le vendredi.",
+					"le lundi et le mercredi."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Le cours A1 est le lundi et le mercredi.\" Tuesday and Thursday are for the A2 class.",
+					"de": "„Le cours A1 est le lundi et le mercredi.“ Dienstag und Donnerstag sind für den A2-Kurs."
+				}
+			},
+			{
+				"id": "a1-medium-text-0009-2",
+				"stem": "Marine Kerjean…",
+				"choices": [
+					"vient de Strasbourg.",
+					"parle allemand.",
+					"habite en Allemagne."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Elle parle aussi allemand.\" She comes from Brest and lived in Germany before (\"elle a habité\"), she does not live there now.",
+					"de": "„Elle parle aussi allemand.“ Sie kommt aus Brest und hat früher in Deutschland gewohnt („elle a habité“), jetzt nicht mehr."
+				}
+			},
+			{
+				"id": "a1-medium-text-0009-3",
+				"stem": "On peut acheter le livre…",
+				"choices": [
+					"au bureau de l'école.",
+					"au cinéma.",
+					"dans la classe 5."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Vous pouvez l'acheter au bureau de l'école.\"",
+					"de": "„Vous pouvez l'acheter au bureau de l'école.“"
+				}
+			},
+			{
+				"id": "a1-medium-text-0009-4",
+				"stem": "Pour aller au cinéma avec l'école, il faut…",
+				"choices": [
+					"payer 25 euros.",
+					"venir le 12 octobre.",
+					"écrire à Karim."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Écrivez un e-mail à Karim avant le 12 octobre.\" The ticket costs 7 euros; 25 euros is the book.",
+					"de": "„Écrivez un e-mail à Karim avant le 12 octobre.“ Das Ticket kostet 7 Euro; 25 Euro kostet das Buch."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0010",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bibliothèque Marie-Curie – Lille\nLes nouvelles de novembre 2026\n\nBonjour à tous !\n\nEn novembre, la bibliothèque a de nouveaux horaires. Elle est ouverte le mardi, le jeudi et le vendredi de 10 heures à 18 heures, et le mercredi et le samedi de 10 heures à 19 heures. Elle est fermée le dimanche et le lundi.\n\nVous pouvez prendre six livres et deux films pour un mois. La carte de la bibliothèque coûte 15 euros par an, mais pour les enfants et les étudiants, elle ne coûte rien.\n\nLe mercredi à 15 heures, Anaïs fait des jeux de société avec les enfants de 8 à 12 ans. Les parents peuvent venir les chercher à 17 heures.\n\nLe samedi 21 novembre, nous faisons une petite fête pour les dix ans de la bibliothèque, avec de la musique et des gâteaux.\n\nUne question ? Écrivez-nous ou téléphonez au 03 20 55 47 12.\nL'équipe de la bibliothèque"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0010-1",
+				"stem": "Le samedi, la bibliothèque ferme à…",
+				"choices": [
+					"18 heures.",
+					"15 heures.",
+					"19 heures."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "On Saturday it is open \"de 10 heures à 19 heures\". 18 heures is for Tuesday, Thursday and Friday.",
+					"de": "Am Samstag ist sie „de 10 heures à 19 heures“ offen. 18 Uhr gilt für Dienstag, Donnerstag und Freitag."
+				}
+			},
+			{
+				"id": "a1-medium-text-0010-2",
+				"stem": "Pour un étudiant, la carte…",
+				"choices": [
+					"est gratuite.",
+					"coûte 15 euros par an.",
+					"coûte 6 euros par an."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Pour les enfants et les étudiants, elle ne coûte rien\", so it is free. 15 euros a year is the normal price.",
+					"de": "„Pour les enfants et les étudiants, elle ne coûte rien“, sie ist also kostenlos. 15 Euro im Jahr ist der normale Preis."
+				}
+			},
+			{
+				"id": "a1-medium-text-0010-3",
+				"stem": "Anaïs fait des jeux de société avec les enfants…",
+				"choices": [
+					"le samedi.",
+					"le vendredi.",
+					"le mercredi."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Le mercredi à 15 heures, Anaïs fait des jeux de société avec les enfants.\" The party is on a Saturday.",
+					"de": "„Le mercredi à 15 heures, Anaïs fait des jeux de société avec les enfants.“ Das Fest ist an einem Samstag."
+				}
+			},
+			{
+				"id": "a1-medium-text-0010-4",
+				"stem": "Le 21 novembre, à la bibliothèque, il y a…",
+				"choices": [
+					"un nouveau film.",
+					"une fête.",
+					"un cours de musique."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Nous faisons une petite fête pour les dix ans de la bibliothèque.\" There is music at the party, but no music class.",
+					"de": "„Nous faisons une petite fête pour les dix ans de la bibliothèque.“ Es gibt Musik beim Fest, aber keinen Musikkurs."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0011",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Quimper : Madame Pham fait la cuisine avec les enfants\n\nHoa Pham a 72 ans. Elle vient du Vietnam et elle habite à Quimper avec son mari, Thanh, et leurs deux chats. Avant, elle a travaillé trente ans dans un restaurant. Maintenant, elle ne travaille plus, mais elle adore toujours cuisiner.\n\nLe jeudi après-midi, elle va à l'école Jean-Moulin et elle fait la cuisine avec les enfants de 8 à 10 ans. Ensemble, ils font des soupes, des salades et des plats du Vietnam. « Les enfants aiment beaucoup préparer les légumes, et ils mangent tout ! », dit Madame Pham.\n\nLe directeur de l'école, Erwan Le Floch, est très content : « Maintenant, les enfants mangent du poisson et des légumes à la maison. Leurs parents sont contents aussi ! »\n\nLe samedi 20 juin, les enfants et Madame Pham font un grand repas pour les parents. Le repas coûte 5 euros, et l'argent est pour un voyage de la classe à Paris."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0011-1",
+				"stem": "Hoa Pham habite à Quimper avec…",
+				"choices": [
+					"son mari.",
+					"ses deux enfants.",
+					"sa grand-mère."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Elle habite à Quimper avec son mari, Thanh, et leurs deux chats.\"",
+					"de": "„Elle habite à Quimper avec son mari, Thanh, et leurs deux chats.“"
+				}
+			},
+			{
+				"id": "a1-medium-text-0011-2",
+				"stem": "Quand est-ce que Madame Pham va à l'école ?",
+				"choices": [
+					"Le jeudi matin.",
+					"Le samedi après-midi.",
+					"Le jeudi après-midi."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Le jeudi après-midi, elle va à l'école Jean-Moulin.\" Saturday 20 June is the day of the big meal.",
+					"de": "„Le jeudi après-midi, elle va à l'école Jean-Moulin.“ Samstag, der 20. Juni, ist der Tag des großen Essens."
+				}
+			},
+			{
+				"id": "a1-medium-text-0011-3",
+				"stem": "Avant, Madame Pham a travaillé…",
+				"choices": [
+					"dans une école.",
+					"dans un restaurant.",
+					"à Paris."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Avant, elle a travaillé trente ans dans un restaurant.\" She goes to the school now, but she does not work there.",
+					"de": "„Avant, elle a travaillé trente ans dans un restaurant.“ In die Schule geht sie heute, aber sie arbeitet dort nicht."
+				}
+			},
+			{
+				"id": "a1-medium-text-0011-4",
+				"stem": "L'argent du repas de juin est pour…",
+				"choices": [
+					"Madame Pham.",
+					"le directeur de l'école.",
+					"un voyage à Paris."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"L'argent est pour un voyage de la classe à Paris.\"",
+					"de": "„L'argent est pour un voyage de la classe à Paris.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0012",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Auvergne Papier – Clermont-Ferrand\nLe petit journal de l'entreprise – mai 2026\n\nChers collègues,\n\nDu lundi 18 au vendredi 22 mai, c'est la semaine du vélo ! Venez au travail à vélo ou à pied, et pas en voiture. Le matin, de 8 heures à 9 heures, il y a un petit déjeuner devant la porte : du café, du jus d'orange et des croissants pour les personnes à vélo.\n\nVous n'avez pas de vélo ? Vous pouvez prendre un vélo de la ville à la gare. Il coûte 2 euros par jour.\n\nLe mercredi 20 mai, à midi, Bruno Lacombe, du bureau 12, montre comment réparer un vélo. Le rendez-vous est dans le jardin, derrière la cantine.\n\nLe vendredi, nous donnons un prix : la personne qui fait le plus de kilomètres à vélo pendant la semaine gagne un week-end à la montagne pour deux personnes.\n\nBonne semaine à tous !\nClaire Vidal"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0012-1",
+				"stem": "Le matin, devant la porte, il y a…",
+				"choices": [
+					"un petit déjeuner.",
+					"un vélo de la ville.",
+					"Bruno Lacombe."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Le matin, de 8 heures à 9 heures, il y a un petit déjeuner devant la porte.\" The city bikes are at the station.",
+					"de": "„Le matin, de 8 heures à 9 heures, il y a un petit déjeuner devant la porte.“ Die Stadträder gibt es am Bahnhof."
+				}
+			},
+			{
+				"id": "a1-medium-text-0012-2",
+				"stem": "Un vélo de la ville coûte…",
+				"choices": [
+					"9 euros par jour.",
+					"12 euros par semaine.",
+					"2 euros par jour."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Il coûte 2 euros par jour.\" 12 is Bruno Lacombe's office, 9 heures the end of breakfast.",
+					"de": "„Il coûte 2 euros par jour.“ 12 ist das Büro von Bruno Lacombe, um 9 Uhr endet das Frühstück."
+				}
+			},
+			{
+				"id": "a1-medium-text-0012-3",
+				"stem": "Le mercredi à midi, on va…",
+				"choices": [
+					"devant la porte.",
+					"dans le bureau 12.",
+					"dans le jardin."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Le rendez-vous est dans le jardin, derrière la cantine.\" Bruno Lacombe works in office 12, but the meeting is not there.",
+					"de": "„Le rendez-vous est dans le jardin, derrière la cantine.“ Bruno Lacombe arbeitet in Büro 12, aber das Treffen ist nicht dort."
+				}
+			},
+			{
+				"id": "a1-medium-text-0012-4",
+				"stem": "Le vendredi, une personne…",
+				"choices": [
+					"gagne un week-end à la montagne.",
+					"gagne un nouveau vélo.",
+					"prend le train avec Claire."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The person with the most kilometres \"gagne un week-end à la montagne pour deux personnes\".",
+					"de": "Die Person mit den meisten Kilometern „gagne un week-end à la montagne pour deux personnes“."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0013",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Collège Victor-Hugo – Dijon\nLe lundi 7 septembre 2026\n\nMadame, Monsieur,\n\nLe jeudi 17 septembre, il y a la photo de classe. Les élèves de 6e ont leur photo à 9 heures, et les élèves de 5e à 10 h 30. Une photo coûte 8 euros. Votre enfant peut donner l'argent à son professeur avant le 30 septembre.\n\nLe mardi 22 septembre, à 18 heures, les professeurs vous attendent dans la cantine pour parler de l'année et des devoirs. Vous pouvez venir avec votre enfant.\n\nAttention : à partir du lundi 14 septembre, la porte du collège ouvre à 7 h 45, et pas à 8 heures. Les élèves qui arrivent tôt peuvent entrer et attendre devant leur classe.\n\nVotre enfant est malade ? Téléphonez au collège le matin, avant 9 heures, au 03 80 42 17 65.\n\nMerci et bonne journée,\nHélène Fabre"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0013-1",
+				"stem": "À quelle heure est la photo des élèves de 5e ?",
+				"choices": [
+					"À 9 heures.",
+					"À 10 h 30.",
+					"À 18 heures."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Les élèves de 5e [ont leur photo] à 10 h 30.\" 9 heures is for the 6e pupils.",
+					"de": "„Les élèves de 5e [ont leur photo] à 10 h 30.“ Um 9 Uhr sind die Schüler der 6e dran."
+				}
+			},
+			{
+				"id": "a1-medium-text-0013-2",
+				"stem": "Une photo coûte…",
+				"choices": [
+					"8 euros.",
+					"17 euros.",
+					"30 euros."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Une photo coûte 8 euros.\" 17 and 30 are dates in September.",
+					"de": "„Une photo coûte 8 euros.“ 17 und 30 sind Daten im September."
+				}
+			},
+			{
+				"id": "a1-medium-text-0013-3",
+				"stem": "Le 22 septembre, les professeurs…",
+				"choices": [
+					"parlent avec les parents.",
+					"font la photo de classe.",
+					"ouvrent la porte à 7 h 45."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Les professeurs vous attendent dans la cantine pour parler de l'année et des devoirs.\" The photo is on 17 September.",
+					"de": "„Les professeurs vous attendent dans la cantine pour parler de l'année et des devoirs.“ Das Foto ist am 17. September."
+				}
+			},
+			{
+				"id": "a1-medium-text-0013-4",
+				"stem": "À partir du 14 septembre, la porte du collège ouvre…",
+				"choices": [
+					"à 8 heures.",
+					"à 9 heures.",
+					"à 7 h 45."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"La porte du collège ouvre à 7 h 45, et pas à 8 heures.\"",
+					"de": "„La porte du collège ouvre à 7 h 45, et pas à 8 heures.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0014",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mairie de Saint-Rémy\nLe lundi 2 mars 2026\n\nChers habitants,\n\nBonne nouvelle : à partir du dimanche 5 avril, il y a un nouveau marché sur la place de la mairie, tous les dimanches de 8 heures à 13 heures. Vous pouvez y acheter des fruits, des légumes, du fromage, du pain et du poisson.\n\nLe marché du mercredi, dans la rue de la Poste, ne change pas.\n\nPour aller au marché du dimanche, prenez le bus 3 : le dimanche matin, il passe toutes les vingt minutes et il ne coûte rien.\n\nLe dimanche 5 avril, à 11 heures, les enfants de l'école de musique jouent sur la place pour la première fois.\n\nVous avez des légumes de votre jardin ou vous faites des gâteaux à la maison, et vous voulez les vendre au marché ? Venez à la mairie le mardi ou le jeudi matin avec votre carte d'identité.\n\nÀ bientôt au marché !\nMarie-Hélène Castagné, maire"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0014-1",
+				"stem": "Le nouveau marché est…",
+				"choices": [
+					"le mercredi.",
+					"le dimanche matin.",
+					"le dimanche après-midi."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "It is open \"tous les dimanches de 8 heures à 13 heures\", so on Sunday morning. The Wednesday market is the old one.",
+					"de": "Er ist „tous les dimanches de 8 heures à 13 heures“, also am Sonntagvormittag. Der Mittwochsmarkt ist der alte."
+				}
+			},
+			{
+				"id": "a1-medium-text-0014-2",
+				"stem": "Où est le marché du mercredi ?",
+				"choices": [
+					"Sur la place de la mairie.",
+					"Dans la rue de la Poste.",
+					"À l'école de musique."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Le marché du mercredi, dans la rue de la Poste, ne change pas.\" The new Sunday market is on the town hall square.",
+					"de": "„Le marché du mercredi, dans la rue de la Poste, ne change pas.“ Der neue Sonntagsmarkt ist auf dem Rathausplatz."
+				}
+			},
+			{
+				"id": "a1-medium-text-0014-3",
+				"stem": "Le bus 3, le dimanche matin…",
+				"choices": [
+					"coûte 3 euros.",
+					"passe toutes les heures.",
+					"ne coûte rien."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Il passe toutes les vingt minutes et il ne coûte rien.\" 3 is the number of the bus, not the price.",
+					"de": "„Il passe toutes les vingt minutes et il ne coûte rien.“ 3 ist die Nummer des Busses, nicht der Preis."
+				}
+			},
+			{
+				"id": "a1-medium-text-0014-4",
+				"stem": "Qui joue sur la place le 5 avril ?",
+				"choices": [
+					"Des enfants.",
+					"Des professeurs.",
+					"Le maire."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Les enfants de l'école de musique jouent sur la place.\"",
+					"de": "„Les enfants de l'école de musique jouent sur la place.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0015",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "La mer pour la première fois\n\nBonjour ! Je m'appelle Ibrahima, j'ai 26 ans et je suis étudiant à Paris. Je viens de Bamako, au Mali. En août, j'ai passé une semaine à Saint-Malo, en Bretagne, avec mon ami Lucas et ses parents. Pour moi, c'était la première fois : à Bamako, il n'y a pas de mer !\n\nNous avons pris le train le samedi matin. Le soir, nous avons mangé du poisson chez les parents de Lucas. Ils ont un petit appartement près de la plage.\n\nLe dimanche, nous avons fait une promenade en bateau. Je n'ai pas aimé le bateau, mais j'ai adoré marcher sur la plage avec Lucas.\n\nLe mercredi, il a plu toute la journée, alors nous avons joué aux cartes à l'appartement.\n\nMaintenant, je suis à Paris, mais je pense encore à la mer. L'année prochaine, je veux y aller avec ma sœur Awa."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0015-1",
+				"stem": "Ibrahima a passé une semaine à Saint-Malo avec…",
+				"choices": [
+					"sa sœur Awa.",
+					"Lucas et ses parents.",
+					"des étudiants de Paris."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"J'ai passé une semaine à Saint-Malo [...] avec mon ami Lucas et ses parents.\" He wants to go with his sister next year.",
+					"de": "„J'ai passé une semaine à Saint-Malo [...] avec mon ami Lucas et ses parents.“ Mit seiner Schwester will er nächstes Jahr fahren."
+				}
+			},
+			{
+				"id": "a1-medium-text-0015-2",
+				"stem": "Le samedi soir, ils ont mangé…",
+				"choices": [
+					"chez les parents de Lucas.",
+					"au restaurant de la plage.",
+					"dans le train."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Le soir, nous avons mangé du poisson chez les parents de Lucas.\" Their flat is near the beach.",
+					"de": "„Le soir, nous avons mangé du poisson chez les parents de Lucas.“ Ihre Wohnung liegt nahe am Strand."
+				}
+			},
+			{
+				"id": "a1-medium-text-0015-3",
+				"stem": "Qu'est-ce qu'Ibrahima a adoré ?",
+				"choices": [
+					"Faire du bateau.",
+					"Marcher sur la plage.",
+					"Prendre le train."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"J'ai adoré marcher sur la plage.\" He did not like the boat (\"je n'ai pas aimé le bateau\").",
+					"de": "„J'ai adoré marcher sur la plage.“ Die Bootsfahrt hat ihm nicht gefallen („je n'ai pas aimé le bateau“)."
+				}
+			},
+			{
+				"id": "a1-medium-text-0015-4",
+				"stem": "Le mercredi, …",
+				"choices": [
+					"il a fait beau.",
+					"ils ont mangé du poisson.",
+					"il a plu toute la journée."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Le mercredi, il a plu toute la journée.\" The fish was on Saturday evening.",
+					"de": "„Le mercredi, il a plu toute la journée.“ Den Fisch gab es am Samstagabend."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-medium-text-0016",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Chorale « La Clé de sol » – Nancy\nNouvelles de janvier 2026\n\nBonjour à tous et bonne année !\n\nNous chantons de nouveau ensemble le mardi 6 janvier, à 20 heures, comme toujours dans la grande salle de l'école Jules-Ferry.\n\nCette année, nous préparons un concert pour le samedi 13 juin. Nous allons chanter des chansons françaises et deux chansons en espagnol. Notre professeure, Lucie Barbier, veut aussi chanter une chanson avec les enfants de l'école.\n\nNous cherchons des hommes pour chanter avec nous : nous avons vingt-deux femmes, mais seulement six hommes ! Vous avez un ami, un frère ou un mari qui aime chanter ? Il peut venir écouter un mardi soir.\n\nLe prix de l'année ne change pas : 90 euros, ou 50 euros pour les étudiants.\n\nNotre fête de janvier est le vendredi 30 janvier à 19 heures, chez Pierre et Odile. Venez avec un plat ou un dessert !\n\nÀ mardi !\nLe bureau de la chorale"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-medium-text-0016-1",
+				"stem": "Le mardi 6 janvier, à 20 heures, …",
+				"choices": [
+					"il y a la fête de janvier.",
+					"la chorale chante de nouveau.",
+					"il y a un concert."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Nous chantons de nouveau ensemble le mardi 6 janvier, à 20 heures.\" The party is on 30 January, the concert in June.",
+					"de": "„Nous chantons de nouveau ensemble le mardi 6 janvier, à 20 heures.“ Das Fest ist am 30. Januar, das Konzert im Juni."
+				}
+			},
+			{
+				"id": "a1-medium-text-0016-2",
+				"stem": "Le samedi 13 juin, la chorale va chanter…",
+				"choices": [
+					"en français et en anglais.",
+					"en français et en espagnol.",
+					"en espagnol et en anglais."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Nous allons chanter des chansons françaises et deux chansons en espagnol.\" There is nothing in English.",
+					"de": "„Nous allons chanter des chansons françaises et deux chansons en espagnol.“ Englisch kommt nicht vor."
+				}
+			},
+			{
+				"id": "a1-medium-text-0016-3",
+				"stem": "La chorale cherche…",
+				"choices": [
+					"des femmes.",
+					"des enfants.",
+					"des hommes."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Nous cherchons des hommes pour chanter avec nous.\" There are already twenty-two women.",
+					"de": "„Nous cherchons des hommes pour chanter avec nous.“ Frauen gibt es schon zweiundzwanzig."
+				}
+			},
+			{
+				"id": "a1-medium-text-0016-4",
+				"stem": "Pour un étudiant, une année à la chorale coûte…",
+				"choices": [
+					"50 euros.",
+					"90 euros.",
+					"22 euros."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"90 euros, ou 50 euros pour les étudiants.\"",
+					"de": "„90 euros, ou 50 euros pour les étudiants.“"
+				}
+			}
+		]
+	}
+]

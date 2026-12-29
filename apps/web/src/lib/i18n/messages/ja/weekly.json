@@ -1,6 +1,5 @@
 {
 	"weekly.badge.allVacation": "この週はずっと休暇中",
-	"weekly.badge.inProgress": "進行中",
 	"weekly.coach.days": "{count, plural, other {来週は#日学習しましょう（今週：{active}日）。}}",
 	"weekly.coach.daysEvery": "毎日の学習を続けましょう。",
 	"weekly.coach.intro": "今週の学習から作った計画：ペース、苦手カード、間違いノート、日記。",

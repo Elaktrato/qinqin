@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-// Settings → Workspaces → Interface language (#297). A fake second catalogue `de` is mocked in: the choices are the
+// Settings → Language → in this workspace (#297). A fake second catalogue `de` is mocked in: the choices are the
 // catalogues that exist, so de.json (#144) becomes a choice by being added.
 vi.mock('#lib/i18n/negotiate.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/i18n/negotiate.ts')>()),
@@ -35,7 +35,7 @@ afterEach(() => {
 	localStorage.clear();
 });
 
-describe('Settings → Workspaces → Interface language (#297)', () => {
+describe('Settings → Language → in this workspace (#297)', () => {
 	it('offers the account setting (named) and every catalogue by its own name', () => {
 		open();
 		expect([...select().options].map((o) => o.textContent?.trim())).toEqual([
@@ -60,7 +60,7 @@ describe('Settings → Workspaces → Interface language (#297)', () => {
 	it('saves the language by merge patch', async () => {
 		open();
 		await fireEvent.change(select(), { target: { value: 'de' } });
-		await fireEvent.click(screen.getByRole('button', { name: 'Save language' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Save for this workspace' }));
 		await waitFor(() =>
 			expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(4, { interfaceLanguage: 'de' })
 		);
@@ -71,7 +71,7 @@ describe('Settings → Workspaces → Interface language (#297)', () => {
 	it('"Use my account setting" clears the key', async () => {
 		open({ interfaceLanguage: 'de' });
 		await fireEvent.change(select(), { target: { value: '' } });
-		await fireEvent.click(screen.getByRole('button', { name: 'Save language' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Save for this workspace' }));
 		await waitFor(() =>
 			expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(4, { interfaceLanguage: null })
 		);
@@ -84,7 +84,7 @@ describe('Settings → Workspaces → Interface language (#297)', () => {
 		});
 		open();
 		await fireEvent.change(select(), { target: { value: 'de' } });
-		await fireEvent.click(screen.getByRole('button', { name: 'Save language' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Save for this workspace' }));
 		expect((await screen.findByText(/This browser blocks site storage/)).textContent).toBeTruthy();
 		setItem.mockRestore();
 	});
@@ -93,7 +93,7 @@ describe('Settings → Workspaces → Interface language (#297)', () => {
 		open();
 		vi.mocked(ctx.session.workspaces.setSettings).mockRejectedValue(new Error('down'));
 		await fireEvent.change(select(), { target: { value: 'de' } });
-		await fireEvent.click(screen.getByRole('button', { name: 'Save language' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Save for this workspace' }));
 		expect(await screen.findByRole('alert')).toBeTruthy();
 	});
 });

@@ -19,7 +19,8 @@ import (
 //
 //   - ai-gaps.jsonl.gz: for the most frequent subtitle forms no Wiktionary word or form explained (two rounds: 3,000
 //     forms, then the 2,000 most frequent of unmatched.tsv that the first round lacked; a third, 12 lines, for
-//     frequent forms Wiktionary gives only to a wrong word: tiek, tarsi and keli's case forms), the form's dictionary form,
+//     frequent forms Wiktionary gives only to a wrong word: tiek, tarsi and keli's case forms; a fourth, 2 lines, for words
+//     the 2026-12-29 deck review missed: tiesiai, gegutė), the form's dictionary form,
 //     part of speech, gender and its English and German meanings (or a note: a name, a foreign word, an error);
 //   - ai-de.jsonl.gz: German meanings for the Wiktionary words with English meanings and no German ones, from their
 //     English Wiktionary meanings.

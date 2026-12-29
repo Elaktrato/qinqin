@@ -84,12 +84,17 @@ qinqin ships twelve courses, installed with the other bundled packs (`zh-course`
   are, then teaches the sounds and tones, pinyin spelling or the bopomofo symbols (whichever you chose), numbers and
   counting, the first characters and stroke order, dates and time, measure words and first sentences (41 characters);
   then ≈ HSK 1 (15 units),
-  ≈ HSK 2 (12), ≈ HSK 3 (16) and ≈ HSK 4 (20). The words come from the HSK 3.0 word list on your server.
+  ≈ HSK 2 (12), ≈ HSK 3 (16) and ≈ HSK 4 (20). The words come from the HSK 3.0 word list on your server. A German
+  interface opens the German grammar lessons (`zh-grammar-de`), a Croatian one the Croatian lessons (`zh-grammar-hr`),
+  a Japanese one the Japanese lessons (`zh-grammar-ja`), a Korean one the Korean lessons (`zh-grammar-ko`), when they are installed; so do the travel, culture and business courses.
 - **Japanese (≈ JLPT N5–N3):** a start section that begins before the kanji: how Japanese is written (three scripts,
   no spaces), its sounds and rhythm, hiragana with the first phrases, numbers and counting, katakana (then it asks
   whether to keep showing romaji), the first kanji with on and kun readings and stroke order, days, dates and time,
   counters and first sentences (42 kanji); then ≈ N5 (14 units),
-  ≈ N4 (20) and ≈ N3 (36). The words come from the estimated JLPT word list.
+  ≈ N4 (20) and ≈ N3 (36). The words come from the estimated JLPT word list. A German interface opens the German
+  grammar lessons (`ja-grammar-de`), a Croatian one the Croatian lessons (`ja-grammar-hr`), a Chinese one the
+  Chinese lessons (`ja-grammar-zh`), a Korean one the Korean lessons (`ja-grammar-ko`), when they are installed; so
+  do the specialised Japanese courses.
 - **Russian (≈ A1–B1):** a start section "Before the words": the Cyrillic letters in five groups (familiar letters,
   false friends, new shapes, new sounds, я ё ю and the signs ь ъ), each with practice in the Cyrillic trainer
   (Scripts), then hard and soft consonants, stress and unstressed vowels, reading rules and first phrases; then ≈ A1
@@ -102,8 +107,8 @@ qinqin ships twelve courses, installed with the other bundled packs (`zh-course`
   spelling, long and short vowels, ä ö ü, ei ie eu au, consonants (the two kinds of ch, r, ng, final devoicing),
   stress, words that differ in Austria, Switzerland and the north, du and Sie with first phrases, numbers and the
   clock, with listening checks such as schon or schön; then ≈ A1 (13 units), ≈ A2 (15), ≈ B1 (13) and ≈ B2 (11),
-  with every German grammar lesson, explained in Croatian (`de-grammar-hr`) or in English (`de-grammar-en`) by the
-  workspace's explanation language. The words come from `de-levels` (estimated levels, not the official Goethe
+  with every German grammar lesson, explained in Croatian (`de-grammar-hr`), in English (`de-grammar-en`) or in one of the other explanation
+  languages of [Grammar lessons](Grammar-lessons#what-there-is-to-learn), by the workspace's explanation language. The words come from `de-levels` (estimated levels, not the official Goethe
   levels). Titles, explanations and translations are in Croatian for a Croatian interface and in English, written for
   English speakers, otherwise.
 - **European Portuguese (≈ A1–B1):** the Portuguese of Portugal. A start section "Sounds and spelling": stress and the
@@ -166,7 +171,8 @@ qinqin ships twelve courses, installed with the other bundled packs (`zh-course`
   četiri); then ≈ A1 (13 units), ≈ A2 (14) and ≈ B1 (12), placing every ≈ A1–B1 lesson of the English grammar. The
   words come from `en-levels` (estimated levels, not an official CEFR list). Titles and explanations are in English,
   German and Croatian; the reading text of every unit is translated into German and Croatian only (an English
-  interface shows the English alone), and a Croatian interface opens the Croatian grammar lessons (`en-grammar-hr`).
+  interface shows the English alone), and the grammar lessons open in the workspace's explanation language (`en-grammar-hr` for Croatian, the other
+  twin packs of [Grammar lessons](Grammar-lessons#what-there-is-to-learn) for theirs).
   It was reviewed by agents acting as teachers of British English, not yet by a person.
 - **Korean (beginner to intermediate):** standard Korean of Seoul, written in Hangul only (no romanization); where a
   word is said differently from how it is spelled, its standard pronunciation shows under it in Hangul (한국어 [한구거]).
@@ -178,7 +184,8 @@ qinqin ships twelve courses, installed with the other bundled packs (`zh-course`
   해요체, add 합니다체 at work and 반말 among friends. The words come from `ko-levels` (the Basic Korean Dictionary's own
   learner levels, not TOPIK levels) once your server has it; every one of them gets a unit, so an intermediate unit has
   about 270 words. Titles, explanations and translations are in English and in German, and a German interface opens
-  the German grammar lessons (`ko-grammar-de`) when they are installed. Every unit of both levels has a reading text.
+  the German grammar lessons (`ko-grammar-de`), a Croatian one the Croatian lessons (`ko-grammar-hr`), a Japanese one the
+  Japanese lessons (`ko-grammar-ja`), a Chinese one the Chinese lessons (`ko-grammar-zh`), when they are installed. Every unit of both levels has a reading text.
   The German translations render 해요체 with Sie for strangers, shops and the doctor, with du between acquaintances of
   a similar age; a note in the start section explains it. Written by an AI model and reviewed by agents acting as
   native-speaker teachers (a Seoul teacher and a German teacher of Korean), not yet by a person.
@@ -197,7 +204,7 @@ characters.
 - **Continue** opens the next thing to do: the next lesson of the current unit, or its unit test once every lesson is
   done.
 - Each unit shows whether it is **Done**, **Now** (the current unit), **Open** (a unit added before your position by a
-  course update) or **Locked**. The lessons of the current and open units are listed with their state.
+  course update); a locked unit says nothing, its section says **Locked** once. A unit shows its lessons and, when it has any, its words. The lessons of the current and open units are listed with their state.
 - **Take the unit test** on a unit you have not passed lets you skip ahead: passing it early unlocks everything before
   it. **Take the section exam** does the same for a whole section.
 - Words of units you skip are marked **known** (they do not become a pile of new cards). A skipped unit offers **Add
@@ -277,6 +284,12 @@ stops as soon as its result is clear. After a pass you take the next level's exa
 begin at the next level; the first exam you do not pass is where you start. Not passing the very first one starts you at
 the beginning of the course, nothing skipped. Everything you pass is skipped as above.
 
+If you already study with flashcards, **Continue course** on the home page also suggests a start before you begin a
+course: when your cards already know at least 80% of the words of the first level (mature cards and words you marked
+known count), it says how many of the words before the suggested level you know and offers **Start at …** for the
+first level you know less of. That skips the levels before it, as a placement does. **Start at the beginning** is
+beside it.
+
 ## Home and starting out
 
 - **Continue course** on the home page (first in the default home layout) shows where you are in your course and the
@@ -289,7 +302,7 @@ the beginning of the course, nothing skipped. Everything you pass is skipped as 
     which the course does not include) added to your decks, with Starter mode on (offered where the language has
     them).
   - **Find my level first**: [Find your place](#find-your-place).
-  - **I know some already**: mark a level as known, in Settings → Study → What you already know.
+  - **I know some already**: mark a level as known, in Settings → What you already know.
 
   The card replaces the separate Starter and placement offers for such a language and goes away once you have a
   card, a known word or a finished lesson, or when you choose **Not now** (on this device; in the home page's edit
@@ -314,7 +327,7 @@ The course and your place in it are kept on the device: the roadmap opens offlin
 units whose words were loaded while you were online (the current unit and the next one are fetched ahead). The
 Android app shows the same pages.
 
-Courses is a feature you can switch off in Settings → Features; switching it off hides it and deletes nothing. It is
+Courses is a feature you can switch off in Settings → Parts of the app; switching it off hides it and deletes nothing. It is
 one of the Study place's tiles; you can also pin it to the bottom bar under **Bottom bar** in the home page's edit mode ([Editing the home page](Finding-your-way#editing-the-home-page)).
 
 For developers: [Courses data model](Courses-data-model).

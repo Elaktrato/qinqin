@@ -1,0 +1,2320 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Passé composé: participios irregulares",
+			"lesson": {
+				"id": "a2-passe-compose-irregular",
+				"level": "a2",
+				"title": "Passé composé: participios irregulares (fait, pris, mis, vu, eu, été)",
+				"summary": "Muchos verbos de uso diario tienen un participio irregular que hay que aprender de memoria: faire → fait, prendre → pris, mettre → mis, voir → vu, avoir → eu, être → été. Se agrupan en familias en -u, -is, -it y -ert. Avoir y être se conjugan los dos con avoir: j'ai eu, j'ai été.",
+				"pattern": [
+					"-u: eu, bu, lu, vu, su, pu, voulu, dû, connu, venu, reçu, vécu",
+					"-is: pris, appris, compris, mis; -it: fait, dit, écrit; -ert: ouvert, offert",
+					"avoir + participio: j'ai fait, tu as pris, il a mis, nous avons vu, ils ont été"
+				],
+				"body": [
+					"En A1 formaste el passé composé con participios regulares: parler → parlé, finir → fini, vendre → vendu. La mayoría de los verbos que usas a diario no siguen esa regla, y sus participios hay que aprenderlos uno a uno, igual que en español aprendiste hecho, puesto, visto, dicho, escrito o abierto. La buena noticia es que se agrupan en unas pocas familias. Muchos terminan en -u: avoir → eu, boire → bu, connaître → connu, croire → cru, devoir → dû, lire → lu, pouvoir → pu, savoir → su, voir → vu, vouloir → voulu, vivre → vécu, recevoir → reçu, y para la lluvia, il pleut → il a plu. Otros terminan en -is: prendre → pris (y apprendre → appris, comprendre → compris), mettre → mis (promettre → promis). Un tercer grupo termina en -it: faire → fait, dire → dit, écrire → écrit, conduire → conduit. Un grupo pequeño termina en -ert: ouvrir → ouvert, offrir → offert, découvrir → découvert.",
+					"Los dos verbos más importantes también son irregulares: avoir → eu y être → été. Los dos forman el passé composé con avoir: j'ai eu de la chance («he tenido suerte»), nous avons été surpris («nos hemos sorprendido»). Aquí el español te ayuda, porque también dices «he tenido» y «he sido» o «he estado» con el mismo auxiliar haber: en francés es siempre j'ai été, nunca je suis été. Ojo: été es a la vez el participio de être y el sustantivo «verano». El participio eu se pronuncia como la letra u francesa, /y/, así que j'ai eu suena /ʒe y/. Dû (de devoir) solo lleva acento circunflejo en masculino singular, para distinguirlo del artículo du.",
+					"Fíjate en las terminaciones. Los participios en -is y en -it terminan en una consonante muda: pris /pʁi/, fait /fɛ/, dit /di/. Esa consonante solo se oye cuando se añade una terminación: une décision prise /pʁiz/, la vaisselle est faite /fɛt/. Lo necesitarás cuando los participios concuerden, en la próxima lección y más adelante en A2. Con las expresiones del tiempo, faire conserva su participio irregular: il a fait beau hier, il a fait très froid.",
+					"El error más común es regularizar un verbo irregular: prendu, metté, faisé, ouvri, pouvu. Los niños franceses lo cometen también, igual que los niños españoles dicen «rompido» o «escribido», y los adultos los corrigen cada vez. Ten en cuenta además que el passé composé hablado cubre tanto el pretérito perfecto compuesto como el pretérito indefinido del español: hier soir, nous avons fait une promenade es «anoche dimos un paseo». Los adverbios cortos van entre avoir y el participio, como con los verbos regulares: j'ai déjà vu ce film, j'ai bien dormi, il a beaucoup bu; en español nunca separas haber del participio, en francés sí. Ne... pas rodea a avoir: je n'ai pas pu venir, elle n'a pas compris. Aprende cada verbo nuevo con su participio, igual que aprendes un sustantivo con su artículo: prendre, pris."
+				],
+				"examples": [
+					{
+						"id": "a2-passe-compose-irregular-1",
+						"text": "Hier soir, nous avons fait une longue promenade.",
+						"translation": "Anoche dimos un largo paseo.",
+						"focus": "fait",
+						"distractors": [
+							"faisé",
+							"faire",
+							"faité"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-irregular-2",
+						"text": "J'ai pris le train de huit heures.",
+						"translation": "Cogí el tren de las ocho.",
+						"focus": "pris",
+						"distractors": [
+							"prendu",
+							"prené",
+							"prendre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-irregular-3",
+						"text": "Où est-ce que tu as mis mes clés ?",
+						"translation": "¿Dónde has puesto mis llaves?",
+						"focus": "mis",
+						"distractors": [
+							"metté",
+							"mettu",
+							"mettre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-irregular-4",
+						"text": "Vous avez vu ce film au cinéma ?",
+						"translation": "¿Habéis visto esta película en el cine?",
+						"focus": "vu",
+						"distractors": [
+							"voyé",
+							"voir",
+							"vois"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-irregular-5",
+						"text": "Pendant les vacances, elle a eu de la chance avec la météo.",
+						"translation": "Durante las vacaciones tuvo suerte con el tiempo.",
+						"focus": "eu",
+						"distractors": [
+							"avu",
+							"avé",
+							"avoir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-irregular-6",
+						"text": "Nous avons été très contents de vous voir.",
+						"translation": "Nos alegramos mucho de veros.",
+						"focus": "avons été",
+						"distractors": [
+							"sommes été",
+							"avons êtu",
+							"sommes étés"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-irregular-7",
+						"text": "Je suis désolé, je n'ai pas pu venir à ta fête.",
+						"translation": "Lo siento, no pude ir a tu fiesta.",
+						"focus": "pu",
+						"distractors": [
+							"pouvu",
+							"pouvé",
+							"peux"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"faire",
+					"prendre",
+					"mettre",
+					"voir",
+					"avoir",
+					"être",
+					"pouvoir",
+					"lire",
+					"dire",
+					"écrire",
+					"ouvrir",
+					"boire"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Passé composé con être y concordancia",
+			"lesson": {
+				"id": "a2-passe-compose-etre",
+				"level": "a2",
+				"title": "Passé composé con être: elle est partie, nous nous sommes levés",
+				"summary": "Unos veinte verbos de movimiento y de cambio de estado, y todos los verbos pronominales, forman el passé composé con être: je suis allé, elle est née, ils se sont levés. Con être el participio concuerda con el sujeto como un adjetivo: parti, partie, partis, parties.",
+				"pattern": [
+					"je suis, tu es, il est, nous sommes, vous êtes, ils sont + participio",
+					"il est parti, elle est partie, ils sont partis, elles sont parties",
+					"pronominales: je me suis levé(e), elle s'est assise, nous nous sommes promenés"
+				],
+				"body": [
+					"Un grupo pequeño de verbos lleva être en lugar de avoir. La mayoría expresan un desplazamiento de un lugar a otro o un cambio de estado, y van por parejas: aller / venir, arriver / partir, entrer / sortir, monter / descendre, naître / mourir, más rester, tomber, passer, retourner, y los compuestos devenir, revenir y rentrer. Muchos estudiantes de francés los memorizan con un dibujo, la casa de être, o con una lista; usa el truco que mejor te funcione. Sus participios son regulares, salvo venir → venu, naître → né y mourir → mort.",
+					"El segundo grupo son todos los verbos pronominales: se lever, s'appeler, se promener, s'asseoir. El pronombre reflexivo va delante del auxiliar: je me suis levé, tu t'es trompé, elle s'est assise, nous nous sommes promenés, ils se sont couchés. Fíjate en que el español dice «me he levantado» con haber, y el francés je me suis levé con être. En la negación, ne... pas rodea al pronombre y al auxiliar juntos: je ne me suis pas réveillé.",
+					"Con être el participio concuerda con el sujeto en género y número, como un adjetivo, igual que en español con «estar» o «ser» (la puerta está cerrada): Paul est arrivé, Julie est arrivée, les garçons sont arrivés, les filles sont arrivées. En los tiempos compuestos del español el participio no cambia nunca («ella ha llegado»), así que esta concordancia es nueva para ti. Un grupo mixto lleva el masculino plural. Una mujer escribe je suis allée, y con vous dirigido a una sola persona la terminación sigue a esa persona: Madame, vous êtes arrivée hier ? Al hablar normalmente no se oye nada, porque arrivé, arrivée y arrivés suenan todos /aʁive/; solo cambian de sonido los participios que terminan en consonante: il est mort /mɔʁ/, elle est morte /mɔʁt/, elle s'est assise /asiz/. Con los pronominales la concordancia tiene una excepción que verás más adelante: elle s'est lavé les mains, sin -e, porque les mains es el complemento directo.",
+					"Como en español todos los tiempos compuestos se forman con haber, tendrás la tentación de usar siempre avoir: «fui», «he ido» es je suis allé, nunca j'ai allé. Un detalle más: sortir, monter, descendre, rentrer, passer y retourner llevan avoir cuando tienen complemento directo. Elle est montée significa «subió», pero elle a monté les valises significa «subió las maletas»."
+				],
+				"examples": [
+					{
+						"id": "a2-passe-compose-etre-1",
+						"text": "Ma sœur est partie en Espagne la semaine dernière.",
+						"translation": "Mi hermana se fue a España la semana pasada.",
+						"focus": "est partie",
+						"distractors": [
+							"a partie",
+							"est parti",
+							"a parti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-etre-2",
+						"text": "Nous sommes arrivés à Paris vers minuit.",
+						"translation": "Llegamos a París hacia medianoche.",
+						"focus": "sommes arrivés",
+						"distractors": [
+							"avons arrivé",
+							"avons arrivés",
+							"sommes arriver"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-etre-3",
+						"text": "Ce matin, Claire s'est levée à six heures.",
+						"translation": "Esta mañana Claire se ha levantado a las seis.",
+						"focus": "s'est levée",
+						"distractors": [
+							"s'a levée",
+							"s'a levé",
+							"s'est levé"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-etre-4",
+						"text": "Mes grands-parents sont nés en Bretagne.",
+						"translation": "Mis abuelos nacieron en Bretaña.",
+						"focus": "nés",
+						"distractors": [
+							"né",
+							"nées",
+							"naître"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-etre-5",
+						"text": "Les filles sont rentrées tard hier soir.",
+						"translation": "Las chicas volvieron tarde anoche.",
+						"focus": "rentrées",
+						"distractors": [
+							"rentrés",
+							"rentré",
+							"rentrer"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-etre-6",
+						"text": "Le voisin a monté nos valises au troisième étage.",
+						"translation": "El vecino nos subió las maletas al tercer piso.",
+						"focus": "a monté",
+						"distractors": [
+							"est monté",
+							"est montées",
+							"a montées"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-etre-7",
+						"text": "Dimanche, nous nous sommes promenés au bord de la mer.",
+						"translation": "El domingo dimos un paseo por la orilla del mar.",
+						"focus": "sommes promenés",
+						"distractors": [
+							"avons promenés",
+							"avons promené",
+							"sommes promener"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"aller",
+					"venir",
+					"arriver",
+					"partir",
+					"entrer",
+					"sortir",
+					"monter",
+					"descendre",
+					"naître",
+					"mourir",
+					"rester",
+					"tomber"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Imparfait: formas y usos",
+			"lesson": {
+				"id": "a2-imparfait",
+				"level": "a2",
+				"title": "Imparfait: je parlais, il faisait beau (descripciones y costumbres)",
+				"summary": "El imparfait se forma con la forma nous del presente sin -ons, más -ais, -ais, -ait, -ions, -iez, -aient: nous parlons → je parlais. Solo être es irregular: j'étais. Describe el pasado (tiempo, edad, sentimientos, el escenario) y cuenta lo que solía pasar, como el pretérito imperfecto.",
+				"pattern": [
+					"forma nous sin -ons + -ais, -ais, -ait, -ions, -iez, -aient",
+					"parler → je parlais; finir → je finissais; prendre → je prenais; être → j'étais",
+					"descripción: il faisait froid; costumbre: le dimanche, nous allions chez mamie"
+				],
+				"body": [
+					"El imparfait tiene una sola serie de terminaciones para todos los verbos: -ais, -ais, -ait, -ions, -iez, -aient. Para hallar la raíz, toma la forma nous del presente y quítale -ons: nous parlons → je parlais, nous finissons → je finissais, nous prenons → je prenais, nous faisons → je faisais, nous avons → j'avais, nous allons → j'allais. Funciona incluso con los verbos irregulares, con una única excepción, être, cuya raíz es ét-: j'étais, tu étais, il était, nous étions, vous étiez, ils étaient.",
+					"La ortografía sigue al sonido. Los verbos en -ger conservan la e delante de «a» y «o» (je mangeais, pero nous mangions), y los verbos en -cer escriben ç delante de «a» (je commençais, pero nous commencions). Los verbos cuya raíz termina en i escriben dos i en las formas nous y vous: nous étudiions, vous riiez. Al hablar, cuatro de las seis formas suenan igual: parlais, parlait y parlaient son todas /paʁlɛ/. Solo nous parlions /paʁljɔ̃/ y vous parliez /paʁlje/ suenan distinto. Algo parecido pasa en español, donde «yo hablaba» y «él hablaba» coinciden.",
+					"El imparfait describe cómo eran las cosas, y aquí puedes fiarte del español: se usa casi exactamente como el pretérito imperfecto. Es el tiempo del clima (il pleuvait), la hora (il était midi), la edad (j'avais vingt ans), la descripción física (elle avait les cheveux longs), los sentimientos y estados de ánimo (nous étions fatigués) y el escenario en el que ocurre algo (les enfants jouaient dans le jardin). También es el tiempo de las costumbres y las acciones repetidas: quand j'étais petit, je passais l'été chez ma grand-mère; le samedi, on allait au marché. Palabras como toujours, souvent, d'habitude, chaque été y tous les jours lo acompañan a menudo.",
+					"El imparfait equivale a «hablaba», a «estaba hablando» y a «solía hablar», como el imperfecto español. Lo que cambia es la otra mitad: frente al imparfait, el francés hablado usa un solo tiempo, el passé composé, donde el español distingue entre pretérito indefinido y pretérito perfecto compuesto, como muestra la próxima lección. Un uso más que conviene conocer ya: si + imparfait sirve para hacer una propuesta amable. Si on allait au cinéma ? significa «¿Y si vamos al cine?»."
+				],
+				"examples": [
+					{
+						"id": "a2-imparfait-1",
+						"text": "Quand j'étais petit, je passais l'été chez ma grand-mère.",
+						"translation": "Cuando era pequeño, pasaba el verano en casa de mi abuela.",
+						"focus": "passais",
+						"distractors": [
+							"passait",
+							"passions",
+							"passer"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imparfait-2",
+						"text": "Il faisait beau et les enfants jouaient dans le jardin.",
+						"translation": "Hacía buen tiempo y los niños jugaban en el jardín.",
+						"focus": "jouaient",
+						"distractors": [
+							"jouait",
+							"jouiez",
+							"jouer"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imparfait-3",
+						"text": "À cette époque, nous habitions à Marseille.",
+						"translation": "En aquella época vivíamos en Marsella.",
+						"focus": "habitions",
+						"distractors": [
+							"habitaient",
+							"habitiez",
+							"habitais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imparfait-4",
+						"text": "Elle était fatiguée, alors elle est restée à la maison.",
+						"translation": "Estaba cansada, así que se quedó en casa.",
+						"focus": "était",
+						"distractors": [
+							"étais",
+							"avait",
+							"étaient"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imparfait-5",
+						"text": "Avant, je prenais toujours le bus pour aller au travail.",
+						"translation": "Antes siempre cogía el autobús para ir al trabajo.",
+						"focus": "prenais",
+						"distractors": [
+							"prendais",
+							"prenait",
+							"prenions"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imparfait-6",
+						"text": "Le dimanche, nous mangions souvent au restaurant.",
+						"translation": "Los domingos comíamos a menudo en un restaurante.",
+						"focus": "mangions",
+						"distractors": [
+							"mangeions",
+							"mangiions",
+							"mangeaient"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imparfait-7",
+						"text": "Il avait vingt ans quand il est arrivé en France.",
+						"translation": "Tenía veinte años cuando llegó a Francia.",
+						"focus": "avait",
+						"distractors": [
+							"était",
+							"avais",
+							"avaient"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"être",
+					"avoir",
+					"faire",
+					"habiter",
+					"jouer",
+					"prendre",
+					"manger",
+					"avant",
+					"souvent",
+					"toujours",
+					"quand"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Passé composé o imparfait",
+			"lesson": {
+				"id": "a2-pc-or-imparfait",
+				"level": "a2",
+				"title": "Passé composé o imparfait: lo que pasó y cómo eran las cosas",
+				"summary": "En un relato, el passé composé cuenta los hechos, uno tras otro: il a sonné, j'ai ouvert. El imparfait pinta el fondo y las costumbres: il pleuvait, je lisais. Una acción en curso en imparfait se ve a menudo interrumpida por un hecho en passé composé, como en español.",
+				"pattern": [
+					"hecho terminado: hier, j'ai vu Paul; il a plu pendant trois jours",
+					"fondo, estado, costumbre: il était minuit, il faisait froid, je lisais",
+					"interrupción: je lisais quand le téléphone a sonné"
+				],
+				"body": [
+					"Para el pasado narrativo, el francés hablado usa dos tiempos, y el reparto es casi el mismo que hace el español entre el pretérito indefinido y el pretérito imperfecto. Piensa en una película. El passé composé hace avanzar la historia: dice lo que pasó, lo que se hizo, lo terminado y contado. El imparfait es el decorado y la luz: cómo era el lugar, el tiempo, la hora, cómo se sentía la gente, lo que ya estaba pasando y lo que se repetía una y otra vez. Il faisait nuit, il pleuvait et je lisais dans le salon (fondo). Tout à coup, quelqu'un a frappé à la porte (hecho). J'ai ouvert, et j'ai vu mon frère (dos hechos más).",
+					"Algunas señales ayudan, y casi todas valen también en español. Una duración precisa o un número de veces llevan el passé composé, aunque la acción fuera larga: j'ai habité cinq ans à Lyon («viví cinco años en Lyon»), il a plu toute la journée, je l'ai appelé trois fois. Soudain, tout à coup, un jour y ce jour-là suelen anunciar un hecho. La hora, la edad, las descripciones permanentes y el tiempo como telón de fondo llevan el imparfait: il était huit heures, j'avais dix ans, mon grand-père avait les yeux bleus. Las costumbres repetidas sin límite también: quand j'étais petite, je jouais du piano tous les jours.",
+					"El mismo verbo puede ir en uno u otro tiempo, y el sentido cambia, exactamente como en español. Hier, j'ai été malade dice «ayer estuve enfermo», un hecho con límites. J'étais malade, alors je suis resté chez moi presenta la enfermedad como causa y fondo de lo que sigue («estaba enfermo, así que me quedé en casa»). Je savais es «sabía», je l'ai su es «lo supe», es decir, «me enteré». Il y avait du monde describe la escena («había gente»), il y a eu un accident informa de un hecho («hubo un accidente»).",
+					"La trampa para ti es otra: el passé composé no se elige como el pretérito perfecto compuesto de España. No pienses en «hoy» frente a «ayer»: en francés hablado, hier, la semaine dernière o en 2010 llevan igualmente el passé composé (hier, j'ai vu Paul, «ayer vi a Paul»), porque el passé simple, el equivalente formal del indefinido, queda para la escritura literaria. Traduce el indefinido y el perfecto compuesto por el passé composé, y el imperfecto por el imparfait: elle était fatiguée, «estaba cansada», no elle a été fatiguée, cuando describe la escena. Y no elijas por registro: los dos tiempos se usan al hablar y al escribir, cada uno para su función."
+				],
+				"examples": [
+					{
+						"id": "a2-pc-or-imparfait-1",
+						"text": "Il était minuit quand nous sommes rentrés.",
+						"translation": "Era medianoche cuando volvimos a casa.",
+						"focus": "était",
+						"distractors": [
+							"a été",
+							"est été",
+							"sera"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pc-or-imparfait-2",
+						"text": "Je regardais la télé quand le téléphone a sonné.",
+						"translation": "Estaba viendo la tele cuando sonó el teléfono.",
+						"focus": "a sonné",
+						"distractors": [
+							"est sonné",
+							"ai sonné",
+							"sonnera"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pc-or-imparfait-3",
+						"text": "J'ai habité cinq ans à Lyon avant de venir ici.",
+						"translation": "Viví cinco años en Lyon antes de venir aquí.",
+						"focus": "J'ai habité",
+						"distractors": [
+							"J'habitais",
+							"Je suis habité",
+							"J'habite"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pc-or-imparfait-4",
+						"text": "Mon grand-père avait les yeux bleus et une voix très douce.",
+						"translation": "Mi abuelo tenía los ojos azules y una voz muy dulce.",
+						"focus": "avait",
+						"distractors": [
+							"a eu",
+							"est eu",
+							"avais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pc-or-imparfait-5",
+						"text": "Hier, il a plu toute la journée.",
+						"translation": "Ayer llovió todo el día.",
+						"focus": "a plu",
+						"distractors": [
+							"a pleuvu",
+							"est plu",
+							"a pleut"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pc-or-imparfait-6",
+						"text": "Quand j'étais petite, je jouais du piano tous les jours.",
+						"translation": "Cuando era pequeña, tocaba el piano todos los días.",
+						"focus": "jouais",
+						"distractors": [
+							"jouerai",
+							"joue",
+							"jouerais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pc-or-imparfait-7",
+						"text": "Elle est sortie parce qu'il faisait beau.",
+						"translation": "Salió porque hacía buen tiempo.",
+						"focus": "faisait",
+						"distractors": [
+							"fera",
+							"fasait",
+							"faisé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"quand",
+					"pendant",
+					"soudain",
+					"hier",
+					"souvent",
+					"toujours"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Pronombres de complemento directo: le, la, l', les",
+			"lesson": {
+				"id": "a2-direct-object-pronouns",
+				"level": "a2",
+				"title": "Pronombres de complemento directo: le, la, l', les (je le vois, je l'ai vu)",
+				"summary": "«Me», «te», «le», «la», «nous», «vous» y «les» sustituyen al complemento directo: Le pain ? Je le prends. Van delante del verbo conjugado, delante del infinitivo (je vais le voir) y delante de avoir en el passé composé (je l'ai vu). «Le» y «la» se convierten en l' delante de vocal.",
+				"pattern": [
+					"me, te, le, la, nous, vous, les + verbo: je le connais, je ne la vois pas",
+					"con infinitivo: je vais l'appeler, tu peux les prendre",
+					"passé composé: je l'ai vu, je l'ai vue, je les ai vus"
+				],
+				"body": [
+					"Los pronombres de complemento directo son me («me»), te («te»), le («lo»), la («la»), nous («nos»), vous («os»; y, para usted o ustedes, «lo», «la», «los», «las») y les («los», «las»). Como en español, no hay neutro para las cosas: eliges «le» o «la» según el género del sustantivo. Le gâteau ? Je le coupe. La voiture ? Je la prends. Les clés ? Je les ai. Cuidado con los cambios de género: la voiture es femenino, aunque «el coche» sea masculino. Delante de vocal o de h muda, «me», «te», «le» y «la» pierden la vocal: je t'aime, je l'écoute, il m'attend. «Le» también puede representar una idea entera, como «lo» en español: je le sais («lo sé»), je ne le savais pas («no lo sabía»).",
+					"El pronombre va delante del verbo conjugado, como en español, y ne va delante del pronombre: je la connais, je ne la connais pas. Cuando al verbo le sigue un infinitivo, el pronombre va delante del infinitivo del que depende, y nunca se une a él: je vais l'appeler, tu peux les prendre, je veux le voir. El español permite «lo voy a llamar» y «voy a llamarlo»; el francés solo admite je vais l'appeler. En el passé composé va delante de avoir: je l'ai vu, nous les avons invités. Solo en el imperativo afirmativo va detrás del verbo, unido por un guion, como en español «tómalo»: Prends-le ! Regarde-moi ! Lo verás con detalle dentro de dos lecciones.",
+					"En el passé composé, el participio concuerda con un pronombre de complemento directo colocado delante: Tu as vu Marie ? Oui, je l'ai vue. Les chaussures ? Je les ai achetées hier. En español el participio de «la he visto» no cambia; en francés sí. Solo se oye con los participios que terminan en consonante (je l'ai prise, je l'ai faite), pero se escribe siempre, y más adelante en A2 verás la regla completa.",
+					"Dos trampas propias del español. La primera: «le» en francés es siempre complemento directo («lo», también «le» para una persona en el leísmo de España), mientras que el «le» español de complemento indirecto se dice lui. Si en España dices «le llamo» o «le espero», en francés es je l'appelle, je l'attends, nunca je lui appelle. La segunda: el francés no usa la preposición «a» delante de una persona complemento directo: je vois Marie, je connais Paul. Comprueba también qué verbos llevan complemento directo; en este caso el español suele coincidir: attendre («esperar»), chercher («buscar»), écouter («escuchar»), regarder («mirar») y appeler («llamar») lo llevan, así que je l'attends, je les cherche, je vais l'appeler."
+				],
+				"examples": [
+					{
+						"id": "a2-direct-object-pronouns-1",
+						"text": "Le gâteau ? Je le prépare ce soir.",
+						"translation": "¿El pastel? Lo preparo esta noche.",
+						"focus": "le prépare",
+						"distractors": [
+							"prépare le",
+							"la prépare",
+							"lui prépare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-2",
+						"text": "Tu connais Claire ? Non, je ne la connais pas.",
+						"translation": "¿Conoces a Claire? No, no la conozco.",
+						"focus": "ne la connais",
+						"distractors": [
+							"ne le connais",
+							"ne lui connais",
+							"la ne connais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-3",
+						"text": "Ces chaussures, je les ai achetées en solde.",
+						"translation": "Estos zapatos los compré en las rebajas.",
+						"focus": "les ai",
+						"distractors": [
+							"leur ai",
+							"l'ai",
+							"les a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-4",
+						"text": "Où sont mes lunettes ? Je ne les trouve pas.",
+						"translation": "¿Dónde están mis gafas? No las encuentro.",
+						"focus": "les trouve",
+						"distractors": [
+							"leur trouve",
+							"la trouve",
+							"trouve les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-5",
+						"text": "Ton frère ? Je vais l'appeler demain.",
+						"translation": "¿Tu hermano? Lo voy a llamar mañana.",
+						"focus": "l'appeler",
+						"distractors": [
+							"lui appeler",
+							"le appeler",
+							"appeler le"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-6",
+						"text": "Cette lettre, tu l'as lue ?",
+						"translation": "Esta carta, ¿la has leído?",
+						"focus": "l'as",
+						"distractors": [
+							"la as",
+							"lui as",
+							"le as"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-7",
+						"text": "Vous nous attendez ? Oui, nous vous attendons devant la gare.",
+						"translation": "¿Nos esperáis? Sí, os esperamos delante de la estación.",
+						"focus": "vous attendons",
+						"distractors": [
+							"attendons vous",
+							"vous attendez",
+							"leur attendons"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"le",
+					"la",
+					"les",
+					"me",
+					"te",
+					"connaître",
+					"attendre",
+					"appeler",
+					"chercher",
+					"écouter",
+					"regarder",
+					"aider"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Pronombres de complemento indirecto: lui, leur",
+			"lesson": {
+				"id": "a2-indirect-object-pronouns",
+				"level": "a2",
+				"title": "Pronombres de complemento indirecto: lui, leur (je lui parle, je leur écris)",
+				"summary": "Lui («le») y leur («les») sustituyen a à + persona con verbos como parler à, téléphoner à, donner à, dire à, écrire à, répondre à. Me, te, nous, vous sirven a la vez de directo y de indirecto. Leur como pronombre nunca lleva -s.",
+				"pattern": [
+					"me, te, lui, nous, vous, leur + verbo: je lui parle, je leur écris",
+					"verbos con à + persona: parler, téléphoner, dire, donner, écrire, répondre, offrir",
+					"lui = «le» (a él, a ella); leur = «les» (a ellos, a ellas), nunca leurs"
+				],
+				"body": [
+					"Muchos verbos se unen a una persona con à: parler à quelqu'un, téléphoner à, dire à, demander à, donner à, envoyer à, écrire à, répondre à, offrir à, prêter à, sourire à, plaire à. Esa persona se sustituye por un pronombre de complemento indirecto: me, te, lui, nous, vous, leur. J'ai téléphoné à ma mère → je lui ai téléphoné. Nous parlons à nos voisins → nous leur parlons. Lui es el «le» español y sirve para él y para ella: en je lui écris solo el contexto dice si se trata de un hombre o de una mujer. Atención a la trampa: el «les» español de complemento indirecto se dice leur, porque «les» en francés es siempre directo. «Les hablo» es je leur parle, nunca je les parle.",
+					"La posición es la misma que la de los pronombres directos: delante del verbo conjugado (je lui parle, je ne lui parle pas), delante del infinitivo (je vais lui écrire, nunca unido a él como en «voy a escribirle») y delante de avoir en el passé composé (je leur ai répondu). A diferencia de los directos, lui y leur nunca hacen concordar el participio: je lui ai parlé, tanto si lui es un hombre como una mujer. Tampoco se duplica el complemento como en español («le escribo a mi madre»): o dices j'écris à ma mère, o dices je lui écris. Plaire funciona exactamente como «gustar», y aquí puedes fiarte del español: ce film me plaît significa «me gusta esta película».",
+					"No confundas dos palabras que se parecen. Leur pronombre, delante de un verbo, es invariable: je leur donne. Leur, leurs determinante, delante de un sustantivo, significa «su, sus» (de ellos) y lleva -s en plural: leurs enfants. Así, je leur ai donné leurs cadeaux («les di sus regalos») tiene uno de cada.",
+					"La trampa para todos es un verbo que en francés lleva complemento directo y en tu lengua no, o al revés. Aider, appeler, attendre, écouter y remercier llevan complemento directo: je l'aide, je les remercie. Con remercier el español engaña, porque «agradecer» lleva indirecto («le agradezco»), pero en francés es je le remercie. Répondre y téléphoner llevan à, como «responder a» y «telefonear a»: je lui réponds, je leur téléphone. Por último, con penser à y algunos verbos más el francés usa à + pronombre tónico: je pense à lui, nunca je lui pense. Fíjate en que el español dice «pensar en él», con otra preposición."
+				],
+				"examples": [
+					{
+						"id": "a2-indirect-object-pronouns-1",
+						"text": "J'ai téléphoné à ma mère et je lui ai tout raconté.",
+						"translation": "Llamé a mi madre y se lo conté todo.",
+						"focus": "lui ai",
+						"distractors": [
+							"l'ai",
+							"la ai",
+							"leur ai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-2",
+						"text": "Nos voisins sont gentils, nous leur parlons souvent.",
+						"translation": "Nuestros vecinos son simpáticos; hablamos a menudo con ellos.",
+						"focus": "leur parlons",
+						"distractors": [
+							"les parlons",
+							"leurs parlons",
+							"lui parlons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-3",
+						"text": "Qu'est-ce que tu offres à ton père ? Je vais lui offrir un livre.",
+						"translation": "¿Qué le regalas a tu padre? Le voy a regalar un libro.",
+						"focus": "lui offrir",
+						"distractors": [
+							"l'offrir",
+							"offrir lui",
+							"leur offrir"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-4",
+						"text": "Paul a des problèmes, tu peux l'aider ?",
+						"translation": "Paul tiene problemas, ¿puedes ayudarlo?",
+						"focus": "l'aider",
+						"distractors": [
+							"lui aider",
+							"aider lui",
+							"leur aider"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-5",
+						"text": "Les enfants m'ont écrit une carte, je dois leur répondre.",
+						"translation": "Los niños me han escrito una postal; tengo que contestarles.",
+						"focus": "leur répondre",
+						"distractors": [
+							"les répondre",
+							"leurs répondre",
+							"répondre leur"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-6",
+						"text": "Ce film ne me plaît pas du tout.",
+						"translation": "Esta película no me gusta nada.",
+						"focus": "me plaît",
+						"distractors": [
+							"moi plaît",
+							"plaît me",
+							"mon plaît"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-7",
+						"text": "Tu as écrit à tes cousins ? Oui, je leur ai envoyé un message hier.",
+						"translation": "¿Has escrito a tus primos? Sí, les mandé un mensaje ayer.",
+						"focus": "leur ai envoyé",
+						"distractors": [
+							"les ai envoyé",
+							"leurs ai envoyé",
+							"lui ai envoyé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"lui",
+					"leur",
+					"parler",
+					"téléphoner",
+					"donner",
+					"dire",
+					"demander",
+					"répondre",
+					"écrire",
+					"offrir",
+					"plaire",
+					"envoyer"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Orden y posición de los pronombres",
+			"lesson": {
+				"id": "a2-pronoun-order",
+				"level": "a2",
+				"title": "Orden de los pronombres: je le lui donne, donne-le-moi",
+				"summary": "Dos pronombres delante del verbo siguen un orden fijo: me, te, nous, vous, luego le, la, les, luego lui, leur, después «y» y por último «en»: il me le donne, je le lui donne. En el imperativo afirmativo van detrás del verbo, el directo antes que el indirecto: donne-le-moi.",
+				"pattern": [
+					"me/te/nous/vous → le/la/les → lui/leur → y → en",
+					"je te le prête; je la lui donne; il nous les a envoyées; je vais le lui dire",
+					"imperativo: donne-le-moi, envoie-la-leur; pero ne me le donne pas"
+				],
+				"body": [
+					"Cuando una frase tiene dos pronombres de complemento, van delante del verbo en un orden fijo. Primero me, te, nous, vous (y «se»); luego le, la, les; luego lui, leur; después «y»; y por último «en». Je te le prête («te lo presto»). Je la lui donne («se la doy»). Il nous les a montrées («nos las enseñó»). Il y en a («hay»). Con me, te, nous, vous el orden coincide con el español: je te le prête es «te lo presto». Con la tercera persona cambia todo: el español pone primero el indirecto y lo convierte en «se» («se lo doy»), mientras que el francés pone primero el directo y conserva lui o leur: je le lui donne. Nunca digas je lui le donne ni busques un equivalente de «se». Me, te, nous, vous nunca se combinan con lui o leur, así que no se puede decir il me lui présente; se usa à + pronombre tónico: il me présente à lui.",
+					"El grupo entero ocupa la posición habitual. Va delante del verbo conjugado, dentro de ne... pas: je ne le lui ai pas dit. En el passé composé va delante de avoir: je vous l'ai déjà donnée. Con verbo + infinitivo va delante del infinitivo, separado de él: je vais te la donner, je peux le lui expliquer, nunca unido detrás como en «voy a dártela». En el habla relajada, «le» se pierde a veces delante de lui (je lui ai dit en lugar de je le lui ai dit), pero escribe y aprende la forma completa.",
+					"El imperativo afirmativo es la única excepción. Los pronombres van detrás del verbo, unidos por guiones, y el orden es simplemente directo antes que indirecto: Donne-le-moi ! Envoie-la-leur. Montrez-les-nous. Es justo al revés que en español, donde dices «dámelo», con el indirecto primero. Detrás del verbo, «me» y «te» se convierten en moi y toi: Donne-moi le sel, passe-le-moi. En el imperativo negativo todo vuelve al orden normal delante del verbo: Ne me le donne pas. Ne le lui dis pas !",
+					"Resumiendo para un hispanohablante: delante del verbo, «me lo», «te lo», «nos lo», «os lo» se dicen igual (il me le donne, je te le prête), pero «se lo» se dice «le lui» o «le leur»; detrás del verbo, en el imperativo afirmativo, el orden se invierte respecto al español: «dámelo» es donne-le-moi. La forma más segura de aprender el orden es de oído: repite en voz alta je te le donne, je le lui donne, donne-le-moi hasta que te suenen como una sola palabra."
+				],
+				"examples": [
+					{
+						"id": "a2-pronoun-order-1",
+						"text": "Le livre de Paul ? Je le lui rends demain.",
+						"translation": "¿El libro de Paul? Se lo devuelvo mañana.",
+						"focus": "le lui",
+						"distractors": [
+							"lui le",
+							"le leur",
+							"la lui"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-order-2",
+						"text": "Tu me prêtes ton vélo ? Oui, je te le prête.",
+						"translation": "¿Me prestas tu bici? Sí, te la presto.",
+						"focus": "te le",
+						"distractors": [
+							"le te",
+							"te la",
+							"le toi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-order-3",
+						"text": "Ces photos, il nous les a envoyées hier.",
+						"translation": "Esas fotos nos las mandó ayer.",
+						"focus": "nous les",
+						"distractors": [
+							"les nous",
+							"nous leur",
+							"leur les"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-order-4",
+						"text": "Ta clé ? Je vais te la donner ce soir.",
+						"translation": "¿Tu llave? Te la voy a dar esta noche.",
+						"focus": "te la donner",
+						"distractors": [
+							"la te donner",
+							"te donner la",
+							"donner te la"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-order-5",
+						"text": "Le sel ? Passe-le-moi, s'il te plaît.",
+						"translation": "¿La sal? Pásamela, por favor.",
+						"focus": "Passe-le-moi",
+						"distractors": [
+							"Passes-le-moi",
+							"Passe-le-me",
+							"Me le passe"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-order-6",
+						"text": "C'est un secret, ne le lui dis pas !",
+						"translation": "Es un secreto, ¡no se lo digas!",
+						"focus": "ne le lui dis",
+						"distractors": [
+							"ne lui le dis",
+							"ne dis-le-lui",
+							"ne le dis-lui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-order-7",
+						"text": "Mon adresse ? Je vous l'ai déjà donnée.",
+						"translation": "¿Mi dirección? Ya se la he dado.",
+						"focus": "vous l'ai",
+						"distractors": [
+							"l'ai vous",
+							"vous lui ai",
+							"lui vous ai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"le",
+					"lui",
+					"leur",
+					"me",
+					"te",
+					"donner",
+					"rendre",
+					"prêter",
+					"montrer",
+					"envoyer",
+					"passer",
+					"dire"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "El pronombre «y»",
+			"lesson": {
+				"id": "a2-pronoun-y",
+				"level": "a2",
+				"title": "El pronombre «y»: j'y vais, j'y pense, on y va",
+				"summary": "El pronombre «y» sustituye a un lugar ya nombrado (à Paris, en France, chez moi, dans la boîte) y a à + cosa con verbos como penser à, répondre à: Tu vas à Lyon ? Oui, j'y vais. Para una persona se usa à + pronombre tónico: je pense à lui. Ocupa la posición habitual de los pronombres.",
+				"pattern": [
+					"lugar: Tu vas à Paris ? Oui, j'y vais. Il y habite depuis longtemps.",
+					"à + cosa: Tu penses à ton examen ? Oui, j'y pense. J'y ai répondu.",
+					"fijo: il y a, on y va, ça y est, vas-y, allez-y"
+				],
+				"body": [
+					"El español no tiene un pronombre como «y», que tiene dos funciones. La primera es sustituir a un lugar que ya se ha mencionado, introducido por à, en, dans, chez, sur o sous: Tu vas à la piscine ? Oui, j'y vais. Elle est chez elle ? Oui, elle y est. Nous sommes allés en Italie et nous voulons y retourner. Equivale a veces a «allí», pero en español lo normal es no decir nada: a «¿Vas a la piscina?» contestas «Sí, voy». En francés, en cambio, la respuesta es j'y vais; je vais solo suena incompleto. Es el error típico del hispanohablante: no olvides este pronombre.",
+					"La segunda función es sustituir a à + una cosa o una idea con los verbos que se construyen con à: penser à, réfléchir à, répondre à, s'habituer à, participer à, faire attention à. Tu as répondu à son message ? Oui, j'y ai répondu («sí, lo he contestado»). Ton examen ? N'y pense plus («no pienses más en él»). Ojo con la preposición: el español dice «pensar en», el francés penser à. Para las personas esto no funciona: à + persona se convierte en lui, leur (je lui réponds) o, con penser à y algunos verbos más, en à + pronombre tónico: je pense à lui, je pense à elle.",
+					"El pronombre «y» ocupa la misma posición que los demás pronombres de complemento: delante del verbo conjugado (j'y vais, je n'y vais pas), delante del infinitivo (je vais y aller), delante de avoir (j'y suis allé) y, con guion, detrás de un imperativo afirmativo. En ese caso, la forma «tu» de los verbos en -er y de aller recupera su s para hacer la liaison: vas-y /vaz‿i/, penses-y. Con el futuro y el condicional de aller, el pronombre desaparece para evitar dos sonidos /i/ seguidos: Tu iras ? Oui, j'irai.",
+					"Varias expresiones muy frecuentes contienen un «y» que ya no significa nada por sí mismo: il y a («hay»), on y va («vamos»), ça y est («ya está»), allez-y («adelante»), je n'y peux rien («no puedo hacer nada»), je m'y connais («entiendo de eso»). Apréndelas como bloques. En la pronunciación es simplemente /i/ y se enlaza con la palabra anterior: on‿y va /ɔ̃n‿i va/, nous‿y allons /nuz‿i alɔ̃/."
+				],
+				"examples": [
+					{
+						"id": "a2-pronoun-y-1",
+						"text": "Tu vas souvent à la piscine ? Oui, j'y vais le samedi.",
+						"translation": "¿Vas a menudo a la piscina? Sí, voy los sábados.",
+						"focus": "j'y vais",
+						"distractors": [
+							"je vais y",
+							"j'en vais",
+							"y je vais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-y-2",
+						"text": "Nous sommes allés en Italie l'été dernier et nous voulons y retourner.",
+						"translation": "Fuimos a Italia el verano pasado y queremos volver.",
+						"focus": "y retourner",
+						"distractors": [
+							"retourner y",
+							"en retourner",
+							"lui retourner"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-y-3",
+						"text": "Ton examen ? N'y pense plus, c'est fini.",
+						"translation": "¿Tu examen? No pienses más en él, ya ha pasado.",
+						"focus": "N'y pense",
+						"distractors": [
+							"Ne lui pense",
+							"N'en pense",
+							"Ne pense y"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-y-4",
+						"text": "Tu penses encore à ton ancien copain ? Non, je ne pense plus à lui.",
+						"translation": "¿Todavía piensas en tu exnovio? No, ya no pienso en él.",
+						"focus": "à lui",
+						"distractors": [
+							"y",
+							"lui",
+							"à le"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-y-5",
+						"text": "Tout le monde est prêt ? Allez, on y va !",
+						"translation": "¿Todo el mundo está listo? ¡Venga, vamos!",
+						"focus": "y va",
+						"distractors": [
+							"en va",
+							"va y",
+							"lui va"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-y-6",
+						"text": "Ce matin, j'ai reçu sa lettre et j'y ai répondu tout de suite.",
+						"translation": "Esta mañana he recibido su carta y la he contestado enseguida.",
+						"focus": "j'y ai répondu",
+						"distractors": [
+							"j'en ai répondu",
+							"je l'ai répondu",
+							"j'ai y répondu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-y-7",
+						"text": "Tu n'as pas encore vu l'exposition ? Vas-y ce week-end !",
+						"translation": "¿Todavía no has visto la exposición? ¡Ve este fin de semana!",
+						"focus": "Vas-y",
+						"distractors": [
+							"Va-y",
+							"Y va",
+							"Vas-en"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"y",
+					"aller",
+					"penser",
+					"répondre",
+					"retourner",
+					"réfléchir",
+					"habiter"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "El pronombre «en»",
+			"lesson": {
+				"id": "a2-pronoun-en",
+				"level": "a2",
+				"title": "El pronombre «en»: j'en veux, j'en ai deux, il n'y en a plus",
+				"summary": "El pronombre «en» sustituye a de + sustantivo: un partitivo (du pain → j'en veux), una cantidad cuyo número queda al final (j'en ai deux, j'en ai beaucoup) y de + cosa con verbos como parler de, avoir besoin de. Para una persona se usa de + pronombre tónico: je parle de lui.",
+				"pattern": [
+					"partitivo: Du café ? Oui, j'en veux bien. Il n'y en a plus.",
+					"cantidad: J'en ai deux. Elle en a acheté un kilo. Nous en avons beaucoup.",
+					"verbos con de: J'en ai besoin. On en parle. Pero: je parle de lui."
+				],
+				"body": [
+					"El pronombre «en», que tampoco tiene equivalente en español, sustituye a un sustantivo introducido por «de» en sus diversas formas: el partitivo du, de la, de l', des, y el simple «de» tras una cantidad o un verbo. Tu veux du thé ? Oui, j'en veux. Il y a des pommes ? Oui, il y en a. Donde el español no pone nada («¿Quieres té? Sí, quiero»), el francés necesita este pronombre. El pronombre «le» no puede hacer este trabajo, porque se refiere a una cosa concreta y conocida: Le thé que j'ai acheté ? Je le bois ce soir. Du thé, «té» en sentido indeterminado, se sustituye por «en».",
+					"Con números y cantidades, el pronombre sustituye al sustantivo y el número o la cantidad se queda al final de la frase: Tu as des frères ? J'en ai deux. Combien de pain ? J'en prends une baguette. Vous avez des amis ici ? Oui, j'en ai beaucoup. Este «en» no se puede omitir. En español dices «tengo dos», pero j'ai deux no es correcto en francés: hay que decir j'en ai deux.",
+					"También sustituye a de + una cosa con los verbos y expresiones que se construyen con «de»: parler de, avoir besoin de, avoir envie de, avoir peur de, s'occuper de, se souvenir de, être content de. Tu as besoin de la voiture ? Oui, j'en ai besoin. Ton voyage ? J'en parle tout le temps. Aquí el español engaña: «necesitar» y «recordar» llevan complemento directo («lo necesito», «lo recuerdo»), pero avoir besoin de y se souvenir de llevan «de», así que se dice j'en ai besoin, je m'en souviens, nunca je l'ai besoin. Para una persona, el francés estándar prefiere de + pronombre tónico: Tu parles de ton frère ? Oui, je parle souvent de lui.",
+					"Ocupa la posición habitual, siempre la última dentro de un grupo de pronombres: je n'en veux pas, je vais en acheter, il y en a, donne-m'en. En el passé composé el participio no concuerda con este pronombre: des pommes, j'en ai mangé trois. En el imperativo afirmativo, la forma «tu» de los verbos en -er añade una s delante de él: manges-en, achètes-en, con una liaison /z/. Se pronuncia /ɑ̃/ y se enlaza con la vocal siguiente: j'en‿ai /ʒɑ̃n‿e/, il y en a /iljɑ̃na/. No lo confundas con la preposición «en» de «en France» o «en voiture»: se escriben igual, pero son palabras distintas."
+				],
+				"examples": [
+					{
+						"id": "a2-pronoun-en-1",
+						"text": "Du café ? Oui, j'en veux bien, merci.",
+						"translation": "¿Café? Sí, con mucho gusto, gracias.",
+						"focus": "j'en veux",
+						"distractors": [
+							"je les veux",
+							"j'y veux",
+							"je veux en"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-en-2",
+						"text": "Tu as des frères et sœurs ? Oui, j'en ai deux.",
+						"translation": "¿Tienes hermanos? Sí, tengo dos.",
+						"focus": "j'en ai",
+						"distractors": [
+							"je les ai",
+							"j'y ai",
+							"j'ai"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-en-3",
+						"text": "Il reste du lait ? Non, il n'y en a plus.",
+						"translation": "¿Queda leche? No, ya no queda.",
+						"focus": "n'y en a",
+						"distractors": [
+							"n'en y a",
+							"n'y le a",
+							"ne y en a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-en-4",
+						"text": "Tu as besoin de ton ordinateur ? Oui, j'en ai besoin pour travailler.",
+						"translation": "¿Necesitas el ordenador? Sí, lo necesito para trabajar.",
+						"focus": "j'en ai besoin",
+						"distractors": [
+							"je l'ai besoin",
+							"j'y ai besoin",
+							"je lui ai besoin"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-en-5",
+						"text": "Elle a acheté des pommes et elle en a mangé trois.",
+						"translation": "Compró manzanas y se comió tres.",
+						"focus": "en a mangé",
+						"distractors": [
+							"les a mangé",
+							"a mangé en",
+							"y a mangé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-en-6",
+						"text": "Ces cerises sont délicieuses, prends-en !",
+						"translation": "Estas cerezas están riquísimas, ¡coge unas!",
+						"focus": "prends-en",
+						"distractors": [
+							"prend-en",
+							"en prends",
+							"prends-y"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-en-7",
+						"text": "Ton voyage au Maroc ? Mes parents en parlent tout le temps.",
+						"translation": "¿Tu viaje a Marruecos? Mis padres hablan de él todo el rato.",
+						"focus": "en parlent",
+						"distractors": [
+							"le parlent",
+							"y parlent",
+							"lui parlent"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-en-8",
+						"text": "Tu parles souvent de ton frère ? Oui, je parle souvent de lui.",
+						"translation": "¿Hablas a menudo de tu hermano? Sí, hablo a menudo de él.",
+						"focus": "de lui",
+						"distractors": [
+							"en",
+							"lui",
+							"de le"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"en",
+					"vouloir",
+					"besoin",
+					"envie",
+					"parler",
+					"prendre",
+					"combien",
+					"beaucoup"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Futur simple",
+			"lesson": {
+				"id": "a2-futur-simple",
+				"level": "a2",
+				"title": "Futur simple: je parlerai, nous irons, ce sera",
+				"summary": "El futur simple añade -ai, -as, -a, -ons, -ez, -ont al infinitivo (je parlerai, je finirai; prendre → je prendrai), como el futuro español. Unos cuantos verbos frecuentes tienen raíz irregular: être → ser-, avoir → aur-, aller → ir-, faire → fer-. Tras quand se usa el futuro, no el subjuntivo.",
+				"pattern": [
+					"infinitivo (los verbos en -re pierden la e) + -ai, -as, -a, -ons, -ez, -ont",
+					"ser-, aur-, ir-, fer-, viendr-, verr-, pourr-, voudr-, devr-, saur-, faudr-",
+					"quand + futuro: je t'appellerai quand j'arriverai"
+				],
+				"body": [
+					"El futur simple se construye sobre el infinitivo, igual que el futuro simple español (hablaré, comeré), así que te resultará fácil: parler → je parlerai, finir → je finirai, dormir → je dormirai. Los verbos en -re pierden la e final: prendre → je prendrai, écrire → j'écrirai, boire → je boirai. Las terminaciones son el presente de avoir sin av-: -ai, -as, -a, -ons, -ez, -ont. Así, todas las formas del futuro tienen una r delante de la terminación, y por esa r reconoces el tiempo.",
+					"Los verbos irregulares conservan las terminaciones pero cambian la raíz, y son los que más se usan: être → je serai, avoir → j'aurai, aller → j'irai, faire → je ferai, venir → je viendrai, voir → je verrai, pouvoir → je pourrai, vouloir → je voudrai, devoir → je devrai, savoir → je saurai, envoyer → j'enverrai, recevoir → je recevrai, e il faut → il faudra, il pleut → il pleuvra. Varios se parecen a los irregulares españoles (je viendrai y «vendré», je pourrai y «podré», je saurai y «sabré», je ferai y «haré»), pero la analogía no siempre funciona: voir da je verrai, con dos r, y envoyer da j'enverrai, mientras que «veré» y «enviaré» son regulares. Los verbos como acheter y appeler conservan el cambio ortográfico de su forma je: j'achèterai, j'appellerai.",
+					"Al hablar, la e delante de la r suele perderse: je donnerai /ʒə dɔnəʁe/ suele sonar /ʒə dɔnʁe/. La forma je termina en /e/ (je serai), y esa es la principal diferencia con el condicional je serais /ɛ/; muchos hablantes ya no la hacen, así que decide el contexto. El futur simple se usa para predicciones (demain, il fera beau), promesas (je t'aiderai), planes más lejanos o menos seguros (un jour, j'habiterai à la campagne) e instrucciones (vous prendrez la deuxième rue à gauche). Para algo inminente, al hablar es más frecuente el futur proche de A1, que funciona como «ir a» + infinitivo: je vais partir.",
+					"Hay una regla en la que el español te hará fallar. Tras quand, lorsque, dès que y aussitôt que, cuando la acción es futura, el francés usa el futuro, mientras que el español usa el presente de subjuntivo: je t'appellerai quand j'arriverai à la gare («te llamaré cuando llegue a la estación»). Nunca pongas un subjuntivo tras quand. En el habla coloquial se oye quand j'arrive, en presente, pero el francés estándar usa el futuro cuando el verbo principal está en futuro. Tras si («si» condicional), en cambio, el francés usa el presente, igual que el español, nunca el futuro: s'il pleut, je resterai à la maison («si llueve, me quedaré en casa»), como verás en una lección posterior."
+				],
+				"examples": [
+					{
+						"id": "a2-futur-simple-1",
+						"text": "L'année prochaine, nous irons au Japon.",
+						"translation": "El año que viene iremos a Japón.",
+						"focus": "irons",
+						"distractors": [
+							"allerons",
+							"irez",
+							"iront"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futur-simple-2",
+						"text": "Je t'appellerai quand j'arriverai à la gare.",
+						"translation": "Te llamaré cuando llegue a la estación.",
+						"focus": "arriverai",
+						"distractors": [
+							"arrivais",
+							"arriverais",
+							"arrivé"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futur-simple-3",
+						"text": "Demain, il fera beau dans le Sud.",
+						"translation": "Mañana hará buen tiempo en el sur.",
+						"focus": "fera",
+						"distractors": [
+							"faira",
+							"fairera",
+							"faisera"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futur-simple-4",
+						"text": "Ne t'inquiète pas, tu verras, ce sera facile.",
+						"translation": "No te preocupes, ya verás, será fácil.",
+						"focus": "verras",
+						"distractors": [
+							"voiras",
+							"voirras",
+							"voyeras"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futur-simple-5",
+						"text": "Est-ce que vous pourrez m'aider samedi ?",
+						"translation": "¿Podrá usted ayudarme el sábado?",
+						"focus": "pourrez",
+						"distractors": [
+							"pouvrez",
+							"pourez",
+							"pouverez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futur-simple-6",
+						"text": "Nos amis viendront dîner chez nous dimanche.",
+						"translation": "Nuestros amigos vendrán a cenar a casa el domingo.",
+						"focus": "viendront",
+						"distractors": [
+							"veniront",
+							"viendrent",
+							"venront"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futur-simple-7",
+						"text": "Je prendrai le train de sept heures.",
+						"translation": "Cogeré el tren de las siete.",
+						"focus": "prendrai",
+						"distractors": [
+							"prenderai",
+							"prenrai",
+							"prendrerai"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"être",
+					"avoir",
+					"aller",
+					"faire",
+					"venir",
+					"voir",
+					"pouvoir",
+					"vouloir",
+					"devoir",
+					"savoir",
+					"demain",
+					"prochain"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Comparativos: plus, moins, aussi... que; meilleur, mieux",
+			"lesson": {
+				"id": "a2-comparatives",
+				"level": "a2",
+				"title": "Comparativos: plus... que, moins... que, aussi... que; meilleur, mieux",
+				"summary": "Plus, moins o aussi van delante del adjetivo o del adverbio, y «que» introduce el segundo término: plus grand que, aussi vite que. Con sustantivos se usa plus de, moins de, autant de; con verbos, plus, moins, autant. Bon pasa a meilleur y «bien» pasa a mieux.",
+				"pattern": [
+					"plus / moins / aussi + adjetivo o adverbio + que: elle est plus grande que moi",
+					"plus de / moins de / autant de + sustantivo + que; verbo + plus / moins / autant que",
+					"bon → meilleur (adjetivo); bien → mieux (adverbio)"
+				],
+				"body": [
+					"Para comparar dos cosas, pon plus («más»), moins («menos») o aussi («tan») delante del adjetivo o del adverbio, e introduce el segundo término con «que»: Lyon est plus petit que Paris. Le train est moins cher que l'avion. Elle court aussi vite que son frère. Con plus y moins funciona como en español («más pequeño que»), pero cuidado con la igualdad: el español dice «tan... como», y el francés dice aussi... que, nunca aussi... comme. El adjetivo concuerda como siempre: ma sœur est plus grande que moi. Detrás de «que» se usa el pronombre tónico, no el pronombre sujeto como en español («más alto que yo»): plus âgé que moi, aussi grand que toi, moins patient qu'eux; nunca plus grand que je.",
+					"Con un sustantivo, la comparación lleva «de»: plus de temps, moins d'argent, autant de livres que toi (el español dice «más tiempo», «tantos libros como tú», sin «de»). Con un verbo, plus, moins y autant van detrás del verbo: il travaille plus que moi, je dors moins qu'avant, elle lit autant que lui. Aussi va con adjetivos y adverbios, autant con sustantivos y verbos, igual que «tan» y «tanto» en español: aussi grand, pero autant de travail e il travaille autant. Delante de un número, «más de» es plus de, como en español: il y avait plus de cent personnes («había más de cien personas»).",
+					"Dos comparativos son irregulares. Bon («bueno») pasa a meilleur: ce gâteau est meilleur que l'autre; plus bon es incorrecto, aunque en español coloquial se oiga «más bueno». Bien («bien») pasa a mieux: elle chante mieux que moi; plus bien es incorrecto. Mauvais («malo») tiene el comparativo regular plus mauvais y el más culto pire («peor»), que se usa sobre todo con cosas abstractas: la situation est pire qu'avant. Moins bon y moins bien son regulares: c'est moins bon qu'hier.",
+					"El español usa «mejor» tanto para meilleur como para mieux, así que lo difícil es elegir. Pregúntate qué se describe: un sustantivo (un restaurante mejor, un meilleur restaurant; este pastel es mejor, ce gâteau est meilleur) o un verbo (canta mejor, elle chante mieux). C'est mieux («es mejor», «está mejor») es la excepción frecuente, porque ce se refiere a toda una situación. «Que» y «como» del comparativo se dicen los dos «que»: plus grand que («más grande que»), aussi grand que («tan grande como»)."
+				],
+				"examples": [
+					{
+						"id": "a2-comparatives-1",
+						"text": "Paris est plus grand que Lyon.",
+						"translation": "París es más grande que Lyon.",
+						"focus": "que",
+						"distractors": [
+							"comme",
+							"de",
+							"alors"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-2",
+						"text": "Ce restaurant est meilleur que l'autre.",
+						"translation": "Este restaurante es mejor que el otro.",
+						"focus": "meilleur",
+						"distractors": [
+							"plus bon",
+							"meilleure",
+							"plus meilleur"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-3",
+						"text": "Elle chante mieux que sa sœur.",
+						"translation": "Canta mejor que su hermana.",
+						"focus": "mieux",
+						"distractors": [
+							"meilleur",
+							"plus bien",
+							"plus bon"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-4",
+						"text": "Mon frère est aussi grand que mon père.",
+						"translation": "Mi hermano es tan alto como mi padre.",
+						"focus": "aussi",
+						"distractors": [
+							"autant",
+							"comme",
+							"tant"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-5",
+						"text": "Cette semaine, j'ai moins de temps que toi.",
+						"translation": "Esta semana tengo menos tiempo que tú.",
+						"focus": "moins de",
+						"distractors": [
+							"moins",
+							"moins que",
+							"moins des"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-6",
+						"text": "Il travaille autant que moi.",
+						"translation": "Trabaja tanto como yo.",
+						"focus": "autant",
+						"distractors": [
+							"aussi",
+							"autant de",
+							"tant de"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-7",
+						"text": "Le train est moins cher que l'avion.",
+						"translation": "El tren es más barato que el avión.",
+						"focus": "moins",
+						"distractors": [
+							"moins de",
+							"peu",
+							"mineur"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"plus",
+					"moins",
+					"aussi",
+					"autant",
+					"que",
+					"meilleur",
+					"mieux",
+					"pire"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Superlativos: le plus, le moins, le meilleur",
+			"lesson": {
+				"id": "a2-superlatives",
+				"level": "a2",
+				"title": "Superlativos: le plus, le moins, le meilleur, le mieux",
+				"summary": "El superlativo es le, la o les + plus o moins + adjetivo: la plus belle ville. Detrás del sustantivo se repite el artículo: la ville la plus touristique. El grupo con el que se compara se introduce con «de»: le plus jeune de la famille. Bon da le meilleur, «bien» da le mieux.",
+				"pattern": [
+					"le / la / les + plus / moins + adjetivo (+ de): le plus jeune de la classe",
+					"detrás del sustantivo, dos artículos: la ville la plus touristique de France",
+					"le meilleur, la meilleure, les meilleurs; verbo + le mieux, le plus, le moins"
+				],
+				"body": [
+					"El superlativo usa las palabras del comparativo, plus y moins, con el artículo determinado: le plus grand, la moins chère, les plus beaux. El artículo y el adjetivo concuerdan con el sustantivo: la plus grande, les plus grands. El grupo con el que se compara se introduce normalmente con «de», igual que en español («el más joven de la familia»): le plus jeune de la famille, la plus haute montagne d'Europe, le meilleur restaurant du quartier. Aquí puedes fiarte del español; no uses dans.",
+					"El adjetivo mantiene su lugar habitual. Si normalmente va delante del sustantivo, el superlativo también: le plus beau jour, la plus petite chambre. Si normalmente va detrás, el superlativo también, y el artículo aparece dos veces: la ville la plus touristique, les chaussures les moins chères, l'exercice le plus difficile. Este es el gran error del hispanohablante, porque el español dice «la ciudad más turística», con un solo artículo. En francés, la ville plus touristique sin el segundo artículo es un comparativo («una ciudad más turística»), no un superlativo.",
+					"Bon y bien son irregulares, como en el comparativo. Bon da le meilleur, la meilleure, les meilleurs, les meilleures: c'est la meilleure pizza de la ville. «Bien» da le mieux, que no cambia nunca: c'est elle qui danse le mieux («es la que mejor baila»). Con un verbo, le plus y le moins también son invariables: c'est Marc qui travaille le plus. Con un sustantivo se usa le plus de: c'est lui qui a le plus d'amis («es el que más amigos tiene»).",
+					"Fíjate en que, con un verbo, el español dice «la que mejor baila» o «el que más trabaja» sin artículo delante de «mejor» o «más», mientras que el francés pone siempre «le»: danse le mieux, travaille le plus. Delante de un adjetivo, el artículo concuerda: le plus cher, la plus chère. Fíjate también en le pire («lo peor», «el peor») y le moindre («el menor», «el más mínimo»), que encontrarás en frases hechas como le pire, c'est que... («lo peor es que...») y je n'en ai pas la moindre idée («no tengo ni la menor idea»)."
+				],
+				"examples": [
+					{
+						"id": "a2-superlatives-1",
+						"text": "C'est la ville la plus touristique de France.",
+						"translation": "Es la ciudad más turística de Francia.",
+						"focus": "la plus",
+						"distractors": [
+							"plus",
+							"le plus",
+							"très"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-2",
+						"text": "Paul est le plus jeune de la famille.",
+						"translation": "Paul es el más joven de la familia.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"en",
+							"que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-3",
+						"text": "C'est le meilleur restaurant du quartier.",
+						"translation": "Es el mejor restaurante del barrio.",
+						"focus": "meilleur",
+						"distractors": [
+							"plus bon",
+							"mieux",
+							"bien"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-4",
+						"text": "Dans le groupe, c'est Léa qui danse le mieux.",
+						"translation": "En el grupo, Léa es la que mejor baila.",
+						"focus": "le mieux",
+						"distractors": [
+							"le meilleur",
+							"la mieux",
+							"le plus bien"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-5",
+						"text": "Je prends les chaussures les moins chères.",
+						"translation": "Me llevo los zapatos más baratos.",
+						"focus": "les moins chères",
+						"distractors": [
+							"les moins chers",
+							"la moins chère",
+							"les moins cher"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-6",
+						"text": "C'est le plus beau jour de ma vie.",
+						"translation": "Es el día más bonito de mi vida.",
+						"focus": "le plus beau",
+						"distractors": [
+							"le plus belle",
+							"le beau plus",
+							"plus le beau"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-7",
+						"text": "Qui travaille le plus dans votre équipe ?",
+						"translation": "¿Quién trabaja más en vuestro equipo?",
+						"focus": "le plus",
+						"distractors": [
+							"la plus",
+							"plus le",
+							"le plus de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"plus",
+					"moins",
+					"meilleur",
+					"mieux",
+					"pire",
+					"moindre"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Adverbios en -ment y su posición",
+			"lesson": {
+				"id": "a2-adverbs-ment",
+				"level": "a2",
+				"title": "Adverbios en -ment y su posición: lentement, vraiment, évidemment",
+				"summary": "La mayoría de los adverbios de modo añaden -ment al adjetivo femenino, como -mente en español: lente → lentement, heureuse → heureusement. Tras vocal se usa el masculino: vrai → vraiment. -ant y -ent dan -amment y -emment. El adverbio va detrás del verbo conjugado, nunca entre sujeto y verbo.",
+				"pattern": [
+					"femenino + -ment: lent → lentement, doux → doucement, heureux → heureusement",
+					"vocal + -ment: vrai → vraiment, poli → poliment; -ant → -amment, -ent → -emment",
+					"verbo + adverbio: il parle lentement; j'ai vraiment aimé; il a répondu poliment"
+				],
+				"body": [
+					"El francés forma los adverbios de modo a partir de los adjetivos con la terminación -ment, que corresponde al español -mente. La regla es la misma que en español: se parte de la forma femenina (lenta → lentamente). Lent → lente → lentement («lentamente»), doux → douce → doucement, heureux → heureuse → heureusement, sérieux → sérieusement, dernier → dernière → dernièrement. Cuando el adjetivo masculino termina en vocal, la terminación se añade al masculino: vrai → vraiment, poli → poliment, absolu → absolument, facile → facilement.",
+					"Los adjetivos en -ant y en -ent sustituyen esa terminación por -amment y -emment, que se pronuncian las dos /amɑ̃/: courant → couramment, constant → constamment, évident → évidemment, récent → récemment. Lent es una excepción y da lentement. Algunos adverbios llevan -ément: précis → précisément, énorme → énormément, profond → profondément. Gentil da gentiment, bref da brièvement, y los adverbios de bon y mauvais son bien y mal, no bonnement ni mauvaisement. Ojo: con un idioma, couramment significa «con fluidez»: parler couramment l'anglais.",
+					"El adverbio va detrás del verbo conjugado: elle parle couramment trois langues, je regarde rarement la télévision. En el passé composé, los adverbios cortos y muy frecuentes van entre el auxiliar y el participio (j'ai bien dormi, j'ai vraiment aimé, il a beaucoup travaillé, j'ai déjà mangé), mientras que los adverbios de modo más largos suelen ir detrás del participio: il a répondu poliment, elle a conduit prudemment. Esto es nuevo para ti, porque en español no separas «he» de «dormido»: «he dormido bien» es j'ai bien dormi. Los adverbios que comentan la frase entera, como heureusement, malheureusement, évidemment y finalement, suelen ir al principio, seguidos de una coma.",
+					"El español admite con naturalidad el adverbio entre sujeto y verbo: «realmente me gusta», «a menudo voy», «siempre llega tarde». El francés nunca lo hace: j'aime vraiment, je vais souvent, il arrive toujours en retard; je vraiment aime es incorrecto. No uses el adjetivo como adverbio: il roule lentement, elle chante bien, no il roule lent. Solo unas pocas frases hechas usan un adjetivo masculino como adverbio, algo que también conoces del español («cuesta caro», «hablar claro»), y se aprenden como bloques: ça coûte cher, parler fort, travailler dur, sentir bon."
+				],
+				"examples": [
+					{
+						"id": "a2-adverbs-ment-1",
+						"text": "Parlez plus lentement, s'il vous plaît.",
+						"translation": "Hable más despacio, por favor.",
+						"focus": "lentement",
+						"distractors": [
+							"lent",
+							"lente",
+							"lentment"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-ment-2",
+						"text": "Heureusement, nous avons trouvé un taxi.",
+						"translation": "Por suerte, encontramos un taxi.",
+						"focus": "Heureusement",
+						"distractors": [
+							"Heureux",
+							"Heureusment",
+							"Heureuse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-ment-3",
+						"text": "J'ai vraiment aimé ce film.",
+						"translation": "Me ha gustado mucho esta película.",
+						"focus": "vraiment",
+						"distractors": [
+							"vrai",
+							"vraiement",
+							"vraie"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-ment-4",
+						"text": "Il a répondu très poliment à la cliente.",
+						"translation": "Le contestó muy educadamente a la clienta.",
+						"focus": "poliment",
+						"distractors": [
+							"poli",
+							"polie",
+							"poliement"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-ment-5",
+						"text": "Évidemment, il est encore en retard.",
+						"translation": "Evidentemente, vuelve a llegar tarde.",
+						"focus": "Évidemment",
+						"distractors": [
+							"Évidamment",
+							"Évidentement",
+							"Évident"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-ment-6",
+						"text": "Elle parle couramment trois langues.",
+						"translation": "Habla tres idiomas con fluidez.",
+						"focus": "couramment",
+						"distractors": [
+							"courant",
+							"couremment",
+							"courantement"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-ment-7",
+						"text": "Je regarde rarement la télévision.",
+						"translation": "Veo poco la televisión.",
+						"focus": "regarde rarement",
+						"distractors": [
+							"rarement regarde",
+							"regarde rare",
+							"rare regarde"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"lentement",
+					"heureusement",
+					"vraiment",
+					"poliment",
+					"évidemment",
+					"couramment",
+					"gentiment",
+					"rarement",
+					"bien",
+					"mal"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Pronombres relativos «qui» y «que»",
+			"lesson": {
+				"id": "a2-relative-qui-que",
+				"level": "a2",
+				"title": "Pronombres relativos «qui» y «que»: l'ami qui habite, le livre que je lis",
+				"summary": "Qui es el sujeto de la oración relativa y va seguido directamente de un verbo: l'ami qui habite à Lyon. «Que» es el complemento directo y va seguido de un sujeto: le livre que je lis. Los dos sirven para personas y para cosas. «Que» pasa a qu' delante de vocal; qui nunca.",
+				"pattern": [
+					"qui + verbo (sujeto): un ami qui parle chinois, le bus qui va à la gare",
+					"que + sujeto + verbo (complemento directo): le film que nous avons vu, la femme qu'il aime",
+					"nunca se omite: le livre que tu m'as prêté, como en español «el libro que me prestaste»"
+				],
+				"body": [
+					"Una oración relativa añade información sobre un sustantivo: «el amigo que vive en Lyon», «el libro que estoy leyendo». El español usa casi siempre «que» en los dos casos, pero el francés elige el pronombre según su función dentro de la oración, no según sea persona o cosa. Qui es el sujeto del verbo que sigue: j'ai un ami qui habite à Montréal (el amigo vive allí), voici le bus qui va à l'aéroport (el autobús va). «Que» es el complemento directo, y lo sigue un sujeto: le livre que tu m'as prêté (tú prestaste el libro), la femme que j'ai rencontrée (yo conocí a la mujer).",
+					"Este es el error típico del hispanohablante: copiar el «que» español y decir l'ami que habite. Una prueba rápida: si la palabra siguiente es un verbo (o ne, o un pronombre de complemento delante de un verbo), usa qui; si es un sujeto como je, tu, on, Paul o les enfants, usa «que». Qui ne vient pas, qui me plaît, qui l'a vu llevan qui; que je connais, que Marie adore llevan «que». «Que» pasa a qu' delante de vocal: l'homme qu'on voit, la ville qu'elle préfère. Qui no se elide nunca: l'ami qui arrive, no qu'arrive. Y no confundas este qui con el «quien» español: qui sirve también para cosas (la voiture qui est garée là).",
+					"Detrás de qui, el verbo concuerda con el sustantivo al que representa qui: c'est moi qui ai cassé le vase, c'est nous qui avons gagné, ce sont eux qui sont partis. En español puedes decir «soy yo quien lo rompió», en tercera persona, pero en francés c'est moi qui a, que se oye al hablar, es incorrecto en la lengua estándar. Detrás de «que», en el passé composé, el participio concuerda con el sustantivo colocado delante: la robe que j'ai achetée, les gens qu'on a invités. Verás esta regla completa más adelante en A2.",
+					"Como en español, el francés nunca omite el pronombre relativo: le livre que j'ai lu, «el libro que he leído». Aquí puedes fiarte de tu lengua. Y «qui» y «que» sirven igualmente para personas y para cosas: le livre que j'ai lu, la personne que j'ai vue, la voiture qui est garée là."
+				],
+				"examples": [
+					{
+						"id": "a2-relative-qui-que-1",
+						"text": "J'ai un ami qui habite à Montréal.",
+						"translation": "Tengo un amigo que vive en Montreal.",
+						"focus": "qui",
+						"distractors": [
+							"que",
+							"quoi",
+							"dont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-qui-que-2",
+						"text": "Le livre que tu m'as prêté est génial.",
+						"translation": "El libro que me prestaste es genial.",
+						"focus": "que",
+						"distractors": [
+							"qui",
+							"quoi",
+							"dont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-qui-que-3",
+						"text": "C'est la femme qu'on a rencontrée au marché.",
+						"translation": "Es la mujer que conocimos en el mercado.",
+						"focus": "qu'on",
+						"distractors": [
+							"qui on",
+							"que on",
+							"dont on"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-qui-que-4",
+						"text": "Le film que nous avons vu hier était très long.",
+						"translation": "La película que vimos ayer era muy larga.",
+						"focus": "que",
+						"distractors": [
+							"qui",
+							"où",
+							"ce"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-qui-que-5",
+						"text": "Voici le bus qui va à l'aéroport.",
+						"translation": "Este es el autobús que va al aeropuerto.",
+						"focus": "qui va",
+						"distractors": [
+							"que va",
+							"qu'il va",
+							"qui vont"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-qui-que-6",
+						"text": "C'est moi qui ai cassé le vase.",
+						"translation": "Soy yo quien ha roto el jarrón.",
+						"focus": "ai",
+						"distractors": [
+							"a",
+							"as",
+							"suis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-qui-que-7",
+						"text": "Les gens que je connais ici sont très gentils.",
+						"translation": "La gente que conozco aquí es muy amable.",
+						"focus": "que",
+						"distractors": [
+							"qui",
+							"dont",
+							"où"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"qui",
+					"que"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Pronombres relativos où y dont",
+			"lesson": {
+				"id": "a2-relative-ou-dont",
+				"level": "a2",
+				"title": "Pronombres relativos où y dont: la ville où je suis né, le livre dont je parle",
+				"summary": "Où introduce un lugar (la ville où j'habite) y también un tiempo (le jour où je t'ai rencontré). Dont sustituye a de + sustantivo: con verbos y adjetivos que llevan «de» (le livre dont je parle, l'outil dont j'ai besoin) y para la posesión, como «cuyo» (une amie dont le frère est pilote).",
+				"pattern": [
+					"lugar: la maison où ils habitent; tiempo: le jour où, l'année où (nunca quand)",
+					"dont = de + sustantivo: le film dont tout le monde parle, ce dont j'ai besoin",
+					"posesión: un ami dont la mère est médecin («cuya madre»)"
+				],
+				"body": [
+					"Où como pronombre relativo introduce una oración sobre un lugar, como «donde»: la ville où je suis né, le restaurant où nous avons dîné, la maison où ils habitent. Sustituye a à, en, dans o chez + el lugar. También es el relativo de tiempo, donde el español dice «en que» o simplemente «que»: le jour où nous nous sommes rencontrés («el día en que nos conocimos»), l'année où je suis arrivé en France, au moment où il est sorti. Detrás de un sustantivo de tiempo no se puede usar quand: le jour quand es un error; tampoco copies el «que» español, porque le jour que es anticuado. Di le jour où.",
+					"Dont sustituye a de + el sustantivo al que se refiere, como «del que», «de la que», «de los que». Lo necesitas con los verbos que se construyen con «de»: parler de, avoir besoin de, avoir envie de, avoir peur de, se souvenir de, s'occuper de. Voici le livre dont je t'ai parlé («el libro del que te hablé»; je t'ai parlé de ce livre). C'est l'outil dont j'ai besoin (j'ai besoin de cet outil). También va con los adjetivos que se construyen con de: un projet dont elle est fière (fière de), un résultat dont nous sommes contents.",
+					"Dont expresa además la posesión, como «cuyo»: j'ai une amie dont le frère est pilote («una amiga cuyo hermano es piloto»), c'est un écrivain dont j'adore les livres. Pero cuidado: «cuyo» va sin artículo y concuerda con lo poseído, mientras que detrás de dont el sustantivo conserva su artículo determinado, le frère, les livres, y no se añade ningún posesivo: dont son frère es incorrecto. Fíjate también en el orden: dont + sujeto + verbo + complemento, así que un écrivain dont j'adore les livres, no dont les livres j'adore.",
+					"El error típico del hispanohablante es usar «que» donde el verbo francés pide «de», sobre todo cuando el verbo español lleva complemento directo: «la herramienta que necesito» es l'outil dont j'ai besoin, porque avoir besoin lleva «de»; l'outil que j'ai besoin es incorrecto en francés estándar. Lo mismo con se souvenir de («recordar»): le jour dont je me souviens. Antes de elegir, di la oración completa en francés: j'ai besoin de l'outil, así que dont; j'ai acheté l'outil, así que «que»; je travaille dans ce bureau, así que où. Ce dont («lo que») sigue la misma lógica: ce dont j'ai besoin, c'est de repos («lo que necesito es descanso»)."
+				],
+				"examples": [
+					{
+						"id": "a2-relative-ou-dont-1",
+						"text": "C'est la ville où je suis né.",
+						"translation": "Es la ciudad donde nací.",
+						"focus": "où",
+						"distractors": [
+							"que",
+							"dont",
+							"qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-ou-dont-2",
+						"text": "Je me souviens bien du jour où nous nous sommes rencontrés.",
+						"translation": "Me acuerdo bien del día en que nos conocimos.",
+						"focus": "où",
+						"distractors": [
+							"quand",
+							"dont",
+							"lequel"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-ou-dont-3",
+						"text": "Voici le livre dont je t'ai parlé.",
+						"translation": "Este es el libro del que te hablé.",
+						"focus": "dont",
+						"distractors": [
+							"que",
+							"où",
+							"qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-ou-dont-4",
+						"text": "C'est exactement l'outil dont j'ai besoin.",
+						"translation": "Es justo la herramienta que necesito.",
+						"focus": "dont",
+						"distractors": [
+							"que",
+							"où",
+							"qui"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-ou-dont-5",
+						"text": "J'ai une amie dont le frère est pilote.",
+						"translation": "Tengo una amiga cuyo hermano es piloto.",
+						"focus": "dont le",
+						"distractors": [
+							"dont son",
+							"qui le",
+							"que le"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-ou-dont-6",
+						"text": "La maison où ils habitent a un grand jardin.",
+						"translation": "La casa donde viven tiene un jardín grande.",
+						"focus": "où",
+						"distractors": [
+							"quand",
+							"dont",
+							"qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-ou-dont-7",
+						"text": "C'est un projet dont elle est très fière.",
+						"translation": "Es un proyecto del que está muy orgullosa.",
+						"focus": "dont",
+						"distractors": [
+							"que",
+							"où",
+							"qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"où",
+					"dont",
+					"parler",
+					"besoin",
+					"souvenir",
+					"fier"
+				]
+			}
+		}
+	]
+}

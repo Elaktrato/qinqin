@@ -1778,7 +1778,7 @@
             "translation": "Ask somebody in the street.",
             "focus": "кого-нибудь",
             "distractors": [
-              "кто-нибудь",
+              "кем-нибудь",
               "кому-нибудь"
             ],
             "noOrder": true,

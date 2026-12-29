@@ -1,0 +1,2085 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Kondicional: norėčiau, dirbčiau",
+      "lesson": {
+        "id": "b1-conditional",
+        "level": "b1",
+        "title": "Kondicional: norėčiau, dirbčiau",
+        "summary": "Kondicional se gradi od infinitiva: odbaci -ti i dodaj -čiau, -tum, -tų, -tume, -tumėte. Znači isto što i hrvatski kondicional (radio bih) i čini molbe uljudnima: Norėčiau kavos (Htio bih kave), Ar galėtumėte padėti? (Biste li mogli pomoći?)",
+        "pattern": [
+          "infinitiv bez -ti + čiau, tum, tų, tume, tumėte, tų: dirbčiau, dirbtum, dirbtų",
+          "uljudno: Norėčiau kavos. Ar galėtumėte man padėti?",
+          "savjet: Tu turėtum daugiau ilsėtis."
+        ],
+        "body": [
+          "Kondicional (način za ono što bi bilo) u litavskom odgovara hrvatskom kondicionalu (radio bih). Razlika je u tome što je litavski oblik jedna riječ, bez pomoćnog glagola, i ne mijenja se po rodu: aš dirbčiau znači i „radio bih“ i „radila bih“. Gradi se vrlo lako, izravno od infinitiva: odbaci -ti i dodaj osobni nastavak. Od dirbti (raditi): aš dirbčiau (radio bih), tu dirbtum, jis, ji, jie i jos dirbtų, mes dirbtume, jūs dirbtumėte. Tako je kod svakog glagola, kakav god bio njegov prezent: norėti (htjeti) daje norėčiau, galėti (moći) daje galėčiau, būti (biti) daje būčiau, važiuoti (voziti se, putovati) daje važiuotume, skaityti (čitati) daje skaitytų. Kao i u drugim glagolskim oblicima, treće lice ima jedan oblik za on, ona, oni i one. Za „mi“ gramatike navode i duži oblik dirbtumėme; ispravan je, ali češće ćeš čuti dirbtume. Niječnica se piše zajedno s glagolom, kao i inače: nedirbčiau (ne bih radio).",
+          "Prva svakodnevna uporaba je uljudnost, baš kao u hrvatskom. Noriu (hoću) je u redu s prijateljima, ali u trgovini, u kafiću ili s nepoznatima Litavci to ublaže pa kažu norėčiau (htio bih): Norėčiau kavos (Htio bih kave). Pazi na genitiv kavos: norėti (htjeti) traži genitiv onoga što se želi, kao u Noriu kavos; i hrvatski ovdje može imati genitiv (htio bih kave). Pitanja postaju uljudna na isti način: Ar galėtumėte man padėti? (Biste li mi mogli pomoći?) Ar galėtum atidaryti langą? (Bi li mogao otvoriti prozor?) Ką jūs man patartumėte? (Što biste mi savjetovali?) Oblik za jūs na -tumėte uljudan je način obraćanja jednoj osobi koju ne poznaješ dobro, kao hrvatsko obraćanje s Vi.",
+          "Kondicional glagola turėti (imati) znači „trebao bi“: Tu turėtum daugiau ilsėtis (Trebao bi se više odmarati). Reikėtų (trebalo bi) radi isto, ali je bezličan, a osoba stoji u dativu: Tau reikėtų pailsėti (doslovno „tebi bi trebalo odmoriti se“). Hrvatski ovdje kaže osobno, Trebao bi se odmoriti, pa nemoj prevoditi doslovno ni u jednom smjeru. To je blaže od turi (moraš) i reikia (treba). Kondicional stoji i sam, za ono što bi se dogodilo u drugim okolnostima: Jie niekada taip nepasakytų (Oni to nikad ne bi rekli). Būtų gerai (Bilo bi dobro) izraz je koji ćeš stalno koristiti. Pogodbene rečenice s jei (ako) imaju svoje lekcije.",
+          "Jedna zamka za hrvatskog govornika: hrvatski kondicional može izreći i ponavljanu radnju u prošlosti (Kad sam bio mali, često bih se igrao u dvorištu). Litavski za to nikad ne koristi kondicional. Ponavljana radnja u prošlosti ide u učestalo prošlo vrijeme na -davo, koje ima svoju lekciju: Kai buvau mažas, dažnai žaisdavau kieme (Kad sam bio mali, često sam se igrao u dvorištu)."
+        ],
+        "examples": [
+          {
+            "id": "b1-conditional-1",
+            "text": "Aš norėčiau puodelio kavos su pienu.",
+            "translation": "Htio bih šalicu kave s mlijekom.",
+            "focus": "norėčiau",
+            "distractors": [
+              "norėtų",
+              "norėtum",
+              "norėtumėte"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conditional-2",
+            "text": "Atsiprašau, ar jūs galėtumėte man padėti?",
+            "translation": "Oprostite, biste li mi mogli pomoći?",
+            "focus": "galėtumėte",
+            "distractors": [
+              "galėtume",
+              "galėčiau",
+              "galėtum"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conditional-3",
+            "text": "Mes mielai važiuotume prie jūros.",
+            "translation": "Rado bismo otišli na more.",
+            "focus": "važiuotume",
+            "distractors": [
+              "važiuočiau",
+              "važiuotų",
+              "važiuotumėte"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conditional-4",
+            "text": "Tu turėtum daugiau ilsėtis.",
+            "translation": "Trebao bi se više odmarati.",
+            "focus": "turėtum",
+            "distractors": [
+              "turėčiau",
+              "turėtų",
+              "turėtumėte"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conditional-5",
+            "text": "Jie niekada taip nepasakytų.",
+            "translation": "Oni to nikad ne bi rekli.",
+            "focus": "nepasakytų",
+            "distractors": [
+              "nepasakyčiau",
+              "nepasakytume",
+              "pasakytų"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conditional-6",
+            "text": "Kokią knygą jūs man patartumėte?",
+            "translation": "Koju biste mi knjigu preporučili?",
+            "focus": "patartumėte",
+            "distractors": [
+              "patartume",
+              "patarčiau",
+              "patartų"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-conditional-7",
+            "text": "Kai buvau mažas, dažnai žaisdavau kieme.",
+            "translation": "Kad sam bio mali, često sam se igrao u dvorištu.",
+            "focus": "žaisdavau",
+            "distractors": [
+              "žaisčiau",
+              "žaistų",
+              "žaistum"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "norėti",
+          "galėti",
+          "turėti",
+          "būti"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Stvarni uvjet: jei, jeigu",
+      "lesson": {
+        "id": "b1-if-real",
+        "level": "b1",
+        "title": "Stvarni uvjet: jei, jeigu",
+        "summary": "Jei i jeigu (ako) uvode uvjet koji se zaista može ostvariti. Uvjet u budućnosti iza jei ide u futur: Jei lis, liksime namie (Ako bude padala kiša, ostat ćemo kod kuće). Opće istine idu u prezent.",
+        "pattern": [
+          "Jei / Jeigu + futur, futur: Jei lis, liksime namie.",
+          "Jei + prezent, prezent: Jei lyja, mes važiuojame autobusu.",
+          "Jei + prezent ili prošlo vrijeme, imperativ: Jei pavargai, pailsėk."
+        ],
+        "body": [
+          "Jei i jeigu oba znače „ako“ i mogu se zamijeniti: jei je kraći i u pisanom jeziku nešto češći, jeigu je u govoru jednako dobar. Uvode stvarni uvjet, onaj koji se lako može ostvariti. Rečenica s jei može stajati prva ili druga, a od glavne je uvijek odvaja zarez: Jei lis, liksime namie (Ako bude padala kiša, ostat ćemo kod kuće) ili Liksime namie, jei lis. Pazi na razliku: hrvatski piše zarez kad zavisna rečenica stoji prva, a kad je druga (Ostat ćemo kod kuće ako bude padala kiša), obično ne; litavski ga piše uvijek.",
+          "Važno je vrijeme. Litavski je tu logičan: uvjet u budućnosti iza jei ide u futur, a i posljedica je obično u futuru. Jei rytoj lis, liksime namie (Ako sutra bude padala kiša, ostat ćemo kod kuće): lis je futur glagola lyti (padati, o kiši), liksime futur glagola likti (ostati). Jeigu tu vakare turėsi laiko, paskambink man (Ako navečer budeš imao vremena, nazovi me): turėsi znači „imat ćeš“. Hrvatski ovdje ima futur II (bude padala, budeš imao) ili prezent (ako sutra pada kiša), a litavski ima samo jedan futur, isti onaj koji stoji i u glavnoj rečenici. Tko kaže Jei rytoj lyja, razumjet će ga, a u opuštenom govoru čut ćeš i prezent, ali futur je standardni oblik i njega trebaš koristiti.",
+          "Prezent se koristi kad se uvjet odnosi na sada ili na ono što se događa općenito. Za naviku ili opću istinu obje rečenice imaju prezent: Jei lyja, mes visada važiuojame autobusu (Ako pada kiša, uvijek idemo autobusom). Za nešto što vrijedi upravo sada posljedica je često imperativ ili prijedlog: Jei nori, galime eiti kartu (Ako hoćeš, možemo ići zajedno). I prošlo vrijeme je moguće kad se uvjet odnosi na nešto što se možda već dogodilo: Jei pavargai, pailsėk (Ako si umoran, odmori se; doslovno „ako si se umorio“). U govoru glavna rečenica katkad počinje s tai (onda): Jei nenori, tai neik (Ako nećeš, onda nemoj ići).",
+          "Ne miješaj jei s neizravnim pitanjem „je li, hoće li“. Hrvatski tu ima drugu riječ, česticu li (Ne znam hoće li doći), a litavski također: neizravno pitanje s odgovorom da ili ne uvodi se s ar, nikad s jei. Nežinau, ar jis ateis (Ne znam hoće li doći) pita hoće li doći; Jei jis ateis, pasakyk man (Ako dođe, reci mi) postavlja uvjet. Neizravna pitanja imaju svoju lekciju, a nestvarni uvjeti s kondicionalom također."
+        ],
+        "examples": [
+          {
+            "id": "b1-if-real-1",
+            "text": "Jei rytoj lis, liksime namie.",
+            "translation": "Ako sutra bude padala kiša, ostat ćemo kod kuće.",
+            "focus": "lis",
+            "distractors": [
+              "lyti",
+              "lijo",
+              "lytų"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-if-real-2",
+            "text": "Jeigu tu vakare turėsi laiko, paskambink man.",
+            "translation": "Ako navečer budeš imao vremena, nazovi me.",
+            "focus": "turėsi",
+            "distractors": [
+              "turėsiu",
+              "turės",
+              "turėsite"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-if-real-3",
+            "text": "Jei lyja, mes visada važiuojame autobusu.",
+            "translation": "Ako pada kiša, uvijek idemo autobusom.",
+            "focus": "važiuojame",
+            "distractors": [
+              "važiuojate",
+              "važiuoja",
+              "važiuoti"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-if-real-4",
+            "text": "Jei pavargai, pailsėk.",
+            "translation": "Ako si umoran, odmori se.",
+            "focus": "pailsėk",
+            "distractors": [
+              "pailsėti",
+              "pailsėjo",
+              "pailsėjau"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-if-real-5",
+            "text": "Jeigu per pamoką ko nors nesuprasite, paklauskite mokytojo.",
+            "translation": "Ako na satu nešto ne budete razumjeli, pitajte učitelja.",
+            "focus": "Jeigu",
+            "distractors": [
+              "Ar",
+              "Bei",
+              "Nors"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-if-real-6",
+            "text": "Jei bus šilta, mes eisime maudytis.",
+            "translation": "Ako bude toplo, ići ćemo se kupati.",
+            "focus": "eisime",
+            "distractors": [
+              "eiti",
+              "ėjome",
+              "eisite"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-if-real-7",
+            "text": "Nežinau, ar jis ateis.",
+            "translation": "Ne znam hoće li doći.",
+            "focus": "ar",
+            "distractors": [
+              "jei",
+              "jeigu",
+              "kai"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "jei",
+          "jeigu"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "Nestvarni uvjet: jei + kondicional",
+      "lesson": {
+        "id": "b1-if-unreal",
+        "level": "b1",
+        "title": "Nestvarni uvjet: jei + kondicional",
+        "summary": "Za uvjet koji nije istinit ili nije vjerojatan obje rečenice imaju kondicional, kao u hrvatskom: Jei turėčiau laiko, važiuočiau (Kad bih imao vremena, otišao bih). Za prošlost se dodaje prošli aktivni particip: būčiau žinojęs (bio bih znao).",
+        "pattern": [
+          "Jei + kondicional, kondicional: Jei turėčiau laiko, važiuočiau.",
+          "prošlost: Jei būčiau žinojęs, būčiau atėjęs.",
+          "stvarni uvjet, za usporedbu: Jei turėsiu laiko, važiuosiu."
+        ],
+        "body": [
+          "Kad je uvjet zamišljen, nije istinit sada ili se vjerojatno neće ostvariti, litavski stavlja kondicional u obje rečenice. To je isto kao u hrvatskom (Kad bih imao vremena, otišao bih), samo što litavski i za „kad bi“ i za „ako“ ima istu riječ jei: Jei turėčiau laiko, važiuočiau į kalnus (Kad bih imao vremena, otišao bih u planine). I turėčiau (imao bih) i važiuočiau (otišao bih) su kondicionali. Isto je u svakom licu: Jeigu tu mokėtum vairuoti, galėtum mane pavežti (Kad bi znao voziti, mogao bi me povesti). Jei būtų šilčiau, mes sėdėtume lauke (Kad bi bilo toplije, sjedili bismo vani). Hrvatski ovdje može reći i da + prezent (Da imam vremena, otišao bih), a litavski ne: u nestvarni uvjet nikad ne stavljaj ni futur ni prezent. Jei turėčiau laiko, važiuosiu je pogrešno.",
+          "Redoslijed rečenica je slobodan, sa zarezom između njih: Ką tu darytum, jei laimėtum milijoną? (Što bi učinio kad bi osvojio milijun?) „Da sam na tvom mjestu“ je Jei aš būčiau tavo vietoje (doslovno „kad bih ja bio na tvom mjestu“) ili samo Aš tavo vietoje (ja na tvom mjestu): Jei aš būčiau tavo vietoje, nesutikčiau (Da sam na tvom mjestu, ne bih pristao). Ista struktura dolazi iza Būtų gerai (Bilo bi dobro) i sličnih izraza: Būtų gerai, jei visi ateitų laiku (Bilo bi dobro kad bi svi došli na vrijeme).",
+          "Za uvjet u prošlosti koji se nije ostvario litavski koristi kondicional glagola būti (biti) i prošli aktivni particip, oblik koji ima svoju lekciju i slaže se sa subjektom u rodu i broju, kao hrvatski glagolski pridjev radni (znao, znala). Muškarac kaže Jei būčiau žinojęs, būčiau atėjęs anksčiau, žena Jei būčiau žinojusi, būčiau atėjusi anksčiau (Da sam znao, došao bih ranije; Da sam znala, došla bih ranije). To podsjeća na hrvatski kondicional prošli (bio bih došao), ali on je u hrvatskom rijedak, a litavski je oblik uobičajen. U svakodnevnom govoru mnogi jednostavno koriste običan kondicional i za prošlost, a vrijeme se vidi iz konteksta: Jei žinočiau, ateičiau.",
+          "Usporedi stvarni uvjet, koji ostaje u indikativu: Jei rytoj turėsiu laiko, užeisiu pas tave (Ako sutra budem imao vremena, svratit ću do tebe). Govornik misli da se to lako može ostvariti. S kondicionalom, Jei rytoj turėčiau laiko, užeičiau pas tave, govornik u to sumnja. Izbor ovisi o tome koliko smatraš uvjet vjerojatnim, kao u hrvatskom „ako budem imao“ i „kad bih imao“."
+        ],
+        "examples": [
+          {
+            "id": "b1-if-unreal-1",
+            "text": "Jei turėčiau daugiau laiko, važiuočiau į kalnus.",
+            "translation": "Kad bih imao više vremena, otišao bih u planine.",
+            "focus": "važiuočiau",
+            "distractors": [
+              "važiuosiu",
+              "važiuoti",
+              "važiuoju"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-if-unreal-2",
+            "text": "Jei būtų šilčiau, mes sėdėtume lauke.",
+            "translation": "Kad bi bilo toplije, sjedili bismo vani.",
+            "focus": "būtų",
+            "distractors": [
+              "būti",
+              "esame",
+              "būtume"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-if-unreal-3",
+            "text": "Jeigu tu mokėtum vairuoti, galėtum mane pavežti.",
+            "translation": "Kad bi znao voziti, mogao bi me povesti.",
+            "focus": "mokėtum",
+            "distractors": [
+              "mokėčiau",
+              "mokėtų",
+              "mokėtumėte"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-if-unreal-4",
+            "text": "Ką tu darytum, jei laimėtum milijoną?",
+            "translation": "Što bi učinio kad bi osvojio milijun?",
+            "focus": "darytum",
+            "distractors": [
+              "darysi",
+              "daryčiau",
+              "darytų"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-if-unreal-5",
+            "text": "Jei aš būčiau tavo vietoje, nesutikčiau.",
+            "translation": "Da sam na tvom mjestu, ne bih pristao.",
+            "focus": "nesutikčiau",
+            "distractors": [
+              "nesutinku",
+              "nesutikti",
+              "nesutiksiu"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-if-unreal-6",
+            "text": "Jei būčiau žinojusi, būčiau atėjusi anksčiau.",
+            "translation": "Da sam znala, došla bih ranije.",
+            "focus": "atėjusi",
+            "distractors": [
+              "atėjęs",
+              "atėjo",
+              "ateiti"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-if-unreal-7",
+            "text": "Būtų gerai, jei visi ateitų laiku.",
+            "translation": "Bilo bi dobro kad bi svi došli na vrijeme.",
+            "focus": "ateitų",
+            "distractors": [
+              "ateidami",
+              "ateiti",
+              "ateitum"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-if-unreal-8",
+            "text": "Jei rytoj turėsiu laiko, užeisiu pas tave.",
+            "translation": "Ako sutra budem imao vremena, svratit ću do tebe.",
+            "focus": "turėsiu",
+            "distractors": [
+              "turėčiau",
+              "turėjau",
+              "turėjo"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "jei",
+          "jeigu"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "Želje i namjera: kad + kondicional",
+      "lesson": {
+        "id": "b1-kad",
+        "level": "b1",
+        "title": "Želje i namjera: kad + kondicional",
+        "summary": "Kad želiš ili tražiš da netko drugi nešto učini, kad ti je potrebno da to učini ili kad kažeš čemu nešto služi, kad (da, kako bi) traži kondicional: Noriu, kad tu ateitum (Želim da dođeš); Atėjau, kad padėčiau (Došao sam da pomognem). Pazi: litavski kad nije hrvatski „kad“.",
+        "pattern": [
+          "Noriu, kad tu ateitum. Prašau, kad atsakytumėte.",
+          "namjera: Atėjau, kad padėčiau. Kalbėk lėčiau, kad visi suprastų.",
+          "isti subjekt: Noriu ateiti."
+        ],
+        "body": [
+          "Najprije lažni prijatelj: litavski kad znači „da“, nikad „kad“. Hrvatsko „kad“ na litavskom je kai ili kada. Hrvatski kaže „Želim da dođeš“, s da i prezentom. Litavski također ima zavisnu rečenicu, s kad, ali glagol u njoj stoji u kondicionalu: Noriu, kad tu ateitum į mano gimtadienį (Želim da dođeš na moj rođendan). Ateitum je kondicional glagola ateiti (doći), „došao bi“. Isti obrazac dolazi iza svih glagola želje, molbe i potrebe: prašyti (moliti, tražiti): Mama prašo, kad vaikai grįžtų namo iki devynių (Mama traži da se djeca vrate kući do devet); reikia (treba) i svarbu (važno je): Svarbu, kad visi suprastų (Važno je da svi razumiju). Ispred kad uvijek stoji zarez, iako ga hrvatski ispred da u takvim rečenicama ne piše.",
+          "Kondicional iza kad prenosi i molbu ili zapovijed. Pasakyk jam, kad man paskambintų (Reci mu da me nazove) prenosi zapovijed Paskambink man! (Nazovi me!). Usporedi Pasakyk jam, kad aš paskambinau (Reci mu da sam zvao), običnu izjavu u prošlom vremenu. Hrvatski u oba slučaja ima da i običan indikativ (da me nazove, da sam zvao), a litavski za prenesenu zapovijed traži kondicional. Želja sama za sebe može početi s kad tik (samo da, kamo sreće da): Kad tik rytoj nelytų! (Samo da sutra ne pada kiša!)",
+          "Kad s kondicionalom izriče i namjeru, „da, kako bi“: Kalbėk lėčiau, kad visi suprastų (Govori sporije da svi razumiju). To je vrlo blizu hrvatskom kako bi, koje također ima kondicional (kako bi svi razumjeli). I ako je subjekt isti, kad s kondicionalom je ispravan: Atėjau, kad padėčiau tau (Došao sam da ti pomognem, kako bih ti pomogao). Iza glagola kretanja litavski za namjeru koristi i običan infinitiv, kao i hrvatski; kraći je i vrlo čest: Atėjau tau padėti. Einu pirkti duonos (Idem kupiti kruha).",
+          "Ako je onaj koji želi isti kao onaj koji radi, nema nikakvog kad, samo infinitiv, kao u hrvatskom: Jis nori išmokti vairuoti (Želi naučiti voziti). Rečenica s kad potrebna je tek ako radi netko drugi: Jis nori, kad sūnus išmoktų vairuoti (Želi da mu sin nauči voziti). A iza glagola govorenja i znanja kad znači obično „da“ i ima normalna vremena: Žinau, kad tu ateisi (Znam da ćeš doći). Neupravni govor ima svoju lekciju."
+        ],
+        "examples": [
+          {
+            "id": "b1-kad-1",
+            "text": "Noriu, kad tu ateitum į mano gimtadienį.",
+            "translation": "Želim da dođeš na moj rođendan.",
+            "focus": "ateitum",
+            "distractors": [
+              "ateisi",
+              "ateiti",
+              "ateini"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-kad-2",
+            "text": "Atėjau, kad padėčiau tau.",
+            "translation": "Došao sam da ti pomognem.",
+            "focus": "padėčiau",
+            "distractors": [
+              "padėsiu",
+              "padėjau",
+              "padedu"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-kad-3",
+            "text": "Mama prašo, kad vaikai grįžtų namo iki devynių.",
+            "translation": "Mama traži da se djeca vrate kući do devet.",
+            "focus": "grįžtų",
+            "distractors": [
+              "grįžta",
+              "grįš",
+              "grįžtume"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-kad-4",
+            "text": "Pasakyk jam, kad man paskambintų.",
+            "translation": "Reci mu da me nazove.",
+            "focus": "paskambintų",
+            "distractors": [
+              "paskambinti",
+              "paskambinčiau",
+              "paskambinus"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-kad-5",
+            "text": "Kalbėk lėčiau, kad visi suprastų.",
+            "translation": "Govori sporije da svi razumiju.",
+            "focus": "suprastų",
+            "distractors": [
+              "supranta",
+              "suprasti",
+              "suprasiu"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-kad-6",
+            "text": "Kad tik rytoj nelytų!",
+            "translation": "Samo da sutra ne pada kiša!",
+            "focus": "nelytų",
+            "distractors": [
+              "nelyti",
+              "nelyjant",
+              "nelijo"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-kad-7",
+            "text": "Jis nori išmokti vairuoti.",
+            "translation": "Želi naučiti voziti.",
+            "focus": "išmokti",
+            "distractors": [
+              "išmoktų",
+              "išmoks",
+              "išmoko"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "kad"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Neupravni govor s kad",
+      "lesson": {
+        "id": "b1-reported",
+        "level": "b1",
+        "title": "Neupravni govor s kad",
+        "summary": "Prenesena izjava dolazi iza kad ili knjiškog jog (da). Vrijeme ostaje ono koje je govornik upotrijebio: Jis sakė, kad serga znači „Rekao je da je bolestan“ (rekao je: bolestan sam). Kao u hrvatskom, vrijeme se ne pomiče.",
+        "pattern": [
+          "Jis sakė: „Sergu.“ → Jis sakė, kad serga.",
+          "Ji parašė, kad atvažiuos rytoj.",
+          "kad = jog: Jis pasakė, jog vėluos."
+        ],
+        "body": [
+          "Da prenese što je netko rekao, litavski koristi glagol govorenja, zarez i kad (da): sakyti ili pasakyti (govoriti, reći), rašyti (pisati), atsakyti (odgovoriti), pranešti (javiti, objaviti). U pisanom jeziku susrest ćeš i jog, koji znači isto što kad, a zvuči malo službenije: Jis pasakė, jog vėluos dešimt minučių (Rekao je da će kasniti deset minuta). Kao ni hrvatski da, ni kad se ne smije izostaviti, a zarez ispred njega je obvezan, iako ga hrvatski ispred da ne piše.",
+          "Važno pravilo: litavski zadržava vrijeme izvornih riječi, isto kao hrvatski. Mijenja se samo osoba: Jonas sakė: „Sergu.“ (Jonas je rekao: „Bolestan sam.“) postaje Jonas sakė, kad serga (Jonas je rekao da je bolestan). Serga je prezent jer je Jonas bio bolestan u trenutku kad je to govorio. Tako i futur ostaje futur: Ji parašė, kad atvažiuos rytoj (Napisala je da će doći sutra), a prošlo vrijeme ostaje prošlo za ono što se već dogodilo: Jis sakė, kad vakar sirgo (Rekao je da je jučer bio bolestan).",
+          "Zato pazi na značenje. Jis sakė, kad gyvena Kaune (Rekao je da živi u Kaunasu), s prezentom gyvena, znači da je ondje živio kad je to rekao. Jis sakė, kad gyveno Kaune znači da je ondje živio prije (Rekao je da je živio u Kaunasu). Isto je s vijestima: Per radiją pranešė, kad rytoj snigs (Na radiju su javili da će sutra padati snijeg), doslovno „da će sutra sniježiti“. Zamjenice i osobe mijenjaju se kao u hrvatskom: Aš nieko nežinau (Ništa ne znam) postaje Jis man atsakė, kad nieko nežino (Odgovorio mi je da ništa ne zna). Primijeti i dvostruku niječnicu nieko nežino, kao u hrvatskom ništa ne zna.",
+          "Upravni govor piše se iza dvotočke, u litavskim navodnicima, dolje na početku i gore na kraju, jednako kao hrvatski „…“: Mokytoja pasakė: „Egzaminas bus sunkus.“ Prenesene zapovijedi imaju kad s kondicionalom (Pasakyk jam, kad paskambintų, Reci mu da nazove), što je u lekciji o željama; prenesena pitanja imaju ar i upitne riječi i imaju svoju lekciju."
+        ],
+        "examples": [
+          {
+            "id": "b1-reported-1",
+            "text": "Jonas sakė, kad serga.",
+            "translation": "Jonas je rekao da je bolestan.",
+            "focus": "serga",
+            "distractors": [
+              "sirgti",
+              "sergančio",
+              "sergant"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-2",
+            "text": "Ji parašė, kad atvažiuos rytoj.",
+            "translation": "Napisala je da će doći sutra.",
+            "focus": "atvažiuos",
+            "distractors": [
+              "atvažiuoti",
+              "atvažiavo",
+              "atvažiuodama"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-3",
+            "text": "Mokytoja pasakė, kad egzaminas bus sunkus.",
+            "translation": "Učiteljica je rekla da će ispit biti težak.",
+            "focus": "bus",
+            "distractors": [
+              "būsiu",
+              "būti",
+              "būsime"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-4",
+            "text": "Jis man atsakė, kad nieko nežino.",
+            "translation": "Odgovorio mi je da ništa ne zna.",
+            "focus": "nežino",
+            "distractors": [
+              "žino",
+              "nežinoti",
+              "nežinodamas"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-5",
+            "text": "Per radiją pranešė, kad rytoj snigs.",
+            "translation": "Na radiju su javili da će sutra padati snijeg.",
+            "focus": "snigs",
+            "distractors": [
+              "snigo",
+              "sningant",
+              "snigti"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-6",
+            "text": "Jis pasakė, jog vėluos dešimt minučių.",
+            "translation": "Rekao je da će kasniti deset minuta.",
+            "focus": "vėluos",
+            "distractors": [
+              "vėluodamas",
+              "vėluoti",
+              "vėluojant"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-7",
+            "text": "Jis sakė, kad gyvena Kaune.",
+            "translation": "Rekao je da živi u Kaunasu.",
+            "focus": "gyvena",
+            "distractors": [
+              "gyventi",
+              "gyvenant",
+              "gyvendamas"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "kad",
+          "jog"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "Neizravna pitanja: ar, kas, kur",
+      "lesson": {
+        "id": "b1-indirect-questions",
+        "level": "b1",
+        "title": "Neizravna pitanja: ar, kas, kur",
+        "summary": "Neizravno pitanje s odgovorom da ili ne počinje s ar (je li, hoće li), nikad s jei. Ostala neizravna pitanja zadržavaju upitnu riječ: kas, ką, kur, kada, kiek. Red riječi i vrijeme ostaju kao u običnoj rečenici, a ispred stoji zarez.",
+        "pattern": [
+          "Nežinau, ar jis ateis.",
+          "Paklausk, kur jis gyvena. Ar žinai, kiek kainuoja bilietas?",
+          "s infinitivom: Nežinau, ką jam padovanoti."
+        ],
+        "body": [
+          "Neizravno pitanje je pitanje unutar druge rečenice: „Ne znam hoće li doći“, „Pitaj gdje živi“. U litavskom pitanje s odgovorom da ili ne postaje rečenica s ar, istom riječju kojom počinje i izravno pitanje: Ar jis ateis? (Hoće li doći?) postaje Nežinau, ar jis ateis (Ne znam hoće li doći). Ar ima ulogu hrvatske čestice li, samo što stoji na početku rečenice. Jei (ako) ovdje nikad ne dolazi: jei služi samo za uvjete. Česti glagoli ispred neizravnog pitanja su žinoti (znati), klausti i paklausti (pitati), nesuprasti (ne razumjeti), pasakyti (reći), įdomu (pitam se, doslovno „zanimljivo je“).",
+          "Ostala pitanja zadržavaju svoju upitnu riječ: kas (tko, što), kur (gdje), kada (kada), kodėl (zašto), kaip (kako), kiek (koliko), kuris (koji). Paklausk, kur jis gyvena (Pitaj gdje živi). Jis paklausė, kada prasideda filmas (Pitao je kada počinje film). Za „kada“ u pitanju koristi kada, a ne kai: kai je „kad“ vremenskih rečenica (Kai grįšiu, paskambinsiu, Kad se vratim, nazvat ću). Hrvatski u oba slučaja može reći kad ili kada; litavski u vremenskoj rečenici ima kai (ili kada), a u pitanju samo kada. Kas mijenja padež prema svojoj rečenici, kao hrvatsko tko i što: Nesuprantu, ką tu nori pasakyti (Ne razumijem što hoćeš reći), s akuzativom ką kao objektom glagola pasakyti (reći).",
+          "Tri stvari su iste kao u hrvatskom, pa ti neće biti teške. Vrijeme se ne pomiče: Jis paklausė, kada prasideda filmas znači „Pitao je kada počinje film“, s prezentom prasideda, kao u lekciji o neupravnom govoru. Red riječi isti je kao u izravnom pitanju ili izjavi, pa ništa ne treba premještati. I iza upitne riječi može izravno doći infinitiv: Nežinau, ką jam padovanoti (Ne znam što da mu poklonim), Nežinau, kur eiti (Ne znam kamo ići).",
+          "U litavskom zarez uvijek odvaja neizravno pitanje od glavne rečenice, i ondje gdje ga hrvatski ne piše: Ne znam hoće li doći, ali Nežinau, ar jis ateis. Rečenica završava točkom, osim kad je i glavna rečenica pitanje: Ar žinai, kiek kainuoja bilietas? (Znaš li koliko košta karta?) Usporedi uvjet, gdje je jei ispravan: Jei jis paskambins, pasakyk, kad manęs nėra (Ako nazove, reci da nisam tu)."
+        ],
+        "examples": [
+          {
+            "id": "b1-indirect-questions-1",
+            "text": "Nežinau, ar jis ateis.",
+            "translation": "Ne znam hoće li doći.",
+            "focus": "ar",
+            "distractors": [
+              "jei",
+              "jeigu",
+              "kai"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-2",
+            "text": "Paklausk, kur jis gyvena.",
+            "translation": "Pitaj gdje živi.",
+            "focus": "kur",
+            "distractors": [
+              "kas",
+              "ką",
+              "kuris"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-3",
+            "text": "Ar žinai, kiek kainuoja bilietas?",
+            "translation": "Znaš li koliko košta karta?",
+            "focus": "kiek",
+            "distractors": [
+              "kaip",
+              "kas",
+              "kurį"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-4",
+            "text": "Nesuprantu, ką tu nori pasakyti.",
+            "translation": "Ne razumijem što hoćeš reći.",
+            "focus": "ką",
+            "distractors": [
+              "kas",
+              "kieno",
+              "kuo"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-5",
+            "text": "Jis paklausė, kada prasideda filmas.",
+            "translation": "Pitao je kada počinje film.",
+            "focus": "kada",
+            "distractors": [
+              "kai",
+              "ką",
+              "kas"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-6",
+            "text": "Nežinau, ką jam padovanoti.",
+            "translation": "Ne znam što da mu poklonim.",
+            "focus": "ką",
+            "distractors": [
+              "kas",
+              "kam",
+              "kuo"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indirect-questions-7",
+            "text": "Jei jis paskambins, pasakyk, kad manęs nėra.",
+            "translation": "Ako nazove, reci da nisam tu.",
+            "focus": "Jei",
+            "distractors": [
+              "Ar",
+              "Kur",
+              "Kas"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ar"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "Određeni pridjevi: naujasis, baltoji",
+      "lesson": {
+        "id": "b1-definite-adj",
+        "level": "b1",
+        "title": "Određeni pridjevi: naujasis, baltoji",
+        "summary": "Pridjevi imaju dugi, određeni oblik, sličan hrvatskom određenom vidu pridjeva (nov, novi): naujas → naujasis, nauja → naujoji. Izdvaja poznatu stvar ili imenuje stalnu vrstu ili ime: Naujieji metai (Nova godina), baltasis vynas (bijelo vino), juodoji duona (crni kruh).",
+        "pattern": [
+          "naujas → naujasis, nauja → naujoji; množina naujieji, naujosios",
+          "imena i vrste: Naujieji metai, baltasis vynas, Didžioji Britanija",
+          "iza būti, kad kažeš kakvo je nešto, obični oblik: Namas senas."
+        ],
+        "body": [
+          "Litavski nema član, kao ni hrvatski, ali pridjevi imaju drugi, duži niz oblika, koji se zove određeni ili zamjenički, jer je na nastavak srasla stara zamjenica. Hrvatskom govorniku to je poznato: i hrvatski ima neodređeni i određeni vid pridjeva (nov stan, novi stan), nastao na isti način. Razlika je u tome što se u hrvatskom to vidi uglavnom u muškom i srednjem rodu (nov, novi; nova sela, novog sela), a litavski dugi oblik ima u svim rodovima i padežima. U nominativu naujas (nov) postaje naujasis, nauja postaje naujoji, a u množini naujieji i naujosios. Geras (dobar) daje gerasis i geroji; gražus (lijep) daje gražusis i gražioji. Dugi se oblici sklanjaju kroz sve padeže, a mijenja se i zamjenički dio: naujojo, naujajam, naująjį, naujuoju, naujajame u muškom rodu, naujosios, naujajai, naująją, naująja, naujojoje u ženskom; Naujųjų metų je genitiv množine.",
+          "Obični oblik je uobičajen: Nusipirkau naują telefoną (Kupio sam nov telefon). Određeni oblik imenuje stalnu vrstu ili kategoriju, često u ustaljenim izrazima: baltasis vynas (bijelo vino, kao vrsta vina), juodoji duona (crni raženi kruh, litavska vrsta), Naujieji metai (Nova godina, blagdan). Dio je mnogih imena: Didžioji Britanija (Velika Britanija), Juodoji jūra (Crno more), knjiga Mažasis princas (Mali princ). U tim imenima dugi oblik nije izboran: Laimingų Naujųjų metų! (Sretna Nova godina!) traži genitiv množine od naujieji. Primijeti da metai (godina) u litavskom ima samo množinu i da je čestitka u genitivu, a hrvatska u nominativu (Sretna Nova godina!).",
+          "Određeni oblik upućuje i na određenu stvar koju oba govornika poznaju, često da je izdvoji od drugih, slično hrvatskom „onaj plavi“: Kurią suknelę pirksi, mėlynąją ar raudonąją? (Koju ćeš haljinu kupiti, plavu ili crvenu?) Ovdje pridjevi stoje sami, a imenica se podrazumijeva. Isto je sa skupinama ljudi: jaunieji (mladi; i mladenci). Redni brojevi imaju dugi oblik u datumima i naslovima: pirmasis (prvi), gruodžio dvidešimt trečioji (dvadeset treći prosinca).",
+          "Dvije granice. Iza būti (biti), kad kažeš kakvo je nešto, koristi se samo obični oblik: Šis namas labai senas (Ova je kuća vrlo stara), nikad senasis. To je kao u hrvatskom „Grad je star“, a ne „Grad je stari“. I ne koristi dugi oblik prečesto: većinom litavski ima obični pridjev, a dugi oblik dodaje ideju stalne vrste ili poznatog izdvajanja. Pazi osobito zato što u svakodnevnom hrvatskom oblik novi, dobri često stoji i za stvar koja se tek spominje (Kupio sam novi telefon); litavski tu ima samo obični oblik: Nusipirkau naują telefoną."
+        ],
+        "examples": [
+          {
+            "id": "b1-definite-adj-1",
+            "text": "Laimingų Naujųjų metų!",
+            "translation": "Sretna Nova godina!",
+            "focus": "Naujųjų",
+            "distractors": [
+              "Naujajam",
+              "Naujieji",
+              "Naujuosius"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-definite-adj-2",
+            "text": "Prie žuvies tinka baltasis vynas.",
+            "translation": "Uz ribu dobro ide bijelo vino.",
+            "focus": "baltasis",
+            "distractors": [
+              "baltoji",
+              "baltojo",
+              "baltieji"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-definite-adj-3",
+            "text": "Lietuviai labai mėgsta juodąją duoną.",
+            "translation": "Litavci jako vole crni raženi kruh.",
+            "focus": "juodąją",
+            "distractors": [
+              "juodoji",
+              "juodąjį",
+              "juodosios"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-definite-adj-4",
+            "text": "Mano sesuo gyvena Didžiojoje Britanijoje.",
+            "translation": "Moja sestra živi u Velikoj Britaniji.",
+            "focus": "Didžiojoje",
+            "distractors": [
+              "Didžioji",
+              "Didžiąją",
+              "Didelėje"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-definite-adj-5",
+            "text": "Ar jau skaitei „Mažąjį princą“?",
+            "translation": "Jesi li već pročitao „Malog princa“?",
+            "focus": "Mažąjį",
+            "distractors": [
+              "Mažasis",
+              "Mažąją",
+              "Mažojo"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-definite-adj-6",
+            "text": "Kurią suknelę pirksi, mėlynąją ar raudonąją?",
+            "translation": "Koju ćeš haljinu kupiti, plavu ili crvenu?",
+            "focus": "raudonąją",
+            "distractors": [
+              "raudonąjį",
+              "raudonoji",
+              "raudonosios"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-definite-adj-7",
+            "text": "Šis namas labai senas.",
+            "translation": "Ova je kuća vrlo stara.",
+            "focus": "senas",
+            "distractors": [
+              "senasis",
+              "senoji",
+              "seno"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Aktivni participi: dirbantis, dirbęs",
+      "lesson": {
+        "id": "b1-active-participles",
+        "level": "b1",
+        "title": "Aktivni participi: dirbantis, dirbęs",
+        "summary": "Aktivni participi opisuju osobu ili stvar po onome što radi ili je učinila: dirbantis žmogus (čovjek koji radi), pavargusi mama (umorna mama). Sadašnji na -antis, -intis; prošli na -ęs, -usi. Slažu se kao pridjevi.",
+        "pattern": [
+          "sadašnji, od 3. lica prezenta: dirba → dirbantis, dirbanti; tiki → tikintis",
+          "prošli, od 3. lica prošlog vremena: dirbo → dirbęs, dirbusi; skaitė → skaitęs, skaičiusi",
+          "Studentai, gyvenantys bendrabutyje, moka mažiau."
+        ],
+        "body": [
+          "Aktivni particip je glagol koji se koristi kao pridjev: „čovjek koji radi“, „umorna žena“ (ona koja se umorila). Hrvatski u takvim slučajevima obično ima rečenicu s koji, a litavski participe koristi mnogo više, osobito u pisanom jeziku, pa je na ovoj razini glavni cilj prepoznati ih. Sadašnji particip gradi se od trećeg lica prezenta. Glagoli kojima treće lice završava na -a ili -o dobivaju -antis (muški rod) i -anti (ženski rod): dirba (radi) → dirbantis, dirbanti; skaito (čita) → skaitantis, skaitanti; gyvena (živi) → gyvenantis. Glagoli na -i dobivaju -intis, -inti: tiki (vjeruje) → tikintis, myli (voli) → mylintis. Množina je dirbantys (m.) i dirbančios (ž.). Sadašnji particip podsjeća na hrvatski glagolski prilog sadašnji (radeći), ali se, za razliku od njega, sklanja i slaže s imenicom. Hrvatski od tog oblika ima samo ograničen broj pridjeva (leteći tanjur, vodeći igrač, tekuća voda), a litavski ga može napraviti od svakog glagola.",
+          "Prošli aktivni particip gradi se od trećeg lica prošlog vremena: dirbo (radio je) → dirbęs (m.), dirbusi (ž.); množina dirbę, dirbusios. Prošlo vrijeme na -ė u ženskom rodu ima umekšan suglasnik: skaitė (čitao je) → skaitęs, skaičiusi; prošlo vrijeme na -o nema takve promjene: laimėjo (pobijedio je) → laimėjęs, laimėjusi. Pavargęs, pavargusi (umoran, umorna) dolazi od pavargo (umorio se) i koristi se kao običan pridjev. Slično rade neki hrvatski glagolski pridjevi radni: ostarjeli otac, uvelo cvijeće, pristigli gosti. Ti se oblici slažu sa svojom imenicom u rodu, broju i padežu, kao pridjevi: Pažįstu merginą, dirbančią bibliotekoje (Poznajem djevojku koja radi u knjižnici), s akuzativom dirbančią iza akuzativa merginą.",
+          "Particip može stajati ispred imenice, Dirbantis žmogus neturi daug laisvo laiko (Čovjek koji radi nema mnogo slobodnog vremena), ili iza nje sa svojim riječima, odvojen zarezima, gdje hrvatski ima odnosnu rečenicu: Studentai, gyvenantys bendrabutyje, moka mažiau (Studenti koji žive u studentskom domu plaćaju manje). Participna skupina znači isto što i rečenica s kuris (koji): studentai, kurie gyvena bendrabutyje. U govoru je češća rečenica s kuris, u pisanom jeziku particip. Povratni glagoli umeću be- i -si-: besimokantys studentai (studenti koji uče).",
+          "Prošli aktivni particip gradi i složena vremena s būti (biti), najčešće perfekt, koji kaže da se nešto dogodilo bilo kad: Ar esi buvęs Lietuvoje? (Jesi li ikad bio u Litvi?) pitaš muškarca; ženu pitaš Ar esi buvusi Lietuvoje? To ti je poznato: i hrvatski perfekt gradi se od biti i pridjeva koji se mijenja po rodu (jesi li bio, jesi li bila). Isti se participi javljaju u prošlom nestvarnom uvjetu (būčiau atėjęs) i u prenesenom načinu, koji imaju svoje lekcije."
+        ],
+        "examples": [
+          {
+            "id": "b1-active-participles-1",
+            "text": "Dirbantis žmogus neturi daug laisvo laiko.",
+            "translation": "Čovjek koji radi nema mnogo slobodnog vremena.",
+            "focus": "Dirbantis",
+            "distractors": [
+              "Dirbanti",
+              "Dirbančio",
+              "Dirbantys"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-active-participles-2",
+            "text": "Studentai, gyvenantys bendrabutyje, moka mažiau.",
+            "translation": "Studenti koji žive u studentskom domu plaćaju manje.",
+            "focus": "gyvenantys",
+            "distractors": [
+              "gyvenantis",
+              "gyvenančios",
+              "gyvena"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-active-participles-3",
+            "text": "Pažįstu merginą, dirbančią bibliotekoje.",
+            "translation": "Poznajem djevojku koja radi u knjižnici.",
+            "focus": "dirbančią",
+            "distractors": [
+              "dirbanti",
+              "dirbantį",
+              "dirbančios"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-active-participles-4",
+            "text": "Ar esi buvęs Lietuvoje?",
+            "translation": "Jesi li ikad bio u Litvi?",
+            "focus": "buvęs",
+            "distractors": [
+              "buvo",
+              "būti",
+              "buvę"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-active-participles-5",
+            "text": "Pavargusi mama atsisėdo ant suolo.",
+            "translation": "Umorna mama sjela je na klupu.",
+            "focus": "Pavargusi",
+            "distractors": [
+              "Pavargęs",
+              "Pavargusios",
+              "Pavargusią"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-active-participles-6",
+            "text": "Laimėjusi komanda gavo taurę.",
+            "translation": "Pobjednička momčad dobila je pehar.",
+            "focus": "Laimėjusi",
+            "distractors": [
+              "Laimėjęs",
+              "Laimėjusią",
+              "Laimėjusios"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-active-participles-7",
+            "text": "Mačiau mergaitę, skaitančią knygą.",
+            "translation": "Vidio sam djevojčicu koja čita knjigu.",
+            "focus": "skaitančią",
+            "distractors": [
+              "skaitinčią",
+              "skaitanti",
+              "skaitantį"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-active-participles-8",
+            "text": "Jis yra tikintis žmogus.",
+            "translation": "On je vjernik.",
+            "focus": "tikintis",
+            "distractors": [
+              "tikantis",
+              "tikėjęs",
+              "tikinti"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "Pasivni participi: daromas, padarytas",
+      "lesson": {
+        "id": "b1-passive-participles",
+        "level": "b1",
+        "title": "Pasivni participi: daromas, padarytas",
+        "summary": "Pasivni participi opisuju što se nečemu radi. Sadašnji na -mas, -ma (od 3. lica: daro → daromas) znači da se nešto radi ili da se može raditi; prošli na -tas, -ta (od infinitiva: padaryti → padarytas) znači učinjen, kao hrvatski glagolski pridjev trpni (napravljen).",
+        "pattern": [
+          "sadašnji: daro → daromas, daroma; myli → mylimas",
+          "prošli: padaryti → padarytas, padaryta; virti → virtas",
+          "Parduodamas namas. Virtos bulvės. Pamesta piniginė."
+        ],
+        "body": [
+          "Pasivni participi su pridjevi napravljeni od glagola koji kažu što se radi s nekom stvari. Sadašnji pasivni particip nastaje od trećeg lica prezenta i -mas (m.) ili -ma (ž.): daro (radi) → daromas, daroma; parduoda (prodaje) → parduodamas; skaito (čita) → skaitomas. Glagoli na -i dobivaju -imas: myli (voli) → mylimas. Znači da se nešto radi upravo sada ili redovito. Hrvatski takav oblik nema, pa ga obično prevodiš sa se ili odnosnom rečenicom: Parduodamas namas su sodu (Prodaje se kuća s vrtom, doslovno „kuća koja se prodaje“), na bezbrojnim natpisima i oglasima. Šis tiltas dar statomas (Ovaj se most još gradi).",
+          "Često znači i „koji se može“ ili „koji ljudi rade“, kao hrvatski pridjevi na -iv ili -en: valgomas (jestiv, od valgo, jede): Ar šie grybai valgomi? (Jesu li ove gljive jestive?); mėgstamas (omiljen, voljen, od mėgsta, voli): Tai labai mėgstamas lietuvių patiekalas (To je vrlo omiljeno litavsko jelo); mylimas (voljen, najdraži; usporedi hrvatsko mio, mili): mano mylimas mokytojas (moj najdraži učitelj).",
+          "Prošli pasivni particip nastaje od infinitiva: -ti se zamijeni s -tas (m.) i -ta (ž.). Padaryti (učiniti, napraviti) → padarytas, padaryta; parašyti (napisati) → parašytas; virti (kuhati; usporedi hrvatsko vreti) → virtas; pamesti (izgubiti) → pamestas. Odgovara hrvatskom glagolskom pridjevu trpnom (napravljen, napisan, kuhan) i znači da je radnja završena: virtos bulvės (kuhani krumpir), pamesta piniginė (izgubljeni novčanik), ranka rašytas laiškas (rukom pisano pismo). Pazi na muški rod množine: završava na -ti, pa izgleda točno kao infinitiv: parašyti laiškai (napisana pisma).",
+          "Oba se participa slažu s imenicom u rodu, broju i padežu kao obični pridjevi na -as i -a: Radau gatvėje pamestą piniginę (Našao sam na ulici izgubljeni novčanik), s akuzativom pamestą. Pietums valgėme virtas bulves (Za ručak smo jeli kuhani krumpir). S būti (biti) tvore pasiv, a bez ikakvog subjekta srednji oblici na -ma i -ta tvore bezlične rečenice; i jedno i drugo ima svoju lekciju."
+        ],
+        "examples": [
+          {
+            "id": "b1-passive-participles-1",
+            "text": "Parduodamas namas su sodu.",
+            "translation": "Prodaje se kuća s vrtom.",
+            "focus": "Parduodamas",
+            "distractors": [
+              "Parduodama",
+              "Parduodantis",
+              "Parduodami"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-participles-2",
+            "text": "Radau gatvėje pamestą piniginę.",
+            "translation": "Našao sam na ulici izgubljeni novčanik.",
+            "focus": "pamestą",
+            "distractors": [
+              "pamesta",
+              "pamestas",
+              "pamestos"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-participles-3",
+            "text": "Tai labai mėgstamas lietuvių patiekalas.",
+            "translation": "To je vrlo omiljeno litavsko jelo.",
+            "focus": "mėgstamas",
+            "distractors": [
+              "mėgstama",
+              "mėgstantis",
+              "mėgstamą"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-participles-4",
+            "text": "Ar šie grybai valgomi?",
+            "translation": "Jesu li ove gljive jestive?",
+            "focus": "valgomi",
+            "distractors": [
+              "valgomas",
+              "valgomos",
+              "valgantys"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-participles-5",
+            "text": "Pietums valgėme virtas bulves su grietine.",
+            "translation": "Za ručak smo jeli kuhani krumpir s kiselim vrhnjem.",
+            "focus": "virtas",
+            "distractors": [
+              "virtos",
+              "virtus",
+              "virti"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-participles-6",
+            "text": "Šis tiltas dar statomas.",
+            "translation": "Ovaj se most još gradi.",
+            "focus": "statomas",
+            "distractors": [
+              "statoma",
+              "statantis",
+              "statomi"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-participles-7",
+            "text": "Jis buvo visų mylimas mokytojas.",
+            "translation": "Bio je učitelj kojeg su svi voljeli.",
+            "focus": "mylimas",
+            "distractors": [
+              "mylamas",
+              "mylintis",
+              "mylima"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "Pasiv: yra parašytas",
+      "lesson": {
+        "id": "b1-passive",
+        "level": "b1",
+        "title": "Pasiv: yra parašytas",
+        "summary": "Pasiv se gradi od būti (biti) i pasivnog participa koji se slaže sa subjektom: Laiškas parašytas, knyga parašyta. Vršitelj radnje stoji u genitivu, bez prijedloga: Knyga parašyta žinomo rašytojo.",
+        "pattern": [
+          "būti + prošli pasivni particip: Tiltas buvo pastatytas. Parduotuvė bus uždaryta.",
+          "vršitelj u genitivu: Knyga parašyta žinomo rašytojo.",
+          "radnja u tijeku: Kelias yra remontuojamas."
+        ],
+        "body": [
+          "Pasiv se gradi od būti (biti) i pasivnog participa, koji se slaže sa subjektom u rodu i broju, isto kao hrvatski pasiv s glagolskim pridjevom trpnim: Laiškas parašytas (Pismo je napisano), Knyga parašyta (Knjiga je napisana), Laiškai parašyti, Knygos parašytos. Vrijeme nosi būti: Tiltas buvo pastatytas prieš šimtą metų (Most je izgrađen prije sto godina), Parduotuvė bus uždaryta iki pirmadienio (Trgovina će biti zatvorena do ponedjeljka). U prezentu se yra (je) obično izostavlja, osobito u vijestima i na natpisima: Visi bilietai jau parduoti (Sve su karte već prodane). Hrvatski tu glagol biti izostavlja samo u novinskim naslovima (Sve karte prodane).",
+          "Osoba koja vrši radnju, vršitelj, stoji u genitivu, bez ikakvog prijedloga. Gdje bi hrvatski pasiv imao prijedlog od (knjiga napisana od poznatog pisca), što u hrvatskom ionako zvuči nespretno, litavski stavlja samo genitiv žinomo rašytojo: Ši knyga parašyta žinomo rašytojo (Ovu je knjigu napisao poznati pisac). Šis paveikslas buvo nutapytas mano senelio (Ovu je sliku naslikao moj djed). Vršitelj u genitivu često stoji odmah ispred participa, kao pridjev: žinomo rašytojo parašyta knyga (knjiga koju je napisao poznati pisac).",
+          "Prošli pasivni particip (-tas, -ta) pokazuje završenu radnju ili stanje koje je iz nje nastalo. Sadašnji pasivni particip (-mas, -ma) pokazuje radnju u tijeku ili ponavljanu radnju: Kelias dabar yra remontuojamas (Cesta se upravo popravlja). Usporedi Kelias jau suremontuotas (Cesta je već popravljena). Razlika je slična hrvatskoj razlici između „se popravlja“ i „je popravljena“. Sami participi imaju svoju lekciju; srednji oblici bez subjekta, kao u Čia nerūkoma (Ovdje se ne puši), imaju drugu.",
+          "U svakodnevnom govoru Litavci, kao i Hrvati, radije koriste aktiv: Šią knygą parašė žinomas rašytojas (Poznati pisac napisao je ovu knjigu), gdje je pisac subjekt u nominativu, a knjiga objekt u akuzativu. Pasiv je tipičan za vijesti, službene tekstove i opise te za rečenice u kojima je vršitelj nepoznat ili nevažan: Laiškai jau išsiųsti (Pisma su već poslana)."
+        ],
+        "examples": [
+          {
+            "id": "b1-passive-1",
+            "text": "Ši knyga parašyta žinomo rašytojo.",
+            "translation": "Ovu je knjigu napisao poznati pisac.",
+            "focus": "žinomo rašytojo",
+            "distractors": [
+              "žinomas rašytojas",
+              "žinomame rašytojuje",
+              "žinomą rašytoją"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-2",
+            "text": "Laiškai jau išsiųsti.",
+            "translation": "Pisma su već poslana.",
+            "focus": "išsiųsti",
+            "distractors": [
+              "išsiųstas",
+              "išsiųstos",
+              "išsiuntė"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-3",
+            "text": "Parduotuvė bus uždaryta iki pirmadienio.",
+            "translation": "Trgovina će biti zatvorena do ponedjeljka.",
+            "focus": "uždaryta",
+            "distractors": [
+              "uždarytas",
+              "uždaryti",
+              "uždariusi"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-4",
+            "text": "Tiltas buvo pastatytas prieš šimtą metų.",
+            "translation": "Most je izgrađen prije sto godina.",
+            "focus": "pastatytas",
+            "distractors": [
+              "pastatyta",
+              "pastatęs",
+              "pastatytą"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-5",
+            "text": "Visi bilietai jau parduoti.",
+            "translation": "Sve su karte već prodane.",
+            "focus": "parduoti",
+            "distractors": [
+              "parduota",
+              "parduotos",
+              "pardavė"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-6",
+            "text": "Šis paveikslas buvo nutapytas mano senelio.",
+            "translation": "Ovu je sliku naslikao moj djed.",
+            "focus": "nutapytas",
+            "distractors": [
+              "nutapyta",
+              "nutapęs",
+              "nutapytos"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-7",
+            "text": "Kelias dabar yra remontuojamas.",
+            "translation": "Cesta se upravo popravlja.",
+            "focus": "remontuojamas",
+            "distractors": [
+              "remontuojama",
+              "remontuojantis",
+              "remontuoti"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-passive-8",
+            "text": "Šią knygą parašė žinomas rašytojas.",
+            "translation": "Poznati pisac napisao je ovu knjigu.",
+            "focus": "žinomas rašytojas",
+            "distractors": [
+              "žinomo rašytojo",
+              "žinomą rašytoją",
+              "žinomame rašytojuje"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "Srednji oblik participa: Čia nerūkoma, Kalbama, kad...",
+      "lesson": {
+        "id": "b1-impersonal-passive",
+        "level": "b1",
+        "title": "Srednji oblik participa: Čia nerūkoma, Kalbama, kad...",
+        "summary": "Bez subjekta pasivni participi dobivaju srednji oblik na -ma, -ta i tvore bezlične rečenice: Čia nerūkoma (Ovdje se ne puši), Kalbama, kad... (Priča se da...), Buvo nuspręsta (Odlučeno je).",
+        "pattern": [
+          "sadašnji -ma: Čia nerūkoma. Kalbama, kad... Kaip tai daroma?",
+          "prošli -ta: Buvo nuspręsta. Apie tai daug rašyta.",
+          "sa subjektom particip se slaže: Kur parduodami bilietai?"
+        ],
+        "body": [
+          "Pasivni participi imaju srednji oblik koji se koristi kad subjekta uopće nema. Litavski nema imenica srednjeg roda, ali pridjevi i participi imaju taj oblik. Izgleda kao nominativ ženskog roda: sadašnji -ma, prošli -ta. Takva rečenica kaže da se nešto radi, a ne kaže tko, kao hrvatske bezlične rečenice sa se. Čia nerūkoma (Ovdje se ne puši), od rūkyti (pušiti). Prašoma neliesti eksponatų (Molimo da ne dirate izloške, doslovno „moli se“). Tipične su za natpise, obavijesti i najave.",
+          "Kalbama, kad... (Priča se da..., govori se da...) prenosi glasine: Kalbama, kad jis išvažiuoja į Ameriką (Priča se da se seli u Ameriku). Srednjim oblikom prošlog participa, često s buvo (bilo je), javljaš odluke i događaje, gotovo isto kao hrvatskim srednjim rodom glagolskog pridjeva trpnog (odlučeno je, pisano je): Buvo nuspręsta mokyklą uždaryti (Odlučeno je da se škola zatvori), od nuspręsti (odlučiti). Apie tai jau daug rašyta (O tome je već mnogo pisano). Može čak opisivati aktivnosti općenito: Vakarėlyje buvo daug šokta ir dainuota (Na zabavi se mnogo plesalo i pjevalo).",
+          "Srednji oblik koristi se i sa zamjenicama kao tai (to) i viskas (sve): Kaip tai daroma? (Kako se to radi?) Viskas padaryta (Sve je napravljeno). Ali kad je subjekt prava imenica, particip se slaže s njom, kao u pasivu: Kur parduodami bilietai į koncertą? (Gdje se prodaju karte za koncert?), s muškim rodom množine parduodami. S imenicom ženskog roda razlika se ne vidi, jer srednji i ženski oblik izgledaju jednako: u Kur parduodama duona? (Gdje se prodaje kruh?) oblik parduodama slaže se s duona (kruh), imenicom ženskog roda.",
+          "Srednji oblici participa u litavskom su česti, osobito u vijestima. Vršitelj se može dodati u genitivu, kao u pasivu: Čia vaikų žaista (Ovdje su se igrala djeca), što izriče zaključak iz tragova koji su ostali. U svakodnevnom govoru jednako je dobar aktiv s neodređenim „oni“: Sako, kad... (Kažu da...)."
+        ],
+        "examples": [
+          {
+            "id": "b1-impersonal-passive-1",
+            "text": "Čia nerūkoma.",
+            "translation": "Ovdje se ne puši.",
+            "focus": "nerūkoma",
+            "distractors": [
+              "nerūkomą",
+              "nerūkomo",
+              "nerūkantis"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-impersonal-passive-2",
+            "text": "Kalbama, kad jis išvažiuoja į Ameriką.",
+            "translation": "Priča se da se seli u Ameriku.",
+            "focus": "Kalbama",
+            "distractors": [
+              "Kalbamas",
+              "Kalbantis",
+              "Kalbami"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-impersonal-passive-3",
+            "text": "Buvo nuspręsta mokyklą uždaryti.",
+            "translation": "Odlučeno je da se škola zatvori.",
+            "focus": "nuspręsta",
+            "distractors": [
+              "nuspręstas",
+              "nuspręsti",
+              "nusprendė"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-impersonal-passive-4",
+            "text": "Kaip tai daroma?",
+            "translation": "Kako se to radi?",
+            "focus": "daroma",
+            "distractors": [
+              "daromas",
+              "daromi",
+              "darantis"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-impersonal-passive-5",
+            "text": "Vakarėlyje buvo daug šokta ir dainuota.",
+            "translation": "Na zabavi se mnogo plesalo i pjevalo.",
+            "focus": "šokta",
+            "distractors": [
+              "šoktas",
+              "šokti",
+              "šoko"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-impersonal-passive-6",
+            "text": "Apie tai jau daug rašyta.",
+            "translation": "O tome je već mnogo pisano.",
+            "focus": "rašyta",
+            "distractors": [
+              "rašytas",
+              "rašyti",
+              "rašytos"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-impersonal-passive-7",
+            "text": "Prašoma neliesti eksponatų.",
+            "translation": "Molimo da ne dirate izloške.",
+            "focus": "Prašoma",
+            "distractors": [
+              "Prašomą",
+              "Prašantis",
+              "Prašomo"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-impersonal-passive-8",
+            "text": "Kur parduodami bilietai į koncertą?",
+            "translation": "Gdje se prodaju karte za koncert?",
+            "focus": "parduodami",
+            "distractors": [
+              "parduodama",
+              "parduodamas",
+              "parduodamos"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "Dok i kad: eidamas i saulei tekant",
+      "lesson": {
+        "id": "b1-padalyvis",
+        "level": "b1",
+        "title": "Dok i kad: eidamas i saulei tekant",
+        "summary": "Eidamas (idući) koristi se kad je vršitelj isti kao subjekt glavnog glagola i slaže se s njim. Tekant, grįžus koriste se kad je vršitelj drugi, a taj vršitelj stoji u dativu: saulei tekant (dok sunce izlazi).",
+        "pattern": [
+          "isti subjekt: Eidamas namo, Petras sutiko draugą. Mama dainuodama gamino.",
+          "drugi subjekt u dativu: Saulei tekant... Man grįžus namo...",
+          "sadašnji -ant, -int (teka → tekant); prošli -us (grįžo → grįžus)"
+        ],
+        "body": [
+          "Litavski ima dva kratka oblika za „dok radi“ i „kad, nakon što je učinio“, a izbor ovisi o tome tko vrši radnju. Kad je vršitelj isti kao subjekt glavnog glagola, koristi se pusdalyvis (poluparticip), koji nastaje od infinitiva s -damas (m.), -dama (ž.), -dami, -damos (množina): eiti (ići, hodati) → eidamas, dainuoti (pjevati) → dainuodama, skaityti (čitati) → skaitydamas. To je kao hrvatski glagolski prilog sadašnji (idući, pjevajući), koji također traži isti subjekt, ali se litavski oblik, za razliku od hrvatskog, slaže sa subjektom u rodu i broju: Eidamas namo, Petras sutiko draugą (Idući kući, Petras je sreo prijatelja); Mama gamino vakarienę dainuodama (Mama je pjevajući kuhala večeru). Uvijek znači istodobnost.",
+          "Kad radnju vrši netko drugi, koristi se padalyvis, a njegov vršitelj stoji u dativu. Hrvatski takav oblik nema i tu koristi zavisnu rečenicu s dok ili kad; ako si učio latinski, to je vrlo slično ablativu apsolutnom. Sadašnji padalyvis nastaje od trećeg lica prezenta: glagoli na -a i -o dobivaju -ant, glagoli na -i dobivaju -int: teka (izlazi, teče) → tekant, skaito → skaitant, tiki → tikint. Saulei tekant, mes jau buvome kelyje (Dok je sunce izlazilo, već smo bili na putu), sa saulei, dativom od saulė (sunce). Glagoli za vremenske prilike (kiša, snijeg) ne trebaju vršitelja: Lyjant geriau likti namie (Kad pada kiša, bolje je ostati kod kuće).",
+          "Prošli padalyvis, od trećeg lica prošlog vremena s -us, znači „nakon što se nešto dogodilo, kad se dogodilo“: grįžo (vratio se) → grįžus, pasibaigė (završilo je) → pasibaigus. Man grįžus namo, vaikai jau miegojo (Kad sam se vratio kući, djeca su već spavala): man je dativ od aš (ja), jer glavna rečenica ima drugi subjekt, vaikai (djeca). Pasibaigus pamokai, visi išėjo į kiemą (Kad je sat završio, svi su izašli u dvorište). Padalyvis dolazi i iza glagola gledanja i slušanja: Mačiau jį ateinant (Vidio sam ga kako dolazi).",
+          "Nekoliko ustaljenih izraza ima padalyvis bez ikakvog vršitelja, kao hrvatsko „iskreno govoreći“: atvirai kalbant (iskreno govoreći), kitaip tariant (drugim riječima). Ta dva oblika ne miješaj: Einant namo u rečenici u kojoj je Petras subjekt glavnog glagola česta je pogreška; Petras je sam hodao, pa mora biti eidamas. Hrvatski govornik tu ima prednost, jer već zna da glagolski prilog traži isti subjekt: „Idući kući, počela je kiša“ pogrešno je i u hrvatskom. Litavski za takav slučaj ima padalyvis s dativom: Man einant namo, pradėjo lyti (Dok sam išao kući, počela je kiša). Takve se skupine često odvajaju zarezima, osobito kad su duge."
+        ],
+        "examples": [
+          {
+            "id": "b1-padalyvis-1",
+            "text": "Eidamas namo, Petras sutiko draugą.",
+            "translation": "Idući kući, Petras je sreo prijatelja.",
+            "focus": "Eidamas",
+            "distractors": [
+              "Eidama",
+              "Einant",
+              "Eidami"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-padalyvis-2",
+            "text": "Mama gamino vakarienę dainuodama.",
+            "translation": "Mama je pjevajući kuhala večeru.",
+            "focus": "dainuodama",
+            "distractors": [
+              "dainuodamas",
+              "dainuojant",
+              "dainuodami"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-padalyvis-3",
+            "text": "Saulei tekant, mes jau buvome kelyje.",
+            "translation": "Dok je sunce izlazilo, već smo bili na putu.",
+            "focus": "tekant",
+            "distractors": [
+              "tekėdama",
+              "teka",
+              "tekanti"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-padalyvis-4",
+            "text": "Lyjant geriau likti namie.",
+            "translation": "Kad pada kiša, bolje je ostati kod kuće.",
+            "focus": "Lyjant",
+            "distractors": [
+              "Lydamas",
+              "Lyja",
+              "Lijo"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-padalyvis-5",
+            "text": "Man grįžus namo, vaikai jau miegojo.",
+            "translation": "Kad sam se vratio kući, djeca su već spavala.",
+            "focus": "grįžus",
+            "distractors": [
+              "grįždamas",
+              "grįžau",
+              "grįžęs"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-padalyvis-6",
+            "text": "Pasibaigus pamokai, visi išėjo į kiemą.",
+            "translation": "Kad je sat završio, svi su izašli u dvorište.",
+            "focus": "Pasibaigus",
+            "distractors": [
+              "Pasibaigdama",
+              "Pasibaigė",
+              "Pasibaigusi"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-padalyvis-7",
+            "text": "Mačiau jį ateinant.",
+            "translation": "Vidio sam ga kako dolazi.",
+            "focus": "ateinant",
+            "distractors": [
+              "ateina",
+              "ateinančio",
+              "ateiti"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-padalyvis-8",
+            "text": "Atvirai kalbant, man tai nepatinka.",
+            "translation": "Iskreno govoreći, to mi se ne sviđa.",
+            "focus": "kalbant",
+            "distractors": [
+              "kalbantis",
+              "kalbanti",
+              "kalbantį"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "Preneseni način: jis esąs, jie dirbą (za prepoznavanje)",
+      "lesson": {
+        "id": "b1-reported-mood",
+        "level": "b1",
+        "title": "Preneseni način: jis esąs, jie dirbą (za prepoznavanje)",
+        "summary": "Kad govornik prenosi nešto za što ne jamči, litavski može glagol zamijeniti aktivnim participom: Pasak kaimynų, jis esąs turtingas (Prema riječima susjeda, navodno je bogat). Čest je u vijestima, pričama i starijim tekstovima; nauči ga prepoznati.",
+        "pattern": [
+          "sadašnji: jis esąs, ji esanti, jie dirbą; prošli: jis važiavęs, ji važiavusi",
+          "Pasak liudininkų, vairuotojas važiavęs per greitai.",
+          "kad jamčiš, indikativ: Žinau, kad jis yra turtingas."
+        ],
+        "body": [
+          "Litavski ima poseban način za „navodno, kaže se“, koji se zove preneseni ili neizravni način (netiesioginė nuosaka). Hrvatski takav glagolski način nema i služi se riječima kao navodno ili kažu da. Umjesto običnog glagola rečenica ima aktivni particip u nominativu, koji se slaže sa subjektom, bez pomoćnog glagola. Usporedi Jis yra turtingas (On je bogat), činjenicu koju govornik tvrdi, s Pasak kaimynų, jis esąs labai turtingas (Prema riječima susjeda, on je navodno vrlo bogat). Esąs je kratki sadašnji particip glagola būti (biti); pasak (prema riječima) traži genitiv. Te ćeš oblike susresti u vijestima, pravnim tekstovima, narodnim pričama i starijoj književnosti, rijetko u razgovoru, pa je ovdje cilj prepoznati ih.",
+          "Sadašnji oblici su sadašnji participi, u muškom rodu kratki: muški rod jednine dirbąs, esąs (a ne dirbantis, esantis); ženski rod jednine dirbanti, esanti; muški rod množine dirbą (a ne dirbantys); ženski rod množine dirbančios. Tako Pasak direktoriaus, darbininkai dirbą be poilsio znači „Prema riječima direktora, radnici (navodno) rade bez odmora“. Prošli oblici su prošli aktivni participi koje već znaš: važiavęs, važiavusi, važiavę. Vijesti ih stalno koriste: Pasak liudininkų, vairuotojas važiavęs per greitai (Prema riječima svjedoka, vozač je vozio prebrzo). Futur dodaje -siąs: Pasak sinoptikų, rytoj būsią šilta (Prema riječima meteorologa, sutra će biti toplo), sa srednjim oblikom būsią jer subjekta nema.",
+          "Narodne priče često se pričaju u tom načinu, jer pripovjedač prenosi ono što je čuo: Gyvenę kartą senelis ir senelė (Živjeli jednom djed i baka). To je slično hrvatskom krnjem perfektu bez pomoćnog glagola u bajkama (Bio jednom jedan kralj). Na početku priče jednako je često i obično prošlo vrijeme, Gyveno kartą. Množina gyvenę slaže se s oba subjekta zajedno. S tim je povezana i čestica esą (navodno), srednji oblik koji se koristi kao čestica: Jis, esą, sirgo (On je, navodno, bio bolestan).",
+          "Kad govoriš o nečemu što znaš ili za što jamčiš, koristi običan indikativ: Aš žinau, kad jis yra turtingas (Znam da je bogat). Preneseni način tu bi proturječio onom „znam“. U vlastitom govoru Sako, kad... (Kažu da...) ili Girdėjau, kad... (Čuo sam da...) s običnim glagolom uvijek je ispravno i prirodnije."
+        ],
+        "examples": [
+          {
+            "id": "b1-reported-mood-1",
+            "text": "Pasak kaimynų, jis esąs labai turtingas.",
+            "translation": "Prema riječima susjeda, on je navodno vrlo bogat.",
+            "focus": "esąs",
+            "distractors": [
+              "esanti",
+              "esame",
+              "esantys"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-mood-2",
+            "text": "Pasak liudininkų, vairuotojas važiavęs per greitai.",
+            "translation": "Prema riječima svjedoka, vozač je vozio prebrzo.",
+            "focus": "važiavęs",
+            "distractors": [
+              "važiavusi",
+              "važiavę",
+              "važiavusios"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-mood-3",
+            "text": "Pasak direktoriaus, darbininkai dirbą be poilsio.",
+            "translation": "Prema riječima direktora, radnici rade bez odmora.",
+            "focus": "dirbą",
+            "distractors": [
+              "dirbąs",
+              "dirbanti",
+              "dirbančios"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-mood-4",
+            "text": "Pasak sinoptikų, rytoj būsią šilta.",
+            "translation": "Prema riječima meteorologa, sutra će biti toplo.",
+            "focus": "būsią",
+            "distractors": [
+              "būsiąs",
+              "būsianti",
+              "būsiu"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-mood-5",
+            "text": "Gyvenę kartą senelis ir senelė.",
+            "translation": "Živjeli jednom djed i baka.",
+            "focus": "Gyvenę",
+            "distractors": [
+              "Gyvenusius",
+              "Gyvenusi",
+              "Gyvenusios"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-mood-6",
+            "text": "Ji, sako, jau gyvenanti Londone.",
+            "translation": "Ona sada, kažu, živi u Londonu.",
+            "focus": "gyvenanti",
+            "distractors": [
+              "gyvenąs",
+              "gyvenantys",
+              "gyvenusios"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reported-mood-7",
+            "text": "Aš žinau, kad jis yra turtingas.",
+            "translation": "Znam da je bogat.",
+            "focus": "yra",
+            "distractors": [
+              "esąs",
+              "esanti",
+              "esame"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "esą",
+          "pasak"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "Bėgte bėgo: oblik na -te (za prepoznavanje)",
+      "lesson": {
+        "id": "b1-budinys",
+        "level": "b1",
+        "title": "Bėgte bėgo: oblik na -te (za prepoznavanje)",
+        "summary": "Būdinys, oblik na -te napravljen od infinitiva, stoji ispred istog glagola i pojačava ga: bėgte bėgo (trčao je što je brže mogao), lyte lijo (pljuštalo je). Pripada pripovijedanju i narodnom stilu; nauči ga prepoznati.",
+        "pattern": [
+          "infinitiv -ti → -te, ispred istog glagola: bėgti → bėgte bėgo",
+          "lyte lijo, verkte verkė, laukte laukė, tylėte tylėjo",
+          "oblik na -te obično bez prefiksa: lėkte nulėkė"
+        ],
+        "body": [
+          "Litavski ima rijedak glagolski oblik koji se zove būdinys. Nastaje tako da se -ti infinitiva zamijeni s -te: bėgti (trčati) → bėgte, lyti (padati, o kiši) → lyte, verkti (plakati) → verkte, laukti (čekati) → laukte, tylėti (šutjeti) → tylėte. Nikad se ne mijenja i koristi se gotovo samo u jednoj konstrukciji: ispred oblika istog glagola, da radnju učini jačom, duljom ili potpunijom. Vaikai bėgte bėgo namo znači „Djeca su trčala kući što su brže mogla“. Visą dieną lyte lijo (Cijeli je dan pljuštalo).",
+          "Hrvatski nema ništa sasvim slično; najbolji prijevodi ponavljaju glagol s „i“ (plakala je i plakala, čekali smo i čekali) ili koriste jači glagol ili izraz: pljuštalo je, odjurio je, šutio je kao zaliven. Mergaitė verkte verkė, kai pametė lėlę (Djevojčica je plakala i plakala kad je izgubila lutku). Jis tylėte tylėjo ir nieko neatsakė (Šutio je kao zaliven i ništa nije odgovorio). Mes laukte laukėme pavasario (Čekali smo i čekali proljeće).",
+          "Kad konjugirani glagol ima prefiks, būdinys obično dolazi bez njega: Šuo lėkte nulėkė į mišką (Pas je odjurio u šumu), od lėkti (letjeti, juriti) i nulėkti (odjuriti). U narodnim pjesmama i pričama susrest ćeš i umanjene oblike kao bėgtute, koji zvuče nježno i razigrano.",
+          "Būdinys pripada pripovijedanju, narodnim pričama, pjesmama i živom govoru; u neutralnom svakodnevnom jeziku rekao bi se jednostavno labai greitai bėgo (trčao je vrlo brzo). Ne moraš ga sam koristiti, ali susrest ćeš ga u književnosti i u dobro ispričanim pričama, pa je korisno znati da bėgte nije pogreška umjesto bėgti."
+        ],
+        "examples": [
+          {
+            "id": "b1-budinys-1",
+            "text": "Vaikai bėgte bėgo namo.",
+            "translation": "Djeca su trčala kući što su brže mogla.",
+            "focus": "bėgte",
+            "distractors": [
+              "bėgti",
+              "bėgdami",
+              "bėgę"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-budinys-2",
+            "text": "Visą dieną lyte lijo.",
+            "translation": "Cijeli je dan pljuštalo.",
+            "focus": "lyte",
+            "distractors": [
+              "lyti",
+              "lyja",
+              "lijus"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-budinys-3",
+            "text": "Mergaitė verkte verkė, kai pametė lėlę.",
+            "translation": "Djevojčica je plakala i plakala kad je izgubila lutku.",
+            "focus": "verkte",
+            "distractors": [
+              "verkti",
+              "verkia",
+              "verkiant"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-budinys-4",
+            "text": "Jis tylėte tylėjo ir nieko neatsakė.",
+            "translation": "Šutio je kao zaliven i ništa nije odgovorio.",
+            "focus": "tylėte",
+            "distractors": [
+              "tylėti",
+              "tyli",
+              "tylus"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-budinys-5",
+            "text": "Mes laukte laukėme pavasario.",
+            "translation": "Čekali smo i čekali proljeće.",
+            "focus": "laukte",
+            "distractors": [
+              "laukti",
+              "laukiame",
+              "lauktas"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-budinys-6",
+            "text": "Šuo lėkte nulėkė į mišką.",
+            "translation": "Pas je odjurio u šumu.",
+            "focus": "lėkte",
+            "distractors": [
+              "nulėkti",
+              "lėkti",
+              "lekia"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

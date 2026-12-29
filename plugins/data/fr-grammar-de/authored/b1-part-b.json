@@ -183,9 +183,9 @@
 					"passé composé mit être; Angleichung nur, wenn se direktes Objekt ist"
 				],
 				"body": [
-					"Reflexive Verben wie se laver und se lever kennst du schon: Die Handlung fällt auf das Subjekt zurück. Bei einem Subjekt im Plural kann dieselbe Form eine Handlung beschreiben, die Menschen gegenseitig tun: Ils se téléphonent tous les soirs (sie telefonieren jeden Abend miteinander), Nous nous voyons le samedi, Marc et Julie s'aiment. Wenn die Bedeutung unklar sein könnte, fügt das Französische l'un l'autre oder mutuellement hinzu: Ils se regardent l'un l'autre. Das Deutsche macht es genauso: sie lieben sich, und wenn es eindeutig sein soll, einander oder gegenseitig. Jedes Verb, das eine Person als Objekt nimmt, lässt sich so verwenden: s'aider, se comprendre, se disputer, se quitter, se rencontrer.",
+					"Reflexive Verben wie se laver und se lever kennst du schon: Die Handlung fällt auf das Subjekt zurück. Bei einem Subjekt im Plural kann dieselbe Form eine Handlung beschreiben, die Menschen gegenseitig tun: Ils se téléphonent tous les soirs (sie telefonieren jeden Abend miteinander), Nous nous voyons le samedi, Marc et Julie s'aiment. Wenn die Bedeutung unklar sein könnte, fügt das Französische l'un l'autre oder mutuellement hinzu: Ils se regardent l'un l'autre. Das Deutsche macht es genauso: sie lieben sich, und wenn es eindeutig sein soll, einander oder gegenseitig. Viele Verben, die eine Person als direktes Objekt oder mit à haben, lassen sich so verwenden: s'aider, se comprendre, se quitter, se rencontrer, se téléphoner.",
 					"Bei einer Sache als Subjekt wirkt die pronominale Form oft wie ein Passiv ohne Handelnden, für etwas, das allgemein getan wird oder gilt: Ce mot ne se dit plus (wird nicht mehr gesagt), Ce vin se boit frais, Les billets se vendent en ligne, Ça ne se fait pas (das tut man nicht). Das Deutsche sagt hier „wird getrunken“ oder meist man: diesen Wein trinkt man gekühlt; manchmal hat es sogar dieselbe Form mit sich (das Buch verkauft sich gut). Dieses passivische Pronominalverb ist in Anleitungen, Regeln und Beschreibungen von Gewohnheiten sehr häufig und oft natürlicher als être + Partizip (Ce vin est bu frais klingt seltsam). Das Verb richtet sich nach der Sache: les billets se vendent, nicht se vend.",
-					"Im passé composé nehmen alle pronominalen Verben être: Nous nous sommes rencontrés à Lyon, nie nous avons rencontré. Genau hier liegt die Falle für Deutschsprachige, denn das Deutsche sagt wir haben uns getroffen, mit haben. Das Partizip richtet sich nur dann nach se, wenn se direktes Objekt ist. Se rencontrer, se voir, s'aimer haben ein direktes Objekt (rencontrer quelqu'un), also: elles se sont rencontrées, ils se sont vus. Écrire, parler, téléphoner, dire stehen dagegen mit à + Person, se ist also indirekt, und es gibt keine Angleichung: Elles se sont écrit, Ils se sont parlé, Nous nous sommes téléphoné."
+					"Im passé composé nehmen alle pronominalen Verben être: Nous nous sommes rencontrés à Lyon, nie nous nous avons rencontrés. Genau hier liegt die Falle für Deutschsprachige, denn das Deutsche sagt wir haben uns getroffen, mit haben. Das Partizip richtet sich nur dann nach se, wenn se direktes Objekt ist. Se rencontrer, se voir, s'aimer haben ein direktes Objekt (rencontrer quelqu'un), also: elles se sont rencontrées, ils se sont vus. Écrire, parler, téléphoner, dire stehen dagegen mit à + Person, se ist also indirekt, und es gibt keine Angleichung: Elles se sont écrit, Ils se sont parlé, Nous nous sommes téléphoné."
 				],
 				"examples": [
 					{
@@ -448,7 +448,7 @@
 							"grâce",
 							"comme"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -482,7 +482,7 @@
 							"parce",
 							"grâce"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -565,7 +565,7 @@
 							"à cause",
 							"bien que"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -643,7 +643,7 @@
 					{
 						"id": "b1-contrast-8",
 						"text": "Bien que nous ayons réservé, il n'y avait plus de table.",
-						"translation": "Obwohl wir reserviert haben, war kein Tisch mehr frei.",
+						"translation": "Obwohl wir reserviert hatten, war kein Tisch mehr frei.",
 						"focus": "ayons",
 						"distractors": [
 							"avons",
@@ -1301,7 +1301,7 @@
 					{
 						"id": "b1-mise-en-relief-8",
 						"text": "Lui, il ne dit jamais rien.",
-						"translation": "Er für seinen Teil sagt nie etwas.",
+						"translation": "Der sagt nie etwas.",
 						"focus": "Lui",
 						"distractors": [
 							"Il",
@@ -1342,7 +1342,7 @@
 				],
 				"body": [
 					"Schlag einen französischen Roman oder ein Geschichtsbuch auf, und die Ereignisse werden im passé simple erzählt, mit dem imparfait für den Hintergrund: Il faisait nuit. Elle ouvrit la porte et sortit. Im Gespräch und in Briefen stünde dasselbe Ereignis im passé composé (elle a ouvert la porte). Auf B1 geht es darum, die Formen zu erkennen und zu wissen, von welchem Verb sie kommen; schreiben musst du sie selten. Weil Erzählungen meist von er, sie und sie (Plural) handeln, sind die Formen der dritten Person am wichtigsten: il, elle -a / -it / -ut / -int und ils, elles -èrent / -irent / -urent / -inrent. Die Formen für nous und vous (nous eûmes, vous fûtes) sind selten und klingen heute literarisch oder komisch.",
-					"Es gibt drei Haupttypen. Verben auf -er, auch aller, haben -a im Singular und -èrent im Plural: il parla, il alla, ils arrivèrent. Die meisten Verben auf -ir und -re haben -it, -irent: il finit, il sortit, il prit, il fit, il vit, il dit, ils prirent. Viele Verben, deren Partizip auf -u endet, haben -ut, -urent: il eut (avoir), il put, il voulut, il lut; auch être und mourir gehören zu dieser Gruppe: il fut, il mourut. Venir und tenir und ihre Ableitungen haben einen eigenen Typ: il vint, ils vinrent, il tint, il devint. Merk dir, dass fut zu être und eut zu avoir gehört; Lernende verwechseln die beiden oft, weil sich die Formen ähneln, die Partizipien été und eu aber nicht.",
+					"Es gibt drei Haupttypen. Verben auf -er, auch aller, haben -a im Singular und -èrent im Plural: il parla, il alla, ils arrivèrent. Die meisten Verben auf -ir und -re haben -it, -irent: il finit, il sortit, il prit, il fit, il dit, ils prirent; auch voir gehört dazu: il vit. Viele Verben, deren Partizip auf -u endet, haben -ut, -urent: il eut (avoir), il put, il voulut, il lut; auch être und mourir gehören zu dieser Gruppe: il fut, il mourut. Venir und tenir und ihre Ableitungen haben einen eigenen Typ: il vint, ils vinrent, il tint, il devint. Merk dir, dass fut zu être und eut zu avoir gehört; Lernende verwechseln die beiden oft, weil sich die Formen ähneln, die Partizipien été und eu aber nicht.",
 					"Manche Formen des passé simple sehen aus wie andere Zeiten. Il finit und il dit sind auch Präsens; der Zusammenhang einer Erzählung in der Vergangenheit zeigt dir, was gemeint ist. Mit Zirkumflex sind fût, eût, vînt, fît Formen des subjonctif imparfait, einer literarischen Form nach que: bevor er kam heißt in klassischen Texten avant qu'il vînt. Ohne Akzent sind es Formen des passé simple. Als Deutschsprachiger hast du es hier leicht: Das Präteritum (er kam, er nahm) spielt in der schriftlichen Erzählung eine ähnliche Rolle, während im Gespräch das Perfekt üblich ist, so wie das Französische dort den passé composé verwendet."
 				],
 				"examples": [
@@ -1510,7 +1510,7 @@
 				"body": [
 					"Weibliche Adjektive verdoppeln oft den Endkonsonanten: gentil → gentille, bon → bonne, cruel → cruelle, ancien → ancienne, gros → grosse. Manche verändern ihn: actif → active, neuf → neuve, heureux → heureuse, blanc → blanche, frais → fraîche, long → longue. Viele Nomen auf -teur werden zu -trice (acteur → actrice, directeur → directrice), andere aber nehmen -euse, wie die meisten Nomen auf -eur (chanteur → chanteuse, vendeur → vendeuse). Diese Änderungen hört man oft: gentil /ʒɑ̃ti/, aber gentille /ʒɑ̃tij/, actif /aktif/, aber active /aktiv/, blanc /blɑ̃/, aber blanche /blɑ̃ʃ/.",
 					"Die meisten Nomen und Adjektive auf -al haben den Plural auf -aux: un journal, des journaux; un animal, des animaux; social, sociaux. Einige häufige Wörter behalten -als: festivals, bals, carnavals, récitals, und die Adjektive banals, fatals, navals. Wörter auf -eau und -eu nehmen -x: des bateaux, de beaux jeux, des cheveux (aber pneus, bleus). Sieben Nomen auf -ou nehmen -x (bijoux, cailloux, choux, genoux, hiboux, joujoux, poux). Un œil hat den unregelmäßigen Plural des yeux, gesprochen /jø/, mit Liaison: les‿yeux /lez‿jø/.",
-					"Beau, nouveau und vieux haben eine zweite männliche Form, bel, nouvel und vieil, die vor einem männlichen Nomen im Singular steht, das mit Vokal oder stummem h beginnt: un bel homme, un nouvel appartement, un vieil ami. Sie klingt genau wie die weibliche Form (vieil und vieille sind beide /vjɛj/), deshalb ist un vieux ami falsch, aber ein naheliegender Ausrutscher. Im Plural kehren die normalen Formen zurück: de vieux amis, de beaux arbres. Verschiedene Pluralbildungen kennst du aus dem Deutschen gut (Auge → Augen, Haus → Häuser); im Französischen spielen sie vor allem in der Schrift eine Rolle, weil das End-s und das End-x stumm sind. Die Endung des Adjektivs richtet sich dabei nach dem französischen Genus, das oft vom deutschen abweicht: der Tisch, aber la table."
+					"Beau, nouveau und vieux haben eine zweite männliche Form, bel, nouvel und vieil, die vor einem männlichen Nomen im Singular steht, das mit Vokal oder stummem h beginnt: un bel homme, un nouvel appartement, un vieil ami. Sie klingt genau wie die weibliche Form (vieil und vieille sind beide /vjɛj/), deshalb ist un vieux ami falsch, aber ein naheliegender Ausrutscher. Im Plural kehren die normalen Formen zurück: de vieux amis, de beaux arbres. Verschiedene Pluralbildungen kennst du aus dem Deutschen gut (Auge → Augen, Haus → Häuser); im Französischen hört man sie oft nicht, weil das End-s und das End-x stumm sind (livre und livres klingen gleich); journaux und yeux hört man dagegen deutlich. Die Endung des Adjektivs richtet sich dabei nach dem französischen Genus, das oft vom deutschen abweicht: der Tisch, aber la table."
 				],
 				"examples": [
 					{
@@ -1565,7 +1565,7 @@
 					{
 						"id": "b1-irregular-forms-4",
 						"text": "Les journaux parlent de cette affaire.",
-						"translation": "Die Zeitungen berichten über diese Affäre.",
+						"translation": "Die Zeitungen berichten über diesen Fall.",
 						"focus": "journaux",
 						"distractors": [
 							"journals",
@@ -1700,7 +1700,7 @@
 						"translation": "Kein Schüler hat geantwortet.",
 						"focus": "n'a",
 						"distractors": [
-							"a",
+							"n'a pas",
 							"n'ont"
 						],
 						"noOrder": false,
@@ -2162,7 +2162,7 @@
 				"body": [
 					"Im Gespräch ersetzt on fast immer nous: On va au cinéma ce soir ? On est allés au marché. Das Verb steht in der dritten Person Singular (on va, on est), aber Adjektive und Partizipien richten sich meist nach den tatsächlichen Personen (on est allés, on est contentes). Anders als das deutsche man bedeutet on hier also „wir“. In der Schrift wird nous erwartet, in lockeren E-Mails ist on aber in Ordnung. Das ne der Verneinung fällt im Gesprochenen sehr oft weg: je sais pas, c'est pas grave, il y a pas de problème, oft noch weiter verkürzt zu j'sais pas /ʃepa/ und y a pas. Das ist normale Umgangssprache, nicht salopp, aber in der Schrift und in förmlicher Rede ist ne Pflicht: Je ne sais pas où il habite.",
 					"Ça ist die gesprochene Form von cela (und ceci): Ça me paraît difficile im Gespräch, Cela me paraît difficile in der Schrift. Bei Fragen verläuft dieselbe Grenze. Die Alltagssprache nutzt die Satzmelodie (Tu viens avec nous ?) oder est-ce que (Est-ce que tu viens ?), während die Inversion (Viens-tu ? Avez-vous réservé une table ?) schriftlich oder förmlich klingt; bei il und elle nach einem Vokal wird ein -t- eingeschoben: A-t-il compris ? Parle-t-elle anglais ? Deutschsprachige greifen gern zur Inversion, weil das Deutsche Fragen so bildet (Kommst du?), im Gespräch klingt sie aber steif. Betonte Pronomen verbinden sich im Gesprochenen mit on: Nous, on préfère rester ici.",
-					"Tu und vous sind eine Frage der Beziehung, nicht nur der Grammatik. Tu sagst du zu Familie, Freunden, Kindern und meist zu Gleichaltrigen in lockerer Umgebung; vous zu Fremden, bei der Arbeit, solange dir niemand das tu anbietet, zu älteren Menschen und in Geschäften. Vous ist außerdem immer der Plural und entspricht damit auch dem deutschen ihr. Bleib konsequent: Zu vous gehört s'il vous plaît, zu tu s'il te plaît. Der Wechsel von vous zu tu wird oft ausdrücklich angeboten: On se tutoie ? Das kennst du von du und Sie, und die Regeln sind ähnlich, auch wenn junge Erwachsene in Frankreich schneller zum tu wechseln."
+					"Tu und vous sind eine Frage der Beziehung, nicht nur der Grammatik. Tu verwendest du für Familie, Freunde, Kinder und meist für Gleichaltrige in lockerer Umgebung; vous für Fremde, bei der Arbeit, solange dir niemand das tu anbietet, für ältere Menschen und in Geschäften. Vous ist außerdem immer der Plural und entspricht damit auch dem deutschen ihr. Bleib konsequent: Zu vous gehört s'il vous plaît, zu tu s'il te plaît. Der Wechsel von vous zu tu wird oft ausdrücklich angeboten: On se tutoie ? Das kennst du von du und Sie, und die Regeln sind ähnlich, auch wenn junge Erwachsene in Frankreich schneller zum tu wechseln."
 				],
 				"examples": [
 					{

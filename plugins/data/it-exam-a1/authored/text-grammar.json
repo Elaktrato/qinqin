@@ -1,0 +1,1586 @@
+[
+	{
+		"id": "a1-text-grammar-0001",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Cara nonna,\ntanti saluti da Alghero! Io e Marco siamo [1] Sardegna da tre giorni. L'albergo è piccolo [2] molto carino. Ogni mattina andiamo al mare e [3] il sole. Il mare qui è [4] e molto pulito. La sera mangiamo il pesce in un ristorante vicino alla spiaggia. Ti mando [5] foto del mare. Torniamo a Verona sabato 13 giugno.\nUn abbraccio,\nGiulia"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0001-1",
+				"stem": "",
+				"choices": [
+					"in",
+					"a",
+					"di"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Regions and big islands take \"in\": \"in Sardegna\". \"a\" is used with towns, such as \"ad Alghero\".",
+					"de": "Vor Regionen und großen Inseln steht „in“: „in Sardegna“. „a“ steht vor Städten, z. B. „ad Alghero“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-prepositions-place"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0001-2",
+				"stem": "",
+				"choices": [
+					"perché",
+					"ma",
+					"o"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"ma\" (but) joins two contrasting ideas: the hotel is small, but very nice.",
+					"de": "„ma“ (aber) verbindet zwei Gegensätze: Das Hotel ist klein, aber sehr hübsch."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-connectors-basic"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0001-3",
+				"stem": "",
+				"choices": [
+					"prendiamo",
+					"prendete",
+					"prendono"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The subject is \"noi\" (io e Marco, andiamo), so the verb is \"prendiamo\".",
+					"de": "Das Subjekt ist „noi“ (io e Marco, andiamo), also heißt die Form „prendiamo“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-present-ere-ire"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0001-4",
+				"stem": "",
+				"choices": [
+					"bellissima",
+					"bellissimo",
+					"bellissime"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"il mare\" is masculine singular, so the adjective is \"bellissimo\".",
+					"de": "„il mare“ ist maskulin Singular, deshalb heißt das Adjektiv „bellissimo“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-adjectives"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0001-5",
+				"stem": "",
+				"choices": [
+					"uno",
+					"una",
+					"un"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"foto\" ends in -o but is feminine (la foto), so it takes \"una\": \"una foto\".",
+					"de": "„foto“ endet auf -o, ist aber feminin (la foto), deshalb steht „una“: „una foto“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-gender-nouns"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0002",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao Luca,\nmi chiamo Ana e [1] rumena, di Cluj. Adesso abito a Torino con [2] marito, Radu. Ho trentadue anni e lavoro in un negozio di scarpe. Parlo rumeno e inglese, ma l'italiano per me è difficile. Tu [3] un po' di rumeno? Io vorrei parlare italiano con te una volta [4] settimana, magari al bar. [5] piace il cinema? Possiamo vedere un film insieme.\nA presto,\nAna"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0002-1",
+				"stem": "",
+				"choices": [
+					"è",
+					"sei",
+					"sono"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Ana speaks about herself (io), so the form is \"sono\": \"sono rumena\".",
+					"de": "Ana spricht über sich selbst (io), deshalb heißt es „sono“: „sono rumena“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-essere"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0002-2",
+				"stem": "",
+				"choices": [
+					"il mio",
+					"mio",
+					"mia"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "With one family member in the singular there is no article: \"mio marito\". \"mia\" is feminine.",
+					"de": "Bei einem Familienmitglied im Singular steht kein Artikel: „mio marito“. „mia“ ist feminin."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-possessives"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0002-3",
+				"stem": "",
+				"choices": [
+					"capisci",
+					"capisce",
+					"capite"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"capire\" takes -isc-, and with \"tu\" the form is \"capisci\".",
+					"de": "„capire“ hat -isc-, und zu „tu“ gehört die Form „capisci“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-present-isc"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0002-4",
+				"stem": "",
+				"choices": [
+					"al",
+					"della",
+					"alla"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The fixed phrase is \"una volta alla settimana\" (a + la, because \"settimana\" is feminine).",
+					"de": "Die feste Wendung heißt „una volta alla settimana“ (a + la, weil „settimana“ feminin ist)."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-frequency-adverbs"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0002-5",
+				"stem": "",
+				"choices": [
+					"Te",
+					"Tu",
+					"Ti"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "With \"piacere\" the person comes before the verb as \"ti\": \"Ti piace il cinema?\". \"Tu piace\" is wrong.",
+					"de": "Bei „piacere“ steht die Person als „ti“ vor dem Verb: „Ti piace il cinema?“. „Tu piace“ ist falsch."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-piacere"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0003",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Gentile signora Ferri,\nsono Hamza, il vicino del terzo piano. Domani io e mia moglie [1] per Firenze e restiamo lì una settimana. Mercoledì sera arriva mia sorella Nadia da Torino e dorme a casa nostra: lei ha le chiavi. Fino a mercoledì [2] prendere la nostra posta, per favore? Nella cassetta [3] sempre due o tre lettere. Poi Nadia passa da Lei a prendere la posta. Se Lei non è a casa, Nadia aspetta [4] bar sotto casa. Grazie mille, Lei [5] molto gentile!\nHamza Benali"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0003-1",
+				"stem": "",
+				"choices": [
+					"parto",
+					"partiamo",
+					"partono"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The subject is \"io e mia moglie\" (noi), so the verb is \"partiamo\".",
+					"de": "Das Subjekt ist „io e mia moglie“ (noi), deshalb heißt es „partiamo“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-present-ere-ire"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0003-2",
+				"stem": "",
+				"choices": [
+					"Possono",
+					"Può",
+					"Puoi"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Hamza speaks politely to one person (Lei), which takes the lui/lei form: \"Può\".",
+					"de": "Hamza spricht eine Person höflich an (Lei); dazu gehört die Form von lui/lei: „Può“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-modal-verbs"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0003-3",
+				"stem": "",
+				"choices": [
+					"ci sono",
+					"è",
+					"c'è"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"due o tre lettere\" is plural, so it is \"ci sono\". \"c'è\" goes with one thing only.",
+					"de": "„due o tre lettere“ ist Plural, also heißt es „ci sono“. „c'è“ steht nur bei einer Sache."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-ce-ci-sono"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0003-4",
+				"stem": "",
+				"choices": [
+					"alla",
+					"allo",
+					"al"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"bar\" is masculine and begins with a simple consonant, so a + il becomes \"al\": \"al bar\".",
+					"de": "„bar“ ist maskulin und beginnt mit einem einfachen Konsonanten, deshalb wird a + il zu „al“: „al bar“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-articulated-prepositions"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0003-5",
+				"stem": "",
+				"choices": [
+					"siete",
+					"sei",
+					"è"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Polite \"Lei\" takes the verb form of lui/lei: \"Lei è\". \"sei\" is the informal tu form.",
+					"de": "Das höfliche „Lei“ hat die Verbform von lui/lei: „Lei è“. „sei“ ist die Du-Form."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-subject-pronouns"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0004",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Domenica 8 marzo\nOggi non [1] lavorato. La mattina ho dormito fino alle dieci, poi ho fatto colazione con [2] cornetto e un cappuccino. A mezzogiorno ho telefonato a Chen, la mia amica di Shanghai. Il pomeriggio io e Chen [3] visto un film al cinema. Dopo il film abbiamo mangiato una pizza [4] centro. Adesso sono stanca e [5] per andare a letto. Buonanotte!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0004-1",
+				"stem": "",
+				"choices": [
+					"ho",
+					"hai",
+					"sono"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"lavorare\" forms the passato prossimo with \"avere\", and the writer is \"io\": \"non ho lavorato\".",
+					"de": "„lavorare“ bildet das passato prossimo mit „avere“, und die Schreiberin ist „io“: „non ho lavorato“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-passato-prossimo-avere"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0004-2",
+				"stem": "",
+				"choices": [
+					"una",
+					"un",
+					"uno"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"cornetto\" is masculine and begins with a simple consonant, so it takes \"un\". \"uno\" is only for s + consonant, z and so on.",
+					"de": "„cornetto“ ist maskulin und beginnt mit einem einfachen Konsonanten, deshalb „un“. „uno“ steht nur vor s + Konsonant, z usw."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-indefinite-articles"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0004-3",
+				"stem": "",
+				"choices": [
+					"hanno",
+					"abbiamo",
+					"avete"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"io e Chen\" means \"noi\", so the auxiliary is \"abbiamo\": \"abbiamo visto\".",
+					"de": "„io e Chen“ bedeutet „noi“, deshalb heißt das Hilfsverb „abbiamo“: „abbiamo visto“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-passato-prossimo-avere"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0004-4",
+				"stem": "",
+				"choices": [
+					"in",
+					"a",
+					"da"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The fixed phrase is \"in centro\" (in the town centre).",
+					"de": "Die feste Wendung heißt „in centro“ (in der Innenstadt)."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-prepositions-place"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0004-5",
+				"stem": "",
+				"choices": [
+					"ho",
+					"sto",
+					"vado"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"stare per\" + infinitive means \"to be about to\": \"sto per andare a letto\".",
+					"de": "„stare per“ + Infinitiv heißt „gleich etwas tun“: „sto per andare a letto“ (ich gehe gleich ins Bett)."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-stare-per"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0005",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "La mia nuova casa\nDa gennaio abito a Perugia, in [1] appartamento vicino al centro. La casa non è grande, ma è molto bella. Ci sono due [2], una cucina e un bagno piccolo. [3] mia camera ci sono un letto, un armadio e un tavolo. Le [4] finestre guardano sul giardino. Vivo con due ragazze, Sara e Fatima. Sono [5] simpatiche e la sera cuciniamo insieme.\nMarisol"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0005-1",
+				"stem": "",
+				"choices": [
+					"uno",
+					"un'",
+					"un"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"appartamento\" is masculine, so it is \"un appartamento\" without an apostrophe. \"un'\" is only for feminine words.",
+					"de": "„appartamento“ ist maskulin, also „un appartamento“ ohne Apostroph. „un'“ steht nur vor femininen Wörtern."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-indefinite-articles"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0005-2",
+				"stem": "",
+				"choices": [
+					"cameri",
+					"camere",
+					"camera"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After \"due\" we need the plural; \"camera\" ends in -a, so the plural is \"camere\".",
+					"de": "Nach „due“ braucht man den Plural; „camera“ endet auf -a, also heißt der Plural „camere“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-plural-nouns"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0005-3",
+				"stem": "",
+				"choices": [
+					"Nel",
+					"Alla",
+					"Nella"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"in\" + \"la\" becomes \"nella\": \"nella mia camera\" (in my room). \"Nel\" is for masculine words.",
+					"de": "„in“ + „la“ wird zu „nella“: „nella mia camera“ (in meinem Zimmer). „Nel“ steht vor maskulinen Wörtern."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-articulated-prepositions"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0005-4",
+				"stem": "",
+				"choices": [
+					"miei",
+					"mia",
+					"mie"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"finestre\" is feminine plural, so the possessive is \"le mie finestre\".",
+					"de": "„finestre“ ist feminin Plural, deshalb heißt das Possessiv „le mie finestre“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-possessives"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0005-5",
+				"stem": "",
+				"choices": [
+					"molto",
+					"molte",
+					"molta"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Before an adjective \"molto\" is an adverb and does not change: \"molto simpatiche\".",
+					"de": "Vor einem Adjektiv ist „molto“ ein Adverb und bleibt unverändert: „molto simpatiche“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-molto-tanto-poco"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0006",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao Arben,\ncome [1]? Sabato prossimo, [2] undici aprile, faccio una festa per la mia nuova casa. Vieni anche tu, vero? La festa comincia [3] otto di sera. Ci sono anche Kevin e [4] amici dell'università. Io preparo la pizza per tutti. Tu [5] portare qualcosa da bere? Se vuoi, dopo la festa puoi dormire da me.\nA sabato!\nLorenzo"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0006-1",
+				"stem": "",
+				"choices": [
+					"stai",
+					"sta",
+					"stanno"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Lorenzo asks his friend (tu): \"Come stai?\".",
+					"de": "Lorenzo fragt seinen Freund (tu): „Come stai?“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-irregular-present-1"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0006-2",
+				"stem": "",
+				"choices": [
+					"il",
+					"l'",
+					"lo"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Dates take \"il\", but before a vowel it becomes \"l'\": \"l'undici aprile\".",
+					"de": "Vor einem Datum steht „il“, vor einem Vokal aber „l'“: „l'undici aprile“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-days-dates"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0006-3",
+				"stem": "",
+				"choices": [
+					"all'",
+					"le",
+					"alle"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"at eight o'clock\" is \"alle otto\" (a + le). \"all'\" is only for \"all'una\".",
+					"de": "„um acht Uhr“ heißt „alle otto“ (a + le). „all'“ steht nur bei „all'una“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-time"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0006-4",
+				"stem": "",
+				"choices": [
+					"i",
+					"gli",
+					"le"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"amici\" is masculine plural and begins with a vowel, so it takes \"gli\": \"gli amici\".",
+					"de": "„amici“ ist maskulin Plural und beginnt mit einem Vokal, deshalb „gli“: „gli amici“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-definite-articles"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0006-5",
+				"stem": "",
+				"choices": [
+					"puoi",
+					"posso",
+					"può"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The subject is \"tu\", so the form of \"potere\" is \"puoi\".",
+					"de": "Das Subjekt ist „tu“, also heißt die Form von „potere“ „puoi“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-modal-verbs"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0007",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao a tutti!\nMi [1] Li Wei e sono cinese. Abito a Milano da un anno. Lavoro in un ristorante cinese [2] via Torino. Di solito lavoro la sera, quindi la mattina [3] a scuola. Nel tempo libero leggo e vado in palestra. Ho una figlia, Mei. Lei [4] otto anni e parla già bene l'italiano. Sono molto contenta di [5] corso!\nLi Wei"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0007-1",
+				"stem": "",
+				"choices": [
+					"chiami",
+					"chiama",
+					"chiamo"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "With \"mi\" (io) the verb is \"chiamo\": \"Mi chiamo Li Wei\".",
+					"de": "Zu „mi“ (io) gehört „chiamo“: „Mi chiamo Li Wei“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-reflexive-verbs"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0007-2",
+				"stem": "",
+				"choices": [
+					"a",
+					"in",
+					"da"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Streets take \"in\": \"in via Torino\".",
+					"de": "Vor Straßennamen steht „in“: „in via Torino“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-prepositions-place"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0007-3",
+				"stem": "",
+				"choices": [
+					"vengo",
+					"vieni",
+					"viene"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The writer speaks about herself (io), and \"venire\" is irregular: \"vengo\".",
+					"de": "Die Schreiberin spricht über sich (io), und „venire“ ist unregelmäßig: „vengo“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-irregular-present-2"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0007-4",
+				"stem": "",
+				"choices": [
+					"hanno",
+					"è",
+					"ha"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Age is said with \"avere\": \"Lei ha otto anni\". \"è otto anni\" is wrong.",
+					"de": "Das Alter sagt man mit „avere“: „Lei ha otto anni“. „è otto anni“ ist falsch."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-avere"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0007-5",
+				"stem": "",
+				"choices": [
+					"questi",
+					"questo",
+					"questa"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"corso\" is masculine singular, so it is \"questo corso\".",
+					"de": "„corso“ ist maskulin Singular, deshalb „questo corso“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-demonstratives"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0008",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao Marta!\nQuesto fine settimana io e Paolo [1] a trovarti a Lecce. Arriviamo venerdì sera in treno. Non [2] la macchina, quindi vieni tu alla stazione? Sabato mattina possiamo andare al mercato insieme. Paolo vuole comprare un po' [3] formaggio. La sera andiamo a mangiare [4] nonni? La nonna fa sempre la pasta in casa! Domenica [5] tornare a casa presto, perché lunedì lavoriamo.\nUn bacio, Chiara"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0008-1",
+				"stem": "",
+				"choices": [
+					"veniamo",
+					"vengono",
+					"venite"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"io e Paolo\" means \"noi\", so the form of \"venire\" is \"veniamo\".",
+					"de": "„io e Paolo“ bedeutet „noi“, deshalb heißt die Form von „venire“ „veniamo“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-irregular-present-2"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0008-2",
+				"stem": "",
+				"choices": [
+					"siamo",
+					"abbiamo",
+					"hanno"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"to have a car\" uses \"avere\"; the subject is noi: \"Non abbiamo la macchina\".",
+					"de": "„ein Auto haben“ geht mit „avere“; das Subjekt ist noi: „Non abbiamo la macchina“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-avere"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0008-3",
+				"stem": "",
+				"choices": [
+					"di",
+					"a",
+					"da"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"un po' di\" + noun means \"a little\": \"un po' di formaggio\".",
+					"de": "„un po' di“ + Nomen heißt „ein bisschen“: „un po' di formaggio“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-molto-tanto-poco"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0008-4",
+				"stem": "",
+				"choices": [
+					"dagli",
+					"dal",
+					"dai"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "To someone's home is \"da\": \"da\" + \"i nonni\" becomes \"dai nonni\".",
+					"de": "Zu jemandem nach Hause heißt „da“: „da“ + „i nonni“ wird zu „dai nonni“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-prepositions-place"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0008-5",
+				"stem": "",
+				"choices": [
+					"dobbiamo",
+					"devono",
+					"dovete"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Chiara speaks about herself and Paolo (noi): \"dobbiamo tornare\".",
+					"de": "Chiara spricht von sich und Paolo (noi): „dobbiamo tornare“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-modal-verbs"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0009",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Caro Davide,\nsono al lago in Trentino con [1] mia famiglia. Qui fa [2] caldo, ma il posto è bellissimo e l'aria è pulita. I miei figli [3] nuotare e sono molto bravi! Io invece non so nuotare, [4] resto al bar e bevo un caffè. [5] albergo è in un piccolo paese e la cena è sempre buona.\nA presto,\nRosa"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0009-1",
+				"stem": "",
+				"choices": [
+					"il",
+					"le",
+					"la"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"famiglia\" is not a single relative like \"madre\", so it keeps the article: \"la mia famiglia\".",
+					"de": "„famiglia“ ist kein einzelner Verwandter wie „madre“, deshalb bleibt der Artikel: „la mia famiglia“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-possessives"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0009-2",
+				"stem": "",
+				"choices": [
+					"molti",
+					"molta",
+					"molto"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"caldo\" here is a masculine singular noun (\"fa caldo\"), so it is \"fa molto caldo\".",
+					"de": "„caldo“ ist hier ein maskulines Nomen im Singular („fa caldo“), also „fa molto caldo“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-molto-tanto-poco"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0009-3",
+				"stem": "",
+				"choices": [
+					"sanno",
+					"sapete",
+					"sa"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"I miei figli\" is \"loro\", and \"know how to\" is \"sapere\": \"sanno nuotare\".",
+					"de": "„I miei figli“ ist „loro“, und „können (gelernt haben)“ heißt „sapere“: „sanno nuotare“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-modal-verbs"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0009-4",
+				"stem": "",
+				"choices": [
+					"ma",
+					"oppure",
+					"quindi"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"quindi\" (so) gives the result: she can't swim, so she stays at the bar.",
+					"de": "„quindi“ (also, deshalb) nennt die Folge: Sie kann nicht schwimmen, deshalb bleibt sie in der Bar."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-connectors-basic"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0009-5",
+				"stem": "",
+				"choices": [
+					"Lo",
+					"L'",
+					"Il"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"albergo\" is masculine and begins with a vowel, so it takes \"l'\": \"l'albergo\".",
+					"de": "„albergo“ ist maskulin und beginnt mit einem Vokal, deshalb „l'“: „l'albergo“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-definite-articles"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0010",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "La mia mattina\nLavoro in un ospedale e la mia giornata comincia presto. Di solito [1] sveglio alle sei. Mi alzo, mi lavo e mi vesto. Poi faccio colazione: bevo un caffè e mangio due [2]. Esco di casa [3] sette meno un quarto e prendo l'autobus. [4] autobus è sempre lento! Arrivo in ospedale alle sette e mezza. Il sabato e la domenica non lavoro, quindi non mi sveglio [5] presto.\nMilagros"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0010-1",
+				"stem": "",
+				"choices": [
+					"mi",
+					"si",
+					"ti"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"svegliarsi\" with \"io\" takes \"mi\": \"mi sveglio\".",
+					"de": "„svegliarsi“ mit „io“ hat „mi“: „mi sveglio“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-reflexive-verbs"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0010-2",
+				"stem": "",
+				"choices": [
+					"banane",
+					"banana",
+					"banani"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"banana\" is feminine in -a, so the plural is \"banane\".",
+					"de": "„banana“ ist feminin auf -a, deshalb heißt der Plural „banane“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-plural-nouns"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0010-3",
+				"stem": "",
+				"choices": [
+					"all'",
+					"le",
+					"alle"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"at a quarter to seven\" is \"alle sette meno un quarto\" (a + le).",
+					"de": "„um Viertel vor sieben“ heißt „alle sette meno un quarto“ (a + le)."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-time"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0010-4",
+				"stem": "",
+				"choices": [
+					"L'",
+					"Lo",
+					"Il"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"autobus\" is masculine and begins with a vowel, so it is \"l'autobus\".",
+					"de": "„autobus“ ist maskulin und beginnt mit einem Vokal, also „l'autobus“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-definite-articles"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0010-5",
+				"stem": "",
+				"choices": [
+					"nessuno",
+					"mai",
+					"niente"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"non ... mai\" means \"never\": \"non mi sveglio mai presto\".",
+					"de": "„non ... mai“ heißt „nie“: „non mi sveglio mai presto“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-negation"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0011",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Cara famiglia Rinaldi,\nsono Diego, lo studente peruviano. Vengo [1] Lima e studio l'italiano da un anno. Arrivo a Siena lunedì 7 settembre. Il mio aereo arriva a Firenze [2] mezzogiorno, poi prendo l'autobus. Ho una domanda: in casa [3] il wifi? Per l'università [4] usare il computer ogni giorno. So anche che avete un gatto. [5] si chiama? Mi piacciono molto i gatti!\nA presto,\nDiego Quispe"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0011-1",
+				"stem": "",
+				"choices": [
+					"in",
+					"di",
+					"da"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "With \"venire\" the place of origin takes \"da\": \"Vengo da Lima\". \"di\" goes with \"essere\": \"sono di Lima\".",
+					"de": "Bei „venire“ steht vor dem Herkunftsort „da“: „Vengo da Lima“. „di“ steht bei „essere“: „sono di Lima“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-prepositions-place"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0011-2",
+				"stem": "",
+				"choices": [
+					"a",
+					"alle",
+					"al"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"mezzogiorno\" has no article: \"a mezzogiorno\" (at noon).",
+					"de": "„mezzogiorno“ hat keinen Artikel: „a mezzogiorno“ (um zwölf Uhr mittags)."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-time"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0011-3",
+				"stem": "",
+				"choices": [
+					"ci sono",
+					"sono",
+					"c'è"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"il wifi\" is one thing, so \"is there ...?\" is \"c'è ...?\".",
+					"de": "„il wifi“ ist eine Sache, also heißt „gibt es ...?“ hier „c'è ...?“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-ce-ci-sono"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0011-4",
+				"stem": "",
+				"choices": [
+					"devi",
+					"devo",
+					"deve"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Diego speaks about himself (io): \"devo usare\".",
+					"de": "Diego spricht über sich (io): „devo usare“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-modal-verbs"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0011-5",
+				"stem": "",
+				"choices": [
+					"Come",
+					"Che",
+					"Quale"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "To ask for a name we say \"Come si chiama?\".",
+					"de": "Nach dem Namen fragt man mit „Come si chiama?“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-questions"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0012",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao Ioana!\nStasera ceno a casa di Giacomo con Sofia e Ahmed. Vuoi venire anche tu? Porta anche tuo fratello, se vuole! Giacomo [1] la lasagna per tutti. Sofia e Ahmed [2] in macchina. E tu [3] vieni, in autobus? Giacomo abita in via Roma 25, vicino [4] stazione. Ci vediamo lì alle otto. Adesso [5] per uscire, scrivi presto!\nSimone"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0012-1",
+				"stem": "",
+				"choices": [
+					"prepari",
+					"preparano",
+					"prepara"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The subject is \"Giacomo\" (lui), so the -are verb ends in -a: \"prepara\".",
+					"de": "Das Subjekt ist „Giacomo“ (lui), deshalb endet das Verb auf -are mit -a: „prepara“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-present-are"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0012-2",
+				"stem": "",
+				"choices": [
+					"vengono",
+					"viene",
+					"venite"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Sofia e Ahmed\" is \"loro\", so the form of \"venire\" is \"vengono\".",
+					"de": "„Sofia e Ahmed“ ist „loro“, deshalb heißt die Form von „venire“ „vengono“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-irregular-present-2"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0012-3",
+				"stem": "",
+				"choices": [
+					"che",
+					"come",
+					"chi"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "To ask about the way of travelling we use \"come\": \"come vieni?\".",
+					"de": "Nach der Art, wie man kommt, fragt man mit „come“: „come vieni?“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-questions"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0012-4",
+				"stem": "",
+				"choices": [
+					"al",
+					"alla",
+					"allo"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"stazione\" is feminine, so \"vicino a\" + \"la\" becomes \"vicino alla stazione\".",
+					"de": "„stazione“ ist feminin, deshalb wird „vicino a“ + „la“ zu „vicino alla stazione“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-articulated-prepositions"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0012-5",
+				"stem": "",
+				"choices": [
+					"sto",
+					"ho",
+					"sono"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"stare per\" + infinitive means \"to be about to\": \"sto per uscire\".",
+					"de": "„stare per“ + Infinitiv heißt „gleich etwas tun“: „sto per uscire“ (ich gehe gleich los)."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-stare-per"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0013",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Sabato 6 giugno\nOggi primo giorno della festa del paese! Ho cominciato alle sei di mattina. Aiuto Pietro e Gaia: Pietro [1] di Genova e Gaia di Savona. La mattina [2] preparato i tavoli per le persone. Poi ho portato [3] piatti ai tavoli. Ho parlato con [4] persone e ho imparato tante parole nuove. Adesso sono stanco ma contento. Domani io e Pietro [5] svegliamo alle cinque!\nErion"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0013-1",
+				"stem": "",
+				"choices": [
+					"è",
+					"e",
+					"ha"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"è\" with an accent is the verb (he is): \"Pietro è di Genova\". \"e\" without an accent means \"and\".",
+					"de": "„è“ mit Akzent ist das Verb (er ist): „Pietro è di Genova“. „e“ ohne Akzent heißt „und“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-essere"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0013-2",
+				"stem": "",
+				"choices": [
+					"hanno",
+					"sono",
+					"ho"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"preparare\" forms the passato prossimo with \"avere\", and the writer is \"io\": \"ho preparato\".",
+					"de": "„preparare“ bildet das passato prossimo mit „avere“, und der Schreiber ist „io“: „ho preparato“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-passato-prossimo-avere"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0013-3",
+				"stem": "",
+				"choices": [
+					"gli",
+					"le",
+					"i"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"piatti\" is masculine plural and begins with a simple consonant, so it takes \"i\".",
+					"de": "„piatti“ ist maskulin Plural und beginnt mit einem einfachen Konsonanten, deshalb „i“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-definite-articles"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0013-4",
+				"stem": "",
+				"choices": [
+					"molte",
+					"molto",
+					"molti"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Before a noun \"molto\" agrees with it; \"persone\" is feminine plural, so \"molte persone\".",
+					"de": "Vor einem Nomen richtet sich „molto“ nach ihm; „persone“ ist feminin Plural, also „molte persone“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-molto-tanto-poco"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0013-5",
+				"stem": "",
+				"choices": [
+					"vi",
+					"ci",
+					"si"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "With \"io e Pietro\" (noi) the reflexive pronoun is \"ci\": \"ci svegliamo\". \"vi\" goes with voi.",
+					"de": "Mit „io e Pietro“ (noi) heißt das Reflexivpronomen „ci“: „ci svegliamo“. „vi“ gehört zu voi."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-reflexive-verbs"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0014",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Gentili vicini,\nsiamo Salvatore e Teresa e abitiamo al secondo piano. [1] di Palermo, ma da marzo viviamo qui a Padova. In questi giorni [2] ancora pulendo la casa, ma sabato 9 maggio [3] un caffè in giardino per conoscervi, dalle cinque alle sette. Venite anche voi? Se [4] bambini, possono giocare in giardino con [5] nostro cane, Fido. È un cane molto buono!\nA presto,\nSalvatore e Teresa"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0014-1",
+				"stem": "",
+				"choices": [
+					"Sei",
+					"Siamo",
+					"Siete"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Salvatore and Teresa speak about themselves (noi): \"Siamo di Palermo\".",
+					"de": "Salvatore und Teresa sprechen über sich (noi): „Siamo di Palermo“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-essere"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0014-2",
+				"stem": "",
+				"choices": [
+					"siamo",
+					"abbiamo",
+					"stiamo"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "An action going on right now is \"stare\" + gerund: \"stiamo pulendo\".",
+					"de": "Eine Handlung, die gerade läuft, bildet man mit „stare“ + Gerundium: „stiamo pulendo“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-stare-gerund"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0014-3",
+				"stem": "",
+				"choices": [
+					"fanno",
+					"facciamo",
+					"fate"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The subject is \"noi\", and \"fare\" is irregular: \"facciamo\".",
+					"de": "Das Subjekt ist „noi“, und „fare“ ist unregelmäßig: „facciamo“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-irregular-present-1"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0014-4",
+				"stem": "",
+				"choices": [
+					"siete",
+					"ha",
+					"avete"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The neighbours are addressed as \"voi\" (Venite anche voi?), so it is \"Se avete bambini\".",
+					"de": "Die Nachbarn werden mit „voi“ angesprochen (Venite anche voi?), also „Se avete bambini“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-avere"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0014-5",
+				"stem": "",
+				"choices": [
+					"lo",
+					"il",
+					"la"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Possessives normally keep the article; \"cane\" is masculine: \"il nostro cane\".",
+					"de": "Possessive stehen normalerweise mit Artikel; „cane“ ist maskulin: „il nostro cane“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-possessives"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0015",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "La mia famiglia\nMi chiamo Jasmine e sono brasiliana. Vivo a Bari con [1] genitori e mio fratello Paolo. Mio padre lavora in un ristorante e mia madre [2] in un ufficio. Paolo ha diciannove anni e studia all'università. A lui [3] molto lo sport: va in piscina tre volte alla settimana. Io invece [4] la musica e canto ogni giorno. La domenica mia madre cucina la feijoada, un piatto tipico [5] Brasile.\nJasmine"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0015-1",
+				"stem": "",
+				"choices": [
+					"i miei",
+					"i mie",
+					"miei"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "In the plural, family words keep the article: \"i miei genitori\". \"mie\" is feminine.",
+					"de": "Im Plural behalten Familienwörter den Artikel: „i miei genitori“. „mie“ ist feminin."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-possessives"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0015-2",
+				"stem": "",
+				"choices": [
+					"lavori",
+					"lavorano",
+					"lavora"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"mia madre\" is \"lei\", so the verb is \"lavora\".",
+					"de": "„mia madre“ ist „lei“, deshalb heißt das Verb „lavora“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-present-are"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0015-3",
+				"stem": "",
+				"choices": [
+					"piacciono",
+					"piace",
+					"piaci"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"lo sport\" is singular, so it is \"piace\": \"A lui piace lo sport\".",
+					"de": "„lo sport“ ist Singular, deshalb „piace“: „A lui piace lo sport“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-piacere"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0015-4",
+				"stem": "",
+				"choices": [
+					"preferisce",
+					"preferiamo",
+					"preferisco"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"preferire\" takes -isc-, and with \"io\" the form is \"preferisco\".",
+					"de": "„preferire“ hat -isc-, und zu „io“ gehört „preferisco“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-present-isc"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0015-5",
+				"stem": "",
+				"choices": [
+					"del",
+					"dello",
+					"della"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"il Brasile\" is masculine and begins with a simple consonant, so \"di\" + \"il\" becomes \"del Brasile\".",
+					"de": "„il Brasile“ ist maskulin und beginnt mit einem einfachen Konsonanten, deshalb wird „di“ + „il“ zu „del Brasile“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-articulated-prepositions"
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-text-grammar-0016",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ciao Matteo,\ncome va? Da ottobre faccio un corso di ballo. Il corso è [1] martedì sera, in una scuola in via Garibaldi. Siamo in dodici e l'insegnante, Graziella, è bravissima. Ieri [2] imparato il tango. Il corso costa [3] euro al mese. Vuoi venire anche tu? Io [4] vado in bicicletta, ma c'è anche l'autobus. [5] scuola è vicino a casa tua!\nKarim"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a1-text-grammar-0016-1",
+				"stem": "",
+				"choices": [
+					"la",
+					"il",
+					"lo"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"il martedì\" means \"on Tuesdays\" (every week); days are masculine except \"la domenica\".",
+					"de": "„il martedì“ heißt „dienstags“ (jede Woche); Wochentage sind männlich außer „la domenica“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-days-dates"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0016-2",
+				"stem": "",
+				"choices": [
+					"abbiamo",
+					"siamo",
+					"avete"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"imparare\" takes \"avere\"; Karim speaks about the group (noi): \"abbiamo imparato\".",
+					"de": "„imparare“ bildet das passato prossimo mit „avere“; Karim spricht über die Gruppe (noi): „abbiamo imparato“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-passato-prossimo-avere"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0016-3",
+				"stem": "",
+				"choices": [
+					"trentuno",
+					"trentauno",
+					"trenta uno"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Before \"uno\" the final \"a\" of \"trenta\" drops, and it is one word: \"trentuno\" (31).",
+					"de": "Vor „uno“ fällt das „a“ von „trenta“ weg, und es ist ein Wort: „trentuno“ (31)."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-numbers"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0016-4",
+				"stem": "",
+				"choices": [
+					"ne",
+					"ci",
+					"lo"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"ci\" stands for a place already named (the school): \"ci vado\" (I go there).",
+					"de": "„ci“ ersetzt einen schon genannten Ort (die Schule): „ci vado“ (ich fahre dorthin)."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-ne-ci-basics"
+				}
+			},
+			{
+				"id": "a1-text-grammar-0016-5",
+				"stem": "",
+				"choices": [
+					"Quello",
+					"Quel",
+					"Quella"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"scuola\" is feminine singular, so it is \"quella scuola\".",
+					"de": "„scuola“ ist feminin Singular, deshalb „quella scuola“."
+				},
+				"tests": {
+					"grammar": "it-grammar:a1-demonstratives"
+				}
+			}
+		]
+	}
+]

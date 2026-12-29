@@ -1,6 +1,8 @@
 {
 	"features.ai.switchedOff": "Ciri AI dimatikan",
 	"features.ai.title": "Ciri AI",
+	"features.community.switchedOff": "Komuniti dimatikan",
+	"features.community.title": "Komuniti",
 	"features.courses.switchedOff": "Kursus dimatikan",
 	"features.courses.title": "Kursus",
 	"features.flashcards.switchedOff": "Kad imbas dimatikan",
@@ -18,5 +20,7 @@
 	"features.stats.switchedOff": "Statistik dimatikan",
 	"features.stats.title": "Statistik",
 	"features.switchedOff.loadFailed": "Tidak dapat memuatkan tetapan anda. Muat semula halaman untuk mencuba lagi.",
-	"features.switchedOff.text": "Anda telah mematikan ini untuk diri sendiri. Hidupkan semula dalam <link>Tetapan → Ciri</link>."
+	"features.switchedOff.text": "Ini dimatikan untuk anda. Hidupkan semula dalam <link>Tetapan → Ciri</link>.",
+	"features.switchedOff.turnOn": "Hidupkan dalam Tetapan",
+	"features.switchedOff.why": "Tiada apa-apa dipadam: anda boleh menghidupkannya semula pada bila-bila masa."
 }

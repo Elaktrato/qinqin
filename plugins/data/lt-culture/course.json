@@ -21,6 +21,12 @@
    "questions": 0
   }
  },
+ "grammarLanguages": {
+  "lt-grammar": {
+   "de": "lt-grammar-de",
+   "hr": "lt-grammar-hr"
+  }
+ },
  "sections": [
   {
    "id": "cu-people",
@@ -665,14 +671,14 @@
      "build": [
       {
        "tiles": [
-        "Ar",
+        "Atsiprašau,",
+        "ar",
         "galėtumėte",
-        "man",
         "padėti?"
        ],
        "reading": "",
        "translation": {
-        "en": "Could you help me?"
+        "en": "Excuse me, could you help me?"
        }
       },
       {
@@ -1084,9 +1090,9 @@
      ],
      "text": {
       "title": "Mano diena prie lietuviško stalo",
-      "body": "Jau tris mėnesius gyvenu Vilniuje pas lietuvių šeimą. Štai kaip atrodo mūsų diena prie stalo.\n\nPusryčiai būna anksti, apie septintą. Valgome košę arba sumuštinius su sūriu, o šeimininkė Daiva geria kefyrą. Ant stalo visada yra juodos duonos. Kartą numečiau duonos riekę, ir močiutė ją pakėlė, nupūtė ir pabučiavo. Ji paaiškino, kad anksčiau duona buvo šventa.\n\nPietūs – vidurdienį. Darbo dienomis daug žmonių valgo dienos pietus kavinėje: sriubą ir antrąjį patiekalą. Vakarienė būna namie, apie septintą, kai visa šeima sėdi kartu.\n\nSekmadienį būna didieji pietūs. Atvažiuoja giminės, ant stalo daug patiekalų: cepelinai, mišrainės, kelių rūšių pyragai. Prieš valgį visi sako „Skanaus!“. Daiva vis siūlo: „Imk dar, imk!“ Pirmą kartą suvalgiau tris cepelinus ir vos atsistojau.\n\nVasarą mano mėgstamiausias patiekalas – šaltibarščiai. Jie ryškiai rožiniai, šalti ir valgomi su karštomis bulvėmis. Iš pradžių atrodė keistai, bet dabar valgau juos kas savaitę.\n\nDar vienas dalykas: kai su draugais einame į kavinę, dažnai mokame atskirai. Bet kai mus pakviečia Daivos tėvai, jie visada moka patys. Ginčytis nėra prasmės!",
+      "body": "Jau tris mėnesius gyvenu Vilniuje pas lietuvių šeimą. Štai kaip atrodo mūsų diena prie stalo.\n\nPusryčiai būna anksti, apie septintą. Valgome košę arba sumuštinius su sūriu, o šeimininkė Daiva geria kefyrą. Ant stalo visada yra juodos duonos. Kartą numečiau duonos riekę, ir močiutė ją pakėlė, nupūtė ir pabučiavo. Ji paaiškino, kad anksčiau duona buvo šventa.\n\nPietūs – vidurdienį. Darbo dienomis daug žmonių valgo dienos pietus kavinėje: sriubą ir antrąjį patiekalą. Vakarienė būna namie, apie septintą, kai visa šeima sėdi kartu.\n\nSekmadieniais būna dideli pietūs. Atvažiuoja giminės, ant stalo daug patiekalų: cepelinai, mišrainės, kelių rūšių pyragai. Prieš valgį visi sako „Skanaus!“. Daiva vis siūlo: „Imk dar, imk!“ Pirmą kartą suvalgiau tris cepelinus ir vos atsistojau.\n\nVasarą mano mėgstamiausias patiekalas – šaltibarščiai. Jie ryškiai rožiniai, šalti ir valgomi su karštomis bulvėmis. Iš pradžių atrodė keistai, bet dabar valgau juos kas savaitę.\n\nDar vienas dalykas: kai su draugais einame į kavinę, dažnai mokame atskirai. Bet kai mus pakviečia Daivos tėvai, jie visada moka patys. Ginčytis nėra prasmės!",
       "translation": {
-       "en": "I've been living in Vilnius with a Lithuanian family for three months now. This is what our day at the table looks like.\n\nBreakfast is early, at about seven. We eat porridge or cheese sandwiches, and Daiva, my host, drinks kefir. There is always dark bread on the table. Once I dropped a slice of bread, and Grandma picked it up, blew on it and kissed it. She explained that in the old days bread was sacred.\n\nLunch is at midday. On working days many people eat the lunch of the day in a café: a soup and a main course. Dinner is at home, at about seven, when the whole family sits together.\n\nOn Sunday there is a big lunch. Relatives come, and there are many dishes on the table: cepelinai, salads, several kinds of cake. Before the meal everyone says \"Enjoy your meal!\". Daiva keeps offering: \"Have more, have more!\" The first time, I ate three cepelinai and could hardly stand up.\n\nIn summer my favourite dish is šaltibarščiai. They are bright pink, cold, and eaten with hot potatoes. At first it seemed strange, but now I eat them every week.\n\nOne more thing: when I go to a café with friends, we often pay separately. But when Daiva's parents invite us, they always pay themselves. There's no point arguing!"
+       "en": "I've been living in Vilnius with a Lithuanian family for three months now. This is what our day at the table looks like.\n\nBreakfast is early, at about seven. We eat porridge or cheese sandwiches, and Daiva, my host, drinks kefir. There is always dark bread on the table. Once I dropped a slice of bread, and Grandma picked it up, blew on it and kissed it. She explained that in the old days bread was sacred.\n\nLunch is at midday. On working days many people eat the lunch of the day in a café: a soup and a main course. Dinner is at home, at about seven, when the whole family sits together.\n\nOn Sundays there is a big lunch. Relatives come, and there are many dishes on the table: cepelinai, salads, several kinds of cake. Before the meal everyone says \"Enjoy your meal!\". Daiva keeps offering: \"Have more, have more!\" The first time, I ate three cepelinai and could hardly stand up.\n\nIn summer my favourite dish is šaltibarščiai. They are bright pink, cold, and eaten with hot potatoes. At first it seemed strange, but now I eat them every week.\n\nOne more thing: when I go to a café with friends, we often pay separately. But when Daiva's parents invite us, they always pay themselves. There's no point arguing!"
       }
      },
      "notes": [
@@ -1437,7 +1443,7 @@
       "title": "Trys kartos",
       "body": "Ugnė: Močiute, kaip gyveno tavo šeima, kai buvai maža?\nMočiutė: Gyvenome kaime, visi kartu: tėvai, mes keturi vaikai ir senelė. Namas buvo mažas, bet niekas nesiskundė.\nUgnė: O ką veikdavote vakarais?\nMočiutė: Vasarą dirbdavome lauke, o žiemą senelė pasakodavo pasakas. Sekmadieniais eidavome į bažnyčią.\nUgnė: Kaip atrodė tavo vestuvės?\nMočiutė: Tėvai mus pasitiko su duona ir druska. Vestuvės tęsėsi dvi dienas, dainavome visą naktį. Piršlys ir svočia vis sugalvodavo naujų žaidimų.\nUgnė: Dabar viskas kitaip. Aš gyvenu Vilniuje viena, o mama – Kaune.\nMočiutė: Taip, jaunimas dabar išvažiuoja. Tavo dėdė jau dvidešimt metų gyvena Airijoje. Bet su juo kalbamės kas savaitę per vaizdo skambutį.\nUgnė: O kas tau šeimoje svarbiausia?\nMočiutė: Kad visi susitiktume. Per mano jubiliejų visi suvažiavo – trisdešimt žmonių! Anūkai dainavo „Ilgiausių metų“. Tai buvo gražiausia diena.\nUgnė: Tai kitą vasarą vėl visi pas tave?\nMočiutė: Žinoma. Aš jau dabar laukiu.",
       "translation": {
-       "en": "Ugnė: Grandma, how did your family live when you were little?\nGrandma: We lived in the village, all together: my parents, us four children and my grandmother. The house was small, but nobody complained.\nUgnė: And what did you use to do in the evenings?\nGrandma: In summer we worked outside, and in winter my grandmother told fairy tales. On Sundays we went to church.\nUgnė: What was your wedding like?\nGrandma: My parents welcomed us with bread and salt. The wedding went on for two days, and we sang all night. The wedding hosts kept thinking up new games.\nUgnė: Everything is different now. I live alone in Vilnius, and Mum lives in Kaunas.\nGrandma: Yes, young people move away now. Your uncle has lived in Ireland for twenty years. But we talk to him every week by video call.\nUgnė: And what matters most to you in a family?\nGrandma: That we all get together. For my big birthday everyone came: thirty people! The grandchildren sang \"Ilgiausių metų\". It was the most beautiful day.\nUgnė: So next summer everyone at yours again?\nGrandma: Of course. I'm already looking forward to it."
+       "en": "Ugnė: Grandma, how did your family live when you were little?\nGrandma: We lived in a village, all together: my parents, us four children and my grandmother. The house was small, but nobody complained.\nUgnė: And what did you use to do in the evenings?\nGrandma: In summer we worked outside, and in winter my grandmother told fairy tales. On Sundays we went to church.\nUgnė: What was your wedding like?\nGrandma: My parents welcomed us with bread and salt. The wedding went on for two days, and we sang all night. The wedding hosts kept thinking up new games.\nUgnė: Everything is different now. I live alone in Vilnius, and Mum lives in Kaunas.\nGrandma: Yes, young people move away now. Your uncle has lived in Ireland for twenty years. But we talk to him every week by video call.\nUgnė: And what matters most to you in a family?\nGrandma: That we all get together. For my big birthday everyone came: thirty people! The grandchildren sang \"Ilgiausių metų\". It was the most beautiful day.\nUgnė: So next summer everyone at yours again?\nGrandma: Of course. I'm already looking forward to it."
       }
      },
      "notes": [
@@ -1729,9 +1735,8 @@
       },
       {
        "tiles": [
-        "Tėvai",
+        "Jaunuosius",
         "pasitiko",
-        "jaunuosius",
         "su",
         "duona",
         "ir",
@@ -1739,7 +1744,7 @@
        ],
        "reading": "",
        "translation": {
-        "en": "The parents welcomed the couple with bread and salt."
+        "en": "The couple were welcomed with bread and salt."
        }
       }
      ],
@@ -2051,15 +2056,14 @@
       },
       {
        "tiles": [
-        "Liepą",
-        "turėsiu",
+        "Turėsiu",
         "dvi",
         "savaites",
         "atostogų."
        ],
        "reading": "",
        "translation": {
-        "en": "In July I'll have two weeks off."
+        "en": "I'll have two weeks off."
        }
       },
       {
@@ -2721,15 +2725,13 @@
       {
        "tiles": [
         "Krepšinis",
-        "man",
-        "patinka",
-        "labiau",
+        "populiaresnis",
         "negu",
         "futbolas."
        ],
        "reading": "",
        "translation": {
-        "en": "I like basketball more than football."
+        "en": "Basketball is more popular than football."
        }
       },
       {
@@ -2786,9 +2788,9 @@
      ],
      "text": {
       "title": "Lietuvos metai",
-      "body": "Lietuvos metai prasideda fejerverkais, o baigiasi žvakių šviesa prie Kūčių stalo.\n\nŽiemą švenčiamos dvi svarbios valstybės šventės – Vasario 16-oji ir Kovo 11-oji. Ant namų iškeliamos trispalvės, vyksta koncertai. Vasarį arba kovo pradžioje ateina Užgavėnės: vaikai ir suaugusieji persirengia, užsideda kaukes, kepami blynai, o žiemos simbolis Morė sudeginama.\n\nPavasarį dažomi margučiai. Per Velykas vaikai daužosi margučiais: kieno margutis lieka sveikas, tas laimi.\n\nTrumpiausią metų naktį, per Jonines, kuriami laužai, pinami vainikai, o drąsiausieji eina į mišką ieškoti paparčio žiedo. Sakoma, kad jį radęs žmogus bus laimingas.\n\nLiepos 6-ąją, devintą vakaro, lietuviai visame pasaulyje kartu gieda himną. Rugpjūčio viduryje švenčiama Žolinė: į bažnyčią nešamos žolynų puokštės.\n\nLapkričio pradžioje keliai pilni automobilių: žmonės važiuoja į gimtąsias vietas aplankyti artimųjų kapų. Vakare kapinės šviečia tūkstančiais žvakių.\n\nGruodžio 24-ąją šeima susirenka prie Kūčių stalo. Ant jo – dvylika patiekalų be mėsos: silkė, grybai, kūčiukai su aguonų pienu. Kitą dieną – Kalėdos, eglutė ir dovanos.",
+      "body": "Lietuvos metai prasideda fejerverkais, o baigiasi žvakių šviesa prie Kūčių stalo.\n\nVasarį ir kovą švenčiamos dvi svarbios valstybės šventės – Vasario 16-oji ir Kovo 11-oji. Ant namų iškeliamos trispalvės, vyksta koncertai. Vasarį arba kovo pradžioje ateina Užgavėnės: vaikai ir suaugusieji persirengia, užsideda kaukes, kepami blynai, o žiemos simbolis Morė sudeginama.\n\nPavasarį dažomi margučiai. Per Velykas vaikai daužosi margučiais: kieno margutis lieka sveikas, tas laimi.\n\nTrumpiausią metų naktį, per Jonines, kuriami laužai, pinami vainikai, o drąsiausieji eina į mišką ieškoti paparčio žiedo. Sakoma, kad jį radęs žmogus bus laimingas.\n\nLiepos 6-ąją, devintą vakaro, lietuviai visame pasaulyje kartu gieda himną. Rugpjūčio viduryje švenčiama Žolinė: į bažnyčią nešamos žolynų puokštės.\n\nLapkričio pradžioje keliai pilni automobilių: žmonės važiuoja į gimtąsias vietas aplankyti artimųjų kapų. Vakare kapinės šviečia tūkstančiais žvakių.\n\nGruodžio 24-ąją šeima susirenka prie Kūčių stalo. Ant jo – dvylika patiekalų be mėsos: silkė, grybai, kūčiukai su aguonų pienu. Kitą dieną – Kalėdos, eglutė ir dovanos.",
       "translation": {
-       "en": "The Lithuanian year begins with fireworks and ends in candlelight at the Christmas Eve table.\n\nIn winter two important national holidays are celebrated: the 16th of February and the 11th of March. Tricolour flags are put up on the houses, and there are concerts. In February or early March comes Užgavėnės: children and adults dress up and put on masks, pancakes are fried, and Morė, the symbol of winter, is burnt.\n\nIn spring eggs are painted. At Easter children knock their painted eggs together: the one whose egg stays whole wins.\n\nOn the shortest night of the year, at Joninės, bonfires are lit and wreaths are woven, and the bravest go into the forest to look for the fern flower. It is said that whoever finds it will be happy.\n\nOn the 6th of July, at nine in the evening, Lithuanians all over the world sing the national anthem together. In mid-August Žolinė is celebrated: bunches of herbs and flowers are carried to church.\n\nAt the beginning of November the roads are full of cars: people travel to the places they come from to visit their relatives' graves. In the evening the cemeteries shine with thousands of candles.\n\nOn the 24th of December the family gathers at the Kūčios table. On it are twelve dishes without meat: herring, mushrooms, kūčiukai biscuits with poppy milk. The next day is Christmas, with the tree and presents."
+       "en": "The Lithuanian year begins with fireworks and ends in candlelight at the Christmas Eve table.\n\nIn February and March two important national holidays are celebrated: the 16th of February and the 11th of March. Tricolour flags are put up on the houses, and there are concerts. In February or early March comes Užgavėnės: children and adults dress up and put on masks, pancakes are fried, and Morė, the symbol of winter, is burnt.\n\nIn spring eggs are painted. At Easter children knock their painted eggs together: the one whose egg stays whole wins.\n\nOn the shortest night of the year, at Joninės, bonfires are lit and wreaths are woven, and the bravest go into the forest to look for the fern flower. It is said that whoever finds it will be happy.\n\nOn the 6th of July, at nine in the evening, Lithuanians all over the world sing the national anthem together. In mid-August Žolinė is celebrated: bunches of herbs and flowers are carried to church.\n\nAt the beginning of November the roads are full of cars: people travel to the places they come from to visit their relatives' graves. In the evening the cemeteries shine with thousands of candles.\n\nOn the 24th of December the family gathers at the Kūčios table. On it are twelve dishes without meat: herring, mushrooms, kūčiukai biscuits with poppy milk. The next day is Christmas, with the tree and presents."
       }
      },
      "notes": [
@@ -2800,7 +2802,7 @@
        "pages": [
         {
          "body": {
-          "en": "• 1 January, Naujieji metai (New Year): fireworks at midnight, champagne, parties with friends.\n• 16 February, the Day of the Restoration of the State (the 1918 Act of Independence), and 11 March, the Day of the Restoration of Independence (1990): days off, flags on the houses, concerts.\n• Užgavėnės (Shrove Tuesday, not a day off): people dress up in masks, a fat figure, Lašininis, fights a thin one, Kanapinis, a straw figure of winter, Morė, is burnt, and everyone eats pancakes.\n• Early March, Kaziuko mugė in Vilnius: a big crafts fair with verbos, bouquets of dried flowers and grasses."
+          "en": "• 1 January, Naujieji metai (New Year): fireworks at midnight, champagne, parties with friends.\n• 16 February, the Day of the Restoration of the State (the 1918 Act of Independence), and 11 March, the Day of the Restoration of Independence (1990): days off, flags on the houses, concerts.\n• Užgavėnės (Shrove Tuesday, not a day off): people dress up in masks, a fat figure, Lašininis, fights a thin one, Kanapinis; a straw figure of winter, Morė, is burnt; and everyone eats pancakes.\n• Early March, Kaziuko mugė in Vilnius: a big crafts fair with verbos, bouquets of dried flowers and grasses."
          },
          "examples": [
           {
@@ -3388,13 +3390,12 @@
        "tiles": [
         "Vilnius",
         "–",
-        "didžiausias",
         "Lietuvos",
-        "miestas."
+        "sostinė."
        ],
        "reading": "",
        "translation": {
-        "en": "Vilnius is the largest city in Lithuania."
+        "en": "Vilnius is the capital of Lithuania."
        }
       },
       {
@@ -3829,9 +3830,9 @@
      ],
      "text": {
       "title": "Grįžau po dešimties metų",
-      "body": "Prieš dešimt metų išvažiavau dirbti į Londoną. Šiemet grįžau į Vilnių ir daug ko neatpažinau.\n\nPirmiausia – pinigai. Grynųjų beveik nebereikia: net turguje už braškes sumokėjau telefonu. Draugams skolą grąžinu per banko programėlę per kelias sekundes. Prie banko ir valstybės svetainių jungiuosi su Smart-ID.\n\nAntra – šiukšlės. Kiekviename kieme stovi spalvoti konteineriai, o butelius visi neša atgal į parduotuvę, nes už kiekvieną grąžina dešimt centų. Mano mama renka butelius ir per mėnesį „uždirba“ kelis eurus.\n\nTrečia – būstas. Nors atlyginimai gerokai didesni negu prieš dešimt metų, butai Vilniuje labai pabrango. Kol neturime savo buto, su drauge nuomojamės mažą butą Naujamiestyje. Mano tėvų daugiabutis buvo renovuotas: dabar jis šiltas ir gražus.\n\nIr dar – žmonės. Darbe girdžiu anglų, ispanų, italų kalbas. Daug mano klasiokų taip pat grįžo iš Airijos ir Norvegijos. Kai kurie dirba nuotoliniu būdu iš kaimo sodybos.\n\nKadangi viskas taip pasikeitė, iš pradžių jaučiausi kaip turistas. Bet kai sekmadienį su tėvais valgėme cepelinus, supratau: aš namie.",
+      "body": "Prieš dešimt metų išvažiavau dirbti į Londoną. Šiemet grįžau į Vilnių ir daug ko neatpažinau.\n\nPirmiausia – pinigai. Grynųjų beveik nebereikia: net turguje už braškes sumokėjau telefonu. Draugams skolą grąžinu per banko programėlę per kelias sekundes. Prie banko ir valstybės svetainių jungiuosi su Smart-ID.\n\nAntra – šiukšlės. Kiekviename kieme stovi spalvoti konteineriai, o butelius visi neša atgal į parduotuvę, nes už kiekvieną grąžina dešimt centų. Mano mama renka butelius ir per mėnesį „uždirba“ kelis eurus.\n\nTrečia – būstas. Nors atlyginimai gerokai didesni negu prieš dešimt metų, nusipirkti butą Vilniuje sunku: butai labai pabrango. Kol neturime savo buto, su drauge nuomojamės mažą butą Naujamiestyje. Mano tėvų daugiabutis buvo renovuotas: dabar jis šiltas ir gražus.\n\nIr dar – žmonės. Darbe girdžiu anglų, ispanų, italų kalbas. Daug mano klasiokų taip pat grįžo iš Airijos ir Norvegijos. Kai kurie dirba nuotoliniu būdu iš kaimo sodybos.\n\nKadangi viskas taip pasikeitė, iš pradžių jaučiausi kaip turistas. Bet kai sekmadienį su tėvais valgėme cepelinus, supratau: aš namie.",
       "translation": {
-       "en": "Ten years ago I went to work in London. This year I came back to Vilnius and didn't recognise much of it.\n\nFirst, money. You hardly need cash any more: even at the market I paid for strawberries by phone. I pay friends back through my bank app in a few seconds. I log in to the bank and to state websites with Smart-ID.\n\nSecond, rubbish. Coloured containers stand in every yard, and everyone takes bottles back to the shop, because you get ten cents back for each. My mum collects bottles and \"earns\" a few euros a month.\n\nThird, housing. Although salaries are much higher than ten years ago, flats in Vilnius have become very expensive. Until we have a flat of our own, my girlfriend and I rent a small flat in Naujamiestis. My parents' block of flats has been renovated: now it's warm and nice.\n\nAnd the people. At work I hear English, Spanish and Italian. Many of my classmates have come back from Ireland and Norway too. Some work remotely from a farmstead in the countryside.\n\nBecause everything has changed so much, at first I felt like a tourist. But when we ate cepelinai with my parents on Sunday, I understood: I'm home."
+       "en": "Ten years ago I went to work in London. This year I came back to Vilnius and didn't recognise much of it.\n\nFirst, money. You hardly need cash any more: even at the market I paid for strawberries by phone. I pay friends back through my bank app in a few seconds. I log in to the bank and to state websites with Smart-ID.\n\nSecond, rubbish. Coloured containers stand in every yard, and everyone takes bottles back to the shop, because you get ten cents back for each. My mum collects bottles and \"earns\" a few euros a month.\n\nThird, housing. Although salaries are much higher than ten years ago, it is hard to buy a flat in Vilnius: flats have become very expensive. Until we have a flat of our own, my girlfriend and I rent a small flat in Naujamiestis. My parents' block of flats has been renovated: now it's warm and nice.\n\nAnd the people. At work I hear English, Spanish and Italian. Many of my classmates have come back from Ireland and Norway too. Some work remotely from a farmstead in the countryside.\n\nBecause everything has changed so much, at first I felt like a tourist. But when we ate cepelinai with my parents on Sunday, I understood: I'm home."
       }
      },
      "notes": [
@@ -4065,12 +4066,11 @@
        "tiles": [
         "Pervesiu",
         "tau",
-        "pinigus",
-        "vakare."
+        "pinigus."
        ],
        "reading": "",
        "translation": {
-        "en": "I'll send you the money this evening."
+        "en": "I'll send you the money."
        }
       },
       {

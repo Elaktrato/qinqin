@@ -84,3 +84,11 @@ topic, so none was added in this review. Recommended, in order:
 8. **Speech by gender and age** (ぼく/わたし/おれ, sentence endings) and a second dialect besides Kansai (博多弁, 東北):
    pages in cu-regions or cu-polite.
 9. **The writing system as culture**: three scripts, 書道 at school, handwriting (teacher 2).
+
+## Second teacher review (2026-12-29)
+
+A fresh round of agents acting as native-speaker teachers (one per file, not the earlier reviewers) read every item
+again, as part of a second review of all Chinese, Japanese and Korean content. They fixed only clear errors (wrong
+answers that were also right, false "always/never" claims, wrong readings or translations, wrong facts) and left
+matters of taste and larger changes as suggestions for the owner: 0 fixes applied, 5 suggestions not applied.
+Every change and suggestion is listed in [`ja/course-ja-culture.md`](../../../docs/superpowers/reviews/2026-12-29-cjk-second-review/ja/course-ja-culture.md). Still not reviewed by a person.

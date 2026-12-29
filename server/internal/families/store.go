@@ -28,11 +28,15 @@ const insertBatch = 150
 
 // Walk limits (docs/contracts/families/README.md, "How a word's families
 // are found"): how many links up and down a walk follows, how many words a
-// family may collect, and how many families a word shows.
+// family may collect, how many families a word shows, and how many
+// spellings and roots a walk starts from or weighs (by name: a real word
+// has a few; the caps keep a pack with thousands from costing a query each).
 const (
-	MaxDepth   = 6
-	MaxMembers = 3000
-	MaxRoots   = 3
+	MaxDepth     = 6
+	MaxMembers   = 3000
+	MaxRoots     = 3
+	MaxSpellings = 64
+	MaxRootsRead = 24
 )
 
 // ErrNotFound reports an uninstall of an unknown or already uninstalled
@@ -68,6 +72,31 @@ func open(dir string) (io.ReadCloser, error) {
 	return os.Open(filepath.Join(dir, File))
 }
 
+// CheckPack validates the family pack p as Import does (the manifest, then the whole data file, ParseLinks) without
+// writing: an upload is checked before its licence review. Errors are pack.ErrInvalidPack.
+func CheckPack(p pack.Pack) ([]Link, error) {
+	m := p.Manifest
+	if err := m.Validate(); err != nil {
+		return nil, fmt.Errorf("%w: %v", pack.ErrInvalidPack, err)
+	}
+	if m.Type != Type {
+		return nil, fmt.Errorf("%w: %q is a %s pack, not a family pack", pack.ErrInvalidPack, m.ID, m.Type)
+	}
+	if m.Format != Format {
+		return nil, fmt.Errorf("%w: family pack %s: format %q is not %s", pack.ErrInvalidPack, m.ID, m.Format, Format)
+	}
+	f, err := open(p.Dir)
+	if err != nil {
+		return nil, fmt.Errorf("%w: family pack %s: %v", pack.ErrInvalidPack, m.ID, err)
+	}
+	defer f.Close()
+	links, err := ParseLinks(f)
+	if err != nil {
+		return nil, fmt.Errorf("%w: family pack %s: %v", pack.ErrInvalidPack, m.ID, err)
+	}
+	return links, nil
+}
+
 // Import installs the family pack p (type families, format families-tsv):
 // the data file is parsed completely (ParseLinks), then ONE transaction
 // upserts the family_packs row (clearing an uninstall) and, when it
@@ -76,23 +105,9 @@ func open(dir string) (io.ReadCloser, error) {
 // nothing behind.
 func Import(ctx context.Context, sqlDB *sql.DB, p pack.Pack) (Result, error) {
 	m := p.Manifest
-	if err := m.Validate(); err != nil {
-		return Result{}, fmt.Errorf("%w: %v", pack.ErrInvalidPack, err)
-	}
-	if m.Type != Type {
-		return Result{}, fmt.Errorf("%w: %q is a %s pack, not a family pack", pack.ErrInvalidPack, m.ID, m.Type)
-	}
-	if m.Format != Format {
-		return Result{}, fmt.Errorf("%w: family pack %s: format %q is not %s", pack.ErrInvalidPack, m.ID, m.Format, Format)
-	}
-	f, err := open(p.Dir)
+	links, err := CheckPack(p)
 	if err != nil {
-		return Result{}, fmt.Errorf("%w: family pack %s: %v", pack.ErrInvalidPack, m.ID, err)
-	}
-	links, err := ParseLinks(f)
-	f.Close()
-	if err != nil {
-		return Result{}, fmt.Errorf("%w: family pack %s: %v", pack.ErrInvalidPack, m.ID, err)
+		return Result{}, err
 	}
 	h := sha256.New()
 	for _, l := range links {
@@ -204,7 +219,8 @@ type Family struct {
 // from nothing. Each root's family is every word reached walking down from
 // it, at most MaxDepth links each way and MaxMembers words. A root whose
 // family has no word but the one asked for is left out, and at most
-// MaxRoots families are kept, the largest first. A word no pack lists has
+// MaxRoots families are kept, the largest first, of the first MaxRootsRead
+// roots by name (from at most MaxSpellings spellings). A word no pack lists has
 // no families (an empty list).
 func Lookup(ctx context.Context, sqlDB *sql.DB, language, word string) ([]Family, error) {
 	out := []Family{}
@@ -283,7 +299,7 @@ func spellingsOf(ctx context.Context, sqlDB *sql.DB, packID, word string) ([]str
 	rows, err := sqlDB.QueryContext(ctx, `
 		SELECT word FROM family_links WHERE pack_id = ? AND word_key = ?
 		UNION SELECT parent FROM family_links WHERE pack_id = ? AND parent_key = ?
-		ORDER BY 1`, packID, key, packID, key)
+		ORDER BY 1 LIMIT ?`, packID, key, packID, key, MaxSpellings)
 	if err != nil {
 		return nil, fmt.Errorf("families: lookup: %w", err)
 	}
@@ -300,7 +316,7 @@ func rootsOf(ctx context.Context, sqlDB *sql.DB, packID string, spellings []stri
 		seeds[i] = "SELECT ?, 0"
 		args = append(args, s)
 	}
-	args = append(args, packID, MaxDepth, packID)
+	args = append(args, packID, MaxDepth, packID, MaxRootsRead)
 	rows, err := sqlDB.QueryContext(ctx, `
 		WITH RECURSIVE up(w, d) AS (
 			`+strings.Join(seeds, " UNION ")+`
@@ -308,7 +324,7 @@ func rootsOf(ctx context.Context, sqlDB *sql.DB, packID string, spellings []stri
 		)
 		SELECT DISTINCT w FROM up
 		WHERE NOT EXISTS (SELECT 1 FROM family_links x WHERE x.pack_id = ? AND x.word = up.w)
-		ORDER BY w`, args...)
+		ORDER BY w LIMIT ?`, args...)
 	if err != nil {
 		return nil, fmt.Errorf("families: roots: %w", err)
 	}

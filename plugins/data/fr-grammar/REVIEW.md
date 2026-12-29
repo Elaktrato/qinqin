@@ -49,3 +49,16 @@ where the lesson names them as the mistake to avoid (c'est moi qui a, la robe qu
 negative question), and the agreement of laissé before an infinitive is given both ways.
 
 The review logs are kept with the project's working files, not in the repository.
+
+
+## Version 1.1
+
+The explanations no longer compare French with German (German sounds, "both groups" of English and German speakers):
+the pack is explained in English, so a learner may not know German. Where a comparison helps, it uses an English sound
+or English grammar instead. The German-explained twin (fr-grammar-de) keeps its German comparisons.
+
+## Second teacher review (2026-12-29)
+
+One fresh agent acting as a native teacher of the French of France, who had not seen the material, read every item again for the owner's second review of all French, Italian, Spanish and Portuguese courses, grammar lessons and decks: the target language, the English and German explanations and translations, every check or distractor (exactly one right answer), the level and the readings. Blocking findings were fixed; minor ones were fixed where the reviewer was sure. The pack's version was raised so installed servers reimport it. The full log is kept with the project's review files (`second-review/fr-grammar-*.md` in the project files).
+
+Seven agents, one per fragment, each reading the English and the German pack together, after the English pack lost its German comparisons (PR 1060). 12 blocking fixed: eleven examples whose tiles build a second correct French sentence had `noOrder: false` (now `true`), and *b1-indefinites-more-2* offered *a* ("Aucun élève a répondu", everyday spoken French) as a wrong answer (now *n'a pas*). The English *a2-verbs-preposition* gave examples that contradicted its rule and *b1-conditionnel-passe* ended with the opposite of what it taught; both rewritten. Minor fixes among others: *à le* is wrong only before a noun; *très faim* although *faim* is a noun; adjectives used as adverbs (*ça coûte cher*, *parler fort*); *Quelle est la date d'aujourd'hui ?*; *nous nous sommes rencontrés*; the last syllable of a group carries the melody's rise or fall; the last German comparison in the English pack (*obwohl*) replaced by English *although*; nine sounds examples with only one possible order now `noOrder: false`. Both packs still share every example.

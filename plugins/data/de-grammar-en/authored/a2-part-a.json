@@ -1715,7 +1715,7 @@
           "alt → älter → am ältesten · gut → besser → am besten · viel → mehr → am meisten"
         ],
         "body": [
-          "To form the comparative, add -er to the adjective: schnell, schneller (faster), billig, billiger (cheaper). The superlative without a noun (after a verb) has the form am ... -sten: am schnellsten (fastest), am billigsten. If the adjective ends in -t, -d, -s, -z or -ß, an e is added: alt, am ältesten, heiß, am heißesten. The exception is groß, am größten. Many short adjectives take an umlaut: alt, älter, lang, länger, groß, größer, jung, jünger, warm, wärmer.",
+          "To form the comparative, add -er to the adjective: schnell, schneller (faster), billig, billiger (cheaper). The superlative without a noun (after a verb) has the form am ... -sten: am schnellsten (fastest), am billigsten. If a short adjective ends in -t, -d, -s, -sch, -z or -ß, an e is usually added: alt, am ältesten, heiß, am heißesten. The exception is groß, am größten. Many short adjectives take an umlaut: alt, älter, lang, länger, groß, größer, jung, jünger, warm, wärmer.",
           "Learn the irregular forms by heart: gut, besser, am besten (good, better, best), viel, mehr, am meisten (much, more, most), gern, lieber, am liebsten, hoch, höher, am höchsten. Gern and lieber are for what you like doing: Ich trinke lieber Tee als Kaffee (I prefer tea to coffee). With a comparative, als introduces what you compare with; the next lesson covers that.",
           "In the contrast example Ich habe mehr Zeit als du, mehr is the comparative of viel and is used only for amounts (more time, more money). English forms the comparative of long adjectives with \"more\" (more interesting), so English speakers are tempted to say mehr interessant or even mehr schnell. In German even long adjectives just add -er: interessanter, komplizierter."
         ],
@@ -1810,7 +1810,8 @@
             "kinds": [
               "similar",
               "clearly-wrong"
-            ]
+            ],
+            "noOrder": true
           },
           {
             "id": "a2-comparative-7",

@@ -1,0 +1,1660 @@
+{
+  "level": {
+    "id": "a1"
+  },
+  "rows": [
+    {
+      "row": 11,
+      "label": "一般现在时：I work, she works",
+      "lesson": {
+        "id": "a1-present-simple",
+        "level": "a1",
+        "title": "一般现在时（present simple）：I work, she works",
+        "summary": "一般现在时（present simple）是英语动词最基本的现在时。它用来表达习惯、日常安排和事实。只有主语是 he、she、it 时，动词才加 -s：I work，但 she works。它通常不表示“此刻正在发生”的事。",
+        "pattern": [
+          "I / you / we / they work – he / she / it works",
+          "以 s、x、sh、ch、o 结尾加 -es（watches, goes）；辅音 + y 变 -ies（studies）；have 变 has",
+          "习惯和事实：She works in a bank. Water boils at a hundred degrees."
+        ],
+        "body": [
+          "一般现在时用动词原形（不带 to 的基本形式）：I work（我工作），you work（你工作，你们工作），we work（我们工作），they work（他们工作）。中文的动词从来不变：我工作，她也工作。英语却有一处变化：主语是第三人称单数，也就是 he（他）、she（她）、it（它）时，动词要加 -s：she works（她工作）。主语是一个人名或单数名词时也一样：Tom works（汤姆工作），my sister lives in Leeds（我姐姐住在利兹）。因为中文没有这种变化，这个 -s 是中国学习者最容易忘的：she work 是错的；也不要把它加到别的人称上（they works 是错的）。记住：he、she、it，后面的动词要带 -s。另外，中文的“他”和“她”都读 tā，所以很多人说英语时会把 he 和 she 弄混，要特别留意。",
+          "拼写：以 s、ss、x、sh、ch 结尾的动词加 -es：watch 变 watches（看），wash 变 washes（洗），fix 变 fixes（修理），miss 变 misses（想念，错过）。go 变 goes（去），do 变 does（做）。y 前面是辅音字母时，把 y 变成 -ies：study 变 studies（学习），carry 变 carries（拿，搬）。y 前面是元音字母时，直接加 -s：play 变 plays（玩），buy 变 buys（买）。have（有）不规则：he has（他有）。发音：在 p、t、k、f 这类清辅音后面，词尾读清音 s（works, stops, likes）；在浊辅音和元音后面，读带声带振动的 z（lives, plays, goes）；在 s、sh、ch 这类咝音后面，词尾自成一个音节，读 iz（watches, washes, closes）。这个词尾一定要读出来，不要吞掉，也不要在后面加元音（works 不读 works-e）。does 读作 dʌz，says（说）的元音是短的 e，读 sez，和 days 不押韵。",
+          "一般现在时用于习惯和日常安排（I get up at seven，我七点起床；she goes to the gym twice a week，她每周去两次健身房），用于长期如此的情况（He lives in Bristol，他住在布里斯托尔；my brother works in a hospital，我哥哥在医院工作），也用于一般事实（Water boils at a hundred degrees，水在一百度沸腾）。注意：中文的动词本身不变，“我工作”说的是平常的情况还是此刻正在干活，要靠“正在”“呢”或上下文来表达；英语则用两种不同的形式，分得很清楚。I work in a shop 说的是你的工作，不是你此刻在做什么。此刻正在发生的事要用现在进行时（present continuous）：I'm working（我正在工作），后面有专门的一课。用 do 和 does 构成的疑问句和否定句在下一课讲。"
+        ],
+        "examples": [
+          {
+            "id": "a1-present-simple-1",
+            "text": "My brother works in a hospital.",
+            "translation": "我哥哥在医院工作。",
+            "focus": "works",
+            "distractors": [
+              "work",
+              "working",
+              "is work"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-2",
+            "text": "She watches the news every evening.",
+            "translation": "她每天晚上都看新闻。",
+            "focus": "watches",
+            "distractors": [
+              "watchs",
+              "watch",
+              "is watch"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-3",
+            "text": "Tom studies French at university.",
+            "translation": "汤姆在大学学法语。",
+            "focus": "studies",
+            "distractors": [
+              "studys",
+              "study",
+              "studyes"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-4",
+            "text": "We live in a small flat near the station.",
+            "translation": "我们住在火车站附近的一套小公寓里。",
+            "focus": "live",
+            "distractors": [
+              "lives",
+              "living",
+              "are live"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-5",
+            "text": "I usually walk to work, but today I'm taking the bus.",
+            "translation": "我平时走路去上班，但今天我坐公交车。",
+            "focus": "walk",
+            "distractors": [
+              "walks",
+              "am walk",
+              "walking"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-6",
+            "text": "My sister has two children.",
+            "translation": "我姐姐有两个孩子。",
+            "focus": "has",
+            "distractors": [
+              "have",
+              "haves",
+              "is have"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-7",
+            "text": "The shop opens at nine and closes at six.",
+            "translation": "这家店九点开门，六点关门。",
+            "focus": "opens",
+            "distractors": [
+              "open",
+              "opening",
+              "to open"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-8",
+            "text": "He goes to the gym twice a week.",
+            "translation": "他每周去两次健身房。",
+            "focus": "goes",
+            "distractors": [
+              "go",
+              "gos",
+              "is go"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "work",
+          "go",
+          "watch",
+          "study",
+          "have",
+          "live"
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "一般现在时的疑问句和否定句：do 和 does",
+      "lesson": {
+        "id": "a1-present-simple-questions",
+        "level": "a1",
+        "title": "一般现在时的疑问句和否定句：do 和 does",
+        "summary": "一般现在时的疑问句在主语前用 do 或 does，否定句在动词前用 don't 或 doesn't。后面的动词一律用原形：Does she work here? She doesn't work here. be 和 can 不需要 do（have got 也不需要）。",
+        "pattern": [
+          "Do I / you / we / they + 动词原形...? – Does he / she / it + 动词原形...?",
+          "I / you / we / they don't + 动词原形 – he / she / it doesn't + 动词原形",
+          "简略回答：Yes, I do. / No, she doesn't. – 但是：Are you...? Yes, I am. Can you...? No, I can't."
+        ],
+        "body": [
+          "中文提问时语序不变，常常只在句末加“吗”：你在这儿工作吗？英语的普通动词不能这样，You work here? 只在表示惊讶时用，Work you here? 是错的。一般疑问句（用 yes 或 no 回答的问句）要在主语前加助动词 do（主语是 he、she、it 时用 does）：Do you work here?（你在这儿工作吗？），Does she like coffee?（她喜欢咖啡吗？）。这里的 do 没有“做”的意思，只是一个表示疑问的信号。有疑问词时也一样：Where do you live?（你住在哪儿？）。疑问词有专门的一课。",
+          "中文的否定是在动词前加“不”：我不工作。所以中国学习者常说 I not work，这是错的。英语要在动词前用 don't（do not）或 doesn't（does not）：I don't work on Fridays（我星期五不上班），he doesn't eat meat（他不吃肉）。口语里几乎总是说 don't 和 doesn't；do not 和 does not 听起来正式，或者带强调。中文的“没有”（表示不拥有）也要用 don't 或 doesn't：My parents don't have a car（我父母没有车），不能说 My parents no have a car。",
+          "第三人称的 -s 会“转移”：句子里一出现 does 或 doesn't，-s 就由 does 带着，主要动词回到原形。所以要说 Does he live here?（他住在这儿吗？），不说 Does he lives here?；要说 She doesn't know（她不知道），不说 She doesn't knows。has 也要变回 have：Does she have a car?（她有车吗？），She doesn't have time（她没时间）。这是最常见的错误之一；每次用了 does，都检查一下后面的动词是不是去掉了 -s。",
+          "回答一般疑问句时，中文常重复动词：“你会说英语吗？”“会。”英语的简略回答重复的是助动词，不是主要动词：Do you speak English? – Yes, I do.（你会说英语吗？会。）Does she work here? – No, she doesn't.（她在这儿工作吗？不在。）Yes, I speak 作为简略回答是错的，只说 Yes 或 No 在英语里往往显得生硬。回答否定问句时要特别小心：英语的 yes 和 no 看事实，不看同不同意对方。Don't you like coffee?（你不喜欢咖啡吗？）如果你确实不喜欢，要说 No, I don't，而中文说的是“对，不喜欢”。be（是）和 can（能，会）不需要 do，have got 那一课里的 have got 也不需要（Have you got a car?）。用它们提问时直接把它们放到主语前面：Are you tired?（你累吗？）– Yes, I am. Can you swim?（你会游泳吗？）– No, I can't. Do you are tired? 和 Do you can swim? 都是错的，否定形式是 isn't、aren't 或 can't，不是 doesn't be 或 don't can。"
+        ],
+        "examples": [
+          {
+            "id": "a1-present-simple-questions-1",
+            "text": "Do you like spicy food?",
+            "translation": "你喜欢吃辣吗？",
+            "focus": "Do",
+            "distractors": [
+              "Does",
+              "Are",
+              "Have"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-questions-2",
+            "text": "Does your sister live in Manchester?",
+            "translation": "你姐姐住在曼彻斯特吗？",
+            "focus": "live",
+            "distractors": [
+              "lives",
+              "living",
+              "lived"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-questions-3",
+            "text": "He doesn't eat meat.",
+            "translation": "他不吃肉。",
+            "focus": "doesn't",
+            "distractors": [
+              "don't",
+              "isn't",
+              "not"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-questions-4",
+            "text": "I don't work on Fridays.",
+            "translation": "我星期五不上班。",
+            "focus": "don't",
+            "distractors": [
+              "doesn't",
+              "not",
+              "am not"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-questions-5",
+            "text": "My parents don't have a car.",
+            "translation": "我父母没有车。",
+            "focus": "have",
+            "distractors": [
+              "has",
+              "haves",
+              "having"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-questions-6",
+            "text": "Do you speak English? – Yes, I do.",
+            "translation": "“你会说英语吗？”“会。”",
+            "focus": "do",
+            "distractors": [
+              "am",
+              "does",
+              "have"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-questions-7",
+            "text": "Does she work here? – No, she doesn't.",
+            "translation": "“她在这儿工作吗？”“不在。”",
+            "focus": "doesn't",
+            "distractors": [
+              "don't",
+              "isn't",
+              "not work"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-simple-questions-8",
+            "text": "Are you tired? – Yes, I am.",
+            "translation": "“你累了吗？”“累了。”",
+            "focus": "Are",
+            "distractors": [
+              "Do",
+              "Does",
+              "Have"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "do",
+          "not"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "特殊疑问句：what, where, who, how",
+      "lesson": {
+        "id": "a1-question-words",
+        "level": "a1",
+        "title": "疑问词：what, where, who, how 等",
+        "summary": "用疑问词可以询问具体信息。疑问词放在句首，后面通常和一般疑问句的语序相同：疑问词 + 助动词 + 主语 + 动词（Where do you live?）。介词放在句末：Where are you from? Who are you waiting for?",
+        "pattern": [
+          "疑问词 + do / does / am / is / are / can + 主语 + 动词...?",
+          "Where do you live? What time does the film start? How old are you?",
+          "介词放在句末：Where are you from? Who are you waiting for?"
+        ],
+        "body": [
+          "最重要的疑问词有 what（什么），where（哪里），when（什么时候），who（谁），why（为什么），how（怎样，如何），which（哪个，哪些）和 whose（谁的）：Whose bag is this?（这是谁的包？）。how 可以和别的词组成新的疑问词：how old（多大，几岁），how often（多久一次），how much 和 how many（多少）。中文的“多少”不分可数和不可数，英语要分：how much 用于不可数的东西和问价钱（How much is this jacket?，这件夹克多少钱？），how many 用于可数名词的复数（How many brothers and sisters have you got?，你有几个兄弟姐妹？）。问钟点用 what time（几点）。问名字说 What's your name?（你叫什么名字？），不说 How is your name?。",
+          "中文的疑问词留在原来的位置：你住在哪儿？电影几点开始？英语的疑问词却要放到句首，后面的语序和一般疑问句一样：先是助动词，再是主语，然后是主要动词。普通动词在一般现在时里的助动词是 do 或 does：Where do you live?（你住在哪儿？），What does she do?（她是做什么工作的？），What time does the film start?（电影几点开始？）。照中文语序说 You live where? 或者漏掉助动词说 Where you live?，都是错的。用 be 和 can 时只需调换位置：Where is the station?（火车站在哪儿？），How old are you?（你多大了？），How can I help?（我能帮你什么？）。例外：who 或 what 本身就是主语时，不用 do：Who lives here?（谁住在这儿？），What happened?（发生了什么事？）。",
+          "what 还是 which？两者都可以译成“什么”或“哪个”，用法和中文的“什么”与“哪个”很接近。没有固定范围、随便问时用 what：What music do you like?（你喜欢什么音乐？）。在一个已知的小范围里挑选时用 which：Which colour do you want, red or blue?（你要哪种颜色，红的还是蓝的？）。给出了选项时 what 往往也可以，但 which 更常用。",
+          "如果问句里有介词，英语把介词放在句末：Where are you from?（你是哪里人？你从哪儿来？），Who are you waiting for?（你在等谁？），What are you looking at?（你在看什么？）。中文“你在等谁”里没有介词，但英语的 wait（等）要带 for，look（看）要带 at，所以这个 for 和 at 不能丢。From where are you? 是错的，For whom are you waiting? 听起来非常生硬、老派。"
+        ],
+        "examples": [
+          {
+            "id": "a1-question-words-1",
+            "text": "Where do you live? – In Leeds.",
+            "translation": "“你住在哪儿？”“在利兹。”",
+            "focus": "Where",
+            "distractors": [
+              "Who",
+              "What",
+              "Which"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-2",
+            "text": "Who are you waiting for?",
+            "translation": "你在等谁？",
+            "focus": "Who",
+            "distractors": [
+              "Where",
+              "How",
+              "Whose"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-3",
+            "text": "How many brothers and sisters have you got?",
+            "translation": "你有几个兄弟姐妹？",
+            "focus": "many",
+            "distractors": [
+              "much",
+              "often",
+              "old"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-4",
+            "text": "How much is this jacket?",
+            "translation": "这件夹克多少钱？",
+            "focus": "much",
+            "distractors": [
+              "many",
+              "price",
+              "cost"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-5",
+            "text": "What time does the film start?",
+            "translation": "电影几点开始？",
+            "focus": "does the film start",
+            "distractors": [
+              "the film starts",
+              "does the film starts",
+              "the film does start"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-6",
+            "text": "Where are you from? – I'm from Glasgow.",
+            "translation": "“你是哪里人？”“我是格拉斯哥人。”",
+            "focus": "Where are you from",
+            "distractors": [
+              "From where are you",
+              "Where from are you",
+              "Where you are from"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-7",
+            "text": "Which colour do you want, red or blue?",
+            "translation": "你要哪种颜色，红的还是蓝的？",
+            "focus": "Which",
+            "distractors": [
+              "Who",
+              "Whose",
+              "How"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-question-words-8",
+            "text": "How often do you go swimming?",
+            "translation": "你多久去游一次泳？",
+            "focus": "often",
+            "distractors": [
+              "many",
+              "time",
+              "old"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "what",
+          "where",
+          "when",
+          "who",
+          "why",
+          "how",
+          "which",
+          "whose",
+          "much",
+          "many"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "频度副词：always, usually, often, never",
+      "lesson": {
+        "id": "a1-frequency-adverbs",
+        "level": "a1",
+        "title": "多久一次？always, usually, often, sometimes, never",
+        "summary": "频度副词 always、usually、often、sometimes、rarely 和 never 放在主要动词前面（I often walk to work），但放在 be 后面（She is always late）。never 本身已经是否定。once a week、every day 这类说法通常放在句末。",
+        "pattern": [
+          "always, usually, often, sometimes, rarely, never + 主要动词：I often walk to work.",
+          "放在 am / is / are 后面：She is always late. They are never at home.",
+          "once a week, twice a month, every day 通常放在句末：I go swimming twice a week."
+        ],
+        "body": [
+          "这些副词说明一件事多久发生一次：always（总是），usually（通常），often（经常），sometimes（有时），rarely（很少）和 never（从不）。它们主要和一般现在时一起用，因为说的是习惯：I usually get up at seven（我通常七点起床）。",
+          "它们一般放在主要动词前面，这一点和中文差不多：I often walk to work（我经常走路去上班），we usually have dinner at seven（我们通常七点吃晚饭）。不要放到动词后面，I walk often to work 是错的。但如果动词是 be 的形式（am、is、are），副词要放在它后面：She is always late（她总是迟到），they are never at home（他们从来不在家）。中文“她总是迟到”里没有“是”，所以中国学习者容易漏掉 be，说成 She always late；英语这里必须有 is。在疑问句和否定句里，副词放在主语后面、主要动词前面：Do you usually walk?（你通常走路去吗？），I don't often eat meat（我不常吃肉）。",
+          "never 本身就是否定。中文说“从来不喝”，里面有一个“不”；英语只用 never 就够了：He never drinks coffee（他从来不喝咖啡），在标准英语里 He doesn't never drink coffee 是错的。同样要说 I never have time（我从来没时间），不说 I never have no time。也可以用 not ever 代替 never，语气更强一点：I don't ever drink coffee。在疑问句里用 ever（在任何时候；问的是“到底有没有这种时候”）：Do you ever go to the cinema?（你平时会去看电影吗？）。注意 ever 不是 sometimes（有时）。",
+          "sometimes 和 usually 也可以放在句首：Sometimes I take the bus（有时我坐公交车），Usually we eat at seven（我们一般七点吃饭）。always 和 never 在陈述句里不能放在句首，Always I take the bus 是错的。但在祈使句里可以：Never give up（永远不要放弃）。once a week（每周一次），twice a month（每月两次），three times a year（每年三次）和 every day（每天）这类具体说法通常放在句末：I go swimming twice a week（我每周游两次泳）。中文常把“每周”放在动词前面（我每周游两次泳），英语则把整个 twice a week 放在句末；这里的 a 就是“每”的意思，不说 two times in week。问频率用 How often...?（多久一次？）。"
+        ],
+        "examples": [
+          {
+            "id": "a1-frequency-adverbs-1",
+            "text": "I often walk to work.",
+            "translation": "我经常走路去上班。",
+            "focus": "often walk",
+            "distractors": [
+              "walk often",
+              "often am walking",
+              "am often walk"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-frequency-adverbs-2",
+            "text": "She is always late for meetings.",
+            "translation": "她开会总是迟到。",
+            "focus": "is always",
+            "distractors": [
+              "always be",
+              "are always",
+              "does always"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-frequency-adverbs-3",
+            "text": "We usually have dinner at seven.",
+            "translation": "我们通常七点吃晚饭。",
+            "focus": "usually have",
+            "distractors": [
+              "have usually",
+              "are usually have",
+              "usually having"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-frequency-adverbs-4",
+            "text": "He never drinks coffee.",
+            "translation": "他从来不喝咖啡。",
+            "focus": "never drinks",
+            "distractors": [
+              "doesn't never drink",
+              "never drink",
+              "drinks never"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-frequency-adverbs-5",
+            "text": "Do you ever go to the cinema?",
+            "translation": "你平时会去看电影吗？",
+            "focus": "ever",
+            "distractors": [
+              "every",
+              "once",
+              "yet"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-frequency-adverbs-6",
+            "text": "Sometimes I take the bus, but I usually cycle.",
+            "translation": "我有时坐公交车，但通常骑自行车。",
+            "focus": "Sometimes",
+            "distractors": [
+              "Always",
+              "Never",
+              "Ever"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-frequency-adverbs-7",
+            "text": "I go swimming twice a week.",
+            "translation": "我每周游两次泳。",
+            "focus": "twice a week",
+            "distractors": [
+              "two times in week",
+              "twice in the week",
+              "twice the week"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-frequency-adverbs-8",
+            "text": "How often do you visit your parents? – Every Sunday.",
+            "translation": "“你多久去看一次你父母？”“每个星期天。”",
+            "focus": "Every",
+            "distractors": [
+              "All",
+              "The every",
+              "Any"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "always",
+          "usually",
+          "often",
+          "sometimes",
+          "rarely",
+          "never",
+          "ever",
+          "once",
+          "twice",
+          "every"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "can 和 can't",
+      "lesson": {
+        "id": "a1-can",
+        "level": "a1",
+        "title": "can 和 can't：会、能、可以",
+        "summary": "can 表示能力（I can swim）和许可（Can I sit here?），也用来提出请求（Can you help me?）。它对所有人称都是同一个形式，不加 -s，后面不加 to：She can drive. 否定是 can't 或 cannot。英式发音：can 弱读 kən，can't 读 kɑːnt。",
+        "pattern": [
+          "主语 + can / can't + 动词原形：I can swim. She can't drive.",
+          "Can + 主语 + 动词原形...? Can I sit here? Can you help me? – Yes, I can. / No, I can't.",
+          "发音：can 弱读 kən，can't 英式读 kɑːnt（长音 a，和 car 一样）"
+        ],
+        "body": [
+          "英语的 can 包括了中文“会”“能”“可以”三个词的意思。表示能力时，相当于“会”或“能”：I can swim（我会游泳），my grandmother can speak three languages（我奶奶会说三种语言）。表示许可时，相当于“可以”：Can I sit here?（我可以坐这儿吗？），we can't park here（我们不能在这儿停车）。中文可以说“我会英语”，不带别的动词；英语必须有动词：I can speak English。",
+          "can 是情态动词，用法和普通动词不同。它对所有人称都是同一个形式，主语是 he、she、it 时也不加 -s：She can drive（她会开车），不说 She cans drive。后面接不带 to 的动词原形：She can drive，不说 She can to drive，也不说 She can drives。can 也不需要 do：疑问句直接把 can 放到主语前面，Can you swim?（你会游泳吗？），不说 Do you can swim?；否定是 can't，I can't swim（我不会游泳），不说 I don't can swim。书面和正式场合的否定是 cannot，写成一个词。简略回答：Yes, I can. No, I can't.",
+          "用 Can you...? 请别人做事：Can you help me with this bag, please?（你能帮我拿一下这个包吗？），Can you open the window?（你能开一下窗吗？）。用 Can I...? 请求许可或者点东西：Can I have a coffee, please?（我能要一杯咖啡吗？）。加上 please（请）就很礼貌、很自然。英语不分“你”和“您”，对朋友和对陌生人都说 Can you...?。",
+          "注意发音。在句子里 can 通常不重读，读弱读式 kən，元音又短又含糊：I can swim。can't 却总是重读，在英式英语里是长音 a，和 car 的元音一样：kɑːnt。词尾的 t 常常几乎听不见，所以要靠又长又重的元音来分辨 can't。中文的音节不以 t 结尾，中国学习者容易把这个 t 完全丢掉，这时 can 和 can't 就只能靠元音区分了，所以元音一定要读准。美式英语的 can't 用 cat 里的短元音，读 kænt，看美国电影时会听到。简略回答 Yes, I can 里的 can 也要重读，读 cat 那样完整的 a。"
+        ],
+        "examples": [
+          {
+            "id": "a1-can-1",
+            "text": "My daughter can swim, but she can't ride a bike yet.",
+            "translation": "我女儿会游泳，但还不会骑自行车。",
+            "focus": "can't ride",
+            "distractors": [
+              "doesn't can ride",
+              "can't to ride",
+              "can't rides"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-can-2",
+            "text": "My grandmother can speak three languages.",
+            "translation": "我奶奶会说三种语言。",
+            "focus": "can speak",
+            "distractors": [
+              "cans speak",
+              "can to speak",
+              "can speaks"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-can-3",
+            "text": "Can I sit here? – Yes, of course.",
+            "translation": "“我可以坐这儿吗？”“当然可以。”",
+            "focus": "Can I sit",
+            "distractors": [
+              "Do I can sit",
+              "Can I to sit",
+              "Can sit I"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-can-4",
+            "text": "Can you help me with this bag, please?",
+            "translation": "你能帮我拿一下这个包吗？",
+            "focus": "Can you help",
+            "distractors": [
+              "Do you can help",
+              "Can help you",
+              "Can you to help"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-can-5",
+            "text": "I'm sorry, I can't come to your party on Saturday.",
+            "translation": "对不起，星期六我不能去参加你的聚会了。",
+            "focus": "can't come",
+            "distractors": [
+              "don't can come",
+              "can't to come",
+              "can't coming"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-can-6",
+            "text": "Can he play the piano? – Yes, he can.",
+            "translation": "“他会弹钢琴吗？”“会。”",
+            "focus": "can",
+            "distractors": [
+              "does",
+              "is",
+              "cans"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-can-7",
+            "text": "We cannot park here. It's a bus stop.",
+            "translation": "我们不能在这儿停车。这里是公交车站。",
+            "focus": "cannot",
+            "distractors": [
+              "can not to",
+              "don't can",
+              "not can"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "can",
+          "cannot"
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "祈使句：Open the door, Let's go",
+      "lesson": {
+        "id": "a1-imperatives",
+        "level": "a1",
+        "title": "祈使句：Open the door, Don't worry, Let's go",
+        "summary": "给指令或发出邀请时，用不带主语的动词原形：Sit down, Come in. 否定用 Don't：Don't worry. 加上 please 更礼貌。用 Let's + 动词原形提出建议：Let's go, Let's not wait.",
+        "pattern": [
+          "不带主语的动词原形：Sit down. Come in. Open the window, please.",
+          "否定：Don't + 动词原形：Don't worry. Don't be late.",
+          "建议：Let's + 动词原形：Let's go. Let's not wait."
+        ],
+        "body": [
+          "英语的祈使句（表示命令、请求的句子）就是不带主语的动词原形：Sit down（坐下），Come in（进来）。这和中文很像，中文也说“坐下”“进来”。英语只有这一个形式，对一个人、对几个人、对熟人还是陌生人都一样。祈使句用于指令、指路和菜谱（Turn left at the traffic lights，在红绿灯处左转），也用于邀请（Help yourself，请随便吃）。",
+          "否定用 Don't + 动词原形，相当于中文的“别”或“不要”：Don't worry（别担心），Don't touch that（别碰那个）。be（是）也一样：Be careful（小心），但 Don't be late（别迟到）。照中文直译成 No worry 或 Not touch 都是错的，Be not late 也是错的。告示牌和正式说明上写 Do not：Do not enter（禁止入内）。",
+          "在英语里，光秃秃的一个祈使句很容易听起来像命令。在句首或句末加 please（请）会更礼貌：Please sit down，Sit down, please。对陌生人或同事，人们更常用 Can you...?（你能……吗？）来请求，这在 can 那一课里讲过。邀请和祝福即使不加 please 也很友好：Come in（进来吧），Have a nice weekend（周末愉快）。",
+          "用 Let's（let us 的缩写）+ 动词原形提出包括自己在内的建议，相当于中文的“咱们……吧”：Let's go（咱们走吧），Let's have a coffee（咱们喝杯咖啡吧）。否定是 Let's not + 动词原形：Let's not wait（咱们别等了）。Let's 后面不加 to，也不用 -ing 形式：Let's to go 和 Let's going 都是错的。表示同意可以说 Yes, let's（好啊）或者 Good idea（好主意）。"
+        ],
+        "examples": [
+          {
+            "id": "a1-imperatives-1",
+            "text": "Come in and sit down.",
+            "translation": "进来坐吧。",
+            "focus": "sit",
+            "distractors": [
+              "sits",
+              "sitting",
+              "you sit"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-imperatives-2",
+            "text": "Don't worry, it's not your fault.",
+            "translation": "别担心，这不是你的错。",
+            "focus": "Don't",
+            "distractors": [
+              "Not",
+              "No",
+              "Doesn't"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-imperatives-3",
+            "text": "Don't be late tomorrow.",
+            "translation": "明天别迟到。",
+            "focus": "Don't be",
+            "distractors": [
+              "Be not",
+              "Not be",
+              "Don't are"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-imperatives-4",
+            "text": "Let's have a coffee before the meeting.",
+            "translation": "开会前咱们喝杯咖啡吧。",
+            "focus": "Let's have",
+            "distractors": [
+              "Let's to have",
+              "Let's having",
+              "Let us to have"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-imperatives-5",
+            "text": "It's raining. Let's not go for a walk today.",
+            "translation": "下雨了。咱们今天别去散步了。",
+            "focus": "Let's not go",
+            "distractors": [
+              "Let's no go",
+              "Not let's go",
+              "Let's not to go"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-imperatives-6",
+            "text": "Turn left at the traffic lights.",
+            "translation": "在红绿灯处左转。",
+            "focus": "Turn",
+            "distractors": [
+              "Turns",
+              "Turning",
+              "You turning"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-imperatives-7",
+            "text": "Please close the window, children.",
+            "translation": "孩子们，请把窗户关上。",
+            "focus": "close",
+            "distractors": [
+              "closes",
+              "to close",
+              "closing"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-imperatives-8",
+            "text": "Be careful, the plate is hot.",
+            "translation": "小心，盘子很烫。",
+            "focus": "Be",
+            "distractors": [
+              "Are",
+              "Is",
+              "You are"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "let",
+          "please",
+          "do"
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "现在进行时：I am working",
+      "lesson": {
+        "id": "a1-present-continuous",
+        "level": "a1",
+        "title": "现在进行时（present continuous）：I am working",
+        "summary": "现在进行时（am, is, are + 动词的 -ing 形式）表示现在或这段时间正在进行的事：She's working, I'm reading a good book. 疑问句把 am, is, are 放在主语前面，不用 do。",
+        "pattern": [
+          "am / is / are + 动词的 -ing 形式：I'm working. She's reading. They're watching TV.",
+          "Are you working? Is it raining? – I'm not working. He isn't listening.",
+          "-ing：work → working, make → making, run → running, lie → lying"
+        ],
+        "body": [
+          "现在进行时由 am、is 或 are 加上动词的 -ing 形式构成：I am working（我正在工作），you are working，he、she 或 it is working，we are working，they are working。口语里几乎总是用缩写：I'm、you're、he's、she's、it's、we're、they're。中文说“她在工作”，句子里没有“是”，所以中国学习者容易漏掉 be；但英语的 be 绝对不能少，She working 是错的，必须说 She's working。",
+          "现在进行时表示说话这一刻正在发生的事（Look, it's snowing!，快看，下雪了！），也表示这段时间在进行、但不一定此刻正在做的事：I'm reading a good book at the moment（我最近在看一本好书）。中文表示进行可以用“在”“正在”“呢”，但这些词不是非用不可，动词本身也不变。英语里 be + -ing 却不能省：说 Sorry, I can't talk, I drive 是错的，要说 I'm driving（我在开车）。常见的信号词有 now（现在），at the moment（此刻，目前），Look!（快看！）和 Listen!（听！）。",
+          "-ing 形式的拼写：一般直接加 -ing，work 变 working，read 变 reading。词尾不发音的 e 要去掉：make 变 making（做），write 变 writing（写）；但 be 变 being，see 变 seeing。短动词以重读短元音加一个辅音字母结尾时，要双写这个辅音字母：run 变 running（跑），sit 变 sitting（坐），swim 变 swimming（游泳），stop 变 stopping。x 从不双写：fix 变 fixing（修理）。英式英语里 travel 也双写 l，写作 travelling（旅行）；美式英语写作 traveling。ie 变成 y：lie 变 lying（躺），die 变 dying（死）。",
+          "疑问句把 am、is 或 are 放到主语前面，不需要 do：Are you listening?（你在听吗？），Is it raining?（在下雨吗？），What are you doing?（你在干什么？）。简略回答：Yes, I am. No, it isn't. 否定在 be 后面加 not：I'm not working（我现在没在工作），he isn't working（他现在没在工作），they aren't coming（他们不来了）。Do you working? 和 I don't working 都是错的。"
+        ],
+        "examples": [
+          {
+            "id": "a1-present-continuous-1",
+            "text": "Look! It's snowing.",
+            "translation": "快看！下雪了。",
+            "focus": "snowing",
+            "distractors": [
+              "snows",
+              "to snow",
+              "snowwing"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-continuous-2",
+            "text": "Sorry, I can't talk now. I'm driving.",
+            "translation": "对不起，我现在不能说话。我在开车。",
+            "focus": "I'm driving",
+            "distractors": [
+              "I drive",
+              "I driving",
+              "I'm driveing"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-continuous-3",
+            "text": "She's making dinner at the moment.",
+            "translation": "她这会儿正在做晚饭。",
+            "focus": "making",
+            "distractors": [
+              "makeing",
+              "make",
+              "makes"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-continuous-4",
+            "text": "The children are running in the garden.",
+            "translation": "孩子们正在花园里跑来跑去。",
+            "focus": "running",
+            "distractors": [
+              "runing",
+              "run",
+              "runs"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-continuous-5",
+            "text": "Are you listening to me?",
+            "translation": "你在听我说话吗？",
+            "focus": "Are",
+            "distractors": [
+              "Do",
+              "Is",
+              "Does"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-continuous-6",
+            "text": "He isn't working today. He's at home with a cold.",
+            "translation": "他今天没上班。他感冒了，在家休息。",
+            "focus": "isn't working",
+            "distractors": [
+              "doesn't working",
+              "not working",
+              "isn't work"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-continuous-7",
+            "text": "What are you reading at the moment?",
+            "translation": "你最近在看什么书？",
+            "focus": "are you reading",
+            "distractors": [
+              "do you reading",
+              "you are reading",
+              "are you read"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-continuous-8",
+            "text": "I'm lying on the sofa and watching TV.",
+            "translation": "我正躺在沙发上看电视。",
+            "focus": "lying",
+            "distractors": [
+              "lieing",
+              "lie",
+              "lyeing"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "be",
+          "now",
+          "moment"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "I work 还是 I am working？",
+      "lesson": {
+        "id": "a1-simple-or-continuous",
+        "level": "a1",
+        "title": "I work 还是 I am working？一般现在时还是现在进行时",
+        "summary": "一般现在时表示习惯和长期的事实（I live in Zagreb），现在进行时表示现在或暂时发生的事（I'm staying with friends this week）。know、like、want、need 这类动词通常不用进行时。",
+        "pattern": [
+          "一般现在时：习惯，长期的事：I live in Zagreb. I usually walk to work.",
+          "现在进行时：现在，暂时：I'm staying with friends this week. Listen! Someone is knocking.",
+          "通常不用进行时：know, like, want, need, believe, understand, belong（I know，不说 I'm knowing）"
+        ],
+        "body": [
+          "中文的动词本身没有时态变化：“我住在萨格勒布”和“这周我住在朋友家”用的是同一个“住”，需要时再加“在”“正在”“这几天”之类的词。英语却要为每个动词在两种形式之间做选择。一般现在时用于习惯和长期如此的事；现在进行时用于此刻正在发生、或者只持续一段时间的事。I live in Zagreb, but I'm staying with friends this week（我住在萨格勒布，但这周住在朋友家）：萨格勒布是你固定的住处，在朋友家住一周是暂时的。",
+          "有些词通常和其中一种形式一起出现。和一般现在时搭配的有 always（总是），usually（通常），often（经常），never（从不），every day（每天）和 on Mondays（每周一）：I usually walk to work（我通常走路去上班）。和现在进行时搭配的有 now（现在），at the moment（此刻），today（今天），this week（这周），Look!（快看！）和 Listen!（听！）：Listen! Someone is knocking at the door（听，有人在敲门）。这些词能帮你判断，但关键还是意思：说的是平常的情况，还是正在进行的事？",
+          "有些动词表示的不是动作，而是状态：know（知道，认识），like（喜欢），want（想要），need（需要），believe（相信），understand（明白）和 belong（属于）。即使说的是此时此刻，它们通常也用一般现在时：I know the answer（我知道答案），不说 I'm knowing；Do you understand?（你明白吗？）；This umbrella belongs to my sister（这把伞是我姐姐的）；I don't need a bag（我不需要袋子）。中文一般也不说“我正在知道”，所以这一点你凭语感就能把握；不过 I'm needing、I'm wanting 这类错误还是常见，要留意。",
+          "一对典型的问句：What do you do?（你是做什么工作的？）问的是职业，用一般现在时回答，比如 I'm a nurse（我是护士）或 I work in a bank（我在银行工作）。注意职业前要加 a 或 an：中文说“我是护士”，英语却不能说 I'm nurse。What are you doing?（你在干什么？）问的是你此刻在忙什么：I'm cooking（我在做饭）。"
+        ],
+        "examples": [
+          {
+            "id": "a1-simple-or-continuous-1",
+            "text": "I live in Zagreb, but I'm staying with friends this week.",
+            "translation": "我住在萨格勒布，但这周住在朋友家。",
+            "focus": "I'm staying",
+            "distractors": [
+              "I stay",
+              "I'm stay",
+              "I staying"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-simple-or-continuous-2",
+            "text": "What do you do? – I'm a nurse.",
+            "translation": "“你是做什么工作的？”“我是护士。”",
+            "focus": "do you do",
+            "distractors": [
+              "are you doing",
+              "you do",
+              "do you doing"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-simple-or-continuous-3",
+            "text": "Listen! Someone is knocking at the door.",
+            "translation": "听！有人在敲门。",
+            "focus": "is knocking",
+            "distractors": [
+              "knocks",
+              "knock",
+              "is knock"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-simple-or-continuous-4",
+            "text": "Do you know the answer?",
+            "translation": "你知道答案吗？",
+            "focus": "Do you know",
+            "distractors": [
+              "Are you knowing",
+              "Do you knowing",
+              "Know you"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-simple-or-continuous-5",
+            "text": "This umbrella belongs to my sister.",
+            "translation": "这把伞是我姐姐的。",
+            "focus": "belongs",
+            "distractors": [
+              "is belonging",
+              "belong",
+              "belonging"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-simple-or-continuous-6",
+            "text": "She doesn't like coffee, but she loves tea.",
+            "translation": "她不喜欢咖啡，但很爱喝茶。",
+            "focus": "doesn't like",
+            "distractors": [
+              "isn't liking",
+              "doesn't likes",
+              "not like"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-simple-or-continuous-7",
+            "text": "It's raining, so take an umbrella.",
+            "translation": "下雨了，带把伞吧。",
+            "focus": "It's raining",
+            "distractors": [
+              "It rains",
+              "It raining",
+              "It's rain"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-simple-or-continuous-8",
+            "text": "I don't need a bag, thanks.",
+            "translation": "我不需要袋子，谢谢。",
+            "focus": "I don't need",
+            "distractors": [
+              "I'm not needing",
+              "I not need",
+              "I don't needing"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "know",
+          "like",
+          "want",
+          "need",
+          "believe",
+          "understand",
+          "belong"
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "形容词：a big house",
+      "lesson": {
+        "id": "a1-adjectives",
+        "level": "a1",
+        "title": "形容词：a big house, the house is big",
+        "summary": "英语形容词的形式永远不变，不随单复数变化：a big house, big houses, in a big house. 它放在名词前面，或者放在 be 后面（The house is big）。very 和 really 加强语气。形容词不能单独代替名词：the red one。",
+        "pattern": [
+          "所有情况都用一个形式：a big house, a big dog, big houses, in a big house",
+          "放在名词前面或 be 后面：an old car – The car is old.",
+          "very / really + 形容词：a very good film, It's really cold."
+        ],
+        "body": [
+          "和中文一样，英语形容词的形式不变：a big house（一座大房子），a big dog（一条大狗），big houses（大房子，复数），in a big house（在一座大房子里）。名词变成复数时，形容词也不加 -s：new shoes（新鞋），不说 news shoes。这一点对中国学习者来说很容易，要注意的是名词本身：复数名词要加 -s（shoes, houses），这个 -s 不能忘。还要注意 a big house 里的 a：中文说“大房子”就够了，英语单数可数名词前面却要有 a 或 the，a 放在形容词前面。",
+          "形容词要么直接放在名词前面，an old car（一辆旧车），要么放在 be 的形式后面：The car is old（这辆车很旧）。中文说“车很旧”，句子里没有“是”，但英语必须有 is：The car old 是错的，The car very old 也是错的。另外，中文的“很”在这里常常只是让句子更自然，并不一定是“非常”的意思，所以“车很旧”通常译成 The car is old 就够了。形容词不能放在名词后面，a car old 是错的；中文“旧的车”里的“的”，英语也不需要。几个形容词可以连着放在名词前面：She's got long dark hair（她留着一头深色的长发）。注意 hair（头发）指满头的头发时是不可数名词，不加 -s，不说 hairs。",
+          "用 very（非常）和 really（真，确实）加强形容词：a very good film（一部非常好的电影），It's really cold today（今天真冷）。really 比 very 更口语化一些。这里不能用 much（很多）：much good 和 much cold 都是错的。还要注意 It's really cold 里的 it：中文只说“今天真冷”，没有主语，英语句子却必须有主语。",
+          "英语的形容词不能单独代替名词。中文可以说“我要红的”，英语却要加上 one（一个）：I'll take the red one（我要红的），I prefer the red one（我更喜欢红的）。中文“红的”里的“的”指代前面说过的东西，英语里这个作用由 one 来承担。one 的更多用法会在后面的课里讲。"
+        ],
+        "examples": [
+          {
+            "id": "a1-adjectives-1",
+            "text": "They live in a big house near the sea.",
+            "translation": "他们住在海边的一座大房子里。",
+            "focus": "a big house",
+            "distractors": [
+              "a house big",
+              "a bigs house",
+              "big a house"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-2",
+            "text": "I need some new shoes.",
+            "translation": "我需要几双新鞋。",
+            "focus": "new",
+            "distractors": [
+              "news",
+              "newes",
+              "new's"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-3",
+            "text": "The coffee here is very good.",
+            "translation": "这里的咖啡非常好喝。",
+            "focus": "very good",
+            "distractors": [
+              "much good",
+              "very much good",
+              "good very"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-4",
+            "text": "Their garden is beautiful in summer.",
+            "translation": "他们的花园夏天很漂亮。",
+            "focus": "beautiful",
+            "distractors": [
+              "beautifully",
+              "beautifuls",
+              "beauty"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-5",
+            "text": "She's got long dark hair.",
+            "translation": "她留着一头深色的长发。",
+            "focus": "long dark",
+            "distractors": [
+              "longe dark",
+              "longs darks",
+              "dark longs"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-6",
+            "text": "It's really cold today.",
+            "translation": "今天真冷。",
+            "focus": "really cold",
+            "distractors": [
+              "really colds",
+              "much cold",
+              "cold really"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-7",
+            "text": "My grandparents have got two old cats.",
+            "translation": "我爷爷奶奶养了两只老猫。",
+            "focus": "old",
+            "distractors": [
+              "olds",
+              "olde",
+              "old's"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-adjectives-8",
+            "text": "I don't like the blue shirt. I prefer the red one.",
+            "translation": "我不喜欢那件蓝衬衫。我更喜欢红的。",
+            "focus": "one",
+            "distractors": [
+              "this",
+              "it",
+              "that"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "big",
+          "small",
+          "old",
+          "new",
+          "very",
+          "really"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "in, on, at：表示位置",
+      "lesson": {
+        "id": "a1-prepositions-place",
+        "level": "a1",
+        "title": "in, on, at 等介词：表示东西在哪里",
+        "summary": "in 表示在里面（in the box, in London），on 表示在表面上（on the table, on the wall），也用于公交车和火车，at 表示在某一点或做某事的地方（at the door, at home, at work）。还有 under, next to, between, behind, in front of, opposite 和 near。",
+        "pattern": [
+          "in：在里面，在城市和国家（in the box, in London）；on：在表面上（on the table, on the wall, on the bus）",
+          "at：在某一点或做某事的地方（at the door, at home, at work, at school）",
+          "under, next to, between, behind, in front of, opposite, near"
+        ],
+        "body": [
+          "中文表示位置用“在……里”“在……上”“在……旁边”，方位词放在名词后面；英语只用一个介词，放在名词前面：在盒子里是 in the box。中文的“在”可以对应 in、on、at，所以要学会选对介词。in 表示在某物里面：in the box（在盒子里），in the kitchen（在厨房里），in London（在伦敦），in China（在中国），in the car（在车里）。on 表示在表面上，竖直的表面也算：on the table（在桌子上），on the floor（在地板上），on the wall（在墙上）。注意，挂在墙上的东西是 on the wall，不是 at the wall。坐公交车、火车和飞机也用 on：on the bus（在公交车上），on the train（在火车上），on the plane（在飞机上），这和中文的“公交车上”“飞机上”一致。但中文的“车上”也可以指小汽车和出租车，英语这时要用 in：in the car（在车里，在车上），in a taxi（在出租车上），不说 on the car 或 on a taxi。",
+          "at（在）表示在某一点，或者在做某件事的地方：at the door（在门口），at the bus stop（在公交车站），at a party（在聚会上）。at home（在家），at work（在上班，在单位）和 at school（在学校，在上学）不加冠词：She's at work（她在上班）。In home、at the work 和 on work 都是错的。",
+          "其他表示位置的介词：under（在……下面），next to（在……旁边），between（在……之间），behind（在……后面），in front of（在……前面），opposite（在……对面）和 near（在……附近）。表示地点的“前面”要说 in front of，不说 before：Let's meet in front of the station（咱们在火车站前面见吧）。opposite 和 near 后面不加 of：The bank is opposite the post office（银行在邮局对面），We live near York（我们住在约克附近）。next to 却一定要带 to：next to the window（在窗户旁边）。",
+          "有些固定说法不用 the：in bed（在床上），at school，at work，at home，英式英语里还有 in hospital（住院，作为病人在医院）。所以 My grandmother is in hospital 的意思是你奶奶住院了，相当于中文的“住院”，而不只是“在医院”。美式英语说 in the hospital。除了这些固定说法，单数名词前一般都要有冠词：on the table，不说 on table。"
+        ],
+        "examples": [
+          {
+            "id": "a1-prepositions-place-1",
+            "text": "The chemist's is between the bank and the café.",
+            "translation": "药店在银行和咖啡馆之间。",
+            "focus": "between",
+            "distractors": [
+              "among",
+              "next",
+              "from"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-place-2",
+            "text": "There's a picture of my grandparents on the wall.",
+            "translation": "墙上挂着一张我爷爷奶奶的照片。",
+            "focus": "on",
+            "distractors": [
+              "in",
+              "at",
+              "onto"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-place-3",
+            "text": "I'm sorry, she isn't here. She's at work.",
+            "translation": "对不起，她不在。她在上班。",
+            "focus": "at work",
+            "distractors": [
+              "on work",
+              "at the work",
+              "by work"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-place-4",
+            "text": "We live in a small village near York.",
+            "translation": "我们住在约克附近的一个小村子里。",
+            "focus": "in",
+            "distractors": [
+              "at",
+              "on",
+              "to"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-place-5",
+            "text": "Let's meet in front of the station at eight.",
+            "translation": "咱们八点在火车站前面见吧。",
+            "focus": "in front of",
+            "distractors": [
+              "before",
+              "in front",
+              "in the front of"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-place-6",
+            "text": "My grandmother is in hospital with a broken leg.",
+            "translation": "我奶奶腿骨折了，正在住院。",
+            "focus": "in hospital",
+            "distractors": [
+              "at hospital",
+              "on hospital",
+              "by hospital"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-place-7",
+            "text": "The bank is opposite the post office.",
+            "translation": "银行在邮局对面。",
+            "focus": "opposite",
+            "distractors": [
+              "opposite of",
+              "in front",
+              "against"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-prepositions-place-8",
+            "text": "Sorry, I can't hear you. I'm on the bus.",
+            "translation": "对不起，我听不清你说话。我在公交车上。",
+            "focus": "on",
+            "distractors": [
+              "at",
+              "of",
+              "to"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "in",
+          "on",
+          "at",
+          "under",
+          "next",
+          "between",
+          "behind",
+          "front",
+          "opposite",
+          "near",
+          "hospital",
+          "bed"
+        ]
+      }
+    }
+  ]
+}

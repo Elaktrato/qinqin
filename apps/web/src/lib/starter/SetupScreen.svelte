@@ -64,7 +64,7 @@
 		LAST_STEP,
 		PACES,
 		asksMeaning,
-		defaultGlossChoice,
+		defaultMeaning,
 		endTarget,
 		glossChoices,
 		meaningStep,
@@ -197,7 +197,7 @@
 	// still holds it then.
 	let wrote = $state<Record<number, number[]>>({});
 	const meaningOf = (ws: Workspace): string =>
-		meanings[ws.id] ?? defaultGlossChoice(glossChoices(dictionaries, ws.language), getLanguage());
+		meanings[ws.id] ?? defaultMeaning(dictionaries, ws.language, getLanguage());
 	const meaningWorkspace = (ws: Workspace): MeaningWorkspace => ({
 		language: ws.language,
 		storedOrder: wrote[ws.id] ?? dictionaryPrefs(ws).order
@@ -464,7 +464,7 @@
 </script>
 
 {#if serverStep && server !== null}
-	<SetupServer initial={server} ondone={reloadPage} />
+	<SetupServer initial={server} ondone={() => reloadPage()} />
 {:else}
 	<AuthScreen bind:this={screenRef} title={t(TITLES[step][0])} sub={t(TITLES[step][1])} {back}>
 		{#snippet bar()}
@@ -499,6 +499,7 @@
 						</CheckTile>
 					{/each}
 				</div>
+				<p class="hint">{t('app.setup.languages.note')}</p>
 			{/if}
 			<section aria-labelledby="setup-app-language">
 				<SectionHeading id="setup-app-language" text={t('app.setup.languages.appLanguage')} />
@@ -508,7 +509,6 @@
 					bind:value={appLanguage}
 					options={appLanguages}
 				/>
-				<p class="hint">{t('app.setup.languages.note')}</p>
 			</section>
 		{:else if step === 2}
 			{#each mine as ws (ws.id)}

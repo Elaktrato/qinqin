@@ -1,0 +1,1528 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 21,
+      "label": "If it rains, we will stay at home",
+      "lesson": {
+        "id": "a2-first-conditional",
+        "level": "a2",
+        "title": "First Conditional: If it rains, we'll stay at home",
+        "summary": "Для реальных возможностей в будущем: if + Present Simple, в другой части will + начальная форма глагола. В части с if will не ставится. Unless значит «если не». When употребляют, когда что-то точно произойдёт, а if – когда это только возможно.",
+        "pattern": [
+          "If + Present Simple, will + начальная форма: If it rains, we'll stay at home.",
+          "will + начальная форма + if + Present Simple: We'll stay at home if it rains.",
+          "unless = if not (если не): You won't pass unless you study."
+        ],
+        "body": [
+          "First Conditional (условное предложение первого типа) описывает то, что действительно может случиться в будущем, и последствие этого: If it rains tomorrow, we'll stay at home (Если завтра пойдёт дождь, мы останемся дома). В предложении две части. В части с if, то есть в условии, стоит Present Simple, простое настоящее время: if it rains, if I see him, if you don't hurry. В главной части, следствии, стоит will + начальная форма глагола без to, чаще всего в краткой форме 'll: we'll stay, I'll tell him (я ему скажу), you'll miss the bus (ты опоздаешь на автобус). Отрицание образуется с помощью won't: If you don't hurry, you won't catch the train (Если не поторопишься, не успеешь на поезд).",
+          "Главная ошибка: в части с if will нет, даже если условие относится к будущему. Правильно If I see Tom, I'll tell him (Если увижу Тома, скажу ему), а не If I will see Tom. Русскоговорящим здесь особенно трудно, потому что по-русски после «если» стоит будущее время: «если увижу», «если пойдёт дождь». В английском в этой части остаётся Present Simple, а will нужен только в главной части: «скажу ему» = I'll tell him. Would (по смыслу близко к русскому «бы») в такое предложение тоже не ставится: would нужен для маловероятных или воображаемых ситуаций, о них пойдёт речь в одном из следующих уроков.",
+          "Части можно ставить в любом порядке. Если часть с if стоит в начале, после неё ставят запятую: If the shop is closed, I'll go to the supermarket (Если магазин закрыт, я пойду в супермаркет). Если она стоит в конце, запятой обычно нет: I'll go to the supermarket if the shop is closed. В русском придаточное с «если» отделяется запятой всегда, где бы оно ни стояло, а в английском это не так. Возможны и вопросы: What will you do if the shop is closed? (Что ты будешь делать, если магазин будет закрыт?)",
+          "Unless значит if not, то есть «если не»: You won't pass the exam unless you study harder (Ты не сдашь экзамен, если не будешь заниматься усерднее). После unless предложение утвердительное: unless you study, а не unless you don't study. If и when различаются так же, как русские «если» и «когда». If берут, когда что-то только возможно (If I have time, I'll come: «если будет время, приду»). When берут, когда это точно произойдёт и неизвестно только когда: When I get home, I'll call you (Когда приду домой, позвоню тебе). После when will тоже не ставится, хотя по-русски и здесь будущее время: «когда приду»."
+        ],
+        "examples": [
+          {
+            "id": "a2-first-conditional-1",
+            "text": "If it rains tomorrow, we'll stay at home.",
+            "translation": "Если завтра пойдёт дождь, мы останемся дома.",
+            "focus": "rains",
+            "distractors": [
+              "will rain",
+              "rained",
+              "rain"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-first-conditional-2",
+            "text": "If I see Tom, I'll tell him.",
+            "translation": "Если увижу Тома, скажу ему.",
+            "focus": "see",
+            "distractors": [
+              "will see",
+              "saw",
+              "sees"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-first-conditional-3",
+            "text": "If you don't hurry, you'll miss the bus.",
+            "translation": "Если не поторопишься, опоздаешь на автобус.",
+            "focus": "you'll miss",
+            "distractors": [
+              "you would miss",
+              "you missed",
+              "you will missed"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-first-conditional-4",
+            "text": "You won't pass the exam unless you study harder.",
+            "translation": "Ты не сдашь экзамен, если не будешь заниматься усерднее.",
+            "focus": "unless",
+            "distractors": [
+              "except",
+              "without",
+              "if not"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-first-conditional-5",
+            "text": "What will you do if the shop is closed?",
+            "translation": "Что ты будешь делать, если магазин будет закрыт?",
+            "focus": "is",
+            "distractors": [
+              "will be",
+              "would be",
+              "be"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-first-conditional-6",
+            "text": "She'll be really happy if you send her a card.",
+            "translation": "Она очень обрадуется, если ты пошлёшь ей открытку.",
+            "focus": "send",
+            "distractors": [
+              "will send",
+              "sent",
+              "sends"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-first-conditional-7",
+            "text": "I'll call you when I get home.",
+            "translation": "Я позвоню тебе, когда приду домой.",
+            "focus": "get",
+            "distractors": [
+              "will get",
+              "got",
+              "gets"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "if",
+          "unless",
+          "will",
+          "rain"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "The man who lives next door",
+      "lesson": {
+        "id": "a2-relative-clauses",
+        "level": "a2",
+        "title": "Определительные придаточные: the man who lives next door, the book I bought",
+        "summary": "Определительные придаточные уточняют, о ком или о чём речь: who для людей, which для вещей, that для тех и других, where для мест, whose для принадлежности. Если местоимение является дополнением, его можно опустить (the book I bought). Без запятой и без лишнего местоимения.",
+        "pattern": [
+          "человек + who / that: the man who lives next door; вещь + which / that: the bus that goes to the station",
+          "место + where: the café where we met; принадлежность + whose: a friend whose sister is a pilot",
+          "дополнение: the book (that) I bought, а не the book I bought it"
+        ],
+        "body": [
+          "Определительное придаточное (relative clause) подробнее описывает существительное. В этом уроке речь об ограничительных придаточных (defining relative clauses): они показывают, какой именно человек или предмет имеется в виду, и без них предложение было бы неясным. The man who lives next door is a doctor (Мужчина, который живёт по соседству, работает врачом). Русское «который» меняется по родам, числам и падежам: который, которая, которого, которому. В английском всё гораздо проще: who для людей, which для вещей и животных, а that подходит для тех и других и очень часто звучит в разговорной речи: the bus that goes to the station (автобус, который идёт до вокзала). Where употребляют для мест: the café where we first met (кафе, где мы познакомились). Whose (чей, у которого) показывает принадлежность: a friend whose sister is a pilot (друг, у которого сестра работает лётчицей). Не путайте whose с who's, краткой формой who is.",
+          "Частая ошибка: what в роли «который». По-русски можно сказать «фильм, что мы смотрели» или «то, что ты сказал», и поэтому хочется взять what. The film what we saw по-английски неправильно; правильно the film that we saw или the film which we saw. What стоит только без существительного перед собой и значит «то, что»: What you said is true (То, что ты сказал, верно).",
+          "Если относительное местоимение служит подлежащим придаточного, его нельзя опустить: Do you know anyone who speaks Japanese? (Ты знаешь кого-нибудь, кто говорит по-японски?) Если оно дополнение, то есть дальше идёт своё подлежащее, например I или we, его можно опустить, и британцы в разговоре делают это очень часто: the book I bought yesterday (книга, которую я купил вчера), the film we saw (фильм, который мы посмотрели). В русском «который» опустить нельзя, поэтому такие предложения поначалу кажутся неполными. Важно: местоимение заменяет дополнение, поэтому повторять его ещё раз через it или him нельзя. Правильно the man who I met, а не the man who I met him; the film we saw, а не the film we saw it.",
+          "Ограничительные придаточные пишутся в английском без запятой: The woman who lives upstairs is a nurse (Женщина, которая живёт этажом выше, работает медсестрой). В русском придаточное с «который» всегда отделяется запятыми; в английском запятая означала бы, что придаточное лишь добавляет сведения, и тогда that уже нельзя. Поэтому в таких предложениях запятую просто не ставьте."
+        ],
+        "examples": [
+          {
+            "id": "a2-relative-clauses-1",
+            "text": "The man who lives next door is a doctor.",
+            "translation": "Мужчина, который живёт по соседству, работает врачом.",
+            "focus": "who",
+            "distractors": [
+              "which",
+              "what",
+              "whose"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-relative-clauses-2",
+            "text": "Is this the bus that goes to the station?",
+            "translation": "Это автобус, который идёт до вокзала?",
+            "focus": "that",
+            "distractors": [
+              "what",
+              "who",
+              "where"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-relative-clauses-3",
+            "text": "That's the café where we first met.",
+            "translation": "Это то самое кафе, где мы познакомились.",
+            "focus": "where",
+            "distractors": [
+              "which",
+              "who",
+              "what"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-relative-clauses-4",
+            "text": "I've got a friend whose sister is a pilot.",
+            "translation": "У меня есть друг, у которого сестра работает лётчицей.",
+            "focus": "whose",
+            "distractors": [
+              "who's",
+              "who",
+              "which"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-relative-clauses-5",
+            "text": "The film we saw last night was brilliant.",
+            "translation": "Фильм, который мы смотрели вчера вечером, был великолепен.",
+            "focus": "we saw",
+            "distractors": [
+              "we saw it",
+              "what we saw",
+              "which we saw it"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-relative-clauses-6",
+            "text": "Do you know anyone who speaks Japanese?",
+            "translation": "Ты знаешь кого-нибудь, кто говорит по-японски?",
+            "focus": "who speaks",
+            "distractors": [
+              "speaks",
+              "who speak",
+              "which speaks"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-relative-clauses-7",
+            "text": "Here's the key which opens the back door.",
+            "translation": "Вот ключ, который открывает заднюю дверь.",
+            "focus": "which",
+            "distractors": [
+              "who",
+              "where",
+              "what"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "who",
+          "which",
+          "that",
+          "where",
+          "whose"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "used to: I used to play football",
+      "lesson": {
+        "id": "a2-used-to",
+        "level": "a2",
+        "title": "used to: I used to play football (раньше я ...)",
+        "summary": "Used to + начальная форма глагола описывает привычки и состояния в прошлом, которых сейчас больше нет: I used to smoke. Вопрос и отрицание с did: Did you use to...? I didn't use to... Для настоящего used to нет; там нужен Present Simple, часто с usually.",
+        "pattern": [
+          "used to + начальная форма: I used to smoke. There used to be a cinema here.",
+          "вопрос и отрицание: Did you use to live here? We didn't use to have a car.",
+          "настоящее: I usually get up at seven (а не I use to)"
+        ],
+        "body": [
+          "С used to + начальная форма глагола говорят, что раньше что-то происходило регулярно, а сейчас уже нет: I used to smoke, but I stopped five years ago (Раньше я курил, но пять лет назад бросил). По-русски для этого обычно говорят «раньше» + прошедшее время; в английском used to уже содержит это значение. Used to подходит для повторяющихся действий (I used to play football, раньше я играл в футбол) и для состояний (She used to be very shy, раньше она была очень застенчивой). С there: There used to be a cinema in our street (Раньше на нашей улице был кинотеатр). Произносится /ˈjuːs tə/, с глухим s, а не со звонким z, как в глаголе use.",
+          "Вопрос и отрицание строятся с did, а так как did уже показывает прошедшее время, после него стоит use без d: Did you use to live in Manchester? (Ты раньше жил в Манчестере?), We didn't use to have a car (Раньше у нас не было машины). Часто можно увидеть написание Did you used to, но в учебниках и в грамотной письменной речи правильно use. Во всех этих предложениях можно взять и Past Simple, простое прошедшее время: I played football when I was young (В молодости я играл в футбол). Used to только сильнее подчёркивает, что это была привычка, которая прошла. Не считайте used to английским несовершенным видом: русское «играл» по смыслу может быть и I played, и I was playing, и I used to play.",
+          "Used to бывает только в прошедшем времени. Для привычек в настоящем берут Present Simple, часто с usually (обычно): These days I usually get up at seven (Сейчас я обычно встаю в семь). I use to get up at seven неправильно. Не путайте used to и be used to + -ing (быть привыкшим к чему-то, I'm used to getting up early, я привык рано вставать): это другая конструкция, о ней пойдёт речь в одном из следующих уроков. Поэтому I was used to smoke неправильно дважды."
+        ],
+        "examples": [
+          {
+            "id": "a2-used-to-1",
+            "text": "I used to smoke, but I stopped five years ago.",
+            "translation": "Раньше я курил, но пять лет назад бросил.",
+            "focus": "used to",
+            "distractors": [
+              "use to",
+              "was used to",
+              "usually"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-used-to-2",
+            "text": "Did you use to live in Manchester?",
+            "translation": "Ты раньше жил в Манчестере?",
+            "focus": "use",
+            "distractors": [
+              "used",
+              "using",
+              "uses"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-used-to-3",
+            "text": "We didn't use to have a car.",
+            "translation": "Раньше у нас не было машины.",
+            "focus": "use",
+            "distractors": [
+              "used",
+              "uses",
+              "using"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-used-to-4",
+            "text": "There used to be a cinema in our street.",
+            "translation": "Раньше на нашей улице был кинотеатр.",
+            "focus": "used to be",
+            "distractors": [
+              "was used to be",
+              "use to be",
+              "used to being"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-used-to-5",
+            "text": "When I was a child, I used to spend every summer on my grandparents' farm.",
+            "translation": "В детстве я каждое лето проводил на ферме у бабушки с дедушкой.",
+            "focus": "used to spend",
+            "distractors": [
+              "use to spend",
+              "was used to spend",
+              "used to spending"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-used-to-6",
+            "text": "These days I usually get up at seven.",
+            "translation": "Сейчас я обычно встаю в семь.",
+            "focus": "usually",
+            "distractors": [
+              "use to",
+              "used to",
+              "am used to"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-used-to-7",
+            "text": "She used to be very shy, but now she loves parties.",
+            "translation": "Раньше она была очень застенчивой, а теперь обожает вечеринки.",
+            "focus": "used to be",
+            "distractors": [
+              "was used to be",
+              "use to be",
+              "is used to be"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "use",
+          "usually",
+          "smoke"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "Фразовые глаголы: get up, turn on",
+      "lesson": {
+        "id": "a2-phrasal-verbs",
+        "level": "a2",
+        "title": "Фразовые глаголы: get up, turn on, look after",
+        "summary": "Фразовый глагол – это глагол с частицей вроде up, on, off, который вместе с ней получает новое значение: get up, look for, give up. У многих существительное может стоять до или после частицы, а местоимение всегда между ними: turn it on. Некоторые не разделяются: look after the children.",
+        "pattern": [
+          "глагол + частица: get up, give up, find out, look for, look after",
+          "разделяемые: turn the light on / turn on the light, но только turn it on",
+          "неразделяемые: look after the children, look for them"
+        ],
+        "body": [
+          "Фразовый глагол (phrasal verb) состоит из глагола и короткой частицы: up, down, on, off, out или for. Вместе они часто дают значение, которое не угадать по отдельным словам: give up (бросить, перестать что-то делать), find out (выяснить, узнать), look after (присматривать, заботиться о ком-то), pick up (забрать, заехать за кем-то). В британской повседневной речи фразовые глаголы встречаются повсюду, намного чаще, чем более официальные однословные синонимы: говорят He gave up smoking (Он бросил курить) и Can you find out when the train leaves? (Можешь узнать, когда отходит поезд?). Учите их как слова, всегда с примером. Частица здесь немного похожа на русскую приставку, которая тоже меняет смысл глагола: get up (вставать), turn on (включать), put on (надевать), take off (снимать).",
+          "Многие фразовые глаголы с дополнением разделяемые: существительное может стоять до или после частицы. Правильны оба варианта: Turn the light on и turn on the light (Включи свет), так же как Take your shoes off и Take off your shoes (Сними обувь). Но если дополнение выражено местоимением, например it, them, him или you, оно обязано стоять между глаголом и частицей: Turn it on, а не turn on it; Put it on (Надень его), а не put on it; I'll pick you up (Я тебя заберу), а не I'll pick up you. Это самая частая ошибка с фразовыми глаголами. И не забывайте само it: по-русски можно сказать просто «Включи!», а по-английски нужно Turn it on.",
+          "Некоторые фразовые глаголы не разделяются: дополнение всегда стоит после частицы, даже местоимение. К ним относятся look after (присматривать за) и look for (искать): My grandmother looks after the children (Бабушка присматривает за детьми), I'm looking for my glasses (Я ищу очки), Can you help me look for them? Здесь частица на самом деле предлог. Разделяется ли глагол, подскажет словарь; большинство глаголов с for, after и into не разделяются. Некоторые фразовые глаголы обычно употребляются без дополнения: get up (вставать), wake up (просыпаться), go out (выходить из дома, ходить куда-нибудь развлечься)."
+        ],
+        "examples": [
+          {
+            "id": "a2-phrasal-verbs-1",
+            "text": "The TV is too loud. Can you turn it down?",
+            "translation": "Телевизор слишком громкий. Можешь сделать потише?",
+            "focus": "turn it down",
+            "distractors": [
+              "turn down it",
+              "it turn down",
+              "turn it under"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-phrasal-verbs-2",
+            "text": "I've lost my glasses. Can you help me look for them?",
+            "translation": "Я потерял очки. Поможешь мне их поискать?",
+            "focus": "for",
+            "distractors": [
+              "up",
+              "out",
+              "on"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-phrasal-verbs-3",
+            "text": "Here's your coat. Put it on, it's freezing outside.",
+            "translation": "Вот твоё пальто. Надень его, на улице мороз.",
+            "focus": "Put it on",
+            "distractors": [
+              "Put on it",
+              "Puts it on",
+              "On put it"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-phrasal-verbs-4",
+            "text": "My grandmother looks after the children on Fridays.",
+            "translation": "По пятницам за детьми присматривает моя бабушка.",
+            "focus": "looks after the children",
+            "distractors": [
+              "looks the children after",
+              "looks after of the children"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-phrasal-verbs-5",
+            "text": "He gave up smoking last year.",
+            "translation": "В прошлом году он бросил курить.",
+            "focus": "gave up",
+            "distractors": [
+              "gave off",
+              "gave out",
+              "gave in"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-phrasal-verbs-6",
+            "text": "Can you find out when the next train leaves?",
+            "translation": "Можешь узнать, когда отходит следующий поезд?",
+            "focus": "find out",
+            "distractors": [
+              "find up",
+              "found out",
+              "find off"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-phrasal-verbs-7",
+            "text": "I'll pick you up at the station at eight.",
+            "translation": "Я заберу тебя с вокзала в восемь.",
+            "focus": "pick you up",
+            "distractors": [
+              "pick up you",
+              "you pick up",
+              "pick you on"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-phrasal-verbs-8",
+            "text": "Take your shoes off before you come in, please.",
+            "translation": "Сними, пожалуйста, обувь, прежде чем войти.",
+            "focus": "off",
+            "distractors": [
+              "of",
+              "out",
+              "down"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "get",
+          "turn",
+          "put",
+          "look",
+          "give",
+          "find",
+          "pick",
+          "take"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "into, out of, across: движение",
+      "lesson": {
+        "id": "a2-prepositions-movement",
+        "level": "a2",
+        "title": "Предлоги движения: into, out of, across, through, past",
+        "summary": "Предлоги движения показывают направление: to, into, out of, onto, across, through, along, past, up, down, over, towards. Go home и come home употребляются без to. Arrive in ставят с городами и странами, а arrive at – со зданиями и местами; arrive to не бывает.",
+        "pattern": [
+          "to (к, в, на), into (в, внутрь), out of (из), onto (на)",
+          "across (через, поперёк), through (сквозь, через), along (вдоль), past (мимо), towards (по направлению к)",
+          "go home (без to); arrive in London, arrive at the hotel; get on / off the bus, get in / out of the car"
+        ],
+        "body": [
+          "Предлоги движения говорят, куда или каким путём кто-то движется. To значит «к», «в» или «на» при направлении: go to school (идти в школу), fly to Spain (лететь в Испанию). Into значит «в, внутрь»: He jumped into the pool (Он прыгнул в бассейн). Out of означает обратное, «из»: She took her phone out of her bag (Она достала телефон из сумки). Onto значит «на» при движении: The cat jumped onto the sofa (Кошка запрыгнула на диван). Across значит «с одной стороны на другую, через»: walk across the bridge (перейти через мост). Through значит «сквозь, через что-то насквозь»: The train goes through a tunnel (Поезд идёт через тоннель). Along значит «вдоль»: walk along the river (идти вдоль реки). Past значит «мимо»: go past the church (пройти мимо церкви); не пишите его как passed: это форма прошедшего времени глагола pass. Кроме того, есть up (вверх), down (вниз), over (через что-то, поверх) и towards (по направлению к).",
+          "В русском направление часто показывает падеж: «в комнате» (где, предложный падеж) и «в комнату» (куда, винительный). В английском для этого есть отдельные слова: in и on для места, into и onto для движения. Правда, после некоторых глаголов, например get, put или jump, в обычной речи для движения тоже говорят in или on: get in the car (сесть в машину), put it in the fridge (положить в холодильник). Особый случай – слово home: после go, come и get оно стоит без предлога. I'm going home (Я иду домой), What time did you get home? (Во сколько ты пришёл домой?). Здесь русский помогает: «домой» (куда) и «дома» (где) различаются так же, как go home и at home. I'm going to home или at home для направления неправильно; at home значит «дома», то есть где вы находитесь.",
+          "Arrive (приезжать, прибывать) никогда не употребляется с to, хотя по-русски говорят «приехать в Лондон» и хочется сказать arrive to London. С городами и странами говорят arrive in: What time did you arrive in London? (Во сколько ты приехал в Лондон?) Со зданиями, вокзалами, аэропортами и другими местами говорят arrive at: We arrived at the hotel just before midnight (Мы приехали в гостиницу незадолго до полуночи). С транспортом всё зависит от того, можно ли в нём стоять и ходить или вы сидите сверху: с автобусами, поездами, самолётами, кораблями и даже велосипедами говорят get on и get off (садиться и выходить; на велосипед садиться и слезать с него): Get off the bus at the next stop (Выходи из автобуса на следующей остановке). Обратите внимание: по-русски «сесть в автобус», а по-английски get on the bus. В машине и такси вы сидите внутри, поэтому get in и get out of: Get in the car, we're late! (Садись в машину, мы опаздываем!)"
+        ],
+        "examples": [
+          {
+            "id": "a2-prepositions-movement-1",
+            "text": "He jumped into the pool.",
+            "translation": "Он прыгнул в бассейн.",
+            "focus": "into",
+            "distractors": [
+              "onto",
+              "to",
+              "in to"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositions-movement-2",
+            "text": "She took her phone out of her bag.",
+            "translation": "Она достала телефон из сумки.",
+            "focus": "out of",
+            "distractors": [
+              "out",
+              "off",
+              "from out"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositions-movement-3",
+            "text": "I'm tired. I'm going home.",
+            "translation": "Я устал. Я иду домой.",
+            "focus": "going home",
+            "distractors": [
+              "going to home",
+              "going at home",
+              "going in home"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositions-movement-4",
+            "text": "What time did you arrive in London?",
+            "translation": "Во сколько ты приехал в Лондон?",
+            "focus": "in",
+            "distractors": [
+              "to",
+              "on",
+              "onto"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositions-movement-5",
+            "text": "We arrived at the hotel just before midnight.",
+            "translation": "Мы приехали в гостиницу незадолго до полуночи.",
+            "focus": "at",
+            "distractors": [
+              "to",
+              "on",
+              "into"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositions-movement-6",
+            "text": "Get off the bus at the next stop.",
+            "translation": "Выходи из автобуса на следующей остановке.",
+            "focus": "off",
+            "distractors": [
+              "out",
+              "down",
+              "away"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositions-movement-7",
+            "text": "Get in the car, we're late!",
+            "translation": "Садись в машину, мы опаздываем!",
+            "focus": "in",
+            "distractors": [
+              "on",
+              "onto",
+              "up"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositions-movement-8",
+            "text": "Walk across the bridge and go past the church.",
+            "translation": "Перейди через мост и пройди мимо церкви.",
+            "focus": "past",
+            "distractors": [
+              "passed",
+              "pass",
+              "over"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "into",
+          "across",
+          "through",
+          "along",
+          "past",
+          "arrive",
+          "home"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "all, every, each и both",
+      "lesson": {
+        "id": "a2-all-every-each",
+        "level": "a2",
+        "title": "all, every, each и both: все, каждый, оба",
+        "summary": "Every стоит с единственным числом (every day, every child), а all – с множественным или неисчисляемым (all children, all day = весь день). Each подчёркивает отдельных членов (each of them). Both значит «оба». All и both стоят после be и перед основным глаголом: They are all here, We both like jazz.",
+        "pattern": [
+          "every / each + ед. число: every child, each room has; all + мн. число: all the shops are",
+          "each of / both of / all of + the, my, them: each of the students, both of them",
+          "место в предложении: They are all here. We both like jazz."
+        ],
+        "body": [
+          "Every и all оба значат примерно «каждый» или «все», но употребляются с разными формами. Every стоит с существительным в единственном числе и глаголом в единственном числе (только с числами, как every two weeks, каждые две недели, идёт множественное): Every child in the class has got a tablet (У каждого ребёнка в классе есть планшет). All стоит с существительным во множественном числе или с неисчисляемым: All the shops are closed on Sunday (В воскресенье все магазины закрыты). Every children или all child не бывает. Осторожно с выражениями времени: every day значит «каждый день», а all day значит «весь день»: Yesterday I was in bed all day with a cold (Вчера я весь день пролежал в постели с простудой). Так же all morning (всё утро), all week (всю неделю). Здесь русский совпадает с английским: «каждый день» и «весь день».",
+          "Each (каждый в отдельности) похож на every, но подчёркивает отдельных членов группы, часто небольшой: Each room has its own bathroom (В каждой комнате своя ванная). Each тоже стоит с единственным числом. Перед the, my, these или местоимением нужен of: each of the students, each of them (каждый из них). Every так употреблять нельзя: по-русски говорят «каждый из них», но every of them неправильно; говорят every one of them или просто each of them.",
+          "Both значит «оба, обе» и всегда относится ровно к двум: I've got two sisters, and both of them live in Leeds (У меня две сестры, и обе живут в Лидсе). Both of стоит перед them, us, the и my, причём перед the и my of можно опустить: both my sisters. Если больше двух, берут all. All и both могут стоять и после подлежащего: тогда они идут после be и вспомогательных глаголов, но перед основным глаголом: They are all here (Они все здесь), We both like jazz (Мы оба любим джаз). Порядок здесь такой же, как в русском «мы оба любим джаз»: both стоит перед like, а We like both jazz неправильно."
+        ],
+        "examples": [
+          {
+            "id": "a2-all-every-each-1",
+            "text": "Every child in the class has got a tablet.",
+            "translation": "У каждого ребёнка в классе есть планшет.",
+            "focus": "Every child",
+            "distractors": [
+              "All child",
+              "Every children",
+              "All the child"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-all-every-each-2",
+            "text": "All the shops are closed on Sunday.",
+            "translation": "В воскресенье все магазины закрыты.",
+            "focus": "All",
+            "distractors": [
+              "Every",
+              "Each"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-all-every-each-3",
+            "text": "Yesterday I was in bed all day with a cold.",
+            "translation": "Вчера я весь день пролежал в постели с простудой.",
+            "focus": "all day",
+            "distractors": [
+              "every day",
+              "all the days",
+              "whole day"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-all-every-each-4",
+            "text": "The teacher spoke to each of the students.",
+            "translation": "Учительница поговорила с каждым из учеников.",
+            "focus": "each of",
+            "distractors": [
+              "every of",
+              "each",
+              "every"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-all-every-each-5",
+            "text": "We both like jazz.",
+            "translation": "Мы оба любим джаз.",
+            "focus": "We both like",
+            "distractors": [
+              "Both we like",
+              "We like both"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-all-every-each-6",
+            "text": "They are all here now, so we can start.",
+            "translation": "Теперь все на месте, так что можно начинать.",
+            "focus": "all",
+            "distractors": [
+              "every",
+              "each of",
+              "whole"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-all-every-each-7",
+            "text": "I've got two sisters, and both of them live in Leeds.",
+            "translation": "У меня две сестры, и обе живут в Лидсе.",
+            "focus": "both of them",
+            "distractors": [
+              "both them",
+              "all of them",
+              "them both of"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-all-every-each-8",
+            "text": "Each room has its own bathroom.",
+            "translation": "В каждой комнате своя ванная.",
+            "focus": "has",
+            "distractors": [
+              "have",
+              "are having"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "all",
+          "every",
+          "each",
+          "both"
+        ]
+      }
+    },
+    {
+      "row": 27,
+      "label": "before, after, when, until, while",
+      "lesson": {
+        "id": "a2-time-clauses",
+        "level": "a2",
+        "title": "Придаточные времени: before, after, when, until, while, as soon as",
+        "summary": "После before, after, when, while, until и as soon as о будущем говорят в Present Simple, а не с will: after I finish. Until значит «до» (всё время до), by значит «к, не позже». During стоит с существительным, а while – с целым предложением.",
+        "pattern": [
+          "when / before / after / until / as soon as + Present Simple, will в главной части",
+          "until five (всё время до пяти) / by five (к пяти, не позже пяти)",
+          "during + существительное: during the film; while + предложение: while you were out"
+        ],
+        "body": [
+          "Придаточные времени начинаются с before (перед тем как), after (после того как), when (когда), while (пока, в то время как), until или till (пока не, до тех пор пока) и as soon as (как только). Если речь о будущем, в придаточном стоит Present Simple, а не will, так же как после if: I'll call you as soon as I get to the airport (Я позвоню тебе, как только доберусь до аэропорта), After we finish dinner, we'll watch a film (Когда поужинаем, посмотрим фильм), Brush your teeth before you go to bed (Почисти зубы, перед тем как ложиться спать). По-русски здесь будущее время («как только доберусь», «когда поужинаем»), поэтому так и хочется сказать as soon as I will get. Will стоит только в главной части. Как и с if, придаточное может стоять в начале или в конце; в начале после него ставят запятую.",
+          "Until и by оба часто переводятся как «до», но значат разное. Until (или till) говорит, что что-то длится всё время до какого-то момента: I'll be here until five (Я буду здесь до пяти), Wait here until I come back (Жди здесь, пока я не вернусь). Заметьте: по-русски «пока не вернусь», с «не», а по-английски until I come back, без not. By значит «к, не позже»: Please send me the report by Friday (Пришли мне, пожалуйста, отчёт к пятнице). Если по-русски можно сказать «к пятнице» или «не позднее пятницы», нужно by. Send it until Friday будет типичной ошибкой.",
+          "During и while оба значат «во время, пока», но during является предлогом и стоит с существительным, как русское «во время»: I fell asleep during the film (Я уснул во время фильма). While является союзом и вводит целое предложение с подлежащим и сказуемым: Somebody called while you were out (Кто-то звонил, пока тебя не было). Поэтому while the film или during you were out неправильно."
+        ],
+        "examples": [
+          {
+            "id": "a2-time-clauses-1",
+            "text": "I'll call you as soon as I get to the airport.",
+            "translation": "Я позвоню тебе, как только доберусь до аэропорта.",
+            "focus": "get",
+            "distractors": [
+              "will get",
+              "got",
+              "am getting"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-clauses-2",
+            "text": "Wait here until I come back.",
+            "translation": "Жди здесь, пока я не вернусь.",
+            "focus": "until",
+            "distractors": [
+              "by",
+              "during",
+              "while"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-clauses-3",
+            "text": "Please send me the report by Friday.",
+            "translation": "Пришли мне, пожалуйста, отчёт к пятнице.",
+            "focus": "by",
+            "distractors": [
+              "until",
+              "till",
+              "during"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-clauses-4",
+            "text": "I fell asleep during the film.",
+            "translation": "Я уснул во время фильма.",
+            "focus": "during",
+            "distractors": [
+              "while",
+              "for",
+              "when"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-clauses-5",
+            "text": "Somebody called while you were out.",
+            "translation": "Пока тебя не было, кто-то звонил.",
+            "focus": "while",
+            "distractors": [
+              "during",
+              "until",
+              "by"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-clauses-6",
+            "text": "Brush your teeth before you go to bed.",
+            "translation": "Почисти зубы, перед тем как ложиться спать.",
+            "focus": "go",
+            "distractors": [
+              "will go",
+              "went",
+              "goes"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-clauses-7",
+            "text": "After we finish dinner, we'll watch a film.",
+            "translation": "Когда поужинаем, посмотрим фильм.",
+            "focus": "finish",
+            "distractors": [
+              "will finish",
+              "finished",
+              "finishes"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "before",
+          "after",
+          "until",
+          "while",
+          "during",
+          "soon"
+        ]
+      }
+    },
+    {
+      "row": 28,
+      "label": "a few, a little, few, little",
+      "lesson": {
+        "id": "a2-few-little",
+        "level": "a2",
+        "title": "a few, a little, few, little: несколько, немного, мало",
+        "summary": "A few стоит с множественным числом, а a little – с неисчисляемым; оба значат «несколько, немного» и звучат положительно. Few и little без a значат «мало, недостаточно» и звучат отрицательно. В разговоре часто говорят a bit of. Quite a few значит «довольно много».",
+        "pattern": [
+          "a few + мн. число (несколько): a few questions; a little + неисчисляемое (немного): a little milk",
+          "few / little без a = мало, слишком мало: very few people, very little time",
+          "a bit of + неисчисляемое (в разговоре): a bit of Spanish; quite a few = довольно много"
+        ],
+        "body": [
+          "Few и little оба обозначают небольшое количество. Few стоит с исчисляемыми существительными во множественном числе, а little – с неисчисляемыми: a few questions (несколько вопросов), a few minutes (несколько минут), но a little milk (немного молока), a little time (немного времени). Это то же различие, что между many и much. Русский тут помогает: где можно сказать «несколько», обычно нужен a few; где говорят «немного» о том, что не считают (молоко, время), нужен a little.",
+          "Всего один артикль a меняет смысл. A few и a little звучат положительно: чего-то немного, но всё-таки есть. Don't worry, we've still got a few minutes (Не волнуйся, у нас ещё есть несколько минут). Few и little без a звучат отрицательно: почти ничего, недостаточно, как русское «мало». Very few people came to the party (На вечеринку пришло очень мало людей), We've got very little time, so let's hurry (У нас очень мало времени, так что давай поторопимся). В русском артиклей нет, поэтому a легко пропустить, но здесь он меняет смысл: a little time значит «немного времени», а little time значит «мало времени». Few и little без very звучат немного книжно; в разговоре их обычно употребляют с very или заменяют на not many и not much.",
+          "В разговорной речи британцы вместо a little очень часто говорят a bit of: I speak a bit of Spanish (Я немного говорю по-испански), Can I have a bit of cake? (Можно мне немного торта?) Of здесь обязателен, a bit Spanish неправильно. Quite a few, вопреки ожиданиям, значит «довольно много»: There are quite a few good restaurants near here (Здесь поблизости довольно много хороших ресторанов)."
+        ],
+        "examples": [
+          {
+            "id": "a2-few-little-1",
+            "text": "Can I ask you a few questions?",
+            "translation": "Можно задать вам несколько вопросов?",
+            "focus": "a few",
+            "distractors": [
+              "a little",
+              "few",
+              "a bit"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-few-little-2",
+            "text": "Would you like a little milk in your tea?",
+            "translation": "Хочешь немного молока в чай?",
+            "focus": "a little",
+            "distractors": [
+              "a few",
+              "little",
+              "few"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-few-little-3",
+            "text": "Very few people came to the party.",
+            "translation": "На вечеринку пришло очень мало людей.",
+            "focus": "few",
+            "distractors": [
+              "little",
+              "a few",
+              "less"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-few-little-4",
+            "text": "We've got very little time, so let's hurry.",
+            "translation": "У нас очень мало времени, так что давай поторопимся.",
+            "focus": "little",
+            "distractors": [
+              "few",
+              "a little",
+              "less"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-few-little-5",
+            "text": "I speak a bit of Spanish.",
+            "translation": "Я немного говорю по-испански.",
+            "focus": "a bit of",
+            "distractors": [
+              "a bit",
+              "a few",
+              "few"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-few-little-6",
+            "text": "There are quite a few good restaurants near here.",
+            "translation": "Здесь поблизости довольно много хороших ресторанов.",
+            "focus": "quite a few",
+            "distractors": [
+              "quite a little",
+              "quite few",
+              "quite little"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-few-little-7",
+            "text": "Don't worry, we've still got a few minutes before the train leaves.",
+            "translation": "Не волнуйся, у нас ещё есть несколько минут до отхода поезда.",
+            "focus": "a few",
+            "distractors": [
+              "few",
+              "a little",
+              "little"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "few",
+          "little",
+          "bit",
+          "quite"
+        ]
+      }
+    },
+    {
+      "row": 29,
+      "label": "the red one, the new ones",
+      "lesson": {
+        "id": "a2-one-ones",
+        "level": "a2",
+        "title": "one и ones: the red one, the brown ones",
+        "summary": "One и ones заменяют исчисляемое существительное, чтобы не повторять его, особенно после прилагательного или после this, that, which: I prefer the brown ones. С неисчисляемыми существительными one не ставится: I like white wine more than red.",
+        "pattern": [
+          "the / a + прилагательное + one (ед. число) / ones (мн. число): a new one, the brown ones",
+          "this one, that one, which one: Which one is yours?",
+          "неисчисляемое без one: white wine or red, а не red one"
+        ],
+        "body": [
+          "По-русски прилагательное может спокойно стоять одно: «Мне не нравятся чёрные туфли, я лучше возьму коричневые». В английском с исчисляемыми существительными так обычно нельзя: после the, a или this простое прилагательное одно не стоит. Чтобы не повторять существительное, ставят one (единственное число) или ones (множественное): I don't like the black shoes. I prefer the brown ones (Мне не нравятся чёрные туфли. Коричневые мне нравятся больше). My old phone was slow, so I bought a new one (Мой старый телефон работал медленно, поэтому я купил новый). «Новый» здесь переводится как a new one, а не a new. Это типичная ошибка русскоговорящих.",
+          "One ставят и после this, that и which: Do you want this cake or that one? (Ты хочешь этот торт или вон тот?), There are three bags here. Which one is yours? (Здесь три сумки. Какая твоя?). Во множественном числе обычно говорят these и those без ones, но which ones употребляется часто. После a слово one ставят только вместе с прилагательным (a clean one, чистую); без прилагательного говорят просто one, без a: Have you got a pen? Yes, I've got one (У тебя есть ручка? Да, есть).",
+          "One заменяет только исчисляемые существительные. С неисчисляемыми, такими как wine, milk, bread или music, прилагательное остаётся одно: I like white wine more than red (Белое вино я люблю больше, чем красное). Red one здесь было бы ошибкой, потому что вино не считают. После числительных без прилагательного one обычно тоже не ставят: I've got two (у меня два). Вместо my one обычно говорят просто mine: It's mine (Это моё)."
+        ],
+        "examples": [
+          {
+            "id": "a2-one-ones-1",
+            "text": "I don't like the black shoes. I prefer the brown ones.",
+            "translation": "Мне не нравятся чёрные туфли. Коричневые мне нравятся больше.",
+            "focus": "brown ones",
+            "distractors": [
+              "brown",
+              "brown one",
+              "brown them"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-one-ones-2",
+            "text": "These cups are dirty. Can you get me a clean one?",
+            "translation": "Эти чашки грязные. Можешь дать мне чистую?",
+            "focus": "a clean one",
+            "distractors": [
+              "a clean",
+              "clean one",
+              "a clean it"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-one-ones-3",
+            "text": "There are three bags here. Which one is yours?",
+            "translation": "Здесь три сумки. Какая из них твоя?",
+            "focus": "one",
+            "distractors": [
+              "ones",
+              "it",
+              "this"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-one-ones-4",
+            "text": "I like white wine more than red.",
+            "translation": "Белое вино я люблю больше, чем красное.",
+            "focus": "than red",
+            "distractors": [
+              "than red one",
+              "than red ones"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-one-ones-5",
+            "text": "My old phone was slow, so I bought a new one.",
+            "translation": "Мой старый телефон работал медленно, поэтому я купил новый.",
+            "focus": "a new one",
+            "distractors": [
+              "a new",
+              "new one",
+              "a new ones"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-one-ones-6",
+            "text": "Do you want this cake or that one?",
+            "translation": "Ты хочешь этот торт или вон тот?",
+            "focus": "that one",
+            "distractors": [
+              "that ones",
+              "those one",
+              "that it"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-one-ones-7",
+            "text": "These apples are nice, but the green ones are sweeter.",
+            "translation": "Эти яблоки хорошие, но зелёные слаще.",
+            "focus": "green ones",
+            "distractors": [
+              "green",
+              "green one",
+              "green apple"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "one"
+        ]
+      }
+    },
+    {
+      "row": 30,
+      "label": "bored или boring?",
+      "lesson": {
+        "id": "a2-adjectives-ed-ing",
+        "level": "a2",
+        "title": "Прилагательные на -ed и -ing: bored или boring?",
+        "summary": "Прилагательные на -ed обозначают то, что человек чувствует (I'm bored, мне скучно), а прилагательные на -ing – то, что вызывает это чувство (The film is boring, фильм скучный). Несколько прилагательных идут в твёрдом порядке: мнение, размер, возраст, цвет, материал.",
+        "pattern": [
+          "-ed: что человек чувствует: bored, interested, tired, excited, surprised",
+          "-ing: что вызывает чувство: boring, interesting, tiring, exciting, surprising",
+          "порядок: мнение, размер, возраст, цвет, материал: a nice little old wooden box"
+        ],
+        "body": [
+          "У многих глаголов, обозначающих чувства, есть два прилагательных. Прилагательное на -ed описывает, что чувствует человек: I'm bored (Мне скучно), We were very surprised (Мы очень удивились), The kids are so excited (Дети так взволнованы). Прилагательное на -ing описывает вещь или человека, который вызывает это чувство: The film was boring (Фильм был скучным), It was a long, tiring journey (Это была долгая, утомительная поездка). Другие пары: interested и interesting (заинтересованный, интересный), tired и tiring (усталый, утомительный), excited и exciting (взволнованный, захватывающий).",
+          "По-русски говорят «мне скучно», с человеком в дательном падеже, а слово «скучно» похоже на boring. Поэтому русскоговорящие легко говорят I'm boring, когда имеют в виду I'm bored. Но I'm boring значит «я скучный», то есть скучный человек, а это о себе вы вряд ли хотите сказать. То же с «мне интересно»: Are you interested in history? (Тебе интересна история?), а не Are you interesting in history. В английском здесь в начале всегда стоит человек как подлежащее: I'm bored, I'm interested. Правило для запоминания: для чувства человека берите -ed; употребляя форму на -ing по отношению к человеку, вы описываете, какое впечатление он производит на других.",
+          "Если перед существительным стоит несколько прилагательных, в английском они идут в твёрдом порядке: сначала мнение (nice, beautiful, lovely), затем размер (big, little), возраст (old, new), цвет (red, black) и материал (wooden, glass). Поэтому говорят a nice little old wooden box (симпатичная маленькая старая деревянная шкатулка) и He bought a beautiful old wooden table (Он купил красивый старый деревянный стол). Носители языка об этом не задумываются, но другой порядок сразу режет им слух. Больше двух или трёх прилагательных подряд в обычной речи встречается редко."
+        ],
+        "examples": [
+          {
+            "id": "a2-adjectives-ed-ing-1",
+            "text": "The film was so boring that I fell asleep.",
+            "translation": "Фильм был таким скучным, что я уснул.",
+            "focus": "boring",
+            "distractors": [
+              "bored",
+              "boredom"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adjectives-ed-ing-2",
+            "text": "I'm so bored. Shall we go for a walk?",
+            "translation": "Мне так скучно. Может, пойдём погуляем?",
+            "focus": "bored",
+            "distractors": [
+              "boring",
+              "boredom"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adjectives-ed-ing-3",
+            "text": "Are you interested in history?",
+            "translation": "Тебе интересна история?",
+            "focus": "interested",
+            "distractors": [
+              "interesting",
+              "interest"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adjectives-ed-ing-4",
+            "text": "It was a long, tiring journey.",
+            "translation": "Это была долгая, утомительная поездка.",
+            "focus": "tiring",
+            "distractors": [
+              "tired",
+              "tiredly"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adjectives-ed-ing-5",
+            "text": "We were very surprised to see him.",
+            "translation": "Мы очень удивились, увидев его.",
+            "focus": "surprised",
+            "distractors": [
+              "surprising",
+              "surprise"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adjectives-ed-ing-6",
+            "text": "The kids are so excited about the holiday.",
+            "translation": "Дети с таким нетерпением ждут каникул.",
+            "focus": "excited",
+            "distractors": [
+              "exciting",
+              "excite"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adjectives-ed-ing-7",
+            "text": "He bought a beautiful old wooden table.",
+            "translation": "Он купил красивый старый деревянный стол.",
+            "focus": "beautiful old wooden",
+            "distractors": [
+              "wooden old beautiful",
+              "old beautiful wooden",
+              "beautiful wooden old"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "bored",
+          "boring",
+          "interested",
+          "interesting",
+          "tired",
+          "excited",
+          "surprised"
+        ]
+      }
+    }
+  ]
+}

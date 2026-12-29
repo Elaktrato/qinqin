@@ -25,7 +25,11 @@
  },
  "grammarLanguages": {
   "pt-grammar": {
-   "de": "pt-grammar-de"
+   "de": "pt-grammar-de",
+   "es": "pt-grammar-es",
+   "fr": "pt-grammar-fr",
+   "hr": "pt-grammar-hr",
+   "it": "pt-grammar-it"
   }
  },
  "sections": [
@@ -954,7 +958,7 @@
         {
          "body": {
           "en": "At the table the host will keep offering more: Coma mais um bocadinho! (Have a little more!) Eating well is the best compliment, and saying so helps: Está tudo ótimo. When you have really had enough, say it warmly: Estava delicioso, mas já não consigo comer mais.\n\nOffer to help clear the table or wash up. The host will usually say Deixe estar! (Leave it!), and that is the end of it. Close friends may let you dry the dishes.",
-          "de": "Bei Tisch bieten die Gastgeber immer wieder nach: Coma mais um bocadinho! (Nimm/Nehmen Sie noch ein bisschen!) Gut zu essen ist das schönste Kompliment, und es auszusprechen hilft: Está tudo ótimo. Wenn du wirklich satt bist, sag es herzlich: Estava delicioso, mas já não consigo comer mais.\n\nBiete an, beim Abräumen oder Abwaschen zu helfen. Meist heißt es Deixe estar! (Lassen Sie nur!), und dabei bleibt es. Enge Freunde lassen dich vielleicht abtrocknen."
+          "de": "Bei Tisch bieten die Gastgeber immer wieder noch etwas an: Coma mais um bocadinho! (Nimm/Nehmen Sie noch ein bisschen!) Gut zu essen ist das schönste Kompliment, und es auszusprechen hilft: Está tudo ótimo. Wenn du wirklich satt bist, sag es herzlich: Estava delicioso, mas já não consigo comer mais.\n\nBiete an, beim Abräumen oder Abwaschen zu helfen. Meist heißt es Deixe estar! (Lassen Sie nur!), und dabei bleibt es. Enge Freunde lassen dich vielleicht abtrocknen."
          },
          "examples": [
           {
@@ -4197,7 +4201,7 @@
         {
          "body": {
           "en": "Paying: the Multibanco debit card works almost everywhere, and contactless payment with a card or phone is normal. MB WAY, a Portuguese app (uma app, also uma aplicação) used by millions, sends money (uma transferência) to a phone number in seconds: friends use it to split a dinner, and small shops and markets often accept it. Small cafés and village markets may still prefer cash.\n\nWhatsApp is the main messaging app, from family groups to the school parents' group. Many public services can be used online with the Chave Móvel Digital, a digital key linked to your phone number.",
-          "de": "Bezahlen: Die Multibanco-Debitkarte funktioniert fast überall, und kontaktloses Zahlen mit Karte oder Handy ist normal. MB WAY, eine portugiesische App (uma app, auch uma aplicação), die Millionen nutzen, schickt (als transferência) in Sekunden Geld an eine Handynummer: Freunde teilen damit ein Abendessen, und kleine Läden und Märkte nehmen es oft an. Kleine Cafés und Dorfmärkte wollen manchmal noch lieber Bargeld.\n\nWhatsApp ist die wichtigste Messenger-App, von der Familiengruppe bis zur Elterngruppe der Schule. Viele Behördengänge lassen sich online mit der Chave Móvel Digital erledigen, einem digitalen Schlüssel, der an die Handynummer gebunden ist."
+          "de": "Bezahlen: Die Multibanco-Debitkarte funktioniert fast überall, und kontaktloses Zahlen mit Karte oder Handy ist normal. MB WAY, eine portugiesische App (uma app, auch uma aplicação), die Millionen nutzen, schickt in Sekunden Geld an eine Handynummer (uma transferência): Freunde teilen damit ein Abendessen, und kleine Läden und Märkte nehmen es oft an. Kleine Cafés und Dorfmärkte wollen manchmal noch lieber Bargeld.\n\nWhatsApp ist die wichtigste Messenger-App, von der Familiengruppe bis zur Elterngruppe der Schule. Viele Behördengänge lassen sich online mit der Chave Móvel Digital erledigen, einem digitalen Schlüssel, der an die Handynummer gebunden ist."
          },
          "examples": [
           {
@@ -4295,8 +4299,8 @@
         },
         {
          "body": {
-          "en": "Portugal has changed a lot in the last twenty years. Tourism has grown enormously, low-cost flights have brought visitors all year, and many old flats in city centres have become holiday rentals. More foreigners and immigrants (imigrantes) live in Portugal than ever before: according to official figures (2024), almost a third of them are Brazilian, by far the largest group, and you also meet many people from Europe, Africa and Asia. Remote work (o teletrabalho) has grown, and remote workers have discovered Lisbon, Porto and Madeira.\n\nAt the same time, many young Portuguese graduates have gone to work abroad, and many families have a son or daughter in London, Paris or Geneva. Smoking inside cafés and restaurants has been banned since 2008 (with few exceptions), cycling lanes have appeared in Lisbon, and the café on the corner now often has Wi-Fi and oat milk, next to the old men with their newspaper.",
-          "de": "Portugal hat sich in den letzten zwanzig Jahren stark verändert. Der Tourismus ist enorm gewachsen, Billigflüge bringen das ganze Jahr Besucher, und viele alte Wohnungen in den Stadtzentren sind zu Ferienwohnungen geworden. So viele Ausländer und Einwanderer (imigrantes) wie nie leben in Portugal: Laut offiziellen Zahlen (2024) kommt fast ein Drittel von ihnen aus Brasilien, mit Abstand die größte Gruppe, und man trifft auch viele Menschen aus Europa, Afrika und Asien. Das Homeoffice (o teletrabalho) hat zugenommen, und Menschen, die remote arbeiten, haben Lissabon, Porto und Madeira entdeckt.\n\nGleichzeitig sind viele junge portugiesische Akademiker zum Arbeiten ins Ausland gegangen, und viele Familien haben einen Sohn oder eine Tochter in London, Paris oder Genf. Rauchen in Cafés und Restaurants ist seit 2008 (mit wenigen Ausnahmen) verboten, in Lissabon sind Radwege entstanden, und das Café an der Ecke hat heute oft WLAN und Hafermilch, gleich neben den alten Herren mit ihrer Zeitung."
+          "en": "Portugal has changed a lot in the last twenty years. Tourism has grown enormously, low-cost flights have brought visitors all year, and many old flats in city centres have become holiday rentals. More foreigners and immigrants (imigrantes) live in Portugal than ever before: according to official figures (2024), almost a third of them are Brazilian, by far the largest group, and you also meet many people from Europe, Africa and Asia. Remote work (o teletrabalho) has grown, and remote workers have discovered Lisbon, Porto and Madeira.\n\nAt the same time, many young Portuguese graduates have gone to work abroad, and many families have a son or daughter in London, Paris or Geneva. Since 2008 smoking inside cafés and restaurants has been restricted step by step, and today it is allowed only in a few separate, ventilated smoking rooms; cycling lanes have appeared in Lisbon, and the café on the corner now often has Wi-Fi and oat milk, next to the old men with their newspaper.",
+          "de": "Portugal hat sich in den letzten zwanzig Jahren stark verändert. Der Tourismus ist enorm gewachsen, Billigflüge bringen das ganze Jahr Besucher, und viele alte Wohnungen in den Stadtzentren sind zu Ferienwohnungen geworden. So viele Ausländer und Einwanderer (imigrantes) wie nie leben in Portugal: Laut offiziellen Zahlen (2024) kommt fast ein Drittel von ihnen aus Brasilien, mit Abstand die größte Gruppe, und man trifft auch viele Menschen aus Europa, Afrika und Asien. Das Homeoffice (o teletrabalho) hat zugenommen, und Menschen, die remote arbeiten, haben Lissabon, Porto und Madeira entdeckt.\n\nGleichzeitig sind viele junge portugiesische Akademiker zum Arbeiten ins Ausland gegangen, und viele Familien haben einen Sohn oder eine Tochter in London, Paris oder Genf. Das Rauchen in Cafés und Restaurants wird seit 2008 Schritt für Schritt eingeschränkt und ist heute nur noch in wenigen abgetrennten, belüfteten Raucherräumen erlaubt; in Lissabon sind Radwege entstanden, und das Café an der Ecke hat heute oft WLAN und Hafermilch, gleich neben den alten Herren mit ihrer Zeitung."
          },
          "examples": [
           {

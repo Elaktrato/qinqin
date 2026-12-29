@@ -1,0 +1,1430 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 19,
+      "label": "stop doing 또는 stop to do?",
+      "lesson": {
+        "id": "b1-ing-or-to-meaning",
+        "level": "b1",
+        "title": "-ing와 to에 따라 뜻이 바뀌는 동사: stop doing 또는 stop to do?",
+        "summary": "remember, forget, stop, try, regret, go on 뒤에는 -ing가 오느냐 to가 오느냐에 따라 뜻이 달라져요. remember doing은 지난 일의 기억, remember to do는 해야 할 일이에요. stop doing은 ‘그만두다’, stop to do는 ‘무엇을 하려고 멈추다’예요.",
+        "pattern": [
+          "remember/forget doing (지난 일의 기억) · remember/forget to do (잊지 말고 해야 할 일)",
+          "stop doing (그만두다) · stop to do (~하려고 멈추다) · try doing (시험 삼아 해 보다) · try to do (애쓰다)",
+          "regret doing (후회하다) · regret to say (유감스럽게도 알리다) · like doing · would like to do"
+        ],
+        "body": [
+          "대부분의 동사는 뒤에 -ing 형태(동명사)와 to + 동사원형(to부정사) 중 하나만 써요. begin(시작하다), start(시작하다)처럼 둘 다 쓰면서 뜻이 같은 동사도 있어요. 그런데 몇몇 중요한 동사는 어느 형태를 쓰느냐에 따라 뜻이 달라져요. 기본 원칙은 이래요: -ing는 이미 일어났거나 지금 일어나는 일을 가리키고, to는 앞으로 해야 할 일을 가리켜요. 우리말의 ‘-ㄴ 것’(이미 한 일)과 ‘-ㄹ 것’(할 일)의 차이를 떠올리면 쉬워요. I remember locking the door(문을 잠근 게 기억나요)는 과거의 기억이고, Remember to lock the door(잊지 말고 문을 잠그세요)는 아직 남은 일이에요. forget도 마찬가지예요: I'll never forget seeing the sea for the first time(처음 바다를 봤던 걸 절대 잊지 못할 거예요)과 I forgot to buy milk(우유 사는 걸 깜빡했어요)를 비교해 보세요. forget doing은 거의 never와 함께만 쓰고, 일상에서는 대부분 forget to do를 써요.",
+          "stop은 차이가 특히 커요. stop doing은 어떤 일을 그만둔다는 뜻이에요: My dad stopped smoking(아버지는 담배를 끊으셨어요). stop to do는 다른 일을 하려고 하던 것을 멈춘다는 뜻이고, 여기서 to는 ‘~하려고, ~하기 위해’라는 목적을 나타내요: We stopped to have lunch(우리는 점심을 먹으려고 멈췄어요). 그래서 ‘담배를 끊었다’는 뜻으로 stopped to smoke라고 하면, 담배를 피우려고 잠깐 멈췄다는 전혀 다른 말이 돼요. try에도 두 가지 뜻이 있어요. try to do(애쓰다, 노력하다)는 잘 안 될 수도 있는 어려운 일에 써요: I tried to open the window, but it was stuck(창문을 열려고 했는데 꽉 끼어 있었어요). try doing은 효과가 있는지 보려고 시험 삼아 해 본다는 뜻이에요: Try turning it off and on again(껐다가 다시 켜 보세요). 우리말 ‘-아/어 보다’는 두 뜻에 다 쓰이니, 어려운 일을 해내려고 애쓰는 건지 방법을 시험해 보는 건지 따져서 고르세요.",
+          "regret doing은 이미 한 일을 후회한다는 뜻이에요: I regret not studying harder(더 열심히 공부하지 않은 게 후회돼요). regret to say, regret to tell, regret to inform은 나쁜 소식을 알릴 때 쓰는 격식 있는 표현이에요: We regret to inform you that your flight has been cancelled(유감스럽게도 고객님의 항공편이 취소되었음을 알려 드립니다). go on doing은 하던 일을 계속한다는 뜻이고(She went on talking, 그녀는 계속 이야기했어요), go on to do는 그다음에 새로운 일을 한다는 뜻이에요(He went on to become a doctor, 그는 나중에 의사가 되었어요). 마지막으로 I like cooking(저는 요리하는 걸 좋아해요)은 평소에 즐겨 하는 일을 말하지만, I'd like to book a table(테이블을 예약하고 싶어요)은 정중한 바람이고, would like 뒤에는 언제나 to가 와요."
+        ],
+        "examples": [
+          {
+            "id": "b1-ing-or-to-meaning-1",
+            "text": "I clearly remember locking the door when we left.",
+            "translation": "우리가 나올 때 문을 잠근 게 분명히 기억나요.",
+            "focus": "locking",
+            "distractors": [
+              "to lock",
+              "lock"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-2",
+            "text": "Please remember to post this letter on your way to work.",
+            "translation": "출근하는 길에 잊지 말고 이 편지 좀 부쳐 주세요.",
+            "focus": "to post",
+            "distractors": [
+              "posting",
+              "post"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-3",
+            "text": "We were hungry, so we stopped to have lunch at a pub.",
+            "translation": "우리는 배가 고파서 점심을 먹으려고 펍에 들렀어요.",
+            "focus": "to have",
+            "distractors": [
+              "having",
+              "have"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-4",
+            "text": "My dad stopped smoking ten years ago.",
+            "translation": "우리 아버지는 10년 전에 담배를 끊으셨어요.",
+            "focus": "smoking",
+            "distractors": [
+              "to smoke",
+              "smoke"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-5",
+            "text": "I tried to open the window, but it was stuck.",
+            "translation": "창문을 열려고 했는데 꽉 끼어 있었어요.",
+            "focus": "to open",
+            "distractors": [
+              "to opening",
+              "open"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-6",
+            "text": "We regret to inform you that your flight has been cancelled.",
+            "translation": "유감스럽게도 고객님의 항공편이 취소되었음을 알려 드립니다.",
+            "focus": "to inform",
+            "distractors": [
+              "informing",
+              "inform"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-7",
+            "text": "I regret not studying harder at school.",
+            "translation": "학교 다닐 때 더 열심히 공부하지 않은 게 후회돼요.",
+            "focus": "studying",
+            "distractors": [
+              "to study",
+              "study"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-ing-or-to-meaning-8",
+            "text": "I'd like to book a table for four, please.",
+            "translation": "네 명 자리로 테이블 하나 예약하고 싶어요.",
+            "focus": "to book",
+            "distractors": [
+              "booking",
+              "book"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "remember",
+          "forget",
+          "stop",
+          "try",
+          "regret",
+          "like"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "관사: life, the life, a life",
+      "lesson": {
+        "id": "b1-articles",
+        "level": "b1",
+        "title": "관사: life, the life, a life, 언제 관사를 안 써요?",
+        "summary": "영어에서 일반적인 것을 말할 때는 관사를 쓰지 않아요: Life is short, Dogs are loyal, I like music. the는 특정한 것을 가리킬 때만 써요. go to bed, have breakfast, play tennis, 그리고 Britain이나 Mount Everest 같은 많은 지명도 관사 없이 써요.",
+        "pattern": [
+          "일반적인 것은 관사 없이: Life is short. Dogs need exercise. I like music.",
+          "특정한 것은 the: the music in this film, the dogs next door",
+          "go to bed/school/work, in hospital · have breakfast · play tennis · the UK, the Alps, 하지만 Britain"
+        ],
+        "body": [
+          "한국어에는 관사가 없어서 영어의 관사 a/an과 the를 언제 쓰는지 어렵게 느껴져요. 이 과에서는 관사를 쓰지 않는 경우를 배워요. 셀 수 없는 명사(life, 삶; music, 음악; love, 사랑; money, 돈)를 일반적으로 말하거나, 복수형으로 어떤 무리 전체(dogs, 개; children, 아이들)를 말할 때는 관사를 쓰지 않아요. 그래서 ‘인생은 짧아요’는 Life is short이고 The life is short가 아니에요. I like music(저는 음악을 좋아해요)도 마찬가지예요. 우리말에서는 ‘개는 운동이 많이 필요해요’처럼 -들 없이 말해도 되지만, 영어에서는 일반적인 이야기를 할 때 셀 수 있는 명사를 복수형으로 써요: Dogs need a lot of exercise(개는 운동을 많이 해야 해요). the는 문장이나 상황으로 보아 무엇인지 분명한 특정한 것을 가리킬 때 써요: The music in this film is wonderful(이 영화의 음악은 정말 멋져요), the dogs next door(옆집 개들). 그런 것 전체를 말하는지, 바로 그것 하나를 말하는지 스스로 물어보세요.",
+          "몇몇 장소는 거기에 왜 가는지에 따라 달라져요. school(학교), university(대학교), hospital(병원), prison(교도소), church(교회), bed(침대), work(직장)는 본래 목적으로 갈 때 the 없이 써요: go to school(학생으로서 학교에 가다), go to bed(자러 가다), go to work(출근하다), be in hospital(환자로 입원해 있다). 방문객이나 수리 기사처럼 그냥 그 건물에 가는 경우에는 the를 붙여요: I went to the school to talk to his teacher(그 아이 선생님과 이야기하려고 학교에 갔어요). 미국 영어에서는 in the hospital이라고 하지만, 영국 영어에서는 in hospital이라고 해요. 식사와 운동 종목에도 관사를 쓰지 않아요: have breakfast(아침을 먹다), have lunch, have dinner, play tennis(테니스를 치다), play football(축구를 하다). 앞에 형용사가 붙으면 관사가 들어가는 경우가 많아요: We had a big breakfast(우리는 아침을 푸짐하게 먹었어요).",
+          "지명은 간단하게 나눠 보면 쉬워요. 대부분의 나라, 도시, 대륙, 하나하나의 산과 호수는 관사 없이 써요: Britain(영국), England, France, London, Europe, Mount Everest, Lake Geneva(제네바 호수). 이름에 Kingdom, States, Republic이 들어간 나라와 복수형 나라 이름(the UK, the United States, the Netherlands), 강(the Thames), 바다와 대양(the Atlantic), 산맥(the Alps, the Pyrenees)에는 the를 붙여요. 유명하고 하나뿐인 곳이라서 the Mount Everest, the Lake Geneva처럼 the를 붙이고 싶어질 수 있지만, 맞는 형태는 Mount Everest, Lake Geneva예요. 반대로 산맥은 the Alps처럼 반드시 the를 써요."
+        ],
+        "examples": [
+          {
+            "id": "b1-articles-1",
+            "text": "Life is too short to worry about small things.",
+            "translation": "사소한 일로 걱정하기에는 인생이 너무 짧아요.",
+            "focus": "Life",
+            "distractors": [
+              "The life",
+              "A life"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-2",
+            "text": "The music in this film is wonderful.",
+            "translation": "이 영화의 음악은 정말 멋져요.",
+            "focus": "The music",
+            "distractors": [
+              "Music",
+              "A music"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-3",
+            "text": "In general, dogs need more exercise than cats.",
+            "translation": "일반적으로 개는 고양이보다 운동이 더 많이 필요해요.",
+            "focus": "dogs",
+            "distractors": [
+              "the dogs",
+              "a dog"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-4",
+            "text": "It's late, so I'm going to bed.",
+            "translation": "늦었으니까 이제 자러 갈게요.",
+            "focus": "to bed",
+            "distractors": [
+              "to the bed",
+              "in bed"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-5",
+            "text": "We usually have breakfast at about seven.",
+            "translation": "우리는 보통 7시쯤 아침을 먹어요.",
+            "focus": "breakfast",
+            "distractors": [
+              "the breakfast",
+              "a breakfast"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-6",
+            "text": "My sister plays tennis every Saturday.",
+            "translation": "제 여자 형제는 토요일마다 테니스를 쳐요.",
+            "focus": "tennis",
+            "distractors": [
+              "the tennis",
+              "a tennis"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-7",
+            "text": "We spent a week walking in the Alps.",
+            "translation": "우리는 알프스에서 일주일 동안 트레킹을 했어요.",
+            "focus": "the Alps",
+            "distractors": [
+              "Alps",
+              "an Alps"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-articles-8",
+            "text": "Mount Everest is the highest mountain in the world.",
+            "translation": "에베레스트산은 세계에서 가장 높은 산이에요.",
+            "focus": "Mount Everest",
+            "distractors": [
+              "The Mount Everest",
+              "A Mount Everest"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "life",
+          "music",
+          "dog",
+          "school",
+          "hospital",
+          "bed",
+          "breakfast",
+          "tennis"
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "대조: although, however, despite",
+      "lesson": {
+        "id": "b1-contrast",
+        "level": "b1",
+        "title": "대조 표현: although, however, despite",
+        "summary": "although와 even though는 종속절을 이끌고, despite와 in spite of는 명사나 -ing 형태 앞에 오며, however는 두 문장을 이어 줘요. 주의할 점: although를 쓴 문장의 주절에는 but을 쓰지 않아요.",
+        "pattern": [
+          "although / even though + 절: Although it was raining, we went out.",
+          "despite / in spite of + 명사 또는 -ing: Despite the rain... · despite feeling ill",
+          "문장. However, 문장. · but, yet · whereas, while (비교) · although ... but은 절대 안 됨"
+        ],
+        "body": [
+          "although(비록 ~이지만)와 even though(~인데도, 조금 더 강함)는 주어와 동사가 있는 절, 즉 종속절을 이끌어요: Although it was raining, we went for a walk(비가 오고 있었지만 우리는 산책하러 나갔어요). 종속절은 뒤에 와도 돼요: We went for a walk although it was raining. despite와 in spite of(~에도 불구하고)는 뜻은 같지만 뒤에 절이 아니라 명사나 -ing 형태가 와요: Despite the rain(비에도 불구하고), She went to work despite feeling ill(그녀는 몸이 안 좋은데도 출근했어요). 형태에 주의하세요: despite에는 of가 없고, in spite of에는 of가 있어요. despite of라는 표현은 없어요.",
+          "however(하지만, 그렇지만)는 독립된 두 문장을 이어 줘요. 보통 마침표나 세미콜론 뒤, 두 번째 문장 맨 앞에 오고, 뒤에 쉼표를 찍어요: The hotel was lovely. However, it was very expensive(호텔은 멋졌어요. 하지만 아주 비쌌어요). 말할 때는 더 간단하게 but(그런데, 하지만)을 써요: It was a cold day, but the sun was shining(추운 날이었지만 해가 비치고 있었어요). yet(그런데도)은 조금 더 격식 있게 들리고 놀라움을 강조해요: He's very rich, yet he's never happy(그는 아주 부자인데도 전혀 행복하지 않아요). whereas와 while(~인 반면에)은 그냥 서로 다른 두 가지를 맞대어 비교해요: My brother loves football, whereas I prefer swimming(제 남자 형제는 축구를 아주 좋아하는 반면에 저는 수영을 더 좋아해요).",
+          "우리말에서는 ‘비록 집은 작지만, 그래도 아주 편해요’처럼 대조를 두 번 표시하기도 해서 although와 but을 함께 쓰는 실수가 많아요. 영어에서는 대조를 나타내는 말을 한 번만 써요: Although the flat is small, it's very comfortable(집은 작지만 아주 편해요), 또는 The flat is small, but it's very comfortable. 둘을 함께 쓰면 틀려요. despite와 although도 헷갈리지 마세요. 우리말 ‘-에도 불구하고’는 ‘비에도 불구하고’처럼 명사에도, ‘비가 왔음에도 불구하고’처럼 절에도 붙지만, 영어에서는 동사가 있는 절에는 although(although it rained), 명사에는 despite(despite the rain)를 써요. despite 뒤에 절을 쓰고 싶으면 despite the fact that(~라는 사실에도 불구하고)을 쓰면 돼요: despite the fact that it rained."
+        ],
+        "examples": [
+          {
+            "id": "b1-contrast-1",
+            "text": "Although it was raining, we went for a walk.",
+            "translation": "비가 오고 있었지만 우리는 산책하러 나갔어요.",
+            "focus": "Although",
+            "distractors": [
+              "Despite",
+              "However"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-2",
+            "text": "Despite the rain, we went for a walk.",
+            "translation": "비에도 불구하고 우리는 산책하러 나갔어요.",
+            "focus": "Despite",
+            "distractors": [
+              "Although",
+              "Even though"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-3",
+            "text": "She went to work despite feeling ill.",
+            "translation": "그녀는 몸이 안 좋은데도 출근했어요.",
+            "focus": "despite",
+            "distractors": [
+              "despite of",
+              "in spite"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-4",
+            "text": "The hotel was lovely. However, it was very expensive.",
+            "translation": "호텔은 멋졌어요. 하지만 아주 비쌌어요.",
+            "focus": "However",
+            "distractors": [
+              "Even though",
+              "Despite"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-5",
+            "text": "Even though he's lived here for years, he still gets lost.",
+            "translation": "그는 여기 산 지 몇 년이나 됐는데도 아직도 길을 잃어요.",
+            "focus": "Even though",
+            "distractors": [
+              "Even",
+              "Despite"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-6",
+            "text": "Although the flat is small, it's very comfortable.",
+            "translation": "집은 작지만 아주 편해요.",
+            "focus": "it's",
+            "distractors": [
+              "but it's",
+              "however it's"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-7",
+            "text": "My brother loves football, whereas I prefer swimming.",
+            "translation": "제 남자 형제는 축구를 아주 좋아하는 반면에 저는 수영을 더 좋아해요.",
+            "focus": "whereas",
+            "distractors": [
+              "despite",
+              "in spite of"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-contrast-8",
+            "text": "It was a cold day, but the sun was shining.",
+            "translation": "추운 날이었지만 해가 비치고 있었어요.",
+            "focus": "but",
+            "distractors": [
+              "despite",
+              "in spite of"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "although",
+          "however",
+          "despite",
+          "spite",
+          "whereas",
+          "yet"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "목적과 결과: so that, in order to, so...that",
+      "lesson": {
+        "id": "b1-purpose-result",
+        "level": "b1",
+        "title": "목적과 결과: to, in order to, so that, so ... that",
+        "summary": "목적(무엇을 위해?)은 to, in order to, so as to, so that으로 나타내고, for + to는 절대 쓰지 않아요. 명사 앞에는 for를 써요: for a coffee. 결과는 so + 형용사 + that, such a + 형용사 + 명사 + that, so, as a result로 나타내요.",
+        "pattern": [
+          "목적: to / in order to / so as to + 동사원형 · so that + can/could/will/would · for + 명사",
+          "결과: so + 형용사 + that · such (a) + 형용사 + 명사 + that",
+          "문장 사이의 결과: so · therefore · as a result"
+        ],
+        "body": [
+          "무엇을 하려고 어떤 일을 하는지 말할 때, 영어에서는 보통 to + 동사원형만으로 충분해요. 우리말의 ‘-(으)러’, ‘-(으)려고’, ‘-기 위해’에 해당해요: I went to the shop to buy some bread(빵을 사러 가게에 갔어요). in order to와 so as to(~하기 위해)도 같은 뜻이지만 더 격식 있게 들려요. 부정형은 in order not to, so as not to예요: We spoke quietly in order not to wake the baby(우리는 아기를 깨우지 않으려고 조용히 말했어요). ‘-기 위해’를 for로 옮겨서 for to buy나 for buying이라고 하는 실수가 많은데, 틀린 표현이에요. 행동의 목적을 나타낼 때 for는 명사 앞에만 써요: Let's stop for a coffee(잠깐 쉬면서 커피 한잔해요). 하지만 동사가 오면 I stopped to buy a coffee예요. for + -ing는 물건의 용도만 나타내요: a knife for cutting bread(빵 써는 칼).",
+          "so that(~하도록, ~할 수 있게)은 특히 목적을 나타내는 부분의 주어가 다른 사람이거나 조동사가 필요할 때 써요. 뒤에는 완전한 절이 오고, 현재 일에는 보통 can이나 will, 과거 일에는 could나 would를 써요: I left early so that I could catch the train(기차를 탈 수 있게 일찍 나왔어요). I'll write it down so that I don't forget(잊어버리지 않게 적어 둘게요). 말할 때는 that을 자주 빼요: I left early so I could catch the train.",
+          "결과(너무 ~해서 ~하다)를 나타내는 고정된 틀이 두 가지 있어요. so는 명사 없이 형용사나 부사 앞에 와요: It was so cold that the lake froze(너무 추워서 호수가 얼었어요). such는 명사 앞에 오고, 셀 수 있는 단수 명사일 때는 a를 함께 써요: It was such a nice day that we had lunch in the garden(날이 정말 좋아서 정원에서 점심을 먹었어요). 두 문장 사이에서는 so(그래서)로 결과를 나타내요: The road was closed, so we had to take the motorway(도로가 통제돼서 고속도로를 타야 했어요). motorway는 영국 영어로 고속도로예요. 더 격식 있는 말로는 therefore(따라서)와 as a result(그 결과)가 있어요: The trains were cancelled. As a result, many people were late for work."
+        ],
+        "examples": [
+          {
+            "id": "b1-purpose-result-1",
+            "text": "I went to the shop to buy some bread.",
+            "translation": "빵을 사러 가게에 갔어요.",
+            "focus": "to buy",
+            "distractors": [
+              "for buying",
+              "for to buy"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-2",
+            "text": "I left early so that I could catch the train.",
+            "translation": "기차를 탈 수 있게 일찍 나왔어요.",
+            "focus": "so that",
+            "distractors": [
+              "for",
+              "in order to"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-3",
+            "text": "Let's stop for a coffee.",
+            "translation": "잠깐 쉬면서 커피 한잔해요.",
+            "focus": "for",
+            "distractors": [
+              "to",
+              "for to"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-4",
+            "text": "We spoke quietly in order not to wake the baby.",
+            "translation": "우리는 아기를 깨우지 않으려고 조용히 말했어요.",
+            "focus": "in order not to",
+            "distractors": [
+              "for not to",
+              "so that not to"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-5",
+            "text": "It was so cold that the lake froze.",
+            "translation": "너무 추워서 호수가 얼었어요.",
+            "focus": "so",
+            "distractors": [
+              "such",
+              "such a"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-6",
+            "text": "It was such a nice day that we had lunch in the garden.",
+            "translation": "날이 정말 좋아서 정원에서 점심을 먹었어요.",
+            "focus": "such a",
+            "distractors": [
+              "so",
+              "such"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-7",
+            "text": "The trains were cancelled. As a result, many people were late for work.",
+            "translation": "열차 운행이 취소됐어요. 그 결과 많은 사람이 회사에 지각했어요.",
+            "focus": "As a result",
+            "distractors": [
+              "So that",
+              "In order to"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-purpose-result-8",
+            "text": "The road was closed, so we had to take the motorway.",
+            "translation": "도로가 통제돼서 우리는 고속도로를 타야 했어요.",
+            "focus": "so",
+            "distractors": [
+              "such",
+              "in order"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "order",
+          "so",
+          "such",
+          "therefore",
+          "result",
+          "for"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "be used to와 get used to",
+      "lesson": {
+        "id": "b1-be-used-to",
+        "level": "b1",
+        "title": "be used to와 get used to: 무엇에 익숙하다",
+        "summary": "I'm used to getting up early는 ‘일찍 일어나는 데 익숙해요’, get used to는 ‘익숙해지다’라는 뜻이에요. 뒤에는 명사나 -ing 형태가 와요. used to + 동사원형은 전혀 다른 표현으로, 예전 습관을 나타내요: I used to smoke(예전에는 담배를 피웠어요).",
+        "pattern": [
+          "be used to + 명사 / -ing: I'm used to the noise. I'm used to getting up early.",
+          "get used to + 명사 / -ing: You'll soon get used to it.",
+          "예전: used to + 동사원형 (습관과 상태) · would + 동사원형 (동작만)"
+        ],
+        "body": [
+          "be used to(~에 익숙하다)는 무엇이 이미 익숙해서 더는 힘들지 않은 상태를 나타내요: I'm used to getting up early(저는 일찍 일어나는 데 익숙해요). She isn't used to the British weather yet(그녀는 아직 영국 날씨에 익숙하지 않아요). get used to(~에 익숙해지다)는 그렇게 되어 가는 과정을 나타내요: It took me months to get used to driving on the left(왼쪽으로 운전하는 데 익숙해지기까지 몇 달이 걸렸어요). 영국은 한국과 반대로 차가 왼쪽으로 다녀요. You'll soon get used to it(곧 익숙해질 거예요). 우리말의 ‘익숙하다’와 ‘익숙해지다’의 차이와 같아요. be와 get은 보통 동사처럼 형태가 바뀌므로 모든 시제에 쓸 수 있어요: I was used to, I've got used to(미국 영어로는 I've gotten used to), I'll get used to.",
+          "be used to와 get used to의 to는 전치사이고, to부정사의 to가 아니에요. 그래서 뒤에는 명사, 대명사, -ing 형태가 오고, 동사원형은 절대 오지 않아요: I'm used to getting up early가 맞고 I'm used to get up early는 틀려요. to 뒤에는 동사원형이 온다고 배운 습관 때문에 가장 많이 틀리는 부분이에요. 간단한 확인 방법이 있어요: 동사 자리에 it을 넣을 수 있으면(I'm used to it) to는 전치사이고, 동사에는 -ing를 붙여야 해요. 의문문에서도 똑같아요: Are you used to working at night?(밤에 일하는 거 익숙하세요?)",
+          "be 없이 쓰는 used to + 동사원형(예전에는 ~했다)은 전혀 다른 표현이에요. 지금은 더 이상 그렇지 않은 과거의 습관이나 상태를 말할 때 써요: We used to live in Manchester, but now we live in Leeds(예전에는 맨체스터에 살았는데 지금은 리즈에 살아요). I used to have long hair(예전에는 머리가 길었어요). 이야기나 추억 속에서 되풀이된 동작에는 would도 쓸 수 있어요. 우리말 ‘-곤 했다’와 비슷해요: Every summer we would go to the seaside(여름마다 우리는 바닷가에 가곤 했어요). 하지만 would는 동작에만 쓰고 have, live, be, like 같은 상태에는 쓸 수 없어요. 그래서 I used to have long hair를 I would have long hair로 바꿀 수는 없어요."
+        ],
+        "examples": [
+          {
+            "id": "b1-be-used-to-1",
+            "text": "I'm used to getting up early.",
+            "translation": "저는 일찍 일어나는 데 익숙해요.",
+            "focus": "getting",
+            "distractors": [
+              "get",
+              "got"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-2",
+            "text": "It took me months to get used to driving on the left.",
+            "translation": "왼쪽으로 운전하는 데 익숙해지기까지 몇 달이 걸렸어요.",
+            "focus": "get used to",
+            "distractors": [
+              "be used to",
+              "use to"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-3",
+            "text": "We used to live in Manchester, but now we live in Leeds.",
+            "translation": "예전에는 맨체스터에 살았는데 지금은 리즈에 살아요.",
+            "focus": "used to live",
+            "distractors": [
+              "are used to living",
+              "use to live"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-4",
+            "text": "She isn't used to the British weather yet.",
+            "translation": "그녀는 아직 영국 날씨에 익숙하지 않아요.",
+            "focus": "used to",
+            "distractors": [
+              "use to",
+              "using to"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-5",
+            "text": "Don't worry, you'll soon get used to it.",
+            "translation": "걱정 마세요, 곧 익숙해질 거예요.",
+            "focus": "get used",
+            "distractors": [
+              "get use",
+              "used",
+              "use"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-6",
+            "text": "Every summer we would go to the seaside with our grandparents.",
+            "translation": "여름마다 우리는 조부모님과 함께 바닷가에 가곤 했어요.",
+            "focus": "would go",
+            "distractors": [
+              "are used to go",
+              "would going"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-7",
+            "text": "I used to have long hair when I was a student.",
+            "translation": "대학생 때 저는 머리가 길었어요.",
+            "focus": "used to",
+            "distractors": [
+              "would",
+              "was used to"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-be-used-to-8",
+            "text": "Are you used to working at night?",
+            "translation": "밤에 일하는 거 익숙하세요?",
+            "focus": "working",
+            "distractors": [
+              "work",
+              "worked"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "used",
+          "get",
+          "would"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "남에게 맡기기: I had my hair cut",
+      "lesson": {
+        "id": "b1-have-done",
+        "level": "b1",
+        "title": "남에게 맡겨서 하기: I had my hair cut",
+        "summary": "다른 사람이 나를 위해 해 준 일은 have나 get + 목적어 + 과거분사로 나타내요: I had my hair cut(미용실에서 머리를 잘랐어요). 같은 틀로 원치 않은 일도 말해요: He had his phone stolen. 이때 let이나 make는 쓰지 않아요.",
+        "pattern": [
+          "have / get + 목적어 + 과거분사: I had my hair cut. We're having the kitchen painted.",
+          "원치 않은 일: He had his phone stolen.",
+          "남에게 시키기: get somebody to do · have somebody do"
+        ],
+        "body": [
+          "미용사, 정비소, 기술자처럼 다른 사람에게 맡겨서 한 일은 영어에서 have + 목적어 + 과거분사(동사의 세 번째 형태, past participle)로 말해요: I had my hair cut yesterday(어제 머리를 잘랐어요). 말할 때는 get도 똑같이 많이 써요: She got her car repaired(그녀는 차를 수리 맡겼어요). have는 모든 시제에 쓸 수 있고, 예약된 일정에는 진행형도 써요: We're having the kitchen painted next week(다음 주에 부엌 페인트칠을 맡겨요). 의문문과 부정문은 do, did나 그 시제의 조동사로 만들어요: How often do you have your car serviced?(차 정비는 얼마나 자주 받으세요?)",
+          "우리말에서는 미용실에서 잘랐어도 ‘머리를 잘랐어요’라고 하지만, 영어로 I cut my hair라고 하면 내가 직접 잘랐다는 뜻이 돼요. 남이 해 준 일이면 I had my hair cut이라고 해야 해요. ‘시키다’를 떠올려 make를 쓰거나 let을 쓰는 것도 틀려요. let은 ‘허락하다, ~하게 두다’라는 뜻이라 여기에 맞지 않아요. 어순에도 주의하세요: 목적어는 have와 과거분사 사이에 와요. I had cut my hair는 과거완료로, 내가 직접 잘랐었다는 뜻이에요. 비교해 보세요: I painted the flat myself(집을 제가 직접 칠했어요)와 I had it painted(페인트칠을 맡겼어요). 자주 쓰는 문장을 하나 더 볼게요: You should get your eyes tested(눈 검사를 받아 보는 게 좋겠어요).",
+          "같은 틀은 원하지 않았는데 나에게 일어난 불쾌한 일도 나타내요. 우리말의 ‘도둑맞다, -당하다’에 가까워요: He had his phone stolen on the bus(그는 버스에서 휴대폰을 도둑맞았어요). She had her bag searched at the airport(그녀는 공항에서 가방 검사를 받았어요). 그 밖에 누군가가 무엇을 하게 만들 때 쓰는 비슷한 틀이 두 가지 있어요. get somebody to do something(누구를 설득해서 무엇을 하게 하다)은 to와 함께 써요: I got my brother to help me(남자 형제를 설득해서 저를 돕게 했어요). have somebody do something은 to 없이 쓰고, 주로 호텔이나 가게에서 들어요: I'll have someone bring your bags up(직원을 시켜 가방을 올려다 드릴게요)."
+        ],
+        "examples": [
+          {
+            "id": "b1-have-done-1",
+            "text": "I had my hair cut yesterday.",
+            "translation": "어제 미용실에서 머리를 잘랐어요.",
+            "focus": "had",
+            "distractors": [
+              "let",
+              "made"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-2",
+            "text": "We're having the kitchen painted next week.",
+            "translation": "다음 주에 부엌 페인트칠을 맡겨요.",
+            "focus": "painted",
+            "distractors": [
+              "paint",
+              "to paint"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-3",
+            "text": "She's getting her car repaired at the garage.",
+            "translation": "그녀는 정비소에서 차를 수리받고 있어요.",
+            "focus": "repaired",
+            "distractors": [
+              "repair",
+              "to repair"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-4",
+            "text": "He had his phone stolen on the bus.",
+            "translation": "그는 버스에서 휴대폰을 도둑맞았어요.",
+            "focus": "stolen",
+            "distractors": [
+              "stole",
+              "steal"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-5",
+            "text": "I didn't paint the flat myself. I had it painted.",
+            "translation": "집은 제가 직접 칠하지 않았어요. 페인트칠을 맡겼어요.",
+            "focus": "had it painted",
+            "distractors": [
+              "let it paint",
+              "had painted it"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-6",
+            "text": "You should get your eyes tested.",
+            "translation": "눈 검사를 받아 보는 게 좋겠어요.",
+            "focus": "tested",
+            "distractors": [
+              "test",
+              "testing"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-7",
+            "text": "I got my brother to help me move house.",
+            "translation": "남자 형제를 설득해서 이사를 돕게 했어요.",
+            "focus": "to help",
+            "distractors": [
+              "help",
+              "helped"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-have-done-8",
+            "text": "How often do you have your car serviced?",
+            "translation": "차 정비는 얼마나 자주 받으세요?",
+            "focus": "serviced",
+            "distractors": [
+              "service",
+              "to service"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "have",
+          "get",
+          "cut",
+          "repair",
+          "steal",
+          "service"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "구동사 더 보기: look forward to, get on with",
+      "lesson": {
+        "id": "b1-phrasal-verbs",
+        "level": "b1",
+        "title": "세 부분으로 된 구동사: look forward to, get on with",
+        "summary": "어떤 구동사는 세 부분으로 되어 있어요: look forward to, get on with, run out of, put up with, come up with. 목적어는 부분 사이에 들어가지 않고 맨 끝에 와요. look after나 deal with도 같아요. look forward to 뒤에는 -ing 형태가 와요: I look forward to hearing from you.",
+        "pattern": [
+          "동사 + 부사 + 전치사 + 목적어: run out of milk, put up with the noise",
+          "look forward to + -ing: I look forward to hearing from you.",
+          "분리 불가: look after the children (look the children after는 틀림)"
+        ],
+        "body": [
+          "구동사(phrasal verb)는 동사에 up, out, on 같은 작은 말이 붙어서 새로운 뜻이 되는 표현이에요. 어떤 구동사는 동사, 부사, 전치사의 세 부분으로 되어 있어요. 자주 쓰는 것은 look forward to(~을 고대하다), get on with(~와 사이좋게 지내다), run out of(~이 다 떨어지다), put up with(~을 참다, 견디다), come up with(~을 생각해 내다)예요. 각 부분만 보고는 뜻을 짐작하기 어려우니 한 덩어리로 외우세요: We've run out of milk(우유가 다 떨어졌어요). I can't put up with this noise any longer(이 소음을 더는 못 참겠어요). She came up with a brilliant idea(그녀가 기막힌 아이디어를 생각해 냈어요).",
+          "세 부분으로 된 구동사는 목적어가 부분 사이에 절대 들어가지 않고 언제나 맨 끝에 와요. 단, well 같은 부사는 사이에 들어갈 수 있어요(get on well with): Do you get on with your neighbours?(이웃들과 사이좋게 지내세요?) 전치사가 하나만 붙는 look after(~을 돌보다)와 deal with(~을 처리하다, 담당하다)도 마찬가지예요: Could you look after the children on Saturday?(토요일에 아이들 좀 봐 줄 수 있어요?) look the children after라고 하면 틀려요. 부분을 빠뜨려도 안 돼요. run out milk나 put up this noise는 틀린 표현이고, put up만 쓰면 ‘걸다, 세우다’라는 다른 뜻이 돼요. 우리말에서는 ‘우유가 떨어졌어요’처럼 조사가 관계를 나타내지만, 영어에서는 of, with 같은 전치사가 그 역할을 하니 꼭 넣어야 해요.",
+          "look forward to는 특히 조심해야 해요. 여기서 to는 전치사라서 뒤에 명사나 -ing 형태가 와요: I look forward to hearing from you(연락 기다리겠습니다). 격식 있는 편지와 이메일은 이 문장으로 끝나는 경우가 많아요. to 뒤에는 동사원형이 온다는 습관 때문에 look forward to hear라고 쓰기 쉬우니 주의하세요. 문체도 알아 두세요: 구동사는 말할 때 아주 흔하고, 한 단어로 된 동사보다 더 자연스러울 때가 많아요. 격식 있는 글에서는 라틴어에서 온 동사를 즐겨 써요: 대화에서는 find out(알아내다), 보고서에서는 discover, put up with 대신 tolerate처럼요. 우리말에서 글에 ‘참다’보다 ‘인내하다’ 같은 한자어를 더 쓰는 것과 비슷해요. 일상에서는 I've just found out(방금 알게 됐어요)이 I've just discovered보다 자연스러워요."
+        ],
+        "examples": [
+          {
+            "id": "b1-phrasal-verbs-1",
+            "text": "I look forward to hearing from you.",
+            "translation": "연락 기다리겠습니다.",
+            "focus": "hearing",
+            "distractors": [
+              "hear",
+              "to hear"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-2",
+            "text": "Do you get on with your neighbours?",
+            "translation": "이웃들과 사이좋게 지내세요?",
+            "focus": "get on with",
+            "distractors": [
+              "get on",
+              "get with"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-3",
+            "text": "We've run out of milk.",
+            "translation": "우유가 다 떨어졌어요.",
+            "focus": "out of",
+            "distractors": [
+              "out",
+              "of"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-4",
+            "text": "I can't put up with this noise any longer.",
+            "translation": "이 소음을 더는 못 참겠어요.",
+            "focus": "put up with",
+            "distractors": [
+              "put with",
+              "put up"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-5",
+            "text": "She came up with a brilliant idea.",
+            "translation": "그녀가 기막힌 아이디어를 생각해 냈어요.",
+            "focus": "came up with",
+            "distractors": [
+              "came up of",
+              "came up"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-6",
+            "text": "Could you look after the children on Saturday?",
+            "translation": "토요일에 아이들 좀 봐 줄 수 있어요?",
+            "focus": "look after the children",
+            "distractors": [
+              "look the children after",
+              "look after of the children"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-7",
+            "text": "Who deals with complaints in your company?",
+            "translation": "다니시는 회사에서는 고객 불만을 누가 처리해요?",
+            "focus": "deals with",
+            "distractors": [
+              "deals",
+              "deals of"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-phrasal-verbs-8",
+            "text": "I've just found out that the shop closes at six.",
+            "translation": "가게가 6시에 문을 닫는다는 걸 방금 알았어요.",
+            "focus": "found out",
+            "distractors": [
+              "discovered out",
+              "found up"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "look",
+          "forward",
+          "run",
+          "put",
+          "come",
+          "deal",
+          "find"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "so, such와 such a",
+      "lesson": {
+        "id": "b1-so-such",
+        "level": "b1",
+        "title": "so, such, such a: 정말 추워요, 정말 긴 하루",
+        "summary": "so는 명사 없이 형용사나 부사 앞에 와요(so cold, so quickly). such는 복수 명사나 셀 수 없는 명사 앞에(such nice people), such a는 셀 수 있는 단수 명사 앞에 와요(such a long day). ‘정말 긴 하루’처럼 셀 수 있는 단수 명사가 오면 such a예요.",
+        "pattern": [
+          "so + 형용사 / 부사: so cold, so well · so much / so many + 명사",
+          "such + (형용사 +) 복수 또는 셀 수 없는 명사: such nice people, such good weather",
+          "such a + (형용사 +) 단수 명사: such a long day, such a mess"
+        ],
+        "body": [
+          "so와 such는 둘 다 ‘정말, 너무, 그렇게’ 같은 강조의 뜻이지만 쓰는 자리가 달라요. so는 뒤에 명사가 없는 형용사나 부사 앞에 와요: It's so cold today!(오늘 정말 춥네요!) You speak English so well(영어를 정말 잘하시네요). Don't drive so fast!(그렇게 빨리 운전하지 마세요!) 반대로 뒤에 명사가 오면, 중간에 형용사가 있어도 such를 써야 해요: They're such nice people(정말 좋은 사람들이에요). We've had such good weather this week(이번 주는 날씨가 정말 좋았어요). 우리말 ‘정말’, ‘너무’는 ‘정말 좋은 사람들’처럼 명사 앞 형용사에도 그대로 붙어서 so nice people이라고 하기 쉬운데, 이때는 such예요. 복수 명사와 weather(날씨), advice(조언), music처럼 셀 수 없는 명사에는 a 없이 such만 써요.",
+          "셀 수 있는 단수 명사에는 such a를 쓰고, a는 such 뒤에 와요: It was such a long day(정말 긴 하루였어요). I've never seen such a mess!(이렇게 엉망인 건 처음 봐요!) ‘정말 긴 하루’를 그대로 옮겨 a so long day라고 하거나 so a day라고 하면 틀려요. such a + 형용사 + 명사의 순서를 기억하세요.",
+          "명사 앞에는 so much와 so many(정말 많은)도 와요. 셀 수 없는 명사에는 so much work(정말 많은 일), 복수 명사에는 so many people(정말 많은 사람)을 써요: There were so many people at the party(파티에 사람이 정말 많았어요). 말할 때 so와 such는 주로 감탄이나 짜증을 강하게 나타내는 말이라 느낌표와 함께 자주 써요. 뒤에 that이 오면 결과를 나타내는데(so tired that, such a nice day that), 이건 목적과 결과를 다루는 과에서 배워요."
+        ],
+        "examples": [
+          {
+            "id": "b1-so-such-1",
+            "text": "It's so cold today!",
+            "translation": "오늘 정말 춥네요!",
+            "focus": "so",
+            "distractors": [
+              "such",
+              "such a"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-2",
+            "text": "They're such nice people.",
+            "translation": "정말 좋은 사람들이에요.",
+            "focus": "such",
+            "distractors": [
+              "so",
+              "such a"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-3",
+            "text": "It was such a long day.",
+            "translation": "정말 긴 하루였어요.",
+            "focus": "such a",
+            "distractors": [
+              "so",
+              "a so"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-4",
+            "text": "We've had such good weather this week.",
+            "translation": "이번 주는 날씨가 정말 좋았어요.",
+            "focus": "such",
+            "distractors": [
+              "such a",
+              "so"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-5",
+            "text": "You speak English so well!",
+            "translation": "영어를 정말 잘하시네요!",
+            "focus": "so",
+            "distractors": [
+              "such",
+              "such a"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-6",
+            "text": "There were so many people at the party.",
+            "translation": "파티에 사람이 정말 많았어요.",
+            "focus": "so many",
+            "distractors": [
+              "so much",
+              "such many"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-7",
+            "text": "I've never seen such a mess!",
+            "translation": "이렇게 엉망인 건 처음 봐요!",
+            "focus": "such a",
+            "distractors": [
+              "so a",
+              "so"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-so-such-8",
+            "text": "Don't drive so fast!",
+            "translation": "그렇게 빨리 운전하지 마세요!",
+            "focus": "so",
+            "distractors": [
+              "such",
+              "so much"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "so",
+          "such",
+          "much",
+          "many"
+        ]
+      }
+    },
+    {
+      "row": 27,
+      "label": "Swimming is good for you: 명사처럼 쓰는 -ing",
+      "lesson": {
+        "id": "b1-gerund-subject",
+        "level": "b1",
+        "title": "명사처럼 쓰는 -ing 형태: Swimming is good for you",
+        "summary": "-ing 형태는 명사처럼 쓸 수 있어요. 주어로(Swimming is good for you), 전치사 뒤에서(before leaving, good at cooking, by reading), 그리고 It's no use, It's worth, There's no point in, I can't help 같은 고정 표현 뒤에서 써요.",
+        "pattern": [
+          "주어로 쓰는 -ing: Swimming is good for you. Smoking is bad for you.",
+          "전치사 + -ing: before leaving, without saying, good at cooking, instead of waiting, by reading",
+          "It's no use crying. It's worth seeing. There's no point in going. I can't help laughing."
+        ],
+        "body": [
+          "동사의 -ing 형태, 즉 동명사(gerund)는 명사처럼 쓸 수 있어요. 우리말에서 ‘수영하다’를 ‘수영하기’나 ‘수영하는 것’으로 바꿔 주어로 쓰는 것과 비슷해요. 그래서 문장의 주어가 될 수 있어요: Swimming is good for your back(수영은 허리에 좋아요). Smoking is bad for you(흡연은 몸에 해로워요). 일반적인 이야기를 할 때는 앞에 관사를 붙이지 않아요: The swimming is good이 아니라 Swimming is good이에요. 동사원형도 이 자리에 올 수 없어요. Swim is good은 틀려요. 목적어 자리에도 -ing 형태를 써요: I love cooking(저는 요리하는 걸 아주 좋아해요).",
+          "전치사 뒤에는 언제나 -ing 형태가 오고, 동사원형이나 to는 오지 않아요: before leaving(떠나기 전에), after eating(먹은 후에), without saying goodbye(인사도 없이), instead of waiting(기다리는 대신), good at cooking(요리를 잘하는), interested in learning(배우는 데 관심 있는). 우리말에서는 ‘떠나기 전에’, ‘기다리는 대신’처럼 동사에 바로 이어 말하지만, 영어에서는 전치사 뒤에 -ing 형태를 써야 해요. 그래서 without to say나 before leave는 틀려요: He left without saying goodbye(그는 인사도 없이 떠났어요). 어떤 방법으로 무엇을 이루는지는 by + -ing로 나타내요. 우리말 ‘-함으로써’에 해당해요: You can improve your English by reading a lot(책을 많이 읽으면 영어 실력을 늘릴 수 있어요). 도구를 나타내는 ‘-(으)로’를 떠올려 with를 쓰기 쉽지만, 여기서는 with를 쓰지 않아요.",
+          "몇몇 고정 표현 뒤에도 -ing 형태가 와요. It's no use crying(울어 봐야 소용없어요). It's worth seeing(볼 만해요). The museum is worth seeing(그 박물관은 가 볼 만해요)처럼도 써요. There's no point in waiting(기다려 봤자 의미가 없어요). I can't help laughing(웃음을 참을 수가 없어요). 이 표현들은 to부정사를 쓰고 싶어지기 쉬운 자리이니 통째로 외워 두세요."
+        ],
+        "examples": [
+          {
+            "id": "b1-gerund-subject-1",
+            "text": "Swimming is good for your back.",
+            "translation": "수영은 허리에 좋아요.",
+            "focus": "Swimming",
+            "distractors": [
+              "Swim",
+              "Swims"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-2",
+            "text": "Before leaving, please turn off the lights.",
+            "translation": "나가기 전에 불 좀 꺼 주세요.",
+            "focus": "leaving",
+            "distractors": [
+              "leave",
+              "to leave"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-3",
+            "text": "He left without saying goodbye.",
+            "translation": "그는 인사도 없이 떠났어요.",
+            "focus": "saying",
+            "distractors": [
+              "say",
+              "to say"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-4",
+            "text": "I'm not very good at cooking.",
+            "translation": "저는 요리를 별로 잘 못해요.",
+            "focus": "cooking",
+            "distractors": [
+              "cook",
+              "to cook"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-5",
+            "text": "It's no use crying about it now.",
+            "translation": "이제 와서 울어 봐야 소용없어요.",
+            "focus": "crying",
+            "distractors": [
+              "cry",
+              "cried"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-6",
+            "text": "The museum is really worth seeing.",
+            "translation": "그 박물관은 정말 가 볼 만해요.",
+            "focus": "seeing",
+            "distractors": [
+              "to see",
+              "see"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-7",
+            "text": "There's no point in waiting any longer.",
+            "translation": "더 기다려 봤자 의미가 없어요.",
+            "focus": "waiting",
+            "distractors": [
+              "to wait",
+              "wait"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-gerund-subject-8",
+            "text": "You can improve your English by reading a lot.",
+            "translation": "책을 많이 읽으면 영어 실력을 늘릴 수 있어요.",
+            "focus": "by reading",
+            "distractors": [
+              "with reading",
+              "by read"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "swim",
+          "smoke",
+          "without",
+          "instead",
+          "worth",
+          "point",
+          "use",
+          "help"
+        ]
+      }
+    }
+  ]
+}

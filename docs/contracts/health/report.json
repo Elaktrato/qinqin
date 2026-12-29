@@ -1,5 +1,5 @@
 {
-  "_doc": "Health checks (#309, README.md): every check in report order with the codes it can give and their levels, the repairs, the slow checks (left out of a fast run, ?fast=1, and named in its pending), and an answer of each route. A finding's params hold numbers and names only (never a secret or a user's content). Go: server/internal/doctor/contract_test.go (checks, codes, repairs; every finding the tests produce is listed here) and server/internal/api/health_contract_test.go (the live answers have exactly these keys). Web: apps/web/src/lib/admin/healthView.test.ts.",
+  "_doc": "Health checks (#309, README.md): every check in report order with the codes it can give and their levels, the repairs, the slow checks (left out of a fast run, ?fast=1, and named in its pending; a full answer's slowCheckedAt says when they ran, as they may be kept from an earlier run), and an answer of each route. A finding's params hold numbers and names only (never a secret or a user's content). Go: server/internal/doctor/contract_test.go (checks, codes, repairs; every finding the tests produce is listed here) and server/internal/api/health_contract_test.go (the live answers have exactly these keys). Web: apps/web/src/lib/admin/healthView.test.ts.",
   "levels": ["ok", "warning", "problem"],
   "modes": ["full", "quick"],
   "repairs": ["checkpoint", "rebuildPackages", "reindexSearch"],
@@ -61,7 +61,8 @@
       ]
     },
     "repairing": [],
-    "pending": []
+    "pending": [],
+    "slowCheckedAt": "2026-12-01T10:00:00Z"
   },
   "repairAccepted": { "repair": "reindexSearch", "count": 0, "running": true },
   "repairDone": { "repair": "checkpoint", "count": 512, "running": false }

@@ -1,6 +1,6 @@
 <script lang="ts">
 	// The head of a page inside a place (v0.11.0 design §5, §8; Decks, DeckMine, Grammar, Scripts, LessonStart): a
-	// 56px bar with the back link (a 44px chevron, named), the page's title (17px, 800) and its actions at the end —
+	// 56px bar with the back link (a 44px chevron, named), the page's title (20px, 800: above a section heading's 17px) and its actions at the end —
 	// quiet text links or IconButtons. With `big` the bar keeps only the back link and the actions, and the title
 	// sits under it in 26px with an optional sub line (one deck: "600 words · 31 due now"). The title is the page's
 	// h1 either way, so the outline and the screen reader start at it.
@@ -96,7 +96,7 @@
 		flex: 1;
 		min-width: 0;
 		margin: 0;
-		font-size: var(--font-size-m);
+		font-size: var(--font-size-l);
 		font-weight: var(--weight-heavy);
 		line-height: var(--line-tight);
 		overflow-wrap: anywhere;

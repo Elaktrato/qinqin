@@ -25,7 +25,15 @@
  },
  "grammarLanguages": {
   "de-grammar-hr": {
-   "en": "de-grammar-en"
+   "en": "de-grammar-en",
+   "es": "de-grammar-es",
+   "fr": "de-grammar-fr",
+   "it": "de-grammar-it",
+   "ja": "de-grammar-ja",
+   "ko": "de-grammar-ko",
+   "pt": "de-grammar-pt",
+   "ru": "de-grammar-ru",
+   "zh": "de-grammar-zh"
   }
  },
  "sections": [
@@ -273,15 +281,14 @@
        "tiles": [
         "Ich",
         "mache",
-        "hier",
         "zwei",
         "Wochen",
         "Urlaub."
        ],
        "reading": "",
        "translation": {
-        "en": "I'm on holiday here for two weeks.",
-        "hr": "Ovdje sam dva tjedna na odmoru."
+        "en": "I'm on holiday for two weeks.",
+        "hr": "Dva tjedna sam na odmoru."
        }
       },
       {
@@ -379,7 +386,7 @@
       "body": "Mitarbeiter: Guten Morgen, was kann ich für Sie tun?\nMarko: Guten Morgen. Ich möchte eine Fahrkarte nach Innsbruck.\nMitarbeiter: Für heute?\nMarko: Ja, für heute Vormittag.\nMitarbeiter: Einfach oder hin und zurück?\nMarko: Hin und zurück, bitte. Ich fahre am Sonntag zurück.\nMitarbeiter: Der nächste Zug fährt um 9.42 Uhr ab, von Gleis 12.\nMarko: Muss ich umsteigen?\nMitarbeiter: Nein, der Zug fährt direkt. Er kommt um 11.36 Uhr in Innsbruck an.\nMarko: Super. Brauche ich eine Reservierung?\nMitarbeiter: Das ist nicht nötig, aber heute ist der Zug sehr voll. Eine Sitzplatzreservierung kostet ein paar Euro extra.\nMarko: Dann nehme ich eine Reservierung, bitte. Am Fenster, wenn es geht.\nMitarbeiter: Gerne. Das macht zusammen 89 Euro.\nMarko: Kann ich mit Karte zahlen?\nMitarbeiter: Natürlich. Hier ist Ihre Fahrkarte. Gute Reise!\nMarko: Danke schön!",
       "translation": {
        "en": "Clerk: Good morning, what can I do for you?\nMarko: Good morning. I'd like a ticket to Innsbruck.\nClerk: For today?\nMarko: Yes, for this morning.\nClerk: One way or return?\nMarko: Return, please. I'm coming back on Sunday.\nClerk: The next train leaves at 9:42 from platform 12.\nMarko: Do I have to change?\nClerk: No, the train goes direct. It arrives in Innsbruck at 11:36.\nMarko: Great. Do I need a reservation?\nClerk: It isn't necessary, but the train is very full today. A seat reservation costs a few euros extra.\nMarko: Then I'll take a reservation, please. By the window, if possible.\nClerk: Sure. That's 89 euros altogether.\nMarko: Can I pay by card?\nClerk: Of course. Here is your ticket. Have a good trip!\nMarko: Thank you!",
-       "hr": "Službenik: Dobro jutro, kako vam mogu pomoći?\nMarko: Dobro jutro. Htio bih kartu za Innsbruck.\nSlužbenik: Za danas?\nMarko: Da, za danas prijepodne.\nSlužbenik: U jednom smjeru ili povratnu?\nMarko: Povratnu, molim. Vraćam se u nedjelju.\nSlužbenik: Sljedeći vlak polazi u 9.42 s perona 12.\nMarko: Moram li presjedati?\nSlužbenik: Ne, vlak vozi izravno. U Innsbruck stiže u 11.36.\nMarko: Super. Trebam li rezervaciju?\nSlužbenik: Nije potrebna, ali danas je vlak jako pun. Rezervacija sjedala košta nekoliko eura više.\nMarko: Onda ću uzeti rezervaciju, molim. Do prozora, ako može.\nSlužbenik: Rado. To je ukupno 89 eura.\nMarko: Mogu li platiti karticom?\nSlužbenik: Naravno. Izvolite kartu. Sretan put!\nMarko: Hvala lijepa!"
+       "hr": "Službenik: Dobro jutro, kako vam mogu pomoći?\nMarko: Dobro jutro. Htio bih kartu za Innsbruck.\nSlužbenik: Za danas?\nMarko: Da, za danas prijepodne.\nSlužbenik: U jednom smjeru ili povratnu?\nMarko: Povratnu, molim. Vraćam se u nedjelju.\nSlužbenik: Sljedeći vlak polazi u 9.42 s perona 12.\nMarko: Moram li presjedati?\nSlužbenik: Ne, vlak vozi izravno. U Innsbruck stiže u 11.36.\nMarko: Super. Trebam li rezervaciju?\nSlužbenik: Nije potrebna, ali danas je vlak jako pun. Rezervacija sjedala košta nekoliko eura više.\nMarko: Onda ću uzeti rezervaciju, molim. Do prozora, ako može.\nSlužbenik: Svakako. To je ukupno 89 eura.\nMarko: Mogu li platiti karticom?\nSlužbenik: Naravno. Izvolite kartu. Sretan put!\nMarko: Hvala lijepa!"
       }
      },
      "notes": [
@@ -571,8 +578,8 @@
         },
         {
          "body": {
-          "en": "On Deutsche Bahn long-distance trains (ICE, IC) a ticket does not give you a seat. A reserved seat (der Sitzplatz, die Reservierung) costs a little extra and is worth it on Fridays and Sundays. Swiss trains are famously on time, Austrian ones usually too; in Germany, plan some extra time for a change (more in the last unit).\n\nA taxi (das Taxi) you take at a taxi rank or order by phone or app. Say where you want to go with zu or the address: \"Zum Bahnhof, bitte.\"",
-          "hr": "U vlakovima Deutsche Bahna za velike udaljenosti (ICE, IC) karta vam ne jamči sjedalo. Rezervirano mjesto (der Sitzplatz, die Reservierung) košta malo više i isplati se petkom i nedjeljom. Švicarski vlakovi poznati su po točnosti, a austrijski su obično također točni; u Njemačkoj za presjedanje planirajte malo više vremena (više u zadnjoj lekciji).\n\nTaksi (das Taxi) uzimate na taksi-stajalištu ili ga naručujete telefonom ili aplikacijom. Kamo idete recite sa zu ili adresom: \"Zum Bahnhof, bitte.\""
+          "en": "On Deutsche Bahn long-distance trains (ICE, IC) a ticket does not give you a seat. A seat (der Sitzplatz) can be reserved (die Reservierung) for a little extra, which is worth it on Fridays and Sundays. Swiss trains are famously on time, Austrian ones usually too; in Germany, plan some extra time for a change (more in the last unit).\n\nA taxi (das Taxi) you take at a taxi rank or order by phone or app. Say where you want to go with zu or the address: \"Zum Bahnhof, bitte.\"",
+          "hr": "U vlakovima Deutsche Bahna za velike udaljenosti (ICE, IC) karta vam ne jamči sjedalo. Mjesto (der Sitzplatz) možete uz malu doplatu rezervirati (die Reservierung), što se isplati petkom i nedjeljom. Švicarski vlakovi poznati su po točnosti, a austrijski su obično također točni; u Njemačkoj za presjedanje planirajte malo više vremena (više u zadnjoj lekciji).\n\nTaksi (das Taxi) uzimate na taksi-stajalištu ili ga naručujete telefonom ili aplikacijom. Kamo idete recite sa zu ili adresom: \"Zum Bahnhof, bitte.\""
          },
          "examples": [
           {
@@ -1101,7 +1108,7 @@
       "title": "An der Rezeption",
       "body": "Rezeptionistin: Guten Abend, willkommen im Hotel Lindenhof.\nHerr Kovač: Guten Abend. Ich habe eine Reservierung auf den Namen Kovač.\nRezeptionistin: Einen Moment, bitte ... Ja, ein Doppelzimmer für drei Nächte. Ihren Ausweis, bitte.\nHerr Kovač: Hier, bitte. Ist das Frühstück inklusive?\nRezeptionistin: Ja. Es gibt Frühstück von sieben bis zehn Uhr im Erdgeschoss.\nHerr Kovač: Und gibt es WLAN?\nRezeptionistin: Ja, das Passwort steht auf der Karte. Ihr Zimmer ist im vierten Stock, Nummer 412. Der Aufzug ist da links.\nHerr Kovač: Danke. Bis wann muss ich am Freitag auschecken?\nRezeptionistin: Bis elf Uhr. Sie können Ihr Gepäck aber hier lassen.\n(Eine halbe Stunde später, am Telefon)\nHerr Kovač: Entschuldigung, hier ist Zimmer 412. Die Heizung funktioniert leider nicht, und es gibt keine Handtücher.\nRezeptionistin: Oh, das tut mir leid. Ich schicke sofort jemanden.\nHerr Kovač: Vielen Dank.",
       "translation": {
-       "en": "Receptionist: Good evening, welcome to Hotel Lindenhof.\nMr Kovač: Good evening. I have a booking in the name of Kovač.\nReceptionist: One moment, please ... Yes, a double room for three nights. Your ID, please.\nMr Kovač: Here you are. Is breakfast included?\nReceptionist: Yes. Breakfast is from seven to ten on the ground floor.\nMr Kovač: And is there Wi-Fi?\nReceptionist: Yes, the password is on the card. Your room is on the fourth floor, number 412. The lift is there on the left.\nMr Kovač: Thank you. By when do I have to check out on Friday?\nReceptionist: By eleven. But you can leave your luggage here.\n(Half an hour later, on the phone)\nMr Kovač: Excuse me, this is room 412. Unfortunately the heating doesn't work, and there are no towels.\nReceptionist: Oh, I'm sorry. I'll send someone right away.\nMr Kovač: Thank you very much.",
+       "en": "Receptionist: Good evening, welcome to Hotel Lindenhof.\nMr Kovač: Good evening. I have a booking in the name of Kovač.\nReceptionist: One moment, please ... Yes, a double room for three nights. Your ID, please.\nMr Kovač: Here you are. Is breakfast included?\nReceptionist: Yes. Breakfast is from seven to ten on the ground floor.\nMr Kovač: And is there Wi-Fi?\nReceptionist: Yes, the password is on the card. Your room is on the fourth floor, number 412. The lift is there on the left.\nMr Kovač: Thank you. What time do I have to check out on Friday?\nReceptionist: By eleven. But you can leave your luggage here.\n(Half an hour later, on the phone)\nMr Kovač: Excuse me, this is room 412. Unfortunately the heating doesn't work, and there are no towels.\nReceptionist: Oh, I'm sorry. I'll send someone right away.\nMr Kovač: Thank you very much.",
        "hr": "Recepcionarka: Dobra večer, dobro došli u hotel Lindenhof.\nGospodin Kovač: Dobra večer. Imam rezervaciju na ime Kovač.\nRecepcionarka: Trenutak, molim ... Da, dvokrevetna soba za tri noći. Vašu osobnu, molim.\nGospodin Kovač: Izvolite. Je li doručak uključen?\nRecepcionarka: Da. Doručak je od sedam do deset sati u prizemlju.\nGospodin Kovač: A imate li Wi-Fi?\nRecepcionarka: Ima, lozinka je na kartici. Vaša soba je na četvrtom katu, broj 412. Dizalo je tamo lijevo.\nGospodin Kovač: Hvala. Do kada se moram odjaviti u petak?\nRecepcionarka: Do jedanaest sati. Ali prtljagu možete ostaviti ovdje.\n(Pola sata kasnije, telefonom)\nGospodin Kovač: Oprostite, ovdje soba 412. Grijanje nažalost ne radi, a nema ni ručnika.\nRecepcionarka: Oh, žao mi je. Odmah ću nekoga poslati.\nGospodin Kovač: Hvala lijepa."
       }
      },
@@ -1155,8 +1162,8 @@
         },
         {
          "body": {
-          "en": "Questions with können (can) and müssen (must) are the polite tools here. The modal verb stands in second place (or first in a question), the main verb goes to the end: \"Kann ich hier mit Karte zahlen?\" \"Muss ich jetzt zahlen?\"\n\nAsk about breakfast (das Frühstück): \"Wann gibt es Frühstück?\" and check-out: \"Bis wann muss ich auschecken?\" Many cities charge a small tax per night on top of the price (die City-Tax or Übernachtungssteuer, in Vienna die Ortstaxe); in spa and holiday resorts it is called die Kurtaxe.",
-          "hr": "Za uljudna pitanja ovdje služe können (moći) i müssen (morati). Modalni glagol stoji na drugom mjestu (ili prvom u pitanju), a glavni glagol ide na kraj: \"Kann ich hier mit Karte zahlen?\" \"Muss ich jetzt zahlen?\"\n\nPitajte za doručak (das Frühstück): \"Wann gibt es Frühstück?\" i odjavu: \"Bis wann muss ich auschecken?\" U mnogim gradovima uz cijenu se plaća mala pristojba po noći (die City-Tax ili Übernachtungssteuer, u Beču die Ortstaxe); u lječilištima i turističkim mjestima zove se die Kurtaxe."
+          "en": "Questions with können (can) and müssen (must) are the polite tools here. The modal verb stands in second place (or first in a yes/no question), the main verb goes to the end: \"Kann ich hier mit Karte zahlen?\" \"Muss ich jetzt zahlen?\"\n\nAsk about breakfast (das Frühstück): \"Wann gibt es Frühstück?\" and check-out: \"Bis wann muss ich auschecken?\" Many cities charge a small tax per night on top of the price (die City-Tax or Übernachtungssteuer, in Vienna die Ortstaxe); in spa and holiday resorts it is called die Kurtaxe.",
+          "hr": "Za uljudna pitanja ovdje služe können (moći) i müssen (morati). Modalni glagol stoji na drugom mjestu (ili prvom u pitanju bez upitne riječi), a glavni glagol ide na kraj: \"Kann ich hier mit Karte zahlen?\" \"Muss ich jetzt zahlen?\"\n\nPitajte za doručak (das Frühstück): \"Wann gibt es Frühstück?\" i odjavu: \"Bis wann muss ich auschecken?\" U mnogim gradovima uz cijenu se plaća mala pristojba po noći (die City-Tax ili Übernachtungssteuer, u Beču die Ortstaxe); u lječilištima i turističkim mjestima zove se die Kurtaxe."
          },
          "examples": [
           {
@@ -1179,7 +1186,7 @@
            "text": "Bis wann muss ich auschecken?",
            "reading": "",
            "translation": {
-            "en": "By when do I have to check out?",
+            "en": "What time do I have to check out?",
             "hr": "Do kada se moram odjaviti?"
            }
           },
@@ -1400,17 +1407,17 @@
       },
       {
        "tiles": [
-        "Kann",
+        "Wo",
+        "kann",
         "ich",
         "mein",
         "Gepäck",
-        "hier",
         "lassen?"
        ],
        "reading": "",
        "translation": {
-        "en": "Can I leave my luggage here?",
-        "hr": "Mogu li ostaviti prtljagu ovdje?"
+        "en": "Where can I leave my luggage?",
+        "hr": "Gdje mogu ostaviti prtljagu?"
        }
       },
       {
@@ -1497,7 +1504,7 @@
       "body": "Kellnerin: Grüß Gott! Was darf es sein?\nPetra: Grüß Gott. Ich möchte ein Wiener Schnitzel mit Kartoffelsalat.\nIvan: Ist die Gemüsesuppe vegetarisch?\nKellnerin: Ja, die ist vegetarisch.\nIvan: Dann nehme ich die Suppe und als Hauptgericht die Käsespätzle.\nKellnerin: Gerne. Und zu trinken?\nPetra: Ein Glas Apfelsaft, bitte.\nIvan: Für mich ein Mineralwasser. Und ein Glas Leitungswasser, bitte.\nKellnerin: Kommt sofort.\n(Später)\nKellnerin: Hat es Ihnen geschmeckt?\nPetra: Ja, sehr lecker, danke! Zahlen, bitte.\nKellnerin: Zusammen oder getrennt?\nIvan: Getrennt, bitte.\nKellnerin: Das Schnitzel und der Apfelsaft machen 21,80 Euro.\nPetra: Machen Sie 24, bitte.\nKellnerin: Danke schön. Und bei Ihnen sind es 22,90 Euro.\nIvan: Hier sind 25 Euro. Stimmt so.\nKellnerin: Vielen Dank, einen schönen Abend noch!",
       "translation": {
        "en": "Waitress: Hello! What can I get you?\nPetra: Hello. I'd like a Wiener schnitzel with potato salad.\nIvan: Is the vegetable soup vegetarian?\nWaitress: Yes, it is.\nIvan: Then I'll have the soup, and the cheese spätzle as a main course.\nWaitress: Sure. And to drink?\nPetra: A glass of apple juice, please.\nIvan: A mineral water for me. And a glass of tap water, please.\nWaitress: Coming right up.\n(Later)\nWaitress: Did you enjoy it?\nPetra: Yes, very tasty, thank you! The bill, please.\nWaitress: Together or separately?\nIvan: Separately, please.\nWaitress: The schnitzel and the apple juice come to 21.80 euros.\nPetra: Make it 24, please.\nWaitress: Thank you. And yours is 22.90 euros.\nIvan: Here's 25 euros. Keep the change.\nWaitress: Thank you very much, have a nice evening!",
-       "hr": "Konobarica: Dobar dan! Izvolite?\nPetra: Dobar dan. Htjela bih bečki odrezak s krumpir-salatom.\nIvan: Je li juha od povrća vegetarijanska?\nKonobarica: Da, vegetarijanska je.\nIvan: Onda ću juhu, a za glavno jelo Käsespätzle.\nKonobarica: Rado. A za piće?\nPetra: Čašu soka od jabuke, molim.\nIvan: Za mene mineralnu vodu. I čašu vode iz slavine, molim.\nKonobarica: Stiže odmah.\n(Kasnije)\nKonobarica: Je li vam bilo ukusno?\nPetra: Da, jako fino, hvala! Platili bismo, molim.\nKonobarica: Zajedno ili odvojeno?\nIvan: Odvojeno, molim.\nKonobarica: Odrezak i sok od jabuke su 21,80 eura.\nPetra: Neka bude 24, molim.\nKonobarica: Hvala lijepa. A vi ste 22,90 eura.\nIvan: Izvolite 25 eura. Zadržite ostatak.\nKonobarica: Hvala lijepa, ugodna večer!"
+       "hr": "Konobarica: Dobar dan! Izvolite?\nPetra: Dobar dan. Htjela bih bečki odrezak s krumpir-salatom.\nIvan: Je li juha od povrća vegetarijanska?\nKonobarica: Da, vegetarijanska je.\nIvan: Onda ću juhu, a za glavno jelo Käsespätzle.\nKonobarica: Može. A za piće?\nPetra: Čašu soka od jabuke, molim.\nIvan: Za mene mineralnu vodu. I čašu vode iz slavine, molim.\nKonobarica: Stiže odmah.\n(Kasnije)\nKonobarica: Je li vam bilo ukusno?\nPetra: Da, jako fino, hvala! Platili bismo, molim.\nKonobarica: Zajedno ili odvojeno?\nIvan: Odvojeno, molim.\nKonobarica: Odrezak i sok od jabuke su 21,80 eura.\nPetra: Neka bude 24, molim.\nKonobarica: Hvala lijepa. A vi ste 22,90 eura.\nIvan: Izvolite 25 eura. Zadržite ostatak.\nKonobarica: Hvala lijepa, ugodna večer!"
       }
      },
      "notes": [
@@ -1898,7 +1905,7 @@
       "body": "Verkäuferin: Guten Morgen! Was darf es sein?\nMia: Guten Morgen. Was kosten die Erdbeeren?\nVerkäuferin: Das Kilo kostet sechs Euro. Möchten Sie probieren?\nMia: Gern ... Mmh, sehr lecker! Ein halbes Kilo, bitte. Und zwei Brezeln.\nVerkäuferin: Das macht vier Euro sechzig.\nMia: Kann ich mit Karte zahlen?\nVerkäuferin: Leider nein, nur bar.\nMia: Kein Problem, hier sind fünf Euro.\nVerkäuferin: Und vierzig Cent zurück. Danke schön!\n(Später, in einem Kleidergeschäft)\nMia: Entschuldigung, haben Sie diese Jacke in Größe 38?\nVerkäufer: Ja, einen Moment ... Hier, bitte. Die Umkleidekabine ist dort hinten.\nMia: Danke. ... Sie passt gut. Was kostet sie?\nVerkäufer: Sie ist heute reduziert, nur 59 Euro.\nMia: Super, dann nehme ich die Jacke.\nVerkäufer: Brauchen Sie eine Tüte? Die kostet 20 Cent.\nMia: Nein, danke, ich habe eine Tasche dabei. Kann ich bitte den Kassenbon haben?\nVerkäufer: Natürlich, hier ist er.",
       "translation": {
        "en": "Stallholder: Good morning! What would you like?\nMia: Good morning. How much are the strawberries?\nStallholder: A kilo is six euros. Would you like to taste?\nMia: I'd love to ... Mmm, very tasty! Half a kilo, please. And two pretzels.\nStallholder: That's four euros sixty.\nMia: Can I pay by card?\nStallholder: Sorry, no, cash only.\nMia: No problem, here's five euros.\nStallholder: And forty cents change. Thank you!\n(Later, in a clothes shop)\nMia: Excuse me, do you have this jacket in size 38?\nShop assistant: Yes, one moment ... Here you are. The fitting room is at the back there.\nMia: Thanks. ... It fits well. How much is it?\nShop assistant: It's reduced today, only 59 euros.\nMia: Great, then I'll take the jacket.\nShop assistant: Do you need a bag? It's 20 cents.\nMia: No, thanks, I have a bag with me. Could I have the receipt, please?\nShop assistant: Of course, here it is.",
-       "hr": "Prodavačica: Dobro jutro! Izvolite?\nMia: Dobro jutro. Koliko koštaju jagode?\nProdavačica: Kila je šest eura. Želite li probati?\nMia: Rado ... Mmm, jako fino! Pola kile, molim. I dva pereca.\nProdavačica: To je četiri eura i šezdeset centi.\nMia: Mogu li platiti karticom?\nProdavačica: Nažalost ne, samo gotovinom.\nMia: Nema problema, izvolite pet eura.\nProdavačica: Evo četrdeset centi ostatka. Hvala lijepa!\n(Kasnije, u trgovini odjećom)\nMia: Oprostite, imate li ovu jaknu u veličini 38?\nProdavač: Da, samo trenutak ... Izvolite. Kabina je tamo straga.\nMia: Hvala. ... Dobro mi stoji. Koliko košta?\nProdavač: Danas je na sniženju, samo 59 eura.\nMia: Super, onda ću uzeti jaknu.\nProdavač: Trebate li vrećicu? Košta 20 centi.\nMia: Ne, hvala, imam torbu sa sobom. Mogu li dobiti račun, molim?\nProdavač: Naravno, izvolite."
+       "hr": "Prodavačica: Dobro jutro! Izvolite?\nMia: Dobro jutro. Koliko koštaju jagode?\nProdavačica: Kila je šest eura. Želite li probati?\nMia: Rado ... Mmm, jako fino! Pola kile, molim. I dva pereca.\nProdavačica: To je četiri eura i šezdeset centi.\nMia: Mogu li platiti karticom?\nProdavačica: Nažalost ne, samo gotovinom.\nMia: Nema problema, izvolite pet eura.\nProdavačica: Evo četrdeset centi ostatka. Hvala lijepa!\n(Kasnije, u trgovini odjećom)\nMia: Oprostite, imate li ovu jaknu u veličini 38?\nProdavač: Da, samo trenutak ... Izvolite. Kabina je tamo straga.\nMia: Hvala. ... Dobro mi pristaje. Koliko košta?\nProdavač: Danas je na sniženju, samo 59 eura.\nMia: Super, onda ću uzeti jaknu.\nProdavač: Trebate li vrećicu? Košta 20 centi.\nMia: Ne, hvala, imam torbu sa sobom. Mogu li dobiti račun, molim?\nProdavač: Naravno, izvolite."
       }
      },
      "notes": [
@@ -2074,8 +2081,8 @@
        "pages": [
         {
          "body": {
-          "en": "Most plastic bottles and cans carry a deposit, das Pfand: 25 cents in Germany for a one-way bottle or can, less for glass. You pay it at the till and get it back at a bottle machine in the supermarket (der Pfandautomat). It prints a slip you hand in at the till. Austria has had a deposit on bottles and cans since 2025 too.\n\nThat is why you sometimes see bottles left next to a bin: people collect them for the deposit.",
-          "hr": "Većina plastičnih boca i limenki ima povratnu naknadu, das Pfand: u Njemačkoj 25 centi za bocu ili limenku za jednokratnu upotrebu, manje za staklo. Plaćate je na blagajni, a vraćaju vam je na automatu za boce u supermarketu (der Pfandautomat). On ispiše potvrdu koju predate na blagajni. I Austrija od 2025. ima povratnu naknadu na boce i limenke.\n\nZato ponekad vidite boce ostavljene pokraj kante: ljudi ih skupljaju zbog povratne naknade."
+          "en": "Most plastic bottles and cans carry a deposit, das Pfand: 25 cents in Germany for a one-way bottle or can, less for reusable bottles (Mehrweg). You pay it at the till and get it back at a bottle machine in the supermarket (der Pfandautomat). It prints a slip you hand in at the till. Austria has had a deposit on bottles and cans since 2025 too.\n\nThat is why you sometimes see bottles left next to a bin: people collect them for the deposit.",
+          "hr": "Većina plastičnih boca i limenki ima povratnu naknadu, das Pfand: u Njemačkoj 25 centi za bocu ili limenku za jednokratnu upotrebu, manje za povratne boce (Mehrweg). Plaćate je na blagajni, a vraćaju vam je na automatu za boce u supermarketu (der Pfandautomat). On ispiše potvrdu koju predate na blagajni. I Austrija od 2025. ima povratnu naknadu na boce i limenke.\n\nZato ponekad vidite boce ostavljene pokraj kante: ljudi ih skupljaju zbog povratne naknade."
          },
          "examples": [
           {
@@ -2306,7 +2313,7 @@
       "body": "Tom: Guten Tag. Zwei Eintrittskarten, bitte.\nKassiererin: Guten Tag. Für Erwachsene?\nTom: Eine für mich, und meine Freundin ist Studentin. Gibt es eine Ermäßigung?\nKassiererin: Ja, mit Studentenausweis kostet der Eintritt acht Euro, sonst zwölf.\nSara: Hier ist mein Ausweis.\nKassiererin: Danke. Das macht zusammen zwanzig Euro.\nTom: Gibt es heute eine Führung?\nKassiererin: Ja, um 14 Uhr gibt es eine Führung auf Deutsch und um 15 Uhr auf Englisch. Sie dauert eine Stunde und ist im Preis inbegriffen.\nSara: Und darf man in der Ausstellung fotografieren?\nKassiererin: Ja, aber ohne Blitz.\nTom: Wie lange haben Sie heute geöffnet?\nKassiererin: Bis 18 Uhr. Am Donnerstag haben wir bis 21 Uhr geöffnet, am Montag haben wir geschlossen.\nTom: Vielen Dank. Wo ist die Garderobe?\nKassiererin: Da rechts, neben dem Museumsshop.\n(Später, vor dem Museum)\nSara: Entschuldigung, können Sie ein Foto von uns machen?\nFrau: Ja, klar. Lächeln!",
       "translation": {
        "en": "Tom: Hello. Two tickets, please.\nCashier: Hello. For adults?\nTom: One for me, and my girlfriend is a student. Is there a discount?\nCashier: Yes, with a student card admission is eight euros, otherwise twelve.\nSara: Here's my card.\nCashier: Thank you. That's twenty euros altogether.\nTom: Is there a tour today?\nCashier: Yes, there's a tour in German at 2 pm and in English at 3 pm. It lasts an hour and is included in the price.\nSara: And may we take photos in the exhibition?\nCashier: Yes, but without flash.\nTom: How late are you open today?\nCashier: Until 6 pm. On Thursday we're open until 9 pm; on Monday we're closed.\nTom: Thank you very much. Where is the cloakroom?\nCashier: There on the right, next to the museum shop.\n(Later, in front of the museum)\nSara: Excuse me, could you take a photo of us?\nWoman: Yes, sure. Smile!",
-       "hr": "Tom: Dobar dan. Dvije ulaznice, molim.\nBlagajnica: Dobar dan. Za odrasle?\nTom: Jednu za mene, a moja djevojka je studentica. Ima li popusta?\nBlagajnica: Ima, sa studentskom iskaznicom ulaz je osam eura, inače dvanaest.\nSara: Izvolite moju iskaznicu.\nBlagajnica: Hvala. To je ukupno dvadeset eura.\nTom: Ima li danas vođenog obilaska?\nBlagajnica: Da, u 14 sati je vođeni obilazak na njemačkom, a u 15 na engleskom. Traje sat vremena i uključeno je u cijenu.\nSara: A smije li se fotografirati na izložbi?\nBlagajnica: Smije, ali bez bljeskalice.\nTom: Do kada danas radite?\nBlagajnica: Do 18 sati. U četvrtak radimo do 21 sat, a ponedjeljkom ne radimo.\nTom: Hvala lijepa. Gdje je garderoba?\nBlagajnica: Tamo desno, pokraj muzejske trgovine.\n(Kasnije, ispred muzeja)\nSara: Oprostite, možete li nas fotografirati?\nŽena: Da, naravno. Nasmiješite se!"
+       "hr": "Tom: Dobar dan. Dvije ulaznice, molim.\nBlagajnica: Dobar dan. Za odrasle?\nTom: Jednu za mene, a moja djevojka je studentica. Ima li popusta?\nBlagajnica: Ima, sa studentskom iskaznicom ulaz je osam eura, inače dvanaest.\nSara: Izvolite moju iskaznicu.\nBlagajnica: Hvala. To je ukupno dvadeset eura.\nTom: Ima li danas vođenog obilaska?\nBlagajnica: Da, u 14 sati je vođeni obilazak na njemačkom, a u 15 na engleskom. Traje sat vremena i uključen je u cijenu.\nSara: A smije li se fotografirati na izložbi?\nBlagajnica: Smije, ali bez bljeskalice.\nTom: Do kada danas radite?\nBlagajnica: Do 18 sati. U četvrtak radimo do 21 sat, a ponedjeljkom ne radimo.\nTom: Hvala lijepa. Gdje je garderoba?\nBlagajnica: Tamo desno, pokraj muzejske trgovine.\n(Kasnije, ispred muzeja)\nSara: Oprostite, možete li nas fotografirati?\nŽena: Da, naravno. Nasmiješite se!"
       }
      },
      "notes": [
@@ -2617,7 +2624,7 @@
       {
        "word": "Ruhetag",
        "meaning": {
-        "en": "closing day",
+        "en": "closed day",
         "hr": "neradni dan"
        }
       },
@@ -3055,8 +3062,8 @@
         },
         {
          "body": {
-          "en": "For small problems go to the pharmacy, die Apotheke, with a big red A outside. Pharmacists give good advice. Medicine (das Medikament, often as tablets: die Tablette), even simple painkillers (das Schmerzmittel), is mostly sold only in pharmacies, not in supermarkets. In Germany and Austria a drugstore (die Drogerie) sells plasters (das Pflaster) and cosmetics but no medicine; in Switzerland a Drogerie also sells simple medicines. Some medicines need a prescription (das Rezept).\n\nAt night and on Sunday one pharmacy in the area is on duty (die Notdienst-Apotheke); every pharmacy door shows which.",
-          "hr": "Za manje tegobe idite u ljekarnu, die Apotheke, s velikim crvenim slovom A ispred. Ljekarnici dobro savjetuju. Lijekovi (das Medikament, često u tabletama: die Tablette), čak i obične tablete protiv bolova (das Schmerzmittel), uglavnom se prodaju samo u ljekarnama, a ne u supermarketima. U Njemačkoj i Austriji drogerija (die Drogerie) prodaje flastere (das Pflaster) i kozmetiku, ali ne lijekove; u Švicarskoj drogerija prodaje i jednostavne lijekove. Za neke lijekove treba recept (das Rezept).\n\nNoću i nedjeljom dežura jedna ljekarna u okolici (die Notdienst-Apotheke); na vratima svake ljekarne piše koja."
+          "en": "For small problems go to the pharmacy, die Apotheke, with a big red A outside (in Switzerland a green cross). Pharmacists give good advice. Medicine (das Medikament, often as tablets: die Tablette), even simple painkillers (das Schmerzmittel), is mostly sold only in pharmacies, not in supermarkets. In Germany and Austria a drugstore (die Drogerie) sells plasters (das Pflaster) and cosmetics, but no pharmacy medicines such as painkillers; in Switzerland a Drogerie also sells simple medicines. Some medicines need a prescription (das Rezept).\n\nAt night and on Sunday one pharmacy in the area is on duty (die Notdienst-Apotheke); every pharmacy door shows which.",
+          "hr": "Za manje tegobe idite u ljekarnu, die Apotheke, s velikim crvenim slovom A ispred (u Švicarskoj sa zelenim križem). Ljekarnici dobro savjetuju. Lijekovi (das Medikament, često u tabletama: die Tablette), čak i obične tablete protiv bolova (das Schmerzmittel), uglavnom se prodaju samo u ljekarnama, a ne u supermarketima. U Njemačkoj i Austriji drogerija (die Drogerie) prodaje flastere (das Pflaster) i kozmetiku, ali ne i ljekarničke lijekove poput tableta protiv bolova; u Švicarskoj drogerija prodaje i jednostavne lijekove. Za neke lijekove treba recept (das Rezept).\n\nNoću i nedjeljom dežura jedna ljekarna u okolici (die Notdienst-Apotheke); na vratima svake ljekarne piše koja."
          },
          "examples": [
           {
@@ -3154,8 +3161,8 @@
        "pages": [
         {
          "body": {
-          "en": "A doctor is der Arzt (a woman: die Ärztin). Most work in a practice (die Praxis) with consulting hours (die Sprechstunde); call for an appointment (der Termin): \"Ich brauche einen Termin, es ist dringend.\" Many doctors also take patients without an appointment in the morning.\n\nBring your insurance card (die Versicherung, die Krankenversicherung; in Austria the card is called die e-card). With the European Health Insurance Card (EHIC, the blue card) EU citizens get the necessary care in Germany and Austria; Switzerland accepts it too, but is expensive, so travel insurance helps.",
-          "hr": "Liječnik je der Arzt (liječnica: die Ärztin). Većina radi u ordinaciji (die Praxis) s radnim vremenom za pacijente (die Sprechstunde); nazovite za termin (der Termin): \"Ich brauche einen Termin, es ist dringend.\" Mnogi liječnici ujutro primaju i bez naručivanja.\n\nPonesite karticu osiguranja (die Versicherung, die Krankenversicherung; u Austriji se kartica zove die e-card). S europskom karticom zdravstvenog osiguranja (EKZO, plava kartica) građani EU-a u Njemačkoj i Austriji dobivaju potrebnu skrb; Švicarska je također prihvaća, ali je skupa, pa putno osiguranje dobro dođe."
+          "en": "A doctor is der Arzt (a woman: die Ärztin). Most work in a practice (die Praxis) with consulting hours (die Sprechstunde); call for an appointment (der Termin): \"Ich brauche einen Termin, es ist dringend.\" Many doctors also take patients without an appointment in the morning.\n\nBring your insurance card (die Versichertenkarte; insurance itself is die Versicherung or die Krankenversicherung; in Austria the card is called die e-card). With the European Health Insurance Card (EHIC, the blue card) EU citizens get the necessary care in Germany and Austria; Switzerland accepts it too, but is expensive, so travel insurance helps.",
+          "hr": "Liječnik je der Arzt (liječnica: die Ärztin). Većina radi u ordinaciji (die Praxis) s radnim vremenom za pacijente (die Sprechstunde); nazovite za termin (der Termin): \"Ich brauche einen Termin, es ist dringend.\" Mnogi liječnici ujutro primaju i bez naručivanja.\n\nPonesite karticu osiguranja (die Versichertenkarte; samo osiguranje je die Versicherung ili die Krankenversicherung; u Austriji se kartica zove die e-card). S europskom karticom zdravstvenog osiguranja (EKZO, plava kartica) građani EU-a u Njemačkoj i Austriji dobivaju potrebnu skrb; Švicarska je također prihvaća, ali je skupa, pa putno osiguranje dobro dođe."
          },
          "examples": [
           {
@@ -3178,7 +3185,7 @@
            "text": "Seit wann haben Sie die Schmerzen?",
            "reading": "",
            "translation": {
-            "en": "Since when have you had the pain?",
+            "en": "How long have you had the pain?",
             "hr": "Otkada vas boli?"
            }
           },
@@ -3440,7 +3447,7 @@
        "pages": [
         {
          "body": {
-          "en": "112 is the emergency number (der Notruf) everywhere in Europe: ambulance (der Krankenwagen) and fire brigade (die Feuerwehr). The police (die Polizei) have their own number: 110 in Germany, 133 in Austria, 117 in Switzerland, but 112 also gets you help in all three. In Austria and Switzerland the ambulance also has its own number, 144. Calls are free, also from a phone without credit.\n\nOn the phone say: what happened, where you are, and your name. Short sentences are enough.",
+          "en": "112 is the emergency number (der Notruf) everywhere in Europe: ambulance (der Krankenwagen) and fire brigade (die Feuerwehr). The police (die Polizei) have their own number: 110 in Germany, 133 in Austria, 117 in Switzerland, but 112 also gets you help in all three. In Austria and Switzerland the ambulance also has its own number, 144. Calls are free, even from a phone without credit.\n\nOn the phone say: what happened, where you are, and your name. Short sentences are enough.",
           "hr": "112 je broj za hitne slučajeve (der Notruf) svugdje u Europi: hitna pomoć (der Krankenwagen) i vatrogasci (die Feuerwehr). Policija (die Polizei) ima svoj broj: 110 u Njemačkoj, 133 u Austriji, 117 u Švicarskoj, ali i na 112 dobit ćete pomoć u sve tri zemlje. U Austriji i Švicarskoj hitna pomoć ima i svoj broj, 144. Pozivi su besplatni, i s mobitela bez kredita.\n\nNa telefonu recite: što se dogodilo, gdje ste i kako se zovete. Dovoljne su kratke rečenice."
          },
          "examples": [
@@ -3742,14 +3749,12 @@
         "habe",
         "mein",
         "Handy",
-        "im",
-        "Zug",
         "vergessen."
        ],
        "reading": "",
        "translation": {
-        "en": "I left my phone on the train.",
-        "hr": "Zaboravila sam mobitel u vlaku."
+        "en": "I've forgotten my phone.",
+        "hr": "Zaboravila sam mobitel."
        }
       }
      ],
@@ -4089,17 +4094,17 @@
       },
       {
        "tiles": [
-        "Kann",
+        "Wo",
+        "kann",
         "ich",
         "mein",
         "Handy",
-        "hier",
         "aufladen?"
        ],
        "reading": "",
        "translation": {
-        "en": "Can I charge my phone here?",
-        "hr": "Mogu li ovdje napuniti mobitel?"
+        "en": "Where can I charge my phone?",
+        "hr": "Gdje mogu napuniti mobitel?"
        }
       },
       {
@@ -4332,8 +4337,8 @@
        "pages": [
         {
          "body": {
-          "en": "On German trains you will hear announcements (die Durchsage) like \"Der ICE hat circa 20 Minuten Verspätung\" (is about 20 minutes late) or \"Der Zug fällt heute aus\" (is cancelled today, from ausfallen). If you miss your connection (den Anschluss verpassen), your ticket is usually valid on the next train; ask at the DB Reisezentrum or a staff member.\n\nWith a delay at your destination you can claim compensation (die Entschädigung): 25 percent of the fare from 60 minutes, 50 percent from 120 minutes, in the DB app or with a form. If you give up the trip, you get the whole fare back (die Erstattung).",
-          "hr": "U njemačkim vlakovima čut ćete obavijesti (die Durchsage) poput \"Der ICE hat circa 20 Minuten Verspätung\" (kasni oko 20 minuta) ili \"Der Zug fällt heute aus\" (danas je otkazan, od ausfallen). Ako propustite vezu (den Anschluss verpassen), karta obično vrijedi i za sljedeći vlak; pitajte u DB Reisezentrumu ili nekoga od osoblja.\n\nAko u odredište stignete s kašnjenjem, možete tražiti odštetu (die Entschädigung): 25 posto cijene od 60 minuta, 50 posto od 120 minuta, u aplikaciji DB ili obrascem. Ako odustanete od putovanja, dobivate natrag cijelu cijenu (die Erstattung)."
+          "en": "On German trains you will hear announcements (die Durchsage) like \"Der ICE hat circa 20 Minuten Verspätung\" (is about 20 minutes late) or \"Der Zug fällt heute aus\" (is cancelled today, from ausfallen). If you miss your connection (den Anschluss verpassen), your ticket is usually valid on the next train; ask at the DB Reisezentrum or a staff member.\n\nWith a delay at your destination you can claim compensation (die Entschädigung): 25 percent of the fare from 60 minutes, 50 percent from 120 minutes, in the DB app or with a form. If you give up the trip because of such a delay, you get the whole fare back (die Erstattung).",
+          "hr": "U njemačkim vlakovima čut ćete obavijesti (die Durchsage) poput \"Der ICE hat circa 20 Minuten Verspätung\" (kasni oko 20 minuta) ili \"Der Zug fällt heute aus\" (danas je otkazan, od ausfallen). Ako propustite vezu (den Anschluss verpassen), karta obično vrijedi i za sljedeći vlak; pitajte u DB Reisezentrumu ili nekoga od osoblja.\n\nAko u odredište stignete s kašnjenjem, možete tražiti odštetu (die Entschädigung): 25 posto cijene od 60 minuta, 50 posto od 120 minuta, u aplikaciji DB ili obrascem. Ako zbog takvog kašnjenja odustanete od putovanja, dobivate natrag cijelu cijenu (die Erstattung)."
          },
          "examples": [
           {
@@ -4486,16 +4491,14 @@
       {
        "tiles": [
         "Ich",
-        "hätte",
-        "gern",
-        "mein",
-        "Geld",
-        "zurück."
+        "möchte",
+        "mich",
+        "beschweren."
        ],
        "reading": "",
        "translation": {
-        "en": "I'd like my money back.",
-        "hr": "Htio bih povrat novca."
+        "en": "I'd like to make a complaint.",
+        "hr": "Htio bih se požaliti."
        }
       },
       {

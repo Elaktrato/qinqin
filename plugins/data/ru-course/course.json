@@ -2133,7 +2133,7 @@
         {
          "body": {
           "en": "The words четвёртый, шесто́й … деся́тый are ordinal numbers (fourth, sixth … tenth). They take adjective endings: шесто́й день, шеста́я неде́ля. You will use them for dates in a later unit.",
-          "de": "Die Wörter четвёртый, шесто́й … деся́тый sind Ordnungszahlen (vierter, sechster … zehnter). Sie haben Adjektivendungen: шесто́й день, шеста́я неде́ля. In einer späteren Lektion brauchst du sie für Datumsangaben."
+          "de": "Die Wörter четвёртый, шесто́й … деся́тый sind Ordnungszahlen (vierter, sechster … zehnter). Sie haben Adjektivendungen: шесто́й день, шеста́я неде́ля. In einer späteren Einheit brauchst du sie für Datumsangaben."
          },
          "examples": [
           {
@@ -2883,7 +2883,10 @@
  ],
  "grammarLanguages": {
   "ru-grammar": {
-   "de": "ru-grammar-de"
+   "de": "ru-grammar-de",
+   "hr": "ru-grammar-hr",
+   "lt": "ru-grammar-lt",
+   "zh": "ru-grammar-zh"
   }
  }
 }

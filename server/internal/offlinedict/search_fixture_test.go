@@ -21,6 +21,7 @@ type searchCase struct {
 	Query   string   `json:"query"`
 	Kind    string   `json:"kind,omitempty"`
 	Limit   int      `json:"limit,omitempty"`
+	Dicts   []int64  `json:"dicts,omitempty"`
 	Expect  [][]any  `json:"expect"`
 	Offline *[][]any `json:"offline,omitempty"`
 }
@@ -181,6 +182,10 @@ var searchQueries = []searchCase{
 	{Name: "ko: a Hangul prefix finds no romanization", Lang: "ko", Query: "한국"},
 	{Name: "ko: a gloss word", Lang: "ko", Query: "love"},
 	{Name: "ko: a whole meaning, then whole words, then a substring (eat, eat out, heat)", Lang: "ko", Query: "eat"},
+	// The person's dictionary order (dicts): among words a meaning finds equally well, an earlier dictionary's first.
+	{Name: "ru: two whole meanings, by rank without a dictionary order", Lang: "ru", Query: "cash"},
+	{Name: "ru: two whole meanings in the dictionary order", Lang: "ru", Query: "cash", Dicts: []int64{fixturePreReformDict, fixtureRudeDict}},
+	{Name: "ru: a dictionary the order leaves out comes after", Lang: "ru", Query: "cash", Dicts: []int64{fixturePreReformDict}},
 }
 
 // offlineDiffers are the device answers of the cases its gloss tier answers differently (owner ruling 4).
@@ -204,6 +209,7 @@ func TestSearchFixture(t *testing.T) {
 	addPreReformFixture(t, w, lines)
 	addSpanishFixture(t, w, lines)
 	addKoreanFixture(t, w, lines)
+	addDictOrderFixture(t, w, lines)
 	store := lexicon.Store{DB: w.db}
 	var plains []map[string]string
 	for _, l := range []string{"zh", "ja", "es", "de", "ru", "pt"} {
@@ -236,7 +242,7 @@ func TestSearchFixture(t *testing.T) {
 	}
 	cases := make([]searchCase, 0, len(searchQueries))
 	for _, c := range searchQueries {
-		hits, err := store.Search(context.Background(), lexicon.SearchQuery{Text: c.Query, Lang: c.Lang, Kind: c.Kind, Limit: c.Limit})
+		hits, err := store.Search(context.Background(), lexicon.SearchQuery{Text: c.Query, Lang: c.Lang, Kind: c.Kind, Limit: c.Limit, DictOrder: c.Dicts})
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -477,6 +483,30 @@ func addPreReformFixture(t *testing.T, w *world, lines map[string][]string) {
 	sub := dictionarySubject(fixturePreReformDict)
 	w.build(sub)
 	lines[sub.String()] = w.lines(sub, 1)
+}
+
+// addDictOrderFixture adds a word glossed "cash" to each of two Russian dictionaries, the rude fixture's ranked
+// higher: the search's dictionary order (dicts) decides between them.
+func addDictOrderFixture(t *testing.T, w *world, lines map[string][]string) {
+	t.Helper()
+	store := lexicon.Store{DB: w.db}
+	for _, wd := range []struct {
+		form string
+		pri  int
+		dict int64
+	}{{"наличные", 5, fixtureRudeDict}, {"нал", 0, fixturePreReformDict}} {
+		le := &lexicon.Entry{Language: "ru", Kind: "word", Key: "w:" + wd.form, Pri: wd.pri, Forms: []lexicon.Form{{Text: wd.form}},
+			Senses: []lexicon.Sense{{Glosses: []string{"cash"}}}}
+		if _, err := store.Put(context.Background(), le, wd.dict); err != nil {
+			t.Fatal(err)
+		}
+	}
+	// Built again: the fixture carries the second revision, with the new words.
+	for _, id := range []int64{fixtureRudeDict, fixturePreReformDict} {
+		sub := dictionarySubject(id)
+		w.build(sub)
+		lines[sub.String()] = w.lines(sub, 2)
+	}
 }
 
 // fixtureKoDict is the Korean dictionary of the search fixture (#209): words found by their romanization and by

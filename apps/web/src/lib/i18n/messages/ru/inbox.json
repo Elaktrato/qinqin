@@ -1,0 +1,23 @@
+{
+	"inbox.empty.text": "Здесь появятся запросы в друзья, подбадривания, ответы и новости ваших групп.",
+	"inbox.empty.title": "Ничего нового",
+	"inbox.group.earlier": "Ранее",
+	"inbox.group.today": "Сегодня",
+	"inbox.group.week": "На этой неделе",
+	"inbox.item.announcement": "Объявление: {title}",
+	"inbox.item.challengeHalfway": "{group}: половина испытания «{challenge}» позади",
+	"inbox.item.challengeLastDay": "{group}: последний день испытания «{challenge}»",
+	"inbox.item.challengeStart": "{group}: испытание «{challenge}» начинается сегодня",
+	"inbox.item.cheer": "{name} подбадривает вас",
+	"inbox.item.correctionAccepted": "Ваше исправление к слову {word} принято",
+	"inbox.item.deckComment": "{count, plural, one {{name}: # комментарий к колоде «{deck}»} few {{name} и другие: # комментария к колоде «{deck}»} many {{name} и другие: # комментариев к колоде «{deck}»} other {{name} и другие: # комментария к колоде «{deck}»}}",
+	"inbox.item.deckReply": "{name}: ответ на ваш комментарий к колоде «{deck}»",
+	"inbox.item.friendRequest": "{name} хочет добавить вас в друзья",
+	"inbox.item.journalComment": "{count, plural, one {{name}: # комментарий к вашей общей записи в дневнике} few {# новых комментария к вашей общей записи в дневнике} many {# новых комментариев к вашей общей записи в дневнике} other {# нового комментария к вашей общей записи в дневнике}}",
+	"inbox.item.journalCorrection": "{count, plural, one {{name} предлагает # исправление к вашей записи в дневнике} few {{name} предлагает # исправления к вашей записи в дневнике} many {{name} предлагает # исправлений к вашей записи в дневнике} other {{name} предлагает # исправления к вашей записи в дневнике}}",
+	"inbox.item.studyTogether": "{name} предлагает позаниматься вместе",
+	"inbox.item.upvote": "{count, plural, one {# человек поддержал вашу мнемоническую подсказку для слова {word}} few {# человека поддержали вашу мнемоническую подсказку для слова {word}} many {# человек поддержали вашу мнемоническую подсказку для слова {word}} other {# человека поддержали вашу мнемоническую подсказку для слова {word}}}",
+	"inbox.markAll": "Отметить все как прочитанные",
+	"inbox.settings": "Выбрать, о чём уведомлять",
+	"inbox.unread": "Не прочитано"
+}

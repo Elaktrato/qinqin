@@ -1,0 +1,1754 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Les cinq voyelles",
+			"lesson": {
+				"id": "sounds-vowels",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Les cinq voyelles : /a e i o u/",
+				"summary": "L'espagnol a cinq voyelles, et chacune garde toujours son timbre : brève, nette et pure, que la syllabe soit accentuée ou non. On les entend toutes en entier dans casa, mesa, piso, todo et luna, et dans chaque syllabe de chocolate.",
+				"pattern": [
+					"a /a/ : casa ; e /e/ : mesa ; i /i/ : piso ; o /o/ : todo ; u /u/ : luna",
+					"u se dit toujours « ou », jamais comme le u de « lune » ; e n'est jamais muet",
+					"les voyelles inaccentuées gardent leur timbre plein : chocolate, Barcelona, noche"
+				],
+				"body": [
+					"L'espagnol n'a que cinq sons vocaliques, et chaque voyelle écrite en a un seul. Les transcriptions de cette application donnent la prononciation de Madrid en API, entre barres obliques, et le signe ˈ se place juste avant la syllabe accentuée. /a/ est un a ouvert, comme dans « patte » : casa (maison) /ˈkasa/. /e/ se situe entre le é de « été » et le è de « mère » : mesa (table) /ˈmesa/. /i/ est le i de « lit », bref : piso (appartement) /ˈpiso/. /o/ se situe entre le o fermé de « mot » et le o ouvert de « porte », sans trop arrondir les lèvres : todo (tout) /ˈtoðo/ (le /ð/ est le d doux de la leçon sur b, v et d). /u/ est le son « ou » de « fou », bref : luna (lune) /ˈluna/. C'est tout le système : pas d'opposition entre voyelles longues et brèves, pas de voyelles nasales, et aucune voyelle qui change quand l'accent se déplace.",
+					"Bonne nouvelle : comme en français, les voyelles espagnoles sont pures, sans glissement vers un autre son ; « se » et « no » ne bougent pas, et vous pouvez vous fier à votre habitude. Le premier piège est la lettre u : en espagnol elle se dit toujours « ou », jamais comme le u de « lune ». Luna se dit « louna », et un u français dans cuna (berceau) ou dans mucho donnerait des mots méconnaissables. Le deuxième piège est le e : l'espagnol n'a pas de e muet. Chocolate est /t͡ʃokoˈlate/, avec quatre voyelles pleines et un e final bien prononcé, et Barcelona est /baɾθeˈlona/, avec un e net qui ne s'efface pas. Chaque syllabe dure à peu près le même temps, ce qui donne à l'espagnol, comme au français, un rythme régulier et rapide.",
+					"Troisième piège, propre aux francophones : les voyelles nasales. Une voyelle suivie de n ou de m reste une voyelle orale, et le n ou le m se prononce : l'espagnol « en » se dit /en/, jamais comme le français « en » ; l'espagnol « un » se dit « oun », jamais comme le français « un » ; canción se termine par /on/ avec un vrai n, et tengo se dit « ten-go », pas « tin-go ». Pensez au e de « Eden » ou au o de « bonne » plutôt qu'à « bon » : la voyelle d'abord, la consonne ensuite.",
+					"Une règle vaut pour tous : chaque voyelle écrite se prononce, en fin de mot aussi. Il n'y a pas de e final muet comme dans « table » ou « faire ». Noche (nuit) /ˈnot͡ʃe/ et nombre (nom, prénom) /ˈnombɾe/ finissent par un /e/ plein, nube (nuage) a deux syllabes, nu-be, et calle (rue) aussi. Si un mot paraît long, prononcez toutes ses voyelles, vite et nettement, et il sonnera juste."
+				],
+				"examples": [
+					{
+						"id": "sounds-vowels-1",
+						"text": "la mesa",
+						"reading": "/la ˈmesa/",
+						"translation": "la table",
+						"focus": "mesa",
+						"distractors": [
+							"meisa",
+							"meesa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-2",
+						"text": "el piso",
+						"reading": "/el ˈpiso/",
+						"translation": "l'appartement",
+						"focus": "piso",
+						"distractors": [
+							"piiso",
+							"pisu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-3",
+						"text": "todo bien",
+						"reading": "/ˈtoðo βjen/",
+						"translation": "tout va bien",
+						"focus": "todo",
+						"distractors": [
+							"toudo",
+							"todu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-4",
+						"text": "la luna",
+						"reading": "/la ˈluna/",
+						"translation": "la lune",
+						"focus": "luna",
+						"distractors": [
+							"loona",
+							"lunah"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-5",
+						"text": "el chocolate",
+						"reading": "/el t͡ʃokoˈlate/",
+						"translation": "le chocolat",
+						"focus": "chocolate",
+						"distractors": [
+							"chocolat",
+							"chocolete"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-6",
+						"text": "Barcelona",
+						"reading": "/baɾθeˈlona/",
+						"translation": "Barcelone",
+						"focus": "Barcelona",
+						"distractors": [
+							"Barcelone",
+							"Barcilona"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-7",
+						"text": "la noche",
+						"reading": "/la ˈnot͡ʃe/",
+						"translation": "la nuit",
+						"focus": "noche",
+						"distractors": [
+							"noch",
+							"nochi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "L'accent tonique et l'accent écrit",
+			"lesson": {
+				"id": "sounds-stress-accent",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Où tombe l'accent tonique, et l'accent écrit",
+				"summary": "Deux règles simples disent quelle syllabe d'un mot espagnol porte l'accent tonique, et un accent écrit marque tous les mots qui y font exception : café, árbol, música, canción. L'accent écrit distingue aussi des petits mots comme tú et « tu ».",
+				"pattern": [
+					"finit par une voyelle, n ou s → accent sur l'avant-dernière syllabe : casa, hablan, libros",
+					"finit par une autre consonne → accent sur la dernière syllabe : hotel, Madrid, hablar",
+					"un accent écrit marque un accent tonique contraire à ces règles : café, árbol, música, canción"
+				],
+				"body": [
+					"Tout mot espagnol de deux syllabes ou plus a une syllabe accentuée, prononcée un peu plus fort et un peu plus longuement. L'orthographe dit laquelle. Un mot qui finit par une voyelle, par n ou par s est accentué sur l'avant-dernière syllabe : casa (maison) /ˈkasa/, hablan (ils parlent) /ˈaβlan/, libros (livres) /ˈliβɾos/. Un mot qui finit par une autre consonne est accentué sur la dernière syllabe : hotel /oˈtel/, Madrid /maˈðɾið/, hablar (parler) /aˈβlaɾ/. Dans les transcriptions, le signe ˈ se place juste avant la syllabe accentuée.",
+					"Quand un mot échappe à ces règles, il porte un accent écrit (´), que les grammaires espagnoles appellent tilde, sur la voyelle accentuée. Café (café) /kaˈfe/ et canción (chanson) /kanˈθjon/ finissent par une voyelle et par n, mais sont accentués à la fin ; árbol (arbre) /ˈaɾβol/ et lápiz (crayon) /ˈlapiθ/ finissent par une autre consonne, mais sont accentués sur l'avant-dernière syllabe. Un mot accentué sur l'antépénultième en porte toujours un : música /ˈmusika/, teléfono /teˈlefono/, sábado (samedi) /ˈsaβaðo/. Comme les règles regardent la dernière lettre, un pluriel peut perdre ou gagner l'accent écrit : canción mais canciones, joven (jeune) mais jóvenes. Grâce à l'accent écrit, vous lisez correctement n'importe quel mot dès la première fois.",
+					"L'accent écrit peut changer le sens. El papa (le pape) /ˈpapa/ n'est pas papá (papa) /paˈpa/ ; hablo (je parle) /ˈaβlo/ n'est pas habló (il ou elle a parlé) /aˈβlo/ ; esta (cette) n'est pas está (est). Sur quelques mots courts, l'accent écrit distingue deux mots de même orthographe : celui qui le porte est un mot accentué, celui qui ne le porte pas se dit sans accent, appuyé sur le mot suivant. Tú (tu, toi) et « tu » (ton, ta), él (il, lui) et « el » (le), sí (oui) et « si » (si), más (plus) et « mas » (mais, seulement en langue littéraire) : tú tienes, tu coche ; sí, quiero, si quieres. L'orthographe actuelle écrit solo (seulement) et este (celui-ci) sans accent écrit. Attention aux faux amis : l'espagnol « tu » veut dire « ton », et le « tu » français se dit tú.",
+					"Les accents français (é, è, ê) indiquent le timbre d'une voyelle, pas l'accent tonique ; l'accent écrit espagnol, lui, marque toujours la syllabe forte, et l'espagnol n'a que cet accent aigu. Le français accentue toujours la fin du groupe de mots, et les francophones ont tendance à faire de même en espagnol : casa devient « caSA », teléfono devient « téléfoNO » comme « téléphone », música devient « musiCA » comme « musique ». Hotel et Madrid sortent justes, mais pour les autres, cherchez l'accent écrit avant de parler : il n'est jamais décoratif, et l'oublier à l'écrit est une faute d'orthographe."
+				],
+				"examples": [
+					{
+						"id": "sounds-stress-accent-1",
+						"text": "el café",
+						"reading": "/el kaˈfe/",
+						"translation": "le café",
+						"focus": "café",
+						"distractors": [
+							"cafe",
+							"cáfe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-2",
+						"text": "el árbol",
+						"reading": "/el ˈaɾβol/",
+						"translation": "l'arbre",
+						"focus": "árbol",
+						"distractors": [
+							"arbol",
+							"arból"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-3",
+						"text": "la música",
+						"reading": "/la ˈmusika/",
+						"translation": "la musique",
+						"focus": "música",
+						"distractors": [
+							"musica",
+							"musíca"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-4",
+						"text": "la canción",
+						"reading": "/la kanˈθjon/",
+						"translation": "la chanson",
+						"focus": "canción",
+						"distractors": [
+							"cancion",
+							"cánción"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-5",
+						"text": "el teléfono",
+						"reading": "/el teˈlefono/",
+						"translation": "le téléphone",
+						"focus": "teléfono",
+						"distractors": [
+							"telefono",
+							"télefono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-6",
+						"text": "Mi papá trabaja mucho.",
+						"reading": "/mi paˈpa tɾaˈβaxa ˈmut͡ʃo/",
+						"translation": "Mon papa travaille beaucoup.",
+						"focus": "papá",
+						"distractors": [
+							"papa",
+							"pápa"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-7",
+						"text": "Ella habló con Ana.",
+						"reading": "/ˈeʝa aˈβlo kon ˈana/",
+						"translation": "Elle a parlé avec Ana.",
+						"focus": "habló",
+						"distractors": [
+							"hablo",
+							"háblo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-accent-8",
+						"text": "¿Tú tienes coche?",
+						"reading": "/tu ˈtjenes ˈkot͡ʃe/",
+						"translation": "Tu as une voiture ?",
+						"focus": "Tú",
+						"distractors": [
+							"Tu",
+							"Te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "b, v et d : durs ou doux",
+			"lesson": {
+				"id": "sounds-b-v-d",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "b et v, et d : durs après une pause, doux entre voyelles",
+				"summary": "En Espagne, b et v se prononcent de la même façon. C'est un vrai b après une pause ou après m et n, et un son doux, à demi fermé, entre voyelles. La lettre d fonctionne de la même manière, et en fin de mot, comme dans Madrid, elle est faible ou muette.",
+				"pattern": [
+					"b et v → /b/ après une pause ou m, n : vino, ambos, un vaso ; /β/ doux ailleurs : la vaca, uva, el vino",
+					"d → /d/ après une pause, n ou l : donde, falda, el dedo ; /ð/ doux ailleurs : cada, nada, todo",
+					"d final → très faible, souvent muet à Madrid : Madrid, usted, verdad"
+				],
+				"body": [
+					"L'espagnol écrit un même son avec deux lettres : b et v se prononcent exactement pareil. Baca (galerie de toit) et vaca (vache) se disent de la même façon, et il faut apprendre mot par mot quelle lettre s'écrit. Ce son a deux variantes. Après une pause, et après m ou n, c'est un vrai b, lèvres fermées, comme en français : vino (vin) /ˈbino/, ambos (tous les deux) /ˈambos/, un vaso (un verre) /um ˈbaso/ (le n devient m devant lui). Partout ailleurs, et surtout entre voyelles, les lèvres se rapprochent sans tout à fait se toucher, et l'air continue de passer : uva (raisin) /ˈuβa/, Cuba /ˈkuβa/, la vaca /la ˈβaka/, el vino /el ˈβino/. Les leçons de prononciation notent ce son doux /β/. Le français n'a pas ce son : c'est un b relâché, comme un b qu'on n'aurait pas fini de fermer.",
+					"La lettre d suit le même schéma. Après une pause, après n et après l, c'est un vrai d, la langue contre l'arrière des dents du haut, exactement comme le d français : donde (où) /ˈdonde/, falda (jupe) /ˈfalda/, el dedo (le doigt) /el ˈdeðo/. Ailleurs, il est doux : la pointe de la langue s'approche du bord des dents du haut sans les toucher, et l'air passe en frottant légèrement. Le français n'a pas ce son ; il ressemble au th de l'anglais « this », si vous le connaissez : cada (chaque) /ˈkaða/, nada (rien) /ˈnaða/, todo /ˈtoðo/. En fin de mot, le d est encore plus faible. À Madrid, on l'entend à peine ou pas du tout, et certains Madrilènes disent un léger /θ/ : Madrid /maˈðɾið/, usted (vous, de politesse) /usˈteð/, verdad (vérité) /beɾˈðað/. Dans la conversation détendue, vous entendrez aussi cansao pour cansado (fatigué) ; comprenez-le, mais dites et écrivez cansado.",
+					"Le piège principal des francophones est le v : en français, c'est un son distinct, fait avec les dents du haut sur la lèvre inférieure, comme dans « vin ». L'espagnol n'a jamais ce son : vino commence comme « bino », et vaca comme « baca ». Ne prononcez pas non plus un vrai b ou un vrai d bien fermés entre voyelles : uva et cada deviennent alors lourds et lents. Laissez les lèvres se relâcher pour /β/ et la langue effleurer les dents pour /ð/. Enfin, ne faites pas sonner fort le d final de Madrid ou de usted comme en français : il reste à peine audible."
+				],
+				"examples": [
+					{
+						"id": "sounds-b-v-d-1",
+						"text": "el vino",
+						"reading": "/el ˈβino/",
+						"translation": "le vin",
+						"focus": "vino",
+						"distractors": [
+							"bino",
+							"wino"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-2",
+						"text": "un vaso de agua",
+						"reading": "/um ˈbaso ðe ˈaɣwa/",
+						"translation": "un verre d'eau",
+						"focus": "vaso",
+						"distractors": [
+							"baso",
+							"fasso"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-3",
+						"text": "la uva",
+						"reading": "/la ˈuβa/",
+						"translation": "le raisin",
+						"focus": "uva",
+						"distractors": [
+							"uba",
+							"ufa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-4",
+						"text": "¿Dónde está?",
+						"reading": "/ˈdonde esˈta/",
+						"translation": "Où est-ce ?",
+						"focus": "Dónde",
+						"distractors": [
+							"Donde",
+							"Tónde"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-5",
+						"text": "cada día",
+						"reading": "/ˈkaða ˈðia/",
+						"translation": "chaque jour",
+						"focus": "cada",
+						"distractors": [
+							"cara",
+							"kada"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-6",
+						"text": "¿Es usted de Madrid?",
+						"reading": "/es usˈteð ðe maˈðɾið/",
+						"translation": "Vous êtes de Madrid ?",
+						"focus": "usted",
+						"distractors": [
+							"ustedd",
+							"ustet"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-7",
+						"text": "el dedo",
+						"reading": "/el ˈdeðo/",
+						"translation": "le doigt",
+						"focus": "dedo",
+						"distractors": [
+							"dedho",
+							"deddo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-b-v-d-8",
+						"text": "la verdad",
+						"reading": "/la βeɾˈðað/",
+						"translation": "la vérité",
+						"focus": "verdad",
+						"distractors": [
+							"verdat",
+							"berdad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "c, z, s et qu : la distinción",
+			"lesson": {
+				"id": "sounds-c-z-s",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "c, z, s et qu : la distinción de l'Espagne",
+				"summary": "En Espagne, z, et c devant e ou i, se prononcent avec la langue entre les dents, comme le th de l'anglais « think », tandis que s est toujours un s. Casa et caza, coser et cocer sont donc des mots différents. Vous apprenez aussi à écrire le son /k/, et pourquoi lápiz devient lápices.",
+				"pattern": [
+					"z, et c devant e ou i → /θ/ (langue entre les dents) : zapato, cine, cerveza, gracias",
+					"s → /s/, jamais /z/, même entre voyelles : casa, mesa, rosa ; donc casa ≠ caza, coser ≠ cocer",
+					"/k/ → ca, que, qui, co, cu : casa, queso, aquí, cosa, cuna ; z → c devant e : lápiz, lápices"
+				],
+				"body": [
+					"La plus grande partie de l'Espagne fait une distinction qui surprend les apprenants : z, et c devant e ou i, se prononcent /θ/, la pointe de la langue entre les dents, en soufflant. Le français n'a pas ce son ; c'est le th de l'anglais « think » : zapato (chaussure) /θaˈpato/, cine (cinéma) /ˈθine/, cerveza (bière) /θeɾˈβeθa/, gracias (merci) /ˈɡɾaθjas/. La lettre s est un /s/. Dans le centre et le nord de l'Espagne, il se fait avec la pointe de la langue relevée contre les alvéoles, derrière les dents du haut (un s apical), ce qui peut sonner un peu comme un « ch » à l'oreille française ; n'en faites pas pour autant un vrai « ch ». Comme /θ/ et /s/ sont des sons différents, casa (maison) /ˈkasa/ et caza (chasse) /ˈkaθa/ sont deux mots, tout comme coser (coudre) /koˈseɾ/ et cocer (cuire) /koˈθeɾ/.",
+					"C'est ce qu'on appelle la distinción. Dans une grande partie de l'Andalousie, aux Canaries et dans toute l'Amérique latine, on pratique le seseo : z, et c devant e ou i, se disent /s/, si bien que casa et caza se prononcent pareil. Le seseo est un espagnol parfaitement correct, mais cette application suit la distinción du centre de l'Espagne. N'inversez pas les sons : un s prononcé /θ/ sonne comme un zézaiement, sauf dans quelques régions d'Andalousie.",
+					"Le son /k/ s'écrit c devant a, o et u, et qu devant e et i, avec un u muet, comme en français : casa, cosa (chose), cuna (berceau), queso (fromage) /ˈkeso/, aquí (ici) /aˈki/ ; k n'apparaît que dans quelques mots empruntés comme kilo. Vous pouvez vous fier à votre orthographe, à deux détails près : cu se dit « kou », car u vaut toujours « ou », et l'espagnol n'écrit jamais qu devant a ou o : cuando, cuatro, cuál, là où le français écrit « quand », « quatre », « quel ». Le son /θ/ s'écrit z devant a, o et u, et c devant e et i : zapato, azúcar (sucre), cena (dîner), cine. Quand un mot en z prend -es au pluriel, le z devient donc c : lápiz (crayon), lápices ; vez (fois), veces ; luz (lumière), luces.",
+					"Le grand piège des francophones est le s entre voyelles : en français, il se dit /z/, comme dans « rose » ou « maison », et casa se dit alors avec le z de « zéro », /ˈkaza/, un son que l'espagnol n'a pas. En espagnol, un s seul vaut toujours le ss de « casser » : casa, mesa, rosa, presidente ont un s sourd. Ne lisez pas non plus le z espagnol comme le z de « zéro », et ne prononcez pas c devant e ou i comme le c de « cinéma » : zapato et cine commencent par /θ/. Gardez /θ/ pour z, « ce » et « ci », et un /s/ net et sourd pour s."
+				],
+				"examples": [
+					{
+						"id": "sounds-c-z-s-1",
+						"text": "el zapato",
+						"reading": "/el θaˈpato/",
+						"translation": "la chaussure",
+						"focus": "zapato",
+						"distractors": [
+							"sapato",
+							"tsapato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-2",
+						"text": "el cine",
+						"reading": "/el ˈθine/",
+						"translation": "le cinéma",
+						"focus": "cine",
+						"distractors": [
+							"sine",
+							"zine"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-3",
+						"text": "una cerveza",
+						"reading": "/ˈuna θeɾˈβeθa/",
+						"translation": "une bière",
+						"focus": "cerveza",
+						"distractors": [
+							"serveza",
+							"cervesa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-4",
+						"text": "Muchas gracias.",
+						"reading": "/ˈmut͡ʃas ˈɣɾaθjas/",
+						"translation": "Merci beaucoup.",
+						"focus": "gracias",
+						"distractors": [
+							"grasias",
+							"grazias"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-5",
+						"text": "Vivo en una casa.",
+						"reading": "/ˈbiβo en ˈuna ˈkasa/",
+						"translation": "J'habite dans une maison.",
+						"focus": "casa",
+						"distractors": [
+							"caza",
+							"cassa"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-6",
+						"text": "Tengo que coser un botón.",
+						"reading": "/ˈtenɡo ke koˈseɾ um boˈton/",
+						"translation": "Je dois coudre un bouton.",
+						"focus": "coser",
+						"distractors": [
+							"cocer",
+							"cozer"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-7",
+						"text": "el queso",
+						"reading": "/el ˈkeso/",
+						"translation": "le fromage",
+						"focus": "queso",
+						"distractors": [
+							"keso",
+							"cueso"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-z-s-8",
+						"text": "dos lápices",
+						"reading": "/dos ˈlapiθes/",
+						"translation": "deux crayons",
+						"focus": "lápices",
+						"distractors": [
+							"lápizes",
+							"lapices"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "g, j et gu, gü",
+			"lesson": {
+				"id": "sounds-g-j",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "g et j : la jota, le g doux, gu et gü",
+				"summary": "La lettre j, et g devant e ou i, se prononcent comme la jota : un son fort, frotté au fond de la bouche, qui n'existe pas en français. Ailleurs, g est un g, dur après une pause ou n et doux entre voyelles. Les graphies gue, gui et güe, güi indiquent si le u se prononce.",
+				"pattern": [
+					"j, et g devant e ou i → /x/ (la jota, jamais le j de « jour ») : jamón, joven, gente, página",
+					"g + a, o, u ou consonne → /ɡ/ dur après une pause ou n : gato, tengo ; /ɣ/ doux ailleurs : agua, lago",
+					"gue, gui : u muet (guerra, guitarra) ; güe, güi : le u se prononce (pingüino, vergüenza)"
+				],
+				"body": [
+					"La lettre j, et g devant e ou i, notent la jota, transcrite /x/ : jamón (jambon) /xaˈmon/, joven (jeune) /ˈxoβen/, gente (gens) /ˈxente/, página (page) /ˈpaxina/. En Espagne, elle se fait tout au fond de la bouche, avec un frottement net. Le français n'a pas ce son ; le plus proche est le r français de « quatre » ou de « lettre », chuchoté et frotté plus fort, sans vibration de la voix, mais ce n'est pas le même son : la jota est plus rauque et plus énergique. Aux Canaries, dans une partie de l'Andalousie et dans une grande partie de l'Amérique latine, elle est plus douce, comme un simple souffle, mais l'application suit la jota forte du centre de l'Espagne. Devant a, o et u, seul j peut l'écrire (jamón, joven, jugar) ; devant e et i, les deux lettres existent, et il faut les apprendre mot par mot : jefe (chef) mais gente, jirafa (girafe) mais girar (tourner).",
+					"Devant a, o, u et devant une consonne, g est un g. Après une pause et après n, c'est un /ɡ/ dur, comme dans « gare » : gato (chat) /ˈɡato/, tengo (j'ai) /ˈtenɡo/ (le n qui le précède se prononce au fond de la bouche, comme le ng de « camping » ; les transcriptions l'écrivent n). Partout ailleurs, et surtout entre voyelles, l'arrière de la langue s'approche du palais sans le fermer : c'est un /ɣ/ doux, un g relâché qu'on laisse filer, inconnu du français : agua (eau) /ˈaɣwa/, lago (lac) /ˈlaɣo/, algo (quelque chose) /ˈalɣo/, el gato /el ˈɣato/.",
+					"Pour écrire le g dur devant e ou i, l'espagnol ajoute un u muet, comme le français dans « guerre » et « guitare » : guerra (guerre) /ˈɡera/, guitarra (guitare) /ɡiˈtara/, Miguel. Vous pouvez vous fier à votre habitude. Quand le u doit se prononcer, il prend un tréma, la diéresis, placé sur le u lui-même et non sur la voyelle suivante comme dans le français « aiguë » : pingüino (pingouin) /pinˈɡwino/, vergüenza (honte, gêne) /beɾˈɣwenθa/. Gui se dit donc /ɡi/, mais güi se dit /ɡwi/, à peu près « goui » en une seule syllabe, avec le même /ɡw/ que « pingouin ».",
+					"Le grand piège des francophones est de lire j et ge, gi à la française : jamón avec le j de « jambon », gente avec le g de « gens ». Ce son /ʒ/ n'existe pas en espagnol ; gente commence par le même son rauque que jamón. Ne remplacez pas non plus la jota par un simple souffle : reculez-la au fond de la gorge et donnez-lui du frottement. Évitez enfin de garder un g dur entre voyelles : agua avec un g plein sonne raide, relâchez la langue pour /ɣ/. Et dans tengo, prononcez le n : « ten-go », pas la voyelle nasale de « teint »."
+				],
+				"examples": [
+					{
+						"id": "sounds-g-j-1",
+						"text": "el jamón",
+						"reading": "/el xaˈmon/",
+						"translation": "le jambon",
+						"focus": "jamón",
+						"distractors": [
+							"hamón",
+							"yamón"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-2",
+						"text": "la gente",
+						"reading": "/la ˈxente/",
+						"translation": "les gens",
+						"focus": "gente",
+						"distractors": [
+							"jente",
+							"guente"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-3",
+						"text": "la página",
+						"reading": "/la ˈpaxina/",
+						"translation": "la page",
+						"focus": "página",
+						"distractors": [
+							"pájina",
+							"páguina"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-4",
+						"text": "el agua",
+						"reading": "/el ˈaɣwa/",
+						"translation": "l'eau",
+						"focus": "agua",
+						"distractors": [
+							"agwa",
+							"ahua"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-5",
+						"text": "Tengo un gato.",
+						"reading": "/ˈtenɡo un ˈɡato/",
+						"translation": "J'ai un chat.",
+						"focus": "gato",
+						"distractors": [
+							"gatto",
+							"jato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-6",
+						"text": "la guitarra",
+						"reading": "/la ɣiˈtara/",
+						"translation": "la guitare",
+						"focus": "guitarra",
+						"distractors": [
+							"gitarra",
+							"güitarra"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-7",
+						"text": "el pingüino",
+						"reading": "/el pinˈɡwino/",
+						"translation": "le pingouin",
+						"focus": "pingüino",
+						"distractors": [
+							"pinguino",
+							"pingüíno"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-g-j-8",
+						"text": "la guerra",
+						"reading": "/la ˈɣera/",
+						"translation": "la guerre",
+						"focus": "guerra",
+						"distractors": [
+							"gerra",
+							"güerra"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "ll et y : le yeísmo",
+			"lesson": {
+				"id": "sounds-ll-y",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "ll et y : un seul son (le yeísmo)",
+				"summary": "Dans la majeure partie de l'Espagne, « ll » et « y » se prononcent aujourd'hui de la même façon, un y avec un peu plus de frottement que le y de « yeux » : calle, llamar, yo, playa. Le mot « y » (et) est la voyelle i (tú y yo) ; en fin de mot, c'est le i bref qui ferme une diphtongue : hoy, muy.",
+				"pattern": [
+					"ll, et y devant une voyelle → le même /ʝ/ (yeísmo) : calle, llamar, yo, playa",
+					"après n ou l, ou dans un mot appuyé, /ʝ/ peut sonner presque « dj » : cónyuge, el yate, ¡yo!",
+					"y au sens de « et » → la voyelle /i/ : tú y yo ; y en fin de mot → la semi-voyelle /j/ : hoy, rey, muy"
+				],
+				"body": [
+					"La plupart des locuteurs d'Espagne prononcent aujourd'hui ll et y devant une voyelle de la même façon. C'est ce qu'on appelle le yeísmo, et les transcriptions notent ce son /ʝ/ : calle (rue) /ˈkaʝe/, llamar (appeler) /ʝaˈmaɾ/, me llamo (je m'appelle) /me ˈʝamo/, yo (je, moi) /ʝo/, playa (plage) /ˈplaʝa/. Il ressemble au y de « yeux » ou de « payer », mais le milieu de la langue se serre davantage contre le palais, si bien qu'on entend un léger frottement. Comme les deux lettres se prononcent pareil, pollo (poulet) et poyo (banc de pierre) se disent de la même façon, et l'orthographe s'apprend mot par mot.",
+					"Entre voyelles, le son est doux. Après n ou l, et quand on appuie sur un mot, il se renforce et peut sonner presque comme le « dj » de « djinn » : cónyuge (conjoint) /ˈkonʝuxe/, el yate (le yacht) /el ˈʝate/, un ¡Yo! appuyé. Les transcriptions écrivent /ʝ/ dans tous les cas. En Argentine et en Uruguay, ces mêmes lettres se prononcent comme le ch de « chat » ou le j de « jour », si bien que llamo sonne « chamo » ; c'est un usage latino-américain, pas le modèle ici. L'ancien son de ll, /ʎ/, un l « mouillé » fait avec le dos de la langue contre le palais, qui n'existe plus en français standard, survit chez certains locuteurs des zones rurales du nord de l'Espagne et dans une partie de l'Amérique du Sud, mais cette application suit le yeísmo.",
+					"Le mot « y » (et) est simplement la voyelle /i/ : tú y yo (toi et moi) /tu i ʝo/. En fin de mot aussi, « y » est une voyelle : c'est le i bref qui termine une diphtongue, proche de la fin de « ail » ou de « pareil », et les transcriptions l'écrivent /j/ : hoy (aujourd'hui) /oj/, rey (roi) /rej/, muy (très) /muj/, estoy (je suis) /esˈtoj/.",
+					"Les francophones ont déjà un son très proche, le y de « yeux » : donnez-lui seulement un peu plus de contact. Le vrai piège est l'orthographe. Ne lisez jamais ll comme un l, ni comme le double l de « ville » ou d'« elle », ni comme un l suivi d'un y : paella se dit /paˈeʝa/, pas « paéla », et calle ne contient aucun son l. Pensez plutôt à « ka-yé »."
+				],
+				"examples": [
+					{
+						"id": "sounds-ll-y-1",
+						"text": "la calle",
+						"reading": "/la ˈkaʝe/",
+						"translation": "la rue",
+						"focus": "calle",
+						"distractors": [
+							"caye",
+							"calye"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-2",
+						"text": "Me llamo Ana.",
+						"reading": "/me ˈʝamo ˈana/",
+						"translation": "Je m'appelle Ana.",
+						"focus": "llamo",
+						"distractors": [
+							"yamo",
+							"lamo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-3",
+						"text": "la playa",
+						"reading": "/la ˈplaʝa/",
+						"translation": "la plage",
+						"focus": "playa",
+						"distractors": [
+							"plaia",
+							"plalla"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-4",
+						"text": "Yo soy de Madrid.",
+						"reading": "/ʝo soj ðe maˈðɾið/",
+						"translation": "Je suis de Madrid.",
+						"focus": "Yo",
+						"distractors": [
+							"Llo",
+							"Io"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-5",
+						"text": "café y té",
+						"reading": "/kaˈfe i te/",
+						"translation": "café et thé",
+						"focus": "y",
+						"distractors": [
+							"i",
+							"e"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-6",
+						"text": "muy bien",
+						"reading": "/muj βjen/",
+						"translation": "très bien",
+						"focus": "muy",
+						"distractors": [
+							"mui",
+							"muí"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-7",
+						"text": "el rey",
+						"reading": "/el rej/",
+						"translation": "le roi",
+						"focus": "rey",
+						"distractors": [
+							"rei",
+							"rell"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ll-y-8",
+						"text": "la paella",
+						"reading": "/la paˈeʝa/",
+						"translation": "la paella",
+						"focus": "paella",
+						"distractors": [
+							"paela",
+							"paeya"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "r et rr : battu et roulé",
+			"lesson": {
+				"id": "sounds-r-rr",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "r et rr : le r battu et le r roulé",
+				"summary": "L'espagnol a deux r : un battement unique et rapide, comme dans pero et caro, et un r roulé, comme dans perro, carro et rosa. La différence change le mot : pero (mais) et perro (chien) ne doivent pas se ressembler. Aucun des deux n'est le r de gorge du français.",
+				"pattern": [
+					"un r entre voyelles, après une consonne de la même syllabe ou en fin de mot → battu /ɾ/ : pero, caro, tres, hablar",
+					"rr, et r en début de mot ou après n, l, s → roulé /r/ : perro, rosa, Enrique, alrededor",
+					"pero ≠ perro, caro ≠ carro, coro ≠ corro : le r battu ou roulé change le mot"
+				],
+				"body": [
+					"Le r battu, noté /ɾ/, est un seul contact très rapide de la pointe de la langue contre les alvéoles, juste derrière les dents du haut. Il ressemble à un d très léger dit très vite. Un r seul entre voyelles, après une consonne de la même syllabe (tres, otro, libro) et en fin de mot est battu : pero (mais) /ˈpeɾo/, caro (cher) /ˈkaɾo/, tres (trois) /tɾes/, hablar (parler) /aˈβlaɾ/. Un r final se prononce toujours.",
+					"Le r roulé, noté /r/, est celui qu'on entend encore dans certaines campagnes françaises ou chez les chanteurs d'autrefois : la pointe de la langue vibre contre les alvéoles deux, trois fois ou plus. Entre voyelles, il s'écrit rr : perro (chien) /ˈpero/, carro (charrette) /ˈkaro/. Un r seul en début de mot, ou après n, l ou s, est aussi roulé : rosa (rose) /ˈrosa/, la rosa /la ˈrosa/, Enrique /enˈrike/, alrededor (autour) /alreðeˈðoɾ/, Israel /israˈel/. La lettre double rr ne s'écrit jamais après une consonne ni en début de mot.",
+					"Comme les deux sons distinguent des mots, les paires minimales valent la peine d'être travaillées : pero (mais) et perro (chien), caro (cher) et carro (charrette ; la voiture, en Espagne, c'est el coche), coro (chœur) et corro (cercle de personnes). Dites Es caro, pero me gusta (C'est cher, mais ça me plaît) avec deux battements rapides, et El perro come (Le chien mange) avec un long roulement.",
+					"Les francophones utilisent spontanément le r de gorge du français, qui se fait avec l'arrière de la langue et ne touche pas les alvéoles. En espagnol, il sonne étranger et peut même être entendu comme une jota : rojo (rouge) dit ainsi se rapproche de « jojo ». Autre piège : les infinitifs en -er du français ont un r muet, mais en espagnol le r final s'entend toujours ; comer (manger) n'est pas « comé », et hablar ne doit pas sonner comme habla (il ou elle parle). Pour trouver le r battu, partez d'un d très rapide : « pada » dit légèrement et vite devient para (pour). Le r roulé demande de l'entraînement ; partez de tr ou dr, comme dans tres, et prolongez la vibration. En attendant, un r battu appuyé vaut mieux qu'un r de gorge."
+				],
+				"examples": [
+					{
+						"id": "sounds-r-rr-1",
+						"text": "Es caro, pero me gusta.",
+						"reading": "/es ˈkaɾo ˈpeɾo me ˈɣusta/",
+						"translation": "C'est cher, mais ça me plaît.",
+						"focus": "pero",
+						"distractors": [
+							"perro",
+							"pelo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-2",
+						"text": "El perro come.",
+						"reading": "/el ˈpero ˈkome/",
+						"translation": "Le chien mange.",
+						"focus": "perro",
+						"distractors": [
+							"pero",
+							"perru"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-3",
+						"text": "tres",
+						"reading": "/tɾes/",
+						"translation": "trois",
+						"focus": "tres",
+						"distractors": [
+							"tress",
+							"trez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-4",
+						"text": "la rosa",
+						"reading": "/la ˈrosa/",
+						"translation": "la rose",
+						"focus": "rosa",
+						"distractors": [
+							"rrosa",
+							"hrosa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-5",
+						"text": "Enrique",
+						"reading": "/enˈrike/",
+						"translation": "Enrique (prénom masculin)",
+						"focus": "Enrique",
+						"distractors": [
+							"Enrrique",
+							"Enrike"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-6",
+						"text": "Quiero hablar.",
+						"reading": "/ˈkjeɾo aˈβlaɾ/",
+						"translation": "Je veux parler.",
+						"focus": "hablar",
+						"distractors": [
+							"habla",
+							"hablarr"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-rr-7",
+						"text": "Este coche es muy caro.",
+						"reading": "/ˈeste ˈkot͡ʃe es muj ˈkaɾo/",
+						"translation": "Cette voiture est très chère.",
+						"focus": "caro",
+						"distractors": [
+							"carro",
+							"karo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "ch, ñ, h et x",
+			"lesson": {
+				"id": "sounds-ch-n-h",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "ch, ñ, h et x",
+				"summary": "ch se prononce toujours « tch », comme dans « match », ñ est le son du gn de « montagne », et h est toujours muet. La lettre x se dit en général /ks/, souvent simplement /s/ devant une consonne, et c'est une jota dans México.",
+				"pattern": [
+					"ch → /t͡ʃ/ (« tch ») : chico, coche, mucho ; ñ → /ɲ/ (gn de « montagne ») : año, España, mañana",
+					"h toujours muet : hola, hay, ahora, zanahoria (il ne compte que dans ch ; l'emprunt hámster a une jota)",
+					"x → /ks/ entre voyelles : taxi, examen ; souvent /s/ devant une consonne : extranjero ; /x/ dans México"
+				],
+				"body": [
+					"Le groupe ch note un seul son, /t͡ʃ/, le « tch » de « match » ou de « tchèque » : chico (garçon) /ˈt͡ʃiko/, coche (voiture) /ˈkot͡ʃe/, mucho (beaucoup) /ˈmut͡ʃo/. Ce n'est jamais le ch français de « chat ». La lettre ñ note elle aussi un seul son, /ɲ/, celui du gn de « montagne » ou d'« agneau » : le milieu de la langue se plaque contre le palais, en un seul mouvement, pas un n suivi d'un i : año (année) /ˈaɲo/, España /esˈpaɲa/, mañana (demain, matin) /maˈɲana/. N'oubliez pas le tilde (~) du ñ : sans lui, año devient un autre mot, qu'il vaut mieux ne pas prononcer.",
+					"La lettre h est toujours muette, comme le plus souvent en français : hola (bonjour, salut) /ˈola/, hay (il y a) /aj/, ahora (maintenant) /aˈoɾa/, zanahoria (carotte) /θanaˈoɾja/, hablar /aˈβlaɾ/. Ici, vous pouvez vous fier à votre habitude. Le h ne compte que dans ch, et quelques mots empruntés, comme hámster, se prononcent avec une jota. Comme h est muet, hola et ola (vague) se prononcent pareil, de même que hay et ay (aïe).",
+					"La lettre x se dit /ks/ entre voyelles : taxi /ˈtaksi/, examen (examen) /ekˈsamen/. Attention : le français dit « egzamen », avec /ɡz/ et une voyelle nasale à la fin, mais l'espagnol dit /ks/, et le n final se prononce. Devant une consonne, la plupart des Espagnols disent simplement /s/ dans la langue courante : extranjero (étranger) /estɾanˈxeɾo/, explicar (expliquer) /espliˈkaɾ/ ; les locuteurs soignés gardent /ks/, et les deux sont corrects. Dans México, Texas, Oaxaca et quelques noms anciens, x conserve une vieille graphie de la jota : México /ˈmexiko/, mexicano, et non « Mexique » avec /ks/.",
+					"Le piège principal des francophones est le ch : lisez-le toujours « tch », car chico dit avec le ch de « chat » ne correspond pas à la prononciation standard. Le ñ, en revanche, ne pose pas de problème : c'est votre gn, tant que vous ne le lisez pas comme un simple n, ce qui transforme España en « Espana » et año en cet autre mot. Pour le h, gardez le réflexe français du h muet : hoy (aujourd'hui) et hablar (parler) commencent directement par la voyelle."
+				],
+				"examples": [
+					{
+						"id": "sounds-ch-n-h-1",
+						"text": "el coche",
+						"reading": "/el ˈkot͡ʃe/",
+						"translation": "la voiture",
+						"focus": "coche",
+						"distractors": [
+							"coce",
+							"cotche"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-2",
+						"text": "el año",
+						"reading": "/el ˈaɲo/",
+						"translation": "l'année",
+						"focus": "año",
+						"distractors": [
+							"anio",
+							"anyo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-3",
+						"text": "España",
+						"reading": "/esˈpaɲa/",
+						"translation": "l'Espagne",
+						"focus": "España",
+						"distractors": [
+							"Espana",
+							"Españia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-4",
+						"text": "Hola, ¿qué tal?",
+						"reading": "/ˈola ke tal/",
+						"translation": "Salut, ça va ?",
+						"focus": "Hola",
+						"distractors": [
+							"Ola",
+							"Jola"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-5",
+						"text": "Ahora no.",
+						"reading": "/aˈoɾa no/",
+						"translation": "Pas maintenant.",
+						"focus": "Ahora",
+						"distractors": [
+							"Aora",
+							"Ajora"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-6",
+						"text": "el taxi",
+						"reading": "/el ˈtaksi/",
+						"translation": "le taxi",
+						"focus": "taxi",
+						"distractors": [
+							"tasi",
+							"taksi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-7",
+						"text": "Vivo en el extranjero.",
+						"reading": "/ˈbiβo en el estɾanˈxeɾo/",
+						"translation": "J'habite à l'étranger.",
+						"focus": "extranjero",
+						"distractors": [
+							"estranjero",
+							"extrangero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ch-n-h-8",
+						"text": "México",
+						"reading": "/ˈmexiko/",
+						"translation": "le Mexique",
+						"focus": "México",
+						"distractors": [
+							"Mexico",
+							"Méksico"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Diphtongues et hiatus",
+			"lesson": {
+				"id": "sounds-diphthongs",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Diphtongues et hiatus : une syllabe ou deux",
+				"summary": "Les voyelles faibles i et u s'unissent à une voyelle forte en une seule syllabe, comme dans bueno, tiene et aire. Deux voyelles fortes restent dans des syllabes séparées, comme dans leer, et un accent écrit sur i ou u sépare aussi une paire : día, país, Raúl.",
+				"pattern": [
+					"i ou u à côté de a, e, o, ou i et u ensemble → une syllabe : bueno, tiene, aire, ciudad, hoy",
+					"deux voyelles fortes (a, e, o) → deux syllabes : le-er, ma-es-tro, pa-se-o",
+					"un accent écrit sur i ou u sépare la paire : dí-a, pa-ís, rí-o, ba-úl ; Ra-úl, mais cau-sa"
+				],
+				"body": [
+					"L'espagnol a trois voyelles fortes, a, e et o, et deux faibles, i et u. Quand une voyelle faible est à côté d'une forte, ou quand i et u se suivent, elles se fondent en une seule syllabe : une diphtongue. La voyelle faible devient alors une semi-voyelle brève, que les transcriptions notent /j/ (le y de « yeux ») et /w/ (le ou de « oui ») : bueno (bon) /ˈbweno/, tiene (il ou elle a) /ˈtjene/, aire (air) /ˈajɾe/, ciudad (ville) /θjuˈðað/, causa (cause) /ˈkawsa/, seis (six) /sejs/, euro /ˈewɾo/, hoy (aujourd'hui) /oj/. Une diphtongue compte pour une seule syllabe dans les règles de l'accent : bueno a deux syllabes, bue-no. Certaines formes verbales réunissent même trois voyelles en une syllabe, comme estudiáis (vous étudiez) /estuˈðjajs/.",
+					"À l'intérieur d'un mot, dans une prononciation soignée, deux voyelles fortes ne s'unissent pas : chacune garde sa syllabe et son timbre plein (dans le débit rapide, et d'un mot à l'autre, elles peuvent se fondre, comme le montre la leçon sur l'enchaînement). Leer (lire) se dit le-er /leˈeɾ/, maestro (maître, professeur) ma-es-tro /maˈestɾo/, paseo (promenade) pa-se-o /paˈseo/, et teatro (théâtre) te-a-tro, comme en français.",
+					"Un accent écrit sur une voyelle faible casse la diphtongue : le i ou le u devient une voyelle pleine et accentuée, dans sa propre syllabe. Il joue un peu le rôle du tréma français dans « maïs » ou « naïf ». Día (jour) se dit dí-a /ˈdia/, país (pays) pa-ís /paˈis/, río (fleuve, rivière) /ˈrio/, frío (froid) /ˈfɾio/, baúl (malle) /baˈul/, tenía (j'avais, il avait) te-ní-a /teˈnia/. Cet accent s'écrit même là où les règles habituelles n'en demanderaient pas, parce qu'il montre que les voyelles sont séparées. Comparez Raúl, deux syllabes avec l'accent sur le u /raˈul/, et causa, où « au » forme une seule syllabe /ˈkawsa/.",
+					"Le grand piège des francophones est de lire les groupes de voyelles à la française. En espagnol, chaque lettre garde son son : « ai » et « ei » ne se disent pas « è » (aire n'est pas « ère », seis n'est pas « sès »), « au » ne se dit pas « o » (causa n'est pas « cosa »), « eu » ne se dit pas comme dans « euro » en français (euro se dit « é-ou-ro » en une glissade, /ˈewɾo/), et « oi », « oy » ne se disent pas « wa » (hoy se dit « oï »). Pour ue et ie, pensez à « ouè » et « iè » en une seule syllabe : bueno se dit à peu près « bouéno », sans en faire trois syllabes, et tiene se dit « tiéné », comme le « pied » français, en deux syllabes seulement, et non « ti-é-né »."
+				],
+				"examples": [
+					{
+						"id": "sounds-diphthongs-1",
+						"text": "muy bueno",
+						"reading": "/muj ˈβweno/",
+						"translation": "très bon",
+						"focus": "bueno",
+						"distractors": [
+							"bweno",
+							"buweno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-2",
+						"text": "Tiene seis años.",
+						"reading": "/ˈtjene sejs ˈaɲos/",
+						"translation": "Il a six ans.",
+						"focus": "seis",
+						"distractors": [
+							"sais",
+							"seys"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-3",
+						"text": "el euro",
+						"reading": "/el ˈewɾo/",
+						"translation": "l'euro",
+						"focus": "euro",
+						"distractors": [
+							"oiro",
+							"euró"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-4",
+						"text": "el día",
+						"reading": "/el ˈdia/",
+						"translation": "le jour",
+						"focus": "día",
+						"distractors": [
+							"dia",
+							"diá"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-5",
+						"text": "el país",
+						"reading": "/el paˈis/",
+						"translation": "le pays",
+						"focus": "país",
+						"distractors": [
+							"pais",
+							"páis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-6",
+						"text": "la ciudad",
+						"reading": "/la θjuˈðað/",
+						"translation": "la ville",
+						"focus": "ciudad",
+						"distractors": [
+							"siudad",
+							"ciudád"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-7",
+						"text": "Raúl",
+						"reading": "/raˈul/",
+						"translation": "Raúl (prénom masculin)",
+						"focus": "Raúl",
+						"distractors": [
+							"Raul",
+							"Rául"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-8",
+						"text": "Quiero leer.",
+						"reading": "/ˈkjeɾo leˈeɾ/",
+						"translation": "Je veux lire.",
+						"focus": "leer",
+						"distractors": [
+							"ler",
+							"lér"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "L'enchaînement des mots",
+			"lesson": {
+				"id": "sounds-linking",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "L'enchaînement des mots à l'oral",
+				"summary": "L'espagnol enchaîne les mots d'un même groupe. Une consonne finale s'unit à la voyelle suivante, les voyelles se fondent ou glissent d'un mot à l'autre, un n devient m devant b, p et m, et les b, d et g doux apparaissent aussi entre les mots.",
+				"pattern": [
+					"consonne finale + voyelle → une syllabe : los amigos (lo-sa-mi-gos), el agua, un euro",
+					"voyelles identiques → fusion, voyelles différentes → glissement : la amiga, de España ; mi amigo, todo el día",
+					"n → /m/ devant b, v, p, m : un poco, en Barcelona ; /β ð ɣ/ doux après une voyelle : la boca, mi dedo"
+				],
+				"body": [
+					"En espagnol, les mots d'un groupe s'enchaînent sans coupure, comme s'ils formaient un seul long mot. Une consonne finale s'unit à la voyelle initiale du mot suivant : los amigos (les amis) /los‿aˈmiɣos/ se dit lo-sa-mi-gos, el agua e-la-gua, un euro u-neu-ro. Les transcriptions marquent ce lien par ‿. C'est l'enchaînement que vous pratiquez déjà en français dans « il arrive » ou « une amie » : vous pouvez vous y fier. Une différence toutefois : le s final espagnol se prononce toujours, même devant une consonne ou une pause ; le s de los amigos n'est donc pas une liaison qui n'apparaît que devant une voyelle, et il se dit /s/, jamais /z/ comme dans « les amis ». Le h muet ne bloque jamais l'enchaînement : los hombres (les hommes) se dit lo-som-bres.",
+					"Les voyelles s'enchaînent aussi. Deux voyelles identiques à la frontière de deux mots se fondent en une seule, un peu plus longue : la amiga (l'amie) /la‿aˈmiɣa/ sonne presque « lamiga », et de España /de‿esˈpaɲa/ presque « des-pa-ña ». L'espagnol écrit les deux mots en entier là où le français élide (« l'amie ») ; seuls al et del sont des contractions écrites. Deux voyelles différentes glissent en une seule syllabe, un peu comme dans une diphtongue : mi amigo (mon ami) /mi‿aˈmiɣo/, todo el día (toute la journée) /ˈtoðo‿el ˈdia/, qui sonne to-doel-dí-a.",
+					"Les règles de b, v, d et g valent entre les mots comme à l'intérieur d'un mot. Après une voyelle, ils sont doux : la boca (la bouche) /la ˈβoka/, mi dedo (mon doigt) /mi ˈðeðo/, la gata /la ˈɣata/. Après n, ils sont durs, et d l'est aussi après l : un dedo /un ˈdeðo/, el dedo /el ˈdeðo/, un gato /un ˈɡato/.",
+					"Le n change aussi selon le son qui suit. Devant b, v, p et m, il devient /m/, même si l'orthographe garde le n : un poco (un peu) /um ˈpoko/, en Barcelona /em baɾθeˈlona/, un vaso /um ˈbaso/, con Pedro /kom ˈpeðɾo/. Devant le /k/ de ca, co, cu et qu, et devant g et j, il recule au fond de la bouche, comme le ng de « parking » : tengo (j'ai), cinco (cinq), un gato ; les transcriptions l'écrivent n. Dans tous les cas, la voyelle devant n reste orale : « un poco » n'a rien du « un » français, et « en Barcelona » n'a pas la voyelle nasale de « en ». Ces changements se font tout seuls quand on parle de façon fluide, ne luttez pas contre eux."
+				],
+				"examples": [
+					{
+						"id": "sounds-linking-1",
+						"text": "los amigos",
+						"reading": "/los‿aˈmiɣos/",
+						"translation": "les amis",
+						"focus": "amigos",
+						"distractors": [
+							"amigo",
+							"hamigos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-2",
+						"text": "Soy de España.",
+						"reading": "/soj ðe‿esˈpaɲa/",
+						"translation": "Je viens d'Espagne.",
+						"focus": "de",
+						"distractors": [
+							"del",
+							"d'"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-3",
+						"text": "mi amigo",
+						"reading": "/mi‿aˈmiɣo/",
+						"translation": "mon ami",
+						"focus": "amigo",
+						"distractors": [
+							"amigos",
+							"hamigo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-4",
+						"text": "todo el día",
+						"reading": "/ˈtoðo‿el ˈdia/",
+						"translation": "toute la journée",
+						"focus": "día",
+						"distractors": [
+							"dia",
+							"días"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-5",
+						"text": "un poco",
+						"reading": "/um ˈpoko/",
+						"translation": "un peu",
+						"focus": "un",
+						"distractors": [
+							"um",
+							"uno"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-6",
+						"text": "Vivo en Barcelona.",
+						"reading": "/ˈbiβo em baɾθeˈlona/",
+						"translation": "J'habite à Barcelone.",
+						"focus": "en",
+						"distractors": [
+							"em",
+							"a"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-7",
+						"text": "Me duele el dedo.",
+						"reading": "/me ˈðwele‿el ˈdeðo/",
+						"translation": "J'ai mal au doigt.",
+						"focus": "dedo",
+						"distractors": [
+							"dedos",
+							"deddo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-8",
+						"text": "la boca",
+						"reading": "/la ˈβoka/",
+						"translation": "la bouche",
+						"focus": "boca",
+						"distractors": [
+							"voca",
+							"boka"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "L'intonation des affirmations et des questions",
+			"lesson": {
+				"id": "sounds-intonation",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "L'intonation : affirmations et questions",
+				"summary": "Les affirmations et les questions avec un mot interrogatif descendent à la fin ; les questions fermées montent, et ont souvent les mêmes mots que l'affirmation. L'espagnol écrit ouvre une question par ¿ et une exclamation par ¡, et en Espagne on finit souvent une phrase par ¿verdad?, ¿no? ou ¿vale?",
+				"pattern": [
+					"affirmations et questions avec mot interrogatif → descendent à la fin : Tienes hambre. ¿Dónde vives?",
+					"questions fermées (oui/non) → montent à la fin, souvent dans l'ordre de l'affirmation : ¿Tienes hambre?",
+					"¿ ? et ¡ ! ouvrent et ferment ; ¿verdad?, ¿no? montent ; ¿vale? clôt une proposition, monte à peine ou descend"
+				],
+				"body": [
+					"Une affirmation espagnole descend à la fin : Tienes hambre (Tu as faim), la voix baissant sur ham-bre. Une question avec un mot interrogatif descend aussi : ¿Dónde vives? (Où habites-tu ?), ¿Cómo te llamas? (Comment tu t'appelles ?). Le mot interrogatif porte la note la plus haute, et la voix redescend à partir de là. En français parlé, on fait souvent monter ces questions (« Tu habites où ? ») ; en espagnol, cette montée sonne étonnée, comme si vous reposiez la question.",
+					"Une question fermée a souvent exactement les mêmes mots que l'affirmation, et seule la mélodie en fait une question : la voix descend un peu sur la dernière syllabe accentuée, puis remonte jusqu'à la fin. Tienes hambre descend ; ¿Tienes hambre? (Tu as faim ?) descend sur ham- et monte sur -bre. C'est exactement la question intonative du français parlé, « Tu as faim ? » : vous pouvez vous y fier. L'espagnol n'a besoin ni de « est-ce que » ni d'inversion du sujet : ¿Vives en Madrid? (Tu habites à Madrid ?) est l'affirmation Vives en Madrid avec une montée. La grammaire des mots interrogatifs vient dans la leçon A1 sur les questions.",
+					"À l'écrit, une question s'ouvre par ¿ et se ferme par ?, une exclamation s'ouvre par ¡ et se ferme par ! : ¡Qué bien! (Super !). Le signe d'ouverture se place là où commence la question ou l'exclamation, même au milieu d'une phrase : Y tú, ¿de dónde eres? (Et toi, d'où es-tu ?). Contrairement au français, on ne met pas d'espace avant ? et ! en espagnol.",
+					"En Espagne, on ajoute volontiers de petites questions de confirmation à une affirmation. ¿Verdad? et ¿no? demandent à l'interlocuteur de confirmer, comme « n'est-ce pas ? » ou « non ? », et elles montent : Eres de Madrid, ¿verdad? (Tu es de Madrid, n'est-ce pas ?), Hace frío, ¿no? (Il fait froid, non ?). ¿Vale? (D'accord ?) clôt une proposition ou une consigne ; comme il attend un oui, il monte à peine, voire descend, à la différence d'une vraie question : Quedamos a las ocho, ¿vale? (On se retrouve à huit heures, d'accord ?). La réponse, simplement Vale, descend. Vale est très typique de l'Espagne ; en Amérique latine, il est rare, et l'on dit plutôt ¿está bien? ou ¿ok?"
+				],
+				"examples": [
+					{
+						"id": "sounds-intonation-1",
+						"text": "¿Dónde vives?",
+						"reading": "/ˈdonde ˈβiβes/",
+						"translation": "Où habites-tu ?",
+						"focus": "Dónde",
+						"distractors": [
+							"Donde",
+							"Adónde"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-2",
+						"text": "¿Tienes hambre?",
+						"reading": "/ˈtjenes ˈambɾe/",
+						"translation": "Tu as faim ?",
+						"focus": "hambre",
+						"distractors": [
+							"hambres",
+							"ambre"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-3",
+						"text": "Tienes hambre.",
+						"reading": "/ˈtjenes ˈambɾe/",
+						"translation": "Tu as faim.",
+						"focus": "hambre",
+						"distractors": [
+							"hanbre",
+							"hambres"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-4",
+						"text": "¿Vives en Madrid?",
+						"reading": "/ˈbiβes em maˈðɾið/",
+						"translation": "Tu habites à Madrid ?",
+						"focus": "Vives",
+						"distractors": [
+							"Bives",
+							"Vivis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-5",
+						"text": "Eres de Madrid, ¿verdad?",
+						"reading": "/ˈeɾes ðe maˈðɾið beɾˈðað/",
+						"translation": "Tu es de Madrid, n'est-ce pas ?",
+						"focus": "verdad",
+						"distractors": [
+							"verdat",
+							"berdad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-6",
+						"text": "Hace frío, ¿no?",
+						"reading": "/ˈaθe ˈfɾio no/",
+						"translation": "Il fait froid, non ?",
+						"focus": "no",
+						"distractors": [
+							"ni",
+							"non"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-7",
+						"text": "Quedamos a las ocho, ¿vale?",
+						"reading": "/keˈðamos a las ˈot͡ʃo ˈbale/",
+						"translation": "On se retrouve à huit heures, d'accord ?",
+						"focus": "vale",
+						"distractors": [
+							"bale",
+							"valle"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-8",
+						"text": "¡Qué bien!",
+						"reading": "/ke βjen/",
+						"translation": "Super !",
+						"focus": "bien",
+						"distractors": [
+							"vien",
+							"bién"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

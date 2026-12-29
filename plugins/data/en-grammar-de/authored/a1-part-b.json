@@ -396,7 +396,7 @@
 							"often",
 							"old"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -681,7 +681,7 @@
 				"id": "a1-can",
 				"level": "a1",
 				"title": "can und can't: können und dürfen",
-				"summary": "Can drückt Fähigkeit (I can swim) und Erlaubnis (Can I sit here?) aus und dient für Bitten (Can you help me?). Es hat für alle Personen dieselbe Form, kein -s und kein to: She can drive. Die Verneinung ist can't oder cannot. Britisch: can schwach kən, can't kɑːnt.",
+				"summary": "Can drückt Fähigkeit (I can swim) und Erlaubnis (Can I sit here?) aus und dient zum Bitten (Can you help me?). Es hat für alle Personen dieselbe Form, kein -s und kein to: She can drive. Die Verneinung ist can't oder cannot. Britisch: can schwach kən, can't kɑːnt.",
 				"pattern": [
 					"Subjekt + can / can't + Grundform: I can swim. She can't drive.",
 					"Can + Subjekt + Grundform...? Can I sit here? Can you help me? – Yes, I can. / No, I can't.",
@@ -1000,7 +1000,7 @@
 				"body": [
 					"Das present continuous (die Verlaufsform der Gegenwart) bildest du aus am, is oder are und dem Verb mit -ing: I am working (ich arbeite gerade), you are working, he, she oder it is working, we are working, they are working. Im Gespräch zieht man fast immer zusammen: I'm, you're, he's, she's, it's, we're, they're. Die Form von be darf nie fehlen; She working ist falsch, es muss She's working heißen.",
 					"Du verwendest das present continuous für das, was gerade in diesem Moment geschieht (Look, it's snowing!, schau, es schneit!), und für das, was in dieser Zeit läuft, auch wenn du es nicht genau jetzt tust: I'm reading a good book at the moment (ich lese zurzeit ein gutes Buch). Im Deutschen steht in beiden Fällen das normale Präsens, höchstens mit gerade oder zurzeit. Deshalb sagen Deutschsprachige gern Sorry, I can't talk, I drive; richtig ist I'm driving (ich fahre gerade Auto). Typische Signale sind now (jetzt), at the moment (im Moment), Look! (Schau!) und Listen! (Hör mal!).",
-					"Rechtschreibung der -ing-Form: Meist hängst du nur -ing an, work wird working, read wird reading. Ein stummes e am Ende fällt weg: make wird making (machen), write wird writing (schreiben); aber be wird being und see wird seeing. Endet ein kurzes Verb auf einen betonten kurzen Vokal und einen einzelnen Konsonanten, wird der Konsonant verdoppelt: run wird running (rennen), sit wird sitting (sitzen), swim wird swimming (schwimmen), stop wird stopping. Im britischen Englisch verdoppelt man auch das l in travel, travelling (reisen); im amerikanischen Englisch schreibt man traveling. Aus ie wird y: lie wird lying (liegen), die wird dying (sterben).",
+					"Rechtschreibung der -ing-Form: Meist hängst du nur -ing an, work wird working, read wird reading. Ein stummes e am Ende fällt weg: make wird making (machen), write wird writing (schreiben); aber be wird being und see wird seeing. Endet ein kurzes Verb auf einen betonten kurzen Vokal und einen einzelnen Konsonanten, wird der Konsonant verdoppelt: run wird running (rennen), sit wird sitting (sitzen), swim wird swimming (schwimmen), stop wird stopping. Nach x wird nie verdoppelt: fix wird fixing (reparieren). Im britischen Englisch verdoppelt man auch das l in travel, travelling (reisen); im amerikanischen Englisch schreibt man traveling. Aus ie wird y: lie wird lying (liegen), die wird dying (sterben).",
 					"Für die Frage stellst du am, is oder are vor das Subjekt, ein do brauchst du nicht: Are you listening? (Hörst du zu?), Is it raining? (Regnet es?), What are you doing? (Was machst du gerade?). Kurzantworten: Yes, I am. No, it isn't. Die Verneinung bildest du mit not nach be: I'm not working (ich arbeite gerade nicht), he isn't working (er arbeitet gerade nicht), they aren't coming (sie kommen nicht). Do you working? und I don't working sind falsch."
 				],
 				"examples": [
@@ -1333,7 +1333,7 @@
 					"Im Deutschen ändert sich das Adjektiv je nach Geschlecht, Zahl und Fall: ein großes Haus, ein großer Hund, große Häuser, in einem großen Haus. Im Englischen bleibt es immer gleich: a big house (ein großes Haus), a big dog (ein großer Hund), big houses (große Häuser), in a big house (in einem großen Haus). Es gibt keine Endungen wie -e, -er, -es oder -en, und auch im Plural bekommt das Adjektiv kein -s: new shoes (neue Schuhe), nicht news shoes. Das ist eine echte Erleichterung; du musst nur daran denken, keine Endungen aus dem Deutschen mitzunehmen.",
 					"Das Adjektiv steht entweder direkt vor dem Nomen, an old car (ein altes Auto), oder nach einer Form von be: The car is old (das Auto ist alt). Hinter das Nomen stellst du es nicht; a car old ist falsch. Mehrere Adjektive stehen nebeneinander vor dem Nomen: She's got long dark hair (sie hat lange dunkle Haare). Beachte dabei, dass hair (Haar, Haare) im Englischen ein Singular ist.",
 					"Mit very (sehr) und really (wirklich, echt) verstärkst du ein Adjektiv: a very good film (ein sehr guter Film), It's really cold today (heute ist es echt kalt). Really klingt etwas lockerer als very. Much (viel) passt hier nicht; much good oder much cold sind falsch.",
-					"Ein Adjektiv steht im Englischen nicht allein anstelle eines Nomens. Wo du auf Deutsch sagst ich nehme das rote, brauchst du im Englischen das Wort one (eins, eines): I'll take the red one, I prefer the red one (ich nehme lieber das rote). Mehr zu one lernst du in einer späteren Lektion."
+					"Ein Adjektiv steht im Englischen nicht allein anstelle eines Nomens. Wo du auf Deutsch sagst ich nehme das rote, brauchst du im Englischen das Wort one (eins, eines): I'll take the red one, I prefer the red one (das rote gefällt mir besser). Mehr zu one lernst du in einer späteren Lektion."
 				],
 				"examples": [
 					{
@@ -1458,7 +1458,7 @@
 					{
 						"id": "a1-adjectives-8",
 						"text": "I don't like the blue shirt. I prefer the red one.",
-						"translation": "Das blaue Hemd gefällt mir nicht. Ich nehme lieber das rote.",
+						"translation": "Das blaue Hemd gefällt mir nicht. Das rote gefällt mir besser.",
 						"focus": "one",
 						"distractors": [
 							"this",
@@ -1497,10 +1497,10 @@
 					"under, next to, between, behind, in front of, opposite, near"
 				],
 				"body": [
-					"In (in) verwendest du für etwas, das sich innerhalb von etwas befindet: in the box (in der Schachtel), in the kitchen (in der Küche), in London, in Germany, in the car (im Auto). On (auf, an) steht für eine Fläche, auch für eine senkrechte: on the table (auf dem Tisch), on the floor (auf dem Boden), on the wall (an der Wand). Achtung: Das deutsche an der Wand heißt on the wall, nicht at the wall. Bei Bus, Zug und Flugzeug sagt man ebenfalls on: on the bus (im Bus), on the train (im Zug), on the plane (im Flugzeug). Im Auto und im Taxi bleibt es bei in: in the car, in a taxi. Deutschsprachige sagen hier gern in the bus; richtig ist on the bus.",
+					"In (in) verwendest du für etwas, das sich innerhalb von etwas befindet: in the box (in der Schachtel), in the kitchen (in der Küche), in London, in Germany, in the car (im Auto). On (auf, an) steht für eine Fläche, auch für eine senkrechte: on the table (auf dem Tisch), on the floor (auf dem Boden), on the wall (an der Wand). Achtung: Was an der Wand hängt, ist on the wall, nicht at the wall. Bei Bus, Zug und Flugzeug sagt man ebenfalls on: on the bus (im Bus), on the train (im Zug), on the plane (im Flugzeug). Im Auto und im Taxi bleibt es bei in: in the car, in a taxi. Deutschsprachige sagen hier gern in the bus; richtig ist on the bus.",
 					"At (an, bei, in) steht für einen Punkt oder für einen Ort, an dem man etwas tut: at the door (an der Tür), at the bus stop (an der Bushaltestelle), at a party (auf einer Party). Ohne Artikel stehen at home (zu Hause), at work (bei der Arbeit, auf der Arbeit) und at school (in der Schule): She's at work (sie ist auf der Arbeit). In home, at the work oder on work sind falsch.",
 					"Weitere Präpositionen des Ortes: under (unter), next to (neben), between (zwischen), behind (hinter), in front of (vor), opposite (gegenüber) und near (in der Nähe von). Das deutsche vor heißt beim Ort in front of, nicht before: Let's meet in front of the station (treffen wir uns vor dem Bahnhof). Nach opposite und near steht kein of: The bank is opposite the post office (die Bank ist gegenüber der Post), We live near York (wir wohnen in der Nähe von York). Next to braucht dagegen immer to: next to the window (neben dem Fenster).",
-					"Im britischen Englisch stehen einige Ausdrücke ohne the: in hospital (im Krankenhaus, als Patient), in bed (im Bett), at school, at work, at home. My grandmother is in hospital heißt also, dass deine Großmutter dort Patientin ist. Im amerikanischen Englisch sagt man in the hospital."
+					"Einige feste Ausdrücke stehen ohne the: in bed (im Bett), at school, at work, at home und im britischen Englisch auch in hospital (im Krankenhaus, als Patient). My grandmother is in hospital heißt also, dass deine Großmutter dort Patientin ist. Im amerikanischen Englisch sagt man in the hospital."
 				],
 				"examples": [
 					{

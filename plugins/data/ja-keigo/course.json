@@ -1641,7 +1641,7 @@
         },
         {
          "body": {
-          "en": "It is also overused. When no one gives permission, a plain humble form is better: 私は田中と申します, not 私は田中と申させていただきます.\n\nWatch the form. A godan verb makes its causative with the あ-stem + せる: 読む → 読ませる → 読ませていただく, 休む → 休ませていただく. Only ichidan verbs and する take させる: 食べさせていただく, 説明させていただく. Adding さ to a godan verb (読まさせていただく, 休まさせていただく) is a common mistake called さ入れ言葉."
+          "en": "It is also overused. When no one gives permission, a plain humble form is better: 私は田中と申します, not 私は田中と申させていただきます.\n\nWatch the form. A godan verb makes its causative with the あ-stem + せる: 読む → 読ませる → 読ませていただく, 休む → 休ませていただく. Only ichidan verbs, する and 来る (来させる) take させる: 食べさせていただく, 説明させていただく. Adding さ to a godan verb (読まさせていただく, 休まさせていただく) is a common mistake called さ入れ言葉."
          },
          "examples": [
           {
@@ -4071,5 +4071,13 @@
     }
    ]
   }
- ]
+ ],
+ "grammarLanguages": {
+  "ja-grammar": {
+   "de": "ja-grammar-de",
+   "hr": "ja-grammar-hr",
+   "zh": "ja-grammar-zh",
+   "ko": "ja-grammar-ko"
+  }
+ }
 }

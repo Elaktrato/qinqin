@@ -1,0 +1,1058 @@
+[
+	{
+		"id": "b2-match-texts-0001",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Touch-typing in four weeks\nStop looking at the keyboard and double your speed. Online, Tuesday and Thursday mornings, 7–7.45 am, so you're finished before work. Practice exercises between classes take about 15 minutes a day. £60. You'll need a laptop or desktop computer – tablets are not suitable.",
+			"Creative writing: short stories\nWrite, share and improve your own stories in a supportive group led by the novelist Aoife Brennan. Monday evenings, 7–9 pm, at Exeter Central Library, ten weeks from 12 January. £120, or £80 if you are unemployed or a full-time student.",
+			"Dry-stone walling for beginners\nLearn the traditional skill of building walls without any cement on a working farm on Dartmoor. Saturday 7 February, 9 am–4 pm. Bring gloves, strong boots and a packed lunch. £75. A minibus leaves Exeter St Davids station at 8 am.",
+			"Modern calligraphy\nLearn to write beautiful letters with a brush pen – perfect for greetings cards, wedding invitations and menus. One-day workshop, Sunday 22 February, 10 am–4 pm, The Paper Shed, Topsham. £65 including a starter kit you keep. Lunch is not provided.",
+			"Bookkeeping for small businesses\nRunning a market stall, a café or your own online shop? Learn to record income and costs, keep receipts in order and get ready for your tax return. Thursday evenings, 6–8 pm, for five weeks, Exeter Business Hub. £95. Bring a laptop with a spreadsheet program.",
+			"Upholstery weekend – armchairs\nAlready re-covered a simple seat? Spend Saturday 14 and Sunday 15 March learning to strip and rebuild a complete armchair, 9.30 am–5 pm both days. Bring your own armchair. £240, Exeter Craft Workshop. Previous upholstery experience is essential.",
+			"Upholstery for beginners\nGive a tired dining chair a new seat and cover. Wednesdays, 6.30–9 pm, for eight weeks, at the Exeter Craft Workshop. Bring one small wooden chair of your own; fabric and tools are provided. £185, materials included. Maximum eight students."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0001-1",
+				"stem": "Nkechi has never repaired any furniture, but she'd like to learn how to put new padding and material on an old kitchen chair. She is at work until 5 pm every weekday.",
+				"answer": 6,
+				"explanation": {
+					"en": "“Upholstery for beginners” is for people with no experience, meets on Wednesday evenings and works on a small wooden chair. The armchair weekend needs previous experience.",
+					"de": "„Upholstery for beginners“ ist für Menschen ohne Erfahrung, findet mittwochabends statt und man arbeitet an einem kleinen Holzstuhl. Das Sessel-Wochenende setzt Erfahrung voraus.",
+					"hr": "„Upholstery for beginners“ namijenjen je ljudima bez iskustva, održava se srijedom navečer i radi se na maloj drvenoj stolici. Vikend-tečaj za fotelje traži prethodno iskustvo."
+				}
+			},
+			{
+				"id": "b2-match-texts-0001-2",
+				"stem": "Lorcan wants to get faster at writing emails on his computer without having to look down at his fingers. His working day starts at 8.30 am.",
+				"answer": 0,
+				"explanation": {
+					"en": "“Touch-typing in four weeks” teaches you to type fast without looking at the keyboard, and the classes end at 7.45 am, before work.",
+					"de": "„Touch-typing in four weeks“ bringt bei, schnell zu tippen, ohne auf die Tastatur zu schauen, und der Kurs endet um 7.45 Uhr, also vor der Arbeit.",
+					"hr": "„Touch-typing in four weeks“ uči brzo tipkati bez gledanja u tipkovnicu, a nastava završava u 7.45, prije posla."
+				}
+			},
+			{
+				"id": "b2-match-texts-0001-3",
+				"stem": "Rohan doesn't drive, but he'd like to spend a Saturday in the countryside learning how farmers in the past built field boundaries with nothing to hold them together.",
+				"answer": 2,
+				"explanation": {
+					"en": "“Dry-stone walling for beginners” is on a Saturday, teaches how to build walls without cement and has a minibus from the station.",
+					"de": "„Dry-stone walling for beginners“ findet an einem Samstag statt, zeigt, wie man Mauern ohne Zement baut, und ein Kleinbus fährt vom Bahnhof ab.",
+					"hr": "„Dry-stone walling for beginners“ održava se u subotu, uči kako se grade zidovi bez cementa, a od kolodvora vozi minibus."
+				}
+			},
+			{
+				"id": "b2-match-texts-0001-4",
+				"stem": "Gwen sells hand-made candles online and at craft fairs, and she wants to understand how to keep proper financial records for the tax office.",
+				"answer": 4,
+				"explanation": {
+					"en": "“Bookkeeping for small businesses” teaches people who sell things how to record income and costs and prepare for a tax return.",
+					"de": "„Bookkeeping for small businesses“ zeigt Menschen, die etwas verkaufen, wie man Einnahmen und Kosten festhält und die Steuererklärung vorbereitet.",
+					"hr": "„Bookkeeping for small businesses“ uči ljude koji nešto prodaju kako bilježiti prihode i troškove i pripremiti poreznu prijavu."
+				}
+			},
+			{
+				"id": "b2-match-texts-0001-5",
+				"stem": "Mateusz is a full-time student who would love to get other people's opinions on the fiction he writes, but he hasn't got much money to spend on a course.",
+				"answer": 1,
+				"explanation": {
+					"en": "“Creative writing: short stories” lets you share your stories in a group, and full-time students pay only £80.",
+					"de": "Bei „Creative writing: short stories“ teilt man seine Geschichten in einer Gruppe, und Vollzeitstudierende zahlen nur 80 Pfund.",
+					"hr": "Na tečaju „Creative writing: short stories“ svoje priče dijeliš u grupi, a redoviti studenti plaćaju samo 80 funti."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0002",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Accessible one-bedroom flat, Cherry Hinton\nGround floor, step-free entrance, wide doorways and a walk-in shower. Private parking space right next to the front door. Unfurnished. £1,150 pcm plus bills. Available from 15 March. Long-term tenants preferred.",
+			"Top-floor flat, Chesterton\nTwo bedrooms, furnished, with views over the river. No lift – four flights of stairs. £1,300 pcm including water and internet. Bike store in the basement. Sorry, no pets. Available immediately for a six- or twelve-month let.",
+			"Studio above the bakery, Newnham\nOne large room with a kitchen area and a shower room, up a narrow staircase. Electricity, heating and internet are included in the rent of £950 pcm. Suits one person; no couples or pets. The bakery downstairs opens at 5 am, so mornings can be noisy.",
+			"Room in a house share, Romsey\nDouble room in a friendly house of four postgraduate students. Shared kitchen and two bathrooms. £720 pcm, bills included. A six-month contract is possible. We'd like another research student, ideally someone who enjoys a weekly house dinner on Sundays.",
+			"Garden flat, Mill Road\nTwo bedrooms, ground floor, with a small walled garden. Pets considered. Unfurnished. £1,450 per calendar month plus bills. Three steps up to the front door; on-street parking with a permit only. Available from 1 April. References from a previous landlord required.",
+			"Two bedrooms plus study, Eddington\nModern second-floor flat with a lift, a balcony and a separate small study with a built-in desk. Furnished. Underground parking available for £80 a month extra. £1,750 pcm plus bills. Available from 1 May.",
+			"Short let while we're abroad\nOur furnished three-bedroom house in Trumpington is free from 1 September to 28 February. Garden, a drive with room for two cars, and a short walk to the hospital. £2,000 per month, all bills included. Non-smokers only, please."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0002-1",
+				"stem": "Siobhan and her husband are moving from Galway with their two spaniels. They need two bedrooms and are bringing all their own furniture.",
+				"answer": 4,
+				"explanation": {
+					"en": "The “Garden flat, Mill Road” has two bedrooms, is unfurnished and considers pets. The Chesterton flat is furnished and doesn't accept pets.",
+					"de": "Die „Garden flat, Mill Road“ hat zwei Schlafzimmer, ist unmöbliert und Haustiere sind möglich. Die Wohnung in Chesterton ist möbliert und nimmt keine Haustiere.",
+					"hr": "„Garden flat, Mill Road“ ima dvije spavaće sobe, nenamješten je i kućni ljubimci dolaze u obzir. Stan u Chestertonu je namješten i ne prima ljubimce."
+				}
+			},
+			{
+				"id": "b2-match-texts-0002-2",
+				"stem": "Dr Adeyemi is coming to Cambridge to work at the hospital from September until the end of February. Her husband and three children are coming too, and the family has two cars.",
+				"answer": 6,
+				"explanation": {
+					"en": "The “Short let while we're abroad” is a three-bedroom house near the hospital, free from 1 September to 28 February, with room for two cars.",
+					"de": "Das Haus bei „Short let while we're abroad“ hat drei Schlafzimmer, liegt nahe beim Krankenhaus, ist vom 1. September bis 28. Februar frei und hat Platz für zwei Autos.",
+					"hr": "Kuća iz oglasa „Short let while we're abroad“ ima tri spavaće sobe, blizu je bolnice, slobodna je od 1. rujna do 28. veljače i ima mjesta za dva automobila."
+				}
+			},
+			{
+				"id": "b2-match-texts-0002-3",
+				"stem": "Kamal uses a wheelchair and drives an adapted car. He is looking for a home for himself only, without a single step, where he can park close to the door.",
+				"answer": 0,
+				"explanation": {
+					"en": "The “Accessible one-bedroom flat” has a step-free entrance, wide doors and a parking space next to the front door. The garden flat has three steps.",
+					"de": "Die „Accessible one-bedroom flat“ hat einen stufenlosen Eingang, breite Türen und einen Parkplatz direkt an der Haustür. Die Gartenwohnung hat drei Stufen.",
+					"hr": "„Accessible one-bedroom flat“ ima ulaz bez stepenica, široka vrata i parkirno mjesto uz ulazna vrata. Stan s vrtom ima tri stepenice."
+				}
+			},
+			{
+				"id": "b2-match-texts-0002-4",
+				"stem": "Ifeoma is doing a PhD and would like to live with other people at a similar stage of their studies. She can't sign up for more than half a year.",
+				"answer": 3,
+				"explanation": {
+					"en": "The “Room in a house share” is in a house of postgraduate students who want another research student, and a six-month contract is possible.",
+					"de": "Das „Room in a house share“ liegt in einem Haus mit Masterstudierenden und Promovierenden, die eine weitere Doktorandin suchen, und ein Vertrag über sechs Monate ist möglich.",
+					"hr": "„Room in a house share“ nalazi se u kući poslijediplomskih studenata koji traže još jednog istraživača, a moguć je ugovor na šest mjeseci."
+				}
+			},
+			{
+				"id": "b2-match-texts-0002-5",
+				"stem": "Leopold and Elena both work from home and need a separate room to work in, as well as a bedroom for themselves and one for visiting family. They want to move in at the beginning of May.",
+				"answer": 5,
+				"explanation": {
+					"en": "“Two bedrooms plus study” has two bedrooms and a separate study and is free from 1 May. The other two-bedroom flats have no extra room for working.",
+					"de": "„Two bedrooms plus study“ hat zwei Schlafzimmer und ein eigenes Arbeitszimmer und ist ab 1. Mai frei. Die anderen Wohnungen mit zwei Schlafzimmern haben keinen zusätzlichen Arbeitsraum.",
+					"hr": "„Two bedrooms plus study“ ima dvije spavaće sobe i zasebnu radnu sobu te je slobodan od 1. svibnja. Ostali stanovi s dvije spavaće sobe nemaju dodatnu sobu za rad."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0003",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Pottery wheel, electric\nSmall table-top model, ideal for a beginner working at home. Comes with a splash tray and a set of shaping tools. A bag of clay is included. £140. Collection only, from Alvaston, on weekday evenings. Phone Tunde: 07700 900604.",
+			"Inflatable two-person canoe\nUsed on three summer holidays, no leaks. Comes with two paddles, a pump and a carry bag that fits in a car boot. £180. Collect from Darley Abbey, or I can deliver anywhere within ten miles of Derby for £15. Call Desmond after 6 pm: 07700 900562.",
+			"Golf clubs – left-handed\nComplete beginner's set: driver, irons, putter and bag. Used for one season before I realised golf isn't for me! £120 or nearest offer. Collect from Spondon, or I can bring them to Derby city centre on any weekday. Call Ruksana: 07700 900845.",
+			"Cot bed with mattress\nTurns from a baby's cot into a small bed for a child up to about six. Solid pine; the mattress has been used by one child only. £90. Must be collected this weekend, as we're moving house on Monday. Ask for Łukasz at 9 Ashbourne Road, Derby.",
+			"Golf clubs – right-handed\nGood-quality set, ideal for a junior player aged 10–14, with a light stand bag. Hardly used, as my son now prefers tennis. £85. Collection only, from Littleover, at weekends. Message Clive: 07700 900237.",
+			"Wedding dress, size 12\nIvory, with long lace sleeves, worn once and professionally cleaned. It cost £1,100 new; I'm asking £350. You're welcome to try it on at my home in Mickleover – please arrange a time first. Alterations are not included. Message Harpreet: 07700 900379.",
+			"Height-adjustable desk\nElectric – goes from sitting to standing height at the touch of a button. 140 × 70 cm, white top, small scratch on one corner. £150. Collection only, from a second-floor flat in Allestree with no lift, so bring someone to help you carry it. Text Bronwen: 07700 900418."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0003-1",
+				"stem": "Maryam writes with her left hand and would like to take up a new outdoor sport. She can only pick things up in town during the week.",
+				"answer": 2,
+				"explanation": {
+					"en": "The “Golf clubs – left-handed” are for a left-handed beginner, and the seller can bring them to the city centre on a weekday. The other set is right-handed.",
+					"de": "Die „Golf clubs – left-handed“ sind für Linkshänder, und die Verkäuferin bringt sie an einem Werktag in die Innenstadt. Das andere Set ist für Rechtshänder.",
+					"hr": "„Golf clubs – left-handed“ namijenjene su ljevacima, a prodavačica ih može donijeti u centar grada radnim danom. Drugi komplet je za dešnjake."
+				}
+			},
+			{
+				"id": "b2-match-texts-0003-2",
+				"stem": "Oluwaseun is getting married in the spring and would like something beautiful to wear on the day without paying the full shop price.",
+				"answer": 5,
+				"explanation": {
+					"en": "The “Wedding dress” cost £1,100 new but is offered for £350.",
+					"de": "Das „Wedding dress“ hat neu 1.100 Pfund gekostet und wird für 350 Pfund angeboten.",
+					"hr": "„Wedding dress“ je nova stajala 1.100 funti, a sada se prodaje za 350 funti."
+				}
+			},
+			{
+				"id": "b2-match-texts-0003-3",
+				"stem": "Rhys gets back pain from sitting all day in his home office and wants to be able to work on his feet some of the time. His brother has offered to drive over and help him with anything heavy.",
+				"answer": 6,
+				"explanation": {
+					"en": "The “Height-adjustable desk” goes up to standing height, and Rhys has someone to help him carry it down the stairs.",
+					"de": "Der „Height-adjustable desk“ lässt sich auf Stehhöhe stellen, und Rhys hat jemanden, der ihm hilft, ihn die Treppe hinunterzutragen.",
+					"hr": "„Height-adjustable desk“ može se podići na visinu za rad stojeći, a Rhys ima nekoga tko će mu pomoći da ga snese niz stepenice."
+				}
+			},
+			{
+				"id": "b2-match-texts-0003-4",
+				"stem": "Folake and her husband live in Derby and want to explore lakes and rivers on their summer holiday, but they haven't got a car to collect anything.",
+				"answer": 1,
+				"explanation": {
+					"en": "The “Inflatable two-person canoe” can be delivered within ten miles of Derby, so the couple don't need a car.",
+					"de": "Das „Inflatable two-person canoe“ wird im Umkreis von zehn Meilen um Derby geliefert, das Paar braucht also kein Auto.",
+					"hr": "„Inflatable two-person canoe“ može se dostaviti do deset milja od Derbyja, pa paru ne treba automobil."
+				}
+			},
+			{
+				"id": "b2-match-texts-0003-5",
+				"stem": "Jasmine's first baby is due in June, and she wants something for him to sleep in that will still be useful when he's a toddler. She's free to collect things on Saturday.",
+				"answer": 3,
+				"explanation": {
+					"en": "The “Cot bed with mattress” turns into a child's bed later and must be collected this weekend, which suits Jasmine.",
+					"de": "Das „Cot bed with mattress“ wird später zum Kinderbett und muss an diesem Wochenende abgeholt werden, was für Jasmine passt.",
+					"hr": "„Cot bed with mattress“ kasnije postaje dječji krevet i treba ga preuzeti ovaj vikend, što Jasmine odgovara."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0004",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"The Night Owl\nAfter the theatre or a late shift? Our kitchen stays open until 1 am from Thursday to Saturday, serving burgers, salads and small plates. On other nights we close at 11 pm. No bookings – just walk in. The Curve theatre is two minutes away.",
+			"Sakura House – Japanese\nSushi, ramen and an eight-course tasting menu (Friday and Saturday evenings, £65). Open Tuesday to Sunday, 5.30–10 pm. Our private dining room seats 16 and can be booked on any of these evenings. Please tell us about allergies when you book, as our sauces may contain nuts and sesame.",
+			"Garden Terrace at the Granby\nEat outdoors under heated umbrellas, with views over the park. Dogs are allowed on the terrace from April to September; inside, assistance dogs only. Open daily, 11 am–10 pm. Afternoon tea served 2–5 pm.",
+			"The Clocktower Kitchen\nAt lunchtime we know you're busy: our two-course business menu (£17.50) is on your table within 15 minutes, and you'll be out in under an hour. Quiet booths available. Lunch Monday to Friday, 12–2.30 pm; dinner Thursday to Saturday only, 6–9.30 pm.",
+			"The Fox and Lantern\nTraditional pub food by the canal. Well-behaved dogs are very welcome in our bar and dining room all year round, and there's a bowl of water by the fire. Kitchen open 12–9 pm daily. Sunday roasts from £15.",
+			"Olu's Table – West African\nJollof rice, pepper soup and grilled fish from family recipes. Everything is cooked from scratch in a completely nut-free kitchen – even our desserts. Open Wednesday to Sunday, 5–10 pm. Tables for up to eight; sorry, we can't take larger groups.",
+			"Little Lisbon\nPortuguese grills and seafood. Our kitchen uses nuts, so we're sorry we can't promise that any dish is free of them. Open every day, 12–10 pm. Groups of up to 20 can eat in the main restaurant on any day, with a set menu at £28 a head."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0004-1",
+				"stem": "Dariusz wants to take a client out for a meal on a Tuesday, but they only have a short break in the middle of the day and need to be able to talk without too much noise around them.",
+				"answer": 3,
+				"explanation": {
+					"en": "“The Clocktower Kitchen” has a quick weekday lunch menu, finished in under an hour, and quiet booths.",
+					"de": "„The Clocktower Kitchen“ hat werktags ein schnelles Mittagsmenü, das in weniger als einer Stunde vorbei ist, und ruhige Nischen.",
+					"hr": "„The Clocktower Kitchen“ radnim danom nudi brzi ručak koji je gotov za manje od sat vremena, a ima i mirne separee."
+				}
+			},
+			{
+				"id": "b2-match-texts-0004-2",
+				"stem": "Leila's son reacts badly to peanuts and almonds, and she'd love to take him out for dinner somewhere with no risk at all.",
+				"answer": 5,
+				"explanation": {
+					"en": "“Olu's Table” has a completely nut-free kitchen. “Little Lisbon” and “Sakura House” say their food may contain nuts.",
+					"de": "„Olu's Table“ hat eine komplett nussfreie Küche. „Little Lisbon“ und „Sakura House“ sagen, dass ihr Essen Nüsse enthalten kann.",
+					"hr": "„Olu's Table“ ima kuhinju potpuno bez orašastih plodova. „Little Lisbon“ i „Sakura House“ kažu da njihova hrana može sadržavati orašaste plodove."
+				}
+			},
+			{
+				"id": "b2-match-texts-0004-3",
+				"stem": "Nasreen and Ollie are going to see a play that finishes at 10.45 pm on a Friday, and they'd like a hot meal afterwards.",
+				"answer": 0,
+				"explanation": {
+					"en": "“The Night Owl” serves food until 1 am on Fridays and is next to the theatre. Sakura House and the Granby close at 10 pm, the Clocktower Kitchen at 9.30 pm.",
+					"de": "„The Night Owl“ hat freitags bis 1 Uhr nachts Küche und liegt neben dem Theater. Sakura House und das Granby schließen um 22 Uhr, die Clocktower Kitchen um 21.30 Uhr.",
+					"hr": "„The Night Owl“ petkom poslužuje hranu do 1 sat iza ponoći i nalazi se pokraj kazališta. Sakura House i Granby zatvaraju u 22 sata, a Clocktower Kitchen u 21.30."
+				}
+			},
+			{
+				"id": "b2-match-texts-0004-4",
+				"stem": "Gareth would like to have Sunday lunch indoors with his spaniel in January.",
+				"answer": 4,
+				"explanation": {
+					"en": "“The Fox and Lantern” welcomes dogs in the dining room all year round and serves Sunday roasts. The Granby only allows dogs outside from April to September.",
+					"de": "„The Fox and Lantern“ erlaubt Hunde das ganze Jahr im Speiseraum und bietet sonntags Braten an. Im Granby dürfen Hunde nur von April bis September draußen sitzen.",
+					"hr": "„The Fox and Lantern“ prima pse u blagovaonicu tijekom cijele godine i nedjeljom poslužuje pečenje. Granby dopušta pse samo vani, od travnja do rujna."
+				}
+			},
+			{
+				"id": "b2-match-texts-0004-5",
+				"stem": "Mei Ling's team of fifteen colleagues want to have dinner together on a Sunday evening in a room just for them.",
+				"answer": 1,
+				"explanation": {
+					"en": "“Sakura House” has a private dining room for 16 that can be booked every evening except Monday. “Little Lisbon” takes large groups, but only in the main restaurant.",
+					"de": "„Sakura House“ hat einen separaten Raum für 16 Personen, der an jedem Abend außer montags gebucht werden kann. „Little Lisbon“ nimmt große Gruppen, aber nur im normalen Restaurant.",
+					"hr": "„Sakura House“ ima zasebnu blagovaonicu za 16 osoba koja se može rezervirati svake večeri osim ponedjeljka. „Little Lisbon“ prima velike grupe, ali samo u glavnom dijelu restorana."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0005",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Itchen Sea Kayakers\nOpen-water trips along the coast every Sunday, all year round. Members must hold at least a two-star paddling certificate and own a sea kayak. New members who meet these requirements can join a trial trip for £5.",
+			"Hampshire Orienteers\nFind your way round woods and parks using a map and compass – walk it or run it, it's up to you. Events every other Sunday; families with children over eight are welcome. Map and compass lent free for your first three events. £4 per adult.",
+			"Saints Fencing Academy\nTry the Olympic sport of sword fighting – safely! Juniors aged 9–15 train on Tuesdays at 5 pm; adults on Thursdays at 7.30 pm. All equipment is provided for the first six weeks. Taster session £8.",
+			"Solent Dragon Boat Club\nPaddle as one of a crew of 20 in a long, colourful boat. Complete beginners are welcome – we'll teach you everything. Sessions on Saturday mornings, 9–11 am, at Woolston. You must be able to swim 50 metres. Membership £15 a month.",
+			"Bitterne Bridge Club\nThe card game for curious minds. Free beginners' lessons on Monday afternoons, 2–4 pm, followed by a friendly game. No partner? We'll find you one. Tea and cake included. Members play in competitions on Thursday evenings.",
+			"Adult Brick Builders\nLove building with plastic bricks but feel too old to admit it? Bring your own pieces or use our huge shared collection. We meet on the first Friday of the month, 7–10 pm, at Portswood Library. Over-18s only. Free.",
+			"Southampton Roller Derby\nA fast, full-contact team sport on skates for women and non-binary adults over 18. Our course for new skaters starts on Wednesday 4 March, 7.30–9.30 pm, for ten weeks. Skates and protective kit can be hired for the first month."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0005-1",
+				"stem": "Hector has just retired and wants to learn a game played with cards that keeps his brain active. He's free most afternoons.",
+				"answer": 4,
+				"explanation": {
+					"en": "“Bitterne Bridge Club” gives free lessons for beginners on Monday afternoons.",
+					"de": "Der „Bitterne Bridge Club“ bietet montagnachmittags kostenlosen Unterricht für Anfänger an.",
+					"hr": "„Bitterne Bridge Club“ nudi besplatne satove za početnike ponedjeljkom poslijepodne."
+				}
+			},
+			{
+				"id": "b2-match-texts-0005-2",
+				"stem": "Niamh has never been in a boat, but she's a strong swimmer and would like to try a water sport as part of a big team at the weekend.",
+				"answer": 3,
+				"explanation": {
+					"en": "“Solent Dragon Boat Club” welcomes complete beginners in crews of 20 on Saturdays. The kayak club needs a certificate and your own kayak.",
+					"de": "Der „Solent Dragon Boat Club“ nimmt samstags völlige Anfänger in Mannschaften von 20 Personen auf. Der Kajakclub verlangt ein Zertifikat und ein eigenes Kajak.",
+					"hr": "„Solent Dragon Boat Club“ subotom prima potpune početnike u posade od 20 ljudi. Klub kajakaša traži potvrdu i vlastiti kajak."
+				}
+			},
+			{
+				"id": "b2-match-texts-0005-3",
+				"stem": "Ewan's daughter is eleven and fell in love with the sport she saw in a film about the Three Musketeers. She'd like to try it after school, without buying any kit yet.",
+				"answer": 2,
+				"explanation": {
+					"en": "“Saints Fencing Academy” has a junior group for ages 9–15 on Tuesday afternoons and lends all equipment for the first six weeks.",
+					"de": "Die „Saints Fencing Academy“ hat dienstagnachmittags eine Gruppe für 9- bis 15-Jährige und stellt in den ersten sechs Wochen die ganze Ausrüstung.",
+					"hr": "„Saints Fencing Academy“ utorkom poslijepodne ima grupu za djecu od 9 do 15 godina i prvih šest tjedana posuđuje svu opremu."
+				}
+			},
+			{
+				"id": "b2-match-texts-0005-4",
+				"stem": "Zara and her sons, who are nine and twelve, love being outdoors and would like a weekend activity that teaches them how to find their way through the countryside without a phone.",
+				"answer": 1,
+				"explanation": {
+					"en": "“Hampshire Orienteers” teaches you to find your way with a map and compass, on Sundays, and children over eight are welcome.",
+					"de": "Bei den „Hampshire Orienteers“ lernt man sonntags, sich mit Karte und Kompass zurechtzufinden, und Kinder über acht sind willkommen.",
+					"hr": "„Hampshire Orienteers“ nedjeljom uči kako se snalaziti pomoću karte i kompasa, a djeca starija od osam godina su dobrodošla."
+				}
+			},
+			{
+				"id": "b2-match-texts-0005-5",
+				"stem": "Chidinma is 30 and has always wanted to try a tough team sport on wheels. She doesn't own any equipment.",
+				"answer": 6,
+				"explanation": {
+					"en": "“Southampton Roller Derby” is a team sport on skates for women over 18, and the kit can be hired at first.",
+					"de": "„Southampton Roller Derby“ ist ein Mannschaftssport auf Rollschuhen für Frauen über 18, und die Ausrüstung kann man anfangs leihen.",
+					"hr": "„Southampton Roller Derby“ ekipni je sport na koturaljkama za žene starije od 18 godina, a opremu je u početku moguće unajmiti."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0006",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Little Voices Speech Clinic\nDoes your child find some sounds difficult, or speak much less than other children of the same age? Our speech and language therapists see children from 2 to 11. You'll need a referral from your GP or health visitor. Mondays and Fridays, 9 am–4 pm.",
+			"Dental hygienist – no referral needed\nA thorough clean, advice on bleeding gums and tips for keeping your teeth healthy. Book directly online; you don't have to see a dentist first. 30 minutes, £55. Monday to Friday, 7.30 am–6 pm. Uphill Dental Practice.",
+			"Pharmacy delivery service\nCan't get out to collect your medicine? We'll bring repeat prescriptions to your door free of charge anywhere in the city of Lincoln, Monday to Saturday. Register by phone on 01522 496 230 or at the counter. Deliveries outside the city cost £3.",
+			"Lincoln Allergy Service\nTests for food, pollen and pet allergies for adults and children over five. You'll need to stop taking antihistamine tablets five days before your visit. Clinic on Wednesdays, 10 am–3 pm. Referral from your GP required.",
+			"Clearline Orthodontics\nStraighter teeth at any age, with almost invisible braces. Free first consultation. Evening appointments until 8 pm on Tuesdays and Thursdays. Adult treatment is private only, from £2,400; NHS treatment is for under-18s. 14 Steep Hill, Lincoln.",
+			"Skin Check Clinic\nWorried about a mole that has changed shape or colour? Same-week appointments with a skin specialist. £95 for a full check, with results explained on the day. Saturday mornings only, 8.30 am–12.30 pm. Brayford Medical Centre.",
+			"Osteopath – Uphill Clinic\nGentle hands-on treatment for neck and shoulder pain caused by desk work or long hours of driving. Evening appointments Monday to Thursday until 9 pm. First visit 50 minutes, £60. No referral needed."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0006-1",
+				"stem": "Fiona is 34 and has always been unhappy with her crooked smile. She works in a shop all day and can only come in the evening.",
+				"answer": 4,
+				"explanation": {
+					"en": "“Clearline Orthodontics” straightens teeth for adults too and has evening appointments until 8 pm.",
+					"de": "„Clearline Orthodontics“ richtet auch bei Erwachsenen die Zähne und hat Abendtermine bis 20 Uhr.",
+					"hr": "„Clearline Orthodontics“ ispravlja zube i odraslima te ima večernje termine do 20 sati."
+				}
+			},
+			{
+				"id": "b2-match-texts-0006-2",
+				"stem": "Bilal's three-year-old son can only say a few words, and their family doctor has suggested getting professional help.",
+				"answer": 0,
+				"explanation": {
+					"en": "“Little Voices Speech Clinic” helps children aged 2 to 11 who speak less than others, after a referral from the GP.",
+					"de": "„Little Voices Speech Clinic“ hilft Kindern von 2 bis 11, die weniger sprechen als andere, nach einer Überweisung vom Hausarzt.",
+					"hr": "„Little Voices Speech Clinic“ pomaže djeci od 2 do 11 godina koja govore manje od druge djece, uz uputnicu obiteljskog liječnika."
+				}
+			},
+			{
+				"id": "b2-match-texts-0006-3",
+				"stem": "Mrs Kowalczyk is 82 and lives in Lincoln. She has broken her ankle and can't walk to the chemist's for the tablets she takes every month.",
+				"answer": 2,
+				"explanation": {
+					"en": "The “Pharmacy delivery service” brings repeat prescriptions to people's homes in Lincoln for free.",
+					"de": "Der „Pharmacy delivery service“ bringt Dauerrezepte in Lincoln kostenlos nach Hause.",
+					"hr": "„Pharmacy delivery service“ besplatno dostavlja lijekove na ponovljeni recept na kućnu adresu u Lincolnu."
+				}
+			},
+			{
+				"id": "b2-match-texts-0006-4",
+				"stem": "Aisha has noticed that a dark spot on her arm has got bigger. She'd like it looked at soon, and weekends suit her best.",
+				"answer": 5,
+				"explanation": {
+					"en": "The “Skin Check Clinic” checks moles that have changed, gives appointments in the same week and is open on Saturday mornings.",
+					"de": "Die „Skin Check Clinic“ untersucht veränderte Muttermale, vergibt Termine in derselben Woche und hat samstagvormittags geöffnet.",
+					"hr": "„Skin Check Clinic“ pregledava madeže koji su se promijenili, daje termine u istom tjednu i radi subotom ujutro."
+				}
+			},
+			{
+				"id": "b2-match-texts-0006-5",
+				"stem": "Every time Jonah eats prawns, his lips swell up, and his doctor has agreed to send him to find out exactly what is causing it.",
+				"answer": 3,
+				"explanation": {
+					"en": "The “Lincoln Allergy Service” tests for food allergies and needs a referral from the GP, which Jonah's doctor will give.",
+					"de": "Der „Lincoln Allergy Service“ testet auf Nahrungsmittelallergien und braucht eine Überweisung vom Hausarzt, die Jonahs Arzt ihm gibt.",
+					"hr": "„Lincoln Allergy Service“ testira alergije na hranu i traži uputnicu obiteljskog liječnika, koju će Jonahov liječnik dati."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0007",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Lavender farm and distillery\nSee how lavender oil is made, walk through the purple fields and visit the farm shop. Sunday 5 July, coach from Ipswich at 9 am. £36 adults, children free. The paths are flat and suitable for wheelchairs and buggies.",
+			"Theatre trip to London\nCoach to the West End on Saturday 20 June, with an afternoon free for shopping, then seats in the stalls for a hit musical. The return coach leaves at 10.45 pm. £95 including your ticket. Over-12s only.",
+			"Seal-watching boat trip, Blakeney Point\nTwo hours on the water to see grey and common seals. Tuesday 9 June. The coach leaves Ipswich at 8 am and is back by 6 pm. £48 adults, £30 under-16s. The boats have steep steps and are not suitable for wheelchairs or buggies.",
+			"Cycling the Suffolk coast\n40 km on quiet lanes from Southwold to Aldeburgh, with a van carrying your bags. Saturday 27 June. Hire a bike for £20 or bring your own. You'll need to be reasonably fit. £40 including transport back to Ipswich.",
+			"Steam train and vineyard\nRide a heritage railway along the coast, then tour a vineyard and taste three of its wines. Sunday 28 June, coach from Ipswich at 9.30 am. £62. Over-18s only, as the tasting is part of the tour.",
+			"Cambridge colleges and punting\nA walking tour of three colleges in the morning, then an hour on the river in a punt, with a guide doing all the work. Saturday 13 June. Coach from Ipswich at 8.30 am. £55, entry fees included. Lunch is not included.",
+			"Constable Country walk\nA gentle 6 km guided walk through the landscapes that the painter John Constable made famous, ending with a cream tea at Flatford. Flat paths, suitable for older walkers. Wednesday 17 June. Minibus from Ipswich station at 10 am. £32."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0007-1",
+				"stem": "Graham and his wife love art and want an easy day out on a weekday. Because of his knees, he can't manage hills.",
+				"answer": 6,
+				"explanation": {
+					"en": "The “Constable Country walk” is on a Wednesday, follows a famous painter's landscapes and uses flat paths.",
+					"de": "Der „Constable Country walk“ ist an einem Mittwoch, führt durch die Landschaft eines berühmten Malers und verläuft auf flachen Wegen.",
+					"hr": "„Constable Country walk“ održava se u srijedu, vodi kroz krajolike poznatog slikara i ide ravnim stazama."
+				}
+			},
+			{
+				"id": "b2-match-texts-0007-2",
+				"stem": "Agnieszka is looking after her baby grandson, who goes everywhere in his buggy, and she'd love to see how a sweet-smelling plant is turned into oil.",
+				"answer": 0,
+				"explanation": {
+					"en": "The “Lavender farm and distillery” shows how lavender oil is made, and its paths are suitable for buggies. The seal boats are not.",
+					"de": "Bei „Lavender farm and distillery“ sieht man, wie Lavendelöl hergestellt wird, und die Wege sind für Kinderwagen geeignet. Die Robbenboote sind es nicht.",
+					"hr": "Na izletu „Lavender farm and distillery“ vidi se kako se proizvodi ulje lavande, a staze su prikladne za dječja kolica. Brodovi za promatranje tuljana nisu."
+				}
+			},
+			{
+				"id": "b2-match-texts-0007-3",
+				"stem": "Tariq would like to see wild sea animals up close with his daughters, who are seven and ten.",
+				"answer": 2,
+				"explanation": {
+					"en": "The “Seal-watching boat trip” takes you to see seals, and children under 16 can come at a lower price.",
+					"de": "Beim „Seal-watching boat trip“ sieht man Robben, und Kinder unter 16 fahren günstiger mit.",
+					"hr": "Na izletu „Seal-watching boat trip“ vide se tuljani, a djeca mlađa od 16 godina plaćaju manje."
+				}
+			},
+			{
+				"id": "b2-match-texts-0007-4",
+				"stem": "Rosamund wants to spend a day in the capital and see a show in the evening. She's taking her nephew, who is fourteen.",
+				"answer": 1,
+				"explanation": {
+					"en": "The “Theatre trip to London” includes a musical in the West End, and over-12s can go. The vineyard trip is only for over-18s.",
+					"de": "Der „Theatre trip to London“ enthält ein Musical im West End, und ab 12 Jahren darf man mitfahren. Der Weinbergausflug ist nur für Erwachsene über 18.",
+					"hr": "„Theatre trip to London“ uključuje mjuzikl na West Endu, a mogu ići osobe starije od 12 godina. Izlet u vinograd samo je za starije od 18."
+				}
+			},
+			{
+				"id": "b2-match-texts-0007-5",
+				"stem": "Rahul would like to visit a famous university town and see it from the water, but he doesn't want to do any of the hard work himself.",
+				"answer": 5,
+				"explanation": {
+					"en": "“Cambridge colleges and punting” includes an hour on the river with a guide who does all the work.",
+					"de": "„Cambridge colleges and punting“ enthält eine Stunde auf dem Fluss mit einem Guide, der die ganze Arbeit macht.",
+					"hr": "„Cambridge colleges and punting“ uključuje sat vremena na rijeci s vodičem koji obavlja sav posao."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0008",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Brush & Easel – art supplies\nPaints, canvases, sketchbooks and drawing pencils. Members of local art groups get 10% off. Our upstairs gallery sells work by Cheshire artists, and there's a free oil-painting demonstration every Saturday afternoon.",
+			"Off the Map – travel shop\nGuidebooks, maps, plug adaptors and lightweight luggage. We also repair broken suitcase wheels and zips, usually within 48 hours. Open Monday to Saturday, 9.30 am–5.30 pm, Foregate Street.",
+			"Leaf & Kettle – tea merchants\nOver 150 loose teas from India, China, Kenya and Japan. Not sure what you like? Book a free 20-minute tasting with our staff on Saturday mornings. Gift boxes made up while you wait. Open Monday to Saturday, 9 am–6 pm, Bridge Street.",
+			"Bump & Beyond – maternity wear\nDresses, jeans and office clothes for mums-to-be, plus nursing tops for after the baby arrives. Personal styling appointments on Thursday evenings. Open Tuesday to Saturday. Students and NHS staff get 15% off.",
+			"Tall Order – clothing\nShirts, trousers and jackets for men over 6 ft 2 in, with longer sleeves and legs as standard. Free alterations on trousers bought here. Open Wednesday to Sunday, 10 am–6 pm, Northgate Street.",
+			"The Sharp Edge – cookware\nPans, knives and baking tins for serious home cooks. Bring your old kitchen knives in and we'll sharpen them while you shop, for £3 each. Cookery demonstrations on the first Sunday of the month. Open daily, 10 am–5 pm, Eastgate Row.",
+			"Wild Roots – houseplants\nPlants for every room, from tiny cacti to tall palms. Is one of yours looking unhappy? Bring it in and our plant doctor will tell you what's wrong – free, every Wednesday, 12–2 pm. We deliver large plants within Chester for £8."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0008-1",
+				"stem": "Owen is 6 ft 5 in and is tired of shirts that end halfway up his arms.",
+				"answer": 4,
+				"explanation": {
+					"en": "“Tall Order” sells clothes for very tall men, with longer sleeves as standard.",
+					"de": "„Tall Order“ verkauft Kleidung für sehr große Männer, standardmäßig mit längeren Ärmeln.",
+					"hr": "„Tall Order“ prodaje odjeću za vrlo visoke muškarce, s duljim rukavima kao standard."
+				}
+			},
+			{
+				"id": "b2-match-texts-0008-2",
+				"stem": "Hannah's fern has turned yellow, and she can't work out why. She works part-time and has Wednesdays off.",
+				"answer": 6,
+				"explanation": {
+					"en": "At “Wild Roots” the plant doctor tells you for free what is wrong with your plant, every Wednesday.",
+					"de": "Bei „Wild Roots“ sagt einem der Pflanzendoktor jeden Mittwoch kostenlos, was mit der Pflanze nicht stimmt.",
+					"hr": "U „Wild Roots“ biljni doktor svake srijede besplatno kaže što nije u redu s tvojom biljkom."
+				}
+			},
+			{
+				"id": "b2-match-texts-0008-3",
+				"stem": "The knives in Vikram's kitchen don't cut tomatoes properly any more, but he doesn't want to buy new ones.",
+				"answer": 5,
+				"explanation": {
+					"en": "“The Sharp Edge” sharpens your old kitchen knives for £3 each while you shop.",
+					"de": "„The Sharp Edge“ schärft deine alten Küchenmesser für 3 Pfund pro Stück, während du einkaufst.",
+					"hr": "„The Sharp Edge“ naoštri tvoje stare kuhinjske noževe za 3 funte po komadu dok kupuješ."
+				}
+			},
+			{
+				"id": "b2-match-texts-0008-4",
+				"stem": "Parisa wants to buy a present for her father, who loves his cup of Darjeeling, but she knows very little about it herself and can only go shopping at the weekend.",
+				"answer": 2,
+				"explanation": {
+					"en": "“Leaf & Kettle” sells teas from India and offers a free tasting with advice on Saturday mornings.",
+					"de": "„Leaf & Kettle“ verkauft Tee aus Indien und bietet samstagvormittags eine kostenlose Verkostung mit Beratung an.",
+					"hr": "„Leaf & Kettle“ prodaje čaj iz Indije i subotom ujutro nudi besplatnu degustaciju sa savjetima."
+				}
+			},
+			{
+				"id": "b2-match-texts-0008-5",
+				"stem": "One of the wheels has come off Kofi's suitcase, and he's flying to Lagos at the end of next week.",
+				"answer": 1,
+				"explanation": {
+					"en": "“Off the Map” repairs suitcase wheels, usually within 48 hours, so it will be ready before his flight.",
+					"de": "„Off the Map“ repariert Kofferräder, meistens innerhalb von 48 Stunden, also ist der Koffer vor dem Flug fertig.",
+					"hr": "„Off the Map“ popravlja kotačiće kofera, obično u roku od 48 sati, pa će kofer biti gotov prije leta."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0009",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Sleep study volunteers – paid\nThe Psychology Department needs healthy students aged 18–30 to spend two nights in our sleep lab while we record brain activity. £120 per person. Dates in February and March. You mustn't drink coffee for 24 hours before each night.",
+			"Social media assistant\nAn independent bookshop is looking for a creative student to take photos and write posts for Instagram and TikTok. Six hours a week, flexible – most of the work can be done from home. £12.25 an hour. Please send three examples of posts you've made.",
+			"Proofreader for the student magazine\nCheck the spelling, grammar and facts in articles before each monthly issue goes to print. Work online whenever you like during the last week of each month. Unpaid, but great for your CV – and you get free tickets to campus events.",
+			"Tasting panel\nA food company near the campus pays £25 for a one-hour session in which you try new snacks and give your opinion on a form. Sessions on weekday afternoons. Not suitable for anyone with food allergies or a vegetarian diet.",
+			"IT help desk – evenings\nHelp other students connect to the wi-fi, reset forgotten passwords and print documents. Monday to Thursday, 5–9 pm, in the main library. Training is given, but you should be confident with both Windows and Mac. £12.50 an hour.",
+			"Assistant swimming coach\nHelp our qualified coaches teach children aged 5–10 at the university pool. Tuesdays and Thursdays, 4–6 pm. You need to be a strong swimmer, and we'll pay for your lifeguard course. £11.75 an hour.",
+			"Removals team – weekends\nStrong, reliable helpers needed to carry furniture and boxes for a local moving company. Saturdays and Sundays from 7.30 am, usually finished by 3 pm. No driving licence needed. £13 an hour plus lunch."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0009-1",
+				"stem": "Jamal has lectures every morning and would like to earn some money quickly by saying what he thinks of new food products. He eats everything.",
+				"answer": 3,
+				"explanation": {
+					"en": "The “Tasting panel” pays £25 for an hour of trying snacks and giving your opinion, on weekday afternoons.",
+					"de": "Das „Tasting panel“ zahlt 25 Pfund für eine Stunde, in der man Snacks probiert und seine Meinung sagt, an Werktagen am Nachmittag.",
+					"hr": "„Tasting panel“ plaća 25 funti za sat vremena kušanja grickalica i davanja mišljenja, radnim danom poslijepodne."
+				}
+			},
+			{
+				"id": "b2-match-texts-0009-2",
+				"stem": "Freya is good at photography and writing, and she'd like a paid job she can mostly do from her flat.",
+				"answer": 1,
+				"explanation": {
+					"en": "The “Social media assistant” takes photos and writes posts, mostly from home, for £12.25 an hour. The magazine job is unpaid.",
+					"de": "Der „Social media assistant“ macht Fotos und schreibt Beiträge, meist von zu Hause, für 12,25 Pfund pro Stunde. Die Arbeit für das Magazin ist unbezahlt.",
+					"hr": "„Social media assistant“ fotografira i piše objave, uglavnom od kuće, za 12,25 funti na sat. Posao za časopis nije plaćen."
+				}
+			},
+			{
+				"id": "b2-match-texts-0009-3",
+				"stem": "Liam is very fit, enjoys hard physical work and is only free at weekends.",
+				"answer": 6,
+				"explanation": {
+					"en": "The “Removals team” needs strong helpers to carry furniture on Saturdays and Sundays.",
+					"de": "Das „Removals team“ sucht kräftige Helfer, die samstags und sonntags Möbel tragen.",
+					"hr": "„Removals team“ traži snažne pomagače koji subotom i nedjeljom nose namještaj."
+				}
+			},
+			{
+				"id": "b2-match-texts-0009-4",
+				"stem": "Anjali knows a lot about computers and is free every weekday evening except Friday.",
+				"answer": 4,
+				"explanation": {
+					"en": "The “IT help desk” job is Monday to Thursday evenings and needs someone confident with computers.",
+					"de": "Der Job am „IT help desk“ ist montags bis donnerstags abends und braucht jemanden, der sich mit Computern gut auskennt.",
+					"hr": "Posao na „IT help desk“ je od ponedjeljka do četvrtka navečer i traži nekoga tko se dobro snalazi s računalima."
+				}
+			},
+			{
+				"id": "b2-match-texts-0009-5",
+				"stem": "Ezra is a 22-year-old student in good health. He doesn't mind scientists watching him while he's asleep if it pays well.",
+				"answer": 0,
+				"explanation": {
+					"en": "The “Sleep study volunteers” are healthy students aged 18–30 who spend two nights in a sleep lab for £120.",
+					"de": "Für die „Sleep study“ werden gesunde Studierende von 18 bis 30 gesucht, die für 120 Pfund zwei Nächte im Schlaflabor verbringen.",
+					"hr": "Za „Sleep study“ traže se zdravi studenti od 18 do 30 godina koji za 120 funti provedu dvije noći u laboratoriju za spavanje."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0010",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Author evening: Leena Chaudhry\nThe crime writer talks about her new novel and answers questions, followed by a book signing. Thursday 12 March, 7.30 pm, Cheltenham Town Hall. Tickets £8, which can be taken off the price of the book on the night.",
+			"Charity 5K – walk, jog or run\nSunday 15 March, 9 am, Montpellier Gardens. Entry £15, and all the money goes to the children's ward at the local hospital. Prams, pushchairs and dogs on leads are welcome. Every finisher gets a medal. Register by 8 March.",
+			"Open studios weekend\nThirty local painters, potters and jewellery makers open their workshops to the public. Saturday 21 and Sunday 22 March, 11 am–5 pm. Free. Pick up a map at the tourist information centre. Many of the artists take orders for pieces made specially.",
+			"Classic car show\nOver 200 cars and motorbikes from the 1920s to the 1980s. Sunday 22 March, 10 am–4 pm, Pittville Park. Owners of vehicles built before 1990 can show theirs for free – register online by 15 March. Visitors £6, under-16s free.",
+			"Jazz brunch\nA live jazz trio, eggs Benedict and fresh juice in the ballroom of the Queen's Hotel. Saturday 14 March, 11 am–1.30 pm. £32 per person; children under 12 half price. Booking essential – tables for two to ten people.",
+			"Save energy at home – free talk\nPractical advice on cutting your heating bills, insulating old houses and the grants available to help with the cost. Tuesday 17 March, 6 pm, Cheltenham Library. No booking needed. Tea and biscuits provided.",
+			"Lantern parade\nMake a paper lantern at one of our free workshops (Saturdays in February at the Wilson museum), then carry it through the town centre on Friday 6 March at 6.30 pm. Children under ten must be with an adult. Free."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0010-1",
+				"stem": "Rajesh lives in a draughty Victorian terrace and is shocked by how much it costs to keep warm. He's free on weekday evenings.",
+				"answer": 5,
+				"explanation": {
+					"en": "“Save energy at home” gives advice on cutting heating bills in old houses, on a Tuesday evening.",
+					"de": "„Save energy at home“ gibt an einem Dienstagabend Tipps, wie man in alten Häusern Heizkosten spart.",
+					"hr": "„Save energy at home“ u utorak navečer daje savjete kako smanjiti troškove grijanja u starim kućama."
+				}
+			},
+			{
+				"id": "b2-match-texts-0010-2",
+				"stem": "Morag has a 1978 sports car that she restored herself, and she'd like other fans to see it without having to pay anything.",
+				"answer": 3,
+				"explanation": {
+					"en": "At the “Classic car show” owners of vehicles built before 1990 can show them for free.",
+					"de": "Bei der „Classic car show“ dürfen Besitzer von Fahrzeugen, die vor 1990 gebaut wurden, diese kostenlos ausstellen.",
+					"hr": "Na izložbi „Classic car show“ vlasnici vozila proizvedenih prije 1990. mogu ih besplatno izložiti."
+				}
+			},
+			{
+				"id": "b2-match-texts-0010-3",
+				"stem": "Errol has just finished reading every one of his favourite novelist's mysteries and would love to meet her and get her autograph.",
+				"answer": 0,
+				"explanation": {
+					"en": "At the “Author evening” the crime writer Leena Chaudhry talks about her novel and signs books.",
+					"de": "Beim „Author evening“ spricht die Krimiautorin Leena Chaudhry über ihren Roman und signiert Bücher.",
+					"hr": "Na večeri „Author evening“ autorica kriminalističkih romana Leena Chaudhry govori o svom romanu i potpisuje knjige."
+				}
+			},
+			{
+				"id": "b2-match-texts-0010-4",
+				"stem": "Ffion would like to ask the person who makes rings by hand to create one just for her.",
+				"answer": 2,
+				"explanation": {
+					"en": "At the “Open studios weekend” jewellery makers open their workshops, and many take orders for pieces made specially.",
+					"de": "Beim „Open studios weekend“ öffnen Schmuckmacher ihre Werkstätten, und viele nehmen Aufträge für Einzelstücke an.",
+					"hr": "Na „Open studios weekend“ izrađivači nakita otvaraju svoje radionice, a mnogi primaju narudžbe za posebno izrađene komade."
+				}
+			},
+			{
+				"id": "b2-match-texts-0010-5",
+				"stem": "Ade wants to get some exercise for a good cause and bring his baby along in the pushchair.",
+				"answer": 1,
+				"explanation": {
+					"en": "The “Charity 5K” raises money for a hospital ward and welcomes pushchairs.",
+					"de": "Beim „Charity 5K“ wird Geld für eine Krankenhausstation gesammelt, und Kinderwagen sind willkommen.",
+					"hr": "„Charity 5K“ prikuplja novac za bolnički odjel, a dječja kolica su dobrodošla."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0011",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Shift workers' childminder\nI'm an Ofsted-registered childminder with 12 years' experience, offering care from 6 am to 10 pm, seven days a week, with overnight stays by arrangement. Ages 1–10. Whitley, near the hospital. Call Abena: 07700 900528.",
+			"Little Acorns Montessori\nA calm, English-speaking nursery for children aged 3 to 5. Mornings only, 9 am–12.30 pm, Monday to Friday. Small groups and a large garden. Places available from September. Tilehurst.",
+			"Calm Corner babysitters\nOur babysitters are trained to care for children with autism, ADHD and physical disabilities. Evenings and weekends, in your own home. We always meet you and your child before the first booking. £18 an hour.",
+			"Weekend playscheme\nSaturdays, 9 am–4 pm, at Palmer Park. Sports, crafts and cooking for children aged 5–11. Bring a packed lunch. £22 a day. Not open during the school holidays.",
+			"Poorly-day nannies\nIs your child too unwell for nursery or school, but you have to go to work? One of our nurses can come to your home at short notice and look after them. Ring before 7 am for care the same day. Children aged 6 months to 12 years.",
+			"Bright Start bilingual nursery\nPolish and English are spoken every day by our qualified staff, so children grow up comfortable in both languages. Ages 2–5. Monday to Friday, 8 am–6 pm. Funded hours accepted for three- and four-year-olds. Caversham.",
+			"University crèche\nFor children aged 6 months to 5 years whose parents study or work at the University of Reading. Book half or full days, in term time only. Fees depend on your income. Whiteknights campus."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0011-1",
+				"stem": "Marta and Piotr come from Gdańsk and want their two-year-old daughter to keep speaking their language while they both work full-time.",
+				"answer": 5,
+				"explanation": {
+					"en": "At “Bright Start bilingual nursery” staff speak Polish and English, it takes children from two and it's open all day. The Montessori nursery is English-speaking and starts at three.",
+					"de": "In der „Bright Start bilingual nursery“ spricht das Personal Polnisch und Englisch, Kinder ab zwei werden aufgenommen und sie ist ganztags geöffnet. Der Montessori-Kindergarten ist englischsprachig und ab drei.",
+					"hr": "U „Bright Start bilingual nursery“ osoblje govori poljski i engleski, primaju djecu od dvije godine i otvoreni su cijeli dan. Montessori vrtić je na engleskom i prima djecu od tri godine."
+				}
+			},
+			{
+				"id": "b2-match-texts-0011-2",
+				"stem": "Sunil is a nurse whose early shifts start at 6.30 am, and his son is four.",
+				"answer": 0,
+				"explanation": {
+					"en": "The “Shift workers' childminder” cares for children from 6 am, seven days a week.",
+					"de": "Die „Shift workers' childminder“ betreut Kinder ab 6 Uhr morgens, sieben Tage die Woche.",
+					"hr": "„Shift workers' childminder“ čuva djecu od 6 sati ujutro, sedam dana u tjednu."
+				}
+			},
+			{
+				"id": "b2-match-texts-0011-3",
+				"stem": "Oyinda's five-year-old woke up with a high temperature this morning, and she has an important meeting at work today.",
+				"answer": 4,
+				"explanation": {
+					"en": "The “Poorly-day nannies” send a nurse to your home on the same day when your child is ill.",
+					"de": "Die „Poorly-day nannies“ schicken noch am selben Tag eine Krankenschwester zu dir nach Hause, wenn dein Kind krank ist.",
+					"hr": "„Poorly-day nannies“ još isti dan šalju medicinsku sestru k tebi kući kad ti je dijete bolesno."
+				}
+			},
+			{
+				"id": "b2-match-texts-0011-4",
+				"stem": "Craig and Louise's son finds strangers and noise very hard to cope with because of a developmental condition. They'd like someone they can trust to look after him at home on a Saturday night.",
+				"answer": 2,
+				"explanation": {
+					"en": "“Calm Corner babysitters” are trained for children with autism and other needs, work at weekends in your home and meet the child first.",
+					"de": "Die „Calm Corner babysitters“ sind für Kinder mit Autismus und anderen Bedürfnissen ausgebildet, arbeiten am Wochenende bei dir zu Hause und lernen das Kind vorher kennen.",
+					"hr": "„Calm Corner babysitters“ osposobljeni su za djecu s autizmom i drugim potrebama, rade vikendom kod tebe kod kuće i prvo upoznaju dijete."
+				}
+			},
+			{
+				"id": "b2-match-texts-0011-5",
+				"stem": "Yasmin is doing a PhD at Reading and needs care for her baby on a few mornings a week during term.",
+				"answer": 6,
+				"explanation": {
+					"en": "The “University crèche” is for children of people who study at the university, with half days in term time.",
+					"de": "Die „University crèche“ ist für Kinder von Menschen, die an der Universität studieren, mit halben Tagen während des Semesters.",
+					"hr": "„University crèche“ namijenjen je djeci onih koji studiraju na sveučilištu, s poludnevnim boravkom tijekom semestra."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0012",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"DampStop\nBlack spots on the walls, peeling paint or a musty smell? We find the cause of damp and mould in your home and fix it. Free survey anywhere in the Swindon area. Weekend visits available.",
+			"Spectacle repairs while you wait\nSnapped frames, loose arms and lost screws fixed in 20 minutes at our optician's on Regent Street. We can also put new lenses in your favourite old frames, which takes a week.",
+			"Leather Doctor\nWe repair handbags, briefcases and leather jackets: broken zips, worn corners, torn linings and faded colour. Ready in seven to ten days. Open Tuesday to Saturday in the Brunel Centre.",
+			"Volt Cycles – e-bike specialists\nBatteries that won't hold their charge, motors and displays. We repair electric bikes only – no ordinary bikes, sorry. Most jobs are done within three days. Bring your bike to Unit 4, Kembrey Park.",
+			"Bean Machine Repairs\nEspresso and bean-to-cup coffee machines for homes and small cafés. Leaking, not heating up, strange grinding noises? Free quote, and a loan machine while we repair yours. Collection from businesses only; home users bring theirs to our shop on Commercial Road.",
+			"Clean Flue Chimney Sweeps\nHave your chimney swept before you light your first fire of the winter. We leave your room as clean as we found it and give you a certificate for your home insurance. £70. Weekday appointments, 8 am–4 pm.",
+			"Swindon Piano Care\nTuning, repairs to sticking keys and advice before you buy a second-hand piano. We visit your home, Monday to Friday. Tuning from £75. Please note that we don't work on electric keyboards."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0012-1",
+				"stem": "Gemma's grandmother has given her an old upright piano, but some of the notes now sound wrong.",
+				"answer": 6,
+				"explanation": {
+					"en": "“Swindon Piano Care” tunes and repairs pianos in your home.",
+					"de": "„Swindon Piano Care“ stimmt und repariert Klaviere bei dir zu Hause.",
+					"hr": "„Swindon Piano Care“ ugađa i popravlja klavire kod tebe kod kuće."
+				}
+			},
+			{
+				"id": "b2-match-texts-0012-2",
+				"stem": "Kerry-Ann's electric bike now only goes five miles before the battery is flat.",
+				"answer": 3,
+				"explanation": {
+					"en": "“Volt Cycles” repairs e-bike batteries that won't hold their charge.",
+					"de": "„Volt Cycles“ repariert E-Bike-Akkus, die ihre Ladung nicht mehr halten.",
+					"hr": "„Volt Cycles“ popravlja baterije električnih bicikala koje više ne drže punjenje."
+				}
+			},
+			{
+				"id": "b2-match-texts-0012-3",
+				"stem": "Ahmed has just bought an old cottage with an open fireplace. He wants to make it safe before he uses it in November, and his insurance company wants proof.",
+				"answer": 5,
+				"explanation": {
+					"en": "“Clean Flue Chimney Sweeps” sweep chimneys before the winter and give a certificate for your home insurance.",
+					"de": "„Clean Flue Chimney Sweeps“ reinigen Schornsteine vor dem Winter und geben eine Bescheinigung für die Hausversicherung.",
+					"hr": "„Clean Flue Chimney Sweeps“ čiste dimnjake prije zime i daju potvrdu za osiguranje kuće."
+				}
+			},
+			{
+				"id": "b2-match-texts-0012-4",
+				"stem": "The zip on Joanne's favourite bag has broken, and she needs it for a wedding in a fortnight.",
+				"answer": 2,
+				"explanation": {
+					"en": "“Leather Doctor” repairs broken zips on handbags and is ready in seven to ten days, so the bag will be back in time.",
+					"de": "„Leather Doctor“ repariert kaputte Reißverschlüsse an Handtaschen und ist in sieben bis zehn Tagen fertig, die Tasche ist also rechtzeitig zurück.",
+					"hr": "„Leather Doctor“ popravlja pokvarene patentne zatvarače na torbama i gotov je za sedam do deset dana, pa će torba biti vraćena na vrijeme."
+				}
+			},
+			{
+				"id": "b2-match-texts-0012-5",
+				"stem": "Every winter, dark marks appear on Patrick's bathroom walls and the paint starts to come off. He's at work all week.",
+				"answer": 0,
+				"explanation": {
+					"en": "“DampStop” fixes damp and mould and can visit at the weekend. The chimney sweeps only come on weekdays.",
+					"de": "„DampStop“ beseitigt Feuchtigkeit und Schimmel und kommt auch am Wochenende. Die Schornsteinfeger kommen nur werktags.",
+					"hr": "„DampStop“ uklanja vlagu i plijesan i može doći vikendom. Dimnjačari dolaze samo radnim danom."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0013",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"What is it? – finds clinic\nFound something unusual in your garden or attic? Bring it along, and our experts will tell you what it is and roughly how old it might be. We don't say what things are worth. Last Tuesday of the month, 1–3 pm. Free.",
+			"Tartan weaving workshop\nWeave a small piece of tartan on a traditional hand loom and take it home with you. For adults; no experience needed. Saturday 21 March, 1–4 pm. £30, all materials included. Places are limited to twelve.",
+			"Poetry workshop for teenagers\nAt the Writers' Museum, young people aged 13–17 can write poems inspired by Robert Burns and Robert Louis Stevenson, with help from a published poet. Saturday 14 March, 10 am–1 pm. Free, but places must be booked.",
+			"Behind the scenes – the museum stores\nSee objects that are never on display, with one of our curators. Small groups of eight, adults only. Every second Thursday, 2–4 pm. £15. There are lots of stairs and no lift in the store building.",
+			"Touch tours\nFor blind and partially sighted visitors: handle real objects from the collection and hear their stories from a trained guide. First Saturday of the month, 11 am. Free, and a companion also comes free. Guide dogs are welcome.",
+			"Drawing in the galleries\nBring a pencil and sketch the sculptures with help from a local artist. Wednesday evenings, 6–8 pm. Paper provided. £5 per session. Over-16s only. No booking needed – meet at the main entrance.",
+			"Ice Age Scotland – late opening\nOur special exhibition stays open until 9 pm every Friday in March. Tickets £14, or £9 for students with a valid card. Children under 12 are not admitted after 6 pm."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0013-1",
+				"stem": "Calum has lost most of his sight, and he'd like to explore the museum's collection with his wife.",
+				"answer": 4,
+				"explanation": {
+					"en": "The “Touch tours” are for blind and partially sighted visitors, and a companion comes free.",
+					"de": "Die „Touch tours“ sind für blinde und sehbehinderte Besucher, und eine Begleitperson ist kostenlos.",
+					"hr": "„Touch tours“ namijenjene su slijepim i slabovidnim posjetiteljima, a pratitelj ulazi besplatno."
+				}
+			},
+			{
+				"id": "b2-match-texts-0013-2",
+				"stem": "While digging a new vegetable bed, Ngozi found a strange metal object, and she'd like to know what it is.",
+				"answer": 0,
+				"explanation": {
+					"en": "At the “What is it? – finds clinic” experts tell you what an object you have found is and how old it is.",
+					"de": "Bei der „What is it? – finds clinic“ sagen Fachleute, was ein gefundener Gegenstand ist und wie alt er ist.",
+					"hr": "Na „What is it? – finds clinic“ stručnjaci kažu što je predmet koji si pronašao i koliko je star."
+				}
+			},
+			{
+				"id": "b2-match-texts-0013-3",
+				"stem": "Noor is a university student and can only visit once her classes finish at 6 pm on Fridays.",
+				"answer": 6,
+				"explanation": {
+					"en": "“Ice Age Scotland – late opening” is open until 9 pm on Fridays, with cheaper tickets for students. The drawing class is on Wednesdays.",
+					"de": "„Ice Age Scotland – late opening“ hat freitags bis 21 Uhr geöffnet, mit günstigeren Karten für Studierende. Der Zeichenkurs ist mittwochs.",
+					"hr": "„Ice Age Scotland – late opening“ petkom radi do 21 sat, uz jeftinije ulaznice za studente. Tečaj crtanja je srijedom."
+				}
+			},
+			{
+				"id": "b2-match-texts-0013-4",
+				"stem": "Ruairí is fifteen and loves writing rhymes, and he'd like advice from someone who does it professionally.",
+				"answer": 2,
+				"explanation": {
+					"en": "The “Poetry workshop for teenagers” is for ages 13–17 and is led by a published poet.",
+					"de": "Der „Poetry workshop for teenagers“ ist für 13- bis 17-Jährige und wird von einem Dichter geleitet, der schon veröffentlicht hat.",
+					"hr": "„Poetry workshop for teenagers“ namijenjen je mladima od 13 do 17 godina, a vodi ga pjesnik koji je objavljivao svoje pjesme."
+				}
+			},
+			{
+				"id": "b2-match-texts-0013-5",
+				"stem": "Amelia is 40 and would like to see the parts of the museum that ordinary visitors never get to see.",
+				"answer": 3,
+				"explanation": {
+					"en": "“Behind the scenes – the museum stores” shows adults objects that are never on display.",
+					"de": "„Behind the scenes – the museum stores“ zeigt Erwachsenen Gegenstände, die nie ausgestellt werden.",
+					"hr": "„Behind the scenes – the museum stores“ odraslima pokazuje predmete koji nikad nisu izloženi."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0014",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"The Paddocks, Chipping Norton\nBed and breakfast with stables and a field for guests' horses (£20 a night per horse). Miles of bridleways start at our gate. Three double rooms, from £95 a night.",
+			"The Old Rectory, Bourton-on-the-Water\nSix rooms in a peaceful country house, with breakfast made from our own hens' eggs. No guests under 14. Minimum stay of two nights at weekends; single nights welcome from Monday to Thursday. From £140 per room per night.",
+			"Hollow Farm Yurts\nSleep under canvas in comfort: proper beds, wood-burning stoves and shared hot showers. Open April to October. There's no electricity in the yurts, so bring a torch. From £85 a night.",
+			"Old Post Office Apartments, Tetbury\nSelf-catering apartments with a full kitchen, a washing machine, fast wi-fi and a proper desk – ideal for longer stays. Weekly and monthly rates. Minimum stay seven nights.",
+			"The Mill House Hotel, Stow\nA relaxed hotel for families. Our qualified staff offer an evening babysitting service (£12 an hour), so parents can enjoy dinner in our restaurant. Children's tea is served at 5 pm. Family rooms from £165.",
+			"Cirencester Park Inn\nGround-floor rooms with step-free access and roll-in showers. Free parking. Our restaurant serves dinner from 6 pm. A ten-minute walk from the town centre. Doubles from £110, breakfast included.",
+			"Cotswold Barn Retreat\nA large converted barn that sleeps ten, with a hot tub, a games room and a cinema room. Stays from Friday to Monday or from Monday to Friday only. From £1,800 per stay. Sorry, no parties or loud music after 11 pm."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0014-1",
+				"stem": "Eluned and her husband want a quiet break for one night on a Wednesday, well away from young children.",
+				"answer": 1,
+				"explanation": {
+					"en": "“The Old Rectory” takes no guests under 14 and accepts single nights from Monday to Thursday.",
+					"de": "„The Old Rectory“ nimmt keine Gäste unter 14 auf und akzeptiert von Montag bis Donnerstag auch einzelne Nächte.",
+					"hr": "„The Old Rectory“ ne prima goste mlađe od 14 godina i od ponedjeljka do četvrtka prima i goste na jednu noć."
+				}
+			},
+			{
+				"id": "b2-match-texts-0014-2",
+				"stem": "Ten friends from university want to spend a long weekend together somewhere with plenty to do indoors.",
+				"answer": 6,
+				"explanation": {
+					"en": "The “Cotswold Barn Retreat” sleeps ten, can be booked from Friday to Monday and has a games room and a cinema room.",
+					"de": "Das „Cotswold Barn Retreat“ bietet Platz für zehn Personen, kann von Freitag bis Montag gebucht werden und hat ein Spielzimmer und einen Kinoraum.",
+					"hr": "„Cotswold Barn Retreat“ ima mjesta za deset osoba, može se rezervirati od petka do ponedjeljka i ima sobu za igre i kino-sobu."
+				}
+			},
+			{
+				"id": "b2-match-texts-0014-3",
+				"stem": "Gethin and Bea are on holiday with their toddler and would love a grown-up dinner together one evening.",
+				"answer": 4,
+				"explanation": {
+					"en": "“The Mill House Hotel” has an evening babysitting service so that parents can eat in the restaurant. The Old Rectory doesn't take young children.",
+					"de": "„The Mill House Hotel“ hat abends einen Babysitterdienst, damit Eltern im Restaurant essen können. The Old Rectory nimmt keine kleinen Kinder auf.",
+					"hr": "„The Mill House Hotel“ navečer nudi čuvanje djece kako bi roditelji mogli jesti u restoranu. The Old Rectory ne prima malu djecu."
+				}
+			},
+			{
+				"id": "b2-match-texts-0014-4",
+				"stem": "Shirin's father has bad knees and can no longer climb stairs or get into an ordinary bath.",
+				"answer": 5,
+				"explanation": {
+					"en": "“Cirencester Park Inn” has ground-floor rooms with step-free access and roll-in showers.",
+					"de": "Das „Cirencester Park Inn“ hat Zimmer im Erdgeschoss mit stufenlosem Zugang und ebenerdigen Duschen.",
+					"hr": "„Cirencester Park Inn“ ima sobe u prizemlju s pristupom bez stepenica i tuševima bez rubova."
+				}
+			},
+			{
+				"id": "b2-match-texts-0014-5",
+				"stem": "Ellie is coming to work on a project in the area for a month and wants to cook her own meals.",
+				"answer": 3,
+				"explanation": {
+					"en": "The “Old Post Office Apartments” have a full kitchen and monthly rates for longer stays.",
+					"de": "Die „Old Post Office Apartments“ haben eine komplette Küche und Monatspreise für längere Aufenthalte.",
+					"hr": "„Old Post Office Apartments“ imaju potpuno opremljenu kuhinju i mjesečne cijene za dulje boravke."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0015",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"E-books and audiobooks\nDownload thousands of titles free to your phone or tablet with the Library app – no need to come in. Up to ten loans at a time, returned automatically after three weeks. All you need is your library card number and PIN.",
+			"Life in the UK test practice\nPreparing for your citizenship test? Join our free practice group with mock tests and discussions. Tuesdays, 6–7.30 pm. Books and online practice tests can also be borrowed.",
+			"Recording studio\nA soundproof room with professional microphones and editing software. Members over 16 can book it free for up to two hours a week. You'll need to do a short training session before your first booking.",
+			"Online exam room\nA quiet, supervised room with a computer, a webcam and a reliable connection for anyone sitting an exam or an interview online. Bookable for up to three hours, Monday to Saturday. Free. Please book at least 48 hours in advance.",
+			"Summer Reading Challenge\nChildren aged 4–11 read six library books over the summer holidays and collect stickers and a medal. Free to join at any Gloucestershire library from Saturday 11 July.",
+			"Request any book\nCan't find what you want on our shelves? We'll borrow it from another library anywhere in the UK. £3 per request, usually arriving within two to three weeks. Academic books and old editions included.",
+			"Large print and talking books\nOur ground-floor collection includes over 3,000 large-print books and audiobooks on CD. Ask a member of staff about our reading machine, which makes any page bigger on a screen – free to use in the library."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0015-1",
+				"stem": "Valentina is taking an exam for a professional qualification on her laptop next week, but she shares a noisy flat and her internet isn't reliable.",
+				"answer": 3,
+				"explanation": {
+					"en": "The “Online exam room” is a quiet, supervised room with a reliable connection, and it can be booked 48 hours ahead.",
+					"de": "Der „Online exam room“ ist ein ruhiger, beaufsichtigter Raum mit zuverlässiger Verbindung, den man 48 Stunden vorher buchen kann.",
+					"hr": "„Online exam room“ je mirna prostorija pod nadzorom s pouzdanom vezom koju je moguće rezervirati 48 sati unaprijed."
+				}
+			},
+			{
+				"id": "b2-match-texts-0015-2",
+				"stem": "Mr Reid's eyesight has got worse, and he finds ordinary paperbacks hard to read. He's happy to go to the library himself.",
+				"answer": 6,
+				"explanation": {
+					"en": "“Large print and talking books” has books with bigger letters and a machine that makes pages bigger.",
+					"de": "„Large print and talking books“ hat Bücher mit größerer Schrift und ein Gerät, das Seiten vergrößert.",
+					"hr": "„Large print and talking books“ ima knjige s većim slovima i uređaj koji povećava stranice."
+				}
+			},
+			{
+				"id": "b2-match-texts-0015-3",
+				"stem": "Ikechukwu and his friend want to start a weekly show in which they chat about football, and they need proper equipment so that it sounds professional.",
+				"answer": 2,
+				"explanation": {
+					"en": "The “Recording studio” has professional microphones and editing software and can be booked every week.",
+					"de": "Das „Recording studio“ hat professionelle Mikrofone und Schnittsoftware und kann jede Woche gebucht werden.",
+					"hr": "„Recording studio“ ima profesionalne mikrofone i program za montažu, a može se rezervirati svaki tjedan."
+				}
+			},
+			{
+				"id": "b2-match-texts-0015-4",
+				"stem": "Clementine needs a history book from the 1960s for her degree, but her local library hasn't got it.",
+				"answer": 5,
+				"explanation": {
+					"en": "With “Request any book” the library borrows a book from another library, including old editions.",
+					"de": "Mit „Request any book“ leiht die Bibliothek ein Buch aus einer anderen Bibliothek aus, auch alte Ausgaben.",
+					"hr": "Uz „Request any book“ knjižnica posuđuje knjigu iz druge knjižnice, uključujući stara izdanja."
+				}
+			},
+			{
+				"id": "b2-match-texts-0015-5",
+				"stem": "Bogdan has lived in Britain for five years. He wants to apply for a British passport and first has to pass an exam about British history and customs.",
+				"answer": 1,
+				"explanation": {
+					"en": "“Life in the UK test practice” helps people prepare for the citizenship test with practice tests.",
+					"de": "„Life in the UK test practice“ hilft mit Übungstests bei der Vorbereitung auf den Einbürgerungstest.",
+					"hr": "„Life in the UK test practice“ pomaže u pripremi za test za državljanstvo s pomoću probnih testova."
+				}
+			}
+		]
+	},
+	{
+		"id": "b2-match-texts-0016",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Advice line volunteers\nAnswer calls from people with questions about bills, benefits and housing. Six weeks' training, then one four-hour shift a week at our office in Central Milton Keynes. Weekday daytimes only.",
+			"Community kitchen\nCook a hot lunch for up to 60 people at the community centre on Sundays, 10 am–2 pm. A food hygiene certificate is useful but not essential. You must be 16 or over.",
+			"Blood Bikes\nDo you ride a motorbike? Carry blood samples and medicines between hospitals at night and at weekends. You need a full motorbike licence and at least three years' riding experience. Training provided.",
+			"Hedgehog count\nSpend one evening a week in May and June counting hedgehogs in your own street or garden, and record what you see on our app. Ideal for families. No training needed.",
+			"Weekend run marshals\nCheer on runners and point them the right way at our free Saturday morning 5 km run in Willen Lake park, 8.45–10 am. Volunteers of all ages welcome; under-16s must come with an adult.",
+			"Canal boat crew\nHelp our skipper take groups of disabled adults on day trips along the Grand Union Canal. Weekdays, 9.30 am–4 pm. No experience needed – we'll teach you to steer and work the locks. You must be 18 or over.",
+			"Archive helpers\nScan old photographs and type up handwritten letters from the town's history collection. Work at your own pace at home on your own computer, or in our office on Thursdays."
+		],
+		"questions": [
+			{
+				"id": "b2-match-texts-0016-1",
+				"stem": "Sanjeev has had his bike licence for ten years and would like to spend his weekends taking things that hospitals urgently need from one hospital to another.",
+				"answer": 2,
+				"explanation": {
+					"en": "“Blood Bikes” needs riders with at least three years' experience to carry samples between hospitals at weekends.",
+					"de": "„Blood Bikes“ sucht Fahrer mit mindestens drei Jahren Erfahrung, die am Wochenende Proben zwischen Krankenhäusern transportieren.",
+					"hr": "„Blood Bikes“ traži vozače s najmanje tri godine iskustva koji vikendom prevoze uzorke između bolnica."
+				}
+			},
+			{
+				"id": "b2-match-texts-0016-2",
+				"stem": "Anwen has just retired and would like to spend her weekdays out on the water, helping people who need extra support.",
+				"answer": 5,
+				"explanation": {
+					"en": "The “Canal boat crew” takes disabled adults on boat trips on weekdays, and no experience is needed.",
+					"de": "Die „Canal boat crew“ fährt werktags mit Erwachsenen mit Behinderung Boot, und Erfahrung ist nicht nötig.",
+					"hr": "„Canal boat crew“ radnim danom vodi odrasle osobe s invaliditetom na izlete brodom, a iskustvo nije potrebno."
+				}
+			},
+			{
+				"id": "b2-match-texts-0016-3",
+				"stem": "Kwesi, 13, and his mum would like to help together at a sports event in the park on Saturday mornings.",
+				"answer": 4,
+				"explanation": {
+					"en": "“Weekend run marshals” help at a Saturday morning run in the park, and under-16s can come with an adult. The hedgehog count is in the evenings.",
+					"de": "Die „Weekend run marshals“ helfen samstagvormittags bei einem Lauf im Park, und unter 16-Jährige dürfen mit einem Erwachsenen kommen. Die Igelzählung ist abends.",
+					"hr": "„Weekend run marshals“ pomažu subotom ujutro na utrci u parku, a mlađi od 16 mogu doći s odraslom osobom. Brojanje ježeva je navečer."
+				}
+			},
+			{
+				"id": "b2-match-texts-0016-4",
+				"stem": "Lorna is a good listener, understands money matters and is free on weekdays during working hours. She'd like to help people over the phone.",
+				"answer": 0,
+				"explanation": {
+					"en": "“Advice line volunteers” answer calls about bills and benefits on weekdays during the day.",
+					"de": "Die „Advice line volunteers“ beantworten werktags tagsüber Anrufe zu Rechnungen und Sozialleistungen.",
+					"hr": "„Advice line volunteers“ radnim danom tijekom dana odgovaraju na pozive o računima i socijalnim naknadama."
+				}
+			},
+			{
+				"id": "b2-match-texts-0016-5",
+				"stem": "Tomasz is a keen cook and would like to do something useful on Sunday mornings.",
+				"answer": 1,
+				"explanation": {
+					"en": "The “Community kitchen” needs people to cook a hot lunch on Sundays from 10 am.",
+					"de": "Die „Community kitchen“ sucht Leute, die sonntags ab 10 Uhr ein warmes Mittagessen kochen.",
+					"hr": "„Community kitchen“ traži ljude koji nedjeljom od 10 sati kuhaju topli ručak."
+				}
+			}
+		]
+	}
+]

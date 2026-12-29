@@ -61,7 +61,7 @@
 							"nice"
 						],
 						"contrast": false,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"
@@ -245,7 +245,7 @@
 					},
 					{
 						"id": "a2-must-have-to-4",
-						"text": "In this school, students have to wear a uniform.",
+						"text": "At this school, students have to wear a uniform.",
 						"translation": "An dieser Schule müssen die Schüler eine Uniform tragen.",
 						"focus": "have to",
 						"distractors": [
@@ -639,7 +639,7 @@
 				],
 				"body": [
 					"Manche Verben haben zwei Objekte, wie im Deutschen geben, schicken oder zeigen: eine Person, die etwas bekommt, und ein Ding. Im Englischen gibt es dafür zwei Reihenfolgen. Entweder die Person zuerst, ohne Präposition: She gave me a present (Sie hat mir ein Geschenk gegeben). Oder das Ding zuerst und die Person mit to: She gave a present to me. So funktionieren give (geben), send (schicken), show (zeigen), tell (erzählen, sagen), bring (bringen), lend (leihen), pay (bezahlen), offer (anbieten) und write (schreiben): Can you lend me your pen? oder Can you lend your pen to me? (Kannst du mir deinen Stift leihen?). Bei buy (kaufen), get (besorgen), make (machen) und cook (kochen) steht for statt to: He bought me a coffee oder He bought a coffee for me (Er hat mir einen Kaffee gekauft). Das Englische hat keinen Dativ; die Reihenfolge oder das to zeigt, wer etwas bekommt. Die zweite Reihenfolge nimmst du vor allem, wenn die Person betont oder lang ist: I sent the photos to everyone in the family (Ich habe die Fotos an die ganze Familie geschickt).",
-					"Ist das Ding ein Pronomen, also it oder them, steht es im britischen Schulenglisch direkt nach dem Verb, und die Person kommt mit to dahinter: Give it to me (Gib es mir), I'll send them to you tomorrow (Ich schicke sie dir morgen). Give me it hörst du in manchen Gegenden Englands, aber im Standard und in Prüfungen sagst du give it to me. Vergleiche: Can you give me the keys? (Kannst du mir die Schlüssel geben?), aber Can you give them to me? (Kannst du sie mir geben?).",
+					"Ist das Ding ein Pronomen, also it oder them, steht es im britischen Schulenglisch direkt nach dem Verb, und die Person kommt mit to dahinter (bei buy, get, make und cook mit for: Buy it for me): Give it to me (Gib es mir), I'll send them to you tomorrow (Ich schicke sie dir morgen). Give me it hörst du in manchen Gegenden Englands, aber im Standard und in Prüfungen sagst du give it to me. Vergleiche: Can you give me the keys? (Kannst du mir die Schlüssel geben?), aber Can you give them to me? (Kannst du sie mir geben?). Vorsicht auch bei leihen, das in beide Richtungen geht: lend heißt jemandem etwas leihen (Can you lend me your umbrella?), borrow heißt sich etwas von jemandem leihen (Can I borrow your umbrella?).",
 					"Einige Verben erlauben nur die Reihenfolge mit to, auch wenn das Deutsche sie wie geben behandelt: explain (erklären), describe (beschreiben), say (sagen) und suggest (vorschlagen). Can you explain the rule to me? (Kannst du mir die Regel erklären?), nicht Can you explain me the rule; Explain it to me, nicht Explain me it. Das ist einer der häufigsten Fehler von Deutschsprachigen. Wichtig ist auch der Unterschied zwischen tell und say, die beide sagen bedeuten. Tell hat die Person direkt als Objekt: She told me the news (Sie hat mir die Neuigkeit erzählt), Tell me your name (Sag mir deinen Namen). Say hat das Gesagte als Objekt und die Person, wenn überhaupt, mit to: She said hello to me (Sie hat Hallo zu mir gesagt), What did he say? (Was hat er gesagt?). Also nicht She said me, sondern She told me oder She said to me."
 				],
 				"words": [
@@ -1449,7 +1449,7 @@
 				"id": "a2-too-enough",
 				"level": "a2",
 				"title": "too, enough und very: zu, genug und sehr",
-				"summary": "Too heißt zu und zeigt ein Problem (too expensive), very heißt nur sehr. Enough steht nach dem Adjektiv (old enough), aber vor dem Nomen (enough money). Too much und too many stehen vor Nomen. Danach kann for + Person oder to + Grundform folgen.",
+				"summary": "Too heißt zu und zeigt ein Problem (too expensive), very heißt nur sehr. Enough steht nach dem Adjektiv (old enough), aber vor dem Nomen (enough money). Too much und too many stehen vor Nomen. Nach too und enough kann for + Person oder to + Grundform folgen.",
 				"pattern": [
 					"too + Adjektiv: too hot (ein Problem); very + Adjektiv: very hot (nur sehr)",
 					"Adjektiv + enough: old enough; enough + Nomen: enough money",
@@ -1556,7 +1556,7 @@
 					{
 						"id": "a2-too-enough-6",
 						"text": "Don't put too much salt in the soup.",
-						"translation": "Tu nicht zu viel Salz in die Suppe.",
+						"translation": "Gib nicht zu viel Salz in die Suppe.",
 						"focus": "much",
 						"distractors": [
 							"many",

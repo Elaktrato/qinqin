@@ -1,0 +1,1458 @@
+{
+ "level": {
+  "id": "level-3"
+ },
+ "rows": [
+  {
+   "row": 1,
+   "label": "ㄷ irregular",
+   "lesson": {
+    "id": "l3-d-irregular",
+    "level": "level-3",
+    "title": "Nepravilni glagoli: ㄷ prelazi u ㄹ",
+    "summary": "Kod nekih glagola završni ㄷ ispred samoglasnika prelazi u ㄹ: 듣다 → 들어요 (slušati), 걷다 → 걸어요 (hodati), 묻다 → 물어요 (pitati). Ispred suglasnika ostaje: 듣고, 듣지만.",
+    "pattern": [
+     "듣다 → 들어요, 들었어요, 들으면",
+     "걷다 → 걸어요; 묻다 (pitati) → 물어요; 깨닫다 → 깨달아요",
+     "pravilni: 받다 → 받아요, 닫다 → 닫아요, 믿다 → 믿어요"
+    ],
+    "body": [
+     "Mala skupina čestih glagola mijenja ㄷ u ㄹ kad nastavak počinje samoglasnikom (-아/어요, -았/었어요, -(으)면, -(으)세요): 음악을 들어요 (slušam glazbu), 공원을 걸었어요 (šetao sam parkom), 길을 물어보세요 (pitajte za put). Ispred -고, -지, -기 i drugih nastavaka koji počinju suglasnikom ㄷ ostaje: 음악을 듣고 있어요.",
+     "Mnogi glagoli na ㄷ su pravilni, pa nepravilne uči kao popis: 듣다, 걷다, 묻다 (pitati), 싣다 (utovariti), 깨닫다 (shvatiti). Među pravilnima su 받다 (primiti), 닫다 (zatvoriti), 믿다 (vjerovati) i 묻다 u značenju zakopati: 문을 닫아요 (zatvaram vrata)."
+    ],
+    "examples": [
+     {
+      "id": "l3-d-irregular-1",
+      "text": "저는 매일 음악을 들어요.",
+      "reading": "저는 매일 으마글 드러요.",
+      "translation": "Svaki dan slušam glazbu.",
+      "focus": "들어요",
+      "distractors": [
+       "듣어요",
+       "들러요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-d-irregular-2",
+      "text": "어제 공원을 걸었어요.",
+      "reading": "어제 공워늘 거러써요.",
+      "translation": "Jučer sam šetao parkom.",
+      "focus": "걸었어요",
+      "distractors": [
+       "걷었어요",
+       "걸렀어요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-d-irregular-3",
+      "text": "모르면 선생님께 물어보세요.",
+      "reading": "모르면 선생님께 무러보세요.",
+      "translation": "Ako ne znate, pitajte učitelja.",
+      "focus": "물어보세요",
+      "distractors": [
+       "묻어보세요",
+       "물보세요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-d-irregular-4",
+      "text": "지금 음악을 듣고 있어요.",
+      "reading": "지금 으마글 듣꼬 이써요.",
+      "translation": "Sada slušam glazbu.",
+      "focus": "듣고",
+      "distractors": [
+       "들고",
+       "들어고"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-d-irregular-5",
+      "text": "창문을 닫아 주세요.",
+      "reading": "창무늘 다다 주세요.",
+      "translation": "Zatvorite, molim Vas, prozor.",
+      "focus": "닫아",
+      "distractors": [
+       "달아",
+       "닫어"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 2,
+   "label": "ㅂ irregular",
+   "lesson": {
+    "id": "l3-b-irregular",
+    "level": "level-3",
+    "title": "Nepravilni glagoli: ㅂ prelazi u 우",
+    "summary": "Većina pridjeva i neki glagoli na ㅂ ispred samoglasnika mijenjaju ㅂ u 우: 덥다 → 더워요 (vruće), 춥다 → 추워요 (hladno), 쉽다 → 쉬워요 (lako). 돕다 i 곱다 postaju 도와요, 고와요.",
+    "pattern": [
+     "덥다 → 더워요, 더웠어요, 더우면",
+     "어렵다 → 어려워요; 맵다 → 매워요; 가깝다 → 가까워요",
+     "돕다 → 도와요; pravilni: 입다 → 입어요, 좁다 → 좁아요"
+    ],
+    "body": [
+     "Kad nastavak počinje samoglasnikom, ㅂ postaje 우, a 우 + 어 stapa se u 워: 오늘 정말 더워요 (danas je stvarno vruće), 한국어는 어렵지만 재미있어요, 김치가 너무 매워요 (kimchi je previše ljut). Ispred -(으)면 i -(으)ㄴ 우 dolazi umjesto 으: 추우면, 쉬운 문제 (lako pitanje).",
+     "Samo 돕다 (pomoći) i 곱다 (fin, lijep) dobivaju 와: 도와주세요 (pomozite mi, molim Vas). Neke riječi na ㅂ su pravilne i treba ih naučiti: 입다 (odjenuti, nositi) → 입어요, 잡다 (uhvatiti) → 잡아요, 좁다 (uzak) → 좁아요. Ispred nastavaka koji počinju suglasnikom ništa se ne mijenja: 덥고, 덥지만."
+    ],
+    "examples": [
+     {
+      "id": "l3-b-irregular-1",
+      "text": "오늘 정말 더워요.",
+      "translation": "Danas je stvarno vruće.",
+      "focus": "더워요",
+      "distractors": [
+       "덥어요",
+       "더와요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-b-irregular-2",
+      "text": "김치가 너무 매워요.",
+      "translation": "Kimchi je previše ljut.",
+      "focus": "매워요",
+      "distractors": [
+       "맵어요",
+       "매와요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-b-irregular-3",
+      "text": "이건 쉬운 문제예요.",
+      "translation": "Ovo je lako pitanje.",
+      "focus": "쉬운",
+      "distractors": [
+       "쉽은",
+       "쉬은"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-b-irregular-4",
+      "text": "좀 도와주세요.",
+      "translation": "Molim Vas, pomozite mi.",
+      "focus": "도와주세요",
+      "distractors": [
+       "도워주세요",
+       "돕아주세요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-b-irregular-5",
+      "text": "추우면 코트를 입으세요.",
+      "reading": "추우면 코트를 이브세요.",
+      "translation": "Ako Vam je hladno, obucite kaput.",
+      "focus": "입으세요",
+      "distractors": [
+       "이우세요",
+       "입우세요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "덥다",
+     "춥다",
+     "쉽다",
+     "돕다"
+    ]
+   }
+  },
+  {
+   "row": 3,
+   "label": "ㅅ irregular",
+   "lesson": {
+    "id": "l3-s-irregular",
+    "level": "level-3",
+    "title": "Nepravilni glagoli: ㅅ otpada",
+    "summary": "Kod nekih glagola završni ㅅ ispred samoglasnika otpada: 낫다 → 나아요 (ozdraviti, biti bolje), 짓다 → 지어요 (graditi), 붓다 → 부어요 (liti; oteći). Nakon ispaloga ㅅ samoglasnici se ne stapaju.",
+    "pattern": [
+     "낫다 → 나아요, 나았어요, 나으면",
+     "짓다 → 지어요; 붓다 → 부어요; 잇다 → 이어요",
+     "pravilni: 웃다 → 웃어요, 씻다 → 씻어요, 벗다 → 벗어요"
+    ],
+    "body": [
+     "Kad nastavak počinje samoglasnikom, ㅅ kod tih glagola otpada, ali slogovi ostaju odvojeni: 감기가 다 나았어요 (prehlada mi je potpuno prošla), 집을 지었어요 (sagradili su kuću), 빨리 나으세요 (brzo ozdravite). Ispred suglasnika ㅅ ostaje: 짓고, 낫지만.",
+     "Vrlo česti glagoli na ㅅ su pravilni: 웃다 (smijati se) → 웃어요, 씻다 (prati) → 씻어요, 벗다 (skinuti) → 벗어요. Pazi da ne pomiješaš 나아요 (ozdravlja, postaje bolje) i 나요 (izlazi, pojavljuje se) te 지어요 (gradi) i 져요 (gubi)."
+    ],
+    "examples": [
+     {
+      "id": "l3-s-irregular-1",
+      "text": "감기가 다 나았어요.",
+      "reading": "감기가 다 나아써요.",
+      "translation": "Prehlada mi je potpuno prošla.",
+      "focus": "나았어요",
+      "distractors": [
+       "낫었어요",
+       "났어요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-s-irregular-2",
+      "text": "빨리 나으세요.",
+      "translation": "Brzo ozdravite.",
+      "focus": "나으세요",
+      "distractors": [
+       "낫으세요",
+       "나세요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-s-irregular-3",
+      "text": "그 사람은 집을 지었어요.",
+      "reading": "그 사라믄 지블 지어써요.",
+      "translation": "On je sagradio kuću.",
+      "focus": "지었어요",
+      "distractors": [
+       "짓었어요",
+       "졌어요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-s-irregular-4",
+      "text": "컵에 물을 부어 주세요.",
+      "reading": "커베 무를 부어 주세요.",
+      "translation": "Ulijte mi, molim Vas, vode u čašu.",
+      "focus": "부어",
+      "distractors": [
+       "붓어",
+       "부워"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-s-irregular-5",
+      "text": "아이가 크게 웃어요.",
+      "reading": "아이가 크게 우서요.",
+      "translation": "Dijete se glasno smije.",
+      "focus": "웃어요",
+      "distractors": [
+       "우어요",
+       "웄어요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "짓다"
+    ]
+   }
+  },
+  {
+   "row": 4,
+   "label": "르 irregular",
+   "lesson": {
+    "id": "l3-reu-irregular",
+    "level": "level-3",
+    "title": "Nepravilni glagoli: 르 udvostručuje ㄹ",
+    "summary": "Glagoli na 르 ispred -아/어 gube 으 i dobivaju dodatni ㄹ: 모르다 → 몰라요 (ne znati), 부르다 → 불러요 (zvati, pjevati), 다르다 → 달라요 (biti drugačiji).",
+    "pattern": [
+     "모르다 → 몰라요, 몰랐어요",
+     "부르다 → 불러요; 빠르다 → 빨라요; 고르다 → 골라요",
+     "ispred drugih nastavaka: 모르고, 모르면, 모르는"
+    ],
+    "body": [
+     "Gotovo se svaka osnova na 르 tako ponaša ispred nastavaka -아/어: 저는 그 사람을 몰라요 (ne poznajem tu osobu), 노래를 불렀어요 (pjevao sam pjesmu), 지하철이 빨라요 (podzemna je željeznica brza), 한국과 일본은 문화가 달라요. Samoglasnik slijedi uobičajeno pravilo: 몰라 (jer ispred stoji ㅗ), ali 불러 (jer ispred stoji ㅜ).",
+     "Ispred nastavaka koji ne počinju s -아/어 ništa se ne mijenja: 모르면 물어보세요, 노래를 부르고 싶어요, 빠른 기차. Nekoliko glagola, poput 따르다 (slijediti; točiti), 치르다 (platiti; održati) i 들르다 (svratiti), umjesto toga pripada glagolima kojima otpada 으: 따라요, 치러요, 들러요."
+    ],
+    "examples": [
+     {
+      "id": "l3-reu-irregular-1",
+      "text": "저는 그 사람을 몰라요.",
+      "reading": "저는 그 사라믈 몰라요.",
+      "translation": "Ne poznajem tu osobu.",
+      "focus": "몰라요",
+      "distractors": [
+       "모라요",
+       "모르어요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-reu-irregular-2",
+      "text": "노래방에서 노래를 불렀어요.",
+      "reading": "노래방에서 노래를 불러써요.",
+      "translation": "Pjevao sam na karaokama.",
+      "focus": "불렀어요",
+      "distractors": [
+       "부렀어요",
+       "부르었어요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-reu-irregular-3",
+      "text": "지하철이 버스보다 빨라요.",
+      "reading": "지하처리 버스보다 빨라요.",
+      "translation": "Podzemna je željeznica brža od autobusa.",
+      "focus": "빨라요",
+      "distractors": [
+       "빠라요",
+       "빠르아요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-reu-irregular-4",
+      "text": "두 나라는 문화가 달라요.",
+      "translation": "Te dvije zemlje imaju različite kulture.",
+      "focus": "달라요",
+      "distractors": [
+       "다라요",
+       "다르아요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-reu-irregular-5",
+      "text": "모르면 물어보세요.",
+      "reading": "모르면 무러보세요.",
+      "translation": "Ako ne znate, pitajte.",
+      "focus": "모르면",
+      "distractors": [
+       "몰르면",
+       "몰라면"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "모르다",
+     "다르다"
+    ]
+   }
+  },
+  {
+   "row": 5,
+   "label": "ㅎ irregular",
+   "lesson": {
+    "id": "l3-h-irregular",
+    "level": "level-3",
+    "title": "Nepravilni pridjevi: boje i 이렇다 gube ㅎ",
+    "summary": "Pridjevi na ㅎ poput 빨갛다 (crven), 그렇다 (takav, tako) i 어떻다 (kakav) ispred samoglasnika gube ㅎ: 빨개요, 그래요, 어때요, a ispred imenice 빨간, 그런, 어떤.",
+    "pattern": [
+     "빨갛다 → 빨개요, 빨간 사과; 하얗다 → 하얘요, 하얀",
+     "그렇다 → 그래요, 그런; 이렇다 → 이래요, 이런",
+     "어떻다 → 어때요?, 어떤; pravilni: 좋다 → 좋아요, 놓다 → 놓아요"
+    ],
+    "body": [
+     "Riječi za boje i skupina 이렇다/그렇다/저렇다/어떻다 ispred -아/어 gube ㅎ, a samoglasnik prelazi u ㅐ: 하늘이 파래요 (nebo je plavo), 네, 그래요 (da, tako je), 날씨가 어때요? (kakvo je vrijeme?). Ispred -(으)ㄴ otpadaju i ㅎ i 으: 빨간 사과 (crvena jabuka), 어떤 음식 (kakva hrana), 그런 사람.",
+     "좋다 (dobar), 놓다 (staviti) i 낳다 (roditi) su pravilni: 좋아요, 놓았어요. Ispred suglasnika ništa se ne mijenja: 빨갛고, 그렇지만 (ali). 하얗다 (bijel) daje 하얘요 s ㅒ."
+    ],
+    "examples": [
+     {
+      "id": "l3-h-irregular-1",
+      "text": "오늘 하늘이 정말 파래요.",
+      "reading": "오늘 하느리 정말 파래요.",
+      "translation": "Danas je nebo stvarno plavo.",
+      "focus": "파래요",
+      "distractors": [
+       "파랗아요",
+       "파라요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-h-irregular-2",
+      "text": "날씨가 어때요?",
+      "translation": "Kakvo je vrijeme?",
+      "focus": "어때요",
+      "distractors": [
+       "어떻어요",
+       "어떠요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-h-irregular-3",
+      "text": "빨간 사과를 샀어요.",
+      "reading": "빨간 사과를 사써요.",
+      "translation": "Kupio sam crvenu jabuku.",
+      "focus": "빨간",
+      "distractors": [
+       "빨갛은",
+       "빨개는"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-h-irregular-4",
+      "text": "어떤 음식을 좋아해요?",
+      "reading": "어떤 음시글 조아해요?",
+      "translation": "Kakvu hranu volite?",
+      "focus": "어떤",
+      "distractors": [
+       "어떻은",
+       "어때는"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-h-irregular-5",
+      "text": "이 노래가 정말 좋아요.",
+      "reading": "이 노래가 정말 조아요.",
+      "translation": "Ova je pjesma stvarno dobra.",
+      "focus": "좋아요",
+      "distractors": [
+       "좋애요",
+       "조애요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "빨갛다",
+     "그렇다",
+     "어떻다"
+    ]
+   }
+  },
+  {
+   "row": 6,
+   "label": "ㄹ-drop and 으-drop",
+   "lesson": {
+    "id": "l3-l-eu-drop",
+    "level": "level-3",
+    "title": "Osnove kojima otpada ㄹ ili 으",
+    "summary": "Osnove na ㄹ gube ga ispred ㄴ, ㅂ i ㅅ: 살다 → 사세요, 삽니다, 사는 곳. Osnove na 으 gube ga ispred -아/어: 쓰다 → 써요, 바쁘다 → 바빠요, 예쁘다 → 예뻐요.",
+    "pattern": [
+     "osnove na ㄹ: 알다 → 아세요, 압니다, 아는; 만들다 → 만드는",
+     "osnove na ㄹ zadržavaju ㄹ uz -아요, -고: 살아요, 살고",
+     "osnove na 으: 쓰다 → 써요, 크다 → 커요, 아프다 → 아파요"
+    ],
+    "body": [
+     "Osnove koje završavaju na ㄹ ponašaju se uz nastavke s -(으) kao da je ㄹ samoglasnik (ne dodaje se 으: 살면, 만들러), a ispred ㄴ, ㅂ, ㅅ gube ㄹ: 어디 사세요? (gdje živite?), 저는 그 사람을 압니다 (poznajem ga), 빵을 만드는 사람 (osoba koja peče kruh). Uz -아/어요 i -고 ㄹ ostaje: 서울에 살아요.",
+     "Osnovama koje završavaju samoglasnikom 으 on otpada ispred -아/어, a izbor između 아 i 어 ovisi o slogu ispred: 바쁘다 → 바빠요, 예쁘다 → 예뻐요. Jednosložne osnove dobivaju 어: 쓰다 → 써요 (pisati, koristiti), 크다 → 커요 (velik), 끄다 → 꺼요 (ugasiti). Osnove na 르 zasebna su skupina iz jedne od ranijih lekcija."
+    ],
+    "examples": [
+     {
+      "id": "l3-l-eu-drop-1",
+      "text": "어디 사세요?",
+      "translation": "Gdje živite?",
+      "focus": "사세요",
+      "distractors": [
+       "살으세요",
+       "살세요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-l-eu-drop-2",
+      "text": "빵을 만드는 사람이에요.",
+      "reading": "빵을 만드는 사라미에요.",
+      "translation": "On je čovjek koji peče kruh.",
+      "focus": "만드는",
+      "distractors": [
+       "만들는",
+       "만들으는"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-l-eu-drop-3",
+      "text": "요즘 너무 바빠요.",
+      "translation": "Ovih sam dana previše zauzet.",
+      "focus": "바빠요",
+      "distractors": [
+       "바쁘어요",
+       "바뻐요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-l-eu-drop-4",
+      "text": "편지를 써요.",
+      "translation": "Pišem pismo.",
+      "focus": "써요",
+      "distractors": [
+       "쓰어요",
+       "쓰요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-l-eu-drop-5",
+      "text": "저는 서울에 살아요.",
+      "reading": "저는 서우레 사라요.",
+      "translation": "Živim u Seulu.",
+      "focus": "살아요",
+      "distractors": [
+       "사아요",
+       "사라요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "살다",
+     "바쁘다"
+    ]
+   }
+  },
+  {
+   "row": 7,
+   "label": "Adnominal -는",
+   "lesson": {
+    "id": "l3-neun",
+    "level": "level-3",
+    "title": "Opisivanje imenica glagolom: -는",
+    "summary": "Osnova glagola radnje + -는 ispred imenice tvori odnosnu rečenicu u sadašnjosti: 지금 자는 아이 (dijete koje sada spava), 제가 좋아하는 음식 (hrana koju volim). Isto vrijedi za 있다/없다: 맛있는 빵.",
+    "pattern": [
+     "osnova glagola + 는 + imenica: 읽는 책, 가는 사람",
+     "osnove na ㄹ gube ㄹ: 살다 → 사는 곳, 만들다 → 만드는",
+     "있다/없다: 재미있는 영화, 맛없는 음식"
+    ],
+    "body": [
+     "Korejski stavlja opis ispred imenice, a hrvatski za isto upotrebljava odnosnu rečenicu s koji, koja, koje ili što iza imenice: 저기 커피를 마시는 사람이 제 친구예요 (osoba koja ondje pije kavu moj je prijatelj), 제가 다니는 회사 (tvrtka u kojoj radim). Takva rečenica nema odnosne zamjenice, a njezin subjekt dobiva 이/가, a ne 은/는.",
+     "-는 se koristi uz glagole radnje i uz složenice s 있다/없다: 재미있는 책 (zanimljiva knjiga), 맛있는 음식. Pridjevi umjesto toga dobivaju -(으)ㄴ (sljedeća lekcija): 큰 집, a ne 크는 집. Za prošlost i budućnost glagoli dobivaju -(으)ㄴ i -(으)ㄹ."
+    ],
+    "examples": [
+     {
+      "id": "l3-neun-1",
+      "text": "커피를 마시는 사람이 제 친구예요.",
+      "reading": "커피를 마시는 사라미 제 친구예요.",
+      "translation": "Osoba koja pije kavu moj je prijatelj.",
+      "focus": "마시는",
+      "distractors": [
+       "마신는",
+       "마셔는"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-neun-2",
+      "text": "제가 좋아하는 음식은 비빔밥이에요.",
+      "reading": "제가 조아하는 음시근 비빔바비에요.",
+      "translation": "Jelo koje volim je bibimbap.",
+      "focus": "좋아하는",
+      "distractors": [
+       "좋아한는",
+       "좋아해는"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-neun-3",
+      "text": "지금 사는 곳이 어디예요?",
+      "reading": "지금 사는 고시 어디예요?",
+      "translation": "Gdje je mjesto u kojem sada živite?",
+      "focus": "사는",
+      "distractors": [
+       "살는",
+       "살으는"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-neun-4",
+      "text": "재미있는 영화를 봤어요.",
+      "reading": "재미인는 영화를 봐써요.",
+      "translation": "Gledao sam zanimljiv film.",
+      "focus": "재미있는",
+      "distractors": [
+       "재미있은",
+       "재미있을"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-neun-5",
+      "text": "저는 큰 집에 살아요.",
+      "reading": "저는 큰 지베 사라요.",
+      "translation": "Živim u velikoj kući.",
+      "focus": "큰",
+      "distractors": [
+       "크는",
+       "클"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-는"
+    ]
+   }
+  },
+  {
+   "row": 8,
+   "label": "Adnominal -(으)ㄴ",
+   "lesson": {
+    "id": "l3-eun",
+    "level": "level-3",
+    "title": "Opisivanje imenica: pridjevi i glagoli u prošlosti s -(으)ㄴ",
+    "summary": "-(으)ㄴ ispred imenice od pridjeva tvori opis (예쁜 꽃, lijep cvijet; 작은 방, mala soba), a od glagola odnosnu rečenicu u prošlosti (어제 본 영화, film koji sam jučer gledao).",
+    "pattern": [
+     "pridjev (samoglasnik) + ㄴ: 예쁜, 큰, 바쁜; (suglasnik) + 은: 작은, 좋은",
+     "glagol u prošlosti: 본 영화, 먹은 음식, 만든 케이크",
+     "이다: 학생인 친구 (prijatelj koji je student)"
+    ],
+    "body": [
+     "Korejski pridjevi zapravo su glagoli, pa se za opis imenice koristi atributni (adnominalni) nastavak: 예쁜 꽃 (lijep cvijet), 좋은 사람 (dobar čovjek), 따뜻한 커피 (topla kava). Iza samoglasnika dodaje se -ㄴ, iza suglasnika -은; nepravilni na ㅂ i ㅎ mijenjaju se kao i inače (추운 날, 빨간 차).",
+     "Uz glagole radnje -(으)ㄴ znači da je radnja završena: 어제 본 영화가 재미있었어요 (film koji sam jučer gledao bio je zabavan), 엄마가 만든 음식 (hrana koju je mama skuhala). Usporedi 읽는 책 (knjiga koju čitam) i 읽은 책 (knjiga koju sam pročitao). 이다 daje -인: 의사인 언니 (moja sestra, koja je liječnica)."
+    ],
+    "examples": [
+     {
+      "id": "l3-eun-1",
+      "text": "예쁜 꽃을 샀어요.",
+      "reading": "예쁜 꼬츨 사써요.",
+      "translation": "Kupio sam lijepo cvijeće.",
+      "focus": "예쁜",
+      "distractors": [
+       "예쁘는",
+       "예쁠"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-eun-2",
+      "text": "작은 방이 좋아요.",
+      "reading": "자근 방이 조아요.",
+      "translation": "Sviđa mi se mala soba.",
+      "focus": "작은",
+      "distractors": [
+       "작는",
+       "작ㄴ"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-eun-3",
+      "text": "어제 본 영화가 재미있었어요.",
+      "reading": "어제 본 영화가 재미이써써요.",
+      "translation": "Film koji sam jučer gledao bio je zabavan.",
+      "focus": "본",
+      "distractors": [
+       "보는",
+       "볼"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-eun-4",
+      "text": "엄마가 만든 음식이 제일 맛있어요.",
+      "reading": "엄마가 만든 음시기 제일 마시써요.",
+      "translation": "Hrana koju je skuhala mama najukusnija je.",
+      "focus": "만든",
+      "distractors": [
+       "만들은",
+       "만들는"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-eun-5",
+      "text": "지금 읽는 책은 어려워요.",
+      "reading": "지금 잉는 채근 어려워요.",
+      "translation": "Knjiga koju sada čitam teška je.",
+      "focus": "읽는",
+      "distractors": [
+       "읽은",
+       "읽을"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-은"
+    ]
+   }
+  },
+  {
+   "row": 9,
+   "label": "Adnominal -(으)ㄹ",
+   "lesson": {
+    "id": "l3-eul",
+    "level": "level-3",
+    "title": "Opisivanje imenica u budućnosti: -(으)ㄹ",
+    "summary": "-(으)ㄹ ispred imenice opisuje nešto što tek predstoji ili je moguće: 내일 할 일 (posao koji treba obaviti sutra), 먹을 것 (nešto za jelo), 갈 사람 (osoba koja će ići).",
+    "pattern": [
+     "osnova (samoglasnik/ㄹ) + ㄹ: 볼, 할, 만들; (suglasnik) + 을: 먹을, 읽을",
+     "česti izrazi: 할 일, 먹을 것, 마실 것, 살 집",
+     "i u ustaljenim obrascima: -(으)ㄹ 때, -(으)ㄹ 수 있다, -(으)ㄹ 거예요"
+    ],
+    "body": [
+     "Ovaj se oblik (prospektivni) koristi za radnje koje još nisu obavljene: 내일 할 일이 많아요 (sutra imam puno posla), 뭐 마실 것 좀 주세요 (dajte mi, molim Vas, nešto za piće), 같이 여행 갈 사람? (ide li tko sa mnom na putovanje?). Iza samoglasnika ili ㄹ glasi -ㄹ, iza suglasnika -을.",
+     "Na njemu se temelje mnogi gramatički obrasci, poput -(으)ㄹ 거예요, -(으)ㄹ 수 있다 i -(으)ㄹ 때. Obični suglasnik iza -(으)ㄹ izgovara se napeto: 먹을 것 (izgovara se 머글 껃), 갈 사람 (izgovara se 갈 싸람); ispred 이 umeće se ㄴ koji se izgovara kao ㄹ: 할 일 (izgovara se 할릴). Usporedi 먹은 음식 (pojedena hrana), 먹는 음식 (hrana koja se jede) i 먹을 음식 (hrana koja će se jesti)."
+    ],
+    "examples": [
+     {
+      "id": "l3-eul-1",
+      "text": "내일 할 일이 많아요.",
+      "reading": "내일 할 리리 마나요.",
+      "translation": "Sutra imam puno posla.",
+      "focus": "할",
+      "distractors": [
+       "하기",
+       "한"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-eul-2",
+      "text": "마실 것 좀 주세요.",
+      "reading": "마실 껃 좀 주세요.",
+      "translation": "Dajte mi, molim Vas, nešto za piće.",
+      "focus": "마실",
+      "distractors": [
+       "마시는",
+       "마신"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-eul-3",
+      "text": "먹을 음식을 샀어요.",
+      "reading": "머글 음시글 사써요.",
+      "translation": "Kupio sam hranu koju ću jesti.",
+      "focus": "먹을",
+      "distractors": [
+       "먹기",
+       "먹ㄹ"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-eul-4",
+      "text": "같이 여행 갈 사람을 찾아요.",
+      "reading": "가치 여행 갈 싸라믈 차자요.",
+      "translation": "Tražim nekoga tko će sa mnom putovati.",
+      "focus": "갈",
+      "distractors": [
+       "가기",
+       "간"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-eul-5",
+      "text": "어제 먹은 음식이 맛있었어요.",
+      "reading": "어제 머근 음시기 마시써써요.",
+      "translation": "Hrana koju sam jučer jeo bila je ukusna.",
+      "focus": "먹은",
+      "distractors": [
+       "먹을",
+       "먹는"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-을"
+    ]
+   }
+  },
+  {
+   "row": 10,
+   "label": "When: -(으)ㄹ 때",
+   "lesson": {
+    "id": "l3-l-ttae",
+    "level": "level-3",
+    "title": "Kad: -(으)ㄹ 때",
+    "summary": "Osnova + -(으)ㄹ 때 znači „kad, u vrijeme kad“: 어릴 때 (kad sam bio mali), 한국에 갈 때 (kad idem u Koreju). Uz imenicu: 방학 때, 점심 때.",
+    "pattern": [
+     "osnova + (으)ㄹ 때: 갈 때, 먹을 때, 바쁠 때",
+     "prošlost: -았/었을 때: 도착했을 때 (kad sam već stigao)",
+     "imenica + 때: 휴가 때, 학생 때"
+    ],
+    "body": [
+     "-(으)ㄹ 때 određuje vrijeme glavne rečenice: 시간이 있을 때 책을 읽어요 (kad imam vremena, čitam), 어릴 때 부산에 살았어요 (kad sam bio mali, živio sam u Busanu), 밥 먹을 때 TV를 봐요. Nastavak se sastoji od prospektivnog -(으)ㄹ i imenice 때 (vrijeme).",
+     "Za radnju završenu prije glavne upotrijebi prošli oblik -았/었을 때: 집에 도착했을 때 비가 왔어요 (kad sam stigao kući, padala je kiša). Uz imenice samo dodaj 때: 방학 때 (za vrijeme praznika), 고등학생 때 (kad sam bio srednjoškolac). Neke imenice koje označavaju vrijeme umjesto toga dobivaju 에: 아침에, a ne 아침 때."
+    ],
+    "examples": [
+     {
+      "id": "l3-l-ttae-1",
+      "text": "시간이 있을 때 책을 읽어요.",
+      "reading": "시가니 이쓸 때 채글 일거요.",
+      "translation": "Kad imam vremena, čitam.",
+      "focus": "있을",
+      "distractors": [
+       "있는",
+       "있은"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-l-ttae-2",
+      "text": "어릴 때 부산에 살았어요.",
+      "reading": "어릴 때 부사네 사라써요.",
+      "translation": "Kad sam bio mali, živio sam u Busanu.",
+      "focus": "어릴",
+      "distractors": [
+       "어린",
+       "어리는"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-l-ttae-3",
+      "text": "밥 먹을 때 TV를 봐요.",
+      "reading": "밤 머글 때 티비를 봐요.",
+      "translation": "Kad jedem, gledam televiziju.",
+      "focus": "먹을",
+      "distractors": [
+       "먹는",
+       "먹은"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-l-ttae-4",
+      "text": "집에 도착했을 때 비가 왔어요.",
+      "reading": "지베 도차캐쓸 때 비가 와써요.",
+      "translation": "Kad sam stigao kući, padala je kiša.",
+      "focus": "도착했을",
+      "distractors": [
+       "도착하는",
+       "도착한"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-l-ttae-5",
+      "text": "방학 때 여행을 가요.",
+      "translation": "Za vrijeme praznika putujem.",
+      "focus": "때",
+      "distractors": [
+       "에서",
+       "을"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-l-ttae-6",
+      "text": "아침에 운동해요.",
+      "reading": "아치메 운동해요.",
+      "translation": "Ujutro vježbam.",
+      "focus": "아침에",
+      "distractors": [
+       "아침 때",
+       "아침을"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 11,
+   "label": "Nominalisers -는 것, -기",
+   "lesson": {
+    "id": "l3-geot-gi",
+    "level": "level-3",
+    "title": "Pretvaranje glagola u imenice: -는 것 i -기",
+    "summary": "Osnova + -는 것 ili -기 pretvara glagol u imenicu, slično hrvatskoj glagolskoj imenici ili infinitivu (kuhanje, kuhati): 요리하는 것을 좋아해요 (volim kuhati), 한국어는 읽기가 쉬워요 (korejski je lako čitati). U govoru 것 često postaje 거.",
+    "pattern": [
+     "osnova + 는 것 (거): 노래하는 것, 보는 거",
+     "osnova + 기: 듣기, 말하기; 쓰기가 어려워요",
+     "ustaljeno: -기 시작하다, -기 싫다, -기 좋다, -기 쉽다"
+    ],
+    "body": [
+     "-는 것 općenit je način da se o radnji govori kao o stvari: 저는 영화 보는 것을 좋아해요 (volim gledati filmove), 제 취미는 사진 찍는 거예요 (moj je hobi fotografiranje). U govoru se 것을 skraćuje u 걸, 것이 u 게, a 것 u 거.",
+     "-기 se javlja u ustaljenim obrascima i uz pridjeve koji izražavaju lakoću i sklonost: 이 책은 읽기 쉬워요 (ovu je knjigu lako čitati), 비가 오기 시작했어요 (počela je padati kiša), 오늘은 나가기 싫어요 (danas mi se ne izlazi). Njime se imenuju i jezične vještine: 듣기, 말하기, 읽기, 쓰기 (slušanje, govorenje, čitanje, pisanje)."
+    ],
+    "examples": [
+     {
+      "id": "l3-geot-gi-1",
+      "text": "저는 영화 보는 것을 좋아해요.",
+      "reading": "저는 영화 보는 거슬 조아해요.",
+      "translation": "Volim gledati filmove.",
+      "focus": "보는",
+      "distractors": [
+       "보기는",
+       "본"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-geot-gi-2",
+      "text": "제 취미는 사진 찍는 거예요.",
+      "reading": "제 취미는 사진 찡는 거예요.",
+      "translation": "Moj je hobi fotografiranje.",
+      "focus": "거예요",
+      "distractors": [
+       "기예요",
+       "것이요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-geot-gi-3",
+      "text": "이 책은 읽기 쉬워요.",
+      "reading": "이 채근 일끼 쉬워요.",
+      "translation": "Ovu je knjigu lako čitati.",
+      "focus": "읽기",
+      "distractors": [
+       "읽는",
+       "읽어"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-geot-gi-4",
+      "text": "비가 오기 시작했어요.",
+      "reading": "비가 오기 시자캐써요.",
+      "translation": "Počela je padati kiša.",
+      "focus": "오기",
+      "distractors": [
+       "오는",
+       "와"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-geot-gi-5",
+      "text": "오늘은 나가기 싫어요.",
+      "reading": "오느른 나가기 시러요.",
+      "translation": "Danas mi se ne izlazi.",
+      "focus": "나가기",
+      "distractors": [
+       "나가게",
+       "나가고"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "것"
+    ]
+   }
+  },
+  {
+   "row": 12,
+   "label": "Background: -는데",
+   "lesson": {
+    "id": "l3-neunde",
+    "level": "level-3",
+    "title": "Okolnosti i pozadina: -는데 / -(으)ㄴ데",
+    "summary": "-는데 (iza glagola i 있다/없다) ili -(으)ㄴ데 (iza pridjeva) povezuje dvije rečenice tako da daje pozadinu, suprotnost ili uvod: 비가 오는데 우산이 없어요 (pada kiša, a nemam kišobran).",
+    "pattern": [
+     "glagoli, 있다/없다 + 는데: 가는데, 맛있는데",
+     "pridjevi + (으)ㄴ데: 큰데, 작은데; 이다 → 인데",
+     "prošlost: -았/었는데: 갔는데, 좋았는데"
+    ],
+    "body": [
+     "-는데 jedan je od najčešćih veznih nastavaka. Njime se iznosi situacija na koju druga rečenica reagira: 배가 고픈데 뭐 먹을까요? (gladan sam, hoćemo li nešto pojesti?), 지금 회의 중인데 나중에 전화할게요 (sad sam na sastanku, nazvat ću kasnije). Izražava i suprotnost: 이 옷은 예쁜데 너무 비싸요 (ova je odjeća lijepa, ali preskupa).",
+     "Na kraju rečenice -는데요 ublažava izjavu i poziva sugovornika da odgovori: 저는 괜찮은데요 (meni je, doduše, dobro…). U prošlosti svaka osnova dobiva -았/었는데: 어제 갔는데 문을 닫았어요 (išao sam jučer, ali bilo je zatvoreno). -는데 se koristi uz glagole i 있다/없다, a -(으)ㄴ데 uz pridjeve."
+    ],
+    "examples": [
+     {
+      "id": "l3-neunde-1",
+      "text": "비가 오는데 우산이 없어요.",
+      "reading": "비가 오는데 우사니 업써요.",
+      "translation": "Pada kiša, a nemam kišobran.",
+      "focus": "오는데",
+      "distractors": [
+       "온데",
+       "오은데"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-neunde-2",
+      "text": "배가 고픈데 뭐 먹을까요?",
+      "reading": "배가 고픈데 뭐 머글까요?",
+      "translation": "Gladan sam, hoćemo li nešto pojesti?",
+      "focus": "고픈데",
+      "distractors": [
+       "고프는데",
+       "고프은데"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-neunde-3",
+      "text": "이 옷은 예쁜데 너무 비싸요.",
+      "reading": "이 오슨 예쁜데 너무 비싸요.",
+      "translation": "Ova je odjeća lijepa, ali preskupa.",
+      "focus": "예쁜데",
+      "distractors": [
+       "예쁘는데",
+       "예쁘고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-neunde-4",
+      "text": "지금 회의 중인데 나중에 전화할게요.",
+      "reading": "지금 회의 중인데 나중에 전화할께요.",
+      "translation": "Sad sam na sastanku, nazvat ću Vas kasnije.",
+      "focus": "중인데",
+      "distractors": [
+       "중는데",
+       "중이는데"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-neunde-5",
+      "text": "어제 갔는데 문을 닫았어요.",
+      "reading": "어제 간는데 무늘 다다써요.",
+      "translation": "Išao sam jučer, ali bilo je zatvoreno.",
+      "focus": "갔는데",
+      "distractors": [
+       "간데",
+       "갔은데"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-neunde-6",
+      "text": "그 식당은 맛있는데 좀 멀어요.",
+      "reading": "그 식땅은 마신는데 좀 머러요.",
+      "translation": "Taj je restoran dobar, ali malo je daleko.",
+      "focus": "맛있는데",
+      "distractors": [
+       "맛있은데",
+       "맛있데"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-는데"
+    ]
+   }
+  },
+  {
+   "row": 13,
+   "label": "Casual speech 반말",
+   "lesson": {
+    "id": "l3-banmal",
+    "level": "level-3",
+    "title": "Neformalni govor: 반말",
+    "summary": "S bliskim prijateljima, s djecom i s mlađim članovima obitelji izostavi 요 iz stila 해요: 가요 → 가, 먹어요 → 먹어, 했어요 → 했어. 이에요/예요 postaje 이야/야.",
+    "pattern": [
+     "해요 bez 요: 가, 먹어, 좋아, 했어, 갈 거야",
+     "N이에요 → N이야; N예요 → N야",
+     "da/ne: 응 / 아니; ja: 나, 내가; ti: 너, 네가 (često se izgovara 니가)"
+    ],
+    "body": [
+     "반말 (doslovno „pola govora“) stil je 해요 bez 요: 뭐 해? (što radiš?), 밥 먹었어? (jesi li jeo?), 나 지금 바빠 (sad sam zauzet). Isti oblik služi za izjave, pitanja i poticaje; razlikuje ih intonacija. 이다 iza suglasnika postaje 이야, a iza samoglasnika 야: 내 친구야 (ovo je moj prijatelj).",
+     "Uz 반말 idu i neformalne riječi: 나 (ja) umjesto 저, 너 (ti), 응 (aha, da) i 아니 (ne). Razlika podsjeća na hrvatsko ti i Vi, ali je korejski stroži: 반말 koristi samo s bliskim prijateljima, s djecom i s osobama koje su na to pristale. Obratiti se na 반말 nepoznatoj osobi, čak i mlađoj odrasloj, ili starijoj osobi nepristojno je. Kad nisi siguran, ostani pri 해요."
+    ],
+    "examples": [
+     {
+      "id": "l3-banmal-1",
+      "text": "뭐 해?",
+      "translation": "Što radiš?",
+      "focus": "해",
+      "distractors": [
+       "하요",
+       "합니다"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-banmal-2",
+      "text": "밥 먹었어?",
+      "reading": "밤 머거써?",
+      "translation": "Jesi li jeo?",
+      "focus": "먹었어",
+      "distractors": [
+       "먹았어",
+       "먹었다요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-banmal-3",
+      "text": "나 지금 바빠.",
+      "translation": "Ja sam sad zauzet.",
+      "focus": "나",
+      "distractors": [
+       "저",
+       "제"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-banmal-4",
+      "text": "이건 내 동생이야.",
+      "translation": "Ovo je moj mlađi brat.",
+      "focus": "동생이야",
+      "distractors": [
+       "동생야",
+       "동생이에"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-banmal-5",
+      "text": "응, 내일 학교 가.",
+      "reading": "응, 내일 학꾜 가.",
+      "translation": "Aha, sutra idem u školu.",
+      "focus": "응",
+      "distractors": [
+       "네",
+       "아니요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l3-banmal-6",
+      "text": "선생님, 안녕하세요?",
+      "translation": "Dobar dan, učitelju.",
+      "focus": "안녕하세요",
+      "distractors": [
+       "안녕",
+       "안녕해"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

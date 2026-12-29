@@ -308,6 +308,8 @@ export interface Dictionary {
 	scope?: 'server' | 'group' | 'personal';
 	groupId?: number;
 	groupName?: string;
+	/** A server dictionary's place in the administrator's default order of its language (1 first); absent: none. */
+	defaultRank?: number;
 }
 
 // ComponentPart is one part of GET /api/components: its glyph, its stroke
@@ -628,6 +630,40 @@ export interface GradedQuestion {
 	meaning: string;
 	options: { text: string; meaning: string }[];
 	answer: number;
+}
+
+/** One book of the audiobooks shelf, GET /api/library/audiobooks (docs/contracts/audiobooks/README.md). */
+export interface Audiobook {
+	id: string;
+	language: string;
+	/** A CEFR level, A1 to C2. */
+	level: string;
+	title: string;
+	author: string;
+	readers: string[];
+	durationMs: number;
+	chapters: AudiobookChapter[];
+	librivoxUrl: string;
+	textLibrary: string;
+	textUrl: string;
+}
+
+export interface AudiobookChapter {
+	title: string;
+	readers: string[];
+	durationMs: number;
+}
+
+/** A shelf book's word timings, GET /api/library/audiobooks/{id}/timing, a list per chapter. */
+export interface AudiobookTiming {
+	id: string;
+	chapters: AudiobookChapterTiming[];
+}
+
+/** A chapter's recording length and its words: [paragraph, start, end, startMs, endMs] each (code-point offsets). */
+export interface AudiobookChapterTiming {
+	durationMs: number;
+	words: [number, number, number, number, number][];
 }
 
 export interface SourceResult {

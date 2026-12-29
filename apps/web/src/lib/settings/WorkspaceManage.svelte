@@ -1,8 +1,8 @@
 <script lang="ts">
 	// Settings → Workspaces (#366 WorkspaceManage, #398): the workspaces in the person's order — drag a row's grip, or
 	// Move up / Move down — which the switcher sheet, the desktop menu and the side menu follow (the keyed row
-	// `workspace-order`, synced). A row opens that workspace's part below the list: its name, the interface
-	// language (the current workspace's), and Delete as red text at the bottom (the typed-name confirmation). A new
+	// `workspace-order`, synced). A row opens that workspace's part below the list: its name and Delete as red text at
+	// the bottom (the typed-name confirmation; the interface language is on Settings → Language). A new
 	// workspace is added at the end (the phone drawer's + lands on #new-workspace).
 	import { tick } from 'svelte';
 	import { ApiError, api } from '#lib/api/client.ts';
@@ -17,7 +17,6 @@
 	import WorkspaceCreateForm from '#lib/workspace/WorkspaceCreateForm.svelte';
 	import WorkspaceLabel from '#lib/workspace/WorkspaceLabel.svelte';
 	import { Button, Field, Row, Section, SortList, StateNote } from '#lib/ui/index.ts';
-	import WorkspaceLanguageSettings from './WorkspaceLanguageSettings.svelte';
 
 	const session = useSession();
 	const list = $derived(session.workspaces.list);
@@ -157,10 +156,6 @@
 					{saving ? t('common.state.saving') : t('settings.workspaces.rename')}
 				</Button>
 			</form>
-			{#if session.workspaces.current?.id === ws.id}
-				<!-- The interface language of the workspace you are in (#297). -->
-				<WorkspaceLanguageSettings label={workspaceName(ws)} />
-			{/if}
 			{#if list.length > 1}
 				<div class="end">
 					<Button variant="plain" tone="danger" onclick={() => (deleting = ws)}>

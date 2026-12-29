@@ -1697,6 +1697,58 @@
      "gloss"
     ]
    ]
+  },
+  {
+   "name": "ru: two whole meanings, by rank without a dictionary order",
+   "lang": "ru",
+   "query": "cash",
+   "expect": [
+    [
+     114,
+     "gloss"
+    ],
+    [
+     115,
+     "gloss"
+    ]
+   ]
+  },
+  {
+   "name": "ru: two whole meanings in the dictionary order",
+   "lang": "ru",
+   "query": "cash",
+   "dicts": [
+    7,
+    6
+   ],
+   "expect": [
+    [
+     115,
+     "gloss"
+    ],
+    [
+     114,
+     "gloss"
+    ]
+   ]
+  },
+  {
+   "name": "ru: a dictionary the order leaves out comes after",
+   "lang": "ru",
+   "query": "cash",
+   "dicts": [
+    7
+   ],
+   "expect": [
+    [
+     115,
+     "gloss"
+    ],
+    [
+     114,
+     "gloss"
+    ]
+   ]
   }
  ],
  "dictionaries": [
@@ -1907,7 +1959,9 @@
     "[\"s\",84,0,[],[],[\"(slang) money, dough\"],[],\"\"]",
     "[\"s\",84,1,[],[],[\"grandmothers\"],[],\"\"]",
     "[\"e\",85,\"word\",0,false,{},[[\"деньги\",[],0]],[]]",
-    "[\"s\",85,0,[],[],[\"money\"],[],\"\"]"
+    "[\"s\",85,0,[],[],[\"money\"],[],\"\"]",
+    "[\"e\",114,\"word\",5,false,{},[[\"наличные\",[],0]],[]]",
+    "[\"s\",114,0,[],[],[\"cash\"],[],\"\"]"
    ]
   },
   {
@@ -1931,7 +1985,9 @@
     "[\"e\",93,\"word\",0,false,{},[[\"живого\",[],0]],[]]",
     "[\"s\",93,0,[],[],[\"alive (genitive)\"],[],\"\"]",
     "[\"e\",94,\"word\",0,false,{},[[\"обеспечение\",[],0]],[]]",
-    "[\"s\",94,0,[],[],[\"provision\"],[],\"\"]"
+    "[\"s\",94,0,[],[],[\"provision\"],[],\"\"]",
+    "[\"e\",115,\"word\",0,false,{},[[\"нал\",[],0]],[]]",
+    "[\"s\",115,0,[],[],[\"cash\"],[],\"\"]"
    ]
   },
   {

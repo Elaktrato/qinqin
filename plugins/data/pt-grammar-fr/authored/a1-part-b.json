@@ -1,0 +1,2243 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 17,
+			"label": "Les possessifs : o meu, a minha",
+			"lesson": {
+				"id": "a1-possessives",
+				"level": "a1",
+				"title": "Les possessifs : o meu, a minha, et dele, dela pour « son, sa » (à lui, à elle)",
+				"summary": "Le possessif s’accorde avec la chose possédée, pas avec le possesseur, et au Portugal il prend en général l’article : o meu carro (ma voiture), a minha casa (ma maison). Pour « son, sa » à lui ou à elle, on met dele ou dela après le nom ; ils s’accordent avec le possesseur : o carro dela.",
+				"pattern": [
+					"o meu, a minha, os meus, as minhas (mon, ma, mes) ; o teu, a tua, os teus, as tuas (ton, ta, tes : tu)",
+					"o seu, a sua, os seus, as suas (votre : o senhor, a senhora, você) ; o nosso, a nossa, os nossos, as nossas (notre)",
+					"o vosso, a vossa, os vossos, as vossas (votre : vocês) ; après le nom : dele, dela, deles, delas (à lui, à elle, à eux)"
+				],
+				"body": [
+					"Le possessif indique à qui appartient quelque chose. En portugais, il s’accorde en genre et en nombre avec la chose possédée, pas avec la personne qui la possède : o meu carro (ma voiture), a minha casa (ma maison), os meus livros (mes livres), as minhas chaves (mes clés). Pedro comme Rita disent donc a minha mãe (ma mère) et o meu pai (mon père). Jusque-là, c’est comme en français : « mon » ou « ma » dépend du nom, pas de celui qui parle. Attention seulement au genre des noms, qui n’est pas toujours celui du français : carro est masculin (o meu carro), alors que « voiture » est féminin. Il en va de même pour o teu, a tua, os teus, as tuas (ton, ta, tes, quand on dit tu à quelqu’un) et pour o nosso, a nossa, os nossos, as nossas (notre, nos) ; contrairement à « notre », nosso change au féminin. Il existe aussi o vosso, a vossa, os vossos, as vossas (votre, vos, quand on s’adresse à plusieurs personnes avec vocês) : a vossa casa (votre maison). Au Portugal, c’est la forme normale de la langue courante ; on entend aussi a casa de vocês. Au Brésil, vosso est rare.",
+					"Au Portugal, le possessif s’emploie normalement avec l’article défini : o meu irmão, a nossa casa. C’est la grande différence avec le français, où « le mon frère » est impossible : en portugais européen, l’article devant le possessif est justement la règle. L’omettre devant le nom sonne généralement brésilien, gardez-le donc ; les exceptions sont l’apostrophe (Meu amor!) et les expressions figées (Meu Deus!). Avec um ou uma, le possessif se place en général après le nom : um amigo meu (un ami à moi, un de mes amis), uma colega minha (une collègue à moi). L’article se contracte comme d’habitude avec « de » et « em » : a casa do meu irmão (la maison de mon frère), no meu quarto (dans ma chambre). Après ser, on omet d’ordinaire l’article quand on dit à qui est quelque chose : A mala é minha. (Le sac est à moi.) Os livros são teus? (Les livres sont à toi ?) Le possessif correspond alors à « à moi, à toi, à nous ». Avec l’article, il désigne une chose parmi plusieurs, comme « le mien, le tien » : à la question Qual é a tua mala? (Quel est ton sac ?), on répond Esta é a minha. (C’est le mien.) Notez au passage que mala désigne un sac ou une valise.",
+					"Les formes o seu, a sua, os seus, as suas peuvent aussi signifier « son, sa, leur », surtout à l’écrit (O Rui lava o seu carro est correct), mais dans la langue parlée au Portugal elles signifient surtout « votre », quand on s’adresse à o senhor, a senhora ou você : A sua filha está em casa? (Votre fille est à la maison ?) Au Portugal, la politesse évite souvent de dire você lui-même, qui peut paraître trop direct : on emploie o senhor, a senhora ou le prénom de la personne, comme dans Bom dia, Dona Inês (Dona est un titre de politesse placé devant le prénom d’une femme). Pour « son, sa, leur » à l’oral, on emploie dele, dela, deles, delas après le nom : o carro dele (sa voiture, à lui), a casa dela (sa maison, à elle), os filhos deles (leurs enfants). Quand le possesseur est le sujet et qu’il n’y a pas d’ambiguïté, le portugais se contente souvent de l’article, comme le français dans « je me lave les mains » : Lavo as mãos, O Rui lava o carro (Rui lave sa voiture). Ajoutez dele ou dela quand il faut préciser à qui c’est, ou pour insister. L’exemple de contraste, O Rui lava a bicicleta dele (Rui lave son vélo), montre le piège : dele s’accorde avec le possesseur (Rui, un homme), pas avec la chose (bicicleta est féminin), donc a bicicleta dela serait le vélo d’une femme, pas celui de Rui. Le français « son, sa » s’accorde avec la chose et ne dit rien du possesseur ; dele et dela font exactement l’inverse. Dele se place toujours après le nom, et dans ce sens (à lui, à elle, à eux) de + ele se contracte toujours en dele. A dele bicicleta et a bicicleta de ele sont fautifs, tout comme a seu bicicleta : seu et sua s’accordent avec la chose, comme meu et minha."
+				],
+				"examples": [
+					{
+						"id": "a1-possessives-1",
+						"text": "O meu irmão mora em Lisboa.",
+						"translation": "Mon frère habite à Lisbonne.",
+						"focus": "meu",
+						"distractors": [
+							"minha",
+							"meus",
+							"minhas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-2",
+						"text": "A minha casa é pequena.",
+						"translation": "Ma maison est petite.",
+						"focus": "minha",
+						"distractors": [
+							"meu",
+							"minhas",
+							"meus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-3",
+						"text": "Onde estão as tuas chaves?",
+						"translation": "Où sont tes clés ?",
+						"focus": "tuas",
+						"distractors": [
+							"teus",
+							"tua",
+							"teu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-4",
+						"text": "A nossa professora é do Porto.",
+						"translation": "Notre professeure est de Porto.",
+						"focus": "nossa",
+						"distractors": [
+							"nosso",
+							"nossas",
+							"nossos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-5",
+						"text": "A mala azul é minha.",
+						"translation": "Le sac bleu est à moi.",
+						"focus": "minha",
+						"distractors": [
+							"meu",
+							"minhas",
+							"meus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-6",
+						"text": "Bom dia, Dona Inês. A sua filha está em casa?",
+						"translation": "Bonjour, Dona Inês. Votre fille est à la maison ?",
+						"focus": "sua",
+						"distractors": [
+							"seu",
+							"suas",
+							"seus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-7",
+						"text": "O Rui lava a bicicleta dele.",
+						"translation": "Rui lave son vélo.",
+						"focus": "a bicicleta dele",
+						"distractors": [
+							"a seu bicicleta",
+							"a dele bicicleta",
+							"a bicicleta de ele",
+							"o bicicleta dele"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Les démonstratifs : este, esse, aquele ; isto, isso, aquilo",
+			"lesson": {
+				"id": "a1-demonstratives",
+				"level": "a1",
+				"title": "Ce, cet, cette et ceci, cela : este, esse, aquele ; isto, isso, aquilo",
+				"summary": "Le portugais a trois démonstratifs selon la distance : este (près de moi), esse (près de la personne à qui je parle) et aquele (loin de nous deux). Ils s’accordent avec le nom, tandis que isto, isso et aquilo désignent une chose qu’on ne nomme pas : O que é isto?",
+				"pattern": [
+					"este, esta, estes, estas (près de moi) ; esse, essa, esses, essas (près de l’interlocuteur)",
+					"aquele, aquela, aqueles, aquelas (là-bas) ; isto, isso, aquilo (ceci, cela, cette chose-là)",
+					"de + este = deste, de + aquele = daquele, em + este = neste, em + aquele = naquele, em + isso = nisso"
+				],
+				"body": [
+					"Le portugais répartit les démonstratifs en trois, selon la distance. Este désigne ce qui est près de moi, qui parle : este livro (ce livre-ci). Esse, ce qui est près de la personne à qui je parle : esse livro (ce livre, celui qui est près de toi). Aquele, ce qui est loin de nous deux : aquele livro (ce livre-là, là-bas). Les trois correspondent à aqui (ici), aí (là, près de toi) et ali (là-bas) : este livro aqui, esse livro aí, aquele livro ali. Le français se contente de « ce » avec -ci ou -là ; en portugais, c’est le mot lui-même qui indique la distance. Chacun s’accorde avec son nom : esta casa, estes livros, essas chaves, aquelas raparigas (rapariga est le mot courant pour « fille » au Portugal ; au Brésil il peut être injurieux, et l’on y dit menina ou moça). Placez le démonstratif directement devant le nom, sans article, comme en français : este livro, et non o este livro. On peut aussi l’employer sans nom quand celui-ci est évident, comme « celui-ci, celui-là » : Este é o meu, e aquele é do Rui. (Celui-ci est le mien, et celui-là est à Rui.) Esse et isso renvoient aussi à ce qu’on vient de dire : Isso é verdade. (C’est vrai.) Au Brésil, esse et isso remplacent souvent este et isto même pour ce qui est près de celui qui parle ; au Portugal, gardez este et isto pour ce qui est près de vous, et esse et isso pour ce qui est près de votre interlocuteur : O que é isso que tens na mão? (Qu’est-ce que tu as dans la main ?)",
+					"Isto, isso et aquilo désignent une chose qu’on ne nomme pas, souvent parce qu’on ne sait pas ce que c’est, un peu comme « ceci, cela, ça » : O que é isto? (Qu’est-ce que c’est ?) Ils suivent les mêmes trois distances (isto ici, isso près de l’interlocuteur, aquilo là-bas), mais ils ne changent jamais de terminaison et ne se placent jamais devant un nom : isto livro est fautif, dites este livro. Isso est partout à l’oral, comme « ça » : Isso é ótimo! (C’est super !) et tout simplement Isso! (C’est ça ! Exactement !)",
+					"« De » et « em » se contractent avec tous ces mots, comme avec l’article : de + este = deste, de + aquele = daquele, de + isso = disso ; em + este = neste, em + essa = nessa, em + aquele = naquele, em + isso = nisso. On dit donc Moramos naquele prédio (Nous habitons dans cet immeuble), neste momento (en ce moment) et Gosto disso (J’aime ça), et non em aquele, em este ou de isso. A + aquele se contracte aussi : àquele, àquela, àquilo ; mais a + este et a + esse restent séparés : a este, a esse.",
+					"Comme le français n’a que « ce » et « ceci, cela, ça », on a tendance à employer isto pour tout ce qui est proche et aquilo pour tout le reste. Pensez à la personne à qui vous parlez : ce qu’elle a dans la main ou à côté d’elle, c’est esse ou isso. Dans l’exemple de contraste, O que é isso que tens na mão? (Qu’est-ce que tu as dans la main ?), la chose est près de l’autre personne, donc isso est juste. Isto la placerait près de celui qui parle, et aquilo loin de vous deux. Esses ne convient pas non plus : c’est un pluriel et, comme esse, il accompagne un nom ou remplace un nom que vous venez de nommer tous les deux (esses livros ; Quero esses, je veux ceux-là), donc O que é esses? est impossible. Après O que é, on interroge sur une chose qu’on ne sait pas encore nommer : il faut le mot invariable isso."
+				],
+				"examples": [
+					{
+						"id": "a1-demonstratives-1",
+						"text": "Esta casa é muito bonita.",
+						"translation": "Cette maison est très jolie.",
+						"focus": "Esta",
+						"distractors": [
+							"Este",
+							"Estas",
+							"Isto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-2",
+						"text": "Estes livros são do Pedro.",
+						"translation": "Ces livres sont à Pedro.",
+						"focus": "Estes",
+						"distractors": [
+							"Este",
+							"Estas",
+							"Isto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-8",
+						"text": "Essa mala é tua?",
+						"translation": "Ce sac est à toi ?",
+						"focus": "Essa",
+						"distractors": [
+							"Esse",
+							"Essas",
+							"Isso"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-3",
+						"text": "Aquela rapariga é a irmã da Sofia.",
+						"translation": "Cette fille, là-bas, est la sœur de Sofia.",
+						"focus": "Aquela",
+						"distractors": [
+							"Aquele",
+							"Aquelas",
+							"Aquilo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-4",
+						"text": "O que é isto?",
+						"translation": "Qu’est-ce que c’est ?",
+						"focus": "isto",
+						"distractors": [
+							"estes",
+							"estas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-5",
+						"text": "Moramos naquele prédio amarelo.",
+						"translation": "Nous habitons dans cet immeuble jaune.",
+						"focus": "naquele",
+						"distractors": [
+							"em aquele",
+							"naquela",
+							"daquele"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-6",
+						"text": "Neste momento, a Ana está em Braga.",
+						"translation": "En ce moment, Ana est à Braga.",
+						"focus": "Neste",
+						"distractors": [
+							"Nesta",
+							"Em este",
+							"Deste"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-7",
+						"text": "O que é isso que tens na mão?",
+						"translation": "Qu’est-ce que tu as dans la main ?",
+						"focus": "isso",
+						"distractors": [
+							"isto",
+							"aquilo",
+							"esses"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"este",
+					"esse",
+					"aquele",
+					"isto",
+					"isso",
+					"aquilo"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Ter : avoir, l’âge, ter de",
+			"lesson": {
+				"id": "a1-ter",
+				"level": "a1",
+				"title": "Ter : posséder, dire son âge, et ter de",
+				"summary": "Ter (avoir) est irrégulier : tenho, tens, tem, temos, têm. On l’emploie pour ce qu’on possède, pour l’âge (Tenho trinta anos), pour la faim, la soif ou le froid (ter fome), comme en français, et avec « de » + infinitif pour ce qu’on doit faire.",
+				"pattern": [
+					"eu tenho, tu tens, ele / ela / você tem, nós temos, eles / elas / vocês têm",
+					"Tenho vinte anos. Tenho fome, sede, frio, calor, sono.",
+					"ter de + infinitif : Tenho de trabalhar. (Je dois travailler.)"
+				],
+				"body": [
+					"Ter (avoir) est irrégulier au presente (le présent) : eu tenho, tu tens, ele, ela ou você tem, nós temos, eles, elas ou vocês têm. Regardez bien tem et têm : l’accent circonflexe de têm marque le pluriel, et dans une prononciation soignée de Lisbonne on entend aussi la différence, car le son nasal y revient deux fois : tem /ˈtɐ̃j̃/, têm /ˈtɐ̃j̃ɐ̃j̃/. Ce son, une voyelle nasale suivie d’un i nasal, n’a pas d’équivalent en français. En parler rapide, têm se confond souvent avec tem : fiez-vous alors au sujet. Comme en français, ter sert pour ce qu’on possède et pour la famille et les amis : Tenho um carro. (J’ai une voiture.) Tens irmãos? (Tu as des frères et sœurs ?) Notez au passage que le portugais se passe ici d’article : là où le français dit « des frères », avec l’article indéfini pluriel, le portugais met le nom seul.",
+					"Pour l’âge et les sensations, le portugais emploie ter exactement comme le français emploie « avoir », et vous pouvez vous y fier : Tenho trinta anos (J’ai trente ans), et la question est Quantos anos tens? (Quel âge as-tu ?) De même : ter fome (avoir faim), ter sede (avoir soif), ter frio (avoir froid), ter calor (avoir chaud), ter sono (avoir sommeil). Fome et sede sont féminins, d’où muita fome (très faim, littéralement « beaucoup de faim ») ; frio, calor et sono sont masculins : muito frio. Attention, calor est masculin alors que « la chaleur » est féminin. On entend aussi estar com : Estou com fome, Estou com frio. C’est également correct. Mais le temps qu’il fait ne se « possède » pas : Está frio ou Faz frio (Il fait froid) ; Tem frio veut dire qu’il ou elle a froid (ou que vous avez froid, si vous vous adressez à o senhor, a senhora ou você). Pour « il y a », le Portugal emploie haver, pas ter : Há um café aqui perto (Il y a un café près d’ici). Tem um café aqui perto dans ce sens est brésilien.",
+					"Ter de + infinitif signifie « devoir, avoir à » : Tenho de sair. (Je dois partir.) Hoje temos de trabalhar. (Aujourd’hui, nous devons travailler.) Au Portugal, on entend sans cesse ter de et ter que à l’oral ; ter de est la forme que recommandent les grammaires, et le choix sûr à l’écrit et aux examens. Ter que est aussi la forme courante au Brésil.",
+					"Les deux exemples de contraste montrent les pièges. A minha filha tem dez anos (Ma fille a dix ans) : l’âge se dit avec ter, comme en français, donc é dez anos et está dez anos sont fautifs. As crianças têm fome (Les enfants ont faim) : la faim se « possède », comme en français, donc são fome et estão fome sont fautifs (estão com fome est correct), et le sujet pluriel demande têm avec l’accent circonflexe, pas tem. Pour un francophone, le vrai risque n’est donc pas le choix du verbe, mais l’orthographe et l’accord : têm au pluriel, muita fome au féminin."
+				],
+				"examples": [
+					{
+						"id": "a1-ter-1",
+						"text": "Eu tenho um irmão e uma irmã.",
+						"translation": "J’ai un frère et une sœur.",
+						"focus": "tenho",
+						"distractors": [
+							"tem",
+							"tens",
+							"têm"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ter-2",
+						"text": "O Pedro tem um carro novo.",
+						"translation": "Pedro a une nouvelle voiture.",
+						"focus": "tem",
+						"distractors": [
+							"têm",
+							"tens",
+							"tenho"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ter-3",
+						"text": "Nós temos uma casa no Algarve.",
+						"translation": "Nous avons une maison en Algarve.",
+						"focus": "temos",
+						"distractors": [
+							"têm",
+							"tenho",
+							"tem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ter-4",
+						"text": "A minha filha tem dez anos.",
+						"translation": "Ma fille a dix ans.",
+						"focus": "tem",
+						"distractors": [
+							"é",
+							"está",
+							"têm"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ter-5",
+						"text": "As crianças têm fome.",
+						"reading": "/ɐʃ kɾiˈɐ̃sɐʃ ˈtɐ̃j̃ɐ̃j̃ ˈfɔmɨ/",
+						"translation": "Les enfants ont faim.",
+						"focus": "têm",
+						"distractors": [
+							"tem",
+							"estão",
+							"são"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ter-6",
+						"text": "Hoje tenho de trabalhar até tarde.",
+						"translation": "Aujourd’hui, je dois travailler tard.",
+						"focus": "tenho de",
+						"distractors": [
+							"tenho a",
+							"tenho",
+							"estou de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ter-7",
+						"text": "Quantos anos tens?",
+						"translation": "Quel âge as-tu ?",
+						"focus": "tens",
+						"distractors": [
+							"és",
+							"estás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ter"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Ir : aller quelque part",
+			"lesson": {
+				"id": "a1-ir",
+				"level": "a1",
+				"title": "Ir : aller quelque part (vou, vais, vai, vamos, vão)",
+				"summary": "Ir (aller) est irrégulier : vou, vais, vai, vamos, vão. Employez « ir a » pour une visite ou une course, et ir para quand on va quelque part pour y rester ou qu’on rentre chez soi ; le moyen de transport se dit a pé, de carro, de comboio.",
+				"pattern": [
+					"eu vou, tu vais, ele / ela / você vai, nós vamos, eles / elas / vocês vão",
+					"ir a (ao, à, aos, às) + lieu : visite ou course ; ir para + lieu : pour y rester, ou en direction de",
+					"a pé, de carro, de autocarro, de comboio, de metro, de avião"
+				],
+				"body": [
+					"Ir (aller) est très irrégulier au presente (le présent) : eu vou, tu vais, ele, ela ou você vai, nós vamos, eles, elas ou vocês vão. Attention aux ressemblances trompeuses : « vais » veut dire « tu vas », pas « je vais » (qui se dit vou), et vai veut dire « il va ». Vão se termine par le son nasal /ɐ̃w̃/, comme pão ; c’est une voyelle nasale suivie d’un ou nasal, un son que le français n’a pas. On omet généralement le sujet : Vou ao Porto. (Je vais à Porto.) Vamos tout seul signifie « allons-y » : Vamos! ou Vamos embora! (On y va ! Allons-nous-en !) Le presente de ir sert souvent aussi pour un futur proche : Amanhã vou a Faro. (Demain, je vais à Faro.)",
+					"Après ir, le portugais a deux façons de dire « à », là où le français n’en a qu’une. « Ir a » s’emploie pour une visite rapide ou une course, quand on y va, qu’on fait quelque chose et qu’on revient : Vou ao supermercado, Vamos à praia, Vou a Sintra. Rappelez-vous que « a » se contracte avec l’article : ao, à, aos, às. Ir para s’emploie pour l’endroit où l’on va rester ou passer un certain temps, comme la maison, le travail ou l’école : Vou para casa (Je rentre à la maison), O Miguel vai para o trabalho, Os meus pais vão para o Algarve no verão (Mes parents vont en Algarve l’été). Dans la langue courante, para s’emploie aussi pour la destination de presque n’importe quel trajet. Casa (la maison, chez soi) ne prend pas d’article après ir : Vou para casa, c’est rentrer chez soi pour y rester, et Vou a casa (a + casa, sans article), c’est un aller-retour rapide : Vou a casa buscar o casaco (Je fais un saut à la maison chercher mon manteau). La plupart des villes n’ont pas d’article (a Lisboa, a Faro, a Sintra), mais certains lieux en ont un, comme o Porto et o Algarve ; on dit donc ao Porto et para o Algarve, alors que le français dit « à Porto », sans article.",
+					"Pour dire comment on se déplace, on emploie « de » + le véhicule, sans article, là où le français dit « en » : de carro (en voiture), de autocarro (en bus), de comboio (en train), de metro (en métro), de avião (en avion), de bicicleta (à vélo). « À pied » se dit a pé, comme en français ; de pé veut dire « debout » (Vou de pé no autocarro : je voyage debout dans le bus), et ao pé de veut dire « près de » (ao pé da escola : près de l’école). Autocarro et comboio sont les mots du Portugal ; ônibus et trem sont brésiliens.",
+					"Les deux exemples de contraste montrent où l’on se trompe. Dans Amanhã vou ao médico (Demain, je vais chez le médecin), on y va pour une visite et on revient, donc c’est ao (a + o). Le portugais n’a pas d’équivalent de « chez » ici : on dit simplement ao médico. Au Portugal, em n’indique pas la destination après ir (vou no médico est du brésilien familier), donc no médico et em o sont fautifs, et « à » ne va pas avec un nom masculin. Dans Depois do trabalho, vou para casa (Après le travail, je rentre à la maison), on rentre pour y rester, donc c’est para casa, sans article : à casa, na casa et em casa sont tous fautifs ici. Avec un possesseur, on peut dire Vou a casa da Rita, très courant au Portugal, ou Vou à casa da Rita (je vais chez Rita)."
+				],
+				"examples": [
+					{
+						"id": "a1-ir-1",
+						"text": "Nós vamos a Sintra de comboio.",
+						"translation": "Nous allons à Sintra en train.",
+						"focus": "vamos",
+						"distractors": [
+							"vão",
+							"vai",
+							"vou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-2",
+						"text": "Tu vais à praia hoje?",
+						"translation": "Tu vas à la plage aujourd’hui ?",
+						"focus": "vais",
+						"distractors": [
+							"vai",
+							"vou",
+							"vão"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-3",
+						"text": "Os meus pais vão para o Algarve no verão.",
+						"translation": "Mes parents vont en Algarve l’été.",
+						"focus": "vão",
+						"distractors": [
+							"vai",
+							"vamos",
+							"vais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-4",
+						"text": "O Miguel vai para o trabalho de autocarro.",
+						"translation": "Miguel va au travail en bus.",
+						"focus": "de autocarro",
+						"distractors": [
+							"a autocarro",
+							"com autocarro",
+							"do autocarro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-5",
+						"text": "A Rita vai a pé para a escola.",
+						"translation": "Rita va à l’école à pied.",
+						"focus": "a pé",
+						"distractors": [
+							"ao pé",
+							"à pé",
+							"com pé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-6",
+						"text": "Amanhã vou ao médico.",
+						"translation": "Demain, je vais chez le médecin.",
+						"focus": "ao",
+						"distractors": [
+							"à",
+							"no",
+							"em o"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-7",
+						"text": "Depois do trabalho, vou para casa.",
+						"translation": "Après le travail, je rentre à la maison.",
+						"focus": "para casa",
+						"distractors": [
+							"à casa",
+							"na casa",
+							"em casa"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ir"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Présent irrégulier : fazer, dizer, trazer, ver, vir",
+			"lesson": {
+				"id": "a1-irregular-1",
+				"level": "a1",
+				"title": "Faço, digo, trago, vejo, venho : le présent irrégulier de fazer, dizer, trazer, ver, vir",
+				"summary": "Fazer (faire), dizer (dire), trazer (apporter), ver (voir) et vir (venir) sont des verbes courants au presente irrégulier. Apprenez par cœur la forme de « eu » (faço, digo, trago, vejo, venho) et celle de ele (faz, diz, traz, vê, vem).",
+				"pattern": [
+					"fazer : faço, fazes, faz, fazemos, fazem (dizer : digo, diz ; trazer : trago, traz)",
+					"ver : vejo, vês, vê, vemos, veem",
+					"vir : venho, vens, vem, vimos, vêm"
+				],
+				"body": [
+					"Au presente (le présent), fazer (faire), dizer (dire) et trazer (apporter) suivent le même schéma. La forme de « eu » est irrégulière : faço, digo, trago. La forme de ele et ela perd son -e final : faz, diz, traz. En fin de groupe et devant une consonne sourde (p, t, c, qu, f, s, ch), le z se prononce /ʃ/, comme le ch de « chat » : faz se dit /ˈfaʃ/ et Faz frio /ˈfaʃ ˈfɾiu/ ; devant une consonne sonore (b, d, g, v, j, z, m, n, l, r), il se prononce /ʒ/, comme le j de « jour » : faz bem /ˈfaʒ ˈbɐ̃j̃/ ; devant une voyelle, il se prononce /z/, comme dans « zéro » : faz anos (c’est son anniversaire). Le s final fonctionne de la même façon : os pais vêm se dit /uʃ ˈpajʒ ˈvɐ̃j̃ɐ̃j̃/. Toutes les autres formes sont des formes régulières en -er : fazes, fazemos, fazem ; dizes, dizemos, dizem ; trazes, trazemos, trazem. Une fois que vous connaissez les formes de « eu » et de « ele » (faço/faz, digo/diz, trago/traz), vous connaissez donc tout le présent de ces trois verbes. Fazer est partout : Faço o jantar (Je prépare le dîner), Faz frio (il fait froid, comme en français), O que fazes? (Qu’est-ce que tu fais dans la vie ? Pour « Qu’est-ce que tu es en train de faire ? », on dit O que estás a fazer?)",
+					"Ver (voir) et vir (venir) sont deux verbes courts aux formes bien à eux : vejo, vês, vê, vemos, veem et venho, vens, vem, vimos, vêm. Apprenez-les par cœur ; vejo, venho et vimos (« nous venons », et non vemos) sont les formes sur lesquelles on se trompe le plus. Attention aux accents : vês et vê ont un accent circonflexe, mais veem (ils voient) n’en a plus depuis l’accord orthographique de 1990. Vir indique un mouvement vers l’endroit où se trouve celui qui parle : A Ana vem hoje (Ana vient aujourd’hui). Quand on se dirige vers la personne à qui l’on parle, le portugais emploie ir, pas vir : « J’arrive ! » se dit Já vou! Le français dit volontiers « je viens » dans ce cas, mais venho serait fautif ici. On précise souvent la provenance ou le moyen de transport avec « de » : Venho de Lisboa (Je viens de Lisbonne), Vem de autocarro (il ou elle vient en bus). Pour dire d’où l’on est originaire, on emploie ser : Sou de Lisboa (Je suis de Lisbonne).",
+					"Deux paires de formes piègent les apprenants. Vem (il ou elle vient) et vêm (ils viennent) ne diffèrent à l’écrit que par l’accent, mais ils ne se prononcent pas de la même façon : vem a une seule syllabe, /ˈvɐ̃j̃/, tandis que vêm répète le son nasal, /ˈvɐ̃j̃ɐ̃j̃/, exactement comme tem et têm. Ne confondez pas non plus vêm (ils viennent, /ˈvɐ̃j̃ɐ̃j̃/) et veem (ils voient, /ˈveɐ̃j̃/). La seconde paire est vemos (nous voyons) et vimos (nous venons). Vimos ressemble à une forme de « ver », et vous apprendrez plus tard qu’il signifie aussi « nous avons vu », mais au présent il appartient à vir : Nós vimos sempre de comboio signifie « Nous venons toujours en train »."
+				],
+				"examples": [
+					{
+						"id": "a1-irregular-1-1",
+						"text": "Eu faço o jantar todos os dias.",
+						"translation": "Je prépare le dîner tous les jours.",
+						"focus": "faço",
+						"distractors": [
+							"fazo",
+							"faz",
+							"fazes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-1-2",
+						"text": "O Rui diz sempre a verdade.",
+						"translation": "Rui dit toujours la vérité.",
+						"focus": "diz",
+						"distractors": [
+							"digo",
+							"dizes",
+							"dizem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-1-3",
+						"text": "Eu trago sempre o almoço de casa.",
+						"translation": "J’apporte toujours mon déjeuner de la maison.",
+						"focus": "trago",
+						"distractors": [
+							"trazo",
+							"traz",
+							"trazes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-1-4",
+						"text": "Os meus avós veem televisão à noite.",
+						"translation": "Mes grands-parents regardent la télévision le soir.",
+						"focus": "veem",
+						"distractors": [
+							"vêm",
+							"vê",
+							"vejo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-1-5",
+						"text": "O João vem de comboio e os pais vêm de carro.",
+						"reading": "/u ʒuˈɐ̃w̃ ˈvɐ̃j̃ dɨ kõˈbɔju i uʃ ˈpajʒ ˈvɐ̃j̃ɐ̃j̃ dɨ ˈkaʁu/",
+						"translation": "João vient en train et ses parents viennent en voiture.",
+						"focus": "vêm",
+						"distractors": [
+							"vem",
+							"vens",
+							"venho"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-1-6",
+						"text": "Nós vimos sempre de comboio.",
+						"translation": "Nous venons toujours en train.",
+						"focus": "vimos",
+						"distractors": [
+							"vemos",
+							"vêm",
+							"venho"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"fazer",
+					"dizer",
+					"trazer",
+					"ver",
+					"vir"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Présent irrégulier : poder, querer, saber, dar, pôr",
+			"lesson": {
+				"id": "a1-irregular-2",
+				"level": "a1",
+				"title": "Posso, quero, sei, dou, ponho : le présent irrégulier de poder, querer, saber, dar, pôr",
+				"summary": "Poder (pouvoir), querer (vouloir), saber (savoir), dar (donner) et pôr (mettre) ont des formes irrégulières au présent qu’on emploie sans cesse : posso, sei, dou, ponho et quer (il ou elle veut). Pôr garde son accent pour se distinguer de por.",
+				"pattern": [
+					"posso, podes, pode, podemos, podem ; quero, queres, quer, queremos, querem",
+					"sei, sabes, sabe, sabemos, sabem ; dou, dás, dá, damos, dão",
+					"ponho, pões, põe, pomos, põem (pôr, mettre, garde son accent)"
+				],
+				"body": [
+					"Au presente (le présent), poder (pouvoir) et querer (vouloir) ne sont irréguliers qu’à une seule forme. Poder fait posso pour « eu », puis podes, pode, podemos, podem ; le o accentué de posso, podes, pode et podem est ouvert, /ɔ/, comme dans « porte » (posso se dit /ˈpɔsu/), mais dans podemos il est inaccentué et se prononce /u/, comme « ou » : /puˈdemuʃ/. Querer fait quero, queres, quer, queremos, querem : la forme de ele est simplement quer, sans -e final. Saber (savoir quelque chose, savoir faire) n’est irrégulier qu’à la forme de « eu » : sei. Le reste est régulier : sabes, sabe, sabemos, sabem. Pour une capacité apprise, on emploie saber, comme « savoir » en français : Sei nadar (Je sais nager). Posso nadar signifie qu’on a le droit de nager, ou qu’on en est capable à ce moment-là. Connaître une personne ou un lieu se dit conhecer : Conheço a Inês (Je connais Inês). Sur ces points, le français et le portugais fonctionnent de la même manière, et vous pouvez vous y fier. Não sei (Je ne sais pas) est l’une des phrases les plus utiles que vous apprendrez. Avec o senhor et a senhora, poder vous donne la demande polie dont vous aurez le plus besoin : Pode repetir, por favor? (Pourriez-vous répéter, s’il vous plaît ?)",
+					"Dar (donner) est court et se conjugue comme estar : dou, dás, dá, damos, dão. Pôr (mettre) a ses propres formes : ponho, pões, põe, pomos, põem. Pões et põe ont le son nasal /õj̃/ (/ˈpõj̃ʃ/, /ˈpõj̃/), un o nasal assez proche de celui de « bon », suivi d’un i nasal que le français n’a pas, et põem a deux syllabes nasales, /ˈpõj̃ɐ̃j̃/. On emploie aussi pôr pour mettre la table : pôr a mesa, comme en français.",
+					"Pôr garde son accent circonflexe après l’accord de 1990 pour qu’on le distingue de por (par, pour). Les deux ne se prononcent pas non plus de la même façon : pôr se dit /ˈpoɾ/, avec un o fermé comme dans « beau », por se dit /puɾ/, avec un son « ou ». Dans Podes pôr a mala aqui? (Tu peux mettre le sac ici ?), il faut le verbe, donc écrivez l’accent. Parmi les formes de cette leçon, seul l’infinitif pôr a un accent circonflexe : ponho et pomos n’ont pas d’accent, et pões, põe et põem ont un tilde, pas un circonflexe. (Vous rencontrerez plus tard pôs, « il ou elle a mis », qui garde lui aussi un circonflexe.)"
+				],
+				"examples": [
+					{
+						"id": "a1-irregular-2-1",
+						"text": "O senhor pode repetir, por favor?",
+						"translation": "Pourriez-vous répéter, s’il vous plaît ?",
+						"focus": "pode",
+						"distractors": [
+							"posso",
+							"podes",
+							"podem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-2-2",
+						"text": "Eu não sei a morada da Inês.",
+						"translation": "Je ne sais pas quelle est l’adresse d’Inês.",
+						"focus": "sei",
+						"distractors": [
+							"sabo",
+							"sabe",
+							"sabes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-2-3",
+						"text": "A Beatriz quer um sumo de laranja.",
+						"translation": "Beatriz veut un jus d’orange.",
+						"focus": "quer",
+						"distractors": [
+							"quero",
+							"queres",
+							"querem"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-2-4",
+						"text": "Eu dou o livro à Sofia.",
+						"translation": "Je donne le livre à Sofia.",
+						"focus": "dou",
+						"distractors": [
+							"do",
+							"dá",
+							"dás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-2-5",
+						"text": "Eu ponho o leite no frigorífico.",
+						"translation": "Je mets le lait au réfrigérateur.",
+						"focus": "ponho",
+						"distractors": [
+							"pono",
+							"põe",
+							"pões"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-irregular-2-6",
+						"text": "Podes pôr a mala aqui?",
+						"reading": "/ˈpɔdɨʃ ˈpoɾ ɐ ˈmalɐ ɐˈki/",
+						"translation": "Tu peux mettre le sac ici ?",
+						"focus": "pôr",
+						"distractors": [
+							"por",
+							"pões",
+							"põe"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"poder",
+					"querer",
+					"saber",
+					"dar",
+					"pôr"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Estar a + infinitif : ce qui se passe en ce moment",
+			"lesson": {
+				"id": "a1-estar-a",
+				"level": "a1",
+				"title": "Estar a + infinitif : ce qui se passe en ce moment",
+				"summary": "Pour dire ce qui se passe en ce moment, le portugais européen emploie estar a + infinitif, un peu comme « être en train de » : Estou a trabalhar, Estamos a jantar. Les verbes d’état comme querer et saber restent au présent simple.",
+				"pattern": [
+					"estou, estás, está, estamos, estão + a + infinitif",
+					"Estou a trabalhar. A Rita está a ler. Os miúdos estão a brincar."
+				],
+				"body": [
+					"Pour dire ce qui se passe en ce moment, le portugais européen emploie estar (estou, estás, está, estamos, estão), puis « a », puis l’infinitif : Estou a trabalhar (Je suis en train de travailler), Estamos a jantar (Nous sommes en train de dîner). La construction ressemble à « être en train de » : seul estar change avec la personne ; « a » et l’infinitif restent tels quels : o Rui está a dormir, os miúdos estão a brincar. Le petit « a » est inaccentué, /ɐ/, une voyelle faible qui rappelle un peu le e de « le » ; on l’entend à peine quand les gens parlent vite, mais il est toujours nécessaire.",
+					"La différence avec le français tient à la fréquence : « être en train de » sert surtout à insister, alors que « estar a » est la forme normale dès qu’une action est en cours. Là où le français dit simplement « je travaille », le portugais dit Estou a trabalhar. Employez « estar a » pour une action en cours en ce moment, ou pour quelque chose qui se passe ces temps-ci : Estou a aprender português (J’apprends le portugais). Pour une action, on pose la question et on répond avec « estar a » : O que estás a fazer? Estou a ler o jornal. (Qu’est-ce que tu fais ? Je lis le journal.)",
+					"Tous les verbes n’en ont pas besoin. Avec ir, le presente simple est normal même pour le moment présent : Onde vais? Vou ao supermercado. (Où vas-tu ? Je vais au supermarché.) Les verbes d’état comme querer, saber et conhecer, et ter au sens de « avoir, posséder », restent normalement au presente simple : Quero um café (Je veux un café), Não sei (Je ne sais pas), Tenho um carro (J’ai une voiture). Gostar aussi, quand on parle de ce qu’on aime en général, Gosto de café (J’aime le café), mais pour dire qu’on apprécie quelque chose en ce moment, on dit estar a gostar : Estás a gostar do filme? (Le film te plaît ?) Au Brésil, on dit estou trabalhando, avec la forme en -ndo (le gérondif). On l’entend aussi dans certaines parties de l’Alentejo et de l’Algarve, mais à Lisbonne et en portugais européen standard, la forme est estar a + infinitif.",
+					"Pour un projet, le portugais n’emploie normalement pas « estar a ». Employez le presente simple, comme en français, Amanhã eu janto com a Ana (Demain, je dîne avec Ana), ou ir + infinitif, qui fait l’objet de la leçon suivante. Gardez « estar a » pour ce qui se passe maintenant ou ces temps-ci, ou pour une activité qui sera en cours à un moment donné : Amanhã não posso, estou a trabalhar (Demain, je ne peux pas, je travaille). Et n’oubliez pas que le verbe est toujours estar, jamais ser : A Rita está a ler, et non é a ler."
+				],
+				"examples": [
+					{
+						"id": "a1-estar-a-1",
+						"text": "Estou a trabalhar agora.",
+						"translation": "Je suis en train de travailler, là.",
+						"focus": "a trabalhar",
+						"distractors": [
+							"trabalhar",
+							"a trabalho",
+							"de trabalhar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-a-2",
+						"text": "Nós estamos a jantar em casa.",
+						"translation": "Nous sommes en train de dîner à la maison.",
+						"focus": "estamos",
+						"distractors": [
+							"somos",
+							"estão",
+							"estou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-a-3",
+						"text": "A Rita está a ler um livro.",
+						"translation": "Rita est en train de lire un livre.",
+						"focus": "está",
+						"distractors": [
+							"é",
+							"estou",
+							"estás"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-a-4",
+						"text": "O que estás a fazer?",
+						"translation": "Qu’est-ce que tu fais ?",
+						"focus": "a fazer",
+						"distractors": [
+							"fazer",
+							"a fazes",
+							"de fazer"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-a-5",
+						"text": "Os miúdos estão a brincar no jardim.",
+						"translation": "Les gamins sont en train de jouer dans le jardin.",
+						"focus": "estão",
+						"distractors": [
+							"está",
+							"são",
+							"estamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-a-6",
+						"text": "Amanhã eu janto com a Ana.",
+						"translation": "Demain, je dîne avec Ana.",
+						"focus": "janto",
+						"distractors": [
+							"jantar",
+							"a jantar",
+							"jantas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Ir + infinitif : le futur proche",
+			"lesson": {
+				"id": "a1-ir-infinitive",
+				"level": "a1",
+				"title": "Ir + infinitif : vou jantar, le futur proche",
+				"summary": "Ir au présent suivi d’un infinitif est la façon courante de parler du futur, comme le futur proche en français : Vou jantar, Vamos sair. Pour aller quelque part, ir suffit : Vou ao cinema amanhã.",
+				"pattern": [
+					"vou, vais, vai, vamos, vão + infinitif",
+					"Vou jantar. Vamos sair. A Sofia vai estudar.",
+					"aller quelque part : Vou ao cinema amanhã (et non vou ir ao cinema)"
+				],
+				"body": [
+					"En portugais parlé, la façon habituelle de parler du futur est ir au presente (le présent), vou, vais, vai, vamos, vão, suivi d’un infinitif : Vou jantar (Je vais dîner), Vamos sair (Nous allons sortir). C’est exactement le futur proche du français, « aller + infinitif », et vous pouvez vous y fier. Seul ir change ; l’infinitif reste tel quel. Pour le futur, aucune préposition ne s’intercale, comme en français : vou jantar, et non vou a jantar. (Vou a conduzir, « je suis en train de conduire », est une autre construction que vous verrez plus tard.) On l’emploie pour les projets et les intentions, proches ou lointains, et pour ce qui est sur le point d’arriver : A Sofia vai estudar em Coimbra (Sofia va faire ses études à Coimbra).",
+					"Pour un projet fixé ou un horaire, le presente simple est aussi très courant, en général avec un mot de temps, comme en français : O comboio para Faro sai amanhã às oito (Le train pour Faro part demain à huit heures), Amanhã trabalho (Demain, je travaille). Vamos + infinitif sert aussi à proposer de faire quelque chose ensemble : Vamos sair hoje à noite? (On sort ce soir ?)",
+					"Quand on va aller quelque part, ne dites pas vou ir ao cinema. Le français dit sans problème « je vais aller au cinéma », mais en portugais ir fait déjà le travail, et un mot de temps suffit à marquer le futur : Amanhã vou ao cinema (Demain, je vais au cinéma). Vou ir s’entend au Brésil, mais au Portugal il sonne faux. Rappelez-vous aussi que ir prend « a » devant le lieu, contracté avec l’article : ao cinema, à praia. La plupart des noms de villes n’ont pas d’article, c’est donc « a » tout seul : Vou a Lisboa ; quelques-uns en ont un : Vou ao Porto. Au Brésil, on dit souvent vou no cinema, mais au Portugal il faut ao. Pour rentrer chez soi, ou aller quelque part pour y rester, employez para : Vou para casa (Je rentre à la maison). Vou a casa veut dire passer chez soi rapidement et repartir : Vou a casa buscar o casaco (Je passe à la maison chercher mon manteau)."
+				],
+				"examples": [
+					{
+						"id": "a1-ir-infinitive-1",
+						"text": "Eu vou jantar com a Inês.",
+						"translation": "Je vais dîner avec Inês.",
+						"focus": "vou",
+						"distractors": [
+							"vai",
+							"vais",
+							"vamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-infinitive-2",
+						"text": "Vamos sair hoje à noite?",
+						"translation": "On sort ce soir ?",
+						"focus": "sair",
+						"distractors": [
+							"saímos",
+							"saem",
+							"de sair"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-infinitive-3",
+						"text": "A Sofia vai estudar em Coimbra.",
+						"translation": "Sofia va faire ses études à Coimbra.",
+						"focus": "vai",
+						"distractors": [
+							"vou",
+							"vão",
+							"vais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-infinitive-4",
+						"text": "Os meus pais vão visitar o Porto.",
+						"translation": "Mes parents vont visiter Porto.",
+						"focus": "vão",
+						"distractors": [
+							"vai",
+							"vamos",
+							"vou"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-infinitive-5",
+						"text": "Amanhã vou ao cinema.",
+						"translation": "Demain, je vais au cinéma.",
+						"focus": "ao cinema",
+						"distractors": [
+							"o cinema",
+							"no cinema",
+							"à cinema"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-infinitive-6",
+						"text": "O comboio para Faro sai amanhã às oito.",
+						"translation": "Le train pour Faro part demain à huit heures.",
+						"focus": "sai",
+						"distractors": [
+							"sais",
+							"saio",
+							"saem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-infinitive-7",
+						"text": "A Inês vai ao cinema com o Rui.",
+						"translation": "Inês va au cinéma avec Rui.",
+						"focus": "ao",
+						"distractors": [
+							"no",
+							"o",
+							"à"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Gostar de : dire ce qu’on aime",
+			"lesson": {
+				"id": "a1-gostar-de",
+				"level": "a1",
+				"title": "Gostar de : dire ce qu’on aime (gosto do, gosto de ler)",
+				"summary": "Pour dire ce qu’on aime, on emploie gostar de : « de » se contracte avec l’article (gosto do Porto, gosto da Rita), mais les choses en général n’ont pas d’article (gosto de café), et devant un verbe vient l’infinitif (gosto de ler). Adorar, detestar et preferir se passent de « de ».",
+				"pattern": [
+					"gostar de + nom : Gosto do Porto. Gostas da Rita? Gosto de café (le café en général).",
+					"gostar de + infinitif : Gosto de ler. Não gosto nada de cozinhar.",
+					"adorar, detestar, preferir, sans de : Adoro música. Prefiro o comboio."
+				],
+				"body": [
+					"Gostar (aimer) est un verbe régulier en -ar : gosto, gostas, gosta, gostamos, gostam. Contrairement à « aimer », qui a un complément direct, gostar demande toujours « de » : ce qu’on aime vient après « de », jamais directement après le verbe. Quand le nom a un article, « de » se contracte avec lui : de + o = do, de + a = da, de + os = dos, de + as = das. Le français contracte « de le » en « du », mais garde « de la » ; le portugais contracte tout. On dit donc Gosto do Porto, Gostas da Rita? et Gostamos das praias do Algarve. Après gostar de, la nourriture, les boissons, la musique, les sports et les choses en général n’ont généralement pas d’article, donc « de » reste « de » : Gosto de café (J’aime le café), Gostas de chocolate?, Não gosto de futebol. C’est l’inverse du français, qui met l’article défini pour le sens général : « J’aime le café » se dit Gosto de café, sans article. Avec l’article, on parle d’une chose précise : Gosto do café daqui (J’aime le café d’ici). Lisboa n’a pas d’article, c’est donc simplement Gosto de Lisboa. Apprenez chaque nom de lieu avec son article, s’il en a un : o Porto, o Algarve et o Brasil en ont un, mais Lisboa et Portugal non (Gosto de Portugal), alors que le français dit « le Portugal ». Au Portugal, les prénoms prennent aussi l’article en général (a Rita, o Pedro), on dit donc Gosto da Rita, et non Gosto de Rita. Pour une activité, mettez l’infinitif après « de » : Gosto de ler, A Sofia gosta de cozinhar.",
+					"Pour renforcer, ajoutez muito : Gosto muito de café (J’aime beaucoup le café). Pour dire qu’on n’aime pas du tout quelque chose, employez não ... nada : Não gosto nada de futebol. À la question Gostas de...?, la réponse brève naturelle reprend le verbe plutôt qu’un simple sim : Gostas de chocolate? Gosto. ou Sim, gosto. (Oui, j’aime bien.) Et pour dire non : Não gosto. (Non, je n’aime pas.) Avec o senhor ou a senhora, la question est Gosta de...?, et l’on répond de la même façon : Gosto.",
+					"Tous les verbes d’appréciation ne fonctionnent pas ainsi. Adorar (adorer), detestar (détester) et preferir (préférer ; eu prefiro, tu preferes) ont un complément direct, sans « de », comme en français : A Inês adora música, Detesto acordar cedo, Prefiro o comboio ao autocarro. Avec ces verbes, l’article s’emploie souvent même pour les choses en général, comme en français : Prefiro o comboio ao autocarro, Detesto o frio ; avec adorar, Adoro música et Adoro a música sont tous deux corrects. Quand on compare deux choses avec preferir, la seconde vient après « a », contracté avec l’article (a + o = ao, a + a = à), exactement comme dans « préférer le train au bus » : ao autocarro ci-dessus, ou Prefiro a praia à montanha. Le francophone, habitué à « aimer quelque chose », oublie facilement le « de » après gostar (Gosto o Porto est fautif) et, une fois qu’il l’a appris, en ajoute un après adorar ou preferir, où il n’a pas sa place (adora de música est fautif). Retenez simplement ceci : de ces quatre verbes, seul gostar prend « de »."
+				],
+				"examples": [
+					{
+						"id": "a1-gostar-de-1",
+						"text": "Gosto muito do Porto.",
+						"translation": "J’aime beaucoup Porto.",
+						"focus": "do",
+						"distractors": [
+							"de",
+							"da",
+							"o"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gostar-de-2",
+						"text": "Gostas da Rita?",
+						"translation": "Tu aimes bien Rita ?",
+						"focus": "da",
+						"distractors": [
+							"do",
+							"a",
+							"de a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gostar-de-3",
+						"text": "O Pedro gosta de ler à noite.",
+						"translation": "Pedro aime lire le soir.",
+						"focus": "de",
+						"distractors": [
+							"do",
+							"da",
+							"a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gostar-de-4",
+						"text": "Gostas de café? Gosto.",
+						"translation": "Tu aimes le café ? Oui, j’aime bien.",
+						"focus": "Gosto",
+						"distractors": [
+							"Gostas",
+							"Gosta",
+							"Gosto de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gostar-de-5",
+						"text": "Não gosto nada de acordar cedo.",
+						"translation": "Je n’aime pas du tout me réveiller tôt.",
+						"focus": "nada de",
+						"distractors": [
+							"nada",
+							"de nada",
+							"nada da"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gostar-de-6",
+						"text": "A Inês adora música.",
+						"translation": "Inês adore la musique.",
+						"focus": "adora",
+						"distractors": [
+							"adora de",
+							"gosta",
+							"adora da"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gostar-de-7",
+						"text": "Prefiro o comboio ao autocarro.",
+						"translation": "Je préfère le train au bus.",
+						"focus": "Prefiro o",
+						"distractors": [
+							"Prefiro do",
+							"Prefiro de",
+							"Gosto o"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"gostar",
+					"adorar",
+					"detestar",
+					"preferir"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Há : il y a",
+			"lesson": {
+				"id": "a1-ha",
+				"level": "a1",
+				"title": "Há : il y a",
+				"summary": "Há (du verbe haver) signifie « il y a » et ne change jamais au pluriel, comme en français : há um café, há muitos turistas. Pour « il n’y a pas », on dit não há.",
+				"pattern": [
+					"há + singulier : Há um café aqui perto.",
+					"há + pluriel : Há muitos turistas em Lisboa.",
+					"não há + nom, sans article : Não há pão."
+				],
+				"body": [
+					"Há signifie « il y a ». C’est une forme du verbe haver ; le h est muet, donc há se prononce /a/, exactement comme « à » (a + a), alors que l’article « a » est un /ɐ/ plus faible. Há ne change pas au singulier ni au pluriel, tout comme « il y a » : on dit Há um café aqui perto (Il y a un café près d’ici) et Há muitos turistas em Lisboa (Il y a beaucoup de touristes à Lisbonne) avec exactement le même mot. Sur ce point, vous pouvez vous fier au français. Après há, on trouve en général um ou uma, un nombre, muito, muita, muitos ou muitas (Há muita gente), ou un nom sans aucun article : Há leite? (Il y a du lait ?) Le portugais n’a pas d’article partitif : là où le français dit « du lait », le nom reste seul.",
+					"Pour poser une question, on garde les mêmes mots et on monte la voix à la fin : Há uma farmácia aqui? La réponse brève reprend le verbe : Há. (Oui, il y en a.) ou Não há. (Non, il n’y en a pas.) Pour « il n’y a pas de », mettez não devant et supprimez l’article : Não há pão, Não há bilhetes (Il n’y a pas de pain, il n’y a pas de billets). Au Brésil, tem est très courant dans ce sens (Tem um café aqui?), mais au Portugal cela sonne comme « Vous avez un café ici ? » : employez há. Vous rencontrerez aussi há avec une durée, au sens de « il y a » ou « depuis » : há dois anos (il y a deux ans), Moro em Lisboa há dois anos (J’habite à Lisbonne depuis deux ans). C’est le même mot, comme dans « il y a deux ans », et il ne se met pas non plus au pluriel : há três meses (il y a trois mois).",
+					"Deux erreurs sont fréquentes. D’abord, on essaie parfois de mettre há au pluriel : Hão muitos turistas est fautif ; c’est toujours Há muitos turistas, comme on dit toujours « il y a ». Ensuite, há dit que quelque chose existe quelque part, en général quelque chose de nouveau dans la conversation (um, uma, muitos). Quand on sait déjà de quoi l’on parle, avec « o », « a », « os », « as » ou un nom propre, on emploie estar ou, très souvent au Portugal pour les bâtiments et les lieux, ficar pour dire où il se trouve : A farmácia está na praça ou A farmácia fica na praça (La pharmacie est sur la place), jamais A farmácia há na praça. C’est la même logique qu’en français, où l’on demande « Il y a une pharmacie sur la place ? » mais « Où est la pharmacie ? ». Comparez : Há uma farmácia na praça? et Onde fica a farmácia?"
+				],
+				"examples": [
+					{
+						"id": "a1-ha-1",
+						"text": "Há um café aqui perto?",
+						"translation": "Il y a un café près d’ici ?",
+						"focus": "Há",
+						"distractors": [
+							"Hão",
+							"Haver",
+							"Estão"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ha-2",
+						"text": "Há muitos turistas em Lisboa.",
+						"translation": "Il y a beaucoup de touristes à Lisbonne.",
+						"focus": "Há",
+						"distractors": [
+							"Hão",
+							"Haver",
+							"Hás"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ha-3",
+						"text": "Não há pão hoje.",
+						"translation": "Il n’y a pas de pain aujourd’hui.",
+						"focus": "Não há",
+						"distractors": [
+							"Não está",
+							"Não hão",
+							"Não haver"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ha-4",
+						"text": "Na mochila há um livro e uma garrafa de água.",
+						"translation": "Dans le sac à dos, il y a un livre et une bouteille d’eau.",
+						"focus": "há",
+						"distractors": [
+							"hão",
+							"haver",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ha-5",
+						"text": "Desculpe, há casa de banho aqui?",
+						"translation": "Excusez-moi, il y a des toilettes ici ?",
+						"focus": "há",
+						"distractors": [
+							"hão",
+							"hás",
+							"está"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ha-6",
+						"text": "A farmácia está na praça.",
+						"translation": "La pharmacie est sur la place.",
+						"focus": "está",
+						"distractors": [
+							"há",
+							"hão",
+							"tem"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"haver"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Les nombres de 0 à 100",
+			"lesson": {
+				"id": "a1-numbers",
+				"level": "a1",
+				"title": "Les nombres de 0 à 100 : um, duas, dezasseis, vinte e um",
+				"summary": "Apprenez à compter de 0 à 100. Um et dois deviennent uma et duas devant un nom féminin (duas cervejas), 16, 17 et 19 ont une orthographe propre au Portugal (dezasseis, dezassete, dezanove), et « e » relie dizaines et unités : vinte e um.",
+				"pattern": [
+					"0–10 : zero, um/uma, dois/duas, três, quatro, cinco, seis, sete, oito, nove, dez",
+					"11–19 : onze, doze, treze, catorze, quinze, dezasseis, dezassete, dezoito, dezanove",
+					"vinte, trinta, quarenta, cinquenta, sessenta, setenta, oitenta, noventa, cem ; vinte e um, trinta e dois"
+				],
+				"body": [
+					"De 0 à 10, les nombres sont zero, um, dois, três, quatro, cinco, seis, sete, oito, nove, dez. De 11 à 19, chaque nombre est un seul mot : onze, doze, treze, catorze, quinze, dezasseis, dezassete, dezoito, dezanove. Le français passe à des nombres composés dès 17 (« dix-sept ») ; le portugais garde un seul mot jusqu’à 19. Remarquez l’orthographe du portugais européen dezasseis /dɨzɐˈsɐjʃ/, dezassete et dezanove, avec un a au milieu (dezoito n’en a pas). Au Brésil, on écrit dezesseis, dezessete et dezenove : n’employez pas ces formes au Portugal.",
+					"Les dizaines sont vinte, trinta, quarenta, cinquenta, sessenta, setenta, oitenta et noventa, et 100 se dit cem. Ici, le portugais est plus simple que le français de France : setenta, oitenta et noventa sont des mots réguliers, comme « septante » et « nonante » en Belgique et en Suisse, sans calcul du type « soixante-dix » ou « quatre-vingts ». À partir de 101, cem devient cento : cento e um, cento e vinte. De 21 à 99, e (et) relie toujours les dizaines et les unités : vinte e um (21), trinta e cinco (35), noventa e nove (99). Le français ne met « et » qu’avec un et dans « soixante et onze » (« vingt et un », mais « vingt-deux ») ; le portugais le met partout : vinte e dois. Ce sont des mots séparés, sans trait d’union. Faites attention à sessenta (60) et setenta (70), qui se ressemblent : sessenta vient de seis, setenta de sete. Les nombres servent tous les jours pour l’âge (Tenho vinte e dois anos), les prix (Custa cinco euros), les bus et les numéros de maison.",
+					"La plupart des nombres ne varient jamais, mais um et dois, si : devant un nom féminin, ils deviennent uma et duas. C’est pourquoi on commande duas cervejas (deux bières), et non dois cervejas. Le français connaît « un, une », mais « deux » ne change pas ; en portugais, dois change aussi. Il en va de même à la fin des grands nombres : vinte e dois livros mais vinte e duas pessoas, trinta e um alunos mais trinta e uma casas. Vérifiez donc toujours le genre du nom portugais, qui n’est pas forcément celui du français : pessoa, cerveja, casa et hora sont féminins."
+				],
+				"examples": [
+					{
+						"id": "a1-numbers-1",
+						"text": "Duas cervejas, por favor.",
+						"translation": "Deux bières, s’il vous plaît.",
+						"focus": "Duas",
+						"distractors": [
+							"Dois",
+							"Um",
+							"Uma"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-2",
+						"text": "O João tem dezasseis anos.",
+						"reading": "/u ʒuˈɐ̃w̃ ˈtɐ̃j̃ dɨzɐˈsɐjz‿ˈɐnuʃ/",
+						"translation": "João a seize ans.",
+						"focus": "dezasseis",
+						"distractors": [
+							"dezesseis",
+							"dez e seis",
+							"dezaseis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-3",
+						"text": "A Rita mora no número vinte e três.",
+						"translation": "Rita habite au numéro vingt-trois.",
+						"focus": "vinte e três",
+						"distractors": [
+							"vinte três",
+							"vinte-e-três",
+							"vintetrês"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-4",
+						"text": "Há trinta e duas pessoas na sala.",
+						"translation": "Il y a trente-deux personnes dans la salle.",
+						"focus": "trinta e duas",
+						"distractors": [
+							"trinta e dois",
+							"trinta duas",
+							"trinta-e-duas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-5",
+						"text": "O bilhete custa cem euros.",
+						"translation": "Le billet coûte cent euros.",
+						"focus": "cem",
+						"distractors": [
+							"cento",
+							"um cem",
+							"cens"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-6",
+						"text": "Dez mais nove são dezanove.",
+						"translation": "Dix plus neuf égale dix-neuf.",
+						"focus": "dezanove",
+						"distractors": [
+							"dezenove",
+							"dez e nove",
+							"noventa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-7",
+						"text": "O autocarro setenta e oito vai para o centro.",
+						"translation": "Le bus 78 va au centre-ville.",
+						"focus": "setenta e oito",
+						"distractors": [
+							"setenta oito",
+							"sete e oito",
+							"setenta e oitenta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Dire l’heure",
+			"lesson": {
+				"id": "a1-time",
+				"level": "a1",
+				"title": "Dire l’heure : Que horas são?",
+				"summary": "Demandez Que horas são? et répondez avec é pour une heure, midi et minuit, et avec são pour les autres heures. Ajoutez e um quarto, e meia ou menos um quarto, et dites à uma ou às duas pour l’heure à laquelle quelque chose a lieu.",
+				"pattern": [
+					"Que horas são? É uma hora. É meio-dia. São duas horas.",
+					"São três e um quarto, três e meia, quatro menos um quarto (um quarto para as quatro).",
+					"à uma, às duas, ao meio-dia ; de manhã, à tarde, à noite ; às quinze horas"
+				],
+				"body": [
+					"Pour demander l’heure, on dit Que horas são? (Quelle heure est-il ?, littéralement « quelles heures sont ? »). Le français dit toujours « il est », mais en portugais le verbe s’accorde. Pour une heure, midi et minuit, la réponse est au singulier : É uma hora, É meio-dia, É meia-noite. Pour toutes les autres heures, elle est au pluriel : São duas horas, São dez horas. On peut omettre horas : São duas. Les minutes s’ajoutent avec e (et) : São duas e dez, São duas e um quarto (deux heures et quart), São duas e meia (deux heures et demie). Notez le um de « e um quarto », que le français n’a pas. Meia s’accorde avec hora, qui est féminin, un peu comme « demie » en français : c’est donc e meia, et non e meio, même après meio-dia et meia-noite : É meio-dia e meia (Il est midi et demi). Le français accorde ici avec « midi » ; le portugais, toujours avec hora. Pour la même raison, l’heure elle-même est féminine : São duas (et non dois), às vinte e uma, às vinte e duas. Les minutes sont masculines (minutos), donc on dit São duas e vinte e um, et non e vinte e uma.",
+					"Après la demie, on compte à rebours à partir de l’heure suivante avec menos (moins) : São três menos vinte (trois heures moins vingt), São três menos um quarto (trois heures moins le quart). C’est le même système qu’en français, mais sans article : menos um quarto, littéralement « moins un quart ». On entend aussi um quarto para as três et vinte para as três. Pour demander à quelle heure quelque chose a lieu, dites A que horas...? : A que horas começa a aula? Às duas. Dans la réponse, employez às pour la plupart des heures (às duas, às dez e meia), mais dites ao meio-dia et à meia-noite. Pour les moments de la journée, dites de manhã (le matin), à tarde (l’après-midi) et à noite (le soir, la nuit). Avec une heure précise, on emploie da : às oito da manhã, às três da tarde, às dez da noite (à huit heures du matin, à trois heures de l’après-midi, à dix heures du soir). Les horaires, les magasins et la radio emploient souvent l’heure sur 24 heures, comme en France : O comboio parte às quinze horas, às vinte e uma e trinta.",
+					"Uma est le nombre piège. Comme uma est singulier, une heure reste au singulier jusqu’au bout : É uma e meia (Il est une heure et demie), et non São uma e meia. De même, « à une heure » se dit à uma (a + a), avec un « à » singulier, alors que toutes les autres heures prennent às : A aula começa à uma, mais A aula começa às duas. Ce singulier ne vaut que pour une heure : 21 h est au pluriel, comme dans São vinte e uma horas et O comboio parte às vinte e uma. Écoutez aussi les sons : « é » a un /ɛ/ ouvert, comme le è de « père », alors que le e qui ajoute les minutes se dit /i/, comme le i de « lit ». De même, « à » et « às » ont un /a/ ouvert, comme dans « patte », contrairement au /ɐ/ faible de l’article « a » : à uma /a ˈumɐ/, às duas /aʒ ˈduɐʃ/."
+				],
+				"examples": [
+					{
+						"id": "a1-time-1",
+						"text": "Que horas são? São duas e um quarto.",
+						"translation": "Quelle heure est-il ? Il est deux heures et quart.",
+						"focus": "São duas",
+						"distractors": [
+							"É duas",
+							"Está duas",
+							"São dois"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-2",
+						"text": "É meio-dia. Vamos almoçar?",
+						"translation": "Il est midi. On va déjeuner ?",
+						"focus": "É meio-dia",
+						"distractors": [
+							"São meio-dia",
+							"Está meio-dia",
+							"É meia-dia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-3",
+						"text": "O comboio parte às quinze horas.",
+						"translation": "Le train part à quinze heures.",
+						"focus": "às quinze",
+						"distractors": [
+							"à quinze",
+							"as quinze",
+							"nas quinze"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-4",
+						"text": "Janto às nove menos um quarto.",
+						"translation": "Je dîne à neuf heures moins le quart.",
+						"focus": "menos um quarto",
+						"distractors": [
+							"menos uma quarta",
+							"menos um quarta",
+							"um quarto menos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-5",
+						"text": "De manhã estudo e à tarde trabalho.",
+						"translation": "Le matin, j’étudie, et l’après-midi, je travaille.",
+						"focus": "à tarde",
+						"distractors": [
+							"na tarde",
+							"às tarde",
+							"a tarde"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-6",
+						"text": "É uma e meia.",
+						"reading": "/ˈɛ ˈumɐ i ˈmɐjɐ/",
+						"translation": "Il est une heure et demie.",
+						"focus": "É uma",
+						"distractors": [
+							"São uma",
+							"Está uma",
+							"São umas"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-time-7",
+						"text": "A aula começa à uma.",
+						"translation": "Le cours commence à une heure.",
+						"focus": "à uma",
+						"distractors": [
+							"às uma",
+							"a uma",
+							"às umas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "Les jours, les mois et les dates",
+			"lesson": {
+				"id": "a1-days-dates",
+				"level": "a1",
+				"title": "Les jours, les mois et les dates : segunda-feira, ao sábado, a 5 de maio",
+				"summary": "Les jours et les mois s’écrivent avec une minuscule, comme en français. On met na ou no pour un jour précis (no sábado), « à » ou « ao » pour une habitude (ao sábado, le samedi), et les dates se disent a 5 de maio ou no dia 5 de maio.",
+				"pattern": [
+					"segunda-feira, terça-feira, quarta-feira, quinta-feira, sexta-feira, sábado, domingo",
+					"na segunda-feira, no sábado (un jour précis) · à segunda-feira, ao sábado (chaque semaine)",
+					"a 5 de maio, no dia 5 de maio · em maio · a 1 de outubro (a um / a primeiro de outubro)"
+				],
+				"body": [
+					"Du lundi au vendredi, les jours sont numérotés, en comptant le dimanche comme premier jour : segunda-feira (lundi, le « deuxième jour »), terça-feira (mardi), quarta-feira (mercredi), quinta-feira (jeudi) et sexta-feira (vendredi). Inutile donc de chercher une ressemblance avec les noms français. Ces jours sont féminins, et dans la langue courante on laisse souvent tomber -feira : segunda, terça, sexta. Le week-end, c’est sábado (samedi) et domingo (dimanche), tous deux masculins. Les mois sont masculins aussi : janeiro, fevereiro, março, abril, maio, junho, julho, agosto, setembro, outubro, novembro, dezembro. Le Portugal écrit les jours de la semaine avec une minuscule et, depuis l’accord orthographique de 1990, les mois aussi, y compris dans les dates, comme en français : segunda-feira, 5 de maio.",
+					"Pour dire quand, on place un petit mot devant le jour. Na segunda-feira, no sábado (lundi, samedi) désignent un jour précis, le prochain ou le dernier : No sábado vou a Sintra. Pour dire que quelque chose a lieu chaque semaine, le portugais européen emploie « a » avec l’article : à segunda-feira, ao sábado (le lundi, le samedi). On entend aussi le pluriel avec le même sens : às segundas-feiras, aos domingos. Pour un mois, on emploie em : em maio (en mai). Pour une date, le jour vient en premier, puis « de » et le mois : a 5 de maio ou no dia 5 de maio (le 5 mai). Le premier jour du mois fonctionne comme les autres : a 1 de outubro, qu’on lit a um de outubro ou a primeiro de outubro, ou no dia 1 (dia um). Um et primeiro sont tous deux courants au Portugal, alors que le français ne dit que « le premier octobre » ; les noms de fêtes emploient toujours primeiro : o Primeiro de Maio, o Primeiro de Dezembro, généralement écrits 1.º de Maio, 1.º de Dezembro (les noms de fêtes prennent une majuscule). Au Brésil, primeiro est la norme. Pour demander la date, on dit Que dia é hoje? et l’on répond Hoje é dia 5. Vous entendrez aussi A quantos estamos hoje? – Estamos a 5.",
+					"Le français fait déjà la distinction, et cela vous aidera : « samedi » pour un jour précis, « le samedi » pour une habitude. Le portugais la fait avec deux petits mots : no sábado est un jour de votre agenda, ao sábado est une habitude. Attention au piège de la ressemblance : no sábado ressemble à « le samedi », mais il a le sens de « samedi », un seul jour. L’exemple de contraste Ao sábado o Pedro trabalha, mas este sábado não (Pedro travaille le samedi, mais pas ce samedi) montre la différence : ao sábado signifie chaque samedi, et ce samedi-ci est l’exception. Avec no sábado, la phrase se contredirait, car no sábado désigne déjà un seul samedi. Surveillez aussi le genre : na et « à » vont avec les jours en -feira, no et ao avec sábado et domingo, donc na sábado ou à sábado sont toujours fautifs."
+				],
+				"examples": [
+					{
+						"id": "a1-days-dates-1",
+						"text": "Hoje é sexta-feira.",
+						"translation": "Aujourd’hui, c’est vendredi.",
+						"focus": "sexta-feira",
+						"distractors": [
+							"na sexta-feira",
+							"à sexta-feira"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-2",
+						"text": "No sábado vou a Sintra com a Rita.",
+						"translation": "Samedi, je vais à Sintra avec Rita.",
+						"focus": "No sábado",
+						"distractors": [
+							"Na sábado",
+							"Em sábado",
+							"À sábado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-3",
+						"text": "Ao sábado o Pedro trabalha, mas este sábado não.",
+						"translation": "Pedro travaille le samedi, mais pas ce samedi.",
+						"focus": "Ao sábado",
+						"distractors": [
+							"No sábado",
+							"Na sábado",
+							"À sábado"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-4",
+						"text": "O meu aniversário é a 12 de março.",
+						"translation": "Mon anniversaire est le 12 mars.",
+						"focus": "a 12",
+						"distractors": [
+							"no 12",
+							"na 12",
+							"ao 12"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-5",
+						"text": "As aulas começam em setembro.",
+						"translation": "Les cours commencent en septembre.",
+						"focus": "em setembro",
+						"distractors": [
+							"no setembro",
+							"a setembro",
+							"de setembro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-6",
+						"text": "O curso começa no dia 1 de outubro.",
+						"translation": "La formation commence le 1er octobre.",
+						"focus": "no dia",
+						"distractors": [
+							"na dia",
+							"ao dia",
+							"em dia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "Où sont les choses : em, ao lado de, perto de",
+			"lesson": {
+				"id": "a1-prepositions-place",
+				"level": "a1",
+				"title": "Où sont les choses : em, ao lado de, perto de",
+				"summary": "Employez em (à, en, dans, sur) et des locutions comme ao lado de, perto de et em cima de pour dire où se trouvent les choses. « Em » et « de » se contractent avec l’article qui suit : na mesa, ao lado do banco, perto da estação.",
+				"pattern": [
+					"em + o, a, os, as = no, na, nos, nas · em + um, uma = num, numa",
+					"em cima de, debaixo de, dentro de, ao lado de, à frente de / em frente de (em frente a), atrás de, perto de, longe de",
+					"de + o, a = do, da : ao lado do banco, perto da estação · entre o banco e o café"
+				],
+				"body": [
+					"Le mot le plus utile pour le lieu est em. Il couvre à la fois « à », « en », « dans » et « sur » : em Lisboa (à Lisbonne), em casa (à la maison). Devant un article défini, em se contracte toujours avec lui : em + o = no, em + a = na, em + os = nos, em + as = nas. On dit donc no Porto (à Porto), na mesa (sur la table), na caixa (dans la boîte), no trabalho (au travail). Au Portugal, em se contracte aussi avec um et uma : num café, numa rua (dans un café, dans une rue).",
+					"Pour un lieu plus précis, on emploie une locution terminée par « de » : em cima de (sur), debaixo de (sous), dentro de (dans, à l’intérieur de), ao lado de (à côté de), à frente de (devant), em frente de (en face de ; aussi devant), atrás de (derrière), perto de (près de) et longe de (loin de). Ce « de » se contracte avec l’article qui suit, comme em : em cima da mesa, debaixo do sofá, ao lado do banco (à côté de la banque ; banco désigne la banque, et aussi le banc), perto da estação (près de la gare). Au Portugal, on entend aussi souvent em frente a (em frente ao banco, em frente à escola) et ao pé de (tout près de : ao pé da porta). Entre (entre) est différent : il ne prend pas de « de », comme en français : entre o banco e o café. Pour dire où se trouve une chose, on emploie estar : As chaves estão na mesa. Pour un bâtiment, qui ne bouge jamais, le portugais dit en général fica, ou « é » dans la langue courante : A farmácia fica ao lado do banco. Onde fica a estação? (Où se trouve la gare ?) Pour dire qu’il y a quelque chose quelque part, on emploie há : Há um supermercado em frente da escola.",
+					"On oublie facilement le « de » (perto a estação) ou l’on garde « de » et l’article séparés (perto de a estação) : les deux sont fautifs. Le français n’aide pas ici, puisque « de la » reste en deux mots ; en portugais, c’est toujours da. Attention en revanche aux noms de lieux, comme dans l’exemple de contraste. Lisboa, Coimbra, Braga, Faro et Sintra n’ont pas d’article, donc em et « de » restent seuls : em Lisboa, perto de Lisboa. O Porto et o Algarve en ont un, donc ils se contractent : no Porto, perto do Porto. C’est pourquoi O Rui mora perto de Lisboa a un simple « de », et perto da Lisboa est fautif. Avec les villes, le français fonctionne de la même façon (« près de Lisbonne ») ; seul Porto vous surprendra, puisqu’on dit no Porto et perto do Porto."
+				],
+				"examples": [
+					{
+						"id": "a1-prepositions-place-1",
+						"text": "As chaves estão em cima da mesa.",
+						"translation": "Les clés sont sur la table.",
+						"focus": "em cima da",
+						"distractors": [
+							"em cima do",
+							"em cima na",
+							"em cima a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-2",
+						"text": "O gato está debaixo do sofá.",
+						"translation": "Le chat est sous le canapé.",
+						"focus": "debaixo do",
+						"distractors": [
+							"debaixo da",
+							"debaixo no",
+							"debaixo o"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-3",
+						"text": "A farmácia fica ao lado do banco.",
+						"translation": "La pharmacie se trouve à côté de la banque.",
+						"focus": "ao lado do",
+						"distractors": [
+							"ao lado da",
+							"ao lado o",
+							"à lado do"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-4",
+						"text": "O João está na casa de banho.",
+						"translation": "João est dans la salle de bains.",
+						"focus": "na",
+						"distractors": [
+							"no",
+							"à",
+							"em a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-5",
+						"text": "O café fica entre a farmácia e o banco.",
+						"translation": "Le café se trouve entre la pharmacie et la banque.",
+						"focus": "entre a",
+						"distractors": [
+							"entre da",
+							"entre na",
+							"atrás a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-6",
+						"text": "Há um supermercado em frente da escola.",
+						"translation": "Il y a un supermarché en face de l’école.",
+						"focus": "em frente da",
+						"distractors": [
+							"em frente do",
+							"em frente na",
+							"em frente o"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-7",
+						"text": "O Rui mora perto de Lisboa.",
+						"translation": "Rui habite près de Lisbonne.",
+						"focus": "perto de",
+						"distractors": [
+							"perto da",
+							"perto a",
+							"perto em"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 31,
+			"label": "Les verbes pronominaux : chamar-se, levantar-se",
+			"lesson": {
+				"id": "a1-reflexive",
+				"level": "a1",
+				"title": "Les verbes pronominaux : chamar-se, levantar-se (Chamo-me Ana)",
+				"summary": "Les verbes pronominaux ont un pronom (me, te, se, nos, se) qui renvoie au sujet, comme en français. Mais dans une affirmation simple, il se place après le verbe avec un trait d’union (Levanto-me às sete) ; après não ou un mot interrogatif, il passe devant (Não me lembro).",
+				"pattern": [
+					"levanto-me, levantas-te, levanta-se, levantamo-nos, levantam-se",
+					"affirmation : Chamo-me Rui. · après não ou un mot interrogatif : Não me lembro. Como te chamas?"
+				],
+				"body": [
+					"Un verbe pronominal a un pronom qui renvoie au sujet : levantar-se (se lever), deitar-se (se coucher), sentar-se (s’asseoir), lembrar-se de (se souvenir de) et chamar-se (s’appeler). Le pronom change avec la personne : eu levanto-me, tu levantas-te, ele, ela, o senhor ou você levanta-se, nós levantamo-nos, eles, elas ou vocês levantam-se. Ici, le français vous aide beaucoup : ces verbes sont pronominaux dans les deux langues, et les pronoms se ressemblent. Notez seulement qu’avec vocês, le pronom est « se », car vocês se conjugue à la troisième personne : vocês levantam-se (vous vous levez).",
+					"La grande différence, c’est la place du pronom. Dans une affirmation simple, il se place après le verbe, relié par un trait d’union : Chamo-me Pedro. Levanto-me às sete. A Sofia deita-se cedo. En français, le pronom se met devant le verbe (« je m’appelle », « je me lève ») ; seul l’impératif affirmatif le place après (« lève-toi »). Il vous faudra donc vous y habituer. Avec nós, le verbe perd son -s final devant « nos » : levantamos + nos donne levantamo-nos (jamais levantamos-nos). Le pronom passe devant le verbe, sans trait d’union, après não et après un mot interrogatif comme como, onde ou quando : Não me lembro. Como te chamas? Une question fermée, un sujet ou une expression de temps comme ao sábado en tête de phrase ne déplacent pas le pronom : Levantas-te cedo? Eu levanto-me às sete. Ao sábado levantamo-nos tarde. À quelqu’un que vous appelez o senhor ou a senhora, demandez Como se chama? Quelques autres petits mots, comme também, já et sempre, attirent aussi le pronom devant le verbe (Eu também me levanto cedo) ; vous les verrez dans une leçon ultérieure.",
+					"Les deux exemples de contraste montrent ce passage devant le verbe. Como te chamas? (Comment tu t’appelles ?) commence par como, donc « te » se place devant chamas ; Como chamas-te? est fautif au Portugal. Não me lembro do nome (Je ne me souviens pas du nom) contient não, donc « me » se place devant lembro ; Não lembro-me est une faute typique d’apprenant. L’erreur inverse, la plus typique chez un francophone, consiste à commencer la phrase par le pronom, comme en français. Au Brésil, on dit Me chamo Ana, mais au Portugal une phrase ne commence jamais par le pronom « me », « te », « se » ou « nos » : dites Chamo-me Ana."
+				],
+				"examples": [
+					{
+						"id": "a1-reflexive-1",
+						"text": "Chamo-me Pedro e sou do Porto.",
+						"translation": "Je m’appelle Pedro et je suis de Porto.",
+						"focus": "Chamo-me",
+						"distractors": [
+							"Me chamo",
+							"Chamo-se",
+							"Se chamo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-2",
+						"text": "Levanto-me às sete.",
+						"translation": "Je me lève à sept heures.",
+						"focus": "Levanto-me",
+						"distractors": [
+							"Me levanto",
+							"Levanto-se",
+							"Se levanto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-3",
+						"text": "Ao sábado levantamo-nos tarde.",
+						"translation": "Le samedi, nous nous levons tard.",
+						"focus": "levantamo-nos",
+						"distractors": [
+							"levantamos-nos",
+							"nos levantamos",
+							"levantamo-se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-4",
+						"text": "A Sofia deita-se muito cedo.",
+						"translation": "Sofia se couche très tôt.",
+						"focus": "deita-se",
+						"distractors": [
+							"se deita",
+							"deitas-se",
+							"deitam-se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-5",
+						"text": "Eles sentam-se sempre à janela.",
+						"translation": "Ils s’assoient toujours près de la fenêtre.",
+						"focus": "sentam-se",
+						"distractors": [
+							"se sentam",
+							"senta-se",
+							"sentamo-se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-6",
+						"text": "Como te chamas?",
+						"translation": "Comment tu t’appelles ?",
+						"focus": "te chamas",
+						"distractors": [
+							"chamas-te",
+							"se chamas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-7",
+						"text": "Não me lembro do nome.",
+						"translation": "Je ne me souviens pas du nom.",
+						"focus": "me lembro",
+						"distractors": [
+							"lembro-me",
+							"se lembro",
+							"me lembramos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 32,
+			"label": "Relier les idées : e, mas, ou, porque, também",
+			"lesson": {
+				"id": "a1-conjunctions",
+				"level": "a1",
+				"title": "Relier les idées : e, mas, ou, porque, também",
+				"summary": "On relie les idées avec e (et), mas (mais), ou (ou) et porque (parce que). Porquê (pourquoi) se place en fin de question ; também (aussi), também não et nem servent à dire « moi aussi » ou « moi non plus », et então ou por isso veulent dire « donc ».",
+				"pattern": [
+					"e (et) · mas (mais) · ou (ou) · porque (parce que) · então / por isso (donc, alors)",
+					"Porque é que...? (Pourquoi... ?) · ... porquê? (en fin de question) · Porque... (Parce que...)",
+					"Eu também. (Moi aussi.) · Eu também não. / Nem eu. (Moi non plus.)"
+				],
+				"body": [
+					"Trois petits mots relient les idées comme en français : e (et), mas (mais) et ou (ou). O João e a Rita moram em Braga. Gosto de peixe, mas não gosto de carne. Queres chá ou café? « Mas » et « ou » s’écrivent presque ou exactement comme en français, ce qui aide ; le mot e (et) se prononce /i/, comme le i de « lit ». Então (alors, donc) introduit une conséquence : Estou cansado, então vou para casa. Por isso (c’est pourquoi, donc) est tout aussi courant au Portugal, et c’est le choix habituel à l’écrit : Estou cansado, por isso vou para casa. Mettez une virgule devant mas, então et por isso ; devant « e » et « ou », il n’en faut généralement pas, comme en français.",
+					"Porque (parce que, en un seul mot) donne une raison : Não vou à praia porque está a chover. Au Portugal, le même mot sert aussi à commencer une question : Porque é que estás triste? (Pourquoi es-tu triste ?). En fin de question, ou employé seul, le mot prend un accent écrit et l’accent tonique passe à la fin : porquê /puɾˈke/. Estás triste porquê? Porquê? Au Brésil, le mot interrogatif s’écrit en deux mots (por que, por quê), mais pas au Portugal. Também (aussi) sert à abonder dans le sens d’une phrase affirmative : Gosto de café. Eu também. (Moi aussi.) Pour abonder dans le sens d’une phrase négative, on emploie também não ou nem : Não gosto de futebol. Eu também não. Nem eu. (Moi non plus.)",
+					"Les exemples de contraste montrent deux pièges. Porque et porquê se ressemblent beaucoup, mais n’ont pas le même rôle : porque /ˈpuɾkɨ/ signifie « parce que » ou commence une question, alors que porquê, accentué à la fin, est le « pourquoi » placé en fin de question. Estás triste porquê? demande donc l’accent. Le français distingue « parce que » et « pourquoi » par deux mots différents ; le portugais, par l’accent et la place. Et là où le français dit « moi aussi » et « moi non plus », le portugais dit também et também não : après une phrase négative, on ajoute não, comme dans O Rui não come carne e a Inês também não. Respectez cet ordre : não também est fautif."
+				],
+				"examples": [
+					{
+						"id": "a1-conjunctions-1",
+						"text": "O João e a Rita moram em Braga.",
+						"reading": "/u ʒuˈɐ̃w̃ i ɐ ˈʁitɐ ˈmɔɾɐ̃w̃ ɐ̃j̃ ˈbɾaɡɐ/",
+						"translation": "João et Rita habitent à Braga.",
+						"focus": "e a Rita",
+						"distractors": [
+							"mas a Rita",
+							"porque a Rita"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-2",
+						"text": "Gosto de peixe, mas não gosto de carne.",
+						"translation": "J’aime le poisson, mais je n’aime pas la viande.",
+						"focus": "mas",
+						"distractors": [
+							"ou",
+							"nem",
+							"porquê"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-3",
+						"text": "Queres chá ou café?",
+						"translation": "Tu veux du thé ou du café ?",
+						"focus": "ou",
+						"distractors": [
+							"mas",
+							"porque",
+							"nem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-4",
+						"text": "Não vou à praia porque está a chover.",
+						"translation": "Je ne vais pas à la plage parce qu’il pleut.",
+						"focus": "porque",
+						"distractors": [
+							"porquê",
+							"por que",
+							"então"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-5",
+						"text": "Estás triste porquê?",
+						"reading": "/ɨʃˈtaʃ ˈtɾiʃtɨ puɾˈke/",
+						"translation": "Pourquoi tu es triste ?",
+						"focus": "porquê",
+						"distractors": [
+							"porque",
+							"por que"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-6",
+						"text": "Estou cansado, então vou para casa.",
+						"translation": "Je suis fatigué, alors je rentre à la maison.",
+						"focus": "então",
+						"distractors": [
+							"ou",
+							"porquê",
+							"por que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-conjunctions-7",
+						"text": "O Rui não come carne e a Inês também não.",
+						"translation": "Rui ne mange pas de viande, et Inês non plus.",
+						"focus": "também não",
+						"distractors": [
+							"não também",
+							"nem também"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"e",
+					"mas",
+					"ou",
+					"porque",
+					"porquê",
+					"também",
+					"nem",
+					"então",
+					"por isso"
+				]
+			}
+		}
+	]
+}

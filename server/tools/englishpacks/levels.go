@@ -25,7 +25,7 @@ import (
 
 const (
 	idLevels    = "en-levels"
-	levelsName  = "English levels, estimated (not an official CEFR list)"
+	levelsName  = "English levels (estimated)"
 	projectRepo = "https://github.com/Elaktrato/qinqin"
 )
 

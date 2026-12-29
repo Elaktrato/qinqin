@@ -1,0 +1,1594 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 11,
+      "label": "Les adverbes : quickly, well, hard",
+      "lesson": {
+        "id": "a2-adverbs",
+        "level": "a2",
+        "title": "Les adverbes : quickly, well, hard (comment on fait quelque chose)",
+        "summary": "Les adverbes disent comment on fait quelque chose. En général, on ajoute -ly à l’adjectif (slow, slowly) ; good devient well, et fast, hard et late ne changent pas. Après look, sound, feel, taste, smell et seem, on met en revanche l’adjectif : You look tired.",
+        "pattern": [
+          "adjectif + -ly : slow → slowly, careful → carefully, easy → easily",
+          "good → well ; fast, hard, late ne changent pas (hardly = à peine, lately = ces derniers temps)",
+          "look, sound, feel, taste, smell, seem + adjectif : You look tired."
+        ],
+        "body": [
+          "Un adjectif décrit un nom : a slow train (un train lent). Un adverbe décrit un verbe, c’est-à-dire la manière dont quelqu’un fait quelque chose : The train moved slowly (Le train avançait lentement). La terminaison anglaise -ly joue le même rôle que le français -ment : slow, slowly (lent, lentement) ; quick, quickly (rapide, rapidement) ; careful, carefully (prudent, prudemment) ; quiet, quietly (silencieux, silencieusement). Si l’adjectif se termine par consonne + y, le y devient i : easy, easily (facilement) ; happy, happily (joyeusement). La terminaison -le devient -ly : gentle, gently (doux, doucement). Ne dites donc pas He drives careful, mais He drives carefully (Il conduit prudemment). Attention à la place de l’adverbe : il se met en général après le verbe et après le complément d’objet, jamais entre les deux. She speaks English very well (Elle parle très bien anglais), et non She speaks very well English. L’ordre français « parle très bien anglais » est justement celui qui ne marche pas en anglais.",
+          "Certains adverbes sont irréguliers. L’adverbe de good (bon) est well (bien) : She's a good singer, she sings well (C’est une bonne chanteuse, elle chante bien). C’est la même différence qu’entre bon et bien en français. Vous entendrez parfois She sings good dans la langue familière, mais c’est une faute. Fast (rapide), hard (dur) et late (en retard, tard) ont la même forme comme adjectif et comme adverbe, un peu comme le français dans « travailler dur » ou « parler fort » : a fast car (une voiture rapide), he drives fast (il conduit vite) ; a hard job (un travail dur), she works hard (elle travaille dur) ; a late train (un train en retard), the train arrived late (le train est arrivé en retard). Fastly n’existe pas. Méfiez-vous de hardly et de lately : ce sont d’autres mots, avec un autre sens. Hardly veut dire à peine (I hardly know him, je le connais à peine), lately veut dire ces derniers temps (Have you seen her lately? Vous l’avez vue ces derniers temps ?). She hardly works ne veut donc pas dire qu’elle travaille dur, mais presque le contraire : elle ne travaille presque pas.",
+          "Après certains verbes, on ne met pas d’adverbe mais un adjectif, car le mot décrit le sujet et non l’action : look (avoir l’air), sound (sembler, à l’oreille), feel (se sentir), taste (avoir un goût), smell (sentir, avoir une odeur) et seem (sembler), comme après be (être). You look tired (Tu as l’air fatigué), et non You look tiredly. That sounds great (Ça a l’air génial), This soup tastes good (Cette soupe est bonne). Le français peut vous tromper ici : dans « je me sens mal » ou « ça sent mauvais », mal et mauvais s’emploient comme des adverbes, mais l’anglais veut un adjectif : I feel bad (Je me sens mal), et non I feel badly ; it smells bad (ça sent mauvais), et non it smells badly. I feel bad about it veut dire Je m’en veux. Posez-vous la question : le mot dit-il comment est quelqu’un ou quelque chose ? Alors adjectif. Dit-il comment quelqu’un fait quelque chose ? Alors adverbe. Comparez : She looked angry (Elle avait l’air en colère) et She looked at me angrily (Elle m’a regardé avec colère). Un cas particulier : I'm well (Je vais bien) parle de la santé ; ici, well est un adjectif."
+        ],
+        "words": [
+          "slowly",
+          "well",
+          "hard",
+          "carefully",
+          "easily",
+          "hardly",
+          "lately",
+          "look",
+          "taste"
+        ],
+        "examples": [
+          {
+            "id": "a2-adverbs-1",
+            "text": "Could you speak more slowly, please?",
+            "translation": "Pourriez-vous parler plus lentement, s’il vous plaît ?",
+            "focus": "slowly",
+            "distractors": [
+              "slow",
+              "slowlier",
+              "slowed"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-2",
+            "text": "She sings really well.",
+            "translation": "Elle chante vraiment bien.",
+            "focus": "well",
+            "distractors": [
+              "good",
+              "goodly",
+              "nice"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-3",
+            "text": "He works hard and he never complains.",
+            "translation": "Il travaille dur et ne se plaint jamais.",
+            "focus": "hard",
+            "distractors": [
+              "hardly",
+              "heavy"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-4",
+            "text": "You look tired. Did you sleep badly?",
+            "translation": "Tu as l’air fatigué. Tu as mal dormi ?",
+            "focus": "tired",
+            "distractors": [
+              "tiredly",
+              "tiring"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-5",
+            "text": "Please drive carefully. The roads are icy.",
+            "translation": "Conduis prudemment, s’il te plaît. Les routes sont verglacées.",
+            "focus": "carefully",
+            "distractors": [
+              "careful",
+              "carefuly",
+              "care"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-6",
+            "text": "The soup tastes good.",
+            "translation": "La soupe est bonne.",
+            "focus": "good",
+            "distractors": [
+              "well",
+              "goodly"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-7",
+            "text": "I haven't seen Tom lately. Is he all right?",
+            "translation": "Je n’ai pas vu Tom ces derniers temps. Il va bien ?",
+            "focus": "lately",
+            "distractors": [
+              "late",
+              "latest"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-8",
+            "text": "She answered all the questions easily.",
+            "translation": "Elle a répondu à toutes les questions sans difficulté.",
+            "focus": "easily",
+            "distractors": [
+              "easy",
+              "easyly"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "must, have to et don't have to",
+      "lesson": {
+        "id": "a2-must-have-to",
+        "level": "a2",
+        "title": "must, have to et don't have to : devoir et ne pas être obligé de",
+        "summary": "Must et have to veulent dire tous les deux devoir : must quand vous jugez vous-même une chose nécessaire, have to pour les règles et obligations venues de l’extérieur. Mustn't exprime une interdiction ; ne pas être obligé se dit don't have to ou needn't. Passé et futur : had to, will have to.",
+        "pattern": [
+          "must / have to + base verbale : I must go. I have to work on Saturdays.",
+          "passé : had to ; futur : will have to",
+          "mustn't = interdit ; don't have to, don't need to, needn't = pas obligé, pas besoin"
+        ],
+        "body": [
+          "Must et have to expriment une obligation, comme devoir ou il faut. Après les deux vient la base verbale (le verbe sans to ni terminaison), sans to après must : I must go (Je dois partir), I have to go. Must ne prend jamais de terminaison (she must, et non she musts), et les questions et négations se font sans do. Have to est un verbe ordinaire : she has to, does she have to?, she doesn't have to. En anglais britannique, il y a souvent une petite différence. Vous employez must quand c’est vous qui jugez une chose importante : I must call my mum, it's her birthday (Je dois appeler ma mère, c’est son anniversaire) ; You must try this cake (Il faut absolument que tu goûtes ce gâteau). Vous employez have to quand l’obligation vient de l’extérieur, d’une règle, d’une loi ou du patron : I have to wear a uniform at work (Je dois porter un uniforme au travail) ; You have to show your passport (Il faut montrer son passeport). Must apparaît aussi dans les règlements écrits : Passengers must wear seat belts (Les passagers doivent attacher leur ceinture). À l’oral, vous entendrez bien plus souvent have to, et aussi have got to : I've got to go (Il faut que j’y aille).",
+          "Must n’a ni passé ni futur. Au passé, on dit had to : I had to wait for an hour (J’ai dû attendre une heure), et non I musted. Au futur, on dit will have to : You'll have to book a table (Tu devras réserver une table). Après un autre verbe aussi, il faut have to : I don't want to have to ask again (Je ne veux pas avoir à redemander).",
+          "Le piège, c’est la négation. Mustn't (must not) exprime une interdiction, exactement comme « vous ne devez pas » ou « il ne faut pas » : You mustn't smoke here (Il est interdit de fumer ici) ; You mustn't tell anyone (Tu ne dois le dire à personne). Pour dire qu’une chose n’est pas nécessaire (« ce n’est pas la peine », « vous n’êtes pas obligé »), l’anglais utilise don't have to : You don't have to come (Tu n’es pas obligé de venir ; ce n’est pas nécessaire, mais tu peux venir si tu veux). Dire You mustn't come, c’est interdire à l’autre de venir. Retenez : mustn't = interdit, don't have to = pas obligé. Au passé, ne pas être obligé se dit didn't have to : We didn't have to pay (Nous n’avons pas eu à payer).",
+          "Need to (avoir besoin de, devoir) est un verbe ordinaire comme have to ; il dit qu’une chose est nécessaire : I need to buy some milk (Je dois acheter du lait). La négation don't need to veut dire la même chose que don't have to : You don't need to bring anything (Tu n’as besoin de rien apporter). L’anglais britannique a aussi needn't, suivi de la base verbale sans to : You needn't worry (Pas besoin de vous inquiéter). Needn't est un peu plus soutenu, mais on l’entend souvent ; en anglais américain, il est rare."
+        ],
+        "words": [
+          "must",
+          "have",
+          "need"
+        ],
+        "examples": [
+          {
+            "id": "a2-must-have-to-1",
+            "text": "You mustn't park here. It's for ambulances only.",
+            "translation": "Tu ne dois pas te garer ici. C’est réservé aux ambulances.",
+            "focus": "mustn't",
+            "distractors": [
+              "don't have to",
+              "needn't",
+              "don't need to"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-2",
+            "text": "It's Sunday tomorrow, so I don't have to get up early.",
+            "translation": "Demain, c’est dimanche, donc je ne suis pas obligé de me lever tôt.",
+            "focus": "don't have to",
+            "distractors": [
+              "mustn't",
+              "haven't to",
+              "don't must"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-3",
+            "text": "Last night I had to take a taxi home.",
+            "translation": "Hier soir, j’ai dû rentrer en taxi.",
+            "focus": "had to",
+            "distractors": [
+              "must",
+              "musted",
+              "have to"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-4",
+            "text": "At this school, students have to wear a uniform.",
+            "translation": "Dans cette école, les élèves doivent porter un uniforme.",
+            "focus": "have to",
+            "distractors": [
+              "has to",
+              "must to",
+              "have"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-5",
+            "text": "She has to work on Saturdays.",
+            "translation": "Elle doit travailler le samedi.",
+            "focus": "has to",
+            "distractors": [
+              "have to",
+              "must to",
+              "musts"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-6",
+            "text": "The bank is closed now, so you will have to come back tomorrow.",
+            "translation": "La banque est fermée maintenant, tu devras donc revenir demain.",
+            "focus": "will have to",
+            "distractors": [
+              "will must",
+              "must have to",
+              "musted"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-7",
+            "text": "You needn't bring anything. We've got plenty of food.",
+            "translation": "Ce n’est pas la peine d’apporter quoi que ce soit. Nous avons largement de quoi manger.",
+            "focus": "needn't",
+            "distractors": [
+              "mustn't",
+              "needn't to",
+              "don't need"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-8",
+            "text": "I must call my sister. It's her birthday today.",
+            "translation": "Je dois appeler ma sœur. C’est son anniversaire aujourd’hui.",
+            "focus": "must",
+            "distractors": [
+              "must to",
+              "musts",
+              "mustn't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "should : les conseils",
+      "lesson": {
+        "id": "a2-should",
+        "level": "a2",
+        "title": "should : donner un conseil (You should see a doctor)",
+        "summary": "Avec should et shouldn't + base verbale, vous donnez un conseil et dites ce qui est bien : You should see a doctor. Pour demander conseil : What should I do? Ought to a le même sens, mais il est plus soutenu. Au lieu de I think you shouldn't, on dit plutôt I don't think you should.",
+        "pattern": [
+          "should / shouldn't + base verbale : You should rest. You shouldn't work so hard.",
+          "question : Should I...? What should I do?",
+          "I don't think you should go. (plus naturel que : I think you shouldn't go)"
+        ],
+        "body": [
+          "Should correspond au conditionnel français de devoir, tu devrais, il devrait : You should see a doctor (Tu devrais aller chez le médecin). Avec should, vous donnez un conseil ou dites ce qui est juste ou raisonnable : We should leave now, it's getting late (On devrait partir maintenant, il se fait tard) ; People should be kind to animals (On devrait être gentil avec les animaux). Should a la même forme à toutes les personnes (he should, et non he shoulds), et il est suivi de la base verbale sans to : You should go, et non You should to go. La négation est shouldn't (should not) : You shouldn't drink so much coffee (Tu ne devrais pas boire autant de café). Should est plus faible que must : must dit qu’une chose est nécessaire, should seulement que ce serait une bonne idée.",
+          "Pour demander un conseil, placez should devant le sujet, sans do : Should I call him? (Est-ce que je devrais l’appeler ?), What should I do? (Qu’est-ce que je dois faire ?), Where should we park? (Où est-ce qu’on se gare ?). En français, on se contente souvent du présent (« Je l’appelle ? ») ; en anglais, pour demander conseil, on emploie should. Attention : si la question est une proposition de service, comme « Je vous ouvre la fenêtre ? », l’anglais britannique dit en général Shall I open the window? (vous l’avez vu avec will et shall).",
+          "Ought to (devrait) a le même sens que should, mais il est un peu plus soutenu et plus rare : You ought to apologise (Tu devrais t’excuser). Ici, il faut to : ought to go, et non ought go. La négation oughtn't to ne s’entend presque pas ; employez plutôt shouldn't. En anglais, on adoucit volontiers un conseil avec I think (je pense que, je trouve que) : I think you should take a break (Je pense que tu devrais faire une pause). Pour un conseil négatif, on met la négation sur I think plutôt que sur should : I don't think you should drive (À mon avis, tu ne devrais pas conduire). La phrase I think you shouldn't drive n’est pas fausse, mais elle paraît moins naturelle. De même, on dit I don't think it will rain (Je ne pense pas qu’il pleuve)."
+        ],
+        "words": [
+          "should",
+          "advice",
+          "think"
+        ],
+        "examples": [
+          {
+            "id": "a2-should-1",
+            "text": "You've got a bad cough. You should see a doctor.",
+            "translation": "Tu tousses beaucoup. Tu devrais aller chez le médecin.",
+            "focus": "should",
+            "distractors": [
+              "should to",
+              "shoulds",
+              "must to"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-should-2",
+            "text": "You shouldn't eat so many sweets.",
+            "translation": "Tu ne devrais pas manger autant de bonbons.",
+            "focus": "shouldn't",
+            "distractors": [
+              "don't should",
+              "shouldn't to",
+              "not should"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-should-3",
+            "text": "I've lost my passport. What should I do?",
+            "translation": "J’ai perdu mon passeport. Qu’est-ce que je dois faire ?",
+            "focus": "should I",
+            "distractors": [
+              "I should",
+              "do I should",
+              "should I to"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-should-4",
+            "text": "You ought to apologise to her.",
+            "translation": "Tu devrais lui présenter tes excuses.",
+            "focus": "ought to",
+            "distractors": [
+              "ought",
+              "should to",
+              "must to"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-should-5",
+            "text": "I don't think you should go out in this weather.",
+            "translation": "À mon avis, tu ne devrais pas sortir par ce temps.",
+            "focus": "don't think",
+            "distractors": [
+              "not think",
+              "think not",
+              "doesn't think"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-should-6",
+            "text": "Should we take an umbrella?",
+            "translation": "Est-ce qu’on prend un parapluie ?",
+            "focus": "Should",
+            "distractors": [
+              "Shoulds",
+              "Ought to",
+              "Does"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-should-7",
+            "text": "It's a great film. You should watch it.",
+            "translation": "C’est un film génial. Tu devrais le voir.",
+            "focus": "should",
+            "distractors": [
+              "should to",
+              "ought",
+              "shoulds"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "Demander poliment : could, may, would",
+      "lesson": {
+        "id": "a2-requests",
+        "level": "a2",
+        "title": "Demander poliment : Could you...?, May I...?, Would you mind...?",
+        "summary": "Avec Could you...?, vous demandez quelque chose plus poliment qu’avec Can you...? Pour demander la permission : Can I, Could I ou, plus soutenu, May I...? Would you mind + -ing est très poli ; la réponse Not at all veut dire : volontiers, pas de problème.",
+        "pattern": [
+          "demande : Can you / Could you / Would you + base verbale...?",
+          "permission : Can I / Could I / May I + base verbale...?",
+          "Would you mind + -ing...? Réponse : No, not at all. (= volontiers)"
+        ],
+        "body": [
+          "En anglais, une demande directe paraît vite impolie ; on la présente donc presque toujours sous forme de question. Can you...? (Tu peux... ?) convient entre amis : Can you pass the salt? (Tu peux me passer le sel ?). Could you...? est plus poli et fonctionne comme le conditionnel de politesse français (Tu pourrais, Vous pourriez... ?) : Could you help me with this bag? (Vous pourriez m’aider avec ce sac ?). Would you...? (Tu voudrais bien, Vous voudriez bien... ?) est à peu près aussi poli : Would you close the door, please? (Tu veux bien fermer la porte ?). Après can, could et would vient la base verbale sans to. Please (s’il vous plaît, s’il te plaît) s’ajoute presque toujours, à la fin ou après le sujet : Could you please wait here? Attention : l’anglais n’a qu’un seul you et ne distingue pas tu et vous ; la politesse passe par could, would et please. Une phrase comme « Donnez-moi l’addition, s’il vous plaît » traduite mot à mot, Give me the bill, please, paraît souvent trop directe ; les Britanniques disent Could I have the bill, please? (Je pourrais avoir l’addition, s’il vous plaît ?).",
+          "Pour demander la permission, on pose la question avec I : Can I open the window? (Je peux ouvrir la fenêtre ?), Could I use your phone? (Je pourrais utiliser ton téléphone ?), May I come in? (Puis-je entrer ?). May est soutenu et poli, comme « puis-je » : vous l’entendrez avec des inconnus, dans un magasin ou à l’école ; entre amis, can suffit. Attention : May you...? n’existe pas ; pour demander la permission, may ne s’emploie qu’avec I ou we. À Could I...?, on répond Yes, of course (Oui, bien sûr) ou Sure, et non Yes, you could : could n’est ici qu’une forme de politesse, pas un passé.",
+          "Would you mind + -ing (Cela vous dérangerait de... ?) est très poli : Would you mind opening the window? (Cela vous dérangerait d’ouvrir la fenêtre ?). Après mind, on met toujours la forme en -ing, jamais to : Would you mind waiting a moment?, et non Would you mind to wait. Pour la réponse, la logique est la même qu’en français : mind veut dire être dérangé, avoir quelque chose contre. Si vous acceptez volontiers, vous dites No, not at all (Non, pas du tout) ou Of course not (Bien sûr que non). Yes voudrait dire : oui, ça me dérange, donc un refus. Encore plus prudent : I was wondering if you could... (Je me demandais si tu pourrais...) : I was wondering if you could lend me your car. Pour l’instant, il vous suffit de comprendre cette forme ; les Britanniques l’emploient souvent pour demander un service plus important."
+        ],
+        "words": [
+          "could",
+          "may",
+          "would",
+          "mind",
+          "please",
+          "wonder"
+        ],
+        "examples": [
+          {
+            "id": "a2-requests-1",
+            "text": "Could you tell me the way to the station, please?",
+            "translation": "Pourriez-vous m’indiquer le chemin de la gare, s’il vous plaît ?",
+            "focus": "Could",
+            "distractors": [
+              "May",
+              "Shall"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-requests-2",
+            "text": "May I use your bathroom, please?",
+            "translation": "Puis-je utiliser vos toilettes, s’il vous plaît ?",
+            "focus": "May",
+            "distractors": [
+              "Would",
+              "Will"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-requests-3",
+            "text": "Would you mind opening the window?",
+            "translation": "Cela vous dérangerait d’ouvrir la fenêtre ?",
+            "focus": "opening",
+            "distractors": [
+              "to open",
+              "open",
+              "opened"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-requests-4",
+            "text": "– Would you mind closing the door? – Not at all, I'll do it now.",
+            "translation": "« Ça te dérangerait de fermer la porte ? » – « Pas du tout, je le fais tout de suite. »",
+            "focus": "Not at all",
+            "distractors": [
+              "Yes, I mind",
+              "Yes, a lot",
+              "Yes, please"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-requests-5",
+            "text": "Could I have the bill, please?",
+            "translation": "Je pourrais avoir l’addition, s’il vous plaît ?",
+            "focus": "have",
+            "distractors": [
+              "to have",
+              "having",
+              "had"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-requests-6",
+            "text": "Would you help me carry these boxes?",
+            "translation": "Tu voudrais bien m’aider à porter ces cartons ?",
+            "focus": "help",
+            "distractors": [
+              "to help",
+              "helping",
+              "helped"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-requests-7",
+            "text": "I was wondering if you could lend me twenty pounds.",
+            "translation": "Je me demandais si tu pourrais me prêter vingt livres.",
+            "focus": "if",
+            "distractors": [
+              "that",
+              "what",
+              "because"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "Deux compléments : give me the book, give it to me",
+      "lesson": {
+        "id": "a2-two-objects",
+        "level": "a2",
+        "title": "Deux compléments : give me the book, give it to me",
+        "summary": "Des verbes comme give, send, show, tell, buy, bring et lend ont souvent deux compléments : She gave me a present ou She gave a present to me. Si la chose est un pronom, on dit give it to me. Explain, describe et say demandent toujours to devant la personne : Explain it to me.",
+        "pattern": [
+          "verbe + personne + chose : She gave me a present.",
+          "verbe + chose + to / for + personne : She gave a present to me. Give it to me.",
+          "explain, describe, say + chose + to + personne : Explain it to me. (et non : Explain me)"
+        ],
+        "body": [
+          "Certains verbes ont deux compléments, comme donner, envoyer ou montrer en français : une personne qui reçoit quelque chose (en français, le complément avec à) et une chose. L’anglais a deux ordres possibles. Soit la personne d’abord, sans préposition : She gave me a present (Elle m’a offert un cadeau). Soit la chose d’abord, et la personne avec to, comme le à français : She gave a present to me. Ces deux ordres valent pour give (donner), send (envoyer), show (montrer), tell (raconter, dire), bring (apporter), lend (prêter), pay (payer), offer (offrir, proposer) et write (écrire) : Can you lend me your pen? ou Can you lend your pen to me? (Tu peux me prêter ton stylo ?). Avec buy (acheter), get (procurer), make (faire) et cook (cuisiner), on met for au lieu de to : He bought me a coffee ou He bought a coffee for me (Il m’a acheté un café). Attention, le français dit « acheter quelque chose à quelqu’un », mais l’anglais ne dit pas bought a coffee to me. On choisit surtout le deuxième ordre quand la personne est mise en valeur ou longue : I sent the photos to everyone in the family (J’ai envoyé les photos à toute la famille).",
+          "Si la chose est un pronom, it ou them, elle se place en anglais britannique standard juste après le verbe, et la personne suit avec to (avec for pour buy, get, make et cook : Buy it for me) : Give it to me (Donne-le-moi), I'll send them to you tomorrow (Je te les envoie demain). Vous entendrez Give me it dans certaines régions d’Angleterre, mais en anglais standard et aux examens, on dit give it to me. Comparez : Can you give me the keys? (Tu peux me donner les clés ?), mais Can you give them to me? (Tu peux me les donner ?). Pour prêter, l’anglais distingue comme le français : lend veut dire prêter (Can you lend me your umbrella?), borrow veut dire emprunter (Can I borrow your umbrella?).",
+          "Certains verbes n’acceptent que l’ordre avec to : explain (expliquer), describe (décrire), say (dire) et suggest (proposer, suggérer). Can you explain the rule to me? (Tu peux m’expliquer la règle ?), et non Can you explain me the rule ; Explain it to me, et non Explain me it. C’est l’une des fautes les plus fréquentes des francophones, parce que « explique-moi » se calque très facilement. Il faut aussi bien distinguer tell et say, qui veulent dire tous les deux dire. Tell prend la personne directement comme complément : She told me the news (Elle m’a annoncé la nouvelle), Tell me your name (Dis-moi ton nom). Say prend comme complément ce qui est dit, et la personne, s’il y en a une, avec to : She said hello to me (Elle m’a dit bonjour), What did he say? (Qu’est-ce qu’il a dit ?). Donc pas She said me, mais She told me ou She said to me."
+        ],
+        "words": [
+          "give",
+          "send",
+          "show",
+          "tell",
+          "lend",
+          "explain",
+          "describe",
+          "say"
+        ],
+        "examples": [
+          {
+            "id": "a2-two-objects-1",
+            "text": "My grandmother gave me a lovely scarf for my birthday.",
+            "translation": "Ma grand-mère m’a offert une jolie écharpe pour mon anniversaire.",
+            "focus": "me",
+            "distractors": [
+              "to me",
+              "for me",
+              "I"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-2",
+            "text": "Those are my keys. Can you give them to me, please?",
+            "translation": "Ce sont mes clés. Tu peux me les donner, s’il te plaît ?",
+            "focus": "them to me",
+            "distractors": [
+              "to me them",
+              "they to me",
+              "them at me"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-3",
+            "text": "Could you explain this word to me?",
+            "translation": "Tu pourrais m’expliquer ce mot ?",
+            "focus": "to me",
+            "distractors": [
+              "me",
+              "at me",
+              "with me"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-4",
+            "text": "She told me a funny story about her dog.",
+            "translation": "Elle m’a raconté une histoire drôle sur son chien.",
+            "focus": "told",
+            "distractors": [
+              "said",
+              "explained",
+              "described"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-5",
+            "text": "He said goodbye to everyone and left.",
+            "translation": "Il a dit au revoir à tout le monde et il est parti.",
+            "focus": "said",
+            "distractors": [
+              "told",
+              "spoke",
+              "talked"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-6",
+            "text": "I'll send you the photos tonight.",
+            "translation": "Je t’envoie les photos ce soir.",
+            "focus": "you",
+            "distractors": [
+              "to you",
+              "for you",
+              "your"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-7",
+            "text": "Dad bought a new bike for my brother.",
+            "translation": "Papa a acheté un nouveau vélo à mon frère.",
+            "focus": "for",
+            "distractors": [
+              "to",
+              "at"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-8",
+            "text": "Can you lend me your umbrella?",
+            "translation": "Tu peux me prêter ton parapluie ?",
+            "focus": "lend",
+            "distractors": [
+              "borrow",
+              "explain",
+              "describe"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "Verbes + -ing ou + to : enjoy doing, want to do",
+      "lesson": {
+        "id": "a2-ing-or-to",
+        "level": "a2",
+        "title": "Verbes suivis de -ing ou de to : enjoy doing, want to do",
+        "summary": "Certains verbes sont suivis de la forme en -ing (enjoy, finish, mind, stop, suggest, avoid, keep), d’autres de to + base verbale (want, decide, hope, plan, need, learn, agree, promise, refuse). Like et love acceptent les deux. Pour un but, on met to ; après une préposition, -ing.",
+        "pattern": [
+          "enjoy, finish, mind, stop, suggest, avoid, keep + -ing : I enjoy cooking.",
+          "want, decide, hope, plan, need, learn, agree, promise, refuse + to : I want to go.",
+          "but : to (I came to learn) ; après une préposition : -ing (interested in learning)"
+        ],
+        "body": [
+          "Quand un verbe en suit un autre, c’est le premier qui décide de la forme du second. En français, le second verbe est presque toujours à l’infinitif, avec ou sans de ou à (j’aime cuisiner, j’ai décidé de rester, j’ai arrêté de fumer). En anglais, certains verbes sont suivis de to + base verbale, d’autres de la forme en -ing, et le mieux est d’apprendre la construction avec le verbe. Avec -ing : enjoy (aimer, apprécier), finish (finir de), mind (être dérangé par), stop (arrêter de), suggest (proposer de), avoid (éviter de) et keep (continuer à, ne pas arrêter de) : I enjoy cooking (J’aime cuisiner), Have you finished eating? (Tu as fini de manger ?), He keeps calling me (Il n’arrête pas de m’appeler), She suggested going by train (Elle a proposé d’y aller en train). Les fautes typiques, calquées sur l’infinitif français, sont I enjoy to cook et She suggested to go. Stop + to a un autre sens : s’arrêter pour faire quelque chose (We stopped to buy petrol, Nous nous sommes arrêtés pour prendre de l’essence).",
+          "Avec to + base verbale : want (vouloir), decide (décider de), hope (espérer), plan (prévoir de), need (avoir besoin de, devoir), learn (apprendre à), agree (accepter de), promise (promettre de) et refuse (refuser de) : We decided to stay at home (Nous avons décidé de rester à la maison), I'm learning to drive (J’apprends à conduire), He refused to pay (Il a refusé de payer), She promised to call (Elle a promis d’appeler). En anglais britannique, like (aimer) et love (adorer) acceptent les deux formes, presque sans différence : I like swimming et I like to swim veulent dire tous les deux J’aime nager. Would like (voudrais, aimerais) est en revanche toujours suivi de to : I'd like to book a table (Je voudrais réserver une table).",
+          "Deux autres règles. Pour dire dans quel but vous faites quelque chose, utilisez simplement to, là où le français dit pour : I came to London to learn English (Je suis venu à Londres pour apprendre l’anglais). Ne dites ni for learn, ni for to learn, ni for learning, une faute très fréquente chez les francophones ; for n’exprime le but que devant un nom : I came here for a holiday (Je suis venu ici en vacances). Après une préposition comme in, at, of, about, for, without, before ou after, on met toujours la forme en -ing, là où le français met l’infinitif : I'm interested in learning Spanish (Ça m’intéresse d’apprendre l’espagnol), She's good at drawing (Elle dessine bien), Thanks for helping (Merci de m’avoir aidé), He left without saying goodbye (Il est parti sans dire au revoir)."
+        ],
+        "words": [
+          "enjoy",
+          "finish",
+          "avoid",
+          "keep",
+          "suggest",
+          "want",
+          "decide",
+          "hope",
+          "promise",
+          "refuse"
+        ],
+        "examples": [
+          {
+            "id": "a2-ing-or-to-1",
+            "text": "I really enjoy walking in the countryside.",
+            "translation": "J’aime vraiment me promener à la campagne.",
+            "focus": "walking",
+            "distractors": [
+              "to walk",
+              "walk",
+              "walked"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-2",
+            "text": "We've decided to sell our car.",
+            "translation": "Nous avons décidé de vendre notre voiture.",
+            "focus": "to sell",
+            "distractors": [
+              "selling",
+              "sell",
+              "for selling"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-3",
+            "text": "Have you finished cleaning the kitchen?",
+            "translation": "Tu as fini de nettoyer la cuisine ?",
+            "focus": "cleaning",
+            "distractors": [
+              "to clean",
+              "clean",
+              "cleaned"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-4",
+            "text": "I came to Britain to improve my English.",
+            "translation": "Je suis venu en Grande-Bretagne pour améliorer mon anglais.",
+            "focus": "to improve",
+            "distractors": [
+              "for improve",
+              "for to improve",
+              "for improving"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-5",
+            "text": "She's interested in learning Japanese.",
+            "translation": "Ça l’intéresse d’apprendre le japonais.",
+            "focus": "learning",
+            "distractors": [
+              "to learn",
+              "learn",
+              "learned"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-6",
+            "text": "He promised to phone me after the meeting.",
+            "translation": "Il a promis de me téléphoner après la réunion.",
+            "focus": "to phone",
+            "distractors": [
+              "phoning",
+              "phone",
+              "for phoning"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-7",
+            "text": "She keeps forgetting her keys.",
+            "translation": "Elle oublie tout le temps ses clés.",
+            "focus": "forgetting",
+            "distractors": [
+              "to forget",
+              "forget",
+              "forgot"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-8",
+            "text": "Try to avoid driving in the rush hour.",
+            "translation": "Essaie d’éviter de conduire aux heures de pointe.",
+            "focus": "driving",
+            "distractors": [
+              "to drive",
+              "drive",
+              "drove"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "Indéfinis : something, anybody, nobody",
+      "lesson": {
+        "id": "a2-somebody-nobody",
+        "level": "a2",
+        "title": "something, anybody, nobody : les mots en some-, any-, no- et every-",
+        "summary": "Some-, any-, no- et every- se combinent avec -body ou -one (personnes), -thing (choses) et -where (lieux). Une phrase n’a qu’une seule négation : I didn't see anybody ou I saw nobody. Everybody prend un verbe au singulier, et l’adjectif se met après, sans of : something nice.",
+        "pattern": [
+          "some- / any- / no- / every- + body, one, thing, where",
+          "I didn't see anybody. = I saw nobody. (jamais : I didn't see nobody)",
+          "Everybody is here. Something nice."
+        ],
+        "body": [
+          "Ces mots sont formés de deux parties. La première est some (quelque), any (dans les questions et les phrases négatives), no (aucun) ou every (chaque, tout) ; la seconde est -body ou -one pour les personnes, -thing pour les choses et -where pour les lieux. Somebody et someone veulent dire tous les deux quelqu’un, anything veut dire quelque chose dans une question (Do you need anything? Tu as besoin de quelque chose ?), rien après not, et n’importe quoi dans une phrase affirmative, nowhere veut dire nulle part, everything tout, everywhere partout. -body et -one ont le même sens. Comme pour some et any : some- dans les phrases affirmatives (There's somebody at the door, Il y a quelqu’un à la porte), any- dans les questions (Is anybody there? Il y a quelqu’un ?) et après not (I can't find my glasses anywhere, Je ne trouve mes lunettes nulle part). Dans les offres et les demandes, on emploie en général some- : Would you like something to drink? (Tu veux boire quelque chose ?).",
+          "Une phrase anglaise n’a qu’une seule négation. C’est là que le français piège : « Je n’ai vu personne » contient deux mots négatifs, ne et personne, mais l’anglais n’en garde qu’un. Soit vous niez le verbe avec not et vous prenez any- : I didn't see anybody (Je n’ai vu personne). Soit vous laissez le verbe affirmatif et vous prenez no- : I saw nobody. Les deux veulent dire la même chose ; la forme avec not et any- est plus fréquente à l’oral. I didn't see nobody est faux, même si vous l’entendez dans des chansons ou des dialectes. De même, « je n’ai rien vu » se dit I didn't see anything ou I saw nothing. Après not, on met normalement any-, pas some-. Et si le mot négatif est le sujet en début de phrase, on met toujours no-, comme en français : Nobody called (Personne n’a appelé), et non Anybody didn't call. Le ne français n’a pas d’équivalent ici : ne dites pas non plus Nobody didn't call.",
+          "Everybody et everyone (tout le monde) prennent un verbe au singulier, comme tout le monde en français : Everybody is here (Tout le monde est là), Everyone knows that (Tout le monde le sait). Pas Everybody are here. C’est pareil pour somebody, nobody et everything : Everything is ready (Tout est prêt), Nobody likes him (Personne ne l’aime). L’adjectif se place après ces mots, mais sans préposition : something nice (quelque chose de bien), somewhere warm (quelque part où il fait chaud), nothing new (rien de nouveau). Le français met de entre les deux ; l’anglais ne met rien, donc pas something of nice. Même chose avec else (d’autre) : somebody else (quelqu’un d’autre), nothing else (rien d’autre)."
+        ],
+        "words": [
+          "something",
+          "anybody",
+          "nobody",
+          "everybody",
+          "somewhere",
+          "everywhere",
+          "nothing",
+          "anything"
+        ],
+        "examples": [
+          {
+            "id": "a2-somebody-nobody-1",
+            "text": "I knocked, but nobody opened the door.",
+            "translation": "J’ai frappé, mais personne n’a ouvert la porte.",
+            "focus": "nobody",
+            "distractors": [
+              "anybody",
+              "not anybody"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-somebody-nobody-2",
+            "text": "I didn't see anybody at the party.",
+            "translation": "Je n’ai vu personne à la fête.",
+            "focus": "anybody",
+            "distractors": [
+              "nobody",
+              "no one"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-somebody-nobody-3",
+            "text": "Everybody is waiting for you.",
+            "translation": "Tout le monde t’attend.",
+            "focus": "is",
+            "distractors": [
+              "are",
+              "were",
+              "am"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-somebody-nobody-4",
+            "text": "Let's go somewhere warm for our holiday this year.",
+            "translation": "Cette année, partons en vacances quelque part où il fait chaud.",
+            "focus": "somewhere warm",
+            "distractors": [
+              "warm somewhere",
+              "somewhere warmly",
+              "warm anywhere"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-somebody-nobody-5",
+            "text": "I'm hungry. I'd like something to eat.",
+            "translation": "J’ai faim. Je mangerais bien quelque chose.",
+            "focus": "something",
+            "distractors": [
+              "anything",
+              "nothing",
+              "somewhere"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-somebody-nobody-6",
+            "text": "I've looked everywhere, but I can't find my phone.",
+            "translation": "J’ai cherché partout, mais je ne trouve pas mon téléphone.",
+            "focus": "everywhere",
+            "distractors": [
+              "anywhere",
+              "everything",
+              "nowhere"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-somebody-nobody-7",
+            "text": "There's nothing interesting on TV tonight.",
+            "translation": "Il n’y a rien d’intéressant à la télé ce soir.",
+            "focus": "nothing interesting",
+            "distractors": [
+              "interesting nothing",
+              "nothing interested",
+              "anything interesting"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "myself, yourself et each other",
+      "lesson": {
+        "id": "a2-reflexive",
+        "level": "a2",
+        "title": "myself, yourself et each other : les pronoms réfléchis",
+        "summary": "Myself, yourself, himself, etc. s’emploient quand sujet et complément sont la même personne (I cut myself) ou pour insister (I did it myself) ; by myself = seul. Each other = l’un l’autre. Beaucoup de verbes pronominaux français ne le sont pas en anglais : relax, meet, remember, hurry.",
+        "pattern": [
+          "myself, yourself, himself, herself, itself, ourselves, yourselves, themselves",
+          "I cut myself. I did it myself. I live by myself (= seul). They love each other.",
+          "sans pronom : relax, feel, meet, remember, hurry, sit down, get dressed"
+        ],
+        "body": [
+          "Les pronoms réfléchis se terminent par -self au singulier et par -selves au pluriel : myself, yourself (tu, vous à une personne), himself, herself, itself, ourselves, yourselves (vous à plusieurs), themselves. En français, on dit me, te, se, nous, vous ; l’anglais a un mot à lui pour chaque personne, pas un seul se pour la troisième personne. Vous en avez besoin quand le complément est la même personne que le sujet : I cut myself (Je me suis coupé), She taught herself Italian (Elle a appris l’italien toute seule), Help yourselves! (Servez-vous !), Enjoy yourself! (Amuse-toi bien !). Hisself et theirselves n’existent pas ; les bonnes formes sont himself et themselves.",
+          "Ces pronoms servent aussi à insister sur le fait que quelqu’un fait quelque chose lui-même, sans aide, comme moi-même, toi-même en français : I painted the kitchen myself (J’ai peint la cuisine moi-même), Did you make this cake yourself? (Tu as fait ce gâteau toi-même ?). By myself, by yourself, etc. veulent dire seul, tout seul : She lives by herself (Elle vit seule), I don't like eating by myself (Je n’aime pas manger seul). Each other veut dire l’un l’autre, mutuellement, quand deux personnes ou plus font quelque chose ensemble : They love each other (Ils s’aiment), We write to each other every week (Nous nous écrivons toutes les semaines). Comparez : They looked at themselves in the mirror (Ils se sont regardés dans le miroir : chacun s’est regardé lui-même) et They looked at each other (Ils se sont regardés l’un l’autre). En français, les deux se disent avec se ; en anglais, il faut choisir.",
+          "Le plus grand piège : beaucoup de verbes pronominaux en français n’ont pas de pronom en anglais. C’est le cas de relax (se détendre), feel (se sentir), meet (se retrouver, se rencontrer), remember (se souvenir), hurry (se dépêcher), sit down (s’asseoir), get dressed (s’habiller), change (se changer), worry (s’inquiéter) et concentrate (se concentrer). On dit donc I feel tired (Je me sens fatigué), et non I feel myself tired ; Let's meet at six (Retrouvons-nous à six heures), et non Let's meet us ; Hurry up! (Dépêche-toi !) ; Do you remember me? (Tu te souviens de moi ?). Se laver et se raser se disent aussi en général simplement wash et shave : I washed and got dressed (Je me suis lavé et habillé). Avec ces verbes, un pronom réfléchi sonne faux, ou du moins très insistant."
+        ],
+        "words": [
+          "myself",
+          "yourself",
+          "himself",
+          "ourselves",
+          "themselves",
+          "relax",
+          "meet",
+          "remember",
+          "hurry"
+        ],
+        "examples": [
+          {
+            "id": "a2-reflexive-1",
+            "text": "Be careful with that knife. Don't cut yourself!",
+            "translation": "Fais attention avec ce couteau. Ne te coupe pas !",
+            "focus": "yourself",
+            "distractors": [
+              "you",
+              "your",
+              "itself"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-2",
+            "text": "My son is only five, but he can get dressed by himself.",
+            "translation": "Mon fils n’a que cinq ans, mais il sait déjà s’habiller tout seul.",
+            "focus": "himself",
+            "distractors": [
+              "hisself",
+              "him",
+              "itself"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-3",
+            "text": "Let's meet outside the cinema at eight.",
+            "translation": "Retrouvons-nous devant le cinéma à huit heures.",
+            "focus": "meet",
+            "distractors": [
+              "meet us",
+              "meet ourselves"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-4",
+            "text": "Anna and Tom phone each other every evening.",
+            "translation": "Anna et Tom s’appellent tous les soirs.",
+            "focus": "each other",
+            "distractors": [
+              "themselves",
+              "theirselves"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-5",
+            "text": "Did you make this cake yourself? It's delicious!",
+            "translation": "Tu as fait ce gâteau toi-même ? Il est délicieux !",
+            "focus": "yourself",
+            "distractors": [
+              "you",
+              "by you",
+              "your"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-6",
+            "text": "We really enjoyed ourselves at the wedding.",
+            "translation": "Nous nous sommes vraiment bien amusés au mariage.",
+            "focus": "ourselves",
+            "distractors": [
+              "us",
+              "ourself",
+              "ourselfs"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-7",
+            "text": "Hurry up, or we'll miss the train!",
+            "translation": "Dépêche-toi, sinon on va rater le train !",
+            "focus": "Hurry up",
+            "distractors": [
+              "Hurry you up",
+              "Hurry yourself up"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-8",
+            "text": "I can't remember his name.",
+            "translation": "Je n’arrive pas à me souvenir de son nom.",
+            "focus": "remember",
+            "distractors": [
+              "remember me",
+              "remember myself",
+              "remind"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "Questions sur le sujet : Who called you? Who did you call?",
+      "lesson": {
+        "id": "a2-subject-questions",
+        "level": "a2",
+        "title": "Who called you? Who did you call? Questions sur le sujet et sur le complément",
+        "summary": "Quand who ou what porte sur le sujet, il n’y a pas de do et le verbe garde sa forme : Who lives here? What happened? Quand il porte sur le complément, il faut do, does ou did : Who do you know here? Which et how many fonctionnent de la même façon.",
+        "pattern": [
+          "sujet : Who / What + verbe...? Who lives here? What happened?",
+          "complément : Who / What + do / does / did + sujet + base verbale ? Who did you call?",
+          "Which / How many, pareil : How many people came? How many people did you invite?"
+        ],
+        "body": [
+          "Normalement, une question anglaise au present simple (présent simple) ou au prétérit demande do, does ou did : What do you want? (Qu’est-ce que tu veux ?), Where did she go? (Où est-elle allée ?). Il y a une exception importante : quand who (qui) ou what (quoi, qu’est-ce qui) est lui-même le sujet, c’est-à-dire qu’il demande qui fait l’action ou ce qui se passe, il n’y a pas de do. L’ordre des mots reste celui de la phrase affirmative, et le verbe a sa forme normale : Who lives here? (Qui habite ici ?) – Sarah lives here. What happened? (Qu’est-ce qui s’est passé ?) – Something terrible happened. Who wants a cup of tea? (Qui veut une tasse de thé ?). Après who et what sujets, le verbe est au singulier, donc avec -s au present simple : Who knows the answer?, et non Who know. Who does live here? et What did happen? sont faux, sauf si does ou did est fortement accentué pour insister.",
+          "Quand who ou what porte sur le complément, c’est-à-dire sur la personne ou la chose sur laquelle porte l’action, il faut do, does ou did comme d’habitude : Who did you call? (Qui as-tu appelé ?) – I called my brother. What did you see? (Qu’est-ce que tu as vu ?), Who do you know here? (Qui est-ce que tu connais ici ?). Comparez : Who called you? (Qui t’a appelé ?) – Anna called me ; Who did you call? (Qui as-tu appelé ?) – I called Anna. Le français connaît la même distinction : qu’est-ce qui (sujet) et qu’est-ce que (complément), qui est-ce qui et qui est-ce que. En anglais, les deux se disent who ou what ; seuls did et l’ordre des mots montrent le sens. La forme soutenue whom (qui, complément) ne s’entend presque pas dans la vie courante.",
+          "Which (quel) + nom et how many (combien de) + nom se comportent de la même façon. Comme sujet, sans do : Which bus goes to the airport? (Quel bus va à l’aéroport ?), How many people came to the party? (Combien de personnes sont venues à la fête ?). Comme complément, avec do : Which bus do you take? (Quel bus prends-tu ?), How many people did you invite? (Combien de personnes as-tu invitées ?). Posez-vous donc toujours la question : le mot interrogatif désigne-t-il celui qui fait l’action ? Alors, pas de do."
+        ],
+        "words": [
+          "who",
+          "what",
+          "which",
+          "happen",
+          "live",
+          "call"
+        ],
+        "examples": [
+          {
+            "id": "a2-subject-questions-1",
+            "text": "Who lives in that big house on the corner?",
+            "translation": "Qui habite dans la grande maison au coin de la rue ?",
+            "focus": "lives",
+            "distractors": [
+              "does live",
+              "live",
+              "living"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-2",
+            "text": "What happened to your arm?",
+            "translation": "Qu’est-ce qui est arrivé à ton bras ?",
+            "focus": "happened",
+            "distractors": [
+              "did happen",
+              "did it happen",
+              "happen"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-3",
+            "text": "Who did you invite to your party?",
+            "translation": "Qui as-tu invité à ta fête ?",
+            "focus": "did you invite",
+            "distractors": [
+              "you invited",
+              "did you invited",
+              "you did invite"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-4",
+            "text": "Who told you about the new restaurant?",
+            "translation": "Qui t’a parlé du nouveau restaurant ?",
+            "focus": "told",
+            "distractors": [
+              "did tell",
+              "did you tell",
+              "tell"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-5",
+            "text": "Which train goes to Manchester?",
+            "translation": "Quel train va à Manchester ?",
+            "focus": "goes",
+            "distractors": [
+              "does go",
+              "go",
+              "does it go"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-6",
+            "text": "How many people came to the meeting?",
+            "translation": "Combien de personnes sont venues à la réunion ?",
+            "focus": "came",
+            "distractors": [
+              "did come",
+              "did they come",
+              "comes"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-7",
+            "text": "What do you usually have for breakfast?",
+            "translation": "Qu’est-ce que tu prends d’habitude au petit-déjeuner ?",
+            "focus": "do",
+            "distractors": [
+              "does",
+              "are",
+              "is"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-8",
+            "text": "Who knows the answer?",
+            "translation": "Qui connaît la réponse ?",
+            "focus": "knows",
+            "distractors": [
+              "know",
+              "does know",
+              "do know"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "too, enough et very",
+      "lesson": {
+        "id": "a2-too-enough",
+        "level": "a2",
+        "title": "too, enough et very : trop, assez et très",
+        "summary": "Too veut dire trop et signale un problème (too expensive) ; very veut seulement dire très. Enough se place après l’adjectif (old enough), mais avant le nom (enough money). Too much et too many se placent devant un nom. Après too et enough peuvent venir for + personne ou to + base verbale.",
+        "pattern": [
+          "too + adjectif : too hot (un problème) ; very + adjectif : very hot (seulement très)",
+          "adjectif + enough : old enough ; enough + nom : enough money",
+          "too much + indénombrable, too many + pluriel ; too heavy for me to carry"
+        ],
+        "body": [
+          "Too veut dire trop, c’est-à-dire plus qu’il ne faut. Il signale presque toujours un problème : This coffee is too hot (Ce café est trop chaud), je ne peux pas le boire. Very veut dire très et dit seulement qu’une chose l’est beaucoup, sans problème : This coffee is very hot (Ce café est très chaud), peut-être juste comme il faut. Ne confondez pas les deux, surtout pour faire un compliment. En français familier, « c’était trop bien » veut dire « c’était très bien », mais en anglais il faut dire It was very nice, et non It was too nice : cela voudrait dire que c’était trop agréable, ce qui sonne bizarre. Too en fin de phrase est un autre mot et veut dire aussi : I'm tired too (Moi aussi, je suis fatigué).",
+          "Enough (assez) se place après un adjectif ou un adverbe, mais avant un nom. Le français dit « assez grand », avec assez devant l’adjectif ; en anglais, enough ne se met jamais devant l’adjectif : She isn't old enough to drive (Elle n’a pas l’âge de conduire), et non enough old. You aren't speaking loudly enough (Tu ne parles pas assez fort). Devant un nom, sans of, là où le français dit assez de : We haven't got enough money (Nous n’avons pas assez d’argent), Are there enough chairs? (Il y a assez de chaises ?). Not enough est souvent une façon plus aimable de dire les choses que too : The room isn't big enough (La chambre n’est pas assez grande) au lieu de The room is too small (La chambre est trop petite).",
+          "Devant un nom, trop de se dit too much ou too many, comme pour much et many : too much avec un nom indénombrable (qu’on ne compte pas), too many avec un pluriel. Too much sugar (trop de sucre), too much noise (trop de bruit), mais too many people (trop de monde), too many mistakes (trop de fautes). Le français dit trop de dans les deux cas ; l’anglais vous oblige à choisir. Sans nom : You eat too much (Tu manges trop). Après too et enough, on peut dire pour qui c’est un problème et ce qu’on peut faire ou non : for + personne et to + base verbale. The box is too heavy to carry (La caisse est trop lourde à porter), This bag is too heavy for me to carry (Ce sac est trop lourd à porter pour moi), The water is warm enough to swim in (L’eau est assez chaude pour se baigner). On ne reprend pas le sujet par it à la fin, même si le français dit « pour le boire » : The tea is too hot to drink, et non too hot to drink it."
+        ],
+        "words": [
+          "too",
+          "enough",
+          "very",
+          "much",
+          "many"
+        ],
+        "examples": [
+          {
+            "id": "a2-too-enough-1",
+            "text": "I can't drink this tea. It's too hot.",
+            "translation": "Je ne peux pas boire ce thé. Il est trop chaud.",
+            "focus": "too",
+            "distractors": [
+              "too much",
+              "enough",
+              "much"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-too-enough-2",
+            "text": "Thank you for dinner. It was very good.",
+            "translation": "Merci pour le dîner. C’était très bon.",
+            "focus": "very",
+            "distractors": [
+              "too",
+              "enough",
+              "too much"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-too-enough-3",
+            "text": "My little brother isn't old enough to go to school.",
+            "translation": "Mon petit frère n’est pas encore assez grand pour aller à l’école.",
+            "focus": "old enough",
+            "distractors": [
+              "enough old",
+              "old too",
+              "very old"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-too-enough-4",
+            "text": "We haven't got enough chairs for everyone.",
+            "translation": "Nous n’avons pas assez de chaises pour tout le monde.",
+            "focus": "enough chairs",
+            "distractors": [
+              "chairs enough",
+              "too chairs",
+              "very chairs"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-too-enough-5",
+            "text": "There were too many people on the bus.",
+            "translation": "Il y avait trop de monde dans le bus.",
+            "focus": "many",
+            "distractors": [
+              "much",
+              "more",
+              "lot"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-too-enough-6",
+            "text": "Don't put too much salt in the soup.",
+            "translation": "Ne mets pas trop de sel dans la soupe.",
+            "focus": "much",
+            "distractors": [
+              "many",
+              "lot",
+              "more"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-too-enough-7",
+            "text": "This suitcase is too heavy for me to carry.",
+            "translation": "Cette valise est trop lourde à porter pour moi.",
+            "focus": "for me",
+            "distractors": [
+              "me",
+              "to me",
+              "for I"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

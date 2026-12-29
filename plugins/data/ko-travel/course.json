@@ -25,7 +25,10 @@
  },
  "grammarLanguages": {
   "ko-grammar": {
-   "de": "ko-grammar-de"
+   "de": "ko-grammar-de",
+   "hr": "ko-grammar-hr",
+   "ja": "ko-grammar-ja",
+   "zh": "ko-grammar-zh"
   }
  },
  "sections": [
@@ -745,8 +748,8 @@
          },
          "wrong": [
           {
-           "en": "서울역부터 가 주세요.",
-           "de": "서울역부터 가 주세요."
+           "en": "서울역에서 가 주세요.",
+           "de": "서울역에서 가 주세요."
           },
           {
            "en": "서울역에 있어요.",
@@ -1290,7 +1293,7 @@
      ],
      "text": {
       "title": "호텔 프런트에서",
-      "body": "직원: 어서 오십시오. 체크인하시겠습니까?\n안나: 네, 안나 슈미트로 예약했어요.\n직원: 네, 확인했습니다. 여권을 보여 주시겠습니까?\n안나: 여기 있어요. 조식은 몇 시부터예요?\n직원: 아침 일곱 시부터 열 시까지 이 층 식당에서 드실 수 있습니다.\n안나: 그리고 체크아웃은 몇 시까지예요?\n직원: 오전 열한 시까지입니다.\n안나: 마지막 날 비행기가 저녁이에요. 체크아웃 후에 짐을 맡겨도 돼요?\n직원: 네, 됩니다. 프런트에 맡기시면 됩니다.\n안나: 감사합니다.\n(한 시간 후, 전화로)\n안나: 여보세요, 프런트죠? 805호인데요, 에어컨이 고장 났어요. 그리고 뜨거운 물도 잘 안 나와요.\n직원: 정말 죄송합니다. 바로 직원을 보내 드리겠습니다.\n안나: 그리고 수건도 좀 더 주세요.\n직원: 네, 같이 가져다 드리겠습니다.",
+      "body": "직원: 어서 오십시오. 체크인하시겠습니까?\n안나: 네, 안나 슈미트로 예약했어요.\n직원: 네, 확인했습니다. 여권을 보여 주시겠습니까?\n안나: 여기 있어요. 조식은 몇 시부터예요?\n직원: 아침 일곱 시부터 열 시까지 2층 식당에서 드실 수 있습니다.\n안나: 그리고 체크아웃은 몇 시까지예요?\n직원: 오전 열한 시까지입니다.\n안나: 마지막 날 비행기가 저녁이에요. 체크아웃 후에 짐을 맡겨도 돼요?\n직원: 네, 됩니다. 프런트에 맡기시면 됩니다.\n안나: 감사합니다.\n(한 시간 후, 전화로)\n안나: 여보세요, 프런트죠? 805호인데요, 에어컨이 고장 났어요. 그리고 뜨거운 물도 잘 안 나와요.\n직원: 정말 죄송합니다. 바로 직원을 보내 드리겠습니다.\n안나: 그리고 수건도 좀 더 주세요.\n직원: 네, 같이 가져다 드리겠습니다.",
       "translation": {
        "en": "Clerk: Welcome. Would you like to check in?\nAnna: Yes, I have a booking under Anna Schmidt.\nClerk: Yes, I've found it. May I see your passport?\nAnna: Here you are. From what time is breakfast?\nClerk: You can have it from seven to ten in the morning in the restaurant on the second floor.\nAnna: And until what time is check-out?\nClerk: Until eleven in the morning.\nAnna: On my last day my flight is in the evening. May I leave my luggage after check-out?\nClerk: Yes, of course. Just leave it at the front desk.\nAnna: Thank you.\n(An hour later, on the phone)\nAnna: Hello, is that the front desk? This is room 805. The air conditioning is broken, and there's hardly any hot water.\nClerk: I'm very sorry. I'll send someone right away.\nAnna: And some more towels, please.\nClerk: Certainly, we'll bring them at the same time.",
        "de": "Angestellter: Willkommen. Möchten Sie einchecken?\nAnna: Ja, ich habe auf den Namen Anna Schmidt reserviert.\nAngestellter: Ja, ich habe es gefunden. Darf ich Ihren Pass sehen?\nAnna: Bitte schön. Ab wann gibt es Frühstück?\nAngestellter: Von sieben bis zehn Uhr morgens im Restaurant im ersten Stock.\nAnna: Und bis wann muss ich auschecken?\nAngestellter: Bis elf Uhr vormittags.\nAnna: Am letzten Tag geht mein Flug erst abends. Darf ich nach dem Auschecken mein Gepäck hierlassen?\nAngestellter: Ja, natürlich. Geben Sie es einfach an der Rezeption ab.\nAnna: Danke.\n(Eine Stunde später, am Telefon)\nAnna: Hallo, ist dort die Rezeption? Hier ist Zimmer 805. Die Klimaanlage ist kaputt, und es kommt kaum warmes Wasser.\nAngestellter: Das tut mir sehr leid. Ich schicke sofort jemanden.\nAnna: Und bitte noch ein paar Handtücher.\nAngestellter: Gern, die bringen wir gleich mit."
@@ -3551,7 +3554,7 @@
            }
           },
           {
-           "text": "보험 서류로 영수증하고 진료비 세부 내역서 주세요.",
+           "text": "보험 청구용으로 영수증하고 진료비 세부 내역서 주세요.",
            "reading": "",
            "translation": {
             "en": "For my insurance, please give me the receipt and the itemised bill.",

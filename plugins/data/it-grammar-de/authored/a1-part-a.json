@@ -63,8 +63,8 @@
 						"focus": "Sono",
 						"distractors": [
 							"Sei",
-							"È",
-							"Siamo"
+							"Siamo",
+							"Siete"
 						],
 						"noOrder": true,
 						"contrast": false,
@@ -291,7 +291,7 @@
 							"siamo",
 							"siete"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -490,7 +490,7 @@
 				],
 				"body": [
 					"Bei männlichen Nomen ist il die normale Form (il libro, il treno, il caffè), und ihr Plural ist i (i libri, i treni). Lo steht vor s mit folgendem Konsonanten (lo studente, lo sport, lo zucchero), vor z (lo zaino, lo zio) und vor den selteneren gn, ps und y (lo gnocco, lo psicologo, lo yogurt). Vor einem Vokal wird lo zu l' (l'amico, l'albero). Der Plural von lo und l' ist gli: gli studenti, gli zii, gli amici. Bei weiblichen Nomen steht la vor einem Konsonanten (la casa, la scuola) und l' vor einem Vokal (l'amica, l'acqua); der Plural ist immer le, ohne Apostroph: le case, le amiche.",
-					"Der Artikel richtet sich nach dem Laut des Wortes direkt danach, nicht nach dem Nomen selbst. Es heißt also lo zio, aber il mio zio, gli amici, aber i miei amici, l'altro giorno, aber il giorno. Den Apostroph schreibst du ohne Leerzeichen danach: l'acqua, l'italiano. Als Deutschsprachiger musst du das deutsche Genus (der, die, das) vergessen und auf die Endung des italienischen Nomens schauen; dass ein Artikel mehrere Formen hat, kennst du dafür schon.",
+					"Der Artikel richtet sich nach dem Laut des Wortes direkt danach, nicht nach dem Nomen selbst. Es heißt also lo zio, aber il vecchio zio, gli amici, aber i miei amici, l'altro giorno, aber il giorno. Den Apostroph schreibst du ohne Leerzeichen danach: l'acqua, l'italiano. Als Deutschsprachiger musst du das deutsche Genus (der, die, das) vergessen und auf die Endung des italienischen Nomens schauen; dass ein Artikel mehrere Formen hat, kennst du dafür schon.",
 					"Das Italienische setzt den bestimmten Artikel an vielen Stellen, an denen das Deutsche keinen hat. Bei Dingen im Allgemeinen: Il vino italiano è famoso (Italienischer Wein ist berühmt), Gli italiani mangiano tardi (Italiener essen spät). Bei Titeln, wenn du über jemanden sprichst: Il signor Rossi abita qui, La dottoressa Neri è in ufficio; aber nicht, wenn du jemanden ansprichst: Buongiorno, signor Rossi. Bei Ländern und Regionen: l'Italia, la Germania, la Toscana, wo das Deutsche nur bei wenigen einen Artikel setzt (die Schweiz, die Toskana). Weitere solche Fälle lernst du bei den Possessivbegleitern (il mio libro) und bei der Uhrzeit (sono le tre)."
 				],
 				"examples": [
@@ -1019,7 +1019,7 @@
 							"stanco",
 							"stanca"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -1159,7 +1159,7 @@
 							"Mi",
 							"O"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": true,
 						"kinds": [
 							"similar",
@@ -1285,7 +1285,7 @@
 							"parli",
 							"parlano"
 						],
-						"noOrder": false,
+						"noOrder": true,
 						"contrast": false,
 						"kinds": [
 							"similar",
@@ -1751,7 +1751,7 @@
 				"body": [
 					"Eine Ja-Nein-Frage bildet das Italienische allein mit der Intonation: Parli inglese? ist der Aussagesatz Parli inglese, nur mit steigender Stimme am Ende. Subjekt und Verb müssen nicht die Plätze tauschen wie im Deutschen. Ein Subjekt rückt oft ans Ende der Frage: È a casa Marco?, oder bleibt als Thema vorn: Marco è a casa? Beides ist normal.",
 					"Die Fragewörter sind che cosa, che oder cosa (was: alle drei sind korrekt), chi (wer), dove (wo), quando (wann), come (wie), quanto (wie viel, wie viele), perché (warum) und quale (welcher). Quanto richtet sich nach seinem Nomen: Quanto costa?, Quanta pasta?, Quanti anni hai?, Quante persone? Quale wird vor è zu qual, ohne Apostroph: Qual è il tuo numero? Dove wird vor è zu dov': Dov'è la stazione? Perché heißt auch weil, deshalb kann die Antwort es wiederholen: Perché studi l'italiano? Perché lavoro a Roma. Es wird mit einem Akut geschrieben, perché, nicht perchè. Mit Come? (Wie bitte?) bittest du auch darum, etwas zu wiederholen. Nach dem Namen fragst du Come ti chiami?, wörtlich Wie nennst du dich?, passend zum deutschen Wie heißt du?; Cosa ti chiami? ist falsch.",
-					"Nach einem Fragewort kommt das Verb, und ein Subjekt folgt dem Verb: Dove abita Marco?, Che cosa fa tuo fratello?, nicht Dove Marco abita? Eine Präposition steht immer vor dem Fragewort, wie im Deutschen (Mit wem?): Di dove sei? (Woher kommst du?), Con chi esci stasera? (Mit wem gehst du heute Abend aus?), A che ora parte il treno? (Um wie viel Uhr fährt der Zug?). Verwechsle nicht wer (chi) und wo (dove) und auch nicht was (che cosa) und welcher (quale)."
+					"Nach einem Fragewort kommt das Verb, und ein Subjekt folgt dem Verb: Dove abita Marco?, Che cosa fa tuo fratello?, nicht Dove Marco abita? Eine Ausnahme ist perché: Hier darf das Subjekt vor dem Verb stehen, Perché Marco non viene? ist also normal. Eine Präposition steht immer vor dem Fragewort, wie im Deutschen (Mit wem?): Di dove sei? (Woher kommst du?), Con chi esci stasera? (Mit wem gehst du heute Abend aus?), A che ora parte il treno? (Um wie viel Uhr fährt der Zug?). Verwechsle nicht wer (chi) und wo (dove) und auch nicht was (che cosa) und welcher (quale)."
 				],
 				"examples": [
 					{

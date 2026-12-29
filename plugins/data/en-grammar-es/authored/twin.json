@@ -1,0 +1,12 @@
+{
+  "of": "en-de",
+  "heading": "# English grammar explained in Spanish — coverage",
+  "source": "English grammar explained in Spanish, for Spanish speakers: the lessons of en-grammar-de under the same ids, with the same English examples. The CEFR describes what a learner can do, not which grammar to teach: the selection and order of grammar points per level are qinqin’s own, and the levels are estimates. Explanations, translations and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents acting as Spanish-speaking teachers of English, not yet by a person (REVIEW.md).",
+  "levels": {
+    "sounds": "Sonidos y pronunciación",
+    "a1": "Nivel A1 · Primeras frases",
+    "a2": "Nivel A2 · El inglés de cada día",
+    "b1": "Nivel B1 · Hablar con fluidez",
+    "b2": "Nivel B2 · Matices"
+  }
+}

@@ -156,6 +156,13 @@
 	.plain:disabled {
 		border-color: transparent;
 	}
+	/* A primary that cannot be pressed yet (a lesson's Continue before an answer) stays the main action, faded, so it
+	   is not mistaken for a secondary button. */
+	.primary:disabled {
+		background: color-mix(in srgb, var(--accent) 38%, var(--panel));
+		border-color: transparent;
+		color: var(--on-accent);
+	}
 	.button[aria-busy='true'] {
 		cursor: progress;
 	}

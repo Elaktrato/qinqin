@@ -61,7 +61,11 @@ func windowProbes(l Lang, runes []rune, offset int, budget *Budget, c *Cache, re
 	if budget != nil {
 		limit = budget.left
 	}
-	key := probeKey{string(window), probeLimit(limit), words}
+	start := words && l.SentenceStart
+	if words && !l.StartKnown {
+		start = atSentenceStart(runes, offset)
+	}
+	key := probeKey{string(window), probeLimit(limit), words, start}
 	got, ok := probed{}, false
 	if c != nil {
 		got, ok = c.probes[key]
@@ -72,7 +76,7 @@ func windowProbes(l Lang, runes []rune, offset int, budget *Budget, c *Cache, re
 	if !ok {
 		if words {
 			p := lang.ProfileOf(l.Code)
-			got.probes, got.work = buildWordProbes(l.Rules, window, limit, !p.Compounds, p.Elision)
+			got.probes, got.work = buildWordProbes(l.Rules, window, limit, !p.Compounds, p.Elision, start)
 		} else {
 			got.probes, got.work = buildProbes(l.Rules, window, limit)
 		}
@@ -198,8 +202,15 @@ func (s Service) Prefetch(ctx context.Context, l Lang, text string) error {
 		// windows (no word mode offset of the text).
 		if elision && WordMode(l.Code, runes, i) {
 			for _, piece := range elidedPieces(l.Code, window) {
-				if w, ps, ok := windowProbes(l, piece, 0, budget, c, true, true); ok {
-					wins, windows = append(wins, w), append(windows, ps)
+				pieces := [][]rune{piece}
+				// And the full words of an English clitic (cliticResults: not of n't).
+				for _, w := range cliticFull(l.Code, piece) {
+					pieces = append(pieces, []rune(w))
+				}
+				for _, p := range pieces {
+					if w, ps, ok := windowProbes(l, p, 0, budget, c, true, true); ok {
+						wins, windows = append(wins, w), append(windows, ps)
+					}
 				}
 			}
 		}

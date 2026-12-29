@@ -1,0 +1,1122 @@
+[
+	{
+		"id": "a2-medium-text-0001",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Coro Voces del Turia (Valencia) – Boletín de primavera\n\nQueridos cantantes:\n\n¡Qué invierno tan bueno hemos tenido! En diciembre cantamos en el mercado de Colón y vinieron más de doscientas personas. Muchas gracias a todos.\n\nAhora tenemos noticias nuevas. Desde el martes 7 de abril, los ensayos ya no son en el colegio Luis Vives, porque el colegio necesita la sala. Vamos a ensayar en el centro cultural de Benimaclet, en la calle Murta, 12. El horario no cambia: los martes de siete y media a nueve y media.\n\nEste año queremos preparar un concierto especial para el sábado 13 de junio en los Jardines del Real. Vamos a cantar canciones populares de distintos países. Nuestra directora, Begoña Llorens, ya ha elegido diez canciones y os enviará las letras por correo electrónico la próxima semana. Por favor, leedlas en casa antes del primer ensayo.\n\nTambién buscamos voces nuevas, sobre todo hombres. Si tenéis un amigo o un familiar que quiere cantar, puede venir a probar cualquier martes de abril. No hace falta saber leer música.\n\nPor último, la cuota sube un poco: desde mayo cuesta quince euros al mes en lugar de doce.\n\n¡Nos vemos el martes!\nLa junta del coro"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0001-1",
+				"stem": "¿Dónde son los ensayos desde el 7 de abril?",
+				"choices": [
+					"En el colegio Luis Vives.",
+					"En el centro cultural de Benimaclet.",
+					"En los Jardines del Real."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The rehearsals move: \"Vamos a ensayar en el centro cultural de Benimaclet\". The school Luis Vives needs the room, and the Jardines del Real are only the place of the June concert.",
+					"de": "Die Proben ziehen um: „Vamos a ensayar en el centro cultural de Benimaclet“. Die Schule Luis Vives braucht den Raum, und in den Jardines del Real ist nur das Konzert im Juni."
+				}
+			},
+			{
+				"id": "a2-medium-text-0001-2",
+				"stem": "¿Qué va a enviar Begoña Llorens por correo electrónico?",
+				"choices": [
+					"Las letras de las canciones.",
+					"La lista de los cantantes nuevos.",
+					"El horario del concierto de junio."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The director \"os enviará las letras por correo electrónico\": she will send the lyrics of the ten songs.",
+					"de": "Die Leiterin „os enviará las letras por correo electrónico“: Sie schickt die Liedtexte der zehn Lieder."
+				}
+			},
+			{
+				"id": "a2-medium-text-0001-3",
+				"stem": "El coro busca sobre todo…",
+				"choices": [
+					"personas que saben leer música.",
+					"mujeres con experiencia en coros.",
+					"hombres que quieren cantar."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Buscamos voces nuevas, sobre todo hombres.\" Reading music is not needed: \"No hace falta saber leer música\".",
+					"de": "„Buscamos voces nuevas, sobre todo hombres.“ Noten lesen ist nicht nötig: „No hace falta saber leer música“."
+				}
+			},
+			{
+				"id": "a2-medium-text-0001-4",
+				"stem": "Desde mayo, la cuota del coro…",
+				"choices": [
+					"es de quince euros al mes.",
+					"es de doce euros al mes.",
+					"se paga solo en junio."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Desde mayo cuesta quince euros al mes en lugar de doce\": twelve euros is the old price.",
+					"de": "„Desde mayo cuesta quince euros al mes en lugar de doce“: Zwölf Euro ist der alte Preis."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0002",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "IES Río Júcar – Albacete\nAlbacete, 20 de febrero de 2026\n\nEstimadas familias:\n\nLes escribimos para informarles sobre las actividades de tarde del tercer trimestre. Este año el instituto ofrece cuatro talleres nuevos: teatro, fotografía, robótica y baloncesto. Las clases empiezan el lunes 13 de abril, después de las vacaciones de primavera, y terminan el viernes 29 de mayo.\n\nLos talleres son de cuatro y media a seis, dos días a la semana. Teatro y fotografía son los lunes y los miércoles; robótica y baloncesto, los martes y los jueves. Cada alumno puede elegir dos talleres como máximo.\n\nLas actividades son gratis, pero para el taller de fotografía los alumnos necesitan traer una cámara o un teléfono móvil. El instituto no presta cámaras.\n\nPara inscribir a sus hijos, rellenen el formulario de la página web del instituto antes del viernes 27 de marzo. Hay veinte plazas en cada taller y las plazas se dan por orden de llegada.\n\nSi tienen preguntas, pueden llamar a la secretaría por las mañanas, de nueve a dos, o escribir a la profesora Nuria Garrido, que organiza las actividades.\n\nAtentamente,\nLa dirección"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0002-1",
+				"stem": "Los talleres de tarde empiezan…",
+				"choices": [
+					"el viernes 27 de marzo.",
+					"el viernes 29 de mayo.",
+					"el lunes 13 de abril."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Las clases empiezan el lunes 13 de abril.\" 27 March is the last day to sign up, and 29 May is the end.",
+					"de": "„Las clases empiezan el lunes 13 de abril.“ Der 27. März ist der letzte Anmeldetag, der 29. Mai das Ende."
+				}
+			},
+			{
+				"id": "a2-medium-text-0002-2",
+				"stem": "¿Qué días hay robótica?",
+				"choices": [
+					"Los lunes y los miércoles.",
+					"Los martes y los jueves.",
+					"Los jueves y los viernes."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Robótica y baloncesto, los martes y los jueves.\" Mondays and Wednesdays are for theatre and photography.",
+					"de": "„Robótica y baloncesto, los martes y los jueves.“ Montags und mittwochs sind Theater und Fotografie."
+				}
+			},
+			{
+				"id": "a2-medium-text-0002-3",
+				"stem": "Para el taller de fotografía, los alumnos tienen que…",
+				"choices": [
+					"traer una cámara o un móvil.",
+					"pagar una parte de la cámara.",
+					"pedir una cámara en el instituto."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Pupils \"necesitan traer una cámara o un teléfono móvil\"; the school does not lend cameras and the workshops are free.",
+					"de": "Die Schüler „necesitan traer una cámara o un teléfono móvil“; die Schule verleiht keine Kameras, und die Kurse sind kostenlos."
+				}
+			},
+			{
+				"id": "a2-medium-text-0002-4",
+				"stem": "¿Cómo se inscribe a los alumnos en un taller?",
+				"choices": [
+					"Llamando a la secretaría por la mañana.",
+					"Hablando con la profesora Nuria Garrido.",
+					"Rellenando un formulario en la página web."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Families sign up when they \"rellenen el formulario de la página web\". The office and Nuria Garrido are only for questions.",
+					"de": "Die Familien melden an, indem sie „el formulario de la página web“ ausfüllen. Sekretariat und Nuria Garrido sind nur für Fragen da."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0003",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Comunidad de Propietarios Residencial Los Almendros – Marbella\n\nEstimados vecinos:\n\nEste año la piscina de la comunidad abre el sábado 6 de junio y cierra el domingo 20 de septiembre. Durante el invierno hemos pintado la piscina y hemos puesto dos duchas nuevas al lado de la entrada.\n\nEl horario es de once de la mañana a nueve de la noche, todos los días. Pero los lunes la piscina está cerrada hasta las tres de la tarde, porque es el día de limpieza.\n\nPara entrar, cada piso necesita una tarjeta nueva. Las tarjetas del año pasado ya no funcionan. Pueden recoger la tarjeta en la conserjería, de lunes a viernes, de diez a una. Cada piso recibe una tarjeta gratis; una segunda tarjeta cuesta cinco euros.\n\nRecuerden también estas normas: los niños menores de doce años tienen que estar con un adulto, no se puede comer en la zona de la piscina y los invitados pueden venir solo de lunes a viernes, como máximo cuatro por piso.\n\nSi ven algún problema, por favor, avisen al conserje, Fermín, o escríbanme un correo.\n\nUn saludo,\nPilar Vega, administradora"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0003-1",
+				"stem": "¿Qué ha hecho la comunidad durante el invierno?",
+				"choices": [
+					"Ha cambiado el horario de la piscina.",
+					"Ha pintado la piscina y ha puesto duchas.",
+					"Ha preparado tarjetas para los invitados."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Durante el invierno hemos pintado la piscina y hemos puesto dos duchas nuevas.\"",
+					"de": "„Durante el invierno hemos pintado la piscina y hemos puesto dos duchas nuevas.“"
+				}
+			},
+			{
+				"id": "a2-medium-text-0003-2",
+				"stem": "Los lunes por la mañana la piscina…",
+				"choices": [
+					"está cerrada por la limpieza.",
+					"abre a las once como siempre.",
+					"es solo para los niños."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "On Mondays the pool \"está cerrada hasta las tres de la tarde, porque es el día de limpieza\". Eleven is the opening time on other days.",
+					"de": "Montags ist das Becken „cerrada hasta las tres de la tarde, porque es el día de limpieza“. Um elf öffnet es an den anderen Tagen."
+				}
+			},
+			{
+				"id": "a2-medium-text-0003-3",
+				"stem": "¿Dónde se recoge la tarjeta nueva?",
+				"choices": [
+					"En la oficina de la administradora.",
+					"En la entrada de la piscina.",
+					"En la conserjería."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Pueden recoger la tarjeta en la conserjería\", Monday to Friday from ten to one.",
+					"de": "„Pueden recoger la tarjeta en la conserjería“, montags bis freitags von zehn bis eins."
+				}
+			},
+			{
+				"id": "a2-medium-text-0003-4",
+				"stem": "Los invitados pueden ir a la piscina…",
+				"choices": [
+					"solo los fines de semana.",
+					"de lunes a viernes.",
+					"todos los días por la tarde."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Los invitados pueden venir solo de lunes a viernes\", four per flat at most. Weekends are not allowed for guests.",
+					"de": "„Los invitados pueden venir solo de lunes a viernes“, höchstens vier pro Wohnung. Am Wochenende dürfen keine Gäste kommen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0004",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Asunto: Vacaciones de verano y aparcamiento nuevo\n\nHola a todos:\n\nComo cada año, tenemos que organizar las vacaciones de verano. Este año la empresa no cierra en agosto, porque tenemos muchos clientes nuevos. Por eso no podemos estar todos de vacaciones a la vez. Cada persona puede tomar tres semanas entre el 15 de junio y el 15 de septiembre, y una semana más en otra época del año.\n\nPor favor, escribid las fechas que preferís en el calendario de la cocina antes del viernes 8 de mayo. Si dos compañeros del mismo departamento eligen las mismas semanas, hablaremos con ellos.\n\nTenemos otra buena noticia: desde el lunes 4 de mayo, la empresa tiene un aparcamiento nuevo detrás del almacén, con cuarenta plazas. Es gratis para los trabajadores, pero hay que pedir una tarjeta en recepción. El aparcamiento de la calle es ahora solo para los clientes y los camiones.\n\nPara los que venís en bicicleta, también hemos preparado un lugar cerrado para dejar las bicis al lado de la puerta principal.\n\nGracias y buen día,\nItziar Goikoetxea\nRecursos Humanos, Transportes Ainhoa (Vitoria-Gasteiz)"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0004-1",
+				"stem": "Este verano la empresa…",
+				"choices": [
+					"cierra todo el mes de agosto.",
+					"cierra tres semanas en julio.",
+					"no cierra en agosto."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Este año la empresa no cierra en agosto, porque tenemos muchos clientes nuevos.\" Three weeks is the holiday each worker can take.",
+					"de": "„Este año la empresa no cierra en agosto, porque tenemos muchos clientes nuevos.“ Drei Wochen Urlaub kann jede Person nehmen."
+				}
+			},
+			{
+				"id": "a2-medium-text-0004-2",
+				"stem": "¿Dónde tienen que escribir los trabajadores sus fechas?",
+				"choices": [
+					"En el calendario de la cocina.",
+					"En un correo a Recursos Humanos.",
+					"En una hoja de la recepción."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Escribid las fechas que preferís en el calendario de la cocina\" before Friday 8 May. Reception is where you ask for the parking card.",
+					"de": "„Escribid las fechas que preferís en el calendario de la cocina“ bis Freitag, 8. Mai. Am Empfang bekommt man die Parkkarte."
+				}
+			},
+			{
+				"id": "a2-medium-text-0004-3",
+				"stem": "Para usar el aparcamiento nuevo, los trabajadores…",
+				"choices": [
+					"tienen que pagar cada mes.",
+					"necesitan una tarjeta de recepción.",
+					"deben llegar antes que los camiones."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The car park is free, \"pero hay que pedir una tarjeta en recepción\".",
+					"de": "Der Parkplatz ist kostenlos, „pero hay que pedir una tarjeta en recepción“."
+				}
+			},
+			{
+				"id": "a2-medium-text-0004-4",
+				"stem": "¿Qué hay ahora al lado de la puerta principal?",
+				"choices": [
+					"Un lugar cerrado para las bicicletas.",
+					"Un aparcamiento para los clientes.",
+					"Cuarenta plazas para los camiones."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "There is now \"un lugar cerrado para dejar las bicis al lado de la puerta principal\". The new car park is behind the warehouse.",
+					"de": "Es gibt jetzt „un lugar cerrado para dejar las bicis al lado de la puerta principal“. Der neue Parkplatz liegt hinter dem Lager."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0005",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ayuntamiento de Getafe – Nuevo servicio de bicicletas públicas\n\nDesde el lunes 1 de junio, Getafe tiene un servicio nuevo: GetaBici. En la ciudad hay doce estaciones con trescientas bicicletas eléctricas. Las estaciones más grandes están en la estación de tren de Getafe Centro, en la universidad y en el hospital.\n\nPara usar las bicicletas, primero hay que darse de alta en la aplicación GetaBici o en la oficina de atención al ciudadano, en la plaza de la Constitución. Los vecinos de Getafe pagan veinte euros al año; las personas de otras ciudades, cuarenta euros. Los primeros treinta minutos de cada viaje son gratis; después, cada media hora cuesta cincuenta céntimos.\n\nEl servicio funciona todos los días de seis de la mañana a doce de la noche. Las bicicletas se pueden usar desde los dieciséis años, pero los menores de dieciocho necesitan el permiso de sus padres.\n\nDurante el mes de junio, el alta es gratis para los vecinos de Getafe. ¡Aprovechen esta oportunidad y dejen el coche en casa!\n\nSi una bicicleta tiene un problema, no la dejen en la calle: llévenla a una estación y llamen al 010.\n\nConcejalía de Movilidad"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0005-1",
+				"stem": "¿Dónde está una de las estaciones más grandes?",
+				"choices": [
+					"En la plaza de la Constitución.",
+					"En la universidad.",
+					"En el Ayuntamiento."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The biggest stations are at the train station, \"en la universidad y en el hospital\". The plaza de la Constitución has the office where you sign up.",
+					"de": "Die größten Stationen sind am Bahnhof, „en la universidad y en el hospital“. Auf der plaza de la Constitución ist das Büro für die Anmeldung."
+				}
+			},
+			{
+				"id": "a2-medium-text-0005-2",
+				"stem": "¿Cuánto paga al año una persona que vive en otra ciudad?",
+				"choices": [
+					"Cuarenta euros.",
+					"Veinte euros.",
+					"Cincuenta céntimos."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Las personas de otras ciudades, cuarenta euros.\" Twenty euros is the price for people who live in Getafe.",
+					"de": "„Las personas de otras ciudades, cuarenta euros.“ Zwanzig Euro zahlen die Einwohner von Getafe."
+				}
+			},
+			{
+				"id": "a2-medium-text-0005-3",
+				"stem": "¿Quién puede usar las bicicletas?",
+				"choices": [
+					"Solo las personas mayores de dieciocho años.",
+					"Solo los vecinos de Getafe.",
+					"Las personas desde los dieciséis años."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Las bicicletas se pueden usar desde los dieciséis años\"; under eighteen you need your parents' permission, and people from other towns can use them too.",
+					"de": "„Las bicicletas se pueden usar desde los dieciséis años“; unter achtzehn braucht man die Erlaubnis der Eltern, und auch Leute aus anderen Städten dürfen sie nutzen."
+				}
+			},
+			{
+				"id": "a2-medium-text-0005-4",
+				"stem": "Si una bicicleta tiene un problema, hay que…",
+				"choices": [
+					"dejarla en la calle y llamar.",
+					"llevarla a una estación y llamar al 010.",
+					"llevarla a la oficina de la plaza."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"No la dejen en la calle: llévenla a una estación y llamen al 010.\"",
+					"de": "„No la dejen en la calle: llévenla a una estación y llamen al 010.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0006",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Gente de Cartagena: Li Na, profesora de cocina\n\nLi Na nació en Chengdu, en China, y vive en Cartagena desde hace nueve años. Llegó a España para estudiar Turismo en Murcia. Allí conoció a su marido, Javier, que es profesor de matemáticas en un instituto.\n\nAl principio trabajó en una agencia de viajes, pero la cocina siempre fue su pasión. «En mi familia todos cocinábamos juntos los domingos. Mi abuela me enseñó a hacer empanadillas cuando yo tenía seis años», cuenta.\n\nHace dos años, Li Na empezó a dar clases de cocina china en su casa para unos amigos. Las clases tuvieron tanto éxito que ahora tiene un pequeño local en la calle del Carmen. Allí enseña a grupos de ocho personas los jueves y los sábados. En cada clase los alumnos preparan tres platos y después los comen juntos.\n\nSus alumnos son muy distintos: hay estudiantes, jubilados y también familias con niños. El plato favorito de todos es el pollo con cacahuetes, un plato típico de su ciudad.\n\nEste verano, Li Na quiere escribir un libro de recetas en español y en chino. «Quiero mezclar las dos cocinas que más quiero», dice."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0006-1",
+				"stem": "¿Por qué vino Li Na a España?",
+				"choices": [
+					"Para estudiar Turismo en Murcia.",
+					"Para trabajar en una agencia de viajes.",
+					"Para dar clases de cocina china."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Llegó a España para estudiar Turismo en Murcia.\" The travel agency was her first job later.",
+					"de": "„Llegó a España para estudiar Turismo en Murcia.“ Im Reisebüro hat sie erst danach gearbeitet."
+				}
+			},
+			{
+				"id": "a2-medium-text-0006-2",
+				"stem": "¿Quién le enseñó a Li Na a hacer empanadillas?",
+				"choices": [
+					"Su marido, Javier.",
+					"Una amiga de Murcia.",
+					"Su abuela."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Li Na says: \"Mi abuela me enseñó a hacer empanadillas cuando yo tenía seis años.\"",
+					"de": "Li Na sagt: „Mi abuela me enseñó a hacer empanadillas cuando yo tenía seis años.“"
+				}
+			},
+			{
+				"id": "a2-medium-text-0006-3",
+				"stem": "¿Dónde da Li Na sus clases ahora?",
+				"choices": [
+					"En su casa, para unos amigos.",
+					"En un local de la calle del Carmen.",
+					"En el instituto de su marido."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Ahora tiene un pequeño local en la calle del Carmen.\" Her home was where she started two years ago.",
+					"de": "„Ahora tiene un pequeño local en la calle del Carmen.“ Zu Hause hat sie vor zwei Jahren angefangen."
+				}
+			},
+			{
+				"id": "a2-medium-text-0006-4",
+				"stem": "¿Qué quiere hacer Li Na este verano?",
+				"choices": [
+					"Abrir un restaurante en Chengdu.",
+					"Escribir un libro de recetas.",
+					"Dar clases a familias con niños."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Este verano, Li Na quiere escribir un libro de recetas en español y en chino.\" Families with children already come to her classes.",
+					"de": "„Este verano, Li Na quiere escribir un libro de recetas en español y en chino.“ Familien mit Kindern kommen schon jetzt zu ihren Kursen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0007",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Personas de Teruel: Rubén Oyarzun, el cartero del ajedrez\n\nDurante treinta y cinco años, Rubén Oyarzun llevó cartas y paquetes por las calles de Teruel. Todos los vecinos lo conocían. Hace tres años se jubiló, pero no se ha quedado en casa.\n\nRubén aprendió a jugar al ajedrez de niño, en San Sebastián, donde nació. Su padre jugaba con él todas las noches después de cenar. «Al principio siempre perdía, pero me encantaba», recuerda.\n\nAhora, todos los miércoles por la tarde, Rubén enseña ajedrez gratis a niños de ocho a catorce años en la biblioteca municipal. Empezó con cuatro alumnos y hoy tiene veintidós. Los padres pueden mirar, pero no pueden ayudar a sus hijos durante las partidas.\n\nEn marzo, tres de sus alumnos jugaron en un torneo en Zaragoza. Lucía, de once años, ganó el segundo premio. «Fue el mejor día del año para todos nosotros», dice Rubén.\n\nPara él, el ajedrez es más que un juego. «Los niños aprenden a pensar con calma y a esperar. Y también aprenden a perder, que es muy importante», explica.\n\nEl próximo curso, Rubén quiere abrir un segundo grupo para adultos los viernes. Las personas interesadas pueden apuntarse en la biblioteca."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0007-1",
+				"stem": "¿Dónde aprendió Rubén a jugar al ajedrez?",
+				"choices": [
+					"En Teruel, con sus vecinos.",
+					"En Zaragoza, en un torneo.",
+					"En San Sebastián, con su padre."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Rubén learnt as a child \"en San Sebastián, donde nació\", and \"su padre jugaba con él todas las noches\".",
+					"de": "Rubén lernte als Kind „en San Sebastián, donde nació“, und „su padre jugaba con él todas las noches“."
+				}
+			},
+			{
+				"id": "a2-medium-text-0007-2",
+				"stem": "Las clases de Rubén para niños son…",
+				"choices": [
+					"los miércoles por la tarde.",
+					"los viernes por la tarde.",
+					"todas las noches después de cenar."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Todos los miércoles por la tarde, Rubén enseña ajedrez gratis a niños.\" Fridays are planned for a new adult group.",
+					"de": "„Todos los miércoles por la tarde, Rubén enseña ajedrez gratis a niños.“ Freitags soll eine neue Gruppe für Erwachsene sein."
+				}
+			},
+			{
+				"id": "a2-medium-text-0007-3",
+				"stem": "Durante las partidas, los padres…",
+				"choices": [
+					"juegan con sus hijos.",
+					"pueden mirar, pero no ayudar.",
+					"esperan fuera de la biblioteca."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Los padres pueden mirar, pero no pueden ayudar a sus hijos durante las partidas.\"",
+					"de": "„Los padres pueden mirar, pero no pueden ayudar a sus hijos durante las partidas.“"
+				}
+			},
+			{
+				"id": "a2-medium-text-0007-4",
+				"stem": "¿Qué pasó en el torneo de Zaragoza?",
+				"choices": [
+					"Lucía ganó el segundo premio.",
+					"Rubén ganó el primer premio.",
+					"Jugaron veintidós alumnos de Rubén."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Lucía, de once años, ganó el segundo premio.\" Only three pupils played; twenty-two is the size of his class.",
+					"de": "„Lucía, de once años, ganó el segundo premio.“ Nur drei Schüler haben gespielt; zweiundzwanzig hat er insgesamt."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0008",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mi blog de viajes: una semana en Tenerife\n\n¡Hola otra vez! Acabo de volver de Tenerife y quiero contaros mi viaje. Fui con mi hermano Iker la primera semana de noviembre. Elegimos noviembre porque los billetes de avión eran más baratos que en verano y allí todavía hacía calor.\n\nNos quedamos en un apartamento pequeño en Puerto de la Cruz, en el norte de la isla. El primer día fuimos a la playa y comimos pescado en un restaurante del puerto. ¡Estaba riquísimo!\n\nEl martes subimos al Teide, la montaña más alta de España. Para llegar hasta arriba del todo hay que pedir un permiso en internet muchas semanas antes, y nosotros no lo sabíamos. Por eso solo subimos en el teleférico, pero las vistas desde allí eran increíbles. Arriba hacía mucho frío: ¡había nieve! Menos mal que llevaba una chaqueta.\n\nEl jueves alquilamos un coche y visitamos el pueblo de Masca. La carretera es muy estrecha y tiene muchas curvas, así que Iker conducía muy despacio y yo miraba el mapa.\n\nEl último día compramos plátanos y queso de cabra para nuestros padres.\n\nMi consejo: si vais en noviembre, llevad ropa de verano y también ropa de invierno.\n\nNerea"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0008-1",
+				"stem": "¿Por qué viajaron Nerea e Iker en noviembre?",
+				"choices": [
+					"Porque en noviembre hay nieve en el Teide.",
+					"Porque Iker tenía vacaciones entonces.",
+					"Porque los billetes eran más baratos."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Elegimos noviembre porque los billetes de avión eran más baratos que en verano.\" The snow was a surprise, not the reason.",
+					"de": "„Elegimos noviembre porque los billetes de avión eran más baratos que en verano.“ Der Schnee war eine Überraschung, nicht der Grund."
+				}
+			},
+			{
+				"id": "a2-medium-text-0008-2",
+				"stem": "¿Por qué no subieron hasta arriba del todo del Teide?",
+				"choices": [
+					"Porque hacía demasiado frío.",
+					"Porque no tenían el permiso necesario.",
+					"Porque el teleférico estaba cerrado."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "You need \"un permiso en internet muchas semanas antes, y nosotros no lo sabíamos\". The cable car was working: they went up in it.",
+					"de": "Man braucht „un permiso en internet muchas semanas antes, y nosotros no lo sabíamos“. Die Seilbahn fuhr: Damit sind sie hochgefahren."
+				}
+			},
+			{
+				"id": "a2-medium-text-0008-3",
+				"stem": "¿Qué hacía Nerea mientras Iker conducía?",
+				"choices": [
+					"Miraba el mapa.",
+					"Hacía fotos de la carretera.",
+					"Dormía en el coche."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Iker conducía muy despacio y yo miraba el mapa.\"",
+					"de": "„Iker conducía muy despacio y yo miraba el mapa.“"
+				}
+			},
+			{
+				"id": "a2-medium-text-0008-4",
+				"stem": "¿Qué compraron para sus padres?",
+				"choices": [
+					"Pescado y queso de cabra.",
+					"Una chaqueta para el frío.",
+					"Plátanos y queso de cabra."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Compramos plátanos y queso de cabra para nuestros padres.\" The fish they ate on the first day.",
+					"de": "„Compramos plátanos y queso de cabra para nuestros padres.“ Den Fisch haben sie am ersten Tag gegessen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0009",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mi primer mes en el centro de salud\n\nHace un mes empecé a trabajar como enfermero en el centro de salud de Jaca, un pueblo bonito del Pirineo, en la provincia de Huesca. Antes trabajaba en un hospital grande de Barcelona, pero quería vivir más tranquilo y cerca de las montañas.\n\nMi horario es de ocho de la mañana a tres de la tarde, de lunes a viernes. Un sábado al mes también trabajo en urgencias. Por las mañanas veo a pacientes en la consulta: tomo la tensión, pongo vacunas y hago análisis de sangre. Dos tardes a la semana visito a personas mayores en sus casas, porque muchas no pueden venir al centro.\n\nLo más difícil para mí ha sido el frío. ¡En enero estuvimos a diez grados bajo cero! Ya me he comprado unas botas y un abrigo muy buenos.\n\nMis compañeros son muy simpáticos. La doctora Marta Ibarz me ayudó mucho la primera semana y me explicó cómo funciona todo. Los viernes, después del trabajo, solemos tomar algo juntos en un bar de la plaza.\n\nY los domingos salgo a caminar por la montaña con un grupo del pueblo. ¡Por fin tengo tiempo para mí!\n\nDaniel Rius"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0009-1",
+				"stem": "¿Dónde trabajaba Daniel antes?",
+				"choices": [
+					"En un hospital grande de Barcelona.",
+					"En otro centro de salud de Huesca.",
+					"En urgencias, en Jaca."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Antes trabajaba en un hospital grande de Barcelona.\" He works in emergencies in Jaca now, one Saturday a month.",
+					"de": "„Antes trabajaba en un hospital grande de Barcelona.“ In der Notaufnahme in Jaca arbeitet er jetzt, einen Samstag im Monat."
+				}
+			},
+			{
+				"id": "a2-medium-text-0009-2",
+				"stem": "Dos tardes a la semana, Daniel…",
+				"choices": [
+					"pone vacunas en la consulta.",
+					"visita a personas mayores en su casa.",
+					"trabaja en urgencias."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Dos tardes a la semana visito a personas mayores en sus casas.\" Vaccines are part of his mornings.",
+					"de": "„Dos tardes a la semana visito a personas mayores en sus casas.“ Impfungen gibt er vormittags."
+				}
+			},
+			{
+				"id": "a2-medium-text-0009-3",
+				"stem": "Para Daniel, lo más difícil ha sido…",
+				"choices": [
+					"el horario de trabajo.",
+					"trabajar con compañeros nuevos.",
+					"el frío del invierno."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Lo más difícil para mí ha sido el frío.\" He says his colleagues are very nice.",
+					"de": "„Lo más difícil para mí ha sido el frío.“ Seine Kollegen findet er sehr nett."
+				}
+			},
+			{
+				"id": "a2-medium-text-0009-4",
+				"stem": "¿Qué hace Daniel con sus compañeros los viernes?",
+				"choices": [
+					"Caminan por la montaña.",
+					"Cenan en casa de Marta Ibarz.",
+					"Toman algo en un bar de la plaza."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "On Fridays \"solemos tomar algo juntos en un bar de la plaza\". He walks in the mountains on Sundays with a village group.",
+					"de": "Freitags „solemos tomar algo juntos en un bar de la plaza“. Wandern geht er sonntags mit einer Gruppe aus dem Ort."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0010",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Taller de Cerámica El Torno – Talavera de la Reina\nNoticias de otoño\n\nHola a todos:\n\nDespués del verano volvemos con muchas ganas y con algunas novedades.\n\nPrimero, los horarios. Los cursos para adultos empiezan el lunes 5 de octubre. Hay un grupo de principiantes los lunes de seis a ocho y un grupo de nivel medio los jueves a la misma hora. El curso dura diez semanas y cuesta ciento veinte euros, con el barro y la pintura incluidos.\n\nEste año también tenemos un taller para niños de seis a diez años, los sábados de once a una. Los niños tienen que traer ropa vieja, porque ¡se van a manchar mucho!\n\nSegundo, la exposición. Del 14 al 28 de noviembre vamos a enseñar los trabajos de nuestros alumnos en la sala de la Casa de Cultura. La inauguración es el sábado 14 a las siete y media de la tarde, con música y algo de beber.\n\nPor último, nuestra profesora Rocío Sanz no va a dar clases este trimestre, porque va a tener un bebé. Sus grupos los lleva Darío Mendes, un ceramista portugués que vive en Talavera desde hace cinco años. ¡Bienvenido, Darío!\n\nPara apuntaros, pasad por el taller de martes a viernes, de cinco a ocho.\n\nUn abrazo,\nEl equipo de El Torno"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0010-1",
+				"stem": "El grupo de nivel medio tiene clase…",
+				"choices": [
+					"los lunes de seis a ocho.",
+					"los jueves de seis a ocho.",
+					"los sábados de once a una."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The intermediate group meets \"los jueves a la misma hora\", the same time as the beginners: six to eight. Saturdays are for children.",
+					"de": "Die Mittelstufe ist „los jueves a la misma hora“, also wie die Anfänger von sechs bis acht. Samstags sind die Kinder dran."
+				}
+			},
+			{
+				"id": "a2-medium-text-0010-2",
+				"stem": "¿Para quién es el taller de los sábados?",
+				"choices": [
+					"Para niños de seis a diez años.",
+					"Para adultos principiantes.",
+					"Para alumnos de nivel medio."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Tenemos un taller para niños de seis a diez años, los sábados de once a una.\" The adult groups meet on Mondays and Thursdays.",
+					"de": "„Tenemos un taller para niños de seis a diez años, los sábados de once a una.“ Die Erwachsenengruppen treffen sich montags und donnerstags."
+				}
+			},
+			{
+				"id": "a2-medium-text-0010-3",
+				"stem": "¿Dónde es la exposición de los trabajos?",
+				"choices": [
+					"En el taller El Torno.",
+					"En una escuela de Talavera.",
+					"En la sala de la Casa de Cultura."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The work is shown \"en la sala de la Casa de Cultura\" from 14 to 28 November.",
+					"de": "Die Arbeiten werden „en la sala de la Casa de Cultura“ vom 14. bis 28. November gezeigt."
+				}
+			},
+			{
+				"id": "a2-medium-text-0010-4",
+				"stem": "¿Quién da las clases de Rocío Sanz este trimestre?",
+				"choices": [
+					"Una alumna del nivel medio.",
+					"Un ceramista portugués.",
+					"Una profesora de la Casa de Cultura."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Sus grupos los lleva Darío Mendes, un ceramista portugués.\"",
+					"de": "„Sus grupos los lleva Darío Mendes, un ceramista portugués.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0011",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Club de Montaña Peña Ubiña (León) – Boletín de mayo\n\nQueridos socios:\n\nLa temporada de primavera ha empezado muy bien. En abril hicimos tres salidas y participaron casi cien personas. ¡Muchas gracias!\n\nEstas son las próximas excursiones:\n– Sábado 16 de mayo: ruta por el valle de Valporquero. Es fácil, de doce kilómetros, y es buena para familias.\n– Domingo 31 de mayo: subida al pico Polvoreda. Es una ruta difícil, de seis horas, solo para personas con experiencia.\n– Sábado 20 de junio: excursión a los Picos de Europa en autobús. Dormiremos una noche en un refugio.\n\nPara todas las excursiones hay que apuntarse en la página web del club como mínimo cinco días antes. Las salidas son a las siete y media de la mañana desde la plaza de Santo Domingo. El autobús cuesta diez euros para los socios y quince para los demás.\n\nRecordad que todas las personas tienen que llevar botas de montaña, agua y comida para todo el día. Sin botas no se puede participar, porque es peligroso.\n\nAdemás, el martes 26 de mayo, a las ocho de la tarde, Aitana Rubio va a dar una charla en nuestro local sobre cómo usar el mapa y la brújula. La entrada es gratis.\n\n¡Nos vemos en la montaña!\nLa junta directiva"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0011-1",
+				"stem": "¿Qué excursión es buena para familias?",
+				"choices": [
+					"La ruta por el valle de Valporquero.",
+					"La subida al pico Polvoreda.",
+					"La excursión a los Picos de Europa."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The Valporquero walk \"es fácil, de doce kilómetros, y es buena para familias\". The Polvoreda climb is only for experienced people.",
+					"de": "Die Tour durch Valporquero „es fácil, de doce kilómetros, y es buena para familias“. Der Polvoreda ist nur für Erfahrene."
+				}
+			},
+			{
+				"id": "a2-medium-text-0011-2",
+				"stem": "Para participar en una excursión, hay que apuntarse…",
+				"choices": [
+					"en la plaza de Santo Domingo.",
+					"en la página web del club.",
+					"en el local del club."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Hay que apuntarse en la página web del club como mínimo cinco días antes.\" The plaza de Santo Domingo is where the trips start.",
+					"de": "„Hay que apuntarse en la página web del club como mínimo cinco días antes.“ Auf der plaza de Santo Domingo beginnen die Touren."
+				}
+			},
+			{
+				"id": "a2-medium-text-0011-3",
+				"stem": "Sin botas de montaña…",
+				"choices": [
+					"hay que pagar quince euros.",
+					"solo se puede hacer la ruta fácil.",
+					"no se puede ir a la excursión."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Sin botas no se puede participar, porque es peligroso\", on any trip. Fifteen euros is the bus price for non-members.",
+					"de": "„Sin botas no se puede participar, porque es peligroso“, bei keiner Tour. Fünfzehn Euro kostet der Bus für Nichtmitglieder."
+				}
+			},
+			{
+				"id": "a2-medium-text-0011-4",
+				"stem": "¿Qué va a hacer Aitana Rubio el 26 de mayo?",
+				"choices": [
+					"Dar una charla sobre el mapa y la brújula.",
+					"Llevar a los socios a los Picos de Europa.",
+					"Organizar la subida al pico Polvoreda."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Aitana Rubio va a dar una charla en nuestro local sobre cómo usar el mapa y la brújula.\"",
+					"de": "„Aitana Rubio va a dar una charla en nuestro local sobre cómo usar el mapa y la brújula.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0012",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Residencia Universitaria Rosalía – Santiago de Compostela\nInformación para los residentes – enero de 2026\n\nQueridos residentes:\n\nBienvenidos de nuevo después de las vacaciones. Os escribimos con algunos cambios para el segundo cuatrimestre.\n\nInternet: desde el lunes 19 de enero tenemos una red wifi nueva, más rápida. La contraseña nueva está en el tablón de la entrada. La red antigua dejará de funcionar el viernes 23.\n\nLavandería: hemos comprado cuatro lavadoras nuevas. Ahora tenéis que reservar la hora en la aplicación de la residencia. Cada residente puede usar la lavadora dos veces por semana como máximo. Recordad que la lavandería cierra a las once de la noche.\n\nComedor: a partir de febrero, el desayuno empieza media hora antes, a las siete, porque muchos tenéis clases a las ocho. La cena sigue igual, de ocho y media a diez.\n\nVisitas: los amigos pueden visitaros hasta las diez de la noche. Tienen que dejar su carné en recepción al entrar.\n\nSi tenéis algún problema en vuestra habitación, escribid a Xoán, el responsable de mantenimiento, en la aplicación.\n\n¡Mucho ánimo con los exámenes!\nLa dirección"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0012-1",
+				"stem": "¿Dónde está la contraseña del wifi nuevo?",
+				"choices": [
+					"En la aplicación de la residencia.",
+					"En el tablón de la entrada.",
+					"En un correo de Xoán."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"La contraseña nueva está en el tablón de la entrada.\" The app is for booking the washing machines and for problems in your room.",
+					"de": "„La contraseña nueva está en el tablón de la entrada.“ Die App ist für die Waschmaschinen und für Probleme im Zimmer."
+				}
+			},
+			{
+				"id": "a2-medium-text-0012-2",
+				"stem": "Para usar una lavadora, los residentes tienen que…",
+				"choices": [
+					"reservar la hora en la aplicación.",
+					"pedir la llave a Xoán.",
+					"ir antes de las ocho de la mañana."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Ahora tenéis que reservar la hora en la aplicación de la residencia.\"",
+					"de": "„Ahora tenéis que reservar la hora en la aplicación de la residencia.“"
+				}
+			},
+			{
+				"id": "a2-medium-text-0012-3",
+				"stem": "Desde febrero, el desayuno empieza…",
+				"choices": [
+					"a las ocho.",
+					"a las siete y media.",
+					"a las siete."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Breakfast starts \"media hora antes, a las siete\". Eight is when many classes start.",
+					"de": "Das Frühstück beginnt „media hora antes, a las siete“. Um acht beginnen viele Vorlesungen."
+				}
+			},
+			{
+				"id": "a2-medium-text-0012-4",
+				"stem": "Los amigos que visitan la residencia tienen que…",
+				"choices": [
+					"cenar en el comedor.",
+					"dejar su carné en recepción.",
+					"llegar antes de las ocho y media."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Visitors \"tienen que dejar su carné en recepción al entrar\"; they may stay until ten at night.",
+					"de": "Besucher „tienen que dejar su carné en recepción al entrar“; sie dürfen bis zehn Uhr abends bleiben."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0013",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ayuntamiento de Cuenca – Cine de verano 2026\n\nEste verano vuelve el cine al aire libre a Cuenca. Del viernes 3 de julio al sábado 29 de agosto, todos los viernes y sábados habrá una película en el parque de San Julián. Las películas empiezan a las diez y cuarto de la noche, cuando ya no hay sol.\n\nLos viernes son para toda la familia: vamos a poner películas de dibujos animados y de aventuras. Los sábados son para adultos, con películas españolas y europeas en versión original con subtítulos.\n\nLa entrada cuesta tres euros. Los niños menores de seis años y las personas mayores de sesenta y cinco no pagan. Las entradas se compran en la taquilla del parque desde las nueve de la noche o en la página web del Ayuntamiento.\n\nHay doscientas sillas, pero también podéis traer una manta y sentaros en el césped. No se pueden traer bebidas en botellas de cristal. En el parque hay un pequeño bar que vende refrescos, palomitas y bocadillos.\n\nSi llueve, la película se pone el domingo siguiente a la misma hora.\n\nEl programa completo está en la oficina de turismo, en la calle Alfonso VIII, y en la web.\n\n¡Os esperamos!\nConcejalía de Cultura"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0013-1",
+				"stem": "Las películas de los viernes son…",
+				"choices": [
+					"para adultos, en versión original.",
+					"para toda la familia.",
+					"solo para niños menores de seis años."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Los viernes son para toda la familia.\" The original-language films with subtitles are on Saturdays.",
+					"de": "„Los viernes son para toda la familia.“ Die Filme im Original mit Untertiteln laufen samstags."
+				}
+			},
+			{
+				"id": "a2-medium-text-0013-2",
+				"stem": "¿Quién no paga la entrada?",
+				"choices": [
+					"Las personas que traen una manta.",
+					"Las personas de sesenta años.",
+					"Los niños menores de seis años."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Los niños menores de seis años y las personas mayores de sesenta y cinco no pagan.\" At sixty you still pay.",
+					"de": "„Los niños menores de seis años y las personas mayores de sesenta y cinco no pagan.“ Mit sechzig zahlt man noch."
+				}
+			},
+			{
+				"id": "a2-medium-text-0013-3",
+				"stem": "¿Qué no se puede llevar al cine de verano?",
+				"choices": [
+					"Una manta para el césped.",
+					"Bocadillos de casa.",
+					"Bebidas en botellas de cristal."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"No se pueden traer bebidas en botellas de cristal.\" A blanket is welcome: you can sit on the grass with it.",
+					"de": "„No se pueden traer bebidas en botellas de cristal.“ Eine Decke ist erlaubt: Damit kann man auf dem Rasen sitzen."
+				}
+			},
+			{
+				"id": "a2-medium-text-0013-4",
+				"stem": "Si llueve, la película…",
+				"choices": [
+					"se pone el domingo siguiente.",
+					"se pone el sábado siguiente.",
+					"se pone el viernes siguiente."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Si llueve, la película se pone el domingo siguiente a la misma hora.\" Fridays and Saturdays are the normal film days.",
+					"de": "„Si llueve, la película se pone el domingo siguiente a la misma hora.“ Freitag und Samstag sind die normalen Kinotage."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0014",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "De Barcelona a Menorca en barco\n\nEste verano Sergi y yo hemos hecho algo diferente: en lugar de ir en avión, fuimos a Menorca en barco. El barco salió del puerto de Barcelona un viernes a las diez de la noche y llegó a Ciutadella a las siete de la mañana. Dormimos en un camarote pequeño, con dos camas y un baño. No era barato, pero fue mucho más cómodo que dormir en una butaca.\n\nEn Menorca alquilamos dos bicicletas para toda la semana. Cada mañana íbamos a una cala diferente. Mi favorita fue Cala Turqueta: el agua era transparente y había poca gente porque llegamos muy temprano.\n\nUna tarde visitamos Mahón, la capital. Es una ciudad tranquila, con un puerto enorme y muchas tiendas de zapatos. Allí me compré unas abarcas, las sandalias típicas de la isla. Sergi probó la caldereta de langosta, pero yo pedí una ensalada, porque el plato era carísimo.\n\nEl único problema fue el viento. El miércoles hizo tanto viento que no pudimos ir a la playa y nos quedamos leyendo en el hotel.\n\nPara volver, cogimos el barco de día. Fue un viaje largo, de ocho horas, pero vimos delfines.\n\nLaia"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0014-1",
+				"stem": "¿Dónde durmieron Laia y Sergi en el viaje de ida?",
+				"choices": [
+					"En una butaca del barco.",
+					"En un camarote con dos camas.",
+					"En un hotel de Ciutadella."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Dormimos en un camarote pequeño, con dos camas y un baño.\" Laia says it was more comfortable than sleeping in a seat.",
+					"de": "„Dormimos en un camarote pequeño, con dos camas y un baño.“ Laia sagt, das war bequemer als auf einem Sitz."
+				}
+			},
+			{
+				"id": "a2-medium-text-0014-2",
+				"stem": "En Cala Turqueta había poca gente porque…",
+				"choices": [
+					"hacía mucho viento ese día.",
+					"fueron en bicicleta.",
+					"llegaron muy temprano."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Había poca gente porque llegamos muy temprano.\" The windy day was Wednesday, when they stayed at the hotel.",
+					"de": "„Había poca gente porque llegamos muy temprano.“ Der windige Tag war der Mittwoch, da blieben sie im Hotel."
+				}
+			},
+			{
+				"id": "a2-medium-text-0014-3",
+				"stem": "¿Qué comió Laia en Mahón?",
+				"choices": [
+					"Caldereta de langosta.",
+					"Una ensalada.",
+					"Pescado del puerto."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Sergi probó la caldereta de langosta, pero yo pedí una ensalada\": the lobster stew was Sergi's.",
+					"de": "„Sergi probó la caldereta de langosta, pero yo pedí una ensalada“: Den Hummereintopf hat Sergi gegessen."
+				}
+			},
+			{
+				"id": "a2-medium-text-0014-4",
+				"stem": "¿Qué hicieron el miércoles?",
+				"choices": [
+					"Fueron a Cala Turqueta.",
+					"Visitaron Mahón.",
+					"Se quedaron leyendo en el hotel."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "On Wednesday it was too windy for the beach, \"y nos quedamos leyendo en el hotel\".",
+					"de": "Am Mittwoch war es zu windig für den Strand, „y nos quedamos leyendo en el hotel“."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0015",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Clínica Dental Guadiana – Badajoz\nInformación para nuestros pacientes\n\nEstimados pacientes:\n\nQueremos informarles de algunos cambios en nuestra clínica.\n\nDesde el 1 de septiembre, la clínica abre también los sábados por la mañana, de nueve a dos. De lunes a viernes el horario sigue igual: de nueve a una y de cuatro a ocho y media.\n\nAhora pueden pedir cita de tres maneras: por teléfono, en recepción o en nuestra nueva página web. En la web también pueden cambiar o anular su cita. Si no pueden venir, avísennos como mínimo veinticuatro horas antes, por favor. Así otra persona puede usar esa hora.\n\nAdemás, tenemos una dentista nueva, la doctora Samira El Idrissi. Ella atiende a los niños los martes y los jueves por la tarde. Para los niños menores de diez años, la primera revisión es gratis.\n\nRecuerden que es importante venir a una revisión una vez al año, también cuando no les duele nada.\n\nPor último, durante las obras de la calle Menacho, el aparcamiento delante de la clínica está cerrado. Les recomendamos venir en autobús: las líneas 4 y 9 paran en la puerta.\n\nMuchas gracias por su confianza.\nEl equipo de la Clínica Dental Guadiana"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0015-1",
+				"stem": "Desde septiembre, la clínica abre también…",
+				"choices": [
+					"los sábados por la mañana.",
+					"de lunes a viernes por la noche.",
+					"los domingos de nueve a dos."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"La clínica abre también los sábados por la mañana, de nueve a dos.\" The weekday hours stay the same.",
+					"de": "„La clínica abre también los sábados por la mañana, de nueve a dos.“ Die Zeiten unter der Woche bleiben gleich."
+				}
+			},
+			{
+				"id": "a2-medium-text-0015-2",
+				"stem": "Un paciente tiene cita el jueves a las cinco, pero no puede ir. Tiene que avisar…",
+				"choices": [
+					"el miércoles a las cinco como muy tarde.",
+					"el mismo jueves antes de las nueve.",
+					"una semana antes como mínimo."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Si no pueden venir, avísennos como mínimo veinticuatro horas antes\": for Thursday at five, that is Wednesday at five at the latest.",
+					"de": "„Si no pueden venir, avísennos como mínimo veinticuatro horas antes“: Für Donnerstag um fünf ist das spätestens Mittwoch um fünf."
+				}
+			},
+			{
+				"id": "a2-medium-text-0015-3",
+				"stem": "La doctora Samira El Idrissi…",
+				"choices": [
+					"trabaja solo los sábados.",
+					"hace la primera revisión gratis a todos.",
+					"atiende a los niños dos tardes a la semana."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She \"atiende a los niños los martes y los jueves por la tarde\". The free first check-up is only for children under ten.",
+					"de": "Sie „atiende a los niños los martes y los jueves por la tarde“. Die erste Kontrolle ist nur für Kinder unter zehn gratis."
+				}
+			},
+			{
+				"id": "a2-medium-text-0015-4",
+				"stem": "¿Por qué recomienda la clínica venir en autobús?",
+				"choices": [
+					"Porque el aparcamiento está cerrado por obras.",
+					"Porque el autobús es gratis para los pacientes.",
+					"Porque la clínica está lejos del centro."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Durante las obras de la calle Menacho, el aparcamiento delante de la clínica está cerrado.\"",
+					"de": "„Durante las obras de la calle Menacho, el aparcamiento delante de la clínica está cerrado.“"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-medium-text-0016",
+		"section": "reading",
+		"type": "medium-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Vecinos de Oviedo: Carmen Silva y sus libros viajeros\n\nCarmen Silva tiene cincuenta y tres años y es de Rosario, en Argentina. Llegó a Oviedo en 2004 con su marido y sus dos hijas. Durante muchos años trabajó como secretaria en una empresa de transportes. Desde hace un año trabaja solo por las mañanas.\n\nA Carmen siempre le ha gustado leer. «En casa teníamos tantos libros que ya no sabíamos dónde ponerlos», cuenta. Por eso, en enero de 2025 tuvo una idea: puso una pequeña estantería de madera en la entrada de su portal, en la calle Uría, con un cartel: «Coge un libro y deja otro».\n\nAl principio solo sus vecinos usaban la estantería, pero pronto empezaron a venir personas de todo el barrio. Hoy hay cinco estanterías como esa en Oviedo, y cada mes se cambian unos trescientos libros. Los más populares son las novelas policíacas y los libros para niños.\n\nUna vez al mes, Carmen organiza también una tarde de lectura en una cafetería cerca del teatro Campoamor. Allí los participantes hablan de un libro que todos han leído antes.\n\n«Los libros me han dado muchos amigos nuevos», dice Carmen con una sonrisa."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-medium-text-0016-1",
+				"stem": "Carmen llegó a Oviedo…",
+				"choices": [
+					"en enero de 2025.",
+					"en 2004, con su familia.",
+					"hace un año, para trabajar."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Llegó a Oviedo en 2004 con su marido y sus dos hijas.\" January 2025 is when she put up the bookshelf.",
+					"de": "„Llegó a Oviedo en 2004 con su marido y sus dos hijas.“ Im Januar 2025 hat sie das Regal aufgestellt."
+				}
+			},
+			{
+				"id": "a2-medium-text-0016-2",
+				"stem": "¿Dónde puso Carmen la primera estantería?",
+				"choices": [
+					"En una cafetería del centro.",
+					"En el teatro Campoamor.",
+					"En la entrada de su portal."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "She \"puso una pequeña estantería de madera en la entrada de su portal\". The café near the theatre is where the reading afternoons are.",
+					"de": "Sie „puso una pequeña estantería de madera en la entrada de su portal“. Im Café beim Theater sind die Leseabende."
+				}
+			},
+			{
+				"id": "a2-medium-text-0016-3",
+				"stem": "¿Qué libros son los más populares?",
+				"choices": [
+					"Los libros de cocina y de viajes.",
+					"Las novelas de amor.",
+					"Las novelas policíacas y los libros para niños."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Los más populares son las novelas policíacas y los libros para niños.\"",
+					"de": "„Los más populares son las novelas policíacas y los libros para niños.“"
+				}
+			},
+			{
+				"id": "a2-medium-text-0016-4",
+				"stem": "Una vez al mes, Carmen…",
+				"choices": [
+					"organiza una tarde de lectura en una cafetería.",
+					"pone una estantería nueva en otro barrio.",
+					"trabaja por la tarde en una cafetería."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Una vez al mes, Carmen organiza también una tarde de lectura en una cafetería.\" She works only in the mornings.",
+					"de": "„Una vez al mes, Carmen organiza también una tarde de lectura en una cafetería.“ Sie arbeitet nur vormittags."
+				}
+			}
+		]
+	}
+]

@@ -1510,7 +1510,7 @@
        "pages": [
         {
          "body": {
-          "en": "Not long ago, three generations under one roof (三世代, sansedai) were common, especially in the countryside, where the eldest son's family often stayed in the parents' house. Today most families are nuclear families (核家族, kakukazoku): parents and children only. People living alone are now the most common kind of household of all, many of them young people in cities and older people who have lost a partner.\n\nGrandparents still often live nearby and help with children, and three-generation homes remain more common in some rural areas than in Tokyo or Osaka."
+          "en": "Not long ago, three generations under one roof (三世代, sansedai) were common, especially in the countryside, where the eldest son's family often stayed in the parents' house. Today most families are nuclear families (核家族, kakukazoku): parents and children, or a couple alone. People living alone are now the most common kind of household of all, many of them young people in cities and older people who have lost a partner.\n\nGrandparents still often live nearby and help with children, and three-generation homes remain more common in some rural areas than in Tokyo or Osaka."
          },
          "examples": [
           {
@@ -2324,7 +2324,7 @@
        "pages": [
         {
          "body": {
-          "en": "Four is read し, like 死 (death), and nine can be read く, like 苦 (suffering), so both are felt to be unlucky. Some hospitals and hotels have no room 4 or 9, and gifts don't come in sets of four. Eight is lucky because 八 widens towards the bottom, like a future that opens out, and seven is lucky too.\n\nRed and white (紅白, kōhaku) are the colours of celebration; black and white belong to funerals (in Kansai also yellow and white). Many people avoid writing a person's name in red. With the passive and と言われている (it is said that) you can talk about beliefs without saying you share them."
+          "en": "Four is read し, like 死 (death), and nine can be read く, like 苦 (suffering), so both are felt to be unlucky. Some hospitals and hotels have no room 4 or 9, and gifts don't come in sets of four. Eight is lucky because 八 widens towards the bottom, like a future that opens out, and seven is lucky too.\n\nRed and white (紅白, kōhaku) are the colours of celebration; black and white belong to funerals (in Kansai also yellow and white, above all for memorial services after the funeral). Many people avoid writing a person's name in red. With the passive and と言われている (it is said that) you can talk about beliefs without saying you share them."
          },
          "examples": [
           {
@@ -4147,5 +4147,13 @@
     }
    ]
   }
- ]
+ ],
+ "grammarLanguages": {
+  "ja-grammar": {
+   "de": "ja-grammar-de",
+   "hr": "ja-grammar-hr",
+   "zh": "ja-grammar-zh",
+   "ko": "ja-grammar-ko"
+  }
+ }
 }

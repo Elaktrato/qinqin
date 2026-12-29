@@ -1,0 +1,2165 @@
+{
+  "level": {
+    "id": "a1"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "人称代词和 sein（ich bin, du bist）",
+      "lesson": {
+        "id": "a1-sein",
+        "level": "a1",
+        "title": "人称代词和 sein：ich bin, du bist",
+        "summary": "主语人称代词（ich, du, er, sie, es, wir, ihr, sie, Sie）和动词 sein（是）的现在时。中文的“是”永远不变，sein 却随人称变化，而且完全不规则，要背下来。形容词做谓语时，德语也必须用 sein（Ich bin müde）。",
+        "pattern": [
+          "ich bin / du bist / er, sie, es ist",
+          "wir sind / ihr seid / sie, Sie sind"
+        ],
+        "body": [
+          "动词 sein 的意思是“是”，是德语里最重要的动词之一。它完全不规则，形式只能背：ich bin, du bist, er, sie, es ist, wir sind, ihr seid, sie sind, Sie sind。中文的“是”不管主语是谁都不变，德语的 sein 却要跟着主语（句子里做动作或被描述的人或物）变化。sein 后面通常跟名词或形容词：Ich bin Lehrerin（我是老师，说话人是女性），Das ist gut（这很好）。注意：中文说“我很累”，形容词前不用“是”；德语却必须有 sein：Ich bin müde，不能说 Ich müde。wir、sie（他们）和 Sie（您）用的是同一个形式 sind。",
+          "人称代词有：ich（我），du（你），er（他），sie（她），es（它），wir（我们），ihr（你们，对几个熟人说），sie（他们、她们、它们）和 Sie（您、您几位，礼貌的称呼，可以对一个人也可以对几个人）。中文口语常常省略主语（“累了”），德语的主语却几乎总要说出来：Ich bin müde。中文里“他”和“她”都读 tā，德语的 er 和 sie 却读音完全不同，别弄混。礼貌的 Sie 永远大写，动词和 sie（他们）一样，用第三人称复数：Sind Sie Frau Horvat?（您是霍尔瓦特女士吗？）中文的“您”只指一个人，德语的 Sie 对一个人说也用 sind。小写的 sie 既可以是“她”，也可以是“他们”，看动词就知道：sie ist（她是），sie sind（他们是）。",
+          "对比例句里是 ihr seid。中文的“你们”和“您”分得很清楚，但 ihr seid、Sie sind 和 sie sind 三个形式很像，初学者容易混。记住：ihr seid 是对朋友或家人说“你们是”（你们真准时），Sie sind 是礼貌的“您是”或“您几位是”，sie sind 是“他们是”。还要注意拼写：seid 是 sein 的形式，seit 是介词，意思是“自从”，两个词读音完全一样。"
+        ],
+        "examples": [
+          {
+            "id": "a1-sein-1",
+            "text": "Ich bin müde.",
+            "translation": "我累了。",
+            "focus": "bin",
+            "distractors": [
+              "bist",
+              "ist",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-sein-2",
+            "text": "Du bist sehr nett.",
+            "translation": "你人真好。",
+            "focus": "bist",
+            "distractors": [
+              "bin",
+              "ist",
+              "seid"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-sein-3",
+            "text": "Marko ist aus Kroatien.",
+            "translation": "马尔科是克罗地亚人。",
+            "focus": "ist",
+            "distractors": [
+              "bist",
+              "sind",
+              "bin"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-sein-4",
+            "text": "Wir sind in Berlin.",
+            "translation": "我们在柏林。",
+            "focus": "sind",
+            "distractors": [
+              "seid",
+              "ist",
+              "bin"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-sein-5",
+            "text": "Ihr seid sehr pünktlich.",
+            "translation": "你们真准时（对几个朋友说）。",
+            "focus": "seid",
+            "distractors": [
+              "sind",
+              "bist",
+              "ist"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-sein-6",
+            "text": "Sind Sie Frau Horvat?",
+            "translation": "您是霍尔瓦特女士吗？",
+            "focus": "Sind",
+            "distractors": [
+              "Seid",
+              "Ist",
+              "Bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sein",
+          "ich",
+          "du",
+          "er",
+          "sie",
+          "es",
+          "wir",
+          "ihr"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "规则动词的现在时（wohnen：ich wohne, du wohnst, er wohnt）",
+      "lesson": {
+        "id": "a1-present-regular",
+        "level": "a1",
+        "title": "规则动词的现在时：ich wohne, du wohnst, er wohnt",
+        "summary": "规则动词的现在时：去掉不定式的 -en，按人称加词尾（-e, -st, -t, -en, -t, -en）。德语现在时既表示“我住”，也表示“我正在学”，有时间词时还能表示将来。",
+        "pattern": [
+          "ich wohn-e / du wohn-st / er, sie, es wohn-t",
+          "wir wohn-en / ihr wohn-t / sie, Sie wohn-en",
+          "arbeiten: du arbeit-est, er arbeit-et, ihr arbeit-et"
+        ],
+        "body": [
+          "大多数德语动词的不定式（词典里查到的原形）以 -en 结尾：wohnen（住），lernen（学），kommen（来）。去掉 -en 就得到词干 wohn-，再按人称加上词尾：ich wohne, du wohnst, er, sie, es wohnt, wir wohnen, ihr wohnt, sie wohnen, Sie wohnen。wir、sie 和 Sie 的形式和不定式一样，er 和 ihr 的词尾都是 -t。",
+          "中文动词从来不变：我住、你住、他住都是“住”。德语几乎每个人称都有自己的词尾，而且不能省：要说 du wohnst，不能说 du wohn 或 du wohnt。这是中国学生最容易忘的地方。德语也只有一个现在时：Ich lerne Deutsch 既是“我学德语”，也是“我正在学德语”。中文的“正在”在德语里没有专门的动词形式，不需要另加什么。和中文一样，有了时间词，现在时也能表示将来：Morgen arbeite ich（我明天上班）。",
+          "对比例句用的是 arbeiten。词干以 -t 或 -d 结尾时（arbeiten, finden, warten），词尾前要加一个 -e-，这样才读得出来：du arbeitest, er arbeitet, ihr arbeitet。比较 er wohnt 和 er arbeitet。词干以 -s、-ß 或 -z 结尾时（heißen, tanzen），du 只加 -t：du heißt, du tanzt。"
+        ],
+        "examples": [
+          {
+            "id": "a1-present-regular-1",
+            "text": "Ich wohne in Zagreb.",
+            "translation": "我住在萨格勒布。",
+            "focus": "wohne",
+            "distractors": [
+              "wohnst",
+              "wohnt",
+              "wohnen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-regular-2",
+            "text": "Wo wohnst du?",
+            "translation": "你住在哪儿？",
+            "focus": "wohnst",
+            "distractors": [
+              "wohnt",
+              "wohne",
+              "wohnen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-regular-3",
+            "text": "Anna lernt Deutsch.",
+            "translation": "安娜在学德语。",
+            "focus": "lernt",
+            "distractors": [
+              "lernst",
+              "lerne",
+              "lernen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-regular-4",
+            "text": "Wir kommen aus Split.",
+            "translation": "我们来自斯普利特。",
+            "focus": "kommen",
+            "distractors": [
+              "kommt",
+              "kommst",
+              "komme"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-regular-5",
+            "text": "Ihr spielt gut Fußball.",
+            "translation": "你们足球踢得很好（对几个人说）。",
+            "focus": "spielt",
+            "distractors": [
+              "spielen",
+              "spielst",
+              "spiele"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-regular-6",
+            "text": "Die Lehrerin heißt Petra.",
+            "translation": "女老师叫佩特拉。",
+            "focus": "heißt",
+            "distractors": [
+              "heiße",
+              "heißen",
+              "heißst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-regular-7",
+            "text": "Er arbeitet heute lange.",
+            "translation": "他今天工作到很晚。",
+            "focus": "arbeitet",
+            "distractors": [
+              "arbeitt",
+              "arbeiten",
+              "arbeitest"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wohnen",
+          "lernen",
+          "kommen",
+          "arbeiten",
+          "heißen"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "haben 的现在时（ich habe, du hast）",
+      "lesson": {
+        "id": "a1-haben",
+        "level": "a1",
+        "title": "haben 的现在时：ich habe, du hast",
+        "summary": "动词 haben（有）有两个不规则形式：du hast, er hat。中文用“饿”“渴”“怕”的地方，德语常用 haben 加名词，例如 Ich habe Hunger（我饿了）。",
+        "pattern": [
+          "ich habe / du hast / er, sie, es hat",
+          "wir haben / ihr habt / sie, Sie haben"
+        ],
+        "body": [
+          "动词 haben 的意思是“有”。大多数形式是规则的（ich habe, wir haben, ihr habt, sie haben, Sie haben），只有两个形式里的 b 不见了：du hast, er, sie, es hat。有的东西放在后面：Ich habe einen Bruder（我有一个哥哥）。这里的 einen 是第四格（宾格）的形式，后面有专门的一课。以后你还会用 haben 构成现在完成时（Perfekt），表示过去的事。",
+          "要注意一些固定说法：中文用形容词或动词的地方，德语用 haben 加名词。Ich habe Hunger（我饿了，字面是“我有饥饿”），Ich habe Durst（我渴了），Ich habe Angst（我害怕），Ich habe heute Geburtstag（今天是我的生日）。常见错误是说 Ich bin Hunger：Hunger 是名词，所以要用 haben。觉得冷要说 Mir ist kalt；Ich bin kalt 的意思是“我这个人很冷漠”。",
+          "对比例句说明，说年龄要用 sein，不用 haben：Ich bin zwanzig Jahre alt（我二十岁）。中文“我二十岁”里没有动词，德语却一定要有 sein，不能说 Ich zwanzig Jahre alt。也别因为上面那些 haben 的说法就说 Ich habe zwanzig Jahre，这是错的。"
+        ],
+        "examples": [
+          {
+            "id": "a1-haben-1",
+            "text": "Ich habe einen Bruder.",
+            "translation": "我有一个哥哥。",
+            "focus": "habe",
+            "distractors": [
+              "hast",
+              "hat",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-haben-2",
+            "text": "Hast du heute Zeit?",
+            "translation": "你今天有时间吗？",
+            "focus": "Hast",
+            "distractors": [
+              "Hat",
+              "Habt",
+              "Habe"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-haben-3",
+            "text": "Ivana hat zwei Kinder.",
+            "translation": "伊万娜有两个孩子。",
+            "focus": "hat",
+            "distractors": [
+              "hast",
+              "habt",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-haben-4",
+            "text": "Wir haben Hunger.",
+            "translation": "我们饿了。",
+            "focus": "haben",
+            "distractors": [
+              "habt",
+              "hat",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-haben-5",
+            "text": "Habt ihr ein Auto?",
+            "translation": "你们有车吗？（对几个人说）",
+            "focus": "Habt",
+            "distractors": [
+              "Haben",
+              "Hat",
+              "Hast"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-haben-6",
+            "text": "Ich bin zwanzig Jahre alt.",
+            "translation": "我二十岁。",
+            "focus": "bin",
+            "distractors": [
+              "habe",
+              "hat",
+              "bist"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "haben"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "语序：陈述句里动词在第二位（Heute lerne ich ...）",
+      "lesson": {
+        "id": "a1-v2-statement",
+        "level": "a1",
+        "title": "语序：陈述句里动词在第二位",
+        "summary": "德语陈述句里，变位动词永远在第二位。句子如果不以主语开头，而以 heute、am Montag 这样的成分开头，主语就移到动词后面：Heute lerne ich Deutsch。",
+        "pattern": [
+          "主语 + 动词（第二位）+ ...",
+          "时间 / 地点 + 动词（第二位）+ 主语 + ..."
+        ],
+        "body": [
+          "这是德语语序最重要的规则：陈述句里，变位动词（带人称词尾的动词）在第二位。第二位指的是句子的第二个成分，不一定是第二个词。第一位可以是一个词（Heute, Ich），也可以是几个连在一起的词：Am Montag, Um acht Uhr, Meine Schwester。不管第一位放的是什么，动词都紧跟在后面。",
+          "句子不以主语开头时，主语就移到动词后面：Heute lerne ich Deutsch, Morgen fahren wir nach Wien, Um acht Uhr beginnt der Kurs。中文说“今天我学德语”，时间放在最前面，后面照样是“主语 + 动词”。中国学生很容易照这个顺序说 Heute ich lerne Deutsch，这是错的。只要第一位被时间、地点或别的成分占了，动词就必须马上跟上，主语排在动词后面。德语的字面顺序是“今天学我德语”。",
+          "对比例句以主语开头：Ich trinke morgens Kaffee。动词仍然在第二位，只是主语占了第一位。所以动词的位置从来不变，变的只是主语：它要么在动词前面，要么紧跟在动词后面。比较 Ich trinke morgens Kaffee 和 Morgens trinke ich Kaffee。"
+        ],
+        "examples": [
+          {
+            "id": "a1-v2-statement-1",
+            "text": "Heute lerne ich Deutsch.",
+            "translation": "今天我学德语。",
+            "focus": "lerne ich",
+            "distractors": [
+              "ich lerne",
+              "ich lernen",
+              "lernst ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v2-statement-2",
+            "text": "Am Montag arbeitet Petra lange.",
+            "translation": "星期一佩特拉工作到很晚。",
+            "focus": "arbeitet Petra",
+            "distractors": [
+              "Petra arbeitet",
+              "Petra arbeiten",
+              "arbeite Petra"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v2-statement-3",
+            "text": "Morgen fahren wir nach Wien.",
+            "translation": "明天我们去维也纳。",
+            "focus": "fahren wir",
+            "distractors": [
+              "wir fahren",
+              "wir fahrt",
+              "fahrt wir"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v2-statement-4",
+            "text": "Jetzt habe ich Zeit.",
+            "translation": "现在我有时间了。",
+            "focus": "habe ich",
+            "distractors": [
+              "ich habe",
+              "ich hat",
+              "hast ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v2-statement-5",
+            "text": "Um acht Uhr beginnt der Kurs.",
+            "translation": "课程八点开始。",
+            "focus": "beginnt der Kurs",
+            "distractors": [
+              "der Kurs beginnt",
+              "der Kurs beginnen",
+              "beginnen der Kurs"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v2-statement-6",
+            "text": "Ich trinke morgens Kaffee.",
+            "translation": "我早上喝咖啡。",
+            "focus": "Ich trinke",
+            "distractors": [
+              "Trinke ich",
+              "Ich trinken",
+              "Ich trinkt"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "特殊疑问句（wer, was, wo, woher, wohin, wann, wie）",
+      "lesson": {
+        "id": "a1-w-questions",
+        "level": "a1",
+        "title": "特殊疑问句：wer, was, wo, woher, wohin, wann, wie",
+        "summary": "带疑问词的问句（W-Frage）以疑问词开头，然后是变位动词，再是主语：Wo wohnst du? 动词在这里也在第二位。中文的疑问词放在答案的位置上，德语却总要把它放到句首。",
+        "pattern": [
+          "疑问词 + 动词 + 主语 + ...?",
+          "wo?（在哪儿）/ woher?（从哪儿来）/ wohin?（去哪儿）"
+        ],
+        "body": [
+          "德语的疑问词几乎都以 w 开头，所以这种问句叫 W-Fragen：wer（谁），was（什么），wo（在哪儿），woher（从哪儿），wohin（去哪儿），wann（什么时候），wie（怎么样，怎么）。语序永远一样：疑问词，变位动词，主语，句子其余部分：Wann beginnt der Kurs? Was machst du heute? 中文把疑问词放在答案的位置上（你住在哪儿？），德语却要把疑问词放到最前面，动词紧跟其后：Wo wohnst du? 像 Du wohnst wo? 这样把疑问词留在后面的说法，只在没听清、追问时才用。例外是 wer：它本身就是主语，所以动词后面直接跟句子的其余部分：Wer spricht hier Kroatisch?",
+          "中文分“在哪儿”“去哪儿”“从哪儿来”，德语也一样，每种意思一个词：wo 问地点（你在哪儿？），wohin 问去的方向（你去哪儿？），woher 问来源（你从哪儿来？）。认识英语的同学要小心：wer 是“谁”，不是英语的 where；was 是“什么”。问名字时德语用 wie，不用 was：Wie heißt du?（你叫什么名字？），Was heißt du? 是错的。Wie alt bist du?（你多大了？）也很常用。",
+          "对比例句用的是 wohin，不是 wo。gehen、fahren 这类表示移动的动词要问 wohin，因为想知道的是目的地：Wohin gehst du jetzt?（你现在去哪儿？）中文的“去”正好能帮你：中文说“去哪儿”“到哪儿去”的时候，德语就用 wohin。没有移动、只问在哪里的时候，用 wo：Wo wohnst du? 而 Wo gehst du? 是错的。"
+        ],
+        "examples": [
+          {
+            "id": "a1-w-questions-1",
+            "text": "Wo wohnst du?",
+            "translation": "你住在哪儿？",
+            "focus": "Wo",
+            "distractors": [
+              "Wohin",
+              "Woher",
+              "Wer"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-w-questions-2",
+            "text": "Woher kommt Ana?",
+            "translation": "阿娜是哪里人？",
+            "focus": "Woher",
+            "distractors": [
+              "Wer",
+              "Was",
+              "Wo"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-w-questions-3",
+            "text": "Wohin gehst du jetzt?",
+            "translation": "你现在去哪儿？",
+            "focus": "Wohin",
+            "distractors": [
+              "Wo",
+              "Wer",
+              "Was"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-w-questions-4",
+            "text": "Wer spricht hier Kroatisch?",
+            "translation": "这儿谁会说克罗地亚语？",
+            "focus": "Wer",
+            "distractors": [
+              "Wo",
+              "Wie",
+              "Wann"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-w-questions-5",
+            "text": "Was machst du heute?",
+            "translation": "你今天做什么？",
+            "focus": "Was",
+            "distractors": [
+              "Wer",
+              "Wo",
+              "Woher"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-w-questions-6",
+            "text": "Wann beginnt der Kurs?",
+            "translation": "课程什么时候开始？",
+            "focus": "Wann",
+            "distractors": [
+              "Wer",
+              "Woher",
+              "Was"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-w-questions-7",
+            "text": "Wie heißt du?",
+            "translation": "你叫什么名字？",
+            "focus": "Wie",
+            "distractors": [
+              "Was",
+              "Wer",
+              "Wo"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wer",
+          "was",
+          "wo",
+          "woher",
+          "wohin",
+          "wann",
+          "wie"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "一般疑问句：动词在句首；回答 ja, nein, doch",
+      "lesson": {
+        "id": "a1-yes-no-questions",
+        "level": "a1",
+        "title": "一般疑问句：动词在句首；回答 ja, nein, doch",
+        "summary": "用 ja 或 nein 回答的问句，动词放在句首：Kommst du heute? 中文在句末加“吗”，德语却靠调换语序。要反驳否定的问题、给出肯定的回答时，德语用 doch。",
+        "pattern": [
+          "动词 + 主语 + ...?",
+          "Hast du keine Zeit? – Doch, ich habe Zeit."
+        ],
+        "body": [
+          "用 ja（是）或 nein（不）回答的问句以变位动词开头，主语紧跟在后面：Kommst du heute? Sprechen Sie Deutsch? Wohnt Luka in Graz? 中文只要在陈述句末尾加“吗”，语序不变（卢卡住在格拉茨吗？）。德语没有“吗”这样的词，而是把动词提到最前面，不管是什么动词都一样。字面上 Wohnt Luka in Graz? 是“住卢卡在格拉茨？”。",
+          "对普通的肯定问句，用 ja 或 nein 回答：Hat Petra Kinder? Ja, zwei. Nein, sie hat keine Kinder. ja 或 nein 后面加逗号，再跟一个动词在第二位的普通陈述句。中文常常重复动词来回答（“有吗？”“有。”），德语却说 ja 或 nein，可以只加上关键信息（Ja, zwei），也可以说完整的句子。",
+          "对比例句里是 doch。问题是否定的（里面有 nicht 或 kein），而你要反驳它、给出肯定的回答时，不说 ja，要说 doch：Hast du keine Zeit? Doch, ich habe Zeit.（“你没时间吗？”“有啊，我有时间。”）中文这时常说“不，我有时间”，所以中国学生容易说 Nein, ich habe Zeit，德国人听了会糊涂。如果你同意这个否定的问题，中文说“对，我没时间”，德语却要用 nein：Hast du keine Zeit? Nein, ich habe keine Zeit。简单地说：中文的“对”在这里对应 nein，中文的“不”对应 doch。"
+        ],
+        "examples": [
+          {
+            "id": "a1-yes-no-questions-1",
+            "text": "Kommst du heute?",
+            "translation": "你今天来吗？",
+            "focus": "Kommst",
+            "distractors": [
+              "Kommt",
+              "Komme",
+              "Kommen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-yes-no-questions-2",
+            "text": "Sprechen Sie Deutsch?",
+            "translation": "您会说德语吗？",
+            "focus": "Sprechen",
+            "distractors": [
+              "Sprichst",
+              "Spricht",
+              "Sprecht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-yes-no-questions-3",
+            "text": "Ist das dein Auto?",
+            "translation": "那是你的车吗？",
+            "focus": "Ist",
+            "distractors": [
+              "Bist",
+              "Sind",
+              "Seid"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-yes-no-questions-4",
+            "text": "Wohnt Luka in Graz?",
+            "translation": "卢卡住在格拉茨吗？",
+            "focus": "Wohnt",
+            "distractors": [
+              "Wohnst",
+              "Wohne",
+              "Wohnen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-yes-no-questions-5",
+            "text": "Hat Petra Kinder? Ja, zwei.",
+            "translation": "“佩特拉有孩子吗？”“有，两个。”",
+            "focus": "Ja",
+            "distractors": [
+              "Doch",
+              "Nein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-yes-no-questions-6",
+            "text": "Hast du keine Zeit? Doch, ich habe Zeit.",
+            "translation": "“你没时间吗？”“有啊，我有时间。”",
+            "focus": "Doch",
+            "distractors": [
+              "Ja",
+              "Nein"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "ja",
+          "nein",
+          "doch"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "名词的性和定冠词 der, die, das（第一格）",
+      "lesson": {
+        "id": "a1-gender-definite",
+        "level": "a1",
+        "title": "名词的性和定冠词 der, die, das（第一格）",
+        "summary": "每个德语名词都有性：阳性（der）、阴性（die）或中性（das）。中文没有冠词，也没有名词的性，所以每个名词都要连着冠词一起记。德语名词永远大写。",
+        "pattern": [
+          "der + 阳性：der Tisch, der Mann",
+          "die + 阴性：die Lampe, die Frau",
+          "das + 中性：das Buch, das Kind"
+        ],
+        "body": [
+          "中文名词前不用冠词，德语名词前却常常有冠词。定冠词有三个，用哪个取决于名词的性：阳性名词用 der（der Tisch，桌子），阴性名词用 die（die Lampe，灯），中性名词用 das（das Buch，书）。说话双方都知道指的是哪一个时用定冠词，有点像中文的“这个”“那个”，但德语用得多得多。这一课的名词都是第一格（主格），也就是做主语时的形式。所有德语名词都大写，在句子中间也一样。",
+          "德语名词的性是语法上的分类，和意思没有关系：桌子是阳性，灯是阴性，书是中性，没有道理可讲。所以永远不要单独记 Tisch，要记 der Tisch。有些词尾能帮忙：以 -ung、-heit、-keit、-ion 结尾的名词是阴性（die Zeitung）；以小称词尾（表示“小”的词尾）-chen、-lein 结尾的是中性（das Brötchen；der Kuchen 不是小称，所以是阳性）；星期和月份是阳性（der Montag, der Mai）。名词的性还决定代词。中文说东西一律用“它”，德语却跟着名词的性走：der Tisch 用 er，die Lampe 用 sie，das Buch 用 es。",
+          "对比例句是 das Mädchen（女孩）。女孩虽然是女性，这个名词却是中性，因为它以小称词尾 -chen 结尾，而 -chen 永远用 das。这里很想说 die，但对 -chen 来说，决定性的是词尾，不是人的性别。"
+        ],
+        "examples": [
+          {
+            "id": "a1-gender-definite-1",
+            "text": "Der Tisch ist neu.",
+            "translation": "这张桌子是新的。",
+            "focus": "Der",
+            "distractors": [
+              "Die",
+              "Das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-definite-2",
+            "text": "Die Lampe ist kaputt.",
+            "translation": "这盏灯坏了。",
+            "focus": "Die",
+            "distractors": [
+              "Der",
+              "Das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-definite-3",
+            "text": "Das Buch ist interessant.",
+            "translation": "这本书很有意思。",
+            "focus": "Das",
+            "distractors": [
+              "Der",
+              "Die"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-definite-4",
+            "text": "Wo ist die Zeitung?",
+            "translation": "报纸在哪儿？",
+            "focus": "die",
+            "distractors": [
+              "der",
+              "das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-definite-5",
+            "text": "Die Stadt ist sehr schön.",
+            "translation": "这座城市很美。",
+            "focus": "Die",
+            "distractors": [
+              "Der",
+              "Das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-definite-6",
+            "text": "Der Kaffee ist heiß.",
+            "translation": "咖啡很烫。",
+            "focus": "Der",
+            "distractors": [
+              "Die",
+              "Das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-definite-7",
+            "text": "Das Mädchen heißt Lena.",
+            "translation": "那个女孩叫莱娜。",
+            "focus": "Das",
+            "distractors": [
+              "Die",
+              "Der"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "der"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "不定冠词 ein, eine（第一格）",
+      "lesson": {
+        "id": "a1-indefinite",
+        "level": "a1",
+        "title": "不定冠词 ein, eine（第一格）",
+        "summary": "不定冠词 ein（阳性和中性）和 eine（阴性）大致相当于中文的“一个”“一张”“一本”：第一次提到某样东西或者无所谓是哪一个时用。复数没有不定冠词。",
+        "pattern": [
+          "ein Tisch（阳性）/ eine Lampe（阴性）/ ein Buch（中性）",
+          "复数：Bücher（不加冠词）"
+        ],
+        "body": [
+          "不定冠词大致相当于中文的“一 + 量词”。某样东西在谈话中第一次出现，或者无所谓是哪一个时，就用它：Das ist ein Tisch（这是一张桌子），Hier ist eine Apotheke（这儿有一家药店）。",
+          "中文要按名词换量词（一张桌子、一盏灯、一本书），德语则按名词的性换冠词：阳性和中性名词用 ein（ein Tisch, ein Kind），阴性名词用 eine（eine Lampe, eine Familie）。复数没有不定冠词：Das sind Kinder（这些是孩子）。说职业时，德语和中文一样不加“一个”：Ich bin Lehrer（我是老师）。国籍也一样，用名词表示：Ana ist Kroatin（阿娜是克罗地亚人）。Ich bin ein Lehrer 不算错，但听起来有特别的意味，好像在强调“一个”或别的什么。",
+          "对比例句说明第二次提到同一样东西时冠词怎么变：Das ist ein Hund. Der Hund heißt Rex. 第一次提到，这条狗是新信息，所以用 ein；第二次，大家都知道是哪条狗了，就换成定冠词 der。这和中文先说“一条狗”、再说“这条狗”很像，只是德语还要选对名词的性。"
+        ],
+        "examples": [
+          {
+            "id": "a1-indefinite-1",
+            "text": "Das ist ein Tisch.",
+            "translation": "这是一张桌子。",
+            "focus": "ein",
+            "distractors": [
+              "eine",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-indefinite-2",
+            "text": "Hier ist eine Apotheke.",
+            "translation": "这儿有一家药店。",
+            "focus": "eine",
+            "distractors": [
+              "ein",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-indefinite-3",
+            "text": "Ein Kind spielt draußen.",
+            "translation": "一个孩子在外面玩。",
+            "focus": "Ein",
+            "distractors": [
+              "Eine",
+              "Einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-indefinite-4",
+            "text": "Dort wohnt eine Familie aus Kroatien.",
+            "translation": "那儿住着一家克罗地亚人。",
+            "focus": "eine",
+            "distractors": [
+              "ein",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-indefinite-5",
+            "text": "Dort ist ein Supermarkt.",
+            "translation": "那边有一家超市。",
+            "focus": "ein",
+            "distractors": [
+              "eine",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-indefinite-6",
+            "text": "Wo ist hier eine Bank?",
+            "translation": "这附近哪儿有银行？",
+            "focus": "eine",
+            "distractors": [
+              "ein",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-indefinite-7",
+            "text": "Das ist ein Hund. Der Hund heißt Rex.",
+            "translation": "这是一条狗。这条狗叫雷克斯。",
+            "focus": "Der",
+            "distractors": [
+              "Die",
+              "Das",
+              "Eine"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "ein"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "用 nicht 否定及其位置",
+      "lesson": {
+        "id": "a1-nicht",
+        "level": "a1",
+        "title": "用 nicht 否定及其位置",
+        "summary": "nicht 否定动词、形容词或整个句子。它放在句末，或者放在被否定的成分前面，比如形容词或地点。带 ein 或不带冠词的名词则用 kein 来否定。",
+        "pattern": [
+          "主语 + 动词 + ... + nicht.",
+          "... nicht + 形容词 / nicht + in, aus, nach ...",
+          "Ich arbeite heute nicht."
+        ],
+        "body": [
+          "中文的“不”放在动词前面：我今天不上班。德语的 nicht 在主句里却从来不放在变位动词前面。否定整个句子时，nicht 放到句末：Ich arbeite heute nicht. Lena kommt heute nicht. 中国学生的典型错误是照着中文说 Ich nicht arbeite heute，正确的是 Ich arbeite heute nicht。Ich arbeite nicht heute 的意思又不一样：不是今天，而是别的某一天。",
+          "nicht 放在动词、带定冠词的宾语和 heute 这样的时间词后面（Ich kenne den Mann nicht, Er kommt heute nicht）。它放在形容词前面（Das ist nicht teuer），放在地点或介词短语前面（Wir wohnen nicht in München），也放在 gut 这样的副词前面（Er spricht nicht gut Deutsch）。这几种情况和中文的“不贵”“不在慕尼黑”一样，否定词紧挨在被否定的部分前面。句末有不定式时，nicht 紧放在不定式前面，学情态动词时会看到更多例子。疑问句里规则一样：Warum kommst du nicht?",
+          "对比例句用的是 kein，不是 nicht。名词前本来该有 ein 或者根本没有冠词时，不用 nicht 否定，而用 kein：Das ist ein Problem，但 Das ist kein Problem（没问题）。Das ist nicht ein Problem 不是正常的德语。总结一下：nicht 否定动词、形容词，以及带 der, die, das 或 mein 这类物主冠词的名词；kein 否定本来带 ein 或不带冠词的名词。"
+        ],
+        "examples": [
+          {
+            "id": "a1-nicht-1",
+            "text": "Ich arbeite heute nicht.",
+            "translation": "我今天不上班。",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "nein",
+              "keine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-nicht-2",
+            "text": "Das ist nicht teuer.",
+            "translation": "这不贵。",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "nein",
+              "keine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-nicht-3",
+            "text": "Wir wohnen nicht in München.",
+            "translation": "我们不住在慕尼黑。",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "nein",
+              "keine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-nicht-4",
+            "text": "Ich kenne den Mann nicht.",
+            "translation": "我不认识那个男人。",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "keinen",
+              "nein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-nicht-5",
+            "text": "Er spricht nicht gut Deutsch.",
+            "translation": "他德语说得不好。",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "nein",
+              "keine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-nicht-6",
+            "text": "Warum kommst du nicht?",
+            "translation": "你为什么不来？",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "nein",
+              "keine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-nicht-7",
+            "text": "Das ist kein Problem.",
+            "translation": "没问题。",
+            "focus": "kein",
+            "distractors": [
+              "nicht",
+              "keine",
+              "nichts"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "nicht"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "用 kein 否定（kein, keine, keinen）",
+      "lesson": {
+        "id": "a1-kein",
+        "level": "a1",
+        "title": "用 kein 否定：kein, keine, keinen",
+        "summary": "kein 否定本来带不定冠词或不带冠词的名词：Ich habe kein Auto（我没有车）。它相当于中文的“没有”“不是一个”，词尾和 ein 一样，还有复数形式 keine。",
+        "pattern": [
+          "ein Auto → kein Auto / eine Idee → keine Idee",
+          "第四格阳性：einen Bruder → keinen Bruder",
+          "复数和不带冠词：Kinder → keine Kinder, Zeit → keine Zeit"
+        ],
+        "body": [
+          "kein 是否定冠词，意思是“没有”“不是一个”“一点也没有”：Ich habe kein Auto（我没有车），Wir haben keine Zeit（我们没时间）。它代替 ein，也用在平时不带冠词的名词前面（Zeit, Geld, Hunger，还有复数）。中文用“没（有）”否定动词“有”，所以中国学生常常照着说 Ich habe nicht Auto 或 Ich habe nicht Zeit，这都是错的。“有”的否定“没有 + 名词”在德语里通常是 haben 加 kein。",
+          "kein 的词尾和 ein 一样：阳性和中性名词用 kein（kein Bruder, kein Auto），阴性名词用 keine（keine Idee）。和 ein 不同，kein 有复数：keine Kinder（没有孩子）。阳性名词做动词的宾语时，也就是在第四格（宾格）里，要加 -en：Er hat keinen Bruder。其他第四格形式和基本形式一样（第四格有专门的一课）。",
+          "对比例句用的是 nicht。带定冠词的名词（den Schlüssel）、人名或带 mein 这类物主冠词的名词，不用 kein 否定，而用 nicht：Ich finde den Schlüssel nicht, Das ist nicht mein Schlüssel。比较 Ich habe keinen Schlüssel（我没有钥匙，根本没有）和 Ich finde den Schlüssel nicht（我找不到那把钥匙，指特定的一把）。"
+        ],
+        "examples": [
+          {
+            "id": "a1-kein-1",
+            "text": "Ich habe kein Auto.",
+            "translation": "我没有车。",
+            "focus": "kein",
+            "distractors": [
+              "keine",
+              "keinen",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-kein-2",
+            "text": "Wir haben keine Zeit.",
+            "translation": "我们没时间。",
+            "focus": "keine",
+            "distractors": [
+              "kein",
+              "keinen",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-kein-3",
+            "text": "Er hat keinen Bruder.",
+            "translation": "他没有兄弟。",
+            "focus": "keinen",
+            "distractors": [
+              "kein",
+              "keine",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-kein-4",
+            "text": "Das ist keine gute Idee.",
+            "translation": "这不是个好主意。",
+            "focus": "keine",
+            "distractors": [
+              "kein",
+              "keinen",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-kein-5",
+            "text": "Petra hat keine Kinder.",
+            "translation": "佩特拉没有孩子。",
+            "focus": "keine",
+            "distractors": [
+              "kein",
+              "keinen",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-kein-6",
+            "text": "Heute ist kein Unterricht.",
+            "translation": "今天没有课。",
+            "focus": "kein",
+            "distractors": [
+              "keine",
+              "keinen",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-kein-7",
+            "text": "Ich finde den Schlüssel nicht.",
+            "translation": "我找不到钥匙了。",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "keinen"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "kein"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "名词复数（die Kinder, die Autos, die Frauen）",
+      "lesson": {
+        "id": "a1-plural",
+        "level": "a1",
+        "title": "名词复数：die Kinder, die Autos, die Frauen",
+        "summary": "德语复数有好几种词尾（-e, -er, -n 或 -en, -s，或者没有词尾），常常还带变音（a → ä）。复数定冠词不分性，一律是 die。每个名词都要连复数一起记。",
+        "pattern": [
+          "der Tag → die Tage / das Kind → die Kinder / die Frau → die Frauen",
+          "das Auto → die Autos / der Lehrer → die Lehrer",
+          "变音：der Apfel → die Äpfel, das Buch → die Bücher"
+        ],
+        "body": [
+          "复数名词不管是什么性，冠词都用 die：der Tisch, die Tische；das Kind, die Kinder；die Frau, die Frauen。复数词尾各不相同，所以要连同名词和冠词一起记，例如 das Buch, die Bücher。词典里一般用简写标出复数，比如 Buch, das, Bücher。",
+          "中文名词没有复数形式（两本书，“书”不变），“们”也只用于人，而且常常不说。德语的复数却不能省：zwei Autos，不能说 zwei Auto。有几条经验规则可以帮忙。大多数阴性名词加 -n 或 -en（die Lampen, die Frauen）。很多阳性名词加 -e，有时还带变音，即 a、o、u 上面的两点（die Tage, die Hunde, die Stühle）。短的中性名词常加 -er，能变音的就变音（die Kinder, die Bücher, die Häuser）。以 -er、-el、-en 结尾的阳性和中性名词通常不加词尾，有的会变音（die Lehrer, die Äpfel）。外来词以及以 -a、-i、-o、-u 结尾的名词常加 -s（die Autos, die Hotels, die Omas）。学过英语的同学别到处加 -s，也别保留单数冠词：der Kinder 和 das Bücher 都是错的。",
+          "对比例句是单数的 die Frau。阴性名词单数和复数的冠词都是 die，所以只能从名词本身和动词看出是单数还是复数：Die Frau arbeitet hier（一个女人），Die Frauen arbeiten hier（几个女人）。所以一定要看动词的词尾。"
+        ],
+        "examples": [
+          {
+            "id": "a1-plural-1",
+            "text": "Die Kinder spielen im Garten.",
+            "translation": "孩子们在花园里玩。",
+            "focus": "Kinder",
+            "distractors": [
+              "Kind",
+              "Kinds",
+              "Kindes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-2",
+            "text": "Wir haben zwei Autos.",
+            "translation": "我们有两辆车。",
+            "focus": "Autos",
+            "distractors": [
+              "Auto",
+              "Autoe",
+              "Auten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-3",
+            "text": "Die Frauen trinken Tee.",
+            "translation": "女人们在喝茶。",
+            "focus": "Frauen",
+            "distractors": [
+              "Frau",
+              "Fraus",
+              "Fräue"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-4",
+            "text": "Ich kaufe drei Äpfel.",
+            "translation": "我买三个苹果。",
+            "focus": "Äpfel",
+            "distractors": [
+              "Apfel",
+              "Apfels",
+              "Äpfeln"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-5",
+            "text": "Die Bücher sind teuer.",
+            "translation": "这些书很贵。",
+            "focus": "Bücher",
+            "distractors": [
+              "Buch",
+              "Buchs",
+              "Büche"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-6",
+            "text": "Meine Eltern haben zwei Hunde.",
+            "translation": "我父母养了两条狗。",
+            "focus": "Hunde",
+            "distractors": [
+              "Hund",
+              "Hunds",
+              "Hünde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-7",
+            "text": "Die Frau arbeitet hier.",
+            "translation": "这个女人在这儿工作。",
+            "focus": "Frau",
+            "distractors": [
+              "Frauen",
+              "Fraus"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "第四格：den, einen, keinen（只有阳性变化）",
+      "lesson": {
+        "id": "a1-accusative-articles",
+        "level": "a1",
+        "title": "第四格：den, einen, keinen（只有阳性变化）",
+        "summary": "直接宾语（动作涉及的人或物）用第四格（宾格）。只有阳性冠词变化：der → den, ein → einen, kein → keinen。阴性、中性和复数和第一格（主格）一样。",
+        "pattern": [
+          "阳性：der, ein, kein → den, einen, keinen",
+          "阴性：die, eine, keine / 中性：das, ein, kein / 复数：die, keine（不变）",
+          "Ich sehe den Bus. Ich habe einen Bruder."
+        ],
+        "body": [
+          "德语用不同的形式来表示名词在句子里的作用，这些形式叫“格”。主语用第一格（主格），也就是你到目前为止用的基本形式。直接宾语，也就是动词作用的人或物，用第四格（宾格）。它回答 wen?（谁，指宾语）和 was?（什么）的问题：Ich sehe den Bus（我看到公交车了），Ich habe einen Bruder（我有一个哥哥）。很多常用动词都带第四格宾语：haben, sehen, kaufen, brauchen, suchen, kennen, trinken, essen, besuchen。",
+          "中文靠语序表示谁是主语、谁是宾语：我看他，他看我，“我”和“他”本身不变。德语在冠词上标出来，但只有阳性名词变：der Bus → den Bus, ein Bruder → einen Bruder, kein Tisch → keinen Tisch。少数阳性名词本身也要加词尾（der Herr → den Herrn），以后再学。阴性（die, eine Jacke）、中性（das, ein Buch）和复数（die Kinder）在第四格里和第一格完全一样。典型错误是忘了 -en：Ich habe ein Bruder 是错的。因为冠词标出了宾语，德语甚至可以把宾语放在句首：Den Bus sehe ich。这有点像中文把宾语提前当话题（这本书我看过），但德语的动词仍然在第二位。",
+          "对比例句是 sein 后面的第一格：Das ist der Bahnhof。sein 和中文的“是”一样，不是作用于某个对象，而是说两样东西相同，所以后面的名词仍然用第一格。ist 后面永远不用 den 或 einen。"
+        ],
+        "examples": [
+          {
+            "id": "a1-accusative-articles-1",
+            "text": "Ich sehe den Bus.",
+            "translation": "我看到公交车了。",
+            "focus": "den",
+            "distractors": [
+              "der",
+              "dem",
+              "die"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-articles-2",
+            "text": "Ich habe einen Bruder.",
+            "translation": "我有一个哥哥。",
+            "focus": "einen",
+            "distractors": [
+              "ein",
+              "eine",
+              "einem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-articles-3",
+            "text": "Wir brauchen keinen Tisch.",
+            "translation": "我们不需要桌子。",
+            "focus": "keinen",
+            "distractors": [
+              "kein",
+              "keine",
+              "keinem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-articles-4",
+            "text": "Marko kauft eine Jacke.",
+            "translation": "马尔科在买一件夹克。",
+            "focus": "eine",
+            "distractors": [
+              "einen",
+              "ein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-articles-5",
+            "text": "Kennst du den Lehrer?",
+            "translation": "你认识那位老师吗？",
+            "focus": "den",
+            "distractors": [
+              "der",
+              "dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-articles-6",
+            "text": "Lena kauft das Buch.",
+            "translation": "莱娜在买那本书。",
+            "focus": "das",
+            "distractors": [
+              "den",
+              "dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-articles-7",
+            "text": "Das ist der Bahnhof.",
+            "translation": "这是火车站。",
+            "focus": "der",
+            "distractors": [
+              "den",
+              "dem"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "der",
+          "ein",
+          "kein"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "人称代词的第四格（mich, dich, ihn, uns, euch, sie）",
+      "lesson": {
+        "id": "a1-accusative-pronouns",
+        "level": "a1",
+        "title": "人称代词的第四格：mich, dich, ihn, uns, euch, sie",
+        "summary": "人或物做直接宾语时，代词用第四格（宾格）：Ich liebe dich. Ich besuche ihn. 中文的“我”“你”“他”做宾语时不变，德语却有新形式 mich, dich, ihn, uns, euch；sie、es 和 Sie 不变。",
+        "pattern": [
+          "ich → mich / du → dich / er → ihn / sie → sie / es → es",
+          "wir → uns / ihr → euch / sie → sie / Sie → Sie"
+        ],
+        "body": [
+          "中文的人称代词做主语和做宾语都一样：我爱你，你爱我。德语的代词做宾语时却要换成第四格（宾格）形式：mich（我），dich（你），ihn（他），uns（我们），euch（你们）：Ich liebe dich（我爱你），Siehst du mich?（你看得见我吗？）sie（她，他们），es（它）和礼貌的 Sie 在第四格里和第一格（主格）一样。",
+          "第四格代词通常紧跟在动词后面；主语在动词后面时，就跟在主语后面：Ich besuche ihn morgen, Morgen besuche ich ihn。它要放在 morgen 这样的时间词前面（不说 Ich besuche morgen ihn），也永远不能放在主语和变位动词之间（不说 Ich ihn besuche）。中文说“我明天去看他”，时间在动词前面，代词在最后，德语的顺序正好不同。ihn 不只指人。中文说东西用“它”，而且常常干脆不说，德语却必须有宾语，并且按名词的性选代词，阳性的东西就用 ihn：Wo ist der Schlüssel? Ich finde ihn nicht（我找不到它）。同样，阴性的东西用 sie，中性的用 es。",
+          "对比例句里是第一格的 er：Kennst du Marko? Ja, er ist nett. 第二句里马尔科是主语（谁很好？），所以用 er，不用 ihn。每次都问一下自己：这个人是主语还是宾语？er sieht mich（他看见我），但 ich sehe ihn（我看见他）。"
+        ],
+        "examples": [
+          {
+            "id": "a1-accusative-pronouns-1",
+            "text": "Ich liebe dich.",
+            "translation": "我爱你。",
+            "focus": "dich",
+            "distractors": [
+              "du",
+              "dir",
+              "dein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-pronouns-2",
+            "text": "Siehst du mich?",
+            "translation": "你看得见我吗？",
+            "focus": "mich",
+            "distractors": [
+              "ich",
+              "mir",
+              "mein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-pronouns-3",
+            "text": "Ich besuche ihn morgen.",
+            "translation": "我明天去看他。",
+            "focus": "ihn",
+            "distractors": [
+              "er",
+              "ihm"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-pronouns-4",
+            "text": "Wo ist der Schlüssel? Ich finde ihn nicht.",
+            "translation": "钥匙在哪儿？我找不到它。",
+            "focus": "ihn",
+            "distractors": [
+              "er",
+              "ihm",
+              "es"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-accusative-pronouns-5",
+            "text": "Wir besuchen euch am Sonntag.",
+            "translation": "我们星期天去看你们（对几个人说）。",
+            "focus": "euch",
+            "distractors": [
+              "ihr",
+              "euer",
+              "eure"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-pronouns-6",
+            "text": "Hörst du uns?",
+            "translation": "你听得见我们吗？",
+            "focus": "uns",
+            "distractors": [
+              "wir",
+              "unser"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-pronouns-7",
+            "text": "Ich kenne sie gut.",
+            "translation": "我跟她很熟。",
+            "focus": "sie",
+            "distractors": [
+              "ihr",
+              "ihnen",
+              "ihre"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-pronouns-8",
+            "text": "Kennst du Marko? Ja, er ist nett.",
+            "translation": "“你认识马尔科吗？”“认识，他人很好。”",
+            "focus": "er",
+            "distractors": [
+              "ihn",
+              "ihm"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ich",
+          "du",
+          "er",
+          "sie",
+          "wir",
+          "ihr"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "物主冠词 mein, dein, sein, ihr, unser, euer, Ihr（第一格和第四格）",
+      "lesson": {
+        "id": "a1-possessives",
+        "level": "a1",
+        "title": "物主冠词：mein, dein, sein, ihr, unser, euer, Ihr",
+        "summary": "物主冠词（我的、你的、他的……）的词尾和 ein 一样：mein Vater, meine Mutter, mein Kind, meine Eltern。阳性第四格（宾格）要加 -en：Ich besuche meinen Vater。",
+        "pattern": [
+          "ich → mein / du → dein / er, es → sein / sie → ihr",
+          "wir → unser / ihr → euer / sie → ihr / Sie → Ihr",
+          "meine Mutter, mein Kind, meinen Vater（阳性第四格）"
+        ],
+        "body": [
+          "用哪个物主冠词，看的是物主（东西属于谁）：mein（我的），dein（你的），sein（他的，它的），ihr（她的），unser（我们的），euer（你们的，对几个熟人说），ihr（他们的）和 Ihr（您的，永远大写）。中文的“你的”“你们的”“您的”正好对应 dein, euer 和 Ihr（Ihr 也可以对几个人说，即“您几位的”）；ihr 可以是“她的”“他们的”，大写时是礼貌的“您的”。中文里“他的”和“她的”读音一样，德语的 sein 和 ihr 却完全不同，要分清。",
+          "中文的“的”永远不变，德语的物主冠词却要按后面的名词加词尾，和 ein、kein 完全一样：mein Vater, meine Mutter, mein Kind, meine Eltern。阳性第四格加 -en：Ich besuche meinen Vater。euer 加词尾时去掉第二个 e：eure Kinder。中文说“我妈妈”可以不用“的”，德语的物主冠词却不能少，词尾也不能漏：Mutter 是阴性，所以是 meine Mutter，不是 mein Mutter。",
+          "对比例句是阳性名词前的 ihren：Petra liebt ihren Hund。有些学生因为 der Hund 是阳性就选 sein，这是错的。用 ihr 还是 sein，只看物主：狗是佩特拉的，所以用 ihr（她的）。名词只决定词尾：Hund 是阳性，又是动词的宾语，所以 ihr 要加 -en。"
+        ],
+        "examples": [
+          {
+            "id": "a1-possessives-1",
+            "text": "Das ist mein Vater.",
+            "translation": "这是我爸爸。",
+            "focus": "mein",
+            "distractors": [
+              "meine",
+              "meinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-2",
+            "text": "Meine Mutter ist Ärztin.",
+            "translation": "我妈妈是医生。",
+            "focus": "Meine",
+            "distractors": [
+              "Mein",
+              "Meinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-3",
+            "text": "Wo ist dein Handy?",
+            "translation": "你的手机在哪儿？",
+            "focus": "dein",
+            "distractors": [
+              "deine",
+              "deinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-4",
+            "text": "Marko besucht seine Schwester.",
+            "translation": "马尔科去看他姐姐。",
+            "focus": "seine",
+            "distractors": [
+              "sein",
+              "seinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-5",
+            "text": "Wir besuchen unsere Großeltern.",
+            "translation": "我们去看爷爷奶奶。",
+            "focus": "unsere",
+            "distractors": [
+              "unser",
+              "unseren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-6",
+            "text": "Ist das euer Auto?",
+            "translation": "那是你们的车吗？（对几个人说）",
+            "focus": "euer",
+            "distractors": [
+              "eure",
+              "euren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-7",
+            "text": "Ist das Ihr Koffer, Herr Novak?",
+            "translation": "诺瓦克先生，这是您的箱子吗？",
+            "focus": "Ihr",
+            "distractors": [
+              "Ihre",
+              "Ihren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-8",
+            "text": "Petra liebt ihren Hund.",
+            "translation": "佩特拉很爱她的狗。",
+            "focus": "ihren",
+            "distractors": [
+              "ihr",
+              "ihre"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "mein",
+          "dein",
+          "sein",
+          "ihr",
+          "unser",
+          "euer"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "现在时元音变化的动词（fahren: fährt; essen: isst; lesen: liest）",
+      "lesson": {
+        "id": "a1-stem-change",
+        "level": "a1",
+        "title": "现在时元音变化的动词：fährt, isst, liest",
+        "summary": "有些动词在 du 和 er, sie, es 后面要变元音：a → ä（du fährst, er fährt），e → i（du isst, er spricht），e → ie（du liest, er sieht）。其他形式都是规则的。",
+        "pattern": [
+          "a → ä：fahren → du fährst, er fährt（schlafen, tragen）",
+          "e → i：essen → du isst, er isst（sprechen, nehmen, geben）",
+          "e → ie：lesen → du liest, er liest（sehen）"
+        ],
+        "body": [
+          "有些常用动词在现在时里会变元音，但只在 du 和 er, sie, es 后面变。分三组：a 变成 ä（fahren：du fährst, er fährt；还有 schlafen, tragen），e 变成 i（essen：du isst, er isst；sprechen：du sprichst；nehmen：du nimmst, er nimmt），e 变成 ie（lesen：du liest, er liest；sehen：du siehst）。词尾和规则动词一样。",
+          "其他形式都是规则的：ich fahre, wir fahren, ihr fahrt, sie fahren。常见错误是 ich 也变元音：ich fähre 和 ich spriche 是错的，要说 ich fahre 和 ich spreche。essen 和 lesen 的词干以 s 结尾，所以 du 只加 -t：du isst, du liest。nehmen 的拼写也会变（去掉 h，m 双写）：du nimmst, er nimmt。从不定式看不出哪些动词会变，所以要连 er 的形式一起记：fahren, fährt。",
+          "对比例句是 ihr 的形式：Fahrt ihr morgen nach Zagreb? ihr 后面不变元音，所以是 ihr fahrt，不是 ihr fährt。这里很容易出错，因为 ihr 和 er 的词尾都是 -t，但只有 er 带变音：er fährt, ihr fahrt。"
+        ],
+        "examples": [
+          {
+            "id": "a1-stem-change-1",
+            "text": "Er fährt mit dem Bus.",
+            "translation": "他坐公交车去。",
+            "focus": "fährt",
+            "distractors": [
+              "fahrt",
+              "fährst",
+              "fahren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-stem-change-2",
+            "text": "Was isst du heute?",
+            "translation": "你今天吃什么？",
+            "focus": "isst",
+            "distractors": [
+              "esst",
+              "esse",
+              "essen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-stem-change-3",
+            "text": "Anna liest ein Buch.",
+            "translation": "安娜在看书。",
+            "focus": "liest",
+            "distractors": [
+              "lest",
+              "lese",
+              "lesen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-stem-change-4",
+            "text": "Sprichst du Kroatisch?",
+            "translation": "你会说克罗地亚语吗？",
+            "focus": "Sprichst",
+            "distractors": [
+              "Sprechst",
+              "Spricht",
+              "Sprecht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-stem-change-5",
+            "text": "Das Baby schläft noch.",
+            "translation": "宝宝还在睡觉。",
+            "focus": "schläft",
+            "distractors": [
+              "schlaft",
+              "schläfst",
+              "schlafen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-stem-change-6",
+            "text": "Nimmst du den Zug?",
+            "translation": "你坐火车去吗？",
+            "focus": "Nimmst",
+            "distractors": [
+              "Nehmst",
+              "Nimmt",
+              "Nehmt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-stem-change-7",
+            "text": "Fahrt ihr morgen nach Zagreb?",
+            "translation": "你们明天去萨格勒布吗？（对几个人说）",
+            "focus": "Fahrt",
+            "distractors": [
+              "Fährt",
+              "Fährst",
+              "Fahren"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "fahren",
+          "essen",
+          "lesen",
+          "sprechen",
+          "schlafen",
+          "nehmen",
+          "sehen"
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "情态动词 können, müssen, wollen 和框形结构（不定式在句末）",
+      "lesson": {
+        "id": "a1-modal-koennen-muessen",
+        "level": "a1",
+        "title": "情态动词 können, müssen, wollen 和框形结构",
+        "summary": "情态动词带人称词尾，放在第二位，主要动词用不定式放到句末：Ich kann gut schwimmen。两个动词像一个框，把句子的其余部分框在中间（框形结构，Satzklammer）。",
+        "pattern": [
+          "主语 + 情态动词（第二位）+ ... + 不定式（句末）",
+          "können: ich kann, du kannst, er kann, wir können, ihr könnt",
+          "müssen: ich muss, du musst / wollen: ich will, du willst"
+        ],
+        "body": [
+          "情态动词表示能力、必要或意愿：können（能，会），müssen（必须，得），wollen（想，要）。它们在单数里不规则，还会变元音：ich kann, du kannst, er kann；ich muss, du musst, er muss；ich will, du willst, er will。注意 ich 和 er 的形式一样，都没有词尾。复数是规则的：wir können, ihr könnt, sie können；wir müssen, ihr müsst；wir wollen, ihr wollt。können 同时包括中文的“会”和“能”：Ich kann gut schwimmen（我很会游泳），Kannst du heute kommen?（你今天能来吗？）",
+          "关键是语序。带词尾的情态动词在第二位，主要动词用不定式放到句子最后。两个动词组成一个框（框形结构），其他成分都在中间：Ich muss heute lange arbeiten。中文的情态动词和主要动词紧挨着（我今天得工作到很晚），所以中国学生常说 Ich muss arbeiten heute，这是错的：不定式永远在句末。一般疑问句里情态动词在句首（特殊疑问句里在疑问词后面的第二位），不定式仍然在句末：Kannst du heute kommen? 学过英语的同学注意：ich will 的意思是“我想，我要”，不是英语表示将来的 I will。Ich will ein Auto kaufen 是“我想买一辆车”。",
+          "对比例句是 nicht müssen：Morgen muss ich nicht arbeiten。意思是“我明天不用上班”，也就是没有必要。它不表示“不许工作”；禁止要用 nicht dürfen，以后会学。中文“不用”和“不许”分得很清楚，德语也一样：muss nicht 是“不用”，不是“不许”。再看语序：句子以 Morgen 开头，所以情态动词仍在第二位，主语跟在它后面，nicht 放在不定式前面，不定式仍在句末。"
+        ],
+        "examples": [
+          {
+            "id": "a1-modal-koennen-muessen-1",
+            "text": "Ich kann gut schwimmen.",
+            "translation": "我很会游泳。",
+            "focus": "kann",
+            "distractors": [
+              "kannst",
+              "können",
+              "könnt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modal-koennen-muessen-2",
+            "text": "Kannst du heute kommen?",
+            "translation": "你今天能来吗？",
+            "focus": "Kannst",
+            "distractors": [
+              "Kann",
+              "Könnt",
+              "Können"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modal-koennen-muessen-3",
+            "text": "Wir müssen jetzt gehen.",
+            "translation": "我们现在得走了。",
+            "focus": "müssen",
+            "distractors": [
+              "muss",
+              "müsst",
+              "musst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modal-koennen-muessen-4",
+            "text": "Luka will ein Auto kaufen.",
+            "translation": "卢卡想买一辆车。",
+            "focus": "will",
+            "distractors": [
+              "willst",
+              "wollt",
+              "wollen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modal-koennen-muessen-5",
+            "text": "Ihr müsst die Hausaufgaben machen.",
+            "translation": "你们得做作业（对几个人说）。",
+            "focus": "müsst",
+            "distractors": [
+              "müssen",
+              "muss",
+              "musst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modal-koennen-muessen-6",
+            "text": "Am Samstag wollen wir Fußball spielen.",
+            "translation": "星期六我们想踢足球。",
+            "focus": "spielen",
+            "distractors": [
+              "spielt",
+              "spielst",
+              "gespielt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modal-koennen-muessen-7",
+            "text": "Morgen muss ich nicht arbeiten.",
+            "translation": "我明天不用上班。",
+            "focus": "muss",
+            "distractors": [
+              "musst",
+              "müssen",
+              "müsst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "können",
+          "müssen",
+          "wollen"
+        ]
+      }
+    }
+  ]
+}

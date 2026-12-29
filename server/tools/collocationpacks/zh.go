@@ -108,7 +108,7 @@ func readZh(r io.Reader) (*extraction, error) {
 	for _, row := range found {
 		if heads[row.Partner] {
 			ex.add(collocations.Row{Word: row.Partner, Phrase: row.Phrase, Partner: row.Word, Reading: row.Reading,
-				Meaning: row.Meaning}, "under the partner")
+				Meaning: row.Meaning}, underPartner)
 		}
 	}
 	return ex, nil

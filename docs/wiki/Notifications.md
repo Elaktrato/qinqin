@@ -27,6 +27,6 @@ about people and groups are in the bell too.
 
 ## Your data
 
-Your notifications are listed in your personal export (Settings → Account → Your data), with other people by user
+Your notifications are listed in your personal export (Settings → Your data), with other people by user
 name; restoring a backup does not bring them back. Deleting a group removes the notifications about its challenges,
 announcements and shared decks and notes; deleting someone's account removes the ones about them.

@@ -176,7 +176,7 @@
         ],
         "body": [
           "The imperative is the form for instructions, requests, advice and orders. The verb comes first, and the sentence often ends with an exclamation mark. The word bitte (please) makes a request friendlier: Nehmen Sie bitte Platz! (Please take a seat.) English has one imperative form ('Come!'), whoever you are talking to. German has three: one for a single person you call du, one for several people you call du (ihr), and one for the polite Sie.",
-          "For du, take the present-tense form, drop du and drop the ending -st: du kommst becomes Komm!, du machst becomes Mach! Verbs that change e to i or ie keep that change: du liest, Lies!; du nimmst, Nimm!; du isst, Iss! Verbs that change a to ä lose it in the imperative: du fährst, but Fahr! For ihr, the imperative is the same as the present tense, just without ihr: ihr kommt, Kommt! For Sie, take the present-tense form and put Sie after the verb: Kommen Sie! If the stem ends in -t or -d, the du form adds -e: Warte! Arbeite! With separable verbs the prefix goes to the end: Steh auf! The verb sein is irregular: Sei leise!, Seid leise!, Seien Sie leise!",
+          "For du, take the present-tense form, drop du and drop the ending -st (only -t if the stem ends in -s: du liest, Lies!): du kommst becomes Komm!, du machst becomes Mach! Verbs that change e to i or ie keep that change: du liest, Lies!; du nimmst, Nimm!; du isst, Iss! Verbs that change a to ä lose it in the imperative: du fährst, but Fahr! For ihr, the imperative is the same as the present tense, just without ihr: ihr kommt, Kommt! For Sie, take the present-tense form and put Sie after the verb: Kommen Sie! If the stem ends in -t or -d, the du form adds -e: Warte! Arbeite! With separable verbs the prefix goes to the end: Steh auf! The verb sein is irregular: Sei leise!, Seid leise!, Seien Sie leise!",
           "Typical mistakes are Les! instead of Lies!, because the change from e to ie gets lost, and Kommst! instead of Komm!, because the -st ending stays on. In the Sie form, remember that Sie must stay in the sentence. The contrast example is a question: Kommst du heute mit? Here too the verb comes first, but it has the -st ending and the pronoun du, because it is a question, not an imperative."
         ],
         "examples": [
@@ -937,7 +937,7 @@
         ],
         "body": [
           "In conversation you put most verbs in the Perfekt, but sein and haben are an exception: for them, people usually use the Präteritum (simple past), even in speech. Ich war gestern krank sounds more natural than Ich bin gestern krank gewesen, and Wir hatten keine Zeit more natural than Wir haben keine Zeit gehabt. The Perfekt of these verbs exists and is not wrong, but it is less common. Conveniently, war and hatte look and sound much like English 'was' and 'had'.",
-          "The forms are: ich war, du warst, er, sie, es war, wir waren, ihr wart, sie and Sie waren. Ich hatte, du hattest, er, sie, es hatte, wir hatten, ihr hattet, sie and Sie hatten. Note that ich and er share the same form, with no ending (ich war, er war, ich hatte, er hatte). Don't confuse ihr wart with ihr wartet: wartet is a form of the verb warten (to wait).",
+          "The forms are: ich war, du warst, er, sie, es war, wir waren, ihr wart, sie and Sie waren. Ich hatte, du hattest, er, sie, es hatte, wir hatten, ihr hattet, sie and Sie hatten. Note that ich and er share the same form (ich war, er war, ich hatte, er hatte); unlike the present tense, er has no -t. Don't confuse ihr wart with ihr wartet: wartet is a form of the verb warten (to wait).",
           "The Präteritum is a single verb in second position, with no participle at the end: Wo warst du am Wochenende? The contrast example has the present tense with morgen: Morgen habe ich keine Zeit. For the present and the future you keep the present tense (bin, habe); use war and hatte only for the past, often with gestern, letztes Jahr or am Wochenende."
         ],
         "examples": [
@@ -1280,7 +1280,7 @@
         "summary": "German has three sie: sie (she) with a verb ending in -t, and sie (they) and Sie (polite you) with a verb ending in -en. The verb and the capital letter help you tell them apart.",
         "pattern": [
           "sie (she) + verb -t: sie wohnt, sie hat, sie ist",
-          "sie (they) + verb -en: sie wohnen, sie haben, sie sind",
+          "sie (they) + verb -en: sie wohnen, sie haben (but: sie sind)",
           "Sie (you, polite) + verb -en: Sie wohnen, Haben Sie ...?"
         ],
         "body": [
@@ -1325,7 +1325,8 @@
             "focus": "sprechen",
             "distractors": ["spricht", "sprichst", "sprecht"],
             "contrast": false,
-            "kinds": ["similar", "clearly-wrong"]
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
           },
           {
             "id": "a1-sie-sie-sie-5",
@@ -1343,7 +1344,8 @@
             "focus": "kommt",
             "distractors": ["kommen", "kommst", "komme"],
             "contrast": true,
-            "kinds": ["similar", "clearly-wrong"]
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
           }
         ],
         "words": ["sie", "Sie", "ihr"]

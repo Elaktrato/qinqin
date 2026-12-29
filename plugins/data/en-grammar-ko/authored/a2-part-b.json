@@ -1,0 +1,1594 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 11,
+      "label": "부사: quickly, well, hard",
+      "lesson": {
+        "id": "a2-adverbs",
+        "level": "a2",
+        "title": "부사 quickly, well, hard: 어떻게 하는지 말하기",
+        "summary": "부사는 어떤 일을 어떻게 하는지 말해요. 보통 형용사에 -ly를 붙이고(slow, slowly), good은 well이 되며 fast, hard, late는 형태가 그대로예요. 하지만 look, sound, feel, taste, smell, seem 뒤에는 형용사가 와요: You look tired.",
+        "pattern": [
+          "형용사 + -ly: slow → slowly, careful → carefully, easy → easily",
+          "good → well; fast, hard, late는 그대로 (hardly = 거의 ~않다, lately = 최근에)",
+          "look, sound, feel, taste, smell, seem + 형용사: You look tired."
+        ],
+        "body": [
+          "형용사는 명사를 꾸며요: a slow train (느린 기차). 부사는 동사를 꾸며서 누가 어떤 일을 어떻게 하는지 말해요: The train moved slowly (기차가 천천히 움직였어요). 한국어에서 ‘조용하다’가 ‘조용히’, ‘느리다’가 ‘느리게’가 되듯이, 영어의 부사는 보통 형용사에 -ly를 붙여 만들어요: slow, slowly; quick, quickly (빨리); careful, carefully (조심스럽게, 꼼꼼하게); quiet, quietly (조용히). 형용사가 ‘자음 + y’로 끝나면 y를 i로 바꿔요: easy, easily (쉽게, 수월하게); happy, happily (행복하게, 즐겁게). -le로 끝나면 -ly가 돼요: gentle, gently (부드럽게). 흔한 실수는 부사 자리에 형용사를 쓰는 거예요: He drives careful이 아니라 He drives carefully (그는 조심스럽게 운전해요)가 맞아요. 또 한국어는 ‘영어를 아주 잘해요’처럼 부사를 동사 바로 앞에 두지만, 영어에서는 부사가 보통 동사와 목적어 뒤에 와요: She speaks English very well (그녀는 영어를 아주 잘해요). She speaks very well English라고 하지 않아요.",
+          "불규칙한 부사도 있어요. good (좋은, 잘하는)의 부사는 well이에요: She's a good singer, she sings well (그녀는 노래를 잘하는 사람이에요. 노래를 잘 불러요). 구어에서 She sings good이라는 말을 들을 때도 있지만, 여러분이 쓰는 영어에서는 틀린 표현이에요. fast (빠른, 빨리), hard (힘든, 열심히), late (늦은, 늦게)는 부사도 형용사와 형태가 같아요: a fast car (빠른 차), he drives fast (그는 차를 빨리 몰아요); a hard job (힘든 일), she works hard (그녀는 열심히 일해요); a late train (늦은 기차), the train arrived late (기차가 늦게 도착했어요). fastly라는 단어는 없어요. hardly와 lately는 조심하세요. 뜻이 다른 별개의 단어예요. hardly는 ‘거의 ~않다’ (I hardly know him, 나는 그를 거의 몰라요), lately는 ‘최근에, 요즘’ (Have you seen her lately? 요즘 그녀를 봤어요?)이라는 뜻이에요. 그래서 She hardly works는 열심히 일한다는 뜻이 아니라 거의 반대인 ‘그녀는 일을 거의 안 해요’라는 뜻이에요.",
+          "몇몇 동사 뒤에는 부사가 아니라 형용사가 와요. 그 말이 동작이 아니라 주어의 상태를 설명하기 때문이에요. look (~해 보이다), sound (~하게 들리다), feel (~하게 느끼다), taste (~한 맛이 나다), smell (~한 냄새가 나다), seem (~인 것 같다)이 그렇고, be동사 뒤와 같아요. You look tired (피곤해 보여요)라고 하고, You look tiredly라고 하지 않아요. That sounds great (그거 좋네요), This soup tastes good (이 수프 맛있어요), I feel bad about it (그 일은 마음이 안 좋아요). ‘피곤해 보여요’를 옮기면서 You look like tired라고 하는 실수도 흔한데, look like 뒤에는 명사가 와요 (You look like your dad, 아빠를 닮았네요). 헷갈리면 이렇게 생각해 보세요: 사람이나 사물이 어떤 상태인지 말하면 형용사, 어떤 일을 어떻게 하는지 말하면 부사예요. 비교해 보세요: She looked angry (그녀는 화가 나 보였어요)와 She looked at me angrily (그녀는 화난 얼굴로 나를 쳐다봤어요). 참고로 I'm well (잘 지내요)은 건강을 말하며, 이때 well은 형용사예요."
+        ],
+        "words": [
+          "slowly",
+          "well",
+          "hard",
+          "carefully",
+          "easily",
+          "hardly",
+          "lately",
+          "look",
+          "taste"
+        ],
+        "examples": [
+          {
+            "id": "a2-adverbs-1",
+            "text": "Could you speak more slowly, please?",
+            "translation": "좀 더 천천히 말씀해 주시겠어요?",
+            "focus": "slowly",
+            "distractors": [
+              "slow",
+              "slowlier",
+              "slowed"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-2",
+            "text": "She sings really well.",
+            "translation": "그녀는 노래를 정말 잘 불러요.",
+            "focus": "well",
+            "distractors": [
+              "good",
+              "goodly",
+              "nice"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-3",
+            "text": "He works hard and he never complains.",
+            "translation": "그는 열심히 일하고 절대 불평하지 않아요.",
+            "focus": "hard",
+            "distractors": [
+              "hardly",
+              "heavy"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-4",
+            "text": "You look tired. Did you sleep badly?",
+            "translation": "피곤해 보여요. 잠을 잘 못 잤어요?",
+            "focus": "tired",
+            "distractors": [
+              "tiredly",
+              "tiring"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-5",
+            "text": "Please drive carefully. The roads are icy.",
+            "translation": "운전 조심하세요. 길이 얼어서 미끄러워요.",
+            "focus": "carefully",
+            "distractors": [
+              "careful",
+              "carefuly",
+              "care"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-6",
+            "text": "The soup tastes good.",
+            "translation": "수프가 맛있어요.",
+            "focus": "good",
+            "distractors": [
+              "well",
+              "goodly"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-7",
+            "text": "I haven't seen Tom lately. Is he all right?",
+            "translation": "요즘 톰을 못 봤어요. 톰은 괜찮아요?",
+            "focus": "lately",
+            "distractors": [
+              "late",
+              "latest"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adverbs-8",
+            "text": "She answered all the questions easily.",
+            "translation": "그녀는 모든 질문에 쉽게 대답했어요.",
+            "focus": "easily",
+            "distractors": [
+              "easy",
+              "easyly"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "must, have to, don't have to",
+      "lesson": {
+        "id": "a2-must-have-to",
+        "level": "a2",
+        "title": "must, have to, don't have to: ‘해야 한다’와 ‘안 해도 된다’",
+        "summary": "must와 have to는 둘 다 ‘~해야 한다’예요. 스스로 필요하다고 생각할 때는 must, 규칙이나 밖에서 오는 의무에는 have to를 써요. mustn't는 ‘~하면 안 된다’이고, ‘안 해도 된다’는 don't have to나 needn't예요. 과거는 had to, 미래는 will have to예요.",
+        "pattern": [
+          "must / have to + 동사원형: I must go. I have to work on Saturdays.",
+          "과거: had to; 미래: will have to",
+          "mustn't = ~하면 안 된다; don't have to, don't need to, needn't = 안 해도 된다"
+        ],
+        "body": [
+          "must와 have to는 의무, 즉 ‘~해야 한다’를 나타내요. 둘 다 뒤에 동사원형이 오는데, must 뒤에는 to를 쓰지 않아요: I must go (가야 해요), I have to go. must는 조동사라서 3인칭 단수에도 -s가 붙지 않고 (she must이고, she musts가 아니에요), 의문문과 부정문을 do 없이 만들어요. have to는 일반동사처럼 써요: she has to, does she have to?, she doesn't have to. 한국어는 둘 다 ‘-아야/어야 하다’로 말하지만, 영국 영어에서는 작은 차이가 있는 경우가 많아요. must는 자기 스스로 중요하다고 생각할 때 써요: I must call my mum, it's her birthday (엄마한테 전화해야 해요, 생신이거든요); You must try this cake (이 케이크 꼭 먹어 봐요). have to는 규칙, 법, 상사처럼 의무가 밖에서 올 때 써요: I have to wear a uniform at work (직장에서 유니폼을 입어야 해요); You have to show your passport (여권을 보여 줘야 해요). 하지만 글로 쓴 규칙에는 must도 써요: Passengers must wear seat belts (승객은 안전벨트를 매야 합니다). 대화에서는 have to가 훨씬 자주 들리고, have got to도 많이 써요: I've got to go (이제 가 봐야 해요).",
+          "must에는 과거형도 미래형도 없어요. 과거에는 had to를 써요: I had to wait for an hour (한 시간 동안 기다려야 했어요). I musted라고 하지 않아요. 미래에는 will have to를 써요: You'll have to book a table (테이블을 예약해야 할 거예요). 다른 동사 뒤에서도 have to가 필요해요: I don't want to have to ask again (또 물어봐야 하는 건 싫어요).",
+          "가장 조심할 것은 부정이에요. mustn't (must not)는 ‘안 해도 된다’가 아니라 ‘~하면 안 된다’, 즉 금지예요: You mustn't smoke here (여기서 담배를 피우면 안 돼요); You mustn't tell anyone (아무에게도 말하면 안 돼요). 한국어의 ‘안 해도 돼요’는 영어로 don't have to예요: You don't have to come (안 와도 돼요. 꼭 올 필요는 없지만 와도 괜찮아요). You mustn't come이라고 하면 상대에게 오지 말라고 금지하는 말이 돼요. 한국어도 ‘-면 안 돼요’와 ‘안 -아도 돼요’를 분명히 구별하니까 이렇게 짝지어 외우세요: mustn't = ‘-면 안 돼요’, don't have to = ‘안 -아도 돼요’. ‘안 해도 됐어요’처럼 과거를 말할 때는 didn't have to를 써요: We didn't have to pay (돈을 안 내도 됐어요).",
+          "need to (~할 필요가 있다, ~해야 한다)는 have to처럼 일반동사이고, 무언가가 필요하다는 뜻이에요: I need to buy some milk (우유를 사야 해요). 부정형 don't need to는 don't have to와 뜻이 같아요: You don't need to bring anything (아무것도 안 가져와도 돼요). 영국 영어에서는 같은 뜻으로 needn't + 동사원형 (to 없이)도 써요: You needn't worry (걱정 안 해도 돼요). needn't는 조금 격식 있게 들리지만 자주 들을 수 있어요. 미국 영어에서는 드물게 써요."
+        ],
+        "words": [
+          "must",
+          "have",
+          "need"
+        ],
+        "examples": [
+          {
+            "id": "a2-must-have-to-1",
+            "text": "You mustn't park here. It's for ambulances only.",
+            "translation": "여기에 주차하면 안 돼요. 구급차 전용이에요.",
+            "focus": "mustn't",
+            "distractors": [
+              "don't have to",
+              "needn't",
+              "don't need to"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-2",
+            "text": "It's Sunday tomorrow, so I don't have to get up early.",
+            "translation": "내일은 일요일이라서 일찍 안 일어나도 돼요.",
+            "focus": "don't have to",
+            "distractors": [
+              "mustn't",
+              "haven't to",
+              "don't must"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-3",
+            "text": "Last night I had to take a taxi home.",
+            "translation": "어젯밤에 택시를 타고 집에 가야 했어요.",
+            "focus": "had to",
+            "distractors": [
+              "must",
+              "musted",
+              "have to"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-4",
+            "text": "At this school, students have to wear a uniform.",
+            "translation": "이 학교에서는 학생들이 교복을 입어야 해요.",
+            "focus": "have to",
+            "distractors": [
+              "has to",
+              "must to",
+              "have"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-5",
+            "text": "She has to work on Saturdays.",
+            "translation": "그녀는 토요일마다 일해야 해요.",
+            "focus": "has to",
+            "distractors": [
+              "have to",
+              "must to",
+              "musts"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-6",
+            "text": "The bank is closed now, so you will have to come back tomorrow.",
+            "translation": "은행이 지금 문을 닫았으니 내일 다시 와야 할 거예요.",
+            "focus": "will have to",
+            "distractors": [
+              "will must",
+              "must have to",
+              "musted"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-7",
+            "text": "You needn't bring anything. We've got plenty of food.",
+            "translation": "아무것도 안 가져와도 돼요. 음식은 넉넉해요.",
+            "focus": "needn't",
+            "distractors": [
+              "mustn't",
+              "needn't to",
+              "don't need"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-must-have-to-8",
+            "text": "I must call my sister. It's her birthday today.",
+            "translation": "여동생한테 전화해야 해요. 오늘이 생일이거든요.",
+            "focus": "must",
+            "distractors": [
+              "must to",
+              "musts",
+              "mustn't"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "should: 조언",
+      "lesson": {
+        "id": "a2-should",
+        "level": "a2",
+        "title": "should: 조언하기 (You should see a doctor)",
+        "summary": "should, shouldn't + 동사원형으로 조언하고 무엇이 옳은지 말해요: You should see a doctor. 조언을 구할 때는 What should I do?라고 해요. ought to도 뜻은 같지만 더 격식 있어요. I think you shouldn't보다 I don't think you should가 더 자연스러워요.",
+        "pattern": [
+          "should / shouldn't + 동사원형: You should rest. You shouldn't work so hard.",
+          "의문문: Should I...? What should I do?",
+          "I don't think you should go. (I think you shouldn't go보다 자연스러움)"
+        ],
+        "body": [
+          "should는 한국어의 ‘~하는 게 좋겠다, ~해야 한다’에 해당해요: You should see a doctor (병원에 가 보는 게 좋겠어요). should로 조언을 하거나 무엇이 옳고 합리적인지 말해요: We should leave now, it's getting late (이제 가야겠어요, 시간이 늦었어요); People should be kind to animals (사람들은 동물에게 잘해 줘야 해요). should는 조동사라서 모든 인칭에서 형태가 같고 (he should이고, he shoulds가 아니에요), 뒤에는 to 없는 동사원형이 와요: You should go이고, You should to go가 아니에요. 부정형은 shouldn't (should not)예요: You shouldn't drink so much coffee (커피를 그렇게 많이 마시지 않는 게 좋겠어요). should는 must보다 약해요. must는 꼭 필요하다는 뜻이고, should는 그렇게 하면 좋겠다는 뜻일 뿐이에요. 한국어에서는 조언할 때도 ‘-아야 해요’를 자주 쓰지만, 영어로 조언할 때는 보통 should가 알맞아요.",
+          "조언을 구할 때는 should를 주어 앞에 두고, do는 쓰지 않아요: Should I call him? (그에게 전화해야 할까요?), What should I do? (어떻게 해야 할까요?), Where should we park? (어디에 주차해야 할까요?). 조심하세요. 한국어의 ‘-(으)ㄹ까요?’는 조언을 구할 때도, 무언가를 해 주겠다고 제안할 때도 써요. ‘전화해 볼까요?’처럼 조언을 구하면 should이지만, ‘창문 열어 드릴까요?’처럼 제안하면 영국 영어에서는 보통 Shall I open the window?라고 해요 (제안하기에서 배워요).",
+          "ought to (~해야 한다)는 should와 뜻이 같지만 조금 더 격식 있게 들리고 덜 쓰여요: You ought to apologise (사과하는 게 좋겠어요). 여기서는 to가 있어요: ought to go이고, ought go가 아니에요. 부정형 oughtn't to는 거의 들을 수 없으니 shouldn't를 쓰세요. 영어에서는 조언을 I think (내 생각에는)로 부드럽게 하는 경우가 많아요: I think you should take a break (좀 쉬는 게 좋을 것 같아요). 그런데 ‘하지 않는 게 좋겠다’는 조언에서는 should가 아니라 I think를 부정해요: I don't think you should drive (운전하지 않는 게 좋을 것 같아요). 한국어는 ‘안 하는 게 좋을 것 같아요’처럼 뒤의 동사를 부정해서 I think you shouldn't drive라고 옮기기 쉬운데, 틀린 건 아니지만 덜 자연스러워요. 마찬가지로 I don't think it will rain (비가 안 올 것 같아요)이라고 해요."
+        ],
+        "words": [
+          "should",
+          "advice",
+          "think"
+        ],
+        "examples": [
+          {
+            "id": "a2-should-1",
+            "text": "You've got a bad cough. You should see a doctor.",
+            "translation": "기침이 심하네요. 병원에 가 보는 게 좋겠어요.",
+            "focus": "should",
+            "distractors": [
+              "should to",
+              "shoulds",
+              "must to"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-should-2",
+            "text": "You shouldn't eat so many sweets.",
+            "translation": "단것을 그렇게 많이 먹지 않는 게 좋겠어요.",
+            "focus": "shouldn't",
+            "distractors": [
+              "don't should",
+              "shouldn't to",
+              "not should"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-should-3",
+            "text": "I've lost my passport. What should I do?",
+            "translation": "여권을 잃어버렸어요. 어떻게 해야 할까요?",
+            "focus": "should I",
+            "distractors": [
+              "I should",
+              "do I should",
+              "should I to"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-should-4",
+            "text": "You ought to apologise to her.",
+            "translation": "그녀에게 사과하는 게 좋겠어요.",
+            "focus": "ought to",
+            "distractors": [
+              "ought",
+              "should to",
+              "must to"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-should-5",
+            "text": "I don't think you should go out in this weather.",
+            "translation": "이런 날씨에는 밖에 나가지 않는 게 좋을 것 같아요.",
+            "focus": "don't think",
+            "distractors": [
+              "not think",
+              "think not",
+              "doesn't think"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-should-6",
+            "text": "Should we take an umbrella?",
+            "translation": "우산을 가져가야 할까요?",
+            "focus": "Should",
+            "distractors": [
+              "Shoulds",
+              "Ought to",
+              "Does"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-should-7",
+            "text": "It's a great film. You should watch it.",
+            "translation": "정말 멋진 영화예요. 한번 보세요.",
+            "focus": "should",
+            "distractors": [
+              "should to",
+              "ought",
+              "shoulds"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "공손하게 부탁하기: could, may, would",
+      "lesson": {
+        "id": "a2-requests",
+        "level": "a2",
+        "title": "공손하게 부탁하기: Could you...?, May I...?, Would you mind...?",
+        "summary": "Could you...?로 부탁하면 Can you...?보다 공손해요. 허락을 구할 때는 Can I, Could I, 격식 있게는 May I...?를 써요. Would you mind + -ing는 아주 공손하고, 대답 Not at all은 ‘그럼요, 괜찮아요’라는 뜻이에요.",
+        "pattern": [
+          "부탁: Can you / Could you / Would you + 동사원형...?",
+          "허락: Can I / Could I / May I + 동사원형...?",
+          "Would you mind + -ing...? 대답: No, not at all. (= 그럼요, 괜찮아요)"
+        ],
+        "body": [
+          "영어에서는 직접적인 부탁이 쉽게 무례하게 들려서, 거의 항상 의문문으로 돌려 말해요. Can you...? (~해 줄 수 있어?)는 친구끼리는 괜찮아요: Can you pass the salt? (소금 좀 건네줄래?). Could you...? (~해 주실 수 있을까요?)는 더 공손해요: Could you help me with this bag? (이 가방 드는 것 좀 도와주시겠어요?). Would you...? (~해 주시겠어요?)도 비슷하게 공손해요: Would you close the door, please? (문 좀 닫아 주시겠어요?). can, could, would 뒤에는 to 없는 동사원형이 와요. please (부디, 좀)는 거의 항상 붙이고, 문장 끝이나 주어 뒤에 둬요: Could you please wait here? 한국어는 ‘계산서 주세요’처럼 ‘-세요’만 붙여도 충분히 공손하지만, 이것을 그대로 Give me the bill, please라고 옮기면 영어에서는 명령처럼 너무 직접적으로 들릴 때가 많아요. 영국 사람들은 Could I have the bill, please? (계산서 좀 주시겠어요?)라고 해요.",
+          "허락을 구할 때는 I를 주어로 물어요: Can I open the window? (창문 열어도 돼요?), Could I use your phone? (전화 좀 써도 될까요?), May I come in? (들어가도 될까요?). may는 격식 있고 공손해서 낯선 사람에게, 가게나 학교에서 자주 들어요. 친구끼리는 can이면 충분해요. 주의하세요: May you...?라는 말은 없어요. 허락을 구하는 의문문에서 may는 I나 we와만 써요. Could I...?에는 Yes, of course (네, 물론이죠)나 Sure라고 대답하고, Yes, you could라고 하지 않아요. 여기서 could는 공손하게 묻는 말일 뿐, 과거가 아니에요.",
+          "Would you mind + -ing (직역하면 ‘~하는 게 싫으세요?’)는 아주 공손한 부탁이에요: Would you mind opening the window? (창문 좀 열어 주시겠어요?). mind 뒤에는 항상 -ing형이 오고 to는 오지 않아요: Would you mind waiting a moment?이고, Would you mind to wait가 아니에요. 대답에 조심하세요. mind는 ‘싫어하다, 꺼리다’라는 뜻이에요. 그래서 기꺼이 도와줄 때는 No, not at all (아니요, 전혀요. 즉 그럼요)이나 Of course not (물론 괜찮아요)이라고 해요. 한국어로도 ‘싫으세요?’라는 질문에 ‘아니요, 괜찮아요’라고 하면 승낙이 되는 것과 같아요. Yes라고 하면 ‘네, 싫어요’라는 뜻이 되어 거절이에요. 더 조심스러운 말로 I was wondering if you could... (혹시 ~해 줄 수 있을까 해서요)가 있어요: I was wondering if you could lend me your car. 이 표현은 일단 알아듣기만 하면 돼요. 영국 사람들은 좀 더 큰 부탁을 할 때 이 표현을 자주 써요."
+        ],
+        "words": [
+          "could",
+          "may",
+          "would",
+          "mind",
+          "please",
+          "wonder"
+        ],
+        "examples": [
+          {
+            "id": "a2-requests-1",
+            "text": "Could you tell me the way to the station, please?",
+            "translation": "역으로 가는 길 좀 알려 주시겠어요?",
+            "focus": "Could",
+            "distractors": [
+              "May",
+              "Shall"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-requests-2",
+            "text": "May I use your bathroom, please?",
+            "translation": "화장실 좀 써도 될까요?",
+            "focus": "May",
+            "distractors": [
+              "Would",
+              "Will"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-requests-3",
+            "text": "Would you mind opening the window?",
+            "translation": "괜찮으시면 창문 좀 열어 주시겠어요?",
+            "focus": "opening",
+            "distractors": [
+              "to open",
+              "open",
+              "opened"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-requests-4",
+            "text": "– Would you mind closing the door? – Not at all, I'll do it now.",
+            "translation": "“괜찮으면 문 좀 닫아 줄래요?” “그럼요, 지금 닫을게요.”",
+            "focus": "Not at all",
+            "distractors": [
+              "Yes, I mind",
+              "Yes, a lot",
+              "Yes, please"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-requests-5",
+            "text": "Could I have the bill, please?",
+            "translation": "계산서 좀 주시겠어요?",
+            "focus": "have",
+            "distractors": [
+              "to have",
+              "having",
+              "had"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-requests-6",
+            "text": "Would you help me carry these boxes?",
+            "translation": "이 상자들 옮기는 것 좀 도와줄래요?",
+            "focus": "help",
+            "distractors": [
+              "to help",
+              "helping",
+              "helped"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-requests-7",
+            "text": "I was wondering if you could lend me twenty pounds.",
+            "translation": "혹시 20파운드만 빌려줄 수 있을까 해서요.",
+            "focus": "if",
+            "distractors": [
+              "that",
+              "what",
+              "because"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "목적어 두 개: give me the book, give it to me",
+      "lesson": {
+        "id": "a2-two-objects",
+        "level": "a2",
+        "title": "목적어 두 개: give me the book, give it to me",
+        "summary": "give, send, show, tell, buy, bring, lend 같은 동사는 목적어가 두 개일 때가 많아요: She gave me a present 또는 She gave a present to me. 물건이 대명사이면 give it to me라고 해요. explain, describe, say는 사람 앞에 항상 to가 필요해요: Explain it to me.",
+        "pattern": [
+          "동사 + 사람 + 물건: She gave me a present.",
+          "동사 + 물건 + to / for + 사람: She gave a present to me. Give it to me.",
+          "explain, describe, say + 물건 + to + 사람: Explain it to me. (Explain me는 틀림)"
+        ],
+        "body": [
+          "어떤 동사는 목적어가 두 개예요. 무언가를 받는 사람 (간접목적어)과 물건 (직접목적어)이에요. 한국어는 ‘나에게 선물을 줬어요’처럼 조사 ‘에게’와 ‘을/를’로 역할을 보여 주지만, 영어에는 조사가 없어서 순서나 to가 누가 받는지 보여 줘요. 순서는 두 가지예요. 사람을 먼저 전치사 없이 쓰거나: She gave me a present (그녀가 나에게 선물을 줬어요). 물건을 먼저 쓰고 사람 앞에 to를 붙여요: She gave a present to me. give (주다), send (보내다), show (보여 주다), tell (말해 주다), bring (가져다주다), lend (빌려주다), pay (돈을 내다), offer (권하다, 제안하다), write (쓰다)가 이렇게 쓰여요: Can you lend me your pen? 또는 Can you lend your pen to me? (펜 좀 빌려줄래요?). buy (사다), get (구해 주다), make (만들다), cook (요리하다)은 to 대신 for를 써요: He bought me a coffee 또는 He bought a coffee for me (그가 나에게 커피를 사 줬어요). 두 번째 순서는 주로 사람을 강조하거나 사람 부분이 길 때 써요: I sent the photos to everyone in the family (사진을 가족 모두에게 보냈어요).",
+          "물건이 it이나 them 같은 대명사이면, 영국 표준 영어에서는 대명사를 동사 바로 뒤에 두고 사람은 to와 함께 뒤에 써요 (buy, get, make, cook은 for: Buy it for me): Give it to me (그거 나한테 줘요), I'll send them to you tomorrow (내일 그거 보내 줄게요). 영국 일부 지역에서는 Give me it이라고도 하지만, 표준 영어와 시험에서는 give it to me라고 하세요. 비교해 보세요: Can you give me the keys? (열쇠 좀 줄래요?), 하지만 Can you give them to me? (그거 좀 줄래요?). 한국어의 ‘빌리다’와 ‘빌려주다’처럼 영어도 방향에 따라 단어가 달라요: lend는 남에게 빌려주는 것 (Can you lend me your umbrella? 우산 좀 빌려줄래요?), borrow는 남에게서 빌리는 것 (Can I borrow your umbrella? 우산 좀 빌려도 될까요?)이에요.",
+          "어떤 동사는 to를 쓰는 순서만 가능해요. 한국어로는 ‘나에게 설명해 주다’처럼 ‘주다’와 똑같이 말하지만 영어는 달라요: explain (설명하다), describe (묘사하다), say (말하다), suggest (제안하다). Can you explain the rule to me? (그 규칙 좀 설명해 줄래요?)이고, Can you explain me the rule가 아니에요. Explain it to me이고, Explain me it이 아니에요. 아주 흔한 실수예요. tell과 say의 차이도 중요해요. 한국어로는 둘 다 ‘말하다’예요. tell은 사람을 바로 목적어로 써요: She told me the news (그녀가 나에게 그 소식을 알려 줬어요), Tell me your name (이름을 말해 줘요). say는 말한 내용을 목적어로 쓰고, 사람은 필요하면 to와 함께 써요: She said hello to me (그녀가 나에게 인사했어요), What did he say? (그가 뭐라고 했어요?). 그러니까 She said me가 아니라 She told me 또는 She said to me라고 해요."
+        ],
+        "words": [
+          "give",
+          "send",
+          "show",
+          "tell",
+          "lend",
+          "explain",
+          "describe",
+          "say"
+        ],
+        "examples": [
+          {
+            "id": "a2-two-objects-1",
+            "text": "My grandmother gave me a lovely scarf for my birthday.",
+            "translation": "할머니가 생일 선물로 예쁜 스카프를 주셨어요.",
+            "focus": "me",
+            "distractors": [
+              "to me",
+              "for me",
+              "I"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-2",
+            "text": "Those are my keys. Can you give them to me, please?",
+            "translation": "그거 제 열쇠예요. 저한테 좀 줄래요?",
+            "focus": "them to me",
+            "distractors": [
+              "to me them",
+              "they to me",
+              "them at me"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-3",
+            "text": "Could you explain this word to me?",
+            "translation": "이 단어 좀 설명해 줄 수 있어요?",
+            "focus": "to me",
+            "distractors": [
+              "me",
+              "at me",
+              "with me"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-4",
+            "text": "She told me a funny story about her dog.",
+            "translation": "그녀는 자기 개에 대한 재미있는 이야기를 해 줬어요.",
+            "focus": "told",
+            "distractors": [
+              "said",
+              "explained",
+              "described"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-5",
+            "text": "He said goodbye to everyone and left.",
+            "translation": "그는 모두에게 작별 인사를 하고 떠났어요.",
+            "focus": "said",
+            "distractors": [
+              "told",
+              "spoke",
+              "talked"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-6",
+            "text": "I'll send you the photos tonight.",
+            "translation": "오늘 밤에 사진 보내 줄게요.",
+            "focus": "you",
+            "distractors": [
+              "to you",
+              "for you",
+              "your"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-7",
+            "text": "Dad bought a new bike for my brother.",
+            "translation": "아빠가 남동생에게 새 자전거를 사 주셨어요.",
+            "focus": "for",
+            "distractors": [
+              "to",
+              "at"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-two-objects-8",
+            "text": "Can you lend me your umbrella?",
+            "translation": "우산 좀 빌려줄래요?",
+            "focus": "lend",
+            "distractors": [
+              "borrow",
+              "explain",
+              "describe"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "-ing나 to가 오는 동사: enjoy doing, want to do",
+      "lesson": {
+        "id": "a2-ing-or-to",
+        "level": "a2",
+        "title": "-ing나 to가 오는 동사: enjoy doing, want to do",
+        "summary": "어떤 동사 뒤에는 -ing형 (enjoy, finish, mind, stop, suggest, avoid, keep), 다른 동사 뒤에는 to + 동사원형 (want, decide, hope, plan, need, learn, agree, promise, refuse)이 와요. like와 love는 둘 다 써요. 목적을 말할 때는 to, 전치사 뒤에는 -ing예요.",
+        "pattern": [
+          "enjoy, finish, mind, stop, suggest, avoid, keep + -ing: I enjoy cooking.",
+          "want, decide, hope, plan, need, learn, agree, promise, refuse + to: I want to go.",
+          "목적: to (I came to learn); 전치사 뒤: -ing (interested in learning)"
+        ],
+        "body": [
+          "동사 뒤에 두 번째 동사가 올 때, 첫 번째 동사가 두 번째 동사의 형태를 정해요. 한국어는 ‘요리하는 것을 좋아해요, 가기로 했어요’처럼 어미를 바꿔 말하지만, 영어는 동사에 따라 to + 동사원형 (to부정사)이 오기도 하고 -ing형 (동명사)이 오기도 해요. 이건 동사와 함께 외우는 게 가장 좋아요. -ing가 오는 동사는 enjoy (즐기다), finish (끝내다), mind (꺼리다), stop (그만두다), suggest (제안하다), avoid (피하다), keep (계속하다, 자꾸 하다)이에요: I enjoy cooking (요리하는 걸 좋아해요), Have you finished eating? (다 먹었어요?), He keeps calling me (그가 자꾸 전화해요), She suggested going by train (그녀는 기차로 가자고 했어요). 흔한 실수는 I enjoy to cook, She suggested to go예요. stop + to는 뜻이 달라요. 무언가를 하려고 멈춘다는 뜻이에요: We stopped to buy petrol (기름을 넣으려고 차를 세웠어요).",
+          "to + 동사원형이 오는 동사는 want (원하다), decide (결정하다), hope (바라다), plan (계획하다), need (~해야 하다, 필요하다), learn (배우다), agree (하기로 동의하다), promise (약속하다), refuse (거부하다)예요: We decided to stay at home (우리는 집에 있기로 했어요), I'm learning to drive (운전을 배우고 있어요), He refused to pay (그는 돈을 내지 않겠다고 했어요), She promised to call (그녀는 전화하겠다고 약속했어요). like (좋아하다)와 love (아주 좋아하다)는 영국 영어에서 두 형태를 다 쓰고, 뜻 차이도 거의 없어요: I like swimming과 I like to swim은 둘 다 ‘수영하는 걸 좋아해요’예요. 하지만 would like (~하고 싶다) 뒤에는 항상 to가 와요: I'd like to book a table (테이블을 예약하고 싶어요).",
+          "규칙이 두 개 더 있어요. 무엇을 하려고 어떤 일을 하는지, 즉 목적을 말할 때는 to만 쓰면 돼요. 한국어의 ‘-(으)러, -기 위해서’에 해당해요: I came to London to learn English (영어를 배우러 런던에 왔어요). ‘위해서’를 for로 옮겨서 for to learn이나 for learning이라고 하면 틀려요. 목적을 말하는 for는 명사 앞에만 써요: I came here for a holiday (휴가차 여기 왔어요). in, at, of, about, for, without, before, after 같은 전치사 뒤에는 항상 -ing형이 와요: I'm interested in learning Spanish (스페인어를 배우는 데 관심이 있어요), She's good at drawing (그녀는 그림을 잘 그려요), Thanks for helping (도와줘서 고마워요), He left without saying goodbye (그는 인사도 없이 가 버렸어요)."
+        ],
+        "words": [
+          "enjoy",
+          "finish",
+          "avoid",
+          "keep",
+          "suggest",
+          "want",
+          "decide",
+          "hope",
+          "promise",
+          "refuse"
+        ],
+        "examples": [
+          {
+            "id": "a2-ing-or-to-1",
+            "text": "I really enjoy walking in the countryside.",
+            "translation": "시골길을 걷는 걸 정말 좋아해요.",
+            "focus": "walking",
+            "distractors": [
+              "to walk",
+              "walk",
+              "walked"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-2",
+            "text": "We've decided to sell our car.",
+            "translation": "우리는 차를 팔기로 했어요.",
+            "focus": "to sell",
+            "distractors": [
+              "selling",
+              "sell",
+              "for selling"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-3",
+            "text": "Have you finished cleaning the kitchen?",
+            "translation": "부엌 청소 다 했어요?",
+            "focus": "cleaning",
+            "distractors": [
+              "to clean",
+              "clean",
+              "cleaned"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-4",
+            "text": "I came to Britain to improve my English.",
+            "translation": "영어 실력을 늘리려고 영국에 왔어요.",
+            "focus": "to improve",
+            "distractors": [
+              "for improve",
+              "for to improve",
+              "for improving"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-5",
+            "text": "She's interested in learning Japanese.",
+            "translation": "그녀는 일본어를 배우는 데 관심이 있어요.",
+            "focus": "learning",
+            "distractors": [
+              "to learn",
+              "learn",
+              "learned"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-6",
+            "text": "He promised to phone me after the meeting.",
+            "translation": "그는 회의가 끝나면 나에게 전화하겠다고 약속했어요.",
+            "focus": "to phone",
+            "distractors": [
+              "phoning",
+              "phone",
+              "for phoning"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-7",
+            "text": "She keeps forgetting her keys.",
+            "translation": "그녀는 자꾸 열쇠를 잊어버려요.",
+            "focus": "forgetting",
+            "distractors": [
+              "to forget",
+              "forget",
+              "forgot"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ing-or-to-8",
+            "text": "Try to avoid driving in the rush hour.",
+            "translation": "출퇴근 시간에는 운전을 피하도록 해 보세요.",
+            "focus": "driving",
+            "distractors": [
+              "to drive",
+              "drive",
+              "drove"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "something, anybody, nobody",
+      "lesson": {
+        "id": "a2-somebody-nobody",
+        "level": "a2",
+        "title": "something, anybody, nobody: some-, any-, no-, every-로 만드는 말",
+        "summary": "some-, any-, no-, every-는 -body나 -one (사람), -thing (물건), -where (장소)와 합쳐져요. 영어 문장에는 부정이 하나뿐이에요: I didn't see anybody 또는 I saw nobody. everybody 뒤의 동사는 단수이고, 형용사는 뒤에 와요: something nice.",
+        "pattern": [
+          "some- / any- / no- / every- + body, one, thing, where",
+          "I didn't see anybody. = I saw nobody. (I didn't see nobody는 틀림)",
+          "Everybody is here. Something nice."
+        ],
+        "body": [
+          "이 단어들은 두 부분으로 되어 있어요. 앞부분은 some (어떤), any (의문문과 부정문에서 ‘아무, 누구든’), no (아무 ~도 없는), every (모든)이고, 뒷부분은 사람이면 -body나 -one, 물건이면 -thing, 장소이면 -where예요. somebody와 someone은 둘 다 ‘누군가’, anything은 ‘뭔가, 무엇이든’이고 not 뒤에서는 ‘아무것도’, nowhere는 ‘아무 데도’, everything은 ‘모든 것’, everywhere는 ‘모든 곳, 어디나’예요. -body와 -one은 뜻이 같아요. some과 any처럼, 보통의 긍정문에는 some-을 쓰고 (There's somebody at the door, 문 앞에 누가 왔어요), 의문문과 not 뒤에는 any-를 써요 (Is anybody there? 거기 누구 있어요?; I can't find my glasses anywhere, 안경을 아무 데서도 못 찾겠어요). 권하거나 부탁할 때는 보통 some-을 써요: Would you like something to drink? (뭐 좀 마실래요?).",
+          "영어 문장에는 부정이 하나만 있어요. 동사를 not으로 부정하고 any-를 쓰거나: I didn't see anybody (아무도 못 봤어요). 동사는 긍정으로 두고 no-를 써요: I saw nobody. 둘 다 뜻이 같고, 대화에서는 not과 any-를 쓰는 쪽이 더 흔해요. I didn't see nobody는 노래나 사투리에서 들리더라도 틀린 말이에요. 한국어는 ‘아무도 못 봤어요’처럼 ‘아무도’와 ‘못, 안’을 함께 쓰기 때문에, 그대로 옮기면 부정이 두 번 들어가기 쉬워요. nobody는 그 자체로 이미 부정이니까 not을 또 쓰지 않아요. 그리고 부정되는 말이 문장 맨 앞의 주어이면 항상 no-를 써요: Nobody called (아무도 전화 안 했어요)이고, Anybody didn't call이 아니에요.",
+          "everybody와 everyone (모든 사람, 다들)은 여러 사람을 가리키지만 동사는 단수를 써요: Everybody is here (다들 왔어요), Everyone knows that (그건 누구나 알아요). Everybody are here가 아니에요. somebody, nobody, everything도 마찬가지예요: Everything is ready (다 준비됐어요), Nobody likes him (아무도 그를 좋아하지 않아요). 형용사는 이 단어들 앞이 아니라 뒤에 와요: something nice (좋은 것), somewhere warm (따뜻한 곳), nothing new (새로운 건 아무것도 없음). 한국어는 ‘따뜻한 곳’처럼 꾸미는 말이 앞에 오니까 순서를 반대로 생각해야 해요. else (그 밖의, 다른)도 뒤에 와요: somebody else (다른 사람), nothing else (그 밖에는 아무것도)."
+        ],
+        "words": [
+          "something",
+          "anybody",
+          "nobody",
+          "everybody",
+          "somewhere",
+          "everywhere",
+          "nothing",
+          "anything"
+        ],
+        "examples": [
+          {
+            "id": "a2-somebody-nobody-1",
+            "text": "I knocked, but nobody opened the door.",
+            "translation": "문을 두드렸는데 아무도 문을 안 열어 줬어요.",
+            "focus": "nobody",
+            "distractors": [
+              "anybody",
+              "not anybody"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-somebody-nobody-2",
+            "text": "I didn't see anybody at the party.",
+            "translation": "파티에서 아무도 못 봤어요.",
+            "focus": "anybody",
+            "distractors": [
+              "nobody",
+              "no one"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-somebody-nobody-3",
+            "text": "Everybody is waiting for you.",
+            "translation": "다들 기다리고 있어요.",
+            "focus": "is",
+            "distractors": [
+              "are",
+              "were",
+              "am"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-somebody-nobody-4",
+            "text": "Let's go somewhere warm for our holiday this year.",
+            "translation": "올해 휴가는 어디 따뜻한 곳으로 가요.",
+            "focus": "somewhere warm",
+            "distractors": [
+              "warm somewhere",
+              "somewhere warmly",
+              "warm anywhere"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-somebody-nobody-5",
+            "text": "I'm hungry. I'd like something to eat.",
+            "translation": "배고파요. 뭐 좀 먹고 싶어요.",
+            "focus": "something",
+            "distractors": [
+              "anything",
+              "nothing",
+              "somewhere"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-somebody-nobody-6",
+            "text": "I've looked everywhere, but I can't find my phone.",
+            "translation": "온 데를 다 찾아봤는데 휴대폰을 못 찾겠어요.",
+            "focus": "everywhere",
+            "distractors": [
+              "anywhere",
+              "everything",
+              "nowhere"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-somebody-nobody-7",
+            "text": "There's nothing interesting on TV tonight.",
+            "translation": "오늘 밤 TV에는 재미있는 게 하나도 없어요.",
+            "focus": "nothing interesting",
+            "distractors": [
+              "interesting nothing",
+              "nothing interested",
+              "anything interesting"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "myself, yourself, each other",
+      "lesson": {
+        "id": "a2-reflexive",
+        "level": "a2",
+        "title": "myself, yourself, each other: 재귀대명사",
+        "summary": "myself, yourself, himself 등은 주어와 목적어가 같은 사람일 때 (I cut myself)나 강조할 때 (I did it myself) 써요. by myself는 ‘혼자’, each other는 ‘서로’예요. relax, meet, remember, hurry 같은 동사에는 이런 대명사를 붙이지 않아요.",
+        "pattern": [
+          "myself, yourself, himself, herself, itself, ourselves, yourselves, themselves",
+          "I cut myself. I did it myself. I live by myself (= 혼자). They love each other.",
+          "대명사 없이: relax, feel, meet, remember, hurry, sit down, get dressed"
+        ],
+        "body": [
+          "재귀대명사는 단수이면 -self, 복수이면 -selves로 끝나요: myself, yourself (상대 한 사람), himself, herself, itself, ourselves, yourselves (상대 여러 사람, 여러분), themselves. 한국어는 ‘자기, 자신’으로 두루 말하지만, 영어는 인칭마다 다른 단어를 써요. 목적어가 주어와 같은 사람일 때 필요해요: I cut myself (손을 베었어요), She taught herself Italian (그녀는 이탈리아어를 독학했어요), Help yourselves! (마음껏 드세요!), Enjoy yourself! (즐거운 시간 보내요!). 한국어는 ‘베었어요’라고만 해도 되지만, 영어에서는 cut 뒤에 myself가 필요해요. enjoy도 목적어가 꼭 필요한 동사라서 We enjoyed at the wedding이라고 하지 않고 We enjoyed ourselves (즐거운 시간을 보냈어요)라고 해요. hisself와 theirselves라는 말은 없어요. himself, themselves가 맞아요.",
+          "재귀대명사는 누가 도움 없이 직접 했다는 것을 강조할 때도 써요. 한국어의 ‘직접, 스스로’에 해당해요: I painted the kitchen myself (부엌 페인트칠을 제가 직접 했어요), Did you make this cake yourself? (이 케이크 직접 만들었어요?). by myself, by yourself 등은 ‘혼자’라는 뜻이에요: She lives by herself (그녀는 혼자 살아요), I don't like eating by myself (혼자 밥 먹는 걸 안 좋아해요). each other는 ‘서로’예요. 두 사람 이상이 서로에게 무언가를 할 때 써요: They love each other (그들은 서로 사랑해요), We write to each other every week (우리는 매주 서로 편지를 써요). 비교해 보세요: They looked at themselves in the mirror (그들은 거울에 비친 각자 자기 모습을 봤어요)와 They looked at each other (그들은 서로를 쳐다봤어요). 한국어의 ‘자기’와 ‘서로’처럼 구별해서 쓰세요.",
+          "많은 동사는 재귀대명사 없이 써요. 한국어처럼 동사만 쓰면 돼요: relax (쉬다, 긴장을 풀다), feel (느끼다), meet (만나다), remember (기억하다), hurry (서두르다), sit down (앉다), get dressed (옷을 입다), change (옷을 갈아입다), worry (걱정하다), concentrate (집중하다). 그래서 I feel tired (피곤해요)이고, I feel myself tired가 아니에요. Let's meet at six (여섯 시에 만나요)이고, Let's meet us가 아니에요. Hurry up! (서둘러요!), Do you remember me? (저 기억하세요?)도 마찬가지예요. ‘씻다, 면도하다’도 보통 wash, shave만 써요: I washed and got dressed (씻고 옷을 입었어요). 이런 동사에 재귀대명사를 붙이면 틀리거나 아주 강조하는 말처럼 들려요."
+        ],
+        "words": [
+          "myself",
+          "yourself",
+          "himself",
+          "ourselves",
+          "themselves",
+          "relax",
+          "meet",
+          "remember",
+          "hurry"
+        ],
+        "examples": [
+          {
+            "id": "a2-reflexive-1",
+            "text": "Be careful with that knife. Don't cut yourself!",
+            "translation": "그 칼 조심하세요. 손 베지 마세요!",
+            "focus": "yourself",
+            "distractors": [
+              "you",
+              "your",
+              "itself"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-2",
+            "text": "My son is only five, but he can get dressed by himself.",
+            "translation": "우리 아들은 겨우 다섯 살인데 혼자서 옷을 입을 수 있어요.",
+            "focus": "himself",
+            "distractors": [
+              "hisself",
+              "him",
+              "itself"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-3",
+            "text": "Let's meet outside the cinema at eight.",
+            "translation": "8시에 영화관 앞에서 만나요.",
+            "focus": "meet",
+            "distractors": [
+              "meet us",
+              "meet ourselves"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-4",
+            "text": "Anna and Tom phone each other every evening.",
+            "translation": "안나와 톰은 매일 저녁 서로 전화해요.",
+            "focus": "each other",
+            "distractors": [
+              "themselves",
+              "theirselves"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-5",
+            "text": "Did you make this cake yourself? It's delicious!",
+            "translation": "이 케이크 직접 만들었어요? 정말 맛있어요!",
+            "focus": "yourself",
+            "distractors": [
+              "you",
+              "by you",
+              "your"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-6",
+            "text": "We really enjoyed ourselves at the wedding.",
+            "translation": "우리는 결혼식에서 정말 즐거운 시간을 보냈어요.",
+            "focus": "ourselves",
+            "distractors": [
+              "us",
+              "ourself",
+              "ourselfs"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-7",
+            "text": "Hurry up, or we'll miss the train!",
+            "translation": "서둘러요, 안 그러면 기차 놓쳐요!",
+            "focus": "Hurry up",
+            "distractors": [
+              "Hurry you up",
+              "Hurry yourself up"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-reflexive-8",
+            "text": "I can't remember his name.",
+            "translation": "그 사람 이름이 기억이 안 나요.",
+            "focus": "remember",
+            "distractors": [
+              "remember me",
+              "remember myself",
+              "remind"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "Who called you? Who did you call?",
+      "lesson": {
+        "id": "a2-subject-questions",
+        "level": "a2",
+        "title": "Who called you? Who did you call? 주어를 묻는 의문문과 목적어를 묻는 의문문",
+        "summary": "who나 what이 주어를 물으면 do를 쓰지 않고 동사 형태도 그대로예요: Who lives here? What happened? 목적어를 물으면 do, does, did가 필요해요: Who do you know here? which와 how many도 똑같아요.",
+        "pattern": [
+          "주어: Who / What + 동사...? Who lives here? What happened?",
+          "목적어: Who / What + do / does / did + 주어 + 동사원형? Who did you call?",
+          "Which / How many도 같음: How many people came? How many people did you invite?"
+        ],
+        "body": [
+          "영어의 단순현재 (present simple)와 단순과거 (past simple) 의문문에는 보통 do, does, did가 필요해요: What do you want? (뭘 원해요?), Where did she go? (그녀는 어디 갔어요?). 그런데 중요한 예외가 있어요. who (누가)나 what (무엇이)이 주어일 때, 즉 무언가를 하는 사람이나 무슨 일이 일어난 대상을 물을 때는 do를 쓰지 않아요. 이때는 어순이 평서문과 같고 동사도 보통 형태 그대로예요: Who lives here? (여기 누가 살아요?) 대답: Sarah lives here. What happened? (무슨 일이 있었어요?) 대답: Something terrible happened. Who wants a cup of tea? (차 한잔 드실 분?). 주어인 who와 what 뒤의 동사는 단수라서 단순현재에서는 -s가 붙어요: Who knows the answer?이고, Who know가 아니에요. Who does live here?와 What did happen?은 does나 did를 특별히 강조할 때가 아니면 틀린 말이에요.",
+          "who나 what이 목적어, 즉 행동을 받는 사람이나 물건을 물을 때는 평소처럼 do, does, did가 필요해요: Who did you call? (누구한테 전화했어요?) 대답: I called my brother. What did you see? (뭘 봤어요?), Who do you know here? (여기서 누구를 알아요?). 비교해 보세요: Who called you? (누가 전화했어요?) 대답: Anna called me; Who did you call? (누구한테 전화했어요?) 대답: I called Anna. 한국어는 ‘누가’와 ‘누구를, 누구한테’처럼 조사로 차이를 보여 주지만, 영어에서는 둘 다 who이고 did가 있는지와 어순만으로 뜻을 구별해요. 격식 있는 whom (누구를)은 일상에서는 거의 들을 수 없어요.",
+          "which (어느) + 명사, how many (몇, 얼마나 많은) + 명사도 똑같아요. 주어이면 do 없이: Which bus goes to the airport? (어느 버스가 공항에 가요?), How many people came to the party? (파티에 몇 명이 왔어요?). 목적어이면 do와 함께: Which bus do you take? (어느 버스를 타요?), How many people did you invite? (몇 명을 초대했어요?). 그러니까 항상 이렇게 생각해 보세요: 의문사가 그 일을 하는 쪽, 즉 ‘누가, 무엇이’에 해당하나요? 그러면 do를 쓰지 않아요."
+        ],
+        "words": [
+          "who",
+          "what",
+          "which",
+          "happen",
+          "live",
+          "call"
+        ],
+        "examples": [
+          {
+            "id": "a2-subject-questions-1",
+            "text": "Who lives in that big house on the corner?",
+            "translation": "모퉁이에 있는 저 큰 집에는 누가 살아요?",
+            "focus": "lives",
+            "distractors": [
+              "does live",
+              "live",
+              "living"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-2",
+            "text": "What happened to your arm?",
+            "translation": "팔에 무슨 일 있었어요?",
+            "focus": "happened",
+            "distractors": [
+              "did happen",
+              "did it happen",
+              "happen"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-3",
+            "text": "Who did you invite to your party?",
+            "translation": "파티에 누구를 초대했어요?",
+            "focus": "did you invite",
+            "distractors": [
+              "you invited",
+              "did you invited",
+              "you did invite"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-4",
+            "text": "Who told you about the new restaurant?",
+            "translation": "그 새 식당 얘기는 누가 해 줬어요?",
+            "focus": "told",
+            "distractors": [
+              "did tell",
+              "did you tell",
+              "tell"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-5",
+            "text": "Which train goes to Manchester?",
+            "translation": "어느 기차가 맨체스터에 가요?",
+            "focus": "goes",
+            "distractors": [
+              "does go",
+              "go",
+              "does it go"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-6",
+            "text": "How many people came to the meeting?",
+            "translation": "회의에 몇 명이 왔어요?",
+            "focus": "came",
+            "distractors": [
+              "did come",
+              "did they come",
+              "comes"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-7",
+            "text": "What do you usually have for breakfast?",
+            "translation": "아침으로 보통 뭘 먹어요?",
+            "focus": "do",
+            "distractors": [
+              "does",
+              "are",
+              "is"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-subject-questions-8",
+            "text": "Who knows the answer?",
+            "translation": "누가 답을 알아요?",
+            "focus": "knows",
+            "distractors": [
+              "know",
+              "does know",
+              "do know"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "too, enough, very",
+      "lesson": {
+        "id": "a2-too-enough",
+        "level": "a2",
+        "title": "too, enough, very: 너무, 충분히, 아주",
+        "summary": "too는 ‘너무 (지나치게)’라서 문제가 있다는 뜻이고 (too expensive), very는 그냥 ‘아주’예요. enough는 형용사 뒤 (old enough), 명사 앞 (enough money)에 와요. too much와 too many는 명사 앞에 써요. too와 enough 뒤에는 for + 사람이나 to + 동사원형이 올 수 있어요.",
+        "pattern": [
+          "too + 형용사: too hot (문제가 있음); very + 형용사: very hot (그냥 아주)",
+          "형용사 + enough: old enough; enough + 명사: enough money",
+          "too much + 셀 수 없는 명사, too many + 복수 명사; too heavy for me to carry"
+        ],
+        "body": [
+          "too는 ‘너무, 지나치게’, 즉 적당한 것보다 더하다는 뜻이에요. 거의 항상 문제가 있다는 느낌이에요: This coffee is too hot (이 커피는 너무 뜨거워요), 그래서 마실 수 없어요. very는 ‘아주, 매우’이고 정도가 강하다는 것만 말하며, 문제는 없어요: This coffee is very hot (이 커피는 아주 뜨거워요), 어쩌면 딱 좋을 수도 있어요. 한국어에서는 ‘너무 맛있어요, 너무 좋아요’처럼 ‘너무’를 칭찬에도 쓰지만, 이것을 too로 옮기면 안 돼요. 특히 칭찬할 때 조심하세요: It was very nice (아주 좋았어요)이고, It was too nice라고 하면 ‘지나치게 좋았다’는 뜻이 되어 이상하게 들려요. 문장 끝의 too는 다른 단어로 ‘~도’라는 뜻이에요: I'm tired too (나도 피곤해요).",
+          "enough (충분히, 충분한)는 형용사나 부사 뒤에 오지만, 명사 앞에 와요. 한국어는 ‘충분히 크다’처럼 ‘충분히’를 앞에 두지만, 영어에서 enough는 절대 형용사 앞에 오지 않아요: She isn't old enough to drive (그녀는 아직 운전할 수 있는 나이가 아니에요)이고, enough old가 아니에요. You aren't speaking loudly enough (충분히 크게 말하고 있지 않아요). 명사 앞에서는 이렇게 써요: We haven't got enough money (돈이 충분하지 않아요), Are there enough chairs? (의자가 충분히 있어요?). not enough는 too보다 부드럽게 말하는 방법인 경우가 많아요: The room isn't big enough (방이 충분히 크지 않아요)라고 하면 The room is too small (방이 너무 작아요)보다 부드러워요.",
+          "명사 앞에서 ‘너무 많은’은 much, many처럼 too much 또는 too many예요: too much sugar (너무 많은 설탕), too much noise (너무 심한 소음), 하지만 too many people (너무 많은 사람), too many mistakes (너무 많은 실수). 명사 없이도 써요: You eat too much (너무 많이 먹어요). too와 enough 뒤에는 누구에게 문제인지, 무엇을 할 수 있거나 없는지가 올 수 있어요. for + 사람과 to + 동사원형이에요: The box is too heavy to carry (그 상자는 너무 무거워서 들 수 없어요), This bag is too heavy for me to carry (이 가방은 나한테 너무 무거워서 못 들겠어요), The water is warm enough to swim in (물이 수영할 수 있을 만큼 따뜻해요). 끝에서 주어를 it으로 다시 쓰지 않아요: The tea is too hot to drink이고, too hot to drink it이 아니에요."
+        ],
+        "words": [
+          "too",
+          "enough",
+          "very",
+          "much",
+          "many"
+        ],
+        "examples": [
+          {
+            "id": "a2-too-enough-1",
+            "text": "I can't drink this tea. It's too hot.",
+            "translation": "이 차는 못 마시겠어요. 너무 뜨거워요.",
+            "focus": "too",
+            "distractors": [
+              "too much",
+              "enough",
+              "much"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-too-enough-2",
+            "text": "Thank you for dinner. It was very good.",
+            "translation": "저녁 식사 고마워요. 아주 맛있었어요.",
+            "focus": "very",
+            "distractors": [
+              "too",
+              "enough",
+              "too much"
+            ],
+            "contrast": true,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-too-enough-3",
+            "text": "My little brother isn't old enough to go to school.",
+            "translation": "제 남동생은 아직 학교에 갈 나이가 안 됐어요.",
+            "focus": "old enough",
+            "distractors": [
+              "enough old",
+              "old too",
+              "very old"
+            ],
+            "contrast": true,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-too-enough-4",
+            "text": "We haven't got enough chairs for everyone.",
+            "translation": "모두가 앉을 만큼 의자가 충분하지 않아요.",
+            "focus": "enough chairs",
+            "distractors": [
+              "chairs enough",
+              "too chairs",
+              "very chairs"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-too-enough-5",
+            "text": "There were too many people on the bus.",
+            "translation": "버스에 사람이 너무 많았어요.",
+            "focus": "many",
+            "distractors": [
+              "much",
+              "more",
+              "lot"
+            ],
+            "contrast": false,
+            "noOrder": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-too-enough-6",
+            "text": "Don't put too much salt in the soup.",
+            "translation": "수프에 소금을 너무 많이 넣지 마세요.",
+            "focus": "much",
+            "distractors": [
+              "many",
+              "lot",
+              "more"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-too-enough-7",
+            "text": "This suitcase is too heavy for me to carry.",
+            "translation": "이 여행 가방은 제가 들기에는 너무 무거워요.",
+            "focus": "for me",
+            "distractors": [
+              "me",
+              "to me",
+              "for I"
+            ],
+            "contrast": false,
+            "noOrder": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
