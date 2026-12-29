@@ -154,7 +154,7 @@
           "Būti (essere) è il verbo più irregolare del lituano, e anche il più utile. Il presente è aš esu (io sono), tu esi (tu sei), jis o ji yra (lui o lei è), mes esame (noi siamo), jūs esate (voi siete, o Lei è, nella forma di cortesia) e jie o jos yra (loro sono). Come in tutti i verbi lituani, la terza persona ha una sola forma per il singolare e il plurale: jis yra (lui è) e jie yra (loro sono). Nel parlato quotidiano sentirai anche le forme brevi esam ed esat per esame ed esate; vanno bene in una conversazione, ma per iscritto usa le forme intere.",
           "Dopo būti il sostantivo o l’aggettivo che descrive il soggetto resta al nominativo, la forma del dizionario: Aš esu studentas (sono studente, detto da un uomo), Aš esu studentė (detto da una donna), Jis yra gydytojas (è medico). Il lituano non ha articoli, quindi studentas vuol dire uno studente o lo studente, a seconda della situazione. Qui l’italiano aiuta: anche tu dici sono studente, senza articolo. Più avanti incontrerai un secondo modo di dire che cosa è qualcuno, con un altro caso; ha una lezione tutta sua.",
           "Yra ha un secondo compito: significa c’è o ci sono. Di solito il luogo viene prima e la cosa alla fine: Čia yra kavinė (qui c’è un caffè), Mieste yra du parkai (in città ci sono due parchi). Ar čia yra bankas? (c’è una banca qui?) è una domanda che serve a ogni visitatore. Nota che yra non cambia tra singolare e plurale, mentre in italiano passi da c’è a ci sono.",
-          "Si può tralasciare il verbo? Nelle frasi brevi su una terza persona, yra spesso cade nel parlato e nei titoli dei giornali: Jis mokytojas (è insegnante), Oras šiltas (il tempo è mite). In italiano questo non si fa, quindi abituati a riconoscere queste frasi senza verbo. Esu ed esi di solito restano, anche se nelle conversazioni informali capita di sentirli omessi. Le forme intere sono sempre corrette, quindi usale mentre impari."
+          "Si può tralasciare il verbo? Nelle frasi brevi su una terza persona, yra spesso cade nel parlato e nei titoli dei giornali: Jis mokytojas (è insegnante), Oras šiltas (il tempo è mite). In italiano succede nei titoli (Tempo bello al Nord), ma non nel parlato normale, quindi abituati a riconoscere queste frasi senza verbo. Esu ed esi di solito restano, anche se nelle conversazioni informali capita di sentirli omessi. Le forme intere sono sempre corrette, quindi usale mentre impari."
         ],
         "examples": [
           {
@@ -193,7 +193,7 @@
           {
             "id": "a1-buti-3",
             "text": "Mes esame iš Lietuvos.",
-            "translation": "Siamo della Lituania.",
+            "translation": "Veniamo dalla Lituania.",
             "focus": "esame",
             "distractors": [
               "esate",
@@ -242,7 +242,7 @@
           {
             "id": "a1-buti-6",
             "text": "Ji yra gydytoja.",
-            "translation": "Lei è medico.",
+            "translation": "È medico.",
             "focus": "yra",
             "distractors": [
               "esi",
@@ -458,7 +458,7 @@
           "koks, kokia (che, che tipo di); kuris, kuri (quale) si accordano col sostantivo"
         ],
         "body": [
-          "Per trasformare un’affermazione in una domanda a cui si risponde sì o no, metti ar davanti e alza la voce alla fine: Tu kalbi lietuviškai (parli lituano) diventa Ar tu kalbi lietuviškai? (parli lituano?). Ar non si traduce; serve solo a segnare la domanda. Per il resto non cambia niente: soggetto e verbo restano al loro posto. Nel parlato informale ar spesso cade e la domanda si riconosce solo dall’intonazione, esattamente come in italiano: Kalbi lietuviškai? La risposta è taip (sì) o ne (no).",
+          "Per trasformare un’affermazione in una domanda a cui si risponde sì o no, metti ar davanti e fai salire l’intonazione alla fine: Tu kalbi lietuviškai (parli lituano) diventa Ar tu kalbi lietuviškai? (parli lituano?). Ar non si traduce; serve solo a segnare la domanda. Per il resto non cambia niente: soggetto e verbo restano al loro posto. Nel parlato informale ar spesso cade e la domanda si riconosce solo dall’intonazione, esattamente come in italiano: Kalbi lietuviškai? La risposta è taip (sì) o ne (no).",
           "Le altre domande cominciano con una parola interrogativa: kas (chi, che cosa), kur (dove), kada (quando), kodėl (perché), kaip (come), kiek (quanto, quanti). Kas vale sia per chi sia per che cosa: Kas tai? (chi è? oppure che cos’è?), Kas čia gyvena? (chi abita qui?). Dopo la parola interrogativa il resto della frase mantiene l’ordine solito, e il pronome spesso si omette: Kur tu gyveni? o Kur gyveni? (dove abiti?). Due espressioni fisse da imparare subito sono Kiek kainuoja? (quanto costa?) e Kaip sekasi? (come va?).",
           "Due parole interrogative cambiano come aggettivi, per accordarsi con il sostantivo a cui si riferiscono; in italiano quale cambia solo al plurale (quale, quali), qui conta anche il genere. Koks (che, che tipo di) chiede una qualità o un’identità: Koks tavo vardas? (come ti chiami?, alla lettera: qual è il tuo nome?), Kokia šiandien diena? (che giorno è oggi?); i plurali sono kokie e kokios. Kuris (quale) sceglie uno fra più elementi: Kuris autobusas važiuoja į centrą? (quale autobus va in centro?), Kuri tavo kuprinė? (qual è il tuo zaino?). Usa koks e kuris con i sostantivi maschili e kokia e kuri con quelli femminili."
         ],
@@ -619,7 +619,7 @@
           "ne staccato davanti ai pronomi e nei contrasti: ne aš, ne mano; attaccato agli aggettivi: nealkanas"
         ],
         "body": [
-          "In lituano ne (non, no) si attacca al verbo e si scrive con lui in una sola parola: dirbu (lavoro) diventa nedirbu (non lavoro), žinau (so) diventa nežinau (non so), kalbame (parliamo) diventa nekalbame (non parliamo). È come il non italiano, ma scritto attaccato: il verbo negativo è semplicemente quello positivo con ne- davanti, e la desinenza resta la stessa. Funziona così in tutti i tempi che imparerai.",
+          "In lituano ne (non, no) si attacca al verbo e si scrive insieme al verbo, in una sola parola: dirbu (lavoro) diventa nedirbu (non lavoro), žinau (so) diventa nežinau (non so), kalbame (parliamo) diventa nekalbame (non parliamo). È come il non italiano, ma scritto attaccato: il verbo negativo è semplicemente quello positivo con ne- davanti, e la desinenza resta la stessa. Funziona così in tutti i tempi che imparerai.",
           "Anche būti segue la regola: nesu (non sono), nesi (non sei), nesame (non siamo), nesate (non siete). L’unica forma speciale è la terza persona, dove ne e yra si fondono in nėra (non è, non sono): Jis nėra gydytojas (non è medico). Ne yra non si scrive mai. Nėra nega anche il significato c’è di yra: Čia nėra kavinės (qui non c’è un caffè). In questo uso la cosa che manca va in un altro caso, il genitivo, che ha una lezione tutta sua.",
           "Davanti ai pronomi, ai possessivi e a parole come čia (qui) e šiandien (oggi), ne si scrive staccato: ne aš (non io), ne čia (non qui), ne mano (non mio), ne šiandien (non oggi). Con aggettivi e avverbi è diverso: quando ne li trasforma semplicemente nel loro contrario, si attacca a loro in una sola parola, come con il verbo, un po’ come il prefisso italiano in- di infelice: nealkanas (non affamato), negerai (male, non bene), netoli (non lontano). Prendono un ne staccato solo in un contrasto: ne geras, o puikus (non buono, ma ottimo). Così si corregge un dettaglio: Kaune gyvena ne aš, o mano brolis (a Kaunas non abito io, ma mio fratello). Da solo, ne è la risposta no: Ar tu dirbi? Ne, nedirbu (lavori? No, non lavoro). Nota la virgola dopo il ne che vuol dire no, come in italiano dopo il no. Infine, il lituano mantiene ne- sul verbo dopo parole come niekas (nessuno), anche quando niekas viene prima: Niekas nežino (nessuno sa, alla lettera: nessuno non sa). In italiano invece il non sparisce se nessuno sta prima del verbo, e resta solo in frasi come non lo sa nessuno."
         ],
@@ -930,7 +930,7 @@
         "body": [
           "L’aggettivo lituano cambia desinenza per accordarsi con il sostantivo che descrive, in genere e in numero, proprio come in italiano. Il tipo più comune finisce in -as con un sostantivo maschile e in -a con uno femminile: geras draugas (un buon amico), gera knyga (un buon libro), naujas namas (una casa nuova), nauja mašina (una macchina nuova). Al plurale -as diventa -i e -a diventa -os: geri draugai (buoni amici), geros knygos (buoni libri). Nota che l’aggettivo maschile plurale finisce in -i, non in -ai come il sostantivo. Attenzione anche al genere: namas è maschile, quindi naujas namas, anche se in italiano la casa è femminile.",
           "Il secondo tipo finisce in -us al maschile e in -i al femminile: gražus miestas (una bella città), graži gatvė (una bella via). I plurali sono gražūs, con una ū lunga, e gražios: gražūs miestai, gražios gatvės. Altri aggettivi di tutti i giorni di questo tipo sono saldus (dolce), brangus (caro), skanus (buono, saporito) e įdomus (interessante). Un terzo tipo, più piccolo, finisce in -is ed -ė, come didelis, didelė (grande), con i plurali dideli e didelės.",
-          "Qui c’è una differenza importante con l’italiano: l’aggettivo che descrive direttamente un sostantivo sta prima di esso, non dopo. Dove tu dici una casa nuova, il lituano dice naujas namas, e geras vyras è un brav’uomo. L’aggettivo può anche seguire il soggetto, con o senza būti, e si accorda comunque: Kava karšta (il caffè è caldo), Gėlės gražios (i fiori sono belli), Jonas yra aukštas (Jonas è alto). Gli aggettivi cambiano anche secondo i casi, come i sostantivi; quelle forme arriveranno più avanti. Per ora usa queste forme del nominativo per i soggetti e dopo būti."
+          "Qui c’è una differenza importante con l’italiano: l’aggettivo che descrive direttamente un sostantivo sta prima di esso, non dopo. Dove tu di solito dici una casa nuova, il lituano dice naujas namas, e geras vyras è un brav’uomo. L’aggettivo può anche seguire il soggetto, con o senza būti, e si accorda comunque: Kava karšta (il caffè è caldo), Gėlės gražios (i fiori sono belli), Jonas yra aukštas (Jonas è alto). Gli aggettivi cambiano anche secondo i casi, come i sostantivi; quelle forme arriveranno più avanti. Per ora usa queste forme del nominativo per i soggetti e dopo būti."
         ],
         "examples": [
           {
@@ -1862,7 +1862,7 @@
         "pattern": [
           "infinito, terza persona del presente, terza persona del passato",
           "dirbti, dirba, dirbo; tikėti, tiki, tikėjo; skaityti, skaito, skaitė",
-          "eiti, eina, ėjo: impara quelli irregolari come un insieme"
+          "eiti, eina, ėjo: degli irregolari impara le tre forme insieme"
         ],
         "body": [
           "Un dizionario o un elenco di vocaboli lituano dà ogni verbo con tre forme: l’infinito (dirbti, lavorare), la terza persona del presente (dirba, lavora) e la terza persona del passato (dirbo, lavorò, ha lavorato). Impara ogni verbo nuovo come questo gruppo di tre, un po’ come in italiano impari a parte le forme che non puoi indovinare di un verbo irregolare (andare, va, andò). Insieme ti dicono quasi tutto su come si comporta il verbo.",
