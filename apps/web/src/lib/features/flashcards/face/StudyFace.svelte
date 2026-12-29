@@ -88,7 +88,7 @@
 		gap: var(--space-2);
 		width: 100%;
 		max-width: 34rem;
-		min-height: calc(100dvh - 4.5rem);
+		min-height: calc(100dvh - var(--top-bar-space));
 		margin: 0 auto;
 		padding: 0 var(--space-4);
 	}

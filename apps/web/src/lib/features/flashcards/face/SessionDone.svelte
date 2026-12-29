@@ -150,7 +150,7 @@
 		gap: var(--space-5);
 		width: 100%;
 		max-width: 34rem;
-		min-height: calc(100dvh - 4.5rem);
+		min-height: calc(100dvh - var(--top-bar-space));
 		margin: 0 auto;
 		/* The actions end the page: clear of the phone's navigation bar (#483). */
 		padding: var(--space-4) var(--space-5) calc(var(--space-5) + var(--bottom-safe-pad));

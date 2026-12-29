@@ -120,6 +120,12 @@
 		document.documentElement.toggleAttribute('data-bottom-bar', bottomBar);
 		return () => document.documentElement.removeAttribute('data-bottom-bar');
 	});
+	$effect(() => {
+		// While a flow has the whole window the top bar is gone too: --top-bar-space (app.css) is 0 then, so a
+		// study face that fills the screen under the bar fills all of it.
+		document.documentElement.toggleAttribute('data-focusing', focusing);
+		return () => document.documentElement.removeAttribute('data-focusing');
+	});
 	const appReady = $derived(
 		booted &&
 			signedIn &&
