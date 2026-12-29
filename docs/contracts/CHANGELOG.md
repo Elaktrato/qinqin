@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Kansai-ben: dialect tags, course and decks (contract 329)
+## Kansai-ben: dialect tags, course and decks (contract 331)
 
 - **`senses/`** (`README.md`, "Dialect tags"): the JMdict import tags each sense with its `<dial>` entities as
   `dial:<code>` (`dial:ksb` Kansai, `dial:kyb` Kyoto, `dial:osb` Osaka…), after the misc, reading and antonym tags; a
