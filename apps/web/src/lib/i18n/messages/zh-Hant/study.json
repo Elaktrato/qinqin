@@ -169,7 +169,7 @@
 	"study.guide.loading": "正在載入你的學習資料…",
 	"study.guide.loadingLevel": "正在載入此級別…",
 	"study.guide.loadingSchemes": "正在載入分級體系…",
-	"study.guide.noCards": "所選牌組還沒有卡片。從搜尋中開啟一個詞，在它的詞條頁上新增——新卡片會放入「通用」，除非你在那裡選擇了牌組。",
+	"study.guide.noCards": "所選牌組還沒有卡片。可以在「牌組」中新增現成的牌組，或在詞典或閱讀時新增詞語。",
 	"study.guide.noSchemes": "此工作區的語言未安裝分級體系。",
 	"study.guide.noWorkspace": "在頂欄選擇一個工作區來設定學習。",
 	"study.guide.nothingToWrite": "這裡沒有可寫的內容：手寫卡片需要筆畫資料，而此級別中已沒有帶筆畫資料的漢字可學。請選擇「詞彙」練習認讀。",
