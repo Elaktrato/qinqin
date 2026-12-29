@@ -1121,7 +1121,7 @@ test('the committed twin ko-grammar-ru resolves to ko-grammar with its own level
 	assert.match(twin.levels[0].name, /^Уровень 1/);
 });
 
-// The Chinese twins zh-grammar-de, zh-grammar-hr, zh-grammar-ja, zh-grammar-ko and zh-grammar-es keep zh-grammar's readings, level ids and rows, with their own
+// The Chinese twins zh-grammar-de, zh-grammar-hr, zh-grammar-ja, zh-grammar-ko, zh-grammar-es and zh-grammar-ru keep zh-grammar's readings, level ids and rows, with their own
 // level names.
 test('the committed Chinese twins resolve to zh-grammar with their own level names', async () => {
 	const { twinPack } = await import('./grammar-twins.mjs');
@@ -1134,7 +1134,8 @@ test('the committed Chinese twins resolve to zh-grammar with their own level nam
 		['zh-grammar-hr', /^Razina 1/],
 		['zh-grammar-ja', /^レベル1/],
 		['zh-grammar-ko', /^1단계/],
-		['zh-grammar-es', /^Nivel 1/]
+		['zh-grammar-es', /^Nivel 1/],
+		['zh-grammar-ru', /^Уровень 1/]
 	]) {
 		const twin = await twinPack(PACKS, dataDir, dir, fail);
 		assert.equal(twin.twin, 'zh-grammar');

@@ -137,6 +137,11 @@ unverified facts marked unverified) must stay the same in both places.
   with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`), the Spanish text **written by an AI model and reviewed in five
   rounds by agents acting as Spanish-speaking teachers of Chinese, not by a person**; CC BY-SA 4.0, same credit, the
   same use of the HSK grammar outline as a topic index only.
+  **Грамматика китайского языка по-русски (HSK 1–9)** (`zh-grammar-ru`) (type `grammar`; bundled; #766): the same
+  lessons explained in Russian for Russian speakers (`translationOf` `zh-grammar`, `plugins/data/zh-grammar-ru`,
+  with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`), the Russian text **written by an AI model and reviewed in five
+  rounds by agents acting as Russian-speaking teachers of Chinese, not by a person**; CC BY-SA 4.0, same credit, the
+  same use of the HSK grammar outline as a topic index only.
 - **Japanese grammar (≈ JLPT levels)** (`ja-grammar`, type `grammar`; bundled):
   grammar lessons in five levels (≈ N5 to N1), each grammar point taught with
   4–8 example sentences, kana readings, translations and exercise answers,
