@@ -3,6 +3,7 @@
 	// as known, take the placement test, and undo a declaration. A declaration
 	// is a set of the reader's `known:` marks with a batch id (lib/studycore/
 	// knownMarks.ts); it creates no card and changes no review history.
+	import { goto } from '$app/navigation';
 	import { getSchemes } from '#lib/api/schemes.ts';
 	import type { Scheme } from '#lib/api/types.ts';
 	import { newUlid } from '#lib/events/ulid.ts';
@@ -17,7 +18,15 @@
 	import { declarableSchemes, loadSchemeLevels, type SchemeLevels } from './levels';
 	import PlacementTest from './PlacementTest.svelte';
 
+	// fromSetup: Setup's "Find my level" ended here (`?from=setup`). The placement test then starts by itself, and
+	// once it is answered (a level marked, nothing marked, or stopped) the learner goes on to Home, where the course
+	// or the Starter words start: the range picker and its "Mark as known" are not the first thing a learner who
+	// asked to find their level should press (learner test 2026-12-29).
+	let { fromSetup = false }: { fromSetup?: boolean } = $props();
+
 	const session = useSession();
+	// svelte-ignore state_referenced_locally
+	let autoTest = $state(fromSetup);
 
 	let schemes = $state.raw<Scheme[] | null>(null);
 	let loadFailed = $state(false);
@@ -125,6 +134,19 @@
 
 	const ready = $derived(marksState === 'ready' && !noEntries);
 
+	$effect(() => {
+		if (autoTest && ready && loaded !== null && mode === 'idle') {
+			autoTest = false;
+			mode = 'test';
+		}
+	});
+
+	/** After the test Setup opened: on to Home. */
+	function leaveTest(): void {
+		mode = 'idle';
+		if (fromSetup) void goto('/');
+	}
+
 	function ask(source: KnownBatch['source'], at: number): void {
 		pending = { position: at, source };
 		message = '';
@@ -223,9 +245,11 @@
 					onconfirm={(at) => {
 						// The result screen is the confirmation: its button names the count.
 						pending = { position: at, source: 'placement' };
-						void declare();
+						void declare().then(() => {
+							if (fromSetup && error === '') void goto('/');
+						});
 					}}
-					oncancel={() => (mode = 'idle')}
+					oncancel={leaveTest}
 				/>
 			{:else}
 				{#if marksState === 'error'}

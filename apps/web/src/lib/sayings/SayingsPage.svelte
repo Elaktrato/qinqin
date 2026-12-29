@@ -191,6 +191,8 @@
 
 	.controls {
 		display: grid;
+		/* One column no wider than the page: the kind tabs scroll inside it rather than widen it (WCAG 1.4.10 at 320 px). */
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-2);
 		margin-bottom: var(--space-3);
 	}

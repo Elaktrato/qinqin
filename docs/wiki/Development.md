@@ -150,8 +150,9 @@ npm run e2e -- --headed --debug    # watch and step through
   the API, no network but the local server (a request to any other host fails the test);
   `tests/conventions.spec.ts` checks the sleeps and the retries. `npm run check` type-checks the suite.
 - Accessibility (#369): `tests/axe.spec.ts` audits every route as it loads, `tests/axe-states.spec.ts` the states a
-  page load never shows (both sides of the cards, the study window, the lookup popup and sheet, menus), and
-  `tests/browser-addon.spec.ts` the add-on's pages. All use `support/axe.ts`: WCAG 2.0/2.1/2.2 A and AA, axe's best
+  page load never shows (both sides of the cards, the study window, the lookup popup and sheet, menus),
+  `tests/axe-packs.spec.ts` the screens that need a real bundled pack (courses overview, phrasebook, a practice exam
+  from start to report), and `tests/browser-addon.spec.ts` the add-on's pages. All use `support/axe.ts`: WCAG 2.0/2.1/2.2 A and AA, axe's best
   practices and label-in-name; any finding fails. A new route goes into `axe.spec.ts`'s list, a new dialog, sheet or
   card side into `axe-states.spec.ts`.
 - A failure's trace holds the learner's session token and, in the sign-in tests, the password typed: they
@@ -192,8 +193,10 @@ may have to break a word uses `hyphens: auto` (the page's `lang` picks the dicti
 ### Screenshot baselines
 
 `apps/web/e2e/screenshots/baselines.spec.ts` (#402, the Playwright project `screenshots`) photographs the core
-screens (Home, Study, Cards, Read, Search, an entry, Journal, Progress, Settings → Appearance and layout, Courses,
-Grammar, Practice, Groups, Setup, Server admin as the administrator, and the signed-out sign-in page) in qinqin Day and
+screens (Home, Study, Cards, Read, Search, an entry, Journal, Progress with Characters, Forecast, Goals, Milestones,
+Your week and Your year, Your plan, Community and Friends, Settings → Appearance and layout, the courses overview and a
+course, Grammar, Practice, Scripts, the mistake notebook, Sayings, Lookup history, Groups, Profile, Notifications,
+Sources, Setup, Server admin as the administrator, and the signed-out sign-in page) in qinqin Day and
 Night, and Home in every other theme of the qinqin pack and the first theme of each other bundled pack, at the
 360 × 740 phone and at 1280 × 800, and compares each with its PNG in
 `apps/web/e2e/screenshots/baselines/<theme>/<screen>.<width>.png`. `npm run e2e` runs them with the rest; CI's

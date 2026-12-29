@@ -651,6 +651,7 @@
 	"settings.placement.know": "Kenne ich",
 	"settings.placement.noneKnown": "Du stehst am Anfang: keine Stufe bestanden.",
 	"settings.placement.nothing": "Nichts",
+	"settings.placement.nothingMarked": "Nichts wird als bekannt markiert: Du fängst ganz vorne an.",
 	"settings.placement.progress": "Frage {n}",
 	"settings.placement.promptChar": "Kennst du dieses Zeichen?",
 	"settings.placement.promptWord": "Kennst du dieses Wort?",
