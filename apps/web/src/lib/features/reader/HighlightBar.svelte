@@ -77,6 +77,15 @@
 		color: var(--readable-muted);
 		font-size: var(--font-size-s);
 	}
+	/* A small phone (320 px) wraps the bar onto two lines anyway: there the word goes in front of the circles, so it
+	   costs no line and the popup's word actions stay on the screen. */
+	@media (max-width: 22rem) {
+		.caption {
+			flex-basis: auto;
+			margin-inline-end: var(--space-1);
+			font-size: var(--font-size-xs);
+		}
+	}
 
 	.swatch {
 		box-sizing: border-box;
