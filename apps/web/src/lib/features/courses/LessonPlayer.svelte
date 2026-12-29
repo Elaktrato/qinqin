@@ -466,6 +466,7 @@
 			kicker: n < 0 ? unitTitle : t('courses.start.where', { unit: unitTitle, n: n + 1 }),
 			words: lesson.kind === 'script' ? lessonWords(lesson.characters, characters) : lessonWords(words, info),
 			grammar: point ? grammarHref({ view: 'lesson', pack: point.packId, lesson: point.lessonId }) : null,
+			point,
 			parts: lessonParts(planned)
 		};
 	});
@@ -538,6 +539,7 @@
 				{language}
 				words={opening.words}
 				grammar={opening.grammar}
+				grammarPoint={opening.point}
 				parts={opening.parts}
 				onstart={() => void begin()}
 			/>
