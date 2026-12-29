@@ -67,18 +67,24 @@
 		cursor: not-allowed;
 		color: var(--readable-muted);
 	}
-	/* The native box stays in the tree for every reader; the tile is its drawing. */
-	input {
+	/* The native box stays in the tree for every reader; the tile is its drawing. The type selector outranks the
+	   app's round checkbox (app.css), whose circle and tick would otherwise draw on top of the tile's own badge. */
+	input[type='checkbox'] {
 		position: absolute;
 		inset: 0;
-		width: 100%;
-		height: 100%;
+		inline-size: 100%;
+		block-size: 100%;
 		margin: 0;
+		border: 0;
+		background: none;
 		appearance: none;
 		border-radius: var(--radius-button);
 		cursor: inherit;
 	}
-	input:focus-visible {
+	input[type='checkbox']::after {
+		content: none;
+	}
+	input[type='checkbox']:focus-visible {
 		outline: var(--focus-ring);
 		outline-offset: var(--focus-ring-offset);
 	}
