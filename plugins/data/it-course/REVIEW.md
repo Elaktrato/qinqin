@@ -164,3 +164,9 @@ data-2026-12-25.2 apply them.
   (keep a unit's grammar headwords and closed sets in the unit that teaches them).
 - **Further review**: no separate pass by agents acting as native German editors was run (teacher 2 checked the
   German); one is still worth doing, and a person has not reviewed the course (`humanReviewed` false).
+
+## Second teacher review (2026-12-29)
+
+One fresh agent acting as a native teacher of standard Italian, who had not seen the material, read every item again for the owner's second review of all French, Italian, Spanish and Portuguese courses, grammar lessons and decks: the target language, the English and German explanations and translations, every check or distractor (exactly one right answer), the level and. Blocking findings were fixed; minor ones were fixed where the reviewer was sure. The pack's version was raised so installed servers reimport it. The full log is kept with the project's review files (`second-review/it-course.md` in the project files).
+
+0 blocking, 3 minor fixed in the start notes: Italian has 21 letters *of its own*; *Mi dispiace* also for everyday regret (*Mi dispiace, non lo so*); German „sich spät in der Nacht verabschiedet“.

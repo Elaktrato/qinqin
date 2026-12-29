@@ -161,3 +161,9 @@ family 62, food-cafe 88, address 49, getting-around 82, false-friends-en 63, fal
 - argent and hôtel are in survival now (survival 74, 544 deck words): the Starter words' lines already put money / „das Geld“ and hotel first
   (German Wiktionary has Hotel first already). prochain has its line (next / „nächst“ first). boisson and carte
   bancaire stay out. Like the other lines, these apply at the next French data build.
+
+## Second teacher review (2026-12-29)
+
+One fresh agent acting as a native teacher of the French of France, who had not seen the material, read every item again for the owner's second review of all French, Italian, Spanish and Portuguese courses, grammar lessons and decks: the target language, the English and German explanations and translations, every check or distractor (exactly one right answer), the level and. Blocking findings were fixed; minor ones were fixed where the reviewer was sure. The pack's version was raised so installed servers reimport it. The full log is kept with the project's review files (`second-review/fr-decks.md` in the project files).
+
+0 blocking, 4 minor fixed (in `server/tools/romancepacks/theme-decks-fr.json` too): *la carte* is the menu; German „Grundzahl“; „für den TGV vorab reservieren“; *déception* added to the German false-friends note.

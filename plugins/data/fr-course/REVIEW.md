@@ -166,3 +166,9 @@ registered letter or be handed over, but the text is about register, not procedu
 also change the closing formula. Also left: *la recette … la recette* in *a2-family* (*me la lit* would need the
 pronoun order of the next unit). *Laquelle est la meilleure ?* for two starters in *a2-restaurant* is usual spoken
 French.
+
+## Second teacher review (2026-12-29)
+
+One fresh agent acting as a native teacher of the French of France, who had not seen the material, read every item again for the owner's second review of all French, Italian, Spanish and Portuguese courses, grammar lessons and decks: the target language, the English and German explanations and translations, every check or distractor (exactly one right answer), the level and. Blocking findings were fixed; minor ones were fixed where the reviewer was sure. The pack's version was raised so installed servers reimport it. The full log is kept with the project's review files (`second-review/fr-course.md` in the project files).
+
+0 blocking, 1 minor fixed (three dots made one ellipsis in *b1-if-only*). Every check has one right answer; the 40 texts and their translations held up.

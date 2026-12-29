@@ -75,8 +75,8 @@
           },
           {
             "id": "a2-direct-pronouns-4",
-            "text": "O peixe? Comemo-lo ao jantar.",
-            "translation": "The fish? We're having it for dinner.",
+            "text": "O peixe? Comemo-lo amanhã ao jantar.",
+            "translation": "The fish? We're having it for dinner tomorrow.",
             "focus": "Comemo-lo",
             "distractors": [
               "Comemos-o",
@@ -142,7 +142,7 @@
         ],
         "body": [
           "The indirect object is the person who receives something or to whom something is said: in Dou o livro à Ana (I give the book to Ana), à Ana is the indirect object. As a pronoun it becomes lhe: Dou-lhe o livro (I give her the book). The forms are me (to me), te (to you, with tu), lhe (to him, to her, to you), nos (to us), vos (to you, plural: in Portugal the everyday form for vocês: Mostro-vos a casa, I'll show you the house) and lhes (to them, or to you when speaking to os senhores / as senhoras). Lhe and lhes have no gender, and lhe is also the polite you: O senhor está perdido? Eu mostro-lhe o caminho (Are you lost? I'll show you the way). Like the direct pronouns, they go after the verb with a hyphen in a plain statement.",
-          "Many everyday verbs take a person with a: dar (give), dizer (say, tell), perguntar (ask), mostrar (show), escrever (write) and telefonar (phone). Telefonar is a trap for English speakers: you call someone, but in Portuguese it is telefonar a alguém (or ligar a alguém, the everyday synonym), so the pronoun is lhe: Telefono-lhe amanhã (I'll call her tomorrow). Lhe and lhes never change the verb: the -r and the -s stay, as in Vou dar-lhe o livro (I'm going to give him the book) and Telefonamos-lhes (we phone them), unlike comprá-lo and comemo-lo. Because lhe can mean him, her or you, you can add a ele, a ela or ao senhor for clarity or emphasis: Dou-lhe o livro a ele, não a ela.",
+          "Many everyday verbs take a person with a: dar (give), dizer (say, tell), perguntar (ask), mostrar (show), escrever (write) and telefonar (phone). Telefonar is a trap for English speakers: you call someone, but in Portuguese it is telefonar a alguém (or ligar a alguém, the everyday synonym), so the pronoun is lhe: Telefono-lhe amanhã (I'll call her tomorrow). Lhe and lhes never change the verb: the -r and the -s stay, as in Vou dar-lhe o livro (I'm going to give him the book) and Telefonamos-lhes (we phone them), unlike comprá-lo and comemo-lo. Because lhe can mean him, her or you, you can add a ele or a ela for clarity or emphasis, and lhe stays: Dou-lhe o livro a ele, não a ela. With o senhor or a senhora, use either lhe or ao senhor / à senhora, not both: Dou-lhe o livro or Dou o livro ao senhor.",
           "The verb gostar needs the preposition de before the person or thing you like, so it takes neither a direct pronoun (o, a) nor lhe (as Spanish le gusta might suggest). You say Gosto dele (I like him) and Gosto dela (I like her), where dele and dela are de + ele and de + ela. Gosto-o, Gosto-lhe and Gosto ele are all wrong. Remember too that lhe is only for verbs that take a person with a. Verbs like ajudar, ver, conhecer and convidar take a direct object, so even for o senhor or a senhora you use o or a: Posso ajudá-lo? / Posso ajudá-la? (Can I help you?), not Posso ajudar-lhe?"
         ],
         "examples": [
@@ -877,7 +877,7 @@
             "focus": "tinha",
             "distractors": [
               "tinham",
-              "tenha",
+              "tinhas",
               "tem"
             ],
             "noOrder": true,
@@ -1680,8 +1680,8 @@
           },
           {
             "id": "a2-polite-requests-4",
-            "text": "Faz favor, podia trazer a conta?",
-            "translation": "Excuse me, could you bring the bill?",
+            "text": "Faz favor, podia trazer-me a conta?",
+            "translation": "Excuse me, could you bring me the bill?",
             "focus": "podia",
             "distractors": [
               "poder",

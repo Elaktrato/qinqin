@@ -111,3 +111,9 @@ release data-2026-12-25.2 apply them.
   ist …“, estate, formaggio, pane); right in meaning, but short overrides would read better on cards. cocomero's
   English meaning starts "watermelon, specifically:".
 - A person has not reviewed the decks (`humanReviewed` false).
+
+## Second teacher review (2026-12-29)
+
+One fresh agent acting as a native teacher of standard Italian, who had not seen the material, read every item again for the owner's second review of all French, Italian, Spanish and Portuguese courses, grammar lessons and decks: the target language, the English and German explanations and translations, every check or distractor (exactly one right answer), the level and. Blocking findings were fixed; minor ones were fixed where the reviewer was sure. The pack's version was raised so installed servers reimport it. The full log is kept with the project's review files (`second-review/it-decks.md` in the project files).
+
+1 blocking fixed (in `server/tools/romancepacks/theme-decks-it.json` too): the family note said possessives drop the article before any singular relative; *loro* keeps it (*il loro padre*). 2 minor: German „mein fester Freund“, *un'ora* in the numbers note.

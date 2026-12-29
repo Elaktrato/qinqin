@@ -678,8 +678,8 @@
           },
           {
             "id": "b1-conjuntivo-conjunctions-5",
-            "text": "O Pedro sai de casa sem que os pais saibam.",
-            "translation": "Pedro leaves the house without his parents knowing.",
+            "text": "O Pedro sai à noite sem que os pais saibam.",
+            "translation": "Pedro goes out at night without his parents knowing.",
             "focus": "saibam",
             "distractors": [
               "sabem",
@@ -1194,13 +1194,13 @@
           },
           {
             "id": "b1-imperfeito-conjuntivo-7",
-            "text": "A professora explicou tudo outra vez para que nós percebêssemos.",
+            "text": "A professora explicou tudo outra vez para que percebêssemos.",
             "translation": "The teacher explained everything again so that we would understand.",
             "focus": "percebêssemos",
             "distractors": [
               "percebíamos",
               "percebemos",
-              "percebessem"
+              "perceberíamos"
             ],
             "noOrder": true,
             "contrast": false,
@@ -1691,7 +1691,7 @@
           },
           {
             "id": "b1-mesoclisis-2",
-            "text": "A reunião realizar-se-á na sala do diretor.",
+            "text": "A reunião realizar-se-á no gabinete do diretor.",
             "translation": "The meeting will be held in the director's office.",
             "focus": "realizar-se-á",
             "distractors": [
@@ -1916,7 +1916,7 @@
             "focus": "ver-te",
             "distractors": [
               "te ver",
-              "ver-ti"
+              "vê-te"
             ],
             "noOrder": true,
             "contrast": false,
@@ -1960,7 +1960,7 @@
         "body": [
           "The pretérito mais-que-perfeito (the pluperfect) is the Portuguese 'had done'. You make it with the pretérito imperfeito (the imperfect) of ter and a past participle: eu tinha falado, tu tinhas comido, ele tinha saído, nós tínhamos feito, eles tinham visto. The participle never changes after ter: A Ana tinha saído, As raparigas tinham chegado. The irregular participles are the ones you already know: feito, dito, visto, escrito, aberto, posto, vindo. An object pronoun goes after tinha in a plain statement (Tinha-lhe dito) and before it after words like já, não and nunca (Ela já o tinha comprado), but never on the participle: not Tinha dito-lhe. In formal writing you will also see haver instead of ter: havia feito = tinha feito.",
           "Use it for something that happened before another moment in the past: Quando cheguei à estação, o comboio já tinha partido (the train left first, then I arrived). It goes very well with já (already), ainda não (not yet) and nunca (never before): Ainda não tínhamos jantado, A Sofia nunca tinha visto o mar. Compare: Quando cheguei, ele saiu means he left when I arrived; Quando cheguei, ele já tinha saído means he was gone before I came. It is also the tense of reported speech when the speaker's words were in the pretérito perfeito: 'Já li o livro' becomes O Miguel disse-me que já tinha lido o livro. In novels, newspapers and formal writing you will also meet a one-word form: fizera, dissera, chegara, falara. It comes from the eles form of the pretérito perfeito (the preterite), with -ram changed to -ra: fizeram, fizera; disseram, dissera. It means the same as tinha feito, tinha dito. Watch the accent: falara (had spoken) is not falará (will speak). You only need to recognise it; when you speak, use tinha + participle. The exceptions are a few fixed phrases that are common in everyday speech, where the form has lost its 'had' meaning: Quem me dera! (I wish!, if only!) and Pudera! (no wonder!).",
-          "English uses 'already' with two different tenses, and so does Portuguese. If something is finished and matters now, use the pretérito perfeito with já, not tinha: O comboio já partiu, por isso temos de apanhar o próximo (the train has already left). Tinha partido needs a second moment in the past, such as Quando cheguei. And do not use tenho + participle for 'has already done': tenho feito, the pretérito perfeito composto, is for something repeated or ongoing up to now ('have been doing'), as in Tenho trabalhado muito (I've been working a lot) or Tenho estado doente (I've been ill)."
+          "English uses 'already' with two different tenses, and so does Portuguese. If something is finished and matters now, use the pretérito perfeito with já, not tinha. At five past eight you say O comboio das oito já partiu, por isso temos de apanhar o próximo (the eight o'clock train has already left). Tinha partido needs a second moment in the past, such as Quando cheguei. And do not use tenho + participle for 'has already done': tenho feito, the pretérito perfeito composto, is for something repeated or ongoing up to now ('have been doing'), as in Tenho trabalhado muito (I've been working a lot) or Tenho estado doente (I've been ill)."
         ],
         "examples": [
           {
@@ -2066,8 +2066,8 @@
           },
           {
             "id": "b1-mais-que-perfeito-7",
-            "text": "O comboio já partiu, por isso temos de apanhar o próximo.",
-            "translation": "The train has already left, so we have to catch the next one.",
+            "text": "São oito e cinco: o comboio das oito já partiu, por isso temos de apanhar o próximo.",
+            "translation": "It's five past eight: the eight o'clock train has already left, so we have to catch the next one.",
             "focus": "partiu",
             "distractors": [
               "tinha partido",
