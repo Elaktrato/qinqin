@@ -262,8 +262,6 @@
 	"study.notebook.tab.all": "전체 · {count}",
 	"study.notebook.tabs": "오답 종류",
 	"study.notebook.title": "오답 노트",
-	"study.notebook.wrong.again": "‘다시’로 답함",
-	"study.notebook.wrong.drill": "틀림",
 	"study.notebook.wrong.notPassed": "불합격: {total}개 중 {score}개 정답",
 	"study.notebook.wrong.score": "{total}개 중 {score}개 정답",
 	"study.offline.companion": "온라인 상태가 되면 연계 카드가 다시 나타나요.",

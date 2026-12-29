@@ -262,8 +262,6 @@
 	"study.notebook.tab.all": "Todo · {count}",
 	"study.notebook.tabs": "Tipo de error",
 	"study.notebook.title": "Cuaderno de errores",
-	"study.notebook.wrong.again": "Respondiste «Otra vez»",
-	"study.notebook.wrong.drill": "Respuesta incorrecta",
 	"study.notebook.wrong.notPassed": "No superado: {score} de {total} aciertos",
 	"study.notebook.wrong.score": "{score} de {total} aciertos",
 	"study.offline.companion": "Las tarjetas complementarias vuelven cuando tengas conexión.",

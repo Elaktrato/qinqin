@@ -262,8 +262,6 @@
 	"study.notebook.tab.all": "Semua · {count}",
 	"study.notebook.tabs": "Jenis kesilapan",
 	"study.notebook.title": "Buku catatan kesilapan",
-	"study.notebook.wrong.again": "Dijawab Lagi",
-	"study.notebook.wrong.drill": "Dijawab salah",
 	"study.notebook.wrong.notPassed": "Tidak lulus: {score} daripada {total} betul",
 	"study.notebook.wrong.score": "{score} daripada {total} betul",
 	"study.offline.companion": "Kad pengiring kembali apabila anda dalam talian.",

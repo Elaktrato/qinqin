@@ -262,8 +262,6 @@
 	"study.notebook.tab.all": "Visos · {count}",
 	"study.notebook.tabs": "Klaidos rūšis",
 	"study.notebook.title": "Klaidų sąsiuvinis",
-	"study.notebook.wrong.again": "Atsakyta „Dar kartą“",
-	"study.notebook.wrong.drill": "Atsakyta neteisingai",
 	"study.notebook.wrong.notPassed": "Neišlaikyta: teisingai {score} iš {total}",
 	"study.notebook.wrong.score": "Teisingai {score} iš {total}",
 	"study.offline.companion": "Papildomos kortelės grįš, kai prisijungsite prie interneto.",
