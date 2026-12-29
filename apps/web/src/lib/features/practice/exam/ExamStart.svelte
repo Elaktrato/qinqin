@@ -48,7 +48,7 @@
 	}
 </script>
 
-<div class="page-body">
+<div class="exam-page">
 	<PageHead
 		big
 		title={examTitle(pack.level, plan.mode, plan.part)}
