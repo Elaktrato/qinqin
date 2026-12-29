@@ -25,11 +25,28 @@ type textHeader struct {
 var separators = map[string]rune{"tab": '\t', "comma": ',', "semicolon": ';', "space": ' ', "pipe": '|', "colon": ':'}
 
 // headerNames are the names that make a first row a header (besides the
-// written and reading names): a meaning column, qinqin's own columns, and
-// the same in the interface languages, with the names of the languages a
-// meaning column is often named after.
-var headerNames = []string{"meaning", "meanings", "back", "english", "definition", "translation", "tags", "deck", "decks", "guid",
-	"rückseite", "bedeutung", "übersetzung", "značenje", "prijevod", "significado", "traducción", "sens", "signification", "traduction", "significato", "traduzione", "tradução", "значение", "перевод", "뜻", "의미", "reikšmė", "vertimas", "makna", "maksud", "terjemahan", "englisch", "german", "deutsch", "croatian", "kroatisch", "hrvatski", "spanish", "spanisch", "español", "french", "französisch", "français", "italian", "italienisch", "italiano", "portuguese", "portugiesisch", "português", "russian", "russisch", "русский", "korean", "koreanisch", "한국어", "lithuanian", "litauisch", "lietuvių", "malay", "malaiisch", "melayu"}
+// written and reading names): a meaning column and qinqin's own columns.
+// One of them, or of the English, Chinese and Japanese written and reading
+// names, is enough.
+var headerNames = []string{"meaning", "meanings", "back", "english", "definition", "translation", "tags", "deck", "decks", "guid"}
+
+// localNames are names in the other interface languages: meaning words and
+// language names, and the written and reading names text.go added for them.
+// Many are everyday words a deck may start with ("Wort", "Deutsch",
+// "makna"), so they make a header only when every cell of the first row is a
+// known name and there are at least two cells.
+var localNames = []string{
+	"rückseite", "bedeutung", "übersetzung", "značenje", "prijevod", "significado", "traducción", "sens", "signification",
+	"traduction", "significato", "traduzione", "tradução", "значение", "перевод", "뜻", "의미", "reikšmė", "vertimas",
+	"makna", "maksud", "terjemahan", "englisch", "german", "deutsch", "croatian", "kroatisch", "hrvatski", "spanish",
+	"spanisch", "español", "french", "französisch", "français", "italian", "italienisch", "italiano", "portuguese",
+	"portugiesisch", "português", "russian", "russisch", "русский", "korean", "koreanisch", "한국어", "lithuanian",
+	"litauisch", "lietuvių", "malay", "malaiisch", "melayu",
+	"vorderseite", "wort", "begriff", "vokabel", "riječ", "palabra", "mot", "parola", "palavra", "слово", "단어", "žodis",
+	"perkataan",
+	"aussprache", "izgovor", "pronunciación", "prononciation", "pronuncia", "pronúncia", "произношение", "발음", "tarimas",
+	"sebutan", "ipa",
+}
 
 // ReadText reads a text file (csv.json): Anki's "Notes in Plain Text"
 // export with its '#' headers (separator, html, columns, deck, tags and the
@@ -256,12 +273,21 @@ func (h *textHeader) read(line string) {
 }
 
 func isHeaderRow(rec []string) bool {
+	known, cells := 0, 0
 	for _, c := range rec {
 		k := fieldKey(c)
-		if slices.Contains(writtenNames, k) || slices.Contains(readingNames, k) || slices.Contains(headerNames, k) ||
-			k == "card_id" {
+		if k == "" {
+			continue
+		}
+		cells++
+		named := slices.Contains(writtenNames, k) || slices.Contains(readingNames, k) || slices.Contains(headerNames, k) ||
+			k == "card_id"
+		if named && !slices.Contains(localNames, k) {
 			return true
 		}
+		if named || slices.Contains(localNames, k) {
+			known++
+		}
 	}
-	return false
+	return cells >= 2 && known == cells
 }

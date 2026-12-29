@@ -75,7 +75,10 @@ a written form.
   `deck`, `tags`, and `deck column`, `tags column`, `guid column`, `notetype column` (1-based; those columns are not
   fields). Without a separator header it is sniffed from the first line: a tab, else `;` when there are more `;` than
   `,`, else `,`. Without `columns`, a first row that names a known field (a written or reading name, `meaning`,
-  `back`, `english`, `definition`, `translation`, `tags`, `deck`, `decks`, `guid`, `card_id`) is the header, and its
+  `back`, `english`, `definition`, `translation`, `tags`, `deck`, `decks`, `guid`, `card_id`) is the header; a name in
+  another interface language (a written, reading or meaning word or a language name: `Wort`, `Bedeutung`, `Deutsch`;
+  `localNames` in `csvread.go`) makes it the header only when there are two cells or more and every one is a known
+  name, and its
   `deck`/`decks`, `tags` and `guid` columns are read as such (`decks`: the first name before `;`). Blank rows are
   skipped, short rows padded, invalid UTF-8 replaced. A text file's fields are HTML only with `#html:true`; it has
   one note type `csv`, every row one new card and no review history.
