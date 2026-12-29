@@ -5,7 +5,7 @@
 	import { HIGHLIGHT_IN, type HighlightActions } from './highlightUi';
 
 	// The selection popup's action bar (ReaderSelect board, #362): the word
-	// "Highlight" (visible only: the group's name says it to assistive tech), four colour
+	// "Highlight" on a line above (visible only: the group's name says it to assistive tech), four colour
 	// swatches (28px circles in 44px targets, the last used one ringed), a
 	// hairline, then the icon actions — highlight in the last colour and open
 	// the editor on its note, and read the selection aloud. The `h` key does what the marked (last used) swatch does.
@@ -70,8 +70,10 @@
 		margin: 0 0 var(--space-1);
 	}
 
+	/* On a line of its own above the circles: beside them it pushed the read-aloud button onto a second line on a
+	   phone. */
 	.caption {
-		margin-inline-end: var(--space-1);
+		flex-basis: 100%;
 		color: var(--readable-muted);
 		font-size: var(--font-size-s);
 	}
