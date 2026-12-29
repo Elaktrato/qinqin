@@ -54,6 +54,11 @@ const screens = {
 		]),
 	features: () => import('#lib/settings/FeatureSettings.svelte'),
 	ai: () => import('#lib/settings/AiSettings.svelte'),
+	language: () =>
+		Promise.all([
+			import('#lib/settings/InterfaceLanguage.svelte'),
+			import('#lib/settings/WorkspaceLanguageSettings.svelte')
+		]),
 	appearance: () => import('#lib/settings/AppearanceSettings.svelte'),
 	access: () => import('#lib/settings/AppearanceSettings.svelte'),
 	notifications: () => import('#lib/settings/NotificationSettings.svelte'),

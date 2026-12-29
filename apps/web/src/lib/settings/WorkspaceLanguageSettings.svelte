@@ -8,7 +8,7 @@
 	import { useApp, useSession } from '#lib/context/context.ts';
 	import { Button, Section, Select } from '#lib/ui/index.ts';
 
-	// Settings → Workspaces → Interface language (#297): the current workspace's own interface language, or "Use my
+	// Settings → Language → this workspace (#297): the current workspace's own interface language, or "Use my
 	// account setting" (the default). One choice per catalogue in lib/i18n/messages (a new catalogue folder is a new
 	// choice). Stored in the workspace's settings (synced, part of a backup). Saving changes the workspace; the root
 	// layout then reloads the page into the new language (lib/i18n/interfaceLanguage.ts followInterfaceLanguage).
@@ -59,7 +59,7 @@
 </script>
 
 {#if workspace}
-	<Section title={t('settings.workspaces.interfaceLanguage.title')} level={3}>
+	<Section title={t('settings.workspaces.interfaceLanguage.title')}>
 		{#if !session.permissions.can('changeLanguage')}
 			<!-- #319: the caller's groups fix the interface language; the server refuses a change. -->
 			<p class="hint">{t('groups.permissions.off.changeLanguage')}</p>

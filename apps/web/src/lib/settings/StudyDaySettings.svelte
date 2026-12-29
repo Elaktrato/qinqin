@@ -15,6 +15,8 @@
 	let picked = $state('');
 	let busy = $state(false);
 	let error = $state('');
+	// The picker (search, list, save) opens on "Change time zone", so the screen shows the zone and one button.
+	let changing = $state(false);
 
 	onMount(() =>
 		session.zone.onChange((next) => {
@@ -49,6 +51,9 @@
 		error = '';
 		try {
 			await session.zone.change(zone);
+			changing = false;
+			query = '';
+			picked = '';
 		} catch (err) {
 			error = changeErrorMessage(err);
 		} finally {
@@ -64,8 +69,6 @@
 			{#snippet strong(text: string)}<strong>{text}</strong>{/snippet}
 		</Msg>
 	</p>
-	<p class="hint">{t('settings.studyDay.fromNow')}</p>
-
 	{#if unusable.length > 0}
 		<p class="warning" role="alert">
 			{t('settings.studyDay.unusable', { zones: unusable.join(', ') })}
@@ -81,22 +84,34 @@
 		</div>
 	{/if}
 
-	<div class="picker">
-		<div class="search">
-			<Field label={t('settings.studyDay.search')} type="search" bind:value={query} autocomplete="off" />
+	{#if changing}
+		<p class="hint">{t('settings.studyDay.fromNow')}</p>
+		<div class="picker">
+			<div class="search">
+				<Field label={t('settings.studyDay.search')} type="search" bind:value={query} autocomplete="off" />
+			</div>
+			<div class="zone">
+				<Select
+					label={t('settings.studyDay.zone')}
+					value={selected}
+					options={options.map((zone) => ({ value: zone, label: zone }))}
+					onchange={(e) => (picked = e.currentTarget.value)}
+				/>
+			</div>
+			<div class="actions">
+				<Button disabled={busy || selected === current} onclick={() => apply(selected)}>
+					{t('settings.studyDay.save')}
+				</Button>
+				<Button variant="plain" disabled={busy} onclick={() => (changing = false)}>
+					{t('common.action.cancel')}
+				</Button>
+			</div>
 		</div>
-		<div class="zone">
-			<Select
-				label={t('settings.studyDay.zone')}
-				value={selected}
-				options={options.map((zone) => ({ value: zone, label: zone }))}
-				onchange={(e) => (picked = e.currentTarget.value)}
-			/>
+	{:else}
+		<div>
+			<Button onclick={() => (changing = true)}>{t('settings.studyDay.change')}</Button>
 		</div>
-		<Button disabled={busy || selected === current} onclick={() => apply(selected)}>
-			{t('settings.studyDay.change')}
-		</Button>
-	</div>
+	{/if}
 
 	<p class="sr-only" aria-live="polite">{matchText}</p>
 
@@ -120,6 +135,12 @@
 
 	.zone {
 		flex: 1 1 14rem;
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
 	}
 
 	.notice {
