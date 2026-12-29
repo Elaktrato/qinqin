@@ -290,6 +290,12 @@
 
 	const emailAvailable = $derived(plan?.available.email === true);
 	const pushAvailable = $derived(plan === null || plan.available.push);
+	/** Some way a reminder can reach the person: mail that works, a subscribed browser, or the device (the app). */
+	const reachable = $derived(
+		(settings.channels.email && emailAvailable) ||
+			(settings.channels.push && devices.length > 0) ||
+			settings.channels.device === true
+	);
 </script>
 
 <!-- Settings → Notifications (#366, the SettingsNotify and NotifyChannels boards; #365 the People rows): one heading,
@@ -325,86 +331,13 @@
 			onchange={(on) => apply({ enabled: on })}
 		/>
 		<p class="hint">{t('settings.reminders.enabled.hint')}</p>
-	</Section>
-
-	<Section title={t('settings.reminders.kinds.legend')}>
-		{#each REMINDER_KINDS as kind (kind)}
-			<SwitchRow
-				label={t(KIND_LABELS[kind])}
-				checked={settings.kinds[kind]}
-				disabled={readOnly}
-				onchange={(on) => apply({ kinds: { [kind]: on } })}
-			/>
-		{/each}
-	</Section>
-
-	<Section title={t('settings.reminders.people.legend')}>
-		{#each PEOPLE_SWITCHES as p (p)}
-			{@const labels = PEOPLE_LABELS[p]}
-			<SwitchRow
-				label={t(labels.label)}
-				sub={labels.sub ? t(labels.sub) : undefined}
-				checked={settings.people[p]}
-				disabled={readOnly}
-				onchange={(on) => apply({ people: { [p]: on } })}
-			/>
-		{/each}
-		<p class="hint">{t('settings.reminders.people.hint')}</p>
-	</Section>
-
-	<Section title={t('settings.reminders.times.legend')}>
-		<p class="hint">{t('settings.reminders.times.hint')}</p>
-		<ul class="times">
-			{#each timeDrafts as _, index (index)}
-				<li>
-					<Field
-						label={t('settings.reminders.times.label', { n: index + 1 })}
-						type="time"
-						bind:value={timeDrafts[index]}
-						disabled={readOnly}
-						onchange={commitTimes}
-					/>
-					{#if timeDrafts.length > 1}
-						<Button variant="plain" disabled={readOnly} onclick={() => removeTime(index)}>
-							{t('settings.reminders.times.remove', { n: index + 1 })}
-						</Button>
-					{/if}
-				</li>
-			{/each}
-		</ul>
-		{#if timeDrafts.length < MAX_TIMES}
-			<Button variant="plain" disabled={readOnly} onclick={addTime}>{t('settings.reminders.times.add')}</Button>
+		{#if plan !== null && settings.enabled && !reachable}
+			<p class="warn" role="note">{t('settings.reminders.unreachable')}</p>
 		{/if}
 	</Section>
 
-	<Section title={t('settings.reminders.quiet.legend')}>
-		<SwitchRow
-			label={t('settings.reminders.quiet.use')}
-			checked={settings.quiet !== null}
-			disabled={readOnly}
-			onchange={(on) => apply({ quiet: on ? { start: '22:00', end: '08:00' } : null })}
-		/>
-		<p class="hint">{t('settings.reminders.quiet.hint')}</p>
-		{#if settings.quiet !== null}
-			<div class="quiet">
-				<Field
-					label={t('settings.reminders.quiet.start')}
-					type="time"
-					value={settings.quiet.start}
-					disabled={readOnly}
-					onchange={(event) => setQuiet('start', event.currentTarget.value)}
-				/>
-				<Field
-					label={t('settings.reminders.quiet.end')}
-					type="time"
-					value={settings.quiet.end}
-					disabled={readOnly}
-					onchange={(event) => setQuiet('end', event.currentTarget.value)}
-				/>
-			</div>
-		{/if}
-	</Section>
-
+	<!-- Where to send them right under the switch (the designer review: reminders were on with no way to reach anyone,
+	     and the page said so nowhere near the switch). -->
 	<Section title={t('settings.reminders.channels.legend')}>
 		<div class="channel">
 			<SwitchRow
@@ -514,6 +447,84 @@
 			</div>
 		{/if}
 	</Section>
+
+	<Section title={t('settings.reminders.kinds.legend')}>
+		{#each REMINDER_KINDS as kind (kind)}
+			<SwitchRow
+				label={t(KIND_LABELS[kind])}
+				checked={settings.kinds[kind]}
+				disabled={readOnly}
+				onchange={(on) => apply({ kinds: { [kind]: on } })}
+			/>
+		{/each}
+	</Section>
+
+	<Section title={t('settings.reminders.people.legend')}>
+		{#each PEOPLE_SWITCHES as p (p)}
+			{@const labels = PEOPLE_LABELS[p]}
+			<SwitchRow
+				label={t(labels.label)}
+				sub={labels.sub ? t(labels.sub) : undefined}
+				checked={settings.people[p]}
+				disabled={readOnly}
+				onchange={(on) => apply({ people: { [p]: on } })}
+			/>
+		{/each}
+		<p class="hint">{t('settings.reminders.people.hint')}</p>
+	</Section>
+
+	<Section title={t('settings.reminders.times.legend')}>
+		<p class="hint">{t('settings.reminders.times.hint')}</p>
+		<ul class="times">
+			{#each timeDrafts as _, index (index)}
+				<li>
+					<Field
+						label={t('settings.reminders.times.label', { n: index + 1 })}
+						type="time"
+						bind:value={timeDrafts[index]}
+						disabled={readOnly}
+						onchange={commitTimes}
+					/>
+					{#if timeDrafts.length > 1}
+						<Button variant="plain" disabled={readOnly} onclick={() => removeTime(index)}>
+							{t('settings.reminders.times.remove', { n: index + 1 })}
+						</Button>
+					{/if}
+				</li>
+			{/each}
+		</ul>
+		{#if timeDrafts.length < MAX_TIMES}
+			<Button variant="plain" disabled={readOnly} onclick={addTime}>{t('settings.reminders.times.add')}</Button>
+		{/if}
+	</Section>
+
+	<Section title={t('settings.reminders.quiet.legend')}>
+		<SwitchRow
+			label={t('settings.reminders.quiet.use')}
+			checked={settings.quiet !== null}
+			disabled={readOnly}
+			onchange={(on) => apply({ quiet: on ? { start: '22:00', end: '07:00' } : null })}
+		/>
+		<p class="hint">{t('settings.reminders.quiet.hint')}</p>
+		{#if settings.quiet !== null}
+			<div class="quiet">
+				<Field
+					label={t('settings.reminders.quiet.start')}
+					type="time"
+					value={settings.quiet.start}
+					disabled={readOnly}
+					onchange={(event) => setQuiet('start', event.currentTarget.value)}
+				/>
+				<Field
+					label={t('settings.reminders.quiet.end')}
+					type="time"
+					value={settings.quiet.end}
+					disabled={readOnly}
+					onchange={(event) => setQuiet('end', event.currentTarget.value)}
+				/>
+			</div>
+		{/if}
+	</Section>
 {/if}
 
 <style>
@@ -527,6 +538,11 @@
 		margin: 0;
 		color: var(--readable-muted);
 		font-size: var(--font-size-s);
+	}
+	.warn {
+		margin: var(--space-2) 0 0;
+		color: var(--readable-bad);
+		font-weight: var(--weight-medium);
 	}
 	.error {
 		color: var(--readable-bad);

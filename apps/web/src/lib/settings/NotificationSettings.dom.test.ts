@@ -102,11 +102,27 @@ function setup(o: Setup = {}) {
 const ready = () => screen.findByRole('switch', { name: 'Send me reminders' });
 
 describe('NotificationSettings', () => {
-	it('starts off by default and explains that nothing is sent when nothing is due', async () => {
+	it('starts off by default and says reminders come only when something is due', async () => {
 		setup();
 		expect((await ready()).getAttribute('aria-checked')).toBe('false');
-		expect(screen.getByText(/nothing is sent when nothing is due/)).toBeTruthy();
-		expect(screen.getByText(/counts only/)).toBeTruthy();
+		expect(screen.getByText(/only when something is due/)).toBeTruthy();
+		expect(screen.getByText(/never show card or word text/)).toBeTruthy();
+	});
+
+	it('warns under the master switch while reminders are on but nothing can reach the person', async () => {
+		setup({ settings: { ...defaultReminderSettings(), enabled: true }, available: { email: true } });
+		expect(await screen.findByText(/no way to reach you is set up/)).toBeTruthy();
+		cleanup();
+		setup({
+			settings: {
+				...defaultReminderSettings(),
+				enabled: true,
+				channels: { email: true, push: false, device: false }
+			},
+			available: { email: true }
+		});
+		expect(await screen.findByRole('button', { name: 'Send test' })).toBeTruthy();
+		expect(screen.queryByText(/no way to reach you is set up/)).toBeNull();
 	});
 
 	it('writes the master switch to the keyed row', async () => {
@@ -167,7 +183,7 @@ describe('NotificationSettings', () => {
 		await waitFor(() => expect(save).toHaveBeenLastCalledWith({ quiet: null }));
 		expect(screen.queryByLabelText('From')).toBeNull();
 		await fireEvent.click(screen.getByRole('switch', { name: 'Use quiet hours' }));
-		await waitFor(() => expect(save).toHaveBeenLastCalledWith({ quiet: { start: '22:00', end: '08:00' } }));
+		await waitFor(() => expect(save).toHaveBeenLastCalledWith({ quiet: { start: '22:00', end: '07:00' } }));
 	});
 
 	it('email is disabled with an explanation unless the plan says it is available', async () => {
