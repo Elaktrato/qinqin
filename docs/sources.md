@@ -530,7 +530,11 @@ unverified facts marked unverified) must stay the same in both places.
   `plugins/data/ko-grammar-de`, each with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). No TOPIK material, textbook or
   published grammar list was used: the choice and order of points are qinqin's own and the levels are estimates. Key
   words name Basic Korean Dictionary headwords by their written form only. **Reviewed in two rounds by agents acting as native Korean
-  teachers, not yet by a person**; errors are possible.
+  teachers, not yet by a person**; errors are possible. **Korejska gramatika na hrvatskom** (`ko-grammar-hr`, type
+  `grammar`; bundled; #766): the same lessons and Korean examples explained in Croatian for Croatian speakers
+  (`translationOf` `ko-grammar`, `plugins/data/ko-grammar-hr` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`), the
+  Croatian text **written by an AI model and reviewed in five rounds by agents acting as Croatian-speaking teachers of
+  Korean, not by a person**; CC BY-SA 4.0, same credit.
 - **Spanish grammar (Spain, ≈ A1–B1)** (`es-grammar`, type `grammar`; bundled) and **Spanische Grammatik auf Deutsch
   (Spanien, ≈ A1–B1)** (`es-grammar-de`, type `grammar`; bundled; #207): 11 sounds-and-spelling lessons (tagged
   `pronunciation`: the sounds of the Spanish of Spain, how they are written and the IPA symbols the app uses) and the
@@ -966,8 +970,8 @@ unverified facts marked unverified) must stay the same in both places.
   `ATTRIBUTION.md` and `REVIEW.md`). Korean is written in Hangul only, with no romanization. The pack contains **no
   level-list words** for its units: each server fills them from its installed `ko-levels` (the Basic Korean
   Dictionary's learner levels, CC BY-SA 2.0 KR, "Korean" below; not TOPIK levels), the Korean topic labels and
-  `ko-frequency`; it has no `skip` list. The grammar points name `ko-grammar` and, for a German interface,
-  `ko-grammar-de`. An AI model wrote it; it was **reviewed by agents acting as native-speaker teachers, not yet by a
+  `ko-frequency`; it has no `skip` list. The grammar points name `ko-grammar` and, for a German or Croatian interface,
+  `ko-grammar-de` or `ko-grammar-hr`. An AI model wrote it; it was **reviewed by agents acting as native-speaker teachers, not yet by a
   person** (`REVIEW.md`); errors are possible.
 - **Italian course (standard Italian, ≈ A1–B1)** (`it-course`, type `course`; bundled): the course skeleton (a start
   section "Sounds and spelling" that opens the `it-grammar` pronunciation lessons, with first phrases and numbers;
@@ -2198,7 +2202,7 @@ owner's local session, which record what they read)
 
 Korean as a study language with English meanings (German meanings written by an AI, Spanish from the same dictionary):
 the plan is `docs/superpowers/plans/2026-12-22-korean-plan.md` (#209; its §3 is the survey this section records). The
-standard taught is South Korea's (표준어, 한글 맞춤법). **Bundled (committed):** `ko-lemma` (`plugins/data/ko-lemma`, K3), the Hanja packs `ko-hanja-chars` and `ko-hanja` (K9), the grammar packs `ko-grammar` and `ko-grammar-de` (K14, above), the theme decks `ko-decks` (`plugins/data/ko-decks`, K17) and the course `ko-course` (`plugins/data/ko-course`, K16, above) and the practice exams `ko-exam-topik1` (`plugins/data/ko-exam-topik1`, "Korean practice exam (≈ TOPIK I)" above) and `ko-exam-topik2` (`plugins/data/ko-exam-topik2`, "Korean practice exam (≈ TOPIK II)" above). **Remote packs** (pinned in `plugins/data/remote-packs.tsv`, data release `data-2026-12-23`): `ko-words`, `krdict-en`, `krdict-es`, `ko-words-wiktionary`, `enwiktionary-ko-en`, `ko-frequency`, `ko-levels`, `ko-sentences-tatoeba-en` and `ko-sentences-tatoeba-de`, and the AI German meanings `ko-de-ai` (data release `data-2026-12-24`, like the refreshed `krdict-en` and `krdict-es`). The rows below are the
+standard taught is South Korea's (표준어, 한글 맞춤법). **Bundled (committed):** `ko-lemma` (`plugins/data/ko-lemma`, K3), the Hanja packs `ko-hanja-chars` and `ko-hanja` (K9), the grammar packs `ko-grammar`, `ko-grammar-de` (K14, above) and `ko-grammar-hr`, the theme decks `ko-decks` (`plugins/data/ko-decks`, K17) and the course `ko-course` (`plugins/data/ko-course`, K16, above) and the practice exams `ko-exam-topik1` (`plugins/data/ko-exam-topik1`, "Korean practice exam (≈ TOPIK I)" above) and `ko-exam-topik2` (`plugins/data/ko-exam-topik2`, "Korean practice exam (≈ TOPIK II)" above). **Remote packs** (pinned in `plugins/data/remote-packs.tsv`, data release `data-2026-12-23`): `ko-words`, `krdict-en`, `krdict-es`, `ko-words-wiktionary`, `enwiktionary-ko-en`, `ko-frequency`, `ko-levels`, `ko-sentences-tatoeba-en` and `ko-sentences-tatoeba-de`, and the AI German meanings `ko-de-ai` (data release `data-2026-12-24`, like the refreshed `krdict-en` and `krdict-es`). The rows below are the
 packs and their licences as read on 2026-12-22; every licence is read again from the source's own page when it is
 pinned, and the pin, the pack's `LICENSE`, `ATTRIBUTION.md` and manifest notice say what it read. The rules of the
 Russian and Portuguese packs apply: **one language pair per dictionary pack** (ko→en, ko→es or ko→de; sentence packs one
@@ -2288,6 +2292,7 @@ pinned.
 | **Korean word forms and particles** (`ko-lemma`) | project (`-`) | The rule table that takes particles and endings off a word (갔어요 → 가다); bundled, generated by `go run ./tools/koreanpacks lemma-rules` and checked against krdict's sample forms | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | K3 |
 | **Korean grammar** (`ko-grammar`) | project, English | Grammar lessons ≈ beginner to intermediate, explained in English | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | K14 |
 | **Korean grammar in German** (`ko-grammar-de`) | project, German (`de`) | The same explained in German | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | K14 |
+| **Korean grammar in Croatian** (`ko-grammar-hr`) | project, Croatian (`hr`) | The same explained in Croatian | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | #766 twin |
 | **Korean course** (`ko-course`, committed in `plugins/data/ko-course`) | project | The course from Hangul to the intermediate level: a start section that opens the Hangul trainer, 20 beginner and 30 intermediate units with the `ko-grammar` lessons and a reading text each, titles, notes and translations in English and German; no level-list words (the server fills the units from `ko-levels`); written by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | K16 |
 | **Travel Korean** (`ko-travel`, committed in `plugins/data/ko-travel`) | project | A specialised travel course beside `ko-course`: 12 units from the airport to complaints, with local tips for Korea, its own words looked up in the installed Korean dictionary, sentences to build and dialogues with English and German translations; written by an AI model, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | specialised course (bundled) |
 | **Korean culture** (`ko-culture`, committed in `plugins/data/ko-culture`) | project | A specialised culture course beside `ko-course`: 12 units on people, everyday life and the country of South Korea, its own words looked up in the installed Korean dictionary, sentences to build and reading texts with English and German translations; written by an AI model, reviewed by agents acting as native-speaker teachers and an adjudicator, not yet by a person (`REVIEW.md`) | CC BY-SA 4.0 (qinqin contributors) | written for qinqin | specialised course (bundled) |

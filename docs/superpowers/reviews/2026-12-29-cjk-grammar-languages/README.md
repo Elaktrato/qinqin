@@ -1,0 +1,12 @@
+# Chinese, Japanese and Korean grammar explained in more languages (2026-12-29)
+
+The owner asked for grammar explanations in every interface language. This folder holds the logs of the Chinese,
+Japanese and Korean twins (`<lang>-grammar-<explanation language>`, `translationOf` the English pack). Each fragment
+was written by one writer agent under [BRIEF-writer.md](BRIEF-writer.md) (for speakers of the explanation language,
+not word for word) and then reviewed by a fresh agent per fragment and round under
+[BRIEF-reviewer.md](BRIEF-reviewer.md), until a round found no error in that fragment. From round 3 on only real
+errors count as fixes; wording is a suggestion. No person has reviewed these packs; their notices say so.
+
+| Pack | Rounds | Fixes per round | Logs |
+| --- | --: | --- | --- |
+| ko-grammar-hr | 5 | 40, 30, 6, 13, 0 | [ko-hr](ko-hr/) |

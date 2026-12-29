@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Korean grammar in Croatian, up to 16 explanation languages per course (contract 342)
+
+- **`courses/README.md`**: `grammarLanguages` holds at most 16 packs with 16 languages each (was 8), so a course can
+  name a grammar pack for every interface language. A course with more is refused as before.
+- **A bundled grammar pack, `ko-grammar-hr`**: the lessons of `ko-grammar` explained in Croatian (`glossLanguage` `hr`,
+  `translationOf` `ko-grammar`, same lesson ids and Korean examples), and `ko-course` names it in `grammarLanguages`.
+  No change to the routes or the lesson format.
+
 ## English clitics read as their full words (contract 338)
 
 - **Lookup and segmentation of English contractions** (`lemma/README.md`, English contractions): a clitic piece no

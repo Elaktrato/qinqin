@@ -3048,7 +3048,8 @@
  ],
  "grammarLanguages": {
   "ko-grammar": {
-   "de": "ko-grammar-de"
+   "de": "ko-grammar-de",
+   "hr": "ko-grammar-hr"
   }
  }
 }

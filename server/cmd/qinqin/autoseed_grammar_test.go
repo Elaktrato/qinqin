@@ -16,7 +16,7 @@ func TestBundledPacksKeepEveryGrammarPackOfALanguage(t *testing.T) {
 	for language, want := range map[string][]string{
 		"ru": {"ru-grammar", "ru-grammar-de"},
 		"pt": {"pt-grammar", "pt-grammar-de"},
-		"ko": {"ko-grammar", "ko-grammar-de"},
+		"ko": {"ko-grammar", "ko-grammar-de", "ko-grammar-hr"},
 		"es": {"es-grammar", "es-grammar-de"},
 		"ms": {"ms-grammar"},
 		"lt": {"lt-grammar"},

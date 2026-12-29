@@ -653,10 +653,10 @@ func checkBundledGrammarPair(t *testing.T, language, srcID, twinID, wantLevels s
 }
 
 // TestBundledKoreanGrammarPacks checks the committed Korean packs (#209, K14): ko-grammar (explained in English) and
-// ko-grammar-de (explained in German) have the same four levels without a badge and the same lessons in the same order,
-// neither naming the other as sameAs; a reading, where an example has one, is the sentence's pronunciation in Hangul
-// and differs from the text; every focus is a whole-word gap that occurs once; both import, and the Grammar list of
-// Korean shows the two packs.
+// its twins ko-grammar-de (German) and ko-grammar-hr (Croatian) have the same four levels without a badge and the same
+// lessons in the same order, none naming another as sameAs; a reading, where an example has one, is the sentence's
+// pronunciation in Hangul and differs from the text; every focus is a whole-word gap that occurs once; all import, and
+// the Grammar list of Korean shows the three packs.
 func TestBundledKoreanGrammarPacks(t *testing.T) {
 	read := func(id string) grammar.Data {
 		dir := filepath.Join("..", "..", "..", "plugins", "data", id)
@@ -673,8 +673,13 @@ func TestBundledKoreanGrammarPacks(t *testing.T) {
 		}
 		return data
 	}
-	en, de := read("ko-grammar"), read("ko-grammar-de")
-	for _, data := range []grammar.Data{en, de} {
+	ids := []string{"ko-grammar", "ko-grammar-de", "ko-grammar-hr"}
+	all := make([]grammar.Data, len(ids))
+	for i, id := range ids {
+		all[i] = read(id)
+	}
+	en := all[0]
+	for _, data := range all {
 		var levels []string
 		for _, l := range data.Levels {
 			levels = append(levels, l.ID)
@@ -689,20 +694,23 @@ func TestBundledKoreanGrammarPacks(t *testing.T) {
 			t.Fatalf("lessons = %d, want 90..130", len(data.Lessons))
 		}
 	}
-	if len(en.Lessons) != len(de.Lessons) {
-		t.Fatalf("ko-grammar has %d lessons, ko-grammar-de %d", len(en.Lessons), len(de.Lessons))
-	}
-	for i, l := range de.Lessons {
-		if l.ID != en.Lessons[i].ID || l.Level != en.Lessons[i].Level {
-			t.Errorf("lesson %d: ko-grammar-de %s (%s), ko-grammar %s (%s)", i, l.ID, l.Level, en.Lessons[i].ID, en.Lessons[i].Level)
+	for k, twin := range all[1:] {
+		id := ids[k+1]
+		if len(en.Lessons) != len(twin.Lessons) {
+			t.Fatalf("ko-grammar has %d lessons, %s %d", len(en.Lessons), id, len(twin.Lessons))
 		}
-		if len(l.SameAs) != 0 || len(en.Lessons[i].SameAs) != 0 {
-			t.Errorf("%s: sameAs %v / %v, want none", l.ID, l.SameAs, en.Lessons[i].SameAs)
+		for i, l := range twin.Lessons {
+			if l.ID != en.Lessons[i].ID || l.Level != en.Lessons[i].Level {
+				t.Errorf("lesson %d: %s %s (%s), ko-grammar %s (%s)", i, id, l.ID, l.Level, en.Lessons[i].ID, en.Lessons[i].Level)
+			}
+			if len(l.SameAs) != 0 || len(en.Lessons[i].SameAs) != 0 {
+				t.Errorf("%s: sameAs %v / %v, want none", l.ID, l.SameAs, en.Lessons[i].SameAs)
+			}
 		}
 	}
 	wordChar := func(r rune) bool { return unicode.IsLetter(r) || unicode.IsDigit(r) }
 	readings := 0
-	for _, data := range []grammar.Data{en, de} {
+	for _, data := range all {
 		for _, l := range data.Lessons {
 			for _, e := range l.Examples {
 				if e.Reading != "" {
@@ -729,7 +737,7 @@ func TestBundledKoreanGrammarPacks(t *testing.T) {
 	}
 	sqlDB := dbtest.Open(t)
 	ctx := t.Context()
-	for _, id := range []string{"ko-grammar", "ko-grammar-de"} {
+	for _, id := range ids {
 		pk, err := pack.LoadPack(filepath.Join("..", "..", "..", "plugins", "data", id))
 		if err != nil {
 			t.Fatal(err)
@@ -739,9 +747,16 @@ func TestBundledKoreanGrammarPacks(t *testing.T) {
 		}
 	}
 	packs, err := grammar.ListPacks(ctx, sqlDB, "ko")
-	if err != nil || len(packs) != 2 || len(packs[0].Lessons) != len(en.Lessons) || len(packs[1].Lessons) != len(de.Lessons) {
+	if err != nil || len(packs) != len(ids) {
 		t.Fatalf("ListPacks = %d packs, %v", len(packs), err)
 	}
+	for _, p := range packs {
+		if len(p.Lessons) != len(en.Lessons) {
+			t.Errorf("ListPacks: %s has %d lessons, want %d", p.PackID, len(p.Lessons), len(en.Lessons))
+		}
+	}
+	checkSameExamples(t, "ko-grammar", "ko-grammar-de")
+	checkSameExamples(t, "ko-grammar", "ko-grammar-hr")
 }
 
 // The committed ms-grammar pack (#210): Malay explained in English, the

@@ -24,7 +24,8 @@
 // Croatian, built after en-grammar-de; it: plugins/data/it-grammar, Italian explained in English; it-de:
 // plugins/data/it-grammar-de, the same lessons explained in German, built after it-grammar; fr:
 // plugins/data/fr-grammar, French explained in English; fr-de: plugins/data/fr-grammar-de, the same lessons explained
-// in German, built after fr-grammar). Defaults: --authored <pack dir>/authored and
+// in German, built after fr-grammar; or the directory of a twin, ru-grammar-hr, that explains another pack's lessons in
+// one more language and is described by its authored/twin.json: scripts/grammar-twins.mjs). Defaults: --authored <pack dir>/authored and
 // --out <pack dir>. --check validates and writes nothing; --complete
 // additionally requires every level's fragment, every row 1..level.rows to
 // appear at least once, and the pack's total lesson range.
@@ -32,6 +33,7 @@ import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { twinPack } from './grammar-twins.mjs';
 
 export class PackError extends Error {}
 
@@ -792,7 +794,8 @@ export function checkEnIpa(reading) {
 }
 
 // The accent marks of the Lithuanian pack (#206): acute, grave and tilde, written after the letter they mark (NFD).
-const LT_ACCENTS = /[\u0300\u0301\u0303]/u;
+// The marks sit on a vowel or on l, m, n, r (vaĩkas, ar̃); a c with an acute is Croatian ć in a twin's explanation.
+const LT_ACCENTS = /[aeiouylmnr]\p{M}*[\u0300\u0301\u0303]/iu;
 
 // hasLtAccent reports whether s carries a Lithuanian accent mark (a gap is filled with plain text).
 const hasLtAccent = (s) => LT_ACCENTS.test(s.normalize('NFD'));
@@ -1250,8 +1253,10 @@ async function main(argv) {
 		return value;
 	};
 	const packName = flag('--pack') || 'zh';
-	const pack = PACKS[packName];
-	if (!pack) fail(`--pack: ${JSON.stringify(packName)} is not a pack (${Object.keys(PACKS).join(', ')})`);
+	const root = fileURLToPath(new URL('..', import.meta.url));
+	// A twin (scripts/grammar-twins.mjs) is named by its directory and described by its authored/twin.json.
+	const pack = PACKS[packName] ?? (await twinPack(PACKS, join(root, 'plugins', 'data'), packName, fail));
+	if (!pack) fail(`--pack: ${JSON.stringify(packName)} is not a pack (${Object.keys(PACKS).join(', ')}, or a directory with authored/twin.json)`);
 	const authored = flag('--authored');
 	const out = flag('--out');
 	const check = args.includes('--check');
@@ -1261,7 +1266,6 @@ async function main(argv) {
 			'usage: node scripts/build-grammar-pack.mjs [--pack zh|ja|de|de-en|ru|ru-de|pt|pt-de|es|es-de|ko|ko-de|ms|lt|en-de|en-hr|it|it-de|fr|fr-de] [--check] [--complete] [--authored <dir>] [--out <dir>]'
 		);
 	}
-	const root = fileURLToPath(new URL('..', import.meta.url));
 	const authoredDir = authored ? resolve(authored) : join(root, 'plugins', 'data', pack.dir, 'authored');
 	const outDir = out ? resolve(out) : join(root, 'plugins', 'data', pack.dir);
 	let twinLessons;
