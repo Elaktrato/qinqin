@@ -47,8 +47,8 @@
       "fr-grammar:b1-pronominal-verbs"
      ],
      "text": {
-      "title": "Une, deux ou trois bises?",
-      "body": "Quand je suis arrivé à Montpellier pour mes études, je ne savais pas comment saluer les gens. En Allemagne, on se serre la main ou on se prend dans les bras. Ici, presque tout le monde se fait la bise.\nLe premier soir, ma colocataire Léa m'a présenté ses amis. Je me suis approché d'une fille pour lui faire deux bises, mais elle en voulait trois! Nos nez se sont presque touchés et nous avons beaucoup ri.\nLéa m'a expliqué: à Montpellier, beaucoup de gens se font trois bises. À Paris, on s'en fait deux, et dans une partie de la Bretagne, une seule. Entre garçons, on se serre souvent la main, mais avec les amis proches, certains se font aussi la bise.\nÀ l'université, c'est différent. Les étudiants se tutoient tout de suite, mais avec les professeurs, on dit « Bonjour, madame » ou « Bonjour, monsieur » et on se vouvoie.\nMaintenant, je m'habitue. Quand je ne sais pas, j'attends: c'est l'autre qui commence. Et si on se trompe de joue, ce n'est pas grave. On rit!",
+      "title": "Une, deux ou trois bises ?",
+      "body": "Quand je suis arrivé à Montpellier pour mes études, je ne savais pas comment saluer les gens. En Allemagne, on se serre la main ou on se prend dans les bras. Ici, presque tout le monde se fait la bise.\nLe premier soir, ma colocataire Léa m'a présenté ses amis. Je me suis approché d'une fille pour lui faire deux bises, mais elle en voulait trois ! Nos nez se sont presque touchés et nous avons beaucoup ri.\nLéa m'a expliqué : à Montpellier, beaucoup de gens se font trois bises. À Paris, on s'en fait deux, et dans une partie de la Bretagne, une seule. Entre garçons, on se serre souvent la main, mais avec les amis proches, certains se font aussi la bise.\nÀ l'université, c'est différent. Les étudiants se tutoient tout de suite, mais avec les professeurs, on dit « Bonjour, madame » ou « Bonjour, monsieur » et on se vouvoie.\nMaintenant, je m'habitue. Quand je ne sais pas, j'attends : c'est l'autre qui commence. Et si on se trompe de joue, ce n'est pas grave. On rit !",
       "translation": {
        "en": "When I arrived in Montpellier to study, I didn't know how to greet people. In Germany we shake hands or hug. Here almost everyone does the bise.\nOn the first evening my flatmate Léa introduced me to her friends. I went up to a girl to give her two bises, but she wanted three! Our noses almost touched and we laughed a lot.\nLéa explained: in Montpellier many people give three bises. In Paris it's two, and in part of Brittany just one. Between guys people often shake hands, but with close friends some do the bise too.\nAt university it's different. Students say tu to each other straight away, but with the lecturers you say \"Bonjour, madame\" or \"Bonjour, monsieur\" and use vous.\nNow I'm getting used to it. When I don't know, I wait: the other person starts. And if you go for the wrong cheek, it doesn't matter. You laugh!",
        "de": "Als ich zum Studium nach Montpellier kam, wusste ich nicht, wie man die Leute begrüßt. In Deutschland gibt man sich die Hand oder umarmt sich. Hier machen fast alle la bise.\nAm ersten Abend stellte mir meine Mitbewohnerin Léa ihre Freunde vor. Ich ging auf ein Mädchen zu, um ihr zwei bises zu geben, aber sie wollte drei! Unsere Nasen berührten sich fast, und wir haben viel gelacht.\nLéa erklärte mir: In Montpellier geben sich viele drei bises. In Paris sind es zwei und in einem Teil der Bretagne nur eine. Unter Jungs gibt man sich oft die Hand, aber mit engen Freunden machen manche auch la bise.\nAn der Uni ist es anders. Die Studierenden duzen sich sofort, aber zu den Dozenten sagt man „Bonjour, madame“ oder „Bonjour, monsieur“ und siezt sie.\nJetzt gewöhne ich mich daran. Wenn ich unsicher bin, warte ich: Der andere fängt an. Und wenn man die falsche Wange erwischt, ist das nicht schlimm. Man lacht!"
@@ -69,7 +69,7 @@
          },
          "examples": [
           {
-           "text": "Salut, on se fait la bise?",
+           "text": "Salut, on se fait la bise ?",
            "reading": "",
            "translation": {
             "en": "Hi, shall we do the bise?",
@@ -85,7 +85,7 @@
            }
           },
           {
-           "text": "Coucou, ça va?",
+           "text": "Coucou, ça va ?",
            "reading": "",
            "translation": {
             "en": "Hiya, how are you? (very informal)",
@@ -101,7 +101,7 @@
          },
          "examples": [
           {
-           "text": "Chez vous, on en fait combien?",
+           "text": "Chez vous, on en fait combien ?",
            "reading": "",
            "translation": {
             "en": "How many do you do where you come from?",
@@ -117,7 +117,7 @@
            }
           },
           {
-           "text": "On se serre la main?",
+           "text": "On se serre la main ?",
            "reading": "",
            "translation": {
             "en": "Shall we shake hands?",
@@ -133,7 +133,7 @@
          },
          "examples": [
           {
-           "text": "Bonjour à tous!",
+           "text": "Bonjour à tous !",
            "reading": "",
            "translation": {
             "en": "Hello, everyone!",
@@ -149,7 +149,7 @@
            }
           },
           {
-           "text": "Allez, salut, à plus!",
+           "text": "Allez, salut, à plus !",
            "reading": "",
            "translation": {
             "en": "Right, bye, see you!",
@@ -252,7 +252,7 @@
            }
           },
           {
-           "text": "Ça s'écrit comment?",
+           "text": "Ça s'écrit comment ?",
            "reading": "",
            "translation": {
             "en": "How do you spell that?",
@@ -308,7 +308,7 @@
            }
           },
           {
-           "text": "Tu viens, ma puce?",
+           "text": "Tu viens, ma puce ?",
            "reading": "",
            "translation": {
             "en": "Are you coming, sweetheart?",
@@ -390,7 +390,8 @@
         "se",
         "fait",
         "la",
-        "bise?"
+        "bise",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -443,7 +444,8 @@
        "tiles": [
         "Ça",
         "s'écrit",
-        "comment?"
+        "comment",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -455,7 +457,8 @@
        "tiles": [
         "Bonjour",
         "à",
-        "tous!"
+        "tous",
+        "!"
        ],
        "reading": "",
        "translation": {
@@ -513,7 +516,7 @@
      ],
      "text": {
       "title": "Au bureau, la première semaine",
-      "body": "Anna: Bonjour, excusez-moi, vous pourriez me dire où est la salle de réunion?\nJulien: Bonjour! C'est au fond du couloir. Tu es la nouvelle stagiaire? Ici, on se tutoie, tu sais.\nAnna: Ah, d'accord, merci! En Allemagne, on se vouvoierait au début.\nJulien: Avec la directrice, moi aussi, je dirais « vous ». Mais entre collègues, c'est « tu ».\nAnna: Je voudrais te demander autre chose. Hier, j'ai proposé à Claire de déjeuner ensemble vendredi. Elle m'a répondu: « Ça va être compliqué. » Ça veut dire non?\nJulien: Oui, en général, c'est un non poli. Si elle voulait vraiment, elle dirait « Avec plaisir! » ou elle proposerait un autre jour.\nAnna: Je comprends. Et Marc? Il dit que tout est nul: la cantine, les trains, la météo…\nJulien: Il râle, c'est tout! Ça ne veut pas dire qu'il est malheureux. Ici, râler, c'est presque un sport.\nAnna: Alors je pourrais m'entraîner avec lui!\nJulien: Bonne idée. Et n'oublie pas: le matin, on dit bonjour à tout le monde.",
+      "body": "Anna : Bonjour, excusez-moi, vous pourriez me dire où est la salle de réunion ?\nJulien : Bonjour ! C'est au fond du couloir. Tu es la nouvelle stagiaire ? Ici, on se tutoie, tu sais.\nAnna : Ah, d'accord, merci ! En Allemagne, on se vouvoierait au début.\nJulien : Avec la directrice, moi aussi, je dirais « vous ». Mais entre collègues, c'est « tu ».\nAnna : Je voudrais te demander autre chose. Hier, j'ai proposé à Claire de déjeuner ensemble vendredi. Elle m'a répondu : « Ça va être compliqué. » Ça veut dire non ?\nJulien : Oui, en général, c'est un non poli. Si elle voulait vraiment, elle dirait « Avec plaisir ! » ou elle proposerait un autre jour.\nAnna : Je comprends. Et Marc ? Il dit que tout est nul : la cantine, les trains, la météo…\nJulien : Il râle, c'est tout ! Ça ne veut pas dire qu'il est malheureux. Ici, râler, c'est presque un sport.\nAnna : Alors je pourrais m'entraîner avec lui !\nJulien : Bonne idée. Et n'oublie pas : le matin, on dit bonjour à tout le monde.",
       "translation": {
        "en": "Anna: Hello, excuse me, could you tell me where the meeting room is?\nJulien: Hi! It's at the end of the corridor. Are you the new intern? We say tu here, you know.\nAnna: Oh, OK, thanks! In Germany we'd use the formal 'you' at first.\nJulien: With the director I'd say \"vous\" too. But between colleagues it's \"tu\".\nAnna: I'd like to ask you something else. Yesterday I suggested to Claire that we have lunch together on Friday. She answered: \"That's going to be difficult.\" Does that mean no?\nJulien: Yes, usually it's a polite no. If she really wanted to, she'd say \"I'd love to!\" or she'd suggest another day.\nAnna: I see. And Marc? He says everything is rubbish: the canteen, the trains, the weather…\nJulien: He's grumbling, that's all! It doesn't mean he's unhappy. Here grumbling is almost a sport.\nAnna: Then I could practise with him!\nJulien: Good idea. And don't forget: in the morning you say hello to everyone.",
        "de": "Anna: Guten Tag, entschuldigen Sie, könnten Sie mir sagen, wo der Besprechungsraum ist?\nJulien: Hallo! Ganz hinten im Flur. Bist du die neue Praktikantin? Hier duzen wir uns, weißt du.\nAnna: Ah, okay, danke! In Deutschland würden wir uns am Anfang siezen.\nJulien: Zur Direktorin würde ich auch „Sie“ sagen. Aber unter Kollegen heißt es „du“.\nAnna: Ich würde dich gern noch etwas fragen. Gestern habe ich Claire vorgeschlagen, am Freitag zusammen zu Mittag zu essen. Sie hat geantwortet: „Das wird schwierig.“ Heißt das nein?\nJulien: Ja, meistens ist das ein höfliches Nein. Wenn sie wirklich wollte, würde sie „Sehr gern!“ sagen oder einen anderen Tag vorschlagen.\nAnna: Verstehe. Und Marc? Er sagt, alles sei mies: die Kantine, die Züge, das Wetter …\nJulien: Er meckert, das ist alles! Das heißt nicht, dass er unglücklich ist. Meckern ist hier fast ein Sport.\nAnna: Dann könnte ich mit ihm üben!\nJulien: Gute Idee. Und vergiss nicht: Morgens sagt man allen guten Tag."
@@ -542,7 +545,7 @@
            }
           },
           {
-           "text": "Merci, bonne journée!",
+           "text": "Merci, bonne journée !",
            "reading": "",
            "translation": {
             "en": "Thank you, have a nice day!",
@@ -566,7 +569,7 @@
          },
          "examples": [
           {
-           "text": "On peut se tutoyer?",
+           "text": "On peut se tutoyer ?",
            "reading": "",
            "translation": {
             "en": "Shall we say tu?",
@@ -574,7 +577,7 @@
            }
           },
           {
-           "text": "Vous pourriez m'aider, s'il vous plaît?",
+           "text": "Vous pourriez m'aider, s'il vous plaît ?",
            "reading": "",
            "translation": {
             "en": "Could you help me, please?",
@@ -582,7 +585,7 @@
            }
           },
           {
-           "text": "Tu veux un café?",
+           "text": "Tu veux un café ?",
            "reading": "",
            "translation": {
             "en": "Do you want a coffee? (tu)",
@@ -598,7 +601,7 @@
          },
          "examples": [
           {
-           "text": "Merci beaucoup! — Je vous en prie.",
+           "text": "Merci beaucoup ! — Je vous en prie.",
            "reading": "",
            "translation": {
             "en": "Thank you very much! — You're welcome.",
@@ -606,7 +609,7 @@
            }
           },
           {
-           "text": "Tu viens avec nous? — Volontiers!",
+           "text": "Tu viens avec nous ? — Volontiers !",
            "reading": "",
            "translation": {
             "en": "Are you coming with us? — Gladly!",
@@ -614,7 +617,7 @@
            }
           },
           {
-           "text": "Pardon, je peux passer?",
+           "text": "Pardon, je peux passer ?",
            "reading": "",
            "translation": {
             "en": "Sorry, can I get past?",
@@ -863,7 +866,8 @@
         "m'aider,",
         "s'il",
         "vous",
-        "plaît?"
+        "plaît",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -891,7 +895,8 @@
         "On",
         "peut",
         "se",
-        "tutoyer?"
+        "tutoyer",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -931,7 +936,8 @@
        "tiles": [
         "Merci,",
         "bonne",
-        "journée!"
+        "journée",
+        "!"
        ],
        "reading": "",
        "translation": {
@@ -986,7 +992,7 @@
      ],
      "text": {
       "title": "Mon premier dîner chez des Français",
-      "body": "Chère Madame Dubois,\nSamedi, j'ai été invitée à dîner chez les parents de mon amie Chloé, à Lyon. Je me suis souvenue de vos conseils: je suis arrivée dix minutes en retard, avec des fleurs et une boîte de chocolats. La mère de Chloé m'a fait la bise et m'a dit: « Entre, fais comme chez toi! »\nNous avons d'abord pris l'apéro au salon: des olives, du saucisson et des petits gâteaux salés. J'en ai mangé beaucoup, trop peut-être, parce qu'ensuite il y avait encore une entrée, un plat, du fromage et un dessert! Quand le père de Chloé m'a demandé: « Tu en reprends un peu? », j'ai répondu: « Avec plaisir, c'est délicieux. » Mais pour le fromage, j'ai dû dire: « Merci, je n'en peux plus. »\nPersonne n'a parlé d'argent, mais tout le monde a parlé de cuisine, de vacances et de cinéma. Nous sommes restés à table jusqu'à minuit! À la fin, ils m'ont raccompagnée à la porte. Le lendemain, je leur ai envoyé un message pour les remercier.\nBien à vous,\nLena",
+      "body": "Chère Madame Dubois,\nSamedi, j'ai été invitée à dîner chez les parents de mon amie Chloé, à Lyon. Je me suis souvenue de vos conseils : je suis arrivée dix minutes en retard, avec des fleurs et une boîte de chocolats. La mère de Chloé m'a fait la bise et m'a dit : « Entre, fais comme chez toi ! »\nNous avons d'abord pris l'apéro au salon : des olives, du saucisson et des petits gâteaux salés. J'en ai mangé beaucoup, trop peut-être, parce qu'ensuite il y avait encore une entrée, un plat, du fromage et un dessert ! Quand le père de Chloé m'a demandé : « Tu en reprends un peu ? », j'ai répondu : « Avec plaisir, c'est délicieux. » Mais pour le fromage, j'ai dû dire : « Merci, je n'en peux plus. »\nPersonne n'a parlé d'argent, mais tout le monde a parlé de cuisine, de vacances et de cinéma. Nous sommes restés à table jusqu'à minuit ! À la fin, ils m'ont raccompagnée à la porte. Le lendemain, je leur ai envoyé un message pour les remercier.\nBien à vous,\nLena",
       "translation": {
        "en": "Dear Madame Dubois,\nOn Saturday I was invited to dinner at the home of my friend Chloé's parents in Lyon. I remembered your advice: I arrived ten minutes late, with flowers and a box of chocolates. Chloé's mother gave me a bise and said: \"Come in, make yourself at home!\"\nFirst we had the apéro in the living room: olives, saucisson and little savoury biscuits. I ate a lot of them, too many perhaps, because afterwards there was still a starter, a main course, cheese and a dessert! When Chloé's father asked me, \"Will you have a bit more?\", I answered: \"With pleasure, it's delicious.\" But when it came to the cheese I had to say: \"Thank you, I can't eat any more.\"\nNobody talked about money, but everyone talked about cooking, holidays and films. We stayed at the table until midnight! At the end they walked me to the door. The next day I sent them a message to thank them.\nBest wishes,\nLena",
        "de": "Liebe Frau Dubois,\nam Samstag war ich bei den Eltern meiner Freundin Chloé in Lyon zum Abendessen eingeladen. Ich habe an Ihre Ratschläge gedacht: Ich kam zehn Minuten zu spät, mit Blumen und einer Schachtel Pralinen. Chloés Mutter gab mir la bise und sagte: „Komm rein, fühl dich wie zu Hause!“\nZuerst gab es den apéro im Wohnzimmer: Oliven, saucisson und kleines salziges Gebäck. Ich habe viel davon gegessen, vielleicht zu viel, denn danach gab es noch eine Vorspeise, ein Hauptgericht, Käse und einen Nachtisch! Als Chloés Vater mich fragte: „Nimmst du noch etwas?“, antwortete ich: „Gern, es ist köstlich.“ Aber beim Käse musste ich sagen: „Danke, ich kann nicht mehr.“\nNiemand hat über Geld gesprochen, aber alle über Kochen, Urlaub und Kino. Wir saßen bis Mitternacht am Tisch! Zum Schluss haben sie mich zur Tür gebracht. Am nächsten Tag habe ich ihnen eine Nachricht geschickt, um mich zu bedanken.\nHerzliche Grüße\nLena"
@@ -1007,7 +1013,7 @@
          },
          "examples": [
           {
-           "text": "Vous venez dîner samedi?",
+           "text": "Vous venez dîner samedi ?",
            "reading": "",
            "translation": {
             "en": "Would you like to come for dinner on Saturday?",
@@ -1023,7 +1029,7 @@
            }
           },
           {
-           "text": "Qu'est-ce que j'apporte?",
+           "text": "Qu'est-ce que j'apporte ?",
            "reading": "",
            "translation": {
             "en": "What shall I bring?",
@@ -1047,7 +1053,7 @@
            }
           },
           {
-           "text": "Oh, il ne fallait pas!",
+           "text": "Oh, il ne fallait pas !",
            "reading": "",
            "translation": {
             "en": "Oh, you shouldn't have!",
@@ -1063,7 +1069,7 @@
          },
          "examples": [
           {
-           "text": "J'enlève mes chaussures?",
+           "text": "J'enlève mes chaussures ?",
            "reading": "",
            "translation": {
             "en": "Shall I take my shoes off?",
@@ -1071,7 +1077,7 @@
            }
           },
           {
-           "text": "Faites comme chez vous!",
+           "text": "Faites comme chez vous !",
            "reading": "",
            "translation": {
             "en": "Make yourselves at home!",
@@ -1158,7 +1164,7 @@
          },
          "examples": [
           {
-           "text": "Tu en veux encore un peu?",
+           "text": "Tu en veux encore un peu ?",
            "reading": "",
            "translation": {
             "en": "Would you like a bit more?",
@@ -1190,7 +1196,7 @@
          },
          "examples": [
           {
-           "text": "Tu me donnes la recette?",
+           "text": "Tu me donnes la recette ?",
            "reading": "",
            "translation": {
             "en": "Will you give me the recipe?",
@@ -1206,7 +1212,7 @@
            }
           },
           {
-           "text": "Merci à la maîtresse de maison, c'était délicieux!",
+           "text": "Merci à la maîtresse de maison, c'était délicieux !",
            "reading": "",
            "translation": {
             "en": "Thanks to our hostess, it was delicious!",
@@ -1214,7 +1220,7 @@
            }
           },
           {
-           "text": "Merci encore pour hier soir!",
+           "text": "Merci encore pour hier soir !",
            "reading": "",
            "translation": {
             "en": "Thanks again for last night!",
@@ -1296,7 +1302,8 @@
         "veux",
         "encore",
         "un",
-        "peu?"
+        "peu",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -1335,7 +1342,8 @@
        "tiles": [
         "Qu'est-ce",
         "que",
-        "j'apporte?"
+        "j'apporte",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -1348,7 +1356,8 @@
         "Faites",
         "comme",
         "chez",
-        "vous!"
+        "vous",
+        "!"
        ],
        "reading": "",
        "translation": {
@@ -1362,7 +1371,8 @@
         "encore",
         "pour",
         "hier",
-        "soir!"
+        "soir",
+        "!"
        ],
        "reading": "",
        "translation": {
@@ -1433,8 +1443,8 @@
       "fr-grammar:a2-negation-more"
      ],
      "text": {
-      "title": "Le repas, un moment sacré?",
-      "body": "En France, on dit souvent que le repas est un moment important, et c'est vrai pour beaucoup de gens. Le matin, on n'a pas toujours le temps: un café, une tartine, et on part. Mais à midi, beaucoup de salariés évitent de manger devant leur ordinateur: ils vont à la cantine ou au restaurant avec leurs collègues et prennent au moins une demi-heure.\nLe soir, la famille dîne souvent ensemble, vers vingt heures. On parle de la journée, on se passe le pain, et la télévision n'est pas toujours éteinte… Le dimanche, le déjeuner peut durer tout l'après-midi, surtout chez les grands-parents.\nLes habitudes changent pourtant. Les jeunes ne mangent plus toujours à heures fixes, ils commandent parfois des plats sur une application, et certains ne prennent rien le matin. Le vin est moins présent qu'avant: beaucoup de gens n'en boivent plus que le week-end.\nUne chose reste: on ne mange presque rien entre les repas, sauf le goûter des enfants. Et quand des amis viennent, personne ne regarde l'heure.",
+      "title": "Le repas, un moment sacré ?",
+      "body": "En France, on dit souvent que le repas est un moment important, et c'est vrai pour beaucoup de gens. Le matin, on n'a pas toujours le temps : un café, une tartine, et on part. Mais à midi, beaucoup de salariés évitent de manger devant leur ordinateur : ils vont à la cantine ou au restaurant avec leurs collègues et prennent au moins une demi-heure.\nLe soir, la famille dîne souvent ensemble, vers vingt heures. On parle de la journée, on se passe le pain, et la télévision n'est pas toujours éteinte… Le dimanche, le déjeuner peut durer tout l'après-midi, surtout chez les grands-parents.\nLes habitudes changent pourtant. Les jeunes ne mangent plus toujours à heures fixes, ils commandent parfois des plats sur une application, et certains ne prennent rien le matin. Le vin est moins présent qu'avant : beaucoup de gens n'en boivent plus que le week-end.\nUne chose reste : on ne mange presque rien entre les repas, sauf le goûter des enfants. Et quand des amis viennent, personne ne regarde l'heure.",
       "translation": {
        "en": "In France people often say that a meal is an important moment, and for many people that is true. In the morning there isn't always time: a coffee, a slice of bread and butter, and off you go. But at lunchtime many employees avoid eating in front of their computer: they go to the canteen or a restaurant with their colleagues and take at least half an hour.\nIn the evening the family often has dinner together, at about eight. They talk about the day, pass the bread, and the television isn't always off… On Sundays lunch can last all afternoon, especially at the grandparents'.\nHabits are changing, though. Young people don't always eat at fixed times any more, they sometimes order food on an app, and some have nothing in the morning. Wine is less present than before: many people now drink it only at the weekend.\nOne thing remains: people eat almost nothing between meals, except the children's afternoon snack. And when friends come round, nobody looks at the time.",
        "de": "In Frankreich sagt man oft, das Essen sei ein wichtiger Moment, und für viele stimmt das. Morgens hat man nicht immer Zeit: ein Kaffee, eine tartine, und los geht's. Aber mittags vermeiden es viele Angestellte, vor dem Computer zu essen: Sie gehen mit den Kollegen in die Kantine oder ins Restaurant und nehmen sich mindestens eine halbe Stunde.\nAbends isst die Familie oft gemeinsam, gegen acht. Man erzählt vom Tag, reicht sich das Brot, und der Fernseher ist nicht immer aus … Sonntags kann das Mittagessen den ganzen Nachmittag dauern, vor allem bei den Großeltern.\nDoch die Gewohnheiten ändern sich. Junge Leute essen nicht mehr immer zu festen Zeiten, bestellen manchmal Essen über eine App, und manche essen morgens gar nichts. Wein ist weniger präsent als früher: Viele trinken ihn nur noch am Wochenende.\nEines bleibt: Zwischen den Mahlzeiten isst man fast nichts, außer dem goûter der Kinder. Und wenn Freunde kommen, schaut niemand auf die Uhr."
@@ -1471,7 +1481,7 @@
            }
           },
           {
-           "text": "Qu'est-ce qu'il y a pour le goûter?",
+           "text": "Qu'est-ce qu'il y a pour le goûter ?",
            "reading": "",
            "translation": {
             "en": "What's for the afternoon snack?",
@@ -1495,7 +1505,7 @@
            }
           },
           {
-           "text": "Tu peux me passer le pain?",
+           "text": "Tu peux me passer le pain ?",
            "reading": "",
            "translation": {
             "en": "Can you pass me the bread?",
@@ -1598,7 +1608,7 @@
            }
           },
           {
-           "text": "À la vôtre!",
+           "text": "À la vôtre !",
            "reading": "",
            "translation": {
             "en": "Cheers! (vous form; to someone you say tu to: à la tienne)",
@@ -1606,7 +1616,7 @@
            }
           },
           {
-           "text": "Il n'y a plus de pain?",
+           "text": "Il n'y a plus de pain ?",
            "reading": "",
            "translation": {
             "en": "Is there no more bread?",
@@ -1622,7 +1632,7 @@
          },
          "examples": [
           {
-           "text": "C'est moi qui t'invite!",
+           "text": "C'est moi qui t'invite !",
            "reading": "",
            "translation": {
             "en": "It's on me!",
@@ -1630,7 +1640,7 @@
            }
           },
           {
-           "text": "On partage l'addition?",
+           "text": "On partage l'addition ?",
            "reading": "",
            "translation": {
             "en": "Shall we split the bill?",
@@ -1767,7 +1777,8 @@
         "me",
         "passer",
         "le",
-        "pain?"
+        "pain",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -1780,7 +1791,8 @@
         "C'est",
         "moi",
         "qui",
-        "t'invite!"
+        "t'invite",
+        "!"
        ],
        "reading": "",
        "translation": {
@@ -1792,7 +1804,8 @@
        "tiles": [
         "On",
         "partage",
-        "l'addition?"
+        "l'addition",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -1875,7 +1888,7 @@
      ],
      "text": {
       "title": "Mamie raconte",
-      "body": "— Mamie, comment c'était, quand tu étais jeune?\n— Oh, c'était très différent! Nous habitions dans un petit village en Bourgogne. Mes parents avaient une ferme, et mes grands-parents vivaient avec nous, dans la même maison. Nous étions sept à table tous les soirs.\n— Et vous aviez la télévision?\n— Non, pas avant 1965. Le soir, mon père écoutait la radio et ma grand-mère racontait des histoires. Le dimanche, toute la famille venait déjeuner: les oncles, les tantes, les cousins. Le repas durait jusqu'à cinq heures!\n— Et ton mariage avec papi?\n— Nous nous sommes mariés à la mairie, puis à l'église, en 1968. Tout le village était invité au vin d'honneur. Ma robe, c'était ma mère qui l'avait faite.\n— Aujourd'hui, c'est mieux ou moins bien?\n— Les deux! Aujourd'hui, vous voyagez, vous choisissez votre vie. Ta tante n'est pas mariée, elle est pacsée, et c'est très bien. Mais avant, on se voyait plus souvent. C'est pour ça que j'aime tant le mercredi: tu viens chez moi, et on parle comme maintenant.",
+      "body": "— Mamie, comment c'était, quand tu étais jeune ?\n— Oh, c'était très différent ! Nous habitions dans un petit village en Bourgogne. Mes parents avaient une ferme, et mes grands-parents vivaient avec nous, dans la même maison. Nous étions sept à table tous les soirs.\n— Et vous aviez la télévision ?\n— Non, pas avant 1965. Le soir, mon père écoutait la radio et ma grand-mère racontait des histoires. Le dimanche, toute la famille venait déjeuner : les oncles, les tantes, les cousins. Le repas durait jusqu'à cinq heures !\n— Et ton mariage avec papi ?\n— Nous nous sommes mariés à la mairie, puis à l'église, en 1968. Tout le village était invité au vin d'honneur. Ma robe, c'était ma mère qui l'avait faite.\n— Aujourd'hui, c'est mieux ou moins bien ?\n— Les deux ! Aujourd'hui, vous voyagez, vous choisissez votre vie. Ta tante n'est pas mariée, elle est pacsée, et c'est très bien. Mais avant, on se voyait plus souvent. C'est pour ça que j'aime tant le mercredi : tu viens chez moi, et on parle comme maintenant.",
       "translation": {
        "en": "\"Grandma, what was it like when you were young?\"\n\"Oh, it was very different! We lived in a small village in Burgundy. My parents had a farm, and my grandparents lived with us, in the same house. There were seven of us at the table every evening.\"\n\"And did you have television?\"\n\"No, not before 1965. In the evening my father listened to the radio and my grandmother told stories. On Sundays the whole family came for lunch: the uncles, the aunts, the cousins. The meal went on until five o'clock!\"\n\"And your wedding with Grandpa?\"\n\"We got married at the town hall, then in church, in 1968. The whole village was invited to the drinks reception. My dress had been made by my mother.\"\n\"Is it better or worse today?\"\n\"Both! Today you travel, you choose your life. Your aunt isn't married, she has a PACS, and that's fine. But in the old days people saw each other more often. That's why I love Wednesdays so much: you come to my place and we talk like now.\"",
        "de": "„Oma, wie war das, als du jung warst?“\n„Oh, das war ganz anders! Wir wohnten in einem kleinen Dorf in Burgund. Meine Eltern hatten einen Bauernhof, und meine Großeltern lebten bei uns, im selben Haus. Jeden Abend saßen wir zu siebt am Tisch.“\n„Und hattet ihr einen Fernseher?“\n„Nein, nicht vor 1965. Abends hörte mein Vater Radio, und meine Großmutter erzählte Geschichten. Sonntags kam die ganze Familie zum Mittagessen: die Onkel, die Tanten, die Cousins. Das Essen dauerte bis fünf Uhr!“\n„Und deine Hochzeit mit Opa?“\n„Wir haben 1968 geheiratet, erst auf dem Standesamt, dann in der Kirche. Das ganze Dorf war zum vin d'honneur eingeladen. Mein Kleid hatte meine Mutter genäht.“\n„Ist es heute besser oder schlechter?“\n„Beides! Heute reist ihr, ihr wählt euer Leben. Deine Tante ist nicht verheiratet, sie hat einen PACS, und das ist gut so. Aber früher hat man sich öfter gesehen. Darum liebe ich den Mittwoch so: Du kommst zu mir, und wir reden wie jetzt.“"
@@ -2023,7 +2036,7 @@
            }
           },
           {
-           "text": "Tu as reçu le faire-part?",
+           "text": "Tu as reçu le faire-part ?",
            "reading": "",
            "translation": {
             "en": "Did you get the wedding invitation?",
@@ -2240,7 +2253,7 @@
      ],
      "text": {
       "title": "Une maman allemande à Lyon",
-      "body": "Bonjour à tous!\nNous habitons à Lyon depuis le mois d'août, et mes deux enfants vont à l'école ici depuis la rentrée. Il y a beaucoup de choses nouvelles pour nous!\nD'abord, les horaires: les enfants commencent à 8 h 30 et finissent à 16 h 30. À midi, ils mangent à la cantine pendant une heure et demie: entrée, plat, fromage et dessert! En Allemagne, mon fils rentrait à la maison à une heure. Par contre, le mercredi, il n'a pas école, alors ma voisine le garde avec ses petits-enfants.\nEnsuite, les notes. Ma fille est au collège, en sixième. Elle a eu 15 sur 20 en français et elle a pleuré, parce que pour elle, 15 sur 20, c'était une note moyenne. Son professeur m'a expliqué que 15, c'est une très bonne note ici!\nEt les vacances! Dans deux semaines, ce sont déjà les vacances de la Toussaint. Mon mari, lui, ne peut pas prendre de congé, mais il fera le pont en mai.\nVous avez des conseils pour une famille qui arrive? Merci d'avance!\nKatrin",
+      "body": "Bonjour à tous !\nNous habitons à Lyon depuis le mois d'août, et mes deux enfants vont à l'école ici depuis la rentrée. Il y a beaucoup de choses nouvelles pour nous !\nD'abord, les horaires : les enfants commencent à 8 h 30 et finissent à 16 h 30. À midi, ils mangent à la cantine pendant une heure et demie : entrée, plat, fromage et dessert ! En Allemagne, mon fils rentrait à la maison à une heure. Par contre, le mercredi, il n'a pas école, alors ma voisine le garde avec ses petits-enfants.\nEnsuite, les notes. Ma fille est au collège, en sixième. Elle a eu 15 sur 20 en français et elle a pleuré, parce que pour elle, 15 sur 20, c'était une note moyenne. Son professeur m'a expliqué que 15, c'est une très bonne note ici !\nEt les vacances ! Dans deux semaines, ce sont déjà les vacances de la Toussaint. Mon mari, lui, ne peut pas prendre de congé, mais il fera le pont en mai.\nVous avez des conseils pour une famille qui arrive ? Merci d'avance !\nKatrin",
       "translation": {
        "en": "Hello everyone!\nWe have been living in Lyon since August, and my two children have been going to school here since the start of term. There are lots of new things for us!\nFirst the timetable: the children start at 8.30 and finish at 4.30. At noon they eat in the canteen for an hour and a half: starter, main course, cheese and dessert! In Germany my son came home at one o'clock. On the other hand, he has no school on Wednesdays, so my neighbour looks after him together with her grandchildren.\nThen the marks. My daughter is at collège, in sixième. She got 15 out of 20 in French and cried, because to her 15 out of 20 seemed an average mark. Her teacher explained to me that 15 is a very good mark here!\nAnd the holidays! In two weeks it's already the Toussaint holidays. My husband can't take any leave, but he'll take a bridge day in May.\nDo you have any advice for a family that has just arrived? Thanks in advance!\nKatrin",
        "de": "Hallo zusammen!\nWir wohnen seit August in Lyon, und meine beiden Kinder gehen seit Schulbeginn hier zur Schule. Es gibt viel Neues für uns!\nZuerst die Zeiten: Die Kinder fangen um 8.30 Uhr an und hören um 16.30 Uhr auf. Mittags essen sie anderthalb Stunden in der Kantine: Vorspeise, Hauptgericht, Käse und Nachtisch! In Deutschland kam mein Sohn um eins nach Hause. Dafür hat er mittwochs keine Schule, und meine Nachbarin passt dann mit ihren Enkeln auf ihn auf.\nDann die Noten. Meine Tochter ist auf dem collège, in der sixième. Sie hat in Französisch 15 von 20 bekommen und geweint, weil ihr 15 von 20 wie eine mittelmäßige Note vorkam. Ihr Lehrer hat mir erklärt, dass 15 hier eine sehr gute Note ist!\nUnd die Ferien! In zwei Wochen sind schon die Herbstferien. Mein Mann kann keinen Urlaub nehmen, aber im Mai macht er einen Brückentag.\nHabt ihr Tipps für eine Familie, die neu ankommt? Danke im Voraus!\nKatrin"
@@ -2261,7 +2274,7 @@
          },
          "examples": [
           {
-           "text": "La rentrée, c'est dans une semaine!",
+           "text": "La rentrée, c'est dans une semaine !",
            "reading": "",
            "translation": {
             "en": "School starts again in a week!",
@@ -2428,7 +2441,7 @@
          },
          "examples": [
           {
-           "text": "On déjeune ensemble à midi?",
+           "text": "On déjeune ensemble à midi ?",
            "reading": "",
            "translation": {
             "en": "Shall we have lunch together at noon?",
@@ -2526,7 +2539,8 @@
         "c'est",
         "dans",
         "une",
-        "semaine!"
+        "semaine",
+        "!"
        ],
        "reading": "",
        "translation": {
@@ -2695,7 +2709,7 @@
      ],
      "text": {
       "title": "Vendredi 13",
-      "body": "Hugo: Tu as vu la date? On est vendredi 13!\nMia: Et alors? Tu es superstitieux, toi?\nHugo: Non, pas du tout. Mais si je vois un chat noir aujourd'hui, je rentre chez moi.\nMia: Arrête! Moi, je trouve que vendredi 13, ça porte bonheur. Ma tante joue toujours au Loto ce jour-là.\nHugo: Elle a déjà gagné?\nMia: Bof… Dix euros, une fois.\nHugo: Tu vois! Et ce soir, tu viens au dîner chez Paul? On sera douze, ou treize si Léa vient.\nMia: Treize à table! Ma grand-mère dirait que ça porte malheur. Si Léa vient, j'invite mon cousin, comme ça on sera quatorze.\nHugo: Tu vois que tu es superstitieuse! Bon, j'apporte quelque chose? Des fleurs?\nMia: Oui, mais pas de chrysanthèmes, hein! C'est pour le cimetière.\nHugo: Je sais, je sais. Et demain, je passe mon permis…\nMia: Alors, merde!\nHugo: Euh… merci?\nMia: Non! On ne dit pas merci, ça porte malheur. Touche du bois, plutôt!",
+      "body": "Hugo : Tu as vu la date ? On est vendredi 13 !\nMia : Et alors ? Tu es superstitieux, toi ?\nHugo : Non, pas du tout. Mais si je vois un chat noir aujourd'hui, je rentre chez moi.\nMia : Arrête ! Moi, je trouve que vendredi 13, ça porte bonheur. Ma tante joue toujours au Loto ce jour-là.\nHugo : Elle a déjà gagné ?\nMia : Bof… Dix euros, une fois.\nHugo : Tu vois ! Et ce soir, tu viens au dîner chez Paul ? On sera douze, ou treize si Léa vient.\nMia : Treize à table ! Ma grand-mère dirait que ça porte malheur. Si Léa vient, j'invite mon cousin, comme ça on sera quatorze.\nHugo : Tu vois que tu es superstitieuse ! Bon, j'apporte quelque chose ? Des fleurs ?\nMia : Oui, mais pas de chrysanthèmes, hein ! C'est pour le cimetière.\nHugo : Je sais, je sais. Et demain, je passe mon permis…\nMia : Alors, merde !\nHugo : Euh… merci ?\nMia : Non ! On ne dit pas merci, ça porte malheur. Touche du bois, plutôt !",
       "translation": {
        "en": "Hugo: Have you seen the date? It's Friday the 13th!\nMia: So what? Are you superstitious?\nHugo: No, not at all. But if I see a black cat today, I'm going home.\nMia: Stop it! I think Friday the 13th brings luck. My aunt always plays the lottery that day.\nHugo: Has she ever won?\nMia: Meh… Ten euros, once.\nHugo: See! And are you coming to dinner at Paul's tonight? There'll be twelve of us, or thirteen if Léa comes.\nMia: Thirteen at the table! My grandmother would say it brings bad luck. If Léa comes, I'll invite my cousin, so there'll be fourteen of us.\nHugo: See, you are superstitious! Right, shall I bring something? Flowers?\nMia: Yes, but no chrysanthemums, OK? They're for the cemetery.\nHugo: I know, I know. And tomorrow I've got my driving test…\nMia: Well then, merde!\nHugo: Er… thank you?\nMia: No! You don't say thank you, it brings bad luck. Touch wood instead!",
        "de": "Hugo: Hast du das Datum gesehen? Heute ist Freitag, der 13.!\nMia: Na und? Bist du etwa abergläubisch?\nHugo: Nein, überhaupt nicht. Aber wenn ich heute eine schwarze Katze sehe, gehe ich nach Hause.\nMia: Hör auf! Ich finde, Freitag, der 13., bringt Glück. Meine Tante spielt an dem Tag immer Lotto.\nHugo: Hat sie schon mal gewonnen?\nMia: Na ja … Zehn Euro, einmal.\nHugo: Siehst du! Und kommst du heute Abend zum Essen bei Paul? Wir sind zwölf, oder dreizehn, wenn Léa kommt.\nMia: Dreizehn am Tisch! Meine Großmutter würde sagen, das bringt Unglück. Wenn Léa kommt, lade ich meinen Cousin ein, dann sind wir vierzehn.\nHugo: Siehst du, du bist doch abergläubisch! Gut, soll ich etwas mitbringen? Blumen?\nMia: Ja, aber keine Chrysanthemen, klar? Die sind für den Friedhof.\nHugo: Ich weiß, ich weiß. Und morgen habe ich meine Fahrprüfung …\nMia: Na dann, merde!\nHugo: Äh … danke?\nMia: Nein! Man sagt nicht danke, das bringt Unglück. Klopf lieber auf Holz!"
@@ -2716,7 +2730,7 @@
          },
          "examples": [
           {
-           "text": "Le film? Bof…",
+           "text": "Le film ? Bof…",
            "reading": "",
            "translation": {
             "en": "The film? Meh…",
@@ -2724,7 +2738,7 @@
            }
           },
           {
-           "text": "Il a fini ses devoirs? Mon œil!",
+           "text": "Il a fini ses devoirs ? Mon œil !",
            "reading": "",
            "translation": {
             "en": "He's finished his homework? My foot!",
@@ -2875,7 +2889,7 @@
          },
          "examples": [
           {
-           "text": "Tu passes ton examen demain? Merde!",
+           "text": "Tu passes ton examen demain ? Merde !",
            "reading": "",
            "translation": {
             "en": "You're taking your exam tomorrow? Good luck!",
@@ -2883,7 +2897,7 @@
            }
           },
           {
-           "text": "Bon courage pour ton examen!",
+           "text": "Bon courage pour ton examen !",
            "reading": "",
            "translation": {
             "en": "Good luck with your exam!",
@@ -2908,17 +2922,17 @@
           "de": "Deine Freundin hat morgen eine Prüfung. Was sagen viele französische Freunde?"
          },
          "answer": {
-          "en": "Merde!",
-          "de": "Merde!"
+          "en": "Merde !",
+          "de": "Merde !"
          },
          "wrong": [
           {
-           "en": "Bon appétit!",
-           "de": "Bon appétit!"
+           "en": "Bon appétit !",
+           "de": "Bon appétit !"
           },
           {
-           "en": "Mon œil!",
-           "de": "Mon œil!"
+           "en": "Mon œil !",
+           "de": "Mon œil !"
           }
          ]
         },
@@ -3115,7 +3129,7 @@
      ],
      "text": {
       "title": "Le week-end idéal",
-      "body": "Pour notre journal du lycée, nous avons demandé à vingt élèves et à leurs parents: « Quel est votre week-end idéal? »\nChez les élèves, la réponse la plus fréquente, c'est « dormir »! Ensuite viennent les amis, le sport et les jeux vidéo. Le sport le plus pratiqué dans notre classe est le football, mais le basket et le tennis sont aussi très populaires. Pour la musique, le rap gagne: c'est le genre le plus écouté, loin devant la pop.\nChez les parents, c'est différent. Le plus important pour eux, c'est le marché du samedi matin et le déjeuner du dimanche en famille. Beaucoup font du bricolage ou du jardinage, et certains partent faire une randonnée. Le meilleur moment de la semaine, pour un père, c'est « le café en terrasse, avec le journal ».\nUne chose est commune à tout le monde: les séries! Le soir, élèves et parents regardent une série, souvent ensemble. Et quand il y a un grand match de rugby à la télévision, toute la famille est devant l'écran. Le week-end le plus réussi, finalement, c'est peut-être celui qu'on passe ensemble.",
+      "body": "Pour notre journal du lycée, nous avons demandé à vingt élèves et à leurs parents : « Quel est votre week-end idéal ? »\nChez les élèves, la réponse la plus fréquente, c'est « dormir » ! Ensuite viennent les amis, le sport et les jeux vidéo. Le sport le plus pratiqué dans notre classe est le football, mais le basket et le tennis sont aussi très populaires. Pour la musique, le rap gagne : c'est le genre le plus écouté, loin devant la pop.\nChez les parents, c'est différent. Le plus important pour eux, c'est le marché du samedi matin et le déjeuner du dimanche en famille. Beaucoup font du bricolage ou du jardinage, et certains partent faire une randonnée. Le meilleur moment de la semaine, pour un père, c'est « le café en terrasse, avec le journal ».\nUne chose est commune à tout le monde : les séries ! Le soir, élèves et parents regardent une série, souvent ensemble. Et quand il y a un grand match de rugby à la télévision, toute la famille est devant l'écran. Le week-end le plus réussi, finalement, c'est peut-être celui qu'on passe ensemble.",
       "translation": {
        "en": "For our school newspaper we asked twenty pupils and their parents: \"What is your ideal weekend?\"\nAmong the pupils the most frequent answer is \"sleeping\"! Then come friends, sport and video games. The most played sport in our class is football, but basketball and tennis are also very popular. For music, rap wins: it's the most listened-to genre, far ahead of pop.\nWith the parents it's different. The most important thing for them is the Saturday morning market and Sunday lunch with the family. Many do DIY or gardening, and some go off on a hike. The best moment of the week, for one father, is \"a coffee on a café terrace, with the newspaper\".\nOne thing everyone has in common: series! In the evening pupils and parents watch a series, often together. And when there's a big rugby match on television, the whole family is in front of the screen. The most successful weekend, in the end, is perhaps the one you spend together.",
        "de": "Für unsere Schülerzeitung haben wir zwanzig Schülerinnen und Schüler und ihre Eltern gefragt: „Wie sieht euer ideales Wochenende aus?“\nBei den Schülern ist die häufigste Antwort „schlafen“! Danach kommen Freunde, Sport und Videospiele. Der meistgespielte Sport in unserer Klasse ist Fußball, aber auch Basketball und Tennis sind sehr beliebt. Bei der Musik gewinnt Rap: Er ist das meistgehörte Genre, weit vor Pop.\nBei den Eltern ist es anders. Am wichtigsten sind ihnen der Markt am Samstagmorgen und das Sonntagsessen mit der Familie. Viele heimwerken oder gärtnern, und manche gehen wandern. Der schönste Moment der Woche ist für einen Vater „der Kaffee auf der Terrasse, mit der Zeitung“.\nEines haben alle gemeinsam: Serien! Abends schauen Schüler und Eltern eine Serie, oft zusammen. Und wenn ein großes Rugbyspiel im Fernsehen läuft, sitzt die ganze Familie vor dem Bildschirm. Das gelungenste Wochenende ist am Ende vielleicht das, das man gemeinsam verbringt."
@@ -3160,7 +3174,7 @@
          },
          "examples": [
           {
-           "text": "On va au cinéma ce soir?",
+           "text": "On va au cinéma ce soir ?",
            "reading": "",
            "translation": {
             "en": "Shall we go to the cinema tonight?",
@@ -3263,7 +3277,7 @@
            }
           },
           {
-           "text": "On fait une partie de pétanque?",
+           "text": "On fait une partie de pétanque ?",
            "reading": "",
            "translation": {
             "en": "Shall we play a game of pétanque?",
@@ -3401,7 +3415,8 @@
         "au",
         "cinéma",
         "ce",
-        "soir?"
+        "soir",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -3432,7 +3447,8 @@
         "meilleur",
         "film",
         "de",
-        "l'année!"
+        "l'année",
+        "!"
        ],
        "reading": "",
        "translation": {
@@ -3494,7 +3510,7 @@
      ],
      "text": {
       "title": "Mon année à Rennes",
-      "body": "Dans une semaine, je partirai à Rennes pour une année d'échange. Ma famille d'accueil m'a déjà raconté tout ce que nous ferons ensemble.\nEn septembre, ce sera la rentrée, et pendant les Journées du patrimoine, nous visiterons le parlement de Bretagne. À la Toussaint, nous irons dans le village de la grand-mère, et nous mettrons des chrysanthèmes au cimetière.\nPour Noël, toute la famille viendra. Il y aura des huîtres, du foie gras et une bûche, et je goûterai tout, promis! Pour la Saint-Sylvestre, je sortirai avec les amis de ma correspondante, et à minuit, nous dirons « Bonne année! ».\nEn janvier, nous mangerons la galette des rois. Comme je serai la plus jeune, je devrai peut-être me mettre sous la table! En février, pour la Chandeleur, nous ferons des crêpes. En Bretagne, ce sera facile: il y a une crêperie dans chaque rue.\nAu printemps, il y aura Pâques et le 1er mai. J'offrirai du muguet à ma mère d'accueil. Et le 21 juin, pour la fête de la musique, je chanterai peut-être dans la rue… ou je danserai seulement.\nJe rentrerai en Allemagne en juillet, juste avant le 14 juillet. Dommage pour le feu d'artifice!",
+      "body": "Dans une semaine, je partirai à Rennes pour une année d'échange. Ma famille d'accueil m'a déjà raconté tout ce que nous ferons ensemble.\nEn septembre, ce sera la rentrée, et pendant les Journées du patrimoine, nous visiterons le parlement de Bretagne. À la Toussaint, nous irons dans le village de la grand-mère, et nous mettrons des chrysanthèmes au cimetière.\nPour Noël, toute la famille viendra. Il y aura des huîtres, du foie gras et une bûche, et je goûterai tout, promis ! Pour la Saint-Sylvestre, je sortirai avec les amis de ma correspondante, et à minuit, nous dirons « Bonne année ! ».\nEn janvier, nous mangerons la galette des rois. Comme je serai la plus jeune, je devrai peut-être me mettre sous la table ! En février, pour la Chandeleur, nous ferons des crêpes. En Bretagne, ce sera facile : il y a une crêperie dans chaque rue.\nAu printemps, il y aura Pâques et le 1er mai. J'offrirai du muguet à ma mère d'accueil. Et le 21 juin, pour la fête de la musique, je chanterai peut-être dans la rue… ou je danserai seulement.\nJe rentrerai en Allemagne en juillet, juste avant le 14 juillet. Dommage pour le feu d'artifice !",
       "translation": {
        "en": "In a week I'll leave for Rennes for an exchange year. My host family has already told me about everything we'll do together.\nIn September it'll be the start of the school year, and during the heritage days we'll visit the Parliament of Brittany. At Toussaint we'll go to the grandmother's village, and we'll put chrysanthemums in the cemetery.\nFor Christmas the whole family will come. There'll be oysters, foie gras and a bûche, and I'll try everything, I promise! On New Year's Eve I'll go out with my exchange partner's friends, and at midnight we'll say \"Happy New Year!\".\nIn January we'll eat the galette des rois. As I'll be the youngest, I may have to go under the table! In February, for Chandeleur, we'll make crêpes. In Brittany that'll be easy: there's a crêpe restaurant in every street.\nIn spring there'll be Easter and 1 May. I'll give lily of the valley to my host mother. And on 21 June, for the fête de la musique, perhaps I'll sing in the street… or I'll just dance.\nI'll go back to Germany in July, just before 14 July. A pity about the fireworks!",
        "de": "In einer Woche fahre ich für ein Austauschjahr nach Rennes. Meine Gastfamilie hat mir schon alles erzählt, was wir zusammen machen werden.\nIm September beginnt die Schule, und an den Tagen des Kulturerbes besichtigen wir das Parlament der Bretagne. An Allerheiligen fahren wir in das Dorf der Großmutter und bringen Chrysanthemen auf den Friedhof.\nZu Weihnachten kommt die ganze Familie. Es wird Austern, Foie gras und eine bûche geben, und ich werde alles probieren, versprochen! An Silvester gehe ich mit den Freunden meiner Austauschpartnerin aus, und um Mitternacht sagen wir „Frohes neues Jahr!“.\nIm Januar essen wir die galette des rois. Da ich die Jüngste bin, muss ich vielleicht unter den Tisch! Im Februar, an Lichtmess, backen wir Crêpes. In der Bretagne wird das leicht: Es gibt in jeder Straße eine Crêperie.\nIm Frühling kommen Ostern und der 1. Mai. Ich schenke meiner Gastmutter Maiglöckchen. Und am 21. Juni, zur fête de la musique, singe ich vielleicht auf der Straße … oder ich tanze nur.\nIm Juli fahre ich zurück nach Deutschland, kurz vor dem 14. Juli. Schade um das Feuerwerk!"
@@ -3515,7 +3531,7 @@
          },
          "examples": [
           {
-           "text": "Bonne année et meilleurs vœux!",
+           "text": "Bonne année et meilleurs vœux !",
            "reading": "",
            "translation": {
             "en": "Happy New Year and best wishes!",
@@ -3523,7 +3539,7 @@
            }
           },
           {
-           "text": "C'est moi qui ai la fève!",
+           "text": "C'est moi qui ai la fève !",
            "reading": "",
            "translation": {
             "en": "I've got the fève!",
@@ -3547,7 +3563,7 @@
            }
           },
           {
-           "text": "Les cloches sont passées!",
+           "text": "Les cloches sont passées !",
            "reading": "",
            "translation": {
             "en": "The bells have been! (the Easter eggs are here)",
@@ -3666,7 +3682,7 @@
            }
           },
           {
-           "text": "Tu viendras au bal des pompiers?",
+           "text": "Tu viendras au bal des pompiers ?",
            "reading": "",
            "translation": {
             "en": "Will you come to the firefighters' ball?",
@@ -3848,7 +3864,8 @@
         "Tu",
         "viendras",
         "au",
-        "réveillon?"
+        "réveillon",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -3862,7 +3879,8 @@
         "année",
         "et",
         "meilleurs",
-        "vœux!"
+        "vœux",
+        "!"
        ],
        "reading": "",
        "translation": {
@@ -3929,7 +3947,7 @@
      ],
      "text": {
       "title": "Le Nord contre le Midi",
-      "body": "Inès vient de Marseille, Thomas de Lille. Ils étudient tous les deux à Paris.\nThomas: Tu sais, chez moi, les gens sont plus chaleureux qu'ici. On parle à tout le monde!\nInès: Plus chaleureux qu'à Marseille? Impossible! Chez nous, on parle même aux inconnus dans le bus.\nThomas: D'accord, mais il fait aussi beau dans le Nord qu'à Marseille… parfois.\nInès: Parfois! Chez moi, il y a plus de soleil et moins de pluie. Et la mer est plus belle.\nThomas: Peut-être, mais nos frites sont meilleures. Et nos fêtes sont plus longues: le carnaval de Dunkerque dure des semaines!\nInès: Et ton accent, alors? Quand tu dis « ch'est bon », je ne comprends rien.\nThomas: Moi, je n'ai pas d'accent. C'est toi qui en as un! Tu dis « pèng » pour « pain ».\nInès: Tout le monde a un accent, Thomas. Les Parisiens aussi, ils parlent plus vite que nous.\nThomas: Bon. Au moins, on est d'accord sur une chose: les loyers à Paris sont plus chers que partout ailleurs.\nInès: Et la vie est moins drôle sans le soleil! L'été prochain, tu viens à Marseille?\nThomas: Avec plaisir. Et toi, tu viendras au carnaval de Dunkerque.",
+      "body": "Inès vient de Marseille, Thomas de Lille. Ils étudient tous les deux à Paris.\nThomas : Tu sais, chez moi, les gens sont plus chaleureux qu'ici. On parle à tout le monde !\nInès : Plus chaleureux qu'à Marseille ? Impossible ! Chez nous, on parle même aux inconnus dans le bus.\nThomas : D'accord, mais il fait aussi beau dans le Nord qu'à Marseille… parfois.\nInès : Parfois ! Chez moi, il y a plus de soleil et moins de pluie. Et la mer est plus belle.\nThomas : Peut-être, mais nos frites sont meilleures. Et nos fêtes sont plus longues : le carnaval de Dunkerque dure des semaines !\nInès : Et ton accent, alors ? Quand tu dis « ch'est bon », je ne comprends rien.\nThomas : Moi, je n'ai pas d'accent. C'est toi qui en as un ! Tu dis « pèng » pour « pain ».\nInès : Tout le monde a un accent, Thomas. Les Parisiens aussi, ils parlent plus vite que nous.\nThomas : Bon. Au moins, on est d'accord sur une chose : les loyers à Paris sont plus chers que partout ailleurs.\nInès : Et la vie est moins drôle sans le soleil ! L'été prochain, tu viens à Marseille ?\nThomas : Avec plaisir. Et toi, tu viendras au carnaval de Dunkerque.",
       "translation": {
        "en": "Inès comes from Marseille, Thomas from Lille. They are both studying in Paris.\nThomas: You know, where I come from people are warmer than here. We talk to everyone!\nInès: Warmer than in Marseille? Impossible! We even talk to strangers on the bus.\nThomas: All right, but the weather is as nice in the north as in Marseille… sometimes.\nInès: Sometimes! Where I live there's more sun and less rain. And the sea is more beautiful.\nThomas: Maybe, but our chips are better. And our parties last longer: the Dunkirk carnival goes on for weeks!\nInès: And what about your accent? When you say \"ch'est bon\", I don't understand a thing.\nThomas: I don't have an accent. You're the one who has one! You say \"pèng\" for \"pain\".\nInès: Everybody has an accent, Thomas. Parisians too, they talk faster than us.\nThomas: OK. At least we agree on one thing: rents in Paris are higher than anywhere else.\nInès: And life is less fun without the sun! Will you come to Marseille next summer?\nThomas: I'd love to. And you'll come to the Dunkirk carnival.",
        "de": "Inès kommt aus Marseille, Thomas aus Lille. Beide studieren in Paris.\nThomas: Weißt du, bei uns sind die Leute herzlicher als hier. Man redet mit allen!\nInès: Herzlicher als in Marseille? Unmöglich! Bei uns redet man sogar im Bus mit Fremden.\nThomas: Na gut, aber im Norden ist das Wetter so schön wie in Marseille … manchmal.\nInès: Manchmal! Bei mir gibt es mehr Sonne und weniger Regen. Und das Meer ist schöner.\nThomas: Vielleicht, aber unsere Pommes sind besser. Und unsere Feste dauern länger: Der Karneval von Dünkirchen geht wochenlang!\nInès: Und dein Akzent? Wenn du „ch'est bon“ sagst, verstehe ich gar nichts.\nThomas: Ich habe keinen Akzent. Du hast einen! Du sagst „pèng“ statt „pain“.\nInès: Jeder hat einen Akzent, Thomas. Die Pariser auch, sie reden schneller als wir.\nThomas: Gut. Wenigstens in einem sind wir uns einig: Die Mieten in Paris sind höher als überall sonst.\nInès: Und ohne Sonne ist das Leben weniger lustig! Kommst du nächsten Sommer nach Marseille?\nThomas: Sehr gern. Und du kommst zum Karneval nach Dünkirchen."
@@ -3990,7 +4008,7 @@
            }
           },
           {
-           "text": "Le cidre breton est le meilleur!",
+           "text": "Le cidre breton est le meilleur !",
            "reading": "",
            "translation": {
             "en": "Breton cider is the best!",
@@ -4109,7 +4127,7 @@
            }
           },
           {
-           "text": "Ce film est ouf!",
+           "text": "Ce film est ouf !",
            "reading": "",
            "translation": {
             "en": "This film is amazing! (ouf: verlan of fou)",
@@ -4286,7 +4304,8 @@
         "breton",
         "est",
         "le",
-        "meilleur!"
+        "meilleur",
+        "!"
        ],
        "reading": "",
        "translation": {
@@ -4346,8 +4365,8 @@
       "fr-grammar:b1-passive"
      ],
      "text": {
-      "title": "Petit quiz: la France en cinq questions",
-      "body": "1. Quel monument a été construit pour l'Exposition universelle de 1889? C'est la tour Eiffel, bien sûr! Au début, elle a été très critiquée par des artistes, qui la trouvaient laide. Aujourd'hui, elle est visitée par des millions de touristes chaque année.\n2. Quel tableau est exposé derrière une vitre au Louvre? La Joconde. Elle a été peinte par Léonard de Vinci, un Italien, mais elle se trouve en France depuis le XVIe siècle.\n3. Quel livre a été écrit par Antoine de Saint-Exupéry? Le Petit Prince. Il a été traduit dans des centaines de langues, et beaucoup d'adultes en connaissent des phrases par cœur.\n4. Qu'est-ce qui a été montré pour la première fois au public par les frères Lumière en 1895? Le cinéma! Leurs premiers films ne duraient qu'une minute.\n5. Que veut dire « poser un lapin »? Ce n'est pas un animal qu'on pose sur une table: c'est ne pas venir à un rendez-vous.\nVous avez cinq bonnes réponses? Bravo! Vous en avez deux? Ce n'est pas grave, c'est la vie… et petit à petit, l'oiseau fait son nid!",
+      "title": "Petit quiz : la France en cinq questions",
+      "body": "1. Quel monument a été construit pour l'Exposition universelle de 1889 ? C'est la tour Eiffel, bien sûr ! Au début, elle a été très critiquée par des artistes, qui la trouvaient laide. Aujourd'hui, elle est visitée par des millions de touristes chaque année.\n2. Quel tableau est exposé derrière une vitre au Louvre ? La Joconde. Elle a été peinte par Léonard de Vinci, un Italien, mais elle se trouve en France depuis le XVIe siècle.\n3. Quel livre a été écrit par Antoine de Saint-Exupéry ? Le Petit Prince. Il a été traduit dans des centaines de langues, et beaucoup d'adultes en connaissent des phrases par cœur.\n4. Qu'est-ce qui a été montré pour la première fois au public par les frères Lumière en 1895 ? Le cinéma ! Leurs premiers films ne duraient qu'une minute.\n5. Que veut dire « poser un lapin » ? Ce n'est pas un animal qu'on pose sur une table : c'est ne pas venir à un rendez-vous.\nVous avez cinq bonnes réponses ? Bravo ! Vous en avez deux ? Ce n'est pas grave, c'est la vie… et petit à petit, l'oiseau fait son nid !",
       "translation": {
        "en": "1. Which monument was built for the World's Fair of 1889? The Eiffel Tower, of course! At first it was heavily criticised by artists, who found it ugly. Today it is visited by millions of tourists every year.\n2. Which painting is displayed behind glass in the Louvre? The Mona Lisa. It was painted by Leonardo da Vinci, an Italian, but it has been in France since the 16th century.\n3. Which book was written by Antoine de Saint-Exupéry? The Little Prince. It has been translated into hundreds of languages, and many adults know lines from it by heart.\n4. What was shown to the public for the first time by the Lumière brothers in 1895? The cinema! Their first films lasted only a minute.\n5. What does \"poser un lapin\" mean? It isn't an animal you put on a table: it means not turning up to a date.\nFive right answers? Well done! Only two? Never mind, that's life… and little by little the bird builds its nest!",
        "de": "1. Welches Bauwerk wurde für die Weltausstellung 1889 gebaut? Der Eiffelturm natürlich! Anfangs wurde er von Künstlern heftig kritisiert, die ihn hässlich fanden. Heute wird er jedes Jahr von Millionen Touristen besucht.\n2. Welches Gemälde hängt im Louvre hinter Glas? Die Mona Lisa. Sie wurde von Leonardo da Vinci gemalt, einem Italiener, ist aber seit dem 16. Jahrhundert in Frankreich.\n3. Welches Buch wurde von Antoine de Saint-Exupéry geschrieben? Der Kleine Prinz. Er wurde in Hunderte Sprachen übersetzt, und viele Erwachsene kennen Sätze daraus auswendig.\n4. Was wurde 1895 von den Brüdern Lumière zum ersten Mal öffentlich gezeigt? Das Kino! Ihre ersten Filme dauerten nur eine Minute.\n5. Was heißt „poser un lapin“? Das ist kein Tier, das man auf den Tisch stellt, sondern: zu einer Verabredung nicht kommen.\nFünf richtige Antworten? Bravo! Nur zwei? Nicht schlimm, so ist das Leben … und nach und nach baut der Vogel sein Nest!"
@@ -4527,7 +4546,7 @@
            }
           },
           {
-           "text": "Ah, quand on parle du loup!",
+           "text": "Ah, quand on parle du loup !",
            "reading": "",
            "translation": {
             "en": "Ah, speak of the devil!",
@@ -4559,7 +4578,7 @@
            }
           },
           {
-           "text": "Courage, ce n'est pas la mer à boire!",
+           "text": "Courage, ce n'est pas la mer à boire !",
            "reading": "",
            "translation": {
             "en": "Come on, it's not that hard!",
@@ -4624,17 +4643,17 @@
           "de": "Jemand, über den ihr gerade spracht, kommt herein. Du sagst…"
          },
          "answer": {
-          "en": "Quand on parle du loup!",
-          "de": "Quand on parle du loup!"
+          "en": "Quand on parle du loup !",
+          "de": "Quand on parle du loup !"
          },
          "wrong": [
           {
-           "en": "C'est la vie!",
-           "de": "C'est la vie!"
+           "en": "C'est la vie !",
+           "de": "C'est la vie !"
           },
           {
-           "en": "Métro, boulot, dodo!",
-           "de": "Métro, boulot, dodo!"
+           "en": "Métro, boulot, dodo !",
+           "de": "Métro, boulot, dodo !"
           }
          ]
         }
@@ -4784,7 +4803,7 @@
      ],
      "text": {
       "title": "Camille, 26 ans, à Nantes",
-      "body": "— Camille, vous êtes née à Paris, mais vous vivez à Nantes. Pourquoi?\n— J'adore Paris, pourtant je ne pouvais plus y vivre. Mon studio coûtait la moitié de mon salaire! À Nantes, je paie moins cher pour un appartement deux fois plus grand.\n— Ça a été facile de le trouver?\n— Pas vraiment. Même si les loyers sont moins chers qu'à Paris, il y a beaucoup de demandes. J'ai dû préparer un gros dossier, et mon père est mon garant.\n— Comment est votre vie quotidienne?\n— Je suis en télétravail deux jours par semaine. Les autres jours, je vais au bureau à vélo, même quand il pleut. Je n'ai pas de voiture: pour partir le week-end, je fais du covoiturage.\n— Et pour payer?\n— Presque toujours par carte ou avec mon portable. Je n'ai jamais d'espèces sur moi, sauf au marché. Entre amis, on se fait des virements par téléphone. Ma grand-mère, elle, paie encore par chèque!\n— Votre génération est différente?\n— Oui et non. Nous trions nos déchets, nous achetons d'occasion sur des applis… Pourtant, comme nos parents, nous aimons les longs repas entre amis. Ça, ça ne changera jamais.",
+      "body": "— Camille, vous êtes née à Paris, mais vous vivez à Nantes. Pourquoi ?\n— J'adore Paris, pourtant je ne pouvais plus y vivre. Mon studio coûtait la moitié de mon salaire ! À Nantes, je paie moins cher pour un appartement deux fois plus grand.\n— Ça a été facile de le trouver ?\n— Pas vraiment. Même si les loyers sont moins chers qu'à Paris, il y a beaucoup de demandes. J'ai dû préparer un gros dossier, et mon père est mon garant.\n— Comment est votre vie quotidienne ?\n— Je suis en télétravail deux jours par semaine. Les autres jours, je vais au bureau à vélo, même quand il pleut. Je n'ai pas de voiture : pour partir le week-end, je fais du covoiturage.\n— Et pour payer ?\n— Presque toujours par carte ou avec mon portable. Je n'ai jamais d'espèces sur moi, sauf au marché. Entre amis, on se fait des virements par téléphone. Ma grand-mère, elle, paie encore par chèque !\n— Votre génération est différente ?\n— Oui et non. Nous trions nos déchets, nous achetons d'occasion sur des applis… Pourtant, comme nos parents, nous aimons les longs repas entre amis. Ça, ça ne changera jamais.",
       "translation": {
        "en": "\"Camille, you were born in Paris, but you live in Nantes. Why?\"\n\"I love Paris, but I couldn't live there any more. My studio flat cost half my salary! In Nantes I pay less for a flat twice as big.\"\n\"Was it easy to find?\"\n\"Not really. Even though rents are lower than in Paris, there are a lot of applicants. I had to prepare a big file of papers, and my father is my guarantor.\"\n\"What is your everyday life like?\"\n\"I work from home two days a week. On the other days I cycle to the office, even when it rains. I don't have a car: to go away at the weekend I use carpooling.\"\n\"And for paying?\"\n\"Almost always by card or with my phone. I never have cash on me, except at the market. Between friends we send each other transfers by phone. My grandmother, though, still pays by cheque!\"\n\"Is your generation different?\"\n\"Yes and no. We sort our rubbish, we buy second-hand on apps… And yet, like our parents, we love long meals with friends. That will never change.\"",
        "de": "„Camille, Sie sind in Paris geboren, leben aber in Nantes. Warum?“\n„Ich liebe Paris, trotzdem konnte ich dort nicht mehr leben. Meine Einzimmerwohnung kostete die Hälfte meines Gehalts! In Nantes zahle ich weniger für eine doppelt so große Wohnung.“\n„War es leicht, sie zu finden?“\n„Nicht wirklich. Auch wenn die Mieten niedriger sind als in Paris, gibt es viele Bewerber. Ich musste ein dickes dossier vorbereiten, und mein Vater ist mein Bürge.“\n„Wie sieht Ihr Alltag aus?“\n„Ich arbeite zwei Tage pro Woche im Homeoffice. An den anderen Tagen fahre ich mit dem Rad ins Büro, auch wenn es regnet. Ich habe kein Auto: Um am Wochenende wegzufahren, nutze ich Mitfahrgelegenheiten.“\n„Und beim Bezahlen?“\n„Fast immer mit Karte oder mit dem Handy. Ich habe nie Bargeld dabei, außer auf dem Markt. Unter Freunden überweisen wir uns Geld per Telefon. Meine Großmutter dagegen zahlt noch mit Scheck!“\n„Ist Ihre Generation anders?“\n„Ja und nein. Wir trennen unseren Müll, wir kaufen gebraucht über Apps … Trotzdem lieben wir, wie unsere Eltern, lange Essen mit Freunden. Das wird sich nie ändern.“"
@@ -4829,7 +4848,7 @@
          },
          "examples": [
           {
-           "text": "Je peux payer par carte?",
+           "text": "Je peux payer par carte ?",
            "reading": "",
            "translation": {
             "en": "Can I pay by card?",
@@ -4964,7 +4983,7 @@
            }
           },
           {
-           "text": "Il habite loin; pourtant, il vient au bureau à vélo.",
+           "text": "Il habite loin ; pourtant, il vient au bureau à vélo.",
            "reading": "",
            "translation": {
             "en": "He lives far away; even so, he cycles to the office.",
@@ -5091,7 +5110,8 @@
       {
        "tiles": [
         "Il",
-        "pleut;",
+        "pleut",
+        ";",
         "pourtant,",
         "elle",
         "prend",
@@ -5110,7 +5130,8 @@
         "peux",
         "payer",
         "par",
-        "carte?"
+        "carte",
+        "?"
        ],
        "reading": "",
        "translation": {

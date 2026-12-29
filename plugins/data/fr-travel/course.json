@@ -48,7 +48,7 @@
      ],
      "text": {
       "title": "À l'aéroport de Roissy",
-      "body": "Policier: Bonjour, madame. Votre passeport, s'il vous plaît.\nLena: Bonjour. Voilà.\nPolicier: Vous venez pour le travail ou en vacances?\nLena: En vacances. Une semaine à Paris.\nPolicier: Très bien. Bienvenue en France.\nLena: Merci. Excusez-moi, où sont les bagages du vol de Montréal?\nPolicier: Allez tout droit. Les tapis sont là-bas, à droite.\nLena: Et il y a des toilettes ici?\nPolicier: Oui, à côté du tapis numéro quatre.\n(Une demi-heure plus tard.)\nLena: Bonjour, monsieur. Ma valise n'est pas arrivée. C'est une grande valise bleue.\nEmployé: Vous avez votre carte d'embarquement et l'étiquette de la valise? … Votre valise est encore à Montréal. Elle arrive ce soir.\nLena: Et qu'est-ce que je fais maintenant?\nEmployé: Écrivez ici l'adresse de votre hôtel. On vous l'apporte demain matin.\nLena: D'accord, merci. Où est la sortie pour le RER?\nEmployé: Au fond, là où il y a écrit Sortie.",
+      "body": "Policier : Bonjour, madame. Votre passeport, s'il vous plaît.\nLena : Bonjour. Voilà.\nPolicier : Vous venez pour le travail ou en vacances ?\nLena : En vacances. Une semaine à Paris.\nPolicier : Très bien. Bienvenue en France.\nLena : Merci. Excusez-moi, où sont les bagages du vol de Montréal ?\nPolicier : Allez tout droit. Les tapis sont là-bas, à droite.\nLena : Et il y a des toilettes ici ?\nPolicier : Oui, à côté du tapis numéro quatre.\n(Une demi-heure plus tard.)\nLena : Bonjour, monsieur. Ma valise n'est pas arrivée. C'est une grande valise bleue.\nEmployé : Vous avez votre carte d'embarquement et l'étiquette de la valise ? … Votre valise est encore à Montréal. Elle arrive ce soir.\nLena : Et qu'est-ce que je fais maintenant ?\nEmployé : Écrivez ici l'adresse de votre hôtel. On vous l'apporte demain matin.\nLena : D'accord, merci. Où est la sortie pour le RER ?\nEmployé : Au fond, là où il y a écrit Sortie.",
       "translation": {
        "en": "Police officer: Good morning, madam. Your passport, please.\nLena: Good morning. Here you are.\nOfficer: Are you here for work or on holiday?\nLena: On holiday. A week in Paris.\nOfficer: Very good. Welcome to France.\nLena: Thank you. Excuse me, where is the luggage from the Montreal flight?\nOfficer: Go straight on. The belts are over there, on the right.\nLena: And is there a toilet here?\nOfficer: Yes, next to belt number four.\n(Half an hour later.)\nLena: Hello. My suitcase hasn't arrived. It's a big blue suitcase.\nClerk: Do you have your boarding pass and the baggage tag? … Your suitcase is still in Montreal. It arrives tonight.\nLena: And what do I do now?\nClerk: Write the address of your hotel here. We'll bring it to you tomorrow morning.\nLena: OK, thank you. Where is the exit to the RER?\nClerk: At the end, where it says Exit.",
        "de": "Polizist: Guten Morgen. Ihren Pass, bitte.\nLena: Guten Morgen. Bitte schön.\nPolizist: Sind Sie beruflich hier oder im Urlaub?\nLena: Im Urlaub. Eine Woche in Paris.\nPolizist: Sehr gut. Willkommen in Frankreich.\nLena: Danke. Entschuldigung, wo ist das Gepäck vom Flug aus Montreal?\nPolizist: Gehen Sie geradeaus. Die Bänder sind dort drüben, rechts.\nLena: Und gibt es hier eine Toilette?\nPolizist: Ja, neben Band Nummer vier.\n(Eine halbe Stunde später.)\nLena: Guten Tag. Mein Koffer ist nicht angekommen. Ein großer blauer Koffer.\nAngestellter: Haben Sie Ihre Bordkarte und den Gepäckabschnitt? … Ihr Koffer ist noch in Montreal. Er kommt heute Abend.\nLena: Und was mache ich jetzt?\nAngestellter: Schreiben Sie hier die Adresse Ihres Hotels hin. Wir bringen ihn Ihnen morgen früh.\nLena: Gut, danke. Wo ist der Ausgang zum RER?\nAngestellter: Ganz hinten, wo Sortie steht."
@@ -85,7 +85,7 @@
            }
           },
           {
-           "text": "Bienvenue en France!",
+           "text": "Bienvenue en France !",
            "reading": "",
            "translation": {
             "en": "Welcome to France!",
@@ -101,7 +101,7 @@
          },
          "examples": [
           {
-           "text": "Excusez-moi, il y a des toilettes ici?",
+           "text": "Excusez-moi, il y a des toilettes ici ?",
            "reading": "",
            "translation": {
             "en": "Excuse me, is there a toilet here?",
@@ -109,7 +109,7 @@
            }
           },
           {
-           "text": "Où est le tapis du vol de Berlin?",
+           "text": "Où est le tapis du vol de Berlin ?",
            "reading": "",
            "translation": {
             "en": "Where is the belt for the Berlin flight?",
@@ -154,17 +154,17 @@
           "de": "Wie fragst du, ob es hier eine Toilette gibt?"
          },
          "answer": {
-          "en": "Il y a des toilettes ici?",
-          "de": "Il y a des toilettes ici?"
+          "en": "Il y a des toilettes ici ?",
+          "de": "Il y a des toilettes ici ?"
          },
          "wrong": [
           {
-           "en": "Où est un toilette ici?",
-           "de": "Où est un toilette ici?"
+           "en": "Où est un toilette ici ?",
+           "de": "Où est un toilette ici ?"
           },
           {
-           "en": "C'est des toilettes ici?",
-           "de": "C'est des toilettes ici?"
+           "en": "C'est des toilettes ici ?",
+           "de": "C'est des toilettes ici ?"
           }
          ]
         },
@@ -212,7 +212,7 @@
            }
           },
           {
-           "text": "Le vol pour Munich part de quelle porte?",
+           "text": "Le vol pour Munich part de quelle porte ?",
            "reading": "",
            "translation": {
             "en": "Which gate does the Munich flight leave from?",
@@ -312,7 +312,8 @@
         "Où",
         "est",
         "la",
-        "sortie?"
+        "sortie",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -327,7 +328,8 @@
         "a",
         "des",
         "toilettes",
-        "ici?"
+        "ici",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -386,7 +388,8 @@
         "part",
         "de",
         "quelle",
-        "porte?"
+        "porte",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -465,7 +468,7 @@
      ],
      "text": {
       "title": "Au guichet de la gare",
-      "body": "Employée: Bonjour, monsieur.\nJonas: Bonjour, madame. Je voudrais un billet pour Bordeaux, s'il vous plaît.\nEmployée: Un aller simple ou un aller-retour?\nJonas: Un aller-retour. Je pars demain et je reviens dimanche.\nEmployée: Demain, il y a un TGV à 9 h 10 et un autre à 11 h 52.\nJonas: Le train de 9 h 10, s'il vous plaît. Il arrive à quelle heure?\nEmployée: À 11 h 20. Et pour le retour, dimanche à 17 h 04?\nJonas: Parfait. Je peux payer par carte?\nEmployée: Bien sûr. Vous êtes en voiture 7, place 82.\nJonas: Merci. Il faut composter le billet?\nEmployée: Non, c'est un billet pour un train précis. Le contrôleur le vérifie dans le train.\nJonas: Et le train part de quelle voie?\nEmployée: La voie est affichée vingt minutes avant le départ, sur le grand panneau.\nJonas: D'accord. Merci beaucoup, bonne journée!\nEmployée: Bon voyage, monsieur.",
+      "body": "Employée : Bonjour, monsieur.\nJonas : Bonjour, madame. Je voudrais un billet pour Bordeaux, s'il vous plaît.\nEmployée : Un aller simple ou un aller-retour ?\nJonas : Un aller-retour. Je pars demain et je reviens dimanche.\nEmployée : Demain, il y a un TGV à 9 h 10 et un autre à 11 h 52.\nJonas : Le train de 9 h 10, s'il vous plaît. Il arrive à quelle heure ?\nEmployée : À 11 h 20. Et pour le retour, dimanche à 17 h 04 ?\nJonas : Parfait. Je peux payer par carte ?\nEmployée : Bien sûr. Vous êtes en voiture 7, place 82.\nJonas : Merci. Il faut composter le billet ?\nEmployée : Non, c'est un billet pour un train précis. Le contrôleur le vérifie dans le train.\nJonas : Et le train part de quelle voie ?\nEmployée : La voie est affichée vingt minutes avant le départ, sur le grand panneau.\nJonas : D'accord. Merci beaucoup, bonne journée !\nEmployée : Bon voyage, monsieur.",
       "translation": {
        "en": "Clerk: Hello, sir.\nJonas: Hello. I'd like a ticket to Bordeaux, please.\nClerk: A single or a return?\nJonas: A return. I'm leaving tomorrow and coming back on Sunday.\nClerk: Tomorrow there's a TGV at 9:10 and another at 11:52.\nJonas: The 9:10 train, please. What time does it arrive?\nClerk: At 11:20. And for the return, Sunday at 17:04?\nJonas: Perfect. Can I pay by card?\nClerk: Of course. You're in carriage 7, seat 82.\nJonas: Thanks. Do I have to stamp the ticket?\nClerk: No, it's a ticket for a particular train. The conductor checks it on the train.\nJonas: And which track does the train leave from?\nClerk: The track is shown twenty minutes before departure, on the big board.\nJonas: OK. Thank you very much, have a nice day!\nClerk: Have a good trip.",
        "de": "Angestellte: Guten Tag.\nJonas: Guten Tag. Ich hätte gern eine Fahrkarte nach Bordeaux.\nAngestellte: Einfach oder hin und zurück?\nJonas: Hin und zurück. Ich fahre morgen und komme am Sonntag zurück.\nAngestellte: Morgen gibt es einen TGV um 9.10 Uhr und einen um 11.52 Uhr.\nJonas: Den Zug um 9.10 Uhr, bitte. Wann kommt er an?\nAngestellte: Um 11.20 Uhr. Und zurück am Sonntag um 17.04 Uhr?\nJonas: Perfekt. Kann ich mit Karte zahlen?\nAngestellte: Natürlich. Sie sind in Wagen 7, Platz 82.\nJonas: Danke. Muss ich die Fahrkarte entwerten?\nAngestellte: Nein, sie gilt für einen bestimmten Zug. Der Schaffner kontrolliert sie im Zug.\nJonas: Und von welchem Gleis fährt der Zug?\nAngestellte: Das Gleis wird zwanzig Minuten vor der Abfahrt auf der großen Tafel angezeigt.\nJonas: Gut. Vielen Dank, schönen Tag noch!\nAngestellte: Gute Reise."
@@ -494,7 +497,7 @@
            }
           },
           {
-           "text": "Le prochain train part à quelle heure?",
+           "text": "Le prochain train part à quelle heure ?",
            "reading": "",
            "translation": {
             "en": "What time does the next train leave?",
@@ -518,7 +521,7 @@
          },
          "examples": [
           {
-           "text": "Le train pour Marseille part de quelle voie?",
+           "text": "Le train pour Marseille part de quelle voie ?",
            "reading": "",
            "translation": {
             "en": "Which track does the train to Marseille leave from?",
@@ -534,7 +537,7 @@
            }
           },
           {
-           "text": "Est-ce qu'il faut composter ce billet?",
+           "text": "Est-ce qu'il faut composter ce billet ?",
            "reading": "",
            "translation": {
             "en": "Do I have to stamp this ticket?",
@@ -621,7 +624,7 @@
          },
          "examples": [
           {
-           "text": "Pour aller à la tour Eiffel, je prends quelle ligne?",
+           "text": "Pour aller à la tour Eiffel, je prends quelle ligne ?",
            "reading": "",
            "translation": {
             "en": "Which line do I take to get to the Eiffel Tower?",
@@ -661,7 +664,7 @@
            }
           },
           {
-           "text": "Bonjour, ce bus va à la gare?",
+           "text": "Bonjour, ce bus va à la gare ?",
            "reading": "",
            "translation": {
             "en": "Hello, does this bus go to the station?",
@@ -748,7 +751,8 @@
         "part",
         "à",
         "quelle",
-        "heure?"
+        "heure",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -779,7 +783,8 @@
         "part",
         "de",
         "quelle",
-        "voie?"
+        "voie",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -795,7 +800,8 @@
         "ligne",
         "pour",
         "la",
-        "gare?"
+        "gare",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -811,7 +817,8 @@
         "à",
         "la",
         "gare",
-        "routière?"
+        "routière",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -915,8 +922,8 @@
       "fr-grammar:a1-imperative"
      ],
      "text": {
-      "title": "Où est le musée?",
-      "body": "Clara: Excusez-moi, monsieur. Je suis perdue. Je cherche le musée des Beaux-Arts.\nPassant: Le musée des Beaux-Arts? Ce n'est pas loin. Vous êtes à pied?\nClara: Oui.\nPassant: Alors, allez tout droit jusqu'au feu. Au feu, tournez à droite.\nClara: À droite au feu, d'accord.\nPassant: Ensuite, traversez le pont et prenez la deuxième rue à gauche. Le musée est sur la place, en face de l'église.\nClara: Vous pouvez me montrer sur le plan?\nPassant: Bien sûr. Nous sommes ici, et le musée est là, au coin de la place.\nClara: C'est à combien de minutes?\nPassant: À dix minutes à pied, à peu près. Si vous êtes fatiguée, il y a aussi le bus 12. L'arrêt est juste à côté.\nClara: Non, je vais marcher, il fait beau. Merci beaucoup!\nPassant: Je vous en prie. Bonne visite!",
+      "title": "Où est le musée ?",
+      "body": "Clara : Excusez-moi, monsieur. Je suis perdue. Je cherche le musée des Beaux-Arts.\nPassant : Le musée des Beaux-Arts ? Ce n'est pas loin. Vous êtes à pied ?\nClara : Oui.\nPassant : Alors, allez tout droit jusqu'au feu. Au feu, tournez à droite.\nClara : À droite au feu, d'accord.\nPassant : Ensuite, traversez le pont et prenez la deuxième rue à gauche. Le musée est sur la place, en face de l'église.\nClara : Vous pouvez me montrer sur le plan ?\nPassant : Bien sûr. Nous sommes ici, et le musée est là, au coin de la place.\nClara : C'est à combien de minutes ?\nPassant : À dix minutes à pied, à peu près. Si vous êtes fatiguée, il y a aussi le bus 12. L'arrêt est juste à côté.\nClara : Non, je vais marcher, il fait beau. Merci beaucoup !\nPassant : Je vous en prie. Bonne visite !",
       "translation": {
        "en": "Clara: Excuse me, sir. I'm lost. I'm looking for the Museum of Fine Arts.\nPasser-by: The Museum of Fine Arts? It's not far. Are you on foot?\nClara: Yes.\nPasser-by: Then go straight on as far as the lights. At the lights, turn right.\nClara: Right at the lights, OK.\nPasser-by: Then cross the bridge and take the second street on the left. The museum is on the square, opposite the church.\nClara: Can you show me on the map?\nPasser-by: Of course. We're here, and the museum is there, on the corner of the square.\nClara: How many minutes is it?\nPasser-by: About ten minutes on foot. If you're tired, there's also the number 12 bus. The stop is just next to us.\nClara: No, I'll walk, the weather's nice. Thank you very much!\nPasser-by: You're welcome. Enjoy your visit!",
        "de": "Clara: Entschuldigung. Ich habe mich verlaufen. Ich suche das Museum der Schönen Künste.\nPassant: Das Museum der Schönen Künste? Das ist nicht weit. Sind Sie zu Fuß?\nClara: Ja.\nPassant: Dann gehen Sie geradeaus bis zur Ampel. An der Ampel biegen Sie rechts ab.\nClara: An der Ampel rechts, gut.\nPassant: Dann gehen Sie über die Brücke und nehmen die zweite Straße links. Das Museum liegt am Platz, gegenüber der Kirche.\nClara: Können Sie es mir auf dem Plan zeigen?\nPassant: Natürlich. Wir sind hier, und das Museum ist da, an der Ecke des Platzes.\nClara: Wie viele Minuten sind es?\nPassant: Zu Fuß etwa zehn Minuten. Wenn Sie müde sind, gibt es auch den Bus 12. Die Haltestelle ist gleich nebenan.\nClara: Nein, ich gehe zu Fuß, das Wetter ist schön. Vielen Dank!\nPassant: Gern geschehen. Viel Spaß beim Besuch!"
@@ -937,7 +944,7 @@
          },
          "examples": [
           {
-           "text": "Excusez-moi, madame, où est la place du Marché?",
+           "text": "Excusez-moi, madame, où est la place du Marché ?",
            "reading": "",
            "translation": {
             "en": "Excuse me, where is the market square?",
@@ -945,7 +952,7 @@
            }
           },
           {
-           "text": "Il y a une boulangerie près d'ici?",
+           "text": "Il y a une boulangerie près d'ici ?",
            "reading": "",
            "translation": {
             "en": "Is there a bakery near here?",
@@ -953,7 +960,7 @@
            }
           },
           {
-           "text": "C'est loin? Non, c'est à cinq minutes à pied.",
+           "text": "C'est loin ? Non, c'est à cinq minutes à pied.",
            "reading": "",
            "translation": {
             "en": "Is it far? No, it's five minutes on foot.",
@@ -969,7 +976,7 @@
          },
          "examples": [
           {
-           "text": "Je suis perdue. Vous pouvez m'aider?",
+           "text": "Je suis perdue. Vous pouvez m'aider ?",
            "reading": "",
            "translation": {
             "en": "I'm lost. Can you help me?",
@@ -977,7 +984,7 @@
            }
           },
           {
-           "text": "Vous pouvez me montrer sur le plan?",
+           "text": "Vous pouvez me montrer sur le plan ?",
            "reading": "",
            "translation": {
             "en": "Can you show me on the map?",
@@ -985,7 +992,7 @@
            }
           },
           {
-           "text": "Vous pouvez répéter plus lentement, s'il vous plaît?",
+           "text": "Vous pouvez répéter plus lentement, s'il vous plaît ?",
            "reading": "",
            "translation": {
             "en": "Could you repeat that more slowly, please?",
@@ -1002,17 +1009,17 @@
           "de": "Wie fragst du, ob es weit ist?"
          },
          "answer": {
-          "en": "C'est loin?",
-          "de": "C'est loin?"
+          "en": "C'est loin ?",
+          "de": "C'est loin ?"
          },
          "wrong": [
           {
-           "en": "C'est long?",
-           "de": "C'est long?"
+           "en": "C'est long ?",
+           "de": "C'est long ?"
           },
           {
-           "en": "C'est près?",
-           "de": "C'est près?"
+           "en": "C'est près ?",
+           "de": "C'est près ?"
           }
          ]
         },
@@ -1181,7 +1188,8 @@
         "où",
         "est",
         "la",
-        "gare?"
+        "gare",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -1197,7 +1205,8 @@
         "une",
         "pharmacie",
         "près",
-        "d'ici?"
+        "d'ici",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -1256,7 +1265,8 @@
         "montrer",
         "sur",
         "le",
-        "plan?"
+        "plan",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -1344,7 +1354,7 @@
      ],
      "text": {
       "title": "À la réception",
-      "body": "Réceptionniste: Bonsoir, madame. Bienvenue à l'hôtel du Parc.\nMia: Bonsoir. J'ai une réservation au nom de Schmidt, pour trois nuits.\nRéceptionniste: Oui, une chambre simple. Votre passeport, s'il vous plaît? Merci. La taxe de séjour est à payer sur place.\nMia: D'accord. Le petit déjeuner est compris?\nRéceptionniste: Non, il est en supplément. Il est servi de 7 h à 10 h, au rez-de-chaussée.\nMia: Très bien.\nRéceptionniste: Voici votre clé. Chambre 412, au quatrième étage. L'ascenseur est à gauche.\n(Dix minutes plus tard, au téléphone.)\nMia: Allô, bonsoir, c'est la chambre 412. Excusez-moi, il y a un problème: la climatisation ne marche pas, et il n'y a pas de serviettes.\nRéceptionniste: Oh, je suis désolé. J'envoie quelqu'un tout de suite avec des serviettes.\nMia: Merci. Et la chambre est assez bruyante, elle est côté rue. Est-ce que je peux changer de chambre demain?\nRéceptionniste: Bien sûr. Demain, je vous donne une chambre côté cour, plus calme.\nMia: C'est parfait. Merci beaucoup, bonne soirée!",
+      "body": "Réceptionniste : Bonsoir, madame. Bienvenue à l'hôtel du Parc.\nMia : Bonsoir. J'ai une réservation au nom de Schmidt, pour trois nuits.\nRéceptionniste : Oui, une chambre simple. Votre passeport, s'il vous plaît ? Merci. La taxe de séjour est à payer sur place.\nMia : D'accord. Le petit déjeuner est compris ?\nRéceptionniste : Non, il est en supplément. Il est servi de 7 h à 10 h, au rez-de-chaussée.\nMia : Très bien.\nRéceptionniste : Voici votre clé. Chambre 412, au quatrième étage. L'ascenseur est à gauche.\n(Dix minutes plus tard, au téléphone.)\nMia : Allô, bonsoir, c'est la chambre 412. Excusez-moi, il y a un problème : la climatisation ne marche pas, et il n'y a pas de serviettes.\nRéceptionniste : Oh, je suis désolé. J'envoie quelqu'un tout de suite avec des serviettes.\nMia : Merci. Et la chambre est assez bruyante, elle est côté rue. Est-ce que je peux changer de chambre demain ?\nRéceptionniste : Bien sûr. Demain, je vous donne une chambre côté cour, plus calme.\nMia : C'est parfait. Merci beaucoup, bonne soirée !",
       "translation": {
        "en": "Receptionist: Good evening, madam. Welcome to the Hôtel du Parc.\nMia: Good evening. I have a booking in the name of Schmidt, for three nights.\nReceptionist: Yes, a single room. Your passport, please? Thank you. The tourist tax is paid here.\nMia: OK. Is breakfast included?\nReceptionist: No, it's extra. It's served from 7 to 10, on the ground floor.\nMia: Very good.\nReceptionist: Here's your key. Room 412, on the fourth floor. The lift is on the left.\n(Ten minutes later, on the phone.)\nMia: Hello, good evening, this is room 412. Excuse me, there's a problem: the air conditioning isn't working, and there are no towels.\nReceptionist: Oh, I'm sorry. I'll send someone with towels right away.\nMia: Thank you. And the room is quite noisy, it's on the street side. Can I change rooms tomorrow?\nReceptionist: Of course. Tomorrow I'll give you a room on the courtyard side, it's quieter.\nMia: That's perfect. Thank you very much, have a good evening!",
        "de": "Rezeptionist: Guten Abend. Willkommen im Hôtel du Parc.\nMia: Guten Abend. Ich habe eine Reservierung auf den Namen Schmidt, für drei Nächte.\nRezeptionist: Ja, ein Einzelzimmer. Ihren Pass, bitte? Danke. Die Kurtaxe zahlen Sie hier vor Ort.\nMia: Gut. Ist das Frühstück inbegriffen?\nRezeptionist: Nein, das kostet extra. Es wird von 7 bis 10 Uhr im Erdgeschoss serviert.\nMia: Sehr gut.\nRezeptionist: Hier ist Ihr Schlüssel. Zimmer 412, im vierten Stock. Der Aufzug ist links.\n(Zehn Minuten später, am Telefon.)\nMia: Hallo, guten Abend, hier ist Zimmer 412. Entschuldigung, es gibt ein Problem: Die Klimaanlage funktioniert nicht, und es sind keine Handtücher da.\nRezeptionist: Oh, das tut mir leid. Ich schicke sofort jemanden mit Handtüchern.\nMia: Danke. Und das Zimmer ist ziemlich laut, es liegt zur Straße. Kann ich morgen das Zimmer wechseln?\nRezeptionist: Natürlich. Morgen gebe ich Ihnen ein ruhigeres Zimmer zum Hof.\nMia: Perfekt. Vielen Dank, schönen Abend noch!"
@@ -1373,7 +1383,7 @@
            }
           },
           {
-           "text": "Vous avez une chambre double pour deux nuits?",
+           "text": "Vous avez une chambre double pour deux nuits ?",
            "reading": "",
            "translation": {
             "en": "Do you have a double room for two nights?",
@@ -1405,7 +1415,7 @@
            }
           },
           {
-           "text": "Voici votre clé. Bon séjour!",
+           "text": "Voici votre clé. Bon séjour !",
            "reading": "",
            "translation": {
             "en": "Here's your key. Enjoy your stay!",
@@ -1413,7 +1423,7 @@
            }
           },
           {
-           "text": "Je peux laisser ma valise ici jusqu'à ce soir?",
+           "text": "Je peux laisser ma valise ici jusqu'à ce soir ?",
            "reading": "",
            "translation": {
             "en": "Can I leave my suitcase here until this evening?",
@@ -1450,17 +1460,17 @@
           "de": "Wie fragst du, ob das Frühstück inbegriffen ist?"
          },
          "answer": {
-          "en": "Le petit déjeuner est compris?",
-          "de": "Le petit déjeuner est compris?"
+          "en": "Le petit déjeuner est compris ?",
+          "de": "Le petit déjeuner est compris ?"
          },
          "wrong": [
           {
-           "en": "Le petit déjeuner est fermé?",
-           "de": "Le petit déjeuner est fermé?"
+           "en": "Le petit déjeuner est fermé ?",
+           "de": "Le petit déjeuner est fermé ?"
           },
           {
-           "en": "Le petit déjeuner est libre?",
-           "de": "Le petit déjeuner est libre?"
+           "en": "Le petit déjeuner est libre ?",
+           "de": "Le petit déjeuner est libre ?"
           }
          ]
         },
@@ -1524,7 +1534,7 @@
            }
           },
           {
-           "text": "Vous pourriez m'apporter un autre oreiller?",
+           "text": "Vous pourriez m'apporter un autre oreiller ?",
            "reading": "",
            "translation": {
             "en": "Could you bring me another pillow?",
@@ -1540,7 +1550,7 @@
          },
          "examples": [
           {
-           "text": "Il y a beaucoup de bruit. Est-ce que je peux changer de chambre?",
+           "text": "Il y a beaucoup de bruit. Est-ce que je peux changer de chambre ?",
            "reading": "",
            "translation": {
             "en": "There's a lot of noise. Can I change rooms?",
@@ -1548,7 +1558,7 @@
            }
           },
           {
-           "text": "Vous avez une chambre côté cour?",
+           "text": "Vous avez une chambre côté cour ?",
            "reading": "",
            "translation": {
             "en": "Do you have a room on the courtyard side?",
@@ -1635,7 +1645,8 @@
         "chambre",
         "pour",
         "ce",
-        "soir?"
+        "soir",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -1649,7 +1660,8 @@
         "petit",
         "déjeuner",
         "est",
-        "compris?"
+        "compris",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -1694,7 +1706,8 @@
         "peux",
         "changer",
         "de",
-        "chambre?"
+        "chambre",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -1785,7 +1798,7 @@
      ],
      "text": {
       "title": "Au restaurant",
-      "body": "Serveur: Bonsoir, messieurs-dames. Vous êtes combien?\nPaul: Bonsoir. Nous sommes deux. Est-ce que vous auriez une table en terrasse?\nServeur: Oui, suivez-moi. Voici la carte.\n(Quelques minutes plus tard.)\nServeur: Vous avez choisi?\nPaul: Oui. Je voudrais la formule: la soupe à l'oignon en entrée, et le steak-frites.\nServeur: Le steak, vous le voulez comment?\nPaul: À point, s'il vous plaît.\nAnna: Pour moi, le plat du jour. Mais je suis allergique aux fruits à coque. Il y en a dans la sauce?\nServeur: Non, madame, il n'y en a pas. C'est un poisson avec des légumes.\nAnna: Parfait. Et vous pourriez nous apporter une carafe d'eau?\nServeur: Bien sûr.\n(Après le repas.)\nPaul: Excusez-moi! L'addition, s'il vous plaît.\nServeur: Tout de suite. Vous payez par carte?\nPaul: Oui. C'était délicieux, merci!\nServeur: Merci à vous. Bonne soirée!",
+      "body": "Serveur : Bonsoir, messieurs-dames. Vous êtes combien ?\nPaul : Bonsoir. Nous sommes deux. Est-ce que vous auriez une table en terrasse ?\nServeur : Oui, suivez-moi. Voici la carte.\n(Quelques minutes plus tard.)\nServeur : Vous avez choisi ?\nPaul : Oui. Je voudrais la formule : la soupe à l'oignon en entrée, et le steak-frites.\nServeur : Le steak, vous le voulez comment ?\nPaul : À point, s'il vous plaît.\nAnna : Pour moi, le plat du jour. Mais je suis allergique aux fruits à coque. Il y en a dans la sauce ?\nServeur : Non, madame, il n'y en a pas. C'est un poisson avec des légumes.\nAnna : Parfait. Et vous pourriez nous apporter une carafe d'eau ?\nServeur : Bien sûr.\n(Après le repas.)\nPaul : Excusez-moi ! L'addition, s'il vous plaît.\nServeur : Tout de suite. Vous payez par carte ?\nPaul : Oui. C'était délicieux, merci !\nServeur : Merci à vous. Bonne soirée !",
       "translation": {
        "en": "Waiter: Good evening. How many are you?\nPaul: Good evening. There are two of us. Would you have a table outside?\nWaiter: Yes, follow me. Here's the menu.\n(A few minutes later.)\nWaiter: Have you decided?\nPaul: Yes. I'd like the set menu: onion soup as a starter, and steak and chips.\nWaiter: How would you like the steak?\nPaul: Medium, please.\nAnna: For me, the dish of the day. But I'm allergic to nuts. Are there any in the sauce?\nWaiter: No, madam, there aren't any. It's fish with vegetables.\nAnna: Perfect. And could you bring us a jug of water?\nWaiter: Of course.\n(After the meal.)\nPaul: Excuse me! The bill, please.\nWaiter: Right away. Are you paying by card?\nPaul: Yes. It was delicious, thank you!\nWaiter: Thank you. Have a good evening!",
        "de": "Kellner: Guten Abend. Wie viele Personen?\nPaul: Guten Abend. Wir sind zu zweit. Hätten Sie einen Tisch auf der Terrasse?\nKellner: Ja, folgen Sie mir. Hier ist die Karte.\n(Ein paar Minuten später.)\nKellner: Haben Sie gewählt?\nPaul: Ja. Ich hätte gern das Menü: Zwiebelsuppe als Vorspeise und Steak mit Pommes.\nKellner: Wie möchten Sie das Steak?\nPaul: Medium, bitte.\nAnna: Für mich das Tagesgericht. Aber ich bin allergisch gegen Nüsse. Ist da etwas davon in der Soße?\nKellner: Nein, da ist nichts davon drin. Es ist Fisch mit Gemüse.\nAnna: Perfekt. Und könnten Sie uns eine Karaffe Wasser bringen?\nKellner: Natürlich.\n(Nach dem Essen.)\nPaul: Entschuldigung! Die Rechnung, bitte.\nKellner: Sofort. Zahlen Sie mit Karte?\nPaul: Ja. Es war köstlich, danke!\nKellner: Ich danke Ihnen. Schönen Abend noch!"
@@ -1822,7 +1835,7 @@
            }
           },
           {
-           "text": "Vous pourriez nous apporter une carafe d'eau?",
+           "text": "Vous pourriez nous apporter une carafe d'eau ?",
            "reading": "",
            "translation": {
             "en": "Could you bring us a jug of water?",
@@ -1846,7 +1859,7 @@
            }
           },
           {
-           "text": "Quelle cuisson pour la viande?",
+           "text": "Quelle cuisson pour la viande ?",
            "reading": "",
            "translation": {
             "en": "How would you like the meat cooked?",
@@ -1854,7 +1867,7 @@
            }
           },
           {
-           "text": "Le steak, vous le voulez comment? À point, s'il vous plaît.",
+           "text": "Le steak, vous le voulez comment ? À point, s'il vous plaît.",
            "reading": "",
            "translation": {
             "en": "How would you like the steak? Medium, please.",
@@ -1862,7 +1875,7 @@
            }
           },
           {
-           "text": "Qu'est-ce que vous avez comme desserts?",
+           "text": "Qu'est-ce que vous avez comme desserts ?",
            "reading": "",
            "translation": {
             "en": "What do you have for dessert?",
@@ -1965,7 +1978,7 @@
            }
           },
           {
-           "text": "Vous avez un plat végétarien?",
+           "text": "Vous avez un plat végétarien ?",
            "reading": "",
            "translation": {
             "en": "Do you have a vegetarian dish?",
@@ -1981,7 +1994,7 @@
            }
           },
           {
-           "text": "Est-ce que vous auriez une table en terrasse?",
+           "text": "Est-ce que vous auriez une table en terrasse ?",
            "reading": "",
            "translation": {
             "en": "Would you have a table outside?",
@@ -2005,7 +2018,7 @@
            }
           },
           {
-           "text": "Je peux payer par carte?",
+           "text": "Je peux payer par carte ?",
            "reading": "",
            "translation": {
             "en": "Can I pay by card?",
@@ -2123,7 +2136,8 @@
         "apporter",
         "une",
         "carafe",
-        "d'eau?"
+        "d'eau",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -2150,7 +2164,8 @@
         "peux",
         "payer",
         "par",
-        "carte?"
+        "carte",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -2238,7 +2253,7 @@
      ],
      "text": {
       "title": "Dans une petite boutique",
-      "body": "Vendeuse: Bonjour, madame!\nSophie: Bonjour! Je regarde seulement, merci.\n(Un peu plus tard.)\nSophie: Excusez-moi, combien coûte cette veste?\nVendeuse: Elle est à 89 euros. Mais avec les soldes, il y a moins trente pour cent.\nSophie: Ah, très bien. Je peux l'essayer? Je fais du 40.\nVendeuse: Bien sûr. La cabine d'essayage est au fond, à droite.\n(Cinq minutes après.)\nSophie: Elle est un peu petite. Vous l'avez dans la taille au-dessus?\nVendeuse: Oui, voilà, en 42. Et elle existe aussi en vert.\nSophie: Non, je préfère ce bleu. Je la prends.\nVendeuse: Très bien. Vous payez comment?\nSophie: Par carte, sans contact.\nVendeuse: Au-dessus de cinquante euros, il faut taper votre code.\nSophie: D'accord. Je peux avoir le ticket de caisse?\nVendeuse: Le voilà. Merci et bonne journée!\nSophie: Merci, au revoir!",
+      "body": "Vendeuse : Bonjour, madame !\nSophie : Bonjour ! Je regarde seulement, merci.\n(Un peu plus tard.)\nSophie : Excusez-moi, combien coûte cette veste ?\nVendeuse : Elle est à 89 euros. Mais avec les soldes, il y a moins trente pour cent.\nSophie : Ah, très bien. Je peux l'essayer ? Je fais du 40.\nVendeuse : Bien sûr. La cabine d'essayage est au fond, à droite.\n(Cinq minutes après.)\nSophie : Elle est un peu petite. Vous l'avez dans la taille au-dessus ?\nVendeuse : Oui, voilà, en 42. Et elle existe aussi en vert.\nSophie : Non, je préfère ce bleu. Je la prends.\nVendeuse : Très bien. Vous payez comment ?\nSophie : Par carte, sans contact.\nVendeuse : Au-dessus de cinquante euros, il faut taper votre code.\nSophie : D'accord. Je peux avoir le ticket de caisse ?\nVendeuse : Le voilà. Merci et bonne journée !\nSophie : Merci, au revoir !",
       "translation": {
        "en": "Shop assistant: Hello!\nSophie: Hello! I'm just looking, thanks.\n(A little later.)\nSophie: Excuse me, how much is this jacket?\nAssistant: It's 89 euros. But with the sales there's thirty per cent off.\nSophie: Oh, great. Can I try it on? I'm a 40.\nAssistant: Of course. The fitting room is at the back, on the right.\n(Five minutes later.)\nSophie: It's a bit small. Do you have it in the next size up?\nAssistant: Yes, here you are, a 42. And it also comes in green.\nSophie: No, I prefer this blue. I'll take it.\nAssistant: Very good. How are you paying?\nSophie: By card, contactless.\nAssistant: Above fifty euros you have to type in your PIN.\nSophie: OK. Can I have the receipt?\nAssistant: Here it is. Thank you and have a nice day!\nSophie: Thank you, goodbye!",
        "de": "Verkäuferin: Guten Tag!\nSophie: Guten Tag! Ich schaue mich nur um, danke.\n(Etwas später.)\nSophie: Entschuldigung, was kostet diese Jacke?\nVerkäuferin: Sie kostet 89 Euro. Aber im Schlussverkauf gibt es dreißig Prozent Rabatt.\nSophie: Ah, sehr gut. Kann ich sie anprobieren? Ich habe Größe 40.\nVerkäuferin: Natürlich. Die Umkleide ist hinten rechts.\n(Fünf Minuten später.)\nSophie: Sie ist etwas klein. Haben Sie sie eine Nummer größer?\nVerkäuferin: Ja, bitte, in 42. Und es gibt sie auch in Grün.\nSophie: Nein, mir gefällt dieses Blau besser. Ich nehme sie.\nVerkäuferin: Sehr gut. Wie zahlen Sie?\nSophie: Mit Karte, kontaktlos.\nVerkäuferin: Über fünfzig Euro müssen Sie Ihre PIN eingeben.\nSophie: Gut. Kann ich den Kassenbon haben?\nVerkäuferin: Bitte schön. Danke und einen schönen Tag noch!\nSophie: Danke, auf Wiedersehen!"
@@ -2259,7 +2274,7 @@
          },
          "examples": [
           {
-           "text": "Bonjour, madame. Combien coûte ce pull?",
+           "text": "Bonjour, madame. Combien coûte ce pull ?",
            "reading": "",
            "translation": {
             "en": "Hello. How much is this jumper?",
@@ -2267,7 +2282,7 @@
            }
           },
           {
-           "text": "Cette robe existe en bleu?",
+           "text": "Cette robe existe en bleu ?",
            "reading": "",
            "translation": {
             "en": "Does this dress come in blue?",
@@ -2275,7 +2290,7 @@
            }
           },
           {
-           "text": "C'est un peu cher pour moi. Merci, au revoir!",
+           "text": "C'est un peu cher pour moi. Merci, au revoir !",
            "reading": "",
            "translation": {
             "en": "It's a bit expensive for me. Thank you, goodbye!",
@@ -2291,7 +2306,7 @@
          },
          "examples": [
           {
-           "text": "Je peux essayer ces chaussures? Je fais du 39.",
+           "text": "Je peux essayer ces chaussures ? Je fais du 39.",
            "reading": "",
            "translation": {
             "en": "Can I try on these shoes? I'm a size 39.",
@@ -2299,7 +2314,7 @@
            }
           },
           {
-           "text": "Vous avez cette veste dans une autre taille?",
+           "text": "Vous avez cette veste dans une autre taille ?",
            "reading": "",
            "translation": {
             "en": "Do you have this jacket in another size?",
@@ -2369,8 +2384,8 @@
          },
          "wrong": [
           {
-           "en": "Salut!",
-           "de": "Salut!"
+           "en": "Salut !",
+           "de": "Salut !"
           },
           {
            "en": "Je voudrais.",
@@ -2394,7 +2409,7 @@
          },
          "examples": [
           {
-           "text": "Je peux payer par carte, sans contact?",
+           "text": "Je peux payer par carte, sans contact ?",
            "reading": "",
            "translation": {
             "en": "Can I pay by card, contactless?",
@@ -2402,7 +2417,7 @@
            }
           },
           {
-           "text": "Il y a un distributeur près d'ici?",
+           "text": "Il y a un distributeur près d'ici ?",
            "reading": "",
            "translation": {
             "en": "Is there a cash machine near here?",
@@ -2418,7 +2433,7 @@
            }
           },
           {
-           "text": "Je peux avoir le ticket de caisse, s'il vous plaît?",
+           "text": "Je peux avoir le ticket de caisse, s'il vous plaît ?",
            "reading": "",
            "translation": {
             "en": "Can I have the receipt, please?",
@@ -2442,7 +2457,7 @@
            }
           },
           {
-           "text": "Et avec ça? Ce sera tout, merci.",
+           "text": "Et avec ça ? Ce sera tout, merci.",
            "reading": "",
            "translation": {
             "en": "Anything else? That's all, thank you.",
@@ -2450,7 +2465,7 @@
            }
           },
           {
-           "text": "J'habite au Canada. Je peux avoir la détaxe?",
+           "text": "J'habite au Canada. Je peux avoir la détaxe ?",
            "reading": "",
            "translation": {
             "en": "I live in Canada. Can I get the tax refund?",
@@ -2476,8 +2491,8 @@
            "de": "Avec plaisir."
           },
           {
-           "en": "C'est combien?",
-           "de": "C'est combien?"
+           "en": "C'est combien ?",
+           "de": "C'est combien ?"
           }
          ]
         },
@@ -2530,7 +2545,8 @@
         "Combien",
         "coûte",
         "ce",
-        "sac?"
+        "sac",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -2544,7 +2560,8 @@
         "peux",
         "essayer",
         "cette",
-        "veste?"
+        "veste",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -2559,7 +2576,8 @@
         "ces",
         "chaussures",
         "en",
-        "39?"
+        "39",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -2586,7 +2604,8 @@
         "peux",
         "payer",
         "en",
-        "espèces?"
+        "espèces",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -2705,7 +2724,7 @@
      ],
      "text": {
       "title": "Au château",
-      "body": "Ben: Bonjour, madame. Deux billets, s'il vous plaît.\nGuichetière: Bonjour. Vous avez moins de 26 ans?\nBen: Moi, oui, j'ai 22 ans. Mon père, non.\nGuichetière: Alors, c'est gratuit pour vous, avec une pièce d'identité. Et un plein tarif pour monsieur.\nBen: Voilà ma carte d'identité. Il y a une visite guidée en allemand?\nGuichetière: Non, pas aujourd'hui, seulement en français et en anglais. Mais vous pouvez prendre un audioguide en allemand.\nBen: Très bien, un audioguide alors. On peut prendre des photos dans le château?\nGuichetière: Oui, mais sans flash. Et vous devez laisser le grand sac au vestiaire.\nBen: D'accord. Le château ferme à quelle heure?\nGuichetière: À dix-huit heures. La dernière entrée est à dix-sept heures quinze. Le jardin est ouvert jusqu'à dix-neuf heures.\nBen: Parfait. Merci beaucoup!\n(Dans le jardin.)\nBen: Excusez-moi, vous pourriez nous prendre en photo?\nUne dame: Bien sûr. Souriez! … Voilà.\nBen: Merci, c'est très gentil!",
+      "body": "Ben : Bonjour, madame. Deux billets, s'il vous plaît.\nGuichetière : Bonjour. Vous avez moins de 26 ans ?\nBen : Moi, oui, j'ai 22 ans. Mon père, non.\nGuichetière : Alors, c'est gratuit pour vous, avec une pièce d'identité. Et un plein tarif pour monsieur.\nBen : Voilà ma carte d'identité. Il y a une visite guidée en allemand ?\nGuichetière : Non, pas aujourd'hui, seulement en français et en anglais. Mais vous pouvez prendre un audioguide en allemand.\nBen : Très bien, un audioguide alors. On peut prendre des photos dans le château ?\nGuichetière : Oui, mais sans flash. Et vous devez laisser le grand sac au vestiaire.\nBen : D'accord. Le château ferme à quelle heure ?\nGuichetière : À dix-huit heures. La dernière entrée est à dix-sept heures quinze. Le jardin est ouvert jusqu'à dix-neuf heures.\nBen : Parfait. Merci beaucoup !\n(Dans le jardin.)\nBen : Excusez-moi, vous pourriez nous prendre en photo ?\nUne dame : Bien sûr. Souriez ! … Voilà.\nBen : Merci, c'est très gentil !",
       "translation": {
        "en": "Ben: Hello. Two tickets, please.\nTicket clerk: Hello. Are you under 26?\nBen: I am, I'm 22. My father isn't.\nClerk: Then it's free for you, with an ID. And a full-price ticket for the gentleman.\nBen: Here's my ID card. Is there a guided tour in German?\nClerk: No, not today, only in French and English. But you can take an audio guide in German.\nBen: Very good, an audio guide then. Can we take photos in the castle?\nClerk: Yes, but without flash. And you must leave the big bag in the cloakroom.\nBen: OK. What time does the castle close?\nClerk: At 6 p.m. Last entry is at 5.15. The garden is open until 7 p.m.\nBen: Perfect. Thank you very much!\n(In the garden.)\nBen: Excuse me, could you take a photo of us?\nA lady: Of course. Smile! … There you go.\nBen: Thank you, that's very kind!",
        "de": "Ben: Guten Tag. Zwei Eintrittskarten, bitte.\nKassiererin: Guten Tag. Sind Sie unter 26?\nBen: Ich ja, ich bin 22. Mein Vater nicht.\nKassiererin: Dann ist es für Sie kostenlos, mit Ausweis. Und ein voller Preis für den Herrn.\nBen: Hier ist mein Personalausweis. Gibt es eine Führung auf Deutsch?\nKassiererin: Nein, heute nicht, nur auf Französisch und Englisch. Aber Sie können einen Audioguide auf Deutsch nehmen.\nBen: Sehr gut, dann einen Audioguide. Darf man im Schloss fotografieren?\nKassiererin: Ja, aber ohne Blitz. Und die große Tasche müssen Sie an der Garderobe lassen.\nBen: Gut. Um wie viel Uhr schließt das Schloss?\nKassiererin: Um 18 Uhr. Letzter Einlass ist um 17.15 Uhr. Der Park ist bis 19 Uhr geöffnet.\nBen: Perfekt. Vielen Dank!\n(Im Park.)\nBen: Entschuldigung, könnten Sie ein Foto von uns machen?\nEine Dame: Natürlich. Lächeln! … Bitte schön.\nBen: Danke, sehr nett!"
@@ -2726,7 +2745,7 @@
          },
          "examples": [
           {
-           "text": "Le musée est ouvert le lundi?",
+           "text": "Le musée est ouvert le lundi ?",
            "reading": "",
            "translation": {
             "en": "Is the museum open on Mondays?",
@@ -2766,7 +2785,7 @@
          },
          "examples": [
           {
-           "text": "On peut prendre des photos?",
+           "text": "On peut prendre des photos ?",
            "reading": "",
            "translation": {
             "en": "Can we take photos?",
@@ -2819,17 +2838,17 @@
           "de": "Wie fragst du, ob man fotografieren darf?"
          },
          "answer": {
-          "en": "On peut prendre des photos?",
-          "de": "On peut prendre des photos?"
+          "en": "On peut prendre des photos ?",
+          "de": "On peut prendre des photos ?"
          },
          "wrong": [
           {
-           "en": "On veut prendre des photos?",
-           "de": "On veut prendre des photos?"
+           "en": "On veut prendre des photos ?",
+           "de": "On veut prendre des photos ?"
           },
           {
-           "en": "On doit prendre des photos?",
-           "de": "On doit prendre des photos?"
+           "en": "On doit prendre des photos ?",
+           "de": "On doit prendre des photos ?"
           }
          ]
         },
@@ -2869,7 +2888,7 @@
          },
          "examples": [
           {
-           "text": "Il y a une visite guidée en allemand?",
+           "text": "Il y a une visite guidée en allemand ?",
            "reading": "",
            "translation": {
             "en": "Is there a guided tour in German?",
@@ -2877,7 +2896,7 @@
            }
           },
           {
-           "text": "Il y a une visite guidée en anglais?",
+           "text": "Il y a une visite guidée en anglais ?",
            "reading": "",
            "translation": {
             "en": "Is there a guided tour in English?",
@@ -2893,7 +2912,7 @@
            }
           },
           {
-           "text": "Vous pourriez nous prendre en photo, s'il vous plaît?",
+           "text": "Vous pourriez nous prendre en photo, s'il vous plaît ?",
            "reading": "",
            "translation": {
             "en": "Could you take a photo of us, please?",
@@ -2917,7 +2936,7 @@
            }
           },
           {
-           "text": "On peut visiter l'église pendant la messe?",
+           "text": "On peut visiter l'église pendant la messe ?",
            "reading": "",
            "translation": {
             "en": "Can you visit the church during mass?",
@@ -2962,17 +2981,17 @@
           "de": "Jemand soll ein Foto von dir machen. Du fragst…"
          },
          "answer": {
-          "en": "Vous pourriez me prendre en photo?",
-          "de": "Vous pourriez me prendre en photo?"
+          "en": "Vous pourriez me prendre en photo ?",
+          "de": "Vous pourriez me prendre en photo ?"
          },
          "wrong": [
           {
-           "en": "Vous pourriez prendre ma photo d'identité?",
-           "de": "Vous pourriez prendre ma photo d'identité?"
+           "en": "Vous pourriez prendre ma photo d'identité ?",
+           "de": "Vous pourriez prendre ma photo d'identité ?"
           },
           {
-           "en": "Je peux vous prendre en photo?",
-           "de": "Je peux vous prendre en photo?"
+           "en": "Je peux vous prendre en photo ?",
+           "de": "Je peux vous prendre en photo ?"
           }
          ]
         }
@@ -2987,7 +3006,8 @@
         "est",
         "ouvert",
         "le",
-        "lundi?"
+        "lundi",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -3015,7 +3035,8 @@
         "peut",
         "prendre",
         "des",
-        "photos?"
+        "photos",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -3032,7 +3053,8 @@
         "visite",
         "guidée",
         "en",
-        "allemand?"
+        "allemand",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -3047,7 +3069,8 @@
         "heure",
         "ferme",
         "le",
-        "château?"
+        "château",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -3062,7 +3085,8 @@
         "nous",
         "prendre",
         "en",
-        "photo?"
+        "photo",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -3138,7 +3162,7 @@
      ],
      "text": {
       "title": "Au café du village",
-      "body": "Monsieur Martin: Bonjour! Vous n'êtes pas d'ici, vous?\nJulia: Non, je suis allemande. Je viens de Fribourg.\nMonsieur Martin: Ah, Fribourg! En Suisse?\nJulia: Non, Fribourg-en-Brisgau, en Allemagne, près de la frontière.\nMonsieur Martin: Bien sûr! Et vous êtes ici en vacances?\nJulia: Oui, pour deux semaines. C'est ma première fois dans la région.\nMonsieur Martin: Et alors, ça vous plaît?\nJulia: Beaucoup! Les villages sont magnifiques, et les gens sont très sympas.\nMonsieur Martin: Vous avez de la chance, il fait beau cette semaine. La semaine dernière, il a plu tous les jours.\nJulia: Oui, il fait chaud! J'adore marcher dans les collines le matin.\nMonsieur Martin: Et la cuisine, vous aimez?\nJulia: J'adore le fromage de chèvre. Mais je n'aime pas beaucoup les escargots.\nMonsieur Martin: Ha! Vous n'êtes pas la seule. Qu'est-ce que vous faites dans la vie?\nJulia: Je suis professeure d'anglais. Et vous?\nMonsieur Martin: Moi, j'étais boulanger. Maintenant, je suis à la retraite. Allez, bonnes vacances!\nJulia: Merci, bonne journée!",
+      "body": "Monsieur Martin : Bonjour ! Vous n'êtes pas d'ici, vous ?\nJulia : Non, je suis allemande. Je viens de Fribourg.\nMonsieur Martin : Ah, Fribourg ! En Suisse ?\nJulia : Non, Fribourg-en-Brisgau, en Allemagne, près de la frontière.\nMonsieur Martin : Bien sûr ! Et vous êtes ici en vacances ?\nJulia : Oui, pour deux semaines. C'est ma première fois dans la région.\nMonsieur Martin : Et alors, ça vous plaît ?\nJulia : Beaucoup ! Les villages sont magnifiques, et les gens sont très sympas.\nMonsieur Martin : Vous avez de la chance, il fait beau cette semaine. La semaine dernière, il a plu tous les jours.\nJulia : Oui, il fait chaud ! J'adore marcher dans les collines le matin.\nMonsieur Martin : Et la cuisine, vous aimez ?\nJulia : J'adore le fromage de chèvre. Mais je n'aime pas beaucoup les escargots.\nMonsieur Martin : Ha ! Vous n'êtes pas la seule. Qu'est-ce que vous faites dans la vie ?\nJulia : Je suis professeure d'anglais. Et vous ?\nMonsieur Martin : Moi, j'étais boulanger. Maintenant, je suis à la retraite. Allez, bonnes vacances !\nJulia : Merci, bonne journée !",
       "translation": {
        "en": "Mr Martin: Hello! You're not from around here, are you?\nJulia: No, I'm German. I'm from Freiburg.\nMr Martin: Ah, Fribourg! In Switzerland?\nJulia: No, Freiburg im Breisgau, in Germany, near the border.\nMr Martin: Of course! And are you here on holiday?\nJulia: Yes, for two weeks. It's my first time in the region.\nMr Martin: So, do you like it?\nJulia: Very much! The villages are magnificent, and the people are very nice.\nMr Martin: You're lucky, the weather's nice this week. Last week it rained every day.\nJulia: Yes, it's hot! I love walking in the hills in the morning.\nMr Martin: And the food, do you like it?\nJulia: I love goat's cheese. But I'm not very keen on snails.\nMr Martin: Ha! You're not the only one. What do you do for a living?\nJulia: I'm an English teacher. And you?\nMr Martin: I was a baker. Now I'm retired. Well, enjoy your holiday!\nJulia: Thank you, have a nice day!",
        "de": "Herr Martin: Guten Tag! Sie sind nicht von hier, oder?\nJulia: Nein, ich bin Deutsche. Ich komme aus Freiburg.\nHerr Martin: Ah, Fribourg! In der Schweiz?\nJulia: Nein, Freiburg im Breisgau, in Deutschland, nahe der Grenze.\nHerr Martin: Natürlich! Und Sie sind im Urlaub hier?\nJulia: Ja, für zwei Wochen. Ich bin zum ersten Mal in der Gegend.\nHerr Martin: Und, gefällt es Ihnen?\nJulia: Sehr! Die Dörfer sind herrlich, und die Leute sind sehr nett.\nHerr Martin: Sie haben Glück, diese Woche ist schönes Wetter. Letzte Woche hat es jeden Tag geregnet.\nJulia: Ja, es ist heiß! Ich wandere morgens sehr gern in den Hügeln.\nHerr Martin: Und das Essen, schmeckt es Ihnen?\nJulia: Ich liebe Ziegenkäse. Aber Schnecken mag ich nicht so sehr.\nHerr Martin: Ha! Da sind Sie nicht die Einzige. Was machen Sie beruflich?\nJulia: Ich bin Englischlehrerin. Und Sie?\nHerr Martin: Ich war Bäcker. Jetzt bin ich in Rente. Also, schönen Urlaub!\nJulia: Danke, schönen Tag noch!"
@@ -3159,7 +3183,7 @@
          },
          "examples": [
           {
-           "text": "Vous êtes d'où? Je suis autrichienne, de Vienne.",
+           "text": "Vous êtes d'où ? Je suis autrichienne, de Vienne.",
            "reading": "",
            "translation": {
             "en": "Where are you from? I'm Austrian, from Vienna.",
@@ -3183,7 +3207,7 @@
            }
           },
           {
-           "text": "Vous venez de quel pays?",
+           "text": "Vous venez de quel pays ?",
            "reading": "",
            "translation": {
             "en": "Which country are you from?",
@@ -3191,7 +3215,7 @@
            }
           },
           {
-           "text": "Enchanté! Moi, c'est Thomas.",
+           "text": "Enchanté ! Moi, c'est Thomas.",
            "reading": "",
            "translation": {
             "en": "Nice to meet you! I'm Thomas.",
@@ -3207,7 +3231,7 @@
          },
          "examples": [
           {
-           "text": "Qu'est-ce que vous faites dans la vie? Je suis infirmière.",
+           "text": "Qu'est-ce que vous faites dans la vie ? Je suis infirmière.",
            "reading": "",
            "translation": {
             "en": "What do you do for a living? I'm a nurse.",
@@ -3269,8 +3293,8 @@
            "de": "Bonne nuit."
           },
           {
-           "en": "Salut, ça va?",
-           "de": "Salut, ça va?"
+           "en": "Salut, ça va ?",
+           "de": "Salut, ça va ?"
           }
          ]
         },
@@ -3310,7 +3334,7 @@
          },
          "examples": [
           {
-           "text": "Il fait beau aujourd'hui!",
+           "text": "Il fait beau aujourd'hui !",
            "reading": "",
            "translation": {
             "en": "The weather's nice today!",
@@ -3334,7 +3358,7 @@
            }
           },
           {
-           "text": "La vue est magnifique!",
+           "text": "La vue est magnifique !",
            "reading": "",
            "translation": {
             "en": "The view is magnificent!",
@@ -3366,7 +3390,7 @@
            }
           },
           {
-           "text": "Vous me conseillez quoi dans la région?",
+           "text": "Vous me conseillez quoi dans la région ?",
            "reading": "",
            "translation": {
             "en": "What do you recommend in the region?",
@@ -3425,7 +3449,8 @@
        "tiles": [
         "Vous",
         "êtes",
-        "d'où?"
+        "d'où",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -3496,7 +3521,8 @@
         "vous",
         "aimez",
         "faire",
-        "ici?"
+        "ici",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -3591,7 +3617,7 @@
      ],
      "text": {
       "title": "À la pharmacie",
-      "body": "Pharmacienne: Bonjour, madame. Je peux vous aider?\nEva: Bonjour. Je ne me sens pas bien. J'ai mal à la gorge et j'ai mal à la tête.\nPharmacienne: Depuis quand?\nEva: Depuis hier soir. Et je tousse beaucoup la nuit.\nPharmacienne: Vous avez de la fièvre?\nEva: Un peu, je crois. Trente-huit ce matin.\nPharmacienne: C'est sûrement un rhume. Je vous donne du paracétamol et des pastilles pour la gorge. Vous êtes allergique à un médicament?\nEva: Non, je n'ai pas d'allergie.\nPharmacienne: Alors, prenez un comprimé trois fois par jour, pas plus. Et buvez beaucoup d'eau.\nEva: Il faut une ordonnance?\nPharmacienne: Non, pas pour ça. Mais si vous avez encore de la fièvre dans trois jours, allez chez un médecin.\nEva: D'accord. Et le dimanche, la pharmacie est ouverte?\nPharmacienne: Non, mais la pharmacie de garde est affichée sur la porte.\nEva: Merci beaucoup, au revoir.\nPharmacienne: Au revoir, et bon rétablissement!",
+      "body": "Pharmacienne : Bonjour, madame. Je peux vous aider ?\nEva : Bonjour. Je ne me sens pas bien. J'ai mal à la gorge et j'ai mal à la tête.\nPharmacienne : Depuis quand ?\nEva : Depuis hier soir. Et je tousse beaucoup la nuit.\nPharmacienne : Vous avez de la fièvre ?\nEva : Un peu, je crois. Trente-huit ce matin.\nPharmacienne : C'est sûrement un rhume. Je vous donne du paracétamol et des pastilles pour la gorge. Vous êtes allergique à un médicament ?\nEva : Non, je n'ai pas d'allergie.\nPharmacienne : Alors, prenez un comprimé trois fois par jour, pas plus. Et buvez beaucoup d'eau.\nEva : Il faut une ordonnance ?\nPharmacienne : Non, pas pour ça. Mais si vous avez encore de la fièvre dans trois jours, allez chez un médecin.\nEva : D'accord. Et le dimanche, la pharmacie est ouverte ?\nPharmacienne : Non, mais la pharmacie de garde est affichée sur la porte.\nEva : Merci beaucoup, au revoir.\nPharmacienne : Au revoir, et bon rétablissement !",
       "translation": {
        "en": "Pharmacist: Hello. Can I help you?\nEva: Hello. I don't feel well. I have a sore throat and a headache.\nPharmacist: Since when?\nEva: Since last night. And I cough a lot at night.\nPharmacist: Do you have a temperature?\nEva: A little, I think. Thirty-eight this morning.\nPharmacist: It's probably a cold. I'll give you paracetamol and some throat lozenges. Are you allergic to any medicine?\nEva: No, I have no allergies.\nPharmacist: Then take one tablet three times a day, no more. And drink plenty of water.\nEva: Do I need a prescription?\nPharmacist: No, not for this. But if you still have a temperature in three days, go to a doctor.\nEva: OK. And on Sunday, is the pharmacy open?\nPharmacist: No, but the duty pharmacy is shown on the door.\nEva: Thank you very much, goodbye.\nPharmacist: Goodbye, and get well soon!",
        "de": "Apothekerin: Guten Tag. Kann ich Ihnen helfen?\nEva: Guten Tag. Mir geht es nicht gut. Ich habe Halsschmerzen und Kopfschmerzen.\nApothekerin: Seit wann?\nEva: Seit gestern Abend. Und nachts huste ich viel.\nApothekerin: Haben Sie Fieber?\nEva: Ein bisschen, glaube ich. Achtunddreißig heute Morgen.\nApothekerin: Das ist sicher eine Erkältung. Ich gebe Ihnen Paracetamol und Halspastillen. Sind Sie gegen ein Medikament allergisch?\nEva: Nein, ich habe keine Allergien.\nApothekerin: Dann nehmen Sie dreimal täglich eine Tablette, nicht mehr. Und trinken Sie viel Wasser.\nEva: Braucht man ein Rezept?\nApothekerin: Nein, dafür nicht. Aber wenn Sie in drei Tagen noch Fieber haben, gehen Sie zum Arzt.\nEva: Gut. Und am Sonntag, hat die Apotheke offen?\nApothekerin: Nein, aber die Notdienstapotheke steht an der Tür.\nEva: Vielen Dank, auf Wiedersehen.\nApothekerin: Auf Wiedersehen und gute Besserung!"
@@ -3612,7 +3638,7 @@
          },
          "examples": [
           {
-           "text": "Bonjour, j'ai mal à la gorge. Vous avez quelque chose?",
+           "text": "Bonjour, j'ai mal à la gorge. Vous avez quelque chose ?",
            "reading": "",
            "translation": {
             "en": "Hello, I have a sore throat. Do you have something for it?",
@@ -3628,7 +3654,7 @@
            }
           },
           {
-           "text": "Il faut une ordonnance pour ce médicament?",
+           "text": "Il faut une ordonnance pour ce médicament ?",
            "reading": "",
            "translation": {
             "en": "Do I need a prescription for this medicine?",
@@ -3652,7 +3678,7 @@
            }
           },
           {
-           "text": "Où est la pharmacie de garde, s'il vous plaît?",
+           "text": "Où est la pharmacie de garde, s'il vous plaît ?",
            "reading": "",
            "translation": {
             "en": "Where is the duty pharmacy, please?",
@@ -3787,7 +3813,7 @@
            }
           },
           {
-           "text": "Où sont les urgences, s'il vous plaît?",
+           "text": "Où sont les urgences, s'il vous plaît ?",
            "reading": "",
            "translation": {
             "en": "Where is the emergency department, please?",
@@ -3879,7 +3905,8 @@
         "chose",
         "contre",
         "le",
-        "rhume?"
+        "rhume",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -3892,7 +3919,8 @@
         "Il",
         "faut",
         "une",
-        "ordonnance?"
+        "ordonnance",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -3923,7 +3951,8 @@
         "la",
         "pharmacie",
         "de",
-        "garde?"
+        "garde",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -3998,7 +4027,7 @@
      ],
      "text": {
       "title": "Au commissariat",
-      "body": "Policier: Bonjour, monsieur. Qu'est-ce qui se passe?\nFelix: Bonjour. On m'a volé mon portefeuille, je voudrais porter plainte.\nPolicier: Où et quand?\nFelix: Ce matin, vers dix heures, dans le métro, ligne 1. Il y avait beaucoup de monde.\nPolicier: Vous avez vu le voleur?\nFelix: Non. J'ai senti quelqu'un derrière moi, et après, mon sac était ouvert.\nPolicier: Qu'est-ce qu'il y avait dans le portefeuille?\nFelix: Ma carte bancaire, ma carte d'identité et environ quatre-vingts euros.\nPolicier: Vous avez fait opposition sur la carte?\nFelix: Oui, j'ai appelé ma banque tout de suite.\nPolicier: Très bien. Et votre passeport?\nFelix: Il est à l'hôtel, heureusement.\nPolicier: Bon. Je prends votre plainte. Voici une copie pour votre assurance. Avec votre passeport, vous pouvez rentrer sans problème; la nouvelle carte d'identité, vous la demandez chez vous.\nFelix: Merci beaucoup. Et si quelqu'un trouve le portefeuille?\nPolicier: S'il est retrouvé, il sera déposé aux objets trouvés. On vous appellera, ne vous inquiétez pas.",
+      "body": "Policier : Bonjour, monsieur. Qu'est-ce qui se passe ?\nFelix : Bonjour. On m'a volé mon portefeuille, je voudrais porter plainte.\nPolicier : Où et quand ?\nFelix : Ce matin, vers dix heures, dans le métro, ligne 1. Il y avait beaucoup de monde.\nPolicier : Vous avez vu le voleur ?\nFelix : Non. J'ai senti quelqu'un derrière moi, et après, mon sac était ouvert.\nPolicier : Qu'est-ce qu'il y avait dans le portefeuille ?\nFelix : Ma carte bancaire, ma carte d'identité et environ quatre-vingts euros.\nPolicier : Vous avez fait opposition sur la carte ?\nFelix : Oui, j'ai appelé ma banque tout de suite.\nPolicier : Très bien. Et votre passeport ?\nFelix : Il est à l'hôtel, heureusement.\nPolicier : Bon. Je prends votre plainte. Voici une copie pour votre assurance. Avec votre passeport, vous pouvez rentrer sans problème ; la nouvelle carte d'identité, vous la demandez chez vous.\nFelix : Merci beaucoup. Et si quelqu'un trouve le portefeuille ?\nPolicier : S'il est retrouvé, il sera déposé aux objets trouvés. On vous appellera, ne vous inquiétez pas.",
       "translation": {
        "en": "Police officer: Hello, sir. What's happened?\nFelix: Hello. My wallet has been stolen, I'd like to report it.\nOfficer: Where and when?\nFelix: This morning, around ten, on the metro, line 1. It was very crowded.\nOfficer: Did you see the thief?\nFelix: No. I felt someone behind me, and afterwards my bag was open.\nOfficer: What was in the wallet?\nFelix: My bank card, my ID card and about eighty euros.\nOfficer: Have you blocked the card?\nFelix: Yes, I called my bank straight away.\nOfficer: Very good. And your passport?\nFelix: It's at the hotel, luckily.\nOfficer: Right. I'll take your complaint. Here's a copy for your insurance. With your passport you can travel home without any problem; you apply for the new ID card at home.\nFelix: Thank you very much. And if someone finds the wallet?\nOfficer: If it's found, it will be handed in to lost property. We'll call you, don't worry.",
        "de": "Polizist: Guten Tag. Was ist passiert?\nFelix: Guten Tag. Man hat mir den Geldbeutel gestohlen, ich möchte Anzeige erstatten.\nPolizist: Wo und wann?\nFelix: Heute Morgen gegen zehn, in der U-Bahn, Linie 1. Es war sehr voll.\nPolizist: Haben Sie den Dieb gesehen?\nFelix: Nein. Ich habe jemanden hinter mir gespürt, und danach war meine Tasche offen.\nPolizist: Was war im Geldbeutel?\nFelix: Meine Bankkarte, mein Personalausweis und etwa achtzig Euro.\nPolizist: Haben Sie die Karte sperren lassen?\nFelix: Ja, ich habe sofort meine Bank angerufen.\nPolizist: Sehr gut. Und Ihr Pass?\nFelix: Der ist zum Glück im Hotel.\nPolizist: Gut. Ich nehme Ihre Anzeige auf. Hier ist eine Kopie für Ihre Versicherung. Mit Ihrem Pass können Sie problemlos heimreisen; den neuen Personalausweis beantragen Sie zu Hause.\nFelix: Vielen Dank. Und wenn jemand den Geldbeutel findet?\nPolizist: Wenn er gefunden wird, kommt er ins Fundbüro. Wir rufen Sie an, keine Sorge."
@@ -4019,7 +4048,7 @@
          },
          "examples": [
           {
-           "text": "Au secours! Appelez une ambulance!",
+           "text": "Au secours ! Appelez une ambulance !",
            "reading": "",
            "translation": {
             "en": "Help! Call an ambulance!",
@@ -4027,7 +4056,7 @@
            }
           },
           {
-           "text": "Il y a eu un accident. Appelez le 112!",
+           "text": "Il y a eu un accident. Appelez le 112 !",
            "reading": "",
            "translation": {
             "en": "There's been an accident. Call 112!",
@@ -4035,7 +4064,7 @@
            }
           },
           {
-           "text": "C'est une urgence, il y a le feu!",
+           "text": "C'est une urgence, il y a le feu !",
            "reading": "",
            "translation": {
             "en": "It's an emergency, there's a fire!",
@@ -4075,7 +4104,7 @@
            }
           },
           {
-           "text": "Où est le commissariat le plus proche?",
+           "text": "Où est le commissariat le plus proche ?",
            "reading": "",
            "translation": {
             "en": "Where is the nearest police station?",
@@ -4170,7 +4199,7 @@
            }
           },
           {
-           "text": "Où sont les objets trouvés, s'il vous plaît?",
+           "text": "Où sont les objets trouvés, s'il vous plaît ?",
            "reading": "",
            "translation": {
             "en": "Where is lost property, please?",
@@ -4194,7 +4223,7 @@
          },
          "examples": [
           {
-           "text": "J'ai perdu mon passeport. Qu'est-ce que je dois faire?",
+           "text": "J'ai perdu mon passeport. Qu'est-ce que je dois faire ?",
            "reading": "",
            "translation": {
             "en": "I've lost my passport. What should I do?",
@@ -4276,10 +4305,12 @@
       {
        "tiles": [
         "Au",
-        "secours!",
+        "secours",
+        "!",
         "Appelez",
         "les",
-        "pompiers!"
+        "pompiers",
+        "!"
        ],
        "reading": "",
        "translation": {
@@ -4335,7 +4366,8 @@
         "commissariat",
         "le",
         "plus",
-        "proche?"
+        "proche",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -4439,7 +4471,7 @@
      ],
      "text": {
       "title": "Dans une boutique de téléphonie",
-      "body": "Vendeur: Bonjour, madame. Je peux vous aider?\nAmy: Bonjour. Je viens des États-Unis et je voudrais une carte SIM française.\nVendeur: Pour combien de temps?\nAmy: Pour trois semaines. J'ai surtout besoin de données, pour le GPS et les messages.\nVendeur: Alors, je vous conseille ce forfait: cent gigas, appels et SMS illimités en France.\nAmy: Combien coûte ce forfait?\nVendeur: Vingt euros par mois, sans engagement. Vous avez votre passeport? C'est obligatoire.\nAmy: Oui, le voilà. Comment ça marche? Quand est-ce que la carte est active?\nVendeur: Je l'installe maintenant. Elle est active dans une heure, environ.\nAmy: Super. Et vous avez un chargeur? J'ai oublié le mien, et je n'ai presque plus de batterie.\nVendeur: Oui, voilà un chargeur. Pour la prise, vous avez besoin d'un adaptateur aussi.\nAmy: Ah oui, c'est vrai. Je prends les deux.\nVendeur: Voilà, votre nouveau numéro commence par 07. Il est écrit ici.\nAmy: Merci beaucoup! Bonne journée.",
+      "body": "Vendeur : Bonjour, madame. Je peux vous aider ?\nAmy : Bonjour. Je viens des États-Unis et je voudrais une carte SIM française.\nVendeur : Pour combien de temps ?\nAmy : Pour trois semaines. J'ai surtout besoin de données, pour le GPS et les messages.\nVendeur : Alors, je vous conseille ce forfait : cent gigas, appels et SMS illimités en France.\nAmy : Combien coûte ce forfait ?\nVendeur : Vingt euros par mois, sans engagement. Vous avez votre passeport ? C'est obligatoire.\nAmy : Oui, le voilà. Comment ça marche ? Quand est-ce que la carte est active ?\nVendeur : Je l'installe maintenant. Elle est active dans une heure, environ.\nAmy : Super. Et vous avez un chargeur ? J'ai oublié le mien, et je n'ai presque plus de batterie.\nVendeur : Oui, voilà un chargeur. Pour la prise, vous avez besoin d'un adaptateur aussi.\nAmy : Ah oui, c'est vrai. Je prends les deux.\nVendeur : Voilà, votre nouveau numéro commence par 07. Il est écrit ici.\nAmy : Merci beaucoup ! Bonne journée.",
       "translation": {
        "en": "Shop assistant: Hello, madam. Can I help you?\nAmy: Hello. I'm from the United States and I'd like a French SIM card.\nAssistant: For how long?\nAmy: For three weeks. I mostly need data, for maps and messages.\nAssistant: Then I'd recommend this plan: a hundred gigs, unlimited calls and texts in France.\nAmy: How much is this plan?\nAssistant: Twenty euros a month, no contract. Do you have your passport? It's required.\nAmy: Yes, here it is. How does it work? When is the card active?\nAssistant: I'll set it up now. It will be active in about an hour.\nAmy: Great. And do you have a charger? I forgot mine, and my battery is almost flat.\nAssistant: Yes, here's a charger. For the socket you'll also need an adapter.\nAmy: Oh yes, that's right. I'll take both.\nAssistant: There you are, your new number starts with 07. It's written here.\nAmy: Thank you very much! Have a nice day.",
        "de": "Verkäufer: Guten Tag. Kann ich Ihnen helfen?\nAmy: Guten Tag. Ich komme aus den USA und hätte gern eine französische SIM-Karte.\nVerkäufer: Für wie lange?\nAmy: Für drei Wochen. Ich brauche vor allem Daten, für Navigation und Nachrichten.\nVerkäufer: Dann empfehle ich Ihnen diesen Tarif: hundert Gigabyte, unbegrenzt telefonieren und SMS in Frankreich.\nAmy: Wie viel kostet dieser Tarif?\nVerkäufer: Zwanzig Euro im Monat, ohne Vertragsbindung. Haben Sie Ihren Pass? Der ist Pflicht.\nAmy: Ja, hier. Wie funktioniert das? Wann ist die Karte aktiv?\nVerkäufer: Ich richte sie jetzt ein. In etwa einer Stunde ist sie aktiv.\nAmy: Super. Und haben Sie ein Ladegerät? Ich habe meins vergessen, und mein Akku ist fast leer.\nVerkäufer: Ja, hier ist ein Ladegerät. Für die Steckdose brauchen Sie auch einen Adapter.\nAmy: Ach ja, stimmt. Ich nehme beides.\nVerkäufer: Bitte, Ihre neue Nummer beginnt mit 07. Sie steht hier.\nAmy: Vielen Dank! Schönen Tag noch."
@@ -4468,7 +4500,7 @@
            }
           },
           {
-           "text": "Combien coûte ce forfait?",
+           "text": "Combien coûte ce forfait ?",
            "reading": "",
            "translation": {
             "en": "How much is this plan?",
@@ -4492,7 +4524,7 @@
          },
          "examples": [
           {
-           "text": "Quel est le mot de passe du wifi?",
+           "text": "Quel est le mot de passe du wifi ?",
            "reading": "",
            "translation": {
             "en": "What's the Wi-Fi password?",
@@ -4500,7 +4532,7 @@
            }
           },
           {
-           "text": "Je peux recharger mon téléphone? Je n'ai presque plus de batterie.",
+           "text": "Je peux recharger mon téléphone ? Je n'ai presque plus de batterie.",
            "reading": "",
            "translation": {
             "en": "Can I charge my phone? My battery is almost flat.",
@@ -4508,7 +4540,7 @@
            }
           },
           {
-           "text": "Vous avez un chargeur pour ce portable?",
+           "text": "Vous avez un chargeur pour ce portable ?",
            "reading": "",
            "translation": {
             "en": "Do you have a charger for this phone?",
@@ -4545,17 +4577,17 @@
           "de": "Wie fragst du nach dem WLAN-Passwort?"
          },
          "answer": {
-          "en": "Quel est le mot de passe du wifi?",
-          "de": "Quel est le mot de passe du wifi?"
+          "en": "Quel est le mot de passe du wifi ?",
+          "de": "Quel est le mot de passe du wifi ?"
          },
          "wrong": [
           {
-           "en": "Où est le mot de passe du wifi?",
-           "de": "Où est le mot de passe du wifi?"
+           "en": "Où est le mot de passe du wifi ?",
+           "de": "Où est le mot de passe du wifi ?"
           },
           {
-           "en": "Combien est le mot de passe du wifi?",
-           "de": "Combien est le mot de passe du wifi?"
+           "en": "Combien est le mot de passe du wifi ?",
+           "de": "Combien est le mot de passe du wifi ?"
           }
          ]
         },
@@ -4603,7 +4635,7 @@
            }
           },
           {
-           "text": "À quelle heure et pour quelle adresse?",
+           "text": "À quelle heure et pour quelle adresse ?",
            "reading": "",
            "translation": {
             "en": "At what time and to which address?",
@@ -4627,7 +4659,7 @@
          },
          "examples": [
           {
-           "text": "Vous pouvez me rappeler au 06 98 76 54 32?",
+           "text": "Vous pouvez me rappeler au 06 98 76 54 32 ?",
            "reading": "",
            "translation": {
             "en": "Can you call me back on 06 98 76 54 32?",
@@ -4643,7 +4675,7 @@
            }
           },
           {
-           "text": "Comment ça marche, l'appli de taxi?",
+           "text": "Comment ça marche, l'appli de taxi ?",
            "reading": "",
            "translation": {
             "en": "How does the taxi app work?",
@@ -4660,17 +4692,17 @@
           "de": "Wie meldest du dich auf Französisch am Telefon?"
          },
          "answer": {
-          "en": "Allô?",
-          "de": "Allô?"
+          "en": "Allô ?",
+          "de": "Allô ?"
          },
          "wrong": [
           {
-           "en": "Salut?",
-           "de": "Salut?"
+           "en": "Salut ?",
+           "de": "Salut ?"
           },
           {
-           "en": "Voilà?",
-           "de": "Voilà?"
+           "en": "Voilà ?",
+           "de": "Voilà ?"
           }
          ]
         },
@@ -4705,7 +4737,8 @@
         "le",
         "mot",
         "de",
-        "passe?"
+        "passe",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -4720,7 +4753,8 @@
         "recharger",
         "mon",
         "téléphone",
-        "ici?"
+        "ici",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -4733,7 +4767,8 @@
         "Combien",
         "coûte",
         "ce",
-        "forfait?"
+        "forfait",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -4763,7 +4798,8 @@
         "rappeler,",
         "s'il",
         "vous",
-        "plaît?"
+        "plaît",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -4781,7 +4817,8 @@
         "acheter",
         "une",
         "carte",
-        "SIM?"
+        "SIM",
+        "?"
        ],
        "reading": "",
        "translation": {
@@ -4884,7 +4921,7 @@
      ],
      "text": {
       "title": "Un train supprimé",
-      "body": "Annonce: Mesdames et messieurs, en raison d'un mouvement social, le TGV de 16 h 20 à destination de Strasbourg est supprimé. Nous vous prions de nous excuser.\nLukas: Oh non! Excusez-moi, madame, mon train est supprimé. Qu'est-ce que je peux faire?\nEmployée: Je suis désolée, monsieur. C'est la grève. Vous avez votre billet?\nLukas: Oui, le voilà. Il y a un autre train ce soir?\nEmployée: Il y a un TGV à 18 h 50, mais il est presque complet. Je regarde… Oui, il reste une place.\nLukas: Je peux le prendre avec ce billet, sans supplément?\nEmployée: Oui, je vous change le billet, c'est gratuit. Voilà, voiture 3, place 21.\nLukas: Merci. Et si le train arrive très en retard?\nEmployée: À partir de trente minutes de retard, vous pouvez faire une réclamation en ligne pour un dédommagement.\nLukas: Et si je préfère annuler mon voyage?\nEmployée: Dans ce cas, vous avez droit à un remboursement complet.\nLukas: Non, je pars ce soir. Merci beaucoup pour votre aide.\nEmployée: Je vous en prie. Bon voyage, et encore désolée!",
+      "body": "Annonce : Mesdames et messieurs, en raison d'un mouvement social, le TGV de 16 h 20 à destination de Strasbourg est supprimé. Nous vous prions de nous excuser.\nLukas : Oh non ! Excusez-moi, madame, mon train est supprimé. Qu'est-ce que je peux faire ?\nEmployée : Je suis désolée, monsieur. C'est la grève. Vous avez votre billet ?\nLukas : Oui, le voilà. Il y a un autre train ce soir ?\nEmployée : Il y a un TGV à 18 h 50, mais il est presque complet. Je regarde… Oui, il reste une place.\nLukas : Je peux le prendre avec ce billet, sans supplément ?\nEmployée : Oui, je vous change le billet, c'est gratuit. Voilà, voiture 3, place 21.\nLukas : Merci. Et si le train arrive très en retard ?\nEmployée : À partir de trente minutes de retard, vous pouvez faire une réclamation en ligne pour un dédommagement.\nLukas : Et si je préfère annuler mon voyage ?\nEmployée : Dans ce cas, vous avez droit à un remboursement complet.\nLukas : Non, je pars ce soir. Merci beaucoup pour votre aide.\nEmployée : Je vous en prie. Bon voyage, et encore désolée !",
       "translation": {
        "en": "Announcement: Ladies and gentlemen, because of industrial action, the 16:20 TGV to Strasbourg is cancelled. We apologise.\nLukas: Oh no! Excuse me, madam, my train is cancelled. What can I do?\nAgent: I'm sorry, sir. It's the strike. Do you have your ticket?\nLukas: Yes, here it is. Is there another train tonight?\nAgent: There's a TGV at 18:50, but it's almost full. Let me look… Yes, there's one seat left.\nLukas: Can I take it with this ticket, at no extra charge?\nAgent: Yes, I'll change your ticket, it's free. There you are, carriage 3, seat 21.\nLukas: Thank you. And if the train arrives very late?\nAgent: From thirty minutes' delay you can make a claim online for compensation.\nLukas: And if I'd rather cancel my trip?\nAgent: In that case you're entitled to a full refund.\nLukas: No, I'll go tonight. Thank you very much for your help.\nAgent: You're welcome. Have a good trip, and sorry again!",
        "de": "Durchsage: Meine Damen und Herren, wegen eines Streiks fällt der TGV um 16.20 Uhr nach Straßburg aus. Wir bitten um Entschuldigung.\nLukas: Oh nein! Entschuldigung, mein Zug fällt aus. Was kann ich tun?\nAngestellte: Das tut mir leid. Es wird gestreikt. Haben Sie Ihre Fahrkarte?\nLukas: Ja, hier. Gibt es heute Abend noch einen Zug?\nAngestellte: Es gibt einen TGV um 18.50 Uhr, aber er ist fast ausgebucht. Ich schaue… Ja, ein Platz ist noch frei.\nLukas: Kann ich ihn mit dieser Fahrkarte nehmen, ohne Aufpreis?\nAngestellte: Ja, ich tausche Ihre Fahrkarte um, das ist kostenlos. Bitte, Wagen 3, Platz 21.\nLukas: Danke. Und wenn der Zug viel Verspätung hat?\nAngestellte: Ab dreißig Minuten Verspätung können Sie online eine Entschädigung beantragen.\nLukas: Und wenn ich die Reise lieber absage?\nAngestellte: Dann haben Sie Anspruch auf eine volle Erstattung.\nLukas: Nein, ich fahre heute Abend. Vielen Dank für Ihre Hilfe.\nAngestellte: Gern geschehen. Gute Reise, und nochmals Entschuldigung!"
@@ -4921,7 +4958,7 @@
            }
           },
           {
-           "text": "Je peux prendre le train suivant avec ce billet?",
+           "text": "Je peux prendre le train suivant avec ce billet ?",
            "reading": "",
            "translation": {
             "en": "Can I take the next train with this ticket?",
@@ -5096,7 +5133,7 @@
            }
           },
           {
-           "text": "Pourquoi est-ce qu'il y a un supplément de dix euros?",
+           "text": "Pourquoi est-ce qu'il y a un supplément de dix euros ?",
            "reading": "",
            "translation": {
             "en": "Why is there an extra charge of ten euros?",
@@ -5118,12 +5155,12 @@
          },
          "wrong": [
           {
-           "en": "C'est nul, je veux mon argent!",
-           "de": "C'est nul, je veux mon argent!"
+           "en": "C'est nul, je veux mon argent !",
+           "de": "C'est nul, je veux mon argent !"
           },
           {
-           "en": "Vous avez fait une erreur, encore!",
-           "de": "Vous avez fait une erreur, encore!"
+           "en": "Vous avez fait une erreur, encore !",
+           "de": "Vous avez fait une erreur, encore !"
           }
          ]
         },
