@@ -669,6 +669,7 @@
 	"settings.placement.know": "Žinau",
 	"settings.placement.noneKnown": "Esate pradžioje: neišlaikytas nė vienas lygis.",
 	"settings.placement.nothing": "Nieko",
+	"settings.placement.nothingMarked": "Niekas nepažymima kaip išmokta: pradedi nuo pradžių.",
 	"settings.placement.progress": "Klausimas {n}",
 	"settings.placement.promptChar": "Ar žinote šį rašmenį?",
 	"settings.placement.promptWord": "Ar žinote šį žodį?",

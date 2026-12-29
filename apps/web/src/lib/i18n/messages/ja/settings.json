@@ -669,6 +669,7 @@
 	"settings.placement.know": "知っている",
 	"settings.placement.noneKnown": "まだ始めたばかりです。合格した級はありません。",
 	"settings.placement.nothing": "なし",
+	"settings.placement.nothingMarked": "何も既知としてマークしません。最初から始めます。",
 	"settings.placement.progress": "第{n}問",
 	"settings.placement.promptChar": "この字を知っていますか？",
 	"settings.placement.promptWord": "この単語を知っていますか？",

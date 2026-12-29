@@ -669,6 +669,7 @@
 	"settings.placement.know": "Saya tahu",
 	"settings.placement.noneKnown": "Anda di peringkat permulaan: belum lulus mana-mana tahap.",
 	"settings.placement.nothing": "Tiada",
+	"settings.placement.nothingMarked": "Tiada apa-apa ditandakan sebagai diketahui: anda bermula dari awal.",
 	"settings.placement.progress": "Soalan {n}",
 	"settings.placement.promptChar": "Adakah anda tahu aksara ini?",
 	"settings.placement.promptWord": "Adakah anda tahu perkataan ini?",
