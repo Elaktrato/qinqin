@@ -40,7 +40,12 @@
 	// The rows that open a screen under another one (Reading aids → Visual aids, Your data → Storage used); Account
 	// and Appearance list their own.
 	const child = (s: SettingsScreen) => ({ label: screenLabel(s), sub: screenSub(s), href: settingsHref(s) });
-	const below = { aids: child('aids'), files: child('files') };
+	const below = {
+		aids: child('aids'),
+		files: child('files'),
+		// Offline copies on this device live with the app install under About; Your data points there (designer review).
+		offline: { label: t('pwa.device.title'), sub: t('settings.yourdata.offlineSub'), href: settingsHref('about') }
+	};
 
 	/** "Chinese (Novels)", or the language alone for an unnamed workspace (the Language screen's hint names it). */
 	function workspaceName(workspace: { language: string; name?: string | null }): string {
@@ -106,6 +111,7 @@
 						<YourData />
 						<Section>
 							<Row {...below.files} />
+							<Row {...below.offline} />
 						</Section>
 						<AccountDelete />
 					{:else if loaded?.screen === 'privacy'}

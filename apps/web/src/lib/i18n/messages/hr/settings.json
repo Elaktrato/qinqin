@@ -1094,6 +1094,7 @@
 	"settings.writing.title": "Kartice pisanja",
 	"settings.writing.type": "Upiši riječ",
 	"settings.writing.typeNote": "Tipkovnicom ili načinom unosa (pinyin, kana), npr. uz čitač zaslona ili kad je crtanje teško. Svaki se znak provjerava; kartica se i dalje može prebaciti na crtanje.",
+	"settings.yourdata.offlineSub": "Izvanmrežne kopije i njihovo brisanje",
 	"settings.zone.failed": "Promjena vremenske zone nije uspjela. Pokušaj ponovno.",
 	"settings.zone.matches": "{count, plural, one {Odgovara # vremenska zona.} few {Odgovaraju # vremenske zone.} other {Odgovara # vremenskih zona.}}",
 	"settings.zone.noMatch": "Nijedna vremenska zona ne odgovara upitu „{query}“.",

@@ -1100,6 +1100,7 @@
 	"settings.writing.title": "Kad tulisan",
 	"settings.writing.type": "Taip perkataan",
 	"settings.writing.typeNote": "Dengan papan kekunci atau kaedah input (pinyin, kana), contohnya dengan pembaca skrin atau apabila melukis sukar. Setiap aksara disemak; kad masih boleh bertukar kepada melukis.",
+	"settings.yourdata.offlineSub": "Salinan luar talian dan cara mengosongkannya",
 	"settings.zone.failed": "Tidak dapat menukar zon waktu. Cuba lagi.",
 	"settings.zone.matches": "{count, plural, other {# zon waktu sepadan.}}",
 	"settings.zone.noMatch": "Tiada zon waktu yang sepadan dengan \"{query}\".",

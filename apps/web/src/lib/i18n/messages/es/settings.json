@@ -1094,6 +1094,7 @@
 	"settings.writing.title": "Tarjetas de escritura",
 	"settings.writing.type": "Teclear la palabra",
 	"settings.writing.typeNote": "Con el teclado o un método de entrada (pinyin, kana), por ejemplo con un lector de pantalla o si dibujar te resulta difícil. Se comprueba cada carácter; cada tarjeta puede cambiar a dibujo.",
+	"settings.yourdata.offlineSub": "Copias sin conexión y cómo borrarlas",
 	"settings.zone.failed": "No se pudo cambiar la zona horaria. Inténtalo de nuevo.",
 	"settings.zone.matches": "{count, plural, one {# zona horaria coincide.} many {# de zonas horarias coinciden.} other {# zonas horarias coinciden.}}",
 	"settings.zone.noMatch": "Ninguna zona horaria coincide con «{query}».",

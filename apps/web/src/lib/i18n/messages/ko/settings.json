@@ -1100,6 +1100,7 @@
 	"settings.writing.title": "쓰기 카드",
 	"settings.writing.type": "단어 입력",
 	"settings.writing.typeNote": "키보드나 입력기(병음, 가나)로 입력해요. 예를 들어 화면 낭독기를 쓰거나 그리기가 어려울 때 좋아요. 글자마다 확인하고, 카드에서 그리기로 바꿀 수도 있어요.",
+	"settings.yourdata.offlineSub": "오프라인 사본과 지우기",
 	"settings.zone.failed": "시간대를 변경할 수 없어요. 다시 시도해 주세요.",
 	"settings.zone.matches": "{count, plural, other {시간대 #개가 일치해요.}}",
 	"settings.zone.noMatch": "일치하는 시간대가 없어요: “{query}”",

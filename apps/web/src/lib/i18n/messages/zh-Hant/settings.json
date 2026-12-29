@@ -1094,6 +1094,7 @@
 	"settings.writing.title": "手寫卡片",
 	"settings.writing.type": "輸入詞語",
 	"settings.writing.typeNote": "用鍵盤或輸入法（拼音、假名）輸入，例如使用螢幕閱讀器或手寫不便時。每個字都會檢查；每張卡片仍可改為手寫。",
+	"settings.yourdata.offlineSub": "離線副本及清除",
 	"settings.zone.failed": "無法更改時區。請重試。",
 	"settings.zone.matches": "{count, plural, other {有 # 個時區符合。}}",
 	"settings.zone.noMatch": "沒有與「{query}」相符的時區。",

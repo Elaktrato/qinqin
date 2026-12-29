@@ -1100,6 +1100,7 @@
 	"settings.writing.title": "Rašymo kortelės",
 	"settings.writing.type": "Įvesti žodį",
 	"settings.writing.typeNote": "Klaviatūra arba įvesties metodu (pinyin, kana), pavyzdžiui, naudojant ekrano skaitytuvą arba kai piešti sunku. Tikrinamas kiekvienas rašmuo; kortelę vis tiek galima perjungti į piešimą.",
+	"settings.yourdata.offlineSub": "Neprisijungus naudojamos kopijos ir jų išvalymas",
 	"settings.zone.failed": "Nepavyko pakeisti laiko juostos. Bandykite dar kartą.",
 	"settings.zone.matches": "{count, plural, one {Atitinka # laiko juosta.} few {Atitinka # laiko juostos.} many {Atitinka # laiko juostos.} other {Atitinka # laiko juostų.}}",
 	"settings.zone.noMatch": "Užklausą „{query}“ neatitinka jokia laiko juosta.",
