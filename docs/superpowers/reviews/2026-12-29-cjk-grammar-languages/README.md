@@ -22,4 +22,5 @@ errors count as fixes; wording is a suggestion. No person has reviewed these pac
 | zh-grammar-ko | 5 | 134, 251, 10, 2, 0 | [zh-ko](zh-ko/) |
 | zh-grammar-es | 5 | 84, 44, 1, 1, 0 | [zh-es](zh-es/) |
 | ja-grammar-es | 4 | 78, 23, 1, 0 | [ja-es](ja-es/) |
+| ja-grammar-ru | 6 | 85, 94, 3, 3, 2, 0 | [ja-ru](ja-ru/) |
 | ko-grammar-es | 3 | 20, 12, 0 | [ko-es](ko-es/) |

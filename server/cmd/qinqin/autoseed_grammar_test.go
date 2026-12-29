@@ -15,7 +15,7 @@ func TestBundledPacksKeepEveryGrammarPackOfALanguage(t *testing.T) {
 	root := filepath.Join("..", "..", "..", "plugins", "data")
 	for language, want := range map[string][]string{
 		"zh": {"zh-grammar", "zh-grammar-de", "zh-grammar-hr", "zh-grammar-ja", "zh-grammar-ko", "zh-grammar-es"},
-		"ja": {"ja-grammar", "ja-grammar-de", "ja-grammar-hr", "ja-grammar-zh", "ja-grammar-ko", "ja-grammar-es"},
+		"ja": {"ja-grammar", "ja-grammar-de", "ja-grammar-hr", "ja-grammar-zh", "ja-grammar-ko", "ja-grammar-es", "ja-grammar-ru"},
 		"ru": {"ru-grammar", "ru-grammar-de", "ru-grammar-hr", "ru-grammar-zh", "ru-grammar-lt", "ru-grammar-es", "ru-grammar-fr"},
 		"pt": {"pt-grammar", "pt-grammar-de", "pt-grammar-hr", "pt-grammar-es", "pt-grammar-fr", "pt-grammar-it", "pt-grammar-ru"},
 		"ko": {"ko-grammar", "ko-grammar-de", "ko-grammar-hr", "ko-grammar-ja", "ko-grammar-zh", "ko-grammar-es"},

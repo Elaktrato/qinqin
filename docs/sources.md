@@ -168,6 +168,10 @@ unverified facts marked unverified) must stay the same in both places.
   lessons explained in Spanish (Spain) for Spanish speakers (`translationOf` `ja-grammar`, `plugins/data/ja-grammar-es`,
   with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`), the Spanish text **written by an AI model and reviewed in four
   rounds by agents acting as Spanish-speaking teachers of Japanese, not by a person**; CC BY-SA 4.0, same credit.
+  **Грамматика японского языка по-русски (JLPT N5–N1)** (`ja-grammar-ru`) (type `grammar`; bundled; #766): the same
+  lessons explained in Russian for Russian speakers (`translationOf` `ja-grammar`, `plugins/data/ja-grammar-ru`,
+  with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`), the Russian text **written by an AI model and reviewed in six
+  rounds by agents acting as Russian-speaking teachers of Japanese, not by a person**; CC BY-SA 4.0, same credit.
 - **Japanese practice exam (≈ JLPT N1)** (`ja-exam-n1`, type `exam`; bundled): practice-exam questions for
   vocabulary, grammar and reading at about JLPT N1 (#659), each tagged with its question type and the word or
   grammar lesson it tests, and the exam's layout (`paper.json`), **written for qinqin by the project and released
