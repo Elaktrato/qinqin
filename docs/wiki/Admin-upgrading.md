@@ -22,11 +22,40 @@ In the Portainer console the seed is `qinqin seed`; with plain compose `docker c
 
 ## Notes per release
 
-### After v0.13.0 (the next release)
+### After v0.15.0 (the next release)
 
 The release notes of the next release are collected in
 [`docs/releases/NEXT.md`](https://github.com/Elaktrato/qinqin/blob/develop/docs/releases/NEXT.md) until it is cut.
-The steps that touch your host:
+
+### To v0.15.0
+
+Full notes: [v0.15.0](https://github.com/Elaktrato/qinqin/releases/tag/v0.15.0). Nine migrations run on start (147 to
+155); none deletes or rewrites your data, and 149 builds search indexes, which takes a few seconds on a server with
+many dictionaries.
+
+- **Run `qinqin seed` once** after the update (`docker compose exec qinqin qinqin seed`). It installs the bundled packs
+  that are new in this release (phrasebooks, sayings, words that go together, word families, practice exams, courses
+  and decks) and the new pictures of the picture packs; a server installs bundled packs only on its first start
+  otherwise. Chinese characters take their everyday reading first only once CC-CEDICT is imported again (the seed, or
+  reinstalling it under Server admin → Packs).
+- **The new languages come as remote packs.** Korean, Spanish, Lithuanian, Malay, English, French and Italian bring
+  their courses, grammar lessons, decks, Starter words, drills and exams with the server; their words, meanings, form
+  indexes, frequency lists, levels and example sentences are zips on the `data-2026-12-23` to `data-2026-12-26`
+  pre-releases. Server admin → Packs → **Languages on this server** installs a language with **Install**.
+- **Updated meaning packs** of German, Spanish, Malay and Korean show as updates under Server admin → Packs; nothing
+  changes until they are installed.
+- **Natural voices** for German, English, Spanish, Portuguese and Russian (Piper, about 63 MB each) are fetched only
+  when an administrator installs one (Server admin → Packs → **Available to install**).
+- **The new APK** prints word lists, writing sheets and exam reports; the v0.14.0 APK keeps working and says it lacks
+  printing.
+- The code is now AGPL-3.0-or-later and qinqin's own content CC BY-SA 4.0 ([Data and licences](Data-and-licences#qinqins-own-licences)).
+
+### To v0.14.0
+
+Full notes: [v0.14.0](https://github.com/Elaktrato/qinqin/releases/tag/v0.14.0). Twenty migrations run on start (127
+to 146). New packs are not installed on their own: Server admin → Packs → **Languages on this server** adds Russian,
+Portuguese or German (remote packs) or meanings in another language, and Health names each missing bundled pack. The
+steps that touch your host:
 
 - **The server no longer runs as root** (#574): it runs as uid 10001 in the container. The first start gives `/data`
   (and `QINQIN_BACKUP_LOCAL_DIR` and the host agent's directory) to that user and logs what it changed; nothing to do
