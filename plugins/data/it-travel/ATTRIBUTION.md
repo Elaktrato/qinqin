@@ -1,4 +1,4 @@
-# Italian for travellers
+# Italian for travellers (Italy)
 
 A specialised course beside the Italian course (`it-course`), about A1–A2: getting there (the airport, tickets and
 trains, asking the way, the hotel or flat), out and about (bar and restaurant, shopping and paying, sightseeing,

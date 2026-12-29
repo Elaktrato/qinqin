@@ -1,4 +1,4 @@
-# French for travellers
+# French for travellers (France)
 
 A specialised course beside the French course (`fr-course`), about A1–A2: getting there (the airport, tickets and
 trains, asking the way, the hotel or flat), out and about (café and restaurant, shopping and paying, sightseeing,

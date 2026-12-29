@@ -472,13 +472,13 @@ unverified facts marked unverified) must stay the same in both places.
   under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin;
   `plugins/data/ms-travel` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
   the installed Malay dictionary; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
-- **French for travellers** (`fr-travel`, type `course`, `kind: "special"`; bundled): a specialised travel course beside
+- **French for travellers (France)** (`fr-travel`, type `course`, `kind: "special"`; bundled): a specialised travel course beside
   the French course (getting there, out and about, when things go wrong, set in France): notes, quick checks, the words chosen for each unit,
   sentences to build and short dialogues with English and German translations, **written for qinqin by the project and released
   under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin;
   `plugins/data/fr-travel` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). Its words are looked up in
   the installed French dictionary; no level list is copied. **Reviewed by agents acting as native-speaker teachers, not yet by a person**.
-- **Italian for travellers** (`it-travel`, type `course`, `kind: "special"`; bundled): a specialised travel course beside
+- **Italian for travellers (Italy)** (`it-travel`, type `course`, `kind: "special"`; bundled): a specialised travel course beside
   the Italian course (getting there, out and about, when things go wrong, set in Italy): notes, quick checks, the words chosen for each unit,
   sentences to build and short dialogues with English and German translations, **written for qinqin by the project and released
   under CC BY-SA 4.0** (credit: "qinqin contributors, CC BY-SA 4.0", https://github.com/Elaktrato/qinqin;
