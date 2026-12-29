@@ -230,6 +230,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   *банковский счёт*), besides Chinese, Japanese and German. The Spanish and Portuguese lists are still small.
 - French and Italian now have sayings and idioms (about 490 French and 830 Italian, from English Wiktionary) and
   word families on entry pages (about 27,000 French and 46,000 Italian links).
+- French, Italian and Portuguese entry pages also show the sayings that use the word after *l'*, *d'* and other
+  elided words (*enclume* finds *entre le marteau et l'enclume*); the saying packs are imported again once after the
+  update.
 - A server admin can set a default dictionary order per study language (Server admin → Packs → Default dictionary
   order). Everyone who has not put their dictionaries in their own order sees it, and Setup's meaning choice starts on
   it; Settings → Dictionaries has **Use the default order** to go back to it after reordering.
