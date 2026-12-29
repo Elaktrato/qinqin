@@ -36,6 +36,10 @@ plugins/data/en-forms
 plugins/data/en-frequency
 plugins/data/en-hr-ai
 plugins/data/en-sayings
+plugins/data/fr-families
+plugins/data/fr-sayings
+plugins/data/it-families
+plugins/data/it-sayings
 plugins/data/en-sentences-tatoeba-de
 plugins/data/en-sentences-tatoeba-hr
 plugins/data/en-words

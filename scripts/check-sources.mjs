@@ -879,6 +879,8 @@ export const FRENCH_PACKS = {
 	'fr-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'fr-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'fr-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'fr-sayings': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'fr-families': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'fr-collocations': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'fr-exam-b1': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'fr-exam-b2': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' }
@@ -907,6 +909,8 @@ export const ITALIAN_PACKS = {
 	'it-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'it-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'it-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'it-sayings': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'it-families': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'it-collocations': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'it-exam-b1': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'it-exam-b2': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' }
