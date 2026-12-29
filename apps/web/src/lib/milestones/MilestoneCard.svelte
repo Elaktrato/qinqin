@@ -65,7 +65,9 @@
 		testid="milestone-card"
 		{headingLevel}
 		text={compactText}
-		action={historyLink ? { label: MILESTONE_TEXT.seeAll, href: '/stats/milestones', onclick: ondismiss } : undefined}
+		action={historyLink
+			? { label: MILESTONE_TEXT.seeAll, href: '/stats/milestones', onclick: ondismiss }
+			: undefined}
 		dismissLabel={MILESTONE_TEXT.dismiss}
 		ondismiss={dismiss}
 	>
