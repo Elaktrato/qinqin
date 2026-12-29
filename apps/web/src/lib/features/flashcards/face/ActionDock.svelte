@@ -54,10 +54,7 @@
 </div>
 
 <style>
-	/* The Back row keeps a plain button's height even while it is empty (the first card has nothing to go back to),
-	   so the main action does not jump up once it appears. */
 	.aux {
-		min-height: var(--hit);
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--space-2);

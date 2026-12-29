@@ -261,10 +261,10 @@
 	.what {
 		display: inline-block;
 		min-width: 3.5rem;
-		max-width: 40%;
+		max-width: 38vw;
 		font-family: var(--font-hanzi);
 		font-size: var(--font-size-l);
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.actions {
 		display: grid;

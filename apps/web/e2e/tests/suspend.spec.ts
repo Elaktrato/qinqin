@@ -76,7 +76,10 @@ test('the entry page suspends a word, the deck page counts it, the card browser 
 	await page.goto(`/entry/${entry}`);
 	await page.getByRole('button', { name: msg('entry.study.suspendLabel') }).click();
 	await expect(page.getByText(msg('entry.study.suspended'), { exact: true })).toBeVisible();
-	await expect(page.getByRole('button', { name: msg('entry.study.unsuspend') })).toBeVisible();
+	await expect(page.getByRole('button', { name: msg('entry.study.suspendLabel') })).toHaveAttribute(
+		'aria-pressed',
+		'true'
+	);
 	await expect.poll(() => suspendedIds(learner, ws)).toEqual([`c-vocab-${entry}`]);
 
 	// The deck's own page counts it (#360: the deck list shows what is due only).

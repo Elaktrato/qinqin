@@ -41,7 +41,10 @@ test('the forecast counts due, overdue and new cards, narrows to 7 days, and lea
 	const entry = await learner.entryId('ja', '本');
 	await page.goto(`/entry/${entry}`);
 	await page.getByRole('button', { name: msg('entry.study.suspendLabel') }).click();
-	await expect(page.getByRole('button', { name: msg('entry.study.unsuspend') })).toBeVisible();
+	await expect(page.getByRole('button', { name: msg('entry.study.suspendLabel') })).toHaveAttribute(
+		'aria-pressed',
+		'true'
+	);
 	// The button shows as the write is made; its push lands a moment later, and the full page load below would cut it
 	// short under load (the forecast then still counts the card): wait until the server has the suspension.
 	const ws = learner.workspaces.ja;
