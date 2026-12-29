@@ -101,10 +101,8 @@ export async function levelEntriesRequest(
 			scheme: scheme.name
 		});
 	}
-	return {
-		entries: await getSchemeEntries(config.schemeId, config.levelName),
-		unit: scheme.unit === 'character' ? 'character' : 'word'
-	};
+	const unit = scheme.unit === 'character' ? 'character' : 'word';
+	return { entries: await getSchemeEntries(config.schemeId, config.levelName, unit), unit };
 }
 
 /**

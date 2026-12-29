@@ -33,6 +33,8 @@
 	"widgets.characters.unresolved": "{count, plural, other {有 # 张卡片无法解析，因此统计可能偏低。}}",
 	"widgets.course.description": "课程的下一课一点即达，并显示你的学习进度。",
 	"widgets.course.done": "你已完成这门课程。",
+	"widgets.course.fromBeginning": "从头开始",
+	"widgets.course.fromCards": "在{section}之前的{total}个词里，你的卡片已经掌握了{known}个。",
 	"widgets.course.progress": "已完成 {done} / {units} 个单元 · 已接触 {met} / {words} 个词",
 	"widgets.course.roadmap": "路线图",
 	"widgets.course.start": "从头开始，每次一节短课。",

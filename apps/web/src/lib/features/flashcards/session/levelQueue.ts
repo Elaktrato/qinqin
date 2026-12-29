@@ -104,6 +104,13 @@ function instant(ts: string): number {
 	return Number.isNaN(ms) ? 0 : ms;
 }
 
+/**
+ * The entry kinds a word scheme's level studies. Its entries are the members the pack lists (`direct=1`), so a
+ * character among them is a one-character word (HSK 1's 好), not a character derived from a longer word; its vocab
+ * card is the same card a characters deck studies, so a learner never gets two.
+ */
+const WORD_UNIT_KINDS: ReadonlySet<string> = new Set(['word', 'character']);
+
 /** The prefix of an item that still needs a card row. */
 export const VIRTUAL_CARD_PREFIX = 'level:';
 
@@ -113,8 +120,9 @@ export const VIRTUAL_CARD_PREFIX = 'level:';
  * holds existing cards that have never been reviewed (real card ids)
  * ordered by entry id, followed by word entries that have no card yet
  * (virtual ids) in level order; the two share one `newLimit`. Reviewed
- * cards that are not due yet are omitted. Non-word entries (derived
- * characters, sentences) never become cards.
+ * cards that are not due yet are omitted. A word scheme's entries are the
+ * words its pack lists, one-character words included; derived characters
+ * and sentences never become cards.
  */
 export function buildLevelQueue(options: BuildLevelQueueOptions): LevelQueueItem[] {
 	return buildLevelPlan(options).queue;
@@ -147,7 +155,7 @@ function wordCandidates(options: BuildLevelQueueOptions): LevelCandidates {
 	const virtual: LevelQueueItem[] = [];
 
 	for (const entry of entries) {
-		if (entry.kind !== 'word' || seen.has(entry.id)) continue;
+		if (!WORD_UNIT_KINDS.has(entry.kind) || seen.has(entry.id)) continue;
 		if (options.excludeEntries?.has(entry.id)) continue;
 		seen.add(entry.id);
 
@@ -352,8 +360,9 @@ export function levelTypeWarnings(unit: LevelUnit, kinds: readonly StudyCardKind
 	return kinds.some((kind) => kind !== 'vocab') ? [t('study.level.vocabOnly')] : [];
 }
 
-/** How many entries of a level the unit studies (words, or characters). */
+/** How many entries of a level the unit studies (words and one-character words, or characters). */
 export function levelEntryCount(entries: readonly LevelEntry[], unit: LevelUnit): number {
-	const kind = unit === 'character' ? 'character' : 'word';
-	return entries.filter((entry) => entry.kind === kind).length;
+	return entries.filter((entry) =>
+		unit === 'character' ? entry.kind === 'character' : WORD_UNIT_KINDS.has(entry.kind)
+	).length;
 }

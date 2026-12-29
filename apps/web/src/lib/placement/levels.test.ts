@@ -31,17 +31,17 @@ const hsk: Scheme = {
 beforeEach(() => vi.clearAllMocks());
 
 describe('loadSchemeLevels', () => {
-	it('lists the levels in level order with their words and indexes the entries', async () => {
+	it('lists the levels in level order with their words, one-character words too, and indexes the entries', async () => {
 		vi.mocked(getSchemeEntries).mockImplementation(async (_id, level) =>
 			level === 'HSK 1' ? [entry(1), entry(2), entry(2), entry(9, 'character')] : [entry(3)]
 		);
 		const { levels, entries } = await loadSchemeLevels(new LevelItemsCache(), hsk);
 		expect(levels).toEqual([
-			{ id: 1, name: 'HSK 1', entryIds: [1, 2] },
+			{ id: 1, name: 'HSK 1', entryIds: [1, 2, 9] },
 			{ id: 2, name: 'HSK 2', entryIds: [3] }
 		]);
 		expect(entries.get(3)?.written).toBe('w3');
-		expect(entries.has(9)).toBe(false);
+		expect(entries.get(9)?.written).toBe('w9');
 	});
 
 	it('a character scheme yields characters', async () => {

@@ -1,12 +1,15 @@
 # Level session queues (character schemes)
 
 The rule behind `/study` → By level for schemes whose `unit` is `character` (JLPT kanji, Jōyō grades,
-通用规范汉字表). Word-unit schemes keep the original vocab-only rule. Spec:
+通用规范汉字表). Word-unit schemes keep the vocab-only rule. Spec:
 `docs/superpowers/specs/2026-11-15-v030-character-level-sessions-design.md`.
 
 ## Units and kinds
 
-- `unit: "word"`: entries of kind `word`, card kind `vocab` only, virtual id `level:<entryId>`.
+- `unit: "word"`: the entries the pack lists (`GET /api/schemes/{id}/entries?level=…&direct=1`, no derived
+  characters), of kind `word` or `character` (a one-character word such as HSK 1's 好, contract 336), card kind
+  `vocab` only, virtual id `level:<entryId>`. A one-character word's vocab card is the one a characters deck
+  studies for that entry, so a learner who has it gets no second card.
 - `unit: "character"`: entries of kind `character`; card kinds `vocab` (recognition) and `writing`.
   Any other selected kind is ignored; with none left the queue is empty.
 - An entry counts once (first occurrence in level order). One card per (kind, entry): if several stored

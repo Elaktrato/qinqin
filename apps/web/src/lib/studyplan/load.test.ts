@@ -154,7 +154,7 @@ describe('loadStudyPlan', () => {
 		if (view.kind !== 'ready') throw new Error(view.kind);
 		expect(view.target.levelName).toBe('Level 1');
 		// Only Level 1 was read: the target is Level 1.
-		expect(vi.mocked(getSchemeEntries).mock.calls).toEqual([[7, 'Level 1']]);
+		expect(vi.mocked(getSchemeEntries).mock.calls).toEqual([[7, 'Level 1', 'word']]);
 		expect(view.progress).toEqual({
 			position: 1,
 			words: { total: 2, remaining: 1, byDay: { '2026-12-09': 1 } },

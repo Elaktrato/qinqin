@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"maps"
 	"slices"
+	"strings"
 	"unicode"
 	"unicode/utf8"
 
@@ -201,9 +202,10 @@ func ImportLexicon(ctx context.Context, sqlDB *sql.DB, p *pack.Pack) (Result, er
 // its readings are the distinct marked pinyin in file order, followed by
 // the bopomofo the language pack derives from each, and it carries one
 // sense per line, in file order, holding that line's glosses and tagged
-// with its marked reading (lexicon.TagReading); minor lines
-// (cedictMinorLine) and the readings that have only minor lines go after
-// the others. Pinyin
+// with its marked reading (lexicon.TagReading); the readings and lines
+// are ordered by cedict_order.go (the everyday reading a learner meets
+// first leads; minor lines, cedictMinorLine, and the readings that have
+// only minor lines go after the others). Pinyin
 // that does not convert is kept as written and counted.
 func cedictLexiconEntries(p cedictParse, language string) ([]*lexicon.Entry, cedictStats) {
 	pk := lang.For(language)
@@ -214,18 +216,23 @@ func cedictLexiconEntries(p cedictParse, language string) ([]*lexicon.Entry, ced
 		pinyins = map[string][]model.Reading{}
 		// Per entry, whether each sense came from a minor line (cedictMinorLine), in sense order.
 		minors = map[string][]bool{}
-		// Per entry, the readings that have an everyday line.
-		everyday = map[string]map[string]bool{}
+		// Per entry, each reading's raw pinyin and everyday glosses (cedict_order.go).
+		readings = map[string]map[string]*cedictReading{}
 	)
 	for _, r := range p.entries {
 		marked := markedPinyin(r, &stats)
 		minor := cedictMinorLine(r)
 		minors[r.Written] = append(minors[r.Written], minor)
+		if readings[r.Written] == nil {
+			readings[r.Written] = map[string]*cedictReading{}
+		}
+		info := readings[r.Written][marked]
+		if info == nil {
+			info = &cedictReading{marked: marked, raw: strings.ToLower(r.Pinyin)}
+			readings[r.Written][marked] = info
+		}
 		if !minor {
-			if everyday[r.Written] == nil {
-				everyday[r.Written] = map[string]bool{}
-			}
-			everyday[r.Written][marked] = true
+			info.everyday += len(r.Glosses)
 		}
 		var e *lexicon.Entry
 		if i, ok := at[r.Written]; ok {
@@ -255,11 +262,9 @@ func cedictLexiconEntries(p cedictParse, language string) ([]*lexicon.Entry, ced
 		e.Senses = append(e.Senses, lexicon.Sense{Glosses: r.Glosses, Tags: []string{lexicon.TagReading + marked}})
 	}
 	for _, e := range out {
-		e.Senses = everydayFirst(e.Senses, minors[e.Key], func(_ lexicon.Sense, minor bool) bool { return !minor })
-		rs := pinyins[e.Key]
-		e.Readings = lexiconReadings(pk, everydayFirst(rs, make([]bool, len(rs)), func(r model.Reading, _ bool) bool {
-			return everyday[e.Key][r.Value]
-		}), true)
+		rs, senses := orderCedict(e.Key, pinyins[e.Key], readings[e.Key], e.Senses, minors[e.Key])
+		e.Senses = senses
+		e.Readings = lexiconReadings(pk, rs, true)
 	}
 	return out, stats
 }
@@ -272,21 +277,6 @@ func cedictLexiconEntries(p cedictParse, language string) ([]*lexicon.Entry, ced
 func cedictMinorLine(r RawEntry) bool {
 	first, _ := utf8.DecodeRuneInString(r.Pinyin)
 	return unicode.IsUpper(first) || lexicon.MinorGloss(r.Glosses[0])
-}
-
-// everydayFirst is items with those for which keep holds first, each group in its own order (a stable partition).
-// flags are passed beside the items, index by index.
-func everydayFirst[T any](items []T, flags []bool, keep func(T, bool) bool) []T {
-	out := make([]T, 0, len(items))
-	var rest []T
-	for i, it := range items {
-		if keep(it, flags[i]) {
-			out = append(out, it)
-		} else {
-			rest = append(rest, it)
-		}
-	}
-	return append(out, rest...)
 }
 
 // lexiconReadings resolves typed readings into lexicon readings through

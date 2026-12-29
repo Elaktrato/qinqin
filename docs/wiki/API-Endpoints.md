@@ -8762,11 +8762,11 @@ Answer 200: Not JSON the generator can type: a file, bytes, a stream, a redirect
 
 ### GET /api/schemes/{id}/entries
 
-Serves GET /api/schemes/{id}/entries: the scheme's member entries — words and derived characters — across all its active levels, or only one level's when ?level names it, for a signed-in caller; an unknown scheme or level name is 404.
+Serves GET /api/schemes/{id}/entries: the scheme's member entries — words and derived characters — across all its active levels, or only one level's when ?level names it, for a signed-in caller; with ?level and direct=1 only the entries the pack lists, without the derived characters (a words deck's members). An unknown scheme or level name is 404.
 
 Who: Signed-in user · Token: read · Owner: server
 
-Parameters: path `id`; query `level`
+Parameters: path `id`; query `level`, `direct`
 
 Answer 200:
 
@@ -8780,11 +8780,11 @@ Uses [EntryBase](API-Types#entrybase).
 
 ### GET /api/search
 
-Serves GET /api/search?q=&lang=&kind=&scheme=&level=&limit= with the ranked lexicon hits, each an entry's base fields plus the source of its match, for a signed-in caller. lang is required; a non-numeric or negative limit is a 400, as is a level without a scheme. A query the lookup reads, whole, as an inflected form also finds the words it is a form of, right after the entries written as typed (withFormHits: comí finds comer, 먹었어요 finds 먹다).
+Serves GET /api/search?q=&lang=&kind=&scheme=&level=&limit=&dicts= with the ranked lexicon hits, each an entry's base fields plus the source of its match, for a signed-in caller. lang is required; a non-numeric or negative limit is a 400, as is a level without a scheme. dicts is the caller's dictionary order (ids, comma separated; their own, else the server's default): among the words found equally well by a meaning, those of an earlier dictionary come first, and each hit's glosses follow it; a malformed list is a 400. A query the lookup reads, whole, as an inflected form also finds the words it is a form of, right after the entries written as typed (withFormHits: comí finds comer, 먹었어요 finds 먹다).
 
 Who: Signed-in user · Token: read · Owner: server
 
-Parameters: query `q`, `lang`, `kind`, `scheme`, `level`, `limit`
+Parameters: query `q`, `lang`, `kind`, `scheme`, `level`, `limit`, `dicts`
 
 Answer 200:
 

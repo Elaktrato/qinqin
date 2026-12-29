@@ -123,8 +123,8 @@ describe('levelItems', () => {
 		ord: 1
 	});
 
-	it('a word scheme keeps words only, once each', () => {
-		expect(levelItems(deck('word'), entries).map((e) => e.id)).toEqual([1, 3]);
+	it('a word scheme keeps its listed entries, one-character words too, once each', () => {
+		expect(levelItems(deck('word'), entries).map((e) => e.id)).toEqual([1, 2, 3, 4]);
 	});
 	it('a character scheme keeps characters only', () => {
 		expect(levelItems(deck('character'), entries).map((e) => e.id)).toEqual([2, 4]);

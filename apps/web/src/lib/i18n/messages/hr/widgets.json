@@ -33,6 +33,8 @@
 	"widgets.characters.unresolved": "{count, plural, one {Za # karticu znak nije razriješen pa broj može biti premali.} few {Za # kartice znak nije razriješen pa broj može biti premali.} other {Za # kartica znak nije razriješen pa broj može biti premali.}}",
 	"widgets.course.description": "Sljedeća lekcija tvog tečaja na dohvat ruke i tvoj napredak.",
 	"widgets.course.done": "Tečaj je završen.",
+	"widgets.course.fromBeginning": "Počni od početka",
+	"widgets.course.fromCards": "Tvoje kartice već znaju {known} od {total} riječi prije odjeljka „{section}“.",
 	"widgets.course.progress": "Gotove cjeline: {done} od {units} · upoznate riječi: {met} od {words}",
 	"widgets.course.roadmap": "Pregled tečaja",
 	"widgets.course.start": "Počni od samog početka, jednu po jednu kratku lekciju.",

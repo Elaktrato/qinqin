@@ -113,7 +113,7 @@ describe('levelEntriesRequest', () => {
 		const c = controller({ mode: 'levels', schemeId: 4, levelName: 'N5' });
 		await expect(levelEntriesRequest(c, d, 'ja')).resolves.toEqual({ entries, unit: 'character' });
 		expect(getSchemes).toHaveBeenCalledWith(d.session.caches.schemeList);
-		expect(getSchemeEntries).toHaveBeenCalledWith(4, 'N5');
+		expect(getSchemeEntries).toHaveBeenCalledWith(4, 'N5', 'character');
 		expect(c.sessionLevel).toBe(t('study.session.levelName', { scheme: 'JLPT', level: 'N5' }));
 		vi.mocked(getSchemes).mockResolvedValue([scheme({ unit: 'word' })]);
 		await expect(levelEntriesRequest(c, d, 'ja')).resolves.toMatchObject({ unit: 'word' });
