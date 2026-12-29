@@ -1,0 +1,22 @@
+{
+	"features.ai.switchedOff": "Le funzioni IA sono disattivate",
+	"features.ai.title": "Funzioni IA",
+	"features.courses.switchedOff": "I corsi sono disattivati",
+	"features.courses.title": "Corsi",
+	"features.flashcards.switchedOff": "Le schede sono disattivate",
+	"features.flashcards.title": "Mazzi",
+	"features.grammar.switchedOff": "La grammatica è disattivata",
+	"features.grammar.title": "Grammatica",
+	"features.journal.switchedOff": "Il diario è disattivato",
+	"features.journal.title": "Diario",
+	"features.practice.switchedOff": "Gli esercizi sono disattivati",
+	"features.practice.title": "Esercizi",
+	"features.reader.switchedOff": "Il Lettore è disattivato",
+	"features.reader.title": "Lettore",
+	"features.scripts.switchedOff": "Gli esercizi di scrittura sono disattivati",
+	"features.scripts.title": "Sistemi di scrittura",
+	"features.stats.switchedOff": "Le statistiche sono disattivate",
+	"features.stats.title": "Statistiche",
+	"features.switchedOff.loadFailed": "Impossibile caricare le tue impostazioni. Ricarica la pagina per riprovare.",
+	"features.switchedOff.text": "Hai disattivato questa funzione per te. Riattivala in <link>«Impostazioni → Funzioni»</link>."
+}

@@ -1,0 +1,17 @@
+{
+	"banners.appUpdate.allow": "Permitir",
+	"banners.appUpdate.allowNeeded": "O Android precisa da sua autorização para que o qinqin instale atualizações.",
+	"banners.appUpdate.confirm": "O Android pede-lhe que confirme a atualização.",
+	"banners.appUpdate.downloading": "A transferir… {percent} %",
+	"banners.appUpdate.heading": "A versão {version} está pronta",
+	"banners.appUpdate.later": "Mais tarde",
+	"banners.appUpdate.page": "Página da versão",
+	"banners.appUpdate.update": "Atualizar",
+	"banners.dismiss": "Ignorar",
+	"banners.email.add": "Adicionar",
+	"banners.email.heading": "Adicione um endereço de e-mail",
+	"banners.next": "Seguinte",
+	"banners.nudge.study": "Estudar agora",
+	"banners.place": "{n} de {total}",
+	"banners.update.heading": "Nova versão"
+}

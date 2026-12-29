@@ -1,0 +1,22 @@
+{
+	"features.ai.switchedOff": "Les fonctionnalités IA sont désactivées",
+	"features.ai.title": "Fonctionnalités IA",
+	"features.courses.switchedOff": "Les cours sont désactivés",
+	"features.courses.title": "Cours",
+	"features.flashcards.switchedOff": "Les cartes sont désactivées",
+	"features.flashcards.title": "Paquets",
+	"features.grammar.switchedOff": "La grammaire est désactivée",
+	"features.grammar.title": "Grammaire",
+	"features.journal.switchedOff": "Le journal est désactivé",
+	"features.journal.title": "Journal",
+	"features.practice.switchedOff": "L’entraînement est désactivé",
+	"features.practice.title": "Entraînement",
+	"features.reader.switchedOff": "Le Lecteur est désactivé",
+	"features.reader.title": "Lecteur",
+	"features.scripts.switchedOff": "L’entraînement aux écritures est désactivé",
+	"features.scripts.title": "Écritures",
+	"features.stats.switchedOff": "Les statistiques sont désactivées",
+	"features.stats.title": "Stats",
+	"features.switchedOff.loadFailed": "Impossible de charger vos paramètres. Rechargez la page pour réessayer.",
+	"features.switchedOff.text": "Vous avez désactivé cette fonctionnalité pour vous. Réactivez-la dans « <link>Paramètres → Fonctionnalités</link> »."
+}
