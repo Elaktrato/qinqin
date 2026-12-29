@@ -5,6 +5,16 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Intermediate learner follow-ups: course start from cards, Chinese word splits (contract 336)
+
+- **`courses/start.json`** (new, rule `courses/start`): a levelled course the learner has not started suggests a later
+  start from their cards. It is the first section with words whose share of known words is below **0.8**, once an
+  earlier section with words reaches 0.8; when every section reaches it, the last section. Sections without words are
+  skipped. No suggestion when the first section with words is below 0.8. Taking it records the existing `placement`
+  course event; the learner can still start at the beginning.
+- **Segment rules** (`segment/zh.json`): `splitWords` gains `中的` and `去国`, so `生活中的问题` reads `中 的` and
+  `去国外` reads `去 国 外` instead of the rare dictionary words.
+
 ## Intermediate learner fixes: known words, month intervals, erhua pinyin, sentence starts (contract 335)
 
 - **Known words** (`frequency/known.json`, `reader/word-states.json`, `reader/display-settings.json`,
