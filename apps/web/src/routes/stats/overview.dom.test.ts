@@ -111,7 +111,7 @@ describe('Progress → Overview', () => {
 			await screen.findByRole('img', { name: 'Reviews a day over the last 30 days, from 0 to 4, 2 on average' })
 		).toBeTruthy();
 		expect(screen.getByText('Last 30 days · 2 a day on average')).toBeTruthy();
-		expect(screen.getByRole('link', { name: '3 h 02 min · your week' }).getAttribute('href')).toBe('/stats/week');
+		expect(screen.getByRole('link', { name: /^Your week.*3 h 02 min/ }).getAttribute('href')).toBe('/stats/week');
 		const legend = screen.getByRole('list', { name: 'Time this week by area' });
 		expect([...legend.querySelectorAll('li')].map((li) => li.textContent?.replace(/\s+/g, ' ').trim())).toEqual([
 			'Flashcards 1 h 58 min',

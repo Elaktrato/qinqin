@@ -5,5 +5,8 @@
 	"community.shared.decks": "Mazos",
 	"community.shared.mnemonics": "Mnemotecnias para tus palabras",
 	"community.shared.noDecks": "Aún no hay mazos compartidos en este idioma.",
-	"community.shared.words": "{count, plural, one {# palabra} many {# de palabras} other {# palabras}}"
+	"community.shared.words": "{count, plural, one {# palabra} many {# de palabras} other {# palabras}}",
+	"community.start.action": "Unirte o crear un grupo",
+	"community.start.text": "Únete a un grupo con un enlace o código de invitación, o crea uno para tu clase o tus amigos.",
+	"community.start.title": "Aprende con otros"
 }

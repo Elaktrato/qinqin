@@ -1,4 +1,7 @@
 {
 	"community.lately": "Section heading: milestones people of your groups shared lately.",
-	"community.shared.byVotes": "Who shared a mnemonic and its upvotes."
+	"community.shared.byVotes": "Who shared a mnemonic and its upvotes.",
+	"community.start.action": "The one button: opens Groups, where you join with a code or start a group.",
+	"community.start.text": "Under it: how to start.",
+	"community.start.title": "Community › Activity when the person is in no group: the start screen's title."
 }

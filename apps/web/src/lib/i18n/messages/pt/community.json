@@ -5,5 +5,8 @@
 	"community.shared.decks": "Baralhos",
 	"community.shared.mnemonics": "Mnemónicas para as suas palavras",
 	"community.shared.noDecks": "Ainda não há baralhos partilhados nesta língua.",
-	"community.shared.words": "{count, plural, one {# palavra} many {# de palavras} other {# palavras}}"
+	"community.shared.words": "{count, plural, one {# palavra} many {# de palavras} other {# palavras}}",
+	"community.start.action": "Juntar-se ou criar um grupo",
+	"community.start.text": "Junte-se a um grupo com uma ligação ou código de convite, ou crie um para a sua turma ou os seus amigos.",
+	"community.start.title": "Aprender com outros"
 }

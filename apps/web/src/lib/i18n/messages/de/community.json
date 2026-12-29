@@ -5,5 +5,8 @@
 	"community.shared.decks": "Decks",
 	"community.shared.mnemonics": "Eselsbrücken zu deinen Wörtern",
 	"community.shared.noDecks": "Noch keine geteilten Decks in dieser Sprache.",
-	"community.shared.words": "{count, plural, one {# Wort} other {# Wörter}}"
+	"community.shared.words": "{count, plural, one {# Wort} other {# Wörter}}",
+	"community.start.action": "Gruppe beitreten oder gründen",
+	"community.start.text": "Tritt mit einem Einladungslink oder Code einer Gruppe bei oder gründe eine für deine Klasse oder Freunde.",
+	"community.start.title": "Gemeinsam lernen"
 }

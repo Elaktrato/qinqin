@@ -63,7 +63,7 @@ The home page counts every milestone that comes from your history alone (reviews
 
 ## The week's list
 
-**Milestones** is a page of Progress (`/stats/milestones`), reached from the overview (the line beside the month, "Goal met on 22 of 27 days · milestones"), from the home card's **See all milestones** and from your week. With Stats switched off the home card has no **See all milestones** link. The page says how many you have reached, then:
+**Milestones** is a page of Progress (`/stats/milestones`), reached from the overview (the **Milestones** row under the head numbers, which shows the month's line, "Goal met on 22 of 27 days"), from the home card's **See all milestones** and from your week. With Stats switched off the home card has no **See all milestones** link. The page says how many you have reached, then:
 
 - **Next up**: up to three milestones you are closest to, each with a bar and what is left ("120 to go", "3 days to go", "2 h to go"). Only reviews, words studied, days active, reading, journal entries and the current streak are offered here, and only once you have some of them.
 - **Reached**: every milestone you have reached, newest first, with the date you reached it. Ones you have not seen yet say **New**.

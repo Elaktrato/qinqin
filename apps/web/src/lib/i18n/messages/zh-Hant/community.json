@@ -5,5 +5,8 @@
 	"community.shared.decks": "牌組",
 	"community.shared.mnemonics": "你的詞語的助記",
 	"community.shared.noDecks": "此語言還沒有共享的牌組。",
-	"community.shared.words": "{count, plural, other {# 個詞}}"
+	"community.shared.words": "{count, plural, other {# 個詞}}",
+	"community.start.action": "加入或建立小組",
+	"community.start.text": "用邀請連結或邀請碼加入小組，或者為你的班級或朋友建立一個。",
+	"community.start.title": "和別人一起學"
 }
