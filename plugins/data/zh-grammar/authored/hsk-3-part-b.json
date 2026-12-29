@@ -2508,7 +2508,7 @@
             "focus": "了",
             "distractors": [
               "着",
-              "过",
+              "地",
               "得"
             ],
             "contrast": false,
@@ -4333,7 +4333,7 @@
             "focus": "就",
             "distractors": [
               "才",
-              "再",
+              "很",
               "又"
             ],
             "contrast": false,
@@ -4366,7 +4366,7 @@
             "focus": "的话",
             "distractors": [
               "吗",
-              "呢",
+              "着",
               "过"
             ],
             "contrast": false,
@@ -4494,7 +4494,7 @@
             "distractors": [
               "只有",
               "虽然",
-              "因为"
+              "但是"
             ],
             "contrast": false,
             "kinds": [

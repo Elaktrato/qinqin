@@ -20,6 +20,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   *diez y seis*, Portuguese *nem*, *falámos*), out-of-date facts (the NIF tax representative, smoking in Portuguese
   cafés), wrong rules (Italian *il loro padre*, Portuguese *lhe* with *ao senhor*), and the Portuguese grammar
   explained in German, whose exercises had drifted from the English pack's and are now the same.
+- A second teacher review of all Chinese, Japanese and Korean courses, grammar lessons and word sets fixed 123
+  errors: gap exercises where a "wrong" answer was also right, explanations with a false "always" or "never", and a
+  few translations, readings and facts (for example where China's tax refund is paid at the airport).
 
 ## Upgrading
 

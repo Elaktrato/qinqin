@@ -760,7 +760,7 @@
             "translation": "We welcome your company to send a representative.",
             "focus": "贵",
             "distractors": [
-              "他",
+              "尊",
               "们",
               "很"
             ],
@@ -3579,8 +3579,8 @@
             "translation": "Members need not book and may go straight in.",
             "focus": "无须",
             "distractors": [
-              "无从",
-              "不见得",
+              "无可",
+              "无非",
               "绝不"
             ],
             "contrast": false,

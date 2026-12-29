@@ -504,7 +504,7 @@
            "en": "しろくろ"
           },
           {
-           "en": "よむよく"
+           "en": "よろこぶ"
           }
          ]
         },
@@ -1662,7 +1662,7 @@
          },
          "wrong": [
           {
-           "en": "いしいれる"
+           "en": "あいしてく"
           },
           {
            "en": "ひとよひとむ"
@@ -2350,7 +2350,7 @@
         },
         {
          "body": {
-          "en": "The times tables (九九), which help with sums (計算), are not wordplay, but they use the same trick of short readings: にさんがろく (2 × 3 = 6), with が added for rhythm, so the chant sticks. Japanese science (理科) and maths are full of little memory tricks like these."
+          "en": "The times tables (九九), which help with sums (計算), are not wordplay, but they use the same trick of fitting readings to a rhythm: にさんがろく (2 × 3 = 6), with が added when the answer has one digit, so the chant sticks; some lines also shorten or change a reading, as in ににんがし (2 × 2 = 4). Japanese science (理科) and maths are full of little memory tricks like these."
          },
          "examples": [
           {
@@ -2713,7 +2713,7 @@
            "en": "しにふろ"
           },
           {
-           "en": "よいにむ"
+           "en": "よいふく"
           }
          ]
         }

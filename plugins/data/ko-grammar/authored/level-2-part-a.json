@@ -169,7 +169,7 @@
       "focus": "먹을",
       "distractors": [
        "먹ㄹ",
-       "먹는"
+       "먹어"
       ],
       "noOrder": true,
       "contrast": false,
@@ -1383,7 +1383,7 @@
      "이다: 학생이지만, 친구지만; set phrase: 죄송하지만"
     ],
     "body": [
-     "-지만 attaches to any stem and contrasts two clauses: 한국어는 어렵지만 재미있어요 (Korean is hard but fun), 그 식당은 비싸지만 맛있어요 (That restaurant is expensive but good). The first clause may carry the past: 열심히 공부했지만 시험을 못 봤어요 (I studied hard, but I did badly in the exam). After a stem ending in a consonant other than ㄹ it is pronounced with a tense ㅉ: 작지만 (said 작찌만).",
+     "-지만 attaches to any stem and contrasts two clauses: 한국어는 어렵지만 재미있어요 (Korean is hard but fun), 그 식당은 비싸지만 맛있어요 (That restaurant is expensive but good). The first clause may carry the past: 열심히 공부했지만 시험을 못 봤어요 (I studied hard, but I did badly in the exam). After a stem ending in a consonant other than ㄹ it is pronounced with a tense ㅉ: 작지만 (said 작찌만); after ㅎ it is aspirated instead: 좋지만 (said 조치만).",
      "죄송하지만 and 실례지만 are polite openers, \"I am sorry, but\" and \"excuse me, but\": 실례지만 성함이 어떻게 되세요? (Excuse me, but what is your name?). At the start of a sentence, 하지만 or 그렇지만 mean \"but\": 맛있어요. 하지만 너무 비싸요."
     ],
     "examples": [

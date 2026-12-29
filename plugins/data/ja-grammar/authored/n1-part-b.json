@@ -270,7 +270,7 @@
         ],
         "body": [
           "とばかりに follows a quotation or a plain-form utterance (早くしろ, 遊んでくれ) and describes someone else's gesture that silently says it: as if to say. The speaker reads the meaning from the behaviour, so it is not used for one's own actions.",
-          "んばかり is the old negative-volitional ん after the ない stem (泣き出さ, 割れ, 怒鳴ら; する becomes せ): the state is so strong that the action looks about to happen. It takes の before a noun (割れんばかりの拍手), に before a verb, or だ at the end. Both are written and literary; set phrases such as あふれんばかりの and 割れんばかりの are common.",
+          "んばかり is the old volitional ん (classical む) after the ない stem (泣き出さ, 割れ, 怒鳴ら; する becomes せ): the state is so strong that the action looks about to happen. It takes の before a noun (割れんばかりの拍手), に before a verb, or だ at the end. Both are written and literary; set phrases such as あふれんばかりの and 割れんばかりの are common.",
           "The contrast example uses ばかりに (just because, with a bad result: 一言多かったばかりに、怒らせてしまった). It follows a plain-form clause of cause and has nothing of as if. A common mistake is to write the dictionary form before んばかり (割れるんばかり): it needs the ない stem."
         ],
         "examples": [
@@ -788,7 +788,7 @@
         "body": [
           "ならでは follows a noun and is almost always followed by の and another noun (職人ならではの技, 地元ならではの味); at the end of a sentence it takes だ or です. The meaning is positive: the thing is typical of X and cannot be found elsewhere. It is common in advertising, reviews and written commentary.",
           "Because it praises, it is unnatural with plainly negative qualities. The older pattern Nならでは〜ない (only X can) survives in fixed writing.",
-          "The contrast example uses らしい meaning typical of (春らしい暖かい日). らしい is an adjective that attaches directly to the noun and says that something has the usual character of X; ならでは says that only X has it. A common mistake is to drop the の: 職人ならでは技 is wrong."
+          "The contrast example uses らしい meaning typical of (夏らしい天気). らしい is an adjective that attaches directly to the noun and says that something has the usual character of X; ならでは says that only X has it. A common mistake is to drop the の: 職人ならでは技 is wrong."
         ],
         "examples": [
           {
@@ -1295,7 +1295,7 @@
           "N1 から N2 に至るまで"
         ],
         "body": [
-          "に至って follows a dictionary-form verb or a noun that names a serious stage (死者が出る, ここ). The main clause, often with ようやく or はじめて, reports a reaction that came only then, implying it was late. に至っては picks the most extreme member of a group (弟に至っては): as for X, it is even worse.",
+          "に至って follows a dictionary-form verb or a noun that names a serious stage (死者が出る, ここ). The main clause, often with ようやく or はじめて, reports a reaction that came only then, implying it was late. に至っては picks the most extreme member of a group (弟に至っては): as for X, it is even worse. After ここ or another stage it keeps the stage meaning: ここに至っては, now that things have come to this.",
           "から〜に至るまで lists the two ends of a range, the second usually the most unexpected or detailed one (服装から言葉遣いに至るまで). It is stronger than から〜まで and is formal.",
           "The contrast example uses にわたって (工事は三か月にわたって続いた): it states the extent of a time or area over which something continues. に至るまで lists the ends of a range of items to stress thoroughness, and に至って marks a stage that was reached. A common mistake is に至るまで with a plain duration (三か月に至るまで続いた)."
         ],
@@ -1480,7 +1480,7 @@
             "id": "n1-nikakotsukete-4",
             "text": "誕生日にかこつけて、娘に高い鞄をねだられた。",
             "reading": "たんじょうびにかこつけて、むすめにたかいかばんをねだられた。",
-            "translation": "Using her birthday as an excuse, my daughter talked me into an expensive bag.",
+            "translation": "Using her birthday as an excuse, my daughter pestered me for an expensive bag.",
             "focus": "かこつけて",
             "distractors": [
               "即して",
@@ -1910,7 +1910,7 @@
         "title": "にひきかえ: in contrast to, unlike",
         "summary": "N + にひきかえ contrasts two people or things that are opposite, usually with a judgement that one is better: unlike his brother, he is hardworking.",
         "pattern": [
-          "N / plain form + の + にひきかえ、(the opposite)"
+          "N / (plain form + の) + にひきかえ、(the opposite)"
         ],
         "body": [
           "にひきかえ follows a noun or a clause turned into a noun with の (練習しているのにひきかえ). It sets up two things of the same kind, a brother and a sister, last summer and this one, and says the second is the opposite of the first. The sentence carries the speaker's evaluation, often praise of one and criticism of the other.",
@@ -3542,7 +3542,7 @@
         ],
         "body": [
           "を禁じ得ない follows a noun of emotion (涙, 怒り, 驚き, 同情, 寂しさ) and literally means cannot forbid. The cause is usually stated first with に or には (彼の対応には, 突然の訃報に). The past is 禁じ得なかった. It is used for the speaker's own feelings, in speeches, editorials and formal writing.",
-          "Because 得る is read え here (禁じ得ない, きんじえない), the form belongs to written style; in speech people say つい泣いてしまった or 怒らずにはいられない.",
+          "得る is read え here (禁じ得ない, きんじえない). The form belongs to written style; in speech people say つい泣いてしまった or 怒らずにはいられない.",
           "The contrast example uses ずにはいられない (抗議せずにはいられなかった): it follows the ない stem of a verb and means one cannot keep from doing it. を禁じ得ない needs an emotion noun with を. A common mistake is to attach を禁じ得ない to a verb (笑うを禁じ得ない)."
         ],
         "examples": [

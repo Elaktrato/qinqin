@@ -179,7 +179,7 @@
      {
       "id": "l3-jiyo-3",
       "text": "그럼요, 알죠.",
-      "reading": "그러묘, 알죠.",
+      "reading": "그럼뇨, 알죠.",
       "translation": "Sure, I know.",
       "focus": "알죠",
       "distractors": [
@@ -200,7 +200,7 @@
       "focus": "누구시죠",
       "distractors": [
        "누구세죠",
-       "누구이시죠"
+       "누구셔죠"
       ],
       "noOrder": true,
       "contrast": false,

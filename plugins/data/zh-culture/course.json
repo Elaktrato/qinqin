@@ -325,7 +325,7 @@
         },
         {
          "prompt": {
-          "en": "A colleague of the same age speaks warmly to 张伟. What does she call him?"
+          "en": "张伟 is forty. A colleague of the same age speaks warmly to him. What does she call him?"
          },
          "answer": {
           "en": "老张"

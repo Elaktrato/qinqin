@@ -2090,8 +2090,8 @@
         "今天",
         "星期一"
        ],
-       "reading": "jīntiān xīngqīyī",
-       "taiwan": "jīntiān xīngqíyī",
+       "reading": "Jīntiān xīngqīyī.",
+       "taiwan": "Jīntiān xīngqíyī.",
        "translation": {
         "en": "Today is Monday."
        }
@@ -2102,7 +2102,7 @@
         "十二月",
         "十五号"
        ],
-       "reading": "míngtiān shí'èryuè shíwǔ hào",
+       "reading": "Míngtiān shí'èryuè shíwǔ hào.",
        "translation": {
         "en": "Tomorrow is 15 December."
        }
@@ -2112,8 +2112,8 @@
         "昨天",
         "星期天"
        ],
-       "reading": "zuótiān xīngqītiān",
-       "taiwan": "zuótiān xīngqítiān",
+       "reading": "Zuótiān xīngqītiān.",
+       "taiwan": "Zuótiān xīngqítiān.",
        "translation": {
         "en": "Yesterday was Sunday."
        }
@@ -3318,7 +3318,7 @@
       "title": "我的房间",
       "body": "这是我的房间。房间里有一把椅子，椅子上有很多书。我的猫在哪儿？在那儿，在椅子下边！我家前边有一家电影院，后边是一个大学。",
       "translation": {
-       "en": "This is my room. There's a chair in the room, and there are lots of books on it. Where's my cat? There it is, under the chair! In front of my home there's a cinema, and behind it there's a university."
+       "en": "This is my room. There's a chair in the room, and there are lots of books on it. Where's my cat? There it is, under the chair! There's a cinema in front of my home and a university behind it."
       }
      }
     },

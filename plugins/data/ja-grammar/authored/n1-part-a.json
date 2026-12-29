@@ -1136,7 +1136,7 @@
           "V-plain (かの)ごとく"
         ],
         "body": [
-          "ごとし is the classical word for ようだ. Its forms are ごとき before a noun (山のごとき波) and ごとく before a verb or adjective (風のごとく走り去った). After a verb or a clause, ごとく is often preceded by か の: 何もなかったかのごとく (as if nothing had happened). Set phrases include 前述のごとく (as stated above) and 以下のごとく.",
+          "ごとし is the classical word for ようだ. Its forms are ごとき before a noun (山のごとき波) and ごとく before a verb or adjective (風のごとく走り去った). After a verb or a clause, ごとく is often preceded by かの: 何もなかったかのごとく (as if nothing had happened). Set phrases include 前述のごとく (as stated above) and 以下のごとく.",
           "N ごとき without の, as in 私ごとき or 君ごとき, means \"the likes of\": humble about oneself, contemptuous about others. The style is literary: novels, speeches, formal reports.",
           "The contrast example uses まるで〜ようだ, the everyday way to say \"as if\". A common mistake is to mix the forms: ごとき must be followed by a noun and ごとく by a verb or adjective, just like ような and ように."
         ],
@@ -1235,7 +1235,7 @@
             "translation": "It was as if I were dreaming.",
             "focus": "ようだった",
             "distractors": [
-              "ごとくだった",
+              "ごときだった",
               "らしかった",
               "そうだった"
             ],
@@ -1633,7 +1633,7 @@
             "id": "n1-zukume-3",
             "text": "結婚式はごちそうずくめで、食べきれなかった。",
             "reading": "けっこんしきはごちそうずくめで、たべきれなかった。",
-            "translation": "The wedding was one feast after another, and we could not eat it all.",
+            "translation": "The wedding served one delicious dish after another, and we could not eat it all.",
             "focus": "ずくめで",
             "distractors": [
               "ずくめに",
@@ -1823,7 +1823,7 @@
         ],
         "body": [
           "すら follows a noun, sometimes after a particle (子どもですら, 彼にすら). It is a written, stronger version of さえ in its \"even\" sense, and mostly appears with negative or surprising statements: 立ち上がる力すら残っていなかった.",
-          "だに is an older particle. Today it lives in a handful of expressions with a negative: 想像だにしなかった (never even imagined), 微動だにしない (did not move an inch), 夢にだに思わなかった. It is not used freely with other nouns.",
+          "だに is an older particle. Today it lives in a handful of expressions, most of them with a negative: 想像だにしなかった (never even imagined), 微動だにしない (did not move an inch), 夢にだに思わなかった. Without a negative it appears after a verb in 考えるだに恐ろしい (frightening even to think of). It is not used freely with other nouns.",
           "The contrast example uses さえ〜ば, \"if only\": 時間さえあれば. In modern Japanese すら and だに have no such conditional use. A common mistake is to use すら in a positive \"if only\" sentence."
         ],
         "examples": [
@@ -3455,7 +3455,7 @@
             "translation": "No sooner had he come home than he went out again.",
             "focus": "と思ったら",
             "distractors": [
-              "といえども",
+              "とあれば",
               "とあって",
               "と相まって"
             ],

@@ -2202,7 +2202,7 @@
         },
         {
          "body": {
-          "en": "Clothes: Chinese sizes (尺码) run small, so try things on in the fitting room (试衣间): 可以试试吗？ Ask for 大一号的 (one size bigger).\n\nReceipts: a shop gives a till slip (小票); an official receipt is a 发票. Shops with a 离境退税 (departure tax refund) sign give foreign visitors a VAT refund (退税) on purchases of at least 200 yuan in one shop on one day. Some refund on the spot (即买即退); otherwise keep the form and the 发票 and claim at the airport before security. Rules change: ask in the shop."
+          "en": "Clothes: Chinese sizes (尺码) run small, so try things on in the fitting room (试衣间): 可以试试吗？ Ask for 大一号的 (one size bigger).\n\nReceipts: a shop gives a till slip (小票); an official receipt is a 发票. Shops with a 离境退税 (departure tax refund) sign give foreign visitors a VAT refund (退税) on purchases of at least 200 yuan in one shop on one day. Some refund on the spot (即买即退); otherwise keep the form and the 发票, have customs stamp the form at the airport before you check in, and collect the refund at the refund counter after passport control. Rules change: ask in the shop."
          },
          "examples": [
           {
@@ -3920,8 +3920,8 @@
            }
           },
           {
-           "text": "密码会发短信到你的手机上。",
-           "reading": "Mìmǎ huì fā duǎnxìn dào nǐ de shǒujī shang.",
+           "text": "密码会用短信发到你的手机上。",
+           "reading": "Mìmǎ huì yòng duǎnxìn fā dào nǐ de shǒujī shang.",
            "translation": {
             "en": "The code is sent to your phone by text message."
            }
