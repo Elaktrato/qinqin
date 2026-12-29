@@ -1400,17 +1400,17 @@
       },
       {
        "tiles": [
-        "Kann",
+        "Wo",
+        "kann",
         "ich",
         "mein",
         "Gepäck",
-        "hier",
         "lassen?"
        ],
        "reading": "",
        "translation": {
-        "en": "Can I leave my luggage here?",
-        "hr": "Mogu li ostaviti prtljagu ovdje?"
+        "en": "Where can I leave my luggage?",
+        "hr": "Gdje mogu ostaviti prtljagu?"
        }
       },
       {
@@ -3055,8 +3055,8 @@
         },
         {
          "body": {
-          "en": "For small problems go to the pharmacy, die Apotheke, with a big red A outside (in Switzerland a green cross). Pharmacists give good advice. Medicine (das Medikament, often as tablets: die Tablette), even simple painkillers (das Schmerzmittel), is mostly sold only in pharmacies, not in supermarkets. In Germany and Austria a drugstore (die Drogerie) sells plasters (das Pflaster) and cosmetics but no medicine; in Switzerland a Drogerie also sells simple medicines. Some medicines need a prescription (das Rezept).\n\nAt night and on Sunday one pharmacy in the area is on duty (die Notdienst-Apotheke); every pharmacy door shows which.",
-          "hr": "Za manje tegobe idite u ljekarnu, die Apotheke, s velikim crvenim slovom A ispred (u Švicarskoj sa zelenim križem). Ljekarnici dobro savjetuju. Lijekovi (das Medikament, često u tabletama: die Tablette), čak i obične tablete protiv bolova (das Schmerzmittel), uglavnom se prodaju samo u ljekarnama, a ne u supermarketima. U Njemačkoj i Austriji drogerija (die Drogerie) prodaje flastere (das Pflaster) i kozmetiku, ali ne lijekove; u Švicarskoj drogerija prodaje i jednostavne lijekove. Za neke lijekove treba recept (das Rezept).\n\nNoću i nedjeljom dežura jedna ljekarna u okolici (die Notdienst-Apotheke); na vratima svake ljekarne piše koja."
+          "en": "For small problems go to the pharmacy, die Apotheke, with a big red A outside (in Switzerland a green cross). Pharmacists give good advice. Medicine (das Medikament, often as tablets: die Tablette), even simple painkillers (das Schmerzmittel), is mostly sold only in pharmacies, not in supermarkets. In Germany and Austria a drugstore (die Drogerie) sells plasters (das Pflaster) and cosmetics, but no pharmacy medicines such as painkillers; in Switzerland a Drogerie also sells simple medicines. Some medicines need a prescription (das Rezept).\n\nAt night and on Sunday one pharmacy in the area is on duty (die Notdienst-Apotheke); every pharmacy door shows which.",
+          "hr": "Za manje tegobe idite u ljekarnu, die Apotheke, s velikim crvenim slovom A ispred (u Švicarskoj sa zelenim križem). Ljekarnici dobro savjetuju. Lijekovi (das Medikament, često u tabletama: die Tablette), čak i obične tablete protiv bolova (das Schmerzmittel), uglavnom se prodaju samo u ljekarnama, a ne u supermarketima. U Njemačkoj i Austriji drogerija (die Drogerie) prodaje flastere (das Pflaster) i kozmetiku, ali ne i ljekarničke lijekove poput tableta protiv bolova; u Švicarskoj drogerija prodaje i jednostavne lijekove. Za neke lijekove treba recept (das Rezept).\n\nNoću i nedjeljom dežura jedna ljekarna u okolici (die Notdienst-Apotheke); na vratima svake ljekarne piše koja."
          },
          "examples": [
           {
@@ -3742,14 +3742,12 @@
         "habe",
         "mein",
         "Handy",
-        "im",
-        "Zug",
         "vergessen."
        ],
        "reading": "",
        "translation": {
-        "en": "I left my phone on the train.",
-        "hr": "Zaboravila sam mobitel u vlaku."
+        "en": "I've forgotten my phone.",
+        "hr": "Zaboravila sam mobitel."
        }
       }
      ],
@@ -4089,17 +4087,17 @@
       },
       {
        "tiles": [
-        "Kann",
+        "Wo",
+        "kann",
         "ich",
         "mein",
         "Handy",
-        "hier",
         "aufladen?"
        ],
        "reading": "",
        "translation": {
-        "en": "Can I charge my phone here?",
-        "hr": "Mogu li ovdje napuniti mobitel?"
+        "en": "Where can I charge my phone?",
+        "hr": "Gdje mogu napuniti mobitel?"
        }
       },
       {
@@ -4486,16 +4484,14 @@
       {
        "tiles": [
         "Ich",
-        "hätte",
-        "gern",
-        "mein",
-        "Geld",
-        "zurück."
+        "möchte",
+        "mich",
+        "beschweren."
        ],
        "reading": "",
        "translation": {
-        "en": "I'd like my money back.",
-        "hr": "Htio bih povrat novca."
+        "en": "I'd like to make a complaint.",
+        "hr": "Htio bih se požaliti."
        }
       },
       {

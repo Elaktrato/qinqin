@@ -357,7 +357,7 @@
 						"translation": "Jesi li ikad upoznao neku poznatu osobu?",
 						"focus": "Have",
 						"distractors": [
-							"Did",
+							"Do",
 							"Are",
 							"Has"
 						],
@@ -888,7 +888,7 @@
 				"id": "a2-will",
 				"level": "a2",
 				"title": "will i shall: I'll help you, Shall I ...?",
-				"summary": "Will ('ll) stoji uz odluke donesene u trenutku govora (I'll take the green one), ponude i obećanja (I'll phone you tomorrow) i predviđanja prema tvom mišljenju (I think she'll win). Shall I ...? i Shall we ...? britanske su ponude i prijedlozi.",
+				"summary": "Will ('ll) stoji uz odluke donesene u trenutku govora (I'll take the green one), ponude i obećanja (I'll phone you tomorrow) i predviđanja prema tvom mišljenju (I think she'll win). Shall I ...? i Shall we ...? britanske su ponude i prijedlozi. Will ne znači željeti; za to engleski ima want.",
 				"pattern": [
 					"will ('ll) + osnovni oblik; niječno won't + osnovni oblik",
 					"I'll take the green one. I think she'll win. He won't eat his vegetables.",

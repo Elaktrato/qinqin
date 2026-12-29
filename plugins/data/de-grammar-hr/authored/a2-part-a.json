@@ -535,7 +535,7 @@
           "zu dem = zum · zu der = zur · bei dem = beim · von dem = vom"
         ],
         "body": [
-          "Osam čestih prijedloga uvijek traži dativ: aus (iz), bei (kod), mit (s, sa), nach (nakon; u + grad ili zemlja), seit (od, otkad), von (od), zu (k, do) i gegenüber (nasuprot). Dativ ostaje i kad se govori o kretanju: Ich gehe zum Arzt (idem liječniku), Ich komme aus der Schweiz. To je važno jer hrvatski kod kretanja često koristi akuzativ (idem u školu), a njemački kod ovih prijedloga ne mijenja padež.",
+          "Osam čestih prijedloga uvijek traži dativ: aus (iz), bei (kod), mit (s, sa), nach (nakon; u + grad ili većinu zemalja), seit (od, otkad), von (od), zu (k, do) i gegenüber (nasuprot). Dativ ostaje i kad se govori o kretanju: Ich gehe zum Arzt (idem liječniku), Ich komme aus der Schweiz. To je važno jer hrvatski kod kretanja često koristi akuzativ (idem u školu), a njemački kod ovih prijedloga ne mijenja padež.",
           "Neki se prijedlozi spajaju s članom: zu dem postaje zum, zu der postaje zur, bei dem postaje beim, von dem postaje vom. Ich gehe zum Arzt, Sie fährt zur Arbeit. Seit izražava vrijeme koje je počelo u prošlosti i još traje, pa uz njega ide prezent: Seit einem Jahr lerne ich Deutsch (Već godinu dana učim njemački). Gegenüber može stajati i iza imenice, a uz zamjenicu uvijek stoji iza nje: mir gegenüber.",
           "Tipična pogreška hrvatskog govornika: hrvatski ovdje koristi instrumental (vozim se tramvajem, idem s prijateljima), pa se lako zaboravi da u njemačkom član uz mit mora biti u dativu: mit der Straßenbahn, mit dem Bus, mit meinen Freunden. U kontrastnom primjeru stoji ohne, prijedlog s akuzativom: ohne meinen Freund. Usporedi mit meinem Freund (dativ) i ohne meinen Freund (akuzativ)."
         ],
@@ -675,7 +675,7 @@
         ],
         "body": [
           "Prijedlozi in, an, auf, unter, über, vor, hinter, neben i zwischen nazivaju se prijedlozi s dva padeža (Wechselpräpositionen). Kad nešto miruje na nekom mjestu i pitaš wo? (gdje?), dolazi dativ: Das Buch liegt auf dem Tisch. Kad se nešto kreće prema nekom mjestu i pitaš wohin? (kamo?), dolazi akuzativ: Ich lege das Buch auf den Tisch.",
-          "Ovo hrvatskom govorniku nije strano: i hrvatski razlikuje u školi (lokativ, gdje?) i u školu (akuzativ, kamo?), na stolu i na stol. Kod in, an i auf njemački dativ odgovara hrvatskom lokativu, a akuzativ akuzativu. Kod ostalih prijedloga hrvatski koristi i druge padeže (pod stolom, iza kuće, između nas), ali u njemačkom pravilo ostaje isto: wo? traži dativ, wohin? akuzativ (unter dem Tisch, unter den Tisch). Spajanja s članom: in dem postaje im, in das postaje ins, an dem postaje am, an das postaje ans. Zato je Wir gehen ins Kino (kamo?), ali Wir sind im Kino (gdje?).",
+          "Ovo hrvatskom govorniku nije strano: i hrvatski razlikuje u školi (lokativ, gdje?) i u školu (akuzativ, kamo?), na stolu i na stol. Kod in, an i auf njemački dativ često odgovara hrvatskom lokativu, a akuzativ akuzativu. Kod ostalih prijedloga hrvatski koristi i druge padeže (pod stolom, iza kuće, između nas), ali u njemačkom pravilo ostaje isto: wo? traži dativ, wohin? akuzativ (unter dem Tisch, unter den Tisch). Spajanja s članom: in dem postaje im, in das postaje ins, an dem postaje am, an das postaje ans. Zato je Wir gehen ins Kino (kamo?), ali Wir sind im Kino (gdje?).",
           "U kontrastnom primjeru Wir fahren morgen zur Oma stoji prijedlog zu, koji uvijek traži dativ, iako se radi o kretanju (kamo?). Pravilo wo i wohin vrijedi samo za devet prijedloga ove lekcije. Prijedlozi zu, nach i aus ostaju uz dativ, a für, durch i um uz akuzativ, bez obzira na pitanje."
         ],
         "examples": [
@@ -961,7 +961,7 @@
         "id": "a2-reflexive",
         "level": "a2",
         "title": "Povratni glagoli: ich freue mich, du interessierst dich",
-        "summary": "Povratni glagoli imaju povratnu zamjenicu koja se mijenja po osobi: mich, dich, sich, uns, euch, sich. Hrvatski ima samo se, a njemački mijenja zamjenicu.",
+        "summary": "Povratni glagoli imaju povratnu zamjenicu koja se mijenja po osobi: mich, dich, sich, uns, euch, sich. Hrvatski za sve osobe ima isti se, a njemački mijenja zamjenicu.",
         "pattern": [
           "ich freue mich · du freust dich · er/sie/es freut sich",
           "wir freuen uns · ihr freut euch · sie/Sie freuen sich"

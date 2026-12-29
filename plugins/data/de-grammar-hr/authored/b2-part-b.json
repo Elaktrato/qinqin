@@ -216,7 +216,8 @@
             "kinds": [
               "similar",
               "clearly-wrong"
-            ]
+            ],
+            "noOrder": true
           },
           {
             "id": "b2-modal-particles-5",
@@ -565,7 +566,7 @@
           "bez drugog glagola: Das habe ich nicht gewollt."
         ],
         "body": [
-          "Kad modalni glagol (können, müssen, dürfen, wollen, sollen) u perfektu stoji uz drugi glagol, njemački ne upotrebljava particip II gekonnt ili gemusst, nego infinitiv modalnog glagola. Tako nastaje dvostruki infinitiv (Ersatzinfinitiv): Ich habe gestern lange arbeiten müssen (Jučer sam morao dugo raditi). Pomoćni glagol je uvijek haben, čak i kad glavni glagol inače gradi perfekt sa sein: Wir haben nicht kommen können. Isto vrijedi za lassen, a često i za sehen i hören: Ich habe dich warten lassen. Uz lassen se ponekad čuje i particip gelassen, ali je infinitiv uobičajeniji.",
+          "Kad modalni glagol (können, müssen, dürfen, wollen, sollen) u perfektu stoji uz drugi glagol, njemački ne upotrebljava particip II gekonnt ili gemusst, nego infinitiv modalnog glagola. Tako nastaje dvostruki infinitiv (Ersatzinfinitiv): Ich habe gestern lange arbeiten müssen (Jučer sam morao dugo raditi). Pomoćni glagol je uvijek haben, čak i kad glavni glagol inače gradi perfekt sa sein: Wir haben nicht kommen können. Isto vrijedi za lassen, a često i za sehen i hören: Ich habe dich warten lassen. Uz lassen se ponekad čuje i particip gelassen, ali je infinitiv standardni oblik.",
           "U govoru se za prošlost s modalnim glagolima češće upotrebljava preterit (ich musste arbeiten, wir konnten nicht kommen), jer je kraći. Perfekt s dvostrukim infinitivom ipak ćeš često čuti i pročitati. Hrvatski govornici griješe jer u hrvatskom perfektu uvijek stoji glagolski pridjev (morao sam), pa po analogiji grade habe arbeiten gemusst, što je pogrešno.",
           "U zavisnoj rečenici pomoćni glagol ne ide na sam kraj, kako bi se očekivalo po općem pravilu, nego ispred oba infinitiva: ..., dass er gestern nicht hat kommen können. Redoslijed je dakle pomoćni glagol + glavni glagol + modalni glagol. Isto vrijedi za lassen: Es tut mir leid, dass ich dich habe warten lassen. Redoslijed kommen können hat u standardnom se jeziku smatra pogreškom.",
           "U kontrastnom primjeru modalni glagol stoji sam, bez drugog infinitiva: Das habe ich nicht gewollt. Tada se upotrebljava pravi particip II: gewollt, gekonnt, gemusst, gedurft. Pravilo je jednostavno: ima li u rečenici još jedan infinitiv, modalni glagol stoji u infinitivu; nema li ga, stoji u participu."
@@ -956,7 +957,7 @@
           "abgeben → abzugeben, anrufen → anzurufen"
         ],
         "body": [
-          "Haben + zu + infinitiv izražava obvezu i znači otprilike isto što i müssen: Du hast das bis morgen zu erledigen (Moraš to obaviti do sutra). Zvuči strože i službenije od müssen i često se čuje u uputama, pravilima i naredbama. Subjekt je osoba koja nešto mora učiniti, pa je značenje aktivno. U niječnom obliku izriče da netko nešto ne smije ili na to nema pravo: Du hast hier nichts zu sagen. Ich habe noch viel zu tun je čvrst, svakodnevni izraz: imam još puno posla.",
+          "Haben + zu + infinitiv izražava obvezu i znači otprilike isto što i müssen: Du hast das bis morgen zu erledigen (Moraš to obaviti do sutra). Zvuči strože i službenije od müssen i često se čuje u uputama, pravilima i naredbama. Subjekt je osoba koja nešto mora učiniti, pa je značenje aktivno. U niječnom obliku često izriče da netko nešto ne smije ili na to nema pravo: Du hast hier nichts zu sagen. Ich habe noch viel zu tun je čvrst, svakodnevni izraz: imam još puno posla.",
           "Sein + zu + infinitiv ima pasivno značenje i odgovara pasivu s modalnim glagolom müssen ili können, što poznaješ iz lekcije o zamjenama za pasiv. Die Formulare sind bis Freitag abzugeben znači Die Formulare müssen bis Freitag abgegeben werden. Das ist nicht zu ändern znači Das kann nicht geändert werden (To se ne može promijeniti). Je li riječ o mogućnosti ili obvezi, vidi se iz konteksta. Kod razdvojnih glagola zu stoji između prefiksa i glagola: abzugeben, anzurufen.",
           "Hrvatski govornici griješe na dva mjesta. Prvo, miješaju haben i sein: osoba koja nešto mora učiniti dobiva haben, a stvar s kojom se nešto mora ili može učiniti dobiva sein. Drugo, ispuštaju zu jer hrvatski infinitiv nema takvu česticu; bez zu rečenica je ovdje pogrešna.",
           "U kontrastnom primjeru stoji obični modalni glagol: Du musst das bis morgen erledigen. Uz müssen, können i ostale modalne glagole infinitiv dolazi bez zu, dok ga haben i sein u ovoj konstrukciji uvijek traže. Usporedi Du musst das erledigen i Du hast das zu erledigen: značenje je slično, ali samo druga rečenica ima zu."

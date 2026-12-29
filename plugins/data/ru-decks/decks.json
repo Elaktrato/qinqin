@@ -441,7 +441,7 @@
       {"key":"учи́ть|verb","form":"учить","reading":"учи́ть"},
       {"key":"вы́учить|verb","form":"выучить","reading":"вы́учить"}
     ]},
-    {"id":"ff-de","note":{"de":"Russische Wörter, die wie deutsche aussehen, aber etwas anderes bedeuten. Die Rückseite zeigt, was das russische Wort tatsächlich bedeutet.","en":"Russian words that look like German words but mean something else. The back of each card shows what the Russian word actually means."},"title":{"de":"Falsche Freunde für Deutschsprachige","en":"False friends for German speakers"},"entries":[
+    {"id":"ff-de","note":{"de":"Russische Wörter, die wie deutsche aussehen, aber meist etwas anderes bedeuten. Die Rückseite zeigt, was das russische Wort tatsächlich bedeutet.","en":"Russian words that look like German words but usually mean something else. The back of each card shows what the Russian word actually means."},"title":{"de":"Falsche Freunde für Deutschsprachige","en":"False friends for German speakers"},"entries":[
       {"key":"фами́лия|noun","form":"фамилия","reading":"фами́лия"},
       {"key":"магази́н|noun","form":"магазин","reading":"магази́н"},
       {"key":"маши́на|noun","form":"машина","reading":"маши́на"},
@@ -475,7 +475,7 @@
       {"key":"рейс|noun","form":"рейс","reading":"рейс"},
       {"key":"пульт|noun","form":"пульт","reading":"пульт"}
     ]},
-    {"id":"ff-en","note":{"de":"Russische Wörter, die wie englische aussehen, aber etwas anderes bedeuten. Die Rückseite zeigt, was das russische Wort tatsächlich bedeutet.","en":"Russian words that look like English words but mean something else. The back of each card shows what the Russian word actually means."},"title":{"de":"Falsche Freunde für Englischsprachige","en":"False friends for English speakers"},"entries":[
+    {"id":"ff-en","note":{"de":"Russische Wörter, die wie englische aussehen, aber meist etwas anderes bedeuten. Die Rückseite zeigt, was das russische Wort tatsächlich bedeutet.","en":"Russian words that look like English words but usually mean something else. The back of each card shows what the Russian word actually means."},"title":{"de":"Falsche Freunde für Englischsprachige","en":"False friends for English speakers"},"entries":[
       {"key":"магази́н|noun","form":"магазин","reading":"магази́н"},
       {"key":"журна́л|noun","form":"журнал","reading":"журна́л"},
       {"key":"фами́лия|noun","form":"фамилия","reading":"фами́лия"},

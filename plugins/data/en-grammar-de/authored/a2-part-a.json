@@ -357,7 +357,7 @@
 						"translation": "Hast du schon einmal einen berühmten Menschen getroffen?",
 						"focus": "Have",
 						"distractors": [
-							"Did",
+							"Do",
 							"Are",
 							"Has"
 						],
@@ -1181,7 +1181,7 @@
 				"id": "a2-comparatives",
 				"level": "a2",
 				"title": "Vergleichen: bigger, more expensive, as ... as",
-				"summary": "Kurze Adjektive bekommen -er (bigger, nicer, happier), lange stehen mit more (more expensive). Unregelmäßig sind better, worse, further/farther. Nach dem Vergleich steht than (taller than me, than I am); gleich ist as ... as, nicht gleich not as ... as.",
+				"summary": "Kurze Adjektive bekommen -er (bigger, nicer, happier), lange stehen mit more (more expensive). Unregelmäßig sind better, worse, further/farther. Nach dem Vergleich steht than (taller than me, than I am); Gleichheit drückt as ... as aus, Ungleichheit not as ... as.",
 				"pattern": [
 					"kurz: tall, taller; big, bigger; nice, nicer; happy, happier. lang: more expensive",
 					"good, better; bad, worse; far, further / farther. much / a bit + Komparativ",

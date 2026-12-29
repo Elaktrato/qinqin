@@ -690,7 +690,7 @@
 						"translation": "The town developed rapidly.",
 						"focus": "Pembangunan",
 						"distractors": [
-							"Kebangunan",
+							"Bangunan",
 							"Perbangunan"
 						],
 						"contrast": false,
@@ -985,7 +985,7 @@
 							"bertanya"
 						],
 						"contrast": true,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"
@@ -997,7 +997,7 @@
 						"translation": "The teacher asked where I lived.",
 						"focus": "di mana",
 						"distractors": [
-							"sama ada",
+							"supaya",
 							"bahawa"
 						],
 						"contrast": false,
@@ -1288,7 +1288,7 @@
 							"Meskipun"
 						],
 						"contrast": true,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"
@@ -1350,7 +1350,7 @@
 							"padahal"
 						],
 						"contrast": false,
-						"noOrder": false,
+						"noOrder": true,
 						"kinds": [
 							"similar",
 							"clearly-wrong"

@@ -534,7 +534,7 @@
           "distractors": [
             "Bist",
             "Sind",
-            "Hat"
+            "Seid"
           ]
         },
         {
@@ -589,8 +589,8 @@
       ],
       "body": [
         "English has one definite article, 'the', for every noun. German has three, and which one you use depends on the gender of the noun: der for masculine nouns (der Tisch, the table), die for feminine nouns (die Lampe, the lamp) and das for neuter nouns (das Buch, the book). You use the definite article much as you use 'the' in English, when it is clear which thing you mean. All German nouns are written with a capital letter, even in the middle of a sentence.",
-        "Gender in German is a grammatical label, not a matter of meaning: a table is masculine, a lamp is feminine and a book is neuter for no logical reason. So never learn a noun on its own; learn der Tisch, not just Tisch. Some endings help: nouns ending in -ung, -heit, -keit and -ion are feminine (die Zeitung), nouns ending in -chen and -lein are neuter (das Brötchen), and days and months are masculine (der Montag, der Mai). The gender also decides the pronoun. Where English says 'it' for any thing, German follows the noun: der Tisch becomes er, die Lampe becomes sie, das Buch becomes es.",
-        "The contrast example shows das Mädchen (the girl). Even though a girl is female, the noun is neuter, because it ends in -chen, and that ending always takes das. It feels natural to say die here, but with -chen the ending decides the gender, not the sex of the person."
+        "Gender in German is a grammatical label, not a matter of meaning: a table is masculine, a lamp is feminine and a book is neuter for no logical reason. So never learn a noun on its own; learn der Tisch, not just Tisch. Some endings help: nouns ending in -ung, -heit, -keit and -ion are feminine (die Zeitung), diminutives (words for something small) ending in -chen and -lein are neuter (das Brötchen; der Kuchen is not a diminutive, so it is masculine), and days and months are masculine (der Montag, der Mai). The gender also decides the pronoun. Where English says 'it' for any thing, German follows the noun: der Tisch becomes er, die Lampe becomes sie, das Buch becomes es.",
+        "The contrast example shows das Mädchen (the girl). Even though a girl is female, the noun is neuter, because it ends in the diminutive ending -chen, and that ending always takes das. It feels natural to say die here, but with -chen the ending decides the gender, not the sex of the person."
       ],
       "examples": [
         {
@@ -2654,7 +2654,7 @@
       ],
       "body": [
         "In conversation you put most verbs in the Perfekt, but sein and haben are an exception: for them, people usually use the Präteritum (simple past), even in speech. Ich war gestern krank sounds more natural than Ich bin gestern krank gewesen, and Wir hatten keine Zeit more natural than Wir haben keine Zeit gehabt. The Perfekt of these verbs exists and is not wrong, but it is less common. Conveniently, war and hatte look and sound much like English 'was' and 'had'.",
-        "The forms are: ich war, du warst, er, sie, es war, wir waren, ihr wart, sie and Sie waren. Ich hatte, du hattest, er, sie, es hatte, wir hatten, ihr hattet, sie and Sie hatten. Note that ich and er share the same form, with no ending (ich war, er war, ich hatte, er hatte). Don't confuse ihr wart with ihr wartet: wartet is a form of the verb warten (to wait).",
+        "The forms are: ich war, du warst, er, sie, es war, wir waren, ihr wart, sie and Sie waren. Ich hatte, du hattest, er, sie, es hatte, wir hatten, ihr hattet, sie and Sie hatten. Note that ich and er share the same form (ich war, er war, ich hatte, er hatte); unlike the present tense, er has no -t. Don't confuse ihr wart with ihr wartet: wartet is a form of the verb warten (to wait).",
         "The Präteritum is a single verb in second position, with no participle at the end: Wo warst du am Wochenende? The contrast example has the present tense with morgen: Morgen habe ich keine Zeit. For the present and the future you keep the present tense (bin, habe); use war and hatte only for the past, often with gestern, letztes Jahr or am Wochenende."
       ],
       "examples": [
@@ -3043,7 +3043,7 @@
       "summary": "German has three sie: sie (she) with a verb ending in -t, and sie (they) and Sie (polite you) with a verb ending in -en. The verb and the capital letter help you tell them apart.",
       "pattern": [
         "sie (she) + verb -t: sie wohnt, sie hat, sie ist",
-        "sie (they) + verb -en: sie wohnen, sie haben, sie sind",
+        "sie (they) + verb -en: sie wohnen, sie haben (but: sie sind)",
         "Sie (you, polite) + verb -en: Sie wohnen, Haben Sie ...?"
       ],
       "body": [
@@ -7105,12 +7105,12 @@
       "summary": "The genitive shows possession (das Auto meines Vaters) and follows the prepositions wegen, trotz and während. Masculine and neuter: des / eines + noun ending in -s or -es; feminine and plural: der.",
       "pattern": [
         "m./n.: des / eines / meines + Nomen-(e)s",
-        "f./pl.: der / einer / meiner + Nomen",
+        "f./pl.: der / meiner + Nomen (f. also einer)",
         "wegen / trotz / während + Genitiv"
       ],
       "body": [
         "The genitive answers the question wessen? (whose?) and shows who something belongs to. It usually stands after the noun it describes, like English \"of\": das Auto meines Vaters (my father's car, literally the car of my father), die Farbe der Tür (the colour of the door), das Ende des Tages (the end of the day). Only names go in front, with -s and normally no apostrophe: Annas Auto (Anna's car); a name ending in -s, -x or -z takes just an apostrophe: Hans' Auto. So you can't copy English \"my father's car\" word for word: it is das Auto meines Vaters. In speech the genitive of possession is often replaced by von + dative, but in writing the genitive is standard.",
-        "Forms: in the masculine and neuter the article is des (eines, meines, keines), and the noun adds -s or -es. One-syllable nouns and nouns ending in -s, -ß, -z usually take -es (des Mannes, des Tages, des Hauses), longer nouns -s (des Vaters, des Lehrers). Nouns that decline like der Kollege or der Student (the n-declension) take -n or -en: des Kollegen, des Studenten. In the feminine and plural the article is der (einer, meiner), and the noun doesn't change: der Frau, der Pause, der Kinder. Careful: the feminine genitive der looks exactly like the masculine nominative der.",
+        "Forms: in the masculine and neuter the article is des (eines, meines, keines), and the noun adds -s or -es. One-syllable nouns and nouns ending in -s, -ß, -z usually take -es (des Mannes, des Tages, des Hauses), longer nouns -s (des Vaters, des Lehrers). Nouns that decline like der Kollege or der Student (the n-declension) take -n or -en: des Kollegen, des Studenten. In the feminine and plural the article is der (meiner; in the feminine also einer), and the noun doesn't change: der Frau, der Pause, der Kinder. Careful: the feminine genitive der looks exactly like the masculine nominative der.",
         "The prepositions wegen (because of), trotz (despite) and während (during) take the genitive: Wegen des Regens bleiben wir zu Hause. Trotz der Kälte gingen die Kinder schwimmen. Während der Pause trinke ich einen Kaffee. In conversation you will also hear wegen dem Regen, but in writing and in exams use the genitive. Note the difference: trotz is a preposition followed by a noun, while obwohl is a conjunction followed by a clause, just like English \"despite the cold\" versus \"although it was cold\".",
         "In the contrast example Das ist das Fahrrad von meinem Bruder, possession is expressed with von and the dative, which is how most people say it in everyday German. Both forms are correct, but you mustn't mix them: von meinem Bruder or meines Bruders, never von meines Bruders."
       ],
@@ -7124,7 +7124,8 @@
             "meinem Vater",
             "meines Vater",
             "meiner Vaters"
-          ]
+          ],
+          "noOrder": true
         },
         {
           "id": "b1-genitive-2",
@@ -7190,7 +7191,8 @@
             "von meines Bruders",
             "von mein Bruder",
             "von meinen Bruder"
-          ]
+          ],
+          "noOrder": true
         }
       ],
       "words": [
@@ -7239,7 +7241,8 @@
             "hättest",
             "warst",
             "würdest"
-          ]
+          ],
+          "noOrder": true
         },
         {
           "id": "b1-konjunktiv-past-3",
@@ -7319,7 +7322,8 @@
             "habe",
             "hatte",
             "wäre"
-          ]
+          ],
+          "noOrder": true
         },
         {
           "id": "b1-irreal-condition-2",
@@ -8811,7 +8815,7 @@
       ],
       "body": [
         "In written German, especially in newspapers and specialist texts, a whole group of words describing a noun can stand in front of it: der seit Jahren geplante Bau. This is an extended participle phrase (erweitertes Partizipialattribut). Between the article and the noun come the extra details, and at the end, just before the noun, the participle with an adjective ending. English can do this only on a small scale (\"the long-planned project\"); German can pack in much more.",
-        "The easiest way to understand such a phrase is to turn it into a relative clause: der seit Jahren geplante Bau means der Bau, der seit Jahren geplant ist, the construction work that has been planned for years. A past participle usually gives a passive meaning (die von der Regierung beschlossenen Maßnahmen, the measures decided by the government), a present participle an active one (der seit einer Stunde wartende Kunde, the customer who has been waiting for an hour). A useful reading rule: if the article is not followed directly by a noun, look further along for the participle and the noun, and link them to the article first.",
+        "The easiest way to understand such a phrase is to turn it into a relative clause: der seit Jahren geplante Bau means der Bau, der seit Jahren geplant ist, the construction work that has been planned for years. A past participle usually gives a passive meaning (die von der Regierung beschlossenen Maßnahmen, the measures decided by the government), a present participle an active one (der seit einer Stunde wartende Kunde, the customer who has been waiting for an hour). A useful reading rule: if the article is followed not by an adjective or a noun but by other words (seit Jahren, von der Regierung), look further along for the participle and the noun, and link them to the article first.",
         "English usually puts this kind of information after the noun (\"the measures decided by the government\"), so when you translate, a relative clause or a phrase after the noun normally works best. Watch the participle's ending: it depends on the article, case and number, exactly as with adjectives: der geplante Bau, mit dem wartenden Kunden, die beschlossenen Maßnahmen.",
         "The contrast example says the same thing with a relative clause: Der Bau, der seit Jahren geplant ist, beginnt im Mai. In the relative clause the participle stands with sein as part of the predicate and has no ending. In speech the relative clause is far more common; the extended participle phrase is typical of written German."
       ],
@@ -9633,7 +9637,8 @@
           "distractors": [
             "denn",
             "etwa"
-          ]
+          ],
+          "noOrder": true
         },
         {
           "id": "b2-modal-particles-5",

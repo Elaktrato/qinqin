@@ -1386,7 +1386,7 @@
             "cityes",
             "city"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a1-plurals-4",
@@ -1624,7 +1624,7 @@
             "me",
             "mine's"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a1-possessives-5",
@@ -1966,7 +1966,7 @@
             "I've got",
             "I got"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a1-have-got-4",
@@ -2039,7 +2039,7 @@
       "id": "a1-present-simple",
       "level": "a1",
       "title": "Present simple: I work, she works",
-      "summary": "Present simple osnovno je sadašnje vrijeme engleskog glagola. Koristiš ga za navike, rutine i činjenice. Samo uz he, she i it glagol dobiva -s: I work, ali she works. Ne izriče ono što se događa upravo sada.",
+      "summary": "Present simple osnovno je sadašnje vrijeme engleskog glagola. Koristiš ga za navike, rutine i činjenice. Samo uz he, she i it glagol dobiva -s: I work, ali she works. Ono što se događa upravo sada obično ne izriče.",
       "pattern": [
         "I / you / we / they work – he / she / it works",
         "-es nakon s, x, sh, ch i o (watches, goes); suglasnik + y postaje -ies (studies); have postaje has",
@@ -3138,7 +3138,7 @@
         "In (u) koristiš za nešto što se nalazi unutar nečega: in the box (u kutiji), in the kitchen (u kuhinji), in London (u Londonu), in Croatia (u Hrvatskoj), in the car (u autu). On (na) stoji za površinu, i za okomitu: on the table (na stolu), on the floor (na podu), on the wall (na zidu). Za autobus, vlak i zrakoplov također se kaže on: on the bus (u autobusu), on the train (u vlaku), on the plane (u zrakoplovu). U autu i taksiju ostaje in: in the car, in a taxi. Hrvatski ovdje kaže u, pa ti lako izleti in the bus; ispravno je on the bus.",
         "At (kod, na, u) stoji za točku ili za mjesto na kojem se nešto radi: at the door (na vratima, kod vrata), at the bus stop (na autobusnom stajalištu), at a party (na zabavi). Bez člana stoje at home (kod kuće), at work (na poslu) i at school (u školi): She's at work (ona je na poslu). In home, at the work ili on work su pogrešni. Hrvatsko na odgovara čas engleskom on, čas at: na stolu je on the table, ali na poslu je at work. Zato prijedlog uči zajedno s imenicom.",
         "Ostali prijedlozi mjesta: under (ispod), next to (pored, do), between (između), behind (iza), in front of (ispred), opposite (nasuprot) i near (blizu). Hrvatsko ispred kod mjesta je in front of, ne before: Let's meet in front of the station (nađimo se ispred kolodvora). Iza opposite i near ne stoji of: The bank is opposite the post office (banka je nasuprot pošti), We live near York (živimo blizu Yorka). Next to, naprotiv, uvijek treba to: next to the window (pored prozora).",
-        "U britanskom engleskom neki izrazi stoje bez the: in hospital (u bolnici, kao pacijent), in bed (u krevetu), at school, at work, at home. My grandmother is in hospital (baka mi je u bolnici) znači dakle da je tvoja baka ondje kao pacijentica. U američkom engleskom kaže se in the hospital. Inače engleska imenica u jednini obično traži član, pa ga izvan takvih ustaljenih izraza ne izostavljaj: on the table, ne on table."
+        "Neki ustaljeni izrazi stoje bez the: in bed (u krevetu), at school, at work, at home, a u britanskom engleskom i in hospital (u bolnici, kao pacijent). My grandmother is in hospital (baka mi je u bolnici) znači dakle da je tvoja baka ondje kao pacijentica. U američkom engleskom kaže se in the hospital. Inače engleska imenica u jednini obično traži član, pa ga izvan takvih ustaljenih izraza ne izostavljaj: on the table, ne on table."
       ],
       "examples": [
         {
@@ -4737,7 +4737,7 @@
           "translation": "Jesi li ikad upoznao neku poznatu osobu?",
           "focus": "Have",
           "distractors": [
-            "Did",
+            "Do",
             "Are",
             "Has"
           ],
@@ -5122,7 +5122,7 @@
       "id": "a2-will",
       "level": "a2",
       "title": "will i shall: I'll help you, Shall I ...?",
-      "summary": "Will ('ll) stoji uz odluke donesene u trenutku govora (I'll take the green one), ponude i obećanja (I'll phone you tomorrow) i predviđanja prema tvom mišljenju (I think she'll win). Shall I ...? i Shall we ...? britanske su ponude i prijedlozi.",
+      "summary": "Will ('ll) stoji uz odluke donesene u trenutku govora (I'll take the green one), ponude i obećanja (I'll phone you tomorrow) i predviđanja prema tvom mišljenju (I think she'll win). Shall I ...? i Shall we ...? britanske su ponude i prijedlozi. Will ne znači željeti; za to engleski ima want.",
       "pattern": [
         "will ('ll) + osnovni oblik; niječno won't + osnovni oblik",
         "I'll take the green one. I think she'll win. He won't eat his vegetables.",
@@ -5662,7 +5662,7 @@
         {
           "id": "a2-adverbs-7",
           "text": "I haven't seen Tom lately. Is he all right?",
-          "translation": "U posljednje vrijeme nisam vidio Toma. Je li on dobro?",
+          "translation": "U posljednje vrijeme nisam vidio Toma. Je li sve u redu s njim?",
           "focus": "lately",
           "distractors": [
             "late",
@@ -7080,7 +7080,7 @@
       "body": [
         "Phrasal verb sastoji se od glagola i male čestice kao up, down, on, off, out ili for. Zajedno često imaju značenje koje ne možeš pogoditi iz pojedinih riječi: give up (odustati, prestati s nečim), find out (saznati), look after (brinuti se o nekome, čuvati), pick up (pokupiti, doći po nekoga). Phrasal verbs su u britanskom svakodnevnom engleskom posvuda, mnogo češći od formalnijih glagola od jedne riječi: kaže se He gave up smoking (Prestao je pušiti) i Can you find out when the train leaves? (Možeš li saznati kad polazi vlak?). Uči ih kao riječi, uvijek s primjerom rečenice. Česticu ne smiješ zamijeniti: give up i give in (popustiti) znače različito. Hrvatski slično značenje često izražava prefiksom: get up (ustati), turn on (upaliti), put on (obući), take off (skinuti), wake up (probuditi se).",
         "Mnogi phrasal verbs s objektom su razdvojivi: imenica može stajati ispred ili iza čestice. Turn the light on i turn on the light (Upali svjetlo) oba su točna, isto kao Take your shoes off i Take off your shoes (Izuj cipele). Ali ako je objekt zamjenica kao it, them, him ili you, mora stajati između glagola i čestice: Turn it on, a ne turn on it; Put it on (Obuci ga), a ne put on it; I'll pick you up (Doći ću po tebe), a ne I'll pick up you. To je najčešća pogreška s phrasal verbs. Pazi i da it ne izostaviš: hrvatski kaže samo Upali!, a engleski Turn it on.",
-        "Neki se phrasal verbs ne mogu razdvojiti; objekt uvijek stoji iza čestice, čak i kad je zamjenica. Među njima su look after (brinuti se o, čuvati) i look for (tražiti): My grandmother looks after the children (Baka čuva djecu), I'm looking for my glasses (Tražim naočale), Can you help me look for them? (Možeš li mi pomoći da ih potražim?) Ovdje je čestica zapravo prijedlog. Je li glagol razdvojiv, reći će ti rječnik; većina s for, after i into nije. Neki phrasal verbs nemaju objekt: get up (ustati), wake up (probuditi se), go out (izaći)."
+        "Neki se phrasal verbs ne mogu razdvojiti; objekt uvijek stoji iza čestice, čak i kad je zamjenica. Među njima su look after (brinuti se o, čuvati) i look for (tražiti): My grandmother looks after the children (Baka čuva djecu), I'm looking for my glasses (Tražim naočale), Can you help me look for them? (Možeš li mi pomoći da ih potražim?) Ovdje je čestica zapravo prijedlog. Je li glagol razdvojiv, reći će ti rječnik; većina s for, after i into nije. Neki phrasal verbs obično stoje bez objekta: get up (ustati), wake up (probuditi se), go out (izaći)."
       ],
       "examples": [
         {
@@ -7869,7 +7869,7 @@
       ],
       "body": [
         "Present perfect continuous tvoriš od have ili has, zatim been i glagola s nastavkom -ing: I have been waiting, skraćeno I've been waiting (čekam već neko vrijeme); she has been working, skraćeno she's been working (ona već neko vrijeme radi). Koristiš ga za radnju koja je počela u prošlosti i traje sve do sada. Tu hrvatski govornici najčešće griješe: hrvatski kaže Čekam od deset sati, u prezentu, a engleski tako ne može. I'm waiting since ten o'clock ili I wait since ten o'clock nije točno; točno je I've been waiting since ten o'clock. Čim neko razdoblje traje do sada, engleski traži perfektni oblik. Isto vrijedi za Već dva sata učim: I've been studying for two hours.",
-        "Hrvatskim od i već ovdje odgovaraju dvije engleske riječi. for (već, tijekom) stoji ispred trajanja: for twenty minutes (već dvadeset minuta), for two years (već dvije godine), for ages (cijelu vječnost). since (od, otkad) stoji ispred trenutka u kojem je radnja počela: since ten o'clock, since 2019, since Monday, since I was a child (otkad sam bio dijete). Dakle We've been living in Bristol for two years (živimo u Bristolu već dvije godine), a ne since two years ni from two years; from znači od samo kad slijedi i do: from Monday to Friday (od ponedjeljka do petka). Pripadajuće pitanje je How long...? (koliko dugo, otkad): How long have you been learning English? (koliko dugo već učiš engleski?). Nije How long do you learn English?, to je doslovni prijevod s hrvatskoga.",
+        "Hrvatskim od i već ovdje odgovaraju dvije engleske riječi. for (već, tijekom) stoji ispred trajanja: for twenty minutes (već dvadeset minuta), for two years (već dvije godine), for ages (cijelu vječnost). since (od, otkad) stoji ispred trenutka u kojem je radnja počela: since ten o'clock, since 2019, since Monday, since I was a child (otkad sam bio dijete). Dakle We've been living in Bristol for two years (živimo u Bristolu već dvije godine), a ne since two years ni from two years; from uz vrijeme obično dolazi u paru s to: from Monday to Friday (od ponedjeljka do petka). Pripadajuće pitanje je How long...? (koliko dugo, otkad): How long have you been learning English? (koliko dugo već učiš engleski?). Nije How long do you learn English?, to je doslovni prijevod s hrvatskoga.",
         "Oblik odgovara i kad je radnja upravo prestala, a rezultat se još vidi ili osjeća: I'm hot. I've been running. (vruće mi je, trčao sam), My hands are dirty because I've been working in the garden (ruke su mi prljave jer sam radio u vrtu). Tu je važna sama radnja, a ne gotov rezultat. Kad želiš reći koliko si nečega napravio ili koliko puta, uzimaš običan present perfect: I've written ten emails this morning (jutros sam napisao deset e-mailova), ali I've been writing emails all morning (cijelo jutro pišem e-mailove). S brojem ili količinom dakle have + particip, s trajanjem kao all morning (cijelo jutro) ili for hours (satima) trajni oblik. Nemoj to miješati s glagolskim vidom: nesvršeni glagol nije automatski continuous. Engleski ne bira prema vidu, nego prema tome govoriš li o trajanju ili o količini.",
         "Glagoli stanja (stative verbs) kao know (znati, poznavati), like (sviđati se), belong (pripadati), believe (vjerovati), own (posjedovati) i understand (razumjeti) nemaju trajni oblik, ni ovdje. Kaže se I've known Sarah for ten years (Saru poznajem već deset godina), nikada I've been knowing Sarah, a pogotovo ne I know Sarah since ten years, iako hrvatski i tu ima prezent."
       ],
@@ -8848,7 +8848,7 @@
         "today postaje that day, tomorrow postaje the next day, here postaje there, this postaje that"
       ],
       "body": [
-        "Neupravnim govorom (reported speech) prenosiš što je netko rekao. Dva najvažnija glagola su say i tell; oba znače reći, ali se drukčije koriste. say stoji bez osobe: She said (that) she was tired (rekla je da je umorna). tell uvijek traži osobu kojoj nešto kažeš: She told me (that) she was tired (rekla mi je da je umorna). She said me i She told that su pogrešni. Hrvatsko rekla mi je navodi na said me, ali me bez prijedloga ide samo uz tell. Ako uz say ipak želiš navesti osobu, trebaš prijedlog to (komu): She said to me..., ali to je rjeđe. that (da) možeš izostaviti iza say i tell, a u govoru se to najčešće i radi.",
+        "Neupravnim govorom (reported speech) prenosiš što je netko rekao. Dva najvažnija glagola su say i tell; oba znače reći, ali se drukčije koriste. say stoji bez osobe: She said (that) she was tired (rekla je da je umorna). tell ovdje uvijek traži osobu kojoj nešto kažeš: She told me (that) she was tired (rekla mi je da je umorna). She said me i She told that su pogrešni. Hrvatsko rekla mi je navodi na said me, ali me bez prijedloga ide samo uz tell. Ako uz say ipak želiš navesti osobu, trebaš prijedlog to (komu): She said to me..., ali to je rjeđe. that (da) možeš izostaviti iza say i tell, a u govoru se to najčešće i radi.",
         "Hrvatski u neupravnom govoru zadržava vrijeme izvornog iskaza: Umorna sam postaje Rekla je da je umorna. Engleski pomiče vrijeme: kad je glagol govorenja u prošlom vremenu (said, told), vrijeme izrečenoga pomiče se jedan korak u prošlost (backshift). Od I'm tired nastaje she said she was tired, od I will call you she said she would call me, od I can't come he said he couldn't come, a od I have lost my keys i I lost my keys he said he had lost his keys (rekao je da je izgubio ključeve). Ovo je hrvatskim govornicima najteži dio, jer was tired zvuči kao bila je umorna, a misli se je umorna. Ako je izrečeno još uvijek istina, vrijeme smiješ zadržati, osobito kod općih istina: The teacher told us that the Earth goes round the Sun (učiteljica nam je rekla da se Zemlja okreće oko Sunca).",
         "Budući da su se vrijeme i mjesto promijenili, mijenjaju se i riječi za njih, kao i u hrvatskom: today (danas) postaje that day (toga dana), tomorrow (sutra) postaje the next day ili the following day (sljedećeg dana), next week (sljedeći tjedan) postaje the following week (tjedan poslije), yesterday (jučer) postaje the day before (dan prije), here (ovdje) postaje there (ondje), this (ovaj) postaje that (onaj), now (sada) postaje then (tada). Jackova rečenica I'm starting a new job next week (sljedeći tjedan počinjem raditi na novom poslu) mjesec dana poslije glasi Jack said he was starting a new job the following week."
       ],
@@ -12192,7 +12192,7 @@
       ],
       "body": [
         "Hrvatski nema članove, pa su a, an i the (članovi) za tebe najveća prepreka u engleskom. Kad govoriš o cijeloj vrsti, engleski najčešće uzima množinu bez člana: Tigers are beautiful animals (tigrovi su prekrasne životinje). Formalnije, primjerice u stručnim tekstovima, the + jednina označava cijelu vrstu: The tiger is in danger of extinction (tigru prijeti izumiranje). Isto vrijedi za izume i glazbala: Who invented the telephone? (tko je izumio telefon?), She plays the piano (ona svira klavir). U britanskom engleskom kaže se play the piano, a u američkom čuješ i play piano. Najčešća je pogreška jednina potpuno bez člana, kao u hrvatskom: Tiger is in danger ne ide, jer brojiva imenica u jednini u engleskom treba neku odrednicu (a, the, my...), osim u stalnim izrazima kao by car (autom) ili go to bed (ići u krevet).",
-        "The + pridjev označava skupinu ljudi: the rich (bogati), the poor (siromašni), the unemployed (nezaposleni), the elderly (starije osobe). Pridjev ne dobiva nastavak za množinu -s, ali glagol je u množini: The rich are getting richer (bogati postaju sve bogatiji). Za jednu osobu trebaš imenicu: an unemployed man (nezaposlen čovjek), a ne an unemployed. Tako se ponašaju i nazivi naroda na -sh, -ch i -ese: the British (Britanci), the French (Francuzi), the Japanese (Japanci), dakle The British drink a lot of tea (Britanci piju puno čaja).",
+        "The + pridjev označava skupinu ljudi: the rich (bogati), the poor (siromašni), the unemployed (nezaposleni), the elderly (starije osobe). Pridjev ne dobiva nastavak za množinu -s, ali glagol je u množini: The rich are getting richer (bogati postaju sve bogatiji). Za jednu osobu trebaš imenicu: an unemployed man (nezaposlen čovjek), a ne an unemployed. Tako se ponašaju i mnogi nazivi naroda na -sh, -ch i -ese: the British (Britanci), the French (Francuzi), the Japanese (Japanci), dakle The British drink a lot of tea (Britanci piju puno čaja).",
         "Apstraktne imenice i školski predmeti u općem značenju nemaju član: History was my favourite subject (povijest mi je bila omiljeni predmet), Life is short (život je kratak), nature (priroda). Kad je pojam određen dodatkom, često s of, dolazi the: the history of Croatia (povijest Hrvatske), the life of Mozart (Mozartov život). Hrvatski tu razliku ne pokazuje, pa se pitaj: govorim li o povijesti općenito ili o jednoj određenoj povijesti? Jedinstvene stvari i superlativi imaju the: the sun (sunce), the world (svijet), the highest mountain (najviša planina). A/an ima dvije posebne zadaće. Označava jedno djelo nekog umjetnika: a Picasso (Picassova slika). I znači na, po: twice a day (dvaput na dan), three times a week (triput tjedno), seventy miles an hour (sedamdeset milja na sat; u Velikoj Britaniji brzina se mjeri u miljama, skraćeno mph). Ispred hour dolazi an, jer se h ne izgovara. Hrvatsko na dan ili dnevno nije the day ni per the day, nego a day."
       ],
       "examples": [

@@ -922,7 +922,7 @@
         ],
         "body": [
           "Većinu glagola u razgovoru stavljaš u perfekt, ali sein i haben su iznimka: za njih se i u govoru najčešće koristi preterit (Präteritum). Ich war gestern krank zvuči prirodnije od Ich bin gestern krank gewesen, a Wir hatten keine Zeit prirodnije od Wir haben keine Zeit gehabt. Perfekt tih glagola postoji i nije pogrešan, ali je rjeđi.",
-          "Oblici su: ich war, du warst, er, sie, es war, wir waren, ihr wart, sie i Sie waren. Ich hatte, du hattest, er, sie, es hatte, wir hatten, ihr hattet, sie i Sie hatten. Pazi: ich i er imaju isti oblik, bez nastavka (ich war, er war, ich hatte, er hatte). Ne miješaj ihr wart s ihr wartet: wartet je oblik glagola warten (čekati).",
+          "Oblici su: ich war, du warst, er, sie, es war, wir waren, ihr wart, sie i Sie waren. Ich hatte, du hattest, er, sie, es hatte, wir hatten, ihr hattet, sie i Sie hatten. Pazi: ich i er imaju isti oblik (ich war, er war, ich hatte, er hatte); za razliku od prezenta, er nema nastavak -t. Ne miješaj ihr wart s ihr wartet: wartet je oblik glagola warten (čekati).",
           "Preterit je jedan glagol na drugom mjestu, bez participa na kraju: Wo warst du am Wochenende? U kontrastnom primjeru vidiš prezent uz riječ morgen: Morgen habe ich keine Zeit. Za sadašnjost i budućnost ostaje prezent (bin, habe), a war i hatte koristiš samo za prošlost, često uz gestern, letztes Jahr ili am Wochenende."
         ],
         "examples": [
@@ -1257,7 +1257,7 @@
         "summary": "Njemački ima tri sie: sie (ona) s glagolom na -t, sie (oni) i Sie (Vi, persiranje) s glagolom na -en. Glagol i veliko slovo pomažu ti da ih razlikuješ.",
         "pattern": [
           "sie (ona) + Verb -t: sie wohnt, sie hat, sie ist",
-          "sie (oni) + Verb -en: sie wohnen, sie haben, sie sind",
+          "sie (oni) + Verb -en: sie wohnen, sie haben (ali: sie sind)",
           "Sie (Vi) + Verb -en: Sie wohnen, Haben Sie ...?"
         ],
         "body": [

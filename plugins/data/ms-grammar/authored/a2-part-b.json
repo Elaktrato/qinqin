@@ -879,7 +879,7 @@
       "translation": "How do I get to the LRT station from here?",
       "focus": "Camne",
       "distractors": [
-       "Dah",
+       "Je",
        "Tu",
        "Kat"
       ],
@@ -1132,7 +1132,7 @@
     "id": "a2-adverbs",
     "level": "a2",
     "title": "How: adverbs with dengan and secara",
-    "summary": "Malay has no -ly. To say how something is done, put dengan before an adjective (dengan cepat), use secara for the way or method (secara rasmi), or double the adjective (perlahan-lahan). The phrase goes after the verb and its object.",
+    "summary": "Malay has no -ly. To say how something is done, put dengan before an adjective (dengan cepat), use secara for the way or method (secara rasmi), or double the adjective (perlahan-lahan). A dengan phrase goes after the verb and its object; a doubled adjective may also come before the verb.",
     "pattern": [
      "verb (+ object) + dengan + adjective: menjawab dengan betul",
      "secara + adjective: secara rasmi, secara langsung, secara percuma",
@@ -1976,7 +1976,7 @@
       "distractors": [
        "Jemput",
        "Payah",
-       "Usah"
+       "Kata"
       ],
       "contrast": false,
       "noOrder": false,
@@ -2078,7 +2078,7 @@
       "distractors": [
        "Jemput",
        "Payah",
-       "Usah"
+       "Kata"
       ],
       "contrast": false,
       "noOrder": false,

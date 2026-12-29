@@ -962,10 +962,10 @@
         "level": "b1",
         "title": "Genitiv: des Mannes, der Frau; wegen, trotz, während",
         "summary": "Genitiv izražava pripadnost (das Auto meines Vaters) i dolazi nakon prijedloga wegen, trotz i während. Muški i srednji rod: des / eines + imenica na -s ili -es; ženski rod i množina: der.",
-        "pattern": ["m./s.: des / eines / meines + Nomen-(e)s", "ž./mn.: der / einer / meiner + Nomen", "wegen / trotz / während + Genitiv"],
+        "pattern": ["m./s.: des / eines / meines + Nomen-(e)s", "ž./mn.: der / meiner + Nomen (ž. i einer)", "wegen / trotz / während + Genitiv"],
         "body": [
           "Genitiv odgovara na pitanje wessen? (čiji?) i pokazuje kome nešto pripada. Kao i u hrvatskom, genitiv stoji iza imenice koju opisuje: das Auto meines Vaters (auto mog oca), die Farbe der Tür (boja vrata), das Ende des Tages (kraj dana). Pazi samo kad hrvatski koristi posvojni pridjev (očev auto): njemački tada ima genitiv iza imenice, das Auto meines Vaters, a samo vlastito ime stoji ispred, s -s i u pravilu bez apostrofa (Annas Auto); ime na -s, -x ili -z dobiva samo apostrof: Hans' Auto. U govoru se genitiv pripadnosti često zamjenjuje s von + dativ, a u pisanom jeziku genitiv je standard.",
-          "Oblici: u muškom i srednjem rodu član glasi des (eines, meines, keines), a imenica dobiva -s ili -es. Jednosložne imenice i imenice na -s, -ß, -z obično dobivaju -es (des Mannes, des Tages, des Hauses), duže imenice -s (des Vaters, des Lehrers). Imenice koje se sklanjaju kao der Kollege ili der Student (n-deklinacija) dobivaju -n ili -en: des Kollegen, des Studenten. U ženskom rodu i u množini član glasi der (einer, meiner), a imenica se ne mijenja: der Frau, der Pause, der Kinder. Pazi: der u genitivu ženskog roda izgleda jednako kao nominativ muškog roda.",
+          "Oblici: u muškom i srednjem rodu član glasi des (eines, meines, keines), a imenica dobiva -s ili -es. Jednosložne imenice i imenice na -s, -ß, -z obično dobivaju -es (des Mannes, des Tages, des Hauses), duže imenice -s (des Vaters, des Lehrers). Imenice koje se sklanjaju kao der Kollege ili der Student (n-deklinacija) dobivaju -n ili -en: des Kollegen, des Studenten. U ženskom rodu i u množini član glasi der (meiner; u ženskom rodu i einer), a imenica se ne mijenja: der Frau, der Pause, der Kinder. Pazi: der u genitivu ženskog roda izgleda jednako kao nominativ muškog roda.",
           "Prijedlozi wegen (zbog), trotz (unatoč) i während (tijekom) traže genitiv: Wegen des Regens bleiben wir zu Hause. Trotz der Kälte gingen die Kinder schwimmen. Während der Pause trinke ich einen Kaffee. U razgovoru čuješ i wegen dem Regen, ali u pisanom jeziku i na ispitu piši genitiv. Pazi i na razliku: trotz je prijedlog s imenicom, a obwohl je veznik s rečenicom.",
           "U kontrastnom primjeru Das ist das Fahrrad von meinem Bruder pripadnost je izražena prijedlogom von s dativom, kako se najčešće govori u svakodnevnom jeziku. Oba su oblika ispravna, ali ih ne smiješ miješati: von meinem Bruder ili meines Bruders, nikad von meines Bruders."
         ],
@@ -977,7 +977,8 @@
             "focus": "meines Vaters",
             "distractors": ["meinem Vater", "meines Vater", "meiner Vaters"],
             "contrast": false,
-            "kinds": ["similar", "clearly-wrong"]
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
           },
           {
             "id": "b1-genitive-2",
@@ -1031,7 +1032,8 @@
             "focus": "von meinem Bruder",
             "distractors": ["von meines Bruders", "von mein Bruder", "von meinen Bruder"],
             "contrast": true,
-            "kinds": ["similar", "clearly-wrong"]
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
           }
         ],
         "words": ["der", "wegen", "trotz", "während", "von"]

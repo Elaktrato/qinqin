@@ -534,7 +534,7 @@
           "distractors": [
             "Bist",
             "Sind",
-            "Hat"
+            "Seid"
           ]
         },
         {
@@ -588,8 +588,8 @@
       ],
       "body": [
         "Hrvatski nema članove, a rod imenice obično prepoznaješ po nastavku (stol, knjiga, selo). U njemačkom rod pokazuje određeni član ispred imenice: der za muški rod (der Tisch), die za ženski (die Lampe) i das za srednji (das Buch). Određeni član koristiš kad je jasno o čemu je riječ, otprilike kao hrvatski taj, ta, to, samo mnogo češće. Sve njemačke imenice pišu se velikim početnim slovom, čak i usred rečenice.",
-        "Rod njemačke imenice često nije isti kao u hrvatskom: die Stadt (grad), der Kaffee (kava), das Buch (knjiga), die Zeitung (novine), das Auto (auto). Zato imenicu nikad ne učiš samu, nego uvijek s članom: ne Tisch, nego der Tisch. Neki nastavci pomažu: imenice na -ung, -heit, -keit i -ion su ženskog roda (die Zeitung), imenice na -chen i -lein srednjeg (das Brötchen), a dani i mjeseci muškog (der Montag, der Mai). Kad imenicu zamijeniš zamjenicom, biraš je prema njemačkom rodu: der Tisch je er, die Lampe je sie, das Buch je es.",
-        "U kontrastnom primjeru vidiš das Mädchen (djevojčica). Iako je riječ o ženskoj osobi, imenica je srednjeg roda jer završava na -chen, a taj nastavak uvijek traži das. Hrvatima je ovdje prirodno reći die, ali gramatički rod tu ne ovisi o spolu osobe, nego o nastavku riječi."
+        "Rod njemačke imenice često nije isti kao u hrvatskom: die Stadt (grad), der Kaffee (kava), das Buch (knjiga), die Zeitung (novine), das Auto (auto). Zato imenicu nikad ne učiš samu, nego uvijek s članom: ne Tisch, nego der Tisch. Neki nastavci pomažu: imenice na -ung, -heit, -keit i -ion su ženskog roda (die Zeitung), umanjenice na -chen i -lein srednjeg (das Brötchen; der Kuchen nije umanjenica, pa je muškog roda), a dani i mjeseci muškog (der Montag, der Mai). Kad imenicu zamijeniš zamjenicom, biraš je prema njemačkom rodu: der Tisch je er, die Lampe je sie, das Buch je es.",
+        "U kontrastnom primjeru vidiš das Mädchen (djevojčica). Iako je riječ o ženskoj osobi, imenica je srednjeg roda jer završava na umanjenički nastavak -chen, a taj nastavak uvijek traži das. Hrvatima je ovdje prirodno reći die, ali gramatički rod tu ne ovisi o spolu osobe, nego o nastavku riječi."
       ],
       "examples": [
         {
@@ -2637,7 +2637,7 @@
       ],
       "body": [
         "Većinu glagola u razgovoru stavljaš u perfekt, ali sein i haben su iznimka: za njih se i u govoru najčešće koristi preterit (Präteritum). Ich war gestern krank zvuči prirodnije od Ich bin gestern krank gewesen, a Wir hatten keine Zeit prirodnije od Wir haben keine Zeit gehabt. Perfekt tih glagola postoji i nije pogrešan, ali je rjeđi.",
-        "Oblici su: ich war, du warst, er, sie, es war, wir waren, ihr wart, sie i Sie waren. Ich hatte, du hattest, er, sie, es hatte, wir hatten, ihr hattet, sie i Sie hatten. Pazi: ich i er imaju isti oblik, bez nastavka (ich war, er war, ich hatte, er hatte). Ne miješaj ihr wart s ihr wartet: wartet je oblik glagola warten (čekati).",
+        "Oblici su: ich war, du warst, er, sie, es war, wir waren, ihr wart, sie i Sie waren. Ich hatte, du hattest, er, sie, es hatte, wir hatten, ihr hattet, sie i Sie hatten. Pazi: ich i er imaju isti oblik (ich war, er war, ich hatte, er hatte); za razliku od prezenta, er nema nastavak -t. Ne miješaj ihr wart s ihr wartet: wartet je oblik glagola warten (čekati).",
         "Preterit je jedan glagol na drugom mjestu, bez participa na kraju: Wo warst du am Wochenende? U kontrastnom primjeru vidiš prezent uz riječ morgen: Morgen habe ich keine Zeit. Za sadašnjost i budućnost ostaje prezent (bin, habe), a war i hatte koristiš samo za prošlost, često uz gestern, letztes Jahr ili am Wochenende."
       ],
       "examples": [
@@ -3018,7 +3018,7 @@
       "summary": "Njemački ima tri sie: sie (ona) s glagolom na -t, sie (oni) i Sie (Vi, persiranje) s glagolom na -en. Glagol i veliko slovo pomažu ti da ih razlikuješ.",
       "pattern": [
         "sie (ona) + Verb -t: sie wohnt, sie hat, sie ist",
-        "sie (oni) + Verb -en: sie wohnen, sie haben, sie sind",
+        "sie (oni) + Verb -en: sie wohnen, sie haben (ali: sie sind)",
         "Sie (Vi) + Verb -en: Sie wohnen, Haben Sie ...?"
       ],
       "body": [
@@ -3487,7 +3487,7 @@
         "zu dem = zum · zu der = zur · bei dem = beim · von dem = vom"
       ],
       "body": [
-        "Osam čestih prijedloga uvijek traži dativ: aus (iz), bei (kod), mit (s, sa), nach (nakon; u + grad ili zemlja), seit (od, otkad), von (od), zu (k, do) i gegenüber (nasuprot). Dativ ostaje i kad se govori o kretanju: Ich gehe zum Arzt (idem liječniku), Ich komme aus der Schweiz. To je važno jer hrvatski kod kretanja često koristi akuzativ (idem u školu), a njemački kod ovih prijedloga ne mijenja padež.",
+        "Osam čestih prijedloga uvijek traži dativ: aus (iz), bei (kod), mit (s, sa), nach (nakon; u + grad ili većinu zemalja), seit (od, otkad), von (od), zu (k, do) i gegenüber (nasuprot). Dativ ostaje i kad se govori o kretanju: Ich gehe zum Arzt (idem liječniku), Ich komme aus der Schweiz. To je važno jer hrvatski kod kretanja često koristi akuzativ (idem u školu), a njemački kod ovih prijedloga ne mijenja padež.",
         "Neki se prijedlozi spajaju s članom: zu dem postaje zum, zu der postaje zur, bei dem postaje beim, von dem postaje vom. Ich gehe zum Arzt, Sie fährt zur Arbeit. Seit izražava vrijeme koje je počelo u prošlosti i još traje, pa uz njega ide prezent: Seit einem Jahr lerne ich Deutsch (Već godinu dana učim njemački). Gegenüber može stajati i iza imenice, a uz zamjenicu uvijek stoji iza nje: mir gegenüber.",
         "Tipična pogreška hrvatskog govornika: hrvatski ovdje koristi instrumental (vozim se tramvajem, idem s prijateljima), pa se lako zaboravi da u njemačkom član uz mit mora biti u dativu: mit der Straßenbahn, mit dem Bus, mit meinen Freunden. U kontrastnom primjeru stoji ohne, prijedlog s akuzativom: ohne meinen Freund. Usporedi mit meinem Freund (dativ) i ohne meinen Freund (akuzativ)."
       ],
@@ -3588,7 +3588,7 @@
       ],
       "body": [
         "Prijedlozi in, an, auf, unter, über, vor, hinter, neben i zwischen nazivaju se prijedlozi s dva padeža (Wechselpräpositionen). Kad nešto miruje na nekom mjestu i pitaš wo? (gdje?), dolazi dativ: Das Buch liegt auf dem Tisch. Kad se nešto kreće prema nekom mjestu i pitaš wohin? (kamo?), dolazi akuzativ: Ich lege das Buch auf den Tisch.",
-        "Ovo hrvatskom govorniku nije strano: i hrvatski razlikuje u školi (lokativ, gdje?) i u školu (akuzativ, kamo?), na stolu i na stol. Kod in, an i auf njemački dativ odgovara hrvatskom lokativu, a akuzativ akuzativu. Kod ostalih prijedloga hrvatski koristi i druge padeže (pod stolom, iza kuće, između nas), ali u njemačkom pravilo ostaje isto: wo? traži dativ, wohin? akuzativ (unter dem Tisch, unter den Tisch). Spajanja s članom: in dem postaje im, in das postaje ins, an dem postaje am, an das postaje ans. Zato je Wir gehen ins Kino (kamo?), ali Wir sind im Kino (gdje?).",
+        "Ovo hrvatskom govorniku nije strano: i hrvatski razlikuje u školi (lokativ, gdje?) i u školu (akuzativ, kamo?), na stolu i na stol. Kod in, an i auf njemački dativ često odgovara hrvatskom lokativu, a akuzativ akuzativu. Kod ostalih prijedloga hrvatski koristi i druge padeže (pod stolom, iza kuće, između nas), ali u njemačkom pravilo ostaje isto: wo? traži dativ, wohin? akuzativ (unter dem Tisch, unter den Tisch). Spajanja s članom: in dem postaje im, in das postaje ins, an dem postaje am, an das postaje ans. Zato je Wir gehen ins Kino (kamo?), ali Wir sind im Kino (gdje?).",
         "U kontrastnom primjeru Wir fahren morgen zur Oma stoji prijedlog zu, koji uvijek traži dativ, iako se radi o kretanju (kamo?). Pravilo wo i wohin vrijedi samo za devet prijedloga ove lekcije. Prijedlozi zu, nach i aus ostaju uz dativ, a für, durch i um uz akuzativ, bez obzira na pitanje."
       ],
       "examples": [
@@ -3791,7 +3791,7 @@
       "id": "a2-reflexive",
       "level": "a2",
       "title": "Povratni glagoli: ich freue mich, du interessierst dich",
-      "summary": "Povratni glagoli imaju povratnu zamjenicu koja se mijenja po osobi: mich, dich, sich, uns, euch, sich. Hrvatski ima samo se, a njemački mijenja zamjenicu.",
+      "summary": "Povratni glagoli imaju povratnu zamjenicu koja se mijenja po osobi: mich, dich, sich, uns, euch, sich. Hrvatski za sve osobe ima isti se, a njemački mijenja zamjenicu.",
       "pattern": [
         "ich freue mich · du freust dich · er/sie/es freut sich",
         "wir freuen uns · ihr freut euch · sie/Sie freuen sich"
@@ -7071,12 +7071,12 @@
       "summary": "Genitiv izražava pripadnost (das Auto meines Vaters) i dolazi nakon prijedloga wegen, trotz i während. Muški i srednji rod: des / eines + imenica na -s ili -es; ženski rod i množina: der.",
       "pattern": [
         "m./s.: des / eines / meines + Nomen-(e)s",
-        "ž./mn.: der / einer / meiner + Nomen",
+        "ž./mn.: der / meiner + Nomen (ž. i einer)",
         "wegen / trotz / während + Genitiv"
       ],
       "body": [
         "Genitiv odgovara na pitanje wessen? (čiji?) i pokazuje kome nešto pripada. Kao i u hrvatskom, genitiv stoji iza imenice koju opisuje: das Auto meines Vaters (auto mog oca), die Farbe der Tür (boja vrata), das Ende des Tages (kraj dana). Pazi samo kad hrvatski koristi posvojni pridjev (očev auto): njemački tada ima genitiv iza imenice, das Auto meines Vaters, a samo vlastito ime stoji ispred, s -s i u pravilu bez apostrofa (Annas Auto); ime na -s, -x ili -z dobiva samo apostrof: Hans' Auto. U govoru se genitiv pripadnosti često zamjenjuje s von + dativ, a u pisanom jeziku genitiv je standard.",
-        "Oblici: u muškom i srednjem rodu član glasi des (eines, meines, keines), a imenica dobiva -s ili -es. Jednosložne imenice i imenice na -s, -ß, -z obično dobivaju -es (des Mannes, des Tages, des Hauses), duže imenice -s (des Vaters, des Lehrers). Imenice koje se sklanjaju kao der Kollege ili der Student (n-deklinacija) dobivaju -n ili -en: des Kollegen, des Studenten. U ženskom rodu i u množini član glasi der (einer, meiner), a imenica se ne mijenja: der Frau, der Pause, der Kinder. Pazi: der u genitivu ženskog roda izgleda jednako kao nominativ muškog roda.",
+        "Oblici: u muškom i srednjem rodu član glasi des (eines, meines, keines), a imenica dobiva -s ili -es. Jednosložne imenice i imenice na -s, -ß, -z obično dobivaju -es (des Mannes, des Tages, des Hauses), duže imenice -s (des Vaters, des Lehrers). Imenice koje se sklanjaju kao der Kollege ili der Student (n-deklinacija) dobivaju -n ili -en: des Kollegen, des Studenten. U ženskom rodu i u množini član glasi der (meiner; u ženskom rodu i einer), a imenica se ne mijenja: der Frau, der Pause, der Kinder. Pazi: der u genitivu ženskog roda izgleda jednako kao nominativ muškog roda.",
         "Prijedlozi wegen (zbog), trotz (unatoč) i während (tijekom) traže genitiv: Wegen des Regens bleiben wir zu Hause. Trotz der Kälte gingen die Kinder schwimmen. Während der Pause trinke ich einen Kaffee. U razgovoru čuješ i wegen dem Regen, ali u pisanom jeziku i na ispitu piši genitiv. Pazi i na razliku: trotz je prijedlog s imenicom, a obwohl je veznik s rečenicom.",
         "U kontrastnom primjeru Das ist das Fahrrad von meinem Bruder pripadnost je izražena prijedlogom von s dativom, kako se najčešće govori u svakodnevnom jeziku. Oba su oblika ispravna, ali ih ne smiješ miješati: von meinem Bruder ili meines Bruders, nikad von meines Bruders."
       ],
@@ -7090,7 +7090,8 @@
             "meinem Vater",
             "meines Vater",
             "meiner Vaters"
-          ]
+          ],
+          "noOrder": true
         },
         {
           "id": "b1-genitive-2",
@@ -7156,7 +7157,8 @@
             "von meines Bruders",
             "von mein Bruder",
             "von meinen Bruder"
-          ]
+          ],
+          "noOrder": true
         }
       ],
       "words": [
@@ -7205,7 +7207,8 @@
             "hättest",
             "warst",
             "würdest"
-          ]
+          ],
+          "noOrder": true
         },
         {
           "id": "b1-konjunktiv-past-3",
@@ -7285,7 +7288,8 @@
             "habe",
             "hatte",
             "wäre"
-          ]
+          ],
+          "noOrder": true
         },
         {
           "id": "b1-irreal-condition-2",
@@ -8777,7 +8781,7 @@
       ],
       "body": [
         "U pisanom njemačkom, osobito u novinama i stručnim tekstovima, ispred imenice može stajati cijela skupina riječi koja tu imenicu opisuje: der seit Jahren geplante Bau. To je prošireni participski atribut (erweitertes Partizipialattribut). Između člana i imenice stoje dodaci, a na kraju, neposredno ispred imenice, particip s pridjevskim nastavkom.",
-        "Takvu skupinu najlakše razumiješ ako je pretvoriš u odnosnu rečenicu: der seit Jahren geplante Bau znači der Bau, der seit Jahren geplant ist. Particip II obično daje pasivno značenje (die von der Regierung beschlossenen Maßnahmen, mjere koje je donijela vlada), a particip I aktivno (der seit einer Stunde wartende Kunde, kupac koji čeka već sat vremena). Kod čitanja pomaže pravilo: kad iza člana ne slijedi odmah imenica, potraži particip i imenicu dalje u rečenici i najprije spoji njih s članom.",
+        "Takvu skupinu najlakše razumiješ ako je pretvoriš u odnosnu rečenicu: der seit Jahren geplante Bau znači der Bau, der seit Jahren geplant ist. Particip II obično daje pasivno značenje (die von der Regierung beschlossenen Maßnahmen, mjere koje je donijela vlada), a particip I aktivno (der seit einer Stunde wartende Kunde, kupac koji čeka već sat vremena). Kod čitanja pomaže pravilo: kad iza člana umjesto pridjeva ili imenice slijede druge riječi (seit Jahren, von der Regierung), potraži particip i imenicu dalje u rečenici i najprije spoji njih s članom.",
         "Hrvatski ima sličnu konstrukciju (godinama planirana gradnja), ali rijetko tako dugu, pa se njemački atribut obično prevodi odnosnom rečenicom. Pazi na nastavak participa: on ovisi o članu, padežu i broju, točno kao kod pridjeva: der geplante Bau, mit dem wartenden Kunden, die beschlossenen Maßnahmen.",
         "U kontrastnom primjeru isti sadržaj izražen je odnosnom rečenicom: Der Bau, der seit Jahren geplant ist, beginnt im Mai. U odnosnoj rečenici particip stoji uz glagol sein kao dio predikata i nema nastavka. U govoru je odnosna rečenica mnogo češća, a prošireni atribut tipičan je za pisani jezik."
       ],
@@ -8863,7 +8867,7 @@
       ],
       "body": [
         "U službenom i pisanom jeziku Nijemci često umjesto zavisne rečenice koriste imenicu s prijedlogom. To je nominalni stil (Nominalstil): Als wir ankamen, war es dunkel postaje Bei der Ankunft war es dunkel. Rečenica je kraća, ali gušća, pa je tipična za vijesti, službena pisma i stručne tekstove.",
-        "Imenice od glagola grade se na nekoliko načina. Infinitiv kao imenica uvijek je srednjeg roda i piše se velikim slovom: das Essen, das Lesen. Nastavak -ung daje imenice ženskog roda: erhöhen, die Erhöhung; entscheiden, die Entscheidung. Neke imenice imaju promijenjenu osnovu i treba ih naučiti napamet: ankommen, die Ankunft; abfahren, die Abfahrt; beginnen, der Beginn. Subjekt ili objekt glagola obično prelazi u genitiv: der Zug kommt an postaje die Ankunft des Zuges.",
+        "Imenice od glagola grade se na nekoliko načina. Infinitiv kao imenica uvijek je srednjeg roda i piše se velikim slovom: das Essen, das Lesen. Nastavak -ung daje imenice ženskog roda: erhöhen, die Erhöhung; entscheiden, die Entscheidung. Druge imenice nastaju na druge načine i treba ih naučiti napamet: ankommen, die Ankunft; abfahren, die Abfahrt; beginnen, der Beginn. Subjekt ili objekt glagola obično prelazi u genitiv: der Zug kommt an postaje die Ankunft des Zuges.",
         "Veznici se zamjenjuju prijedlozima: als i wenn postaju bei, nachdem postaje nach, bevor postaje vor, während ostaje während, ali s genitivom, a weil postaje wegen. Pazi na padež koji traži prijedlog: nach dem Essen (dativ), während des Studiums (genitiv; während dem Studium čuje se u govoru, ali nije standard). Hrvatski također poznaje ovakav stil (po dolasku, nakon jela, tijekom studija), pa ti logika neće biti strana.",
         "U kontrastnom primjeru Als wir ankamen, war es schon dunkel vidiš glagolski stil sa zavisnom rečenicom. Als je veznik i traži glagol na kraju rečenice, a bei je prijedlog iza kojeg dolazi samo imenica. Ne miješaj ih: nije moguće ni als der Ankunft ni bei wir ankamen."
       ],
@@ -9599,7 +9603,8 @@
           "distractors": [
             "denn",
             "etwa"
-          ]
+          ],
+          "noOrder": true
         },
         {
           "id": "b2-modal-particles-5",
@@ -9856,7 +9861,7 @@
         "bez drugog glagola: Das habe ich nicht gewollt."
       ],
       "body": [
-        "Kad modalni glagol (können, müssen, dürfen, wollen, sollen) u perfektu stoji uz drugi glagol, njemački ne upotrebljava particip II gekonnt ili gemusst, nego infinitiv modalnog glagola. Tako nastaje dvostruki infinitiv (Ersatzinfinitiv): Ich habe gestern lange arbeiten müssen (Jučer sam morao dugo raditi). Pomoćni glagol je uvijek haben, čak i kad glavni glagol inače gradi perfekt sa sein: Wir haben nicht kommen können. Isto vrijedi za lassen, a često i za sehen i hören: Ich habe dich warten lassen. Uz lassen se ponekad čuje i particip gelassen, ali je infinitiv uobičajeniji.",
+        "Kad modalni glagol (können, müssen, dürfen, wollen, sollen) u perfektu stoji uz drugi glagol, njemački ne upotrebljava particip II gekonnt ili gemusst, nego infinitiv modalnog glagola. Tako nastaje dvostruki infinitiv (Ersatzinfinitiv): Ich habe gestern lange arbeiten müssen (Jučer sam morao dugo raditi). Pomoćni glagol je uvijek haben, čak i kad glavni glagol inače gradi perfekt sa sein: Wir haben nicht kommen können. Isto vrijedi za lassen, a često i za sehen i hören: Ich habe dich warten lassen. Uz lassen se ponekad čuje i particip gelassen, ali je infinitiv standardni oblik.",
         "U govoru se za prošlost s modalnim glagolima češće upotrebljava preterit (ich musste arbeiten, wir konnten nicht kommen), jer je kraći. Perfekt s dvostrukim infinitivom ipak ćeš često čuti i pročitati. Hrvatski govornici griješe jer u hrvatskom perfektu uvijek stoji glagolski pridjev (morao sam), pa po analogiji grade habe arbeiten gemusst, što je pogrešno.",
         "U zavisnoj rečenici pomoćni glagol ne ide na sam kraj, kako bi se očekivalo po općem pravilu, nego ispred oba infinitiva: ..., dass er gestern nicht hat kommen können. Redoslijed je dakle pomoćni glagol + glavni glagol + modalni glagol. Isto vrijedi za lassen: Es tut mir leid, dass ich dich habe warten lassen. Redoslijed kommen können hat u standardnom se jeziku smatra pogreškom.",
         "U kontrastnom primjeru modalni glagol stoji sam, bez drugog infinitiva: Das habe ich nicht gewollt. Tada se upotrebljava pravi particip II: gewollt, gekonnt, gemusst, gedurft. Pravilo je jednostavno: ima li u rečenici još jedan infinitiv, modalni glagol stoji u infinitivu; nema li ga, stoji u participu."
@@ -10147,7 +10152,7 @@
         "abgeben → abzugeben, anrufen → anzurufen"
       ],
       "body": [
-        "Haben + zu + infinitiv izražava obvezu i znači otprilike isto što i müssen: Du hast das bis morgen zu erledigen (Moraš to obaviti do sutra). Zvuči strože i službenije od müssen i često se čuje u uputama, pravilima i naredbama. Subjekt je osoba koja nešto mora učiniti, pa je značenje aktivno. U niječnom obliku izriče da netko nešto ne smije ili na to nema pravo: Du hast hier nichts zu sagen. Ich habe noch viel zu tun je čvrst, svakodnevni izraz: imam još puno posla.",
+        "Haben + zu + infinitiv izražava obvezu i znači otprilike isto što i müssen: Du hast das bis morgen zu erledigen (Moraš to obaviti do sutra). Zvuči strože i službenije od müssen i često se čuje u uputama, pravilima i naredbama. Subjekt je osoba koja nešto mora učiniti, pa je značenje aktivno. U niječnom obliku često izriče da netko nešto ne smije ili na to nema pravo: Du hast hier nichts zu sagen. Ich habe noch viel zu tun je čvrst, svakodnevni izraz: imam još puno posla.",
         "Sein + zu + infinitiv ima pasivno značenje i odgovara pasivu s modalnim glagolom müssen ili können, što poznaješ iz lekcije o zamjenama za pasiv. Die Formulare sind bis Freitag abzugeben znači Die Formulare müssen bis Freitag abgegeben werden. Das ist nicht zu ändern znači Das kann nicht geändert werden (To se ne može promijeniti). Je li riječ o mogućnosti ili obvezi, vidi se iz konteksta. Kod razdvojnih glagola zu stoji između prefiksa i glagola: abzugeben, anzurufen.",
         "Hrvatski govornici griješe na dva mjesta. Prvo, miješaju haben i sein: osoba koja nešto mora učiniti dobiva haben, a stvar s kojom se nešto mora ili može učiniti dobiva sein. Drugo, ispuštaju zu jer hrvatski infinitiv nema takvu česticu; bez zu rečenica je ovdje pogrešna.",
         "U kontrastnom primjeru stoji obični modalni glagol: Du musst das bis morgen erledigen. Uz müssen, können i ostale modalne glagole infinitiv dolazi bez zu, dok ga haben i sein u ovoj konstrukciji uvijek traže. Usporedi Du musst das erledigen i Du hast das zu erledigen: značenje je slično, ali samo druga rečenica ima zu."

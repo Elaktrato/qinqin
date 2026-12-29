@@ -542,7 +542,7 @@
       ],
       "body": [
         "Im Deutschen werden b, d, g, w und s am Wortende stimmlos: Du schreibst Hund und Tag, sprichst aber Hunt und Tak. Das nennt man Auslautverhärtung, und du machst es ganz automatisch. Im Englischen gibt es diese Regel nicht. Dort unterscheiden sich viele Wörter nur durch den letzten Laut: dog (Hund) /dɒɡ/ und dock (Hafenbecken) /dɒk/, bad (schlecht) /bæd/ und bat (Fledermaus, Schläger) /bæt/, eyes (Augen) /aɪz/ und ice (Eis) /aɪs/, prize (Preis, Gewinn) /pɹaɪz/ und price (Preis, Kosten) /pɹaɪs/, leave (gehen, verlassen) /liːv/ und leaf (Blatt) /liːf/. Sagst du am Ende t statt d oder s statt z, hört dein Gegenüber das andere Wort.",
-        "Der wichtigste Hinweis für das Ohr ist dabei gar nicht der Konsonant selbst, sondern der Vokal davor: Vor einem stimmhaften Laut ist er deutlich länger. Das a in bad dauert länger als das in bat, das ai in eyes länger als das in ice. Dazu ist der Endkonsonant weich und stimmhaft, aber nicht übertrieben: Du musst kein Schwa anhängen, also nicht doggə sagen. Übe so: Sprich den Vokal ruhig und lang, lass die Stimme bis zum Ende an und schließe weich mit b, d, g, v oder z. Vergleiche dann mit dem kurzen, harten Paarwort.",
+        "Der wichtigste Hinweis für das Ohr ist dabei gar nicht der Konsonant selbst, sondern der Vokal davor: Vor einem stimmhaften Laut ist er deutlich länger. Das a in bad dauert länger als das in bat, das ai in eyes länger als das in ice. Dazu ist der Endkonsonant weich und stimmhaft, aber nicht übertrieben: Häng kein Schwa an, sag also nicht doggə. Übe so: Sprich den Vokal ruhig und lang, lass die Stimme bis zum Ende an und schließe weich mit b, d, g, v oder z. Vergleiche dann mit dem kurzen, harten Paarwort.",
         "Auch of (von) /ɒv/ gehört hierher: Mit verhärtetem Ende wird daraus off (aus, weg) /ɒf/, also ein anderes Wort. Ebenso endet die Mehrzahl oft auf /z/, wie in bags (Taschen) /bæɡz/ und eyes; dazu mehr in der Lektion über die Endungen -s und -ed. Weil du im Deutschen an jedem Wortende verhärtest, achte auf jedes Wortende, besonders auf das letzte Wort im Satz."
       ],
       "examples": [
@@ -1385,7 +1385,7 @@
             "cityes",
             "city"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a1-plurals-4",
@@ -1623,7 +1623,7 @@
             "me",
             "mine's"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a1-possessives-5",
@@ -1965,7 +1965,7 @@
             "I've got",
             "I got"
           ],
-          "noOrder": false
+          "noOrder": true
         },
         {
           "id": "a1-have-got-4",
@@ -3014,7 +3014,7 @@
         "Im Deutschen ändert sich das Adjektiv je nach Geschlecht, Zahl und Fall: ein großes Haus, ein großer Hund, große Häuser, in einem großen Haus. Im Englischen bleibt es immer gleich: a big house (ein großes Haus), a big dog (ein großer Hund), big houses (große Häuser), in a big house (in einem großen Haus). Es gibt keine Endungen wie -e, -er, -es oder -en, und auch im Plural bekommt das Adjektiv kein -s: new shoes (neue Schuhe), nicht news shoes. Das ist eine echte Erleichterung; du musst nur daran denken, keine Endungen aus dem Deutschen mitzunehmen.",
         "Das Adjektiv steht entweder direkt vor dem Nomen, an old car (ein altes Auto), oder nach einer Form von be: The car is old (das Auto ist alt). Hinter das Nomen stellst du es nicht; a car old ist falsch. Mehrere Adjektive stehen nebeneinander vor dem Nomen: She's got long dark hair (sie hat lange dunkle Haare). Beachte dabei, dass hair (Haar, Haare) im Englischen ein Singular ist.",
         "Mit very (sehr) und really (wirklich, echt) verstärkst du ein Adjektiv: a very good film (ein sehr guter Film), It's really cold today (heute ist es echt kalt). Really klingt etwas lockerer als very. Much (viel) passt hier nicht; much good oder much cold sind falsch.",
-        "Ein Adjektiv steht im Englischen nicht allein anstelle eines Nomens. Wo du auf Deutsch sagst ich nehme das rote, brauchst du im Englischen das Wort one (eins, eines): I'll take the red one, I prefer the red one (ich nehme lieber das rote). Mehr zu one lernst du in einer späteren Lektion."
+        "Ein Adjektiv steht im Englischen nicht allein anstelle eines Nomens. Wo du auf Deutsch sagst ich nehme das rote, brauchst du im Englischen das Wort one (eins, eines): I'll take the red one, I prefer the red one (das rote gefällt mir besser). Mehr zu one lernst du in einer späteren Lektion."
       ],
       "examples": [
         {
@@ -3104,7 +3104,7 @@
         {
           "id": "a1-adjectives-8",
           "text": "I don't like the blue shirt. I prefer the red one.",
-          "translation": "Das blaue Hemd gefällt mir nicht. Ich nehme lieber das rote.",
+          "translation": "Das blaue Hemd gefällt mir nicht. Das rote gefällt mir besser.",
           "focus": "one",
           "distractors": [
             "this",
@@ -3137,7 +3137,7 @@
         "In (in) verwendest du für etwas, das sich innerhalb von etwas befindet: in the box (in der Schachtel), in the kitchen (in der Küche), in London, in Germany, in the car (im Auto). On (auf, an) steht für eine Fläche, auch für eine senkrechte: on the table (auf dem Tisch), on the floor (auf dem Boden), on the wall (an der Wand). Achtung: Das deutsche an der Wand heißt on the wall, nicht at the wall. Bei Bus, Zug und Flugzeug sagt man ebenfalls on: on the bus (im Bus), on the train (im Zug), on the plane (im Flugzeug). Im Auto und im Taxi bleibt es bei in: in the car, in a taxi. Deutschsprachige sagen hier gern in the bus; richtig ist on the bus.",
         "At (an, bei, in) steht für einen Punkt oder für einen Ort, an dem man etwas tut: at the door (an der Tür), at the bus stop (an der Bushaltestelle), at a party (auf einer Party). Ohne Artikel stehen at home (zu Hause), at work (bei der Arbeit, auf der Arbeit) und at school (in der Schule): She's at work (sie ist auf der Arbeit). In home, at the work oder on work sind falsch.",
         "Weitere Präpositionen des Ortes: under (unter), next to (neben), between (zwischen), behind (hinter), in front of (vor), opposite (gegenüber) und near (in der Nähe von). Das deutsche vor heißt beim Ort in front of, nicht before: Let's meet in front of the station (treffen wir uns vor dem Bahnhof). Nach opposite und near steht kein of: The bank is opposite the post office (die Bank ist gegenüber der Post), We live near York (wir wohnen in der Nähe von York). Next to braucht dagegen immer to: next to the window (neben dem Fenster).",
-        "Im britischen Englisch stehen einige Ausdrücke ohne the: in hospital (im Krankenhaus, als Patient), in bed (im Bett), at school, at work, at home. My grandmother is in hospital heißt also, dass deine Großmutter dort Patientin ist. Im amerikanischen Englisch sagt man in the hospital."
+        "Einige feste Ausdrücke stehen ohne the: in bed (im Bett), at school, at work, at home und im britischen Englisch auch in hospital (im Krankenhaus, als Patient). My grandmother is in hospital heißt also, dass deine Großmutter dort Patientin ist. Im amerikanischen Englisch sagt man in the hospital."
       ],
       "examples": [
         {
@@ -4736,7 +4736,7 @@
           "translation": "Hast du schon einmal einen berühmten Menschen getroffen?",
           "focus": "Have",
           "distractors": [
-            "Did",
+            "Do",
             "Are",
             "Has"
           ],
@@ -5336,7 +5336,7 @@
       "id": "a2-comparatives",
       "level": "a2",
       "title": "Vergleichen: bigger, more expensive, as ... as",
-      "summary": "Kurze Adjektive bekommen -er (bigger, nicer, happier), lange stehen mit more (more expensive). Unregelmäßig sind better, worse, further/farther. Nach dem Vergleich steht than (taller than me, than I am); gleich ist as ... as, nicht gleich not as ... as.",
+      "summary": "Kurze Adjektive bekommen -er (bigger, nicer, happier), lange stehen mit more (more expensive). Unregelmäßig sind better, worse, further/farther. Nach dem Vergleich steht than (taller than me, than I am); Gleichheit drückt as ... as aus, Ungleichheit not as ... as.",
       "pattern": [
         "kurz: tall, taller; big, bigger; nice, nicer; happy, happier. lang: more expensive",
         "good, better; bad, worse; far, further / farther. much / a bit + Komparativ",
@@ -8727,7 +8727,7 @@
       "body": [
         "Im Passiv steckt die Zeitform immer in be, dahinter folgt das Partizip Perfekt. So bekommst du jede Zeit: present perfect has/have been + Partizip (Our house has been sold, unser Haus ist verkauft worden), present continuous am/is/are being + Partizip (My car is being repaired, mein Auto wird gerade repariert), Zukunft will be + Partizip (The work will be finished by Friday, die Arbeit wird bis Freitag fertig sein). Nach Modalverben steht be in der Grundform: must be signed (muss unterschrieben werden), can be seen (kann gesehen werden, ist zu sehen), should be done (sollte gemacht werden). Achte auf die feinen Formen: is being repaired mit being, has been sold mit been; is been repaired oder has being sold gibt es nicht.",
         "Verben mit zwei Objekten wie give (geben), send (schicken), offer (anbieten), show (zeigen) und tell (sagen, erzählen) haben im Englischen eine Besonderheit: Meist wird die Person zum Subjekt des Passivsatzes. Aus They gave me a prize wird I was given a prize (mir wurde ein Preis verliehen, ich bekam einen Preis). Im deutschen werden-Passiv geht das nicht, dort bleibt es bei mir wurde (ähnlich geht es nur mit bekommen: ich bekam einen Preis verliehen); im Englischen ist I was given... ganz normal, ebenso She was offered the job (ihr wurde die Stelle angeboten). A prize was given to me ist möglich, klingt aber förmlicher.",
-        "Im gesprochenen Englisch hörst du statt be oft get, vor allem bei Unerwartetem oder Unangenehmem: My bike got stolen (mein Fahrrad ist geklaut worden), He got hurt (er hat sich verletzt). In geschriebenen Texten nimmst du lieber be. Und eine Form, die deutsche Lernende oft falsch machen: über deine eigene Geburt oder die eines Menschen sprichst du im Englischen mit dem Passiv in der Vergangenheit, I was born in 1990 (ich bin 1990 geboren). Das deutsche ich bin geboren verführt zu I am born, aber das ist falsch; die Geburt ist ein vergangenes Ereignis. Also auch Where were you born? (wo bist du geboren?)."
+        "Im gesprochenen Englisch hörst du statt be oft get, vor allem bei Unerwartetem oder Unangenehmem: My bike got stolen (mein Fahrrad ist geklaut worden), He got hurt (er hat sich verletzt). In geschriebenen Texten nimmst du lieber be. Und eine Form, die deutsche Lernende oft falsch machen: über deine eigene Geburt oder die eines anderen Menschen sprichst du im Englischen mit dem Passiv in der Vergangenheit, I was born in 1990 (ich bin 1990 geboren). Das deutsche ich bin geboren verführt zu I am born, aber das ist falsch; die Geburt ist ein vergangenes Ereignis. Also auch Where were you born? (wo bist du geboren?)."
       ],
       "examples": [
         {
@@ -9321,7 +9321,7 @@
       "body": [
         "Wenn du einem Satz zustimmen und sagen willst, dass er auch auf dich oder jemand anderen zutrifft, sagst du im Deutschen einfach ich auch. Im Englischen baust du dafür eine kleine Umkehrung: so + Hilfsverb + Subjekt. I'm really tired. – So am I (Ich bin total müde. – Ich auch). We were at the concert last night. – So was I. Steht im ersten Satz kein Hilfsverb, nimmst du do, does oder did: I love Italian food. – So do I (Ich liebe italienisches Essen. – Ich auch). My parents live in the country. – So does my sister (Meine Eltern wohnen auf dem Land. – Meine Schwester auch). Das Hilfsverb muss also zum ersten Satz passen und zum neuen Subjekt: So does my sister, aber So do I. Die Wortstellung ist umgekehrt, das Subjekt steht am Ende: So am I, nicht So I am (das bedeutet etwas anderes, nämlich überrascht: Stimmt ja, tatsächlich).",
         "Für ich auch nicht nimmst du neither (sprich ˈnaɪðə oder ˈniːðə) oder etwas förmlicher nor, wieder mit Hilfsverb und Subjekt: I haven't seen that film. – Neither have I (Ich habe den Film nicht gesehen. – Ich auch nicht). She can't drive, and neither can her sister. Das Verb danach ist bejaht, denn neither enthält die Verneinung schon; Neither haven't I ist doppelt verneint und falsch. Ein häufiger Fehler ist So have I nach einem verneinten Satz; das passt nur nach einem bejahten.",
-        "In der gesprochenen Sprache hörst du oft die kurzen Formen Me too (ich auch) und Me neither (ich auch nicht): I don't like coffee. – Me neither. Me too nach einem verneinten Satz ist falsch, ebenso Me also. Im amerikanischen Englisch hört man umgangssprachlich auch Me either. Wenn du nicht zustimmst, widersprichst du mit Subjekt + Hilfsverb, meist mit Oh davor und betontem Hilfsverb: I'm not hungry. – Oh, I am (Ich habe keinen Hunger. – Ich schon). I love horror films. – Oh, I don't. Am Satzende darf das Hilfsverb nicht verkürzt werden: Oh, I am, nie Oh, I'm."
+        "In der gesprochenen Sprache hörst du oft die kurzen Formen Me too (ich auch) und Me neither (ich auch nicht): I don't like coffee. – Me neither. Me too nach einem verneinten Satz ist falsch, und Me also sagt man als Antwort nie. Im amerikanischen Englisch hört man umgangssprachlich auch Me either. Wenn du nicht zustimmst, widersprichst du mit Subjekt + Hilfsverb, meist mit Oh davor und betontem Hilfsverb: I'm not hungry. – Oh, I am (Ich habe keinen Hunger. – Ich schon). I love horror films. – Oh, I don't. Am Satzende darf das Hilfsverb nicht verkürzt werden: Oh, I am, nie Oh, I'm."
       ],
       "examples": [
         {
@@ -12190,7 +12190,7 @@
       ],
       "body": [
         "Wenn du etwas über eine ganze Art oder Gattung sagst, nimmst du im Englischen meist den Plural ohne Artikel: Tigers are beautiful animals (Tiger sind schöne Tiere). Förmlicher, etwa in Sachtexten, steht the + Singular für die ganze Art: The tiger is in danger of extinction (der Tiger ist vom Aussterben bedroht). Ebenso bei Erfindungen und Musikinstrumenten: Who invented the telephone? (wer hat das Telefon erfunden?), She plays the piano (sie spielt Klavier). Hier hilft das Deutsche, denn es sagt auch der Tiger, das Telefon. Bei Instrumenten aber Vorsicht: Deutsch sagt Klavier spielen ohne Artikel, britisches Englisch play the piano (im amerikanischen Englisch hörst du auch play piano). Ein Fehler ist der Singular ganz ohne Artikel: Tiger is in danger geht nicht, denn ein zählbares Substantiv im Singular braucht im Englischen einen Begleiter (a, the, my...), von festen Wendungen wie by car oder go to bed abgesehen.",
-        "The + Adjektiv bezeichnet eine Gruppe von Menschen: the rich (die Reichen), the poor (die Armen), the unemployed (die Arbeitslosen), the elderly (die älteren Menschen). Anders als im Deutschen bekommt das Adjektiv kein Plural-s, und das Verb steht im Plural: The rich are getting richer (die Reichen werden immer reicher). Für eine einzelne Person brauchst du ein Substantiv: an unemployed man, nicht an unemployed. Ebenso funktionieren Nationalitäten auf -sh, -ch und -ese: the British (die Briten), the French, the Japanese, also The British drink a lot of tea.",
+        "The + Adjektiv bezeichnet eine Gruppe von Menschen: the rich (die Reichen), the poor (die Armen), the unemployed (die Arbeitslosen), the elderly (die älteren Menschen). Anders als im Deutschen bekommt das Adjektiv kein Plural-s, und das Verb steht im Plural: The rich are getting richer (die Reichen werden immer reicher). Für eine einzelne Person brauchst du ein Substantiv: an unemployed man, nicht an unemployed. Ebenso funktionieren viele Nationalitäten auf -sh, -ch und -ese: the British (die Briten), the French, the Japanese, also The British drink a lot of tea.",
         "Abstrakte Begriffe und Fächer stehen im allgemeinen Sinn ohne Artikel, auch wo das Deutsche einen setzt: History was my favourite subject (Geschichte war mein Lieblingsfach), Life is short (das Leben ist kurz), nature (die Natur). Wird der Begriff durch eine Ergänzung, oft mit of, bestimmt, kommt the dazu: the history of Croatia (die Geschichte Kroatiens), the life of Mozart. Einmalige Dinge und Superlative haben the: the sun, the world, the highest mountain (der höchste Berg). A/an hat zwei besondere Aufgaben. Es bezeichnet ein einzelnes Werk eines Künstlers: a Picasso (ein Gemälde von Picasso). Und es heißt pro, je: twice a day (zweimal am Tag), three times a week, seventy miles an hour (siebzig Meilen pro Stunde; Geschwindigkeiten gibt man in Großbritannien in Meilen an, als mph abgekürzt). Vor hour steht an, weil das h stumm ist. Das deutsche am Tag verleitet zu the day; richtig ist a day."
       ],
       "examples": [

@@ -937,7 +937,7 @@
         ],
         "body": [
           "In conversation you put most verbs in the Perfekt, but sein and haben are an exception: for them, people usually use the Präteritum (simple past), even in speech. Ich war gestern krank sounds more natural than Ich bin gestern krank gewesen, and Wir hatten keine Zeit more natural than Wir haben keine Zeit gehabt. The Perfekt of these verbs exists and is not wrong, but it is less common. Conveniently, war and hatte look and sound much like English 'was' and 'had'.",
-          "The forms are: ich war, du warst, er, sie, es war, wir waren, ihr wart, sie and Sie waren. Ich hatte, du hattest, er, sie, es hatte, wir hatten, ihr hattet, sie and Sie hatten. Note that ich and er share the same form, with no ending (ich war, er war, ich hatte, er hatte). Don't confuse ihr wart with ihr wartet: wartet is a form of the verb warten (to wait).",
+          "The forms are: ich war, du warst, er, sie, es war, wir waren, ihr wart, sie and Sie waren. Ich hatte, du hattest, er, sie, es hatte, wir hatten, ihr hattet, sie and Sie hatten. Note that ich and er share the same form (ich war, er war, ich hatte, er hatte); unlike the present tense, er has no -t. Don't confuse ihr wart with ihr wartet: wartet is a form of the verb warten (to wait).",
           "The Präteritum is a single verb in second position, with no participle at the end: Wo warst du am Wochenende? The contrast example has the present tense with morgen: Morgen habe ich keine Zeit. For the present and the future you keep the present tense (bin, habe); use war and hatte only for the past, often with gestern, letztes Jahr or am Wochenende."
         ],
         "examples": [
@@ -1280,7 +1280,7 @@
         "summary": "German has three sie: sie (she) with a verb ending in -t, and sie (they) and Sie (polite you) with a verb ending in -en. The verb and the capital letter help you tell them apart.",
         "pattern": [
           "sie (she) + verb -t: sie wohnt, sie hat, sie ist",
-          "sie (they) + verb -en: sie wohnen, sie haben, sie sind",
+          "sie (they) + verb -en: sie wohnen, sie haben (but: sie sind)",
           "Sie (you, polite) + verb -en: Sie wohnen, Haben Sie ...?"
         ],
         "body": [

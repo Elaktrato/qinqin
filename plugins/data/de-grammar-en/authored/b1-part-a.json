@@ -964,10 +964,10 @@
         "level": "b1",
         "title": "The genitive: des Mannes, der Frau; wegen, trotz, während",
         "summary": "The genitive shows possession (das Auto meines Vaters) and follows the prepositions wegen, trotz and während. Masculine and neuter: des / eines + noun ending in -s or -es; feminine and plural: der.",
-        "pattern": ["m./n.: des / eines / meines + Nomen-(e)s", "f./pl.: der / einer / meiner + Nomen", "wegen / trotz / während + Genitiv"],
+        "pattern": ["m./n.: des / eines / meines + Nomen-(e)s", "f./pl.: der / meiner + Nomen (f. also einer)", "wegen / trotz / während + Genitiv"],
         "body": [
           "The genitive answers the question wessen? (whose?) and shows who something belongs to. It usually stands after the noun it describes, like English \"of\": das Auto meines Vaters (my father's car, literally the car of my father), die Farbe der Tür (the colour of the door), das Ende des Tages (the end of the day). Only names go in front, with -s and normally no apostrophe: Annas Auto (Anna's car); a name ending in -s, -x or -z takes just an apostrophe: Hans' Auto. So you can't copy English \"my father's car\" word for word: it is das Auto meines Vaters. In speech the genitive of possession is often replaced by von + dative, but in writing the genitive is standard.",
-          "Forms: in the masculine and neuter the article is des (eines, meines, keines), and the noun adds -s or -es. One-syllable nouns and nouns ending in -s, -ß, -z usually take -es (des Mannes, des Tages, des Hauses), longer nouns -s (des Vaters, des Lehrers). Nouns that decline like der Kollege or der Student (the n-declension) take -n or -en: des Kollegen, des Studenten. In the feminine and plural the article is der (einer, meiner), and the noun doesn't change: der Frau, der Pause, der Kinder. Careful: the feminine genitive der looks exactly like the masculine nominative der.",
+          "Forms: in the masculine and neuter the article is des (eines, meines, keines), and the noun adds -s or -es. One-syllable nouns and nouns ending in -s, -ß, -z usually take -es (des Mannes, des Tages, des Hauses), longer nouns -s (des Vaters, des Lehrers). Nouns that decline like der Kollege or der Student (the n-declension) take -n or -en: des Kollegen, des Studenten. In the feminine and plural the article is der (meiner; in the feminine also einer), and the noun doesn't change: der Frau, der Pause, der Kinder. Careful: the feminine genitive der looks exactly like the masculine nominative der.",
           "The prepositions wegen (because of), trotz (despite) and während (during) take the genitive: Wegen des Regens bleiben wir zu Hause. Trotz der Kälte gingen die Kinder schwimmen. Während der Pause trinke ich einen Kaffee. In conversation you will also hear wegen dem Regen, but in writing and in exams use the genitive. Note the difference: trotz is a preposition followed by a noun, while obwohl is a conjunction followed by a clause, just like English \"despite the cold\" versus \"although it was cold\".",
           "In the contrast example Das ist das Fahrrad von meinem Bruder, possession is expressed with von and the dative, which is how most people say it in everyday German. Both forms are correct, but you mustn't mix them: von meinem Bruder or meines Bruders, never von meines Bruders."
         ],
@@ -979,7 +979,8 @@
             "focus": "meines Vaters",
             "distractors": ["meinem Vater", "meines Vater", "meiner Vaters"],
             "contrast": false,
-            "kinds": ["similar", "clearly-wrong"]
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
           },
           {
             "id": "b1-genitive-2",
@@ -1033,7 +1034,8 @@
             "focus": "von meinem Bruder",
             "distractors": ["von meines Bruders", "von mein Bruder", "von meinen Bruder"],
             "contrast": true,
-            "kinds": ["similar", "clearly-wrong"]
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
           }
         ],
         "words": ["der", "wegen", "trotz", "während", "von"]
