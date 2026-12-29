@@ -8,11 +8,11 @@
 // members of Study: the Study place lists them, and they can still be pinned to the bar.
 //
 // Order: the places, then any other top-level section (a plugin section), then the members in the features'
-// fixed order. Before the switches are loaded only the places that need no switch show (Dictionary, Community),
+// fixed order. Before the switches are loaded only the place that needs no switch shows (Dictionary),
 // so a switched-off feature never flashes in.
 
 import { t } from '#lib/i18n/index.ts';
-import { coreFeatures, featureEnabled } from '#lib/features/index.ts';
+import { COMMUNITY_FEATURE_ID, coreFeatures, featureEnabled } from '#lib/features/index.ts';
 import type { FeatureSwitchesValue } from '#lib/features/switches.svelte.ts';
 import { ICONS, type IconName } from '#lib/ui/icons/lucide.ts';
 
@@ -114,13 +114,15 @@ export function frameSections(state: FeatureSwitchesValue, language: string | nu
 			icon: 'stats',
 			match: ['/stats', '/plan']
 		});
-	places.push({
-		id: COMMUNITY_ID,
-		label: t('nav.community'),
-		href: '/community',
-		icon: 'community',
-		match: COMMUNITY_PATHS
-	});
+	// Community has a switch of its own (Settings → Parts of the app, the designer review of 2026-12-29).
+	if (on(COMMUNITY_FEATURE_ID))
+		places.push({
+			id: COMMUNITY_ID,
+			label: t('nav.community'),
+			href: '/community',
+			icon: 'community',
+			match: COMMUNITY_PATHS
+		});
 	return [...places, ...members];
 }
 
