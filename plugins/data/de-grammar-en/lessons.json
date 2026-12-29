@@ -8504,7 +8504,7 @@
           "translation": "When we arrived, the food was already cooked.",
           "focus": "war",
           "distractors": [
-            "hatte",
+            "wart",
             "waren",
             "ist"
           ],
@@ -8855,7 +8855,8 @@
             "gewarteten",
             "wartende",
             "wartend"
-          ]
+          ],
+          "noOrder": true
         },
         {
           "id": "b2-extended-attribute-4",

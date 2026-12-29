@@ -6712,7 +6712,7 @@
             "dia nama",
             "namakah"
           ],
-          "noOrder": false
+          "noOrder": true
         }
       ],
       "words": [
@@ -6872,7 +6872,7 @@
           "focus": "memperluas",
           "distractors": [
             "meluas",
-            "diperluas"
+            "keluasan"
           ],
           "noOrder": true
         },
@@ -7657,8 +7657,8 @@
           "translation": "We are saving money to buy a house.",
           "focus": "untuk",
           "distractors": [
-            "kerana",
-            "walaupun"
+            "bahawa",
+            "sama ada"
           ],
           "noOrder": true
         },
@@ -7762,7 +7762,7 @@
           "translation": "Even though they are poor, that family is very happy.",
           "focus": "Biarpun",
           "distractors": [
-            "Kerana",
+            "Bahawa",
             "Supaya"
           ],
           "noOrder": true

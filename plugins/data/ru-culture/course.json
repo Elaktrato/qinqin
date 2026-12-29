@@ -408,15 +408,14 @@
       },
       {
        "tiles": [
-        "Друзья",
-        "обнимают",
-        "друг",
-        "друга."
+        "Девушки",
+        "часто",
+        "обнимаются."
        ],
-       "reading": "Друзья́ обнима́ют друг дру́га.",
+       "reading": "Де́вушки ча́сто обнима́ются.",
        "translation": {
-        "en": "The friends hug each other.",
-        "de": "Die Freunde umarmen sich."
+        "en": "The girls often hug.",
+        "de": "Die Mädchen umarmen sich oft."
        }
       },
       {
@@ -820,16 +819,14 @@
       },
       {
        "tiles": [
-        "Молодой",
-        "человек,",
-        "вы",
-        "уронили",
-        "перчатку!"
+        "Девушка,",
+        "можно",
+        "меню?"
        ],
-       "reading": "Молодо́й челове́к, вы урони́ли перча́тку!",
+       "reading": "Де́вушка, мо́жно меню́?",
        "translation": {
-        "en": "Excuse me (young man), you've dropped your glove!",
-        "de": "Junger Mann, Ihnen ist der Handschuh heruntergefallen!"
+        "en": "Excuse me (to a waitress), may I have the menu?",
+        "de": "Entschuldigung (zur Kellnerin), kann ich die Karte haben?"
        }
       }
      ],

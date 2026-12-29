@@ -58,7 +58,7 @@
             "text": "Als wir ankamen, war das Essen schon gekocht.",
             "translation": "Kad smo stigli, jelo je već bilo skuhano.",
             "focus": "war",
-            "distractors": ["hatte", "waren", "ist"],
+            "distractors": ["wart", "waren", "ist"],
             "contrast": false,
             "kinds": ["similar", "clearly-wrong"],
             "noOrder": true
@@ -350,7 +350,8 @@
             "focus": "wartenden",
             "distractors": ["gewarteten", "wartende", "wartend"],
             "contrast": false,
-            "kinds": ["similar", "clearly-wrong"]
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
           },
           {
             "id": "b2-extended-attribute-4",

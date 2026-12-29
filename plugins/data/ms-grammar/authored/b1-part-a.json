@@ -30,7 +30,7 @@
 						"focus": "memperluas",
 						"distractors": [
 							"meluas",
-							"diperluas"
+							"keluasan"
 						],
 						"contrast": false,
 						"noOrder": true,
@@ -1108,8 +1108,8 @@
 						"translation": "We are saving money to buy a house.",
 						"focus": "untuk",
 						"distractors": [
-							"kerana",
-							"walaupun"
+							"bahawa",
+							"sama ada"
 						],
 						"contrast": false,
 						"noOrder": true,
@@ -1252,7 +1252,7 @@
 						"translation": "Even though they are poor, that family is very happy.",
 						"focus": "Biarpun",
 						"distractors": [
-							"Kerana",
+							"Bahawa",
 							"Supaya"
 						],
 						"contrast": false,
