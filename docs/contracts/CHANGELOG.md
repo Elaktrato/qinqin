@@ -5,6 +5,17 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## LibriVox audiobooks shelf (contract 329)
+
+- **A new contract, [`audiobooks/`](audiobooks/README.md)**: the shelf's book files (LibriVox recording, Project
+  Gutenberg text, one `[paragraph, start, end, startMs, endMs]` per word), the rights rule (authors dead over 70 years)
+  and the alignment method.
+- **New routes**: `GET /api/library/audiobooks?language=`, `GET /api/library/audiobooks/{id}/timing` and
+  `GET /api/library/audiobooks/{id}/chapters/{n}/audio` (the MP3, fetched from archive.org into the server's cache on
+  first use). The library source list gains `librivox`, importable like the other sources.
+- **Read aloud**: a book of source `librivox` plays its recording sentence by sentence, with the other voices behind
+  it for a sentence without timed words.
+
 ## French theme decks, course and topic labels (contract 328)
 
 - **A bundled deck pack, `fr-decks`**: eight theme decks of the French of France in the `decks-json` format of

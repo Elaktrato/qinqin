@@ -1464,6 +1464,136 @@
 				],
 				"type": "object"
 			},
+			"Audiobook": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"language": {
+						"type": "string"
+					},
+					"level": {
+						"type": "string"
+					},
+					"title": {
+						"type": "string"
+					},
+					"author": {
+						"type": "string"
+					},
+					"readers": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"durationMs": {
+						"type": "number"
+					},
+					"chapters": {
+						"items": {
+							"$ref": "#/components/schemas/AudiobookChapter"
+						},
+						"type": "array"
+					},
+					"librivoxUrl": {
+						"type": "string"
+					},
+					"gutenbergUrl": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"id",
+					"language",
+					"level",
+					"title",
+					"author",
+					"readers",
+					"durationMs",
+					"chapters",
+					"librivoxUrl",
+					"gutenbergUrl"
+				],
+				"type": "object"
+			},
+			"AudiobookChapter": {
+				"properties": {
+					"title": {
+						"type": "string"
+					},
+					"readers": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"durationMs": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"title",
+					"readers",
+					"durationMs"
+				],
+				"type": "object"
+			},
+			"AudiobookChapterTiming": {
+				"properties": {
+					"durationMs": {
+						"type": "number"
+					},
+					"words": {
+						"items": {
+							"maxItems": 5,
+							"minItems": 5,
+							"prefixItems": [
+								{
+									"type": "number"
+								},
+								{
+									"type": "number"
+								},
+								{
+									"type": "number"
+								},
+								{
+									"type": "number"
+								},
+								{
+									"type": "number"
+								}
+							],
+							"type": "array"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"durationMs",
+					"words"
+				],
+				"type": "object"
+			},
+			"AudiobookTiming": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"chapters": {
+						"items": {
+							"$ref": "#/components/schemas/AudiobookChapterTiming"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"id",
+					"chapters"
+				],
+				"type": "object"
+			},
 			"AuditEntry": {
 				"properties": {
 					"id": {
@@ -41985,6 +42115,152 @@
 					"lemma-packs"
 				],
 				"x-qinqin-access": "public",
+				"x-qinqin-owner": "server"
+			}
+		},
+		"/api/library/audiobooks": {
+			"get": {
+				"description": "Serves GET /api/library/audiobooks?language=: the audiobooks shelf (docs/contracts/audiobooks/README.md), every language or one: each LibriVox book with its level, readers, length and chapters, without text or timings. A language without books is an empty list.",
+				"operationId": "get_api_library_audiobooks",
+				"parameters": [
+					{
+						"in": "query",
+						"name": "language",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"books": {
+											"items": {
+												"$ref": "#/components/schemas/Audiobook"
+											},
+											"type": "array"
+										}
+									},
+									"required": [
+										"books"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The audiobooks shelf (docs/contracts/audiobooks/README.md), every language or one: each LibriVox…",
+				"tags": [
+					"library"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server"
+			}
+		},
+		"/api/library/audiobooks/{id}/chapters/{n}/audio": {
+			"get": {
+				"description": "Serves GET /api/library/audiobooks/{id}/chapters/{n}/audio: chapter n's LibriVox recording (MP3, range-capable), fetched from archive.org on its first request and served from the server's cache after. An unknown book or chapter is 404; archive.org failing or too slow is 502 source_unavailable.",
+				"operationId": "get_api_library_audiobooks_id_chapters_n_audio",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "path",
+						"name": "n",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Not JSON the generator can type: a file, bytes, a stream, a redirect or JSON written ahead of time (see the description)."
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "Chapter n's LibriVox recording (MP3, range-capable), fetched from archive.org on its first request…",
+				"tags": [
+					"library"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server"
+			}
+		},
+		"/api/library/audiobooks/{id}/timing": {
+			"get": {
+				"description": "Serves GET /api/library/audiobooks/{id}/timing: the time of every word of a shelf book on its recordings, a list per chapter of [paragraph, start, end, startMs, endMs] (offsets in code points of the paragraph as the library stores it). An unknown book is 404.",
+				"operationId": "get_api_library_audiobooks_id_timing",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AudiobookTiming"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The time of every word of a shelf book on its recordings, a list per chapter of…",
+				"tags": [
+					"library"
+				],
+				"x-qinqin-access": "user",
 				"x-qinqin-owner": "server"
 			}
 		},

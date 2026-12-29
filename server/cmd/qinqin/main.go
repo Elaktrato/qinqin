@@ -45,6 +45,7 @@ import (
 	"qinqin/internal/library/sources/aozora"
 	"qinqin/internal/library/sources/graded"
 	"qinqin/internal/library/sources/gutenberg"
+	"qinqin/internal/library/sources/librivox"
 	"qinqin/internal/secheaders"
 	"qinqin/internal/webdist"
 )
@@ -371,14 +372,15 @@ func newHTTPServer(h http.Handler) *http.Server {
 var version = "dev"
 
 // librarySources builds the text sources: the graded readers (embedded, first: the Sources page opens on the first
-// source of the workspace language) and the public-domain sources, which share one
+// source of the workspace language), the public-domain sources and the LibriVox audiobooks shelf (whose recordings
+// are fetched into the same cache), which share one
 // HTTP client (rate limits and cache under <data>/cache/sources).
 // Gutenberg's Chinese titles are indexed by pinyin from the lexicon in
 // sqlDB.
 func librarySources(dataDir string, sqlDB *sql.DB) []sources.Source {
 	c := sources.NewHTTPClient(filepath.Join(dataDir, "cache", "sources"),
 		"qinqin/"+version+" (+https://github.com/Elaktrato/qinqin)")
-	return []sources.Source{graded.Source{}, aozora.New(c), gutenberg.New(c, lexiconPinyin(lexicon.Store{DB: sqlDB}))}
+	return []sources.Source{graded.Source{}, aozora.New(c), gutenberg.New(c, lexiconPinyin(lexicon.Store{DB: sqlDB})), librivox.New(c)}
 }
 
 // lexiconPinyin converts text to toneless pinyin through the lexicon; a

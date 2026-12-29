@@ -1154,6 +1154,10 @@ export interface ApiAnswers {
 	'GET /api/legal/{kind}': BrandingPage;
 	'GET /api/lemma-forms/others': LemmaFormOthersBody;
 	'GET /api/lemma-packs': LemmaPackBody[];
+	'GET /api/library/audiobooks': {
+		books: Audiobook[];
+	};
+	'GET /api/library/audiobooks/{id}/timing': AudiobookTiming;
 	'GET /api/library/books': Book[];
 	'DELETE /api/library/books/{id}': void;
 	'GET /api/library/books/{id}': Book;
@@ -2278,6 +2282,7 @@ export type ApiOtherRoutes =
 	| 'GET /api/dictionaries/{id}/media'
 	| 'GET /api/export/cards/{ticket}'
 	| 'GET /api/journal/photos/{id}'
+	| 'GET /api/library/audiobooks/{id}/chapters/{n}/audio'
 	| 'GET /api/offline/dictionaries/{id}/{revision}/{chunk}'
 	| 'GET /api/offline/strokes/{lang}/{revision}/{chunk}'
 	| 'GET /api/packages/{id}/{revision}'
@@ -2646,6 +2651,35 @@ export interface Attempt {
 	finishedAt: string | null;
 	resultVersion?: string;
 	maintenance: string;
+}
+
+export interface Audiobook {
+	id: string;
+	language: string;
+	level: string;
+	title: string;
+	author: string;
+	readers: string[];
+	durationMs: number;
+	chapters: AudiobookChapter[];
+	librivoxUrl: string;
+	gutenbergUrl: string;
+}
+
+export interface AudiobookChapter {
+	title: string;
+	readers: string[];
+	durationMs: number;
+}
+
+export interface AudiobookChapterTiming {
+	durationMs: number;
+	words: [number, number, number, number, number][];
+}
+
+export interface AudiobookTiming {
+	id: string;
+	chapters: AudiobookChapterTiming[];
 }
 
 export interface AuditEntry {

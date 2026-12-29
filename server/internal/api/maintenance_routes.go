@@ -458,6 +458,9 @@ var maintenanceClasses = map[string]maintClass{
 	"GET /api/library/sources/{source}/browse":              mRead,
 	"POST /api/library/sources/{source}/import":             mWrite,
 	"GET /api/library/graded":                               mRead,
+	"GET /api/library/audiobooks":                           mRead,
+	"GET /api/library/audiobooks/{id}/timing":               mRead,
+	"GET /api/library/audiobooks/{id}/chapters/{n}/audio":   mRead,
 	"GET /api/library/feeds/suggested":                      mRead,
 	"POST /api/library/feeds/read":                          mRead, // fetches a feed into memory, stores nothing
 	"POST /api/library/feeds/import":                        mWrite,

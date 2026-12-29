@@ -316,6 +316,34 @@ func (c *HTTPClient) Get(ctx context.Context, rawURL string, maxBytes int64, ttl
 	return body, nil
 }
 
+// GetFile is Get for a large body served from disk (an audiobook's recording): it returns the path of the cached
+// copy of rawURL, fetching it first unless a copy younger than ttl is there. ttl must be positive: the cache is the
+// file. The caller opens the path for reading only; a later fetch of the same URL replaces it by a rename, so an open
+// file stays whole.
+func (c *HTTPClient) GetFile(ctx context.Context, rawURL string, maxBytes int64, ttl time.Duration) (string, error) {
+	if ttl <= 0 {
+		return "", errors.New("sources: GetFile needs a cache lifetime")
+	}
+	u, err := url.Parse(rawURL)
+	if err != nil {
+		return "", errors.New("sources: bad URL")
+	}
+	if err := checkURL(u, c.check); err != nil {
+		return "", err
+	}
+	path := c.cachePath(rawURL)
+	if fi, err := os.Stat(path); err == nil && fi.Mode().IsRegular() && fi.Size() <= maxBytes && c.Now().Sub(fi.ModTime()) < ttl {
+		return path, nil
+	}
+	if _, err := c.Get(ctx, rawURL, maxBytes, ttl); err != nil {
+		return "", err
+	}
+	if fi, err := os.Stat(path); err != nil || !fi.Mode().IsRegular() {
+		return "", errors.New("sources: the cache could not keep the file")
+	}
+	return path, nil
+}
+
 // wait reserves the next request slot for host and sleeps until it.
 func (c *HTTPClient) wait(ctx context.Context, host string) error {
 	c.mu.Lock()
