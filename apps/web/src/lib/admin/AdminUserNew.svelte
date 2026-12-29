@@ -3,11 +3,12 @@
 	// password (or "New" to make one) which they must change at their first sign-in, the role and the groups to add
 	// them to (as members). A server admin asks the administrator to confirm it's them first (the confirm sheet;
 	// a password or a passkey — not the linked-account way, which would keep the new account's temporary password in
-	// the tab while the browser is away: plan Ruling). Then the account's page opens.
+	// the tab while the browser is away: plan Ruling). Then a result card gives the way in: the user name and the
+	// temporary password to hand over, copied in one go, and a link to the account's page (the designer review: the
+	// account's page opened at once and the temporary password was gone).
 	//
 	// API: <AdminUserNew />
 	import { onMount } from 'svelte';
-	import { goto } from '$app/navigation';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { getAuthOptions, type AuthOptions } from '#lib/api/account.ts';
 	import { createUser } from '#lib/api/adminUsers.ts';
@@ -38,6 +39,28 @@
 	let sheetOpen = $state(false);
 	let sheetError = $state('');
 	let sheet = $state<{ focusField(which: 'password' | 'code'): Promise<void> } | null>(null);
+	/** The account just made, with the temporary password to hand over (shown once, on this page only). */
+	let made = $state<{ id: number; username: string; password: string } | null>(null);
+	let copied = $state(false);
+
+	async function copyWayIn(): Promise<void> {
+		if (!made) return;
+		const text = `${t('admin.user.new.done.username')}: ${made.username}\n${t('admin.user.new.done.password')}: ${made.password}`;
+		try {
+			await navigator.clipboard.writeText(text);
+			copied = true;
+		} catch {
+			copied = false;
+		}
+	}
+
+	function another(): void {
+		made = null;
+		copied = false;
+		username = email = password = '';
+		inGroups = [];
+		role = 'member';
+	}
 
 	const passkeys = typeof window !== 'undefined' && browserPasskeys(window) !== null;
 	// No provider way here (see above): the route takes it, this sheet does not offer it.
@@ -88,8 +111,8 @@
 			});
 			sheetOpen = false;
 			for (const id of inGroups) await adminSetMember(Number(id), created.id, 'member').catch(() => undefined);
+			made = { id: created.id, username: username.trim(), password };
 			password = '';
-			await goto(adminUserHref(created.id));
 		} catch (err) {
 			const refused = confirmRefusal(err);
 			if (refused.reauth) {
@@ -107,62 +130,81 @@
 
 <PageHead title={t('admin.section.userNew')} back={adminSectionHref('users')} backLabel={t('admin.section.users')} />
 
-<form class="new" onsubmit={submit}>
-	<Field
-		label={t('admin.users.create.username')}
-		bind:value={username}
-		autocomplete="off"
-		autocapitalize="off"
-		spellcheck="false"
-		required
-	/>
-	{#if emailShown}
+{#if made}
+	<section class="made" aria-labelledby="admin-new-made">
+		<h2 id="admin-new-made">{t('admin.user.new.done.title', { name: made.username })}</h2>
+		<p class="hint">{t('admin.user.new.done.text')}</p>
+		<dl>
+			<dt>{t('admin.user.new.done.username')}</dt>
+			<dd>{made.username}</dd>
+			<dt>{t('admin.user.new.done.password')}</dt>
+			<dd class="secret">{made.password}</dd>
+		</dl>
+		<div class="actions">
+			<Button variant="primary" onclick={() => void copyWayIn()}>{t('admin.user.new.done.copy')}</Button>
+			<Button href={adminUserHref(made.id)}>{t('admin.user.new.done.open')}</Button>
+			<Button variant="plain" onclick={another}>{t('admin.user.new.done.another')}</Button>
+		</div>
+		<p class="hint" role="status">{copied ? t('admin.user.new.done.copied') : ''}</p>
+	</section>
+{:else}
+	<form class="new" onsubmit={submit}>
 		<Field
-			label={emailRequired ? t('admin.users.create.email') : t('admin.users.create.emailOptional')}
-			type="email"
-			bind:value={email}
-			required={emailRequired}
-		/>
-	{/if}
-	<div class="password">
-		<Field
-			label={t('admin.users.create.tempPassword')}
-			bind:value={password}
+			label={t('admin.users.create.username')}
+			bind:value={username}
 			autocomplete="off"
+			autocapitalize="off"
 			spellcheck="false"
 			required
-			aria-describedby="admin-new-pw-rules"
 		/>
-		<Button variant="plain" onclick={() => (password = generateTempPassword())}>
-			{t('admin.users.create.generate')}
-		</Button>
-	</div>
-	<p class="hint">{t('admin.user.new.firstSignIn')}</p>
-	<PasswordRules id="admin-new-pw-rules" {password} {username} {policy} />
+		{#if emailShown}
+			<Field
+				label={emailRequired ? t('admin.users.create.email') : t('admin.users.create.emailOptional')}
+				type="email"
+				bind:value={email}
+				required={emailRequired}
+			/>
+		{/if}
+		<div class="password">
+			<Field
+				label={t('admin.users.create.tempPassword')}
+				bind:value={password}
+				autocomplete="off"
+				spellcheck="false"
+				required
+				aria-describedby="admin-new-pw-rules"
+			/>
+			<Button variant="plain" onclick={() => (password = generateTempPassword())}>
+				{t('admin.users.create.generate')}
+			</Button>
+		</div>
+		<p class="hint">{t('admin.user.new.firstSignIn')}</p>
+		<PasswordRules id="admin-new-pw-rules" {password} {username} {policy} />
 
-	<SectionHeading text={t('admin.user.role')} />
-	<RadioList
-		label={t('admin.user.serverRole')}
-		bind:value={role}
-		options={[
-			{ value: 'member', label: t('admin.users.role.member') },
-			{ value: 'admin', label: t('admin.users.role.admin'), sub: t('admin.user.new.adminSub') }
-		]}
-	/>
-
-	{#if groups.length > 0}
-		<SectionHeading text={t('admin.user.new.groups')} />
-		<CheckGrid
-			label={t('admin.user.new.groups')}
-			bind:values={inGroups}
-			options={groups.map((g) => ({ value: String(g.id), label: g.name }))}
-			columns={1}
+		<SectionHeading text={t('admin.user.role')} />
+		<RadioList
+			label={t('admin.user.serverRole')}
+			bind:value={role}
+			options={[
+				{ value: 'member', label: t('admin.users.role.member') },
+				{ value: 'admin', label: t('admin.users.role.admin'), sub: t('admin.user.new.adminSub') }
+			]}
 		/>
-	{/if}
 
-	{#if error}<p class="error" role="alert">{error}</p>{/if}
-	<Button type="submit" variant="primary" wide {busy} disabled={!ready}>{t('admin.users.create.submit')}</Button>
-</form>
+		{#if groups.length > 0}
+			<SectionHeading text={t('admin.user.new.groups')} />
+			<CheckGrid
+				label={t('admin.user.new.groups')}
+				bind:values={inGroups}
+				options={groups.map((g) => ({ value: String(g.id), label: g.name }))}
+				columns={1}
+			/>
+		{/if}
+
+		{#if error}<p class="error" role="alert">{error}</p>{/if}
+		<Button type="submit" variant="primary" wide {busy} disabled={!ready}>{t('admin.users.create.submit')}</Button>
+	</form>
+{/if}
 
 <ConfirmSheet
 	bind:this={sheet}
@@ -206,5 +248,42 @@
 		margin: 0;
 		color: var(--readable-bad);
 		font-size: var(--font-size-s);
+	}
+	.made {
+		display: grid;
+		gap: var(--space-3);
+		max-width: 32rem;
+	}
+	.made h2 {
+		margin: 0;
+		font-size: var(--font-size-section);
+		font-weight: var(--weight-heavy);
+	}
+	.made dl {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: var(--space-2) var(--space-4);
+		margin: 0;
+		padding: var(--space-3);
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		background: var(--raised);
+	}
+	.made dt {
+		color: var(--readable-muted);
+		font-size: var(--font-size-s);
+	}
+	.made dd {
+		margin: 0;
+		font-weight: var(--weight-strong);
+		overflow-wrap: anywhere;
+	}
+	.secret {
+		font-family: monospace;
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
 	}
 </style>

@@ -65,7 +65,7 @@
 	"packs.error.uninstall": "Could not uninstall the pack.",
 	"packs.installed": "Installed {name}: {summary}.",
 	"packs.installedDone": "done",
-	"packs.intro": "Dictionaries, frequency lists, level lists, sentences and grammar lessons installed on this server. Licences are shown as each pack states them; qinqin does not check them. A Yomitan dictionary zip can be uploaded as it is: it stays this server's own copy.",
+	"packs.intro": "Data everyone on this server can use. Licences are shown as each pack states them; qinqin does not check them. A Yomitan dictionary zip can be uploaded as it is.",
 	"packs.languages.cards": "{count, plural, one {# card} other {# cards}}",
 	"packs.languages.failed": "Installing {language} stopped partway; the server log says why. Try again.",
 	"packs.languages.install": "Install",

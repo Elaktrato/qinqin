@@ -1,15 +1,16 @@
 <script lang="ts">
 	// The server admin home (#367; AdminHome board): the server's totals (people, active this week, storage, open
 	// reports; the dashboard's answer, docs/contracts/dashboard/ — counts only, never a person), then the admin area as
-	// an icon grid in three groups with the same totals as badges (lib/admin/sections.ts). The activity log is in the
-	// head; every server total behind "All totals".
+	// a list in six groups, each row with a line saying what its page holds and the same totals as values
+	// (lib/admin/sections.ts; the designer review of 2026-12-29). The activity log and the server totals are rows of
+	// Maintenance.
 	//
 	// API: <AdminHome />
 	import { dashboardHealth, getDashboard, type DashboardAnswer, type DashboardHealth } from '#lib/api/dashboard.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { formatBytes, formatNumber } from '#lib/i18n/format.ts';
-	import { Button, IconTile, PageHead, SectionHeading, Stat, resource } from '#lib/ui/index.ts';
-	import { adminSectionHref, adminTiles, type AdminTotals } from './sections';
+	import { Icon, PageHead, Row, Section, Stat, resource } from '#lib/ui/index.ts';
+	import { adminTiles, type AdminTotals } from './sections';
 
 	const dashboard = resource<DashboardAnswer>(() => getDashboard(30));
 	// The health badge: the dashboard's counts, else those of a run of the checks started after it (no badge while it
@@ -53,11 +54,7 @@
 	const groups = $derived(adminTiles(totals));
 </script>
 
-<PageHead title={t('admin.section.home')} back="/settings" backLabel={t('settings.title')}>
-	{#snippet actions()}
-		<Button variant="plain" href={adminSectionHref('audit')}>{t('admin.home.log')}</Button>
-	{/snippet}
-</PageHead>
+<PageHead title={t('admin.section.home')} back="/settings" backLabel={t('settings.title')} big />
 
 <div class="admin-home">
 	<section class="totals" aria-label={t('admin.home.totals')}>
@@ -72,9 +69,6 @@
 				/>
 				<Stat value={formatNumber(d.queues.openReports)} label={t('admin.home.stat.reports')} />
 			</div>
-			<p class="more">
-				<Button variant="plain" href={adminSectionHref('dashboard')}>{t('admin.home.allTotals')}</Button>
-			</p>
 		{:else if dashboard.phase === 'loading'}
 			<!-- The totals' own shape while they load (labels, a blank number, the link), so the tiles below stay where
 			     they are when the numbers come: a one-line placeholder moved them down under the pointer. -->
@@ -83,31 +77,22 @@
 					<Stat value={'\u00a0'} label={t(label)} />
 				{/each}
 			</div>
-			<p class="more">
-				<Button variant="plain" href={adminSectionHref('dashboard')}>{t('admin.home.allTotals')}</Button>
-			</p>
 		{:else}
 			<p class="muted">{t('admin.home.totalsUnavailable')}</p>
 		{/if}
 	</section>
 
 	{#each groups as group (group.id)}
-		<section class="group" aria-labelledby="admin-group-{group.id}">
-			<SectionHeading text={group.label} id="admin-group-{group.id}" />
-			<ul class="tiles">
-				{#each group.tiles as tile (tile.id)}
-					<li>
-						<IconTile
-							label={tile.label}
-							href={tile.href}
-							icon={tile.icon}
-							badge={tile.badge}
-							badgeLabel={tile.badgeLabel}
-						/>
-					</li>
-				{/each}
-			</ul>
-		</section>
+		<Section title={group.label} level={2} group>
+			{#each group.tiles as tile (tile.id)}
+				<Row label={tile.label} sub={tile.sub} value={tile.badge} href={tile.href}>
+					{#snippet lead()}<Icon name={tile.icon} />{/snippet}
+					{#snippet trail()}{#if tile.badgeLabel}<span class="visually-hidden">
+								{tile.badgeLabel}
+							</span>{/if}{/snippet}
+				</Row>
+			{/each}
+		</Section>
 	{/each}
 </div>
 
@@ -122,36 +107,9 @@
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 		gap: var(--space-2);
 	}
-	.more,
 	.muted {
 		margin: var(--space-2) 0 0;
 		font-size: var(--font-size-s);
-	}
-	.more :global(.button) {
-		padding-inline: 0;
-	}
-	.muted {
 		color: var(--readable-muted);
-	}
-	.group {
-		display: grid;
-		gap: var(--space-3);
-	}
-	/* The gap and the heading's margin make its 1rem step to the tiles. */
-	.group > :global(.section-heading) {
-		margin-bottom: var(--space-1);
-	}
-	.tiles {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: var(--space-2);
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-	@media (min-width: 720px) {
-		.tiles {
-			grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
-		}
 	}
 </style>

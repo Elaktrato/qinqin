@@ -101,7 +101,7 @@ start and leaves values neither secret opens alone (they read as "enter it again
 
 ## Backups and secrets
 
-- **A personal backup** (Settings → Account → Your data) holds no secret: no password or hash, no token, no AI key, no
+- **A personal backup** (Settings → Your data) holds no secret: no password or hash, no token, no AI key, no
   authenticator secret or recovery code. A test checks an archive for each of them.
 - **A server backup** holds the database: password hashes, hashed tokens and the sealed values above, and no secret
   in plain text (a test checks the archive). The sealed values open only with this server's `QINQIN_SECRET`; still,

@@ -65,7 +65,7 @@
 	"packs.error.uninstall": "無法解除安裝資料包。",
 	"packs.installed": "已安裝 {name}：{summary}。",
 	"packs.installedDone": "完成",
-	"packs.intro": "安裝在此伺服器上的詞典、詞頻表、分級詞表、例句和文法課。授權條款按各資料包自己的聲明顯示；qinqin 不會核查。Yomitan 詞典 zip 可以原樣上傳：它仍是此伺服器自己的副本。",
+	"packs.intro": "此伺服器上所有人都能使用的資料。授權依各資料包的聲明顯示，qinqin 不做核查。Yomitan 辭典 zip 可直接上傳。",
 	"packs.languages.cards": "{count, plural, other {# 張卡片}}",
 	"packs.languages.failed": "{language}的安裝中途停止；原因見伺服器日誌。請重試。",
 	"packs.languages.install": "安裝",

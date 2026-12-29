@@ -88,7 +88,7 @@ hover with the trigger key).
 
 ## Set it up
 
-1. On your qinqin server, open **Settings → Account → Access tokens** and make a token with **Read and write** access
+1. On your qinqin server, open **Settings → Developer access** and make a token with **Read and write** access
    and **All workspaces** (the add-on adds cards, which is a write, and its study sync spans workspaces; a token
    limited to one workspace is refused). Choose an expiry; you can revoke the token there at any time. See
    [API access tokens](API-Access-tokens).

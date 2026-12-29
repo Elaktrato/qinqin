@@ -27,7 +27,7 @@ When the server has a frequency list for the workspace language, **Ready-made de
 - When the author publishes a new version, the page says so and **Update my copy…** lists what would change first. An update adds new words, keeps every change of yours (a word you removed stays out, even if the author drops it and brings it back later; your progress and notes are untouched) and never deletes: a word the author removed gets the card tag `removed-by-author`, which goes away if it comes back (unless another shared deck you imported also removed that word; importing or updating another deck never takes the tag away). **Keep my copy** leaves it as it is. Switching workspace while the question is open closes it; **Update** looks at your copy again first, so changes made meanwhile on another device count.
 - **Download deck file** saves the deck as a `.qinqin-deck.json` file; **Import a deck file** on the Shared decks page reads one from another qinqin server (looked up in this server's dictionaries; the file is not stored).
 - **Report** sends a deck to the moderators like any other shared content; people you blocked, or who blocked you, do not see each other's decks.
-- Server administrators can make new and updated decks wait for approval (off by default) and approve or decline them in Server admin → Moderation → Shared decks (#367; declining takes the deck down and asks for their own password again). The author sees how often a deck was imported.
+- Server administrators can make new and updated decks wait for approval (off by default) and approve or decline them in Server admin → Reports and reviews → Shared decks (#367; declining takes the deck down and asks for their own password again). The author sees how often a deck was imported.
 - **Ratings and comments** (#336): once you imported a deck on this server, you can give it 1 to 5 stars (one rating per person; change or remove it any time) and write comments (plain text, up to 1,000 characters; edit or delete your own). The deck's author cannot rate their own deck but can reply to comments. Every deck shows its average, the number of ratings and how many people imported it; the list sorts by **Newest**, **Best rated** or **Most imported**. Comments are newest first; people you blocked, or who blocked you, are left out, and so are people a group's rules keep you from contacting (for example two members of a class with direct contact switched off); the deck list leaves out their decks too. **Report** on a comment sends it to the moderators, who can hide it (the writer still sees it, marked as hidden). Deleting a deck or an account removes its ratings and comments.
 
 ## Moving a deck in and out
@@ -48,11 +48,11 @@ A character's block never splits over two pages; a word list's head repeats on e
 
 ## Daily limits
 
-Each deck admits at most N new cards (default 20) and N reviews (default 200) per study day, however many sessions you start. Set the workspace value under Settings → Study → **Daily limits**; it is the default for every deck. A deck's own settings can use that value, its own number, or no limit. A card in several decks must fit every one. Cards you are not shown stay due and come back later; scheduling is not touched. The home widget shows what is left today ("18 reviews · 5 new left today", or "Done for today — daily limit reached"; the new cards include the Word Salad, writing, tone, reverse and cloze cards a session would make of your words for the card types you study), and a deck's page its own "… left today". A [daily goal](Daily-goals) of new cards above the workspace's new-card limit cannot be reached by studying; Settings says so, and does not raise the limit for you.
+Each deck admits at most N new cards (default 20) and N reviews (default 200) per study day, however many sessions you start. Set the workspace value under Settings → Daily study → **Daily limits**; it is the default for every deck. A deck's own settings can use that value, its own number, or no limit. A card in several decks must fit every one. Cards you are not shown stay due and come back later; scheduling is not touched. The home widget shows what is left today ("18 reviews · 5 new left today", or "Done for today — daily limit reached"; the new cards include the Word Salad, writing, tone, reverse and cloze cards a session would make of your words for the card types you study), and a deck's page its own "… left today". A [daily goal](Daily-goals) of new cards above the workspace's new-card limit cannot be reached by studying; Settings says so, and does not raise the limit for you.
 
 ## Vacation mode
 
-Settings → Study → Time off freezes your reviews while you are away. On a vacation day nothing is due and no new cards are offered, your streak is neither extended nor broken, and when you come back there is no pile of overdue cards: the scheduler measures the time since your last review without the vacation days. Your review log is never rewritten, and ending a vacation early only changes its end date.
+Settings → Time off freezes your reviews while you are away. On a vacation day nothing is due and no new cards are offered, your streak is neither extended nor broken, and when you come back there is no pile of overdue cards: the scheduler measures the time since your last review without the vacation days. Your review log is never rewritten, and ending a vacation early only changes its end date.
 
 - A vacation applies to all workspaces or the ones you choose, starts now or on a date, and ends on a date or when you end it.
 - "Start now" after you studied today starts tomorrow, so what you did today stays as recorded.
@@ -61,7 +61,7 @@ Settings → Study → Time off freezes your reviews while you are away. On a va
 - A [daily goal](Daily-goals) and its goal streak are paused on vacation days, like the review streak.
 - The [weekly summary](Weekly-summary) marks vacation days in its day strip and leaves them out of days active and goal days; what you did on them still counts in the totals.
 
-All days here are your learner's day in your time zone (Settings → Study); see [Settings tour](Settings-tour).
+All days here are your learner's day in your time zone (Settings → Daily study); see [Settings tour](Settings-tour).
 
 ## For client implementers
 

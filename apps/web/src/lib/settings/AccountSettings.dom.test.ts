@@ -173,17 +173,16 @@ describe('Settings → Account: the list (#366 SettingsAccount board)', () => {
 		expect(email.textContent).toContain('al…@example.org');
 		expect(email.textContent).not.toContain('alice@');
 		const hrefs = screen.getAllByRole('link').map((a) => a.getAttribute('href'));
+		for (const h of ['/profile/edit', '/settings?tab=password', '/settings?tab=twostep', '/settings?tab=signin'])
+			expect(hrefs).toContain(h);
+		// The designer review: developer access, your data (with storage) and privacy are rows of the list itself.
 		for (const h of [
-			'/profile/edit',
-			'/settings?tab=password',
-			'/settings?tab=twostep',
 			'/settings?tab=tokens',
 			'/settings?tab=files',
 			'/settings?tab=privacy',
-			'/settings?tab=signin',
 			'/settings?tab=yourdata'
 		])
-			expect(hrefs).toContain(h);
+			expect(hrefs).not.toContain(h);
 	});
 });
 
@@ -234,7 +233,7 @@ describe('Settings → Account: signed in on', () => {
 			}
 		];
 		render(AccountSettings, { context: ctx.context });
-		await screen.findByText('1');
+		await waitFor(() => expect(api).toHaveBeenCalledWith('/api/account/tokens'));
 		await fireEvent.click(await screen.findByRole('button', { name: 'Sign out everywhere' }));
 		const sheet = await screen.findByRole('dialog', { name: 'Sign out everywhere?' });
 		expect(sheet.textContent).toContain('Every device, including this one, will need to sign in again.');

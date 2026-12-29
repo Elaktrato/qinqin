@@ -45,11 +45,6 @@
 		"reason": "A product name (the fallback name of a built-in AI provider the server turned off), not interface text."
 	},
 	{
-		"file": "lib/admin/EmailAdmin.svelte",
-		"text": "https://qinqin.example.org",
-		"reason": "An example URL as the placeholder of the site-address field: the same in every language."
-	},
-	{
 		"file": "lib/admin/OffsiteBackup.svelte",
 		"text": "https://s3.example.com",
 		"reason": "An example URL as the placeholder of the S3 endpoint field: the same in every language."

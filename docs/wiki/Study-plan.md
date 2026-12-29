@@ -16,7 +16,7 @@ with the workspace); the plan itself is worked out again every time from what yo
 
 - **Words** (or characters, for a character list) of every level up to the target: "HSK 4" means HSK 1 to 4. A word
   counts as started from its first review on a word card, or when you marked it known (also the words a course
-  placement or Settings → Study → **What you already know** marked known). The plan paces new words: a word does not have to be
+  placement or Settings → Daily study → **What you already know** marked known). The plan paces new words: a word does not have to be
   mature to count.
 - **Course units** of the workspace's course up to the target level, and the **grammar points** of those units: a
   point counts once you finish its lesson with 80 % or more, or its unit is done. Without a course (or with Courses

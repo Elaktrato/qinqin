@@ -167,7 +167,7 @@ Every screen fits a 360 px phone without scrolling sideways (#296). The guard is
 text reaches past the screen's left or right edge. Content inside a box that scrolls or clips sideways is
 bounded by that box (an absolutely positioned element only by its containing block), so a wide table in its own
 scroller is fine; the page root's `overflow-x: hidden` does not hide anything. `tests/phone-width.spec.ts` runs
-it over every main page, every Settings tab and Admin section, the sign-in pages and Settings → Dictionaries and packs with a
+it over every main page, every Settings tab and Admin section, the sign-in pages and Settings → Dictionaries with a
 pack whose id, attribution and package line are 120 characters without a space, and shows that a planted
 overflow fails it.
 
@@ -194,7 +194,7 @@ may have to break a word uses `hyphens: auto` (the page's `lang` picks the dicti
 
 `apps/web/e2e/screenshots/baselines.spec.ts` (#402, the Playwright project `screenshots`) photographs the core
 screens (Home, Study, Cards, Read, Search, an entry, Journal, Progress with Characters, Forecast, Goals, Milestones,
-Your week and Your year, Your plan, Community and Friends, Settings → Appearance and layout, the courses overview and a
+Your week and Your year, Your plan, Community and Friends, Settings → Look and feel, the courses overview and a
 course, Grammar, Practice, Scripts, the mistake notebook, Sayings, Lookup history, Groups, Profile, Notifications,
 Sources, Setup, Server admin as the administrator, and the signed-out sign-in page) in qinqin Day and
 Night, and Home in every other theme of the qinqin pack and the first theme of each other bundled pack, at the
