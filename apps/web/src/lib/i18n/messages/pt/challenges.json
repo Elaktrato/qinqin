@@ -40,7 +40,7 @@
 	"challenges.join.submit": "Participar",
 	"challenges.join.unit": "Unidade a atingir",
 	"challenges.join.unitOption": "Unidade {n}: {title}",
-	"challenges.join.workspace": "Conta em",
+	"challenges.join.workspace": "Espaço de trabalho",
 	"challenges.kind.courseUnit": "Unidade do curso atingida",
 	"challenges.kind.grammarPoints": "Pontos gramaticais",
 	"challenges.kind.journalEntries": "Entradas do diário",
@@ -90,5 +90,5 @@
 	"challenges.tab.running": "A decorrer · {count}",
 	"challenges.title": "Desafios",
 	"challenges.total.bar": "Total partilhado",
-	"challenges.total.hint": "O total conta as pessoas que consegue ver."
+	"challenges.total.hint": "O total inclui apenas as pessoas que consegue ver."
 }

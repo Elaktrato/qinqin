@@ -12,7 +12,7 @@
 	"announcements.editor.edit": "Editar aviso",
 	"announcements.editor.email": "Enviar também por e-mail",
 	"announcements.editor.emailHint": "Um e-mail por pessoa, só para endereços confirmados, na língua de cada pessoa.",
-	"announcements.editor.emailOff": "O e-mail precisa de um servidor de correio: «Definições → Admin → E-mail».",
+	"announcements.editor.emailOff": "O e-mail precisa de um servidor de correio: «Definições → Admin do servidor → E-mail».",
 	"announcements.editor.end": "Fim",
 	"announcements.editor.endHint": "Vazio: até ser eliminado.",
 	"announcements.editor.groupAudience": "Os membros deste grupo veem-no.",

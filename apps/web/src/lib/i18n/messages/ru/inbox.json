@@ -5,7 +5,7 @@
 	"inbox.group.today": "Сегодня",
 	"inbox.group.week": "На этой неделе",
 	"inbox.item.announcement": "Объявление: {title}",
-	"inbox.item.challengeHalfway": "{group}: испытание «{challenge}» прошло половину пути",
+	"inbox.item.challengeHalfway": "{group}: половина испытания «{challenge}» позади",
 	"inbox.item.challengeLastDay": "{group}: последний день испытания «{challenge}»",
 	"inbox.item.challengeStart": "{group}: испытание «{challenge}» начинается сегодня",
 	"inbox.item.cheer": "{name} подбадривает вас",

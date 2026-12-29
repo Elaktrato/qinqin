@@ -24,7 +24,7 @@
 	"friends.goal.offer": "{name} propõe que ambos estudem {minutes} minutos por dia esta semana.",
 	"friends.goal.perDay": "Minutos por dia",
 	"friends.goal.privacy": "Com uma meta partilhada, ambos veem em quantos dias desta semana cada um atingiu os minutos.",
-	"friends.goal.progress": "Ambos {minutes} minutos por dia: o seu progresso em {me} de 7 dias, {name} em {friend} de 7 dias.",
+	"friends.goal.progress": "Ambos {minutes} minutos por dia: cumpriu em {me} de 7 dias, {name} em {friend} de 7 dias.",
 	"friends.goal.propose": "Propor",
 	"friends.goal.proposeNamed": "Propor uma meta partilhada a {name}",
 	"friends.goal.proposeOne": "Propor uma meta partilhada",

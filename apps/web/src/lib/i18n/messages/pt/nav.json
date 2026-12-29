@@ -4,7 +4,7 @@
 	"nav.account.theme": "Tema",
 	"nav.bar.edit": "Editar a barra",
 	"nav.bell": "Notificações",
-	"nav.bell.new": "{count, plural, one {Notificações, # nova} many {Notificações, # de novas} other {Notificações, # novas}}",
+	"nav.bell.new": "{count, plural, one {Notificações, # nova} many {Notificações, # novas} other {Notificações, # novas}}",
 	"nav.brand.home": "{app}, início",
 	"nav.brand.signIn": "{app}, iniciar sessão",
 	"nav.brand.signInTitle": "{app} – iniciar sessão",
