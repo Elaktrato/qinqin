@@ -14,6 +14,9 @@
 	// A fresh server's first administrator first picks the languages the server installs (SetupServer.svelte), while
 	// the server waits for them; the steps follow once their packs are in (a reload: every list is read anew).
 	//
+	// Setup has the whole window (the focus frame): no app bars, no places to leave to halfway; its own back link and
+	// step dots are the frame.
+	//
 	// Props: `deps` replaces the real writers (tests).
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
@@ -26,6 +29,7 @@
 	import AuthScreen from '#lib/account/AuthScreen.svelte';
 	import Flag from '#lib/components/Flag.svelte';
 	import { useApp, useSession } from '#lib/context/context.ts';
+	import { useFocusFrame } from '#lib/frame/focusFrame.svelte.ts';
 	import { coreFeatures, featureEnabled } from '#lib/features/index.ts';
 	import { saveDeckCardTypes } from '#lib/features/flashcards/commands/decks.ts';
 	import { PRACTICE_DRILLS_KEY, drillsPatch } from '#lib/features/practice/drillSwitches.ts';
@@ -82,6 +86,7 @@
 
 	const session = useSession();
 	const app = useApp();
+	useFocusFrame();
 	// The workspaces whose General deck card types and hidden drills this screen wrote (not state: never shown). Known
 	// limit: a reload forgets them, so after a reload Setup treats what it wrote before as the learner's own and keeps it
 	// (Settings changes it).
