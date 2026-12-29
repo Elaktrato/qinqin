@@ -192,6 +192,32 @@ export function accountFollower(app: AppContext): (user: number | null) => void 
 }
 
 /**
+ * switchReloadsLanguage: asked before the person switches to another workspace (Workspaces.onSwitch). When that
+ * workspace's interface language has another catalogue than the running one, it mirrors the language and reloads at
+ * once (under followInterfaceLanguage's guard) and answers true, so the page never draws the new workspace in the old
+ * language before the reload. Otherwise false: the switch happens in place and followShellLanguage follows it.
+ */
+export function switchReloadsLanguage(
+	app: AppContext,
+	target: { id: number; settings?: Readonly<Record<string, unknown>> | null }
+): boolean {
+	const user = app.auth.user;
+	if (user === null || app.auth.restored || app.auth.restriction !== null) return false;
+	return followInterfaceLanguage(
+		{ account: user.interfaceLanguage, workspace: { id: target.id, settings: target.settings } },
+		{
+			running: getLanguage(),
+			storage: app.deps.local(),
+			session: app.deps.session(),
+			browser: browserLanguages(),
+			catalogue: catalogueLanguage,
+			// Another workspace's pages open at their top.
+			reload: () => reloadPage({ keepPlace: false })
+		}
+	);
+}
+
+/**
  * followShellLanguage: the interface language of this page load (#297, lib/i18n/interfaceLanguage.ts). Once `me`
  * and the workspace list are in, and whenever the current workspace, its setting or the account setting changes,
  * the current workspace's language (else the account's) is mirrored and, when its catalogue is not the running
@@ -201,7 +227,9 @@ export function accountFollower(app: AppContext): (user: number | null) => void 
  */
 export function followShellLanguage(app: AppContext, booted: boolean): void {
 	const user = app.auth.user;
-	if (!booted || user === null) return;
+	// The saved `me` of the start may name the language from before the change that caused this reload: wait for
+	// `me` itself, or the page reloads back into the old language once.
+	if (!booted || user === null || app.auth.restored) return;
 	const restrictedNow = app.auth.restriction !== null;
 	const workspaces = app.session?.workspaces;
 	if (!restrictedNow && (workspaces === undefined || !workspaces.loaded || workspaces.loadError !== '')) return;

@@ -6,6 +6,7 @@ import { flushSync } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Workspace } from '#lib/api/types.ts';
 import { Announcements } from '#lib/announcements/state.svelte.ts';
+import { Auth } from '#lib/auth/auth.svelte.ts';
 import { EventLog } from '#lib/events/index.ts';
 import { followInterfaceLanguage } from '#lib/i18n/interfaceLanguage.ts';
 import { InboxState } from '#lib/notifications/inbox.svelte.ts';
@@ -281,6 +282,39 @@ describe('useShellServices: the interface language', () => {
 		expect(ctx.session.workspaces.loaded).toBe(false);
 		expect(followedInput()).toEqual([{ account: 'de', workspace: null }]);
 		expect(followed.mock.calls[0][1].remembered).toBeNull();
+	});
+});
+
+describe('useShellServices: no half-drawn switch into another language', () => {
+	it('a switch the language follow reloads for keeps the current workspace; one it does not switches in place', async () => {
+		remount(testContext({ user: { interfaceLanguage: '' }, routes: { 'GET /api/workspaces': [zh, ja] } }));
+		const session = await boot();
+		expect(session.workspaces.current?.id).toBe(7);
+		followed.mockClear();
+		followed.mockReturnValueOnce(true);
+		session.workspaces.select(8);
+		expect(followed.mock.calls.map(([input]) => input)).toEqual([
+			{ account: '', workspace: { id: 8, settings: {} } }
+		]);
+		expect(session.workspaces.current?.id).toBe(7);
+		expect(ctx.deps.local()?.getItem('qinqin.workspace')).toBe('8');
+		followed.mockReturnValueOnce(false);
+		session.workspaces.select(8);
+		expect(session.workspaces.current?.id).toBe(8);
+	});
+
+	it('the saved `me` of the start decides nothing: no follow and no switch reload until `me` itself answers', async () => {
+		const restored = vi.spyOn(Auth.prototype, 'restored', 'get').mockReturnValue(true);
+		try {
+			remount(testContext({ user: { interfaceLanguage: 'de' }, routes: { 'GET /api/workspaces': [zh, ja] } }));
+			const session = await boot();
+			expect(followed).not.toHaveBeenCalled();
+			session.workspaces.select(8);
+			expect(followed).not.toHaveBeenCalled();
+			expect(session.workspaces.current?.id).toBe(8);
+		} finally {
+			restored.mockRestore();
+		}
 	});
 });
 
