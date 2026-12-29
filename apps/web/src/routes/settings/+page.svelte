@@ -19,6 +19,7 @@
 		parseSettingsScreen,
 		screenLabel,
 		screenParentHref,
+		screenParentLabel,
 		screenSub,
 		settingsHref,
 		settingsTitleParts
@@ -77,7 +78,8 @@
 	</nav>
 
 	{#if screen !== null}
-		<div class="screen">
+		<!-- top: a screen of the list itself. On a wide screen the list stands beside it, so its back link is left out. -->
+		<div class="screen" class:top={screenParentLabel(screen) === undefined}>
 			<!-- The admin area brings its own head per page (#367). -->
 			<!-- The screen's name in the large size, so it stands above its section headings. -->
 			{#if screen !== 'admin'}<PageHead title={screenLabel(screen)} back={screenParentHref(screen)} big />{/if}
@@ -294,6 +296,10 @@
 			display: block;
 			position: sticky;
 			top: calc(var(--space-4) + var(--safe-top));
+		}
+
+		.screen.top :global(.page-head .bar) {
+			display: none;
 		}
 	}
 </style>

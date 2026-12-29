@@ -208,8 +208,10 @@
 		<form novalidate onsubmit={saveLimits} aria-label={t('settings.limits.formLabel')}>
 			<LimitField legend={t('settings.deckLimits.newPerDay')} name="ws-new" bind:state={newState} />
 			<LimitField legend={t('settings.deckLimits.reviewsPerDay')} name="ws-reviews" bind:state={reviewsState} />
-			<Button type="submit" disabled={busy || workspaceId === null}>{t('settings.deckLimits.save')}</Button>
-			{#if limitsMessage}<span role="status">{limitsMessage}</span>{/if}
+			<div class="actions">
+				<Button type="submit" disabled={busy || workspaceId === null}>{t('settings.deckLimits.save')}</Button>
+				{#if limitsMessage}<span role="status">{limitsMessage}</span>{/if}
+			</div>
 		</form>
 		{#if limitsError}
 			<p class="error" role="alert">{limitsError}</p>
@@ -352,6 +354,15 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-4);
+	}
+
+	/* The button at its own width, as on every other screen, with the saved line beside it. */
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-3);
+		margin-top: var(--space-3);
 	}
 
 	.periods {

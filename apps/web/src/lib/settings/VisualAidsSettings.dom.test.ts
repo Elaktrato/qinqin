@@ -7,8 +7,8 @@ import VisualAidsSettings from './VisualAidsSettings.svelte';
 
 let ctx: TestContext = testContext();
 
-function open(settings: Record<string, unknown> = {}) {
-	const ws: Workspace = { id: 4, language: 'zh', name: '', settings, updatedAt: 't' };
+function open(settings: Record<string, unknown> = {}, language = 'zh') {
+	const ws: Workspace = { id: 4, language, name: '', settings, updatedAt: 't' };
 	updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws], current: ws }));
 	return render(VisualAidsSettings, { context: ctx.context });
 }
@@ -31,11 +31,38 @@ describe('Settings > Study > Visual aids (#212)', () => {
 			'Tone contour',
 			'Character anatomy',
 			'Grammar diagrams',
-			'Word maps',
-			'Pitch-accent lines'
+			'Word maps'
 		]) {
 			expect((screen.getByRole('checkbox', { name }) as HTMLInputElement).checked).toBe(true);
 		}
+	});
+
+	it('lists only the aids that apply to the workspace language', () => {
+		const names = () => screen.getAllByRole('checkbox').map((c) => c.closest('label')?.textContent?.trim());
+		open({}, 'zh');
+		expect(names()).toEqual([
+			'Pictures',
+			'Tone colours',
+			'Tone contour',
+			'Character anatomy',
+			'Grammar diagrams',
+			'Word maps'
+		]);
+		cleanup();
+		open({}, 'ja');
+		expect(names()).toEqual([
+			'Pictures',
+			'Character anatomy',
+			'Grammar diagrams',
+			'Word maps',
+			'Pitch-accent lines'
+		]);
+		cleanup();
+		open({}, 'de');
+		expect(names()).toEqual(['Pictures', 'Gender colours', 'Case colours']);
+		cleanup();
+		open({}, 'es');
+		expect(names()).toEqual(['Pictures', 'Gender colours']);
 	});
 
 	it('shows the stored choice', () => {
@@ -84,7 +111,7 @@ describe('Settings > Study > Visual aids (#212)', () => {
 	});
 
 	it('the pitch-accent lines are their own switch with a preview that names each line (#281)', async () => {
-		open({ visualAids: { pitchAccent: false } });
+		open({ visualAids: { pitchAccent: false } }, 'ja');
 		const preview = screen.getByTestId('pitch-preview');
 		expect([...preview.querySelectorAll('[role="img"]')].map((i) => i.getAttribute('aria-label'))).toEqual([
 			'Pitch of はし: odaka, drops after mora 2',
