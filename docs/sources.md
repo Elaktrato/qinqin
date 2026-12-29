@@ -127,6 +127,11 @@ unverified facts marked unverified) must stay the same in both places.
   `zh-grammar-hr` and `zh-grammar-ja`, each with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`), the German, Croatian and
   Japanese text **written by an AI model and reviewed in five (German), four (Croatian) and four (Japanese) rounds by
   agents acting as German-, Croatian- or Japanese-speaking teachers of Chinese, not by a person**; CC BY-SA 4.0, same credit, the same use of the HSK grammar outline as a topic index only.
+  **중국어 문법(한국어 해설·HSK 기준)** (`zh-grammar-ko`) (type `grammar`; bundled; #766): the same lessons, Chinese
+  examples, readings and diagrams explained in Korean for Korean speakers (`translationOf` `zh-grammar`,
+  `plugins/data/zh-grammar-ko`, with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`), the Korean text **written by an AI
+  model and reviewed in five rounds by agents acting as Korean-speaking teachers of Chinese, not by a person**; CC BY-SA
+  4.0, same credit, the same use of the HSK grammar outline as a topic index only.
 - **Japanese grammar (≈ JLPT levels)** (`ja-grammar`, type `grammar`; bundled):
   grammar lessons in five levels (≈ N5 to N1), each grammar point taught with
   4–8 example sentences, kana readings, translations and exercise answers,

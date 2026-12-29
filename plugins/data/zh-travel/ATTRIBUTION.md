@@ -25,5 +25,5 @@ explanations in English. Format: `docs/contracts/courses/README.md` (`kind: "spe
 `hsk3-measure-words-units`, `hsk2-comparison-1`, `hsk1-modal-verbs`, `hsk2-guo-experience`, `hsk3-modal-verbs`,
 `hsk3-bei-passive`, `hsk3-potential-complement`, `hsk3-ruguo-jiu`) are those of the bundled `zh-grammar` pack. The
 source the file is generated from lives outside the repository (`gen.py` and its units); edit the generator, not the
-JSON, when it is at hand. `grammarLanguages` names `zh-grammar-de`, `zh-grammar-hr` and `zh-grammar-ja`, the same lessons explained in German, Croatian and Japanese, which a German, Croatian or Japanese interface shows when it is installed. This entry was added to the
+JSON, when it is at hand. `grammarLanguages` names `zh-grammar-de`, `zh-grammar-hr`, `zh-grammar-ja` and `zh-grammar-ko`, the same lessons explained in German, Croatian, Japanese and Korean, which a German, Croatian, Japanese or Korean interface shows when it is installed. This entry was added to the
 JSON by hand; add it to the generator too.
