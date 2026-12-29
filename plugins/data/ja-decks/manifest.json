@@ -1,0 +1,11 @@
+{
+  "id": "ja-decks",
+  "name": "Japanese theme decks",
+  "version": "2026-12-29",
+  "type": "decks",
+  "language": "ja",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Japanese theme decks (Kansai-ben everyday words, Kyoto speech): a selection of JMdict entries that JMdict tags as Kansai, Osaka or Kyoto dialect, chosen for qinqin; qinqin contributors, CC BY-SA 4.0 (https://github.com/Elaktrato/qinqin). Drafted by an AI model, then reviewed by agents acting as native-speaker teachers, not yet by a person (REVIEW.md).",
+  "format": "decks-json",
+  "notice": "Two ready-made Japanese decks chosen for qinqin and released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): everyday words of Kansai-ben (the speech of the Osaka area) and words of Kyoto speech. Credit: qinqin contributors, CC BY-SA 4.0, [the qinqin repository](https://github.com/Elaktrato/qinqin).\n\nThe pack holds the choice of words, their order and the deck titles and notes (English and German). Every word is a [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project) entry whose first meaning JMdict tags as Kansai, Osaka or Kyoto dialect; the words themselves, their readings and their meanings are shown from the installed JMdict pack (the Electronic Dictionary Research and Development Group, CC BY-SA 4.0). The lists, titles and notes were drafted by an AI model and reviewed by agents acting as native-speaker teachers, not yet by a person; corrections are welcome."
+}

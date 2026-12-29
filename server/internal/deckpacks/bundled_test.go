@@ -321,3 +321,35 @@ func TestBundledEnglishDecksImport(t *testing.T) {
 		}
 	}
 }
+
+// The committed ja-decks pack (#1041) imports: the Kansai-ben and Kyoto decks,
+// every deck titled in English and German, every word a JMdict entry key.
+func TestBundledJapaneseDecksImport(t *testing.T) {
+	p, err := pack.LoadPack("../../../plugins/data/ja-decks")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx := context.Background()
+	sqlDB := dbtest.Open(t)
+	r, err := deckpacks.Import(ctx, sqlDB, p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if r.Decks != 2 {
+		t.Fatalf("%d decks, want 2", r.Decks)
+	}
+	got, err := deckpacks.Get(ctx, sqlDB, "ja-decks")
+	if err != nil || got.File == nil || got.License != "CC-BY-SA-4.0" {
+		t.Fatalf("Get = %+v, %v", got, err)
+	}
+	for _, d := range got.File.Decks {
+		if d.Title["en"] == "" || d.Title["de"] == "" || d.Note["en"] == "" || d.Note["de"] == "" {
+			t.Errorf("deck %s: titles %v, notes %v", d.ID, d.Title, d.Note)
+		}
+		for _, e := range d.Entries {
+			if !strings.HasPrefix(e.Key, "j:") || e.Form == "" {
+				t.Errorf("deck %s: %+v has no JMdict key or form", d.ID, e)
+			}
+		}
+	}
+}
