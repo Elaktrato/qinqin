@@ -16,6 +16,7 @@ import {
 	startLoadedSessionServices,
 	startSessionFeeds,
 	startWorkspaceServices,
+	switchReloadsLanguage,
 	watchResume,
 	type ShellServiceDeps
 } from './shellServices';
@@ -89,6 +90,12 @@ export function useShellServices(app: AppContext, booted: () => boolean, over: P
 	});
 
 	$effect(() => followShellLanguage(app, booted()));
+	// A switch to a workspace in another interface language reloads straight away (switchReloadsLanguage).
+	$effect(() => {
+		const current = app.session;
+		if (current === null) return;
+		return current.workspaces.onSwitch((target) => untrack(() => booted() && switchReloadsLanguage(app, target)));
+	});
 
 	$effect(() => {
 		const current = app.session;
