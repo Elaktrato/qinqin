@@ -10,7 +10,7 @@ How qinqin looks is yours to choose: a colour theme for light and one for dark, 
 ## Mode, light theme and dark theme
 
 - **Mode**: **System** follows your device's light or dark setting and uses the two themes below; **Light** and **Dark** stay on one of them.
-- **Light theme** and **Dark theme**: one theme for each. The lists are grouped by family. Built in:
+- **Light theme** and **Dark theme**: one theme for each, shown as small tiles of the theme's colours with the name under each. With the mode on Light or Dark only that mode's tiles are shown; on System both rows are. Built in:
 
 | Family | Light | Dark |
 |---|---|---|
@@ -22,7 +22,7 @@ How qinqin looks is yours to choose: a colour theme for light and one for dark, 
 | Rosé Pine | Rosé Pine Dawn | Rosé Pine, Rosé Pine Moon |
 | Nord, Gruvbox, Dracula, Tokyo Night, Everforest, Kanagawa | | Nord, Gruvbox, Dracula, Tokyo Night, Everforest Dark, Kanagawa Wave |
 
-The first four families are qinqin's own house themes (qinqin Day, Night and Deep, and the Neon, Pigments and Pop extras); the rest follow well-known editor themes. Themes an administrator installed as a **theme pack** appear in their own family, and themes without one under **Other themes** ([installing packs](Admin-data-packs)). A list shows the themes made for its mode; a theme you chose for the other mode stays listed and selected, so you can see your choice.
+The first four families are qinqin's own house themes (qinqin Day, Night and Deep, and the Neon, Pigments and Pop extras); the rest follow well-known editor themes. Themes an administrator installed as a **theme pack** come after the built-in ones ([installing packs](Admin-data-packs)). A row shows the themes made for its mode; a theme you chose for the other mode stays in it and selected, so you can see your choice.
 
 - **Accent**: each theme has a few accent colours (the colour of links, the current section, primary buttons and the reader's word marks). Only accents that stand out at least 3:1 against the theme's background are offered. If your saved accent is not offered by a theme (after a theme change, or a choice made on another device), the theme's own default accent is used and your choice is kept.
 

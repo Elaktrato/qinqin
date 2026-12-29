@@ -1,4 +1,4 @@
-// Flow: the interface language per workspace (#297) at phone size. Settings → Workspaces → Interface language stores
+// Flow: the interface language per workspace (#297) at phone size. Settings → Language → In this workspace stores
 // the current workspace's own language on the server (a merge patch of its settings) and mirrors it for the next
 // start; "Use my account setting" clears it. The first test runs in English throughout (no reload); the #484 tests run
 // on a phone in Japanese with an account in Japanese, where saving English must turn the interface English at once
@@ -67,11 +67,11 @@ function saved(page: Page) {
 test('a workspace chooses its interface language and goes back to the account setting', async ({ page, learner }) => {
 	const zh = learner.workspaces['zh'];
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), zh);
-	await page.goto('/settings?tab=workspaces');
+	await page.goto('/settings?tab=language');
 	const select = page.getByLabel(LABEL);
 	await expect(select).toHaveValue('');
 	await expect(select.locator('option').first()).toHaveText('Use my account setting (English)');
-	await expectNoSidewaysScroll(page, 'Settings → Workspaces with the interface language');
+	await expectNoSidewaysScroll(page, 'Settings → Language');
 
 	// Choose English: stored with the workspace and mirrored; the page keeps running (same catalogue, no reload).
 	let navigations = 0;
@@ -80,7 +80,7 @@ test('a workspace chooses its interface language and goes back to the account se
 	});
 	await select.selectOption('en');
 	const put = saved(page);
-	await page.getByRole('button', { name: 'Save language' }).first().click();
+	await page.getByRole('button', { name: 'Save for this workspace' }).click();
 	const body = (await put).request().postDataJSON();
 	expect(body).toEqual({ settings: { interfaceLanguage: 'en' } });
 	await expect
@@ -98,7 +98,7 @@ test('a workspace chooses its interface language and goes back to the account se
 	// Back to the account setting: the key is removed, and so is the mirror.
 	await page.getByLabel(LABEL).selectOption('');
 	const cleared = saved(page);
-	await page.getByRole('button', { name: 'Save language' }).first().click();
+	await page.getByRole('button', { name: 'Save for this workspace' }).click();
 	expect((await cleared).request().postDataJSON()).toEqual({ settings: { interfaceLanguage: null } });
 	await expect
 		.poll(() => page.evaluate((id) => localStorage.getItem(`qq.interfaceLanguage.workspace.${id}`), zh))
@@ -117,7 +117,7 @@ test.describe('#484: a phone in Japanese, an account in Japanese', () => {
 		await learner.api.call('PUT', '/api/me/interface-language', { language: 'ja' });
 		const zh = learner.workspaces['zh'];
 		await rememberFirst(page, zh);
-		await page.goto('/settings?tab=workspaces');
+		await page.goto('/settings?tab=language');
 		await expectInterface(page, 'ja');
 		const select = page.getByLabel(text('ja', 'settings.workspaces.interfaceLanguage.label'));
 		await expect(select).toHaveValue('');
@@ -125,21 +125,18 @@ test.describe('#484: a phone in Japanese, an account in Japanese', () => {
 		// 表示言語 → English → 言語を保存: the page reloads into English (the hint says so).
 		await select.selectOption('en');
 		const put = saved(page);
-		await page
-			.getByRole('button', { name: text('ja', 'settings.workspaces.interfaceLanguage.save') })
-			.first()
-			.click();
+		await page.getByRole('button', { name: text('ja', 'settings.workspaces.interfaceLanguage.save') }).click();
 		expect((await put).request().postDataJSON()).toEqual({ settings: { interfaceLanguage: 'en' } });
 		await expectInterface(page, 'en');
 		await expect(page.getByLabel(LABEL)).toHaveValue('en');
-		await expect(page.getByRole('button', { name: 'Save language' }).first()).toBeVisible();
+		await expect(page.getByRole('button', { name: 'Save for this workspace' })).toBeVisible();
 
 		// The app opened again (a new start in the same tab, and one in a new tab): English, no Japanese first.
 		await page.reload();
 		await expectInterface(page, 'en');
 		await expect(page.getByLabel(LABEL)).toHaveValue('en');
 		const again = await page.context().newPage();
-		await again.goto('/settings?tab=workspaces');
+		await again.goto('/settings?tab=language');
 		await expectInterface(again, 'en');
 		await expect(again.getByLabel(LABEL)).toHaveValue('en');
 		await again.close();

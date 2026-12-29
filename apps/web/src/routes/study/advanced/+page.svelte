@@ -496,7 +496,10 @@
 		</Section>
 
 		<Section title={t('study.limitsSection.title')} headingId="limits-heading">
-			<p class="hint">{t('study.limitsSection.intro')}</p>
+			<p class="hint">
+				{t('study.limitsSection.intro')}
+				<a href="/settings?tab=study">{t('study.limitsSection.daily')}</a>
+			</p>
 			<div class="limits">
 				<Field
 					label={t('study.limitsSection.newCards')}

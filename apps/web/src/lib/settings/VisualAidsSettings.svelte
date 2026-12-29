@@ -12,7 +12,7 @@
 	import type { DiagramPart } from '#lib/aids/diagrams.ts';
 	import WordMap from '#lib/aids/WordMap.svelte';
 	import type { MapBranch } from '#lib/aids/wordMap.ts';
-	import { AID_KEYS, readVisualAids, visualAidPatch, type AidKey } from '#lib/aids/visualAids.ts';
+	import { aidsFor, readVisualAids, visualAidPatch, type AidKey } from '#lib/aids/visualAids.ts';
 	import Section from '#lib/ui/Section.svelte';
 
 	// Settings > Study > Visual aids (#212, #276, #281, #429): one switch per aid, with a preview. Stored in the workspace's
@@ -20,6 +20,8 @@
 	const session = useSession();
 	const workspace = $derived(session.workspaces.current);
 	const aids = $derived(readVisualAids(workspace?.settings));
+	// Only the aids that can show something in the workspace's language (a Japanese workspace has no tone colours).
+	const shown = $derived(aidsFor(workspace?.language));
 	let pending = $state<Partial<Record<AidKey, boolean>>>({});
 	let error = $state('');
 
@@ -115,7 +117,7 @@
 {#if workspace}
 	<Section title={t('settings.aids.title')}>
 		<p class="note">{t('settings.aids.intro')}</p>
-		{#each AID_KEYS as key (key)}
+		{#each shown as key (key)}
 			<div class="aid" data-aid={key}>
 				<label>
 					<input

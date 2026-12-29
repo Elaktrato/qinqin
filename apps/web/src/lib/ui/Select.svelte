@@ -1,7 +1,7 @@
 <script lang="ts">
-	// A select (design §5: fields are an underline, not a box). The native
-	// control and its arrow are kept; only the underline, label and helper
-	// text follow the base components. The Field API, so a page swaps one
+	// A select, boxed like Field (a filled box with a full edge, so it never
+	// reads as a heading or a label). The native control and its arrow are
+	// kept; only the box, label and helper text follow the base components. The Field API, so a page swaps one
 	// for the other.
 	//
 	// API: <Select label bind:value? options hint? error? hideLabel? id? …rest />
@@ -92,33 +92,33 @@
 		min-width: 0;
 	}
 	.label {
-		font-size: var(--font-size-xs);
-		font-weight: var(--weight-bold);
-		color: var(--readable-muted);
+		font-size: var(--font-size-s);
+		font-weight: var(--weight-strong);
+		color: var(--text);
 	}
+	/* A box like Field's: the --raised fill and a muted edge all round, a 2px edge in the focus colour when focused. */
 	select {
 		box-sizing: border-box;
 		width: 100%;
 		min-height: var(--hit);
-		padding: var(--space-1) 0;
-		border: 0;
-		border-bottom: var(--outline-width) solid var(--line);
-		border-radius: 0;
-		background: transparent;
+		padding: var(--space-2) var(--space-3);
+		border: 1px solid color-mix(in srgb, var(--readable-muted) 60%, var(--line));
+		border-radius: var(--radius);
+		background: var(--raised);
 		color: var(--text);
 		font: inherit;
 		font-size: 1.0625rem;
 		line-height: var(--line-body);
-		transition: box-shadow var(--motion-fast) var(--ease-standard);
+		transition: border-color var(--motion-fast) var(--ease-standard);
 	}
 	/* The native arrow stays (no custom popup): the control is a select. */
 	select:focus {
-		outline: none;
-		border-bottom-color: var(--accent);
-		box-shadow: 0 1px 0 0 var(--accent);
+		border-color: var(--focus-colour);
+		outline: 2px solid var(--focus-colour);
+		outline-offset: -1px;
 	}
 	.invalid select {
-		border-bottom-color: var(--bad);
+		border-color: var(--bad);
 	}
 	.hint,
 	.error {
@@ -142,7 +142,7 @@
 	@media (forced-colors: active) {
 		select {
 			color: CanvasText;
-			border-bottom-color: CanvasText;
+			border-color: CanvasText;
 		}
 		select:focus {
 			outline: 2px solid Highlight;
