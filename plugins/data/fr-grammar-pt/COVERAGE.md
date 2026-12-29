@@ -78,7 +78,7 @@ person (REVIEW.md).
 | 11 | Comparativos: plus, moins, aussi... que; meilleur, mieux | a2-comparatives |
 | 12 | Superlativos: le plus, le moins, le meilleur | a2-superlatives |
 | 13 | Advérbios em -ment e a sua posição | a2-adverbs-ment |
-| 14 | Pronomes relativos qui e que | a2-relative-qui-que |
+| 14 | Pronomes relativos «qui» e «que» | a2-relative-qui-que |
 | 15 | Pronomes relativos où e dont | a2-relative-ou-dont |
 | 16 | Negação: jamais, rien, personne, plus | a2-negation-more |
 | 17 | Depuis, il y a, pendant, dans | a2-time-expressions |

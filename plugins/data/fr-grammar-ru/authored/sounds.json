@@ -1,0 +1,1738 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Ротовые гласные",
+			"lesson": {
+				"id": "sounds-vowels",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Ротовые гласные: u и ou, закрытое é и открытое è, o и eu, беглое e",
+				"summary": "Гласных во французском больше, чем букв: u /y/ — не ou /u/, é /e/ — не è /ɛ/, а у o и eu есть закрытый и открытый звук. Все гласные чистые, без призвуков и без редукции, а простое e в конце слога — краткое /ə/ или вовсе не произносится.",
+				"pattern": [
+					"i /i/ lit, u /y/ tu, ou /u/ tout; é /e/ été; è, ê, ai /ɛ/ mère, tête, lait",
+					"o: закрытое /o/ (mot, eau, au, ô) или открытое /ɔ/ (porte); eu, œu: /ø/ (deux) или /œ/ (peur, sœur)",
+					"простое e: /ə/ (le, petit) или немое (table, porte); без призвуков: beau /bo/"
+				],
+				"body": [
+					"Во французском один гласный звук часто пишется сочетанием букв; в транскрипциях приложения дано стандартное произношение в МФА между косыми чертами. /i/ близко к русскому и, но напряжённее: lit (кровать) /li/. /u/, на письме ou, близко к русскому у, только губы округлены и вытянуты сильнее: tout (всё) /tu/. Звука /y/, на письме u, в русском нет: произнесите и и, не двигая языком, округлите и вытяните губы, как для у. Не заменяйте его на «ю»: в «тю» русский смягчает согласный и переходит к у, а /y/ — один ровный звук после твёрдого согласного. Tu (ты) /ty/ и tout /tu/, rue (улица) /ʁy/ и roue (колесо) /ʁu/, dessus (сверху) и dessous (снизу) различаются только им, так что стоит потренироваться.",
+					"В семье e орфография помогает больше всего. é всегда закрытое /e/: оно уже русского э, рот почти как для и, и в конце нет призвука й: été (лето) /ete/, café /kafe/. è и ê — открытое /ɛ/, близкое к русскому э в слове «это»: mère (мать) /mɛʁ/, tête (голова) /tɛt/; так же читаются ai и ei (lait /lɛ/, neige /nɛʒ/) и e перед произносимым согласным в том же слоге (mer /mɛʁ/, sept /sɛt/). Окончание инфинитива -er и окончание -ez читаются /e/ (parler, nez). Не смягчайте согласный перед этими гласными, как в русском «тело»: в été и tête звучит твёрдый /t/. На юге Франции и у многих молодых говорящих два звука e в конце слова смешиваются (j'ai и j'aimais); транскрипции следуют норме.",
+					"o — закрытое /o/, когда стоит в конце слова или пишется au, eau, ô: губы округлены и напряжены сильнее, чем в русском о, и звук не начинается с призвука у: mot (слово) /mo/, beau (красивый) /bo/, chaud (горячий) /ʃo/, côte /kot/. Перед произносимым согласным это обычно открытое /ɔ/, близкое к русскому ударному о в слове «кот»: porte (дверь) /pɔʁt/, robe /ʁɔb/; перед звуком /z/ оно остаётся закрытым: rose /ʁoz/. Так же устроены eu и œu: закрытое /ø/, то есть /e/ с округлёнными губами, в конце слога (deux /dø/, bleu /blø/) и открытое /œ/, то есть /ɛ/ с округлёнными губами, перед произносимым согласным (peur /pœʁ/, sœur /sœʁ/), кроме позиции перед /z/: heureuse /œʁøz/. Отдалённо они напоминают ё в слове «тётя», но без смягчения согласного и с более округлёнными губами. a в patte /pat/ — переднее, близкое к русскому ударному а; словари ещё пишут заднее /ɑ/ в немногих словах вроде pâte /pɑt/, но большинство говорящих во Франции произносит и там /a/.",
+					"Простое e без знака — это беглое e (e muet, или e caduc). В конце слова оно не произносится: table /tabl/, porte /pɔʁt/. Внутри слова и в коротких словах le, je, de, ce это краткое округлённое /ə/, близкое к /œ/ в peur: petit (маленький) /pəti/, le /lə/; в речи оно часто выпадает (когда именно — в уроке о ритме). Русскоговорящим стоит отказаться от двух привычек. Первая — редукция безударных гласных: во французском каждый гласный, кроме беглого e, звучит полно и чётко, так что hôtel — это /otɛl/, а не «атэль», и bonheur не превращается в «банёр». Вторая — призвуки: beau — это /bo/, без у в начале и без у в конце, а café кончается чистым /e/, без й."
+				],
+				"examples": [
+					{
+						"id": "sounds-vowels-1",
+						"text": "La rue est calme.",
+						"reading": "/la ʁy ɛ kalm/",
+						"translation": "Улица тихая.",
+						"focus": "rue",
+						"distractors": [
+							"rou",
+							"reu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-2",
+						"text": "Je vais tout droit.",
+						"reading": "/ʒə vɛ tu dʁwa/",
+						"translation": "Я иду прямо.",
+						"focus": "tout",
+						"distractors": [
+							"tut",
+							"tu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-3",
+						"text": "J'ai vu ma mère.",
+						"reading": "/ʒe vy ma mɛʁ/",
+						"translation": "Я видел маму.",
+						"focus": "mère",
+						"distractors": [
+							"mére",
+							"mere"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-4",
+						"text": "Il fait beau en été.",
+						"reading": "/il fɛ bo ɑ̃n‿ete/",
+						"translation": "Летом хорошая погода.",
+						"focus": "été",
+						"distractors": [
+							"èté",
+							"ete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-5",
+						"text": "Le café est chaud.",
+						"reading": "/lə kafe ɛ ʃo/",
+						"translation": "Кофе горячий.",
+						"focus": "chaud",
+						"distractors": [
+							"cho",
+							"chôd"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-6",
+						"text": "Ferme la porte.",
+						"reading": "/fɛʁm la pɔʁt/",
+						"translation": "Закрой дверь.",
+						"focus": "porte",
+						"distractors": [
+							"paurte",
+							"pôrte"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-7",
+						"text": "J'ai deux sœurs.",
+						"reading": "/ʒe dø sœʁ/",
+						"translation": "У меня две сестры.",
+						"focus": "deux",
+						"distractors": [
+							"deu",
+							"doux"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-8",
+						"text": "Il a peur du noir.",
+						"reading": "/il a pœʁ dy nwaʁ/",
+						"translation": "Он боится темноты.",
+						"focus": "peur",
+						"distractors": [
+							"pœur",
+							"peure"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"rue",
+					"tout",
+					"mère",
+					"été",
+					"beau",
+					"chaud",
+					"porte",
+					"deux",
+					"peur",
+					"sœur"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Носовые гласные",
+			"lesson": {
+				"id": "sounds-nasal-vowels",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Четыре носовых гласных: an/en, in/ain/un, on",
+				"summary": "Гласный перед n или m в том же слоге становится носовым: воздух идёт через нос, а n не произносится. an и en — /ɑ̃/, on — /ɔ̃/, in, ain, ein — /ɛ̃/, un — /œ̃/ (у большинства теперь /ɛ̃/). Перед гласным или вторым n, m носового нет: bon /bɔ̃/, но bonne /bɔn/.",
+				"pattern": [
+					"an, am, en, em /ɑ̃/ (enfant); on, om /ɔ̃/ (bon); in, im, ain, ein /ɛ̃/ (vin, pain, plein); un /œ̃/ (brun)",
+					"носовой только перед согласным или в конце: bon /bɔ̃/, но bonne /bɔn/, une /yn/, fine /fin/",
+					"перед p и b пишется m, а не n: chambre, impossible, nombre; un /œ̃/ у большинства звучит /ɛ̃/"
+				],
+				"body": [
+					"В русском носовых гласных нет, во французском их четыре: гласный произносится с опущенным мягким нёбом, воздух выходит одновременно через рот и нос, и после гласного не звучит ни n, ни m. Буква n или m на письме лишь обозначает носовой гласный. /ɑ̃/, на письме an, am, en, em, — заднее а через нос: enfant (ребёнок) /ɑ̃fɑ̃/, chambre (спальня) /ʃɑ̃bʁ/, temps /tɑ̃/. /ɔ̃/, на письме on, om, — округлённое о через нос: bon (хороший) /bɔ̃/, nom /nɔ̃/. /ɛ̃/, на письме in, im, ain, aim, ein, yn, — открытое э через нос: vin (вино) /vɛ̃/, pain (хлеб) /pɛ̃/, plein /plɛ̃/. Окончание -ien читается /jɛ̃/ (bien, chien), -éen — /eɛ̃/ (européen); в немногих других словах en тоже читается /ɛ̃/ (examen /ɛɡzamɛ̃/).",
+					"Четвёртый носовой, /œ̃/, на письме un или um, — это округлённое /ɛ̃/: un /œ̃/, brun, parfum. Словари его сохраняют, и транскрипции здесь его пишут, но большинство говорящих во Франции произносит на его месте /ɛ̃/, так что brin и brun звучат одинаково; на юге и в Бельгии различие сохраняется. Для учащегося важнее не путать остальные три: vent /vɑ̃/ (ветер), vont /vɔ̃/ (они идут) и vin /vɛ̃/ (вино) — три разных слова. Русскоговорящие обычно заменяют носовой гласный сочетанием с полным н, как в словах «вон» или «банк»; прервите звук раньше, чем язык коснётся нёба, и не произносите н вовсе.",
+					"Гласный носовой, только если n или m стоит в том же слоге, то есть перед другим согласным или в конце слова. Если за n или m следует гласный или буква удвоена, гласный ротовой, а n произносится: bon /bɔ̃/, но bonne /bɔn/; an /ɑ̃/, но âne /ɑn/; fin /fɛ̃/, но fine /fin/; un /œ̃/, но une /yn/. Исключения — несколько слов на emm- и enn-, которые сохраняют носовой: emmener /ɑ̃mne/, ennui /ɑ̃nɥi/. Поэтому многие формы женского рода теряют носовой: italien /italjɛ̃/, italienne /italjɛn/. Перед p и b пишется m вместо n: chambre, impossible, nombre, ensemble. При связывании n слышится, а гласный обычно остаётся носовым: un‿ami /œ̃n‿ami/, mon‿enfant /mɔ̃n‿ɑ̃fɑ̃/; несколько прилагательных при этом теряют носовой, как в женском роде: bon‿ami /bɔn‿ami/, prochain‿arrêt /pʁɔʃɛn‿aʁɛ/."
+				],
+				"examples": [
+					{
+						"id": "sounds-nasal-vowels-1",
+						"text": "J'ai un enfant.",
+						"reading": "/ʒe œ̃n‿ɑ̃fɑ̃/",
+						"translation": "У меня есть ребёнок.",
+						"focus": "enfant",
+						"distractors": [
+							"anfant",
+							"enfent"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-2",
+						"text": "Le vin est bon.",
+						"reading": "/lə vɛ̃ ɛ bɔ̃/",
+						"translation": "Вино хорошее.",
+						"focus": "vin",
+						"distractors": [
+							"vun",
+							"vinn"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-3",
+						"text": "C'est une bonne idée.",
+						"reading": "/sɛt‿yn bɔn ide/",
+						"translation": "Это хорошая идея.",
+						"focus": "bonne",
+						"distractors": [
+							"bon",
+							"bone"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-4",
+						"text": "Le gâteau est bon.",
+						"reading": "/lə ɡɑto ɛ bɔ̃/",
+						"translation": "Торт вкусный.",
+						"focus": "bon",
+						"distractors": [
+							"bonne",
+							"bonn"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-5",
+						"text": "Je prends du pain.",
+						"reading": "/ʒə pʁɑ̃ dy pɛ̃/",
+						"translation": "Я возьму хлеба.",
+						"focus": "pain",
+						"distractors": [
+							"pein",
+							"paim"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-6",
+						"text": "Ma chambre est grande.",
+						"reading": "/ma ʃɑ̃bʁ ɛ ɡʁɑ̃d/",
+						"translation": "Моя спальня большая.",
+						"focus": "chambre",
+						"distractors": [
+							"chanbre",
+							"chambe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-7",
+						"text": "C'est impossible.",
+						"reading": "/sɛt‿ɛ̃pɔsibl/",
+						"translation": "Это невозможно.",
+						"focus": "impossible",
+						"distractors": [
+							"inpossible",
+							"impossibe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-vowels-8",
+						"text": "Il a un frère.",
+						"reading": "/il a œ̃ fʁɛʁ/",
+						"translation": "У него есть брат.",
+						"focus": "un",
+						"distractors": [
+							"une",
+							"um"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"enfant",
+					"vin",
+					"bon",
+					"pain",
+					"chambre",
+					"impossible",
+					"un",
+					"grand",
+					"temps"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Непроизносимые буквы",
+			"lesson": {
+				"id": "sounds-silent-letters",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Непроизносимые буквы: конечные согласные, конечное e и CaReFuL",
+				"summary": "Большинство конечных согласных во французском не произносится: petit /pəti/, trois /tʁwa/, chez /ʃe/; немы и -s множественного числа, и глагольное -ent. Конечные c, r, f и l (CaReFuL) обычно читаются. Конечное e немое, но благодаря ему слышен согласный перед ним: petit /pəti/, petite /pətit/.",
+				"pattern": [
+					"конечные согласные обычно немы: petit /pəti/, grand, trois, chez; так же -s мн. числа и глагольное -ent",
+					"CaReFuL: конечные c, r, f, l обычно читаются: sac, mer, neuf, sel (кроме глаголов на -er, clef, gentil)",
+					"конечное -e немое, но благодаря ему слышен согласный перед ним: petit /pəti/, petite /pətit/"
+				],
+				"body": [
+					"Во французском пишется много букв, которые не произносятся. Согласный в конце слова обычно не читается: petit (маленький) /pəti/, grand /ɡʁɑ̃/, trois (три) /tʁwa/, chez /ʃe/, nez /ne/, Paris /paʁi/, beaucoup /boku/. Окончания множественного числа -s и -x тоже немы, поэтому в устной речи le livre и les livres различаются только артиклем: /lə livʁ/, /le livʁ/. Немо и окончание -ent у глаголов в 3-м лице множественного числа: ils parlent (они говорят) звучит точно так же, как il parle, /il paʁl/. Того, кто произносит это -ent, поймут, но акцент будет слышен сразу; -ent в существительных и наречиях (le vent, souvent) — это носовое /ɑ̃/, и правило к нему не относится.",
+					"Главные исключения — четыре буквы английского слова careful («осторожный»): c, r, f и l в конце слова обычно произносятся. Sac (сумка) /sak/, avec /avɛk/, mer (море) /mɛʁ/, pour /puʁ/, neuf (девять; новый) /nœf/, chef /ʃɛf/, sel (соль) /sɛl/, il /il/. У r есть большое исключение: окончание инфинитива -er и большинство существительных и прилагательных на -ier и -er читаются /e/: parler (говорить) /paʁle/, premier /pʁəmje/, boulanger; несколько коротких слов сохраняют /ɛʁ/: mer, fer, hiver, cher, fier. В некоторых словах буква из CaReFuL всё же нема (blanc /blɑ̃/, clef /kle/, gentil /ʒɑ̃ti/), а в некоторых других произносится согласный, который должен бы молчать (bus /bys/, ouest, sept /sɛt/, os). Такие слова запоминайте целиком.",
+					"Конечное e без знака тоже не произносится, но меняет то, что стоит перед ним: согласный перед ним теперь слышен. Petit /pəti/ становится petite /pətit/, grand /ɡʁɑ̃/ — grande /ɡʁɑ̃d/, vert /vɛʁ/ — verte /vɛʁt/. Так большинство прилагательных показывает женский род в устной речи, и так на слух различаются il sort /il sɔʁ/ и ils sortent /il sɔʁt/. Не добавляйте гласный на конце: petite кончается на /t/. И не оглушайте конечный звонкий согласный, как в русском «год»: grande кончается звонким /d/, а не /t/. Другие немые буквы: h в начале слова никогда не произносится (l'homme /lɔm/), p в sept и g в vingt немы (/sɛt/, /vɛ̃/). Немой конечный согласный может снова зазвучать при связывании перед гласным; это тема другого урока."
+				],
+				"examples": [
+					{
+						"id": "sounds-silent-letters-1",
+						"text": "Le chat est petit.",
+						"reading": "/lə ʃa ɛ pəti/",
+						"translation": "Кот маленький.",
+						"focus": "petit",
+						"distractors": [
+							"petite",
+							"petits"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-2",
+						"text": "La maison est petite.",
+						"reading": "/la mɛzɔ̃ ɛ pətit/",
+						"translation": "Дом маленький.",
+						"focus": "petite",
+						"distractors": [
+							"petit",
+							"pettite"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-3",
+						"text": "Ils parlent français.",
+						"reading": "/il paʁl fʁɑ̃sɛ/",
+						"translation": "Они говорят по-французски.",
+						"focus": "parlent",
+						"distractors": [
+							"parle",
+							"parlons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-4",
+						"text": "J'ai perdu mon sac.",
+						"reading": "/ʒe pɛʁdy mɔ̃ sak/",
+						"translation": "Я потерял сумку.",
+						"focus": "sac",
+						"distractors": [
+							"saque",
+							"sak"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-5",
+						"text": "J'aime la mer.",
+						"reading": "/ʒɛm la mɛʁ/",
+						"translation": "Я люблю море.",
+						"focus": "mer",
+						"distractors": [
+							"mere",
+							"merre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-6",
+						"text": "Le bus est neuf.",
+						"reading": "/lə bys ɛ nœf/",
+						"translation": "Автобус новый.",
+						"focus": "neuf",
+						"distractors": [
+							"neuve",
+							"neu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-7",
+						"text": "Je vais parler.",
+						"reading": "/ʒə vɛ paʁle/",
+						"translation": "Сейчас я буду говорить.",
+						"focus": "parler",
+						"distractors": [
+							"parlé",
+							"parlez"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-silent-letters-8",
+						"text": "Il habite à Paris.",
+						"reading": "/il abit a paʁi/",
+						"translation": "Он живёт в Париже.",
+						"focus": "Paris",
+						"distractors": [
+							"Pari",
+							"Parie"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"petit",
+					"grand",
+					"trois",
+					"parler",
+					"sac",
+					"mer",
+					"neuf",
+					"sel",
+					"chez",
+					"beaucoup"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Французское r и другие согласные",
+			"lesson": {
+				"id": "sounds-consonants",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Французское r и другие согласные: r, j и g перед e, i, ch, gn, ill",
+				"summary": "Французское r /ʁ/ образуется в глубине рта, у маленького язычка. j и g перед e или i читаются /ʒ/ (близко к ж), ch — /ʃ/ (близко к ш), gn — /ɲ/ (близко к нь), ill после гласного или i обычно /j/. h никогда не произносится; qu — /k/, ph — /f/, th — /t/.",
+				"pattern": [
+					"r /ʁ/ в глубине рта: rue, Paris, merci; j и ge, gi /ʒ/: je, rouge, gilet",
+					"ch /ʃ/ (chat, никогда не «ч»); gn /ɲ/ (montagne); ill /j/ (fille, travailler), но ville, mille /il/",
+					"h никогда не произносится: l'homme, l'hôtel; qu /k/ (qui), ph /f/ (photo), th /t/ (thé)"
+				],
+				"body": [
+					"Французское r, в транскрипциях /ʁ/, образуется в глубине рта: задняя часть языка приближается к маленькому язычку, и воздух проходит с трением. С русским р, которое вибрирует кончиком языка, у него нет ничего общего; ближе всего к нему звонкий звук южнорусского г в «ага», но сдвинутый ещё глубже, — то, что по-русски называют картавым, грассирующим р. Удобно начать с /ɡ/ или с русского х и ослабить напряжение, добавив голос: rue (улица) /ʁy/, Paris /paʁi/, merci /mɛʁsi/. r полностью произносится и после гласного, и в конце слова: mer /mɛʁ/, pour /puʁ/, porte /pɔʁt/. Раскатистое р кончиком языка встречается в некоторых регионах и в старых песнях; его поймут, но нормой оно не является.",
+					"j — это /ʒ/, близкий к русскому ж, но не такой твёрдый и с более округлёнными губами; так же читается g перед e, i и y: je /ʒə/, jus (сок) /ʒy/, rouge /ʁuʒ/, gilet /ʒilɛ/. Перед ним никогда нет призвука д (не «дж»). ch — это /ʃ/, близкий к русскому ш, тоже не такой твёрдый и с округлёнными губами: chat (кошка) /ʃa/, chercher /ʃɛʁʃe/; это не ч и не щ (звук «ч» пишется tch, как в Tchèque). В нескольких словах греческого происхождения ch читается /k/: chœur, orchestre. Помните, что французский не оглушает звонкие согласные на конце слова: rouge кончается на /ʒ/, а не на «ш», robe — на /b/, а не на «п».",
+					"gn — это /ɲ/, близкий к русскому нь в слове «няня»: montagne (гора) /mɔ̃taɲ/, champagne, Espagne. Не произносите его как «гн» и не добавляйте после него й. Сочетание ill обычно обозначает полугласный /j/, близкий к русскому й: после гласного (travailler /tʁavaje/, feuille; так же читается конечное il после гласного: travail, soleil) и в сочетании i плюс ll (fille /fij/, famille, juillet). Распространённые исключения сохраняют /il/: ville (город) /vil/, mille, tranquille и однокоренные слова (village, million). Путать fille и ville — классическая ошибка.",
+					"Буква h никогда не произносится: homme /ɔm/, hôtel /otɛl/, thé /te/, а в ph и th она лишь указывает на слово греческого происхождения: photo /foto/, théâtre /teatʁ/. Некоторые слова на h запрещают элизию и связывание (le héros, les haricots); о них говорится в уроке о связывании. qu читается /k/, без звука у в обычных словах: qui /ki/, quatre /katʁ/. Согласные p, t и k произносятся без придыхания — здесь можно положиться на русскую привычку. Но не смягчайте согласные перед i и e, как это делает русский: в qui /ki/ и thé /te/ согласные твёрдые, не «кь» и не «ть»."
+				],
+				"examples": [
+					{
+						"id": "sounds-consonants-1",
+						"text": "Merci beaucoup.",
+						"reading": "/mɛʁsi boku/",
+						"translation": "Большое спасибо.",
+						"focus": "Merci",
+						"distractors": [
+							"Mersi",
+							"Merçi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-2",
+						"text": "Je bois un jus d'orange.",
+						"reading": "/ʒə bwa œ̃ ʒy dɔʁɑ̃ʒ/",
+						"translation": "Я пью апельсиновый сок.",
+						"focus": "jus",
+						"distractors": [
+							"ju",
+							"jût"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-3",
+						"text": "Le chat dort.",
+						"reading": "/lə ʃa dɔʁ/",
+						"translation": "Кошка спит.",
+						"focus": "chat",
+						"distractors": [
+							"shat",
+							"cha"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-4",
+						"text": "La montagne est belle.",
+						"reading": "/la mɔ̃taɲ ɛ bɛl/",
+						"translation": "Гора красивая.",
+						"focus": "montagne",
+						"distractors": [
+							"montanye",
+							"montaigne"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-5",
+						"text": "Ma fille a dix ans.",
+						"reading": "/ma fij a diz‿ɑ̃/",
+						"translation": "Моей дочери десять лет.",
+						"focus": "fille",
+						"distractors": [
+							"fil",
+							"fiye"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-6",
+						"text": "La ville est grande.",
+						"reading": "/la vil ɛ ɡʁɑ̃d/",
+						"translation": "Город большой.",
+						"focus": "ville",
+						"distractors": [
+							"vile",
+							"viye"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-7",
+						"text": "J'ai réservé un hôtel.",
+						"reading": "/ʒe ʁezɛʁve œ̃n‿otɛl/",
+						"translation": "Я забронировал гостиницу.",
+						"focus": "hôtel",
+						"distractors": [
+							"otel",
+							"hotêl"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-consonants-8",
+						"text": "Il travaille ici.",
+						"reading": "/il tʁavaj isi/",
+						"translation": "Он работает здесь.",
+						"focus": "travaille",
+						"distractors": [
+							"travaye",
+							"travail"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"merci",
+					"rouge",
+					"jus",
+					"chat",
+					"montagne",
+					"fille",
+					"ville",
+					"travailler",
+					"hôtel",
+					"homme"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "c и g: два чтения",
+			"lesson": {
+				"id": "sounds-c-g",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "c и g: два чтения, седиль ç, ge и gu",
+				"summary": "c читается /k/ перед a, o, u и согласными и /s/ перед e, i, y; g по тому же правилу — /ɡ/ или /ʒ/. Чтобы сохранить /s/ и /ʒ/ перед a, o, u, пишут ç и ge (ça, garçon, mangeons); чтобы сохранить /ɡ/ перед e и i — gu (guerre, guide).",
+				"pattern": [
+					"c перед a, o, u или согласным = /k/ (café, cours, classe); перед e, i, y = /s/ (ce, merci, cycle)",
+					"ç сохраняет /s/ перед a, o, u: ça, garçon, reçu; g перед e, i, y = /ʒ/ (gilet), иначе /ɡ/ (gare)",
+					"ge сохраняет /ʒ/ перед a, o: mangeons; gu сохраняет /ɡ/ перед e, i: guerre, guide; qu = /k/"
+				],
+				"body": [
+					"У букв c и g по два чтения, и выбор зависит от следующей буквы. Перед a, o, u или согласным c читается /k/ (café /kafe/, cours /kuʁ/, classe /klas/), а g — /ɡ/ (gare /ɡaʁ/, goût /ɡu/, grand /ɡʁɑ̃/). Перед e, i и y c читается /s/ (ce /sə/, merci /mɛʁsi/, cinéma /sinema/), а g — /ʒ/ (gilet /ʒilɛ/, âge /ɑʒ/, gymnase). Это два разных звука, а не смягчение согласного, как в русском: c перед e или i — всегда /s/, а не «кь» и не «ц», а g перед e или i — /ʒ/, а не «дж».",
+					"У французской орфографии есть средства сохранить звук, когда следующая буква изменила бы его. Седиль превращает c в /s/ перед a, o и u: ça /sa/, garçon (мальчик) /ɡaʁsɔ̃/, leçon, reçu. Без неё garcon читалось бы /ɡaʁkɔ̃/. Немое e после g сохраняет чтение /ʒ/ перед a и o: nous mangeons /mɑ̃ʒɔ̃/, je mangeais, Georges /ʒɔʁʒ/. Немое u после g сохраняет чтение /ɡ/ перед e и i: guerre /ɡɛʁ/, guide /ɡid/, langue /lɑ̃ɡ/. Без u слово gide читалось бы /ʒid/. Само u здесь не произносится: guide — это /ɡid/, а не «гуид».",
+					"Особенно важно это в глаголах, где окончание меняет следующий гласный. Глаголы на -cer пишут ç перед a и o: commencer, nous commençons, je commençais. Глаголы на -ger сохраняют e перед a и o: manger, nous mangeons, il mangeait. Глаголы на -guer везде сохраняют u: nous fatiguons. Правило действует и в обратную сторону: в слове cœur c читается /k/, потому что следующая буква — o. Сочетание qu всегда читается /k/ (qui, quand), а k встречается только в заимствованиях (kilo); поэтому звук /k/ перед e или i пишется qu: Afrique, musique."
+				],
+				"examples": [
+					{
+						"id": "sounds-c-g-1",
+						"text": "Le garçon est là.",
+						"reading": "/lə ɡaʁsɔ̃ ɛ la/",
+						"translation": "Мальчик здесь.",
+						"focus": "garçon",
+						"distractors": [
+							"garcon",
+							"garsson"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-2",
+						"text": "Ça va bien ?",
+						"reading": "/sa va bjɛ̃/",
+						"translation": "Всё хорошо?",
+						"focus": "Ça",
+						"distractors": [
+							"Ca",
+							"Sa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-3",
+						"text": "Nous mangeons à midi.",
+						"reading": "/nu mɑ̃ʒɔ̃ a midi/",
+						"translation": "Мы обедаем в полдень.",
+						"focus": "mangeons",
+						"distractors": [
+							"mangons",
+							"mangeont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-4",
+						"text": "Nous commençons demain.",
+						"reading": "/nu kɔmɑ̃sɔ̃ dəmɛ̃/",
+						"translation": "Мы начинаем завтра.",
+						"focus": "commençons",
+						"distractors": [
+							"commencons",
+							"commenssons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-5",
+						"text": "J'ai acheté un guide.",
+						"reading": "/ʒe aʃte œ̃ ɡid/",
+						"translation": "Я купил путеводитель.",
+						"focus": "guide",
+						"distractors": [
+							"gide",
+							"guid"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-6",
+						"text": "Le gilet est rouge.",
+						"reading": "/lə ʒilɛ ɛ ʁuʒ/",
+						"translation": "Кофта красная.",
+						"focus": "gilet",
+						"distractors": [
+							"jilet",
+							"guilet"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-7",
+						"text": "Le cinéma est fermé.",
+						"reading": "/lə sinema ɛ fɛʁme/",
+						"translation": "Кинотеатр закрыт.",
+						"focus": "cinéma",
+						"distractors": [
+							"sinéma",
+							"kinéma"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-8",
+						"text": "Le cours commence.",
+						"reading": "/lə kuʁ kɔmɑ̃s/",
+						"translation": "Урок начинается.",
+						"focus": "cours",
+						"distractors": [
+							"çours",
+							"kours"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"garçon",
+					"ça",
+					"manger",
+					"commencer",
+					"guide",
+					"gilet",
+					"cinéma",
+					"cours",
+					"gare",
+					"merci"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Надстрочные знаки и седиль",
+			"lesson": {
+				"id": "sounds-accents",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Надстрочные знаки и седиль: é è ê à ù ë ï ô ç и что они показывают",
+				"summary": "Надстрочные знаки — часть французской орфографии. Над e они показывают звук: é /e/, è и ê /ɛ/. Над другими буквами они в основном различают слова (a и à, ou и où, sur и sûr) или напоминают об исчезнувшем s (fête, hôpital). Трема ë, ï разделяет гласные, седиль делает c звуком /s/.",
+				"pattern": [
+					"é /e/ (été); è /ɛ/ (mère); ê /ɛ/ (fête); над a, i, o, u знак редко меняет звук",
+					"a (имеет) ≠ à (в, к); ou (или) ≠ où (где); la ≠ là (там); sur (на) ≠ sûr (уверенный)",
+					"ë, ï: гласные читаются раздельно (Noël, maïs); ç: c читается /s/ (français); на заглавных знаки остаются: À, É"
+				],
+				"body": [
+					"Во французском пять таких знаков, и ни один из них не обозначает ударение, в отличие от знака ударения в русских словарях. Акут (accent aigu) ставится только над e, и é всегда закрытое /e/: été (лето) /ete/, café, répéter. Гравис (accent grave) над e даёт открытое /ɛ/: mère /mɛʁ/, père /pɛʁ/, très /tʁɛ/; он стоит над e перед согласным, за которым следует немое e (mère, achète). Циркумфлекс (accent circonflexe) над e тоже даёт /ɛ/: fête /fɛt/, tête, forêt. e без знака подчиняется правилам урока о гласных: беглое /ə/ или немое в конце слога, /ɛ/ или /e/ перед согласным в том же слоге.",
+					"Над a, i, o и u знаки меняют звук мало или совсем не меняют, но они обязательны: слово без своего знака написано с ошибкой, а некоторые пары различаются только им. a (имеет) и à (в, к), ou (или) и où (где), la (артикль) и là (там), du (частичный артикль) и dû (должный, причастие от devoir), sur (на) и sûr (уверенный) звучат одинаково и различаются только на письме. Гравис над a и u встречается лишь в таких словах (à, là, déjà, où). Циркумфлекс часто отмечает исчезнувшее s, которое видно в родственных словах, в том числе в русских заимствованиях: hôpital (больница; ср. «госпиталь»), fête (праздник; ср. «фестиваль»), forêt (лес), île (остров). Над o он даёт закрытое /o/ (côte /kot/, hôtel), а над a, по словарям, заднее /ɑ/ (pâte /pɑt/) — различие, которого большинство говорящих уже не делает.",
+					"Трема (tréma) ставится над вторым из двух гласных и показывает, что они читаются раздельно: Noël /nɔɛl/, maïs (кукуруза) /mais/ в отличие от mais (но) /mɛ/, naïf. Седиль (cédille) под c (ç) сохраняет звук /s/ перед a, o и u: ça, français, leçon. По правилам орфографии знаки сохраняются и на заглавных буквах: À bientôt, État, Égypte; их часто опускают из-за старых клавиатур, но это не норма. ë и ï никогда не меняют сам гласный, а только отделяют его от предыдущего. Не путайте трему с точками над русской ё: ё обозначает свой звук, а трема лишь разделяет гласные.",
+					"Запоминайте знаки вместе со словом, как это делают французские школьники. Самое полезное практическое правило: e в конце слова, которое слышится как /e/, пишется é (или -er, -ez), а e, которое слышится как /ɛ/ перед конечным немым e, пишется è (mère, problème), если согласный не удвоен (belle, terre). Слова с ê лучше учить по одному."
+				],
+				"examples": [
+					{
+						"id": "sounds-accents-1",
+						"text": "Il a une voiture.",
+						"reading": "/il a yn vwatyʁ/",
+						"translation": "У него есть машина.",
+						"focus": "a",
+						"distractors": [
+							"à",
+							"as"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-2",
+						"text": "Je vais à Lyon.",
+						"reading": "/ʒə vɛ a ljɔ̃/",
+						"translation": "Я еду в Лион.",
+						"focus": "à",
+						"distractors": [
+							"a",
+							"á"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-3",
+						"text": "Où est la gare ?",
+						"reading": "/u ɛ la ɡaʁ/",
+						"translation": "Где вокзал?",
+						"focus": "Où",
+						"distractors": [
+							"Ou",
+							"Oú"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-4",
+						"text": "C'est une fête.",
+						"reading": "/sɛt‿yn fɛt/",
+						"translation": "Это праздник.",
+						"focus": "fête",
+						"distractors": [
+							"fète",
+							"fete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-5",
+						"text": "Mon père est là.",
+						"reading": "/mɔ̃ pɛʁ ɛ la/",
+						"translation": "Мой отец здесь.",
+						"focus": "père",
+						"distractors": [
+							"pére",
+							"pêre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-6",
+						"text": "Joyeux Noël !",
+						"reading": "/ʒwajø nɔɛl/",
+						"translation": "Счастливого Рождества!",
+						"focus": "Noël",
+						"distractors": [
+							"Noel",
+							"Noèl"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-7",
+						"text": "Tu es sûr ?",
+						"reading": "/ty ɛ syʁ/",
+						"translation": "Ты уверен?",
+						"focus": "sûr",
+						"distractors": [
+							"sur",
+							"sùr"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-accents-8",
+						"text": "Je parle français.",
+						"reading": "/ʒə paʁl fʁɑ̃sɛ/",
+						"translation": "Я говорю по-французски.",
+						"focus": "français",
+						"distractors": [
+							"francais",
+							"fransais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avoir",
+					"à",
+					"où",
+					"là",
+					"fête",
+					"père",
+					"Noël",
+					"sûr",
+					"français",
+					"été"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Связывание (liaison)",
+			"lesson": {
+				"id": "sounds-liaison",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Связывание (liaison): обязательное, запрещённое и факультативное",
+				"summary": "При связывании (liaison) обычно немой конечный согласный произносится перед словом, начинающимся с гласного или немого h, и сливается с ним: les amis /lez‿ami/. s и x звучат как /z/, d — как /t/. Одни связывания обязательны, другие запрещены, многие факультативны.",
+				"pattern": [
+					"les‿amis /lez‿ami/: немой конечный согласный звучит перед гласным; s, x как /z/, d как /t/, n как /n/",
+					"обязательно: определитель + сущ., местоимение + глагол, короткое прил. + сущ.: un‿ami, ils‿ont, petit‿enfant",
+					"запрещено после et, перед h придыхательным (les héros), после сущ. в ед. ч.; в остальном часто по выбору"
+				],
+				"body": [
+					"Немой конечный согласный может ожить перед гласным. При связывании он произносится и присоединяется к следующему слову, как будто начинает его: les amis (друзья) — это /lez‿ami/, «ле-за-ми». В транскрипциях это обозначено знаком ‿. Буквы s, x и z читаются /z/ (deux‿enfants /døz‿ɑ̃fɑ̃/), t и d — /t/ (petit‿hôtel /pətit‿otɛl/, grand‿homme /ɡʁɑ̃t‿ɔm/), n — /n/, причём гласный остаётся носовым (un‿ami /œ̃n‿ami/, mon‿enfant), а f — /v/ в neuf‿ans /nœv‿ɑ̃/ и neuf‿heures. Связывание работает и как грамматика: ils‿ont (у них есть) /ilz‿ɔ̃/ отличается от ils sont (они находятся, они являются) /il sɔ̃/ только звуком /z/. В русском ничего подобного нет, поэтому такие сочетания лучше заучивать на слух целиком.",
+					"Связывание обязательно внутри тесных групп: после определителя (les, des, un, mon, ces, deux, trois: les‿enfants, mes‿amis), между местоимением и глаголом и наоборот (nous‿avons, vous‿êtes, ils‿arrivent, ont-ils, allez-y), после прилагательного перед существительным (petit‿enfant, grand‿arbre), после коротких наречий и предлогов (très‿utile, chez‿elle, dans‿un, en‿été) и в устойчивых выражениях (tout‿à fait, de temps‿en temps, les États-Unis). Пропущенное обязательное связывание режет французское ухо.",
+					"Связывание запрещено после et (grand et intelligent, никогда не с t), после существительного в единственном числе (в un enfant intelligent между enfant и intelligent связывания нет), после имени собственного и перед так называемым h придыхательным (h aspiré) в таких словах, как héros, haricot, huit и hors: les haricots /le aʁiko/, les héros /le eʁo/. Это h тоже не произносится, но запрещает связывание и элизию; в словарях оно отмечено. Перед oui, onze и некоторыми словами на y связывания нет: les onze joueurs, les yaourts; но les‿yeux /lez‿jø/.",
+					"Всё остальное факультативно, и здесь решает стиль речи. После est, sont и других форм avoir и être, после pas, после существительных во множественном числе и более длинных слов литературная речь и чтение вслух дают больше связываний (ils sont‿arrivés, pas‿encore), повседневная речь — меньше. Тот, кто делает все обязательные связывания и немногие факультативные, звучит естественно. Не отделяйте гласный толчком в горле: пусть согласный сразу перетекает в гласный."
+				],
+				"examples": [
+					{
+						"id": "sounds-liaison-1",
+						"text": "Les enfants jouent.",
+						"reading": "/lez‿ɑ̃fɑ̃ ʒu/",
+						"translation": "Дети играют.",
+						"focus": "Les",
+						"distractors": [
+							"Lez",
+							"Le"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-2",
+						"text": "Ils ont faim.",
+						"reading": "/ilz‿ɔ̃ fɛ̃/",
+						"translation": "Они голодны.",
+						"focus": "ont",
+						"distractors": [
+							"sont",
+							"on"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-3",
+						"text": "Ils sont là.",
+						"reading": "/il sɔ̃ la/",
+						"translation": "Они здесь.",
+						"focus": "sont",
+						"distractors": [
+							"ont",
+							"son"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-4",
+						"text": "C'est un petit hôtel.",
+						"reading": "/sɛt‿œ̃ pətit‿otɛl/",
+						"translation": "Это маленькая гостиница.",
+						"focus": "petit",
+						"distractors": [
+							"petite",
+							"petits"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-5",
+						"text": "Nous avons deux enfants.",
+						"reading": "/nuz‿avɔ̃ døz‿ɑ̃fɑ̃/",
+						"translation": "У нас двое детей.",
+						"focus": "deux",
+						"distractors": [
+							"deus",
+							"deu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-6",
+						"text": "Il est grand et intelligent.",
+						"reading": "/il ɛ ɡʁɑ̃ e ɛ̃teliʒɑ̃/",
+						"translation": "Он высокий и умный.",
+						"focus": "et",
+						"distractors": [
+							"est",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-7",
+						"text": "Les haricots sont verts.",
+						"reading": "/le aʁiko sɔ̃ vɛʁ/",
+						"translation": "Фасоль зелёная.",
+						"focus": "haricots",
+						"distractors": [
+							"aricots",
+							"harricots"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-liaison-8",
+						"text": "Vous êtes français ?",
+						"reading": "/vuz‿ɛt fʁɑ̃sɛ/",
+						"translation": "Вы француз?",
+						"focus": "êtes",
+						"distractors": [
+							"etes",
+							"ête"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"les",
+					"avoir",
+					"être",
+					"petit",
+					"deux",
+					"et",
+					"haricot",
+					"enfant",
+					"nous",
+					"vous"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Элизия",
+			"lesson": {
+				"id": "sounds-elision",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Элизия: l', j', d', qu', n', s'il",
+				"summary": "Перед гласным или немым h короткие слова le, la, je, de, ne, que теряют гласный и получают апостроф: l'ami, j'aime, d'eau, qu'il, n'est. Si превращается в s' только перед il и ils. Элизия обязательна и на письме, это не вопрос выбора; её блокирует h придыхательное.",
+				"pattern": [
+					"le, la, je, me, te, se, de, ne, que теряют гласный перед гласным или немым h: l'ami, j'aime, d'eau",
+					"si становится s' только перед il, ils: s'il te plaît, но si elle; перед согласным элизии нет",
+					"нет элизии перед h придыхательным, oui, onze: le héros, le onze; tu на письме не сокращается (tu as)"
+				],
+				"body": [
+					"Французский избегает встречи двух гласных на стыке с коротким словом. Слова le, la, je, me, te, se, de, ne и que, а также ce перед глаголом être теряют гласный перед словом, начинающимся с гласного или немого h, и апостроф это показывает: l'ami /lami/, l'école /lekɔl/, l'homme, j'aime /ʒɛm/, j'habite, il m'appelle, d'eau, je n'ai pas, qu'il, c'est. Это не разговорное сокращение и не дело вкуса: la école или je aime просто неправильно, и в речи, и на письме. Два слова произносятся как одно, без паузы: l'ami — два слога, «ла-ми».",
+					"То же касается lorsque, puisque (lorsqu'il, puisqu'on) и jusque (jusqu'à). Si (если) — особый случай: элизия бывает только перед il и ils, то есть s'il vous plaît, s'ils viennent, но si elle vient, si on part. Presque и quelque сокращаются лишь в немногих устойчивых словах (presqu'île, quelqu'un). Местоимение tu пишется полностью (tu as, tu es), хотя в непринуждённой речи его часто произносят t'as, t'es; такое написание допустимо только в неформальных текстах.",
+					"Элизию блокируют слова двух видов. Слова с h придыхательным, которое не произносится, но ведёт себя как согласный, сохраняют полный артикль: le héros /lə eʁo/, la Hollande, le haricot, le huit. В словарях они отмечены, часто звёздочкой или апострофом перед h; самые частые стоит запоминать по мере знакомства. Полную форму сохраняют и перед некоторыми словами на y, а также перед oui и onze: le yaourt, le oui, le onze. Обратите внимание: местоимения le и la после глагола в повелительном наклонении не сокращаются (fais-le entrer).",
+					"Во французском элизия — это грамматика, а не небрежность речи, поэтому проверять себя легко: если le, la, je, de, ne или que стоит перед гласным, должно получиться l', j', d', n', qu'. Если вы знаете английский, не переносите оттуда притяжательный апостроф: во французском апостроф никогда не обозначает принадлежность; «дом друга» — это la maison de l'ami."
+				],
+				"examples": [
+					{
+						"id": "sounds-elision-1",
+						"text": "J'aime l'école.",
+						"reading": "/ʒɛm lekɔl/",
+						"translation": "Я люблю школу.",
+						"focus": "l'école",
+						"distractors": [
+							"la école",
+							"le école"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-2",
+						"text": "J'habite à Lille.",
+						"reading": "/ʒabit a lil/",
+						"translation": "Я живу в Лилле.",
+						"focus": "J'habite",
+						"distractors": [
+							"Je habite",
+							"Jhabite"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-3",
+						"text": "Je n'ai pas faim.",
+						"reading": "/ʒə ne pa fɛ̃/",
+						"translation": "Я не голоден.",
+						"focus": "n'ai",
+						"distractors": [
+							"ne ai",
+							"nai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-4",
+						"text": "Un verre d'eau, s'il vous plaît.",
+						"reading": "/œ̃ vɛʁ do sil vu plɛ/",
+						"translation": "Стакан воды, пожалуйста.",
+						"focus": "s'il",
+						"distractors": [
+							"si il",
+							"sil"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-5",
+						"text": "Si elle vient, je reste.",
+						"reading": "/si ɛl vjɛ̃ ʒə ʁɛst/",
+						"translation": "Если она придёт, я останусь.",
+						"focus": "Si elle",
+						"distractors": [
+							"S'elle",
+							"Si'elle"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-6",
+						"text": "Il dit qu'il est fatigué.",
+						"reading": "/il di kil ɛ fatiɡe/",
+						"translation": "Он говорит, что устал.",
+						"focus": "qu'il",
+						"distractors": [
+							"que il",
+							"quil"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-7",
+						"text": "C'est le héros du film.",
+						"reading": "/sɛ lə eʁo dy film/",
+						"translation": "Это герой фильма.",
+						"focus": "le héros",
+						"distractors": [
+							"l'héros",
+							"la héros"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-elision-8",
+						"text": "Il s'appelle Marc.",
+						"reading": "/il sapɛl maʁk/",
+						"translation": "Его зовут Марк.",
+						"focus": "s'appelle",
+						"distractors": [
+							"se appelle",
+							"sappelle"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"le",
+					"je",
+					"de",
+					"ne",
+					"que",
+					"si",
+					"école",
+					"eau",
+					"héros",
+					"habiter"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Сцепление, беглое e и ритм",
+			"lesson": {
+				"id": "sounds-rhythm",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Сцепление (enchaînement), выпадение беглого e и ритм",
+				"summary": "По-французски говорят группами, а не отдельными словами: конечный согласный присоединяется к следующему гласному (elle arrive звучит как «э-ла-рив»), беглое e часто выпадает (samedi /samdi/), а словесного ударения нет. Слоги ровные, и лишь последний слог каждой группы немного длиннее.",
+				"pattern": [
+					"сцепление: произносимый конечный согласный начинает следующий слог: elle arrive /ɛ.la.ʁiv/",
+					"беглое e часто выпадает: samedi /samdi/, je ne sais pas /ʒən sɛ pa/; никогда два подряд",
+					"нет словесного ударения: ровные слоги, последний слог группы чуть длиннее: un.pro.blème"
+				],
+				"body": [
+					"Во французском слова сливаются сильнее, чем в русском. При сцеплении (enchaînement) согласный, который всегда произносится в конце слова, переходит в начало следующего слога, если дальше идёт гласный: elle arrive (она приезжает) звучит /ɛ.la.ʁiv/, «э-ла-рив», а une amie — /y.na.mi/. В этом уроке некоторые транскрипции отмечают границы слогов точкой, чтобы это показать. В отличие от связывания, ничего немого не оживает: звук просто меняет место. В результате французские слоги в основном кончаются на гласный, и слушатель слышит сплошной поток, а не отдельные слова; поэтому поначалу французская речь кажется быстрой.",
+					"Беглое e (/ə/) часто не произносится. Внутри слова после одного согласного оно обычно выпадает: samedi /samdi/, appartement /apaʁtmɑ̃/, maintenant, tellement. В цепочке коротких слов выпадает каждое второе: je ne sais pas в обычной речи — /ʒən sɛ pa/, je te le dis — /ʒət lə di/. Практическое правило: e остаётся, если его выпадение свело бы вместе три согласных (vendredi /vɑ̃dʁədi/, une petite table), и два подряд никогда не выпадают. В быстрой непринуждённой речи пропадает ещё больше (/ʃɛ pa/ вместо je sais pas, где выпало и ne). Транскрипции в этом уроке показывают обычные выпадения повседневной речи; на письме каждое e сохраняется.",
+					"Словесного ударения в русском смысле во французском нет. Все слоги примерно одинаковы по длине и силе, и лишь последний полный слог ритмической группы, то есть нескольких слов, связанных по смыслу, немного длиннее и несёт подъём или понижение мелодии: un pro-blème, mon ap-par-te-ment, mon ap-par-te-ment est pe-tit. Поэтому ударение слова сдвигается вместе с группой: в petit второй слог долгий, в petit-déjeuner — нет. Русскоговорящим нужно отвыкнуть от сильного выделения одного слога и от сокращения безударных: не выделяйте силой ни один слог в samedi или appartement и не проглатывайте остальные, а дайте каждому слогу полный гласный, держите ровный ритм, как у пишущей машинки, и удлините последний слог."
+				],
+				"examples": [
+					{
+						"id": "sounds-rhythm-1",
+						"text": "Elle arrive demain.",
+						"reading": "/ɛ.la.ʁiv də.mɛ̃/",
+						"translation": "Она приезжает завтра.",
+						"focus": "arrive",
+						"distractors": [
+							"arive",
+							"arrivent"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-2",
+						"text": "On se voit samedi.",
+						"reading": "/ɔ̃s vwa samdi/",
+						"translation": "Увидимся в субботу.",
+						"focus": "samedi",
+						"distractors": [
+							"samdi",
+							"samedie"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-3",
+						"text": "Je ne sais pas.",
+						"reading": "/ʒən sɛ pa/",
+						"translation": "Я не знаю.",
+						"focus": "sais",
+						"distractors": [
+							"sait",
+							"sai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-4",
+						"text": "Une amie arrive.",
+						"reading": "/y.na.mi.a.ʁiv/",
+						"translation": "Подруга приезжает.",
+						"focus": "amie",
+						"distractors": [
+							"ami",
+							"amis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-5",
+						"text": "Tu as le temps ?",
+						"reading": "/ty a l tɑ̃/",
+						"translation": "У тебя есть время?",
+						"focus": "temps",
+						"distractors": [
+							"tant",
+							"temp"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-6",
+						"text": "Mon appartement est petit.",
+						"reading": "/mɔ̃n‿apaʁtmɑ̃ ɛ pəti/",
+						"translation": "Моя квартира маленькая.",
+						"focus": "appartement",
+						"distractors": [
+							"appartment",
+							"apartement"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-7",
+						"text": "Je te le dis.",
+						"reading": "/ʒət lə di/",
+						"translation": "Я тебе говорю.",
+						"focus": "dis",
+						"distractors": [
+							"dit",
+							"di"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-rhythm-8",
+						"text": "C'est un problème.",
+						"reading": "/sɛ.tœ̃.pʁɔ.blɛm/",
+						"translation": "Это проблема.",
+						"focus": "problème",
+						"distractors": [
+							"problême",
+							"probléme"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"arriver",
+					"samedi",
+					"savoir",
+					"ami",
+					"temps",
+					"appartement",
+					"dire",
+					"problème",
+					"petit"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Интонация",
+			"lesson": {
+				"id": "sounds-intonation",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Интонация: утверждения, вопросы и перечисления",
+				"summary": "Мелодия отмечает группы и тип предложения. Утверждение: подъём в конце каждой группы, понижение в конце фразы. Общий вопрос — те же слова с подъёмом в конце: Tu viens ? Вопрос с вопросительным словом начинается высоко и понижается. В перечислении — подъём на каждом элементе, кроме последнего.",
+				"pattern": [
+					"утверждение: подъём в конце каждой группы, понижение в конце: Demain, je pars à Paris.",
+					"общий вопрос: те же слова, подъём в конце (Tu viens ?); est-ce que и инверсия тоже с подъёмом",
+					"вопросительное слово: начало высоко, затем понижение (Où habites-tu ?); перечисление: подъём, подъём, подъём, понижение"
+				],
+				"body": [
+					"Во французском мелодия отмечает границы групп и тип предложения. Утверждение состоит из ритмических групп; голос немного повышается на последнем слоге каждой группы, кроме последней, сообщая, что фраза продолжается, и понижается на последнем слоге предложения: Demain soir, je vais au cinéma (подъём на soir, понижение на -ma). Поскольку мелодию и долготу несёт конец группы, внутри группы французская речь звучит ровно и движется только на её границах. Подъём перед паузой знаком и по-русски, но во французском он всегда приходится на последний слог группы, а не на ударный слог важного слова.",
+					"Общий вопрос можно задать теми же словами, что и утверждение, с подъёмом в конце: Tu viens demain ? в отличие от Tu viens demain. Это самый частый вопрос в устной речи, и несёт его только голос, как и в русском («Ты придёшь завтра?»). Но в русском голос резко поднимается на ударном слоге того слова, о котором спрашивают, и затем падает, а во французском подъём приходится на самый конец фразы. Тот же вопрос можно начать с est-ce que (Est-ce que tu viens ?), это нейтрально и распространено, или поставить глагол перед местоимением через дефис (Viens-tu ?, Parlez-vous anglais ?), это более официально и встречается в основном на письме; в обоих случаях в конце обычно тоже подъём. Добавочный вопрос вроде non ? или n'est-ce pas ? звучит с подъёмом: Il fait beau, non ?",
+					"Вопрос с вопросительным словом (où, quand, comment, pourquoi, qui) обычно начинается высоко на этом слове и понижается к концу: Où habites-tu ?, Quand est-ce que tu pars ? В устной речи вопросительное слово часто стоит в конце (Tu habites où ?), и тогда оно звучит высоко или с подъёмом. В перечислении голос повышается на каждом элементе и понижается на последнем, сообщая слушателю, что список закончен: du pain, du lait et des œufs. Не переносите во французский русский рисунок с резким подъёмом и падением внутри фразы и не поднимайте голос в конце утверждения: по-французски такая фраза прозвучит как вопрос."
+				],
+				"examples": [
+					{
+						"id": "sounds-intonation-1",
+						"text": "Tu viens demain ?",
+						"reading": "/ty vjɛ̃ dəmɛ̃/",
+						"translation": "Ты придёшь завтра?",
+						"focus": "viens",
+						"distractors": [
+							"vient",
+							"venir"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-2",
+						"text": "Tu viens demain.",
+						"reading": "/ty vjɛ̃ dəmɛ̃/",
+						"translation": "Ты придёшь завтра.",
+						"focus": "viens",
+						"distractors": [
+							"vient",
+							"venir"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-3",
+						"text": "Est-ce que tu as faim ?",
+						"reading": "/ɛs kə ty a fɛ̃/",
+						"translation": "Ты голоден?",
+						"focus": "Est-ce que",
+						"distractors": [
+							"Est-ce",
+							"Est que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-4",
+						"text": "Parlez-vous anglais ?",
+						"reading": "/paʁle vuz‿ɑ̃ɡlɛ/",
+						"translation": "Вы говорите по-английски?",
+						"focus": "Parlez-vous",
+						"distractors": [
+							"Parlez vous",
+							"Parlé-vous"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-5",
+						"text": "Où habites-tu ?",
+						"reading": "/u abit ty/",
+						"translation": "Где ты живёшь?",
+						"focus": "habites-tu",
+						"distractors": [
+							"habite-tu",
+							"habites tu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-6",
+						"text": "J'achète du pain, du lait et des œufs.",
+						"reading": "/ʒaʃɛt dy pɛ̃ dy lɛ e dez‿ø/",
+						"translation": "Я покупаю хлеб, молоко и яйца.",
+						"focus": "et",
+						"distractors": [
+							"est",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-7",
+						"text": "Il fait beau, non ?",
+						"reading": "/il fɛ bo nɔ̃/",
+						"translation": "Хорошая погода, правда?",
+						"focus": "non",
+						"distractors": [
+							"nom",
+							"no"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-intonation-8",
+						"text": "Quand est-ce que tu pars ?",
+						"reading": "/kɑ̃t‿ɛs kə ty paʁ/",
+						"translation": "Когда ты уезжаешь?",
+						"focus": "Quand",
+						"distractors": [
+							"Quant",
+							"Qand"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"venir",
+					"parler",
+					"habiter",
+					"où",
+					"quand",
+					"non",
+					"et",
+					"demain"
+				]
+			}
+		}
+	]
+}

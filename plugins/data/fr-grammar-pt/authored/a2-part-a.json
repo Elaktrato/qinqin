@@ -1103,7 +1103,7 @@
 				],
 				"body": [
 					"O português não tem um pronome equivalente a y, que tem duas funções. Primeiro, substitui um lugar já mencionado, introduzido por «à», «en», «dans», «chez», «sur» ou «sous»: Tu vas à la piscine ? Oui, j'y vais. Elle est chez elle ? Oui, elle y est. Nous sommes allés en Italie et nous voulons y retourner. Por vezes corresponde a «lá» ou «aí», mas o português omite-o com muito mais facilidade: à pergunta «Vais à piscina?» responde-se simplesmente «Vou», ao passo que em francês se diz j'y vais. Je vais sozinho soa incompleto.",
-					"Segundo, y substitui à + uma coisa ou uma ideia depois de verbos construídos com «à»: penser à, réfléchir à, répondre à, s'habituer à, participer à, faire attention à. Corresponde então a «nisso», «a isso»: Tu as répondu à son message ? Oui, j'y ai répondu («respondi», «respondi a isso»). Ton examen ? N'y pense plus («não penses mais nisso»). Para pessoas não funciona: à + pessoa passa a lui, leur (je lui réponds) ou, depois de penser à e de alguns outros verbos, a à + pronome tónico: je pense à lui, je pense à elle («penso nele», «penso nela»).",
+					"Segundo, y substitui à + uma coisa ou uma ideia depois de verbos construídos com «à»: penser à, réfléchir à, répondre à, s'habituer à, participer à, faire attention à. Corresponde então a «nisso», «a isso»: Tu as répondu à son message ? Oui, j'y ai répondu («respondi», «respondi a isso»). Ton examen ? N'y pense plus («não penses mais nisso»). Para pessoas não funciona: à + pessoa passa a lui, leur (je lui réponds) ou, depois de penser à e de alguns outros verbos, a «à» + pronome tónico: je pense à lui, je pense à elle («penso nele», «penso nela»).",
 					"Y ocupa a mesma posição que os outros pronomes complemento: antes do verbo conjugado (j'y vais, je n'y vais pas), antes do infinitivo (je vais y aller), antes de avoir (j'y suis allé) e depois de um imperativo afirmativo, com hífen. Aí, a forma tu dos verbos em -er e de aller recupera o s, por causa da ligação: vas-y /vaz‿i/, penses-y. Com o futuro e o condicional de aller, y omite-se para evitar dois sons i seguidos: Tu iras ? Oui, j'irai.",
 					"Várias expressões comuns contêm um y que já não significa nada: il y a («há»), on y va («vamos», «vamos lá»), ça y est («pronto», «já está»), allez-y («força», «podem avançar»), je n'y peux rien («não posso fazer nada»), je m'y connais («percebo disso»). Devem aprender-se como expressões inteiras. Na pronúncia, y é simplesmente /i/, e liga-se à palavra anterior: on‿y va /ɔ̃n‿i va/, nous‿y allons /nuz‿i alɔ̃/."
 				],
@@ -2022,16 +2022,16 @@
 		},
 		{
 			"row": 14,
-			"label": "Pronomes relativos qui e que",
+			"label": "Pronomes relativos «qui» e «que»",
 			"lesson": {
 				"id": "a2-relative-qui-que",
 				"level": "a2",
-				"title": "Pronomes relativos qui e que: l'ami qui habite, le livre que je lis",
+				"title": "Pronomes relativos «qui» e «que»: l'ami qui habite, le livre que je lis",
 				"summary": "«Qui» é o sujeito da oração relativa e é seguido diretamente de um verbo: l'ami qui habite à Lyon. «Que» é o complemento direto e é seguido de um sujeito: le livre que je lis. Ambos servem para pessoas e coisas. «Que» passa a «qu'» antes de vogal; «qui» nunca.",
 				"pattern": [
 					"qui + verbo (sujeito): un ami qui parle chinois, le bus qui va à la gare",
 					"que + sujeito + verbo (complemento direto): le film que nous avons vu, la femme qu'il aime",
-					"em português, «que» nas duas funções; em francês, qui ou que conforme a função"
+					"em português, «que» nas duas funções; em francês, «qui» ou «que» conforme a função"
 				],
 				"body": [
 					"Uma oração relativa acrescenta informação sobre um substantivo: o amigo que mora em Lyon, o livro que estou a ler. O português usa «que» em ambos os casos, mas o francês escolhe o pronome pela sua função na oração. «Qui» é o sujeito do verbo que se segue: j'ai un ami qui habite à Montréal (é o amigo que mora lá), voici le bus qui va à l'aéroport (é o autocarro que vai). «Que» é o complemento direto, e segue-se-lhe um sujeito: le livre que tu m'as prêté (tu emprestaste o livro), la femme que j'ai rencontrée (eu conheci a mulher). Por isso, «o amigo que mora» nunca é l'ami que habite.",

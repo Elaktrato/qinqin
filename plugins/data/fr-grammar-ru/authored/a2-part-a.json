@@ -1,0 +1,2320 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Passé composé: неправильные причастия",
+			"lesson": {
+				"id": "a2-passe-compose-irregular",
+				"level": "a2",
+				"title": "Passé composé: неправильные причастия (fait, pris, mis, vu, eu, été)",
+				"summary": "У многих частых глаголов причастие прошедшего времени неправильное, его учат наизусть: faire → fait, prendre → pris, mettre → mis, voir → vu, avoir → eu, être → été. Они делятся на группы на -u, -is, -it и -ert. И avoir, и être спрягаются с avoir: j'ai eu, j'ai été.",
+				"pattern": [
+					"-u: eu, bu, lu, vu, su, pu, voulu, dû, connu, venu, reçu, vécu",
+					"-is: pris, appris, compris, mis; -it: fait, dit, écrit; -ert: ouvert, offert",
+					"avoir + причастие: j'ai fait, tu as pris, il a mis, nous avons vu, ils ont été"
+				],
+				"body": [
+					"На уровне A1 вы образовывали passé composé с правильными причастиями: parler → parlé, finir → fini, vendre → vendu. Но большинство глаголов, которые нужны каждый день, этому правилу не подчиняются, и их причастия приходится учить по одному. Хорошая новость: они складываются в несколько групп. Многие оканчиваются на -u: avoir → eu, boire → bu, connaître → connu, croire → cru, devoir → dû, lire → lu, pouvoir → pu, savoir → su, voir → vu, vouloir → voulu, vivre → vécu, recevoir → reçu, а также «идёт дождь», il pleut → il a plu. Другие оканчиваются на -is: prendre → pris (и apprendre → appris, comprendre → compris), mettre → mis (promettre → promis). Третья группа оканчивается на -it: faire → fait, dire → dit, écrire → écrit, conduire → conduit. Небольшая группа оканчивается на -ert: ouvrir → ouvert, offrir → offert, découvrir → découvert.",
+					"Два самых важных глагола тоже неправильные: avoir → eu и être → été. Оба образуют passé composé с avoir: j'ai eu de la chance (мне повезло), nous avons été surpris (мы были удивлены). Это классическая ловушка: хочется взять être как вспомогательный глагол, раз речь идёт о «быть», но по-французски всегда j'ai été, никогда je suis été. Причастие eu произносится как название буквы u, /y/, поэтому j'ai eu звучит /ʒe y/. Dû (от devoir) сохраняет циркумфлекс только в мужском роде единственного числа, чтобы отличаться от артикля du.",
+					"Прислушивайтесь к окончаниям. Причастия на -is и -it оканчиваются на непроизносимую согласную: pris /pʁi/, fait /fɛ/, dit /di/. Эта согласная слышна, только когда добавляется окончание: une décision prise /pʁiz/, la vaisselle est faite /fɛt/. Это понадобится при согласовании причастий в следующем уроке и дальше на уровне A2. В выражениях о погоде faire сохраняет своё неправильное причастие: il a fait beau hier, il a fait très froid.",
+					"Самая частая ошибка — сделать неправильный глагол правильным: prendu, metté, faisé, ouvri, pouvu. Так ошибаются даже французские дети, и взрослые всякий раз их поправляют. Короткие наречия, как и с правильными глаголами, ставятся между avoir и причастием: j'ai déjà vu ce film, j'ai bien dormi, il a beaucoup bu. Отрицание ne... pas обрамляет avoir: je n'ai pas pu venir, elle n'a pas compris. Учите каждый новый глагол вместе с причастием, как существительное вместе с артиклем: prendre, pris."
+				],
+				"examples": [
+					{
+						"id": "a2-passe-compose-irregular-1",
+						"text": "Hier soir, nous avons fait une longue promenade.",
+						"translation": "Вчера вечером мы долго гуляли.",
+						"focus": "fait",
+						"distractors": [
+							"faisé",
+							"faire",
+							"faité"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-irregular-2",
+						"text": "J'ai pris le train de huit heures.",
+						"translation": "Я поехал на поезде в восемь часов.",
+						"focus": "pris",
+						"distractors": [
+							"prendu",
+							"prené",
+							"prendre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-irregular-3",
+						"text": "Où est-ce que tu as mis mes clés ?",
+						"translation": "Куда ты положил мои ключи?",
+						"focus": "mis",
+						"distractors": [
+							"metté",
+							"mettu",
+							"mettre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-irregular-4",
+						"text": "Vous avez vu ce film au cinéma ?",
+						"translation": "Вы смотрели этот фильм в кинотеатре?",
+						"focus": "vu",
+						"distractors": [
+							"voyé",
+							"voir",
+							"vois"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-irregular-5",
+						"text": "Pendant les vacances, elle a eu de la chance avec la météo.",
+						"translation": "Во время отпуска ей повезло с погодой.",
+						"focus": "eu",
+						"distractors": [
+							"avu",
+							"avé",
+							"avoir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-irregular-6",
+						"text": "Nous avons été très contents de vous voir.",
+						"translation": "Мы были очень рады вас видеть.",
+						"focus": "avons été",
+						"distractors": [
+							"sommes été",
+							"avons êtu",
+							"sommes étés"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-irregular-7",
+						"text": "Je suis désolé, je n'ai pas pu venir à ta fête.",
+						"translation": "Прости, я не смог прийти к тебе на праздник.",
+						"focus": "pu",
+						"distractors": [
+							"pouvu",
+							"pouvé",
+							"peux"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"faire",
+					"prendre",
+					"mettre",
+					"voir",
+					"avoir",
+					"être",
+					"pouvoir",
+					"lire",
+					"dire",
+					"écrire",
+					"ouvrir",
+					"boire"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Passé composé с être и согласование",
+			"lesson": {
+				"id": "a2-passe-compose-etre",
+				"level": "a2",
+				"title": "Passé composé с être: elle est partie, nous nous sommes levés",
+				"summary": "Около двадцати глаголов движения и изменения состояния, а также все возвратные глаголы образуют passé composé с être: je suis allé, elle est née, ils se sont levés. С être причастие согласуется с подлежащим, как прилагательное: parti, partie, partis, parties.",
+				"pattern": [
+					"je suis, tu es, il est, nous sommes, vous êtes, ils sont + причастие",
+					"il est parti, elle est partie, ils sont partis, elles sont parties",
+					"возвратные: je me suis levé(e), elle s'est assise, nous nous sommes promenés"
+				],
+				"body": [
+					"Небольшая группа глаголов употребляется не с avoir, а с être. Большинство из них обозначает перемещение из одного места в другое или изменение состояния, и они образуют пары: aller / venir, arriver / partir, entrer / sortir, monter / descendre, naître / mourir, а также rester, tomber, passer, retourner и производные devenir, revenir и rentrer. Изучающие французский часто запоминают их с помощью картинки «дом глаголов с être»: пользуйтесь любым приёмом, который вам помогает. Их причастия правильные, кроме venir → venu, naître → né и mourir → mort.",
+					"Вторая группа — все возвратные глаголы: se lever, s'appeler, se promener, s'asseoir. Возвратное местоимение стоит перед вспомогательным глаголом: je me suis levé, tu t'es trompé, elle s'est assise, nous nous sommes promenés, ils se sont couchés. В отрицании ne... pas обрамляет местоимение и вспомогательный глагол вместе: je ne me suis pas réveillé.",
+					"С être причастие согласуется с подлежащим в роде и числе, как прилагательное: Paul est arrivé, Julie est arrivée, les garçons sont arrivés, les filles sont arrivées. Здесь вам поможет русский: прошедшее время в русском тоже меняется по роду и числу (он пришёл, она пришла, они пришли). Смешанная группа требует мужского рода множественного числа. Женщина пишет je suis allée, а при вежливом vous, обращённом к одному человеку, окончание зависит от этого человека: Madame, vous êtes arrivée hier ? В устной речи разницы обычно не слышно, потому что arrivé, arrivée и arrivés звучат одинаково, /aʁive/; меняют звучание только причастия на согласную: il est mort /mɔʁ/, elle est morte /mɔʁt/, elle s'est assise /asiz/. У возвратных глаголов есть одно исключение, с которым вы познакомитесь позже: elle s'est lavé les mains, без -e, потому что les mains — прямое дополнение.",
+					"В русском прошедшем времени нет вспомогательного глагола, поэтому легко забыть, что его надо выбирать: «я пошёл» — это je suis allé, никогда не j'ai allé. И ещё одна деталь: sortir, monter, descendre, rentrer, passer и retourner употребляются с avoir, когда у них есть прямое дополнение. Elle est montée значит «она поднялась», а elle a monté les valises — «она подняла (занесла наверх) чемоданы»."
+				],
+				"examples": [
+					{
+						"id": "a2-passe-compose-etre-1",
+						"text": "Ma sœur est partie en Espagne la semaine dernière.",
+						"translation": "Моя сестра уехала в Испанию на прошлой неделе.",
+						"focus": "est partie",
+						"distractors": [
+							"a partie",
+							"est parti",
+							"a parti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-etre-2",
+						"text": "Nous sommes arrivés à Paris vers minuit.",
+						"translation": "Мы приехали в Париж около полуночи.",
+						"focus": "sommes arrivés",
+						"distractors": [
+							"avons arrivé",
+							"avons arrivés",
+							"sommes arriver"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-etre-3",
+						"text": "Ce matin, Claire s'est levée à six heures.",
+						"translation": "Сегодня утром Клер встала в шесть часов.",
+						"focus": "s'est levée",
+						"distractors": [
+							"s'a levée",
+							"s'a levé",
+							"s'est levé"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-etre-4",
+						"text": "Mes grands-parents sont nés en Bretagne.",
+						"translation": "Мои бабушка и дедушка родились в Бретани.",
+						"focus": "nés",
+						"distractors": [
+							"né",
+							"nées",
+							"naître"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-etre-5",
+						"text": "Les filles sont rentrées tard hier soir.",
+						"translation": "Девочки вчера вернулись домой поздно вечером.",
+						"focus": "rentrées",
+						"distractors": [
+							"rentrés",
+							"rentré",
+							"rentrer"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-etre-6",
+						"text": "Le voisin a monté nos valises au troisième étage.",
+						"translation": "Сосед поднял наши чемоданы на четвёртый этаж.",
+						"focus": "a monté",
+						"distractors": [
+							"est monté",
+							"est montées",
+							"a montées"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passe-compose-etre-7",
+						"text": "Dimanche, nous nous sommes promenés au bord de la mer.",
+						"translation": "В воскресенье мы гуляли на берегу моря.",
+						"focus": "sommes promenés",
+						"distractors": [
+							"avons promenés",
+							"avons promené",
+							"sommes promener"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"aller",
+					"venir",
+					"arriver",
+					"partir",
+					"entrer",
+					"sortir",
+					"monter",
+					"descendre",
+					"naître",
+					"mourir",
+					"rester",
+					"tomber"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Imparfait: формы и употребление",
+			"lesson": {
+				"id": "a2-imparfait",
+				"level": "a2",
+				"title": "Imparfait: je parlais, il faisait beau (описания и привычки)",
+				"summary": "Imparfait образуют от формы nous настоящего времени без -ons с окончаниями -ais, -ais, -ait, -ions, -iez, -aient: nous parlons → je parlais. Неправилен только être: j'étais. Это время описывает прошлое (погоду, возраст, чувства, обстановку) и говорит о том, что бывало раньше.",
+				"pattern": [
+					"форма nous без -ons + -ais, -ais, -ait, -ions, -iez, -aient",
+					"parler → je parlais; finir → je finissais; prendre → je prenais; être → j'étais",
+					"описание: il faisait froid; привычка: le dimanche, nous allions chez mamie"
+				],
+				"body": [
+					"У imparfait один набор окончаний для всех глаголов: -ais, -ais, -ait, -ions, -iez, -aient. Чтобы получить основу, возьмите форму nous настоящего времени и отбросьте -ons: nous parlons → je parlais, nous finissons → je finissais, nous prenons → je prenais, nous faisons → je faisais, nous avons → j'avais, nous allons → j'allais. Это работает даже для неправильных глаголов, с единственным исключением — être, у которого основа ét-: j'étais, tu étais, il était, nous étions, vous étiez, ils étaient.",
+					"Написание следует за произношением. Глаголы на -ger сохраняют e перед a и o (je mangeais, но nous mangions), а глаголы на -cer пишут ç перед a (je commençais, но nous commencions). Если основа оканчивается на i, в формах nous и vous пишутся две i: nous étudiions, vous riiez. В устной речи четыре формы из шести звучат одинаково: parlais, parlait и parlaient — это всё /paʁlɛ/. Иначе звучат только nous parlions /paʁljɔ̃/ и vous parliez /paʁlje/.",
+					"Imparfait описывает, какими вещи были. Это время для погоды (il pleuvait), времени суток (il était midi), возраста (j'avais vingt ans), внешности (elle avait les cheveux longs), чувств и состояний (nous étions fatigués) и обстановки, в которой что-то происходит (les enfants jouaient dans le jardin). Это также время привычек и повторяющихся действий: quand j'étais petit, je passais l'été chez ma grand-mère; le samedi, on allait au marché. С ним часто встречаются слова toujours, souvent, d'habitude, chaque été и tous les jours.",
+					"Imparfait во многом соответствует русский несовершенный вид в прошедшем времени: «шёл дождь», «я жил», «мы ходили на рынок по субботам», «она была усталой». Это хорошая опора, но не полное совпадение: французский выбирает между двумя прошедшими временами по своим правилам, как покажет следующий урок. Одно дополнительное употребление полезно знать уже сейчас: si + imparfait выражает дружеское предложение. Si on allait au cinéma ? значит «А не пойти ли нам в кино?»"
+				],
+				"examples": [
+					{
+						"id": "a2-imparfait-1",
+						"text": "Quand j'étais petit, je passais l'été chez ma grand-mère.",
+						"translation": "Когда я был маленьким, я проводил лето у бабушки.",
+						"focus": "passais",
+						"distractors": [
+							"passait",
+							"passions",
+							"passer"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imparfait-2",
+						"text": "Il faisait beau et les enfants jouaient dans le jardin.",
+						"translation": "Была хорошая погода, и дети играли в саду.",
+						"focus": "jouaient",
+						"distractors": [
+							"jouait",
+							"jouiez",
+							"jouer"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imparfait-3",
+						"text": "À cette époque, nous habitions à Marseille.",
+						"translation": "В то время мы жили в Марселе.",
+						"focus": "habitions",
+						"distractors": [
+							"habitaient",
+							"habitiez",
+							"habitais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imparfait-4",
+						"text": "Elle était fatiguée, alors elle est restée à la maison.",
+						"translation": "Она устала, поэтому осталась дома.",
+						"focus": "était",
+						"distractors": [
+							"étais",
+							"avait",
+							"étaient"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imparfait-5",
+						"text": "Avant, je prenais toujours le bus pour aller au travail.",
+						"translation": "Раньше я всегда ездил на работу на автобусе.",
+						"focus": "prenais",
+						"distractors": [
+							"prendais",
+							"prenait",
+							"prenions"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imparfait-6",
+						"text": "Le dimanche, nous mangions souvent au restaurant.",
+						"translation": "По воскресеньям мы часто обедали в ресторане.",
+						"focus": "mangions",
+						"distractors": [
+							"mangeions",
+							"mangiions",
+							"mangeaient"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imparfait-7",
+						"text": "Il avait vingt ans quand il est arrivé en France.",
+						"translation": "Ему было двадцать лет, когда он приехал во Францию.",
+						"focus": "avait",
+						"distractors": [
+							"était",
+							"avais",
+							"avaient"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"être",
+					"avoir",
+					"faire",
+					"habiter",
+					"jouer",
+					"prendre",
+					"manger",
+					"avant",
+					"souvent",
+					"toujours",
+					"quand"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Passé composé или imparfait",
+			"lesson": {
+				"id": "a2-pc-or-imparfait",
+				"level": "a2",
+				"title": "Passé composé или imparfait: что произошло и как было",
+				"summary": "В рассказе passé composé сообщает о событиях, одно за другим: il a sonné, j'ai ouvert. Imparfait рисует фон и привычки: il pleuvait, je lisais. Длящееся действие в imparfait часто прерывается событием в passé composé.",
+				"pattern": [
+					"событие, завершённое: hier, j'ai vu Paul; il a plu pendant trois jours",
+					"фон, состояние, привычка: il était minuit, il faisait froid, je lisais",
+					"прерывание: je lisais quand le téléphone a sonné"
+				],
+				"body": [
+					"Во французском два прошедших времени, и между ними нужно выбирать. Представьте себе фильм. Passé composé двигает сюжет вперёд: оно говорит, что произошло, что было сделано, завершено и сосчитано. Imparfait — это декорации и освещение: как выглядело место, какая была погода, который был час, что чувствовали люди, что уже происходило и что повторялось снова и снова. Il faisait nuit, il pleuvait et je lisais dans le salon (фон). Tout à coup, quelqu'un a frappé à la porte (событие). J'ai ouvert, et j'ai vu mon frère (ещё два события).",
+					"Помогают некоторые сигналы. Определённая продолжительность или число раз требуют passé composé, даже если действие было долгим: j'ai habité cinq ans à Lyon, il a plu toute la journée, je l'ai appelé trois fois. Soudain, tout à coup, un jour и ce jour-là обычно вводят событие. Время на часах, возраст, постоянные описания и погода как фон требуют imparfait: il était huit heures, j'avais dix ans, mon grand-père avait les yeux bleus. Привычки, которые повторялись без ограничения, тоже: quand j'étais petite, je jouais du piano tous les jours.",
+					"Один и тот же глагол может стоять в обоих временах, и смысл меняется. Hier, j'ai été malade значит «вчера я болел» — факт с чёткими границами. J'étais malade, alors je suis resté chez moi представляет болезнь как причину и фон того, что было дальше. Je savais значит «я знал», je l'ai su — «я узнал». Il y avait du monde описывает обстановку (было много народу), il y a eu un accident сообщает о событии (произошла авария).",
+					"Русскому учащемуся помогает вид глагола: совершенный вид («позвонил», «открыл») почти всегда соответствует passé composé, а несовершенный вид в значении фона, процесса или привычки («читал», «шёл дождь») — imparfait. Но будьте осторожны с несовершенным видом, когда период закрыт: «я пять лет жил в Лионе», «весь день шёл дождь», «я три раза ему звонил» — по-русски это несовершенный вид, а по-французски passé composé, потому что у действия есть границы: j'ai habité, il a plu, je l'ai appelé. И наоборот, «она была усталой», описывающее обстановку, — это elle était fatiguée, а не elle a été fatiguée. Не выбирайте по стилю: во французском оба времени употребляются и в речи, и на письме, каждое для своей задачи."
+				],
+				"examples": [
+					{
+						"id": "a2-pc-or-imparfait-1",
+						"text": "Il était minuit quand nous sommes rentrés.",
+						"translation": "Была полночь, когда мы вернулись домой.",
+						"focus": "était",
+						"distractors": [
+							"a été",
+							"est été",
+							"sera"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pc-or-imparfait-2",
+						"text": "Je regardais la télé quand le téléphone a sonné.",
+						"translation": "Я смотрел телевизор, когда зазвонил телефон.",
+						"focus": "a sonné",
+						"distractors": [
+							"est sonné",
+							"ai sonné",
+							"sonnera"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pc-or-imparfait-3",
+						"text": "J'ai habité cinq ans à Lyon avant de venir ici.",
+						"translation": "Я пять лет прожил в Лионе, прежде чем приехать сюда.",
+						"focus": "J'ai habité",
+						"distractors": [
+							"J'habitais",
+							"Je suis habité",
+							"J'habite"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pc-or-imparfait-4",
+						"text": "Mon grand-père avait les yeux bleus et une voix très douce.",
+						"translation": "У моего дедушки были голубые глаза и очень мягкий голос.",
+						"focus": "avait",
+						"distractors": [
+							"a eu",
+							"est eu",
+							"avais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pc-or-imparfait-5",
+						"text": "Hier, il a plu toute la journée.",
+						"translation": "Вчера весь день шёл дождь.",
+						"focus": "a plu",
+						"distractors": [
+							"a pleuvu",
+							"est plu",
+							"a pleut"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pc-or-imparfait-6",
+						"text": "Quand j'étais petite, je jouais du piano tous les jours.",
+						"translation": "Когда я была маленькой, я каждый день играла на пианино.",
+						"focus": "jouais",
+						"distractors": [
+							"jouerai",
+							"joue",
+							"jouerais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pc-or-imparfait-7",
+						"text": "Elle est sortie parce qu'il faisait beau.",
+						"translation": "Она вышла, потому что была хорошая погода.",
+						"focus": "faisait",
+						"distractors": [
+							"fera",
+							"fasait",
+							"faisé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"quand",
+					"pendant",
+					"soudain",
+					"hier",
+					"souvent",
+					"toujours"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Местоимения — прямые дополнения: le, la, l', les",
+			"lesson": {
+				"id": "a2-direct-object-pronouns",
+				"level": "a2",
+				"title": "Местоимения — прямые дополнения: le, la, l', les (je le vois, je l'ai vu)",
+				"summary": "Me, te, le, la, nous, vous, les заменяют прямое дополнение: Le pain ? Je le prends. Они стоят перед спрягаемым глаголом, перед инфинитивом (je vais le voir) и перед avoir в passé composé (je l'ai vu). Le и la перед гласной становятся l'.",
+				"pattern": [
+					"me, te, le, la, nous, vous, les + глагол: je le connais, je ne la vois pas",
+					"с инфинитивом: je vais l'appeler, tu peux les prendre",
+					"passé composé: je l'ai vu, je l'ai vue, je les ai vus"
+				],
+				"body": [
+					"Местоимения — прямые дополнения (они отвечают русскому винительному падежу): me (меня), te (тебя), le (его), la (её), nous (нас), vous (вас) и les (их). Как и в русском, для предметов местоимение выбирают по роду существительного, только среднего рода во французском нет: Le gâteau ? Je le coupe. La voiture ? Je la prends. Les clés ? Je les ai. Помните, что род французского слова часто не совпадает с русским: la voiture женского рода, хотя «автомобиль» мужского. Перед гласной или немым h me, te, le и la теряют гласную: je t'aime, je l'écoute, il m'attend. Le может заменять и целую мысль: je le sais (я знаю это), je ne le savais pas (я этого не знал).",
+					"Местоимение стоит перед спрягаемым глаголом, а ne — перед местоимением: je la connais, je ne la connais pas. Если за глаголом следует инфинитив, местоимение ставится перед тем инфинитивом, к которому относится: je vais l'appeler, tu peux les prendre, je veux le voir. В passé composé оно стоит перед avoir: je l'ai vu, nous les avons invités. Только в утвердительном повелительном наклонении оно идёт после глагола, через дефис: Prends-le ! Regarde-moi ! Подробно об этом через урок.",
+					"В passé composé причастие согласуется с местоимением — прямым дополнением, которое стоит перед ним: Tu as vu Marie ? Oui, je l'ai vue. Les chaussures ? Je les ai achetées hier. На слух это заметно только у причастий на согласную (je l'ai prise, je l'ai faite), но на письме согласование обязательно; полное правило вы увидите позже на уровне A2.",
+					"Русский порядок слов свободный: можно сказать и «я его знаю», и «я знаю его». Во французском выбора нет: только je le connais, никогда je connais le. После глагола французский употребляет лишь ударные местоимения lui, elle, eux, и то в особых случаях. Проверяйте также, какие глаголы во французском требуют прямого дополнения. Attendre (ждать), chercher (искать), écouter (слушать), regarder (смотреть на) и appeler (звонить, звать) — прямопереходные, поэтому je l'attends, je les cherche, je vais l'appeler. Особенно опасен appeler: по-русски «звонить кому», но по-французски никогда не je lui appelle."
+				],
+				"examples": [
+					{
+						"id": "a2-direct-object-pronouns-1",
+						"text": "Le gâteau ? Je le prépare ce soir.",
+						"translation": "Торт? Я испеку его сегодня вечером.",
+						"focus": "le prépare",
+						"distractors": [
+							"prépare le",
+							"la prépare",
+							"lui prépare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-2",
+						"text": "Tu connais Claire ? Non, je ne la connais pas.",
+						"translation": "Ты знаешь Клер? Нет, я её не знаю.",
+						"focus": "ne la connais",
+						"distractors": [
+							"ne le connais",
+							"ne lui connais",
+							"la ne connais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-3",
+						"text": "Ces chaussures, je les ai achetées en solde.",
+						"translation": "Эти туфли я купила на распродаже.",
+						"focus": "les ai",
+						"distractors": [
+							"leur ai",
+							"l'ai",
+							"les a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-4",
+						"text": "Où sont mes lunettes ? Je ne les trouve pas.",
+						"translation": "Где мои очки? Не могу их найти.",
+						"focus": "les trouve",
+						"distractors": [
+							"leur trouve",
+							"la trouve",
+							"trouve les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-5",
+						"text": "Ton frère ? Je vais l'appeler demain.",
+						"translation": "Твой брат? Я позвоню ему завтра.",
+						"focus": "l'appeler",
+						"distractors": [
+							"lui appeler",
+							"le appeler",
+							"appeler le"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-6",
+						"text": "Cette lettre, tu l'as lue ?",
+						"translation": "Это письмо ты прочитал?",
+						"focus": "l'as",
+						"distractors": [
+							"la as",
+							"lui as",
+							"le as"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-7",
+						"text": "Vous nous attendez ? Oui, nous vous attendons devant la gare.",
+						"translation": "Вы нас ждёте? Да, мы ждём вас перед вокзалом.",
+						"focus": "vous attendons",
+						"distractors": [
+							"attendons vous",
+							"vous attendez",
+							"leur attendons"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"le",
+					"la",
+					"les",
+					"me",
+					"te",
+					"connaître",
+					"attendre",
+					"appeler",
+					"chercher",
+					"écouter",
+					"regarder",
+					"aider"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Местоимения — косвенные дополнения: lui, leur",
+			"lesson": {
+				"id": "a2-indirect-object-pronouns",
+				"level": "a2",
+				"title": "Местоимения — косвенные дополнения: lui, leur (je lui parle, je leur écris)",
+				"summary": "Lui (ему, ей) и leur (им) заменяют à + лицо после глаголов parler à, téléphoner à, donner à, dire à, écrire à, répondre à. Me, te, nous, vous служат и прямым, и косвенным дополнением. Leur как местоимение никогда не получает -s.",
+				"pattern": [
+					"me, te, lui, nous, vous, leur + глагол: je lui parle, je leur écris",
+					"глаголы с à + лицо: parler, téléphoner, dire, donner, écrire, répondre, offrir",
+					"lui = ему или ей; leur = им (никогда не leurs)"
+				],
+				"body": [
+					"Многие глаголы присоединяют лицо через à: parler à quelqu'un, téléphoner à, dire à, demander à, donner à, envoyer à, écrire à, répondre à, offrir à, prêter à, sourire à, plaire à. Это лицо заменяется местоимением — косвенным дополнением: me, te, lui, nous, vous, leur. По смыслу оно чаще всего отвечает русскому дательному падежу (кому?): J'ai téléphoné à ma mère → je lui ai téléphoné. Nous parlons à nos voisins → nous leur parlons. Lui значит и «ему», и «ей»: в je lui écris только из контекста понятно, мужчина это или женщина.",
+					"Место то же, что у прямых дополнений: перед спрягаемым глаголом (je lui parle, je ne lui parle pas), перед инфинитивом (je vais lui écrire), перед avoir в passé composé (je leur ai répondu). В отличие от прямых дополнений, lui и leur никогда не вызывают согласования причастия: je lui ai parlé, кем бы ни был lui. Глагол plaire устроен точно как русское «нравиться», и на это можно опереться: ce film me plaît — «этот фильм мне нравится».",
+					"Не путайте два похожих слова. Leur-местоимение перед глаголом не изменяется: je leur donne. Leur, leurs — определитель перед существительным — значит «их» (чей?) и во множественном числе получает -s: leurs enfants. Так, во фразе je leur ai donné leurs cadeaux (я дал им их подарки) есть и то и другое.",
+					"Главная ловушка — глагол, который во французском управляет не так, как в русском. Aider, appeler, attendre, écouter и remercier требуют прямого дополнения: je l'aide, je les remercie. С attendre, écouter и remercier русский совпадает (ждать, слушать, благодарить кого), а вот с aider и appeler будьте особенно внимательны: по-русски «помогать ему», «звонить ему», но по-французски je l'aide, je l'appelle, а не je lui aide. Répondre и téléphoner, наоборот, как в русском, требуют à: je lui réponds (я отвечаю ему), je leur téléphone (я звоню им). Наконец, с penser à и некоторыми другими глаголами французский употребляет à + ударное местоимение: je pense à lui, никогда не je lui pense."
+				],
+				"examples": [
+					{
+						"id": "a2-indirect-object-pronouns-1",
+						"text": "J'ai téléphoné à ma mère et je lui ai tout raconté.",
+						"translation": "Я позвонил маме и всё ей рассказал.",
+						"focus": "lui ai",
+						"distractors": [
+							"l'ai",
+							"la ai",
+							"leur ai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-2",
+						"text": "Nos voisins sont gentils, nous leur parlons souvent.",
+						"translation": "Наши соседи — милые люди, мы часто с ними разговариваем.",
+						"focus": "leur parlons",
+						"distractors": [
+							"les parlons",
+							"leurs parlons",
+							"lui parlons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-3",
+						"text": "Qu'est-ce que tu offres à ton père ? Je vais lui offrir un livre.",
+						"translation": "Что ты подаришь отцу? Я подарю ему книгу.",
+						"focus": "lui offrir",
+						"distractors": [
+							"l'offrir",
+							"offrir lui",
+							"leur offrir"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-4",
+						"text": "Paul a des problèmes, tu peux l'aider ?",
+						"translation": "У Поля проблемы, ты можешь ему помочь?",
+						"focus": "l'aider",
+						"distractors": [
+							"lui aider",
+							"aider lui",
+							"leur aider"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-5",
+						"text": "Les enfants m'ont écrit une carte, je dois leur répondre.",
+						"translation": "Дети написали мне открытку, мне нужно им ответить.",
+						"focus": "leur répondre",
+						"distractors": [
+							"les répondre",
+							"leurs répondre",
+							"répondre leur"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-6",
+						"text": "Ce film ne me plaît pas du tout.",
+						"translation": "Этот фильм мне совсем не нравится.",
+						"focus": "me plaît",
+						"distractors": [
+							"moi plaît",
+							"plaît me",
+							"mon plaît"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-7",
+						"text": "Tu as écrit à tes cousins ? Oui, je leur ai envoyé un message hier.",
+						"translation": "Ты написал своим двоюродным братьям? Да, я вчера отправил им сообщение.",
+						"focus": "leur ai envoyé",
+						"distractors": [
+							"les ai envoyé",
+							"leurs ai envoyé",
+							"lui ai envoyé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"lui",
+					"leur",
+					"parler",
+					"téléphoner",
+					"donner",
+					"dire",
+					"demander",
+					"répondre",
+					"écrire",
+					"offrir",
+					"plaire",
+					"envoyer"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Порядок и место местоимений",
+			"lesson": {
+				"id": "a2-pronoun-order",
+				"level": "a2",
+				"title": "Порядок местоимений: je le lui donne, donne-le-moi",
+				"summary": "Два местоимения-дополнения перед глаголом стоят в строгом порядке: me, te, nous, vous перед le, la, les, затем lui, leur, затем y, затем en: il me le donne, je le lui donne. В утвердительном повелительном наклонении они идут после глагола, прямое перед косвенным: donne-le-moi.",
+				"pattern": [
+					"me/te/nous/vous → le/la/les → lui/leur → y → en",
+					"je te le prête; je la lui donne; il nous les a envoyées; je vais le lui dire",
+					"повелительное: donne-le-moi, envoie-la-leur; но ne me le donne pas"
+				],
+				"body": [
+					"Если в предложении два местоимения-дополнения, они стоят перед глаголом в строгом порядке. Сначала me, te, nous, vous (и se); затем le, la, les; затем lui, leur; затем y; и последним en. Je te le prête (я тебе его одолжу). Je la lui donne (я даю её ему). Il nous les a montrées (он показал их нам). Il y en a (они есть). Me, te, nous, vous никогда не сочетаются с lui или leur, поэтому нельзя сказать il me lui présente; вместо этого используют à + ударное местоимение: il me présente à lui.",
+					"Вся группа занимает обычное место. Она стоит перед спрягаемым глаголом, внутри ne... pas: je ne le lui ai pas dit. В passé composé она стоит перед avoir: je vous l'ai déjà donnée. С сочетанием глагол + инфинитив — перед инфинитивом: je vais te la donner, je peux le lui expliquer. В непринуждённой речи le перед lui иногда проглатывают (je lui ai dit вместо je le lui ai dit), но пишите и учите полную форму.",
+					"Единственное исключение — утвердительное повелительное наклонение. Местоимения ставятся после глагола, через дефисы, а порядок простой: прямое перед косвенным. Donne-le-moi ! Envoie-la-leur. Montrez-les-nous. После глагола me и te превращаются в moi и toi: Donne-moi le sel, passe-le-moi. В отрицательном повелительном всё возвращается к обычному порядку перед глаголом: Ne me le donne pas. Ne le lui dis pas !",
+					"В русском порядок местоимений свободный: можно сказать и «дай мне его», и «дай его мне», и «он мне его даёт». Во французском выбора нет, порядок жёсткий, и перед глаголом me идёт первым: il me le donne, а не il le me donne. Надёжнее всего учить порядок на слух: произносите вслух je te le donne, je le lui donne, donne-le-moi, пока они не станут звучать как одно слово."
+				],
+				"examples": [
+					{
+						"id": "a2-pronoun-order-1",
+						"text": "Le livre de Paul ? Je le lui rends demain.",
+						"translation": "Книга Поля? Я верну её ему завтра.",
+						"focus": "le lui",
+						"distractors": [
+							"lui le",
+							"le leur",
+							"la lui"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-order-2",
+						"text": "Tu me prêtes ton vélo ? Oui, je te le prête.",
+						"translation": "Одолжишь мне свой велосипед? Да, одолжу.",
+						"focus": "te le",
+						"distractors": [
+							"le te",
+							"te la",
+							"le toi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-order-3",
+						"text": "Ces photos, il nous les a envoyées hier.",
+						"translation": "Эти фотографии он прислал нам вчера.",
+						"focus": "nous les",
+						"distractors": [
+							"les nous",
+							"nous leur",
+							"leur les"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-order-4",
+						"text": "Ta clé ? Je vais te la donner ce soir.",
+						"translation": "Твой ключ? Я отдам его тебе сегодня вечером.",
+						"focus": "te la donner",
+						"distractors": [
+							"la te donner",
+							"te donner la",
+							"donner te la"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-order-5",
+						"text": "Le sel ? Passe-le-moi, s'il te plaît.",
+						"translation": "Соль? Передай мне её, пожалуйста.",
+						"focus": "Passe-le-moi",
+						"distractors": [
+							"Passes-le-moi",
+							"Passe-le-me",
+							"Me le passe"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-order-6",
+						"text": "C'est un secret, ne le lui dis pas !",
+						"translation": "Это секрет, не говори ему!",
+						"focus": "ne le lui dis",
+						"distractors": [
+							"ne lui le dis",
+							"ne dis-le-lui",
+							"ne le dis-lui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-order-7",
+						"text": "Mon adresse ? Je vous l'ai déjà donnée.",
+						"translation": "Мой адрес? Я вам его уже дал.",
+						"focus": "vous l'ai",
+						"distractors": [
+							"l'ai vous",
+							"vous lui ai",
+							"lui vous ai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"le",
+					"lui",
+					"leur",
+					"me",
+					"te",
+					"donner",
+					"rendre",
+					"prêter",
+					"montrer",
+					"envoyer",
+					"passer",
+					"dire"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Местоимение y",
+			"lesson": {
+				"id": "a2-pronoun-y",
+				"level": "a2",
+				"title": "Местоимение y: j'y vais, j'y pense, on y va",
+				"summary": "Y заменяет уже названное место (à Paris, en France, chez moi, dans la boîte) и à + предмет после глаголов вроде penser à, répondre à: Tu vas à Lyon ? Oui, j'y vais. Для человека используйте à + ударное местоимение: je pense à lui. Y занимает обычное место местоимений.",
+				"pattern": [
+					"место: Tu vas à Paris ? Oui, j'y vais. Il y habite depuis longtemps.",
+					"à + предмет: Tu penses à ton examen ? Oui, j'y pense. J'y ai répondu.",
+					"устойчивые: il y a, on y va, ça y est, vas-y, allez-y"
+				],
+				"body": [
+					"У y две задачи. Во-первых, оно заменяет уже упомянутое место, введённое предлогами à, en, dans, chez, sur или sous: Tu vas à la piscine ? Oui, j'y vais. Elle est chez elle ? Oui, elle y est. Nous sommes allés en Italie et nous voulons y retourner. По-русски в таких ответах «туда» или «там» обычно опускают («Ты идёшь в бассейн? — Да, иду»), а французский этого не допускает: в ответ на вопрос о месте говорят j'y vais. Одно je vais звучит незаконченно.",
+					"Во-вторых, y заменяет à + предмет или мысль после глаголов с à: penser à, réfléchir à, répondre à, s'habituer à, participer à, faire attention à. Tu as répondu à son message ? Oui, j'y ai répondu. Ton examen ? N'y pense plus. По-русски здесь будут разные предлоги («думать о нём», «ответить на него»), но во французском всё решает à. Для людей это не работает: à + лицо превращается в lui, leur (je lui réponds) или, после penser à и некоторых других глаголов, в à + ударное местоимение: je pense à lui, je pense à elle.",
+					"Y занимает то же место, что и другие местоимения-дополнения: перед спрягаемым глаголом (j'y vais, je n'y vais pas), перед инфинитивом (je vais y aller), перед avoir (j'y suis allé) и после утвердительного повелительного наклонения через дефис. Там форма tu глаголов на -er и глагола aller снова получает s ради связывания: vas-y /vaz‿i/, penses-y. В будущем времени и условном наклонении aller y опускают, чтобы не было двух звуков i подряд: Tu iras ? Oui, j'irai.",
+					"В нескольких частых выражениях y уже ничего не значит: il y a (есть, имеется), on y va (пошли), ça y est (готово, всё), allez-y (давайте, вперёд), je n'y peux rien (я ничего не могу с этим поделать), je m'y connais (я в этом разбираюсь). Учите их целиком. Произносится y просто как /i/ и связывается с предыдущим словом: on‿y va /ɔ̃n‿i va/, nous‿y allons /nuz‿i alɔ̃/."
+				],
+				"examples": [
+					{
+						"id": "a2-pronoun-y-1",
+						"text": "Tu vas souvent à la piscine ? Oui, j'y vais le samedi.",
+						"translation": "Ты часто ходишь в бассейн? Да, я хожу туда по субботам.",
+						"focus": "j'y vais",
+						"distractors": [
+							"je vais y",
+							"j'en vais",
+							"y je vais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-y-2",
+						"text": "Nous sommes allés en Italie l'été dernier et nous voulons y retourner.",
+						"translation": "Прошлым летом мы ездили в Италию и хотим туда вернуться.",
+						"focus": "y retourner",
+						"distractors": [
+							"retourner y",
+							"en retourner",
+							"lui retourner"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-y-3",
+						"text": "Ton examen ? N'y pense plus, c'est fini.",
+						"translation": "Твой экзамен? Не думай о нём больше, всё позади.",
+						"focus": "N'y pense",
+						"distractors": [
+							"Ne lui pense",
+							"N'en pense",
+							"Ne pense y"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-y-4",
+						"text": "Tu penses encore à ton ancien copain ? Non, je ne pense plus à lui.",
+						"translation": "Ты всё ещё думаешь о своём бывшем парне? Нет, я больше о нём не думаю.",
+						"focus": "à lui",
+						"distractors": [
+							"y",
+							"lui",
+							"à le"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-y-5",
+						"text": "Tout le monde est prêt ? Allez, on y va !",
+						"translation": "Все готовы? Ну, пошли!",
+						"focus": "y va",
+						"distractors": [
+							"en va",
+							"va y",
+							"lui va"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-y-6",
+						"text": "Ce matin, j'ai reçu sa lettre et j'y ai répondu tout de suite.",
+						"translation": "Сегодня утром я получил её письмо и сразу на него ответил.",
+						"focus": "j'y ai répondu",
+						"distractors": [
+							"j'en ai répondu",
+							"je l'ai répondu",
+							"j'ai y répondu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-y-7",
+						"text": "Tu n'as pas encore vu l'exposition ? Vas-y ce week-end !",
+						"translation": "Ты ещё не видел выставку? Сходи на этих выходных!",
+						"focus": "Vas-y",
+						"distractors": [
+							"Va-y",
+							"Y va",
+							"Vas-en"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"y",
+					"aller",
+					"penser",
+					"répondre",
+					"retourner",
+					"réfléchir",
+					"habiter"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Местоимение en",
+			"lesson": {
+				"id": "a2-pronoun-en",
+				"level": "a2",
+				"title": "Местоимение en: j'en veux, j'en ai deux, il n'y en a plus",
+				"summary": "En заменяет de + существительное: партитив (du pain → j'en veux), количество, при котором число или мера остаются в конце (j'en ai deux, j'en ai beaucoup), и de + предмет после глаголов вроде parler de, avoir besoin de. Для человека — de + ударное местоимение: je parle de lui.",
+				"pattern": [
+					"партитив: Du café ? Oui, j'en veux bien. Il n'y en a plus.",
+					"количество: J'en ai deux. Elle en a acheté un kilo. Nous en avons beaucoup.",
+					"глаголы с de: J'en ai besoin. On en parle. Но: je parle de lui."
+				],
+				"body": [
+					"En заменяет существительное, введённое предлогом de во всех его видах: партитивные du, de la, de l', des и простое de после количества или глагола. Tu veux du thé ? Oui, j'en veux. Il y a des pommes ? Oui, il y en a. По смыслу это близко к русскому родительному падежу части («хочешь чаю?», «купи яблок»). Местоимение le здесь не подходит, потому что le обозначает один определённый, известный предмет: Le thé que j'ai acheté ? Je le bois ce soir. А du thé, «немного чаю», заменяется на en.",
+					"С числами и количеством en заменяет существительное, а число или мера остаются в конце предложения: Tu as des frères ? J'en ai deux. Combien de pain ? J'en prends une baguette. Vous avez des amis ici ? Oui, j'en ai beaucoup. Это en нельзя опустить: j'ai deux — неправильный французский, нужно j'en ai deux. Сравните с русским «у меня их двое», «их у меня много»: en выполняет роль этого «их», только во французском оно обязательно.",
+					"En заменяет также de + предмет после глаголов и выражений с de: parler de, avoir besoin de, avoir envie de, avoir peur de, s'occuper de, se souvenir de, être content de. Tu as besoin de la voiture ? Oui, j'en ai besoin. Ton voyage ? J'en parle tout le temps. Для человека нормативный французский предпочитает de + ударное местоимение: Tu parles de ton frère ? Oui, je parle souvent de lui.",
+					"En занимает обычное место и в группе местоимений всегда стоит последним: je n'en veux pas, je vais en acheter, il y en a, donne-m'en. В passé composé причастие с en не согласуется: des pommes, j'en ai mangé trois. В утвердительном повелительном наклонении форма tu глаголов на -er получает s перед en: manges-en, achètes-en, со связыванием /z/. En произносится /ɑ̃/ и связывается со следующей гласной: j'en‿ai /ʒɑ̃n‿e/, il y en a /iljɑ̃na/."
+				],
+				"examples": [
+					{
+						"id": "a2-pronoun-en-1",
+						"text": "Du café ? Oui, j'en veux bien, merci.",
+						"translation": "Кофе? Да, с удовольствием, спасибо.",
+						"focus": "j'en veux",
+						"distractors": [
+							"je les veux",
+							"j'y veux",
+							"je veux en"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-en-2",
+						"text": "Tu as des frères et sœurs ? Oui, j'en ai deux.",
+						"translation": "У тебя есть братья и сёстры? Да, двое.",
+						"focus": "j'en ai",
+						"distractors": [
+							"je les ai",
+							"j'y ai",
+							"j'ai"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-en-3",
+						"text": "Il reste du lait ? Non, il n'y en a plus.",
+						"translation": "Молоко ещё осталось? Нет, больше нет.",
+						"focus": "n'y en a",
+						"distractors": [
+							"n'en y a",
+							"n'y le a",
+							"ne y en a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-en-4",
+						"text": "Tu as besoin de ton ordinateur ? Oui, j'en ai besoin pour travailler.",
+						"translation": "Тебе нужен твой компьютер? Да, он мне нужен для работы.",
+						"focus": "j'en ai besoin",
+						"distractors": [
+							"je l'ai besoin",
+							"j'y ai besoin",
+							"je lui ai besoin"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-en-5",
+						"text": "Elle a acheté des pommes et elle en a mangé trois.",
+						"translation": "Она купила яблоки и съела три из них.",
+						"focus": "en a mangé",
+						"distractors": [
+							"les a mangé",
+							"a mangé en",
+							"y a mangé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-en-6",
+						"text": "Ces cerises sont délicieuses, prends-en !",
+						"translation": "Эти вишни просто чудесные, бери!",
+						"focus": "prends-en",
+						"distractors": [
+							"prend-en",
+							"en prends",
+							"prends-y"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-en-7",
+						"text": "Ton voyage au Maroc ? Mes parents en parlent tout le temps.",
+						"translation": "Твоя поездка в Марокко? Мои родители всё время о ней говорят.",
+						"focus": "en parlent",
+						"distractors": [
+							"le parlent",
+							"y parlent",
+							"lui parlent"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-pronoun-en-8",
+						"text": "Tu parles souvent de ton frère ? Oui, je parle souvent de lui.",
+						"translation": "Ты часто говоришь о своём брате? Да, я часто о нём говорю.",
+						"focus": "de lui",
+						"distractors": [
+							"en",
+							"lui",
+							"de le"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"en",
+					"vouloir",
+					"besoin",
+					"envie",
+					"parler",
+					"prendre",
+					"combien",
+					"beaucoup"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Futur simple",
+			"lesson": {
+				"id": "a2-futur-simple",
+				"level": "a2",
+				"title": "Futur simple: je parlerai, nous irons, ce sera",
+				"summary": "Futur simple образуют, добавляя к инфинитиву -ai, -as, -a, -ons, -ez, -ont (je parlerai, je finirai; prendre → je prendrai). У нескольких частых глаголов основа неправильная: être → ser-, avoir → aur-, aller → ir-, faire → fer-. После quand, как и в русском после «когда», ставится будущее время.",
+				"pattern": [
+					"инфинитив (у глаголов на -re без e) + -ai, -as, -a, -ons, -ez, -ont",
+					"ser-, aur-, ir-, fer-, viendr-, verr-, pourr-, voudr-, devr-, saur-, faudr-",
+					"quand + будущее: je t'appellerai quand j'arriverai"
+				],
+				"body": [
+					"Futur simple строится на основе инфинитива, и это удобно: parler → je parlerai, finir → je finirai, dormir → je dormirai. Глаголы на -re теряют конечное e: prendre → je prendrai, écrire → j'écrirai, boire → je boirai. Окончания — это формы настоящего времени avoir без av-: -ai, -as, -a, -ons, -ez, -ont. Поэтому в каждой форме будущего перед окончанием стоит r, и по этому r время легко узнать.",
+					"Неправильные глаголы сохраняют окончания, но меняют основу, и это как раз самые частые глаголы: être → je serai, avoir → j'aurai, aller → j'irai, faire → je ferai, venir → je viendrai, voir → je verrai, pouvoir → je pourrai, vouloir → je voudrai, devoir → je devrai, savoir → je saurai, envoyer → j'enverrai, recevoir → je recevrai, а также il faut → il faudra, il pleut → il pleuvra. Глаголы вроде acheter и appeler сохраняют орфографическое изменение своей формы je: j'achèterai, j'appellerai.",
+					"В речи e перед r часто выпадает: je donnerai /ʒə dɔnəʁe/ обычно звучит /ʒə dɔnʁe/. Форма je оканчивается на /e/ (je serai), и это главное отличие от условного наклонения je serais /ɛ/; многие говорящие уже не различают эти звуки, так что решает контекст. Futur simple употребляется для прогнозов (demain, il fera beau), обещаний (je t'aiderai), более далёких или менее определённых планов (un jour, j'habiterai à la campagne) и указаний (vous prendrez la deuxième rue à gauche). Для того, что вот-вот произойдёт, в речи чаще используют futur proche из уровня A1: je vais partir.",
+					"После quand, lorsque, dès que и aussitôt que, если действие относится к будущему, французский ставит будущее время: je t'appellerai quand j'arriverai à la gare. Здесь французский устроен так же, как русский («я позвоню, когда приеду»), и на это можно опереться. В непринуждённой речи иногда слышно quand j'arrive, но в нормативном языке при главном глаголе в будущем ставят будущее. А вот после si (если) французский употребляет настоящее время, никогда не будущее: s'il pleut, je resterai à la maison. Здесь русский подводит: мы говорим «если пойдёт дождь», но по-французски s'il pleuvra в таком предложении неправильно. Подробнее об этом в одном из следующих уроков."
+				],
+				"examples": [
+					{
+						"id": "a2-futur-simple-1",
+						"text": "L'année prochaine, nous irons au Japon.",
+						"translation": "В следующем году мы поедем в Японию.",
+						"focus": "irons",
+						"distractors": [
+							"allerons",
+							"irez",
+							"iront"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futur-simple-2",
+						"text": "Je t'appellerai quand j'arriverai à la gare.",
+						"translation": "Я позвоню тебе, когда приеду на вокзал.",
+						"focus": "arriverai",
+						"distractors": [
+							"arrivais",
+							"arriverais",
+							"arrivé"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futur-simple-3",
+						"text": "Demain, il fera beau dans le Sud.",
+						"translation": "Завтра на юге будет хорошая погода.",
+						"focus": "fera",
+						"distractors": [
+							"faira",
+							"fairera",
+							"faisera"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futur-simple-4",
+						"text": "Ne t'inquiète pas, tu verras, ce sera facile.",
+						"translation": "Не волнуйся, вот увидишь, это будет легко.",
+						"focus": "verras",
+						"distractors": [
+							"voiras",
+							"voirras",
+							"voyeras"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futur-simple-5",
+						"text": "Est-ce que vous pourrez m'aider samedi ?",
+						"translation": "Вы сможете помочь мне в субботу?",
+						"focus": "pourrez",
+						"distractors": [
+							"pouvrez",
+							"pourez",
+							"pouverez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futur-simple-6",
+						"text": "Nos amis viendront dîner chez nous dimanche.",
+						"translation": "Наши друзья придут к нам на ужин в воскресенье.",
+						"focus": "viendront",
+						"distractors": [
+							"veniront",
+							"viendrent",
+							"venront"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futur-simple-7",
+						"text": "Je prendrai le train de sept heures.",
+						"translation": "Я поеду на поезде в семь часов.",
+						"focus": "prendrai",
+						"distractors": [
+							"prenderai",
+							"prenrai",
+							"prendrerai"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"être",
+					"avoir",
+					"aller",
+					"faire",
+					"venir",
+					"voir",
+					"pouvoir",
+					"vouloir",
+					"devoir",
+					"savoir",
+					"demain",
+					"prochain"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Сравнительная степень: plus, moins, aussi... que; meilleur, mieux",
+			"lesson": {
+				"id": "a2-comparatives",
+				"level": "a2",
+				"title": "Сравнительная степень: plus... que, moins... que, aussi... que; meilleur, mieux",
+				"summary": "Plus, moins или aussi ставятся перед прилагательным или наречием, а que вводит второй член сравнения: plus grand que, aussi vite que. С существительными — plus de, moins de, autant de; с глаголами — plus, moins, autant. Bon превращается в meilleur, bien — в mieux.",
+				"pattern": [
+					"plus / moins / aussi + прилагательное или наречие + que: elle est plus grande que moi",
+					"plus de / moins de / autant de + существительное + que; глагол + plus / moins / autant que",
+					"bon → meilleur (прилагательное); bien → mieux (наречие)"
+				],
+				"body": [
+					"Чтобы сравнить два предмета, поставьте plus (более), moins (менее) или aussi (так же) перед прилагательным или наречием, а второй член сравнения введите словом que: Lyon est plus petit que Paris. Le train est moins cher que l'avion. Elle court aussi vite que son frère. У французских прилагательных нет особой сравнительной формы вроде русских «быстрее», «выше»: сравнение всегда строится через отдельное слово, как в русском «более высокий», так что «выше» — это plus grand (исключения — meilleur, mieux и pire, о них ниже). Прилагательное, как обычно, согласуется: ma sœur est plus grande que moi. После que ставится ударное местоимение: plus âgé que moi, aussi grand que toi, moins patient qu'eux.",
+					"С существительным сравнение требует de: plus de temps, moins d'argent, autant de livres que toi. С глаголом plus, moins и autant стоят после глагола: il travaille plus que moi, je dors moins qu'avant, elle lit autant que lui. Aussi сочетается с прилагательными и наречиями, autant — с существительными и глаголами: aussi grand, но autant de travail и il travaille autant. Перед числом «больше чем» — это plus de, а не plus que: il y avait plus de cent personnes (было больше ста человек).",
+					"Две формы неправильные. Bon (хороший) превращается в meilleur: ce gâteau est meilleur que l'autre; plus bon — ошибка. Bien (хорошо) превращается в mieux: elle chante mieux que moi; plus bien — ошибка. Mauvais (плохой) имеет правильную форму plus mauvais и более книжную pire, которую употребляют особенно для отвлечённых понятий: la situation est pire qu'avant. Moins bon и moins bien образуются правильно: c'est moins bon qu'hier.",
+					"По-русски и в том и в другом случае говорят «лучше», поэтому главная трудность — выбор. Спросите себя, что описывается: существительное (лучший ресторан, un meilleur restaurant; этот торт лучше, ce gâteau est meilleur) или глагол (она поёт лучше, elle chante mieux). Частое исключение — c'est mieux, «так лучше», потому что ce обозначает всю ситуацию. И «чем», и «как» в сравнении передаются через que: plus grand que (больше, чем), aussi grand que (такой же большой, как)."
+				],
+				"examples": [
+					{
+						"id": "a2-comparatives-1",
+						"text": "Paris est plus grand que Lyon.",
+						"translation": "Париж больше Лиона.",
+						"focus": "que",
+						"distractors": [
+							"comme",
+							"de",
+							"alors"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-2",
+						"text": "Ce restaurant est meilleur que l'autre.",
+						"translation": "Этот ресторан лучше, чем другой.",
+						"focus": "meilleur",
+						"distractors": [
+							"plus bon",
+							"meilleure",
+							"plus meilleur"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-3",
+						"text": "Elle chante mieux que sa sœur.",
+						"translation": "Она поёт лучше своей сестры.",
+						"focus": "mieux",
+						"distractors": [
+							"meilleur",
+							"plus bien",
+							"plus bon"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-4",
+						"text": "Mon frère est aussi grand que mon père.",
+						"translation": "Мой брат такой же высокий, как отец.",
+						"focus": "aussi",
+						"distractors": [
+							"autant",
+							"comme",
+							"tant"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-5",
+						"text": "Cette semaine, j'ai moins de temps que toi.",
+						"translation": "На этой неделе у меня меньше времени, чем у тебя.",
+						"focus": "moins de",
+						"distractors": [
+							"moins",
+							"moins que",
+							"moins des"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-6",
+						"text": "Il travaille autant que moi.",
+						"translation": "Он работает столько же, сколько я.",
+						"focus": "autant",
+						"distractors": [
+							"aussi",
+							"autant de",
+							"tant de"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-7",
+						"text": "Le train est moins cher que l'avion.",
+						"translation": "Поезд дешевле самолёта.",
+						"focus": "moins",
+						"distractors": [
+							"moins de",
+							"peu",
+							"mineur"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"plus",
+					"moins",
+					"aussi",
+					"autant",
+					"que",
+					"meilleur",
+					"mieux",
+					"pire"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Превосходная степень: le plus, le moins, le meilleur",
+			"lesson": {
+				"id": "a2-superlatives",
+				"level": "a2",
+				"title": "Превосходная степень: le plus, le moins, le meilleur, le mieux",
+				"summary": "Превосходная степень — это le, la или les + plus или moins + прилагательное: la plus belle ville. После существительного артикль повторяется: la ville la plus touristique. Группу, с которой сравнивают, вводит de: le plus jeune de la famille. Bon даёт le meilleur, bien — le mieux.",
+				"pattern": [
+					"le / la / les + plus / moins + прилагательное (+ de): le plus jeune de la classe",
+					"после существительного артикль дважды: la ville la plus touristique de France",
+					"le meilleur, la meilleure, les meilleurs; глагол + le mieux, le plus, le moins"
+				],
+				"body": [
+					"Превосходная степень использует слова сравнительной степени plus и moins вместе с определённым артиклем: le plus grand, la moins chère, les plus beaux. Артикль и прилагательное согласуются с существительным: la plus grande, les plus grands. Группу, с которой сравнивают, обычно вводит de: le plus jeune de la famille, la plus haute montagne d'Europe, le meilleur restaurant du quartier. Русское «самый младший в семье» подталкивает к dans, но здесь это в лучшем случае разговорно: используйте de.",
+					"Прилагательное сохраняет своё обычное место. Если оно обычно стоит перед существительным, превосходная степень тоже стоит перед ним: le plus beau jour, la plus petite chambre. Если оно обычно стоит после, превосходная степень тоже идёт после, и артикль появляется дважды: la ville la plus touristique, les chaussures les moins chères, l'exercice le plus difficile. Забытый второй артикль (la ville plus touristique) — самая частая ошибка, и она меняет смысл на сравнительную степень.",
+					"Bon и bien неправильные, как и в сравнительной степени. Bon даёт le meilleur, la meilleure, les meilleurs, les meilleures: c'est la meilleure pizza de la ville. Bien даёт le mieux, которое никогда не меняется: c'est elle qui danse le mieux. С глаголом le plus и le moins тоже неизменяемы: c'est Marc qui travaille le plus. С существительным используйте le plus de: c'est lui qui a le plus d'amis.",
+					"В русском есть «самый», но нет артиклей, поэтому их легко забыть: «самый дорогой» — это le plus cher, la plus chère, и артикль здесь обязателен. После глагола «больше всего» и «лучше всего» соответствуют le plus и le mieux. Запомните также le pire (худший, самое плохое) и le moindre (малейший), которые встречаются в устойчивых выражениях вроде le pire, c'est que... и je n'en ai pas la moindre idée."
+				],
+				"examples": [
+					{
+						"id": "a2-superlatives-1",
+						"text": "C'est la ville la plus touristique de France.",
+						"translation": "Это самый туристический город Франции.",
+						"focus": "la plus",
+						"distractors": [
+							"plus",
+							"le plus",
+							"très"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-2",
+						"text": "Paul est le plus jeune de la famille.",
+						"translation": "Поль — самый младший в семье.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"en",
+							"que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-3",
+						"text": "C'est le meilleur restaurant du quartier.",
+						"translation": "Это лучший ресторан в районе.",
+						"focus": "meilleur",
+						"distractors": [
+							"plus bon",
+							"mieux",
+							"bien"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-4",
+						"text": "Dans le groupe, c'est Léa qui danse le mieux.",
+						"translation": "В группе лучше всех танцует Леа.",
+						"focus": "le mieux",
+						"distractors": [
+							"le meilleur",
+							"la mieux",
+							"le plus bien"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-5",
+						"text": "Je prends les chaussures les moins chères.",
+						"translation": "Я возьму самые дешёвые туфли.",
+						"focus": "les moins chères",
+						"distractors": [
+							"les moins chers",
+							"la moins chère",
+							"les moins cher"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-6",
+						"text": "C'est le plus beau jour de ma vie.",
+						"translation": "Это самый прекрасный день в моей жизни.",
+						"focus": "le plus beau",
+						"distractors": [
+							"le plus belle",
+							"le beau plus",
+							"plus le beau"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-7",
+						"text": "Qui travaille le plus dans votre équipe ?",
+						"translation": "Кто больше всех работает в вашей команде?",
+						"focus": "le plus",
+						"distractors": [
+							"la plus",
+							"plus le",
+							"le plus de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"plus",
+					"moins",
+					"meilleur",
+					"mieux",
+					"pire",
+					"moindre"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Наречия на -ment и их место",
+			"lesson": {
+				"id": "a2-adverbs-ment",
+				"level": "a2",
+				"title": "Наречия на -ment и их место: lentement, vraiment, évidemment",
+				"summary": "Большинство наречий образа действия — это женский род прилагательного + -ment: lente → lentement, heureuse → heureusement. После гласной берут мужской род: vrai → vraiment. -ant и -ent дают -amment и -emment. Наречие стоит после спрягаемого глагола, никогда между подлежащим и глаголом.",
+				"pattern": [
+					"женский род + -ment: lent → lentement, doux → doucement, heureux → heureusement",
+					"гласная + -ment: vrai → vraiment, poli → poliment; -ant → -amment, -ent → -emment",
+					"глагол + наречие: il parle lentement; j'ai vraiment aimé; il a répondu poliment"
+				],
+				"body": [
+					"Французский образует наречия образа действия от прилагательных с помощью окончания -ment, примерно как русский образует от прилагательных наречия на -о (медленный → медленно). Правило таково: исходите из формы женского рода: lent → lente → lentement (медленно), doux → douce → doucement, heureux → heureuse → heureusement, sérieux → sérieusement, dernier → dernière → dernièrement. Если прилагательное мужского рода оканчивается на гласную, окончание присоединяется к мужскому роду: vrai → vraiment, poli → poliment, absolu → absolument, facile → facilement.",
+					"У прилагательных на -ant и -ent это окончание заменяется на -amment и -emment, и оба произносятся /amɑ̃/: courant → couramment, constant → constamment, évident → évidemment, récent → récemment. Lent — исключение и даёт lentement. Несколько наречий оканчиваются на -ément: précis → précisément, énorme → énormément, profond → profondément. Gentil даёт gentiment, bref — brièvement, а наречия от bon и mauvais — это bien и mal, а не bonnement и mauvaisement.",
+					"Наречие стоит после спрягаемого глагола: elle parle couramment trois langues, je regarde rarement la télévision. В passé composé короткие и очень частые наречия ставятся между вспомогательным глаголом и причастием (j'ai bien dormi, j'ai vraiment aimé, il a beaucoup travaillé, j'ai déjà mangé), а более длинные наречия образа действия обычно идут после причастия: il a répondu poliment, elle a conduit prudemment. Наречия, которые оценивают всё предложение, например heureusement, malheureusement, évidemment и finalement, часто стоят в начале, после них ставится запятая.",
+					"По-русски наречие обычно стоит перед глаголом: «я очень люблю», «я часто хожу», «он быстро ответил». Французский никогда не ставит наречие между подлежащим и спрягаемым глаголом: j'aime vraiment, je vais souvent, il a répondu rapidement. Je vraiment aime — самая частая ошибка русскоязычных учащихся. Не используйте прилагательное вместо наречия: il roule lentement, elle chante bien, а не il roule lent. Лишь в немногих устойчивых выражениях прилагательное мужского рода работает как наречие, и их учат целиком: ça coûte cher, parler fort, travailler dur, sentir bon."
+				],
+				"examples": [
+					{
+						"id": "a2-adverbs-ment-1",
+						"text": "Parlez plus lentement, s'il vous plaît.",
+						"translation": "Говорите, пожалуйста, медленнее.",
+						"focus": "lentement",
+						"distractors": [
+							"lent",
+							"lente",
+							"lentment"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-ment-2",
+						"text": "Heureusement, nous avons trouvé un taxi.",
+						"translation": "К счастью, мы нашли такси.",
+						"focus": "Heureusement",
+						"distractors": [
+							"Heureux",
+							"Heureusment",
+							"Heureuse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-ment-3",
+						"text": "J'ai vraiment aimé ce film.",
+						"translation": "Мне очень понравился этот фильм.",
+						"focus": "vraiment",
+						"distractors": [
+							"vrai",
+							"vraiement",
+							"vraie"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-ment-4",
+						"text": "Il a répondu très poliment à la cliente.",
+						"translation": "Он очень вежливо ответил клиентке.",
+						"focus": "poliment",
+						"distractors": [
+							"poli",
+							"polie",
+							"poliement"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-ment-5",
+						"text": "Évidemment, il est encore en retard.",
+						"translation": "Он, разумеется, опять опаздывает.",
+						"focus": "Évidemment",
+						"distractors": [
+							"Évidamment",
+							"Évidentement",
+							"Évident"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-ment-6",
+						"text": "Elle parle couramment trois langues.",
+						"translation": "Она свободно говорит на трёх языках.",
+						"focus": "couramment",
+						"distractors": [
+							"courant",
+							"couremment",
+							"courantement"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-ment-7",
+						"text": "Je regarde rarement la télévision.",
+						"translation": "Я редко смотрю телевизор.",
+						"focus": "regarde rarement",
+						"distractors": [
+							"rarement regarde",
+							"regarde rare",
+							"rare regarde"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"lentement",
+					"heureusement",
+					"vraiment",
+					"poliment",
+					"évidemment",
+					"couramment",
+					"gentiment",
+					"rarement",
+					"bien",
+					"mal"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Относительные местоимения qui и que",
+			"lesson": {
+				"id": "a2-relative-qui-que",
+				"level": "a2",
+				"title": "Относительные местоимения qui и que: l'ami qui habite, le livre que je lis",
+				"summary": "Qui — подлежащее придаточного предложения, за ним сразу идёт глагол: l'ami qui habite à Lyon. Que — прямое дополнение, за ним идёт подлежащее: le livre que je lis. Оба употребляются и для людей, и для предметов. Que перед гласной становится qu', qui — никогда.",
+				"pattern": [
+					"qui + глагол (подлежащее): un ami qui parle chinois, le bus qui va à la gare",
+					"que + подлежащее + глагол (дополнение): le film que nous avons vu, la femme qu'il aime",
+					"никогда не опускается: le livre que tu m'as prêté"
+				],
+				"body": [
+					"Определительное придаточное добавляет сведения о существительном: «друг, который живёт в Лионе», «книга, которую я читаю». Французский выбирает местоимение по его роли в придаточном, а не по тому, человек это или предмет, — так же, как русское «который» меняет падеж. Qui — подлежащее следующего глагола (как «который» в именительном падеже): j'ai un ami qui habite à Montréal (живёт друг), voici le bus qui va à l'aéroport (едет автобус). Que — прямое дополнение (как «которого», «которую» в винительном падеже), и за ним идёт подлежащее: le livre que tu m'as prêté (ты одолжил книгу), la femme que j'ai rencontrée (я встретил женщину).",
+					"Быстрая проверка: если следующее слово — глагол (или ne, или местоимение-дополнение перед глаголом), ставьте qui; если следующее слово — подлежащее, например je, tu, on, Paul или les enfants, ставьте que. Qui ne vient pas, qui me plaît, qui l'a vu — с qui; que je connais, que Marie adore — с que. Que перед гласной становится qu': l'homme qu'on voit, la ville qu'elle préfère. Qui никогда не теряет гласную: l'ami qui arrive, а не qu'arrive.",
+					"После qui глагол согласуется с тем существительным или местоимением, которое qui заменяет: c'est moi qui ai cassé le vase, c'est nous qui avons gagné, ce sont eux qui sont partis. C'est moi qui a встречается в речи, но в нормативном французском это ошибка. После que в passé composé причастие согласуется с существительным, стоящим перед ним: la robe que j'ai achetée, les gens qu'on a invités. Полностью это правило вы увидите позже на уровне A2.",
+					"Здесь русский язык — хорошая опора: «который» тоже никогда не опускается и относится и к людям, и к предметам, и французский устроен так же: le livre que j'ai lu, la personne que j'ai vue, la voiture qui est garée là. Не путайте только qui с русским «кто»: qui в придаточном значит «который», а не «кто», и относится к предметам так же свободно, как к людям."
+				],
+				"examples": [
+					{
+						"id": "a2-relative-qui-que-1",
+						"text": "J'ai un ami qui habite à Montréal.",
+						"translation": "У меня есть друг, который живёт в Монреале.",
+						"focus": "qui",
+						"distractors": [
+							"que",
+							"quoi",
+							"dont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-qui-que-2",
+						"text": "Le livre que tu m'as prêté est génial.",
+						"translation": "Книга, которую ты мне одолжил, — потрясающая.",
+						"focus": "que",
+						"distractors": [
+							"qui",
+							"quoi",
+							"dont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-qui-que-3",
+						"text": "C'est la femme qu'on a rencontrée au marché.",
+						"translation": "Это та женщина, которую мы встретили на рынке.",
+						"focus": "qu'on",
+						"distractors": [
+							"qui on",
+							"que on",
+							"dont on"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-qui-que-4",
+						"text": "Le film que nous avons vu hier était très long.",
+						"translation": "Фильм, который мы смотрели вчера, был очень длинным.",
+						"focus": "que",
+						"distractors": [
+							"qui",
+							"où",
+							"ce"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-qui-que-5",
+						"text": "Voici le bus qui va à l'aéroport.",
+						"translation": "Вот автобус, который идёт в аэропорт.",
+						"focus": "qui va",
+						"distractors": [
+							"que va",
+							"qu'il va",
+							"qui vont"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-qui-que-6",
+						"text": "C'est moi qui ai cassé le vase.",
+						"translation": "Это я разбил вазу.",
+						"focus": "ai",
+						"distractors": [
+							"a",
+							"as",
+							"suis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-qui-que-7",
+						"text": "Les gens que je connais ici sont très gentils.",
+						"translation": "Люди, которых я здесь знаю, очень милые.",
+						"focus": "que",
+						"distractors": [
+							"qui",
+							"dont",
+							"où"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"qui",
+					"que"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Относительные местоимения où и dont",
+			"lesson": {
+				"id": "a2-relative-ou-dont",
+				"level": "a2",
+				"title": "Относительные местоимения où и dont: la ville où je suis né, le livre dont je parle",
+				"summary": "Où вводит место (la ville où j'habite) и время (le jour où je t'ai rencontré). Dont заменяет de + существительное: после глаголов и прилагательных с de (le livre dont je parle, l'outil dont j'ai besoin) и для принадлежности (une amie dont le frère est pilote).",
+				"pattern": [
+					"место: la maison où ils habitent; время: le jour où, l'année où (никогда не quand)",
+					"dont = de + существительное: le film dont tout le monde parle, ce dont j'ai besoin",
+					"принадлежность: un ami dont la mère est médecin (чья мать, мать которого)"
+				],
+				"body": [
+					"Où как относительное местоимение вводит придаточное о месте: la ville où je suis né, le restaurant où nous avons dîné, la maison où ils habitent. Оно заменяет à, en, dans или chez + место, как русское «где» или «в котором». Это также относительное местоимение времени, там, где по-русски говорят «когда»: le jour où nous nous sommes rencontrés, l'année où je suis arrivé en France, au moment où il est sorti. После существительного со значением времени quand употреблять нельзя: le jour quand — это ошибка, скопированная с русского «день, когда».",
+					"Dont заменяет de + существительное, к которому относится. Оно нужно с глаголами, требующими de: parler de, avoir besoin de, avoir envie de, avoir peur de, se souvenir de, s'occuper de. Voici le livre dont je t'ai parlé (je t'ai parlé de ce livre). C'est l'outil dont j'ai besoin (j'ai besoin de cet outil). По-русски здесь будут разные падежи и предлоги («о которой», «который мне нужен»), поэтому проверяйте французский глагол, а не русский перевод. Dont употребляется и с прилагательными, требующими de: un projet dont elle est fière (fière de), un résultat dont nous sommes contents.",
+					"Dont выражает и принадлежность, как русское «чей» или «которого»: j'ai une amie dont le frère est pilote (брат подруги), c'est un écrivain dont j'adore les livres. После dont существительное сохраняет определённый артикль, le frère, les livres, и притяжательное слово не добавляется: dont son frère — ошибка. Обратите внимание и на порядок слов: dont + подлежащее + глагол + дополнение, то есть un écrivain dont j'adore les livres, а не dont les livres j'adore, хотя по-русски «книги которого я обожаю» звучит именно так.",
+					"Обычная ошибка — поставить que там, где глагол требует de: l'outil que j'ai besoin встречается в речи, но в нормативном французском это неправильно, потому что avoir besoin требует de. Прежде чем выбирать, произнесите придаточное как полное предложение: j'ai besoin de l'outil — значит, dont; j'ai acheté l'outil — значит, que; je travaille dans ce bureau — значит, où. Ce dont (то, что) подчиняется той же логике: ce dont j'ai besoin, c'est de repos (то, что мне нужно, — это отдых)."
+				],
+				"examples": [
+					{
+						"id": "a2-relative-ou-dont-1",
+						"text": "C'est la ville où je suis né.",
+						"translation": "Это город, где я родился.",
+						"focus": "où",
+						"distractors": [
+							"que",
+							"dont",
+							"qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-ou-dont-2",
+						"text": "Je me souviens bien du jour où nous nous sommes rencontrés.",
+						"translation": "Я хорошо помню день, когда мы познакомились.",
+						"focus": "où",
+						"distractors": [
+							"quand",
+							"dont",
+							"lequel"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-ou-dont-3",
+						"text": "Voici le livre dont je t'ai parlé.",
+						"translation": "Вот книга, о которой я тебе говорил.",
+						"focus": "dont",
+						"distractors": [
+							"que",
+							"où",
+							"qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-ou-dont-4",
+						"text": "C'est exactement l'outil dont j'ai besoin.",
+						"translation": "Это именно тот инструмент, который мне нужен.",
+						"focus": "dont",
+						"distractors": [
+							"que",
+							"où",
+							"qui"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-ou-dont-5",
+						"text": "J'ai une amie dont le frère est pilote.",
+						"translation": "У меня есть подруга, брат которой — лётчик.",
+						"focus": "dont le",
+						"distractors": [
+							"dont son",
+							"qui le",
+							"que le"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-ou-dont-6",
+						"text": "La maison où ils habitent a un grand jardin.",
+						"translation": "У дома, в котором они живут, большой сад.",
+						"focus": "où",
+						"distractors": [
+							"quand",
+							"dont",
+							"qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-ou-dont-7",
+						"text": "C'est un projet dont elle est très fière.",
+						"translation": "Это проект, которым она очень гордится.",
+						"focus": "dont",
+						"distractors": [
+							"que",
+							"où",
+							"qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"où",
+					"dont",
+					"parler",
+					"besoin",
+					"souvenir",
+					"fier"
+				]
+			}
+		}
+	]
+}

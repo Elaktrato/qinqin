@@ -1,0 +1,2725 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Личные местоимения: je, tu, il, elle, on, nous, vous, ils, elles; tu или vous",
+			"lesson": {
+				"id": "a1-subject-pronouns",
+				"level": "a1",
+				"title": "Личные местоимения: je, tu, il, elle, on, nous, vous, ils, elles; tu или vous",
+				"summary": "Во французском подлежащее всегда выражено: je parle, а не просто parle. К одному человеку обращаются на tu («ты») или vous («вы»), к нескольким — всегда vous. On значит «люди вообще», а в разговоре — «мы». Ils — мужчины и смешанные группы, elles — только женские.",
+				"pattern": [
+					"je (j'), tu, il / elle / on, nous, vous, ils / elles",
+					"один человек: tu («ты») или vous («вы»); несколько человек: vous",
+					"Je suis anglais. (местоимение никогда не опускается)"
+				],
+				"body": [
+					"Личные местоимения в роли подлежащего: je (я), tu (ты), il (он), elle (она), on (люди вообще, «мы»), nous (мы), vous (вы) и ils, elles (они). Перед гласной и немым h je превращается в j': j'aime, j'habite. В русском местоимение можно опустить («Живу в Лионе»), потому что окончание глагола показывает лицо. Во французском так нельзя: многие формы глагола звучат одинаково — je parle, tu parles, il parle и ils parlent произносятся /paʁl/, и только местоимение показывает, о ком речь. Il и elle, как русские «он» и «она», заменяют и предметы, по их роду: le livre → il est sur la table; la voiture → elle est rouge. Род французского слова часто не совпадает с русским (le livre, хотя «книга» женского рода), поэтому выбирайте местоимение по французскому роду. Среднего рода и отдельного слова «оно» во французском нет.",
+					"Ils — для мужчин, для смешанных групп (достаточно одного мужчины среди десяти женщин) и для предметов мужского рода; elles — только для групп, где все женского рода: Marie et Sophie? Elles sont au travail. В русском на все случаи одно «они», поэтому здесь каждый раз приходится выбирать. В быстрой речи il и ils перед согласной часто звучат как /i/ (il vient /i vjɛ̃/), но пишут их полностью.",
+					"К одному человеку обращаются либо на tu, либо на vous — почти так же, как в русском на «ты» и на «вы», и здесь на русские привычки в целом можно опираться. Tu — для семьи, друзей, детей, животных, молодёжи между собой и многих коллег. Vous — для незнакомых взрослых, продавцов, чиновников, врача, пожилого соседа, университетского преподавателя. К нескольким людям vous правильно всегда, официально или нет: Vous venez, les enfants? Глагол после vous стоит во множественном числе даже при обращении к одному человеку (vous êtes), но прилагательное согласуется с реальным собеседником: Vous êtes prêt, monsieur? Vous êtes prête, madame? Здесь русский расходится с французским: мы говорим «вы готовы» во множественном числе, а француз — prêt или prête в единственном. Обращаться на «ты» по-французски — tutoyer, на «вы» — vouvoyer; перейти на tu обычно предлагает старший или начальник: On se tutoie?",
+					"On требует той же формы глагола, что и il. В общих высказываниях оно значит «люди», «принято» и соответствует русской неопределённо-личной фразе: En France, on dîne tard (во Франции ужинают поздно). В повседневной речи on почти везде заменяет nous: On va au cinéma ce soir? (Сегодня вечером идём в кино?) Глагол остаётся в единственном числе: on est, а не on sommes. На письме и в строгой речи нормой по-прежнему остаётся nous. Для местоимения, которое стоит отдельно или выделено ударением, французский использует moi, toi, lui: Qui parle allemand? Moi! «Это я» — C'est moi, а не C'est je (см. урок об ударных местоимениях)."
+				],
+				"examples": [
+					{
+						"id": "a1-subject-pronouns-1",
+						"text": "Je suis anglais, mais j'habite à Lyon.",
+						"translation": "Я англичанин, но живу в Лионе.",
+						"focus": "Je",
+						"distractors": [
+							"Moi",
+							"Me",
+							"J'"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-2",
+						"text": "Vous êtes française, madame ?",
+						"translation": "Вы француженка, мадам?",
+						"focus": "Vous",
+						"distractors": [
+							"Tu",
+							"On",
+							"Elles"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-3",
+						"text": "Salut, Léa ! Tu viens avec nous ?",
+						"translation": "Привет, Леа! Пойдёшь с нами?",
+						"focus": "Tu",
+						"distractors": [
+							"Vous",
+							"Te",
+							"Toi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-4",
+						"text": "Paul est mon frère. Il habite à Paris.",
+						"translation": "Поль — мой брат. Он живёт в Париже.",
+						"focus": "Il",
+						"distractors": [
+							"Elle",
+							"Le",
+							"Ils"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-5",
+						"text": "Où est la voiture ? Elle est devant la maison.",
+						"translation": "Где машина? Она перед домом.",
+						"focus": "Elle",
+						"distractors": [
+							"Il",
+							"La",
+							"Elles"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-6",
+						"text": "Ce soir, on va au cinéma.",
+						"translation": "Сегодня вечером мы идём в кино.",
+						"focus": "on",
+						"distractors": [
+							"nous",
+							"vous",
+							"ils"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-7",
+						"text": "Marie et Sophie ? Elles sont au travail.",
+						"translation": "Мари и Софи? Они на работе.",
+						"focus": "Elles",
+						"distractors": [
+							"Ils",
+							"Elle",
+							"Les"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-8",
+						"text": "Pierre et Julie sont mariés. Ils habitent à Nantes.",
+						"translation": "Пьер и Жюли женаты. Они живут в Нанте.",
+						"focus": "Ils",
+						"distractors": [
+							"Elles",
+							"Il",
+							"Les"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"je",
+					"tu",
+					"il",
+					"elle",
+					"on",
+					"nous",
+					"vous",
+					"ils",
+					"elles"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Être: кто вы и где вы",
+			"lesson": {
+				"id": "a1-etre",
+				"level": "a1",
+				"title": "Être: кто вы, где вы находитесь и какие вы",
+				"summary": "Être («быть») — неправильный глагол: je suis, tu es, il est, nous sommes, vous êtes, ils sont. С ним говорят о национальности, профессии, месте и качествах. Профессия после être идёт без артикля: je suis professeur. Чтобы указать на человека или предмет, используйте c'est: c'est mon frère.",
+				"pattern": [
+					"je suis, tu es, il / elle / on est, nous sommes, vous êtes, ils / elles sont",
+					"Je suis médecin. Elle est italienne. Nous sommes à Paris.",
+					"c'est + имя или существительное с артиклем: C'est Marc. C'est un ami."
+				],
+				"body": [
+					"Être — самый неправильный глагол французского языка, и он нужен вам весь и сразу: je suis, tu es, il est, nous sommes, vous êtes, ils sont. Tu es и il est звучат одинаково, /ɛ/. Vous êtes произносится со связыванием (liaison): /vuz‿ɛt/. Различайте на слух ils sont /il sɔ̃/ («они» + être) и ils ont /ilz‿ɔ̃/ («у них есть», от avoir): их отличает только звук s или z. C'est — это ce + est, /sɛ/.",
+					"Главное отличие от русского: в настоящем времени русский обходится без связки («Я врач», «Мы на вокзале»), а французский без глагола не обходится никогда. Пропущенный être — типичная ошибка русскоговорящих. С être называют национальность и происхождение (Je suis anglaise. Il est de Lyon.), профессию (Elle est avocate.), место, где кто-то или что-то находится (Nous sommes à la gare. Où est la poste?), и качества (Le café est chaud. Ils sont fatigués.). Прилагательное согласуется с подлежащим: il est content, elle est contente. Профессия, национальность или вероисповедание после être идут без артикля: Mon frère est médecin, а не est un médecin. Здесь французский похож на русский: «Мой брат — врач», без всякого слова перед «врач».",
+					"Чтобы представить кого-то или указать на что-то, используйте c'est с именем или с существительным, у которого есть артикль: C'est Paul. C'est un bon médecin. C'est ma voiture. Il est и elle est сочетаются с прилагательным или профессией без артикля: Il est médecin, il est sympa. Поэтому «он врач» — il est médecin, а «он хороший врач» — c'est un bon médecin. C'est + прилагательное мужского рода оценивает ситуацию: C'est beau! C'est cher. (Красиво! Дорого.) Во множественном числе в строгой, нормативной речи говорят ce sont (ce sont mes parents); в разговоре часто остаётся c'est.",
+					"Некоторые состояния, которые по-русски выражаются словами «мне двадцать лет», «я голоден», «мне холодно», по-французски передаются не через être, а другим глаголом. Возраст, голод, жажда, ощущение жары и холода — с avoir: j'ai vingt ans, j'ai faim, j'ai froid. Погода — с faire: il fait beau, il fait froid."
+				],
+				"examples": [
+					{
+						"id": "a1-etre-1",
+						"text": "Nous sommes à la gare.",
+						"translation": "Мы на вокзале.",
+						"focus": "sommes",
+						"distractors": [
+							"sont",
+							"êtes",
+							"avons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-2",
+						"text": "Vous êtes français ?",
+						"translation": "Вы француз?",
+						"focus": "êtes",
+						"distractors": [
+							"est",
+							"sommes",
+							"sont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-3",
+						"text": "Mes parents sont à Marseille.",
+						"translation": "Мои родители в Марселе.",
+						"focus": "sont",
+						"distractors": [
+							"ont",
+							"est",
+							"sommes"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-4",
+						"text": "Tu es de Bordeaux ?",
+						"translation": "Ты из Бордо?",
+						"focus": "es",
+						"distractors": [
+							"est",
+							"suis",
+							"as"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-5",
+						"text": "Mon frère est médecin.",
+						"translation": "Мой брат — врач.",
+						"focus": "est",
+						"distractors": [
+							"es",
+							"a",
+							"sont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-6",
+						"text": "C'est mon ami Paul.",
+						"translation": "Это мой друг Поль.",
+						"focus": "C'est",
+						"distractors": [
+							"Il est",
+							"Elle est",
+							"Ce sont"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-7",
+						"text": "La soupe est trop chaude.",
+						"translation": "Суп слишком горячий.",
+						"focus": "est",
+						"distractors": [
+							"a",
+							"es",
+							"sont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-8",
+						"text": "On est en retard !",
+						"translation": "Мы опаздываем!",
+						"focus": "est",
+						"distractors": [
+							"sommes",
+							"sont",
+							"es"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"être"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Род существительных: мужской и женский, подсказки в окончаниях",
+			"lesson": {
+				"id": "a1-gender-nouns",
+				"level": "a1",
+				"title": "Род существительных: мужской или женский и окончания, которые помогают",
+				"summary": "Каждое французское существительное мужского или женского рода, даже названия предметов: le livre, la table. Среднего рода нет. Учите каждое слово вместе с un или une. Подсказки дают окончания: -age, -ment, -eau обычно мужского рода; -tion, -sion, -té, -ure, -ette — женского.",
+				"pattern": [
+					"мужской род: le / un livre; женский: la / une table (учите слово с un или une)",
+					"чаще мужской: -age, -ment, -eau, -isme; чаще женский: -tion, -sion, -té, -ure, -ette, -ie",
+					"люди: un ami, une amie; un vendeur, une vendeuse; un acteur, une actrice"
+				],
+				"body": [
+					"Во французском два рода, мужской и женский, а среднего, в отличие от русского, нет: каждое существительное относится к одному из двух, называет ли оно человека, животное, предмет или понятие. Слова, которые по-русски среднего рода, по-французски оказываются то мужского, то женского: le soleil (солнце), la mer (море). Род принадлежит слову, а не предмету: la table, le bureau; la personne — даже о мужчине. От рода зависят артикль (le, la, un, une), форма прилагательного и местоимение, которое заменяет существительное (il, elle). Учите каждое слово с un или une, а не с le или la, потому что l' скрывает род: l'école — женского рода, l'hôtel — мужского. Не переносите род из русского и не угадывайте его по смыслу: le livre, хотя «книга» женского рода; la table, хотя «стол» мужского. La table, la voiture, le soleil и la lune нужно запоминать вместе с артиклем.",
+					"Помогают окончания. Обычно мужского рода: -age (le fromage, le voyage), -ment (le moment, l'appartement), -eau (le bureau, le gâteau), -isme (le tourisme), -ier (le cahier). Обычно женского рода: -tion и -sion (la question, la télévision), -té (la santé, la liberté), -ure (la voiture, la culture), -ette (la baguette), -ance и -ence (la chance, la France), -ie (la boulangerie). У каждого правила есть несколько частых исключений, которые стоит выучить: la plage, la page, l'image (женского рода); l'eau, la peau (женского рода); l'été, le côté (мужского рода); le silence. Конечное -e само по себе о роде ничего не говорит, хотя на -e оканчиваются многие слова женского рода: le livre, le musée, le lycée — мужского рода.",
+					"У некоторых групп слов род постоянный. Дни недели, месяцы, времена года и языки — мужского рода: le lundi, le printemps, le français, даже если по-русски «среда» или «суббота» женского рода. Большинство стран на -e — женского рода (la France, la Chine), остальные — мужского (le Japon, le Canada), но есть исключения, например le Mexique.",
+					"У людей и многих животных женский род часто образуется прибавлением -e к мужскому: un ami, une amie (звучат одинаково); un étudiant, une étudiante (t становится слышным). Другие модели: -eur → -euse (un vendeur, une vendeuse), -teur → -trice (un acteur, une actrice), -ien → -ienne (un musicien, une musicienne), -er → -ère (un boulanger, une boulangère), примерно как русские пары «продавец — продавщица», «актёр — актриса». Некоторые существительные меняют только артикль: un ou une élève, un ou une journaliste, un ou une enfant. А некоторые пары — просто разные слова: un homme, une femme; un garçon, une fille; le père, la mère."
+				],
+				"examples": [
+					{
+						"id": "a1-gender-nouns-1",
+						"text": "J'ai une question.",
+						"translation": "У меня вопрос.",
+						"focus": "une",
+						"distractors": [
+							"un",
+							"des"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-2",
+						"text": "Le fromage est sur la table.",
+						"translation": "Сыр на столе.",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-3",
+						"text": "La voiture de Marc est rouge.",
+						"translation": "Машина Марка красная.",
+						"focus": "La",
+						"distractors": [
+							"Le",
+							"Un"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-4",
+						"text": "Le musée est fermé le lundi.",
+						"translation": "Музей закрыт по понедельникам.",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Une"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-5",
+						"text": "C'est une belle plage.",
+						"translation": "Это красивый пляж.",
+						"focus": "une",
+						"distractors": [
+							"un",
+							"des"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-6",
+						"text": "Ma sœur est vendeuse dans une boulangerie.",
+						"translation": "Моя сестра работает продавщицей в булочной.",
+						"focus": "vendeuse",
+						"distractors": [
+							"vendeur",
+							"vendrice"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-7",
+						"text": "Julie est actrice.",
+						"translation": "Жюли — актриса.",
+						"focus": "actrice",
+						"distractors": [
+							"acteur",
+							"acteuse"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-8",
+						"text": "La télévision est dans le salon.",
+						"translation": "Телевизор стоит в гостиной.",
+						"focus": "La",
+						"distractors": [
+							"Le",
+							"Un"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"question",
+					"fromage",
+					"voiture",
+					"musée",
+					"plage",
+					"vendeur",
+					"acteur",
+					"télévision"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Определённый артикль: le, la, l', les",
+			"lesson": {
+				"id": "a1-definite-articles",
+				"level": "a1",
+				"title": "Определённый артикль: le, la, l', les",
+				"summary": "Определённый артикль: le (мужской род), la (женский), l' перед гласной или немым h, les для любого множественного числа. В русском артиклей нет, а французский ставит их постоянно, в том числе для общих понятий, вкусов, языков и стран: j'aime le café, le français, la France.",
+				"pattern": [
+					"le livre, la table, l'ami, l'école, l'hôtel; les livres, les tables",
+					"les amis /lez‿ami/: связывание перед гласной",
+					"в общем смысле: J'aime le chocolat. Les chats sont curieux."
+				],
+				"body": [
+					"У определённого артикля три формы в единственном числе и одна во множественном. Le ставится перед существительными мужского рода (le livre), la — женского (la table), и оба превращаются в l' перед гласной или немым h: l'ami, l'amie, l'école, l'hôtel, l'heure. Les — общее множественное число для всех: les livres, les tables, les écoles. Несколько слов на h не допускают ни сокращения артикля, ни связывания; это так называемое h придыхательное (h aspiré): le héros, le haricot, la honte, les héros /le eʁo/. В словарях такие слова помечены; на этом уровне их немного.",
+					"Поскольку -s множественного числа у существительного не произносится, часто только по артиклю число и можно услышать: le livre /lə livʁ/, les livres /le livʁ/. Le произносите с коротким, лёгким /ə/, les — с ясным /e/. Перед гласной у les есть связывание: les‿enfants /lez‿ɑ̃fɑ̃/. С предлогами à и de артикли le и les сливаются: au, aux, du, des (см. урок о слитных формах).",
+					"Для русскоговорящих артикли — одна из главных трудностей, потому что в русском их нет вовсе. Французское существительное почти никогда не стоит голым: там, где по-русски просто «сахар», «кофе», «французский», по-французски нужен le, la или les. Для понятий в общем смысле: Le sucre est mauvais pour la santé. Les Français aiment le pain. После глаголов, выражающих любовь и неприязнь: J'aime le café, je déteste les épinards, а не j'aime café. С названиями языков и стран: Le français est beau. La Suisse est petite. С частями тела: Il a les yeux bleus (у него голубые глаза). С титулом: le docteur Martin. С днём недели артикль значит «каждый»: le lundi — по понедельникам.",
+					"С глаголом parler и названием языка артикль обычно опускают: je parle français. Не путайте обобщающий le с частичным артиклем du (некоторое количество): j'aime le pain (хлеб вообще), но j'achète du pain (покупаю хлеба). Похожее различие русский иногда передаёт падежом: «люблю хлеб», но «купить хлеба»."
+				],
+				"examples": [
+					{
+						"id": "a1-definite-articles-1",
+						"text": "L'école est à côté de la gare.",
+						"translation": "Школа рядом с вокзалом.",
+						"focus": "L'école",
+						"distractors": [
+							"La école",
+							"Le école"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-2",
+						"text": "Les enfants sont dans le jardin.",
+						"translation": "Дети в саду.",
+						"focus": "Les",
+						"distractors": [
+							"Le",
+							"La"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-3",
+						"text": "J'aime beaucoup le chocolat.",
+						"translation": "Я очень люблю шоколад.",
+						"focus": "le",
+						"distractors": [
+							"du",
+							"de"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-4",
+						"text": "Le français n'est pas difficile.",
+						"translation": "Французский язык не сложный.",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-5",
+						"text": "L'hôtel est près de la mer.",
+						"translation": "Гостиница находится у моря.",
+						"focus": "L'hôtel",
+						"distractors": [
+							"Le hôtel",
+							"La hôtel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-6",
+						"text": "Les Français mangent beaucoup de pain.",
+						"translation": "Французы едят много хлеба.",
+						"focus": "Les",
+						"distractors": [
+							"Le",
+							"La"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-7",
+						"text": "Mon frère a les yeux bleus.",
+						"translation": "У моего брата голубые глаза.",
+						"focus": "les",
+						"distractors": [
+							"le",
+							"la"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-8",
+						"text": "La Suisse est un beau pays.",
+						"translation": "Швейцария — красивая страна.",
+						"focus": "La",
+						"distractors": [
+							"Le",
+							"Les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"le",
+					"la",
+					"les"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Неопределённый артикль: un, une, des",
+			"lesson": {
+				"id": "a1-indefinite-articles",
+				"level": "a1",
+				"title": "Неопределённый артикль: un, une, des",
+				"summary": "Un (мужской род) и une (женский) вводят один предмет из многих, des — их множественное число; по-русски на их месте обычно ничего нет: j'ai des amis à Lyon. Опустить des нельзя. После отрицания un, une и des превращаются в de: je n'ai pas de voiture.",
+				"pattern": [
+					"un livre, une table; des livres, des tables",
+					"un ami /œ̃n‿ami/, des amis /dez‿ami/",
+					"Il y a des pommes. Je n'ai pas de pommes."
+				],
+				"body": [
+					"Un ставится перед существительными мужского рода, une — женского: un livre, une table, un hôtel, une école. Un — это ещё и числительное «один»: un café et deux croissants. По словарю un произносится /œ̃/, но большинство жителей Франции сейчас говорят /ɛ̃/; une — /yn/. Перед гласной есть связывание: un‿enfant /œ̃n‿ɑ̃fɑ̃/, des‿enfants /dez‿ɑ̃fɑ̃/. Русскому «какой-то» или «один» un соответствует лишь отчасти: по-французски его ставят всякий раз, когда предмет упоминается впервые или не уточняется, даже если по-русски никакого слова нет.",
+					"Des — множественное число от un и une, и опускать его нельзя. По-русски говорят «У меня есть дети», по-французски — J'ai des enfants. Il y a des pommes sur la table: на столе (лежат) яблоки. Des значит «какие-то, сколько-то», не конкретные; les значит «эти, те самые» или «все вообще»: J'achète des pommes (покупаю яблоки, сколько-то), но J'aime les pommes (люблю яблоки вообще).",
+					"После être профессия или национальность идут без артикля (Elle est avocate), но un или une возвращаются, если есть прилагательное или если стоит c'est: C'est une avocate. C'est un très bon médecin. В строгом письменном языке des перед прилагательным, стоящим перед существительным, превращается в de: de bons amis; в разговоре часто говорят des.",
+					"После отрицания un, une и des превращаются в de, а перед гласной — в d': J'ai une voiture → Je n'ai pas de voiture. Il y a des enfants → Il n'y a pas d'enfants. Это напоминает русский родительный падеж после отрицания: «есть машина» — «нет машины». С être артикль сохраняется: C'est un problème → Ce n'est pas un problème (см. урок об отрицании)."
+				],
+				"examples": [
+					{
+						"id": "a1-indefinite-articles-1",
+						"text": "Je voudrais un café, s'il vous plaît.",
+						"translation": "Я бы хотел кофе, пожалуйста.",
+						"focus": "un",
+						"distractors": [
+							"une",
+							"des"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-2",
+						"text": "Il y a une pharmacie dans la rue.",
+						"translation": "На этой улице есть аптека.",
+						"focus": "une",
+						"distractors": [
+							"un",
+							"des"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-3",
+						"text": "J'ai des amis à Lyon.",
+						"translation": "У меня есть друзья в Лионе.",
+						"focus": "des",
+						"distractors": [
+							"de",
+							"un"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-4",
+						"text": "Elle a un frère et une sœur.",
+						"translation": "У неё есть брат и сестра.",
+						"focus": "une",
+						"distractors": [
+							"un",
+							"des"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-5",
+						"text": "Nous achetons des pommes au marché.",
+						"translation": "Мы покупаем яблоки на рынке.",
+						"focus": "des",
+						"distractors": [
+							"une",
+							"de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-6",
+						"text": "Je n'ai pas de voiture.",
+						"translation": "У меня нет машины.",
+						"focus": "de",
+						"distractors": [
+							"des",
+							"un"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-7",
+						"text": "C'est un hôtel très calme.",
+						"translation": "Это очень тихая гостиница.",
+						"focus": "un",
+						"distractors": [
+							"une",
+							"des"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-8",
+						"text": "Tu as un stylo ?",
+						"translation": "У тебя есть ручка?",
+						"focus": "un",
+						"distractors": [
+							"une",
+							"des"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"un",
+					"une",
+					"des"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Множественное число существительных: -s, -x, -aux; что слышно на слух",
+			"lesson": {
+				"id": "a1-plural-nouns",
+				"level": "a1",
+				"title": "Множественное число существительных: -s, -x, -aux и множественное число, которое слышно в артикле",
+				"summary": "Большинство существительных получает -s: un livre, des livres. Слова на -eau и -eu получают -x; большинство слов на -al переходит в -aux. Слова на -s, -x, -z не меняются. Окончание обычно не произносится, поэтому число слышно в артикле: le livre /lə livʁ/, les livres /le livʁ/.",
+				"pattern": [
+					"un livre, des livres; un gâteau, des gâteaux; un journal, des journaux",
+					"без изменений: un bus, des bus; un prix, des prix; un nez, des nez",
+					"слышно в артикле: le chat /lə ʃa/, les chats /le ʃa/"
+				],
+				"body": [
+					"Большинство французских существительных образует множественное число с помощью -s: un livre, des livres; une table, des tables; un enfant, des enfants. Это -s не произносится, поэтому livre и livres звучат одинаково. В русском окончание множественного числа всегда слышно («стол — столы»), а во французском число слышно в артикле (le или la /lə, la/ против les /le/, un или une против des), в связывании (les‿enfants /lez‿ɑ̃fɑ̃/) и иногда в глаголе. Прислушивайтесь к маленькому слову перед существительным.",
+					"Слова на -eau и -eu получают -x: un gâteau, des gâteaux; un oiseau, des oiseaux; un jeu, des jeux; un cheveu, des cheveux (но un pneu, des pneus). Большинство слов на -ou получает -s (des trous), но семь частых слов получают -x: bijou, caillou, chou, genou, hibou, joujou, pou. Большинство слов на -al меняет окончание на -aux, и это уже слышно: un journal /ʒuʁnal/, des journaux /ʒuʁno/; un animal, des animaux; un cheval, des chevaux. Несколько слов сохраняют -als: des festivals, des bals, des carnavals. Некоторые слова на -ail тоже получают -aux: le travail, les travaux.",
+					"Слова, которые уже оканчиваются на -s, -x или -z, не меняются: un bus, des bus; le fils, les fils; un prix, des prix; une voix, des voix; un nez, des nez. Есть и несколько неправильных форм: un œil, des yeux /dez‿jø/; monsieur, messieurs; madame, mesdames. Фамилии не получают -s: les Martin.",
+					"Некоторые существительные, как и в русском, употребляются во множественном числе: les cheveux (волосы), les vacances (каникулы; в значении «отпуск» — тоже множественное число, хотя по-русски «отпуск» в единственном), les gens (люди). Gens требует глагола во множественном числе: les gens sont sympas."
+				],
+				"examples": [
+					{
+						"id": "a1-plural-nouns-1",
+						"text": "J'ai deux enfants.",
+						"translation": "У меня двое детей.",
+						"focus": "enfants",
+						"distractors": [
+							"enfant",
+							"enfantes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-2",
+						"text": "Les gâteaux sont délicieux.",
+						"translation": "Пирожные очень вкусные.",
+						"focus": "gâteaux",
+						"distractors": [
+							"gâteaus",
+							"gâteau"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-3",
+						"text": "Il lit deux journaux par jour.",
+						"translation": "Он читает две газеты в день.",
+						"focus": "journaux",
+						"distractors": [
+							"journals",
+							"journal"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-4",
+						"text": "Il y a beaucoup d'animaux à la ferme.",
+						"translation": "На ферме много животных.",
+						"focus": "animaux",
+						"distractors": [
+							"animals",
+							"animal"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-5",
+						"text": "Elle a les yeux verts.",
+						"translation": "У неё зелёные глаза.",
+						"focus": "yeux",
+						"distractors": [
+							"œils",
+							"œil"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-6",
+						"text": "Il y a trois bus par heure.",
+						"translation": "Автобусы ходят три раза в час.",
+						"focus": "bus",
+						"distractors": [
+							"buss",
+							"buses"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-7",
+						"text": "Les festivals d'été commencent en juin.",
+						"translation": "Летние фестивали начинаются в июне.",
+						"focus": "festivals",
+						"distractors": [
+							"festivaux",
+							"festival"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-8",
+						"text": "Mes cheveux sont longs.",
+						"translation": "У меня длинные волосы.",
+						"focus": "cheveux",
+						"distractors": [
+							"cheveus",
+							"cheveu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"enfant",
+					"gâteau",
+					"journal",
+					"animal",
+					"œil",
+					"bus",
+					"festival",
+					"cheveu"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Прилагательные: согласование в роде и числе",
+			"lesson": {
+				"id": "a1-adjective-agreement",
+				"level": "a1",
+				"title": "Прилагательные: согласование в роде и числе (petit, petite, petits, petites)",
+				"summary": "Французское прилагательное согласуется с существительным: -e в женском роде, -s во множественном числе: un livre vert, une robe verte, des livres verts, des robes vertes. Прилагательные на -e второго -e не получают. Некоторые меняются сильнее: heureux, heureuse; gentil, gentille; blanc, blanche.",
+				"pattern": [
+					"vert, verte, verts, vertes; jeune, jeune, jeunes, jeunes",
+					"-eux → -euse, -if → -ive, -el → -elle, -en → -enne, -on → -onne, -er → -ère",
+					"смешанная группа — мужской род, мн. число: Paul et Marie sont contents."
+				],
+				"body": [
+					"Прилагательное принимает род и число своего существительного, стоит ли оно рядом с ним или после être: un petit garçon, une petite fille; la maison est grande; elles sont fatiguées. Сам принцип вам знаком по русскому («маленький мальчик, маленькая девочка»), только форм меньше и падежей нет. Основное правило: -e в женском роде, -s во множественном, -es в женском роде множественного числа. -s не произносится, а -e часто меняет звучание, потому что делает слышной предыдущую согласную: petit /pəti/, petite /pətit/; grand /ɡʁɑ̃/, grande /ɡʁɑ̃d/; français /fʁɑ̃sɛ/, française /fʁɑ̃sɛz/. После гласной или произносимой согласной звучание не меняется: vrai, vraie; noir, noire.",
+					"Прилагательные, которые уже оканчиваются на -e, второго -e не получают: un jeune garçon, une jeune fille; un vélo rouge, une voiture rouge; facile, calme. Прилагательные на -s или -x не получают -s в мужском роде множественного числа: un homme heureux, des hommes heureux; des vins français. Другие регулярные изменения в женском роде: -eux → -euse (heureux, heureuse), -if → -ive (sportif, sportive), -el → -elle (naturel, naturelle), -il → -ille (gentil, gentille /ʒɑ̃tij/), -en → -enne (italien, italienne), -on → -onne (bon, bonne), -er → -ère (cher, chère). Большинство прилагательных на -al в мужском роде множественного числа переходит в -aux: un problème national, des problèmes nationaux (но nationales).",
+					"Некоторые формы женского рода неправильные, их просто нужно выучить: blanc, blanche; long, longue; frais, fraîche; doux, douce; beau, belle; nouveau, nouvelle; vieux, vieille (см. урок о месте прилагательного). Несколько названий цветов, образованных от существительных, не меняются никогда: des chaussures orange, des yeux marron.",
+					"Если прилагательное описывает смешанную группу, оно стоит в мужском роде множественного числа, даже если мужского рода лишь один из её членов: Paul et Marie sont contents. При обращении на vous к одному человеку прилагательное стоит в единственном числе и согласуется с этим человеком: Vous êtes prête, madame? Здесь русский подводит: мы говорим «вы готовы», а по-французски множественное число было бы ошибкой. Особенно внимательно следите за согласованием после être."
+				],
+				"examples": [
+					{
+						"id": "a1-adjective-agreement-1",
+						"text": "Ma sœur est petite et blonde.",
+						"translation": "Моя сестра невысокая и светловолосая.",
+						"focus": "petite",
+						"distractors": [
+							"petit",
+							"petits"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-2",
+						"text": "Les chaussures sont vertes.",
+						"translation": "Туфли зелёные.",
+						"focus": "vertes",
+						"distractors": [
+							"verts",
+							"verte"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-3",
+						"text": "Elle est très heureuse aujourd'hui.",
+						"translation": "Сегодня она очень счастлива.",
+						"focus": "heureuse",
+						"distractors": [
+							"heureux",
+							"heureuxe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-4",
+						"text": "C'est une ville italienne.",
+						"translation": "Это итальянский город.",
+						"focus": "italienne",
+						"distractors": [
+							"italien",
+							"italiene"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-5",
+						"text": "Mes parents sont très gentils.",
+						"translation": "Мои родители очень добрые.",
+						"focus": "gentils",
+						"distractors": [
+							"gentil",
+							"gentilles"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-6",
+						"text": "Paul et Marie sont fatigués.",
+						"translation": "Поль и Мари устали.",
+						"focus": "fatigués",
+						"distractors": [
+							"fatiguées",
+							"fatigué"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-7",
+						"text": "J'aime les chemises blanches.",
+						"translation": "Я люблю белые рубашки.",
+						"focus": "blanches",
+						"distractors": [
+							"blancs",
+							"blanche"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-8",
+						"text": "Ma fille est encore jeune.",
+						"translation": "Моя дочь ещё молода.",
+						"focus": "jeune",
+						"distractors": [
+							"jeunes",
+							"jeunee"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"petit",
+					"vert",
+					"heureux",
+					"italien",
+					"gentil",
+					"fatigué",
+					"blanc",
+					"jeune"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Место прилагательного: после существительного, а короткие — перед ним (beau, petit, grand, bon...)",
+			"lesson": {
+				"id": "a1-adjective-position",
+				"level": "a1",
+				"title": "Место прилагательного: после существительного, а короткие — перед ним (beau, petit, grand, bon)",
+				"summary": "Большинство прилагательных стоит после существительного: une voiture rouge, un film intéressant. Группа коротких частых слов стоит перед ним: beau, joli, bon, mauvais, grand, petit, gros, jeune, vieux, nouveau. Перед гласной beau, nouveau и vieux становятся bel, nouvel, vieil: un bel appartement.",
+				"pattern": [
+					"после: un livre intéressant, une robe noire, un restaurant italien",
+					"перед: un petit chat, une belle maison, un bon repas, une jeune femme",
+					"beau / bel / belle, nouveau / nouvel / nouvelle, vieux / vieil / vieille"
+				],
+				"body": [
+					"Во французском прилагательное обычно стоит после существительного: une voiture rouge, une table ronde, un homme fatigué, la cuisine française, un film intéressant. Цвета, формы, национальности и причастия прошедшего времени всегда стоят после, как и большинство длинных прилагательных. В русском прилагательное ставится перед существительным («красная машина»), поэтому начинающие часто говорят une rouge voiture — это ошибка.",
+					"Небольшой список очень частых прилагательных ставится перед существительным. Запомнить их помогает формула «красота, возраст, качество, размер»: beau и joli; jeune, vieux и nouveau; bon и mauvais; grand, petit и gros. Итак: une jolie maison, un vieux monsieur, un bon restaurant, une grande ville, un petit appartement. Перед гласной они связываются с существительным: un petit‿appartement /pətit‿apaʁtəmɑ̃/, un grand‿homme /ɡʁɑ̃t‿ɔm/. У одного существительного может быть по прилагательному с каждой стороны: une belle voiture rouge, une jolie petite maison.",
+					"У beau, nouveau и vieux есть вторая форма мужского рода единственного числа, которая ставится перед гласной или немым h, чтобы слова звучали слитно: un bel appartement, un nouvel ami, un vieil homme. Bel, nouvel и vieil звучат так же, как формы женского рода belle, nouvelle и vieille. Множественное число образуется правильно: de beaux appartements, de nouveaux amis, de vieux amis. В строгом письменном языке des перед прилагательным, стоящим перед существительным, превращается в de: de beaux jardins; в разговоре вы услышите и des beaux jardins.",
+					"Некоторые прилагательные меняют значение в зависимости от места. Un grand homme — великий человек, un homme grand — высокий человек; mon ancien professeur — мой бывший преподаватель, une maison ancienne — старинный дом; un pauvre homme — бедняга, человек, которого жаль, un homme pauvre — бедный, то есть небогатый человек. На этом уровне придерживайтесь общего правила, а эти слова учите парами."
+				],
+				"examples": [
+					{
+						"id": "a1-adjective-position-1",
+						"text": "J'habite dans un petit appartement.",
+						"translation": "Я живу в маленькой квартире.",
+						"focus": "petit",
+						"distractors": [
+							"petite",
+							"petits"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-2",
+						"text": "Elle porte une robe noire.",
+						"translation": "На ней чёрное платье.",
+						"focus": "noire",
+						"distractors": [
+							"noir",
+							"noires"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-3",
+						"text": "Paris est une belle ville.",
+						"translation": "Париж — красивый город.",
+						"focus": "belle",
+						"distractors": [
+							"beau",
+							"bel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-4",
+						"text": "Il a un bel appartement.",
+						"translation": "У него прекрасная квартира.",
+						"focus": "bel",
+						"distractors": [
+							"beau",
+							"belle"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-5",
+						"text": "C'est un vieil ami.",
+						"translation": "Это мой старый друг.",
+						"focus": "vieil",
+						"distractors": [
+							"vieux",
+							"vieille"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-6",
+						"text": "J'ai un nouveau vélo.",
+						"translation": "У меня новый велосипед.",
+						"focus": "nouveau",
+						"distractors": [
+							"nouvel",
+							"nouvelle"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-7",
+						"text": "On regarde un film intéressant.",
+						"translation": "Мы смотрим интересный фильм.",
+						"focus": "intéressant",
+						"distractors": [
+							"intéressante",
+							"intéressants"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-8",
+						"text": "Ils ont une jolie maison blanche.",
+						"translation": "У них красивый белый дом.",
+						"focus": "jolie",
+						"distractors": [
+							"joli",
+							"jolis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"beau",
+					"joli",
+					"bon",
+					"mauvais",
+					"grand",
+					"petit",
+					"jeune",
+					"vieux",
+					"nouveau"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Avoir: «иметь», возраст, голод, холод (avoir faim, avoir 20 ans)",
+			"lesson": {
+				"id": "a1-avoir",
+				"level": "a1",
+				"title": "Avoir: «иметь», возраст, голод, жажда, жара и холод",
+				"summary": "Avoir («иметь») — неправильный глагол: j'ai, tu as, il a, nous avons, vous avez, ils ont. Он выражает обладание (по-русски «у меня есть»), возраст (j'ai vingt ans) и многие состояния, которые по-русски передаются иначе: avoir faim, soif, chaud, froid, peur, raison, sommeil.",
+				"pattern": [
+					"j'ai, tu as, il / elle / on a, nous avons, vous avez, ils / elles ont",
+					"J'ai vingt ans. (а не je suis vingt)",
+					"avoir faim, soif, chaud, froid, peur, sommeil, raison, tort, besoin de, mal à"
+				],
+				"body": [
+					"Avoir — неправильный глагол: j'ai /ʒe/, tu as, il a, nous avons, vous avez, ils ont. Tu as и il a звучат одинаково, /a/. В nous avons и vous avez есть связывание: /nuz‿avɔ̃/, /vuz‿ave/. Важнее всего различать на слух ils ont /ilz‿ɔ̃/ («у них есть») и ils sont /il sɔ̃/ («они» + être): вся разница — в звуке z при связывании. Не путайте il a («у него есть») и il y a («есть, имеется»).",
+					"Avoir значит «иметь». Там, где русский говорит «у меня есть», француз говорит буквально «я имею», и подлежащим становится владелец: J'ai deux frères (у меня два брата). Tu as un stylo? Elle a une grande maison. В отрицании un, une и des превращаются в de: Je n'ai pas de voiture. С avoir называют и возраст, всегда со словом ans: Quel âge as-tu? J'ai trente ans. Глагол здесь — именно avoir: je suis trente — ошибка, и слово ans тоже опускать нельзя.",
+					"Многие физические и душевные состояния выражаются оборотом avoir + существительное без артикля: avoir faim (хотеть есть), avoir soif (хотеть пить), avoir chaud (кому-то жарко), avoir froid (кому-то холодно), avoir peur (бояться), avoir sommeil (хотеть спать), avoir raison (быть правым), avoir tort (ошибаться), avoir besoin de (нуждаться в чём-то), avoir mal à (болеть — о части тела): J'ai mal à la tête (у меня болит голова). Русские безличные «мне холодно», «мне жарко» по-французски тоже строятся с avoir: j'ai froid, j'ai chaud. Хотя faim и soif — существительные, «очень» здесь — très: j'ai très faim, а не beaucoup.",
+					"Avoir chaud и avoir froid говорят о том, что чувствует человек. О погоде говорят с faire (il fait froid — на улице холодно), о предмете — с être (la soupe est froide — суп холодный). Avoir — ещё и вспомогательный глагол большинства глаголов в passé composé: j'ai mangé (см. урок о passé composé)."
+				],
+				"examples": [
+					{
+						"id": "a1-avoir-1",
+						"text": "Nous avons une maison à la campagne.",
+						"translation": "У нас есть дом в деревне.",
+						"focus": "avons",
+						"distractors": [
+							"avez",
+							"sommes",
+							"ont"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-2",
+						"text": "J'ai trente ans.",
+						"translation": "Мне тридцать лет.",
+						"focus": "J'ai",
+						"distractors": [
+							"Je suis",
+							"Je as"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-3",
+						"text": "Tu as faim ?",
+						"translation": "Ты хочешь есть?",
+						"focus": "as",
+						"distractors": [
+							"es",
+							"a",
+							"ai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-4",
+						"text": "Les enfants ont froid.",
+						"translation": "Детям холодно.",
+						"focus": "ont",
+						"distractors": [
+							"sont",
+							"a"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-5",
+						"text": "Vous avez raison.",
+						"translation": "Вы правы.",
+						"focus": "avez",
+						"distractors": [
+							"êtes",
+							"avons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-6",
+						"text": "Elle a très soif.",
+						"translation": "Она очень хочет пить.",
+						"focus": "a",
+						"distractors": [
+							"est",
+							"as"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-7",
+						"text": "On a sommeil.",
+						"translation": "Нам хочется спать.",
+						"focus": "a",
+						"distractors": [
+							"est",
+							"ont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-8",
+						"text": "Tu as mal à la tête ?",
+						"translation": "У тебя болит голова?",
+						"focus": "mal",
+						"distractors": [
+							"faim",
+							"soif"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avoir",
+					"faim",
+					"soif",
+					"froid",
+					"chaud",
+					"peur",
+					"raison",
+					"sommeil",
+					"besoin",
+					"mal"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Настоящее время глаголов на -er (parler); изменения в написании (manger, commencer)",
+			"lesson": {
+				"id": "a1-present-er",
+				"level": "a1",
+				"title": "Настоящее время глаголов на -er (parler) и изменения в написании (manger, commencer, acheter)",
+				"summary": "Большинство глаголов оканчивается на -er и спрягается как parler: je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent. Четыре формы звучат одинаково. Как и в русском, настоящее время одно: и «вообще», и «сейчас». Некоторые глаголы меняют написание: nous mangeons, j'achète.",
+				"pattern": [
+					"je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent",
+					"parle, parles, parlent: все звучат /paʁl/",
+					"nous mangeons, nous commençons; j'achète, je préfère, j'appelle"
+				],
+				"body": [
+					"Девять французских глаголов из десяти оканчиваются на -er, и почти все они правильные; единственное настоящее исключение — aller. Отбросьте -er и добавьте -e, -es, -e, -ons, -ez, -ent: je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent. Окончание -ent в ils parlent не произносится, поэтому parle, parles и parlent звучат одинаково, /paʁl/: слышное окончание есть только у форм с nous и vous. Не читайте -ent как пишется — это частая ошибка начинающих. Перед гласной или немым h je превращается в j': j'aime, j'habite. Перед гласной есть связывание: nous‿aimons /nuz‿ɛmɔ̃/, ils‿habitent /ilz‿abit/.",
+					"Во французском, как и в русском, одно настоящее время: je travaille — «я работаю» и вообще, и прямо сейчас; tu regardes la télé? — «ты смотришь телевизор?», то есть обычно или в эту минуту. Здесь на родной язык можно смело опираться.",
+					"Некоторые глаголы меняют написание, чтобы сохранить звучание основы. Глаголы на -ger сохраняют e перед -ons, чтобы g по-прежнему читалось как /ʒ/: nous mangeons, nous voyageons. Глаголы на -cer пишут ç перед -ons: nous commençons. У глаголов с e или é в последнем слоге основы эта гласная меняется на è, когда окончание не произносится: acheter → j'achète, ils achètent, но nous achetons; préférer → je préfère, но vous préférez. Appeler и jeter вместо этого удваивают согласную: j'appelle, je jette, но nous appelons.",
+					"У глаголов на -yer y меняется на i перед непроизносимым окончанием: payer → je paie, envoyer → j'envoie, nettoyer → je nettoie, но nous payons. У payer правильна и форма je paye."
+				],
+				"examples": [
+					{
+						"id": "a1-present-er-1",
+						"text": "Je parle anglais et un peu français.",
+						"translation": "Я говорю по-английски и немного по-французски.",
+						"focus": "parle",
+						"distractors": [
+							"parles",
+							"parlons"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-2",
+						"text": "Vous habitez à Lille ?",
+						"translation": "Вы живёте в Лилле?",
+						"focus": "habitez",
+						"distractors": [
+							"habitons",
+							"habite"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-3",
+						"text": "Nous mangeons à midi.",
+						"translation": "Мы едим в полдень.",
+						"focus": "mangeons",
+						"distractors": [
+							"mangons",
+							"mangez"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-4",
+						"text": "Mes amis travaillent dans un hôpital.",
+						"translation": "Мои друзья работают в больнице.",
+						"focus": "travaillent",
+						"distractors": [
+							"travaille",
+							"travaillons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-5",
+						"text": "Tu regardes la télé ?",
+						"translation": "Ты смотришь телевизор?",
+						"focus": "regardes",
+						"distractors": [
+							"regarde",
+							"regardez"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-6",
+						"text": "Nous commençons à neuf heures.",
+						"translation": "Мы начинаем в девять часов.",
+						"focus": "commençons",
+						"distractors": [
+							"commencons",
+							"commencez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-7",
+						"text": "J'achète du pain tous les matins.",
+						"translation": "Я каждое утро покупаю хлеб.",
+						"focus": "achète",
+						"distractors": [
+							"achete",
+							"achètons"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-8",
+						"text": "Elle aime beaucoup danser.",
+						"translation": "Она очень любит танцевать.",
+						"focus": "aime",
+						"distractors": [
+							"aimes",
+							"aiment"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"parler",
+					"habiter",
+					"manger",
+					"travailler",
+					"regarder",
+					"commencer",
+					"acheter",
+					"aimer"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Отрицание: ne... pas; pas de после отрицания",
+			"lesson": {
+				"id": "a1-negation",
+				"level": "a1",
+				"title": "Отрицание: ne... pas и pas de вместо un, une, des",
+				"summary": "Французское отрицание состоит из двух частей вокруг глагола: ne перед ним, pas после: je ne parle pas. Перед гласной ne превращается в n'. После отрицания un, une, des и du, de la заменяются на de (d'): je n'ai pas de voiture. В разговорной речи ne часто опускают: je sais pas.",
+				"pattern": [
+					"Je ne travaille pas. Il n'aime pas le café.",
+					"J'ai une voiture. → Je n'ai pas de voiture.",
+					"но с être: C'est un problème. → Ce n'est pas un problème."
+				],
+				"body": [
+					"В отрицательном предложении ne ставится перед спрягаемым глаголом, а pas — после него: Je ne parle pas allemand. Nous ne travaillons pas le dimanche. Перед гласной или немым h ne превращается в n': Il n'habite pas ici. Elle n'aime pas le froid. Если за глаголом следует инфинитив, ne и pas окружают спрягаемый глагол: Je ne vais pas sortir. В c'est отрицание окружает est: ce n'est pas. В русском отрицание — одно слово «не» перед глаголом; французскому нужны оба слова, и pas стоит после глагола.",
+					"После отрицания un, une, des и частичный артикль du, de la, de l' превращаются в de, а перед гласной в d', когда смысл — «нет», «ни одного», «нисколько»: J'ai une voiture → Je n'ai pas de voiture. Il y a du lait → Il n'y a pas de lait. Nous avons des enfants → Nous n'avons pas d'enfants. Это очень похоже на русский родительный падеж после отрицания: «есть молоко» — «нет молока», «есть дети» — «нет детей». Определённый артикль не меняется: Je n'aime pas le poisson (рыбу вообще). После être un и une тоже сохраняются, потому что здесь не отрицается существование предмета: Ce n'est pas un problème.",
+					"В повседневной речи люди любого возраста и положения опускают ne: Je sais pas /ʃɛ pa/. C'est pas grave. J'aime pas ça. Вы будете слышать это постоянно и можете так говорить в непринуждённой беседе, но на письме и в строгой, нормативной речи ne сохраняйте. Pas употребляется и само по себе: pas moi (не я), pas encore (ещё нет), pas du tout (совсем нет), pas de problème (без проблем).",
+					"Чтобы ответить утвердительно на отрицательный вопрос, французский использует si, а не oui: Tu ne viens pas? Si, je viens. По-русски в таком случае говорят «Нет, приду» или «Да нет, приду», и ответ легко понять двояко; si снимает эту неясность. Другие отрицания, например ne... jamais, ne... rien и ne... plus, строятся по той же схеме (см. урок уровня A2)."
+				],
+				"examples": [
+					{
+						"id": "a1-negation-1",
+						"text": "Je ne parle pas allemand.",
+						"translation": "Я не говорю по-немецки.",
+						"focus": "pas",
+						"distractors": [
+							"non",
+							"rien"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-2",
+						"text": "Il n'habite pas à Paris.",
+						"translation": "Он не живёт в Париже.",
+						"focus": "n'habite",
+						"distractors": [
+							"ne habite",
+							"n'habites"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-3",
+						"text": "Nous n'avons pas d'enfants.",
+						"translation": "У нас нет детей.",
+						"focus": "d'enfants",
+						"distractors": [
+							"des enfants",
+							"un enfants"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-4",
+						"text": "Il n'y a pas de lait dans le frigo.",
+						"translation": "В холодильнике нет молока.",
+						"focus": "de",
+						"distractors": [
+							"un",
+							"des"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-5",
+						"text": "Ce n'est pas un problème.",
+						"translation": "Это не проблема.",
+						"focus": "un",
+						"distractors": [
+							"de",
+							"des"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-6",
+						"text": "Je n'aime pas le poisson.",
+						"translation": "Я не люблю рыбу.",
+						"focus": "le",
+						"distractors": [
+							"de",
+							"du"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-7",
+						"text": "Tu ne travailles pas demain ?",
+						"translation": "Ты завтра не работаешь?",
+						"focus": "ne",
+						"distractors": [
+							"n'",
+							"non"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-8",
+						"text": "Elle ne mange pas d'œufs.",
+						"translation": "Она не ест яиц.",
+						"focus": "d'œufs",
+						"distractors": [
+							"des œufs",
+							"de œufs"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ne",
+					"pas"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Вопросы: интонация, est-ce que, инверсия",
+			"lesson": {
+				"id": "a1-questions",
+				"level": "a1",
+				"title": "Общие вопросы: интонация, est-ce que, инверсия",
+				"summary": "Вопрос задают тремя способами: повышением интонации (Tu viens ?), с est-ce que в начале (Est-ce que tu viens ?) или перестановкой местоимения и глагола (Viens-tu ?). Первый — для повседневной речи, второй нейтрален, третий официален. На отрицательный вопрос «да» отвечают словом si.",
+				"pattern": [
+					"Tu parles anglais ? / Est-ce que tu parles anglais ? / Parles-tu anglais ?",
+					"est-ce qu' перед гласной; инверсия с -t-: a-t-il, parle-t-elle",
+					"Tu ne viens pas ? — Si ! («да» в ответ на отрицательный вопрос)"
+				],
+				"body": [
+					"Самый простой вопрос сохраняет порядок слов утвердительного предложения, а голос к концу повышается: Tu parles anglais? Vous avez une chambre? Так же спрашивают и по-русски («Ты говоришь по-английски?»), поэтому этот способ покажется вам самым естественным. Это обычный вопрос в разговоре, в сообщениях и в неофициальных письмах. На письме во французском перед вопросительным знаком ставится пробел.",
+					"Est-ce que (дословно «есть ли это, что», произносится /ɛskə/) ставится перед утвердительным предложением, и больше в нём ничего не меняется: Est-ce que tu parles anglais? Перед гласной оно превращается в est-ce qu': Est-ce qu'il pleut? Est-ce qu'elle travaille? Такой вопрос уместен в любой ситуации, от рынка до офиса, и для учащегося это самый надёжный выбор.",
+					"При инверсии местоимение-подлежащее ставится после глагола и присоединяется дефисом: Parlez-vous français? Avez-vous une chambre? Если глагол оканчивается на гласную, а местоимение — il, elle или on, для благозвучия вставляется -t-: Parle-t-il anglais? A-t-elle des enfants? Если подлежащее — существительное, оно остаётся впереди, а после глагола добавляется местоимение: Marie est-elle à la maison? Je почти никогда не переставляют. Инверсия — признак официальной и письменной речи, но она живёт в устойчивых повседневных выражениях: Comment allez-vous? Quelle heure est-il?",
+					"Отвечают oui и non, но чтобы возразить на отрицательный вопрос, то есть сказать «нет, наоборот, да», говорят si: Tu n'as pas faim? Si, un peu (Да нет, хочу, немного). Чтобы попросить подтверждения, в конце добавляют n'est-ce pas? (Tu aimes le jazz, n'est-ce pas?) — как русское «не так ли?», «правда?»; в разговоре чаще говорят non? или hein?"
+				],
+				"examples": [
+					{
+						"id": "a1-questions-1",
+						"text": "Est-ce que tu parles anglais ?",
+						"translation": "Ты говоришь по-английски?",
+						"focus": "Est-ce que",
+						"distractors": [
+							"Est-ce",
+							"Qu'est-ce que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-2",
+						"text": "Est-ce qu'il pleut ?",
+						"translation": "Дождь идёт?",
+						"focus": "qu'il",
+						"distractors": [
+							"que il",
+							"qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-3",
+						"text": "Parlez-vous français ?",
+						"translation": "Вы говорите по-французски?",
+						"focus": "Parlez-vous",
+						"distractors": [
+							"Parlez-tu",
+							"Vous-parlez"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-4",
+						"text": "Parle-t-elle italien ?",
+						"translation": "Она говорит по-итальянски?",
+						"focus": "Parle-t-elle",
+						"distractors": [
+							"Parle-elle",
+							"Parlet-elle"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-5",
+						"text": "— Tu n'as pas faim ? — Si, un peu.",
+						"translation": "— Ты не хочешь есть? — Хочу, немного.",
+						"focus": "Si",
+						"distractors": [
+							"Oui",
+							"Ouais"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-6",
+						"text": "Marie est-elle à la maison ?",
+						"translation": "Мари дома?",
+						"focus": "est-elle",
+						"distractors": [
+							"est-il",
+							"est-Marie"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-7",
+						"text": "Avez-vous une chambre pour ce soir ?",
+						"translation": "У вас есть номер на сегодня?",
+						"focus": "Avez-vous",
+						"distractors": [
+							"Avez-tu",
+							"Avons-vous"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-8",
+						"text": "Tu aimes le jazz, n'est-ce pas ?",
+						"translation": "Ты любишь джаз, правда?",
+						"focus": "n'est-ce pas",
+						"distractors": [
+							"est-ce pas",
+							"n'est pas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"est-ce que",
+					"si",
+					"oui",
+					"non"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Вопросительные слова: qui, que/quoi, où, quand, comment, combien, pourquoi",
+			"lesson": {
+				"id": "a1-question-words",
+				"level": "a1",
+				"title": "Вопросительные слова: qui, que / quoi, où, quand, comment, combien, pourquoi",
+				"summary": "Вопросительное слово начинает вопрос с est-ce que или инверсией (Où est-ce que tu habites ? Où habites-tu ?), а в разговоре часто стоит в конце (Tu habites où ?). «Что» в начале — qu'est-ce que, в конце — quoi: Tu fais quoi ? На pourquoi отвечают parce que.",
+				"pattern": [
+					"qui (кто), que / quoi (что), où (где, куда), quand (когда), comment (как), combien (сколько), pourquoi (почему)",
+					"Où est-ce que tu habites ? / Où habites-tu ? / Tu habites où ?",
+					"Qu'est-ce que tu fais ? / Que fais-tu ? / Tu fais quoi ?"
+				],
+				"body": [
+					"Вопросительные слова: qui (кто), que и quoi (что), où (где, куда), quand (когда), comment (как), combien (сколько) и pourquoi (почему). После combien перед существительным ставится de: Combien de frères avez-vous? Combien ça coûte? На pourquoi отвечают parce que (потому что): Pourquoi tu ris? Parce que c'est drôle. В où над u стоит значок accent grave; без него ou значит «или». Comment? в одиночку — просьба повторить; Pardon? вежливее.",
+					"Вопросительное слово, как и общие вопросы, можно использовать тремя способами. Нейтрально: вопросительное слово + est-ce que + прямой порядок слов: Où est-ce que tu habites? Quand est-ce que le train arrive? Официально: вопросительное слово + инверсия: Où habites-tu? Quand arrive le train? В повседневной речи: прямой порядок слов с вопросительным словом в конце, Tu habites où? Tu pars quand?, или в начале без est-ce que, Où tu habites? Если после вопросительного слова идёт только подлежащее-существительное, простая инверсия нормальна в любом стиле: Où est la gare? Comment va ta mère?",
+					"У слова «что» несколько форм. В начале вопроса это qu'est-ce que (Qu'est-ce que tu fais?) или, при инверсии, que (Que fais-tu?). В конце вопроса и после предлога оно превращается в quoi: Tu fais quoi? De quoi tu parles? Quoi? в одиночку звучит резко, примерно как русское «Чего?». «Кто» — везде qui: Qui est-ce? Qui parle? Tu cherches qui? Для «какой» + существительное французский использует quel: Quelle heure est-il? (см. урок A2 о quel).",
+					"В русском порядок слов в вопросе почти свободный, а во французском нужно выбрать одну из трёх моделей и держаться её: Où est-ce que tu travailles?, Où travailles-tu? или Tu travailles où? Не соединяйте est-ce que и инверсию в одном вопросе."
+				],
+				"examples": [
+					{
+						"id": "a1-question-words-1",
+						"text": "Où est-ce que tu habites ?",
+						"translation": "Где ты живёшь?",
+						"focus": "Où",
+						"distractors": [
+							"Ou",
+							"Qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-2",
+						"text": "Qu'est-ce que tu fais ce week-end ?",
+						"translation": "Что ты делаешь в эти выходные?",
+						"focus": "Qu'est-ce que",
+						"distractors": [
+							"Quoi est-ce que",
+							"Que est-ce que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-3",
+						"text": "Tu fais quoi ce soir ?",
+						"translation": "Что ты делаешь сегодня вечером?",
+						"focus": "quoi",
+						"distractors": [
+							"que",
+							"qu'"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-4",
+						"text": "Quand est-ce que le train arrive ?",
+						"translation": "Когда прибывает поезд?",
+						"focus": "Quand",
+						"distractors": [
+							"Quant",
+							"Combien"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-5",
+						"text": "Comment allez-vous ?",
+						"translation": "Как вы поживаете?",
+						"focus": "Comment",
+						"distractors": [
+							"Que",
+							"Combien"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-6",
+						"text": "Combien de frères avez-vous ?",
+						"translation": "Сколько у вас братьев?",
+						"focus": "Combien de",
+						"distractors": [
+							"Combien",
+							"Combien des"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-7",
+						"text": "Pourquoi est-ce que vous étudiez le français ?",
+						"translation": "Почему вы изучаете французский?",
+						"focus": "Pourquoi",
+						"distractors": [
+							"Parce que",
+							"Quoi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-8",
+						"text": "Qui est-ce ? C'est mon voisin.",
+						"translation": "Кто это? Это мой сосед.",
+						"focus": "Qui",
+						"distractors": [
+							"Que",
+							"Quoi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"qui",
+					"que",
+					"quoi",
+					"où",
+					"quand",
+					"comment",
+					"combien",
+					"pourquoi",
+					"parce que"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Числительные 0–100 (soixante-dix, quatre-vingts) и дальше",
+			"lesson": {
+				"id": "a1-numbers",
+				"level": "a1",
+				"title": "Числительные 0–100 (soixante-dix, quatre-vingts) и дальше",
+				"summary": "До 69 французский считает десятками, дальше — двадцатками: 70 — soixante-dix («шестьдесят-десять»), 80 — quatre-vingts («четыре по двадцать»), 90 — quatre-vingt-dix. В 21, 31... 71 стоит et: vingt et un. В Бельгии и Швейцарии говорят septante и nonante; во Франции так не говорят.",
+				"pattern": [
+					"17 dix-sept, 21 vingt et un, 22 vingt-deux, 31 trente et un",
+					"70 soixante-dix, 71 soixante et onze, 80 quatre-vingts, 81 quatre-vingt-un, 90 quatre-vingt-dix",
+					"100 cent, 200 deux cents, 250 deux cent cinquante, 1000 mille, 3000 trois mille"
+				],
+				"body": [
+					"От 0 до 16 у каждого числа своё название: zéro, un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix, onze, douze, treize, quatorze, quinze, seize. Затем dix-sept, dix-huit, dix-neuf, vingt. Следите за конечными согласными: six и dix отдельно звучат /sis/ и /dis/, перед согласной — /si/ и /di/ (six livres), перед гласной — /siz/, /diz/ (six‿amis); huit — /ɥit/, но перед согласной /ɥi/ (huit jours); vingt отдельно — /vɛ̃/, а в vingt-deux — /vɛ̃t/; neuf ans звучит /nœv‿ɑ̃/.",
+					"Десятки: vingt, trente, quarante, cinquante, soixante. В каждом десятке единица присоединяется через et, остальные цифры — через дефис: vingt et un, vingt-deux, trente et un, trente-cinq. С 70 французский считает двадцатками: soixante-dix (70), soixante et onze (71), soixante-douze (72) и так до soixante-dix-neuf; quatre-vingts (80, с s), quatre-vingt-un (81, без s и без et), quatre-vingt-dix (90), quatre-vingt-onze (91) и так до quatre-vingt-dix-neuf. В Бельгии и Швейцарии говорят septante (70) и nonante (90), а в части Швейцарии — huitante (80); во Франции это региональные слова, и говорить нужно soixante-dix. После орфографической реформы 1990 года все составные числительные можно писать и через дефисы (vingt-et-un).",
+					"Cent — 100; s оно получает, только когда умножается и стоит в конце числа: deux cents, но deux cent trois. Mille (1000) никогда не получает s: deux mille, trois mille. Un million и un milliard — существительные, и перед следующим существительным после них ставится de: un million d'habitants (ср. русское «миллион жителей» с родительным падежом). Годы читаются как обычные числа: deux mille vingt-cinq. Un согласуется с существительным женского рода: vingt et une personnes.",
+					"На письме французский, как и русский, отделяет десятичную дробь запятой, а тысячи — пробелом: 2,5 (deux virgule cinq), 10 000. Номера телефонов читают парами цифр: 06 12 34 56 78 — это zéro six, douze, trente-quatre, cinquante-six, soixante-dix-huit."
+				],
+				"examples": [
+					{
+						"id": "a1-numbers-1",
+						"text": "Mon grand-père a quatre-vingts ans.",
+						"translation": "Моему дедушке восемьдесят лет.",
+						"focus": "quatre-vingts",
+						"distractors": [
+							"quatre-vingt",
+							"quatre-vingtes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-2",
+						"text": "J'ai vingt et un ans.",
+						"translation": "Мне двадцать один год.",
+						"focus": "vingt et un",
+						"distractors": [
+							"vingt-un",
+							"vingt et une"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-3",
+						"text": "Ça fait soixante-dix euros, s'il vous plaît.",
+						"translation": "С вас семьдесят евро, пожалуйста.",
+						"focus": "soixante-dix",
+						"distractors": [
+							"sept-dix",
+							"soixante-et-dix"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-4",
+						"text": "Il y a trente et une personnes dans la salle.",
+						"translation": "В зале тридцать один человек.",
+						"focus": "trente et une",
+						"distractors": [
+							"trente et un",
+							"trente-une"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-5",
+						"text": "Elle habite au numéro soixante-quinze.",
+						"translation": "Она живёт в доме номер семьдесят пять.",
+						"focus": "soixante-quinze",
+						"distractors": [
+							"sept-cinq",
+							"soixante-et-quinze"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-6",
+						"text": "La maison a deux cents ans.",
+						"translation": "Этому дому двести лет.",
+						"focus": "deux cents",
+						"distractors": [
+							"deux cent",
+							"deux centes"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-7",
+						"text": "Paris est à quatre cent cinquante kilomètres.",
+						"translation": "До Парижа четыреста пятьдесят километров.",
+						"focus": "cent",
+						"distractors": [
+							"cents",
+							"centes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-8",
+						"text": "Il y a trois mille habitants dans le village.",
+						"translation": "В деревне три тысячи жителей.",
+						"focus": "mille",
+						"distractors": [
+							"milles",
+							"millier"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"vingt",
+					"trente",
+					"soixante",
+					"soixante-dix",
+					"quatre-vingts",
+					"cent",
+					"mille"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Il y a",
+			"lesson": {
+				"id": "a1-il-y-a",
+				"level": "a1",
+				"title": "Il y a: «есть», «имеется»",
+				"summary": "Il y a значит «есть, имеется» и для единственного, и для множественного числа и никогда не меняется: il y a un problème, il y a deux problèmes. Отрицание — il n'y a pas de, вопрос — est-ce qu'il y a или y a-t-il. С отрезком времени il y a значит «назад»: il y a deux ans.",
+				"pattern": [
+					"Il y a une banque. Il y a des banques.",
+					"Il n'y a pas de banque. Est-ce qu'il y a une banque ? Y a-t-il une banque ?",
+					"il y a deux ans (два года назад)"
+				],
+				"body": [
+					"Il y a — устойчивое выражение: il — формальное подлежащее, y значит «там», а a — форма avoir. По числу оно никогда не меняется: Il y a un chat dans le jardin. Il y a trois chambres dans l'appartement. Особой формы для множественного числа нет. По смыслу оно соответствует русскому «есть», «имеется» или просто фразе без глагола: «В саду кот», «В квартире три спальни». В быстрой речи il y a часто сокращается до /ja/ (y a pas de problème); на письме пишите il y a.",
+					"В отрицании ne... pas окружает y a, а un, une, des или du превращаются в de: Il n'y a pas de bus le dimanche. Il n'y a pas d'eau. Вопрос может звучать как Il y a un parking? (разговорно), Est-ce qu'il y a un parking? (нейтрально) или Y a-t-il un parking? (официально, с -t-). Qu'est-ce qu'il y a? значит «что там есть?», но и «что случилось?». Combien de... est-ce qu'il y a? спрашивает «сколько?».",
+					"Il y a вводит в разговор что-то новое. Если предмет уже известен, используют être, и предмет сам становится подлежащим: Il y a un chat dans le jardin, но Le chat est dans le jardin. Русский передаёт ту же разницу порядком слов: «В саду кот» — «Кот в саду». Il y a — это не voilà: voilà указывает на то, что вы видите перед собой: Voilà le bus! (Вот и автобус!)",
+					"Перед отрезком времени il y a значит «назад»: il y a dix minutes, il y a deux ans. Обычно оно сочетается с прошедшим временем: Le film a commencé il y a dix minutes. Обратите внимание на порядок: по-русски «десять минут назад», а по-французски il y a стоит перед сроком. Не путайте его с depuis («с какого-то времени», «уже столько-то»), которое изучается на уровне A2."
+				],
+				"examples": [
+					{
+						"id": "a1-il-y-a-1",
+						"text": "Il y a une boulangerie au coin de la rue.",
+						"translation": "На углу улицы есть булочная.",
+						"focus": "y",
+						"distractors": [
+							"là",
+							"le"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-2",
+						"text": "Il y a trois chambres dans l'appartement.",
+						"translation": "В квартире три спальни.",
+						"focus": "Il y a",
+						"distractors": [
+							"Il y ont",
+							"Il y sont"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-3",
+						"text": "Il n'y a pas de bus le dimanche.",
+						"translation": "По воскресеньям автобусы не ходят.",
+						"focus": "de",
+						"distractors": [
+							"des",
+							"du"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-4",
+						"text": "Est-ce qu'il y a une pharmacie près d'ici ?",
+						"translation": "Здесь поблизости есть аптека?",
+						"focus": "il y a",
+						"distractors": [
+							"il y est",
+							"il y ont"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-5",
+						"text": "Y a-t-il un restaurant dans l'hôtel ?",
+						"translation": "В гостинице есть ресторан?",
+						"focus": "Y a-t-il",
+						"distractors": [
+							"Y a-il",
+							"Il y a-t"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-6",
+						"text": "Le chat est dans le jardin.",
+						"translation": "Кот в саду.",
+						"focus": "est",
+						"distractors": [
+							"il y a",
+							"y a"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-7",
+						"text": "Le film a commencé il y a dix minutes.",
+						"translation": "Фильм начался десять минут назад.",
+						"focus": "il y a",
+						"distractors": [
+							"pendant",
+							"dans"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-8",
+						"text": "Il y a beaucoup de monde aujourd'hui.",
+						"translation": "Сегодня много народу.",
+						"focus": "Il y a",
+						"distractors": [
+							"Il y ont",
+							"Y est"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"il y a",
+					"y"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Aller: куда-то идти и aller + инфинитив для ближайшего будущего",
+			"lesson": {
+				"id": "a1-aller-futur-proche",
+				"level": "a1",
+				"title": "Aller: куда-то идти или ехать и aller + инфинитив для ближайшего будущего",
+				"summary": "Aller («идти, ехать») — неправильный глагол: je vais, tu vas, il va, nous allons, vous allez, ils vont. С местом aller требует à (je vais à Paris, au cinéma), с человеком — chez. Aller + инфинитив — обычное будущее: je vais travailler, «я буду работать». Ça va? тоже от aller.",
+				"pattern": [
+					"je vais, tu vas, il / elle / on va, nous allons, vous allez, ils / elles vont",
+					"Je vais à Rome / au marché / à la plage / chez Paul.",
+					"Ce soir, je vais regarder un film. Je ne vais pas sortir."
+				],
+				"body": [
+					"Aller — единственный по-настоящему неправильный глагол на -er, и очень частый: je vais, tu vas, il va, nous allons, vous allez, ils vont. В nous allons и vous allez есть связывание: /nuz‿alɔ̃/, /vuz‿ale/. Ils vont — никогда не ils allent. Aller покрывает и «идти», и «ехать»: русского различия между ходьбой пешком и поездкой на транспорте здесь нет. Это ещё и глагол приветствий: Comment allez-vous? Ça va? Ça va bien, merci.",
+					"Aller требует указания цели: просто je vais без продолжения французы не говорят. С местом он сочетается с à (je vais à Paris, à la plage, à l'école), а à + le превращается в au (au cinéma, au marché); с человеком, его домом, магазином или кабинетом — с chez, как русское «к» (je vais chez Julie — к Жюли, chez le médecin — к врачу). С названиями стран женского рода — en: je vais en France (см. уроки о слитных формах и о местах). Если место только что упоминалось, его заменяет y: On y va? (Пойдём?) Allons-y! Способ передвижения: à pied, à vélo, en voiture, en train.",
+					"Aller в настоящем времени + инфинитив образует ближайшее будущее — обычный способ сказать, что сейчас или скоро произойдёт: Je vais partir demain. Ce soir, nous allons regarder un film. Attention, tu vas tomber! В разговоре он употребляется гораздо чаще, чем futur simple. По-русски ему соответствует будущее время или «собираюсь»: «завтра я уеду», «я собираюсь уехать завтра». В отрицании ne... pas окружает aller, а не инфинитив: Je ne vais pas sortir. Je vais aller («я пойду», «я поеду») — совершенно правильный французский.",
+					"Инфинитив после aller оканчивается на -er, -ir, -oir или -re (pleuvoir, faire); спрягаемую форму вместо него не пишите: je vais regarder, а не je vais regarde. Не путайте ближайшее будущее с настоящим временем: je vais regarder — «я буду смотреть», je regarde — «я смотрю»."
+				],
+				"examples": [
+					{
+						"id": "a1-aller-futur-proche-1",
+						"text": "Je vais à la piscine le samedi.",
+						"translation": "По субботам я хожу в бассейн.",
+						"focus": "vais",
+						"distractors": [
+							"vas",
+							"va",
+							"allons"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-2",
+						"text": "Nous allons au cinéma ce soir.",
+						"translation": "Сегодня вечером мы идём в кино.",
+						"focus": "allons",
+						"distractors": [
+							"allez",
+							"vont"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-3",
+						"text": "Mes parents vont en Espagne cet été.",
+						"translation": "Этим летом мои родители едут в Испанию.",
+						"focus": "vont",
+						"distractors": [
+							"vas",
+							"allent"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-4",
+						"text": "Tu vas chez Julie ?",
+						"translation": "Ты идёшь к Жюли?",
+						"focus": "chez",
+						"distractors": [
+							"à",
+							"au"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-5",
+						"text": "Ce soir, je vais regarder un film.",
+						"translation": "Сегодня вечером я буду смотреть фильм.",
+						"focus": "regarder",
+						"distractors": [
+							"regarde",
+							"regardé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-6",
+						"text": "Attention, tu vas tomber !",
+						"translation": "Осторожно, ты сейчас упадёшь!",
+						"focus": "vas",
+						"distractors": [
+							"va",
+							"vais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-7",
+						"text": "Il ne va pas pleuvoir demain.",
+						"translation": "Завтра дождя не будет.",
+						"focus": "va",
+						"distractors": [
+							"vais",
+							"est"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-8",
+						"text": "— Comment allez-vous ? — Très bien, merci.",
+						"translation": "— Как вы поживаете? — Очень хорошо, спасибо.",
+						"focus": "allez-vous",
+						"distractors": [
+							"allons-vous",
+							"vas-vous"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"aller",
+					"chez"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Faire: «делать», погода, занятия (faire du sport, il fait beau)",
+			"lesson": {
+				"id": "a1-faire",
+				"level": "a1",
+				"title": "Faire: «делать», погода и занятия (faire du sport, il fait beau)",
+				"summary": "Faire («делать») — неправильный глагол: je fais, tu fais, il fait, nous faisons, vous faites, ils font. Он входит во множество повседневных выражений: faire les courses, faire la cuisine, faire du sport, faire du vélo. О погоде говорят с il fait: il fait beau, il fait froid.",
+				"pattern": [
+					"je fais, tu fais, il / elle / on fait, nous faisons, vous faites, ils / elles font",
+					"faire du sport, du vélo, de la natation, du piano; faire les courses, la cuisine",
+					"Il fait beau / chaud / froid / vingt degrés. Quel temps fait-il ?"
+				],
+				"body": [
+					"Faire — неправильный глагол: je fais, tu fais, il fait, nous faisons, vous faites, ils font. Первые три формы звучат одинаково, /fɛ/. В nous faisons буквы ai читаются как беглое e: /fəzɔ̃/. Vous faites, как vous êtes и vous dites, не оканчивается на -ez: vous faisez — частая ошибка. Faire, как и русское «делать», значит и «заниматься чем-то», и «изготавливать»: Je fais mes devoirs (Я делаю домашнее задание). Elle fait un gâteau (Она печёт торт). Qu'est-ce que tu fais? спрашивает, что человек делает сейчас, а Qu'est-ce que tu fais dans la vie? — кем он работает.",
+					"Виды спорта и занятия: faire + du, de la, de l' или des: faire du sport, du foot, du vélo, de la natation, de la danse, du piano. Для игр и музыкальных инструментов французский говорит также jouer au foot, jouer du piano, как русское «играть в футбол», «играть на пианино». В отрицании артикль становится de: Je ne fais pas de sport. По-русски здесь часто нужны другие глаголы: «заниматься спортом», «кататься на велосипеде», «плавать» (faire de la natation).",
+					"Многие домашние и повседневные дела — это faire + существительное: faire les courses (ходить за покупками), faire la cuisine (готовить), faire le ménage (убираться), faire la vaisselle (мыть посуду), faire une promenade (гулять), faire la queue (стоять в очереди), faire attention (быть внимательным, осторожным). С faire также подсчитывают сумму: Ça fait dix euros (С вас десять евро).",
+					"Погода — это il fait + прилагательное: il fait beau, il fait mauvais, il fait chaud, il fait froid, il fait doux, а также il fait vingt degrés. Quel temps fait-il? — «Какая погода?». По-русски говорят просто «холодно», «тепло», без глагола, но по-французски нужно il fait, а c'est froid или il est froid описывали бы предмет, например кофе. У дождя и снега свои глаголы: il pleut, il neige; ветер и солнце — с il y a: il y a du vent, il y a du soleil."
+				],
+				"examples": [
+					{
+						"id": "a1-faire-1",
+						"text": "Qu'est-ce que tu fais dans la vie ?",
+						"translation": "Кем ты работаешь?",
+						"focus": "fais",
+						"distractors": [
+							"fait",
+							"faites"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-2",
+						"text": "Nous faisons les courses le samedi.",
+						"translation": "По субботам мы ходим за покупками.",
+						"focus": "faisons",
+						"distractors": [
+							"faites",
+							"fesons"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-3",
+						"text": "Vous faites du sport ?",
+						"translation": "Вы занимаетесь спортом?",
+						"focus": "faites",
+						"distractors": [
+							"faisez",
+							"faisons"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-4",
+						"text": "Aujourd'hui, il fait très beau.",
+						"translation": "Сегодня прекрасная погода.",
+						"focus": "fait",
+						"distractors": [
+							"fais",
+							"font"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-5",
+						"text": "Mes enfants font du judo.",
+						"translation": "Мои дети занимаются дзюдо.",
+						"focus": "font",
+						"distractors": [
+							"faisent",
+							"fait"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-6",
+						"text": "Je fais de la natation le mardi.",
+						"translation": "По вторникам я хожу на плавание.",
+						"focus": "de la",
+						"distractors": [
+							"du",
+							"le"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-7",
+						"text": "Il fait vingt-cinq degrés à Nice.",
+						"translation": "В Ницце двадцать пять градусов.",
+						"focus": "fait",
+						"distractors": [
+							"est",
+							"fais"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-8",
+						"text": "Elle fait un gâteau pour ton anniversaire.",
+						"translation": "Она печёт торт на твой день рождения.",
+						"focus": "fait",
+						"distractors": [
+							"fais",
+							"faite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"faire",
+					"sport",
+					"cuisine",
+					"temps",
+					"beau"
+				]
+			}
+		}
+	]
+}

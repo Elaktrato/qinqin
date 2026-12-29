@@ -31,5 +31,8 @@ found a few such quoting slips, fixed in that round, and no round was run after 
 | b1-part-a | 4 | 3 → 0 → 9 → 9 |
 | b1-part-b | 5 | 3 → 2 → 0 → 20 → 13 |
 
+A final sweep of the whole pack for study-language words left without quote marks (2026-12-29, after the merge)
+fixed 12 more.
+
 The review logs are kept with the project's working files (`grammar-more-languages/review/` in the project files),
 not in the repository.

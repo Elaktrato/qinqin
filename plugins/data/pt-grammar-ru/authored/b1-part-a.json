@@ -1,0 +1,2226 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Presente do conjuntivo: формы",
+			"lesson": {
+				"id": "b1-conjuntivo-forms",
+				"level": "b1",
+				"title": "Presente do conjuntivo: формы (fale, coma, parta)",
+				"summary": "Presente do conjuntivo (настоящее время сослагательного наклонения) — второй набор форм настоящего времени, который нужен после espero que, quero que. Он строится от формы eu в presente со сменой гласной: falo → fale, como → coma, faço → faça.",
+				"pattern": [
+					"eu falo → fale, eu como → coma, eu parto → parta (отбросить -o, взять «другую» гласную)",
+					"fale (eu), fales (tu), fale (ele, você), falemos (nós), falem (eles, vocês); coma, comas, coma, comamos, comam",
+					"семь неправильных глаголов: seja, esteja, vá (vamos, vão), haja, saiba, queira, dê (demos, deem)"
+				],
+				"body": [
+					"Presente do conjuntivo (настоящее время сослагательного наклонения) — это форма глагола, которую португальский язык употребляет после таких выражений, как espero que (надеюсь, что), quero que (хочу, чтобы) и é preciso que (нужно, чтобы). Когда именно она нужна, покажут следующие уроки; здесь речь о том, как её образовать. Возьмите форму eu в presente, отбросьте конечное -o и добавьте «другую» гласную: глаголы на -ar получают e, а глаголы на -er и -ir получают a. Так falo превращается в fale, como — в coma, parto — в parta. Затем добавьте уже знакомые личные окончания: fale, fales, fale, falemos, falem; coma, comas, coma, comamos, comam. Форма eu и форма ele (она же служит для você и o senhor) всегда совпадают: É preciso que eu fale com ela, É preciso que ele fale com ela.",
+					"Поскольку исходная точка — форма eu, глаголы с неправильной формой eu сохраняют её: faço → faça, digo → diga, tenho → tenha, venho → venha, ponho → ponha, vejo → veja, posso → possa, durmo → durma, peço → peça, ouço → ouça, perco → perca, saio → saia. Новая основа сохраняется во всех лицах, включая nós: façamos, tenhamos, durmamos, peçamos (никогда «fazamos», «dormamos»). Правило нарушают только семь глаголов, их нужно просто выучить: ser (seja), estar (esteja), ir (vá), haver (haja), saber (saiba), querer (queira), dar (dê). У ir и dar будьте внимательны в формах nós и eles: vá, vás, vá, vamos, vão; dê, dês, dê, demos, deem (deem пишется без надстрочного знака после орфографического соглашения 1990 года). Haver в значении «иметься, существовать» имеет одну-единственную форму: haja lugares, никогда не «hajam». Хорошая новость: эти формы вы уже знаете. Вежливые повелительные формы (Fale mais devagar, Venha cá) и отрицательные повелительные формы для tu (Não fales, Não venhas) — это и есть conjuntivo. Следите за написанием: оно меняется, чтобы сохранить звучание согласного: chegar → chegue, cheguemos; ficar → fique, fiquemos; começar → comece, comecemos.",
+					"Здесь есть две ловушки. Первая: окончания как бы меняются местами. В conjuntivo глаголы на -er и -ir оканчиваются на -a и -am и поэтому похожи на presente глаголов на -ar, а глаголы на -ar оканчиваются на -e и -em и похожи на глаголы на -er. В Espero que comam bem стоит comam (conjuntivo от comer), а не comem (presente). Разницу можно уловить и на слух: в comam /ˈkomɐ̃w̃/ сохраняется закрытое o из como /ˈkomu/, а окончание звучит как /ɐ̃w̃/, тогда как в comem /ˈkɔmɐ̃j̃/ открытое o и окончание /ɐ̃j̃/. Поэтому сначала определите группу глагола (-ar → e; -er/-ir → a), а уже потом меняйте гласную. Вторая ловушка: форма строится от формы eu, а не от инфинитива. Ter даёт tenho, поэтому Espero que o Pedro tenha tempo; dizer даёт digo, поэтому diga, никогда не «diza»; fazer даёт faço, поэтому faças, никогда не «fazas»."
+				],
+				"examples": [
+					{
+						"id": "b1-conjuntivo-forms-1",
+						"text": "Espero que a Ana goste da prenda.",
+						"translation": "Надеюсь, Ане понравится подарок.",
+						"focus": "goste",
+						"distractors": [
+							"gosta",
+							"gostas",
+							"gostes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-forms-2",
+						"text": "Quero que faças o jantar hoje.",
+						"translation": "Я хочу, чтобы ты сегодня приготовил ужин.",
+						"focus": "faças",
+						"distractors": [
+							"fazes",
+							"fazas",
+							"fazer"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-forms-3",
+						"text": "Espero que comam bem no Porto.",
+						"translation": "Надеюсь, вы хорошо поедите в Порту.",
+						"focus": "comam",
+						"distractors": [
+							"comem",
+							"come",
+							"comer"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"reading": "/ɨʃˈpɛɾu kɨ ˈkomɐ̃w̃ ˈbɐ̃j̃ nu ˈpoɾtu/"
+					},
+					{
+						"id": "b1-conjuntivo-forms-4",
+						"text": "Espero que haja lugares no comboio das oito.",
+						"translation": "Надеюсь, в восьмичасовом поезде будут места.",
+						"focus": "haja",
+						"distractors": [
+							"há",
+							"haje",
+							"hajam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-forms-5",
+						"text": "É preciso que sejas paciente com os alunos.",
+						"translation": "Тебе нужно быть терпеливым с учениками.",
+						"focus": "sejas",
+						"distractors": [
+							"és",
+							"sejes",
+							"seres"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-forms-6",
+						"text": "Espero que chegues a horas ao trabalho.",
+						"translation": "Надеюсь, ты придёшь на работу вовремя.",
+						"focus": "chegues",
+						"distractors": [
+							"chegas",
+							"cheges",
+							"chegar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-forms-7",
+						"text": "Espero que o Pedro tenha tempo amanhã.",
+						"translation": "Надеюсь, у Педру завтра будет время.",
+						"focus": "tenha",
+						"distractors": [
+							"tem",
+							"tena",
+							"tenhe"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Conjuntivo после желаний и просьб",
+			"lesson": {
+				"id": "b1-conjuntivo-wishes",
+				"level": "b1",
+				"title": "Conjuntivo после желаний и просьб: quero que, espero que",
+				"summary": "Когда вы хотите, надеетесь, просите или предпочитаете, чтобы что-то сделал другой человек, второй глагол после que ставится в conjuntivo: Quero que venhas. Если хочет и действует один и тот же человек, нужен инфинитив: Quero ir.",
+				"pattern": [
+					"querer / esperar / pedir / preferir que + conjuntivo: Quero que venhas. Oxalá + conjuntivo: Oxalá faça sol!",
+					"тот же человек → инфинитив: Quero ir. (не Quero que eu vá)",
+					"deixar + лицо + инфинитив (обычно) или deixar que + conjuntivo: Não me deixam sair."
+				],
+				"body": [
+					"Когда вы хотите, надеетесь, просите или предпочитаете, чтобы что-то сделал другой человек, португальский язык соединяет две мысли союзом que и ставит второй глагол в conjuntivo (сослагательное наклонение). В этих предложениях первый глагол стоит в presente, поэтому второй идёт в presente do conjuntivo (настоящем времени сослагательного наклонения): Quero que venhas (хочу, чтобы ты пришёл), Espero que estejas bem (надеюсь, у тебя всё хорошо), Prefiro que fiques em casa (я бы предпочёл, чтобы ты остался дома). Так ведут себя, например, querer que (хотеть), esperar que (надеяться), pedir que (просить), preferir que (предпочитать) и deixar que (позволять, разрешать). При pedir тот, кого просят, обычно стоит впереди с предлогом a: O professor pede aos alunos que desliguem os telemóveis.",
+					"Здесь русский язык вам помогает: мы тоже говорим «хочу, чтобы ты пришёл», а не «хочу тебя прийти». С querer, esperar и preferir португальский тоже не может построить предложение с дополнением и инфинитивом: сказать «Quero-te vir» нельзя. Человек становится подлежащим нового придаточного предложения, а окончание conjuntivo показывает, кто это: Quero que venhas (tu), Quero que venha (ele, ela, você, o senhor), Quero que venham (eles, elas, vocês). Разница лишь в том, что после русского «чтобы» стоит форма прошедшего времени (пришёл), а в португальском — особая форма conjuntivo. При pedir человек остаётся дополнением с a (или me, te, lhe), но глагол после que всё равно стоит в conjuntivo: Peço-te que venhas. В разговорной речи вы услышите и pedir para + инфинитив: Pedi-lhe para vir. Deixar ведёт себя иначе: кроме deixar que + conjuntivo, он допускает дополнение и инфинитив, как русское «разрешать кому-то что-то делать», и в повседневной речи обычно выбирают именно это: Os meus pais não me deixam sair à noite. Встретится вам и Oxalá (будем надеяться, хоть бы) — старое слово арабского происхождения, после которого всегда идёт conjuntivo: Oxalá faça sol no fim de semana! В Португалии его слышно часто; Espero que выполняет ту же роль и звучит нейтральнее.",
+					"Для conjuntivo нужны два разных человека: тот, кто хочет, и тот, кто действует. Если это один и тот же человек, инфинитив ставится сразу после глагола, как и в русском: Quero ir ao cinema (хочу пойти в кино), Espero chegar a horas (надеюсь прийти вовремя), Prefiro ficar em casa. Ошибочное «Quero que eu vá» звучит так же странно, как русское «хочу, чтобы я пошёл»: с querer и preferir при одном и том же подлежащем que и conjuntivo исчезают. С esperar при одном подлежащем тоже обычно ставят инфинитив: сравните Espero chegar a horas (надеюсь прийти вовремя) и Espero que chegues a horas (надеюсь, что ты придёшь вовремя)."
+				],
+				"examples": [
+					{
+						"id": "b1-conjuntivo-wishes-1",
+						"text": "Quero que venhas jantar connosco no sábado.",
+						"translation": "Я хочу, чтобы ты пришёл к нам на ужин в субботу.",
+						"focus": "venhas",
+						"distractors": [
+							"vens",
+							"vir",
+							"vinhas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-2",
+						"text": "Espero que estejas melhor da constipação.",
+						"translation": "Надеюсь, тебе уже лучше после простуды.",
+						"focus": "estejas",
+						"distractors": [
+							"estás",
+							"sejas",
+							"estares"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-3",
+						"text": "O professor pede aos alunos que desliguem os telemóveis.",
+						"translation": "Учитель просит учеников выключить телефоны.",
+						"focus": "desliguem",
+						"distractors": [
+							"desligam",
+							"desligar",
+							"desligem"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-4",
+						"text": "Prefiro que fiques em casa hoje, porque está muito frio.",
+						"translation": "Я бы предпочёл, чтобы ты сегодня остался дома, потому что очень холодно.",
+						"focus": "fiques",
+						"distractors": [
+							"ficas",
+							"ficar",
+							"ficavas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-5",
+						"text": "Quero ir ao cinema contigo amanhã.",
+						"translation": "Я хочу пойти с тобой завтра в кино.",
+						"focus": "ir",
+						"distractors": [
+							"que eu vá",
+							"vá",
+							"vou"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-6",
+						"text": "Os meus pais não querem que eu saia à noite.",
+						"translation": "Мои родители не хотят, чтобы я выходил из дома по вечерам.",
+						"focus": "saia",
+						"distractors": [
+							"saio",
+							"sair",
+							"sais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-7",
+						"text": "Oxalá faça sol no fim de semana!",
+						"translation": "Хоть бы в выходные было солнечно!",
+						"focus": "faça",
+						"distractors": [
+							"faz",
+							"fazer",
+							"faças"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-8",
+						"text": "Os meus pais não me deixam sair à noite.",
+						"translation": "Мои родители не разрешают мне выходить из дома по вечерам.",
+						"focus": "sair",
+						"distractors": [
+							"saia",
+							"saio",
+							"saiam"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Conjuntivo после чувств и сомнения",
+			"lesson": {
+				"id": "b1-conjuntivo-doubt",
+				"level": "b1",
+				"title": "Conjuntivo после чувств и сомнения: tenho pena que, duvido que, talvez",
+				"summary": "После выражений чувства (Tenho pena que, Estou contente que, Lamento que) и сомнения (Duvido que, Não acho que, Talvez) нужен conjuntivo. Acho que и Penso que, которые выражают ваше мнение, требуют indicativo.",
+				"pattern": [
+					"Tenho pena que / Estou contente que / Lamento que / Duvido que + conjuntivo",
+					"Acho que / Penso que + indicativo; Não acho que / Não creio que + conjuntivo",
+					"Talvez + conjuntivo: Talvez chova amanhã."
+				],
+				"body": [
+					"Когда вы реагируете на что-то чувством, глагол после que ставится в presente do conjuntivo (настоящее время сослагательного наклонения). Важен не сам факт, а ваше отношение к нему: Tenho pena que não possas vir (жаль, что ты не можешь прийти), Estou contente que estejas aqui (я рад, что ты здесь), Lamento que a loja esteja fechada (сожалею, что магазин закрыт). Lamento звучит чуть официальнее, чем Tenho pena. Будьте внимательны: в русском после «жаль, что» и «рад, что» стоит обычное изъявительное наклонение, поэтому здесь легко ошибиться, а в португальском нужен conjuntivo. Как и с желаниями, нужны два разных человека. Если человек один и тот же, используйте инфинитив: после ter pena и estar contente добавляется de или por (Tenho pena de não poder ir, Estou contente por estar aqui), а lamentar присоединяет инфинитив напрямую (Lamento não poder ir).",
+					"Сомнение устроено так же. После Duvido que (сомневаюсь, что) всегда идёт conjuntivo: Duvido que o Rui saiba a resposta. Talvez (может быть, возможно) тоже требует conjuntivo, когда стоит перед глаголом, а это его обычное место: Talvez chova amanhã (может быть, завтра пойдёт дождь), Talvez o Tiago tenha razão. Indicativo (chove, vai chover) здесь не используйте: «Talvez chove» режет португальцу слух. Конструкция ir + инфинитив после talvez не нужна, потому что presente do conjuntivo уже охватывает и будущее: Talvez venham amanhã (может быть, они придут завтра). В разговорной речи вы услышите и se calhar (может быть), после которого стоит indicativo: Se calhar chove amanhã.",
+					"Глаголы мнения коварны, потому что в русском «думаю, что» и «не думаю, что» строятся одинаково. В португальском Acho que, Penso que и Creio que (думаю, полагаю, считаю) подают ваше мнение как истину и поэтому требуют indicativo (изъявительного наклонения): Acho que a Sofia tem razão. Никогда не говорите «Acho que tenha razão». Если поставить впереди não, мнение превращается в сомнение, и глагол переходит в conjuntivo: Não acho que seja boa ideia sair agora, Não creio que ele venha. Итак, наклонение второго глагола зависит от того, стоит ли отрицание при самом achar. Внимание: в повседневной речи não обычно ставят после acho que. Тогда отрицается только второй глагол, и он остаётся в indicativo: Acho que não é boa ideia sair agora. Так говорят чаще, чем Não acho que seja boa ideia."
+				],
+				"examples": [
+					{
+						"id": "b1-conjuntivo-doubt-1",
+						"text": "Tenho pena que não possas vir à festa.",
+						"translation": "Жаль, что ты не можешь прийти на вечеринку.",
+						"focus": "possas",
+						"distractors": [
+							"podes",
+							"pode",
+							"poder"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-doubt-2",
+						"text": "Estou contente que estejas aqui connosco.",
+						"translation": "Я рад, что ты здесь, с нами.",
+						"focus": "estejas",
+						"distractors": [
+							"estás",
+							"sejas",
+							"estar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-doubt-3",
+						"text": "Lamento que a loja esteja fechada hoje.",
+						"translation": "Сожалею, что магазин сегодня закрыт.",
+						"focus": "esteja",
+						"distractors": [
+							"está",
+							"estejam",
+							"estar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-doubt-4",
+						"text": "Duvido que o Rui saiba a resposta.",
+						"translation": "Сомневаюсь, что Руй знает ответ.",
+						"focus": "saiba",
+						"distractors": [
+							"sabe",
+							"saibe",
+							"saber"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-doubt-5",
+						"text": "Acho que a Sofia tem razão.",
+						"translation": "Думаю, София права.",
+						"focus": "tem",
+						"distractors": [
+							"tenha",
+							"tens",
+							"ter"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-doubt-6",
+						"text": "Não acho que seja boa ideia sair agora.",
+						"translation": "Не думаю, что выходить сейчас — хорошая идея.",
+						"focus": "seja",
+						"distractors": [
+							"é",
+							"seje",
+							"ser"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-doubt-7",
+						"text": "Talvez chova amanhã à tarde.",
+						"translation": "Может быть, завтра днём пойдёт дождь.",
+						"focus": "chova",
+						"distractors": [
+							"chove",
+							"chovam",
+							"chover"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"talvez",
+					"duvidar"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Conjuntivo после é importante que, é preciso que",
+			"lesson": {
+				"id": "b1-conjuntivo-impersonal",
+				"level": "b1",
+				"title": "Conjuntivo после é importante que, é preciso que",
+				"summary": "Безличные выражения необходимости, совета, возможности или оценки (É importante que, É preciso que, É possível que) требуют conjuntivo; если никто не назван, нужен инфинитив. É verdade que и É claro que констатируют факты и требуют indicativo.",
+				"pattern": [
+					"É importante / melhor / preciso / possível que + conjuntivo; Convém que + conjuntivo",
+					"É verdade que / É claro que + indicativo",
+					"никто не назван → инфинитив: É importante dormir bem."
+				],
+				"body": [
+					"Многие португальские предложения начинаются с безличного выражения: é + прилагательное + que. Когда оно передаёт необходимость, совет или возможность, глагол после que ставится в presente do conjuntivo (настоящее время сослагательного наклонения). É importante que bebas muita água (важно, чтобы ты пил много воды), É melhor que leves um guarda-chuva (лучше возьми зонт), É preciso que façamos as reservas (нам нужно забронировать места), É possível que o voo chegue atrasado (возможно, рейс прилетит с опозданием). Convém que (желательно, чтобы; от convir) звучит чуть официальнее и работает так же: Convém que vás ao médico. Так же ведут себя выражения оценки или реакции: É pena que não possas vir, É normal que estejas cansado. Русскому уху эта модель знакома: «важно, чтобы ты пил», «нужно, чтобы мы забронировали».",
+					"В русском, однако, часто говорят короче: «тебе нужно», «лучше возьми», «рейс, возможно, опоздает». В португальском лицо выражено окончанием conjuntivo, поэтому проверьте, кто совершает действие, и выберите подходящую форму: É preciso que vás (ты), É preciso que vamos (мы; форма совпадает с presente), É preciso que vão (они, vocês; тоже как в presente). Отрицание тоже возможно: Não é preciso que venhas (тебе не обязательно приходить). É possível que близко по смыслу к talvez, и оба требуют conjuntivo.",
+					"Два случая обходятся без conjuntivo. Во-первых, É verdade que, É claro que и É certo que подают что-то как факт и поэтому требуют indicativo (изъявительного наклонения), как и Acho que: É verdade que o Miguel vive em Braga. С não впереди они выражают сомнение и требуют conjuntivo: Não é verdade que ele viva em Braga. Во-вторых, когда вы говорите вообще и никого не называете, que отпадает и ставится инфинитив, как в русском «важно хорошо выспаться»: É importante dormir bem antes de um exame, É preciso ter paciência. Que и conjuntivo добавляйте, только когда имеете в виду конкретного человека: É importante que durmas bem. С тем же значением вы будете слышать и читать infinitivo pessoal (личный инфинитив), который в Португалии очень распространён: É importante dormires bem, É melhor levares um guarda-chuva. Правильны оба варианта; в этом уроке тренируется conjuntivo."
+				],
+				"examples": [
+					{
+						"id": "b1-conjuntivo-impersonal-1",
+						"text": "É importante que bebas muita água no verão.",
+						"translation": "Летом важно, чтобы ты пил много воды.",
+						"focus": "bebas",
+						"distractors": [
+							"bebes",
+							"beber",
+							"bebias"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-impersonal-2",
+						"text": "É melhor que leves um guarda-chuva.",
+						"translation": "Лучше возьми зонт.",
+						"focus": "leves",
+						"distractors": [
+							"levas",
+							"levar",
+							"levaste"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-impersonal-3",
+						"text": "É preciso que façamos as reservas hoje.",
+						"translation": "Нам нужно сегодня же забронировать места.",
+						"focus": "façamos",
+						"distractors": [
+							"fazemos",
+							"fazamos",
+							"fizemos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-impersonal-4",
+						"text": "É possível que o voo chegue atrasado.",
+						"translation": "Возможно, рейс прилетит с опозданием.",
+						"focus": "chegue",
+						"distractors": [
+							"chega",
+							"chegar",
+							"chegou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-impersonal-5",
+						"text": "Convém que vás ao médico esta semana.",
+						"translation": "Тебе стоит сходить к врачу на этой неделе.",
+						"focus": "vás",
+						"distractors": [
+							"vais",
+							"ir",
+							"fores"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-impersonal-6",
+						"text": "É verdade que o Miguel vive em Braga.",
+						"translation": "Это правда, что Мигел живёт в Браге.",
+						"focus": "vive",
+						"distractors": [
+							"viva",
+							"vivas",
+							"viver"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-impersonal-7",
+						"text": "É importante dormir bem antes de um exame.",
+						"translation": "Перед экзаменом важно хорошо выспаться.",
+						"focus": "dormir",
+						"distractors": [
+							"durmas",
+							"dormes",
+							"dorme"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Conjuntivo после para que, embora, antes que, até que",
+			"lesson": {
+				"id": "b1-conjuntivo-conjunctions",
+				"level": "b1",
+				"title": "Para que, embora, antes que: союзы с conjuntivo",
+				"summary": "Para que, embora, antes que, até que, sem que и caso требуют conjuntivo (здесь presente). При одном подлежащем в обеих частях: para, antes de, sem, até + инфинитив (Estudo para aprender); перед глаголом depois de всегда требует инфинитива (Depois de jantar).",
+				"pattern": [
+					"para que, embora, antes que, até que, sem que, caso + conjuntivo: Explico outra vez para que percebas.",
+					"одно подлежащее: para, antes de, sem, até + инфинитив: Estudo para aprender.",
+					"depois de + инфинитив: Depois de jantar, vamos sair."
+				],
+				"body": [
+					"После некоторых союзов идёт conjuntivo. Если главный глагол стоит в настоящем или будущем времени или в повелительном наклонении, как в этом уроке, это presente do conjuntivo (настоящее время сослагательного наклонения); после главного глагола в прошедшем времени или в condicional нужен imperfeito do conjuntivo, с которым вы познакомитесь в одном из следующих уроков. Самые полезные союзы: para que (чтобы), embora (хотя), antes que (прежде чем), até que (пока не), sem que (без того чтобы) и caso (если, в случае если). Vou falar devagar para que todos percebam (я буду говорить медленно, чтобы все поняли). Caso precises de ajuda, liga-me (если понадобится помощь, позвони мне). Внимание: после caso стоит presente do conjuntivo, caso precises. Futuro do conjuntivo, se precisares, сочетается с se, как вы увидите позже, поэтому «caso precisares» — ошибка. Embora может удивить: даже когда речь идёт о простом факте, глагол стоит в conjuntivo. Embora esteja a chover, vamos sair (хотя идёт дождь, мы выходим). «Embora está a chover» — ошибка. Русское «хотя» тут не подсказка: после него стоит обычное изъявительное наклонение. Одно исключение встретится вам в рассказах: когда até que сообщает о том, что действительно произошло в прошлом, после него идёт indicativo: Andou, andou, até que encontrou uma casa (он шёл и шёл, пока не нашёл дом).",
+					"Para que, antes que, sem que и até que обычно соединяют две части с разными подлежащими: я говорю, все понимают. Если подлежащее в обеих частях одно, португальский, как правило, использует вместо них предлог с инфинитивом: para (чтобы), antes de (перед тем как; обратите внимание: de, а не que), sem (без, не + деепричастие), até (пока не, до). Estudo para aprender (я учусь, чтобы научиться), а не para que eu aprenda. Saí sem dizer nada (я ушёл, ничего не сказав). Lava as mãos antes de comer (вымой руки перед едой). Fico aqui até acabar o trabalho (я останусь здесь, пока не закончу работу). После depois de (после того как) тоже идёт инфинитив: Depois de jantar, vamos ver um filme. В отличие от antes de, у него нет пары с que + presente do conjuntivo; при разных подлежащих европейский португальский использует depois de с infinitivo pessoal (см. ниже). Embora и caso не меняются: они сохраняют conjuntivo даже при одном подлежащем. Embora esteja cansado, vou ao ginásio (хотя я устал, я иду в спортзал). Caso precises de ajuda, liga-me: помощь нужна тебе, и звонишь тоже ты. Можно сказать и apesar de (несмотря на) + инфинитив: Apesar de estar cansado, vou ao ginásio; Apesar de estar a chover, vamos sair. При разных подлежащих европейский португальский очень часто использует para, antes de, sem и até с infinitivo pessoal: para todos perceberem (= para que todos percebam), até eu voltar (= até que eu volte). С depois de это обычный способ: depois de eles chegarem. С infinitivo pessoal вы познакомитесь в одном из следующих уроков.",
+					"Примеры с para passar и Antes de sair показывают ловушку. Выучив para que и antes que, хочется употреблять их каждый раз, когда по-русски получается «чтобы» или «перед тем как», тем более что по-русски можно сказать «перед тем как я выйду», с полным глаголом и своим подлежащим. Но в A Rita estuda muito para passar no exame учится Рита и сдаёт экзамен тоже Рита: подлежащее одно, значит para + инфинитив, точно как в русском «учится, чтобы сдать». В Antes de sair, fecho sempre as janelas выхожу я и окна закрываю тоже я: снова одно подлежащее. Оставьте para que и antes que для двух разных подлежащих: Explico outra vez para que percebas; Fecha a janela antes que chova. (С antes que иногда можно услышать и одно подлежащее, например Vou-me embora antes que me arrependa или antes que me esqueça. Para que при одном подлежащем тоже встречается, в основном в официальной письменной речи, но в повседневной речи используйте para + инфинитив: Estudo para que eu aprenda звучит для португальца странно.) И помните о маленьком слове: antes que требует que и conjuntivo, antes de требует de и инфинитива. «Antes sair» и «antes que sair» одинаково ошибочны."
+				],
+				"examples": [
+					{
+						"id": "b1-conjuntivo-conjunctions-1",
+						"text": "Vou falar devagar para que todos percebam.",
+						"translation": "Я буду говорить медленно, чтобы все поняли.",
+						"focus": "percebam",
+						"distractors": [
+							"percebem",
+							"perceberam",
+							"percebe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-2",
+						"text": "Embora esteja a chover, vamos dar um passeio.",
+						"translation": "Хотя идёт дождь, мы пойдём прогуляться.",
+						"focus": "esteja",
+						"distractors": [
+							"está",
+							"estar",
+							"estava"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-3",
+						"text": "Caso precises de ajuda, liga-me.",
+						"translation": "Если понадобится помощь, позвони мне.",
+						"focus": "precises",
+						"distractors": [
+							"precisas",
+							"precisares",
+							"precisa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-4",
+						"text": "Espera aqui até que eu volte.",
+						"translation": "Подожди здесь, пока я не вернусь.",
+						"focus": "volte",
+						"distractors": [
+							"volto",
+							"voltava",
+							"voltei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-5",
+						"text": "O Pedro sai à noite sem que os pais saibam.",
+						"translation": "Педру гуляет по вечерам без ведома родителей.",
+						"focus": "saibam",
+						"distractors": [
+							"sabem",
+							"saber",
+							"souberam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-6",
+						"text": "A Rita estuda muito para passar no exame.",
+						"translation": "Рита много занимается, чтобы сдать экзамен.",
+						"focus": "passar",
+						"distractors": [
+							"passe",
+							"passa",
+							"passou"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-7",
+						"text": "Antes de sair, fecho sempre as janelas.",
+						"translation": "Перед тем как выйти из дома, я всегда закрываю окна.",
+						"focus": "Antes de",
+						"distractors": [
+							"Antes que",
+							"Antes",
+							"Antes da"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-8",
+						"text": "Depois de jantar, vamos ver um filme.",
+						"translation": "После ужина мы посмотрим фильм.",
+						"focus": "Depois de",
+						"distractors": [
+							"Depois a",
+							"Depois",
+							"Depois da"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"para que",
+					"embora",
+					"antes que",
+					"até que",
+					"sem que",
+					"caso"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Conjuntivo в определительных придаточных: alguém que saiba",
+			"lesson": {
+				"id": "b1-conjuntivo-relative",
+				"level": "b1",
+				"title": "Alguém que saiba: conjuntivo в определительных придаточных",
+				"summary": "Когда вы описываете кого-то или что-то ещё не определённое (любое подходящее или такое, которого может и не быть), глагол после que стоит в conjuntivo: Procuro uma casa que tenha jardim. Если вы знаете, что это существует, нужен indicativo: Tenho uma casa que tem jardim.",
+				"pattern": [
+					"procuro / quero / preciso de + um, uma, alguém + que + conjuntivo: uma casa que tenha jardim",
+					"Há alguém que...? / não há nada que... / não conheço ninguém que + conjuntivo",
+					"реальное, известное лицо или предмет + que + indicativo: Tenho uma casa que tem jardim."
+				],
+				"body": [
+					"Определительные придаточные с que вы уже знаете: O homem que vive aqui é médico. Глагол после que стоит в indicativo, когда человек или предмет действительно существует и вы его знаете. Когда же вы описываете кого-то или что-то, что вы ещё ищете, хотите или что вам нужно, и не знаете, существует ли оно, глагол ставится в presente do conjuntivo (настоящее время сослагательного наклонения). Procuro um apartamento que tenha varanda (ищу квартиру с балконом: любую, лишь бы с балконом). Русский язык здесь иногда делает то же самое с помощью «бы»: «ищу квартиру, в которой был бы балкон». Чаще всего так бывает после procurar, querer, precisar de и preferir с um, uma, algum или alguém, если вы не имеете в виду конкретный известный вам предмет: Procuro um livro que deixei aqui ontem — речь о реальной книге, поэтому deixei остаётся в indicativo. То же происходит в вопросах вроде Há alguém que fale alemão? или Conheces algum restaurante que abra ao domingo? В таких вопросах вы услышите и indicativo (Há alguém que fala alemão?); conjuntivo правилен всегда, так что используйте его. Если главный глагол стоит в прошедшем времени, нужен imperfeito do conjuntivo: Procurava um apartamento que tivesse varanda. С ним вы познакомитесь в одном из следующих уроков.",
+					"Так же устроены отрицательные предложения. Когда вы говорите, что чего-то нет, глагол после que стоит в conjuntivo: Não conheço ninguém que viva no Algarve; Não há nada que eu possa fazer. По тому же правилу работает onde: Quero viver numa cidade onde haja praia. Смотрите и на слово, которое вводит лицо или предмет. В русском нет артиклей, поэтому именно здесь нужна особая внимательность. Um, uma, algum и alguém часто указывают на то, что пока нельзя определить, и поэтому часто влекут за собой conjuntivo. Определённый артикль o или a обычно указывает на то, что можно определить: Procuro a rapariga que trabalha aqui означает реальную девушку, которая здесь работает; вы просто не можете её найти, поэтому глагол остаётся в indicativo.",
+					"Сравните Tenho uma casa que tem jardim и Procuro uma casa que tenha jardim. Дом, который у вас есть, реален, поэтому tem; дома, который вы ищете, может и не быть, поэтому tenha. Точно так же в Conheço uma rapariga que fala alemão стоит fala: вы её знаете, и она действительно говорит по-немецки. Русский обычно ставит в обоих случаях одну и ту же форму («у меня есть дом, у которого есть сад», «ищу дом, у которого есть сад»), поэтому задайте себе один вопрос: знаю ли я, что этот человек или предмет существует? Если да — indicativo. Если нет или если вы говорите, что его нет, — conjuntivo."
+				],
+				"examples": [
+					{
+						"id": "b1-conjuntivo-relative-1",
+						"text": "Procuro um apartamento que tenha varanda.",
+						"translation": "Я ищу квартиру с балконом.",
+						"focus": "tenha",
+						"distractors": [
+							"tenhas",
+							"tenham",
+							"ter"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-2",
+						"text": "Há aqui alguém que fale alemão?",
+						"translation": "Здесь кто-нибудь говорит по-немецки?",
+						"focus": "fale",
+						"distractors": [
+							"falem",
+							"falar",
+							"falas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-3",
+						"text": "Não conheço ninguém que viva no Algarve.",
+						"translation": "Я не знаю никого, кто живёт в Алгарве.",
+						"focus": "viva",
+						"distractors": [
+							"vive",
+							"vivam",
+							"viver"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-4",
+						"text": "Não há nada que eu possa fazer.",
+						"translation": "Я ничего не могу сделать.",
+						"focus": "possa",
+						"distractors": [
+							"posso",
+							"possas",
+							"poder"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-5",
+						"text": "A Inês precisa de alguém que a ajude nas mudanças.",
+						"translation": "Инеш нужен кто-нибудь, кто помог бы ей с переездом.",
+						"focus": "ajude",
+						"distractors": [
+							"ajudem",
+							"ajudar",
+							"ajuda"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-6",
+						"text": "Quero viver numa cidade onde haja praia.",
+						"translation": "Я хочу жить в городе, где есть пляж.",
+						"focus": "haja",
+						"distractors": [
+							"hajam",
+							"haver",
+							"houvesse"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-7",
+						"text": "Tenho uma casa que tem jardim.",
+						"translation": "У меня есть дом с садом.",
+						"focus": "tem",
+						"distractors": [
+							"tenha",
+							"têm",
+							"tenho"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-8",
+						"text": "Conheço uma rapariga que fala alemão.",
+						"translation": "Я знаю девушку, которая говорит по-немецки.",
+						"focus": "fala",
+						"distractors": [
+							"fale",
+							"falam",
+							"falar"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Futuro do conjuntivo: quando puderes, se quiseres",
+			"lesson": {
+				"id": "b1-futuro-conjuntivo",
+				"level": "b1",
+				"title": "Futuro do conjuntivo: quando puderes, se quiseres",
+				"summary": "Futuro do conjuntivo говорит о том, что может произойти позже, после quando, se, assim que, enquanto, como, quem и onde: Quando puderes, liga-me. В Португалии он очень употребителен; у правильных глаголов формы eu и ele выглядят как инфинитив.",
+				"pattern": [
+					"eles falaram → falar, falares, falar, falarmos, falarem",
+					"fizer, tiver, puder, quiser, for (ser/ir), vier (vir), vir (ver), disser, houver, estiver, souber, der, puser",
+					"quando / se / assim que / enquanto / como / quem / onde + futuro do conjuntivo: Se quiseres, vamos."
+				],
+				"body": [
+					"Futuro do conjuntivo (будущее время сослагательного наклонения) образуется легко. Возьмите форму eles в pretérito perfeito, отбросьте -ram и добавьте окончания -r, -res, -r, -rmos, -rem: falaram даёт falar, falares, falar, falarmos, falarem; comeram даёт comer; abriram даёт abrir. У правильных глаголов формы eu и ele выглядят точно как инфинитив, так что вы, возможно, уже употребляли их, сами того не замечая, а все пять форм совпадают с infinitivo pessoal, который вы видели в para todos perceberem и depois de eles chegarem. Различить их помогает предшествующее слово: после предлога вроде para или depois de это infinitivo pessoal, после quando, se и других слов этого урока — futuro do conjuntivo. У неправильных глаголов время видно сразу: fizeram, fizer; tiveram, tiver; puderam, puder; quiseram, quiser; vieram, vier; disseram, disser; estiveram, estiver; souberam, souber; deram, der; puseram, puser. Haver даёт houver; в значении «есть, имеется» он употребляется только в единственном числе: houve problemas (не houveram problemas), se houver problemas (не se houverem problemas). У ser и ir одна общая форма, от foram: se eu for значит «если я буду» или «если я пойду». Осторожно с ver и vir: viram даёт vir (если увидишь), vieram даёт vier (если придёшь). У неправильных глаголов не хватайтесь за инфинитив: quando puderes, а не quando poderes; se fores, а не se ires; quando estiveres, а не quando estares. На ver и vir спотыкаются даже носители языка: se eu vier (если я приду), а не se eu vir, что значит «если я увижу»; и se eu vir (если я увижу), а не se eu ver.",
+					"Это время употребляется, когда придаточное говорит о том, что может произойти в будущем: после quando (когда), se (если), assim que и logo que (как только), enquanto (пока, до тех пор пока), а также после como, quem, o que и onde в значении «как угодно», «кто бы ни», «что бы ни», «где бы ни». Quando puderes, liga-me. Se quiseres, vamos ao cinema. Quem tiver bilhete pode entrar. Faz como quiseres. Другой глагол обычно стоит в presente, futuro, в конструкции ir + инфинитив или в imperativo. Русский язык здесь хороший помощник: там, где по-русски в придаточном с «когда» или «если» стоит будущее время («когда сможешь, позвони»), в португальском нужен futuro do conjuntivo. Не ставьте туда ни presente (quando podes), ни обычное будущее время. В Португалии quando puderes слышно постоянно, и в повседневной речи, и на письме, так что сделайте это привычкой. Две ловушки: в вопросах, прямых и косвенных, quando требует indicativo (Quando vens? Não sei quando ele vem), как и se в значении «ли» (Não sei se ele vem). А когда se подхватывает то, что вы уже знаете или считаете верным (вы это видите или вам только что это сказали), обычно ставится presente: Se estás cansado, vai deitar-te («раз ты говоришь, что устал»). Если вы лишь предполагаете, futuro do conjuntivo тоже правилен: Se estiveres cansado, vai deitar-te.",
+					"В Quando chove, costumo ir de autocarro para o trabalho стоит presente, а не futuro do conjuntivo. Это привычка, то, что происходит каждый раз, когда идёт дождь, а для привычек и общих истин после quando, se и sempre que ставится presente, как и в русском: «когда идёт дождь, я езжу на автобусе». Se chove, fico em casa. То же относится к enquanto, когда вы говорите о том, что происходит сейчас или обычно: Enquanto o jantar está no forno, ponho a mesa. Quando chover, levo o guarda-chuva — другое дело: речь об одном дождливом дне, который ещё не наступил. Правила и инструкции тоже смотрят вперёд, на каждый случай, который может наступить, поэтому в них стоит futuro do conjuntivo: Quem chegar atrasado não pode entrar; Quando a água ferver, junta o arroz. Итак, спросите себя: я говорю о том, что обычно бывает, или о том, что ещё предстоит? Привычка — presente (Quando chove..., Se chove...). Будущее, правила и инструкции — futuro do conjuntivo (Quando chover..., Se chover...)."
+				],
+				"examples": [
+					{
+						"id": "b1-futuro-conjuntivo-1",
+						"text": "Quando puderes, liga-me.",
+						"translation": "Когда сможешь, позвони мне.",
+						"focus": "puderes",
+						"distractors": [
+							"poderes",
+							"pudesses",
+							"podias"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-2",
+						"text": "Se quiseres, vamos ao cinema no sábado.",
+						"translation": "Если хочешь, давай сходим в кино в субботу.",
+						"focus": "quiseres",
+						"distractors": [
+							"quereres",
+							"quisesses",
+							"quererás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-3",
+						"text": "Assim que chegarmos a Lisboa, mandamos-te uma mensagem.",
+						"translation": "Как только приедем в Лиссабон, напишем тебе.",
+						"focus": "chegarmos",
+						"distractors": [
+							"chegaríamos",
+							"chegássemos",
+							"chegaremos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-4",
+						"text": "Faz como quiseres.",
+						"translation": "Делай как хочешь.",
+						"focus": "quiseres",
+						"distractors": [
+							"quereres",
+							"quisesses",
+							"quererás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-5",
+						"text": "Quem tiver bilhete pode entrar já.",
+						"translation": "Те, у кого есть билет, могут проходить прямо сейчас.",
+						"focus": "tiver",
+						"distractors": [
+							"tiveres",
+							"terá",
+							"tivesse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-6",
+						"text": "Enquanto estiveres em Faro, fica na nossa casa.",
+						"translation": "Пока будешь в Фару, живи у нас.",
+						"focus": "estiveres",
+						"distractors": [
+							"estivesses",
+							"estiveste",
+							"estares"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-7",
+						"text": "Se fores ao Porto, visita a Ribeira.",
+						"translation": "Если поедешь в Порту, посети Рибейру.",
+						"focus": "fores",
+						"distractors": [
+							"ires",
+							"fosses",
+							"vás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-8",
+						"text": "Quando chove, costumo ir de autocarro para o trabalho.",
+						"translation": "Когда идёт дождь, я обычно езжу на работу на автобусе.",
+						"focus": "chove",
+						"distractors": [
+							"chovesse",
+							"chova",
+							"choveu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Pretérito imperfeito do conjuntivo",
+			"lesson": {
+				"id": "b1-imperfeito-conjuntivo",
+				"level": "b1",
+				"title": "Pretérito imperfeito do conjuntivo: queria que viesses",
+				"summary": "Pretérito imperfeito do conjuntivo — это conjuntivo, который нужен после главного глагола в прошедшем времени или в condicional: Queria que viesses, Pedi-lhe que esperasse. Он нужен и после como se, и в нереальных условиях с se.",
+				"pattern": [
+					"eles falaram → falasse, falasses, falasse, falássemos, falassem",
+					"fizesse, tivesse, fosse, estivesse, viesse, dissesse, pudesse, quisesse, soubesse",
+					"прошедшее время или condicional + que + imperfeito do conjuntivo: Pedi-lhe que esperasse."
+				],
+				"body": [
+					"Pretérito imperfeito do conjuntivo (прошедшее время сослагательного наклонения) тоже строится от формы eles в pretérito perfeito: отбросьте -ram и добавьте -sse, -sses, -sse, -ssemos, -ssem. Falaram даёт falasse, falasses, falasse, falássemos, falassem; comeram даёт comesse; partiram даёт partisse; saíram даёт saísse. В форме nós гласная перед -ssemos получает надстрочный знак, и он повторяет звучание этой гласной в форме eles: falaram → falássemos, partiram → partíssemos, comeram (закрытое e) → comêssemos (а также lêssemos), fizeram (открытое e) → fizéssemos (а также tivéssemos, estivéssemos, viéssemos, déssemos), viram → víssemos, foram (закрытое o) → fôssemos. Неправильные глаголы подчиняются тому же правилу, поэтому, если вы знаете pretérito perfeito, вы знаете и это время: fizesse, tivesse, estivesse, viesse, dissesse, pudesse, quisesse, soubesse. Foram даёт fosse и для ser, и для ir.",
+					"Оно нужно в тех же случаях, что и presente do conjuntivo (желания, просьбы, чувства, сомнение, é importante que, para que, embora), но когда главный глагол стоит в прошедшем времени или в condicional. Quero que venhas превращается в Queria que viesses (я хотел, чтобы ты пришёл, или вежливо: мне бы хотелось, чтобы ты пришёл). Peço ao Rui que espere превращается в Pedi ao Rui que esperasse. Era importante que todos estivessem a horas. Gostava que me dissesses a verdade. В Португалии в устной речи imperfeito (queria, gostava, ia) обычно заменяет condicional (quereria, gostaria, iria), особенно в вежливых пожеланиях; в любом случае глагол после que стоит в imperfeito do conjuntivo: Gostava que viesses, Gostaria que viesses. Это время обычно стоит и после como se (как будто), даже когда речь идёт о настоящем: O Tiago fala como se fosse o chefe. Наконец, оно появляется после se в нереальных условиях, как русское «если бы»: Se tivesse tempo, ia contigo (ia = iria). Это вы потренируете в следующем уроке.",
+					"Пример A Sofia quer que eu vá com ela показывает обратную сторону. Quer стоит в presente, поэтому и conjuntivo остаётся в presente: vá, а не fosse. Как правило, всё решает время главного глагола. Presente, futuro или imperativo в главном предложении — presente do conjuntivo. Pretérito perfeito, imperfeito или condicional в главном предложении — обычно imperfeito do conjuntivo. Русскоязычные учащиеся часто смешивают их (queria que venhas, quer que eu fosse), потому что в русском после «чтобы» форма не меняется: «хочу, чтобы ты пришёл», «хотел, чтобы ты пришёл». Прежде чем выбрать второй глагол, проверьте первый. (Два исключения встретятся вам позже: после pretérito perfeito можно сохранить presente do conjuntivo, когда цель всё ещё впереди, Trouxe-te este livro para que o leias; а главный глагол в настоящем времени может потребовать imperfeito, когда conjuntivo говорит о прошлом состоянии, Duvido que ele soubesse a resposta.)"
+				],
+				"examples": [
+					{
+						"id": "b1-imperfeito-conjuntivo-1",
+						"text": "Queria que viesses jantar connosco.",
+						"translation": "Мне бы хотелось, чтобы ты пришёл к нам на ужин.",
+						"focus": "viesses",
+						"distractors": [
+							"venhas",
+							"vieste",
+							"vinhas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-2",
+						"text": "Pedi ao Rui que esperasse uns minutos.",
+						"translation": "Я попросил Руя подождать несколько минут.",
+						"focus": "esperasse",
+						"distractors": [
+							"esperou",
+							"esperava",
+							"esperar"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-3",
+						"text": "O Tiago fala como se fosse o chefe.",
+						"translation": "Тиагу говорит так, как будто он начальник.",
+						"focus": "fosse",
+						"distractors": [
+							"é",
+							"seja",
+							"foi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-4",
+						"text": "Era importante que todos estivessem a horas.",
+						"translation": "Было важно, чтобы все пришли вовремя.",
+						"focus": "estivessem",
+						"distractors": [
+							"estejam",
+							"estavam",
+							"estivesse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-5",
+						"text": "Gostava que me dissesses a verdade.",
+						"translation": "Мне бы хотелось, чтобы ты сказал мне правду.",
+						"focus": "dissesses",
+						"distractors": [
+							"digas",
+							"disseste",
+							"dizias"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-6",
+						"text": "Os meus pais não queriam que eu saísse sozinho.",
+						"translation": "Мои родители не хотели, чтобы я выходил из дома один.",
+						"focus": "saísse",
+						"distractors": [
+							"saia",
+							"saí",
+							"saíssem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-7",
+						"text": "A professora explicou tudo outra vez para que percebêssemos.",
+						"translation": "Учительница объяснила всё ещё раз, чтобы мы поняли.",
+						"focus": "percebêssemos",
+						"distractors": [
+							"percebíamos",
+							"percebemos",
+							"perceberíamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-8",
+						"text": "A Sofia quer que eu vá com ela.",
+						"translation": "София хочет, чтобы я пошёл с ней.",
+						"focus": "vá",
+						"distractors": [
+							"fosse",
+							"vou",
+							"ir"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Se: реальные и нереальные условия",
+			"lesson": {
+				"id": "b1-conditions",
+				"level": "b1",
+				"title": "Se: реальные и нереальные условия (se chover, se tivesse)",
+				"summary": "Реальное или вероятное условие в будущем: se + futuro do conjuntivo (Se chover, fico em casa); условие в настоящем: se + presente (Se estás cansada, vai deitar-te). Нереальное или маловероятное: se + imperfeito do conjuntivo (Se tivesse tempo, ia contigo).",
+				"pattern": [
+					"se + futuro do conjuntivo, затем presente, futuro или imperativo: Se chover, fico em casa.",
+					"se + imperfeito do conjuntivo, затем condicional (в речи imperfeito): Se tivesse tempo, ia contigo.",
+					"se = «ли», + indicativo: Não sei se ele vem."
+				],
+				"body": [
+					"Se (если) вводит условие. Когда условие реальное или вероятное и относится к будущему, глагол после se ставится в futuro do conjuntivo (будущее время сослагательного наклонения), с которым вы уже познакомились: se chover (если пойдёт дождь), se puderes (если сможешь), se tivermos tempo (если у нас будет время). Русский здесь подсказывает правильно: там, где по-русски будущее время («если завтра пойдёт дождь»), в португальском futuro do conjuntivo. Не ставьте после se ни presente, ни futuro: se chove о завтрашнем дне в нормативном европейском португальском звучит неправильно. Вторая половина предложения стоит в presente, futuro или imperativo: Se chover, fico em casa. Se puderes, liga-me. Когда условие относится к настоящему (что-то может быть верно прямо сейчас или вам только что это сказали), после se стоит presente: Se estás cansada, vai deitar-te. Для общего правила употребляют оба варианта: Se misturas azul e amarelo, dá verde или Se misturares azul e amarelo, dá verde (если смешать синий и жёлтый, получится зелёный). Условие о прошлом, которое может оказаться правдой, требует прошедшего времени indicativo: Se ele disse isso, enganou-se (если он так сказал, он ошибся). Нереальные условия о прошлом (se tivesse sabido, если бы я знал тогда) строятся со сложными временами и здесь не рассматриваются.",
+					"Когда условие нереальное или маловероятное (то, что вы себе представляете: сейчас это не так или этого не ожидают), используйте se + pretérito imperfeito do conjuntivo: se tivesse, se fosse, se pudesse, se soubesse. Это соответствует русскому «если бы». Сравните Se ganharmos a lotaria (это может случиться) и Se ganhássemos a lotaria (мы этого не ждём). На письме во второй половине стоит condicional (условное наклонение): Se tivesse tempo, iria contigo. В повседневной речи в Португалии вместо него очень часто употребляют pretérito imperfeito (прошедшее несовершенное время): Se tivesse tempo, ia contigo. Правильны оба варианта, imperfeito просто звучит непринуждённее. Обратите внимание: в русском «бы» стоит в обеих частях, а в португальском у каждой части своя форма. Выучите устойчивое выражение Se eu fosse a ti (на твоём месте). Три формы никогда не ставятся сразу после se в условии: futuro (никогда se choverá), condicional (никогда se teria) и presente do conjuntivo (никогда se tenha). И не смешивайте две модели: se tiver сочетается с fico или ficarei, а se tivesse — с ficava или ficaria.",
+					"Не каждое se значит «если». После saber, perguntar, ver или não ter a certeza se вводит косвенный вопрос, а не условие, и соответствует русской частице «ли». Глагол тогда стоит в indicativo (изъявительном наклонении), как и в прямом вопросе. Ele vem? превращается в Não sei se ele vem (не знаю, придёт ли он). Pergunta-lhe se ela já chegou (спроси его, пришла ли она уже). В отличие от se в условии, после se в значении «ли» могут стоять и futuro, и condicional: Não sei se ele virá, Perguntei se ele viria. Вот быстрая проверка. Если по-русски можно сказать «ли», это косвенный вопрос, и нужен indicativo. Если подходит только «если», это условие, и действуют правила выше: futuro do conjuntivo для вероятного будущего (se chover), presente для того, что верно сейчас (se estás cansada), прошедшее время indicativo для реального прошлого (se ele disse) и imperfeito do conjuntivo для воображаемого (se chovesse)."
+				],
+				"examples": [
+					{
+						"id": "b1-conditions-1",
+						"text": "Se chover amanhã, fico em casa a ler.",
+						"translation": "Если завтра пойдёт дождь, я останусь дома и буду читать.",
+						"focus": "chover",
+						"distractors": [
+							"chovesse",
+							"choverá",
+							"chova"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditions-2",
+						"text": "Se puderes, liga-me logo à noite.",
+						"translation": "Если сможешь, позвони мне сегодня вечером.",
+						"focus": "puderes",
+						"distractors": [
+							"pudesses",
+							"poderes",
+							"possas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditions-3",
+						"text": "Se tivesse mais tempo, ia contigo ao Porto.",
+						"translation": "Если бы у меня было больше времени, я бы поехал с тобой в Порту.",
+						"focus": "tivesse",
+						"distractors": [
+							"tiver",
+							"tenho",
+							"teria"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditions-4",
+						"text": "Se eu fosse a ti, falava com a diretora.",
+						"translation": "На твоём месте я бы поговорил с директором.",
+						"focus": "fosse",
+						"distractors": [
+							"for",
+							"seria",
+							"sou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditions-5",
+						"text": "Se ganhássemos a lotaria, compraríamos uma casa no Algarve.",
+						"translation": "Если бы мы выиграли в лотерею, мы бы купили дом в Алгарве.",
+						"focus": "compraríamos",
+						"distractors": [
+							"compramos",
+							"compraremos",
+							"comprássemos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditions-6",
+						"text": "Se estás cansada, vai deitar-te mais cedo.",
+						"translation": "Если ты устала, ляг спать пораньше.",
+						"focus": "estás",
+						"distractors": [
+							"estivesses",
+							"estejas",
+							"estarás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditions-7",
+						"text": "Não sei se o Pedro vem ao jantar.",
+						"translation": "Я не знаю, придёт ли Педру на ужин.",
+						"focus": "vem",
+						"distractors": [
+							"vier",
+							"viesse",
+							"venha"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Infinitivo pessoal: para fazermos",
+			"lesson": {
+				"id": "b1-personal-infinitive",
+				"level": "b1",
+				"title": "Infinitivo pessoal: para fazermos, antes de chegarem",
+				"summary": "Португальский инфинитив может иметь личные окончания: falares, falarmos, falarem. Этот infinitivo pessoal нужен, когда у инфинитива своё подлежащее, чаще всего после предлогов и é melhor: para tu perceberes, antes de eles chegarem, é melhor irmos.",
+				"pattern": [
+					"falar, falares, falar, falarmos, falarem (eu и ele/ela: без окончания)",
+					"предлог + (подлежащее) + infinitivo pessoal: para tu perceberes, antes de eles chegarem, ao chegarmos",
+					"para que percebas = para perceberes; É melhor irmos."
+				],
+				"body": [
+					"В португальском есть то, чего нет в большинстве языков, в том числе в русском: инфинитив с личными окончаниями, infinitivo pessoal (личный инфинитив). Чтобы его образовать, возьмите инфинитив и добавьте -es для tu, -mos для nós и -em для eles, elas и vocês: falar, falares, falar, falarmos, falarem. Для eu, ele, ela, você и o senhor ничего не добавляется, так что форма выглядит как обычный инфинитив. Неправильных форм нет: sermos, termos, fazermos, irem, porem. Надстрочный знак есть только у самой формы pôr, поэтому pores, pormos, porem пишутся без него. Не путайте его с futuro do conjuntivo (будущим временем сослагательного наклонения). Формы совпадают у правильных глаголов (se falarmos) и у глаголов, неправильных только в presente (se pedirmos, se ouvirmos), но не у глаголов с неправильным pretérito perfeito (fiz, tive, fui): para fazermos, но se fizermos, para termos, но se tivermos, é melhor irmos, но se formos. Будьте особенно внимательны с ver и vir: para vermos, но se virmos, para virmos, но se viermos.",
+					"Он нужен, когда у инфинитива есть своё подлежащее, особенно если оно отличается от подлежащего главного глагола, или когда нужно ясно показать, кто совершает действие. Чаще всего он встречается после предлогов, таких как para (чтобы), antes de, depois de, sem, até и ao (при, когда): para tu perceberes, antes de eles chegarem, ao chegarmos (по приезде, когда мы приехали). Он стоит и после é melhor, é importante и é preciso: É melhor irmos. Часто он заменяет придаточное с que и conjuntivo, и говорящие любят его за краткость: para que percebas = para perceberes, antes que eles cheguem = antes de eles chegarem. По-русски в таких случаях обычно нужно полное придаточное («чтобы ты понял», «до того как они придут»). В строгой письменной речи de не сливается с артиклем подлежащего: antes de os alunos chegarem. В устной речи можно услышать и antes dos alunos chegarem.",
+					"Не добавляйте окончания везде. Когда инфинитив дополняет глагол и у них общее подлежащее, используйте простой инфинитив. Это касается глаголов, за которыми инфинитив идёт напрямую (querer, poder, saber, ir), и глаголов с постоянным предлогом (gostar de, ter de, começar a, acabar de): Queremos sair cedo, никогда не queremos sairmos; Temos de sair, никогда не temos de sairmos. Vocês podem entrar. Окончания нужны там, где у инфинитива собственное подлежащее, главным образом после предлогов para, antes de, depois de, sem и ao, а также после é melhor. После этих предлогов при том же подлежащем, что и у главного глагола, возможны обе формы: Lavámos as mãos antes de comer или antes de comermos."
+				],
+				"examples": [
+					{
+						"id": "b1-personal-infinitive-1",
+						"text": "Vou explicar outra vez para tu perceberes melhor.",
+						"translation": "Я объясню ещё раз, чтобы ты лучше понял.",
+						"focus": "perceberes",
+						"distractors": [
+							"perceber",
+							"percebes",
+							"perceberem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-personal-infinitive-2",
+						"text": "Temos de sair antes de eles chegarem.",
+						"translation": "Нам нужно уйти до того, как они придут.",
+						"focus": "chegarem",
+						"distractors": [
+							"chegar",
+							"chegam",
+							"chegamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-personal-infinitive-3",
+						"text": "É melhor irmos de comboio para o Porto.",
+						"translation": "Нам лучше поехать в Порту на поезде.",
+						"focus": "irmos",
+						"distractors": [
+							"vamos",
+							"iremos",
+							"formos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-personal-infinitive-4",
+						"text": "Ao chegarmos a Coimbra, ligámos à Rita.",
+						"translation": "Приехав в Коимбру, мы позвонили Рите.",
+						"focus": "chegarmos",
+						"distractors": [
+							"chegamos",
+							"chegámos",
+							"chegaremos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-personal-infinitive-5",
+						"text": "Obrigado por me ajudares com as malas.",
+						"translation": "Спасибо, что помог мне с чемоданами.",
+						"focus": "ajudares",
+						"distractors": [
+							"ajudas",
+							"ajudaste",
+							"ajudasses"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-personal-infinitive-6",
+						"text": "Fechei a janela para as crianças não terem frio.",
+						"translation": "Я закрыл окно, чтобы детям не было холодно.",
+						"focus": "terem",
+						"distractors": [
+							"ter",
+							"tenham",
+							"têm"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-personal-infinitive-7",
+						"text": "Nós queremos sair cedo amanhã.",
+						"translation": "Мы хотим уехать завтра пораньше.",
+						"focus": "sair",
+						"distractors": [
+							"sairmos",
+							"saímos",
+							"sairemos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Два местоимения вместе: mo, lho",
+			"lesson": {
+				"id": "b1-clitic-contractions",
+				"level": "b1",
+				"title": "Два местоимения вместе: mo, to, lho",
+				"summary": "Когда косвенное местоимение встречается с прямым, европейский португальский сливает их в одно слово: me + o = mo, te + a = ta, lhe + os = lhos. В Португалии это норма письменной речи и обычное явление в устной: Dá-mo. Ela deu-ma. Já lho disse.",
+				"pattern": [
+					"me + o, a, os, as = mo, ma, mos, mas; te + o, a, os, as = to, ta, tos, tas",
+					"lhe или lhes + o, a, os, as = lho, lha, lhos, lhas",
+					"Dá-mo. Ela deu-ma. Já lho disse."
+				],
+				"body": [
+					"Иногда у глагола два местоимения-дополнения: косвенное (me, te, lhe, lhes — «мне, тебе, ему...») и прямое (o, a, os, as — «его, её, их»). В русском они стоят отдельно и довольно свободно («дай мне его», «дай его мне»), а европейский португальский сливает их в одно слово. Косвенное местоимение идёт первым и теряет своё e, а прямое присоединяется к нему: me + o = mo, te + a = ta, lhe + os = lhos. Получается mo, ma, mos, mas; to, ta, tos, tas; и lho, lha, lhos, lhas. Lhes тоже даёт lho, поэтому Dei-lho может значить «я дал это ему», «ей», «вам» или «им». Вторая часть согласуется с предметом, а не с человеком: книга (o livro) даёт mo, ключ (a chave) — ma, билеты (os bilhetes) — mos. Будьте внимательны: род определяется португальским словом, а не русским (a chave — женского рода, хотя «ключ» мужского). С nos и vos s выпадает, а прямое местоимение превращается в lo: no-lo, vo-las. Это книжные формы, их достаточно узнавать.",
+					"Пара стоит там, где стояло бы одно местоимение. В обычном утверждении или в повелительном предложении она идёт после глагола через дефис: Dá-mo (дай мне это), Ela deu-ma (она мне это дала), Podes dar-lhos? Поскольку mo, to, lho и остальные начинаются с согласного, глагол сохраняет перед ними конечное r или s, в отличие от положения перед одиночными o, a, os, as (dá-los, damo-lo): dar-lhos, а не dá-lhos; damos-lho, а не damo-lho. После não, já, nunca, também, que, quem и других слов-«магнитов» пара переходит перед глаголом, без дефиса: Já lho disse (я ему уже сказал), Não ta dou (я тебе это не дам). Никогда не разделяйте два местоимения: dá-me-o и lhe-o в европейском португальском ошибочны. В Бразилии эти слияния почти не используются, а в Португалии они норма письменной речи и обычны в устной, особенно mo и lho.",
+					"Сливайте местоимения, только если действительно есть прямое местоимение-дополнение. После dizer, perguntar или pedir сказанное часто выражено целым придаточным с que, и тогда используется только lhe: Disse-lhe que não podia ir (я сказал ему, что не смогу пойти), никогда не disse-lho que. В непринуждённой разговорной речи прямое местоимение также часто опускают, когда и так ясно, о чём речь: Já lhe disse, Dás-me? (дашь мне?), Empresto-te. Это нормально, но в строгой письменной речи европейская норма — слитные формы."
+				],
+				"examples": [
+					{
+						"id": "b1-clitic-contractions-1",
+						"text": "Esse livro é meu. Dá-mo, por favor.",
+						"translation": "Эта книга моя. Дай мне её, пожалуйста.",
+						"focus": "Dá-mo",
+						"distractors": [
+							"Dá-me-o",
+							"Dá-ma",
+							"Mo dá"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-contractions-2",
+						"text": "A Rita pediu-me a chave e eu dei-lha logo.",
+						"translation": "Рита попросила у меня ключ, и я сразу же ей его дал.",
+						"focus": "dei-lha",
+						"distractors": [
+							"dei-lho",
+							"dei-ma",
+							"dei-lhe-a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-contractions-3",
+						"text": "Deste o recado à Sofia? Sim, já lho dei.",
+						"translation": "Ты передал Софии записку? Да, я её уже ей передал.",
+						"focus": "lho",
+						"distractors": [
+							"lha",
+							"mo",
+							"lhe-o"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-contractions-4",
+						"text": "Pedi a receita à avó e ela deu-ma.",
+						"translation": "Я попросил у бабушки рецепт, и она мне его дала.",
+						"focus": "deu-ma",
+						"distractors": [
+							"deu-mo",
+							"deu-me-a",
+							"ma deu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-contractions-5",
+						"text": "O Tiago precisa dos bilhetes. Podes dar-lhos?",
+						"translation": "Тиагу нужны билеты. Можешь ему их отдать?",
+						"focus": "dar-lhos",
+						"distractors": [
+							"dar-lhe-os",
+							"dar-lho",
+							"dar-lha",
+							"dá-lhos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-contractions-6",
+						"text": "Se precisares do meu carro, eu empresto-to.",
+						"translation": "Если тебе понадобится моя машина, я тебе её одолжу.",
+						"focus": "empresto-to",
+						"distractors": [
+							"empresto-ta",
+							"empresto-te-o",
+							"to empresto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-contractions-7",
+						"text": "Disse-lhe que não podia ir à festa.",
+						"translation": "Я сказал ему, что не смогу пойти на вечеринку.",
+						"focus": "Disse-lhe",
+						"distractors": [
+							"Disse-lho",
+							"Disse-o",
+							"Lhe disse"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Местоимение внутри глагола: dar-lhe-ei",
+			"lesson": {
+				"id": "b1-mesoclisis",
+				"level": "b1",
+				"title": "Местоимение внутри глагола: dar-lhe-ei, dir-te-ia",
+				"summary": "В futuro и condicional местоимение, которое стоит после глагола, попадает внутрь него: dar-lhe-ei, dir-te-ia, fá-lo-ei. Это книжный письменный европейский португальский, его нужно узнавать; в речи говорят Vou dizer-te или ставят местоимение впереди после não.",
+				"pattern": [
+					"основа + местоимение + окончание: dar-lhe-ei, dir-te-ia, far-se-á",
+					"с o, a, os, as r выпадает: fá-lo-ei, comprá-la-ia, vê-los-emos",
+					"в речи: Vou dizer-te. После «магнита»: Não te direi."
+				],
+				"body": [
+					"Futuro (будущее время) и condicional (условное наклонение) строятся на основе инфинитива: dar + ei = darei, dar + ia = daria. У dizer, fazer и trazer основы dir-, far- и trar-: direi, faria, trarei. Когда местоимение должно стоять после такого глагола, европейский португальский ставит его внутрь, между основой и окончанием, с двумя дефисами: dar-lhe-ei (я дам ему, ей или вам), dir-te-ia (я сказал бы тебе), far-se-á (это будет сделано), ver-nos-emos (мы увидимся). С o, a, os и as r основы выпадает, а местоимение превращается в lo, la, los, las. Конечное a при этом получает знак акут, а конечное e — циркумфлекс: fá-lo-ei (я это сделаю), comprá-la-ia (я бы её купил), vê-los-emos (мы их увидим). Конечное o получает циркумфлекс: pô-lo-ei (я это положу). Конечное i обычно остаётся без знака: di-lo-ei (я это скажу), parti-lo-ei (я это разобью). Исключение — глаголы на -uir и -air, потому что i ударное и стоит сразу после другой гласной: construí-lo-emos (мы это построим), incluí-la-ia (я бы её включил). Это явление называется мезоклизой (по-португальски mesóclise).",
+					"Мезоклиза принадлежит книжной письменной речи европейского португальского: официальным письмам, законам, газетам, книгам и некоторым речам. Её нужно узнавать при чтении, но употреблять самим не обязательно. В повседневной речи никто не говорит dar-lhe-ei. Вместо этого используют ir + инфинитив (Vou dizer-te, а в речи очень часто Vou-te dizer), presente в значении будущего (Amanhã dou-lhe a resposta) или imperfeito вместо condicional (Se pudesse, dizia-te). Никогда не ставьте местоимение после всего глагола (darei-lhe, diria-te): в европейском португальском это просто ошибка. Начинать предложение с местоимения (Lhe darei) — так говорят в Бразилии, в Португалии это тоже ошибка.",
+					"Мезоклиза возникает только там, где местоимение стояло бы после глагола. Если перед глаголом есть слово-«магнит» (não, nunca, já, também, que, quem или se), местоимение встаёт перед всем глаголом, а futuro или condicional остаётся целым: Não lhe direi nada (я ничего ему не скажу), Disse que te telefonaria (он сказал, что позвонит тебе). Подлежащее перед глаголом «магнитом» не является: Eu dar-lhe-ei a resposta, A reunião realizar-se-á amanhã (а не eu lhe darei — это бразильский вариант). Исключение — подлежащие вроде ninguém, alguém или tudo, которые являются «магнитами»: Ninguém lhe dirá nada. Se — «магнит» только внутри своего придаточного: Não sei se lhe direi (не знаю, скажу ли я ему). Главное предложение, следующее за придаточным с se, сохраняет обычный порядок: Se pudesse, dir-te-ia a verdade (в речи: dizia-te). При «магните» разбивать нечего, поэтому место местоимения одинаково в речи и на письме. Впрочем, в повседневной речи всё равно чаще скажут Não lhe vou dizer nada или Não lhe digo nada."
+				],
+				"examples": [
+					{
+						"id": "b1-mesoclisis-1",
+						"text": "Dar-lhe-ei uma resposta até sexta-feira.",
+						"translation": "Я дам вам ответ до пятницы.",
+						"focus": "Dar-lhe-ei",
+						"distractors": [
+							"Darei-lhe",
+							"Lhe darei",
+							"Dar-ei-lhe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mesoclisis-2",
+						"text": "A reunião realizar-se-á no gabinete do diretor.",
+						"translation": "Совещание состоится в кабинете директора.",
+						"focus": "realizar-se-á",
+						"distractors": [
+							"realizará-se",
+							"realizar-se-ão",
+							"realizar-se-ei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mesoclisis-3",
+						"text": "Se pudesse, dir-te-ia a verdade.",
+						"translation": "Если бы я мог, я сказал бы тебе правду.",
+						"focus": "dir-te-ia",
+						"distractors": [
+							"diria-te",
+							"dir-te-ei",
+							"dizer-te-ia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mesoclisis-4",
+						"text": "Quanto aos documentos, enviá-los-emos amanhã por correio.",
+						"translation": "Что касается документов, мы отправим их завтра по почте.",
+						"focus": "enviá-los-emos",
+						"distractors": [
+							"enviaremo-los",
+							"enviar-os-emos",
+							"enviá-las-emos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mesoclisis-5",
+						"text": "Esta casa agrada-me muito. Comprá-la-ia, se o preço não fosse tão elevado.",
+						"translation": "Этот дом мне очень нравится. Я бы его купил, если бы цена не была такой высокой.",
+						"focus": "Comprá-la-ia",
+						"distractors": [
+							"Compraria-a",
+							"Comprar-a-ia",
+							"Comprá-lo-ia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mesoclisis-6",
+						"text": "Logo à noite vou dizer-te o que aconteceu.",
+						"translation": "Сегодня вечером я расскажу тебе, что случилось.",
+						"focus": "dizer-te",
+						"distractors": [
+							"dir-te",
+							"dir-te-ei",
+							"direi-te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mesoclisis-7",
+						"text": "Não lhe direi nada sem falar com o advogado.",
+						"translation": "Я ничего ему не скажу, не поговорив с адвокатом.",
+						"focus": "lhe direi",
+						"distractors": [
+							"dir-lhe-ei",
+							"direi-lhe",
+							"lhe-direi"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Ещё о месте местоимения",
+			"lesson": {
+				"id": "b1-clitic-placement-2",
+				"level": "b1",
+				"title": "Ещё о месте местоимения: alguém me ligou, estou a vê-lo",
+				"summary": "Alguém, ninguém, toda a gente, também, só, até и пожелания вроде Deus te ajude ставят местоимение-дополнение перед глаголом. С estar a оно стоит при estar или при инфинитиве, после para, de, sem — до или после инфинитива, но никогда в начале предложения.",
+				"pattern": [
+					"alguém, ninguém, toda a gente, todos + местоимение + глагол: Alguém me ligou. Ninguém o viu.",
+					"também, só, até, já + местоимение + глагол: Também te vi. Пожелания: Deus te ajude!",
+					"Estou a vê-lo = Estou-o a ver; para te ver = para ver-te"
+				],
+				"body": [
+					"Вы уже знаете, что в обычном утверждении местоимение-дополнение идёт после глагола через дефис (Vejo-te amanhã), а não, nunca, вопросительные слова и que притягивают его перед глаголом. Так же действуют и другие слова. Когда подлежащее — alguém (кто-то), ninguém (никто), toda a gente или todos (все), tudo (всё) или nada (ничто), местоимение ставится перед глаголом: Alguém me ligou (мне кто-то позвонил), Ninguém o viu (никто его не видел), Toda a gente a conhece (её все знают). Toda a gente — обычное разговорное слово для «все», с глаголом в единственном числе (в бразильском варианте говорят todo mundo); todos звучит официальнее и работает так же: Todos a conhecem. С toda a gente и todos можно услышать и местоимение после глагола, но постановка перед глаголом надёжнее. Притягивают его и некоторые короткие наречия перед глаголом: também (тоже), só (только), até (даже), já (уже), ainda (ещё) и sempre (всегда). Поэтому говорят Eu também te vi (я тоже тебя видел), Só nos falta o pão (нам не хватает только хлеба), Já lhe disse (я ему или ей уже сказал), Sempre te disse que ele era assim (я всегда тебе говорил, что он такой). Это работает и тогда, когда só или até стоит перед подлежащим-существительным: Até o meu pai se riu (даже мой отец засмеялся), Só a Rita me ligou (мне позвонила только Рита). Местоимение здесь притягивает até или só, а не o meu pai или a Rita. Другие наречия, например ontem, hoje, amanhã или depois, его не притягивают: Ontem vi-te na rua, Depois disse-lhe a verdade.",
+					"Пожелания и восклицания тоже ставят местоимение перед глаголом, если что-то стоит впереди. В пожеланиях употребляется presente do conjuntivo (настоящее время сослагательного наклонения): Deus te ajude! (помоги тебе Бог!), Que tudo lhe corra bem! (пусть у него или у неё всё будет хорошо!). Если глагол стоит первым, как в Valha-me Deus! (Боже мой!), местоимение идёт после него. Восклицания с que или como работают так же: Que bem te fica esse casaco! (как тебе идёт это пальто!). С estar a + инфинитив есть два варианта: присоединить местоимение к инфинитиву, Estou a vê-lo, или к estar, Estou-o a ver. С não оно встаёт перед estar или остаётся при инфинитиве: Não o estou a ver, Não estou a vê-lo. В Португалии местоимение никогда не ставится между a и инфинитивом — ни в estar a, ни после любого другого глагола + a (começar a, voltar a, aprender a): Comecei a conhecer-te, Voltei a ver-te, а не Comecei a te conhecer или Voltei a te ver (бразильский вариант). Как и с estar a, местоимение может стоять и при первом глаголе: Voltei-o a ver, Nunca mais o voltei a ver. После других предлогов с инфинитивом (para, de, sem) правильны оба порядка: para te ver или para ver-te, Gosto de te ouvir или Gosto de ouvir-te. Первый вариант в речи употребительнее.",
+					"Одно правило не знает исключений: в европейском португальском предложение никогда не начинается с безударного местоимения. Me chamo Rita — бразильский вариант; в Португалии говорят Chamo-me Rita. Русское «Меня зовут Рита» здесь плохой образец. Внимательно смотрите и на подлежащее: местоимение притягивают только слова вроде alguém, ninguém и toda a gente. Обычное подлежащее, имя или существительное, само по себе его не притягивает. Поэтому говорят Alguém me ligou ontem à noite, но A Rita ligou-me ontem à noite. В русском порядок слов свободный («Рита мне позвонила»), и русскоязычные учащиеся, выучив Alguém me ligou, легко пишут A Rita me ligou. Имя ничего не меняет: местоимение остаётся после глагола. То же с личными местоимениями в роли подлежащего: Ele ligou-me, Eu amo-te, а не Ele me ligou, Eu te amo (бразильский вариант)."
+				],
+				"examples": [
+					{
+						"id": "b1-clitic-placement-2-1",
+						"text": "Alguém me ligou enquanto eu tomava banho.",
+						"translation": "Мне кто-то звонил, пока я был в душе.",
+						"focus": "me ligou",
+						"distractors": [
+							"ligou-me",
+							"me liguei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-2",
+						"text": "Ninguém nos disse que a reunião era hoje.",
+						"translation": "Никто нам не сказал, что совещание сегодня.",
+						"focus": "nos disse",
+						"distractors": [
+							"disse-nos",
+							"nos disseram"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-3",
+						"text": "Aqui no bairro, toda a gente a conhece.",
+						"translation": "Здесь, в нашем районе, её все знают.",
+						"focus": "a conhece",
+						"distractors": [
+							"lhe conhece",
+							"a conhecem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-4",
+						"text": "Eu também te vi na festa da Sofia.",
+						"translation": "Я тоже видел тебя на вечеринке у Софии.",
+						"focus": "te vi",
+						"distractors": [
+							"vi-te",
+							"te viu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-5",
+						"text": "Deus te ajude no exame de amanhã!",
+						"translation": "Помоги тебе Бог на завтрашнем экзамене!",
+						"focus": "te ajude",
+						"distractors": [
+							"ajude-te",
+							"te ajudes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-10",
+						"text": "Estou à procura da Rita, mas não a estou a ver.",
+						"translation": "Я ищу Риту, но не вижу её.",
+						"focus": "a estou",
+						"distractors": [
+							"estou-a",
+							"lhe estou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-9",
+						"text": "Voltei a ver-te ontem no café.",
+						"translation": "Я снова видел тебя вчера в кафе.",
+						"focus": "ver-te",
+						"distractors": [
+							"te ver",
+							"vê-te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-8",
+						"text": "A Rita ligou-me ontem à noite.",
+						"translation": "Рита позвонила мне вчера вечером.",
+						"focus": "ligou-me",
+						"distractors": [
+							"me ligou",
+							"liguei-me"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Mais-que-perfeito: tinha feito",
+			"lesson": {
+				"id": "b1-mais-que-perfeito",
+				"level": "b1",
+				"title": "Mais-que-perfeito: tinha feito, прошедшее до прошедшего",
+				"summary": "Tinha + причастие прошедшего времени говорит о том, что что-то уже произошло до другого момента в прошлом: Quando cheguei, ele já tinha saído. Простая форма (fizera, dissera) принадлежит книгам; её достаточно узнавать.",
+				"pattern": [
+					"ter в imperfeito + причастие: eu tinha falado, tu tinhas comido, ele tinha saído",
+					"nós tínhamos feito, eles tinham visto",
+					"в книгах: falara, fizera, dissera = tinha falado, tinha feito, tinha dito"
+				],
+				"body": [
+					"Pretérito mais-que-perfeito (давнопрошедшее время, плюсквамперфект) выражает действие, которое произошло раньше другого прошедшего. В русском отдельного такого времени нет, поэтому эту форму нужно выучить как новую. Она образуется из pretérito imperfeito (прошедшего несовершенного времени) глагола ter и причастия прошедшего времени: eu tinha falado, tu tinhas comido, ele tinha saído, nós tínhamos feito, eles tinham visto. После ter причастие никогда не меняется: A Ana tinha saído, As raparigas tinham chegado. Неправильные причастия — те, что вы уже знаете: feito, dito, visto, escrito, aberto, posto, vindo. Местоимение-дополнение в обычном утверждении стоит после tinha (Tinha-lhe dito), а после слов вроде já, não и nunca — перед ним (Ela já o tinha comprado), но никогда не при причастии: не Tinha dito-lhe. В книжной письменной речи вместо ter встречается и haver: havia feito = tinha feito.",
+					"Употребляйте его для того, что произошло раньше другого момента в прошлом: Quando cheguei à estação, o comboio já tinha partido (сначала ушёл поезд, потом пришёл я). Оно хорошо сочетается с já (уже), ainda não (ещё не) и nunca (никогда раньше): Ainda não tínhamos jantado, A Sofia nunca tinha visto o mar. Сравните: Quando cheguei, ele saiu значит, что он ушёл, когда я пришёл; Quando cheguei, ele já tinha saído значит, что его уже не было, когда я пришёл. По-русски в обоих случаях прошедшее время, и разницу передаёт только «уже». Это время употребляется и в косвенной речи, когда слова говорящего стояли в pretérito perfeito: «Já li o livro» превращается в O Miguel disse-me que já tinha lido o livro. В романах, газетах и книжной письменной речи встречается и простая форма: fizera, dissera, chegara, falara. Она образуется от формы eles в pretérito perfeito (простом прошедшем времени) заменой -ram на -ra: fizeram, fizera; disseram, dissera. Значит она то же, что tinha feito, tinha dito. Следите за ударением: falara (говорил раньше) — не falará (будет говорить). Эту форму достаточно узнавать; в речи используйте tinha + причастие. Исключение — несколько устойчивых выражений, обычных в повседневной речи, где эта форма утратила значение предшествования: Quem me dera! (вот бы!, если бы!) и Pudera! (ещё бы!, неудивительно!).",
+					"В русском «уже» сочетается с одним и тем же прошедшим временем, а в португальском — с разными временами. Если что-то закончилось и важно сейчас, используйте pretérito perfeito с já, а не tinha. В пять минут девятого говорят O comboio das oito já partiu, por isso temos de apanhar o próximo (восьмичасовой поезд уже ушёл). Для tinha partido нужен второй момент в прошлом, например Quando cheguei. И не используйте tenho + причастие в значении «уже сделал»: tenho feito, pretérito perfeito composto, говорит о том, что повторяется или длится до сих пор, как в Tenho trabalhado muito (в последнее время я много работаю) или Tenho estado doente (я в последнее время болею)."
+				],
+				"examples": [
+					{
+						"id": "b1-mais-que-perfeito-1",
+						"text": "Quando chegámos ao cinema, o filme já tinha começado.",
+						"translation": "Когда мы пришли в кино, фильм уже начался.",
+						"focus": "tinha começado",
+						"distractors": [
+							"tinha começada",
+							"tem começado",
+							"tinham começado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mais-que-perfeito-2",
+						"text": "A Sofia nunca tinha visto o mar antes daquela viagem.",
+						"translation": "До той поездки София никогда не видела моря.",
+						"focus": "tinha visto",
+						"distractors": [
+							"tinha vido",
+							"tinha vista",
+							"tenho visto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mais-que-perfeito-3",
+						"text": "Nós ainda não tínhamos jantado quando o João telefonou.",
+						"translation": "Мы ещё не поужинали, когда позвонил Жуан.",
+						"focus": "tínhamos jantado",
+						"distractors": [
+							"tinham jantado",
+							"tínhamos jantar",
+							"temos jantado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mais-que-perfeito-4",
+						"text": "O Miguel disse-me que já tinha lido o livro.",
+						"translation": "Мигел сказал мне, что уже прочитал эту книгу.",
+						"focus": "tinha lido",
+						"distractors": [
+							"tinha lida",
+							"tem lido",
+							"tinha ler"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mais-que-perfeito-5",
+						"text": "Ofereci-lhe o livro, mas ela já o tinha comprado.",
+						"translation": "Я подарил ей книгу, но она её уже купила.",
+						"focus": "tinha comprado",
+						"distractors": [
+							"tinha comprada",
+							"tinha comprar",
+							"tem comprado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mais-que-perfeito-6",
+						"text": "Ele nunca contou a ninguém o que fizera naquela noite.",
+						"translation": "Он никому так и не рассказал, что сделал в ту ночь.",
+						"focus": "fizera",
+						"distractors": [
+							"fazera",
+							"fezera"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mais-que-perfeito-7",
+						"text": "São oito e cinco: o comboio das oito já partiu, por isso temos de apanhar o próximo.",
+						"translation": "Сейчас пять минут девятого: восьмичасовой поезд уже ушёл, так что нам придётся сесть на следующий.",
+						"focus": "partiu",
+						"distractors": [
+							"tinha partido",
+							"tem partido"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Страдательный залог: ser + причастие",
+			"lesson": {
+				"id": "b1-passive",
+				"level": "b1",
+				"title": "Страдательный залог: foi escrito, foram vendidas",
+				"summary": "Ser + причастие прошедшего времени ставит в центр предмет, а не деятеля: O livro foi escrito em 1990. Причастие согласуется, деятель вводится через por (pelo, pela), а estar + причастие описывает получившееся состояние.",
+				"pattern": [
+					"ser + причастие (согласуется); деятель: por + артикль: As casas foram vendidas pela Câmara.",
+					"состояние: estar + причастие: A porta está fechada.",
+					"в обиходе: se + глагол: A casa já se vendeu. Vendem-se casas."
+				],
+				"body": [
+					"В страдательном залоге подлежащим становится то, на что направлено действие. Он строится из ser и причастия прошедшего времени, и причастие согласуется с подлежащим, как прилагательное, — так же, как русское краткое причастие («книга написана», «дома проданы»): O livro foi escrito em 1990, A ponte foi construída nos anos sessenta, As casas foram vendidas, Os resultados serão publicados amanhã. Ser может стоять в любом времени: é feito, foi feito, era feito, será feito. Деятеля вводят предлогом por с артиклем (там, где в русском творительный падеж: «построен архитектором»): pelo arquiteto, pela Câmara (городской совет, мэрия), pelos alunos, pelas autoridades. Имена знакомых людей в Португалии употребляются с артиклем: pelo Pedro, pela Rita. С полными именами известных людей, как в новостях и книгах, артикль обычно опускают: escrito por José Saramago. Очень часто деятель вообще не назван, потому что он неизвестен или не важен. Подлежащим может стать только прямое дополнение. Как и в русском, где говорят «мне дали книгу», по-португальски скажите Deram-me um livro (или, в книжной письменной речи, Foi-me dado um livro), но никогда не Eu fui dado um livro.",
+					"Страдательный залог с ser типичен для новостей, истории, объявлений и официальной письменной речи. В разговоре в Португалии чаще используют se с глаголом в третьем лице, что очень похоже на русские глаголы на -ся: A casa vendeu-se (дом продали), Alugam-se quartos (сдаются комнаты). С se глагол согласуется с предметом: Vende-se casa, Vendem-se casas — как в русском «продаётся дом», «продаются дома». На объявлениях часто встречается Vende-se apartamentos, но нормативная форма — Vendem-se apartamentos. Ещё один обиходный способ — форма eles без подлежащего, как русское неопределённо-личное предложение: Roubaram-me a carteira (у меня украли кошелёк). Действуют обычные правила о месте местоимения: A casa vendeu-se, но A casa já se vendeu. С se нельзя назвать деятеля: если он нужен, используйте ser: A casa foi vendida pela Câmara, а не A casa vendeu-se pela Câmara.",
+					"Русское «закрыта» может означать и действие, и состояние, а португальский их различает. Ser + причастие — это действие: A farmácia foi fechada pela Câmara (кто-то её закрыл, возможно навсегда). Estar + причастие — получившееся состояние: Desculpe, a farmácia já está fechada (сейчас она не работает), Quando lá cheguei, a farmácia estava fechada (она не работала). Поэтому о двери, магазине или окне, которые вы видите открытыми или закрытыми, говорят с estar: A janela está aberta, As lojas estão fechadas. A farmácia é fechada означало бы, что её кто-то закрывает (как повторяющееся действие), а не то, в каком она сейчас состоянии. Чтобы сказать, когда аптека закрывается, используйте fechar: A farmácia fecha às oito."
+				],
+				"examples": [
+					{
+						"id": "b1-passive-1",
+						"text": "Este livro foi escrito por uma professora de Coimbra.",
+						"translation": "Эта книга написана учительницей из Коимбры.",
+						"focus": "foi escrito",
+						"distractors": [
+							"foi escrita",
+							"foi escrevido",
+							"foram escritos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-2",
+						"text": "As casas da aldeia foram vendidas no ano passado.",
+						"translation": "Дома в деревне были проданы в прошлом году.",
+						"focus": "foram vendidas",
+						"distractors": [
+							"foram vendidos",
+							"foi vendidas",
+							"foram vendido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-3",
+						"text": "O jardim foi renovado pela Câmara.",
+						"translation": "Парк был отремонтирован городским советом.",
+						"focus": "pela Câmara",
+						"distractors": [
+							"pelo Câmara",
+							"por a Câmara",
+							"pelas Câmara"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-4",
+						"text": "Os resultados serão publicados na próxima semana.",
+						"translation": "Результаты будут опубликованы на следующей неделе.",
+						"focus": "serão publicados",
+						"distractors": [
+							"serão publicadas",
+							"serão publicado",
+							"estarão publicado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-5",
+						"text": "A casa vendeu-se em menos de um mês.",
+						"translation": "Дом продали меньше чем за месяц.",
+						"focus": "vendeu-se",
+						"distractors": [
+							"se vendeu",
+							"venderam-se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-6",
+						"text": "A carta foi enviada ontem, mas ainda não chegou.",
+						"translation": "Письмо было отправлено вчера, но ещё не пришло.",
+						"focus": "foi enviada",
+						"distractors": [
+							"foi enviado",
+							"está enviada",
+							"foi enviar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-7",
+						"text": "Desculpe, a farmácia já está fechada.",
+						"translation": "Извините, аптека уже закрыта.",
+						"focus": "está fechada",
+						"distractors": [
+							"é fechada",
+							"está fechado"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

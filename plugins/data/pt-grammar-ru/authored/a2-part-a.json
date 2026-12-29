@@ -1,0 +1,2219 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Прямое дополнение: o, a, os, as",
+			"lesson": {
+				"id": "a2-direct-pronouns",
+				"level": "a2",
+				"title": "Местоимения прямого дополнения: o, a, os, as (и lo, no)",
+				"summary": "Местоимения прямого дополнения заменяют того, на кого или на что направлено действие: me, te, o, a, nos, vos, os, as. В обычном утверждении они стоят после глагола через дефис, а o, a, os, as после некоторых окончаний превращаются в lo, la, los, las или no, na, nos, nas.",
+				"pattern": [
+					"me, te, o / a, nos, vos, os / as",
+					"глагол + дефис + местоимение: Conheço-o. Vejo-as amanhã.",
+					"comprar + o = comprá-lo; comemos + o = comemo-lo; compram + o = compram-no"
+				],
+				"body": [
+					"Прямое дополнение — это лицо или предмет, на которые направлено действие; в русском ему обычно соответствует винительный падеж (вижу кого? что?). В Vejo a Ana (Я вижу Ану) прямое дополнение — a Ana. Чтобы не повторять его, используют местоимение: Vejo-a (Я вижу её). Формы: me (меня), te (тебя, при обращении на tu), o (его; также «вас» при обращении o senhor и você), a (её; также «вас» для a senhora и você), nos (нас), vos (вас во множественном числе: в Португалии это обычная форма дополнения для vocês: Vejo-vos amanhã, Увижу вас завтра; бразильский вариант — Vejo vocês), os (их, мужской род или смешанная группа; также «вас» для os senhores и, более официально, для vocês) и as (их, женский род; также «вас» для as senhoras и, более официально, для vocês). О предметах o и a, как русские «его» и «её», следуют роду существительного, но роду португальскому: o livro (книга) заменяется на o, a mala (чемодан) — на a. В обычном утверждении местоимение стоит после глагола и присоединяется к нему дефисом: Conheço-o (Я его знаю), Vejo-as amanhã (Я увижу их завтра).",
+					"После некоторых окончаний o, a, os, as меняют форму. Если глагол оканчивается на -r, -s или -z, эта буква выпадает, а местоимение становится lo, la, los, las: comprar + o даёт comprá-lo (Vou comprá-lo, Я его куплю). Знак ударения ставится по одному правилу: если глагол теперь оканчивается на ударные a, e или o, над ними пишется знак, акут над a и циркумфлекс над e и o: comprá-lo, vendê-lo, fazê-lo, pô-lo, а также в коротких формах: faz → fá-lo, traz → trá-lo, fez → fê-lo. Конечное ударное i знака не получает: abri-lo, pedi-lo, diz → di-lo, fiz → fi-lo. Только у глаголов на -air и -uir, где i стоит после другой гласной, пишется í: construí-lo, traí-lo. Безударное окончание тоже остаётся без знака: comemos + o = comemo-lo, compras + o = compra-lo (от tu compras; comprá-lo образовано от инфинитива comprar). Если глагол оканчивается на носовой звук (-am, -em, -ão, -õe), местоимение становится no, na, nos, nas: Compram-no (Они это покупают), Dão-na (Они её дают). Осторожно: эти no, na, nos, nas — лишь другой облик o, a, os, as, поэтому Compram-nos может значить и «Они покупают их», и «Они покупают нас»; что имеется в виду, подскажет контекст. Me, te, nos и vos никогда не меняются, но перед nos глагол на -mos теряет -s: Vemo-nos amanhã (Увидимся завтра), а не Vemos-nos.",
+					"Две ошибки встречаются очень часто. Первая — сохранить -r и написать comprar-o: если o стоит после -r, -s или -z, оно всегда превращается в lo, а глагол теряет последнюю букву, поэтому Vou comprá-lo. Вторая — использовать в роли дополнения ele или ela (он, она). В Бразилии в разговорной речи действительно часто говорят Eu vi ele, но в Португалии это просто ошибка: говорят Conheço-a (Я её знаю), и никогда Conheço ela."
+				],
+				"examples": [
+					{
+						"id": "a2-direct-pronouns-1",
+						"text": "O Tiago espera-te à porta.",
+						"translation": "Тиагу ждёт тебя у двери.",
+						"focus": "espera-te",
+						"distractors": [
+							"espera-tu",
+							"espera-ti",
+							"espera-lhe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-pronouns-2",
+						"text": "As tuas amigas? Vejo-as amanhã.",
+						"translation": "Твои подруги? Я увижу их завтра.",
+						"focus": "Vejo-as",
+						"distractors": [
+							"Vejo-os",
+							"Vejo-a",
+							"Vejo-lhes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-pronouns-3",
+						"text": "Este bolo parece ótimo. Vou comprá-lo.",
+						"translation": "Этот торт выглядит отлично. Я его куплю.",
+						"focus": "comprá-lo",
+						"distractors": [
+							"comprar-o",
+							"comprá-o",
+							"comprar-lo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-pronouns-4",
+						"text": "O peixe? Comemo-lo amanhã ao jantar.",
+						"translation": "Рыба? Мы съедим её завтра за ужином.",
+						"focus": "Comemo-lo",
+						"distractors": [
+							"Comemos-o",
+							"Comemos-lo",
+							"Comemo-la"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-pronouns-5",
+						"text": "O jornal? Os meus pais compram-no todos os dias.",
+						"translation": "Газета? Мои родители покупают её каждый день.",
+						"focus": "compram-no",
+						"distractors": [
+							"compram-o",
+							"compram-lo",
+							"compram-na"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-pronouns-6",
+						"text": "A Inês? Eu conheço-a da escola.",
+						"translation": "Инеш? Я знаю её по школе.",
+						"focus": "conheço-a",
+						"distractors": [
+							"conheço ela",
+							"conheço-o",
+							"conheço-la"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Косвенное дополнение: lhe, lhes",
+			"lesson": {
+				"id": "a2-indirect-pronouns",
+				"level": "a2",
+				"title": "Косвенное дополнение: lhe, lhes (ему, ей, вам)",
+				"summary": "Местоимения косвенного дополнения говорят, кому или для кого что-то делается: me, te, lhe, nos, vos, lhes. Lhe значит «ему», «ей» или «вам» (o senhor, a senhora, você); в обычном утверждении оно стоит после глагола через дефис.",
+				"pattern": [
+					"me, te, lhe, nos, vos, lhes",
+					"Dou o livro à Ana. → Dou-lhe o livro. (Я даю ей книгу.)",
+					"dar, dizer, perguntar, mostrar, escrever, telefonar + a alguém"
+				],
+				"body": [
+					"Косвенное дополнение — это тот, кто что-то получает или кому что-то говорят; в русском ему обычно соответствует дательный падеж (кому?). В Dou o livro à Ana (Я даю книгу Ане) косвенное дополнение — à Ana. Местоимением оно становится lhe: Dou-lhe o livro (Я даю ей книгу). Формы: me (мне), te (тебе, при tu), lhe (ему, ей, вам), nos (нам), vos (вам во множественном числе: в Португалии это обычная форма для vocês: Mostro-vos a casa, Я покажу вам дом) и lhes (им, а также вам при обращении os senhores / as senhoras). Lhe и lhes не различают род, и lhe — это ещё и вежливое «вам»: O senhor está perdido? Eu mostro-lhe o caminho (Вы заблудились? Я покажу вам дорогу). Как и местоимения прямого дополнения, в обычном утверждении они стоят после глагола через дефис.",
+					"Многие обиходные глаголы присоединяют лицо с помощью предлога a: dar (давать), dizer (говорить, сказать), perguntar (спрашивать), mostrar (показывать), escrever (писать) и telefonar (звонить). Чаще всего это совпадает с русским дательным падежом: давать, говорить, показывать, писать и звонить кому-то. Говорят telefonar a alguém (или ligar a alguém, обиходный синоним), поэтому и местоимение — lhe: Telefono-lhe amanhã (Я позвоню ей завтра). А вот perguntar отличается: по-русски спрашивают кого-то, а по-португальски perguntar a alguém, то есть тоже lhe: Pergunto-lhe. Lhe и lhes никогда не меняют глагол: -r и -s остаются, как в Vou dar-lhe o livro (Я дам ему книгу) и Telefonamos-lhes (Мы им звоним), в отличие от comprá-lo и comemo-lo. Поскольку lhe может значить «ему», «ей» или «вам», для ясности или выделения можно добавить a ele или a ela, и lhe при этом остаётся: Dou-lhe o livro a ele, não a ela. С o senhor или a senhora используйте либо lhe, либо ao senhor / à senhora, но не то и другое вместе: Dou-lhe o livro или Dou o livro ao senhor.",
+					"Глагол gostar требует предлога de перед тем, кто или что нравится, поэтому не принимает ни прямого местоимения (o, a), ни lhe. Обратите внимание и на построение: по-русски говорят «он мне нравится», где подлежащее — «он», а в португальском подлежащее — тот, кому нравится: Gosto dele (Он мне нравится), Gosto dela (Она мне нравится), где dele и dela — это de + ele и de + ela. Gosto-o, Gosto-lhe и Gosto ele — всё это ошибки. Помните также, что lhe ставится только с глаголами, которые присоединяют лицо предлогом a. Глаголы ajudar, ver, conhecer и convidar имеют прямое дополнение, поэтому даже с o senhor или a senhora нужно o или a: Posso ajudá-lo? / Posso ajudá-la? (Могу я вам помочь?), а не Posso ajudar-lhe? Русским это особенно легко перепутать: мы помогаем кому-то, в дательном падеже, а ajudar требует прямого дополнения."
+				],
+				"examples": [
+					{
+						"id": "a2-indirect-pronouns-7",
+						"text": "A Sofia está em Paris. Escrevo-lhe uma carta.",
+						"translation": "София в Париже. Я напишу ей письмо.",
+						"focus": "Escrevo-lhe",
+						"distractors": [
+							"Escrevo-a",
+							"Escrevo-la",
+							"Escrevo-lhes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-pronouns-2",
+						"text": "O senhor está perdido? Eu mostro-lhe o caminho.",
+						"translation": "Вы заблудились? Я покажу вам дорогу.",
+						"focus": "mostro-lhe",
+						"distractors": [
+							"mostro-o",
+							"mostro-lhes",
+							"mostro-te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-pronouns-3",
+						"text": "Os avós? Telefonamos-lhes ao domingo.",
+						"translation": "Бабушка с дедушкой? Мы звоним им по воскресеньям.",
+						"focus": "Telefonamos-lhes",
+						"distractors": [
+							"Telefonamo-lhes",
+							"Telefonamos-os",
+							"Telefonamos-lhe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-pronouns-4",
+						"text": "A minha mãe? Telefono-lhe amanhã.",
+						"translation": "Мама? Я позвоню ей завтра.",
+						"focus": "Telefono-lhe",
+						"distractors": [
+							"Telefono-a",
+							"Telefono-la",
+							"Telefono-lhes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-pronouns-5",
+						"text": "Dou-lhe o livro a ele, não a ela.",
+						"translation": "Я даю книгу ему, а не ей.",
+						"focus": "a ele",
+						"distractors": [
+							"lhe",
+							"ele",
+							"a lhe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-pronouns-6",
+						"text": "O Rui é simpático. Gosto muito dele.",
+						"translation": "Руй славный. Он мне очень нравится.",
+						"focus": "dele",
+						"distractors": [
+							"lhe",
+							"o",
+							"ele"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "До или после глагола: место местоимения",
+			"lesson": {
+				"id": "a2-clitic-placement",
+				"level": "a2",
+				"title": "До или после глагола: где стоит местоимение",
+				"summary": "В европейском португальском местоимение-дополнение обычно стоит после глагола через дефис (Chamo-me Rui). Некоторые слова притягивают его к позиции перед глаголом: não и другие отрицания, вопросительные слова, наречия вроде já и também, а также que, quando, se («если»), porque.",
+				"pattern": [
+					"Утверждение: Chamo-me Rui. O João conhece-me. Два глагола: Quero ver-te / Quero-te ver.",
+					"Отрицания и вопросительные слова: não, nunca, nada, ninguém, quem, onde, como + местоимение + глагол",
+					"Также: já, também, ainda, sempre, só, alguém, todos, tudo, que, quando, se (если), porque + местоим. + глагол"
+				],
+				"body": [
+					"Основное правило в Португалии простое: в обычном утверждении местоимение стоит после глагола и присоединяется к нему дефисом. Так бывает и тогда, когда перед глаголом есть обычное подлежащее (имя, существительное, eu, tu, ele и т. д.): Chamo-me Beatriz, O João conhece-me (Жуан меня знает), Eu dou-te o livro. По-другому ведут себя лишь немногие подлежащие, например alguém, todos и tudo (см. ниже). То же самое в вопросах, на которые отвечают «да» или «нет»: Ajudas-me? (Поможешь мне?). В русском порядок слов свободный, и «меня» может стоять почти где угодно; в португальском место местоимения строго определено правилами, и их стоит усвоить с самого начала.",
+					"Однако некоторые слова притягивают местоимение к позиции перед глаголом, без дефиса. Это отрицательные слова (não, nunca, ninguém, nada: Não o conheço, Я его не знаю), вопросительные слова (quem, onde, como, quando, o que: Quem te ajuda?, Кто тебе помогает?), некоторые наречия перед глаголом (já, também, ainda, sempre, só: Já te digo, Сейчас скажу; Também me lembro, Я тоже помню), подлежащие вроде alguém, todos и tudo (Alguém me ajuda?, Мне кто-нибудь поможет?; Todos o conhecem, Его все знают) и слова, которые начинают придаточное предложение (que, quando, se в значении «если», porque: Acho que se chama Rui, По-моему, его зовут Руй). Местоимение тогда стоит прямо перед глаголом. В последнем примере местоимение притягивается словом que, а se перед chama — это местоимение глагола chamar-se.",
+					"С двумя глаголами, например querer, poder или ir с инфинитивом, есть выбор: местоимение может присоединиться к инфинитиву или к первому глаголу. Quero ver-te и Quero-te ver оба значат «Я хочу тебя видеть». Если в начале стоит слово вроде não, оно притягивает местоимение к позиции перед первым глаголом, или же местоимение остаётся при инфинитиве: Não te quero ver или Não quero ver-te. Обратите внимание на дефис: Quero-te ver. Quero te ver, где местоимение без дефиса висит между двумя глаголами, — это бразильская модель.",
+					"Учащиеся часто забывают, что não передвигает местоимение, и говорят Não conheço-o; правильно Não o conheço. Перед глаголом местоимение всегда имеет простую форму o, a, os, as: Vou comprá-lo, но Não o compro и Não o vou comprar. Ещё одна ловушка — бразильский португальский, где местоимение почти везде стоит перед глаголом: в Бразилии говорят Me chamo Ana или Ele me conhece. В Португалии предложение никогда не начинается с местоимения-дополнения, а в обычном утверждении оно стоит после глагола, поэтому говорят Chamo-me Beatriz и Ele conhece-me, с дефисом."
+				],
+				"examples": [
+					{
+						"id": "a2-clitic-placement-1",
+						"text": "Chamo-me Beatriz e sou de Braga.",
+						"translation": "Меня зовут Беатриш, я из Браги.",
+						"focus": "Chamo-me",
+						"distractors": [
+							"Me chamo",
+							"Chamo-se",
+							"Chamo-mim"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-clitic-placement-2",
+						"text": "O Pedro? Não o conheço.",
+						"translation": "Педру? Я его не знаю.",
+						"focus": "o conheço",
+						"distractors": [
+							"conheço-o",
+							"conheço o",
+							"lhe conheço"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-clitic-placement-8",
+						"text": "Quem te ensina português?",
+						"translation": "Кто учит тебя португальскому?",
+						"focus": "te ensina",
+						"distractors": [
+							"ensina-te",
+							"ti ensina",
+							"te ensinas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-clitic-placement-4",
+						"text": "Já te digo.",
+						"translation": "Сейчас скажу.",
+						"focus": "te digo",
+						"distractors": [
+							"digo-te",
+							"tu digo",
+							"ti digo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-clitic-placement-5",
+						"text": "Acho que se chama Rui.",
+						"translation": "По-моему, его зовут Руй.",
+						"focus": "se chama",
+						"distractors": [
+							"chama-se",
+							"chama-me",
+							"se chamo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-clitic-placement-6",
+						"text": "Ninguém me telefona ao domingo.",
+						"translation": "По воскресеньям мне никто не звонит.",
+						"focus": "me telefona",
+						"distractors": [
+							"telefona-me",
+							"mim telefona",
+							"me telefonas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-clitic-placement-7",
+						"text": "Sofia, não te quero ver triste.",
+						"translation": "София, я не хочу видеть тебя грустной.",
+						"focus": "te quero",
+						"distractors": [
+							"quero-te",
+							"ti quero",
+							"lhe quero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Местоимения после предлогов: mim, ti, comigo",
+			"lesson": {
+				"id": "a2-prepositional-pronouns",
+				"level": "a2",
+				"title": "Местоимения после предлогов: mim, ti, comigo, connosco",
+				"summary": "После предлога eu и tu превращаются в mim и ti, а вежливое «вы» (o senhor, a senhora) — в si; остальные лица сохраняют форму подлежащего (para ele, para nós). С com: comigo, contigo, consigo, connosco, convosco, но com ele, com ela, com eles, com elas.",
+				"pattern": [
+					"para mim, para ti, para si (вежливое «вы»), para ele / ela, para nós, para vocês, para eles / elas",
+					"com: comigo, contigo, connosco, convosco, consigo (вежливое «вы»; с собой), com ele / ela / eles / elas",
+					"de + ele = dele, em + ela = nela"
+				],
+				"body": [
+					"После предлога, например para (для), de (из, от, о), sem (без), a (к) или por (через, за, ради), местоимения «я» и «ты» (tu) имеют особые формы: mim и ti. Isto é para ti (Это для тебя), Gosto muito de ti (Ты мне очень нравишься), Não saio sem ti (Без тебя я не выйду). Для вежливого «вы» (o senhor, a senhora, você) в Португалии говорят si: Isto é para si (Это для вас). В Бразилии para você — обычная форма; в Португалии его тоже можно услышать, но оно может прозвучать резковато, поэтому в вежливой речи предпочитают para si. Можно также повторить o senhor или a senhora: para o senhor. Все остальные лица сохраняют форму подлежащего: para ele, sem ela, a nós (обратите внимание на знак ударения: после предлога пишется nós, а не nos, местоимение-дополнение из Ela vê-nos, Она нас видит), para vocês, por eles. Это проще, чем в русском, где местоимение после предлога меняет падеж (для него, без неё, к нам). Одно исключение: после menos и exceto (кроме) употребляются eu и tu: Foram todos menos eu (Пошли все, кроме меня). Помните, что de и em сливаются с ele, ela, eles, elas: dele, dela, nele, nela.",
+					"Предлог com (с) сливается с некоторыми местоимениями в одно слово: comigo (со мной), contigo (с тобой), connosco (с нами), convosco (с вами во множественном числе; в обиходной речи в Португалии часто говорят и com vocês). В Португалии connosco пишется с двойным n; в Бразилии пишут conosco. У consigo два употребления: оно значит «с вами» при обращении o senhor, a senhora или você (Posso ir consigo? Можно мне пойти с вами?), а также «с собой» (O Rui traz o livro consigo, Руй приносит книгу с собой). Когда речь идёт о других людях, «с ним», «с ней», «с ними» — это просто com ele, com ela, com eles, com elas. Не путайте это consigo с формой глагола conseguir (мне удаётся, я могу): Não consigo abrir a porta (Я не могу открыть дверь).",
+					"Частая ошибка — поставить после предлога форму подлежащего и сказать para eu или взять форму дополнения и сказать para me. После предлога «я» — это mim: Este presente é para mim? (Этот подарок мне?), а не para me и не para eu. (Para eu правильно только тогда, когда eu — подлежащее следующего инфинитива: Dá-me o livro para eu ler, Дай мне книгу, чтобы я её прочитал. С этим вы познакомитесь позже.) А с com «я» — всегда comigo (а «ты» — contigo): Vens comigo? (Пойдёшь со мной?), и никогда com mim или com eu."
+				],
+				"examples": [
+					{
+						"id": "a2-prepositional-pronouns-1",
+						"text": "Este presente é para mim?",
+						"translation": "Этот подарок мне?",
+						"focus": "mim",
+						"distractors": [
+							"eu",
+							"me",
+							"migo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositional-pronouns-2",
+						"text": "Vens ao cinema comigo?",
+						"translation": "Пойдёшь со мной в кино?",
+						"focus": "comigo",
+						"distractors": [
+							"com mim",
+							"com eu",
+							"contigo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositional-pronouns-3",
+						"text": "A Rita vai ao Porto connosco.",
+						"translation": "Рита едет с нами в Порту.",
+						"focus": "connosco",
+						"distractors": [
+							"com nos",
+							"com nós",
+							"connós"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositional-pronouns-4",
+						"text": "Gosto muito de ti.",
+						"translation": "Ты мне очень нравишься.",
+						"focus": "ti",
+						"distractors": [
+							"tu",
+							"te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositional-pronouns-5",
+						"text": "Não vou sem ela.",
+						"translation": "Я не пойду без неё.",
+						"focus": "ela",
+						"distractors": [
+							"lhe",
+							"a",
+							"la"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositional-pronouns-6",
+						"text": "Senhor Costa, posso ir consigo?",
+						"translation": "Сеньор Кошта, можно мне пойти с вами?",
+						"focus": "consigo",
+						"distractors": [
+							"com si",
+							"com se",
+							"comigo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositional-pronouns-7",
+						"text": "Dona Teresa, este café é para si.",
+						"translation": "Дона Тереза, этот кофе для вас.",
+						"focus": "si",
+						"distractors": [
+							"se",
+							"lhe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Прошедшее время: pretérito perfeito, правильные глаголы",
+			"lesson": {
+				"id": "a2-perfeito-regular",
+				"level": "a2",
+				"title": "Pretérito perfeito: falei, comi, parti",
+				"summary": "Pretérito perfeito (простое прошедшее время) говорит о том, что произошло и закончилось: Ontem comi peixe (Вчера я ел рыбу). У правильных глаголов есть один набор окончаний для глаголов на -ar и по одному для глаголов на -er и на -ir.",
+				"pattern": [
+					"falar: falei, falaste, falou, falámos, falaram",
+					"comer: comi, comeste, comeu, comemos, comeram",
+					"partir: parti, partiste, partiu, partimos, partiram"
+				],
+				"body": [
+					"Pretérito perfeito (простое прошедшее время) — это время для того, что произошло и закончилось. Чтобы его образовать, отбросьте у инфинитива -ar, -er или -ir и добавьте окончания. Falar: falei, falaste, falou, falámos, falaram. Comer: comi, comeste, comeu, comemos, comeram. Partir: parti, partiste, partiu, partimos, partiram. С ele, ela, o senhor, a senhora и você употребляется форма 3-го лица (falou, comeu, partiu), а с eles, elas и vocês — falaram, comeram, partiram. В отличие от русского прошедшего времени, глагол здесь меняется по лицам, а не по родам: eu falei скажет и мужчина, и женщина («я говорил», «я говорила»). Форма eu всегда ударная на последнем слоге: falei, comi, parti.",
+					"Все глаголы на -car, -gar и -çar меняют написание в форме eu, чтобы согласная перед -ei сохранила своё звучание: chegar → cheguei, pagar → paguei (g → gu), ficar → fiquei, tocar → toquei (c → qu), começar → comecei, almoçar → almocei (ç → c). Все остальные лица правильные: chegaste, ficou, pagámos, começaram. Pretérito perfeito употребляется со словами времени вроде ontem (вчера), ontem à noite (вчера вечером), no sábado (в субботу), na semana passada (на прошлой неделе) и em 2019. Чаще всего ему соответствует русское прошедшее время совершенного вида (поговорил, поел), но и несовершенного, если речь идёт о законченном эпизоде: Ontem comi peixe (Вчера я ел рыбу). Сюда же относятся фразы с «уже» о законченном действии: Já almocei (Я уже пообедал). Если вы учили английский, не переводите «я поел» по образцу present perfect как tenho comido: эта форма значит совсем другое, вы познакомитесь с ней позже.",
+					"Обратите внимание на форму nós у глаголов на -ar. В европейском португальском falamos без знака ударения — это presente (настоящее время), и a в нём закрытое: /fɐˈlɐmuʃ/ (мы говорим). Falámos со знаком — это pretérito perfeito, и a в нём открытое: /fɐˈlamuʃ/ (мы говорили, мы поговорили). Открытое /a/ похоже на русское ударное «а» в слове «мал», а закрытое /ɐ/ — на безударный гласный в первом слоге слова «вода» (пишется «о», звучит близко к «а»). Поэтому Ontem nós falámos com o professor пишется со знаком: такова норма в Португалии, и на экзаменах её ожидают. В Бразилии falamos в обоих временах звучит одинаково и в обоих пишется без знака (соглашение 1990 года делает этот знак необязательным; Португалия его сохраняет, а без него слово читается как настоящее время). У глаголов на -er и -ir такого различия нет: comemos и partimos одинаковы в presente и в pretérito perfeito, и какое время имеется в виду, показывают слова вроде ontem."
+				],
+				"examples": [
+					{
+						"id": "a2-perfeito-regular-1",
+						"text": "Eu falei com a Rita ontem à noite.",
+						"translation": "Вчера вечером я поговорил с Ритой.",
+						"focus": "falei",
+						"distractors": [
+							"falou",
+							"falaste",
+							"falo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-regular-2",
+						"text": "Ontem o João comeu peixe ao almoço.",
+						"translation": "Вчера Жуан ел на обед рыбу.",
+						"focus": "comeu",
+						"distractors": [
+							"comi",
+							"comeram",
+							"comeste"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-regular-3",
+						"text": "Os meus amigos partiram para o Porto no sábado.",
+						"translation": "Мои друзья уехали в Порту в субботу.",
+						"focus": "partiram",
+						"distractors": [
+							"partiu",
+							"partimos",
+							"parti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-regular-4",
+						"text": "Ontem eu cheguei a casa muito tarde.",
+						"translation": "Вчера я вернулся домой очень поздно.",
+						"focus": "cheguei",
+						"distractors": [
+							"chegei",
+							"chegou",
+							"chego"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-regular-5",
+						"text": "Tu compraste os bilhetes para o comboio?",
+						"translation": "Ты купил билеты на поезд?",
+						"focus": "compraste",
+						"distractors": [
+							"comprou",
+							"comprei",
+							"compraram"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-regular-6",
+						"text": "Ontem nós falámos com o professor.",
+						"reading": "/ˈõtɐ̃j̃ ˈnɔʃ fɐˈlamuʃ kõ u pɾufɨˈsoɾ/",
+						"translation": "Вчера мы поговорили с учителем.",
+						"focus": "falámos",
+						"distractors": [
+							"falamos",
+							"falaram",
+							"falei"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Прошедшее время: неправильный pretérito perfeito",
+			"lesson": {
+				"id": "a2-perfeito-irregular",
+				"level": "a2",
+				"title": "Неправильный pretérito perfeito: fui, tive, fiz, disse",
+				"summary": "У многих обиходных глаголов неправильный pretérito perfeito: fui, tive, estive, fiz, disse, vim, vi. У ser и ir формы совпадают, так что fui значит и «я был», и «я ходил (ездил)».",
+				"pattern": [
+					"ser и ir: fui, foste, foi, fomos, foram",
+					"ter: tive, tiveste, teve, tivemos, tiveram; estar: estive, estiveste, esteve",
+					"fazer: fiz, fez; dizer: disse; poder: pude, pôde; vir: vim, veio, vieram; ver: vi, viu, viram"
+				],
+				"body": [
+					"Многие из самых частых глаголов в pretérito perfeito (простом прошедшем времени) неправильные, поэтому их стоит выучить списком. У ser (быть) и ir (идти, ехать) формы полностью совпадают: fui, foste, foi, fomos, foram. Fui ao Porto значит «Я ездил в Порту», а Fui professor — «Я был учителем»; какой это глагол, подсказывает остальная часть предложения. У большинства других неправильных глаголов особая основа. В отличие от falei или comi, в форме eu ударение падает на основу, а не на окончание (tive /ˈtivɨ/, pude /ˈpudɨ/), а в форме ele часто другая гласная: tive, ele teve (ter); estive, ele esteve (estar); fiz, ele fez (fazer); pude, ele pôde (poder); pus, ele pôs (pôr); vim, ele veio (vir).",
+					"У некоторых глаголов формы eu и ele совпадают: disse (dizer), quis (querer), soube (saber), trouxe (trazer). Trouxe произносится /ˈtɾosɨ/, со звуком «с». Остальные лица добавляют к основе -este, -emos и -eram: tiveste, tivemos, tiveram; fizeste, fizemos, fizeram; disseste, dissemos, disseram. В Португалии e в этих окончаниях открытое, примерно как русское «э» в слове «это»: fizeram /fiˈzɛɾɐ̃w̃/, tiveste /tiˈvɛʃtɨ/, в отличие от правильного comeram /kuˈmeɾɐ̃w̃/. Vir подчиняется тому же правилу: vim, vieste, veio, viemos, vieram. Не путайте его с ver, у которого формы короткие: vi, viste, viu, vimos, viram. Итак, vieram значит «они пришли», а viram — «они увидели». У dar в форме eu — dei, а в остальных лицах окончания глаголов на -er: deste, deu, demos, deram. Houve (было, были, в значении «имелось, происходило») — прошедшее время от há. Учащиеся часто по ошибке строят правильные формы (fazi, dizeu, trazeu): таких форм нет. И различайте estive и fui, когда речь идёт о местах: Estive no Porto (Я был в Порту, провёл там время), но Fui ao Porto (Я ездил в Порту).",
+					"У poder есть пара почти одинаковых форм. Pôde с циркумфлексом — это pretérito perfeito: ele pôde /ˈpodɨ/ (он смог, у него получилось в тот раз). Pode без знака — это presente (настоящее время): ele pode /ˈpɔdɨ/ (он может). Знак обозначает закрытое o прошедшего времени. В Ontem o Pedro não pôde vir à festa слово ontem требует прошедшего времени, поэтому пишется pôde; pode значило бы «он может», а pude — это форма eu (я смог)."
+				],
+				"examples": [
+					{
+						"id": "a2-perfeito-irregular-1",
+						"text": "No sábado, a Rita foi ao cinema.",
+						"translation": "В субботу Рита ходила в кино.",
+						"focus": "foi",
+						"distractors": [
+							"fui",
+							"foram",
+							"foste"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-irregular-2",
+						"text": "Ontem eu fiz o jantar para os meus pais.",
+						"translation": "Вчера я приготовил ужин для родителей.",
+						"focus": "fiz",
+						"distractors": [
+							"fez",
+							"fazi",
+							"faço"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-irregular-3",
+						"text": "O João não disse nada.",
+						"translation": "Жуан ничего не сказал.",
+						"focus": "disse",
+						"distractors": [
+							"dizeu",
+							"dissemos",
+							"disseram"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-irregular-4",
+						"text": "Nós estivemos em Coimbra no fim de semana passado.",
+						"translation": "В прошлые выходные мы были в Коимбре.",
+						"focus": "estivemos",
+						"distractors": [
+							"esteve",
+							"estiveram",
+							"estamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-irregular-5",
+						"text": "Os meus tios vieram de Braga de comboio.",
+						"translation": "Мои дядя и тётя приехали из Браги на поезде.",
+						"focus": "vieram",
+						"distractors": [
+							"veio",
+							"viemos",
+							"viram"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-irregular-6",
+						"text": "A Inês trouxe um bolo de chocolate.",
+						"reading": "/ɐ iˈneʃ ˈtɾosɨ ũ ˈbolu dɨ ʃukuˈlatɨ/",
+						"translation": "Инеш принесла шоколадный торт.",
+						"focus": "trouxe",
+						"distractors": [
+							"trazeu",
+							"trouxeram",
+							"trouxemos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-irregular-7",
+						"text": "Ontem o Pedro não pôde vir à festa.",
+						"reading": "/ˈõtɐ̃j̃ u ˈpedɾu ˈnɐ̃w̃ ˈpodɨ ˈviɾ a ˈfɛʃtɐ/",
+						"translation": "Вчера Педру не смог прийти на праздник.",
+						"focus": "pôde",
+						"distractors": [
+							"pode",
+							"pude",
+							"podeu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Прошедшее время: pretérito imperfeito",
+			"lesson": {
+				"id": "a2-imperfeito",
+				"level": "a2",
+				"title": "Pretérito imperfeito: falava, comia, era",
+				"summary": "Pretérito imperfeito описывает прошлое: привычки (что человек обычно делал), людей и места, возраст и время суток, то, что происходило в какой-то момент. Quando era criança, ia à praia todos os dias (В детстве я каждый день ходил на пляж).",
+				"pattern": [
+					"-ar: falava, falavas, falava, falávamos, falavam",
+					"-er и -ir: comia, comias, comia, comíamos, comiam",
+					"неправильные: ser era, ter tinha, pôr punha, vir vinha"
+				],
+				"body": [
+					"Pretérito imperfeito — самое простое по образованию прошедшее время. У глаголов на -ar отбросьте -ar и добавьте -ava: falava, falavas, falava, falávamos, falavam. У глаголов на -er и -ir отбросьте -er или -ir и добавьте -ia: comia, comias, comia, comíamos, comiam; partia, partias, partia, partíamos, partiam. В форме nós есть знак ударения: falávamos, comíamos. Формы eu и ele совпадают (eu falava, ele falava), поэтому, если неясно, о ком речь, добавляйте подлежащее. Ir здесь правильный: ia, ias, ia, íamos, iam. Неправильных глаголов всего четыре, плюс образованные от них (manter → mantinha): ser (era, eras, era, éramos, eram), ter (tinha, tinhas, tinha, tínhamos, tinham), pôr (punha, punhas, punha, púnhamos, punham) и vir (vinha, vinhas, vinha, vínhamos, vinham).",
+					"Pretérito imperfeito нужен, чтобы описывать прошлое, а не рассказывать, что произошло. Это время привычек: Quando era pequena, ia à praia todos os dias (Когда я была маленькой, я каждый день ходила на пляж; мужчина скажет pequeno). Оно описывает людей, места и погоду: A casa era grande (Дом был большой), Estava frio (Было холодно). Оно сообщает возраст и время суток: Tinha dez anos (Мне было десять лет), Eram cinco horas (Было пять часов). А с estar a + инфинитив оно говорит о том, что происходило в тот момент: Estava a ler (Я читал). Здесь хорошо помогает русский несовершенный вид: «обычно ходил», «каждое лето ездил», «читал (в тот момент)» — в таком значении он почти всегда передаётся через pretérito imperfeito. В Бразилии (и в некоторых говорах юга Португалии и Азорских островов) говорят estava lendo; в стандартном европейском португальском — estava a ler.",
+					"Когда называют время, ser согласуется с числом часов, как и в настоящем времени. Eram cinco horas (Было пять часов) стоит во множественном числе, потому что часов пять; единственное число бывает только с uma (час), meio-dia или meia-noite: Era uma hora, Era uma e meia, Era meio-dia, Era meia-noite. Поэтому в Eram cinco horas quando o Rui chegou форма era была бы ошибкой. Посмотрите также, как два прошедших времени делят работу: время суток — это фон, и оно стоит в pretérito imperfeito (eram), а то, что произошло, — в pretérito perfeito (chegou)."
+				],
+				"examples": [
+					{
+						"id": "a2-imperfeito-1",
+						"text": "Quando era pequena, a Sofia brincava na rua todos os dias.",
+						"translation": "Когда София была маленькой, она каждый день играла на улице.",
+						"focus": "brincava",
+						"distractors": [
+							"brincavam",
+							"brinca",
+							"brincávamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfeito-2",
+						"text": "Antigamente nós morávamos no Porto.",
+						"translation": "Раньше мы жили в Порту.",
+						"focus": "morávamos",
+						"distractors": [
+							"moravamos",
+							"moramos",
+							"moravam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfeito-3",
+						"text": "A casa dos meus avós era muito grande.",
+						"translation": "Дом моих бабушки и дедушки был очень большой.",
+						"focus": "era",
+						"distractors": [
+							"eram",
+							"éramos",
+							"eras"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfeito-4",
+						"text": "Em 2015, o Tiago tinha vinte anos.",
+						"translation": "В 2015 году Тиагу было двадцать лет.",
+						"focus": "tinha",
+						"distractors": [
+							"tinham",
+							"tinhas",
+							"tem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfeito-5",
+						"text": "O Miguel estava a ler quando a Ana ligou.",
+						"translation": "Мигел читал, когда позвонила Ана.",
+						"focus": "estava a ler",
+						"distractors": [
+							"está a ler",
+							"estavam a ler",
+							"era a ler"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfeito-6",
+						"text": "Os meus pais vinham sempre a Lisboa no verão.",
+						"translation": "Мои родители всегда приезжали летом в Лиссабон.",
+						"focus": "vinham",
+						"distractors": [
+							"vinha",
+							"vínhamos",
+							"vinhas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfeito-7",
+						"text": "Eram cinco horas quando o Rui chegou.",
+						"translation": "Было пять часов, когда пришёл Руй.",
+						"focus": "Eram",
+						"distractors": [
+							"Era",
+							"Foram",
+							"Estavam"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Perfeito или imperfeito?",
+			"lesson": {
+				"id": "a2-perfeito-imperfeito",
+				"level": "a2",
+				"title": "Perfeito или imperfeito? События и фон",
+				"summary": "Pretérito perfeito нужен для законченного события: Ontem jantei fora (Вчера я ужинал не дома). Pretérito imperfeito — для фона: привычек, описаний и того, что происходило: Estava a ler quando o telefone tocou (Я читал, когда зазвонил телефон).",
+				"pattern": [
+					"событие (perfeito): Ontem fui ao cinema.",
+					"привычка (imperfeito): Antigamente ia ao cinema todos os sábados.",
+					"фон + событие: Estava a ler quando o telefone tocou."
+				],
+				"body": [
+					"Рассказывая о прошлом, вы пользуетесь обоими временами. Pretérito perfeito (простое прошедшее время) передаёт события: то, что произошло, закончилось и продвигает рассказ вперёд. Pretérito imperfeito рисует фон: каким всё было, что люди обычно делали и что происходило в тот момент, когда что-то случилось. Estava a ler quando o telefone tocou (Я читал, когда зазвонил телефон): estava a ler — это фон, tocou — событие, которое его прерывает. Ontem jantei fora (Вчера я ужинал не дома) — одно событие; Antigamente jantava fora todos os sábados (Раньше я каждую субботу ужинал не дома) — привычка.",
+					"Некоторые слова времени тяготеют к одному из времён. Ontem (вчера), no ano passado (в прошлом году), em 2019, uma vez (однажды) и de repente (вдруг) обычно идут с pretérito perfeito. Antigamente (раньше, в былые времена), todos os dias (каждый день), sempre (всегда), normalmente (обычно) и quando era pequeno (когда я был маленьким) обычно идут с pretérito imperfeito. Они помогают, но решает смысл: Ontem estava cansado (Вчера я был усталый) описывает состояние, поэтому обычно требует pretérito imperfeito, а Sempre vivi em Lisboa (Я всегда жил в Лиссабоне) подводит итог всему периоду до настоящего момента как единому целому, поэтому требует pretérito perfeito, хотя говорящий и сейчас там живёт.",
+					"Русский вид глагола здесь хороший, но не полный ориентир. Совершенный вид (зазвонил, пришёл, познакомился) почти всегда соответствует pretérito perfeito. Несовершенный вид в значении привычки, описания или действия в процессе (ходил каждый день, был большой, читал, когда зазвонил телефон) соответствует pretérito imperfeito. Но несовершенный вид может обозначать и законченный период, увиденный целиком, и тогда нужен pretérito perfeito: «Я три года жил в Порту» — Morei três anos no Porto, тогда как Morava no Porto — это фон («Я тогда жил в Порту», такой была моя жизнь в то время). Поэтому спрашивайте себя не о виде, а о роли в рассказе: событие или законченный отрезок — perfeito, фон или привычка — imperfeito.",
+					"Некоторые глаголы меняют значение в зависимости от времени. Conheci a Ana em 2020 значит «Я познакомился с Аной в 2020 году»: первая встреча — это событие. Conhecia a Ana значит «Я знал Ану»: это состояние, нечто уже существующее. Поэтому в Eu conheci a Ana numa festa em 2020 нужно conheci, а в Quando cheguei a Lisboa, eu já conhecia a Ana — conhecia, потому что вы знали её ещё до приезда. Так же ведёт себя saber: Soube a notícia ontem (Я узнал новость вчера), но Já sabia (Я уже знал). Здесь русский совпадает с португальским: «познакомился» и «узнал» — совершенный вид, «знал» — несовершенный."
+				],
+				"examples": [
+					{
+						"id": "a2-perfeito-imperfeito-1",
+						"text": "O Pedro estava a ler quando o telefone tocou.",
+						"translation": "Педру читал, когда зазвонил телефон.",
+						"focus": "estava a ler",
+						"distractors": [
+							"esteve a ler",
+							"está a ler",
+							"estiveram a ler"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-imperfeito-2",
+						"text": "Ontem a Inês jantou num restaurante italiano e depois foi ao cinema.",
+						"translation": "Вчера Инеш поужинала в итальянском ресторане, а потом пошла в кино.",
+						"focus": "jantou",
+						"distractors": [
+							"jantava",
+							"janta",
+							"jantei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-imperfeito-3",
+						"text": "Antigamente, o meu avô ia sempre a pé para o trabalho.",
+						"translation": "Раньше мой дедушка всегда ходил на работу пешком.",
+						"focus": "ia",
+						"distractors": [
+							"vai",
+							"iam",
+							"fui"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-imperfeito-4",
+						"text": "De repente, começou a chover.",
+						"translation": "Вдруг пошёл дождь.",
+						"focus": "começou",
+						"distractors": [
+							"começava",
+							"comecei",
+							"começaram"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-imperfeito-5",
+						"text": "Eu conheci a Ana numa festa em 2020.",
+						"translation": "Я познакомился с Аной на вечеринке в 2020 году.",
+						"focus": "conheci",
+						"distractors": [
+							"conhecia",
+							"conheço",
+							"conheceu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-imperfeito-6",
+						"text": "Quando cheguei a Lisboa, eu já conhecia a Ana.",
+						"translation": "Когда я приехал в Лиссабон, я уже знал Ану.",
+						"focus": "conhecia",
+						"distractors": [
+							"conheci",
+							"conheço",
+							"conheceu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Tenho feito: pretérito perfeito composto",
+			"lesson": {
+				"id": "a2-perfeito-composto",
+				"level": "a2",
+				"title": "Tenho feito: pretérito perfeito composto (что происходит в последнее время)",
+				"summary": "Ter в presente плюс причастие прошедшего времени (tenho trabalhado) говорит о том, что повторялось или длилось с какого-то момента в прошлом до сих пор. Это не «я сделал»: для одного законченного события нужен простой pretérito perfeito (comi, estive).",
+				"pattern": [
+					"ter (presente) + причастие: tenho trabalhado, tens dormido, tem chovido, temos saído, têm estudado",
+					"причастие не меняется: a Rita tem estudado, os meus pais têm viajado",
+					"ultimamente, nos últimos dias, esta semana, este mês + tenho ...ado / ...ido"
+				],
+				"body": [
+					"Pretérito perfeito composto (сложное прошедшее время) образуется из ter в presente (настоящем времени) и причастия прошедшего времени: tenho trabalhado, tens dormido, tem chovido, temos saído, têm estudado. По лицам меняется только ter. Причастие всегда оканчивается на -o и не меняется, кто бы ни был подлежащим: a Rita tem estudado, os meus pais têm viajado. В Португалии tem и têm звучат по-разному: tem /ˈtɐ̃j̃/, têm /ˈtɐ̃j̃ɐ̃j̃/ (носовой звук произносится дважды; в русском носовых гласных нет: при их произнесении воздух выходит и через нос). Правильные причастия оканчиваются на -ado у глаголов на -ar (trabalhado) и на -ido у глаголов на -er и -ir (comido). Если прямо перед -ido стоит гласный звук, i получает знак ударения, чтобы его произносили как отдельный ударный слог: sair → saído (sa-í-do), cair → caído, construir → construído. В seguido знака нет, потому что u в сочетании gu не произносится. У некоторых частых глаголов причастия неправильные, например feito (сделанный, от fazer) и visto (увиденный, от ver): tenho feito, tenho visto. Их список — в следующем уроке.",
+					"В европейском португальском это время описывает то, что повторялось или длилось с какого-то момента в прошлом до настоящего и, скорее всего, продолжается: Tenho trabalhado muito (В последнее время я много работаю). Tem chovido todos os dias (Дождь идёт каждый день). По-русски такие фразы обычно передаются настоящим временем или прошедшим несовершенного вида со словами вроде «в последнее время»: «я много работаю», «последнее время много работал». Поэтому это время так хорошо сочетается со словами, которые доходят до настоящего: ultimamente (в последнее время), nos últimos dias (в последние дни), esta semana (на этой неделе), este mês (в этом месяце). Употребляйте его для привычки или ситуации последнего времени и никогда — для одного-единственного события.",
+					"Главная ловушка: ter + причастие легко принять за аналог «я сделал» (а тем, кто учил английский, — за аналог present perfect). Это не так. Если речь идёт об одном законченном действии или о жизненном опыте, в португальском употребляется простой pretérito perfeito, даже с já или nunca: Já comeste? Sim, já comi. (Ты уже поел? Да, поел.) Nunca estive em Paris. (Я никогда не был в Париже.) Já tenho comido или nunca tenho estado em Paris здесь ошибочны: tenho comido значит «я в последнее время ем», как в Tenho comido muita fruta. Так что спросите себя: одно событие или что-то повторяющееся вплоть до сейчас? Только второе требует tenho + причастие. И ещё одна ловушка: чтобы сказать, сколько времени что-то длится до сих пор, португальский, как и русский, использует настоящее время, а не tenho + причастие, вместе со словом há: Moro em Lisboa há dois anos (Я живу в Лиссабоне два года)."
+				],
+				"examples": [
+					{
+						"id": "a2-perfeito-composto-1",
+						"text": "Tenho trabalhado muito ultimamente.",
+						"translation": "В последнее время я много работаю.",
+						"focus": "trabalhado",
+						"distractors": [
+							"trabalhada",
+							"trabalhar",
+							"trabalhando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-composto-2",
+						"text": "Tem chovido muito este mês.",
+						"translation": "В этом месяце всё время идут дожди.",
+						"focus": "Tem chovido",
+						"distractors": [
+							"Tem chovida",
+							"Têm chovido",
+							"Tenho chovido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-composto-3",
+						"text": "A Rita tem estudado todas as noites.",
+						"translation": "Рита в последнее время занимается каждый вечер.",
+						"focus": "tem estudado",
+						"distractors": [
+							"têm estudado",
+							"tenho estudado",
+							"tem estudada"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-composto-4",
+						"text": "Nos últimos dias, temos saído pouco.",
+						"translation": "В последние дни мы мало куда выходим.",
+						"focus": "temos saído",
+						"distractors": [
+							"temos saídos",
+							"temos sair",
+							"temos saindo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-composto-5",
+						"text": "Os meus pais têm viajado muito.",
+						"reading": "/uʒ ˈmewʃ ˈpajʃ ˈtɐ̃j̃ɐ̃j̃ viɐˈʒadu ˈmũj̃tu/",
+						"translation": "Мои родители в последнее время много путешествуют.",
+						"focus": "têm viajado",
+						"distractors": [
+							"tem viajado",
+							"têm viajados",
+							"temos viajado"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-composto-6",
+						"text": "Já comeste? Sim, já comi.",
+						"translation": "Ты уже поел? Да, поел.",
+						"focus": "comi",
+						"distractors": [
+							"tenho comido",
+							"comeu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfeito-composto-7",
+						"text": "Eu nunca estive em Paris.",
+						"translation": "Я никогда не был в Париже.",
+						"focus": "estive",
+						"distractors": [
+							"tenho estado",
+							"esteve",
+							"estiveste"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Причастия прошедшего времени",
+			"lesson": {
+				"id": "a2-participles",
+				"level": "a2",
+				"title": "Причастия прошедшего времени: falado, comido, feito, aberto",
+				"summary": "Причастие прошедшего времени — это форма глагола на -ado или -ido (falado, comido); у некоторых частых глаголов она неправильная (feito, visto, aberto). После estar причастие описывает результат и согласуется с существительным; сразу после ter оно не меняется.",
+				"pattern": [
+					"-ar → -ado (falado), -er и -ir → -ido (comido, partido)",
+					"неправильные: feito, dito, escrito, visto, posto, aberto, vindo, ganho, gasto, pago",
+					"estar + причастие согласуется: a porta está aberta; сразу после ter не меняется: a Inês tem escrito"
+				],
+				"body": [
+					"Причастие прошедшего времени — это форма глагола со значением «сделанный», «съеденный», «открытый». У правильных глаголов всё просто: глаголы на -ar получают -ado (falar → falado, fechar → fechado), глаголы на -er и -ir — -ido (comer → comido, partir → partido). У небольшой группы частых глаголов причастия неправильные, и их лучше учить как отдельные слова: fazer → feito (сделанный), dizer → dito (сказанный), escrever → escrito (написанный), ver → visto (увиденный), pôr → posto (положенный, поставленный), abrir → aberto (открытый), vir → vindo (пришедший), ganhar → ganho (выигранный, заработанный), gastar → gasto (потраченный), pagar → pago (оплаченный). Осторожно с vindo: у vir причастие и герундий совпадают, это одно и то же слово vindo. После ter это причастие: Tenho vindo cá muitas vezes (В последнее время я часто сюда прихожу).",
+					"С estar причастие описывает состояние, результат действия: A porta está aberta (Дверь открыта). As janelas estão fechadas (Окна закрыты). A cama está feita (Кровать застелена). Здесь причастие работает как прилагательное и согласуется с существительным в роде и числе, совсем как русское краткое причастие (дверь открыта, окна закрыты): aberto, aberta, abertos, abertas; pago, paga, pagos, pagas. Только род берётся, конечно, от португальского существительного. С ter, в pretérito perfeito composto из прошлого урока, причастие никогда не меняется: tenho feito, temos visto, têm gasto. В Португалии ganho, gasto и pago — обычные формы и после ter.",
+					"Учащиеся часто путают эти две конструкции. После estar причастие согласуется: as cartas estão escritas, а не as cartas estão escrito. Сразу после ter сохраняется форма на -o, даже если дополнение женского рода или во множественном числе: A Inês tem escrito muitas cartas (Инеш в последнее время пишет много писем), а не tem escritas. Встречается и ter с существительным перед причастием, как в Já tenho as malas feitas (Чемоданы у меня уже собраны, буквально «у меня уже есть собранные чемоданы»). Это другая конструкция: она описывает имеющийся результат, поэтому причастие согласуется с существительным, как после estar. И следите за неправильными глаголами: учащиеся часто говорят fazido или escrevido, но существуют только feito и escrito."
+				],
+				"examples": [
+					{
+						"id": "a2-participles-1",
+						"text": "A porta está aberta.",
+						"translation": "Дверь открыта.",
+						"focus": "aberta",
+						"distractors": [
+							"aberto",
+							"abrida",
+							"abertas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participles-2",
+						"text": "As janelas estão fechadas.",
+						"translation": "Окна закрыты.",
+						"focus": "fechadas",
+						"distractors": [
+							"fechado",
+							"fechada",
+							"fechados"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participles-3",
+						"text": "A cama está feita.",
+						"translation": "Кровать застелена.",
+						"focus": "feita",
+						"distractors": [
+							"fazido",
+							"feito",
+							"feitas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participles-4",
+						"text": "Os bilhetes estão pagos.",
+						"translation": "Билеты оплачены.",
+						"focus": "pagos",
+						"distractors": [
+							"pago",
+							"pagados",
+							"pagas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participles-5",
+						"text": "Tenho visto o Pedro no café.",
+						"translation": "Я в последнее время часто вижу Педру в кафе.",
+						"focus": "visto",
+						"distractors": [
+							"vido",
+							"vista"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participles-6",
+						"text": "Eles têm gasto muito dinheiro.",
+						"translation": "Они в последнее время тратят много денег.",
+						"focus": "gasto",
+						"distractors": [
+							"gastos",
+							"gastido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participles-7",
+						"text": "A Inês tem escrito muitas cartas.",
+						"translation": "Инеш в последнее время пишет много писем.",
+						"focus": "escrito",
+						"distractors": [
+							"escritas",
+							"escrevido"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Já, ainda, ainda não, já não",
+			"lesson": {
+				"id": "a2-ja-ainda",
+				"level": "a2",
+				"title": "Já, ainda, ainda não, já não: уже, ещё, ещё не, уже не",
+				"summary": "Já значит «уже» (в вопросах также «когда-нибудь»; в Já vou — «сейчас»), ainda — «ещё, всё ещё»; ainda não — «ещё не», já não — «уже не, больше не». Обычно они стоят перед глаголом и служат короткими ответами: Já. Ainda não.",
+				"pattern": [
+					"já + глагол = уже (в вопросах: когда-нибудь, уже); ainda + глагол = ещё, всё ещё",
+					"ainda não + глагол = ещё не; já não + глагол = уже не, больше не",
+					"Já comeste? Já. / Ainda não. — Esse filme? Já o vi."
+				],
+				"body": [
+					"Já и ainda — два маленьких слова, которые вы будете слышать постоянно. Já значит «уже»: Já almocei (Я уже пообедал). В вопросах с pretérito perfeito (простым прошедшим временем) оно значит «когда-нибудь» или «уже»: Já estiveste no Porto? (Ты когда-нибудь был в Порту?) Já jantaste? (Ты уже поужинал?) Ainda значит «ещё, всё ещё»: Ainda moro em Braga (Я всё ещё живу в Браге). Обычно оба слова стоят перед глаголом.",
+					"С não получаются два разных смысла. Ainda não значит «ещё не» — о том, что, как ожидается, произойдёт позже: Ainda não jantei (Я ещё не ужинал). Já não значит «уже не, больше не» — о том, что было правдой и перестало: Já não moro em Lisboa (Я больше не живу в Лиссабоне). Эти слова дают и самые короткие ответы: Já jantaste? Já. или Ainda não. Ainda vives em Faro? Ainda vivo. или Já não. А когда вас зовут, Já vou! значит «Иду!» (сейчас же).",
+					"Здесь русский язык — хороший помощник: ainda não точно соответствует «ещё не», já não — «уже не», и порядок тот же, não стоит вторым: O Pedro fumava, mas já não fuma (Педру курил, но уже не курит). Não ainda и não já в этом значении ошибочны. (Ainda может стоять и после глагола, как в Não jantei ainda, но в Португалии обычен порядок ainda não jantei.) Можно услышать и Não fumo mais в значении «Я больше не курю»: это в основном бразильский вариант, и русское «больше не» подталкивает к нему. В Португалии говорят Já não fumo. Другая трудность — местоимение-дополнение. В обычном утверждении оно стоит после глагола (Vi-o ontem), но já притягивает его к позиции перед глаголом: Esse filme? Já o vi. (Этот фильм? Я его уже видел.) Já vi-o — типичная ошибка. Так же действует ainda, с não или без, и já não: Ainda me lembro dele (Я его ещё помню). Ainda não o vi (Я его ещё не видел). Já não a vejo (Я её больше не вижу)."
+				],
+				"examples": [
+					{
+						"id": "a2-ja-ainda-1",
+						"text": "Já jantaste? Ainda não, vou jantar agora.",
+						"translation": "Ты уже поужинал? Ещё нет, сейчас буду ужинать.",
+						"focus": "Ainda não",
+						"distractors": [
+							"Já não",
+							"Não ainda",
+							"Já"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ja-ainda-2",
+						"text": "O Pedro fumava, mas já não fuma.",
+						"translation": "Педру курил, но больше не курит.",
+						"focus": "já não",
+						"distractors": [
+							"ainda não",
+							"não já"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ja-ainda-3",
+						"text": "A minha avó tem noventa anos, mas ainda trabalha.",
+						"translation": "Моей бабушке девяносто лет, но она всё ещё работает.",
+						"focus": "ainda",
+						"distractors": [
+							"ainda não",
+							"não ainda"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ja-ainda-4",
+						"text": "Ainda vives em Faro? Já não, agora moro em Lisboa.",
+						"translation": "Ты всё ещё живёшь в Фару? Уже нет, теперь я живу в Лиссабоне.",
+						"focus": "Já não",
+						"distractors": [
+							"Ainda não",
+							"Ainda"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ja-ainda-5",
+						"text": "— O jantar está pronto, Rui! — Já vou!",
+						"translation": "— Ужин готов, Руй! — Иду!",
+						"focus": "Já vou",
+						"distractors": [
+							"Ainda vou",
+							"Não já vou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ja-ainda-6",
+						"text": "Esse filme? Já o vi.",
+						"translation": "Этот фильм? Я его уже видел.",
+						"focus": "o vi",
+						"distractors": [
+							"vi-o",
+							"a vi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"já",
+					"ainda"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Будущее время: futuro simples",
+			"lesson": {
+				"id": "a2-futuro",
+				"level": "a2",
+				"title": "Будущее время: futuro simples (falarei, farei, estará)",
+				"summary": "Futuro simples образуется прибавлением к инфинитиву -ei, -ás, -á, -emos, -ão (falarei, falará). Оно встречается в письменной речи, новостях и прогнозах, а также в догадках о настоящем (Onde estará o Rui?); в разговоре обычнее ir + инфинитив.",
+				"pattern": [
+					"инфинитив + -ei, -ás, -á, -emos, -ão: falarei, falarás, falará, falaremos, falarão",
+					"неправильные: fazer → farei, dizer → direi, trazer → trarei",
+					"Onde estará o Rui? = Интересно, где Руй?"
+				],
+				"body": [
+					"Futuro simples (простое будущее время) — одно из самых простых по образованию: возьмите инфинитив целиком и добавьте -ei, -ás, -á, -emos, -ão. Окончания одинаковы для глаголов на -ar, -er и -ir: falarei, comerás, partirá, abriremos, ficarão. Основу меняют только fazer, dizer и trazer (и производные от них, например desfazer → desfarei): fazer → farei, dizer → direi, trazer → trarei. Все остальные, даже ser, ter и ir, правильные: serei, terá, iremos. Pôr просто теряет знак ударения: porei, porá. Ударение падает на окончание, поэтому falarão /fɐlɐˈɾɐ̃w̃/ (они будут говорить) звучит иначе, чем прошедшее falaram /fɐˈlaɾɐ̃w̃/ (они говорили). Видового различия, как в русском «скажу» и «буду говорить», здесь нет: форма будущего одна.",
+					"В повседневном разговоре в Португалии это время редко используют для планов: говорят Vou jantar fora (Я собираюсь поужинать не дома) с ir + инфинитив или просто употребляют presente: Amanhã trabalho (Завтра я работаю), как и в русском. Futuro simples встречается в письменной речи, в новостях, в объявлениях и в официальной речи: Amanhã choverá no norte (Завтра на севере пройдут дожди). O comboio partirá às dez (Поезд отправится в десять). С местоимениями-дополнениями в официальном письме местоимение ставится внутрь глагола (dir-lhe-ei, я скажу ему, ей или вам); после não и других слов, притягивающих местоимение вперёд, оно стоит перед глаголом: não lhe direi. Пока это нужно только узнавать; в устной речи говорят vou dizer-lhe или vou-lhe dizer.",
+					"В разговоре у futuro simples есть ещё одна очень частая функция: догадка или размышление о настоящем. Onde estará o Rui agora? значит не «Где Руй будет?», а «Интересно, где сейчас Руй?». Точно так же Que horas serão? значит «Интересно, который час?». Так что, услышав будущее время в вопросе о том, что происходит сейчас, думайте об «интересно» или «наверное», а не о будущем. С тем же значением постоянно звучит и Será que…?: Será que o Rui está em casa? (Интересно, Руй дома?)"
+				],
+				"examples": [
+					{
+						"id": "a2-futuro-1",
+						"text": "Amanhã choverá no norte do país.",
+						"translation": "Завтра на севере страны пройдут дожди.",
+						"focus": "choverá",
+						"distractors": [
+							"choverão",
+							"choverei",
+							"chovará"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futuro-2",
+						"text": "O comboio para o Porto partirá às dez.",
+						"translation": "Поезд в Порту отправится в десять.",
+						"focus": "partirá",
+						"distractors": [
+							"partirão",
+							"partirei",
+							"partará"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futuro-3",
+						"text": "O ministro fará uma visita ao Porto.",
+						"translation": "Министр посетит Порту.",
+						"focus": "fará",
+						"distractors": [
+							"fazerá",
+							"farão",
+							"farei"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futuro-8",
+						"text": "O festival trará muitos turistas a Lisboa.",
+						"translation": "Фестиваль привлечёт в Лиссабон много туристов.",
+						"focus": "trará",
+						"distractors": [
+							"trazerá",
+							"trarão",
+							"trarei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futuro-5",
+						"text": "Os alunos falarão com o diretor.",
+						"reading": "/uz‿ɐˈlunuʃ fɐlɐˈɾɐ̃w̃ kõ u diɾɛˈtoɾ/",
+						"translation": "Ученики поговорят с директором.",
+						"focus": "falarão",
+						"distractors": [
+							"falarem",
+							"falará",
+							"falarei"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futuro-6",
+						"text": "Onde estará o Rui agora?",
+						"translation": "Интересно, где сейчас Руй?",
+						"focus": "estará",
+						"distractors": [
+							"estarão",
+							"estarei",
+							"estarás"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-futuro-7",
+						"text": "Que horas serão?",
+						"translation": "Интересно, который час?",
+						"focus": "serão",
+						"distractors": [
+							"seremos",
+							"serei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Вежливые просьбы: queria, podia, gostava",
+			"lesson": {
+				"id": "a2-polite-requests",
+				"level": "a2",
+				"title": "Вежливые просьбы: queria, podia, gostava",
+				"summary": "Чтобы вежливо о чём-то попросить в Португалии, используют pretérito imperfeito глаголов querer, poder и gostar: Queria um café, Podia ajudar-me?, Gostava de reservar uma mesa. Добавьте por favor или se faz favor, а чтобы позвать официанта, скажите Faz favor.",
+				"pattern": [
+					"Queria + существительное или инфинитив: Queria um café, por favor.",
+					"Podia + инфинитив: Podia ajudar-me?",
+					"Gostava de + инфинитив: Gostava de reservar uma mesa."
+				],
+				"body": [
+					"В кафе или магазине в Португалии обычно говорят Queria (Я бы хотел), а не Quero (Я хочу). Queria — это pretérito imperfeito от querer. Здесь оно говорит не о прошлом, а смягчает просьбу, примерно как русская частица «бы» в «я бы хотел» или «не могли бы вы». Так же работают poder и gostar: Podia ajudar-me? (Не могли бы вы мне помочь?), Gostava de reservar uma mesa (Я хотел бы заказать столик). Форма одинакова для eu и для o senhor, a senhora или você: queria, podia, gostava. С tu добавляется -s: Podias abrir a porta? (Не мог бы ты открыть дверь?) Quero — не ошибка, но в просьбе может прозвучать резко.",
+					"Queria сочетается с существительным или инфинитивом (Queria um galão — галан, кофе с молоком в высоком стакане; Queria pagar). Podia — с инфинитивом. Gostava de — тоже с инфинитивом (Gostava de reservar uma mesa). Чтобы попросить что-то, используйте Queria или Queríamos, когда заказываете на двоих или больше: Queríamos uma mesa perto da janela, se faz favor. Добавьте por favor или se faz favor (оба значат «пожалуйста»), обычно в конце, но можно и в начале: Por favor, queria a conta. Presente глагола poder тоже вежлив и очень употребителен: Pode ajudar-me? В кафе можно услышать и Era um galão, se faz favor, с era — формой imperfeito от ser. Чтобы позвать официанта или привлечь внимание у стойки, скажите Faz favor! Чтобы заговорить с незнакомым человеком, начните с Desculpe (Извините): Desculpe, sabe onde é a farmácia? Вы услышите и condicional (условное наклонение): gostaria, poderia. Это правильно и вежливо, но в Португалии звучит более официально или книжно, а в Бразилии встречается гораздо чаще. В повседневном европейском португальском обычный выбор — queria, podia и gostava.",
+					"Это настоящие формы imperfeito, поэтому у них может быть и обычное значение прошедшего времени. Quando era pequena, a Rita queria ser médica значит «Когда Рита была маленькой, она хотела стать врачом». Здесь queria говорит о том, чего человек хотел в течение какого-то периода в прошлом; это не вежливая просьба. Так же и gostava: Quando era pequeno, o Rui gostava de futebol значит «В детстве Руй любил футбол». Какое значение имеется в виду, подсказывает контекст. Указание на прошлое, например quando era pequena или ontem, говорит о прошедшем времени. Просьба к собеседнику, часто с por favor, — это вежливое употребление."
+				],
+				"examples": [
+					{
+						"id": "a2-polite-requests-1",
+						"text": "Queria um café, por favor.",
+						"translation": "Я бы хотел эспрессо, пожалуйста.",
+						"focus": "Queria",
+						"distractors": [
+							"Querer",
+							"Quis",
+							"Querendo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-polite-requests-2",
+						"text": "Podia ajudar-me, se faz favor?",
+						"translation": "Не могли бы вы мне помочь, пожалуйста?",
+						"focus": "Podia",
+						"distractors": [
+							"Poder",
+							"Pude",
+							"Podido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-polite-requests-3",
+						"text": "Gostava de reservar uma mesa para quatro.",
+						"translation": "Я хотел бы заказать столик на четверых.",
+						"focus": "Gostava de",
+						"distractors": [
+							"Gostava a",
+							"Gostava em",
+							"Gostar de"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-polite-requests-4",
+						"text": "Faz favor, podia trazer-me a conta?",
+						"translation": "Простите, не могли бы вы принести мне счёт?",
+						"focus": "podia",
+						"distractors": [
+							"poder",
+							"pude",
+							"podido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-polite-requests-5",
+						"text": "Rita, podias emprestar-me o teu livro?",
+						"translation": "Рита, не могла бы ты одолжить мне свою книгу?",
+						"focus": "podias",
+						"distractors": [
+							"podia",
+							"poder",
+							"podido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-polite-requests-6",
+						"text": "Quando era pequena, a Rita queria ser médica.",
+						"translation": "Когда Рита была маленькой, она хотела стать врачом.",
+						"focus": "queria",
+						"distractors": [
+							"quer",
+							"querer",
+							"queres"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"querer",
+					"poder",
+					"gostar"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Условное наклонение: faria, diria",
+			"lesson": {
+				"id": "a2-condicional",
+				"level": "a2",
+				"title": "Условное наклонение: falaria, faria, diria",
+				"summary": "Condicional — форма со значением «бы»: инфинитив + -ia (falaria, comeria); faria, diria и traria неправильные. Он нужен для воображаемых ситуаций, для советов и для будущего, увиденного из прошлого (Disse que viria).",
+				"pattern": [
+					"инфинитив + -ia: falaria, comeria, partiria",
+					"eu falaria, tu falarias, ele falaria, nós falaríamos, eles falariam",
+					"fazer → faria, dizer → diria, trazer → traria"
+				],
+				"body": [
+					"Condicional (условное наклонение) соответствует русскому прошедшему времени с частицей «бы»: falaria (я бы поговорил, он бы поговорил). Возьмите инфинитив целиком и добавьте -ia, -ias, -ia, -íamos, -iam: eu falaria, tu falarias, ele falaria, nós falaríamos, eles falariam. Так же образуются comeria и partiria. Ударение падает на i окончания: falaria /fɐlɐˈɾiɐ/. Неправильных частых глаголов всего три. Как и в futuro (будущем времени), они теряют -ze- инфинитива: fazer → faria, dizer → diria, trazer → traria (сравните farei, direi, trarei). Pôr тоже следует правилу, но теряет знак ударения: poria, porias, poríamos. Формы eu и ele совпадают, поэтому, если смысл неясен, добавьте подлежащее или имя.",
+					"Condicional употребляется для воображаемого, а не реального. Он говорит, что вы сделали бы (No lugar dela, eu faria o mesmo) или что произошло бы при других условиях (Com mais tempo, a Sofia aprenderia alemão). В полном предложении с «если» condicional стоит в главной части, а части с se нужна другая форма, conjuntivo (конъюнктив), которую вы изучите позже: Se eu tivesse tempo, aprenderia alemão. Здесь португальский отличается от русского, где «бы» стоит в обеих частях («если бы у меня было время, я бы учил»): после se condicional не ставят. Пока пользуйтесь выражениями вроде com mais tempo, no teu lugar или no lugar dela. Condicional служит и для советов: Eu, no teu lugar, falaria com ele (На твоём месте я бы с ним поговорил). С diria que он смягчает мнение: Eu diria que o Pedro tem razão (Я бы сказал, что Педру прав). Он выражает и будущее, увиденное из прошлого, часто после disse que, pensava que или sabia que: O Tiago disse que viria à festa (Тиагу сказал, что придёт на праздник). Обратите внимание: по-русски здесь будущее время («придёт»), а по-португальски — condicional. Наконец, он делает просьбу очень вежливой и официальной: Gostaria de falar com o diretor.",
+					"Никогда не ставьте местоимение-дополнение в конец формы condicional: не falaria-lhe и не diria-lhe. Если ничто перед глаголом не притягивает местоимение вперёд, в нормативной письменной речи его ставят внутрь глагола, между инфинитивом (или короткой основой far-, dir-, trar-) и окончанием: falar-lhe-ia, dir-lhe-ia (я бы с ним поговорил, я бы ему сказал). Это звучит очень официально, поэтому в устной речи вместо этого используют imperfeito, как объясняется в следующем абзаце: Eu falava-lhe. После não, после que и после слов вроде também, já или nunca местоимение ставится перед глаголом: Eu não lhe diria nada. O Tiago disse que me telefonaria.",
+					"В повседневной речи в Португалии pretérito imperfeito очень часто заменяет condicional: Eu, no teu lugar, ia ao médico (На твоём месте я бы сходил к врачу), Ela disse que vinha. Оба варианта правильны. Condicional звучит более книжно и обычен в письменной речи. Но обратной замены нет: для действия, которое повторялось в прошлом (в детстве он каждый день играл в футбол), годится только imperfeito: Em criança, o Rui jogava à bola todos os dias. Jogaria означало бы воображаемую игру, поэтому здесь это ошибка."
+				],
+				"examples": [
+					{
+						"id": "a2-condicional-1",
+						"text": "Eu, no teu lugar, falaria com ele.",
+						"reading": "/ˈew nu ˈtew luˈɡaɾ fɐlɐˈɾiɐ kõ ˈelɨ/",
+						"translation": "На твоём месте я бы с ним поговорил.",
+						"focus": "falaria",
+						"distractors": [
+							"falarias",
+							"falaste",
+							"falar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-2",
+						"text": "No lugar dela, eu faria o mesmo.",
+						"translation": "На её месте я бы поступил так же.",
+						"focus": "faria",
+						"distractors": [
+							"fazeria",
+							"farias",
+							"faríamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-3",
+						"text": "Com mais tempo, a Sofia aprenderia alemão.",
+						"translation": "Будь у Софии больше времени, она бы учила немецкий.",
+						"focus": "aprenderia",
+						"distractors": [
+							"aprenderiam",
+							"aprender",
+							"aprenderias"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-4",
+						"text": "O Tiago disse que viria à festa.",
+						"translation": "Тиагу сказал, что придёт на праздник.",
+						"focus": "viria",
+						"distractors": [
+							"vieria",
+							"vir",
+							"vindo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-5",
+						"text": "A Inês disse que traria o bolo.",
+						"translation": "Инеш сказала, что принесёт торт.",
+						"focus": "traria",
+						"distractors": [
+							"trazeria",
+							"trazer",
+							"trazendo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-6",
+						"text": "Eu diria que o Pedro tem razão.",
+						"translation": "Я бы сказал, что Педру прав.",
+						"focus": "diria",
+						"distractors": [
+							"dizeria",
+							"diriam",
+							"dirias"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-7",
+						"text": "Eu, no teu lugar, ia ao médico.",
+						"translation": "На твоём месте я бы сходил к врачу.",
+						"focus": "ia",
+						"distractors": [
+							"vais",
+							"foste",
+							"ir"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-condicional-8",
+						"text": "Em criança, o Rui jogava à bola todos os dias.",
+						"translation": "В детстве Руй каждый день играл в футбол.",
+						"focus": "jogava",
+						"distractors": [
+							"jogaria",
+							"joga",
+							"jogar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Повелительное наклонение для tu",
+			"lesson": {
+				"id": "a2-imperative-tu",
+				"level": "a2",
+				"title": "Повелительное наклонение для tu: fala, come, abre",
+				"summary": "Чтобы попросить о чём-то того, к кому вы обращаетесь на tu, используйте форму ele настоящего времени, а местоимения ставьте после неё через дефис: Fala!, Abre!, Senta-te! В отрицании форма другая, а местоимение стоит впереди: Não fales, Não te sentes.",
+				"pattern": [
+					"fala, come, abre = форма ele в presente",
+					"faz, diz, traz, vai, vem, tem, põe, dá, vê; но ser → sê",
+					"Fala! но Não fales! Senta-te! но Não te sentes!"
+				],
+				"body": [
+					"Чтобы попросить друга, ребёнка или любого, к кому вы обращаетесь на tu, что-то сделать, используют imperativo (повелительное наклонение). Утвердительная форма для tu совпадает с формой ele в presente (настоящем времени): falar → fala, comer → come, abrir → abre. Fala mais devagar! значит «Говори медленнее!». Что это просьба, а не утверждение, показывают ситуация и интонация. Большинство неправильных глаголов тоже просто используют форму ele: faz, diz, traz, vai, vem, tem, põe, dá, vê. Единственное настоящее исключение — ser, повелительная форма которого sê (будь): Sê simpático!",
+					"Местоимения-дополнения и возвратные местоимения ставятся после повелительной формы через дефис, как в обычных утверждениях: Diz-me (Скажи мне), Dá-me isso (Дай мне это), Ajuda-me (Помоги мне), Senta-te (Садись), Levanta-te (Вставай). С o, a, os и as после некоторых форм местоимение меняется. После z буква z выпадает, а o становится lo: faz + o → fá-lo, diz + o → di-lo, traz + o → trá-lo. После носового звука o становится no: põe + o → põe-no. После обычной, неносовой гласной ничего не меняется: Compra-o, Abre-a, Dá-o. В Португалии утвердительная команда никогда не начинается с местоимения: Me diz и Te senta — бразильские формы. Возвратное местоимение для tu — te, поэтому говорят Senta-te и никогда Senta-se, что значит «он (она) садится» (или «вы садитесь» как утверждение, обращённое к o senhor или você). Голая команда может прозвучать властно. Добавьте por favor или спросите через podes или podias: Podes fechar a porta?",
+					"В отрицательных командах форма ele не используется. После não нужна другая форма, conjuntivo (конъюнктив), которую вы изучите позже. Здесь легко ошибиться, ведь в русском отрицание просто ставится перед той же формой (говори — не говори). Пока запомните модель: у глаголов на -ar окончание -es, у глаголов на -er и -ir — -as. Итак, fala, но não fales; come, но não comas; abre, но não abras. Форма образуется от формы eu в presente: faço → não faças, digo → não digas, ponho → não ponhas, venho → não venhas, tenho → não tenhas. Некоторые глаголы меняют написание, чтобы сохранить звучание: ficar → não fiques, pagar → não pagues, chegar → não chegues, começar → não comeces. Несколько форм нужно просто выучить: não vás, não sejas, não estejas, não dês. После não местоимение тоже переходит на место перед глаголом: Levanta-te!, но Não te levantes! Например: Não te preocupes, eu ajudo-te (Не волнуйся, я тебе помогу). Não fala tão alto можно услышать в непринуждённой бразильской речи, но в Португалии как команда это не работает. Другу говорят Não fales tão alto."
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-tu-1",
+						"text": "Fala mais devagar, por favor.",
+						"translation": "Говори медленнее, пожалуйста.",
+						"focus": "Fala",
+						"distractors": [
+							"Falo",
+							"Falei",
+							"Falaste"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-2",
+						"text": "Rita, abre a janela, por favor.",
+						"translation": "Рита, открой окно, пожалуйста.",
+						"focus": "abre",
+						"distractors": [
+							"abriu",
+							"abrir",
+							"abriste"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-3",
+						"text": "Diz-me o teu número de telemóvel.",
+						"translation": "Скажи мне номер своего мобильного.",
+						"focus": "Diz-me",
+						"distractors": [
+							"Me diz",
+							"Diz-te",
+							"Dizer-me"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-4",
+						"text": "Pedro, senta-te aqui ao pé da tua irmã.",
+						"translation": "Педру, садись сюда, рядом с сестрой.",
+						"focus": "senta-te",
+						"distractors": [
+							"te senta",
+							"senta-se",
+							"sentar-te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-5",
+						"text": "Põe o casaco, está frio lá fora.",
+						"translation": "Надень куртку, на улице холодно.",
+						"focus": "Põe",
+						"distractors": [
+							"Pôr",
+							"Ponhe",
+							"Pondo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-6",
+						"text": "Tiago, sê simpático com a tua irmã.",
+						"translation": "Тиагу, будь добрее к сестре.",
+						"focus": "sê",
+						"distractors": [
+							"sejas",
+							"ser",
+							"sês"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-7",
+						"text": "Não fales tão alto, o bebé está a dormir.",
+						"translation": "Не говори так громко, ребёнок спит.",
+						"focus": "fales",
+						"distractors": [
+							"fala",
+							"falares",
+							"falando"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-8",
+						"text": "Não te preocupes, eu ajudo-te.",
+						"translation": "Не волнуйся, я тебе помогу.",
+						"focus": "te preocupes",
+						"distractors": [
+							"preocupa-te",
+							"preocupes-te",
+							"te preocupar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Повелительное наклонение для o senhor, você и vocês",
+			"lesson": {
+				"id": "a2-imperative-polite",
+				"level": "a2",
+				"title": "Повелительное наклонение для o senhor, você и vocês: fale, coma, abra",
+				"summary": "Для o senhor, a senhora, você и vocês в повелительной форме меняется гласная (fale, coma, abra; falem, comam, abram), и многие формы образуются от формы eu: faço → faça. Местоимения стоят после глагола (Sente-se), но после não — перед ним (Não se preocupe).",
+				"pattern": [
+					"fale, coma, abra (o senhor, a senhora, você); falem, comam, abram (vocês)",
+					"faço → faça, digo → diga, venho → venha, tenho → tenha, ponho → ponha",
+					"vá, seja, esteja, dê; Sente-se! но Não se preocupe!"
+				],
+				"body": [
+					"Когда вы обращаетесь к человеку как o senhor, a senhora или você или к нескольким людям как vocês, у повелительного наклонения свои формы: fale, coma, abra для одного человека и falem, comam, abram для нескольких. Секрет в том, чтобы поменять гласную: глаголы на -ar получают e, глаголы на -er и -ir — a. Большинство форм образуется от формы eu в presente (настоящем времени): falo → fale, faço → faça, digo → diga, trago → traga, venho → venha, tenho → tenha, ponho → ponha, vejo → veja. Некоторые глаголы меняют написание, чтобы сохранить звучание: ficar → fique, pagar → pague, chegar → chegue, começar → comece. Несколько форм нужно просто выучить: ir → vá (vão), ser → seja, estar → esteja, dar → dê (deem). Это формы conjuntivo (конъюнктива), с которым вы познакомитесь позже; здесь они работают как imperativo (повелительное наклонение).",
+					"Используйте их в магазинах, у врача, когда объясняете дорогу, и в инструкциях. В Португалии vocês — обычное «вы» во множественном числе, и для друзей, и для незнакомых: Meninos, abram os livros. В официальной обстановке, например в магазинах и учреждениях, можно услышать и os senhores или as senhoras с той же формой глагола: Os senhores façam favor de entrar. Обращаясь к одному человеку, в Португалии обычно опускают você и просто используют форму глагола или говорят o senhor или a senhora. Обращение на você к незнакомому человеку может прозвучать грубо: в отличие от русского «вы», это слово в Португалии не универсально вежливое. Местоимения ставятся после глагола через дефис: Sente-se (Садитесь), Diga-me (Скажите мне). После não они стоят перед глаголом: Não se preocupe (Не волнуйтесь), Não me diga! (Да что вы! Не может быть!). В отличие от формы для tu, с não глагол не меняется: Fale! и Não fale!",
+					"Faça favor вы будете слышать повсюду. Это значит «Пожалуйста, проходите» или «Вот, пожалуйста», а Faça favor de entrar — «Входите, пожалуйста». Faça favor часто говорит вам официант или продавец. Не путайте его с Faz favor или Se faz favor: так зовут официанта или добавляют к просьбе в значении «пожалуйста». Здесь faz — это presente для você (se faz favor буквально «если сделаете одолжение»), а не команда для tu, так что это устойчивая вежливая формула, уместная с кем угодно. Можно услышать и Diga! («Слушаю вас», «Чем могу помочь?») у стойки или когда человек отвечает на телефонный звонок.",
+					"Учащиеся часто сохраняют гласную инфинитива. Fala mais devagar годится для друга, но как просьба к незнакомому человеку нужна форма fale. (Чтобы попросить, а не велеть, используйте poder: Pode falar mais devagar, por favor?) Desculpe — тоже такая форма, поэтому оба слова согласуются: Desculpe, fale mais devagar, por favor. Так же вежливое «Садитесь» — это Sente-se, а не Senta-se. Senta-se — это presente: «он или она садится» или «вы садитесь» как утверждение, а не просьба. Осторожно: sente-se — это ещё и presente от sentir-se (чувствовать себя): Ele sente-se cansado (Он чувствует себя усталым). Какое значение имеется в виду, подсказывает контекст. Запомните: глаголы на -ar получают e, глаголы на -er и -ir — a."
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-polite-1",
+						"text": "Desculpe, fale mais devagar, por favor.",
+						"translation": "Извините, говорите, пожалуйста, медленнее.",
+						"focus": "fale",
+						"distractors": [
+							"fala",
+							"falas",
+							"falou"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-2",
+						"text": "Meninos, abram os livros na página dez.",
+						"translation": "Дети, откройте книги на десятой странице.",
+						"focus": "abram",
+						"distractors": [
+							"abriu",
+							"abre",
+							"abras"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-3",
+						"text": "Diga-me o seu nome, por favor.",
+						"translation": "Скажите, пожалуйста, ваше имя.",
+						"focus": "Diga-me",
+						"distractors": [
+							"Me diga",
+							"Digas-me",
+							"Diga-se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-4",
+						"text": "Vá sempre em frente e vire à esquerda.",
+						"translation": "Идите всё время прямо, потом поверните налево.",
+						"focus": "Vá",
+						"distractors": [
+							"Vais",
+							"Vás",
+							"Ir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-5",
+						"text": "Não se preocupe, está tudo bem.",
+						"translation": "Не волнуйтесь, всё в порядке.",
+						"focus": "se preocupe",
+						"distractors": [
+							"preocupe-se",
+							"preocupa-se",
+							"lhe preocupe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-6",
+						"text": "Faça favor de entrar.",
+						"translation": "Входите, пожалуйста.",
+						"focus": "Faça",
+						"distractors": [
+							"Fazer",
+							"Fiz",
+							"Faço"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-7",
+						"text": "Esteja à vontade, a casa é sua.",
+						"translation": "Чувствуйте себя как дома.",
+						"focus": "Esteja",
+						"distractors": [
+							"Esteje",
+							"Seja",
+							"Estar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-polite-8",
+						"text": "Sente-se, por favor, o médico já vem.",
+						"translation": "Садитесь, пожалуйста, врач сейчас подойдёт.",
+						"focus": "Sente-se",
+						"distractors": [
+							"Senta-se",
+							"Se sente",
+							"Sente-te"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,2264 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Род существительных: o и a",
+			"lesson": {
+				"id": "a1-gender",
+				"level": "a1",
+				"title": "Род существительных: o и a, мужской и женский",
+				"summary": "Каждое португальское существительное мужского или женского рода, даже если обозначает предмет; среднего рода нет. Окончание часто подсказывает (-o обычно мужской, -a обычно женский), но есть исключения, поэтому учите каждое слово с артиклем: o livro, a casa.",
+				"pattern": [
+					"o + существительное мужского рода: o livro, o carro, o dia",
+					"a + существительное женского рода: a casa, a mesa, a mão",
+					"-ção, -são, -dade, -gem: женский род (но o coração); -or, -ema: обычно мужской"
+				],
+				"body": [
+					"В португальском, как и в русском, у существительных есть род, но родов только два: мужской и женский, среднего нет. Род есть у всех существительных: и у названий людей, и у названий предметов и понятий. Показывает его артикль: o стоит перед существительным мужского рода, a — перед существительным женского рода: o livro (книга), a mesa (стол). Род важен, потому что от него зависят слова вокруг существительного; это вы увидите в следующих уроках. Первая подсказка, как и в русском, — окончание: большинство слов на -o мужского рода (o carro, o comboio, o quarto), большинство слов на -a женского (a casa, a janela, a rapariga).",
+					"Надёжны и некоторые другие окончания. Слова на -ção, -são, -dade и -gem женского рода: a estação (станция, вокзал), a televisão, a cidade (город), a viagem (поездка); единственное частое исключение — o coração (сердце). Слова на -or мужского рода: o computador, o elevador, o professor (женщина-преподаватель — a professora: большинство названий людей на -or получают -a для женщины, но o ator, a atriz). Три частых исключения: a flor (цветок), a cor (цвет) и a dor (боль). Большинство слов на -ema мужского рода: o problema, o sistema, o tema. Слова на -e ничего не подсказывают, их просто запоминают: o leite (молоко), o nome (имя), a noite (ночь), a parte (часть). Многие названия людей на -e и все названия людей на -ista одинаковы для мужчины и женщины, меняется только артикль: o estudante, a estudante; o artista, a artista. Род видно и по словам вокруг: A estudante é portuguesa, O estudante é português.",
+					"Осторожно с частыми словами, которые нарушают правило -o и -a. O dia (день), o mapa (карта), o programa (программа), o problema и o sistema оканчиваются на -a, но мужского рода. A foto (фото) оканчивается на -o, но женского рода, потому что это сокращение от a fotografia. Слова на -ão, кроме -ção и -são, обычно мужского рода (o pão, o cão, o avião), но a mão (рука, кисть) женского, как и несколько слов для понятий: a opinião (мнение), a razão (причина). Поэтому говорят O problema é sério и A foto é bonita. Главная ловушка для русскоговорящих: не переносите род русского слова. «Проблема» и «система» в русском женского рода, а o problema и o sistema мужского; «молоко» среднего, а o leite мужского; «поездка» и a viagem совпадают случайно. Поэтому привыкайте учить каждое существительное вместе с артиклем: не просто casa, а «a casa», не просто dia, а «o dia»."
+				],
+				"examples": [
+					{
+						"id": "a1-gender-1",
+						"text": "A casa é grande.",
+						"translation": "Дом большой.",
+						"focus": "A casa",
+						"distractors": [
+							"O casa",
+							"Os casa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-2",
+						"text": "O carro é novo.",
+						"translation": "Машина новая.",
+						"focus": "O carro",
+						"distractors": [
+							"A carro",
+							"As carro"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-3",
+						"text": "A estação é nova.",
+						"translation": "Вокзал новый.",
+						"focus": "A estação",
+						"distractors": [
+							"O estação",
+							"Os estação"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-4",
+						"text": "O computador é caro.",
+						"translation": "Компьютер дорогой.",
+						"focus": "O computador",
+						"distractors": [
+							"A computador",
+							"As computador"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-5",
+						"text": "A estudante é portuguesa.",
+						"translation": "Студентка — португалка.",
+						"focus": "A estudante",
+						"distractors": [
+							"O estudante",
+							"Os estudante"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-6",
+						"text": "O problema é sério.",
+						"translation": "Проблема серьёзная.",
+						"focus": "O problema",
+						"distractors": [
+							"A problema",
+							"As problema"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-7",
+						"text": "A foto é bonita.",
+						"translation": "Фотография красивая.",
+						"focus": "A foto",
+						"distractors": [
+							"O foto",
+							"Os foto"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Определённый артикль: o, a, os, as",
+			"lesson": {
+				"id": "a1-articles",
+				"level": "a1",
+				"title": "Определённый артикль: o, a, os, as",
+				"summary": "У определённого артикля четыре формы: o, a, os и as; он согласуется с существительным. В русском артиклей нет, а в португальском он нужен очень часто: когда говорят о чём-то вообще, с большинством стран и, в Португалии, перед именами.",
+				"pattern": [
+					"o livro, a casa, os livros, as casas",
+					"O café é bom para acordar. (кофе вообще)",
+					"O João não está. / o Brasil, a França, но Portugal"
+				],
+				"body": [
+					"У определённого артикля четыре формы. Он согласуется с существительным в роде и числе: o для мужского рода единственного числа (o livro), a для женского рода единственного числа (a casa), os для мужского рода множественного числа (os livros) и as для женского рода множественного числа (as casas). Смешанная группа получает мужской род: os alunos (ученики, мальчики и девочки), os pais (родители). Артикли короткие и безударные: o звучит как /u/, a как /ɐ/ (близко к безударному о в слове «вода»), os как /uʃ/ и as как /ɐʃ/ (/ʃ/ близко к русскому ш). Перед звонким согласным -s звучит как /ʒ/, близко к ж: os livros /uʒ ˈlivɾuʃ/. Перед гласным оно сливается со следующим словом как /z/: os alunos /uz‿ɐˈlunuʃ/.",
+					"Русскоговорящим труднее всего привыкнуть к тому, что артикль вообще нужен: в русском его нет, и его легко пропустить. А португальский ставит его во многих местах. Когда говорят о чём-то вообще, артикль ставят: O café é bom para acordar (Кофе помогает проснуться), Os gatos são independentes (Кошки независимы). Его ставят и с притяжательными словами, o meu carro (моя машина), с ними вы скоро познакомитесь. Большинство стран тоже идёт с артиклем: a França, a Espanha, o Brasil, o Japão, os Estados Unidos. Без артикля лишь немногие, среди них Portugal, Angola, Moçambique и Cabo Verde. После em (в) европейский португальский опускает артикль с несколькими европейскими странами: Vivo em França (Я живу во Франции), em Espanha, em Itália, em Inglaterra. Большинство других стран его сохраняет: na Alemanha, no Brasil, nos Estados Unidos. (Вы услышите и na França, где na = em + a; это обычная форма в Бразилии, но в Португалии учите em França.) Когда страна — подлежащее, артикль остаётся: A França é bonita. Города обычно без артикля (Lisboa, Paris, Londres), но у некоторых он есть, и главный из них — o Porto: O Porto é bonito.",
+					"В повседневном европейском португальском o или a ставят и перед именем человека, о котором говорят: O João não está (Жуана нет на месте), A Rita é de Lisboa. Это обычный, нейтральный способ говорить о знакомом человеке; без артикля звучит отстранённо или странно. (В некоторых районах Бразилии артикль опускают.) Но когда к человеку обращаются или здороваются с ним, имя стоит без артикля: Bom dia, Ana! Olá, João. (Вы услышите и A Ana quer um café?, сказанное самой Ане; этот вежливый способ обращения разбирается в одном из следующих уроков.) Итак: O Brasil é grande, но Portugal é pequeno; A Ana é simpática, но Olá, Ana."
+				],
+				"examples": [
+					{
+						"id": "a1-articles-1",
+						"text": "O café é bom para acordar.",
+						"translation": "Кофе помогает проснуться.",
+						"focus": "O café",
+						"distractors": [
+							"A café",
+							"Os café",
+							"As café"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-articles-2",
+						"text": "Os livros são novos.",
+						"translation": "Книги новые.",
+						"focus": "Os livros",
+						"distractors": [
+							"As livros",
+							"O livros"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-articles-3",
+						"text": "As janelas são grandes.",
+						"translation": "Окна большие.",
+						"focus": "As janelas",
+						"distractors": [
+							"Os janelas",
+							"A janelas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-articles-4",
+						"text": "O Brasil é grande.",
+						"translation": "Бразилия большая.",
+						"focus": "O Brasil",
+						"distractors": [
+							"Brasil",
+							"A Brasil",
+							"Os Brasil"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-articles-5",
+						"text": "O João não está.",
+						"translation": "Жуана нет на месте.",
+						"focus": "O João",
+						"distractors": [
+							"A João",
+							"Os João"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-articles-6",
+						"text": "Portugal é pequeno.",
+						"translation": "Португалия маленькая.",
+						"focus": "Portugal",
+						"distractors": [
+							"O Portugal",
+							"A Portugal"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-articles-7",
+						"text": "Bom dia, Ana!",
+						"translation": "Доброе утро, Ана!",
+						"focus": "Ana",
+						"distractors": [
+							"a Ana",
+							"o Ana"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Неопределённый артикль: um, uma, uns, umas",
+			"lesson": {
+				"id": "a1-indefinite",
+				"level": "a1",
+				"title": "Неопределённый артикль: um, uma, uns, umas",
+				"summary": "Um, uma, uns и umas значат «один», «какой-то», «несколько» и согласуются с существительным; перед числом uns и umas значат «примерно». С ser перед профессией артикль не ставят (Sou enfermeira), но с прилагательным он обычно возвращается (É um professor muito simpático).",
+				"pattern": [
+					"um livro, uma casa, uns livros, umas casas",
+					"uns dez minutos = примерно десять минут",
+					"Sou enfermeira. / É um professor muito simpático."
+				],
+				"body": [
+					"У неопределённого артикля четыре формы, которые согласуются с существительным: um для мужского рода единственного числа (um livro), uma для женского рода единственного числа (uma casa), uns для мужского рода множественного числа (uns livros) и umas для женского рода множественного числа (umas casas). В русском такого артикля нет; по смыслу он ближе всего к «один» или «какой-то». Um и uma — к тому же числительное «один», поэтому Um café, por favor значит и «кофе, пожалуйста», и «один кофе, пожалуйста», а Só um bilhete значит «только один билет».",
+					"Uns и umas значат «несколько», «какие-то»: umas flores (несколько цветов). Но очень часто во множественном числе артикля нет вовсе, как и в русском: Tenho amigos em Lisboa (У меня есть друзья в Лиссабоне), Há flores na mesa (На столе цветы). Перед числом они значат «примерно» и согласуются с существительным: uns dez minutos (минут десять), umas vinte pessoas (человек двадцать). Так в Португалии очень часто называют приблизительное число, прислушивайтесь к этому. После em (в) артикль сливается с ним: num, numa, nuns, numas, как в Vivo numa casa grande (Я живу в большом доме). В Португалии это обычная форма; em uma, которое встречается в бразильских текстах, в европейском португальском не употребляется.",
+					"Когда с ser называют профессию, артикль не ставят: Sou enfermeira (Я медсестра), O Pedro é médico (Педру — врач). Здесь португальский устроен как русский, и на это можно опереться. То же с национальностью: Sou português (Я португалец), Ela é alemã (Она немка), É americano (Он американец). Артикль обычно возвращается, когда к человеку относится прилагательное: A Rita é uma boa médica (Рита — хороший врач), É um professor muito simpático (Он — очень приятный преподаватель). Русскоговорящие здесь часто опускают артикль по привычке, поэтому запомните: профессия без определения идёт без артикля, профессия с прилагательным обычно с артиклем. С bom или boa можно услышать и вариант без артикля: É boa médica."
+				],
+				"examples": [
+					{
+						"id": "a1-indefinite-1",
+						"text": "É uma casa grande.",
+						"translation": "Это большой дом.",
+						"focus": "uma casa",
+						"distractors": [
+							"um casa",
+							"umas casa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-2",
+						"text": "Só um bilhete, por favor.",
+						"translation": "Только один билет, пожалуйста.",
+						"focus": "um bilhete",
+						"distractors": [
+							"uma bilhete",
+							"uns bilhete"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-3",
+						"text": "A viagem demora uns dez minutos.",
+						"translation": "Поездка занимает минут десять.",
+						"focus": "uns",
+						"distractors": [
+							"umas",
+							"um"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-4",
+						"text": "Tenho umas flores para ti.",
+						"translation": "У меня есть для тебя цветы.",
+						"focus": "umas flores",
+						"distractors": [
+							"uns flores",
+							"uma flores"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-5",
+						"text": "— O que é que faz na vida? — Sou enfermeira.",
+						"translation": "— Чем вы занимаетесь? — Я медсестра.",
+						"focus": "enfermeira",
+						"distractors": [
+							"uma enfermeira",
+							"um enfermeira"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-6",
+						"text": "O Pedro é um professor muito simpático.",
+						"translation": "Педру — очень приятный преподаватель.",
+						"focus": "um professor",
+						"distractors": [
+							"professor",
+							"uma professor"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Множественное число",
+			"lesson": {
+				"id": "a1-plural",
+				"level": "a1",
+				"title": "Множественное число существительных и прилагательных: -s, -es, -ns, -ais, -ões",
+				"summary": "Обычно добавляют -s; слова на -r, -z или на ударное конечное -s (país) получают -es, а -m переходит в -ns. В -al, -el, -ol, -ul -l меняется на -is (animais, papéis); ударное -il даёт -is (gentis), безударное -eis (fáceis); у -ão три варианта, их учат по словам.",
+				"pattern": [
+					"casa → casas; mulher → mulheres; luz → luzes; homem → homens",
+					"animal → animais; papel → papéis; espanhol → espanhóis; azul → azuis; agradável → agradáveis; fácil → fáceis",
+					"mão → mãos; pão → pães; avião → aviões"
+				],
+				"body": [
+					"Чаще всего множественное число образуется простым -s. Существительные и прилагательные на гласный получают -s: casa, casas; livro, livros; café, cafés; grande, grandes (слова на -ão устроены иначе, см. ниже). Артикль и прилагательное тоже ставятся во множественное число: o carro novo, os carros novos. В некоторых словах ударное o во множественном числе становится открытым, а у прилагательных и в женском роде: novo /ˈnovu/, nova /ˈnɔvɐ/, novos /ˈnɔvuʃ/, novas /ˈnɔvɐʃ/; ovo /ˈovu/, ovos /ˈɔvuʃ/. Во многих других оно остаётся закрытым: bolo /ˈbolu/, bolos /ˈboluʃ/. Закрытое /o/ произносят с более округлёнными и сомкнутыми губами, открытое /ɔ/ шире; в русском такого различия нет, поэтому запоминайте звук вместе со словом. В европейском португальском конечное -s звучит как /ʃ/, близко к русскому ш, но мягче. Перед звонким согласным оно звучит как /ʒ/, близко к ж: os livros /uʒ ˈlivɾuʃ/; перед гласным сливается со следующим словом как /z/: os amigos /uz‿ɐˈmiɡuʃ/.",
+					"Слова на согласный меняются сильнее. После -r и -z, а также после -s в ударном последнем слоге добавляют -es: mulher, mulheres; flor, flores; luz, luzes; país, países (знак ударения остаётся, потому что показывает, что ударное i образует отдельный слог: pa-í-ses); português, portugueses; inglês, ingleses (ударение не сдвигается, но во множественном числе знак не нужен). Конечное -m переходит в -ns: homem, homens; jardim, jardins; bom, bons. В словах на -al, -el, -ol и -ul -l меняется на -is: animal, animais; azul, azuis. Если e или o в -el или -ol ударные, во множественном числе над ними ставится знак ударения: papel, papéis; hotel, hotéis; espanhol, espanhóis. Если -el безударное, знака над e нет: amável, amáveis; agradável, agradáveis; possível, possíveis. Слова на безударное -il оканчиваются на -eis: fácil, fáceis; difícil, difíceis; ударное -il просто становится -is: gentil, gentis.",
+					"У слов на -ão три возможные формы множественного числа, и каждое слово приходится учить отдельно: mão, mãos (рука); irmão, irmãos (брат); pão, pães (хлеб); cão, cães (собака); alemão, alemães (немец); avião, aviões (самолёт); estação, estações (станция); lição, lições (урок). Чаще всего встречается -ões, в том числе у всех слов на -ção. И наконец, не путайте безударное конечное -s с ударным: в lápis (карандаш) ударение на lá, поэтому слово не меняется совсем, o lápis, os lápis, а país получает -es. Поэтому говорят Os lápis são azuis, но Os países são grandes."
+				],
+				"examples": [
+					{
+						"id": "a1-plural-1",
+						"text": "As mulheres são altas.",
+						"translation": "Женщины высокие.",
+						"focus": "mulheres",
+						"distractors": [
+							"mulhers",
+							"mulher"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-2",
+						"text": "Os bolos são bons.",
+						"reading": "/uʒ ˈboluʃ ˈsɐ̃w̃ ˈbõʃ/",
+						"translation": "Пирожные вкусные.",
+						"focus": "bons",
+						"distractors": [
+							"bom",
+							"boms"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-3",
+						"text": "Os hotéis são caros.",
+						"translation": "Гостиницы дорогие.",
+						"focus": "hotéis",
+						"distractors": [
+							"hotels",
+							"hoteles",
+							"hotel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-4",
+						"text": "Os pães estão frescos.",
+						"reading": "/uʃ ˈpɐ̃j̃z‿ɨʃˈtɐ̃w̃ ˈfɾeʃkuʃ/",
+						"translation": "Булочки свежие.",
+						"focus": "pães",
+						"distractors": [
+							"pãos",
+							"pões"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-5",
+						"text": "Os aviões são grandes.",
+						"reading": "/uz‿ɐˈvjõj̃ʃ ˈsɐ̃w̃ ˈɡɾɐ̃dɨʃ/",
+						"translation": "Самолёты большие.",
+						"focus": "aviões",
+						"distractors": [
+							"aviãos",
+							"aviães"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-6",
+						"text": "Os portugueses são simpáticos.",
+						"translation": "Португальцы приветливые.",
+						"focus": "portugueses",
+						"distractors": [
+							"português",
+							"portuguêses"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-7",
+						"text": "Os lápis são azuis.",
+						"translation": "Карандаши синие.",
+						"focus": "lápis",
+						"distractors": [
+							"lápises",
+							"lápisses"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Прилагательные: согласование и место",
+			"lesson": {
+				"id": "a1-adjectives",
+				"level": "a1",
+				"title": "Прилагательные: согласование и место (novo, nova, grande)",
+				"summary": "Португальские прилагательные, как и русские, согласуются с существительным в роде и числе (um carro novo, uma casa nova). Но большинство из них стоит после существительного; лишь несколько очень частых, например bom, grande и velho, часто ставят перед ним.",
+				"pattern": [
+					"um carro novo, uma casa nova, uns carros novos, umas casas novas",
+					"grande, feliz, azul: одна форма для обоих родов; português → portuguesa, trabalhador → trabalhadora",
+					"обычно после существительного (um carro novo); bom, grande, velho часто перед ним (um grande amigo)"
+				],
+				"body": [
+					"Прилагательное в португальском, как и в русском, принимает род и число существительного, к которому относится; на это можно опереться (падежей при этом нет). Прилагательные на -o имеют четыре формы: novo, nova, novos, novas (новый). Прислушайтесь к ударному гласному: в novo /ˈnovu/ он закрытый, а в nova /ˈnɔvɐ/, novos /ˈnɔvuʃ/ и novas /ˈnɔvɐʃ/ открытый. Так же ведут себя прилагательные на -oso: famoso, famosa (знаменитый). Но не все: gordo /ˈɡoɾdu/, gorda /ˈɡoɾdɐ/ (толстый) сохраняет закрытый гласный во всех четырёх формах, поэтому учите звук с каждым словом. Прилагательные на -e и большинство прилагательных на согласный имеют одну форму для обоих родов и меняются только во множественном числе: um carro grande, uma casa grande; feliz, felizes (счастливый); azul, azuis (синий). Здесь русская привычка менять окончание по роду подводит: у grande нет отдельной формы женского рода.",
+					"Некоторые прилагательные всё же получают -a в женском роде. -ês переходит в -esa (português, portuguesa; inglês, inglesa), и знак ударения исчезает, как только добавляется окончание: portuguesa, portugueses. -or переходит в -ora (trabalhador, trabalhadora: трудолюбивый), но melhor (лучше, лучший), pior (хуже, худший), maior (больше, больший) и menor (меньше, меньший; в повседневном европейском португальском чаще говорят mais pequeno) имеют одну форму для обоих родов: a minha melhor amiga (моя лучшая подруга), uma casa maior (дом побольше). Другие названия национальностей на согласный или на -ão тоже имеют форму женского рода: espanhol, espanhola; alemão, alemã (немец, немка). Для смешанной группы мужчин и женщин берут мужской род множественного числа: o Pedro e a Rita são simpáticos.",
+					"Большинство прилагательных стоит после существительного, то есть не там, где в русском: um carro novo (новая машина), uma camisola azul (синий свитер), um vinho português (португальское вино). Цвета и национальности всегда стоят после существительного. Несколько коротких, очень частых прилагательных часто ставят перед ним: bom, mau, grande, pequeno, velho (um bom vinho, uma pequena aldeia). У bom женская форма boa, у mau форма má (во множественном числе bons, boas; maus, más): uma boa ideia (хорошая идея), uma má notícia (плохая новость). Самая частая ошибка русскоговорящих: ставить все прилагательные вперёд, как в русском. Говорите uma bicicleta azul, но никогда не uma azul bicicleta.",
+					"Некоторые из этих прилагательных меняют значение в зависимости от места, и первое из них — grande. О людях grande после существительного значит «большой, крупный»: um amigo grande — это друг крупного телосложения. Перед существительным оно значит «большой, настоящий»: O Tiago é um grande amigo (Тиагу — большой друг). С конкретными предметами grande перед существительным может по-прежнему значить «большой», только с нажимом: uma grande casa (большущий дом). С абстрактными словами и с произведениями, например фильмами или книгами, оно обычно значит «великий, важный»: um grande problema (большая проблема), um grande filme (великий фильм). Velho с людьми работает как grande: um velho amigo — это друг, которого вы знаете много лет, а um amigo velho — пожилой друг. Novo тоже может стоять перед существительным, особенно в новостях, и тогда часто значит «новый, пришедший на смену прежнему»: o novo hospital (новая больница), a nova ministra (новый министр, женщина). Для своих вещей обычный порядок — o meu carro novo (моя новая машина), всё равно, совсем новая машина или новая только для вас. О людях novo после ser обычно значит «молодой»: O Rui é muito novo (Руй очень молод). Если сомневаетесь, ставьте прилагательное после существительного: это нейтральное место. Цвета так не перемещаются, они всегда идут после существительного: O Rui tem uma camisola azul (У Руя синий свитер), никогда не uma azul camisola."
+				],
+				"examples": [
+					{
+						"id": "a1-adjectives-1",
+						"text": "A Ana tem uma casa nova.",
+						"translation": "У Аны новый дом.",
+						"focus": "nova",
+						"distractors": [
+							"novo",
+							"novas",
+							"novos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"reading": "/ɐ ˈɐnɐ ˈtɐ̃j̃ ˈumɐ ˈkazɐ ˈnɔvɐ/"
+					},
+					{
+						"id": "a1-adjectives-2",
+						"text": "O Miguel é português e a Inês é inglesa.",
+						"translation": "Мигел — португалец, а Инеш — англичанка.",
+						"focus": "inglesa",
+						"distractors": [
+							"inglês",
+							"ingleses",
+							"inglesas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-3",
+						"text": "As raparigas são muito simpáticas.",
+						"translation": "Девушки очень милые.",
+						"focus": "simpáticas",
+						"distractors": [
+							"simpáticos",
+							"simpática",
+							"simpático"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-9",
+						"text": "As bicicletas da Sofia são azuis.",
+						"translation": "Велосипеды Софии синие.",
+						"focus": "azuis",
+						"distractors": [
+							"azul",
+							"azulas",
+							"azuls"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-5",
+						"text": "A Beatriz é muito trabalhadora.",
+						"translation": "Беатриш очень трудолюбивая.",
+						"focus": "trabalhadora",
+						"distractors": [
+							"trabalhador",
+							"trabalhadoras",
+							"trabalhadores"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-6",
+						"text": "É uma boa ideia.",
+						"translation": "Это хорошая идея.",
+						"focus": "boa",
+						"distractors": [
+							"bom",
+							"boas",
+							"bons"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-7",
+						"text": "O Tiago é um grande amigo.",
+						"translation": "Тиагу — настоящий друг.",
+						"focus": "um grande amigo",
+						"distractors": [
+							"um amigo grande",
+							"uma grande amiga",
+							"um grandes amigo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-8",
+						"text": "O Rui tem uma camisola azul.",
+						"translation": "У Руя синий свитер.",
+						"focus": "camisola azul",
+						"distractors": [
+							"azul camisola",
+							"camisola azula",
+							"camisolas azul"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Личные местоимения и их пропуск",
+			"lesson": {
+				"id": "a1-subject-pronouns",
+				"level": "a1",
+				"title": "Личные местоимения (eu, tu, ele, ela, nós…) и когда их опускать",
+				"summary": "Личные местоимения в роли подлежащего (eu, tu, ele, ela, nós, eles, elas, você, vocês) показывают, кто действует. Окончание глагола уже показывает лицо, поэтому eu, tu и nós в португальском обычно опускают.",
+				"pattern": [
+					"eu, tu, ele / ela / você, nós, eles / elas / vocês",
+					"Moro em Lisboa. Falamos inglês. (без eu, без nós: лицо видно по окончанию)",
+					"vocês + глагол 3-го лица мн. ч.: vocês moram, eles moram"
+				],
+				"body": [
+					"Вот личные местоимения европейского португальского: eu (я), tu (ты), ele (он), ela (она), nós (мы), eles (они, о мужчинах или смешанной группе), elas (они, только о женщинах), а также você (вы, ты; в Португалии в лицо его часто избегают, см. урок о формах обращения) и vocês (вы, несколько человек). Eles употребляют, как только в группе есть хотя бы один мужчина: o Pedro e a Ana — eles. В русском «они» одно для всех, так что это различие придётся держать в голове. Vós (вы, мн. ч.) встречается в старых текстах, в молитвах и в некоторых сельских районах севера, но в повседневном европейском португальском не употребляется. Vocês — это «вы» для любой группы, друзей или незнакомых, и глагол с ним в той же форме, что с eles: vocês moram, eles moram. Обратите внимание: русское «вы» требует своей формы глагола (живёте), а vocês берёт форму третьего лица. В разговорной речи вы часто услышите и a gente (мы) с глаголом третьего лица единственного числа: A gente mora em Lisboa значит Moramos em Lisboa. Понимать это нужно, но сами говорите nós.",
+					"В португальском окончание глагола уже показывает, кто действует: moro (я живу), moras (ты живёшь), moramos (мы живём). Поэтому eu, tu и nós обычно опускают: Moro em Lisboa (Я живу в Лиссабоне), Falamos inglês (Мы говорим по-английски). По-русски тоже можно сказать «Живу в Лиссабоне», но это звучит разговорно, и обычно местоимение ставят. В португальском наоборот: пропуск нормален, а eu в каждом предложении звучит тяжеловесно, будто вы всё время подчёркиваете «именно я». Eu остаётся, когда входит в составное подлежащее: O Rui e eu falamos inglês (Мы с Руем говорим по-английски). Tu тоже довольно часто сохраняют, особенно в вопросах: Tu falas inglês? и Falas inglês? одинаково нормальны. В безличных предложениях, как и в русском, подлежащего нет вовсе: É bom (Хорошо), São três horas (Три часа). Ele и ela могут относиться к предметам, но в роли подлежащего их обычно опускают: A casa? É nova.",
+					"Ele, ela, eles и elas сохраняют чаще, потому что форма третьего лица одна для нескольких лиц: é подходит и к «он», и к «она», и к «это», и к вежливому «вы». Сохраняйте местоимение, когда неясно, о ком речь, и когда противопоставляете двух людей: Ela é médica e ele é professor (Она врач, а он учитель). Здесь нужны оба местоимения, потому что на них держится противопоставление. Когда из предыдущего предложения уже ясно, о ком речь, местоимение снова можно опустить. То же касается eu, tu и nós при противопоставлении кому-то другому: в Eles moram em Faro e eu moro em Braga местоимение eu сохраняется, потому что противопоставлено eles."
+				],
+				"examples": [
+					{
+						"id": "a1-subject-pronouns-1",
+						"text": "Ela é médica e ele é professor.",
+						"translation": "Она врач, а он учитель.",
+						"focus": "ele é",
+						"distractors": [
+							"é",
+							"ela é",
+							"ele és"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-2",
+						"text": "Sou a Rita e moro em Braga.",
+						"translation": "Я Рита, живу в Браге.",
+						"focus": "moro",
+						"distractors": [
+							"mora",
+							"moras",
+							"moramos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-3",
+						"text": "Vocês moram em Faro?",
+						"translation": "Вы живёте в Фару? (нескольким людям)",
+						"focus": "Vocês",
+						"distractors": [
+							"Vós",
+							"Tu",
+							"Ele"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-4",
+						"text": "O Pedro e a Ana? Eles moram em Faro e eu moro em Braga.",
+						"translation": "Педру и Ана? Они живут в Фару, а я живу в Браге.",
+						"focus": "Eles",
+						"distractors": [
+							"Elas",
+							"Ela",
+							"Ele"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-5",
+						"text": "O Rui e eu falamos inglês.",
+						"translation": "Мы с Руем говорим по-английски.",
+						"focus": "eu",
+						"distractors": [
+							"mim",
+							"ele",
+							"tu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-6",
+						"text": "Tu falas inglês?",
+						"translation": "Ты говоришь по-английски?",
+						"focus": "falas",
+						"distractors": [
+							"falam",
+							"falamos",
+							"falo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Обращение: tu, o senhor, a senhora, você",
+			"lesson": {
+				"id": "a1-address",
+				"level": "a1",
+				"title": "Формы обращения: tu, o senhor, a senhora, você",
+				"summary": "В португальском несколько способов сказать «ты» и «вы». Tu говорят родным и друзьям, o senhor или a senhora — взрослым, к которым обращаются вежливо, а в Португалии часто называют просто имя или ставят один глагол, потому что você может звучать холодно.",
+				"pattern": [
+					"tu + глагол 2-го лица: Tu moras aqui? / Moras aqui?",
+					"o senhor / a senhora / a Ana + глагол 3-го лица: O senhor mora aqui?",
+					"мн. ч.: vocês moram (кому угодно), os senhores / as senhoras moram (вежливо)"
+				],
+				"body": [
+					"В Португалии выбор формы обращения зависит от того, с кем вы говорите. С родными, друзьями, детьми, ровесниками и часто с коллегами говорят tu с глаголом второго лица, который в настоящем времени оканчивается на -s: Tu moras aqui? (Ты здесь живёшь?). Это примерно русское «ты». Поскольку окончание уже показывает, что речь о tu, местоимение часто опускают: Moras aqui?",
+					"Там, где по-русски говорят «вы» одному человеку (незнакомому взрослому, старшему, в магазине, гостинице или учреждении), португальцы говорят o senhor (мужчине) или a senhora (женщине) с глаголом третьего лица, то есть той же формой, что для ele и ela: O senhor é de cá? (Вы здешний?), A senhora mora aqui perto? (Вы живёте поблизости?). Это главное отличие от русского: вежливое обращение здесь не множественное число, а «господин» или «госпожа» с глаголом в третьем лице единственного числа. Во множественном числе — vocês, обычное «вы» для любой группы, друзей или незнакомых, с глаголом третьего лица множественного числа: Vocês são de Lisboa? Для особо вежливого тона, например с пожилыми клиентами, говорят os senhores или as senhoras: Os senhores falam inglês?",
+					"Você тоже существует и тоже требует глагола третьего лица, но в Португалии, сказанное человеку в лицо, оно может звучать холодно или даже грубо, особенно со старшими. Поэтому со знакомыми, с которыми они не на tu, португальцы часто используют имя или титул человека с глаголом третьего лица: A Ana quer um café? Похоже, будто говорят об Ане, но значит это: «Ана, хотите кофе?» Не смешивайте это с tu: после артикля глагол всегда в третьем лице. Если вы с Аной на tu, говорите имя без артикля и форму tu: Ana, queres um café? Смесь вроде A Ana queres um café? ошибочна.",
+					"С пожилой женщиной обычный титул — Dona с именем: A Dona Maria quer um café? С пожилым мужчиной — o senhor с именем: O senhor João quer um café? Во многих семьях так же обращаются к родителям, бабушкам и дедушкам: A avó quer um café? (Бабушка, хотите кофе?) К человеку с высшим образованием, например к врачу или юристу, часто обращаются o senhor doutor или a senhora doutora: A senhora doutora pode ver-me hoje? (Доктор, вы можете принять меня сегодня?) Очень часто местоимения нет вовсе: Quer um café? Эта трудность касается только единственного числа: vocês остаётся обычным «вы» для любой группы. В Бразилии você — обычное повседневное слово, поэтому в бразильских фильмах и песнях вы будете слышать его постоянно. В Португалии выбирайте tu, o senhor или a senhora, имя человека или просто глагол."
+				],
+				"examples": [
+					{
+						"id": "a1-address-1",
+						"text": "Tu moras em Braga, Inês?",
+						"translation": "Ты живёшь в Браге, Инеш?",
+						"focus": "moras",
+						"distractors": [
+							"mora",
+							"moram",
+							"moro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-address-2",
+						"text": "O senhor é de cá?",
+						"translation": "Вы здешний? (вежливо, мужчине)",
+						"focus": "O senhor",
+						"distractors": [
+							"Tu",
+							"Vocês",
+							"Os senhores"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-address-3",
+						"text": "A senhora mora aqui perto?",
+						"translation": "Вы живёте поблизости? (вежливо, женщине)",
+						"focus": "mora",
+						"distractors": [
+							"moras",
+							"moram",
+							"moro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-address-4",
+						"text": "A Ana quer um café?",
+						"translation": "Ана, хотите кофе? (самой Ане, с которой вы не на tu)",
+						"focus": "quer",
+						"distractors": [
+							"queres",
+							"querem",
+							"quero"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-address-5",
+						"text": "Vocês são de Lisboa?",
+						"translation": "Вы из Лиссабона? (нескольким людям)",
+						"focus": "são",
+						"distractors": [
+							"és",
+							"é",
+							"somos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-address-6",
+						"text": "Os senhores falam inglês?",
+						"translation": "Вы говорите по-английски? (вежливо, нескольким людям)",
+						"focus": "falam",
+						"distractors": [
+							"falamos",
+							"fala",
+							"falas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Ser: кто вы и что это",
+			"lesson": {
+				"id": "a1-ser",
+				"level": "a1",
+				"title": "Ser: кто вы и что это (sou, és, é, somos, são)",
+				"summary": "Ser (быть) говорит, кто или что такое человек или предмет (имя, профессия, национальность, происхождение, материал, постоянные свойства), а также называет время и день недели. Формы настоящего времени: sou, és, é, somos и são.",
+				"pattern": [
+					"eu sou, tu és, ele / ela / você é, nós somos, eles / elas / vocês são",
+					"Sou professora. Sou inglesa. Sou de Lisboa. Sou do Porto.",
+					"A Rita é alta. A mesa é de madeira."
+				],
+				"body": [
+					"Ser (быть) — неправильный глагол, и его формы настоящего времени нужны с первого дня: eu sou, tu és, ele / ela / você é, nós somos, eles / elas / vocês são. В русском в настоящем времени «быть» обычно пропускают (Я врач, Рита высокая), а в португальском глагол нужен всегда: Sou médico, A Rita é alta; без него предложение неправильно. Как и с любым глаголом, eu, tu и nós обычно опускают: Sou a Rita. Somos de Coimbra. Ser говорит, кто или что такое человек или предмет: имя (Sou o Rui; в Португалии имена обычно идут с o или a, но не после chamo-me, как в Chamo-me Rui, и не при обращении к человеку, как в Tu és inglês, Rui?), национальность (Sou inglesa: Я англичанка) и, с de, материал: A mesa é de madeira (Стол деревянный). Ser называет и время, и день: São três horas (Три часа), но с часом, полуднем и полуночью глагол стоит в единственном числе: É uma hora, É meio-dia (Полдень), É meia-noite (Полночь). Hoje é segunda-feira (Сегодня понедельник).",
+					"Ser описывает и свойства человека или предмета, которые не меняются от минуты к минуте: A Rita é alta (Рита высокая), O Pedro é simpático (Педру — приятный человек). С профессиями, как и в русском, артикля нет: Sou professor (Я учитель), O Pedro é médico (Педру — врач). Если сказать é um médico, это звучит так, будто вы собираетесь что-то добавить, как в é um médico muito bom. Но не передавайте каждое «быть» через ser: где человек находится и как он себя чувствует сейчас, португальский выражает через estar, о нём — следующий урок. А где находится здание или место, говорят чаще всего через ficar или ser, а не estar: Onde fica a estação? (Где вокзал?) Onde é a casa de banho? (Где туалет?)",
+					"О том, откуда человек родом, говорят с ser de: Sou de Lisboa (Я из Лиссабона). У большинства городов артикля нет, поэтому de Lisboa, de Coimbra, de Faro, de Braga. Но у некоторых мест он есть, и тогда de сливается с ним: o Porto даёт do Porto, o Algarve даёт do Algarve. Поэтому O Miguel e a Rita são do Porto, никогда не de Porto. Со странами наоборот: у большинства есть артикль, и de сливается с ним: Sou do Brasil, Sou da Alemanha, Sou dos Estados Unidos. Portugal — одна из немногих стран без артикля: Sou de Portugal. У Angola, Moçambique и Cabo Verde его тоже нет: Sou de Angola, Sou de Cabo Verde. В европейском португальском Inglaterra, França, Espanha и Itália после de тоже обычно теряют артикль: Sou de Inglaterra, Sou de França (бразильцы говорят da Inglaterra, da França). Эти слитные формы подробно разбираются в уроке о de и em с артиклем."
+				],
+				"examples": [
+					{
+						"id": "a1-ser-1",
+						"text": "A Inês e eu somos de Coimbra.",
+						"translation": "Мы с Инеш из Коимбры.",
+						"focus": "somos",
+						"distractors": [
+							"são",
+							"sou",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-2",
+						"text": "O Pedro é médico.",
+						"translation": "Педру — врач.",
+						"focus": "é médico",
+						"distractors": [
+							"está médico",
+							"é médica",
+							"são médico"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-3",
+						"text": "Tu és inglês, Rui?",
+						"translation": "Ты англичанин, Руй?",
+						"focus": "és",
+						"distractors": [
+							"é",
+							"são",
+							"sou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-4",
+						"text": "O Miguel e a Rita são do Porto.",
+						"translation": "Мигел и Рита из Порту.",
+						"focus": "do Porto",
+						"distractors": [
+							"de Porto",
+							"da Porto",
+							"no Porto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-5",
+						"text": "A Rita e o Tiago são altos.",
+						"translation": "Рита и Тиагу высокие.",
+						"focus": "são altos",
+						"distractors": [
+							"são altas",
+							"é altos",
+							"é alto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-6",
+						"text": "As cadeiras são de madeira.",
+						"translation": "Стулья деревянные.",
+						"focus": "são",
+						"distractors": [
+							"é",
+							"somos",
+							"sou"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ser"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Estar: где вы и как вы",
+			"lesson": {
+				"id": "a1-estar",
+				"level": "a1",
+				"title": "Estar: где вы и как вы (estou, está, estão)",
+				"summary": "Estar значит «быть» в смысле «находиться» (о людях и предметах, которые можно переместить) и служит для изменчивых состояний и чувств, например усталости или болезни. Его же используют в estar com fome (быть голодным; в Португалии так же часто говорят tenho fome) и в está bem (ладно).",
+				"pattern": [
+					"eu estou, tu estás, ele/ela/você está, nós estamos, eles/elas/vocês estão",
+					"estar em + место: O Rui está em casa. / estar + состояние: Estou cansada.",
+					"estar com fome, sede, frio, calor, sono"
+				],
+				"body": [
+					"Estar — второй португальский глагол со значением «быть». Его формы в presente (настоящем времени): eu estou, tu estás, ele, ela, você, o senhor и a senhora está, nós estamos, eles, elas и vocês estão. Местоимение обычно опускают, потому что окончание уже показывает, о ком речь: Estou em Lisboa (Я в Лиссабоне). Как и ser, estar нельзя пропустить, хотя по-русски глагола здесь нет. Следите за знаком ударения: в está (находится) ударение на последнем слоге, /ɨʃˈta/, и это другое слово, чем esta (эта), /ˈɛʃtɐ/.",
+					"Estar говорит, где сейчас находится человек или предмет, который можно переместить: O Rui está em casa (Руй дома), O carro está ali (Машина вон там). А также о состояниях и чувствах в данный момент, которые могут измениться: Estou cansada (Я устала), A Inês está doente (Инеш больна), Estamos contentes (Мы довольны). Прилагательное согласуется с человеком, как в русском: женщина говорит estou cansada, мужчина — estou cansado. Два выражения на каждый день: está bem значит «ладно, хорошо», а Estou? многие в Португалии говорят, отвечая на телефонный звонок, как русское «Алло?».",
+					"Голод, жажду, холод, жару и сонливость передают через estar com: estou com fome (я голоден), estás com sede (тебе хочется пить), estamos com frio (нам холодно), ele está com sono (ему хочется спать). В Португалии так же часто слышен глагол ter (иметь), и многие предпочитают его: tenho fome, tenho sede, tenho frio, tenho calor, tenho sono. С ter вы скоро познакомитесь; оба варианта правильны и употребительны. С estar не пропускайте com: estou com fome, никогда не estou fome. Заметьте разницу с русским: в «мне холодно» человек стоит в дательном падеже, а в португальском он подлежащее: estou com frio, буквально «я с холодом». Не путайте это с погодой: в Hoje está frio (Сегодня холодно) нет ни com, ни человека, это о погоде; estou com frio (мне холодно) — о том, что вы чувствуете.",
+					"Откуда человек и где он сейчас — это разные глаголы, хотя по-русски в обоих случаях глагола нет. Откуда он родом — постоянный факт, поэтому ser: O Tiago é de Lisboa (Тиагу из Лиссабона). Где он сейчас — estar: O Tiago é de Lisboa, mas está em Faro. Спросите себя: речь о том, откуда он родом, или о том, где он сегодня?"
+				],
+				"examples": [
+					{
+						"id": "a1-estar-1",
+						"text": "O Rui está em casa.",
+						"translation": "Руй дома.",
+						"focus": "está",
+						"distractors": [
+							"é",
+							"estão",
+							"estou"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-2",
+						"text": "Hoje estou muito cansada.",
+						"translation": "Сегодня я очень устала.",
+						"focus": "estou",
+						"distractors": [
+							"sou",
+							"estamos",
+							"estão"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-3",
+						"text": "A Ana e o Pedro estão em Braga.",
+						"translation": "Ана и Педру в Браге.",
+						"focus": "estão",
+						"distractors": [
+							"está",
+							"estamos",
+							"são"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-4",
+						"text": "Estamos com muita fome.",
+						"translation": "Мы очень голодны.",
+						"focus": "Estamos com",
+						"distractors": [
+							"Somos com",
+							"Estamos em",
+							"Estamos de"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-5",
+						"text": "Está bem, até logo.",
+						"translation": "Ладно, до встречи.",
+						"focus": "Está",
+						"distractors": [
+							"É",
+							"Sou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-6",
+						"text": "O Tiago é de Lisboa, mas está em Faro.",
+						"translation": "Тиагу из Лиссабона, но сейчас он в Фару.",
+						"focus": "está",
+						"distractors": [
+							"é",
+							"estão",
+							"são"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"estar"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Ser или estar?",
+			"lesson": {
+				"id": "a1-ser-estar",
+				"level": "a1",
+				"title": "Ser или estar? Каков предмет вообще и каков он сейчас",
+				"summary": "Ser и estar оба значат «быть»: ser — для того, каков предмет вообще и где проходит событие, estar — для того, каков он сейчас и где находятся люди и предметы, которые можно переместить. Для зданий и городов обычно берут ficar или ser: Onde fica a estação?",
+				"pattern": [
+					"ser: каков предмет вообще (A sopa é boa.) / estar: каков он сейчас (A sopa está boa.)",
+					"люди и переносимые предметы: estar; здания: обычно ficar или ser (Onde fica / é a estação?)",
+					"события: ser + место (A festa é em casa da Rita.)"
+				],
+				"body": [
+					"В португальском два глагола «быть», и выбор зависит от смысла. В русском это различие глаголом не выражается, поэтому поначалу задавайте себе вопрос каждый раз. Ser говорит, что такое предмет или каков он вообще: его природа, характер, профессия (без um или uma: A Beatriz é professora, Беатриш — учительница). Estar говорит о том, каков предмет сейчас, то есть о состоянии, которое может измениться. Сравните A sopa é boa (суп хороший: его здесь всегда хорошо готовят) и A sopa está boa (суп вкусный: вот этот суп, сейчас). Так же O Pedro é alegre значит, что Педру весёлый человек, а O Pedro está alegre — что он сегодня в хорошем настроении.",
+					"Когда говорите о местонахождении, подумайте, что именно находится в этом месте. Люди и предметы, которые можно переместить, требуют estar: Hoje o Rui está em Coimbra, O telemóvel está aqui. Здания, города и всё, что никогда не движется, обычно идут с ficar (находиться, располагаться), очень частым в Португалии, или с ser: Onde fica a estação? и Onde é a estação? оба значат «Где вокзал?». Можно услышать и Onde está a estação?, но fica и é звучат естественнее. События, например праздник, урок, собрание или концерт, требуют ser, когда говорят, где они проходят: A festa é em casa da Rita (da = de + a; подробнее об этом скоро).",
+					"Два случая особенно коварны. Во-первых, некоторые прилагательные меняют значение: O Miguel é aborrecido значит, что Мигел скучный человек, а Hoje o Miguel está aborrecido com o irmão — что сегодня он раздражён на брата или сердит на него. В Португалии estou aborrecido без com часто значит просто «мне скучно». Во-вторых, праздник — не человек и не предмет, который где-то стоит: это событие, поэтому A festa é em casa da Rita требует ser, хотя речь о месте. Estar здесь звучит неправильно."
+				],
+				"examples": [
+					{
+						"id": "a1-ser-estar-1",
+						"text": "A Beatriz é professora, mas hoje está doente.",
+						"translation": "Беатриш — учительница, но сегодня она болеет.",
+						"focus": "está",
+						"distractors": [
+							"é",
+							"estão",
+							"são"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-2",
+						"text": "Hoje o Rui está em Coimbra.",
+						"translation": "Сегодня Руй в Коимбре.",
+						"focus": "está",
+						"distractors": [
+							"é",
+							"são",
+							"estão"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-3",
+						"text": "O telemóvel está aqui.",
+						"translation": "Телефон здесь.",
+						"focus": "está",
+						"distractors": [
+							"é",
+							"estão",
+							"és"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-4",
+						"text": "A estação fica longe, mas o Rui já está lá.",
+						"translation": "Вокзал далеко, но Руй уже там.",
+						"focus": "está",
+						"distractors": [
+							"é",
+							"estão",
+							"são"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-5",
+						"text": "Hoje o Miguel está aborrecido com o irmão.",
+						"translation": "Сегодня Мигел сердится на брата.",
+						"focus": "está",
+						"distractors": [
+							"é",
+							"estão",
+							"estou"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-6",
+						"text": "A festa é em casa da Rita.",
+						"translation": "Праздник у Риты дома.",
+						"focus": "é",
+						"distractors": [
+							"está",
+							"estão",
+							"são"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-9",
+						"text": "A Rita é calma, mas hoje está nervosa.",
+						"translation": "Рита — спокойный человек, но сегодня она нервничает.",
+						"focus": "está",
+						"distractors": [
+							"é",
+							"estão",
+							"estou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-8",
+						"text": "Hoje é segunda-feira.",
+						"translation": "Сегодня понедельник.",
+						"focus": "é",
+						"distractors": [
+							"está",
+							"estão",
+							"és"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ser",
+					"estar",
+					"ficar"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Настоящее время: глаголы на -ar",
+			"lesson": {
+				"id": "a1-present-ar",
+				"level": "a1",
+				"title": "Настоящее время глаголов на -ar: falo, falas, fala",
+				"summary": "В presente (настоящем времени) глаголы на -ar теряют -ar и получают -o, -as, -a, -amos, -am: falo, falas, fala, falamos, falam. Это время для привычек, фактов, того, что верно сейчас (Moro em Lisboa), и твёрдых планов; для действия в данный момент в Португалии говорят estar a + инфинитив.",
+				"pattern": [
+					"falar: eu falo, tu falas, ele/ela/você fala, nós falamos, eles/elas/vocês falam",
+					"o senhor / a senhora fala; os senhores / as senhoras falam",
+					"слово времени + presente для плана: Amanhã trabalho em casa."
+				],
+				"body": [
+					"Большинство португальских глаголов оканчивается на -ar. Чтобы образовать presente (настоящее время), отбросьте -ar и добавьте окончания: falar даёт eu falo, tu falas, ele fala, nós falamos, eles falam. Você, o senhor и a senhora употребляются с той же формой, что ele (O senhor fala inglês), а vocês, os senhores и as senhoras — с той же формой, что eles. В Португалии você не безопасное вежливое «вы»: сказанное человеку в лицо, оно может звучать холодно или даже грубо. Чтобы говорить вежливо, используйте o senhor / a senhora, имя человека (A Ana fala inglês?) или просто глагол (Fala inglês?). Tu говорят друзьям, родным и детям; vocês — обычное «вы» для нескольких человек. Поскольку все окончания разные, eu, tu и nós обычно опускают: Moro em Lisboa (Живу в Лиссабоне). В упражнениях местоимение часто оставлено, чтобы было видно, о ком речь; в разговоре вы обычно сказали бы просто Moro em Lisboa.",
+					"Обратите внимание на ударение: в falo, falas, fala и falam ударение падает на fa-, а в falamos — на -la-, /fɐˈlɐmuʃ/. Когда ударение сдвигается, часто меняется и гласный основы: moro /ˈmɔɾu/ и mora /ˈmɔɾɐ/, но moramos /muˈɾɐmuʃ/. Безударное o здесь звучит как /u/, а не как а, поэтому не переносите сюда русское аканье. Окончание -am — носовой дифтонг /ɐ̃w̃/, тот же звук, что в não: falam звучит /ˈfalɐ̃w̃/; в русском носовых гласных нет, поэтому слушайте и повторяйте. Не все глаголы на -ar следуют этой модели: вы уже знаете estar (estou, estás, está, estamos, estão), а dar (давать) спрягается dou, dás, dá, damos, dão. В Португалии прошедшее время пишется falámos, с открытым a, /fɐˈlamuʃ/, и этим отличается от настоящего falamos; в Бразилии в обоих случаях пишут falamos.",
+					"Presente употребляют для привычек (Trabalho em Braga, Я работаю в Браге), фактов (O comboio chega sempre tarde, Поезд всегда опаздывает) и того, что верно сейчас (Moro com a Rita, Я живу с Ритой). В Португалии sempre (всегда) в presente обычно стоит после глагола, как в chega sempre tarde. Перед глаголом оно часто значит «всё-таки», особенно в вопросах: Sempre ficas? (Ты всё-таки остаёшься?). Полезные глаголы: morar (жить), trabalhar (работать), estudar (учиться, изучать), chegar (приезжать, приходить), ficar (оставаться; также «находиться», как в Onde fica a estação?), falar (говорить) и gostar de (любить, нравиться), после которого перед тем, что нравится, ставят de: Gosto de café, Gosto do Porto (do = de + o). Осторожно: в русском «мне нравится кофе» тот, кому нравится, стоит в дательном падеже, а в португальском он подлежащее: Gosto de café, как «я люблю кофе». В кратком ответе глагол стоит один: Gostas? Gosto! Как и в русском, в вопросах и отрицаниях никаких вспомогательных слов не нужно: falo, falas?, não falo. С обстоятельством времени та же форма может означать план (Amanhã falo com a Rita; см. ниже). Для действия, которое идёт в этот самый момент, в Португалии обычно говорят estar a + инфинитив (estou a trabalhar, я сейчас работаю), с этим вы скоро познакомитесь; в Бразилии говорят estou trabalhando.",
+					"Для планов португальский, как и русский, просто использует presente с обстоятельством времени: Amanhã a Sofia trabalha em casa (Завтра София работает из дома). На это можно опереться. Слово времени (amanhã, hoje, logo) показывает, что речь о будущем. Так говорят о твёрдых планах и договорённостях; позже вы выучите и ir + инфинитив (vou trabalhar)."
+				],
+				"examples": [
+					{
+						"id": "a1-present-ar-1",
+						"text": "Eu moro em Lisboa.",
+						"translation": "Я живу в Лиссабоне.",
+						"focus": "moro",
+						"distractors": [
+							"mora",
+							"moras",
+							"moram"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-2",
+						"text": "Tu trabalhas muito.",
+						"translation": "Ты много работаешь.",
+						"focus": "trabalhas",
+						"distractors": [
+							"trabalha",
+							"trabalho",
+							"trabalham"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-3",
+						"text": "Nós falamos português em casa.",
+						"reading": "/ˈnɔʃ fɐˈlɐmuʃ puɾtuˈɡez‿ɐ̃j̃ ˈkazɐ/",
+						"translation": "Дома мы говорим по-португальски.",
+						"focus": "falamos",
+						"distractors": [
+							"falam",
+							"falo",
+							"fala"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-4",
+						"text": "O senhor fala muito bem português.",
+						"translation": "Вы очень хорошо говорите по-португальски.",
+						"focus": "fala",
+						"distractors": [
+							"falas",
+							"falo",
+							"falam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-5",
+						"text": "Hoje a Ana e o Rui ficam em casa.",
+						"translation": "Сегодня Ана и Руй остаются дома.",
+						"focus": "ficam",
+						"distractors": [
+							"fica",
+							"ficamos",
+							"fico"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-6",
+						"text": "O comboio chega sempre tarde.",
+						"translation": "Поезд всегда опаздывает.",
+						"focus": "chega",
+						"distractors": [
+							"chegas",
+							"chego",
+							"chegam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-7",
+						"text": "Amanhã a Sofia trabalha em casa.",
+						"translation": "Завтра София работает из дома.",
+						"focus": "trabalha",
+						"distractors": [
+							"trabalho",
+							"trabalhar",
+							"trabalham"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-8",
+						"text": "A Rita gosta de café.",
+						"translation": "Рита любит кофе.",
+						"focus": "gosta de",
+						"distractors": [
+							"gosta",
+							"gosta em",
+							"gostas de"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Настоящее время: глаголы на -er и -ir",
+			"lesson": {
+				"id": "a1-present-er-ir",
+				"level": "a1",
+				"title": "Настоящее время глаголов на -er и -ir: como, abro, durmo",
+				"summary": "Глаголы на -er и -ir получают -o, -es, -e, -emos или -imos, -em: como, comes, come, comemos, comem; abro, abres, abre, abrimos, abrem. Некоторые глаголы меняются только в форме eu: conheço, sigo, durmo, sinto, prefiro.",
+				"pattern": [
+					"comer: como, comes, come, comemos, comem",
+					"abrir: abro, abres, abre, abrimos, abrem",
+					"меняется только форма eu: conheço, sigo, durmo, sinto, prefiro"
+				],
+				"body": [
+					"Глаголы на -er и -ir в presente (настоящем времени) ведут себя как глаголы на -ar: окончание инфинитива отбрасывают и добавляют новые. У глаголов на -er comer даёт como, comes, come, comemos, comem. У глаголов на -ir окончания те же, кроме формы nós: abrir даёт abro, abres, abre, abrimos, abrem. Как всегда, você и o senhor берут форму ele (come, abre), а vocês — форму eles (comem, abrem). Окончание -em произносится /ɐ̃j̃/, как слово em (в): comem звучит /ˈkɔmɐ̃j̃/. Прислушайтесь к гласному: во многих глаголах на -er ударный гласный закрытый в форме eu и открытый в формах tu, ele и eles: como /ˈkomu/, но comes /ˈkɔmɨʃ/ и come /ˈkɔmɨ/; bebo /ˈbebu/, но bebes /ˈbɛbɨʃ/. Безударное /ɨ/ очень краткое, почти проглатывается и отдалённо напоминает русское ы. Частые глаголы: beber (пить), viver (жить; о месте жительства так же часто говорят morar: vivo em Braga или moro em Braga), escrever (писать), abrir (открывать), partir (уезжать; ломать) и decidir (решать).",
+					"Некоторые глаголы меняются только в форме eu. В conhecer (знать человека или место, быть знакомым) c превращается в ç в conheço, чтобы сохранить звук /s/; и, как в bebo и bebes, e закрытое в conheço /kuˈɲesu/, но открытое в conheces /kuˈɲɛsɨʃ/. У других меняется гласный основы: в dormir (спать) o переходит в u, durmo; в sentir (чувствовать), preferir (предпочитать) и seguir (следовать, идти дальше) e переходит в i: sinto, prefiro, sigo. В sigo пропадает и u, потому что g перед o и так звучит как /ɡ/. Остальные формы пишутся по общему правилу: conheces, segues, dormes, sentes, preferes. В dormes /ˈdɔɾmɨʃ/, segues /ˈsɛɡɨʃ/ и preferes /pɾɨˈfɛɾɨʃ/ ударный гласный открытый, как в comes и conheces. Другие частые глаголы тоже меняются только в форме eu, например pedir (просить: peço, pedes) и poder (мочь: posso, podes). Некоторые очень частые глаголы, например ser, ter, fazer, ir, ver и dizer, неправильны в нескольких формах, им посвящены отдельные уроки; querer правильный, кроме quer (ele quer, без -e).",
+					"Две ошибки типичны. Первая касается формы nós у глаголов на -ir: abrimos, partimos, decidimos, никогда не abremos. Окончание -emos есть только у глаголов на -er (comemos, bebemos). Вторая касается формы eu у глаголов вроде dormir: Eu durmo muito mal, а не dormo, такой формы нет. Учите эти формы eu как отдельные слова и сравнивайте: O Rui prefere chá, но eu prefiro café."
+				],
+				"examples": [
+					{
+						"id": "a1-present-er-ir-1",
+						"text": "Eu como muita fruta.",
+						"translation": "Я ем много фруктов.",
+						"focus": "como",
+						"distractors": [
+							"come",
+							"comes",
+							"comem"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-2",
+						"text": "Tu bebes muito café.",
+						"translation": "Ты пьёшь много кофе.",
+						"focus": "bebes",
+						"distractors": [
+							"bebe",
+							"bebo",
+							"bebem"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-3",
+						"text": "A Inês vive em Braga.",
+						"translation": "Инеш живёт в Браге.",
+						"focus": "vive",
+						"distractors": [
+							"vives",
+							"vivo",
+							"vivem"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-4",
+						"text": "Nós abrimos a janela todas as manhãs.",
+						"translation": "Мы открываем окно каждое утро.",
+						"focus": "abrimos",
+						"distractors": [
+							"abremos",
+							"abrem",
+							"abro"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-5",
+						"text": "Os alunos escrevem muito bem.",
+						"reading": "/uz‿ɐˈlunuz‿ɨʃˈkɾɛvɐ̃j̃ ˈmũj̃tu ˈbɐ̃j̃/",
+						"translation": "Ученики пишут очень хорошо.",
+						"focus": "escrevem",
+						"distractors": [
+							"escreve",
+							"escrevemos",
+							"escrevo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-6",
+						"text": "Eu conheço bem o Porto.",
+						"translation": "Я хорошо знаю Порту.",
+						"focus": "conheço",
+						"distractors": [
+							"conheco",
+							"conhece",
+							"conheces"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-7",
+						"text": "Eu durmo muito mal.",
+						"translation": "Я очень плохо сплю.",
+						"focus": "durmo",
+						"distractors": [
+							"dormo",
+							"dorme",
+							"dormes"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-8",
+						"text": "O Rui prefere chá, mas eu prefiro café.",
+						"translation": "Руй предпочитает чай, а я предпочитаю кофе.",
+						"focus": "prefiro",
+						"distractors": [
+							"prefero",
+							"prefere",
+							"preferes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Отрицание: não, nada, ninguém, nunca",
+			"lesson": {
+				"id": "a1-negation",
+				"level": "a1",
+				"title": "Отрицание: não, nada, ninguém, nunca",
+				"summary": "Чтобы построить отрицание, поставьте não прямо перед глаголом. Если nada (ничего), ninguém (никто) или nunca (никогда) стоят после глагола, перед ним всё равно нужно não; но если nunca, ninguém или nada стоят перед глаголом, они заменяют não.",
+				"pattern": [
+					"não + глагол: Não falo alemão. Não me lembro.",
+					"não + глагол + nada / ninguém / nunca / nem ... nem: Não como nada. Não fumo nunca.",
+					"nunca / ninguém / nada + глагол, без não: Nunca bebo café. Nada funciona."
+				],
+				"body": [
+					"Отрицание в португальском, как и в русском, строится просто: não ставят прямо перед глаголом. Falo alemão (Я говорю по-немецки) превращается в Não falo alemão (Я не говорю по-немецки). Глагол сохраняет обычную форму: A Ana não mora em Lisboa (Ана не живёт в Лиссабоне). Если при глаголе есть маленькое безударное местоимение, например me, то não идёт первым и перетягивает местоимение перед глаголом: Lembro-me (Я помню), но Não me lembro (Я не помню). Поскольку não значит и «нет», в кратких ответах оно часто стоит дважды: És inglesa? Não, não sou. (Ты англичанка? Нет, не англичанка.) Первое não отвечает на вопрос, второе отрицает глагол, совсем как в русском «Нет, не...». Чтобы сказать «да», португальцы обычно повторяют глагол, а не говорят просто sim: Falas inglês? – Falo. (Ты говоришь по-английски? — Говорю.) Так часто отвечают и по-русски. Для «нет» вполне достаточно одного Não; можно сказать и Não, não falo.",
+					"Nada (ничего) и ninguém (никто) часто стоят после глагола; nunca (никогда) тоже может стоять там, хотя обычно идёт впереди, как вы увидите ниже. Тогда перед глаголом всё равно нужно não: Não como nada (Я ничего не ем), Não está ninguém em casa (Дома никого нет), Não fumo nunca (Я никогда не курю). Такое двойное отрицание нормально и правильно, и русскоговорящим оно привычно: «ничего не ем», «никого нет». Поэтому O Rui come nada так же неправильно, как «Руй ест ничего»: говорите O Rui não come nada. То же с nem ... nem (ни ... ни): Não bebo nem chá nem café (Я не пью ни чая, ни кофе), или проще Não bebo chá nem café.",
+					"Но есть одно исключение, и именно здесь русскоговорящие ошибаются чаще всего, потому что в русском «не» при глаголе остаётся всегда. Когда nunca или ninguém стоят перед глаголом, они уже делают предложение отрицательным, и não исчезает: Nunca bebo café (Я никогда не пью кофе), Aqui ninguém fala inglês (Здесь никто не говорит по-английски). Nunca não bebo, não nunca bebo и ninguém não fala неправильны, хотя по-русски «никогда не пью» и «никто не говорит» строятся именно так. Простое правило: посмотрите, что стоит перед глаголом. Если там уже nunca или ninguém, não не добавляйте. Если они идут после глагола, não перед ним обязательно: Não fumo nunca, Não está ninguém em casa. Nada ведёт себя так же, когда оно подлежащее: Nada funciona (Ничего не работает). Итак, перед глаголом стоит либо não, либо отрицательное слово вроде nunca, ninguém или nada, но не não вместе с ними. Как и não, nunca и ninguém перетягивают маленькое местоимение перед глаголом: Nunca me lembro (Я никогда не помню), Ninguém me telefona (Мне никто не звонит). Ninguém единственного числа, как ele и как русское «никто», поэтому глагол стоит в форме fala, никогда не falam."
+				],
+				"examples": [
+					{
+						"id": "a1-negation-1",
+						"text": "A Ana não mora em Lisboa.",
+						"translation": "Ана не живёт в Лиссабоне.",
+						"focus": "não mora",
+						"distractors": [
+							"mora não",
+							"não moras",
+							"não moro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-2",
+						"text": "Não, não sou inglesa.",
+						"translation": "Нет, я не англичанка.",
+						"focus": "não sou",
+						"distractors": [
+							"sou não",
+							"não estou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-3",
+						"text": "O Rui não come nada.",
+						"translation": "Руй ничего не ест.",
+						"focus": "não come nada",
+						"distractors": [
+							"come nada",
+							"nada come não"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-4",
+						"text": "Não está ninguém em casa.",
+						"translation": "Дома никого нет.",
+						"focus": "Não está",
+						"distractors": [
+							"Está",
+							"Não estão",
+							"Não é"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-5",
+						"text": "Não me lembro.",
+						"translation": "Не помню.",
+						"focus": "Não me lembro",
+						"distractors": [
+							"Não lembro-me",
+							"Lembro-me não",
+							"Me não lembro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-6",
+						"text": "Não bebo nem chá nem café.",
+						"translation": "Я не пью ни чая, ни кофе.",
+						"focus": "nem chá nem café",
+						"distractors": [
+							"ou chá ou café",
+							"nem chá ou café"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-7",
+						"text": "Nunca bebo café.",
+						"translation": "Я никогда не пью кофе.",
+						"focus": "Nunca bebo",
+						"distractors": [
+							"Nunca não bebo",
+							"Não nunca bebo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-8",
+						"text": "Aqui ninguém fala inglês.",
+						"translation": "Здесь никто не говорит по-английски.",
+						"focus": "ninguém fala",
+						"distractors": [
+							"ninguém não fala",
+							"não ninguém fala",
+							"ninguém falam"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"não",
+					"nada",
+					"ninguém",
+					"nunca",
+					"nem"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Как задать вопрос",
+			"lesson": {
+				"id": "a1-questions",
+				"level": "a1",
+				"title": "Вопросы: Falas inglês? Onde é que moras?",
+				"summary": "Утвердительное предложение становится вопросом «да или нет» одной интонацией: голос повышается в конце, Falas inglês? Другие вопросы начинаются с вопросительного слова (onde, quem, quando, como, quanto, qual, o que), за которым в Португалии очень часто идёт é que.",
+				"pattern": [
+					"да/нет: Falas inglês? (те же слова, что в утверждении, голос идёт вверх)",
+					"вопросительное слово + глагол: Onde moras? Quantas línguas falas?",
+					"вопросительное слово + é que + глагол: Onde é que moras? Porque é que estudas português?"
+				],
+				"body": [
+					"Вопрос «да или нет» состоит из тех же слов, что и утверждение. Меняется только мелодия: голос в конце идёт вверх. Здесь всё как в русском, и на это можно опереться: Falas inglês. (Ты говоришь по-английски.) превращается в Falas inglês? (Ты говоришь по-английски?). Менять местами подлежащее и глагол не нужно: A Rita mora em Braga? (Рита живёт в Браге?). Разница лишь в том, что в португальском подъём голоса обычно приходится на конец фразы, а в русском — на слово, о котором спрашивают. Для вежливого вопроса говорите o senhor (мужчине) или a senhora (женщине) с глаголом третьего лица: O senhor fala inglês? (Вы говорите по-английски?). Очень часто o senhor или a senhora опускают: Fala inglês? звучит так же вежливо. Формы falas, moras, bebes и estudas в этом уроке — это формы tu (ты), для друзей, родных и детей. С незнакомыми в Португалии избегайте você, оно может звучать резко. В Бразилии você — обычное повседневное обращение.",
+					"Для других вопросов начните с вопросительного слова: o que или просто que (что), quem (кто), onde (где), quando (когда), como (как), quanto (сколько) и qual (который, какой). Quanto согласуется с существительным после него: quanto, quanta, quantos, quantas, как в Quantas línguas falas? (На скольких языках ты говоришь?). Отдельно, в значении «сколько», остаётся quanto: Quanto custa? (Сколько это стоит?) Qual, во множественном числе quais, просит выбрать одно из ряда. Ставьте его перед é + существительное, когда нужна конкретная информация: Qual é a capital de Portugal? (Какая столица у Португалии?) Qual é o teu número? (Какой у тебя номер?) Но чтобы спросить, что это такое или что значит слово, говорите o que: O que é isto? (Что это?), никогда не Qual é isto? Que может стоять и прямо перед существительным: Que horas são? (Который час?), Que dia é hoje? (Какой сегодня день?).",
+					"В Португалии после вопросительного слова очень часто добавляют é que, и в речи, и в обычном письме: Onde é que moras? (Где ты живёшь?), O que é que bebes? (Что ты будешь пить?), Quando é que chegas? (Когда ты приезжаешь?). É que не добавляет смысла и дословно не переводится, просто так звучит естественно. После é que подлежащее обычно стоит перед глаголом: Onde é que a Ana mora? (Onde é que mora a Ana? тоже правильно.) Без é que подлежащее обычно идёт после глагола: Onde mora a Ana? (Onde a Ana mora? — это бразильский вариант.) В самом конце вопроса o que превращается в o quê, со знаком ударения: Bebes o quê? (Что ты будешь пить?)",
+					"С вопросом «почему» нужно быть внимательным. В начале вопроса говорите porque é que (простое porque тоже правильно, но в речи porque é que привычнее): Porque é que estudas português? (Почему ты учишь португальский?). В конце вопроса или отдельно говорите porquê, со знаком ударения (ударение на последнем слоге, /puɾˈke/; в porque — на первом, /ˈpuɾkɨ/): Estudas português porquê? или просто Porquê? Ответ начинается с porque (потому что): Porque moro em Lisboa. Итак, различайте три формы: porque é que (почему, в начале), porquê (почему, в конце или отдельно) и porque (потому что). В Бразилии «почему» часто пишут por que; в Португалии пишут porque é que или porque в начале и porquê в конце."
+				],
+				"examples": [
+					{
+						"id": "a1-questions-1",
+						"text": "O senhor fala inglês?",
+						"translation": "Вы говорите по-английски? (вежливо, мужчине)",
+						"focus": "fala",
+						"distractors": [
+							"falas",
+							"falo",
+							"falam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-2",
+						"text": "Onde é que moras?",
+						"translation": "Где ты живёшь?",
+						"focus": "é que",
+						"distractors": [
+							"que é",
+							"é o que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-3",
+						"text": "O que é que bebes?",
+						"translation": "Что ты будешь пить?",
+						"focus": "O que é que",
+						"distractors": [
+							"O que é",
+							"Que é o que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-4",
+						"text": "Quantas línguas falas?",
+						"translation": "На скольких языках ты говоришь?",
+						"focus": "Quantas",
+						"distractors": [
+							"Quantos",
+							"Quanto",
+							"Quanta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-5",
+						"text": "Qual é a capital de Portugal?",
+						"translation": "Какая столица у Португалии?",
+						"focus": "Qual",
+						"distractors": [
+							"Quais",
+							"Quem",
+							"Quantos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-6",
+						"text": "Porque é que estudas português?",
+						"translation": "Почему ты учишь португальский?",
+						"focus": "Porque é que",
+						"distractors": [
+							"Porquê é que",
+							"Porque é"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-7",
+						"text": "Estudas português porquê?",
+						"reading": "/ɨʃˈtudɐʃ puɾtuˈɡeʃ puɾˈke/",
+						"translation": "А почему ты учишь португальский?",
+						"focus": "porquê",
+						"distractors": [
+							"porque",
+							"por que"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "de и em с артиклем: do, na, num",
+			"lesson": {
+				"id": "a1-contractions-de-em",
+				"level": "a1",
+				"title": "Слияние de и em с артиклем: do, da, no, na, num, dele",
+				"summary": "De (из, от; часто соответствует родительному падежу) и em (в, на) сливаются с идущим за ними артиклем в одно слово: do, da, no, na, num, numa. С ele и ela de образует dele и dela (его, её).",
+				"pattern": [
+					"de + o, a, os, as = do, da, dos, das",
+					"em + o, a, os, as = no, na, nos, nas; em + um, uma = num, numa",
+					"de + ele, ela, eles, elas = dele, dela, deles, delas"
+				],
+				"body": [
+					"De (из, от; часто соответствует русскому родительному падежу) и em (в, на) сливаются с идущим за ними определённым артиклем, и два слова становятся одним. В таких предложениях это обязательно: de o или em a не говорят и не пишут. De + o = do, de + a = da, de + os = dos, de + as = das. Em + o = no, em + a = na, em + os = nos, em + as = nas. Например: Sou do Porto (Я из Порту), as praias do Algarve (пляжи Алгарве), O livro está na mesa (Книга на столе), Os livros estão nas malas (Книги в чемоданах). Помните, что у большинства городов артикля нет, поэтому сливаться нечему: Sou de Lisboa, Moro em Faro. Но у o Porto и o Algarve он есть, поэтому do Porto, no Algarve. Со странами по-разному: Sou da Alemanha, dos Estados Unidos, do Brasil, но Sou de Portugal, Moro em Inglaterra. В Португалии Inglaterra, França и Espanha после em и de обычно идут без артикля: Moro em Espanha, Sou de França. Na Inglaterra и na França — обычные бразильские формы. В роли подлежащего эти страны сохраняют артикль: A Inglaterra é bonita.",
+					"Em сливается и с неопределённым артиклем: em + um = num, em + uma = numa, во множественном числе nuns, numas. В Португалии num и numa нормальны и в речи, и на письме: Moro num apartamento pequeno (Я живу в маленькой квартире), Trabalho numa escola (Я работаю в школе). В Бразилии на письме обычны em um и em uma. De тоже может сливаться с um и uma (dum, duma). В речи de um и dum звучат одинаково; на письме обычны de um и de uma: de um amigo (одного друга, от друга).",
+					"De сливается и с ele, ela, eles и elas: dele, dela, deles, delas. Это самый ясный способ сказать «его», «её», «их» и самый обычный в повседневной речи Португалии. Seu и sua тоже могут значить «его» или «её», как в O João vendeu a sua casa (Жуан продал свой дом), но это также притяжательное слово для você и o senhor / a senhora (ваш), поэтому o seu carro может быть двусмысленным, а o carro dele — нет. Dele и dela стоят после существительного и, как русские «его» и «её», указывают на владельца, а не на предмет: a casa dela (её дом), o carro dele (его машина). Обратите внимание на гласный: в dela и delas открытое e, /ˈdɛlɐ/, а в dele и deles — закрытое, /ˈdelɨ/. Артикль впереди по-прежнему согласуется с предметом: a casa dele (его дом).",
+					"Осторожно с похожими словами. No (em + o) — короткое безударное слово, /nu/, а não (не, нет) — носовое и ударное, /ˈnɐ̃w̃/. Они могут стоять рядом: Não moro no centro (Я живу не в центре). Точно так же do (de + o), /du/, не то же, что dou (я даю), /ˈdo/, а это глагол. Быстрая проверка: no и do стоят перед существительным, как в no centro и do Porto, а não стоит перед глаголом (não moro), а dou — сам глагол."
+				],
+				"examples": [
+					{
+						"id": "a1-contractions-de-em-1",
+						"text": "Sou do Porto.",
+						"translation": "Я из Порту.",
+						"focus": "do",
+						"distractors": [
+							"da",
+							"de o",
+							"no"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-de-em-2",
+						"text": "O livro está na mesa.",
+						"translation": "Книга на столе.",
+						"focus": "na",
+						"distractors": [
+							"no",
+							"em a",
+							"da"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-de-em-3",
+						"text": "Moro num apartamento pequeno.",
+						"translation": "Я живу в маленькой квартире.",
+						"focus": "num",
+						"distractors": [
+							"numa",
+							"no um",
+							"dum"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-de-em-4",
+						"text": "A casa dela é grande.",
+						"reading": "/ɐ ˈkazɐ ˈdɛlɐ ˈɛ ˈɡɾɐ̃dɨ/",
+						"translation": "Её дом большой.",
+						"focus": "dela",
+						"distractors": [
+							"de ela",
+							"da ela",
+							"nela"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-de-em-5",
+						"text": "As praias do Algarve são bonitas.",
+						"translation": "Пляжи Алгарве красивые.",
+						"focus": "do",
+						"distractors": [
+							"da",
+							"dos",
+							"de o"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-de-em-6",
+						"text": "Os livros estão nas malas.",
+						"translation": "Книги в чемоданах.",
+						"focus": "nas",
+						"distractors": [
+							"nos",
+							"na",
+							"em as"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-de-em-7",
+						"text": "Não moro no centro.",
+						"reading": "/ˈnɐ̃w̃ ˈmɔɾu nu ˈsẽtɾu/",
+						"translation": "Я живу не в центре.",
+						"focus": "no",
+						"distractors": [
+							"não",
+							"na",
+							"em o"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "a и por с артиклем: ao, à, pelo",
+			"lesson": {
+				"id": "a1-contractions-a-por",
+				"level": "a1",
+				"title": "A и por с артиклем: ao, à, aos, às, pelo, pela",
+				"summary": "Предлог a (в, на, к) сливается с артиклем в ao, à, aos, às, а por (через, по, за) превращается в pelo, pela, pelos, pelas. Они нужны, чтобы сказать, куда вы идёте, назвать время и поблагодарить.",
+				"pattern": [
+					"a + o, a, os, as = ao, à, aos, às",
+					"por + o, a, os, as = pelo, pela, pelos, pelas",
+					"Vou ao café. Vou à praia. A aula é às nove. Passo pelo parque."
+				],
+				"body": [
+					"Предлог a (в, на, к) сливается с определённым артиклем, как de и em: a + o = ao, a + a = à, a + os = aos, a + as = às. Это обязательно: никогда не a o или a a. Vou ao café (Я иду в кафе), Vou à praia (Я иду на пляж), Amanhã telefono aos pais da Rita (Завтра я позвоню родителям Риты). Заметьте: для направления, на вопрос «куда?», португальский берёт a (или para), а не em; em отвечает на вопрос «где?». Знак гравис над à и às показывает две вещи: два a слились в одно, и гласный открытый, /a/, как ударное а в слове «мама». Простой артикль a и простой предлог a звучат как короткое закрытое /ɐ/, близкое к безударному о в слове «вода». Поэтому à praia звучит иначе, чем a praia (пляж). Às нужно и для времени: A aula começa às nove (Урок начинается в девять). Час, полдень и полночь — в единственном числе: à uma (в час), ao meio-dia (в полдень), à meia-noite (в полночь).",
+					"Por (через, по, мимо, за) тоже сливается с артиклем, но меняет форму: por + o = pelo, por + a = pela, por + os = pelos, por + as = pelas. Никогда не por o или por a. Его употребляют, когда проходят через место или мимо него, Passamos pelo parque (Мы идём через парк или мимо парка), и в благодарности: Obrigado pela ajuda (Спасибо за помощь). Женщина говорит Obrigada.",
+					"Чаще всего путаются с городами. У большинства городов артикля нет, поэтому a не с чем сливаться, и говорят просто a, с закрытым /ɐ/: Amanhã vou a Lisboa (Завтра я еду в Лиссабон). Ao или à получают только места с артиклем: Vou ao Porto, Vou ao Algarve, Vou à praia. Спросите себя, стоит ли обычно перед этим местом o или a: o café, a praia, o Porto — да; Lisboa, Faro, Braga — нет. Со странами так же: Vou à Alemanha, Vou ao Brasil, но Vou a Portugal, Vou a Inglaterra. À Lisboa неправильно. В Бразилии можно услышать vou na praia; в Португалии говорят vou à praia. Вы услышите и para, особенно о более долгом пребывании: vou para Lisboa (я еду в Лиссабон, чтобы там остаться). Casa в значении «дом, домой» идёт без артикля: vou para casa (я иду домой), estou em casa (я дома). В Португалии так часто бывает и с именем человека: vou a casa da Ana (я иду к Ане домой), хотя можно услышать и à casa da Ana."
+				],
+				"examples": [
+					{
+						"id": "a1-contractions-a-por-1",
+						"text": "Vou ao café.",
+						"translation": "Я иду в кафе.",
+						"focus": "ao",
+						"distractors": [
+							"à",
+							"a o",
+							"aos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-a-por-2",
+						"text": "Vou à praia amanhã.",
+						"reading": "/ˈvo a ˈpɾajɐ ɐmɐˈɲɐ̃/",
+						"translation": "Завтра я иду на пляж.",
+						"focus": "à praia",
+						"distractors": [
+							"a praia",
+							"ao praia",
+							"às praia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-a-por-3",
+						"text": "A aula começa às nove.",
+						"translation": "Урок начинается в девять.",
+						"focus": "às",
+						"distractors": [
+							"as",
+							"à",
+							"aos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-a-por-4",
+						"text": "Amanhã telefono aos pais da Rita.",
+						"translation": "Завтра я позвоню родителям Риты.",
+						"focus": "aos",
+						"distractors": [
+							"às",
+							"ao",
+							"a os"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-a-por-5",
+						"text": "Passamos pelo parque.",
+						"translation": "Мы идём через парк (или мимо парка).",
+						"focus": "pelo",
+						"distractors": [
+							"pela",
+							"por o",
+							"pelos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-a-por-6",
+						"text": "Obrigado pela ajuda.",
+						"translation": "Спасибо за помощь.",
+						"focus": "pela",
+						"distractors": [
+							"pelo",
+							"por a",
+							"para a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-a-por-7",
+						"text": "Amanhã vou a Lisboa.",
+						"reading": "/ɐmɐˈɲɐ̃ ˈvo ɐ liʒˈboɐ/",
+						"translation": "Завтра я еду в Лиссабон.",
+						"focus": "a Lisboa",
+						"distractors": [
+							"à Lisboa",
+							"ao Lisboa"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

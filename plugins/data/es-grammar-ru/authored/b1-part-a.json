@@ -1,0 +1,2134 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Рассказ о прошлом: perfecto, indefinido, imperfecto",
+			"lesson": {
+				"id": "b1-past-narration",
+				"level": "b1",
+				"title": "Рассказ о прошлом: perfecto, indefinido и imperfecto вместе",
+				"summary": "В живой речи все три прошедших времени идут вперемешку: perfecto — для сегодняшнего дня и этой недели, indefinido — для событий в законченный период, imperfecto — для фона и привычек вокруг них.",
+				"pattern": [
+					"hoy, esta semana, este fin de semana → he ido / ayer, el año pasado, en 2019 → fui",
+					"событие: fui, llegamos, empezó / фон: hacía calor, había mucha gente, estaba cerrado",
+					"estuve estudiando toda la tarde (законченный отрезок) / estaba estudiando cuando... (в процессе)"
+				],
+				"body": [
+					"Каждое из трёх прошедших времён вы уже знаете по отдельности; теперь соединим их, потому что в настоящем разговоре звучат все три. Este fin de semana he ido a Toledo. — ¿Sí? Yo fui el año pasado con mis padres y hacía un calor horrible. У каждого глагола своя задача. He ido: este fin de semana для говорящего в Испании — период, который ещё относится к «сейчас», поэтому perfecto, как с hoy и esta semana. Fui: el año pasado уже закончился, поэтому событие передаёт indefinido. Hacía: жара — не событие, а обстановка вокруг него, и её описывает imperfecto. Для каждого глагола задавайте себе два вопроса: период ещё открыт (perfecto) или закрыт (indefinido)? Я рассказываю, что произошло (indefinido или perfecto), или описываю, как всё было (imperfecto)?",
+					"Испанцы часто начинают с новости в perfecto, а как только привязывают рассказ к законченному моменту, переходят на indefinido и imperfecto: ¿Sabes qué? Me han ofrecido el trabajo. Me llamaron el viernes: yo estaba en el supermercado y casi no lo oí. Новость (me han ofrecido) важна сейчас; история (me llamaron, estaba, oí) относится к пятнице. Поступайте так же: первая фраза несёт новость, а слово времени переводит вас в рассказ.",
+					"Та же граница проходит и в сочетании estar + герундий. Estuve haciendo представляет занятие на протяжении законченного отрезка времени, часто с указанием того, сколько оно длилось: Ayer estuve estudiando toda la tarde (вчера я занимался всю вторую половину дня). Estaba haciendo показывает занятие в процессе, когда случилось что-то другое: Estaba estudiando cuando me llamaste. Для сегодняшнего дня в Испании употребляется perfecto: Esta mañana he estado limpiando la casa. Обратите внимание: по-русски в обоих случаях стоит несовершенный вид (весь день занимался; занимался, когда ты позвонил), так что русский вид здесь не подсказка.",
+					"Типичная ошибка — выбрать одно время для всего текста. В русском языке одно прошедшее время, и русскоязычные учащиеся часто ставят indefinido везде, в том числе с hoy и esta semana: Hoy fui al médico звучит по-латиноамерикански, по-канарски или как на северо-западе Испании (Галисия, Астурия, Леон), но не как в Мадриде. Не переносите и русский вид напрямую: несовершенный вид не всегда означает imperfecto (ayer estuve estudiando toda la tarde), а совершенный не всегда означает indefinido (сегодня я сходил к врачу — hoy he ido al médico). Обратная крайность тоже ошибка: всю историю в perfecto не рассказывают, и El año pasado he ido a Toledo в Испании неправильно. Pluscuamperfecto, прошедшее до прошедшего, — тема следующего урока."
+				],
+				"examples": [
+					{
+						"id": "b1-past-narration-1",
+						"text": "Este fin de semana he ido a Toledo con unos amigos.",
+						"translation": "В эти выходные я съездил в Толедо с друзьями.",
+						"focus": "Este fin de semana",
+						"distractors": [
+							"El año pasado",
+							"Hace un mes",
+							"En 2019"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-narration-2",
+						"text": "El año pasado fui con mis padres y hacía un calor horrible.",
+						"translation": "В прошлом году я ездил туда с родителями, и была ужасная жара.",
+						"focus": "fui",
+						"distractors": [
+							"he ido",
+							"voy",
+							"iré"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-narration-3",
+						"text": "Cuando llegamos al museo, estaba cerrado.",
+						"translation": "Когда мы пришли в музей, он был закрыт.",
+						"focus": "estaba",
+						"distractors": [
+							"estuvo",
+							"ha estado",
+							"esté"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-narration-4",
+						"text": "Ayer estuve estudiando toda la tarde.",
+						"translation": "Вчера я занимался всю вторую половину дня.",
+						"focus": "estuve estudiando",
+						"distractors": [
+							"he estado estudiando",
+							"estoy estudiando",
+							"estuve estudiar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-narration-5",
+						"text": "Estaba duchándome cuando sonó el móvil.",
+						"translation": "Я был в душе, когда зазвонил мобильный.",
+						"focus": "Estaba duchándome",
+						"distractors": [
+							"Estuve duchándome",
+							"He estado duchándome",
+							"Estoy duchándome"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-narration-6",
+						"text": "Esta mañana he estado limpiando la casa.",
+						"translation": "Сегодня утром я занимался уборкой дома.",
+						"focus": "Esta mañana",
+						"distractors": [
+							"Ayer por la mañana",
+							"El lunes pasado",
+							"Hace dos semanas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-narration-7",
+						"text": "¿Sabes qué? Me han ofrecido el trabajo.",
+						"translation": "Знаешь что? Мне предложили эту работу.",
+						"focus": "han ofrecido",
+						"distractors": [
+							"han ofrecer",
+							"han ofrecida",
+							"hemos ofrecido"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-narration-8",
+						"text": "Me llamaron el viernes, cuando estaba en el supermercado.",
+						"translation": "Мне позвонили в пятницу, когда я был в супермаркете.",
+						"focus": "llamaron",
+						"distractors": [
+							"han llamado",
+							"llamarán",
+							"llamen"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Pluscuamperfecto: прошедшее до прошедшего",
+			"lesson": {
+				"id": "b1-pluscuamperfecto",
+				"level": "b1",
+				"title": "Pluscuamperfecto: había hecho",
+				"summary": "Pluscuamperfecto (había + причастие) переносит вас от момента в прошлом к тому, что уже произошло до него: Cuando llegué, la película ya había empezado.",
+				"pattern": [
+					"había, habías, había, habíamos, habíais, habían + причастие",
+					"Cuando llegué al cine, la película ya había empezado.",
+					"No fui porque había quedado con Ana. / Nunca antes había visto el mar."
+				],
+				"body": [
+					"Pluscuamperfecto образуется из haber в imperfecto и причастия, уже знакомого вам по perfecto: había, habías, había, habíamos, habíais, habían + hablado, comido, visto, hecho. Оно переносит от момента в прошлом к тому, что к этому моменту уже закончилось: Cuando llegué al cine, la película ya había empezado (когда я пришёл в кино, фильм уже начался). Сначала начался фильм, потом пришёл я. Если сказать ya empezó, оба события встают рядом, и их порядок теряется.",
+					"Оно естественно сочетается с ya (уже), todavía no (ещё не), nunca и nunca antes (никогда раньше): Nunca antes habíamos visto el mar, Todavía no habían cenado. Это ещё и время объяснений, когда вы называете причину прошлого события: No fui a la cena porque había quedado con Ana (я не пошёл на ужин, потому что договорился встретиться с Аной). Если вы просто рассказываете о событиях в том порядке, в каком они происходили, хватает indefinido: Llegué, cené y me acosté. Pluscuamperfecto нужен только тогда, когда вы делаете шаг назад во времени.",
+					"Haber и причастие обычно стоят рядом. Местоимения-дополнения и возвратные местоимения ставятся перед había и никогда между частями: Me había prestado el libro, Se había ido. Ya, todavía, nunca и antes обычно стоят перед había или после причастия: Ya habías estado en Sevilla или Habías estado ya en Sevilla. Ya между двумя частями (habías ya estado) встречается в письменной речи, но в разговоре звучит книжно; nunca в этом месте (había nunca visto) — ошибка. Причастие не изменяется: la película había empezado, а не empezada.",
+					"В русском языке отдельного предпрошедшего времени нет: предшествование выражают совершенный вид и слово «уже» (когда я пришёл, фильм уже начался). Поэтому русскоязычные учащиеся склонны обходиться indefinido (cuando llegué, la película ya empezó); по-испански это явная ошибка, если важен порядок событий. Следите и за порядком слов: русская свобода (я никогда раньше не видел, ещё не поужинали) на испанский не переносится, haber и причастие не разделяются: había nunca visto и había todavía no cenado неправильны. Pluscuamperfecto в косвенной речи появится позже на этом уровне."
+				],
+				"examples": [
+					{
+						"id": "b1-pluscuamperfecto-1",
+						"text": "Cuando llegué al cine, la película ya había empezado.",
+						"translation": "Когда я пришёл в кино, фильм уже начался.",
+						"focus": "había empezado",
+						"distractors": [
+							"ha empezado",
+							"había empezada",
+							"habió empezado"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pluscuamperfecto-2",
+						"text": "No fui a la cena porque había quedado con Ana.",
+						"translation": "Я не пошёл на ужин, потому что договорился встретиться с Аной.",
+						"focus": "había quedado",
+						"distractors": [
+							"he quedado",
+							"había quedada",
+							"hube quedado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pluscuamperfecto-3",
+						"text": "Nunca antes habíamos visto el mar.",
+						"translation": "Мы никогда раньше не видели моря.",
+						"focus": "habíamos",
+						"distractors": [
+							"habemos",
+							"habíanos",
+							"teníamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pluscuamperfecto-4",
+						"text": "Mis padres todavía no habían cenado cuando llegué.",
+						"translation": "Когда я пришёл, мои родители ещё не поужинали.",
+						"focus": "habían cenado",
+						"distractors": [
+							"han cenado",
+							"habían cenados",
+							"habéis cenado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pluscuamperfecto-5",
+						"text": "¿Ya habías estado en Sevilla antes del viaje?",
+						"translation": "Ты уже бывал в Севилье до этой поездки?",
+						"focus": "Ya habías estado",
+						"distractors": [
+							"Ya habiste estado",
+							"Ya habías estada",
+							"Ya hubiste estado"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pluscuamperfecto-6",
+						"text": "Le devolví el libro que me había prestado.",
+						"translation": "Я вернул ему книгу, которую он мне одолжил.",
+						"focus": "me había prestado",
+						"distractors": [
+							"había me prestado",
+							"había prestádome",
+							"me había prestada"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pluscuamperfecto-7",
+						"text": "Estaba cansadísima porque había dormido muy mal.",
+						"translation": "Я ужасно устала, потому что очень плохо спала.",
+						"focus": "había dormido",
+						"distractors": [
+							"ha dormido",
+							"había dormida",
+							"había durmido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Llevar, seguir и ir + герундий",
+			"lesson": {
+				"id": "b1-gerund-periphrases",
+				"level": "b1",
+				"title": "Llevar, seguir и ir + герундий",
+				"summary": "Llevar + срок + герундий говорит, как долго что-то продолжается (llevo tres años viviendo aquí), seguir + герундий — что оно всё ещё продолжается (sigo trabajando allí), ir + герундий — что оно понемногу развивается (voy entendiendo).",
+				"pattern": [
+					"llevar + срок + герундий: Llevo tres años viviendo en Madrid. / llevar + срок + sin + инфинитив",
+					"seguir + герундий: Sigo trabajando allí. / seguir sin + инфинитив: Sigo sin entenderlo.",
+					"ir + герундий: Poco a poco voy entendiendo."
+				],
+				"body": [
+					"Чтобы сказать, как долго что-то длится до настоящего момента, испанский использует llevar в настоящем времени + срок + герундий: Llevo tres años viviendo en Madrid (я живу в Мадриде уже три года), Llevamos una hora esperándote (мы ждём тебя уже час). Срок может стоять и после герундия: Llevo viviendo tres años en Madrid. Местоимения присоединяются к концу герундия (esperándote) или ставятся перед llevar (te llevamos esperando una hora). Для состояния, а не действия, llevar работает и без герундия: Llevo tres años en Madrid. В рассказе о прошлом употребляйте llevaba: Cuando la conocí, llevaba cinco años trabajando en Londres. Знакомые вам другие способы тоже правильны: Vivo en Madrid desde hace tres años, Hace tres años que vivo en Madrid.",
+					"Если чего-то не происходит уже какое-то время, используйте llevar + срок + sin + инфинитив: Mi hermano lleva dos semanas sin fumar (мой брат не курит уже две недели). Seguir + герундий говорит, что что-то всё ещё продолжается: Sigo trabajando en la misma empresa (я всё ещё работаю в той же компании). Seguir sin + инфинитив — что что-то так и не произошло: ¿Seguís sin tener coche? Seguir — глагол с чередованием в корне (e на i): sigo, sigues, sigue, seguimos, seguís, siguen.",
+					"Ir + герундий описывает постепенное развитие, то, что происходит понемногу: Poco a poco voy entendiendo el subjuntivo, La ciudad va cambiando. По-русски тот же смысл передают слова «постепенно» и «понемногу». Обратите внимание: предлога a здесь нет — voy entendiendo, а не voy a entendiendo; это смешение с ir a + инфинитив, которым говорят о планах.",
+					"Русскоязычные учащиеся переводят «я живу здесь три года» дословно: vivo aquí tres años. Так по-испански не говорят: нужно llevo tres años viviendo aquí или vivo aquí desde hace tres años. Не годится и he estado viviendo aquí tres años: фраза грамматически правильна, но звучит как перевод и может намекать, что три года уже позади. Другая ловушка — «продолжаю работать»: по русскому образцу с инфинитивом получается sigo trabajar, но seguir требует герундия: sigo trabajando. И пользуйтесь llevar смелее: в Испании это самый естественный способ сказать, сколько времени что-то длится."
+				],
+				"examples": [
+					{
+						"id": "b1-gerund-periphrases-1",
+						"text": "Llevo tres años viviendo en Madrid.",
+						"translation": "Я живу в Мадриде уже три года.",
+						"focus": "viviendo",
+						"distractors": [
+							"vivir",
+							"vivido",
+							"vivo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-2",
+						"text": "Llevamos una hora esperándote.",
+						"translation": "Мы ждём тебя уже час.",
+						"focus": "esperándote",
+						"distractors": [
+							"esperarte",
+							"esperadote",
+							"esperando a te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-3",
+						"text": "Mi hermano lleva dos semanas sin fumar.",
+						"translation": "Мой брат не курит уже две недели.",
+						"focus": "sin fumar",
+						"distractors": [
+							"no fumando",
+							"sin fumando",
+							"sin fumado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-4",
+						"text": "Sigo trabajando en la misma empresa.",
+						"translation": "Я всё ещё работаю в той же компании.",
+						"focus": "Sigo trabajando",
+						"distractors": [
+							"Sigo a trabajar",
+							"Sigo trabajar",
+							"Sigo de trabajar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-5",
+						"text": "¿Seguís sin tener coche?",
+						"translation": "У вас всё ещё нет машины?",
+						"focus": "Seguís",
+						"distractors": [
+							"Siguéis",
+							"Seguéis",
+							"Siguís"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-6",
+						"text": "Poco a poco voy entendiendo el subjuntivo.",
+						"translation": "Понемногу я начинаю разбираться в сослагательном наклонении.",
+						"focus": "voy entendiendo",
+						"distractors": [
+							"voy a entendiendo",
+							"voy entender",
+							"voy entendido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-7",
+						"text": "Cuando la conocí, llevaba cinco años trabajando en Londres.",
+						"translation": "Когда я с ней познакомился, я уже пять лет работал в Лондоне.",
+						"focus": "llevaba",
+						"distractors": [
+							"llevo",
+							"llevé",
+							"ha llevado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Будущее время для предположений",
+			"lesson": {
+				"id": "b1-future-probability",
+				"level": "b1",
+				"title": "Estará en el atasco: будущее время для догадок",
+				"summary": "Испанский употребляет будущее время для догадок о настоящем (estará en un atasco — наверное, он в пробке), а futuro perfecto (habré + причастие) — для догадок о только что случившемся и для того, что будет закончено к моменту в будущем.",
+				"pattern": [
+					"догадка о настоящем: Estará en un atasco. Tendrá unos cuarenta años.",
+					"habré, habrás, habrá, habremos, habréis, habrán + причастие",
+					"догадка о сегодняшнем: Habrá salido ya. / закончится к сроку: Para junio habré terminado."
+				],
+				"body": [
+					"Вы знаете будущее время как время того, что произойдёт. У него есть вторая, очень частая задача — догадки о настоящем. Juan no ha llegado todavía. Estará en un atasco означает «наверное, он стоит в пробке»; о будущем здесь речи нет. Точно так же: ¿Cuántos años tiene? — Tendrá unos cuarenta (ему, должно быть, лет сорок). ¿Qué hora es? — Serán las cinco (сейчас, наверное, около пяти). В вопросах оно значит «интересно…»: ¿Dónde estará mi móvil? (куда же делся мой телефон?). Если вы уверены, употребляйте настоящее время: Está en un atasco.",
+					"Futuro perfecto — это haber в будущем времени + причастие: habré, habrás, habrá, habremos, habréis, habrán + salido, hecho, visto. Оно выражает догадку о том, что только что произошло, и в Испании это естественная догадка о сегодняшнем дне, потому что оно соответствует perfecto: Ha llegado ya (уверенно) превращается в Habrá llegado ya (наверное). No contesta al móvil. Se habrá quedado sin batería (наверное, у неё сел телефон). ¿Quién habrá llamado a estas horas? (кто бы это мог звонить в такое время?)",
+					"У него есть и прямое значение: действие, которое будет закончено до определённого момента в будущем. Para junio habré terminado la tesis (к июню я закончу диссертацию). Para + срок (para junio, para el lunes) — его типичный спутник. По-русски здесь хватает будущего времени совершенного вида с предлогом «к» (к июню закончу), а в испанском для этого значения есть отдельная форма.",
+					"По-русски догадку выражают словами «наверное», «должно быть», «видимо», поэтому русскоязычные учащиеся говорят probablemente + настоящее время (probablemente está en casa). Это правильно, но испанец скажет estará en casa. Не принимайте estará здесь за будущее в прямом смысле. Пробуйте будущее время каждый раз, когда по-русски сказали бы «наверное» или «должно быть». Догадки о прошлом с помощью condicional (serían las tres) появятся через два урока."
+				],
+				"examples": [
+					{
+						"id": "b1-future-probability-1",
+						"text": "Juan no ha llegado todavía. Estará en un atasco.",
+						"translation": "Хуан ещё не пришёл. Наверное, стоит в пробке.",
+						"focus": "Estará",
+						"distractors": [
+							"Estaría",
+							"Estuvo",
+							"Esté"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-probability-2",
+						"text": "No sé cuántos años tiene; tendrá unos cuarenta.",
+						"translation": "Не знаю, сколько ему лет; наверное, около сорока.",
+						"focus": "tendrá",
+						"distractors": [
+							"tenerá",
+							"tenía",
+							"tenga"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-probability-3",
+						"text": "Son las diez. Habrá salido ya del trabajo.",
+						"translation": "Уже десять часов. Она, должно быть, уже ушла с работы.",
+						"focus": "Habrá salido",
+						"distractors": [
+							"Haberá salido",
+							"Habrá salida",
+							"Habrá saliendo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-probability-4",
+						"text": "No contesta al móvil. Se habrá quedado sin batería.",
+						"translation": "Она не отвечает по мобильному. Наверное, у неё сел телефон.",
+						"focus": "habrá quedado",
+						"distractors": [
+							"habrá quedada",
+							"haya quedado",
+							"habrá quedando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-probability-5",
+						"text": "Para junio habré terminado la tesis.",
+						"translation": "К июню я закончу диссертацию.",
+						"focus": "habré terminado",
+						"distractors": [
+							"he terminado",
+							"habré terminando",
+							"haya terminado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-probability-6",
+						"text": "¿Quién habrá llamado a estas horas?",
+						"translation": "Кто бы это мог звонить в такой час?",
+						"focus": "habrá llamado",
+						"distractors": [
+							"habrá llamada",
+							"ha llamará",
+							"habrán llamado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-probability-7",
+						"text": "—¿Qué hora es? —No sé, serán las cinco.",
+						"translation": "— Который час? — Не знаю, наверное, около пяти.",
+						"focus": "serán",
+						"distractors": [
+							"serían",
+							"estarán",
+							"será"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Ser и estar: пассив, результат, события",
+			"lesson": {
+				"id": "b1-ser-estar-advanced",
+				"level": "b1",
+				"title": "Ser и estar: пассив, результат и события",
+				"summary": "Ser + причастие образует книжный пассив (el puente fue construido en 1880), estar + причастие — состояние как результат (está terminado); место и время события — с ser (el concierto es en el Teatro Real), а estar de описывает временную работу и состояние.",
+				"pattern": [
+					"ser + причастие = пассив (действие): El puente fue construido en 1880.",
+					"estar + причастие = результат (состояние): El puente ya está terminado.",
+					"событие + ser + место/время: La fiesta es en mi casa. / estar de vacaciones, de camarero, de mal humor"
+				],
+				"body": [
+					"Ser + причастие образует страдательный залог, который показывает действие с точки зрения того, на кого оно направлено: El puente fue construido en 1880 (мост был построен в 1880 году). Причастие согласуется как прилагательное (la catedral fue construida), а исполнитель, если он назван, вводится предлогом por: fue diseñado por un ingeniero francés. Это очень похоже на русское «был построен», «спроектирован французским инженером», и на это сходство можно опереться. Но такой пассив принадлежит книжной и письменной речи: новостям, истории, путеводителям. В разговоре испанцы предпочитают действительную конструкцию (construyeron el puente en 1880, как русское «мост построили в 1880 году») или se (el puente se construyó en 1880).",
+					"Estar + причастие описывает состояние, которое стало результатом действия: El puente ya está terminado (мост уже достроен), La tienda está cerrada, Los deberes están hechos. Сравните: La puerta fue abierta por el portero (действие, книжный стиль) и La puerta está abierta (состояние, обычная речь). По-русски в прошедшем времени и действие, и состояние передаются через «был/была» с причастием (дверь была открыта), поэтому спрашивайте себя, что вы имеете в виду — действие или результат.",
+					"Вы знаете, что estar указывает, где находятся люди и предметы. С событиями всё иначе: чтобы сказать, где и когда событие проходит, испанский употребляет ser. El concierto es en el Teatro Real, La reunión es a las diez, ¿Dónde es la fiesta? Но ¿Dónde está el Teatro Real?, потому что театр — здание, а не событие.",
+					"Estar de + существительное описывает временную работу или положение: Este verano mi primo está de camarero en Ibiza (этим летом он работает официантом), Estamos de vacaciones, Hoy mi jefe está de mal humor. Сравните es camarero — его настоящая профессия. Русскоязычные учащиеся, привыкшие к русскому пассиву «был + причастие», нередко злоупотребляют пассивом с ser (fue decidido, es hablado) там, где испанский говорит se decidió или se habla. Пассив с se ещё встретится позже на этом уровне."
+				],
+				"examples": [
+					{
+						"id": "b1-ser-estar-advanced-1",
+						"text": "El puente fue construido en 1880.",
+						"translation": "Мост был построен в 1880 году.",
+						"focus": "fue construido",
+						"distractors": [
+							"estaba construyendo",
+							"fue construida",
+							"era construyendo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-advanced-2",
+						"text": "Ahora el puente ya está terminado.",
+						"translation": "Теперь мост уже достроен.",
+						"focus": "está",
+						"distractors": [
+							"es",
+							"hay",
+							"estuvo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-advanced-3",
+						"text": "El concierto es en el Teatro Real.",
+						"translation": "Концерт проходит в Teatro Real.",
+						"focus": "es",
+						"distractors": [
+							"está",
+							"hay",
+							"estará"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-advanced-4",
+						"text": "¿Dónde es la boda de Marta?",
+						"translation": "Где будет свадьба Марты?",
+						"focus": "es",
+						"distractors": [
+							"está",
+							"hay",
+							"esté"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-advanced-5",
+						"text": "Este verano mi primo está de camarero en Ibiza.",
+						"translation": "Этим летом мой двоюродный брат работает официантом на Ибице.",
+						"focus": "está de camarero",
+						"distractors": [
+							"es de camarero",
+							"está camarero",
+							"es en camarero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-advanced-6",
+						"text": "Estamos de vacaciones hasta el lunes.",
+						"translation": "Мы в отпуске до понедельника.",
+						"focus": "Estamos de vacaciones",
+						"distractors": [
+							"Somos de vacaciones",
+							"Estamos en vacación",
+							"Estamos vacaciones"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-advanced-7",
+						"text": "Hoy mi jefe está de mal humor.",
+						"translation": "Сегодня мой начальник не в духе.",
+						"focus": "está",
+						"distractors": [
+							"es",
+							"tiene",
+							"hay"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Condicional: гипотезы и догадки",
+			"lesson": {
+				"id": "b1-conditional",
+				"level": "b1",
+				"title": "Condicional: гипотезы, догадки и будущее в прошедшем",
+				"summary": "Condicional говорит о том, что произошло бы (en tu lugar, no lo haría), выражает догадку о прошлом (serían las tres) и передаёт будущее с точки зрения прошлого (dijo que vendría). Habría hecho — это condicional perfecto.",
+				"pattern": [
+					"-ía, -ías, -ía, -íamos, -íais, -ían к инфинитиву (или к основе будущего): hablaría, haríais",
+					"гипотеза: En tu lugar, no lo haría. / догадка о прошлом: Serían las tres.",
+					"будущее в прошедшем: Dijo que vendría. / habría + причастие: Habría preferido quedarme."
+				],
+				"body": [
+					"Вы уже пользуетесь condicional для вежливых просьб (¿Podrías...?) и советов (deberías). Его окончания -ía, -ías, -ía, -íamos, -íais, -ían присоединяются к целому инфинитиву (hablaría, comeríais), а неправильные глаголы берут основу будущего времени: tendría, vendría, saldría, pondría, podría, sabría, querría, habría, haría, diría. Обратите внимание на форму vosotros: haríais, tendríais, со знаком ударения над í.",
+					"Главная его задача — гипотезы, то есть то, что произошло бы в нереальной ситуации: Yo, en tu lugar, no lo haría (на твоём месте я бы этого не делал); Con más dinero, viajaríamos por todo el mundo; ¿Qué haríais vosotros en mi situación? Здесь он соответствует русскому «бы» с прошедшим временем, и на это сходство можно опереться. Как будущее время выражает догадку о настоящем, так condicional выражает догадку о прошлом: Serían las tres cuando llegó (было, наверное, около трёх, когда он пришёл) в отличие от Eran las tres (я знаю точно). И наконец, это будущее с точки зрения прошлого: Me dijo que vendría a la fiesta (он сказал, что придёт на праздник). Здесь русский идёт другим путём: в косвенной речи остаётся будущее время (сказал, что придёт), а испанский в рассказе о прошлом обычно ставит condicional: vendría.",
+					"Condicional perfecto, habría + причастие, говорит о том, что произошло бы в прошлом; пока достаточно его узнавать: Habría preferido quedarme en casa (я бы предпочёл остаться дома). Учтите: русское «бы» одно на все случаи (сделал бы — и сейчас, и тогда), а испанский различает haría и habría hecho.",
+					"Не путайте condicional с рассказом о привычках в прошлом. По-русски их передаёт прошедшее время несовершенного вида (в детстве мы каждое лето ездили в деревню), и испанский делает то же самое с помощью imperfecto: iba, а не iría. Условные предложения с si (si tuviera dinero, viajaría) появятся после imperfecto de subjuntivo."
+				],
+				"examples": [
+					{
+						"id": "b1-conditional-1",
+						"text": "Yo, en tu lugar, no lo haría.",
+						"translation": "На твоём месте я бы этого не делал.",
+						"focus": "haría",
+						"distractors": [
+							"hacería",
+							"haré",
+							"haga"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-2",
+						"text": "Con más dinero, viajaríamos por todo el mundo, pero no lo tenemos.",
+						"translation": "Будь у нас больше денег, мы бы путешествовали по всему миру, но их у нас нет.",
+						"focus": "viajaríamos",
+						"distractors": [
+							"viajaremos",
+							"viajaríamo",
+							"viajeríamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-3",
+						"text": "Serían las tres cuando llegó a casa.",
+						"translation": "Было, наверное, около трёх, когда он пришёл домой.",
+						"focus": "Serían",
+						"distractors": [
+							"Serán",
+							"Estarían",
+							"Sería"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-4",
+						"text": "Me dijo que vendría a la fiesta.",
+						"translation": "Он сказал мне, что придёт на вечеринку.",
+						"focus": "vendría",
+						"distractors": [
+							"venería",
+							"vinería",
+							"vendriá"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-5",
+						"text": "¿Qué haríais vosotros en mi situación?",
+						"reading": "/ke aˈɾiajs βoˈsotɾos en mi sitwaˈθjon/",
+						"translation": "А вы что бы сделали на моём месте?",
+						"focus": "haríais",
+						"distractors": [
+							"hacerías",
+							"harías",
+							"haríamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-6",
+						"text": "De pequeño, todos los veranos iba al pueblo de mis abuelos.",
+						"translation": "В детстве я каждое лето ездил в деревню к бабушке с дедушкой.",
+						"focus": "iba",
+						"distractors": [
+							"iría",
+							"voy",
+							"iré"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-7",
+						"text": "Habría preferido quedarme en casa.",
+						"translation": "Я бы предпочёл остаться дома.",
+						"focus": "Habría preferido",
+						"distractors": [
+							"Haría preferido",
+							"Habría preferida",
+							"Habría preferir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Относительные слова с предлогами: en el que",
+			"lesson": {
+				"id": "b1-relatives-extended",
+				"level": "b1",
+				"title": "Относительные слова с предлогами: en el que, con quien",
+				"summary": "После предлога испанский употребляет el que, la que, los que, las que (la empresa en la que trabajo) или quien для людей (la persona con quien hablé). Предлог всегда стоит впереди и никогда не переходит в конец.",
+				"pattern": [
+					"предлог + el/la/los/las + que: la empresa en la que trabajo, el chico con el que sale",
+					"люди: con quien, de quienes / без существительного: los que vinieron, la que está allí",
+					"lo que или lo cual — о целой мысли: Llegó tarde, lo cual me molestó."
+				],
+				"body": [
+					"Вы знаете que, donde и lo que. Когда в придаточном нужен предлог, испанский ставит сначала предлог, затем артикль, затем que: la empresa en la que trabajo (компания, в которой я работаю), el chico con el que sale mi hermana (парень, с которым встречается моя сестра), los amigos de los que te hablé (друзья, о которых я тебе рассказывал). Здесь испанский устроен как русский: предлог стоит перед «который», и на это можно опереться. Артикль согласуется с существительным, к которому относится: el chico → el que, la empresa → la que, los amigos → los que. С en артикль можно опустить (la empresa en que trabajo) или для мест употребить donde (la empresa donde trabajo).",
+					"Для людей после предлога вместо el que можно сказать quien (во множественном числе quienes), это чуть более книжный стиль: la persona con quien hablé, los vecinos de quienes te hablé. Quien никогда не принимает артикль и не стоит сразу после существительного в придаточном без запятых: говорите el chico que vino, а не el chico quien vino (после запятой, в книжной речи, это возможно: Mi hermano, quien vive en Bilbao, viene mañana). Русское «кто» здесь не образец: и по-русски говорят «парень, который пришёл».",
+					"El que, la que, los que, las que работают и без существительного, в значении «тот, кто» или «тот, который»: Los que vinieron ayer eran compañeros de Luis, La que está allí es mi jefa, Me gusta más el que compraste ayer. Lo que относится к мысли, а не к существительному: No entiendo lo que dices. После запятой, чтобы сослаться на всё предложение целиком, правильны и lo que, и lo cual; lo cual более книжное: Llegó tarde, lo cual me molestó mucho. Это русское «что» во фразе «он опоздал, что меня очень разозлило».",
+					"Главная ловушка для русскоязычных — род. Артикль выбирается по роду испанского существительного, а не его русского перевода: la ciudad en la que vivo (город мужского рода, а ciudad — женского), el problema del que te hablé (проблема женского рода, а problema — мужского). Не говорите la ciudad en el que vivo. И не теряйте предлог: la empresa que trabajo неправильно, нужно la empresa en la que trabajo; ставить его в конец придаточного тоже нельзя. Subjuntivo в относительных придаточных (busco un piso que tenga terraza) появится после уроков о subjuntivo."
+				],
+				"examples": [
+					{
+						"id": "b1-relatives-extended-1",
+						"text": "La empresa en la que trabajo está en Alcobendas.",
+						"translation": "Компания, в которой я работаю, находится в Алькобендасе.",
+						"focus": "en la que",
+						"distractors": [
+							"que",
+							"la que",
+							"en el que"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-extended-2",
+						"text": "El chico con el que sale mi hermana es médico.",
+						"translation": "Парень, с которым встречается моя сестра, — врач.",
+						"focus": "con el que",
+						"distractors": [
+							"con la que",
+							"que",
+							"con lo que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-extended-3",
+						"text": "Estos son los amigos de los que te hablé.",
+						"translation": "Это те друзья, о которых я тебе рассказывал.",
+						"focus": "de los que",
+						"distractors": [
+							"que",
+							"de las que",
+							"de lo que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-extended-4",
+						"text": "La persona con quien hablé no sabía nada.",
+						"translation": "Человек, с которым я разговаривал, ничего не знал.",
+						"focus": "quien",
+						"distractors": [
+							"el que",
+							"quienes",
+							"cual"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-extended-5",
+						"text": "Los que vinieron ayer eran compañeros de Luis.",
+						"translation": "Те, кто пришёл вчера, были коллегами Луиса.",
+						"focus": "Los que",
+						"distractors": [
+							"Los cuales",
+							"Lo que",
+							"Que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-extended-6",
+						"text": "Llegó tarde, lo cual me molestó mucho.",
+						"translation": "Он опоздал, что меня очень разозлило.",
+						"focus": "lo cual",
+						"distractors": [
+							"el cual",
+							"que",
+							"cual"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-extended-7",
+						"text": "La que está allí es mi jefa.",
+						"translation": "Вон та женщина — моя начальница.",
+						"focus": "La que",
+						"distractors": [
+							"Lo que",
+							"La cual",
+							"Que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Presente de subjuntivo: формы",
+			"lesson": {
+				"id": "b1-subjunctive-forms",
+				"level": "b1",
+				"title": "Presente de subjuntivo: формы",
+				"summary": "В presente de subjuntivo гласная окончания меняется (hable, coma, viva), неправильные глаголы строятся от формы yo (tenga, haga, diga), а у шести глаголов свои формы: sea, vaya, esté, dé, sepa, haya. Вы уже пользуетесь ими в повелительном наклонении на usted и в отрицательном повелительном.",
+				"pattern": [
+					"-ar → -e: hable, hables, hable, hablemos, habléis, hablen / -er, -ir → -a: coma, viva, comáis",
+					"форма yo: tengo → tenga, hago → haga, conozco → conozca / ser → sea, ir → vaya, saber → sepa",
+					"чередование: quiera, pueda; -ir: pidamos, durmáis, sintáis / орфография: busque, llegue, empiece"
+				],
+				"body": [
+					"В испанском есть второй набор форм настоящего времени — сослагательное наклонение, subjuntivo. Оно употребляется после определённых глаголов и выражений; об этом пойдёт речь со следующего урока. Сначала выучите формы. Многие из них вы уже знаете: каждая форма повелительного наклонения на usted (hable, tenga, vaya) и каждая отрицательная форма повелительного наклонения (no hables, no comáis) — это presente de subjuntivo. Правило — «чужая» гласная: глаголы на -ar получают -e (hable, hables, hable, hablemos, habléis, hablen), а глаголы на -er и -ir получают -a (coma, comas, coma, comamos, comáis, coman; viva, vivas, viva, vivamos, viváis, vivan).",
+					"Неправильные глаголы берут за основу форму yo настоящего времени, отбрасывают -o и добавляют окончания: tengo → tenga, hago → haga, digo → diga, salgo → salga, pongo → ponga, conozco → conozca, veo → vea. Шесть глаголов этому правилу не подчиняются, их нужно выучить: ser → sea, ir → vaya, estar → esté, dar → dé, saber → sepa, haber → haya.",
+					"Глаголы с чередованием в корне сохраняют чередование настоящего времени в тех же формах, то есть во всех, кроме nosotros и vosotros: quiera, quieras, quiera, queramos, queráis, quieran; pueda, podamos. У глаголов на -ir меняются и формы nosotros и vosotros, с e на i и с o на u: pedir → pida, pidamos, pidáis; dormir → duerma, durmamos, durmáis; sentir → sienta, sintamos, sintáis. Орфографические изменения сохраняют звучание согласного: buscar → busque, llegar → llegue, empezar → empiece, coger → coja.",
+					"В русском языке у сослагательного наклонения нет собственных окончаний: его образуют прошедшее время и частица «бы» (пришёл бы), а в придаточных — союз «чтобы» (хочу, чтобы ты пришёл). Поэтому русскоязычным учащимся непривычно, что испанский выражает наклонение самой формой глагола, и они склонны пропускать эти формы и ставить везде изъявительное наклонение. Тренируйте формы на уже знакомом вам повелительном наклонении, а следующие уроки покажут, когда их употреблять."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-forms-1",
+						"text": "No habléis tan alto, que está durmiendo el niño.",
+						"translation": "Не говорите так громко, ребёнок спит.",
+						"focus": "habléis",
+						"distractors": [
+							"hablad",
+							"hablíais",
+							"hablaseis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-forms-2",
+						"text": "No comas tanto chocolate.",
+						"translation": "Не ешь столько шоколада.",
+						"focus": "comas",
+						"distractors": [
+							"comeas",
+							"comé",
+							"comis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-forms-3",
+						"text": "Tenga cuidado con el escalón, señora.",
+						"translation": "Осторожнее, здесь ступенька, сеньора.",
+						"focus": "Tenga",
+						"distractors": [
+							"Tened",
+							"Tena",
+							"Tenge"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-forms-4",
+						"text": "No le des más vueltas.",
+						"translation": "Хватит об этом думать.",
+						"focus": "des",
+						"distractors": [
+							"dés",
+							"dees",
+							"dad"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-forms-5",
+						"text": "No seáis tan pesados.",
+						"translation": "Не будьте такими занудами.",
+						"focus": "seáis",
+						"distractors": [
+							"sed",
+							"seas",
+							"seís"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-forms-6",
+						"text": "Vaya todo recto y gire a la izquierda.",
+						"translation": "Идите прямо и поверните налево.",
+						"focus": "Vaya",
+						"distractors": [
+							"Va",
+							"Vaye",
+							"Ida"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-forms-7",
+						"text": "No pidáis más vino, por favor.",
+						"translation": "Не заказывайте больше вина, пожалуйста.",
+						"focus": "pidáis",
+						"distractors": [
+							"pedáis",
+							"pidéis",
+							"pedid"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-forms-8",
+						"text": "No busques excusas.",
+						"reading": "/no ˈβuskes eksˈkusas/",
+						"translation": "Не ищи отговорок.",
+						"focus": "busques",
+						"distractors": [
+							"buskes",
+							"busces",
+							"buscues"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Subjuntivo: пожелания и ojalá",
+			"lesson": {
+				"id": "b1-subjunctive-wishes",
+				"level": "b1",
+				"title": "Subjuntivo в пожеланиях: quiero que vengas, ojalá",
+				"summary": "Когда вы хотите, надеетесь или предпочитаете, чтобы что-то сделал другой человек, нужно que + subjuntivo (quiero que vengas); о себе — инфинитив (quiero venir). Ojalá и устойчивые пожелания Испании (¡que aproveche!) тоже требуют subjuntivo.",
+				"pattern": [
+					"разные подлежащие: Quiero que vengas. / одно подлежащее: Quiero venir.",
+					"querer, esperar, preferir, desear + que + subjuntivo / Ojalá + subjuntivo",
+					"¡Que aproveche! ¡Que te mejores! ¡Que lo paséis bien! ¡Que tengas buen viaje!"
+				],
+				"body": [
+					"Первое употребление subjuntivo — пожелания, обращённые к другим людям. После querer, esperar (надеяться), preferir и desear, когда желает один человек, а действовать должен другой, испанский употребляет que + subjuntivo: Quiero que vengas a mi cumpleaños (я хочу, чтобы ты пришёл ко мне на день рождения), Mis padres prefieren que cenemos en casa, Esperamos que tengáis buen viaje. Если это один и тот же человек, нужен инфинитив без que: Quiero ir al concierto (я хочу пойти), Espero aprobar. Правило простое: одно подлежащее — инфинитив, два подлежащих — que + subjuntivo.",
+					"Ojalá, восходящее к арабскому выражению со значением «если пожелает Бог», выражает надежду и всегда требует subjuntivo: Ojalá haga buen tiempo el sábado (хоть бы в субботу была хорошая погода), Ojalá no llueva.",
+					"В Испании много устойчивых пожеланий, которые представляют собой просто que + subjuntivo без глагола желания: ¡Que aproveche! (приятного аппетита! — так говорят тем, кто ест), ¡Que te mejores! (выздоравливай!), ¡Que lo paséis bien! (хорошо вам провести время!), ¡Que tengas buen viaje! (счастливого пути!), ¡Que descanses! Учите их целиком: это повседневная испанская речь.",
+					"Здесь русский язык — хороший помощник: «хочу, чтобы ты пришёл» — два подлежащих и «чтобы», «хочу пойти» — одно подлежащее и инфинитив. Где по-русски «чтобы», там по-испански que + subjuntivo. Поэтому изъявительное наклонение после querer неправильно (quiero que vienes — ошибка), а инфинитив не годится, когда действует другой человек: quiero venir не значит «хочу, чтобы ты пришёл». Осторожно с esperar: «надеюсь, что» по-русски идёт с изъявительным наклонением (надеемся, что поездка будет удачной), а по-испански нужно subjuntivo: esperamos que tengáis buen viaje. Ojalá с imperfecto de subjuntivo (ojalá tuviera tiempo) подождёт до соответствующего урока."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-wishes-1",
+						"text": "Quiero que vengas a mi cumpleaños.",
+						"translation": "Я хочу, чтобы ты пришёл ко мне на день рождения.",
+						"focus": "vengas",
+						"distractors": [
+							"vienes",
+							"venir",
+							"vendrás"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-wishes-2",
+						"text": "Quiero ir al concierto.",
+						"translation": "Я хочу пойти на концерт.",
+						"focus": "ir",
+						"distractors": [
+							"vaya",
+							"voy",
+							"que voy"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-wishes-3",
+						"text": "Mis padres prefieren que cenemos en casa.",
+						"translation": "Мои родители предпочитают, чтобы мы ужинали дома.",
+						"focus": "cenemos",
+						"distractors": [
+							"cenamos",
+							"cenar",
+							"cenaremos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-wishes-4",
+						"text": "Ojalá haga buen tiempo el sábado.",
+						"translation": "Хоть бы в субботу была хорошая погода.",
+						"focus": "haga",
+						"distractors": [
+							"hace",
+							"hará",
+							"hago"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-wishes-5",
+						"text": "¡Que aproveche!",
+						"translation": "Приятного аппетита!",
+						"focus": "aproveche",
+						"distractors": [
+							"aprovecha",
+							"aprovechar",
+							"aprovechará"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-wishes-6",
+						"text": "¡Que te mejores pronto!",
+						"translation": "Скорее выздоравливай!",
+						"focus": "mejores",
+						"distractors": [
+							"mejoras",
+							"mejorar",
+							"mejorarás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-wishes-7",
+						"text": "¡Que lo paséis muy bien en la boda!",
+						"translation": "Желаю вам отлично провести время на свадьбе!",
+						"focus": "paséis",
+						"distractors": [
+							"pasáis",
+							"pasad",
+							"pasaréis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-wishes-8",
+						"text": "Esperamos que tengáis buen viaje.",
+						"translation": "Надеемся, что вы хорошо съездите.",
+						"focus": "tengáis",
+						"distractors": [
+							"tenéis",
+							"tener",
+							"tenáis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Subjuntivo: просьбы, советы, разрешения",
+			"lesson": {
+				"id": "b1-subjunctive-influence",
+				"level": "b1",
+				"title": "Subjuntivo в просьбах, советах и разрешениях",
+				"summary": "Когда вы просите, советуете, велите, разрешаете или запрещаете кому-то что-то сделать, действие выражается через que + subjuntivo: te pido que me ayudes, os recomiendo que probéis el cocido. Decir que + изъявительное передаёт сообщение, decir que + subjuntivo — приказ.",
+				"pattern": [
+					"pedir, decir, aconsejar, recomendar, necesitar + que + subjuntivo: Te pido que me ayudes.",
+					"dejar, permitir, prohibir + инфинитив или + que + subjuntivo: Te prohíbo salir / que salgas.",
+					"Dice que está cansada (сообщение). / Me dice que vaya (приказ)."
+				],
+				"body": [
+					"Глаголы, которыми мы побуждаем другого человека к действию, требуют que + subjuntivo: pedir (просить кого-то что-то сделать), decir (велеть), aconsejar (советовать), recomendar, necesitar, rogar. Te pido que me ayudes con la mudanza (прошу тебя помочь мне с переездом), Mi médico me ha aconsejado que haga más deporte, Os recomiendo que probéis el cocido, Necesito que me llames esta tarde. Тот, к кому обращена просьба, часто выражен местоимением косвенного дополнения (te, os, le) перед главным глаголом.",
+					"Dejar (позволять), permitir и prohibir могут присоединять и простой инфинитив, потому что человек уже назван местоимением: Mis padres no me dejan salir entre semana, Te prohíbo salir esta noche. Правильны оба варианта: te prohíbo que salgas значит то же самое. С recomendar и aconsejar инфинитив тоже возможен (te recomiendo salir), но que + subjuntivo встречается чаще.",
+					"У decir два значения, и наклонение показывает, какое из них имеется в виду. С изъявительным наклонением он передаёт информацию: Ana dice que está cansada (Ана говорит, что устала). С subjuntivo — приказ или просьбу: Mi madre siempre me dice que me ponga el abrigo (мама всегда говорит мне надеть пальто). Сравните Me dice que viene (он говорит, что придёт) и Me dice que venga (он говорит, чтобы я пришёл). Это в точности русская пара «говорит, что» и «говорит, чтобы», и на неё можно смело опираться.",
+					"После «просить», «советовать», «велеть» русский часто ставит инфинитив (прошу его прийти, советую больше двигаться), и русскоязычные учащиеся говорят le pido venir или le dije venir; по-испански нужно le pido que venga. Помогает переделать фразу через «чтобы»: «прошу, чтобы он пришёл» — le pido que venga. С изъявительным наклонением (me dice que vengo) приказ превращается в сообщение: приказ несёт только subjuntivo. Формы прошедшего времени вроде me pidió que viniera требуют imperfecto de subjuntivo, который появится позже."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-influence-1",
+						"text": "Mi médico me ha aconsejado que haga más deporte.",
+						"translation": "Врач посоветовал мне больше заниматься спортом.",
+						"focus": "haga",
+						"distractors": [
+							"hago",
+							"hacer",
+							"haré"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-influence-2",
+						"text": "Te pido que me ayudes con la mudanza.",
+						"translation": "Прошу тебя помочь мне с переездом.",
+						"focus": "ayudes",
+						"distractors": [
+							"ayudas",
+							"ayudar",
+							"ayudarás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-influence-3",
+						"text": "Mi madre siempre me dice que me ponga el abrigo.",
+						"translation": "Мама всегда говорит мне надеть пальто.",
+						"focus": "ponga",
+						"distractors": [
+							"poner",
+							"pona",
+							"pongue"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-influence-4",
+						"text": "Ana dice que está cansada.",
+						"translation": "Ана говорит, что устала.",
+						"focus": "está",
+						"distractors": [
+							"esté",
+							"estar",
+							"estando"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-influence-5",
+						"text": "Mis padres no me dejan salir entre semana.",
+						"translation": "Родители не отпускают меня гулять по будням.",
+						"focus": "salir",
+						"distractors": [
+							"salgo",
+							"saliendo",
+							"que salgo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-influence-6",
+						"text": "Os recomiendo que probéis el cocido.",
+						"translation": "Советую вам попробовать косидо.",
+						"focus": "probéis",
+						"distractors": [
+							"probáis",
+							"pruebéis",
+							"probar"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-influence-7",
+						"text": "Necesito que me llames esta tarde.",
+						"translation": "Мне нужно, чтобы ты позвонил мне сегодня днём.",
+						"focus": "llames",
+						"distractors": [
+							"llamas",
+							"llamar",
+							"llamarás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-influence-8",
+						"text": "Le he pedido al camarero que nos traiga la cuenta.",
+						"translation": "Я попросил официанта принести нам счёт.",
+						"focus": "traiga",
+						"distractors": [
+							"trae",
+							"traer",
+							"trayga"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Subjuntivo: чувства и реакции",
+			"lesson": {
+				"id": "b1-subjunctive-emotion",
+				"level": "b1",
+				"title": "Subjuntivo после чувств: me alegro de que estés bien",
+				"summary": "Когда вы выражаете чувство (радость, раздражение, грусть, удивление) по поводу того, что делает другой, действие выражается через que + subjuntivo: me molesta que la gente hable alto. О собственном действии — инфинитив: me alegro de verte.",
+				"pattern": [
+					"me alegra, me encanta, me molesta, me preocupa, me extraña, me da pena + que + subjuntivo",
+					"alegrarse de que, sentir que, es una pena que, ¡qué bien que! + subjuntivo",
+					"одно подлежащее: Me alegro de verte. / разные: Me alegro de que estés mejor."
+				],
+				"body": [
+					"Чувства по поводу того, что делают другие, требуют que + subjuntivo, даже если факт несомненен: Me molesta que la gente hable alto en el metro (меня раздражает, когда люди громко разговаривают в метро). Факт реален, но предложение говорит о вашей реакции, а не о самом факте. То же с me encanta que, me preocupa que, me da pena que (мне грустно, что), me extraña que (меня удивляет, что), siento que (мне жаль, что; с изъявительным наклонением siento que значит «я чувствую, что»: Siento que no me escuchas), es una pena que (жаль, что) и с восклицанием ¡qué bien que...! (в этом восклицании можно услышать и изъявительное наклонение: ¡Qué bien que has venido!): Es una pena que no podáis venir, Me extraña que Pablo no conteste al móvil.",
+					"«Радоваться» можно сказать двумя способами. Me alegra que устроено как gustar: Me alegra que estés mejor. Alegrarse — возвратный глагол, и он требует de: Me alegro de que estés mejor, Nos alegramos mucho de que os caséis. Пропуск de (me alegro que) часто встречается в разговоре, но правильная форма его сохраняет.",
+					"Когда чувствует и действует один и тот же человек, употребляйте инфинитив без que: Me alegro de verte (рад тебя видеть), Me encanta viajar, Siento llegar tarde. Сравните Me alegro de verte (вижу я) и Me alegro de que vengas (приходишь ты).",
+					"По-русски после слов о чувствах стоит «что» с изъявительным наклонением (рад, что ты здоров; жаль, что вы не можете прийти), и русскоязычные учащиеся переносят это в испанский: me alegro que estás bien — двойная ошибка, без de и без subjuntivo. Говорите me alegro de que estés bien. Русское «чтобы» здесь не подскажет: subjuntivo нужен, хотя по-русски никакого «чтобы» нет. Формы прошедшего времени (me alegró que vinieras) строятся с imperfecto de subjuntivo."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-emotion-1",
+						"text": "Me molesta que la gente hable alto en el metro.",
+						"translation": "Меня раздражает, когда люди громко разговаривают в метро.",
+						"focus": "hable",
+						"distractors": [
+							"habla",
+							"hablar",
+							"hablen"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-emotion-2",
+						"text": "Nos alegramos mucho de que os caséis.",
+						"translation": "Мы очень рады, что вы женитесь.",
+						"focus": "de que",
+						"distractors": [
+							"en que",
+							"a que",
+							"que de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-emotion-3",
+						"text": "Me alegro de que estés mejor.",
+						"translation": "Я рад, что тебе лучше.",
+						"focus": "estés",
+						"distractors": [
+							"estás",
+							"estar",
+							"eres"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-emotion-4",
+						"text": "Me alegro mucho de verte.",
+						"translation": "Я очень рад тебя видеть.",
+						"focus": "verte",
+						"distractors": [
+							"que te veo",
+							"veote",
+							"te ver"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-emotion-5",
+						"text": "Es una pena que no podáis venir.",
+						"translation": "Жаль, что вы не можете прийти.",
+						"focus": "podáis",
+						"distractors": [
+							"podéis",
+							"poder",
+							"puedáis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-emotion-6",
+						"text": "Me da pena que se vaya Lucía.",
+						"translation": "Мне грустно, что Лусия уезжает.",
+						"focus": "se vaya",
+						"distractors": [
+							"se va",
+							"irse",
+							"se irá"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-emotion-7",
+						"text": "¡Qué bien que estéis aquí!",
+						"translation": "Как здорово, что вы здесь!",
+						"focus": "estéis",
+						"distractors": [
+							"sois",
+							"estar",
+							"seáis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-emotion-8",
+						"text": "Me extraña que Pablo no conteste al móvil.",
+						"translation": "Меня удивляет, что Пабло не отвечает по мобильному.",
+						"focus": "conteste",
+						"distractors": [
+							"contesta",
+							"contestar",
+							"contestará"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Subjuntivo: es importante que, es verdad que",
+			"lesson": {
+				"id": "b1-subjunctive-impersonal",
+				"level": "b1",
+				"title": "Es importante que или es verdad que",
+				"summary": "Выражения-оценки (es importante, mejor, normal, posible que) требуют subjuntivo; выражения, которые констатируют факт (es verdad, es evidente, está claro que), — изъявительного наклонения. Если никто не назван, употребляется инфинитив.",
+				"pattern": [
+					"es importante, necesario, mejor, normal, lógico, raro, posible, probable + que + subjuntivo",
+					"es verdad, es cierto, es evidente, es obvio, está claro + que + изъявительное наклонение",
+					"никто не назван: Es importante descansar. / назван человек: Es importante que descanses."
+				],
+				"body": [
+					"Многие предложения начинаются с es + прилагательное + que. Наклонение зависит от прилагательного. Если оно оценивает действие (важно, необходимо, лучше, нормально, логично, странно, возможно, вероятно), глагол ставится в subjuntivo: Es importante que durmáis bien antes del examen, Es mejor que cojáis un taxi, Es normal que estés nervioso, Es posible que llueva mañana. Реально действие или нет, неважно: вы высказываете о нём своё мнение.",
+					"Если выражение утверждает, что что-то верно (es verdad, es cierto, es evidente, es obvio, está claro), глагол остаётся в изъявительном наклонении, потому что предложение сообщает факт: Es verdad que el piso tiene poca luz, Está claro que no quiere venir, Es obvio que Carlos sabe la respuesta. Простая проверка: если можно убрать выражение и просто сообщить факт (El piso tiene poca luz), не меняя того, что вы утверждаете, изъявительное наклонение выбрано верно.",
+					"Когда предложение общее и никто не назван, употребляйте инфинитив без que: Es importante descansar (важно отдыхать), Es mejor no decir nada. Как только появляется человек, нужно que + subjuntivo: Es importante que descanses.",
+					"Отчасти русский помогает: «важно, чтобы вы выспались», «лучше, чтобы вы взяли такси» — где возможно «чтобы», там в испанском subjuntivo. Но многие оценки по-русски идут с «что» и изъявительным наклонением (нормально, что ты волнуешься; возможно, что завтра пойдёт дождь), а по-испански subjuntivo нужен и там: es normal que estés nervioso, а не es normal que estás nervioso; es importante que dormís тоже ошибка. Решает не русский союз, а тип выражения: оценка или факт. Отрицаемые факты (no es verdad que...) требуют subjuntivo; о них пойдёт речь в следующем уроке, о сомнении."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-impersonal-1",
+						"text": "Es importante que durmáis bien antes del examen.",
+						"translation": "Важно, чтобы вы хорошо выспались перед экзаменом.",
+						"focus": "durmáis",
+						"distractors": [
+							"dormáis",
+							"dormís",
+							"duermáis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-2",
+						"text": "Es verdad que el piso tiene poca luz.",
+						"translation": "Это правда, что в квартире мало света.",
+						"focus": "tiene",
+						"distractors": [
+							"tenga",
+							"tener",
+							"tiena"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-3",
+						"text": "Es mejor que cojáis un taxi.",
+						"reading": "/es meˈxoɾ ke koˈxajs un ˈtaksi/",
+						"translation": "Вам лучше взять такси.",
+						"focus": "cojáis",
+						"distractors": [
+							"cogéis",
+							"cogáis",
+							"coger"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-4",
+						"text": "Es normal que estés nervioso.",
+						"translation": "Это нормально, что ты волнуешься.",
+						"focus": "estés",
+						"distractors": [
+							"estás",
+							"eres",
+							"estar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-5",
+						"text": "Está claro que no quiere venir.",
+						"translation": "Ясно, что она не хочет приходить.",
+						"focus": "quiere",
+						"distractors": [
+							"quiera",
+							"querer",
+							"queriendo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-6",
+						"text": "Es importante descansar.",
+						"translation": "Важно отдыхать.",
+						"focus": "descansar",
+						"distractors": [
+							"descansa",
+							"descanse",
+							"descansando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-7",
+						"text": "Es posible que llueva mañana.",
+						"translation": "Возможно, завтра пойдёт дождь.",
+						"focus": "llueva",
+						"distractors": [
+							"llueve",
+							"lloverá",
+							"llover"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-8",
+						"text": "Es obvio que Carlos sabe la respuesta.",
+						"translation": "Очевидно, что Карлос знает ответ.",
+						"focus": "sabe",
+						"distractors": [
+							"sepa",
+							"saba",
+							"saber"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Subjuntivo: сомнение, мнение и quizás",
+			"lesson": {
+				"id": "b1-subjunctive-doubt",
+				"level": "b1",
+				"title": "Сомнение и мнение: creo que или no creo que",
+				"summary": "Глаголы мнения в утвердительной форме требуют изъявительного наклонения (creo que viene), в отрицательной — subjuntivo (no creo que venga). Dudar que требует subjuntivo; quizás и tal vez допускают оба наклонения; a lo mejor — всегда изъявительное.",
+				"pattern": [
+					"creo, pienso, me parece, estoy seguro de + que + изъявительное: Creo que viene.",
+					"no creo, no pienso, no me parece, dudo, no es verdad + que + subjuntivo: No creo que venga.",
+					"quizás / tal vez + оба наклонения / a lo mejor + изъявительное: A lo mejor vamos."
+				],
+				"body": [
+					"Когда вы высказываете мнение с creer, pensar, parecer или estar seguro de, глагол после que стоит в изъявительном наклонении, потому что вы подаёте сказанное как истину: Creo que Marta viene esta noche, Me parece que tienes razón, Estoy seguro de que vais a aprobar. Если вы отрицаете мнение, вы уже не подаёте сказанное как истину, и глагол переходит в subjuntivo: No creo que Marta venga esta noche, No pienso que sea tan difícil, No me parece que esta película sea para niños.",
+					"Dudar (сомневаться) всегда требует subjuntivo: Dudo que sea verdad. Так же ведут себя отрицательные формы выражений-фактов из прошлого урока: No es verdad que..., No es cierto que los españoles cenen a las once. В вопросах вроде ¿Crees que vendrá? возможны оба наклонения; обычный выбор — изъявительное.",
+					"Для «может быть» в испанском три выражения. Quizás (также quizá) и tal vez допускают оба наклонения: subjuntivo делает мысль более сомнительной, изъявительное — более вероятной (Quizás tengas razón, Quizás tienes razón). После глагола quizás и tal vez требуют изъявительного наклонения: Tienes razón, tal vez. A lo mejor, очень частое в Испании, всегда идёт с изъявительным наклонением: A lo mejor vamos al cine esta tarde, и никогда a lo mejor vayamos.",
+					"По-русски и «думаю, что», и «не думаю, что», и «сомневаюсь, что» идут с одним и тем же изъявительным наклонением (не думаю, что он придёт), поэтому русскоязычные учащиеся говорят no creo que viene. После no creo ставьте subjuntivo: no creo que venga. Встречается и обратная ошибка: выучив no creo que venga, по аналогии говорят creo que venga; утвердительное мнение требует изъявительного наклонения."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-doubt-1",
+						"text": "Creo que Marta viene esta noche.",
+						"translation": "Думаю, Марта сегодня вечером придёт.",
+						"focus": "viene",
+						"distractors": [
+							"venga",
+							"venir",
+							"vengo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-doubt-2",
+						"text": "No creo que Marta venga esta noche.",
+						"translation": "Не думаю, что Марта сегодня вечером придёт.",
+						"focus": "venga",
+						"distractors": [
+							"viene",
+							"venir",
+							"vengo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-doubt-3",
+						"text": "Dudo que sea verdad.",
+						"translation": "Сомневаюсь, что это правда.",
+						"focus": "sea",
+						"distractors": [
+							"es",
+							"está",
+							"ser"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-doubt-4",
+						"text": "No es cierto que los españoles cenen a las once.",
+						"translation": "Неправда, что испанцы ужинают в одиннадцать.",
+						"focus": "cenen",
+						"distractors": [
+							"cenien",
+							"cenar",
+							"cenando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-doubt-5",
+						"text": "A lo mejor vamos al cine esta tarde.",
+						"translation": "Может быть, мы сегодня вечером сходим в кино.",
+						"focus": "vamos",
+						"distractors": [
+							"vayamos",
+							"vayáis",
+							"ir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-doubt-6",
+						"text": "Tal vez tengas razón.",
+						"translation": "Может быть, ты прав.",
+						"focus": "tengas",
+						"distractors": [
+							"tener",
+							"tengues",
+							"teniendo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-doubt-7",
+						"text": "Estoy seguro de que vais a aprobar.",
+						"translation": "Я уверен, что вы сдадите.",
+						"focus": "vais",
+						"distractors": [
+							"vayáis",
+							"vayas",
+							"ir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-doubt-8",
+						"text": "No me parece que esta película sea para niños.",
+						"translation": "Мне не кажется, что этот фильм для детей.",
+						"focus": "sea",
+						"distractors": [
+							"es",
+							"está",
+							"ser"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Subjuntivo: cuando о будущем",
+			"lesson": {
+				"id": "b1-subjunctive-time",
+				"level": "b1",
+				"title": "Cuando tenga tiempo: придаточные времени о будущем",
+				"summary": "После cuando и других слов времени будущее событие ставится в subjuntivo (cuando tenga tiempo, te llamaré), а привычки и прошлые события — в изъявительное наклонение (cuando tengo tiempo, leo). Будущее время после cuando не употребляется; antes de que всегда требует subjuntivo.",
+				"pattern": [
+					"будущее: Cuando tenga tiempo, te llamaré. / Cuando llegues, avísame.",
+					"привычка: Cuando tengo tiempo, leo. / прошлое: Cuando llegué, no conocía a nadie.",
+					"hasta que, en cuanto, mientras, después de que: то же правило / antes de que + всегда subjuntivo"
+				],
+				"body": [
+					"Когда cuando вводит то, что ещё не произошло, глагол ставится в presente de subjuntivo, а в главном предложении стоит будущее время, повелительное наклонение или настоящее время со значением будущего: Cuando tenga tiempo, te llamaré (когда у меня будет время, я тебе позвоню); Cuando llegues a casa, avísame. Будущее время после cuando не употребляется: cuando tendré tiempo — ошибка. Cuándo в вопросе — другое слово, и с ним будущее время вполне обычно: ¿Cuándo vendrás?",
+					"Когда cuando говорит о привычке или о прошлом, событие известно, и глагол стоит в изъявительном наклонении: Normalmente, cuando tengo tiempo, leo en el parque (привычка, настоящее время); Cuando llegué a Madrid, no conocía a nadie (прошлое). Спрашивайте себя: событие ещё в будущем? Subjuntivo. Это привычка или прошлое? Изъявительное наклонение.",
+					"Hasta que (пока не, до тех пор пока), en cuanto (как только) и mientras (пока, в то время как) подчиняются тому же правилу. Después de que (после того как) для будущего требует subjuntivo (después de que cenemos), а в прошлом тоже часто встречается с subjuntivo — это вы увидите позже. Espera aquí hasta que vuelva tu padre, Te mandaré un mensaje en cuanto sepa algo, Mientras estéis en Madrid, podéis quedaros en mi piso. Antes de que (до того как, прежде чем) — исключение: он всегда требует subjuntivo, потому что то, что ещё предстоит, никогда не бывает фактом: Recoged la cocina antes de que lleguen los invitados.",
+					"Это одна из самых частых ошибок русскоязычных: по-русски после «когда» и «как только» о будущем ставится будущее время (когда у меня будет время, позвоню; как только что-нибудь узнаю, напишу), и его хочется перенести: cuando tendré tiempo, en cuanto sabré algo. По-испански это неверно, нужно presente de subjuntivo: cuando tenga tiempo, en cuanto sepa algo. Неверно и настоящее время изъявительного наклонения (cuando tengo tiempo, te llamaré) для будущего события. Imperfecto de subjuntivo в контексте прошлого (dijo que me llamaría cuando llegara) появится позже."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-time-1",
+						"text": "Cuando tenga tiempo, te llamaré.",
+						"translation": "Когда у меня будет время, я тебе позвоню.",
+						"focus": "tenga",
+						"distractors": [
+							"tendré",
+							"tengo",
+							"tener"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-time-2",
+						"text": "Normalmente, cuando tengo tiempo, leo en el parque.",
+						"translation": "Обычно, когда у меня есть время, я читаю в парке.",
+						"focus": "tengo",
+						"distractors": [
+							"tenga",
+							"tendré",
+							"tuve"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-time-3",
+						"text": "Cuando llegues a casa, avísame.",
+						"translation": "Когда доберёшься до дома, дай мне знать.",
+						"focus": "llegues",
+						"distractors": [
+							"llegarás",
+							"llegaste",
+							"llegar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-time-4",
+						"text": "Cuando llegué a Madrid, no conocía a nadie.",
+						"translation": "Когда я приехал в Мадрид, я никого не знал.",
+						"focus": "llegué",
+						"distractors": [
+							"llegue",
+							"llegaré",
+							"llego"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-time-5",
+						"text": "Espera aquí hasta que vuelva tu padre.",
+						"translation": "Подожди здесь, пока не вернётся твой папа.",
+						"focus": "vuelva",
+						"distractors": [
+							"vuelve",
+							"volverá",
+							"volver"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-time-6",
+						"text": "Te mandaré un mensaje en cuanto sepa algo.",
+						"translation": "Я напишу тебе, как только что-нибудь узнаю.",
+						"focus": "sepa",
+						"distractors": [
+							"sé",
+							"sabré",
+							"saba"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-time-7",
+						"text": "Recoged la cocina antes de que lleguen los invitados.",
+						"translation": "Уберите на кухне до того, как придут гости.",
+						"focus": "lleguen",
+						"distractors": [
+							"llegan",
+							"lleguan",
+							"llegarán"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-time-8",
+						"text": "Mientras estéis en Madrid, podéis quedaros en mi piso.",
+						"translation": "Пока вы в Мадриде, можете остановиться у меня в квартире.",
+						"focus": "estéis",
+						"distractors": [
+							"estaréis",
+							"sois",
+							"estar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}
