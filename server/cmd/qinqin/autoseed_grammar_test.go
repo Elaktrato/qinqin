@@ -20,10 +20,10 @@ func TestBundledPacksKeepEveryGrammarPackOfALanguage(t *testing.T) {
 		"es": {"es-grammar", "es-grammar-de"},
 		"ms": {"ms-grammar", "ms-grammar-de", "ms-grammar-hr", "ms-grammar-zh"},
 		"lt": {"lt-grammar", "lt-grammar-de", "lt-grammar-hr"},
-		"en": {"en-grammar-de", "en-grammar-hr", "en-grammar-es", "en-grammar-zh", "en-grammar-ja", "en-grammar-ko", "en-grammar-pt", "en-grammar-ru", "en-grammar-fr"},
+		"en": {"en-grammar-de", "en-grammar-hr", "en-grammar-es", "en-grammar-zh", "en-grammar-ja", "en-grammar-ko", "en-grammar-pt", "en-grammar-ru", "en-grammar-fr", "en-grammar-it"},
 		"it": {"it-grammar", "it-grammar-de"},
 		"fr": {"fr-grammar", "fr-grammar-de"},
-		"de": {"de-grammar-hr", "de-grammar-en", "de-grammar-ru", "de-grammar-es", "de-grammar-it", "de-grammar-fr", "de-grammar-pt", "de-grammar-zh"},
+		"de": {"de-grammar-hr", "de-grammar-en", "de-grammar-ru", "de-grammar-es", "de-grammar-it", "de-grammar-fr", "de-grammar-pt", "de-grammar-zh", "de-grammar-ja", "de-grammar-ko"},
 	} {
 		found, err := bundledPacks([]string{root}, seedchoice.Choice{Languages: []string{language}}, "", nil)
 		if err != nil {

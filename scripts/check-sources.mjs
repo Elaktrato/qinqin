@@ -224,6 +224,9 @@ export const PROJECT_PACKS = [
 	'de-grammar-zh',
 	'en-grammar-ru',
 	'en-grammar-fr',
+	'en-grammar-it',
+	'de-grammar-ja',
+	'de-grammar-ko',
 	'en-decks',
 	'en-course'
 ];
@@ -806,7 +809,8 @@ export const ENGLISH_PACKS = {
 	'en-grammar-ko': { kind: 'project', gloss: 'ko', licence: 'CC BY-SA 4.0' },
 	'en-grammar-pt': { kind: 'project', gloss: 'pt', licence: 'CC BY-SA 4.0' },
 	'en-grammar-ru': { kind: 'project', gloss: 'ru', licence: 'CC BY-SA 4.0' },
-	'en-grammar-fr': { kind: 'project', gloss: 'fr', licence: 'CC BY-SA 4.0' }
+	'en-grammar-fr': { kind: 'project', gloss: 'fr', licence: 'CC BY-SA 4.0' },
+	'en-grammar-it': { kind: 'project', gloss: 'it', licence: 'CC BY-SA 4.0' }
 };
 
 // ---- Rule t: the French packs ----

@@ -1,0 +1,2165 @@
+{
+  "level": {
+    "id": "a1"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "인칭대명사와 sein (ich bin, du bist)",
+      "lesson": {
+        "id": "a1-sein",
+        "level": "a1",
+        "title": "인칭대명사와 sein: ich bin, du bist",
+        "summary": "주어로 쓰는 인칭대명사(ich, du, er, sie, es, wir, ihr, sie, Sie)와 동사 sein(~이다, ~에 있다)의 현재형이에요. sein은 완전히 불규칙하게 변하기 때문에 형태를 통째로 외워야 해요.",
+        "pattern": [
+          "ich bin / du bist / er, sie, es ist",
+          "wir sind / ihr seid / sie, Sie sind"
+        ],
+        "body": [
+          "동사 sein은 ‘~이다’, ‘(어디에) 있다’라는 뜻으로, 독일어에서 가장 중요한 동사 중 하나예요. 완전히 불규칙해서 형태를 그대로 외워야 해요: ich bin, du bist, er, sie, es ist, wir sind, ihr seid, sie sind, Sie sind. 한국어의 ‘이에요/예요’는 주어가 누구든 같지만, 독일어 동사는 주어에 따라 형태가 바뀌어요. sein 뒤에는 보통 명사나 형용사가 와요: Ich bin Lehrerin(저는 선생님이에요), Das ist gut(그거 좋네요). wir, sie(그들), 존칭 Sie가 모두 같은 형태 sind를 쓴다는 점에 주의하세요.",
+          "한국어에서는 ‘피곤해요’처럼 주어를 자주 빼지만, 독일어에서는 주어 대명사가 꼭 있어야 해요: Ich bin müde(피곤해요). Bin müde는 아주 편한 말투에서만 들려요. 대명사는 ich(나), du(너: 친한 사람 한 명), er(그), sie(그녀), es(그것), wir(우리), ihr(너희: 친한 사람 여러 명), sie(그들), Sie(상대를 높여 부르는 말로, 한 명에게도 여러 명에게도 써요)예요. du와 Sie의 구별은 한국어의 반말, 존댓말 구별과 비슷해요. 다만 처음 만난 어른끼리는 나이와 상관없이 보통 Sie를 써요. 존칭 Sie는 항상 대문자 S로 쓰고, 동사는 sie(그들)와 같은 형태예요: Sind Sie Frau Horvat? 또 sie 하나만으로 ‘그녀’도 ‘그들’도 될 수 있는데, 동사를 보면 구별돼요: sie ist(그녀는 ~이다), sie sind(그들은 ~이다).",
+          "대조 예문에는 ihr seid가 나와요. ihr seid, Sie sind, sie sind는 헷갈리기 쉬워요. ihr seid는 친구나 가족 여러 명에게 ‘너희는 ~이다’라고 할 때 쓰고(너희 정말 시간 잘 지킨다), Sie sind는 상대를 높여 ‘~이세요’라고 할 때, sie sind는 ‘그들은 ~이다’라고 할 때 써요. 철자도 조심하세요: seid는 sein의 형태이고, seit는 ‘~부터, ~ 이래로’라는 뜻의 전치사예요. 두 단어는 발음이 똑같아요."
+        ],
+        "examples": [
+          {
+            "id": "a1-sein-1",
+            "text": "Ich bin müde.",
+            "translation": "피곤해요.",
+            "focus": "bin",
+            "distractors": [
+              "bist",
+              "ist",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-sein-2",
+            "text": "Du bist sehr nett.",
+            "translation": "너 정말 친절하구나.",
+            "focus": "bist",
+            "distractors": [
+              "bin",
+              "ist",
+              "seid"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-sein-3",
+            "text": "Marko ist aus Kroatien.",
+            "translation": "마르코는 크로아티아 출신이에요.",
+            "focus": "ist",
+            "distractors": [
+              "bist",
+              "sind",
+              "bin"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-sein-4",
+            "text": "Wir sind in Berlin.",
+            "translation": "우리는 베를린에 있어요.",
+            "focus": "sind",
+            "distractors": [
+              "seid",
+              "ist",
+              "bin"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-sein-5",
+            "text": "Ihr seid sehr pünktlich.",
+            "translation": "너희 정말 시간 잘 지킨다(친구 여러 명에게).",
+            "focus": "seid",
+            "distractors": [
+              "sind",
+              "bist",
+              "ist"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-sein-6",
+            "text": "Sind Sie Frau Horvat?",
+            "translation": "호르바트 씨세요? (존댓말)",
+            "focus": "Sind",
+            "distractors": [
+              "Seid",
+              "Ist",
+              "Bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sein",
+          "ich",
+          "du",
+          "er",
+          "sie",
+          "es",
+          "wir",
+          "ihr"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "규칙동사의 현재형 (wohnen: ich wohne, du wohnst, er wohnt)",
+      "lesson": {
+        "id": "a1-present-regular",
+        "level": "a1",
+        "title": "규칙동사의 현재형: ich wohne, du wohnst, er wohnt",
+        "summary": "규칙동사의 현재형은 동사 원형에서 -en을 떼고 인칭마다 어미(-e, -st, -t, -en, -t, -en)를 붙여요. 독일어 현재형 하나로 ‘살아요’와 ‘살고 있어요’를 모두 나타내고, 가까운 미래도 자주 나타내요.",
+        "pattern": [
+          "ich wohn-e / du wohn-st / er, sie, es wohn-t",
+          "wir wohn-en / ihr wohn-t / sie, Sie wohn-en",
+          "arbeiten: du arbeit-est, er arbeit-et, ihr arbeit-et"
+        ],
+        "body": [
+          "독일어 동사 원형(사전에 실린 기본형, 부정형이라고도 해요)은 대부분 -en으로 끝나요: wohnen(살다), lernen(배우다), kommen(오다). -en을 떼면 어간(wohn-)이 남고, 여기에 주어에 맞는 어미를 붙여요: ich wohne, du wohnst, er, sie, es wohnt, wir wohnen, ihr wohnt, sie wohnen, Sie wohnen. 한국어도 ‘살다’에서 ‘-다’를 떼고 어미를 붙이지만, 한국어 어미는 높임이나 시제 등에 따라 바뀌고 독일어 어미는 주어의 인칭과 수에 따라 바뀌어요. wir, sie, Sie의 형태는 동사 원형과 같고, er와 ihr는 어미 -t가 같아요.",
+          "독일어에는 거의 모든 인칭마다 어미가 따로 있고, 이것을 빼면 안 돼요: du wohnst이지 du wohn이나 du wohnt가 아니에요. 또 독일어 현재형은 하나뿐이에요. Ich lerne Deutsch는 ‘독일어를 배워요’도 되고 ‘독일어를 배우고 있어요’도 돼요. ‘-고 있다’를 따로 옮기려고 하지 마세요: ich bin lernen 같은 형태는 없어요. 시간을 나타내는 말이 있으면 현재형으로 미래도 말해요: Morgen arbeite ich(내일 일해요). 한국어에서 ‘내일 일해요’라고 하는 것과 비슷해요.",
+          "대조 예문에는 arbeiten이 쓰였어요. 어간이 -t나 -d로 끝나면(arbeiten, finden, warten) 발음할 수 있도록 어미 앞에 -e-를 넣어요: du arbeitest, er arbeitet, ihr arbeitet. er wohnt와 er arbeitet를 비교해 보세요. 어간이 -s, -ß, -z로 끝나면(heißen, tanzen) du에는 -t만 붙여요: du heißt, du tanzt."
+        ],
+        "examples": [
+          {
+            "id": "a1-present-regular-1",
+            "text": "Ich wohne in Zagreb.",
+            "translation": "저는 자그레브에 살아요.",
+            "focus": "wohne",
+            "distractors": [
+              "wohnst",
+              "wohnt",
+              "wohnen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-regular-2",
+            "text": "Wo wohnst du?",
+            "translation": "너 어디 살아?",
+            "focus": "wohnst",
+            "distractors": [
+              "wohnt",
+              "wohne",
+              "wohnen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-regular-3",
+            "text": "Anna lernt Deutsch.",
+            "translation": "안나는 독일어를 배우고 있어요.",
+            "focus": "lernt",
+            "distractors": [
+              "lernst",
+              "lerne",
+              "lernen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-regular-4",
+            "text": "Wir kommen aus Split.",
+            "translation": "우리는 스플리트에서 왔어요.",
+            "focus": "kommen",
+            "distractors": [
+              "kommt",
+              "kommst",
+              "komme"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-regular-5",
+            "text": "Ihr spielt gut Fußball.",
+            "translation": "너희 축구 잘한다(여러 사람에게).",
+            "focus": "spielt",
+            "distractors": [
+              "spielen",
+              "spielst",
+              "spiele"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-regular-6",
+            "text": "Die Lehrerin heißt Petra.",
+            "translation": "선생님 이름은 페트라예요.",
+            "focus": "heißt",
+            "distractors": [
+              "heiße",
+              "heißen",
+              "heißst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-present-regular-7",
+            "text": "Er arbeitet heute lange.",
+            "translation": "그는 오늘 늦게까지 일해요.",
+            "focus": "arbeitet",
+            "distractors": [
+              "arbeitt",
+              "arbeiten",
+              "arbeitest"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wohnen",
+          "lernen",
+          "kommen",
+          "arbeiten",
+          "heißen"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "haben의 현재형 (ich habe, du hast)",
+      "lesson": {
+        "id": "a1-haben",
+        "level": "a1",
+        "title": "haben의 현재형: ich habe, du hast",
+        "summary": "동사 haben(가지다, 있다)은 du hast, er hat 두 형태만 불규칙해요. 한국어에서 형용사로 말하는 것을 독일어는 haben으로 말하기도 해요: Ich habe Hunger(배고파요).",
+        "pattern": [
+          "ich habe / du hast / er, sie, es hat",
+          "wir haben / ihr habt / sie, Sie haben"
+        ],
+        "body": [
+          "동사 haben은 ‘가지다’, ‘(누구에게 무엇이) 있다’라는 뜻이에요. 대부분의 형태는 규칙적이지만(ich habe, wir haben, ihr habt, sie haben, Sie haben), 두 형태에서 b가 사라져요: du hast, er, sie, es hat. 가진 것은 동사 뒤에 와요: Ich habe einen Bruder(남자 형제가 한 명 있어요). 한국어는 ‘형제가 있어요’처럼 가진 것에 ‘이/가’가 붙어 주어가 되지만, 독일어에서는 가진 사람(ich)이 주어이고 가진 것은 목적어예요. einen은 뒤의 과에서 배울 4격(대격) 형태예요. 나중에는 haben으로 과거를 나타내는 현재완료(Perfekt)도 만들어요.",
+          "독일어는 haben을 쓰는데 한국어는 형용사나 ‘~이다’로 말하는 고정 표현에 주의하세요: Ich habe Hunger(배고파요, 직역하면 ‘배고픔을 가지고 있다’), Ich habe Durst(목말라요), Ich habe Angst(무서워요), Ich habe heute Geburtstag(오늘 제 생일이에요). 흔한 실수는 Ich bin Hunger라고 하는 거예요. Hunger는 명사라서 haben으로 ‘가져요’. 추위도 마찬가지로, 몸이 추울 때는 Mir ist kalt라고 해요. Ich bin kalt는 차갑고 쌀쌀맞은 사람이라는 뜻이 돼요.",
+          "대조 예문은 나이를 말할 때 haben이 아니라 sein을 쓴다는 것을 보여 줘요: Ich bin zwanzig Jahre alt(저는 스무 살이에요). 위의 haben 표현에 이끌려 Ich habe zwanzig Jahre라고 하면 틀려요. 한국어 ‘스무 살이에요’도 ‘~이다’로 말하니까 sein과 잘 맞아요."
+        ],
+        "examples": [
+          {
+            "id": "a1-haben-1",
+            "text": "Ich habe einen Bruder.",
+            "translation": "저는 남자 형제가 한 명 있어요.",
+            "focus": "habe",
+            "distractors": [
+              "hast",
+              "hat",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-haben-2",
+            "text": "Hast du heute Zeit?",
+            "translation": "오늘 시간 있어?",
+            "focus": "Hast",
+            "distractors": [
+              "Hat",
+              "Habt",
+              "Habe"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-haben-3",
+            "text": "Ivana hat zwei Kinder.",
+            "translation": "이바나는 아이가 둘 있어요.",
+            "focus": "hat",
+            "distractors": [
+              "hast",
+              "habt",
+              "haben"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-haben-4",
+            "text": "Wir haben Hunger.",
+            "translation": "우리는 배고파요.",
+            "focus": "haben",
+            "distractors": [
+              "habt",
+              "hat",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-haben-5",
+            "text": "Habt ihr ein Auto?",
+            "translation": "너희 차 있어?(여러 사람에게)",
+            "focus": "Habt",
+            "distractors": [
+              "Haben",
+              "Hat",
+              "Hast"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-haben-6",
+            "text": "Ich bin zwanzig Jahre alt.",
+            "translation": "저는 스무 살이에요.",
+            "focus": "bin",
+            "distractors": [
+              "habe",
+              "hat",
+              "bist"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "haben"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "어순: 평서문에서 동사는 두 번째 자리 (Heute lerne ich ...)",
+      "lesson": {
+        "id": "a1-v2-statement",
+        "level": "a1",
+        "title": "어순: 평서문에서 동사는 두 번째 자리",
+        "summary": "독일어 평서문에서 인칭 변화한 동사는 항상 두 번째 자리에 와요. heute나 am Montag처럼 주어가 아닌 말로 시작하면 주어는 동사 바로 뒤로 가요: Heute lerne ich Deutsch.",
+        "pattern": [
+          "주어 + 동사(두 번째 자리) + ...",
+          "시간 / 장소 + 동사(두 번째 자리) + 주어 + ..."
+        ],
+        "body": [
+          "독일어 어순에서 가장 중요한 규칙이에요: 평서문에서 인칭 변화한 동사(인칭 어미가 붙은 동사)는 두 번째 자리에 와요. 두 번째 자리는 두 번째 단어가 아니라 문장의 두 번째 성분을 말해요. 첫 번째 자리에는 한 단어(Heute, Ich)가 올 수도 있고, 함께 묶이는 여러 단어(Am Montag, Um acht Uhr, Meine Schwester)가 올 수도 있어요. 무엇이 오든 동사는 바로 그 뒤에 와요.",
+          "한국어는 동사가 문장 맨 끝에 오지만(오늘 저는 독일어를 배워요), 독일어는 동사가 두 번째 자리에 와요. 문장이 주어로 시작하지 않으면 주어는 동사 뒤로 가요: Heute lerne ich Deutsch, Morgen fahren wir nach Wien, Um acht Uhr beginnt der Kurs. 직역하면 ‘오늘 배워요 저는 독일어를’이에요. Heute ich lerne Deutsch처럼 주어를 동사 앞에 두는 것이 흔한 실수예요. 시간이든 장소든 무엇이 첫 자리에 오면 동사가 바로 뒤따르고 주어는 그다음에 와요. 한국어처럼 다른 성분의 순서는 꽤 자유롭지만, 동사 자리만은 고정되어 있어요.",
+          "대조 예문은 주어로 시작해요: Ich trinke morgens Kaffee. 동사는 여전히 두 번째예요. 주어가 첫 자리를 차지했을 뿐이에요. 즉 동사는 움직이지 않고 주어만 움직여요: 주어는 동사 바로 앞이나 바로 뒤에 와요. Ich trinke morgens Kaffee와 Morgens trinke ich Kaffee를 비교해 보세요."
+        ],
+        "examples": [
+          {
+            "id": "a1-v2-statement-1",
+            "text": "Heute lerne ich Deutsch.",
+            "translation": "오늘은 독일어를 배워요.",
+            "focus": "lerne ich",
+            "distractors": [
+              "ich lerne",
+              "ich lernen",
+              "lernst ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v2-statement-2",
+            "text": "Am Montag arbeitet Petra lange.",
+            "translation": "월요일에 페트라는 늦게까지 일해요.",
+            "focus": "arbeitet Petra",
+            "distractors": [
+              "Petra arbeitet",
+              "Petra arbeiten",
+              "arbeite Petra"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v2-statement-3",
+            "text": "Morgen fahren wir nach Wien.",
+            "translation": "내일 우리는 빈에 가요.",
+            "focus": "fahren wir",
+            "distractors": [
+              "wir fahren",
+              "wir fahrt",
+              "fahrt wir"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v2-statement-4",
+            "text": "Jetzt habe ich Zeit.",
+            "translation": "이제 시간이 있어요.",
+            "focus": "habe ich",
+            "distractors": [
+              "ich habe",
+              "ich hat",
+              "hast ich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v2-statement-5",
+            "text": "Um acht Uhr beginnt der Kurs.",
+            "translation": "강좌는 8시에 시작해요.",
+            "focus": "beginnt der Kurs",
+            "distractors": [
+              "der Kurs beginnt",
+              "der Kurs beginnen",
+              "beginnen der Kurs"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-v2-statement-6",
+            "text": "Ich trinke morgens Kaffee.",
+            "translation": "저는 아침에 커피를 마셔요.",
+            "focus": "Ich trinke",
+            "distractors": [
+              "Trinke ich",
+              "Ich trinken",
+              "Ich trinkt"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "W-의문문 (wer, was, wo, woher, wohin, wann, wie)",
+      "lesson": {
+        "id": "a1-w-questions",
+        "level": "a1",
+        "title": "W-의문문: wer, was, wo, woher, wohin, wann, wie",
+        "summary": "의문사가 있는 의문문(W-Frage)은 의문사, 인칭 변화한 동사, 주어 순서로 말해요: Wo wohnst du? 여기서도 동사는 두 번째 자리에 와요.",
+        "pattern": [
+          "W-의문사 + 동사 + 주어 + ...?",
+          "wo?(어디에) / woher?(어디에서 오는지) / wohin?(어디로)"
+        ],
+        "body": [
+          "독일어 의문사는 거의 모두 w로 시작해서 이런 의문문을 W-Fragen이라고 불러요: wer(누가), was(무엇), wo(어디에), woher(어디에서 오는지), wohin(어디로), wann(언제), wie(어떻게). 순서는 항상 같아요: 의문사, 인칭 변화한 동사, 주어, 나머지예요: Wann beginnt der Kurs? Was machst du heute? 한국어는 의문사를 원래 자리에 두고 동사를 끝에 두지만(너 오늘 뭐 해?), 독일어는 의문사가 맨 앞에, 동사가 바로 그 뒤에 와요: Wo wohnst du? 예외는 wer예요. wer 자체가 주어라서 동사 뒤에 바로 나머지가 와요: Wer spricht hier Kroatisch?",
+          "wer는 ‘누가’라는 뜻이에요. 영어 where와 비슷해 보이지만 ‘어디’는 wo예요. was도 영어 was와 상관없이 ‘무엇’이라는 뜻이에요. 한국어는 ‘어디’에 조사를 붙여 구별하지만(어디에, 어디로, 어디에서), 독일어는 의문사 자체가 달라요: wo는 있는 곳(어디에 있어?), wohin은 가는 곳(어디로 가?), woher는 출신이나 온 곳(어디에서 왔어?)을 물어요. ‘어디에서 일해?’처럼 무언가를 하는 장소를 물을 때는 woher가 아니라 wo예요: Wo arbeitest du? wie는 자주 쓰는 고정 표현에도 나와요: Wie heißt du?(이름이 뭐야?), Wie alt bist du?(몇 살이야?)",
+          "대조 예문에는 wo 대신 wohin이 쓰였어요. gehen, fahren처럼 이동을 나타내는 동사에는 목적지를 묻기 때문에 wohin을 써요: Wohin gehst du jetzt? 움직임이 없으면 wo로 물어요: Wo wohnst du? 한국어에서는 ‘어디에 가?’라고도 하니까 조사만 보고 고르면 Wo gehst du?처럼 틀리기 쉬워요. 조사가 아니라 움직임이 있는지를 기준으로 판단하세요: 어딘가로 가면 wohin, 어딘가에 있으면 wo예요."
+        ],
+        "examples": [
+          {
+            "id": "a1-w-questions-1",
+            "text": "Wo wohnst du?",
+            "translation": "너 어디 살아?",
+            "focus": "Wo",
+            "distractors": [
+              "Wohin",
+              "Woher",
+              "Wer"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-w-questions-2",
+            "text": "Woher kommt Ana?",
+            "translation": "아나는 어디 출신이에요?",
+            "focus": "Woher",
+            "distractors": [
+              "Wer",
+              "Was",
+              "Wo"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-w-questions-3",
+            "text": "Wohin gehst du jetzt?",
+            "translation": "너 지금 어디 가?",
+            "focus": "Wohin",
+            "distractors": [
+              "Wo",
+              "Wer",
+              "Was"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-w-questions-4",
+            "text": "Wer spricht hier Kroatisch?",
+            "translation": "여기 누가 크로아티아어를 해요?",
+            "focus": "Wer",
+            "distractors": [
+              "Wo",
+              "Wie",
+              "Wann"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-w-questions-5",
+            "text": "Was machst du heute?",
+            "translation": "오늘 뭐 해?",
+            "focus": "Was",
+            "distractors": [
+              "Wer",
+              "Wo",
+              "Woher"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-w-questions-6",
+            "text": "Wann beginnt der Kurs?",
+            "translation": "강좌는 언제 시작해요?",
+            "focus": "Wann",
+            "distractors": [
+              "Wer",
+              "Woher",
+              "Was"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-w-questions-7",
+            "text": "Wie heißt du?",
+            "translation": "이름이 뭐야?",
+            "focus": "Wie",
+            "distractors": [
+              "Was",
+              "Wer",
+              "Wo"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "wer",
+          "was",
+          "wo",
+          "woher",
+          "wohin",
+          "wann",
+          "wie"
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "예/아니요 의문문: 동사가 맨 앞에, ja, nein, doch로 대답하기",
+      "lesson": {
+        "id": "a1-yes-no-questions",
+        "level": "a1",
+        "title": "예/아니요 의문문: 동사가 맨 앞에, ja, nein, doch로 대답하기",
+        "summary": "예나 아니요로 대답하는 의문문에서는 동사가 맨 앞에 와요: Kommst du heute? 부정 의문문의 내용을 뒤집어 ‘아니, 그렇지 않아’라고 할 때는 doch라고 대답해요.",
+        "pattern": [
+          "동사 + 주어 + ...?",
+          "Hast du keine Zeit? – Doch, ich habe Zeit."
+        ],
+        "body": [
+          "ja(네)나 nein(아니요)으로 대답하는 의문문은 인칭 변화한 동사로 시작하고, 주어가 바로 뒤에 와요: Kommst du heute? Sprechen Sie Deutsch? Wohnt Luka in Graz? 한국어는 어순을 그대로 두고 끝을 올리거나 ‘-니?’, ‘-까?’ 같은 어미로 묻지만, 독일어는 동사를 맨 앞으로 옮겨요. 어떤 동사든 마찬가지이고, 영어의 do 같은 도움 동사도 필요 없어요. 그래서 Wohnt Luka in Graz?는 직역하면 ‘살아요 루카가 그라츠에?’예요.",
+          "평범한 긍정 의문문에는 ja나 nein으로 대답해요: Hat Petra Kinder? Ja, zwei. Nein, sie hat keine Kinder. ja나 nein 뒤에는 쉼표를 찍고, 이어지는 문장은 동사가 두 번째 자리에 오는 보통 평서문이에요. ja나 nein만 말해도 되고, 핵심 정보만 덧붙여도 되고(Ja, zwei), 문장 전체로 대답해도 돼요.",
+          "대조 예문에는 doch가 나와요. 질문이 부정문(nicht나 kein이 들어 있음)이고 그 내용을 뒤집고 싶을 때는 ja가 아니라 doch라고 해요: Hast du keine Zeit? Doch, ich habe Zeit. 한국어는 ‘시간 없어?’에 ‘아니, 있어’라고 대답하니까 Nein, ich habe Zeit라고 하기 쉬운데, 이러면 독일 사람은 헷갈려요. 반대로 부정 질문에 동의할 때는 nein이에요: Hast du keine Zeit? Nein, ich habe keine Zeit(응, 없어). 한국어 ‘네, 없어요’가 독일어에서는 nein이 된다는 점을 기억하세요."
+        ],
+        "examples": [
+          {
+            "id": "a1-yes-no-questions-1",
+            "text": "Kommst du heute?",
+            "translation": "오늘 와?",
+            "focus": "Kommst",
+            "distractors": [
+              "Kommt",
+              "Komme",
+              "Kommen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-yes-no-questions-2",
+            "text": "Sprechen Sie Deutsch?",
+            "translation": "독일어 하세요? (존댓말)",
+            "focus": "Sprechen",
+            "distractors": [
+              "Sprichst",
+              "Spricht",
+              "Sprecht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-yes-no-questions-3",
+            "text": "Ist das dein Auto?",
+            "translation": "그거 네 차야?",
+            "focus": "Ist",
+            "distractors": [
+              "Bist",
+              "Sind",
+              "Seid"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-yes-no-questions-4",
+            "text": "Wohnt Luka in Graz?",
+            "translation": "루카는 그라츠에 살아요?",
+            "focus": "Wohnt",
+            "distractors": [
+              "Wohnst",
+              "Wohne",
+              "Wohnen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-yes-no-questions-5",
+            "text": "Hat Petra Kinder? Ja, zwei.",
+            "translation": "페트라는 아이가 있어요? 네, 둘이요.",
+            "focus": "Ja",
+            "distractors": [
+              "Doch",
+              "Nein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-yes-no-questions-6",
+            "text": "Hast du keine Zeit? Doch, ich habe Zeit.",
+            "translation": "시간 없어? 아니, 시간 있어.",
+            "focus": "Doch",
+            "distractors": [
+              "Ja",
+              "Nein"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "ja",
+          "nein",
+          "doch"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "명사의 성과 정관사 der, die, das (1격)",
+      "lesson": {
+        "id": "a1-gender-definite",
+        "level": "a1",
+        "title": "명사의 성과 정관사 der, die, das (1격)",
+        "summary": "독일어 명사는 모두 성이 있어요: 남성(der), 여성(die), 중성(das). 한국어에는 관사도 문법적인 성도 없으니 명사는 항상 관사와 함께 외우세요. 명사는 항상 대문자로 시작해요.",
+        "pattern": [
+          "der + 남성 명사: der Tisch, der Mann",
+          "die + 여성 명사: die Lampe, die Frau",
+          "das + 중성 명사: das Buch, das Kind"
+        ],
+        "body": [
+          "한국어에는 관사가 없지만, 독일어 명사 앞에는 보통 관사가 와요. 정관사(어느 것인지 정해진 것을 가리키는 관사로, ‘그’와 비슷해요)는 명사의 성에 따라 세 가지예요: 남성 명사에는 der(der Tisch, 책상), 여성 명사에는 die(die Lampe, 램프), 중성 명사에는 das(das Buch, 책). 정관사는 어느 것을 말하는지 분명할 때 써요. 이 과의 형태는 주어에 쓰는 1격(주격)이에요. 독일어 명사는 문장 가운데에서도 모두 대문자로 써요.",
+          "독일어의 성은 의미가 아니라 문법적인 구분이에요. 책상이 남성, 램프가 여성, 책이 중성인 데에는 논리적인 이유가 없어요. 그러니 명사만 따로 외우지 말고 Tisch가 아니라 der Tisch로 외우세요. 몇몇 어미는 도움이 돼요: -ung, -heit, -keit, -ion으로 끝나는 명사는 여성(die Zeitung), 작은 것을 나타내는 축소형 어미 -chen, -lein으로 끝나는 명사는 중성(das Brötchen; der Kuchen은 축소형이 아니라서 남성이에요), 요일과 달은 남성(der Montag, der Mai)이에요. 성은 대명사도 정해요. 사물이라도 명사의 성을 따라 der Tisch는 er, die Lampe는 sie, das Buch는 es로 받아요.",
+          "대조 예문에는 das Mädchen(소녀)이 나와요. 소녀는 여자지만 이 명사는 축소형 어미 -chen으로 끝나기 때문에 중성이고, -chen으로 끝나는 명사는 항상 das를 써요. die라고 하고 싶어지지만, -chen이 붙으면 사람의 성별이 아니라 어미가 성을 정해요."
+        ],
+        "examples": [
+          {
+            "id": "a1-gender-definite-1",
+            "text": "Der Tisch ist neu.",
+            "translation": "책상이 새것이에요.",
+            "focus": "Der",
+            "distractors": [
+              "Die",
+              "Das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-definite-2",
+            "text": "Die Lampe ist kaputt.",
+            "translation": "램프가 고장 났어요.",
+            "focus": "Die",
+            "distractors": [
+              "Der",
+              "Das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-definite-3",
+            "text": "Das Buch ist interessant.",
+            "translation": "그 책은 재미있어요.",
+            "focus": "Das",
+            "distractors": [
+              "Der",
+              "Die"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-definite-4",
+            "text": "Wo ist die Zeitung?",
+            "translation": "신문 어디 있어요?",
+            "focus": "die",
+            "distractors": [
+              "der",
+              "das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-definite-5",
+            "text": "Die Stadt ist sehr schön.",
+            "translation": "그 도시는 정말 아름다워요.",
+            "focus": "Die",
+            "distractors": [
+              "Der",
+              "Das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-definite-6",
+            "text": "Der Kaffee ist heiß.",
+            "translation": "커피가 뜨거워요.",
+            "focus": "Der",
+            "distractors": [
+              "Die",
+              "Das"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-gender-definite-7",
+            "text": "Das Mädchen heißt Lena.",
+            "translation": "그 여자아이 이름은 레나예요.",
+            "focus": "Das",
+            "distractors": [
+              "Die",
+              "Der"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "der"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "부정관사 ein, eine (1격)",
+      "lesson": {
+        "id": "a1-indefinite",
+        "level": "a1",
+        "title": "부정관사 ein, eine (1격)",
+        "summary": "부정관사 ein(남성, 중성)과 eine(여성)은 무언가를 처음 말할 때나 어느 것인지 중요하지 않을 때 써요. ‘하나의’, ‘어떤’에 가까워요. 복수에는 부정관사가 없어요.",
+        "pattern": [
+          "ein Tisch(남성) / eine Lampe(여성) / ein Buch(중성)",
+          "복수: Bücher(관사 없음)"
+        ],
+        "body": [
+          "부정관사는 대화에 처음 나오는 것이나 어느 것인지 상관없는 것을 말할 때 써요. 한국어에는 관사가 없어서 보통 옮기지 않거나 ‘하나’, ‘어떤’ 정도로 옮겨요: Das ist ein Tisch(이건 책상이에요), Hier ist eine Apotheke(여기 약국이 있어요). 1격(주격)에서는 남성과 중성 명사에 ein(ein Tisch, ein Kind), 여성 명사에 eine(eine Lampe, eine Familie)를 써요.",
+          "복수에는 부정관사가 없어요: Das sind Kinder(아이들이에요). 중요한 점이 하나 있어요: sein과 직업을 함께 쓸 때 독일어는 보통 관사를 빼요. ‘저는 선생님이에요’는 Ich bin Lehrer예요. 국적도 마찬가지인데, 독일어는 명사를 써요: Ana ist Kroatin(아나는 크로아티아 사람이에요). 한국어 ‘선생님이에요’에도 관사가 없으니 이 점은 쉬워요. Ich bin ein Lehrer는 틀린 건 아니지만 ‘선생님 한 명’을 강조하는 것처럼 특별하게 들려요.",
+          "대조 예문은 같은 것을 두 번째로 말할 때 관사가 바뀌는 것을 보여 줘요: Das ist ein Hund. Der Hund heißt Rex. 처음에는 개가 대화에 새로 나오니까 ein이고, 두 번째에는 어느 개인지 아니까 정관사 der가 와요. 한국어에서 처음에는 ‘개가 있어요’, 다음에는 ‘그 개는’이라고 하는 것과 비슷해요. 독일어에서는 여기에 명사의 성에 맞는 관사를 고르는 일만 더해져요."
+        ],
+        "examples": [
+          {
+            "id": "a1-indefinite-1",
+            "text": "Das ist ein Tisch.",
+            "translation": "이건 책상이에요.",
+            "focus": "ein",
+            "distractors": [
+              "eine",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-indefinite-2",
+            "text": "Hier ist eine Apotheke.",
+            "translation": "여기 약국이 있어요.",
+            "focus": "eine",
+            "distractors": [
+              "ein",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-indefinite-3",
+            "text": "Ein Kind spielt draußen.",
+            "translation": "밖에서 아이 하나가 놀고 있어요.",
+            "focus": "Ein",
+            "distractors": [
+              "Eine",
+              "Einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-indefinite-4",
+            "text": "Dort wohnt eine Familie aus Kroatien.",
+            "translation": "저기에 크로아티아에서 온 가족이 살아요.",
+            "focus": "eine",
+            "distractors": [
+              "ein",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-indefinite-5",
+            "text": "Dort ist ein Supermarkt.",
+            "translation": "저기 슈퍼마켓이 있어요.",
+            "focus": "ein",
+            "distractors": [
+              "eine",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-indefinite-6",
+            "text": "Wo ist hier eine Bank?",
+            "translation": "이 근처에 은행이 어디 있어요?",
+            "focus": "eine",
+            "distractors": [
+              "ein",
+              "einen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-indefinite-7",
+            "text": "Das ist ein Hund. Der Hund heißt Rex.",
+            "translation": "이건 개예요. 그 개 이름은 렉스예요.",
+            "focus": "Der",
+            "distractors": [
+              "Die",
+              "Das",
+              "Eine"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "ein"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "nicht를 사용한 부정과 nicht의 위치",
+      "lesson": {
+        "id": "a1-nicht",
+        "level": "a1",
+        "title": "nicht를 사용한 부정과 nicht의 위치",
+        "summary": "nicht는 동사, 형용사, 문장 전체를 부정해요. 문장 끝이나 부정하는 말(형용사, 장소 등) 앞에 와요. ein이 붙거나 관사가 없는 명사는 nicht 대신 kein으로 부정해요.",
+        "pattern": [
+          "주어 + 동사 + ... + nicht.",
+          "... nicht + 형용사 / nicht + in, aus, nach ...",
+          "Ich arbeite heute nicht."
+        ],
+        "body": [
+          "한국어는 ‘안 와요’처럼 부정하는 말을 동사 바로 앞에 붙이거나 ‘오지 않아요’처럼 동사 뒤에 붙여요. 독일어 주문장에서 nicht는 절대 인칭 변화한 동사 앞에 오지 않아요. 문장 전체를 부정할 때는 nicht를 끝에 둬요: Ich arbeite heute nicht. Lena kommt heute nicht. 한국어 ‘안 와요’처럼 nicht를 동사 앞에 두어 Ich nicht arbeite heute라고 하면 틀려요. Ich arbeite nicht heute는 다른 뜻이에요: 오늘이 아니라 다른 날 일한다는 뜻이에요.",
+          "nicht는 동사 뒤, 정관사가 붙은 목적어 뒤, heute 같은 시간 표현 뒤에 와요(Ich kenne den Mann nicht, Er kommt heute nicht). 형용사 앞(Das ist nicht teuer), 장소나 전치사가 이끄는 말 앞(Wir wohnen nicht in München), gut 같은 부사 앞(Er spricht nicht gut Deutsch)에는 nicht가 먼저 와요. 문장 끝에 동사 원형이 있으면 nicht는 그 바로 앞에 와요. 이건 화법조동사에서 더 자세히 봐요. 의문문에서도 규칙은 같아요: Warum kommst du nicht?",
+          "대조 예문에는 nicht 대신 kein이 쓰였어요. ein이 붙거나 관사가 없는 명사는 nicht가 아니라 kein으로 부정해요: Das ist ein Problem이지만 Das ist kein Problem(문제없어요)이에요. 한국어 ‘문제가 아니에요’를 따라 Das ist nicht ein Problem이라고 하기 쉬운데, 자연스러운 독일어가 아니에요. 정리하면, nicht는 동사, 형용사, der, die, das나 mein 같은 소유관사가 붙은 명사를 부정하고, kein은 ein이 붙거나 관사가 없는 명사를 부정해요."
+        ],
+        "examples": [
+          {
+            "id": "a1-nicht-1",
+            "text": "Ich arbeite heute nicht.",
+            "translation": "오늘은 일 안 해요.",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "nein",
+              "keine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-nicht-2",
+            "text": "Das ist nicht teuer.",
+            "translation": "그거 비싸지 않아요.",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "nein",
+              "keine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-nicht-3",
+            "text": "Wir wohnen nicht in München.",
+            "translation": "우리는 뮌헨에 살지 않아요.",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "nein",
+              "keine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-nicht-4",
+            "text": "Ich kenne den Mann nicht.",
+            "translation": "저는 그 남자를 몰라요.",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "keinen",
+              "nein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-nicht-5",
+            "text": "Er spricht nicht gut Deutsch.",
+            "translation": "그는 독일어를 잘 못해요.",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "nein",
+              "keine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-nicht-6",
+            "text": "Warum kommst du nicht?",
+            "translation": "왜 안 와?",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "nein",
+              "keine"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-nicht-7",
+            "text": "Das ist kein Problem.",
+            "translation": "문제없어요.",
+            "focus": "kein",
+            "distractors": [
+              "nicht",
+              "keine",
+              "nichts"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "nicht"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "kein을 사용한 부정 (kein, keine, keinen)",
+      "lesson": {
+        "id": "a1-kein",
+        "level": "a1",
+        "title": "kein을 사용한 부정: kein, keine, keinen",
+        "summary": "kein은 부정관사가 붙거나 관사가 없는 명사를 부정해요: Ich habe kein Auto. ‘(하나도) 없다’, ‘~이 아니다’에 해당하고, ein과 같은 어미를 가지며 복수형 keine도 있어요.",
+        "pattern": [
+          "ein Auto → kein Auto / eine Idee → keine Idee",
+          "남성 4격: einen Bruder → keinen Bruder",
+          "복수와 무관사: Kinder → keine Kinder, Zeit → keine Zeit"
+        ],
+        "body": [
+          "kein은 부정을 나타내는 관사예요. ‘(하나도) 없다’, ‘~이 아니다’라는 뜻이에요: Ich habe kein Auto(차가 없어요), Wir haben keine Zeit(시간이 없어요). ein 대신 쓰고, 원래 관사 없이 쓰는 명사(Zeit, Geld, Hunger, 복수 명사)에도 써요. 한국어는 ‘없어요’처럼 서술어 쪽으로 부정하니까 Ich habe nicht ein Auto나 Ich habe nicht Zeit라고 하기 쉽지만, 둘 다 틀려요. 독일어는 여기서 명사 앞에 kein을 써요.",
+          "kein은 ein과 어미가 같아요: 남성과 중성 명사에는 kein(kein Bruder, kein Auto), 여성 명사에는 keine(keine Idee). ein과 달리 kein에는 복수형도 있어요: keine Kinder(아이가 없음). 동사의 목적어에 쓰는 남성 4격(대격)에서는 -en이 붙어요: Er hat keinen Bruder. 나머지 4격 형태는 기본형과 같아요(4격은 따로 한 과에서 다뤄요).",
+          "대조 예문에는 nicht가 쓰였어요. 정관사가 붙은 명사(den Schlüssel), 이름, mein 같은 소유관사가 붙은 명사는 kein이 아니라 nicht로 부정해요: Ich finde den Schlüssel nicht, Das ist nicht mein Schlüssel. Ich habe keinen Schlüssel(열쇠가 아예 없어요)과 Ich finde den Schlüssel nicht(그 열쇠를 못 찾겠어요, 정해진 열쇠 하나)를 비교해 보세요."
+        ],
+        "examples": [
+          {
+            "id": "a1-kein-1",
+            "text": "Ich habe kein Auto.",
+            "translation": "저는 차가 없어요.",
+            "focus": "kein",
+            "distractors": [
+              "keine",
+              "keinen",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-kein-2",
+            "text": "Wir haben keine Zeit.",
+            "translation": "우리는 시간이 없어요.",
+            "focus": "keine",
+            "distractors": [
+              "kein",
+              "keinen",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-kein-3",
+            "text": "Er hat keinen Bruder.",
+            "translation": "그는 남자 형제가 없어요.",
+            "focus": "keinen",
+            "distractors": [
+              "kein",
+              "keine",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-kein-4",
+            "text": "Das ist keine gute Idee.",
+            "translation": "그건 좋은 생각이 아니에요.",
+            "focus": "keine",
+            "distractors": [
+              "kein",
+              "keinen",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-kein-5",
+            "text": "Petra hat keine Kinder.",
+            "translation": "페트라는 아이가 없어요.",
+            "focus": "keine",
+            "distractors": [
+              "kein",
+              "keinen",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-kein-6",
+            "text": "Heute ist kein Unterricht.",
+            "translation": "오늘은 수업이 없어요.",
+            "focus": "kein",
+            "distractors": [
+              "keine",
+              "keinen",
+              "nicht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-kein-7",
+            "text": "Ich finde den Schlüssel nicht.",
+            "translation": "열쇠를 못 찾겠어요.",
+            "focus": "nicht",
+            "distractors": [
+              "kein",
+              "keinen"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "kein"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "명사의 복수 (die Kinder, die Autos, die Frauen)",
+      "lesson": {
+        "id": "a1-plural",
+        "level": "a1",
+        "title": "명사의 복수: die Kinder, die Autos, die Frauen",
+        "summary": "독일어 복수형에는 여러 어미(-e, -er, -n 또는 -en, -s, 어미 없음)가 있고, 움라우트(a → ä)가 붙기도 해요. 복수 정관사는 성과 상관없이 die예요. 명사마다 복수형을 함께 외우세요.",
+        "pattern": [
+          "der Tag → die Tage / das Kind → die Kinder / die Frau → die Frauen",
+          "das Auto → die Autos / der Lehrer → die Lehrer",
+          "움라우트: der Apfel → die Äpfel, das Buch → die Bücher"
+        ],
+        "body": [
+          "복수에서는 성과 상관없이 모든 명사에 관사 die를 써요: der Tisch, die Tische; das Kind, die Kinder; die Frau, die Frauen. 복수 어미는 명사마다 달라서 명사, 관사와 함께 외워야 해요. 예를 들면 das Buch, die Bücher예요. 사전에는 보통 Buch, das, Bücher처럼 짧게 나와요. 한국어는 ‘사과 세 개’처럼 ‘-들’ 없이도 여럿을 말할 수 있지만, 독일어는 여럿이면 반드시 복수형을 써요: drei Äpfel.",
+          "규칙이 하나로 정해져 있지는 않지만 도움이 되는 대략적인 규칙이 몇 가지 있어요. 대부분의 여성 명사는 -n이나 -en을 붙여요(die Lampen, die Frauen). 많은 남성 명사는 -e를 붙이고, 움라우트(a, o, u 위의 점 두 개)가 함께 붙기도 해요(die Tage, die Hunde, die Stühle). 짧은 중성 명사는 흔히 -er를 붙이고 가능하면 움라우트도 붙여요(die Kinder, die Bücher, die Häuser). -er, -el, -en으로 끝나는 남성과 중성 명사는 보통 아무것도 붙이지 않지만, 움라우트만 붙는 것도 있어요(die Lehrer, die Äpfel). 외래어와 -a, -i, -o, -u로 끝나는 명사는 흔히 -s를 붙여요(die Autos, die Hotels, die Omas). 영어처럼 모든 명사에 -s를 붙이거나 단수 관사를 그대로 두는 것이 흔한 실수예요: der Kinder, das Bücher는 틀려요.",
+          "대조 예문에는 단수 die Frau가 나와요. 여성 명사는 단수에도 복수에도 관사 die를 쓰기 때문에 명사와 동사를 보고 수를 알 수 있어요: Die Frau arbeitet hier(여자 한 명), Die Frauen arbeiten hier(여자 여러 명). 그러니 항상 동사 어미를 확인하세요."
+        ],
+        "examples": [
+          {
+            "id": "a1-plural-1",
+            "text": "Die Kinder spielen im Garten.",
+            "translation": "아이들이 정원에서 놀고 있어요.",
+            "focus": "Kinder",
+            "distractors": [
+              "Kind",
+              "Kinds",
+              "Kindes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-2",
+            "text": "Wir haben zwei Autos.",
+            "translation": "우리는 차가 두 대 있어요.",
+            "focus": "Autos",
+            "distractors": [
+              "Auto",
+              "Autoe",
+              "Auten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-3",
+            "text": "Die Frauen trinken Tee.",
+            "translation": "여자들이 차를 마시고 있어요.",
+            "focus": "Frauen",
+            "distractors": [
+              "Frau",
+              "Fraus",
+              "Fräue"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-4",
+            "text": "Ich kaufe drei Äpfel.",
+            "translation": "사과를 세 개 사요.",
+            "focus": "Äpfel",
+            "distractors": [
+              "Apfel",
+              "Apfels",
+              "Äpfeln"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-5",
+            "text": "Die Bücher sind teuer.",
+            "translation": "그 책들은 비싸요.",
+            "focus": "Bücher",
+            "distractors": [
+              "Buch",
+              "Buchs",
+              "Büche"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-6",
+            "text": "Meine Eltern haben zwei Hunde.",
+            "translation": "제 부모님은 개를 두 마리 키워요.",
+            "focus": "Hunde",
+            "distractors": [
+              "Hund",
+              "Hunds",
+              "Hünde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-plural-7",
+            "text": "Die Frau arbeitet hier.",
+            "translation": "그 여자는 여기서 일해요.",
+            "focus": "Frau",
+            "distractors": [
+              "Frauen",
+              "Fraus"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "4격: den, einen, keinen (남성만 바뀌어요)",
+      "lesson": {
+        "id": "a1-accusative-articles",
+        "level": "a1",
+        "title": "4격(대격): den, einen, keinen (남성만 바뀌어요)",
+        "summary": "직접목적어(동사의 동작을 받는 사람이나 사물)는 4격(대격)으로 써요. 남성 관사만 바뀌어요: der → den, ein → einen, kein → keinen. 여성, 중성, 복수는 1격과 같아요.",
+        "pattern": [
+          "남성: der, ein, kein → den, einen, keinen",
+          "여성: die, eine, keine / 중성: das, ein, kein / 복수: die, keine (변화 없음)",
+          "Ich sehe den Bus. Ich habe einen Bruder."
+        ],
+        "body": [
+          "독일어는 명사가 문장에서 하는 역할을 격이라는 형태로 나타내요. 주어는 지금까지 써 온 기본형인 1격(주격)이에요. 직접목적어, 즉 동사의 동작을 받는 사람이나 사물은 4격(대격)이에요. 4격은 wen?(누구를?)과 was?(무엇을?)에 대답해요: Ich sehe den Bus(버스가 보여요), Ich habe einen Bruder(남자 형제가 있어요). 4격 목적어를 갖는 흔한 동사로는 haben, sehen, kaufen, brauchen, suchen, kennen, trinken, essen, besuchen이 있어요.",
+          "한국어는 ‘이/가’와 ‘을/를’ 같은 조사로 주어와 목적어를 구별해요. 독일어는 이 구별을 관사로 하는데, 남성에서만 형태가 바뀌어요: der Bus → den Bus, ein Bruder → einen Bruder, kein Tisch → keinen Tisch. 1격은 ‘이/가’, 4격은 ‘을/를’과 비슷하지만 일대일로 맞지는 않아요: Ich habe einen Bruder는 한국어로 ‘형제가 있어요’지만 독일어에서는 4격이에요. Ich sehe den Bus도 ‘버스가 보여요’로 옮길 수 있지만 den Bus는 4격이에요. 몇몇 남성 명사는 명사에도 어미가 붙는데(der Herr → den Herrn), 이건 나중에 배워요. 여성(die, eine Jacke), 중성(das, ein Buch), 복수(die Kinder)는 4격도 1격과 똑같아요. 흔한 실수는 -en을 빠뜨리는 거예요: Ich habe ein Bruder는 틀려요. 관사가 목적어임을 보여 주기 때문에 목적어로 문장을 시작할 수도 있어요: Den Bus sehe ich. 한국어에서 조사 덕분에 ‘버스를 저는 봐요’라고 해도 뜻이 통하는 것과 비슷해요.",
+          "대조 예문은 sein 뒤의 1격을 보여 줘요: Das ist der Bahnhof. sein은 무언가에 동작을 가하는 동사가 아니라 두 가지가 같다는 것을 말하기 때문에, 뒤에 오는 말도 1격이에요. 그러니 ist 뒤에는 den이나 einen이 오지 않아요. 한국어 ‘기차역이에요’에 ‘을/를’이 붙지 않는 것과 같아요."
+        ],
+        "examples": [
+          {
+            "id": "a1-accusative-articles-1",
+            "text": "Ich sehe den Bus.",
+            "translation": "버스가 보여요.",
+            "focus": "den",
+            "distractors": [
+              "der",
+              "dem",
+              "die"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-articles-2",
+            "text": "Ich habe einen Bruder.",
+            "translation": "저는 남자 형제가 한 명 있어요.",
+            "focus": "einen",
+            "distractors": [
+              "ein",
+              "eine",
+              "einem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-articles-3",
+            "text": "Wir brauchen keinen Tisch.",
+            "translation": "우리는 책상이 필요 없어요.",
+            "focus": "keinen",
+            "distractors": [
+              "kein",
+              "keine",
+              "keinem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-articles-4",
+            "text": "Marko kauft eine Jacke.",
+            "translation": "마르코는 재킷을 사요.",
+            "focus": "eine",
+            "distractors": [
+              "einen",
+              "ein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-articles-5",
+            "text": "Kennst du den Lehrer?",
+            "translation": "그 선생님 알아?",
+            "focus": "den",
+            "distractors": [
+              "der",
+              "dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-articles-6",
+            "text": "Lena kauft das Buch.",
+            "translation": "레나는 그 책을 사요.",
+            "focus": "das",
+            "distractors": [
+              "den",
+              "dem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-articles-7",
+            "text": "Das ist der Bahnhof.",
+            "translation": "여기가 기차역이에요.",
+            "focus": "der",
+            "distractors": [
+              "den",
+              "dem"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "der",
+          "ein",
+          "kein"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "4격 인칭대명사 (mich, dich, ihn, uns, euch, sie)",
+      "lesson": {
+        "id": "a1-accusative-pronouns",
+        "level": "a1",
+        "title": "4격 인칭대명사: mich, dich, ihn, uns, euch, sie",
+        "summary": "사람이나 사물이 직접목적어일 때 대명사는 4격(대격)을 써요: Ich liebe dich. Ich besuche ihn. 새로운 형태는 mich, dich, ihn, uns, euch이고, sie, es, Sie는 그대로예요.",
+        "pattern": [
+          "ich → mich / du → dich / er → ihn / sie → sie / es → es",
+          "wir → uns / ihr → euch / sie → sie / Sie → Sie"
+        ],
+        "body": [
+          "한국어는 ‘나를’, ‘너를’처럼 대명사에 조사를 붙이지만, 독일어는 대명사의 형태 자체가 바뀌어요. 4격(대격) 형태는 mich(나를), dich(너를), ihn(그를), uns(우리를), euch(너희를)예요: Ich liebe dich(사랑해), Siehst du mich?(나 보여?) sie(그녀를, 그들을), es(그것을), 존칭 Sie는 1격(주격)과 형태가 같아요.",
+          "한국어에서는 ‘못 찾겠어요’처럼 목적어를 자주 빼지만, 독일어에서는 목적어 대명사를 빼면 안 돼요. 4격 대명사는 보통 동사 바로 뒤에 오고, 주어가 동사 뒤에 오면 주어 바로 뒤에 와요: Ich besuche ihn morgen, Morgen besuche ich ihn. morgen 같은 시간 표현보다 앞에 오고(Ich besuche morgen ihn이 아니에요), 주어와 인칭 변화한 동사 사이에는 절대 오지 않아요(Ich ihn besuche가 아니에요). ihn은 사람만 가리키지 않아요. 사물도 명사의 성에 맞는 대명사로 받기 때문에 남성 명사는 ihn이에요: Wo ist der Schlüssel? Ich finde ihn nicht(못 찾겠어요). 마찬가지로 여성 명사는 sie, 중성 명사는 es예요.",
+          "대조 예문에는 1격 er가 나와요: Kennst du Marko? Ja, er ist nett. 두 번째 문장에서 마르코는 주어(누가 친절해?)라서 ihn이 아니라 er예요. ‘그가’인지 ‘그를’인지 생각해 보세요: er sieht mich(그가 나를 봐요), 하지만 ich sehe ihn(내가 그를 봐요)."
+        ],
+        "examples": [
+          {
+            "id": "a1-accusative-pronouns-1",
+            "text": "Ich liebe dich.",
+            "translation": "사랑해.",
+            "focus": "dich",
+            "distractors": [
+              "du",
+              "dir",
+              "dein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-pronouns-2",
+            "text": "Siehst du mich?",
+            "translation": "나 보여?",
+            "focus": "mich",
+            "distractors": [
+              "ich",
+              "mir",
+              "mein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-pronouns-3",
+            "text": "Ich besuche ihn morgen.",
+            "translation": "내일 그를 찾아가요.",
+            "focus": "ihn",
+            "distractors": [
+              "er",
+              "ihm"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-pronouns-4",
+            "text": "Wo ist der Schlüssel? Ich finde ihn nicht.",
+            "translation": "열쇠가 어디 있죠? 못 찾겠어요.",
+            "focus": "ihn",
+            "distractors": [
+              "er",
+              "ihm",
+              "es"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "a1-accusative-pronouns-5",
+            "text": "Wir besuchen euch am Sonntag.",
+            "translation": "일요일에 우리가 너희한테 놀러 갈게(여러 사람에게).",
+            "focus": "euch",
+            "distractors": [
+              "ihr",
+              "euer",
+              "eure"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-pronouns-6",
+            "text": "Hörst du uns?",
+            "translation": "우리 말 들려?",
+            "focus": "uns",
+            "distractors": [
+              "wir",
+              "unser"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-pronouns-7",
+            "text": "Ich kenne sie gut.",
+            "translation": "저는 그녀를 잘 알아요.",
+            "focus": "sie",
+            "distractors": [
+              "ihr",
+              "ihnen",
+              "ihre"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-accusative-pronouns-8",
+            "text": "Kennst du Marko? Ja, er ist nett.",
+            "translation": "마르코 알아? 응, 걔 착해.",
+            "focus": "er",
+            "distractors": [
+              "ihn",
+              "ihm"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ich",
+          "du",
+          "er",
+          "sie",
+          "wir",
+          "ihr"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "소유관사 mein, dein, sein, ihr, unser, euer, Ihr (1격과 4격)",
+      "lesson": {
+        "id": "a1-possessives",
+        "level": "a1",
+        "title": "소유관사: mein, dein, sein, ihr, unser, euer, Ihr",
+        "summary": "소유관사(나의, 너의, 그의 ...)는 ein과 같은 어미를 가져요: mein Vater, meine Mutter, mein Kind, meine Eltern. 남성 4격(대격)에서는 -en이 붙어요: Ich besuche meinen Vater.",
+        "pattern": [
+          "ich → mein / du → dein / er, es → sein / sie → ihr",
+          "wir → unser / ihr → euer / sie → ihr / Sie → Ihr",
+          "meine Mutter, mein Kind, meinen Vater(남성 4격)"
+        ],
+        "body": [
+          "소유관사는 가진 사람에 따라 골라요: mein(나의), dein(너의: 친한 사람 한 명), sein(그의, 그것의), ihr(그녀의), unser(우리의), euer(너희의: 친한 사람 여러 명), ihr(그들의), Ihr(존칭, 항상 대문자 I). 상대의 것을 말하는 말이 dein, euer, Ihr 세 가지이고, ihr는 ‘그녀의’, ‘그들의’, 대문자로 쓰면 존칭이 될 수 있어요. 한국어는 ‘우리 엄마’처럼 ‘우리’를 ‘나의’ 뜻으로도 쓰지만, 독일어에서 unser는 정말 여러 사람의 것일 때만 써요: 내 어머니는 meine Mutter예요.",
+          "그다음은 한국어에 없는 부분이에요: 어미가 뒤에 오는 명사에 따라 바뀌어요. ein, kein과 똑같아요: mein Vater, meine Mutter, mein Kind, meine Eltern. 남성 4격(대격)에서는 -en을 붙여요: Ich besuche meinen Vater. euer는 어미가 붙으면 두 번째 e가 빠져요: eure Kinder. 흔한 실수는 어미를 빠뜨리는 거예요: Mutter가 여성 명사이니까 mein Mutter가 아니라 meine Mutter예요.",
+          "대조 예문에는 남성 명사 앞의 ihren이 나와요: Petra liebt ihren Hund. der Hund가 남성이라서 sein을 고르는 학습자가 있어요. 하지만 단어 자체(ihr인지 sein인지)는 항상 가진 사람이 정해요. 가진 사람이 페트라(여자)라서 ihr(그녀의)예요. 명사는 어미만 정해요: Hund는 남성이고 동사의 목적어라서 ihr에 -en이 붙어요. 한국어로는 ‘자기 개’라고 하면 되지만, 독일어는 가진 사람에 따라 sein이나 ihr를 골라야 해요."
+        ],
+        "examples": [
+          {
+            "id": "a1-possessives-1",
+            "text": "Das ist mein Vater.",
+            "translation": "이분이 제 아버지예요.",
+            "focus": "mein",
+            "distractors": [
+              "meine",
+              "meinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-2",
+            "text": "Meine Mutter ist Ärztin.",
+            "translation": "제 어머니는 의사예요.",
+            "focus": "Meine",
+            "distractors": [
+              "Mein",
+              "Meinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-3",
+            "text": "Wo ist dein Handy?",
+            "translation": "네 휴대폰 어디 있어?",
+            "focus": "dein",
+            "distractors": [
+              "deine",
+              "deinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-4",
+            "text": "Marko besucht seine Schwester.",
+            "translation": "마르코는 자기 여자 형제를 찾아가요.",
+            "focus": "seine",
+            "distractors": [
+              "sein",
+              "seinen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-5",
+            "text": "Wir besuchen unsere Großeltern.",
+            "translation": "우리는 조부모님을 뵈러 가요.",
+            "focus": "unsere",
+            "distractors": [
+              "unser",
+              "unseren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-6",
+            "text": "Ist das euer Auto?",
+            "translation": "그거 너희 차야?(여러 사람에게)",
+            "focus": "euer",
+            "distractors": [
+              "eure",
+              "euren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-7",
+            "text": "Ist das Ihr Koffer, Herr Novak?",
+            "translation": "노바크 씨, 이 여행 가방이 노바크 씨 것인가요? (존댓말)",
+            "focus": "Ihr",
+            "distractors": [
+              "Ihre",
+              "Ihren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-possessives-8",
+            "text": "Petra liebt ihren Hund.",
+            "translation": "페트라는 자기 개를 사랑해요.",
+            "focus": "ihren",
+            "distractors": [
+              "ihr",
+              "ihre"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "mein",
+          "dein",
+          "sein",
+          "ihr",
+          "unser",
+          "euer"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "모음이 바뀌는 현재형 동사 (fahren: fährt; essen: isst; lesen: liest)",
+      "lesson": {
+        "id": "a1-stem-change",
+        "level": "a1",
+        "title": "모음이 바뀌는 현재형 동사: fährt, isst, liest",
+        "summary": "일부 동사는 du와 er, sie, es에서 모음이 바뀌어요: a → ä(du fährst, er fährt), e → i(du isst, er spricht), e → ie(du liest, er sieht). 나머지 형태는 규칙적이에요.",
+        "pattern": [
+          "a → ä: fahren → du fährst, er fährt (schlafen, tragen)",
+          "e → i: essen → du isst, er isst (sprechen, nehmen, geben)",
+          "e → ie: lesen → du liest, er liest (sehen)"
+        ],
+        "body": [
+          "자주 쓰는 동사 중 일부는 현재형에서 모음이 바뀌는데, du와 er, sie, es에서만 바뀌어요. 세 가지 유형이 있어요: a가 ä가 되는 동사(fahren: du fährst, er fährt; schlafen, tragen도), e가 i가 되는 동사(essen: du isst, er isst; sprechen: du sprichst; nehmen: du nimmst, er nimmt), e가 ie가 되는 동사(lesen: du liest, er liest; sehen: du siehst)예요. 어미는 규칙동사와 같아요.",
+          "나머지 형태는 모두 규칙적이에요: ich fahre, wir fahren, ihr fahrt, sie fahren. 흔한 실수는 ich에서도 모음을 바꾸는 거예요: ich fähre, ich spriche는 틀리고 ich fahre, ich spreche가 맞아요. essen과 lesen은 어간이 s로 끝나서 du에는 -t만 붙여요: du isst, du liest. nehmen은 철자도 바뀌어요(h가 빠지고 m이 두 개가 돼요): du nimmst, er nimmt. 동사 원형만 보고는 어떤 동사가 바뀌는지 알 수 없으니, fahren, fährt처럼 er 형태와 함께 외우세요.",
+          "대조 예문은 ihr 형태를 보여 줘요: Fahrt ihr morgen nach Zagreb? ihr에서는 모음이 바뀌지 않아서 ihr fährt가 아니라 ihr fahrt예요. ihr와 er는 어미 -t가 같아서 틀리기 쉽지만, 움라우트는 er에만 붙어요: er fährt, ihr fahrt."
+        ],
+        "examples": [
+          {
+            "id": "a1-stem-change-1",
+            "text": "Er fährt mit dem Bus.",
+            "translation": "그는 버스를 타고 가요.",
+            "focus": "fährt",
+            "distractors": [
+              "fahrt",
+              "fährst",
+              "fahren"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-stem-change-2",
+            "text": "Was isst du heute?",
+            "translation": "오늘 뭐 먹어?",
+            "focus": "isst",
+            "distractors": [
+              "esst",
+              "esse",
+              "essen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-stem-change-3",
+            "text": "Anna liest ein Buch.",
+            "translation": "안나는 책을 읽고 있어요.",
+            "focus": "liest",
+            "distractors": [
+              "lest",
+              "lese",
+              "lesen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-stem-change-4",
+            "text": "Sprichst du Kroatisch?",
+            "translation": "너 크로아티아어 할 줄 알아?",
+            "focus": "Sprichst",
+            "distractors": [
+              "Sprechst",
+              "Spricht",
+              "Sprecht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-stem-change-5",
+            "text": "Das Baby schläft noch.",
+            "translation": "아기는 아직 자고 있어요.",
+            "focus": "schläft",
+            "distractors": [
+              "schlaft",
+              "schläfst",
+              "schlafen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-stem-change-6",
+            "text": "Nimmst du den Zug?",
+            "translation": "기차 타고 가?",
+            "focus": "Nimmst",
+            "distractors": [
+              "Nehmst",
+              "Nimmt",
+              "Nehmt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-stem-change-7",
+            "text": "Fahrt ihr morgen nach Zagreb?",
+            "translation": "너희 내일 자그레브에 가?(여러 사람에게)",
+            "focus": "Fahrt",
+            "distractors": [
+              "Fährt",
+              "Fährst",
+              "Fahren"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "fahren",
+          "essen",
+          "lesen",
+          "sprechen",
+          "schlafen",
+          "nehmen",
+          "sehen"
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "화법조동사 können, müssen, wollen과 문장 틀 (동사 원형은 문장 끝에)",
+      "lesson": {
+        "id": "a1-modal-koennen-muessen",
+        "level": "a1",
+        "title": "화법조동사 können, müssen, wollen과 문장 틀",
+        "summary": "화법조동사는 인칭 어미를 받아 두 번째 자리에 오고, 본동사는 동사 원형으로 문장 끝에 가요: Ich kann gut schwimmen. 두 동사가 나머지 부분을 틀처럼 감싸요(Satzklammer).",
+        "pattern": [
+          "주어 + 화법조동사(두 번째 자리) + ... + 동사 원형(문장 끝)",
+          "können: ich kann, du kannst, er kann, wir können, ihr könnt",
+          "müssen: ich muss, du musst / wollen: ich will, du willst"
+        ],
+        "body": [
+          "화법조동사는 능력, 필요, 바람을 나타내요: können(~할 수 있다), müssen(~해야 한다), wollen(~하고 싶다, ~하려고 하다). 단수에서 불규칙하고 모음이 바뀌어요: ich kann, du kannst, er kann; ich muss, du musst, er muss; ich will, du willst, er will. ich와 er의 형태가 어미 없이 같다는 점에 주의하세요. 복수는 규칙적이에요: wir können, ihr könnt, sie können; wir müssen, ihr müsst; wir wollen, ihr wollt.",
+          "핵심은 어순이에요. 어미가 붙은 화법조동사는 두 번째 자리에 오고, 본동사는 동사 원형(사전에 실린 기본형)으로 문장 맨 끝에 가요. 두 동사가 나머지 모든 것을 감싸는 틀(Satzklammer)을 만들어요: Ich muss heute lange arbeiten. 한국어도 ‘오늘 늦게까지 일해야 해요’처럼 본동사가 뒤쪽에 오니까 끝부분은 익숙할 거예요. 다만 독일어는 화법조동사를 두 번째 자리로 앞당겨요. Ich muss arbeiten heute처럼 동사 원형을 가운데 두면 틀려요. 예/아니요 의문문에서는 화법조동사가 맨 앞에 오고(W-의문문에서는 의문사 뒤 두 번째 자리), 동사 원형은 여전히 끝에 있어요: Kannst du heute kommen? 영어를 아는 사람은 조심하세요: ich will은 미래를 나타내는 영어 will이 아니라 ‘~하고 싶다’예요. Ich will ein Auto kaufen은 ‘차를 사고 싶어요’예요.",
+          "대조 예문은 nicht müssen을 보여 줘요: Morgen muss ich nicht arbeiten. ‘내일은 일하지 않아도 돼요’, 즉 그럴 필요가 없다는 뜻이에요. ‘일하면 안 돼요’라는 금지가 아니에요(금지는 nicht dürfen으로 말하는데, 나중에 배워요). 한국어 ‘-지 않아도 되다’와 ‘-면 안 되다’의 차이와 같아요. 영어 must not과 모양이 비슷해서 헷갈리기 쉬워요. 어순도 보세요: 문장이 Morgen으로 시작하니 화법조동사가 두 번째에 오고, 주어가 그 뒤에, nicht는 동사 원형 앞에 오며, 동사 원형은 여전히 맨 끝에 있어요."
+        ],
+        "examples": [
+          {
+            "id": "a1-modal-koennen-muessen-1",
+            "text": "Ich kann gut schwimmen.",
+            "translation": "저는 수영을 잘할 수 있어요.",
+            "focus": "kann",
+            "distractors": [
+              "kannst",
+              "können",
+              "könnt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modal-koennen-muessen-2",
+            "text": "Kannst du heute kommen?",
+            "translation": "오늘 올 수 있어?",
+            "focus": "Kannst",
+            "distractors": [
+              "Kann",
+              "Könnt",
+              "Können"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modal-koennen-muessen-3",
+            "text": "Wir müssen jetzt gehen.",
+            "translation": "우리 이제 가야 해요.",
+            "focus": "müssen",
+            "distractors": [
+              "muss",
+              "müsst",
+              "musst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modal-koennen-muessen-4",
+            "text": "Luka will ein Auto kaufen.",
+            "translation": "루카는 차를 사고 싶어 해요.",
+            "focus": "will",
+            "distractors": [
+              "willst",
+              "wollt",
+              "wollen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modal-koennen-muessen-5",
+            "text": "Ihr müsst die Hausaufgaben machen.",
+            "translation": "너희는 숙제를 해야 해(여러 사람에게).",
+            "focus": "müsst",
+            "distractors": [
+              "müssen",
+              "muss",
+              "musst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modal-koennen-muessen-6",
+            "text": "Am Samstag wollen wir Fußball spielen.",
+            "translation": "토요일에 우리는 축구를 하고 싶어요.",
+            "focus": "spielen",
+            "distractors": [
+              "spielt",
+              "spielst",
+              "gespielt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a1-modal-koennen-muessen-7",
+            "text": "Morgen muss ich nicht arbeiten.",
+            "translation": "내일은 일 안 해도 돼요.",
+            "focus": "muss",
+            "distractors": [
+              "musst",
+              "müssen",
+              "müsst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "können",
+          "müssen",
+          "wollen"
+        ]
+      }
+    }
+  ]
+}

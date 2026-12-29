@@ -1,0 +1,12 @@
+{
+  "of": "en-de",
+  "heading": "# English grammar explained in Italian — coverage",
+  "source": "English grammar explained in Italian, for Italian speakers: the lessons of en-grammar-de under the same ids, with the same English examples. The CEFR describes what a learner can do, not which grammar to teach: the selection and order of grammar points per level are qinqin’s own, and the levels are estimates. Explanations, translations and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents acting as Italian-speaking teachers of English, not yet by a person (REVIEW.md).",
+  "levels": {
+    "sounds": "Suoni e pronuncia",
+    "a1": "Livello A1 · Le prime frasi",
+    "a2": "Livello A2 · L’inglese di tutti i giorni",
+    "b1": "Livello B1 · Parlare con scioltezza",
+    "b2": "Livello B2 · Sfumature"
+  }
+}

@@ -1,0 +1,1444 @@
+{
+  "level": {
+    "id": "b2"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "sein을 쓰는 상태 수동태(Die Tür ist geöffnet.)와 werden을 쓰는 과정 수동태",
+      "lesson": {
+        "id": "b2-zustandspassiv",
+        "level": "b2",
+        "title": "상태 수동태: Die Tür ist geöffnet",
+        "summary": "상태 수동태(Zustandspassiv)는 sein과 과거분사로 만들고, 어떤 행위의 결과로 생긴 상태를 나타내요. werden을 쓰는 과정 수동태는 행위 자체를 나타내요.",
+        "pattern": [
+          "주어 + sein + ... + Partizip II(과거분사)",
+          "Die Tür ist geöffnet. / Die Tür wird geöffnet."
+        ],
+        "body": [
+          "독일어 수동태에는 두 가지가 있어요. 과정 수동태(Vorgangspassiv)는 werden으로 만들고, 지금 일어나는 일을 나타내요: Die Tür wird geöffnet은 누군가 지금 문을 열고 있다는 뜻이에요. 상태 수동태(Zustandspassiv)는 sein과 과거분사(Partizip II)로 만들어요: Die Tür ist geöffnet은 앞서 누군가 문을 연 결과로 문이 열려 있다는 뜻이에요. sein의 형태는 두 번째 자리에, 과거분사는 문장 끝에 와요. 두 부분으로 된 동사가 있는 다른 독일어 문장과 같아요.",
+          "상태 수동태는 주로 두 시제에서 써요: 현재(ist geöffnet)와 과거(war geöffnet). schon, noch, seit acht Uhr 같은 말은 상태를 나타내기 때문에 자주 함께 나와요. 행위가 지속되는 결과를 남기는 동사에만 쓸 수 있어요: öffnen, schließen, reparieren, reservieren, putzen, kochen. 여기서 과거분사는 서술어의 일부라서 어미가 붙지 않아요. Die Tür ist offen의 형용사 offen과 마찬가지예요.",
+          "한국어로 생각하면 구별이 쉬워요. 상태 수동태는 ‘-아/어 있다’에 가까워요: Die Tür ist geöffnet은 ‘문이 열려 있어요’예요. werden 수동태는 ‘문이 열려요’, ‘도로가 보수되고 있어요’처럼 일어나는 과정(동작)을 나타내요. 그러니 스스로 물어보세요: 과정을 말하나요, 결과를 말하나요? 지금 무언가가 일어나고 있으면 werden을 쓰세요. von으로 행위자를 나타낼 때도 거의 항상 werden 수동태를 써요. 대조 예문 Die Straße wird von einer Baufirma repariert에서도 공사가 아직 진행 중이에요.",
+          "두 번째 대조 예문 Das Auto ist gestern repariert worden은 현재완료(Perfekt)로 쓴 werden 수동태예요: ist ... repariert worden. 여기서 ist는 현재완료의 일부이고, worden은 어제 일어난 행위라는 것을 보여 줘요. worden이 없으면 문장은 상태만 나타내요. 주의하세요: 수동태에서는 geworden이 아니라 worden이라고 써요."
+        ],
+        "examples": [
+          {
+            "id": "b2-zustandspassiv-1",
+            "text": "Das Geschäft ist seit acht Uhr geöffnet.",
+            "translation": "가게는 8시부터 열려 있어요.",
+            "focus": "ist",
+            "distractors": [
+              "sind",
+              "werden",
+              "bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-zustandspassiv-2",
+            "text": "Die Fenster sind schon geputzt.",
+            "translation": "창문은 이미 닦여 있어요.",
+            "focus": "sind",
+            "distractors": [
+              "haben",
+              "ist",
+              "seid"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-zustandspassiv-3",
+            "text": "Der Tisch ist für zwei Personen reserviert.",
+            "translation": "테이블은 두 사람 자리로 예약되어 있어요.",
+            "focus": "reserviert",
+            "distractors": [
+              "reservieren",
+              "reservierte",
+              "reservierst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-zustandspassiv-4",
+            "text": "Die Straße wird von einer Baufirma repariert.",
+            "translation": "도로는 한 건설 회사가 보수하고 있어요.",
+            "focus": "wird",
+            "distractors": [
+              "werden",
+              "hat",
+              "wirst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-zustandspassiv-5",
+            "text": "Als wir ankamen, war das Essen schon gekocht.",
+            "translation": "우리가 도착했을 때 음식은 이미 다 만들어져 있었어요.",
+            "focus": "war",
+            "distractors": [
+              "wart",
+              "waren",
+              "ist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-zustandspassiv-6",
+            "text": "Das Auto ist gestern repariert worden.",
+            "translation": "자동차는 어제 수리됐어요.",
+            "focus": "worden",
+            "distractors": [
+              "geworden",
+              "wurde",
+              "werden"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sein",
+          "werden"
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "수동태 대신 쓰는 표현: man, sich lassen, -bar, sein + zu",
+      "lesson": {
+        "id": "b2-passive-alternatives",
+        "level": "b2",
+        "title": "수동태 대신 쓰는 표현: man, sich lassen, -bar, sein + zu",
+        "summary": "독일어는 werden 수동태 대신 man, sich lassen + 동사 원형, -bar로 끝나는 형용사, sein + zu + 동사 원형을 자주 써요.",
+        "pattern": [
+          "man + 동사 (3인칭 단수)",
+          "주어 + lässt sich + ... + 동사 원형",
+          "주어 + ist + ... + zu + 동사 원형"
+        ],
+        "body": [
+          "werden 수동태는 딱딱하게 들릴 때가 많아서, 독일어는 말에서도 글에서도 다른 표현을 써요. 가장 간단한 것은 man과 능동 동사예요: Hier spricht man Deutsch(여기서는 독일어를 써요). man은 ‘사람들’, ‘일반적으로 누구나’를 가리키는 주어예요. 한국어라면 주어를 빼고 말할 자리에도 독일어 문장에는 주어가 꼭 있어야 해서 man을 넣어요. man은 항상 1격(주격)이고, 동사는 3인칭 단수예요.",
+          "무언가를 할 수 있다고 말할 때는 세 가지 방법이 있어요. 첫째, sich lassen + 동사 원형: Das Fenster lässt sich leicht öffnen(창문이 쉽게 열려요). 둘째, -bar로 끝나는 형용사: 타동사, 즉 4격(대격) 목적어를 갖는 동사에서 만들어요: lesbar, trinkbar, machbar(Diese Schrift ist kaum lesbar). 한국어 ‘읽을 수 있는’, ‘마실 수 있는’, ‘가능한’에 해당해요. 셋째, sein + zu + 동사 원형: Das Problem ist leicht zu lösen(그 문제는 쉽게 풀 수 있어요). 세 가지 모두 대략 kann ... werden이라는 뜻이에요.",
+          "sein + zu + 동사 원형에는 두 번째 뜻도 있어요: 무언가를 해야 한다는 의무예요. Der Antrag ist bis Freitag abzugeben은 신청서를 금요일까지 내야 한다는 뜻이에요. 어느 뜻인지는 문맥이 알려 줘요. 안내문, 규칙, 공지에서는 보통 의무를 나타내요. 분리동사에서는 zu가 접두사와 어간 사이에 들어가고 한 단어로 붙여 써요: abzugeben, anzumelden. 흔한 실수는 zu abgeben이에요.",
+          "대조 예문 Ich lasse das Fahrrad reparieren에는 sich가 없어요. 여기서 lassen은 다른 사람에게 일을 시킨다는 뜻이에요: 자전거를 직접 고치는 게 아니라 수리를 맡기는 거예요. 한국어 ‘-게 하다’, ‘맡기다’에 가까워요. 아무에게도 일을 시키지 않는 lässt sich는 무언가가 가능하다는 것만 말해요: Das Fahrrad lässt sich reparieren(자전거는 고칠 수 있어요)."
+        ],
+        "examples": [
+          {
+            "id": "b2-passive-alternatives-1",
+            "text": "Hier spricht man Deutsch.",
+            "translation": "여기서는 독일어를 써요.",
+            "focus": "man",
+            "distractors": [
+              "es",
+              "sich",
+              "wird"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-alternatives-2",
+            "text": "Das Fenster lässt sich leicht öffnen.",
+            "translation": "창문이 쉽게 열려요.",
+            "focus": "lässt sich",
+            "distractors": [
+              "lässt es",
+              "wird sich",
+              "ist sich"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-alternatives-3",
+            "text": "Diese Schrift ist kaum lesbar.",
+            "translation": "이 글씨는 거의 알아볼 수가 없어요.",
+            "focus": "lesbar",
+            "distractors": [
+              "lesend",
+              "lesbaren",
+              "lesen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-alternatives-4",
+            "text": "Der Antrag ist bis Freitag abzugeben.",
+            "translation": "신청서는 금요일까지 제출해야 해요.",
+            "focus": "abzugeben",
+            "distractors": [
+              "zu abgeben",
+              "abgeben",
+              "abgibt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-alternatives-5",
+            "text": "Die Rechnung ist sofort zu bezahlen.",
+            "translation": "청구서는 즉시 지불해야 해요.",
+            "focus": "zu bezahlen",
+            "distractors": [
+              "bezahlen",
+              "zu bezahlt",
+              "bezahlt zu"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-passive-alternatives-6",
+            "text": "Ich lasse das Fahrrad reparieren.",
+            "translation": "자전거 수리를 맡겨요.",
+            "focus": "lasse",
+            "distractors": [
+              "lässt",
+              "lassen",
+              "lasst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "man",
+          "lassen",
+          "sich",
+          "sein",
+          "zu"
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "간접 화법의 접속법 1식 (Er sagt, er sei krank / habe keine Zeit)",
+      "lesson": {
+        "id": "b2-konjunktiv-i",
+        "level": "b2",
+        "title": "간접 화법의 접속법 1식: er sei, er habe",
+        "summary": "접속법 1식(Konjunktiv I)으로는 다른 사람이 한 말을, 사실이라고 보증하지 않고 전해요. 뉴스와 공식 문서에서 자주 써요: Er sagt, er sei krank.",
+        "pattern": [
+          "Er sagt, er sei / habe / komme ...",
+          "Er sagt, dass er krank sei.",
+          "Sie sagen, sie hätten ... (접속법 1식 = 직설법일 때)"
+        ],
+        "body": [
+          "접속법 1식(Konjunktiv I)은 간접 화법(indirekte Rede)에 써요. 다른 사람이 한 말을 전하면서, 그 말이 사실이라고 주장하지 않을 수 있어요. 뉴스, 신문, 공식 문서에서 자주 만나요. Er sagt, er sei krank는 그가 아프다고 말하지만, 전하는 사람은 그것을 보증하지 않는다는 뜻이에요. 한국어는 ‘아프다고 해요’, ‘아프대요’처럼 ‘-다고 하다’라는 표현으로 남의 말을 전하는데, 독일어는 이것을 동사 형태로 나타내요.",
+          "접속법 1식은 동사 원형의 어간에 어미 -e, -est, -e, -en, -et, -en을 붙여 만들어요. 실제로는 3인칭 단수를 가장 많이 써요: er habe, er komme, er könne, er werde. sein은 불규칙해요: ich sei, du seist, er sei, wir seien, ihr seiet, sie seien. 접속사 dass는 뺄 수 있고, 그러면 동사가 두 번째 자리에 와요(Er sagt, er sei krank). dass가 있으면 동사가 끝에 와요(Er sagt, dass er krank sei).",
+          "접속법 1식 형태가 보통 현재형(직설법)과 똑같을 때는 대신 접속법 2식을 써요. 복수에서 자주 그래요(sie haben, wir kommen): Die Nachbarn behaupten, sie hätten nichts gehört. 과거는 sei나 habe와 과거분사로 나타내요: Der Fahrer sei zu schnell gefahren. 현재완료를 sein으로 만드는 동사는 habe가 아니라 sei를 써요. 미래는 werde로 나타내요: Die Firma werde neue Stellen schaffen. 시제는 원래 한 말의 시제를 그대로 따라요. 한국어도 ‘아프다고 했어요’처럼 전하는 말의 시제를 바꾸지 않으니 익숙할 거예요: er sagte, er sei krank이고, er war가 아니에요.",
+          "대조 예문은 직접 화법이에요: Er sagte: „Ich bin heute krank.“ 한 말을 따옴표 안에 그대로 옮기니까 보통 형태 bin을 써요. 접속법 1식은 그 문장을 전할 때만 나와요: Er sagte, er sei heute krank. 일상 대화에서는 독일 사람들도 간접 화법에 직설법이나 접속법 2식을 자주 쓰지만, 글과 뉴스에서는 접속법 1식을 써야 해요."
+        ],
+        "examples": [
+          {
+            "id": "b2-konjunktiv-i-1",
+            "text": "Er sagt, er sei krank.",
+            "translation": "그는 아프다고 해요.",
+            "focus": "sei",
+            "distractors": [
+              "seie",
+              "sein",
+              "seist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-konjunktiv-i-2",
+            "text": "Die Ministerin erklärte, sie habe keine Zeit für Interviews.",
+            "translation": "장관은 인터뷰할 시간이 없다고 밝혔어요.",
+            "focus": "habe",
+            "distractors": [
+              "habest",
+              "habt",
+              "hättest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-konjunktiv-i-3",
+            "text": "Der Sprecher sagte, die Firma werde bald neue Stellen schaffen.",
+            "translation": "대변인은 회사가 곧 새 일자리를 만들 거라고 말했어요.",
+            "focus": "werde",
+            "distractors": [
+              "werden",
+              "wirst",
+              "würden"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-konjunktiv-i-4",
+            "text": "Die Nachbarn behaupten, sie hätten nichts gehört.",
+            "translation": "이웃들은 아무것도 못 들었다고 주장해요.",
+            "focus": "hätten",
+            "distractors": [
+              "hättest",
+              "hättet",
+              "habt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-konjunktiv-i-5",
+            "text": "Marko meint, er könne morgen nicht kommen.",
+            "translation": "마르코는 내일 올 수 없다고 해요.",
+            "focus": "könne",
+            "distractors": [
+              "können",
+              "könnest",
+              "konnte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-konjunktiv-i-6",
+            "text": "Die Polizei teilte mit, der Fahrer sei zu schnell gefahren.",
+            "translation": "경찰은 운전자가 과속했다고 발표했어요.",
+            "focus": "sei",
+            "distractors": [
+              "habe",
+              "seien",
+              "sein"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-konjunktiv-i-7",
+            "text": "Er sagte: „Ich bin heute krank.“",
+            "translation": "그는 “저 오늘 아파요.”라고 말했어요.",
+            "focus": "bin",
+            "distractors": [
+              "sei",
+              "ist",
+              "bist"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sein",
+          "haben",
+          "werden",
+          "können"
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "형용사로 쓰는 분사 (das schlafende Kind, das gekochte Ei)",
+      "lesson": {
+        "id": "b2-participle-adjectives",
+        "level": "b2",
+        "title": "형용사로 쓰는 분사: das schlafende Kind, das gekochte Ei",
+        "summary": "현재분사(schlafend)는 능동의 뜻을, 과거분사(gekocht)는 보통 수동의 뜻을 가져요. 명사 앞에서는 둘 다 형용사 어미를 받아요.",
+        "pattern": [
+          "관사 + 동사 원형 + d + 어미 + 명사 (das schlafende Kind)",
+          "관사 + Partizip II(과거분사) + 어미 + 명사 (das gekochte Ei)"
+        ],
+        "body": [
+          "현재분사(Partizip I)는 동사 원형에 -d를 붙여 만들어요: schlafen, schlafend; lachen, lachend. 능동의 뜻으로, 같은 때에 진행되는 일을 나타내요: das schlafende Kind는 ‘자는 아이’예요. 한국어 관형형 ‘-는’(자는, 웃는)과 비슷해요. 독일어에서 현재분사는 평범한 형용사처럼 보통의 어미를 받아요.",
+          "형용사로 쓰는 과거분사(Partizip II)는 보통 수동의 뜻이고 이미 끝난 일을 나타내요: das gekochte Ei는 ‘삶은 달걀’, das gestohlene Fahrrad는 ‘도둑맞은 자전거’예요. 한국어의 ‘삶은’, ‘도둑맞은’ 같은 ‘-(으)ㄴ’ 관형형에 가까워요. 현재완료를 sein으로 만들고 상태 변화나 끝난 이동을 나타내는 동사는 과거분사가 능동의 뜻을 가져요: der angekommene Zug는 ‘도착한 기차’예요.",
+          "분사가 명사 앞에 오면 다른 형용사처럼 어미를 받아요: das schlafende Kind, ein schlafendes Kind, mit dem schlafenden Kind, die steigenden Preise. 한국어 관형형은 뒤에 오는 명사의 성, 수, 격에 따라 바뀌지 않으니, 가장 흔한 실수는 어미를 빼먹거나 잘못 고르는 거예요. 현재분사에는 항상 d가 있다는 것도 기억하세요: schlafene가 아니라 schlafende예요.",
+          "대조 예문 Das Ei ist schon gekocht에서는 분사가 sein 뒤에서 서술어의 일부로 쓰였어요. 이때는 Das Ei ist weich의 형용사처럼 어미가 없어요. 어미를 받는 것은 명사 앞의 분사뿐이에요: das gekochte Ei."
+        ],
+        "examples": [
+          {
+            "id": "b2-participle-adjectives-1",
+            "text": "Weck das schlafende Kind nicht auf!",
+            "translation": "자는 아이 깨우지 마!",
+            "focus": "schlafende",
+            "distractors": [
+              "geschlafene",
+              "schlafenden",
+              "schlafend"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-adjectives-2",
+            "text": "Zum Frühstück esse ich gern ein gekochtes Ei.",
+            "translation": "아침으로 삶은 달걀을 즐겨 먹어요.",
+            "focus": "gekochtes",
+            "distractors": [
+              "gekochte",
+              "gekochten",
+              "kochen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-adjectives-3",
+            "text": "Die steigenden Preise machen vielen Familien Sorgen.",
+            "translation": "오르는 물가 때문에 많은 가정이 걱정하고 있어요.",
+            "focus": "steigenden",
+            "distractors": [
+              "gestiegene",
+              "steigende",
+              "steigend"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-adjectives-4",
+            "text": "Das gestohlene Fahrrad wurde im Park gefunden.",
+            "translation": "도둑맞은 자전거는 공원에서 발견됐어요.",
+            "focus": "gestohlene",
+            "distractors": [
+              "stehlende",
+              "gestohlenen",
+              "gestohlen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-adjectives-5",
+            "text": "Das Ei ist schon gekocht.",
+            "translation": "달걀은 이미 삶아져 있어요.",
+            "focus": "gekocht",
+            "distractors": [
+              "gekochte",
+              "gekochtes",
+              "gekochten"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-participle-adjectives-6",
+            "text": "Wir sprachen mit den streikenden Arbeitern.",
+            "translation": "우리는 파업 중인 노동자들과 이야기했어요.",
+            "focus": "streikenden",
+            "distractors": [
+              "gestreikten",
+              "streikende",
+              "streikend"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "확장된 분사 수식어 (der seit Jahren geplante Bau)",
+      "lesson": {
+        "id": "b2-extended-attribute",
+        "level": "b2",
+        "title": "확장된 분사 수식어: der seit Jahren geplante Bau",
+        "summary": "글로 쓴 독일어에서는 분사로 끝나는 긴 말 덩어리가 명사 앞에 올 수 있어요. 줄인 관계문이라고 생각하고 읽으면 가장 쉬워요.",
+        "pattern": [
+          "관사 + (보충어) + 분사 + 어미 + 명사",
+          "der seit Jahren geplante Bau = der Bau, der seit Jahren geplant ist"
+        ],
+        "body": [
+          "글로 쓴 독일어, 특히 신문과 전문 텍스트에서는 명사를 꾸미는 긴 말 덩어리가 명사 앞에 올 수 있어요: der seit Jahren geplante Bau. 이것을 확장된 분사 수식어(erweitertes Partizipialattribut)라고 해요. 관사와 명사 사이에 여러 정보가 들어가고, 맨 끝, 명사 바로 앞에 형용사 어미를 단 분사가 와요.",
+          "한국어 화자에게는 이 어순이 오히려 익숙해요. 한국어도 ‘몇 년째 계획되어 온 공사’처럼 꾸미는 말을 모두 명사 앞에 두니까요. 다른 점은 독일어에서는 관사(der)가 맨 앞에 와서 명사와 멀리 떨어진다는 거예요. 이런 덩어리는 관계문으로 바꿔 보면 이해하기 쉬워요: der seit Jahren geplante Bau는 der Bau, der seit Jahren geplant ist라는 뜻이에요. 과거분사는 보통 수동의 뜻(die von der Regierung beschlossenen Maßnahmen, 정부가 결정한 조치), 현재분사는 능동의 뜻(der seit einer Stunde wartende Kunde, 한 시간째 기다리고 있는 손님)을 가져요.",
+          "읽을 때 도움이 되는 규칙이 있어요: 관사 뒤에 형용사나 명사가 아니라 다른 말(seit Jahren, von der Regierung)이 오면, 더 뒤에서 분사와 명사를 찾아 먼저 관사와 연결하세요. 한국어로 옮길 때는 보통 같은 순서로 명사 앞에 두면 자연스러워요. 분사의 어미에 주의하세요. 형용사와 똑같이 관사, 격, 수에 따라 정해져요: der geplante Bau, mit dem wartenden Kunden, die beschlossenen Maßnahmen.",
+          "대조 예문은 같은 내용을 관계문으로 말해요: Der Bau, der seit Jahren geplant ist, beginnt im Mai. 관계문 안에서 분사는 sein과 함께 서술어의 일부라서 어미가 없어요. 말할 때는 관계문이 훨씬 자주 쓰이고, 확장된 분사 수식어는 주로 글에서 써요."
+        ],
+        "examples": [
+          {
+            "id": "b2-extended-attribute-1",
+            "text": "Der seit Jahren geplante Bau beginnt im Mai.",
+            "translation": "몇 년째 계획되어 온 공사가 5월에 시작돼요.",
+            "focus": "geplante",
+            "distractors": [
+              "planende",
+              "geplanten",
+              "geplant"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-extended-attribute-2",
+            "text": "Die von der Regierung beschlossenen Maßnahmen gelten ab Montag.",
+            "translation": "정부가 결정한 조치는 월요일부터 적용돼요.",
+            "focus": "beschlossenen",
+            "distractors": [
+              "beschlossene",
+              "beschließenden",
+              "beschlossen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-extended-attribute-3",
+            "text": "Wir sprechen mit dem seit einer Stunde wartenden Kunden.",
+            "translation": "우리는 한 시간째 기다리고 있는 손님과 이야기하고 있어요.",
+            "focus": "wartenden",
+            "distractors": [
+              "gewarteten",
+              "wartende",
+              "wartend"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-extended-attribute-4",
+            "text": "Das gestern im Bundestag diskutierte Gesetz ist umstritten.",
+            "translation": "어제 연방의회에서 논의된 법안은 논란이 많아요.",
+            "focus": "diskutierte",
+            "distractors": [
+              "diskutierende",
+              "diskutierten",
+              "diskutiert"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-extended-attribute-5",
+            "text": "Die immer stärker steigenden Mieten sind ein großes Problem.",
+            "translation": "점점 더 가파르게 오르는 집세는 큰 문제예요.",
+            "focus": "steigenden",
+            "distractors": [
+              "gestiegene",
+              "steigende",
+              "steigend"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-extended-attribute-6",
+            "text": "Der Bau, der seit Jahren geplant ist, beginnt im Mai.",
+            "translation": "몇 년째 계획 중인 그 공사는 5월에 시작돼요.",
+            "focus": "geplant",
+            "distractors": [
+              "geplante",
+              "geplanten",
+              "planende"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "명사 문체: 동사를 명사로 (bei der Ankunft = als wir ankamen)",
+      "lesson": {
+        "id": "b2-nominalisation",
+        "level": "b2",
+        "title": "명사 문체: als wir ankamen 대신 bei der Ankunft",
+        "summary": "격식 있는 독일어와 글에서는 부문장(종속절)이 전치사 + 명사로 바뀌는 경우가 많아요: als wir ankamen이 bei der Ankunft가 돼요.",
+        "pattern": [
+          "als / wenn ... → bei + 3격",
+          "nachdem ... → nach + 3격, während ... → während + 2격",
+          "동사 + 주어 → 명사 + 2격 (die Ankunft des Zuges)"
+        ],
+        "body": [
+          "격식 있는 독일어와 글에서는 부문장(종속절) 대신 전치사와 명사를 자주 써요. 이것을 명사 문체(Nominalstil)라고 해요: Als wir ankamen, war es dunkel이 Bei der Ankunft war es dunkel이 돼요. 문장은 짧아지지만 정보가 빽빽해져서 뉴스, 공문서, 전문 텍스트에서 많이 써요. 한국어에도 ‘도착했을 때’ 대신 ‘도착 시’, ‘결정하기 전에’ 대신 ‘결정 전에’처럼 한자어 명사를 쓰는 비슷한 문체가 있어요.",
+          "동사에서 명사를 만드는 방법은 여러 가지예요. 명사로 쓰는 동사 원형은 항상 중성이고 대문자로 써요: das Essen, das Lesen. 어미 -ung을 붙이면 여성 명사가 돼요: erhöhen, die Erhöhung; entscheiden, die Entscheidung. 다른 방식으로 만드는 명사는 그냥 외워야 해요: ankommen, die Ankunft; abfahren, die Abfahrt; beginnen, der Beginn. 동사의 주어나 목적어는 보통 2격(속격)으로 들어가요: der Zug kommt an이 die Ankunft des Zuges가 돼요. 한국어 ‘기차의 도착’에서 ‘의’가 하는 일을 독일어는 2격으로 해요.",
+          "접속사는 전치사로 바뀌어요: als와 wenn은 bei, nachdem은 nach, bevor는 vor가 되고, während는 그대로 während지만 2격을 쓰며, weil은 wegen이 돼요. 전치사마다 필요한 격에 주의하세요: nach dem Essen은 3격(여격), während des Studiums는 2격이에요. 구어에서는 während dem Studium도 들리지만 표준어가 아니에요.",
+          "대조 예문 Als wir ankamen, war es schon dunkel은 부문장을 쓴 동사 문체예요. als는 접속사라서 동사를 부문장 끝으로 보내고, bei는 전치사라서 뒤에 명사만 와요. 섞어 쓰지 마세요: als der Ankunft도, bei wir ankamen도 틀린 표현이에요."
+        ],
+        "examples": [
+          {
+            "id": "b2-nominalisation-1",
+            "text": "Bei der Ankunft des Zuges war es schon dunkel.",
+            "translation": "기차가 도착했을 때 이미 어두웠어요.",
+            "focus": "der Ankunft",
+            "distractors": [
+              "die Ankunft",
+              "dem Ankunft",
+              "der Ankommen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-nominalisation-2",
+            "text": "Nach dem Essen machen wir einen Spaziergang.",
+            "translation": "식사 후에 우리는 산책을 해요.",
+            "focus": "dem Essen",
+            "distractors": [
+              "der Essen",
+              "das Essen",
+              "den Essen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-nominalisation-3",
+            "text": "Wegen der Erhöhung der Preise kaufen viele Leute weniger.",
+            "translation": "가격 인상 때문에 많은 사람이 물건을 덜 사요.",
+            "focus": "Erhöhung",
+            "distractors": [
+              "Erhöhen",
+              "Erhöhte",
+              "Erhöhheit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-nominalisation-4",
+            "text": "Die Entscheidung des Gerichts wird morgen erwartet.",
+            "translation": "법원의 결정은 내일 나올 예정이에요.",
+            "focus": "Entscheidung",
+            "distractors": [
+              "Entscheiden",
+              "Entschied",
+              "Entscheidungen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-nominalisation-5",
+            "text": "Während des Studiums arbeitete Ivana in einem Café.",
+            "translation": "이바나는 대학 시절에 카페에서 일했어요.",
+            "focus": "des Studiums",
+            "distractors": [
+              "der Studium",
+              "das Studium",
+              "des Studium"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-nominalisation-6",
+            "text": "Als wir ankamen, war es schon dunkel.",
+            "translation": "우리가 도착했을 때 이미 어두웠어요.",
+            "focus": "Als",
+            "distractors": [
+              "Wann",
+              "Bei",
+              "Nach"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "bei",
+          "nach",
+          "Ankunft",
+          "Entscheidung",
+          "Erhöhung"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "미래완료(Futur II)와 추측의 werden (Er wird schon angekommen sein.)",
+      "lesson": {
+        "id": "b2-futur-ii",
+        "level": "b2",
+        "title": "미래완료와 추측의 werden: Er wird schon angekommen sein",
+        "summary": "미래완료(Futur II, werden + 과거분사 + haben/sein)는 주로 과거의 일에 대한 추측을 나타내고, 드물게는 미래의 어느 시점까지 끝나 있을 일을 나타내요.",
+        "pattern": [
+          "werden (두 번째 자리) + ... + Partizip II + haben/sein",
+          "Er wird schon angekommen sein.",
+          "Sie wird wohl zu Hause sein. (Futur I)"
+        ],
+        "body": [
+          "미래완료(Futur II)는 werden의 형태, 과거분사, 그리고 동사 원형 haben 또는 sein으로 만들어요: Er wird angekommen sein, Ich werde den Bericht geschrieben haben. werden은 두 번째 자리에, 과거분사와 haben 또는 sein은 문장 끝에 와요. haben과 sein은 현재완료(Perfekt)와 똑같이 골라요: angekommen sein, geschrieben haben.",
+          "실제로 미래완료는 과거의 일에 대한 추측에 가장 많이 써요: Er wird schon angekommen sein은 ‘지금쯤 벌써 도착했을 거예요’라는 뜻이에요. 한국어 ‘-았/었을 거예요’와 아주 비슷해요. wohl, schon, sicher, bestimmt와 자주 함께 와요. 드물게는 미래의 어느 시점까지 끝나 있을 일을 나타내요: Bis Freitag werde ich den Bericht geschrieben haben(금요일까지는 보고서를 다 써 놓을 거예요). 말할 때 독일 사람들은 더 간단한 Bis Freitag habe ich den Bericht geschrieben을 자주 써요.",
+          "흔한 실수는 끝에 오는 조동사를 잘못 고르는 거예요: angekommen sein 대신 angekommen haben. 현재완료로 확인해 보세요: ist angekommen이니까 angekommen sein, hat gelesen이니까 gelesen haben이에요. 한국어 ‘-았/었을 거예요’에는 이런 구별이 없으니 따로 신경 써야 해요.",
+          "대조 예문 Sie wird jetzt wohl zu Hause sein은 같은 추측의 뜻이지만, 현재에 대한 추측이고 미래 시제(Futur I)예요: ‘지금 아마 집에 있을 거예요’. 미래 시제에는 동사 원형(sein)만 있고, 미래완료에는 과거분사와 동사 원형(gewesen sein, gelesen haben)이 있어요. 한국어 ‘있을 거예요’와 ‘있었을 거예요’의 차이와 같아요. 스스로 물어보세요: 현재를 추측하나요, 이미 일어난 일을 추측하나요?"
+        ],
+        "examples": [
+          {
+            "id": "b2-futur-ii-1",
+            "text": "Er wird schon angekommen sein.",
+            "translation": "그는 지금쯤 벌써 도착했을 거예요.",
+            "focus": "angekommen sein",
+            "distractors": [
+              "angekommen haben",
+              "ankommen sein",
+              "angekommen werden"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-futur-ii-2",
+            "text": "Bis Freitag werde ich den Bericht geschrieben haben.",
+            "translation": "금요일까지는 보고서를 다 써 놓을 거예요.",
+            "focus": "geschrieben haben",
+            "distractors": [
+              "geschrieben sein",
+              "schreiben haben",
+              "geschrieben werden"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-futur-ii-3",
+            "text": "Ana wird den Zug verpasst haben.",
+            "translation": "아나는 아마 기차를 놓쳤을 거예요.",
+            "focus": "haben",
+            "distractors": [
+              "sein",
+              "werden",
+              "hat"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-futur-ii-4",
+            "text": "In zwei Jahren werden wir das Haus abbezahlt haben.",
+            "translation": "2년 뒤면 우리는 집 대출금을 다 갚았을 거예요.",
+            "focus": "werden",
+            "distractors": [
+              "werde",
+              "wird",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-futur-ii-5",
+            "text": "Sie wird jetzt wohl zu Hause sein.",
+            "translation": "그 사람은 지금 아마 집에 있을 거예요.",
+            "focus": "sein",
+            "distractors": [
+              "ist",
+              "seien",
+              "sind"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-futur-ii-6",
+            "text": "Der Chef wird die E-Mail wohl schon gelesen haben.",
+            "translation": "사장님은 아마 벌써 이메일을 읽었을 거예요.",
+            "focus": "gelesen haben",
+            "distractors": [
+              "gelesen sein",
+              "lesen haben",
+              "gelesen hat"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "werden",
+          "haben",
+          "sein",
+          "wohl"
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "추측과 주장을 나타내는 화법조동사 (Er muss krank sein. Sie soll reich sein.)",
+      "lesson": {
+        "id": "b2-subjective-modals",
+        "level": "b2",
+        "title": "추측과 주장을 나타내는 화법조동사: Er muss krank sein",
+        "summary": "화법조동사로 말하는 사람이 얼마나 확신하는지 나타내거나(muss, dürfte, kann) 다른 사람의 주장을 전할 수 있어요(soll, will).",
+        "pattern": [
+          "muss / dürfte / kann / könnte + ... + 동사 원형",
+          "soll / will + ... + 동사 원형 (주장)",
+          "muss + ... + Partizip II + haben/sein (과거)"
+        ],
+        "body": [
+          "화법조동사에는 기본 뜻 말고도 두 번째, 주관적인 쓰임이 있어요. 말하는 사람이 어떤 일을 얼마나 확신하는지 보여 주거나, 다른 사람의 주장을 전하는 거예요. Er muss krank sein은 ‘아파야 해요’가 아니라 ‘아픈 게 틀림없어요’라는 뜻이에요. 한국어 ‘-아/어야 하다’에는 이런 추측의 뜻이 없으니 조심하세요. 구조는 평소와 같아요: 화법조동사는 두 번째 자리, 동사 원형은 문장 끝이에요.",
+          "확신의 정도는 이래요: muss(거의 확실해요, ‘-ㄴ 게 틀림없어요’), dürfte(아마, ‘-ㄹ 거예요’; 접속법 2식 형태예요), kann(가능해요), kann nicht(불가능해요: Das kann nicht stimmen, 그럴 리가 없어요), könnte(어쩌면, ‘-ㄹ지도 몰라요’). sollen과 wollen은 주장을 전해요. Sie soll reich sein은 ‘그 사람은 부자래요’라는 뜻으로, 한국어 ‘-대요’, ‘-다고 해요’와 같아요. Der Minister will nichts gewusst haben은 장관이 자기는 아무것도 몰랐다고 주장하지만, 말하는 사람은 그 말을 다 믿지 않는다는 뜻이에요. wollen은 주어 자신이 주장하고, sollen은 다른 사람들이 주장해요.",
+          "과거의 일을 추측할 때는 화법조동사 뒤에 과거분사 + haben 또는 sein을 써요: Petra muss den Schlüssel verloren haben(페트라가 열쇠를 잃어버린 게 틀림없어요). 추측은 지금 하는 것이라서 화법조동사는 현재형 그대로이고, 과거는 끝부분(verloren haben)이 나타내요. 한국어 ‘잃어버린 게 틀림없어요’도 앞부분이 과거를, ‘틀림없어요’가 지금의 추측을 나타내니 비슷해요.",
+          "대조 예문 Ich muss heute länger arbeiten에서 müssen은 기본 뜻이에요: 추측이 아니라 의무예요. 어느 뜻인지는 문맥이 알려 줘요. 주관적인 뜻은 sein이나 과거분사 + haben/sein과 자주 함께 오고, 기본 뜻은 누군가 해야 하거나, 해도 되거나, 하고 싶은 행동과 함께 와요."
+        ],
+        "examples": [
+          {
+            "id": "b2-subjective-modals-1",
+            "text": "Er muss krank sein, er hustet die ganze Zeit.",
+            "translation": "그는 아픈 게 틀림없어요. 계속 기침을 해요.",
+            "focus": "muss",
+            "distractors": [
+              "müsst",
+              "müssen",
+              "sollt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjective-modals-2",
+            "text": "Sie soll sehr reich sein.",
+            "translation": "그 여자는 아주 부자래요.",
+            "focus": "soll",
+            "distractors": [
+              "sollt",
+              "sollst",
+              "solltest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjective-modals-3",
+            "text": "Das kann nicht stimmen.",
+            "translation": "그럴 리가 없어요.",
+            "focus": "kann",
+            "distractors": [
+              "könnt",
+              "können",
+              "kannst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjective-modals-4",
+            "text": "Er dürfte etwa vierzig Jahre alt sein.",
+            "translation": "그는 아마 마흔 살쯤 됐을 거예요.",
+            "focus": "dürfte",
+            "distractors": [
+              "dürftet",
+              "dürften",
+              "durfte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjective-modals-5",
+            "text": "Der Minister will vom Skandal nichts gewusst haben.",
+            "translation": "장관은 그 스캔들에 대해 아무것도 몰랐다고 주장해요.",
+            "focus": "will",
+            "distractors": [
+              "willst",
+              "wollen",
+              "wollt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-subjective-modals-6",
+            "text": "Petra muss den Schlüssel verloren haben.",
+            "translation": "페트라가 열쇠를 잃어버린 게 틀림없어요.",
+            "focus": "verloren haben",
+            "distractors": [
+              "verloren sein",
+              "verlieren haben",
+              "verloren hat"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-subjective-modals-7",
+            "text": "Ich muss heute länger arbeiten.",
+            "translation": "오늘은 늦게까지 일해야 해요.",
+            "focus": "muss",
+            "distractors": [
+              "müsst",
+              "müssen",
+              "musst"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "müssen",
+          "sollen",
+          "können",
+          "dürfen",
+          "wollen"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "als ob / als wenn + 접속법 2식",
+      "lesson": {
+        "id": "b2-als-ob",
+        "level": "b2",
+        "title": "als ob와 als wenn + 접속법 2식: 마치 ...인 것처럼",
+        "summary": "als ob와 als wenn은 사실이 아닌 비교를 이끌고, 접속법 2식과 문장 끝의 동사를 써요. 짧은 형태 als에서는 동사가 als 바로 뒤에 와요.",
+        "pattern": [
+          "..., als ob / als wenn + ... + 동사 (접속법 2식, 끝에)",
+          "..., als + 동사 (접속법 2식) + 주어 + ..."
+        ],
+        "body": [
+          "als ob와 als wenn은 ‘마치 ...인 것처럼’이라는 뜻으로, 사실이 아닌 비교를 이끌어요. 겉으로는 그렇게 보이지만 사실이 아니거나, 말하는 사람이 사실인지 모르는 경우예요. Er tut so, als ob er nichts wüsste는 그가 아무것도 모르는 척한다는 뜻이에요. 동사는 다른 부문장(종속절)처럼 끝에 오고, 보통 접속법 2식이에요: wüsste, wäre, hätte, ginge 또는 würde + 동사 원형.",
+          "als만 쓰는 짧은 형태도 있어요. 이때는 동사가 als 바로 뒤에 오고, 그다음에 주어가 와요. Sie spricht Deutsch, als wäre sie in Berlin aufgewachsen은 als ob sie in Berlin aufgewachsen wäre와 같은 뜻이에요. 이미 일어난 일에는 접속법 2식 과거를 써요: als hättest du nicht geschlafen. 주문장(주절)에 자주 오는 동사는 so tun, aussehen, sich fühlen, klingen, es scheint예요.",
+          "한국어 ‘모르는 것처럼’, ‘모르는 척’에서는 동사 형태가 사실을 말할 때와 다르지 않아서, 한국어 화자는 독일어에서도 직설법을 쓰기 쉬워요. 편한 구어에서는 가끔 들리지만, 표준 독일어에서는 접속법 2식을 써야 해요. 어순도 조심하세요: als ob에서는 동사가 끝에, als만 쓰면 als 바로 뒤에 와요. 글에서는 접속법 1식도 쓸 수 있어요(als ob er nichts wisse).",
+          "대조 예문 Er arbeitet so schnell wie sein Kollege의 비교는 사실이에요: 두 사람 모두 정말로 빨리 일해요. 이럴 때는 부문장도 접속법도 없이 wie를 써요. als ob는 상상이나 사실이 아닌 비교에만 쓰세요."
+        ],
+        "examples": [
+          {
+            "id": "b2-als-ob-1",
+            "text": "Er tut so, als ob er nichts wüsste.",
+            "translation": "그는 아무것도 모르는 척해요.",
+            "focus": "wüsste",
+            "distractors": [
+              "wüsstest",
+              "wissen",
+              "weißt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-als-ob-2",
+            "text": "Sie spricht Deutsch, als wäre sie in Berlin aufgewachsen.",
+            "translation": "그 여자는 베를린에서 자란 사람처럼 독일어를 해요.",
+            "focus": "wäre",
+            "distractors": [
+              "hätte",
+              "würde",
+              "ist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-als-ob-3",
+            "text": "Du siehst aus, als hättest du nicht geschlafen.",
+            "translation": "너 잠을 못 잔 사람처럼 보여.",
+            "focus": "hättest",
+            "distractors": [
+              "hast",
+              "wärst",
+              "hätte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-als-ob-4",
+            "text": "Marko lief, als ob es um sein Leben ginge.",
+            "translation": "마르코는 목숨이 걸린 것처럼 달렸어요.",
+            "focus": "ginge",
+            "distractors": [
+              "gingen",
+              "gingest",
+              "gegangen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-als-ob-5",
+            "text": "Es sieht so aus, als würde es gleich regnen.",
+            "translation": "곧 비가 올 것 같아요.",
+            "focus": "würde",
+            "distractors": [
+              "wird",
+              "würden",
+              "wurde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-als-ob-6",
+            "text": "Lena tut so, als wenn sie krank wäre.",
+            "translation": "레나는 아픈 척해요.",
+            "focus": "als wenn",
+            "distractors": [
+              "als dass",
+              "ob als",
+              "als wann"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-als-ob-7",
+            "text": "Er arbeitet so schnell wie sein Kollege.",
+            "translation": "그는 동료만큼 빨리 일해요.",
+            "focus": "wie",
+            "distractors": [
+              "als ob",
+              "wenn",
+              "dass"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "als",
+          "ob",
+          "wenn"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "2격을 쓰는 전치사 더 알기 (aufgrund, innerhalb, außerhalb, statt, anhand, bezüglich)",
+      "lesson": {
+        "id": "b2-genitive-prepositions",
+        "level": "b2",
+        "title": "2격을 쓰는 전치사 더 알기: aufgrund, innerhalb, außerhalb, statt",
+        "summary": "aufgrund, innerhalb, außerhalb, statt, anhand, bezüglich는 2격(속격)을 쓰고, 글과 격식 있는 독일어에서 자주 쓰여요.",
+        "pattern": [
+          "aufgrund / innerhalb / außerhalb + 2격",
+          "statt / anhand / bezüglich + 2격",
+          "außer + 3격"
+        ],
+        "body": [
+          "wegen, trotz, während 말고도 2격(속격)을 쓰는 전치사가 더 있고, 글과 격식 있는 독일어에서 많이 써요. aufgrund는 ‘때문에, (으)로 인해’라는 뜻이에요(aufgrund des Regens). innerhalb와 außerhalb는 ‘안에, 이내에’와 ‘밖에서’이고, 장소에도 시간에도 써요(innerhalb einer Woche, außerhalb der Stadt). statt 또는 anstatt는 ‘대신에’, anhand는 ‘을/를 바탕으로, 을/를 보고’(anhand der Daten), bezüglich는 ‘에 관해, 와/과 관련하여’예요(bezüglich Ihrer Anfrage).",
+          "이 전치사들 뒤에서는 관사와 형용사가 2격이 돼요: des starken Regens, einer Woche, der Stadt, eines Autos. 대부분의 남성, 중성 명사는 단수에서 -s나 -es를 붙여요: des Regens, eines Autos. 한국어는 ‘비 때문에’, ‘일주일 이내에’처럼 명사는 그대로 두고 뒤에 말을 붙이지만, 독일어는 관사와 명사의 어미가 바뀌니 이 어미를 익혀야 해요.",
+          "일상 대화에서는 일부 2격 전치사, 특히 statt와 wegen 뒤에 3격(여격)을 쓰기도 하지만, 글에서는 2격이 맞아요. 복수에서 관사나 형용사가 없어서 2격이 드러나지 않으면 von + 3격을 써요: innerhalb von zwei Wochen.",
+          "대조 예문 Außer meinem Bruder waren alle da에는 전치사 außer가 나와요. ‘말고, 을/를 빼고’라는 뜻이고, außerhalb와 비슷해 보이지만 3격을 써요. außerhalb(밖에서)는 2격: außerhalb der Stadt, außer는 3격: außer meinem Bruder예요."
+        ],
+        "examples": [
+          {
+            "id": "b2-genitive-prepositions-1",
+            "text": "Aufgrund des starken Regens wurde das Spiel abgesagt.",
+            "translation": "폭우 때문에 경기가 취소됐어요.",
+            "focus": "des starken Regens",
+            "distractors": [
+              "dem starken Regen",
+              "der starke Regen",
+              "des starken Regen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-genitive-prepositions-2",
+            "text": "Bitte bezahlen Sie die Rechnung innerhalb einer Woche.",
+            "translation": "일주일 이내에 청구 금액을 납부해 주세요.",
+            "focus": "einer Woche",
+            "distractors": [
+              "eine Woche",
+              "einem Woche",
+              "einen Woche"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-genitive-prepositions-3",
+            "text": "Außerhalb der Stadt sind die Mieten niedriger.",
+            "translation": "도시 밖은 집세가 더 싸요.",
+            "focus": "der Stadt",
+            "distractors": [
+              "die Stadt",
+              "den Stadt",
+              "dem Stadt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-genitive-prepositions-4",
+            "text": "Statt eines Autos kaufte Luka ein Fahrrad.",
+            "translation": "루카는 자동차 대신 자전거를 샀어요.",
+            "focus": "eines Autos",
+            "distractors": [
+              "eines Auto",
+              "einen Autos",
+              "ein Autos"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-genitive-prepositions-5",
+            "text": "Anhand der Daten kann man den Trend gut erkennen.",
+            "translation": "데이터를 보면 추세를 잘 알 수 있어요.",
+            "focus": "der Daten",
+            "distractors": [
+              "den Daten",
+              "die Daten",
+              "dem Daten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-genitive-prepositions-6",
+            "text": "Bezüglich Ihrer Anfrage melden wir uns morgen.",
+            "translation": "문의하신 내용과 관련해 내일 연락드리겠습니다.",
+            "focus": "Ihrer Anfrage",
+            "distractors": [
+              "Ihre Anfrage",
+              "Ihren Anfrage",
+              "Ihrem Anfrage"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-genitive-prepositions-7",
+            "text": "Außer meinem Bruder waren alle da.",
+            "translation": "남동생 말고는 모두 와 있었어요.",
+            "focus": "meinem Bruder",
+            "distractors": [
+              "meines Bruders",
+              "meinen Bruder",
+              "meines Bruder"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "aufgrund",
+          "innerhalb",
+          "außerhalb",
+          "statt",
+          "anhand",
+          "bezüglich",
+          "außer"
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "조건과 시간의 접속사: falls, sofern, solange, sobald, sooft",
+      "lesson": {
+        "id": "b2-falls-sobald",
+        "level": "b2",
+        "title": "조건과 시간의 접속사: falls, sofern, solange, sobald, sooft",
+        "summary": "falls와 sofern은 조건을, sobald(‘-자마자’), solange(‘-는 동안, -는 한’), sooft(‘-ㄹ 때마다’)는 시간을 나타내요. 모두 동사가 끝에 오는 종속 접속사예요.",
+        "pattern": [
+          "falls / sofern / sobald / solange / sooft + ... + 동사 (끝에)",
+          "Falls es regnet, bleiben wir zu Hause."
+        ],
+        "body": [
+          "falls와 sofern은 wenn처럼 조건을 이끌어요. falls는 조건이 그저 가능성일 뿐이라는 점을 강조해서, 한국어 ‘혹시 -면’, ‘-ㄹ 경우’에 가까워요: Falls es regnet, bleiben wir zu Hause(혹시 비가 오면 집에 있을 거예요). sofern은 더 격식 있는 말로 ‘-는 한, -다는 조건에서’라는 뜻이에요: Sofern das Wetter mitspielt, findet das Konzert draußen statt.",
+          "sobald, solange, sooft는 시간의 접속사예요. sobald는 ‘-자마자, -면 바로’: Ruf mich an, sobald du in Zagreb bist. solange는 ‘-는 동안, -는 한’: Solange du Fieber hast, solltest du nicht arbeiten. sooft는 ‘-ㄹ 때마다’: Sooft ich in Wien bin, besuche ich meine Tante. 모두 종속 접속사라서 동사가 부문장(종속절) 끝에 오고, 분리동사는 붙은 채로 있어요: sofern das Wetter mitspielt. 동사가 끝에 오는 점은 한국어와 비슷해서 어렵지 않을 거예요.",
+          "부문장이 앞에 오면 부문장 전체가 첫 번째 자리를 차지하므로, 주문장(주절)은 동사로 시작해요: Falls es regnet, bleiben wir zu Hause. 한국어에서는 ‘비가 오면 우리는 집에 있어요’처럼 주어가 동사보다 앞에 오니까, 한국어 화자는 실수로 wir bleiben이라고 쓰기 쉬워요. 기억하세요: 부문장, 쉼표, 동사, 주어.",
+          "대조 예문 Ich rufe dich sofort an에는 접속사 sobald가 아니라 부사 sofort(즉시, 바로)가 있어요. sofort는 부문장을 이끌지 않고 어순도 바꾸지 않지만, sobald는 동사가 끝에 오는 부문장을 이끌어요. 띄어 쓴 so oft도 비슷해요: 이것은 부사(그렇게 자주)이고, 붙여 쓴 sooft는 접속사예요."
+        ],
+        "examples": [
+          {
+            "id": "b2-falls-sobald-1",
+            "text": "Falls es regnet, bleiben wir zu Hause.",
+            "translation": "혹시 비가 오면 우리는 집에 있을 거예요.",
+            "focus": "bleiben wir",
+            "distractors": [
+              "wir bleiben",
+              "bleiben uns",
+              "wir bleibt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-falls-sobald-2",
+            "text": "Ruf mich an, sobald du in Zagreb bist.",
+            "translation": "자그레브에 도착하자마자 전화해.",
+            "focus": "du in Zagreb bist",
+            "distractors": [
+              "bist du in Zagreb",
+              "du bist in Zagreb",
+              "in Zagreb du bist"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-falls-sobald-3",
+            "text": "Solange du Fieber hast, solltest du nicht arbeiten.",
+            "translation": "열이 있는 동안에는 일하지 않는 게 좋아.",
+            "focus": "solltest du",
+            "distractors": [
+              "du solltest",
+              "du sollst",
+              "sollt du"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-falls-sobald-4",
+            "text": "Sooft ich in Wien bin, besuche ich meine Tante.",
+            "translation": "빈에 갈 때마다 이모를 찾아가요.",
+            "focus": "Sooft",
+            "distractors": [
+              "Sofort",
+              "Wie oft",
+              "Oft"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b2-falls-sobald-5",
+            "text": "Sofern das Wetter mitspielt, findet das Konzert draußen statt.",
+            "translation": "날씨만 괜찮으면 콘서트는 야외에서 열려요.",
+            "focus": "mitspielt",
+            "distractors": [
+              "spielt mit",
+              "mitspielen",
+              "mit spielt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b2-falls-sobald-6",
+            "text": "Ich rufe dich sofort an.",
+            "translation": "바로 전화할게.",
+            "focus": "sofort",
+            "distractors": [
+              "sobald",
+              "sofern",
+              "falls"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "falls",
+          "sofern",
+          "solange",
+          "sobald",
+          "sooft"
+        ]
+      }
+    }
+  ]
+}
