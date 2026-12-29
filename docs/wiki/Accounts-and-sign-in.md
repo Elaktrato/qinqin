@@ -121,7 +121,7 @@ An address that is not confirmed yet changes at once, and the new address is unc
 
 ## Mails in your language
 
-The mails qinqin sends (password reset, sign-in codes, email confirmation, address changes) use your interface language from Settings → Account (a reminder mail uses the language of the workspaces it is about when they share one, Settings → Workspaces); with "Browser default" a mail you trigger uses your browser's language, and English when the server has no mail text in it.
+The mails qinqin sends (password reset, sign-in codes, email confirmation, address changes) use your interface language from Settings → Language (a reminder mail uses the language of the workspaces it is about when they share one, set under **In this workspace** on the same screen); with "Browser default" a mail you trigger uses your browser's language, and English when the server has no mail text in it.
 
 ## Forgot your password
 

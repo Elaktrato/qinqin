@@ -48,6 +48,14 @@ describe('Settings → Keyboard (#306)', () => {
 		expect(screen.getByTestId('shortcut-reset-all')).toHaveProperty('disabled', true);
 	});
 
+	it('starts short: a card session’s keys are open, the other places fold', async () => {
+		await setup();
+		const scope = (id: string) => document.querySelector(`[data-scope="${id}"]`) as HTMLDetailsElement;
+		for (const id of ['global', 'study', 'study.flip', 'study.grade']) expect(scope(id).open, id).toBe(true);
+		for (const id of ['study.tone', 'study.tiles', 'choice', 'reader', 'video'])
+			expect(scope(id).open, id).toBe(false);
+	});
+
 	it('the text-field note sits on its own line, outside the keys (so it doesn’t widen them)', async () => {
 		await setup();
 		const hint = row('study.hint');

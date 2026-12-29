@@ -68,10 +68,12 @@ describe('Field', () => {
 		expect(screen.getByTestId('echo').textContent).toBe('学');
 	});
 
-	it('is an underline, not a box; the accent line marks focus', () => {
+	it('is a filled box with a full edge (never like a heading or a label); a 2px focus-colour edge marks focus', () => {
 		const css = source.slice(source.indexOf('<style>'));
-		expect(css).toMatch(/border-bottom: var\(--outline-width\) solid var\(--line\)/);
-		expect(css).toMatch(/:focus[^{]*\{[^}]*box-shadow: 0 1px 0 0 var\(--accent\)/);
+		expect(css).toMatch(/\.control \{[^}]*border: 1px solid [^;]*var\(--readable-muted\)/);
+		expect(css).toMatch(/\.control \{[^}]*background: var\(--raised\)/);
+		expect(css).toMatch(/\.label \{[^}]*color: var\(--text\)/);
+		expect(css).toMatch(/:focus-within \{[^}]*outline: 2px solid var\(--focus-colour\)/);
 		expect(css).toMatch(/color: var\(--readable-bad\)/);
 		expect(css).toMatch(/var\(--bad\)/);
 		expect(css).toMatch(/@media \(forced-colors: active\)/);

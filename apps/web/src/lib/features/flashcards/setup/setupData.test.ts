@@ -89,7 +89,7 @@ describe('createSetupData', () => {
 	it('loads a level, and a newer level request wins', async () => {
 		const data = createSetupData(ctx.session, { fresh: true });
 		await data.load(1, 'ja');
-		await data.loadLevel(3, 'N5');
+		await data.loadLevel(3, 'N5', 'character');
 		expect(data.levelEntries.map((e) => e.id)).toEqual([9]);
 		data.clearLevel();
 		expect(data.levelEntries).toEqual([]);

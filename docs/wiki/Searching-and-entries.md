@@ -100,7 +100,8 @@ An entry is one dictionary headword, either a **word** or a **character** (kanji
   dictionaries it leaves out follow, those in your interface language first. **Use the default order** in Settings →
   Dictionaries and packs drops your own order and goes back to it.
 - **Your dictionary order wins everywhere** (#503). The order you set in Settings → Dictionaries and packs decides
-  which dictionary answers first in the Reader's lookup, the browser add-on, on the word page and on every card face.
+  which dictionary answers first in search (a word found by a meaning in your first dictionary comes before one found
+  as well in a later one; how well the meaning matches still comes first), in the Reader's lookup, the browser add-on, on the word page and on every card face.
   The lookup shows your first dictionary's meanings (at most three) and the others, in your order, after **Show n more
   senses**; once several dictionaries show, each one's first meaning starts with its name. Cards show every
   dictionary at once, in your order, each under its name (the back may scroll on a phone); only vulgar and

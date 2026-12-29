@@ -16,11 +16,14 @@ import (
 	"qinqin/internal/lookup"
 )
 
-// handleSearch serves GET /api/search?q=&lang=&kind=&scheme=&level=&limit=
+// handleSearch serves GET /api/search?q=&lang=&kind=&scheme=&level=&limit=&dicts=
 // with the ranked lexicon hits, each an entry's base fields plus the
 // source of its match, for a signed-in caller. lang is
 // required; a non-numeric or negative limit is a 400, as is a level
-// without a scheme. A query the lookup reads, whole, as an inflected form
+// without a scheme. dicts is the caller's dictionary order (ids, comma
+// separated; their own, else the server's default): among the words found
+// equally well by a meaning, those of an earlier dictionary come first, and
+// each hit's glosses follow it; a malformed list is a 400. A query the lookup reads, whole, as an inflected form
 // also finds the words it is a form of, right after the entries written as
 // typed (withFormHits: comí finds comer, 먹었어요 finds 먹다).
 func (s *dictAPI) handleSearch(w http.ResponseWriter, r *http.Request) {
@@ -40,6 +43,12 @@ func (s *dictAPI) handleSearch(w http.ResponseWriter, r *http.Request) {
 		}
 		q.Limit = limit
 	}
+	order, ok := dictOrderParam(params.Get("dicts"))
+	if !ok {
+		writeError(w, http.StatusBadRequest, "bad_request", "Invalid dicts: dictionary ids, comma separated.")
+		return
+	}
+	q.DictOrder = order
 	store := lexicon.Store{DB: s.db}
 	hits, err := store.Search(r.Context(), q)
 	if errors.Is(err, lexicon.ErrInvalidQuery) {
@@ -84,6 +93,7 @@ func (s *dictAPI) handleSearch(w http.ResponseWriter, r *http.Request) {
 				glosses = rude
 			}
 		}
+		glosses = inDictOrder(glosses, order)
 		out[i] = searchHit{
 			EntryBase: bases[i],
 			Source:    h.Source,
@@ -93,6 +103,48 @@ func (s *dictAPI) handleSearch(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	writeJSON(w, http.StatusOK, out)
+}
+
+// maxDictOrder is the most dictionary ids GET /api/search's dicts takes.
+const maxDictOrder = 100
+
+// dictOrderParam reads dicts: positive dictionary ids, comma separated, a
+// repeated one counted once; "" is none. ok is false for anything else.
+func dictOrderParam(raw string) ([]int64, bool) {
+	if raw == "" {
+		return nil, true
+	}
+	parts := strings.Split(raw, ",")
+	if len(parts) > maxDictOrder {
+		return nil, false
+	}
+	out := make([]int64, 0, len(parts))
+	for _, p := range parts {
+		id, err := strconv.ParseInt(p, 10, 64)
+		if err != nil || id <= 0 {
+			return nil, false
+		}
+		if !slices.Contains(out, id) {
+			out = append(out, id)
+		}
+	}
+	return out, true
+}
+
+// inDictOrder sorts a hit's glosses (one per dictionary) by the caller's
+// dictionary order, those it leaves out after in their own order.
+func inDictOrder(glosses []searchGloss, order []int64) []searchGloss {
+	if len(order) == 0 {
+		return glosses
+	}
+	place := func(g searchGloss) int {
+		if i := slices.Index(order, g.DictionaryID); i >= 0 {
+			return i
+		}
+		return len(order)
+	}
+	slices.SortStableFunc(glosses, func(a, b searchGloss) int { return place(a) - place(b) })
+	return glosses
 }
 
 // withFormHits puts the words the lookup reads the whole query as an

@@ -185,7 +185,7 @@ async function loadLevels(
 				const cells = (section?.chars ?? []).map((row) => [row.c, ...(row.v ?? [])]);
 				levels.push({ packId: deck.packId, level: deck.level, unit: 'character', entryIds: [], cells });
 			} else {
-				const entries = levelItems(deck, await getSchemeEntries(deck.schemeId, deck.level));
+				const entries = levelItems(deck, await getSchemeEntries(deck.schemeId, deck.level, deck.unit));
 				levels.push({
 					packId: deck.packId,
 					level: deck.level,

@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## French, Italian, Portuguese and Russian interface (contract 336)
+## French, Italian, Portuguese and Russian interface (contract 339)
 
 - **`i18n/README.md`**: the interface catalogues are now `en`, `de`, `es`, `fr`, `hr`, `it`, `ja`, `ko`, `lt`, `ms`,
   `pt`, `ru`, `zh-Hans` and `zh-Hant`; `pt` holds European Portuguese.
@@ -13,6 +13,31 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   catalogue is European Portuguese; `pt-BR` keeps CLDR's rule (0 is `one`). New cases for `pt`, `pt-PT` and `pt-BR`.
 - **`journal/entries.json`**: `interfaceLanguages` gains `fr`, `it`, `pt` and `ru`; the "language the interface lacks"
   case now uses `nl`.
+
+## Search follows the person's dictionary order (contract 337)
+
+- **`GET /api/search`** takes `dicts`: the caller's dictionary order (dictionary ids, comma separated: their own, else
+  the server's default). Among the words a meaning finds equally well (the same gloss fit), those found in an earlier
+  dictionary come first, the dictionaries it leaves out after; a better fit still comes first, and the other tiers
+  (written forms, readings) are unchanged. Each hit's `glosses` follow the order. A malformed list (not positive
+  integers, more than 100) is 400 `bad_request`.
+- **`offline/search.json`**: a case may carry `dicts`; the device's search (`OfflineSearchQuery.dicts`) ranks its
+  gloss tier the same way. Three new `cash` cases over two Russian dictionaries.
+
+## Intermediate learner follow-ups: course start from cards, one-character words in words decks, Chinese word splits (contract 336)
+
+- **`courses/start.json`** (new, rule `courses/start`): a levelled course the learner has not started suggests a later
+  start from their cards. It is the first section with words whose share of known words is below **0.8**, once an
+  earlier section with words reaches 0.8; when every section reaches it, the last section. Sections without words are
+  skipped. No suggestion when the first section with words is below 0.8. Taking it records the existing `placement`
+  course event; the learner can still start at the beginning.
+- **Words decks** (`levels/README.md`, `levels/character-level-queue.json`, `dictionary/README.md`): a word scheme's
+  level studies the entries its pack lists, read with the new `GET /api/schemes/{id}/entries?level=…&direct=1`
+  (no derived characters), so HSK 1's one-character words (好, 是, 我) are in the HSK 1 words deck; the word-unit
+  fixture case now queues its character entry. A one-character word's vocab card is the one a characters deck
+  studies, so it never gets a second card. Characters decks are unchanged.
+- **Segment rules** (`segment/zh.json`): `splitWords` gains `中的` and `去国`, so `生活中的问题` reads `中 的` and
+  `去国外` reads `去 国 外` instead of the rare dictionary words.
 
 ## Intermediate learner fixes: known words, month intervals, erhua pinyin, sentence starts (contract 335)
 

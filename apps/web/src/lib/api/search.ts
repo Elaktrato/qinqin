@@ -5,6 +5,8 @@ export interface SearchOptions {
 	kind?: string;
 	scheme?: string;
 	level?: string;
+	/** The person's dictionary order (`dictionaries.prefs(ws).order`): meaning matches and each hit's glosses follow it. */
+	dicts?: readonly number[];
 }
 
 /**
@@ -19,6 +21,7 @@ export async function search(lang: string, q: string, opts: SearchOptions = {}):
 	if (opts.kind) params.set('kind', opts.kind);
 	if (opts.scheme) params.set('scheme', opts.scheme);
 	if (opts.level) params.set('level', opts.level);
+	if (opts.dicts && opts.dicts.length > 0) params.set('dicts', opts.dicts.join(','));
 
 	return api<SearchHit[], 'GET /api/search'>(`/api/search?${params.toString()}`);
 }
