@@ -54,7 +54,9 @@ afterEach(() => {
 
 describe('EmailAdmin', () => {
 	it('says under an empty required field what is missing instead of saving nothing (the designer review)', async () => {
-		vi.mocked(api.getSmtp).mockResolvedValue(saved({ configured: false, publicUrl: '', password: 'none' }) as never);
+		vi.mocked(api.getSmtp).mockResolvedValue(
+			saved({ configured: false, publicUrl: '', password: 'none' }) as never
+		);
 		render(EmailAdmin, { context: ctx.context });
 		const site = (await screen.findByLabelText('Web address of this site')) as HTMLInputElement;
 		expect(site.placeholder).toBe('');

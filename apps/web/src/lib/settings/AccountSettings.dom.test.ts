@@ -173,15 +173,15 @@ describe('Settings → Account: the list (#366 SettingsAccount board)', () => {
 		expect(email.textContent).toContain('al…@example.org');
 		expect(email.textContent).not.toContain('alice@');
 		const hrefs = screen.getAllByRole('link').map((a) => a.getAttribute('href'));
-		for (const h of [
-			'/profile/edit',
-			'/settings?tab=password',
-			'/settings?tab=twostep',
-			'/settings?tab=signin'
-		])
+		for (const h of ['/profile/edit', '/settings?tab=password', '/settings?tab=twostep', '/settings?tab=signin'])
 			expect(hrefs).toContain(h);
 		// The designer review: developer access, your data (with storage) and privacy are rows of the list itself.
-		for (const h of ['/settings?tab=tokens', '/settings?tab=files', '/settings?tab=privacy', '/settings?tab=yourdata'])
+		for (const h of [
+			'/settings?tab=tokens',
+			'/settings?tab=files',
+			'/settings?tab=privacy',
+			'/settings?tab=yourdata'
+		])
 			expect(hrefs).not.toContain(h);
 	});
 });
