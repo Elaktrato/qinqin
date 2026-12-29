@@ -11,6 +11,7 @@
 	import { meaningLanguageOf, entrySenses as ownView, orderByDictionary } from '#lib/workspace/dictionaryPrefs.ts';
 	import { entrySenses, markLabel, pageGroups, scopeLabelKey, senseGlossLanguage } from './entrySenses';
 	import { glossVariety } from './glossVariety';
+	import { dialectLabels } from './dialect';
 	import { parseSenseRich, richGlossesFor } from './richGloss';
 	import { tagTitle } from './richView';
 	import RichGloss from './RichGloss.svelte';
@@ -102,6 +103,8 @@
 					{#each group.units as unit, u (u)}
 						{@const rich = richGlossesFor(unit.of, unit.glosses)}
 						{@const extra = parseSenseRich(unit.of.rich)}
+						<!-- A meaning of a dialect (#1041, JMdict's "dial:ksb"): a label such as "Kansai dialect". -->
+						{@const dialects = dialectLabels(unit.of.tags)}
 						{#each unit.glosses as gloss, index (index)}
 							{@const tree = rich[index]}
 							<!-- A sense of Brazil (#745): its leading note's Brazil is a label in the interface language. -->
@@ -119,7 +122,12 @@
 													: 'entry.corrections.server'
 											)}
 										</Tag>
-									</span>{/if}{#if variety?.brazil}<span class="mark" lang={getLanguage()}>
+									</span>{/if}{#each dialects as dialect (dialect)}<span
+										class="mark"
+										lang={getLanguage()}
+									>
+										<Tag>{dialect}</Tag>
+									</span>{/each}{#if variety?.brazil}<span class="mark" lang={getLanguage()}>
 										<Tag>{t('entry.word.variety.brazil')}</Tag>
 									</span>{/if}{#if unit.of.pos.length > 0}<span
 										class="pos"

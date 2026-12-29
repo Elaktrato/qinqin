@@ -26,7 +26,7 @@ phrase may stand under several words (*eine Entscheidung treffen* under *Entsche
 and under *treffen* with the partner *Entscheidung*). A word or partner is 1 to 100 bytes, a phrase 1 to 200, a reading
 at most 200 and a meaning at most 300, of UTF-8 without control characters or surrounding space. A line without five
 columns, a partner the phrase does not hold, a phrase that is only its word or its partner (or a partner that is the
-word), more than 1,000,000 rows or 64 MiB of text refuse the pack. It builds no data package: the server answers per
+word), more than 1,000 phrases of one word, more than 1,000,000 rows or 64 MiB of text refuse the pack. It builds no data package: the server answers per
 entry.
 
 The bundled packs are built by `server/tools/collocationpacks`:
@@ -36,6 +36,12 @@ The bundled packs are built by `server/tools/collocationpacks`:
 - `ja-collocations`: JMdict's expressions that are a noun, を, が or に, and a verb or adjective, both JMdict words.
 - `de-collocations`: the "Charakteristische Wortkombinationen" of German Wiktionary's German entries (the
   pages-articles dump), cut into phrases with one partner each.
+- `es-`, `pt-`, `fr-`, `it-`, `ru-`, `en-` and `lt-collocations`: the short usage examples of English Wiktionary's
+  entries (kaikki.org's extracts): 2 to 4 words, the head word (in the language's frequency pack, but for Lithuanian)
+  and one partner besides function words; Russian and Lithuanian stress marks only in the reading.
+- `ko-collocations`: the two-word phrase examples (구) of the Basic Korean Dictionary, a noun with its particle.
+
+The packs of those eight languages list at most 30 phrases a word.
 
 Each phrase is also listed under its partner when the partner is a word of the source.
 
@@ -44,7 +50,7 @@ Each phrase is also listed under its partner when the partner is a word of the s
 The installed packs of the entry's language (its primary subtag), by pack id: the first that lists the entry's
 headword exactly; else, except in German, the first that lists its **key** (lower case, `ё` read as `е`; German letter case tells
 words apart: *leben* never gets the phrases of *Leben*). The phrases are that pack's rows
-of the word, in file order.
+of the word, in file order (at most 1,000, also when the key joins several spellings).
 
 ## The answer
 
@@ -63,8 +69,9 @@ reads an unreadable answer as none.
 `POST /api/drills/collocations/words {"ids": [...]}` (signed in, no tokens; 1 to 500 entry ids) answers `{"words":
 [...]}`: each asked entry whose headword a pack lists, once, in the order asked, as `{id, word, language,
 collocations}`, with up to its first 3 phrases. Each phrase is `{phrase, partner, reading, meaning, choices}`: the
-partner and 3 **wrong choices**, in an order fixed by the phrase. A phrase with fewer than 4 choices is left out, and
-an entry with no phrase left too.
+partner and 3 **wrong choices**, in an order fixed by the phrase. A phrase with fewer than 4 choices is left out
+(only the entry's first 12 phrases are tried), and an entry with no phrase left too. A request spends a token of the
+caller's `lookup` bucket, like `GET /api/lookup`: without one it is `429 rate_limited`.
 
 The wrong choices come from the pack's 3,000 partners that most phrases share (each with the side of its first
 phrase), worked out once per pack content and kept by the server. They are partners of other words of the same pack that stand on the same side of their word as the

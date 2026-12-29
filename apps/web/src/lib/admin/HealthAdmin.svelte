@@ -13,7 +13,16 @@
 	} from '#lib/api/adminHealth.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { Button, Section, SectionHeading } from '#lib/ui/index.ts';
-	import { LEVEL_LABELS, REPAIR_LABELS, areas, findingText, fixOf, summaryLine, tookLine } from './healthView';
+	import {
+		LEVEL_LABELS,
+		REPAIR_LABELS,
+		areas,
+		findingText,
+		fixOf,
+		keptLine,
+		summaryLine,
+		tookLine
+	} from './healthView';
 
 	let answer = $state<HealthAnswer | null>(null);
 	let error = $state('');
@@ -34,7 +43,8 @@
 	const attention = $derived(view.filter((a) => a.attention.length > 0));
 	const running = $derived((answer?.repairing ?? []).map((r) => REPAIR_LABELS[r] ?? r).join(', '));
 
-	async function load(): Promise<void> {
+	/** load runs the checks: the fast ones first, then the rest; `fresh` also runs the slow ones the server kept. */
+	async function load(fresh = false): Promise<void> {
 		if (destroyed) return; // e.g. after a repair that answered once the page was left
 		const run = ++runs;
 		stop?.abort();
@@ -46,7 +56,7 @@
 			if (run !== runs) return;
 			answer = fast;
 			error = '';
-			const full = await getHealth(false, ctl.signal);
+			const full = await getHealth(false, ctl.signal, { fresh });
 			if (run !== runs) return;
 			answer = full;
 		} catch (err) {
@@ -70,7 +80,7 @@
 		} catch (err) {
 			failed = errorText(err, t('admin.health.actionError'));
 		}
-		// Check again either way: the cancelled load's checks are run anew.
+		// Check again either way: the cancelled load's checks are run anew (a repair drops the kept slow ones).
 		await load();
 		if (failed) error = failed;
 		busy = false;
@@ -84,6 +94,8 @@
 	}
 
 	const allFindings = $derived(answer?.report.findings ?? []);
+	// The slow checks the server kept from an earlier run: how long ago they ran (nothing for this load's own run).
+	const keptWhen = $derived(answer ? keptLine(answer.slowCheckedAt, answer.report.startedAt) : '');
 
 	onMount(() => void load());
 </script>
@@ -95,12 +107,15 @@
 		<p aria-live="polite" data-testid="health-summary">
 			{#if loading && !answer}{t('admin.health.checking')}{:else if answer}{summaryLine(answer.report)}{/if}
 		</p>
-		<Button disabled={loading || busy} onclick={load}>
+		<Button disabled={loading || busy} onclick={() => load(true)}>
 			{loading ? t('admin.health.checking') : t('admin.health.run')}
 		</Button>
 	</div>
 	{#if notice}<p role="status" class="notice">{notice}</p>{/if}
 	{#if running}<p role="status" class="hint">{t('admin.health.repairRunning', { names: running })}</p>{/if}
+	{#if keptWhen}
+		<p class="hint" data-testid="health-kept">{t('admin.health.slowKept', { when: keptWhen })}</p>
+	{/if}
 	{#if answer && answer.pending.length > 0}
 		<p role="status" class="hint" data-testid="health-pending">
 			{loading

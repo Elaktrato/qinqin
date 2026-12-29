@@ -3,6 +3,7 @@ package collocations_test
 import (
 	"bytes"
 	"encoding/json"
+	"fmt"
 	"os"
 	"reflect"
 	"slices"
@@ -135,5 +136,21 @@ func TestChoicesFollowTheContract(t *testing.T) {
 				t.Fatalf("choices %v, want %d", got, c.Count)
 			}
 		})
+	}
+}
+
+// A word with more than MaxWordRows phrases refuses the pack: a word's lookup
+// and drill read its whole list.
+func TestParseRowsRefusesTooManyPhrasesOfOneWord(t *testing.T) {
+	var b strings.Builder
+	for i := range collocations.MaxWordRows {
+		fmt.Fprintf(&b, "Hund\tHund p%d\tp%d\t\t\n", i, i)
+	}
+	if _, err := collocations.ParseRows(strings.NewReader(b.String())); err != nil {
+		t.Fatalf("at the limit: %v", err)
+	}
+	b.WriteString("Hund\tHund extra\textra\t\t\n")
+	if _, err := collocations.ParseRows(strings.NewReader(b.String())); err == nil || !strings.Contains(err.Error(), "phrases of") {
+		t.Fatalf("past the limit: %v", err)
 	}
 }

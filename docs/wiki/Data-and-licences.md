@@ -95,6 +95,8 @@ which the image downloads and checks when it is built):
 | English for travellers (`en-travel`) | A [specialised course](Courses#the-overview) beside the English course: travel (getting there, out and about, when things go wrong); notes, chosen words and dialogues written for qinqin, its words looked up in the installed English dictionary; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
 | Japanese culture (`ja-culture`) | A [specialised course](Courses#the-overview) beside the Japanese course: culture (people, everyday life, the country); notes, chosen words and reading texts written for qinqin, its words looked up in JMdict; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
 | Role language in Japanese fiction (`ja-yakuwarigo`) | A [specialised course](Courses#the-overview) beside the Japanese course: 役割語, how old professors, young ladies, samurai, tough guys and dialect characters talk in fiction, each beside the everyday form; notes, chosen words and invented reading texts written for qinqin, its words looked up in JMdict; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
+| Kansai-ben (`ja-kansai`) | A [specialised course](Courses#the-overview) beside the Japanese course: 関西弁, the speech of Osaka, Kyoto and Kobe (sounds and pitch accent, や, へん, はる, everyday words, shop talk, boke and tsukkomi, Kyoto speech), every Kansai line with its standard form; notes, chosen words and invented reading texts written for qinqin, reviewed by agents acting as native-speaker teachers | CC BY-SA 4.0 |
+| Japanese theme decks (`ja-decks`) | Two ready-made decks (Kansai-ben everyday words, Kyoto speech) of JMdict entries that JMdict tags as Kansai, Osaka or Kyoto dialect; the choice, titles and notes written for qinqin, the meanings from JMdict | CC BY-SA 4.0 |
 | Number wordplay (`ja-goroawase`) | A [specialised course](Courses#the-overview) beside the Japanese course: 語呂合わせ, reading numbers as words (4649, days of the year, phone numbers, pager codes, history dates, maths mnemonics); notes, chosen words and reading texts written for qinqin, its words looked up in JMdict; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
 | Chinese culture (`zh-culture`) | A [specialised course](Courses#the-overview) beside the Chinese course: culture (people, everyday life, the country); notes, chosen words and reading texts written for qinqin, its words looked up in CC-CEDICT; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
 | Business Chinese (`zh-business`) | A [specialised course](Courses#the-overview) beside the Chinese course: meetings, emails, dinners and deals (meeting people, doing business, relationships); notes, chosen words and reading texts (emails, dialogues, forms) written for qinqin, its words looked up in CC-CEDICT; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
@@ -1187,8 +1189,9 @@ pack](#refreshing-a-remote-pack)).
 
 The phrases under **Words that go together** on the entry page and in the collocation drill (*eine Entscheidung
 treffen*, 打电话, 電話を切る; `docs/contracts/collocations/`) come from the collocation packs `zh-collocations`,
-`ja-collocations` and `de-collocations` (remote packs, CC BY-SA 4.0). The `collocation-packs` workflow builds them with
-`go run ./tools/collocationpacks build --language <code> --input <file>`:
+`ja-collocations`, `de-collocations`, `es-`, `pt-`, `fr-`, `it-`, `ru-`, `en-`, `lt-` and `ko-collocations` (remote
+packs, CC BY-SA 4.0). The `collocation-packs` workflow builds them with
+`go run ./tools/collocationpacks build --language <code> --input <file> [--frequency <pack folder>]`:
 
 - **Chinese** from kaikki.org's extract of English Wiktionary's Chinese entries (https://kaikki.org/dictionary/Chinese/):
   a short usage example of a word (at most 8 characters, two pinyin words, the word at its start or end) is a phrase,
@@ -1200,11 +1203,25 @@ treffen*, 打电话, 電話を切る; `docs/contracts/collocations/`) come from 
   (https://dumps.wikimedia.org/dewiktionary/; kaikki.org's German extract does not carry them): each combination that
   holds the word (*eine Entscheidung treffen*, *Kaffee trinken*), under the word and, when the partner has a German
   entry, under the partner. Names, places and lists of function words are left out.
+- **Spanish, Portuguese, French, Italian, Russian, English and Lithuanian** from kaikki.org's extracts of English
+  Wiktionary (https://kaikki.org/dictionary/<Language>/): a usage example (not a quotation) of 2 to 4 words without
+  punctuation that holds the word (or one of its forms) once and exactly one other word that is no function word
+  (*llamar la atención*, *банковский счёт*, *lampe de poche*), under the word and under the partner. The word must be
+  in the language's frequency pack (`--frequency`; not for Lithuanian, whose list is short), which leaves out the rare
+  and technical entries; senses marked vulgar or offensive and examples with a vulgar English translation are left out.
+  Russian and Lithuanian phrases drop the stress marks, which the reading keeps.
+- **Korean** from the Basic Korean Dictionary (한국어기초사전, NIKL, CC BY-SA 2.0 KR; the export pinned by
+  `server/tools/koreanpacks/pin.json`): its phrase examples (용례 of type 구) of two words that hold the word, a noun
+  with its particle (의견을 밝히다, 손을 빌리다), under the word and under the partner. The derived pack is shared under
+  CC BY-SA 4.0, a later version with the same licence elements.
 
+The new languages list at most 30 phrases a word: its own first, then the phrases it partners, the most frequent other
+word first (by the frequency pack).
 The build of 2026-12-25 kept about 9,600 Chinese, 9,000 Japanese and 193,000 German rows (a phrase counts once under
-its word and once more under its partner when that is a word of the source).
-Each pack's report (in the workflow's log) counts what was kept and dropped and why, with a sample. Russian, Spanish
-and Portuguese have no pack yet: English Wiktionary's short examples of them are too few and too noisy.
+its word and once more under its partner when that is a word of the source); a local build on 2026-12-29 kept about
+380,000 Korean, 15,600 Russian, 10,900 English, 4,300 French, 2,000 Italian, 1,700 Spanish, 1,000 Lithuanian and 550
+Portuguese rows. English Wiktionary has few short Portuguese and Spanish examples, so those packs are small.
+Each pack's report (in the workflow's log) counts what was kept and dropped and why, with a sample.
 
 To refresh them: run the workflow (Actions, or label a pull request `collocation-packs`), read the reports and samples,
 upload the zips of `collocation-packs-release` to the data release it names and commit its pin lines ([Refreshing a

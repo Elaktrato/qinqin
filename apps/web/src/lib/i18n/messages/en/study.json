@@ -670,6 +670,7 @@
 	"study.store.unreadableRow": "This item was saved by a newer version of qinqin and cannot be changed here. Update the app to change it.",
 	"study.store.updateFailed": "Could not update the word.",
 	"study.store.writeFailed": "Could not write the cards.",
+	"study.store.writeOffline": "The cards could not be saved: this needs a connection to your server. Try again when you’re online.",
 	"study.summary.cardsIn": "{count, plural, one {card in} other {cards in}}",
 	"study.summary.companions": "Up to {count} of the new cards are Word Salad, writing or tone cards made the first time you study them; words without a sentence, stroke data or pinyin are skipped then.",
 	"study.summary.decksDot": "{count, plural, one {deck ·} other {decks ·}}",

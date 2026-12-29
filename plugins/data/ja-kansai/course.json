@@ -1,0 +1,3314 @@
+{
+ "version": 1,
+ "language": "ja",
+ "kind": "special",
+ "title": {
+  "en": "Kansai-ben"
+ },
+ "about": {
+  "en": "The speech of Osaka, Kyoto and Kobe, every line with its standard form"
+ },
+ "mark": "関西弁",
+ "checkpoints": {
+  "lesson": {
+   "questions": 5
+  },
+  "unit": {
+   "questions": 12,
+   "passPercent": 80
+  },
+  "section": {
+   "questions": 0
+  }
+ },
+ "sections": [
+  {
+   "id": "ks-start",
+   "level": null,
+   "title": {
+    "en": "Meeting Kansai-ben"
+   },
+   "units": [
+    {
+     "id": "ks-what",
+     "title": {
+      "en": "What Kansai-ben is"
+     },
+     "text": {
+      "title": "大阪に来て一か月",
+      "body": "先月、大阪の大学に来ました。最初は、まわりの人の話がよくわかりませんでした。友達は「ほんま？」「めっちゃおもろい！」とよく言います。お店の人は笑顔で「おおきに」と言います。\nアクセントもちがいます。箸と橋が東京と逆で、びっくりしました。\nでも、テレビで漫才を見ていたら、少しずつわかるようになりました。今は、関西弁を聞くのがとても楽しいです。自分で話すのは、まだ少しこわいですけど。",
+      "translation": {
+       "en": "A month in Osaka\nLast month I came to a university in Osaka. At first I didn't really understand the people around me. My friends often say \"Honma?\" (really?) and \"Metcha omoroi!\" (so funny!). Shop staff say \"Ōkini\" (thanks) with a smile.\nThe accent is different too. I was surprised that 箸 and 橋 are the other way round from Tokyo.\nBut by watching manzai on TV I came to understand bit by bit. Now I really enjoy listening to Kansai-ben. Speaking it myself still scares me a little, though."
+      }
+     },
+     "notes": [
+      {
+       "id": "kansai",
+       "title": {
+        "en": "Where it is spoken and how people see it"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "関西 (Kansai) is the region around Osaka, Kyoto and Kobe: the prefectures of Osaka, Kyoto, Hyōgo, Nara, Shiga and Wakayama, home to about twenty million people. Their speech is called 関西弁 (Kansai-ben). It is not one dialect but a family: Osaka speech (大阪弁) is the best known, lively and direct; Kyoto speech is softer and more roundabout, Kobe has endings of its own, and Nara, Shiga and Wakayama differ again. This course teaches the common Kansai of the Osaka area, with notes where Kyoto or Kobe differ.\n\nAlmost every Japanese person understands everyday Kansai-ben, mostly thanks to television: many comedians (芸人) come from Osaka, and 漫才 (manzai, stand-up comedy for two) grew up there. Unlike speakers of many other dialects, people from Kansai often keep their way of talking in Tokyo, at work and on TV."
+         },
+         "examples": [
+          {
+           "text": "ほんまに？",
+           "reading": "honma ni?",
+           "translation": {
+            "en": "Really? (standard: 本当に？)"
+           }
+          },
+          {
+           "text": "この漫才、めっちゃおもろいな。",
+           "reading": "kono manzai, metcha omoroi na.",
+           "translation": {
+            "en": "This manzai is really funny. (standard: とても面白いね)"
+           }
+          },
+          {
+           "text": "おおきに。",
+           "reading": "ōkini.",
+           "translation": {
+            "en": "Thanks. (shops and older speech; most young people say ありがとう)"
+           }
+          },
+          {
+           "text": "大阪出身の芸人は多いです。",
+           "reading": "Ōsaka shusshin no geinin wa ōi desu.",
+           "translation": {
+            "en": "Many comedians come from Osaka."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Learn Kansai-ben to **understand** it first: friends, colleagues, shopkeepers, TV shows and many anime and manga characters speak it. Using it yourself is another matter. Many people from Kansai dislike 似非関西弁 (ese Kansai-ben, \"fake Kansai-ben\"): a few Kansai words sprinkled over Tokyo accent and grammar. If you live in Kansai, it comes by itself over time; until then, speaking standard Japanese (標準語) is never wrong there.\n\nEvery line in this course comes with its standard form, so you can always map one onto the other."
+         },
+         "examples": [
+          {
+           "text": "関西弁は、テレビでよく聞きます。",
+           "reading": "Kansai-ben wa, terebi de yoku kikimasu.",
+           "translation": {
+            "en": "You often hear Kansai-ben on TV."
+           }
+          },
+          {
+           "text": "大阪に住んで、関西弁がわかるようになりました。",
+           "reading": "Ōsaka ni sunde, Kansai-ben ga wakaru yō ni narimashita.",
+           "translation": {
+            "en": "Since living in Osaka, I've come to understand Kansai-ben."
+           }
+          },
+          {
+           "text": "似非関西弁は、関西の人にすぐばれます。",
+           "reading": "ese Kansai-ben wa, Kansai no hito ni sugu baremasu.",
+           "translation": {
+            "en": "People from Kansai spot fake Kansai-ben at once."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Which cities are at the heart of Kansai?"
+         },
+         "answer": {
+          "en": "Osaka, Kyoto and Kobe"
+         },
+         "wrong": [
+          {
+           "en": "Tokyo, Yokohama and Chiba"
+          },
+          {
+           "en": "Sendai, Niigata and Kanazawa"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does ほんま mean?"
+         },
+         "answer": {
+          "en": "really, true (= 本当)"
+         },
+         "wrong": [
+          {
+           "en": "maybe"
+          },
+          {
+           "en": "never"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Is it rude to speak standard Japanese in Osaka?"
+         },
+         "answer": {
+          "en": "No, it is never wrong"
+         },
+         "wrong": [
+          {
+           "en": "Yes, you must speak Kansai-ben"
+          },
+          {
+           "en": "Only in shops"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "sounds",
+       "title": {
+        "en": "How it sounds"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Kansai speech keeps its vowels full. Where Tokyo speakers whisper the u of です and ます (\"des\", \"mas\"), Kansai speakers often say every vowel. Short words of one sound are stretched to two, especially when no particle follows: 目 (me, eye) becomes 目ぇ (mē), 手 (te, hand) 手ぇ (tē), 蚊 (ka, mosquito) 蚊ぁ (kā). The small ぇ or ぁ shows the long vowel in writing. The opposite happens at the end of words: long vowels are often shortened, 行こ for 行こう, しよか for しようか, せんせ for 先生.\n\nThe melody is different too. Kansai has its own pitch accent (京阪式アクセント, the Kyoto–Osaka type). Some pairs come out the other way round: 箸 (chopsticks) is high–low in Tokyo but low–high in Kansai, and 橋 (bridge) is low–high in Tokyo but high–low in Kansai. Kansai speakers understand both melodies; you are not misunderstood with a Tokyo accent. (端, \"edge\", is flat in Tokyo and high–high in Kansai.)"
+         },
+         "examples": [
+          {
+           "text": "目ぇ痛いわ。",
+           "reading": "mē itai wa.",
+           "translation": {
+            "en": "My eye hurts. (standard: 目が痛い)"
+           }
+          },
+          {
+           "text": "手ぇ洗いや。",
+           "reading": "tē arai ya.",
+           "translation": {
+            "en": "Wash your hands. (standard: 手を洗いなさい)"
+           }
+          },
+          {
+           "text": "蚊ぁに噛まれた。",
+           "reading": "kā ni kamareta.",
+           "translation": {
+            "en": "I got bitten by a mosquito. (standard: 蚊に刺された)"
+           }
+          },
+          {
+           "text": "ほな、行こか。",
+           "reading": "hona, iko ka.",
+           "translation": {
+            "en": "Well then, shall we go? (standard: じゃあ、行こうか)"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "A word about the voice in this app: it speaks standard Tokyo Japanese. For the Kansai lines it gets the melody wrong, whispers vowels the Tokyo way, and may misread dialect spellings: 言うた as いうた (Kansai says ゆうた), 買うた as かうた (Kansai says こうた). **Trust the romaji, not the voice**, and do not copy its melody for Kansai lines: a Kansai word on a Tokyo melody is exactly what sounds like fake Kansai-ben. For the real melody, listen to real speakers: Kansai comedians, local talk and variety shows and radio from Osaka stations, people in shops and trains. (The news on Osaka stations is read in standard Japanese.)\n\nIn writing, Kansai-ben uses ordinary kana and kanji. A few spellings are typical: ほんま (really) is usually written in kana, and long vowels are written with a vowel kana (ええ, せえへん), a small vowel after one-mora words (目ぇ, 手ぇ) or with ー in casual messages (せーへん, けーへん)."
+         },
+         "examples": [
+          {
+           "text": "箸と橋は、関西と東京でアクセントが逆です。",
+           "reading": "hashi to hashi wa, Kansai to Tōkyō de akusento ga gyaku desu.",
+           "translation": {
+            "en": "箸 and 橋 have the opposite accent in Kansai and Tokyo."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "How does 目 (eye) often sound in Kansai?"
+         },
+         "answer": {
+          "en": "目ぇ, with a long vowel"
+         },
+         "wrong": [
+          {
+           "en": "め, shorter than in Tokyo"
+          },
+          {
+           "en": "まなこ"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "箸 (chopsticks) in Kansai is…"
+         },
+         "answer": {
+          "en": "low–high"
+         },
+         "wrong": [
+          {
+           "en": "high–low, as in Tokyo"
+          },
+          {
+           "en": "always flat"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "The app's voice reads a Kansai line. What should you trust?"
+         },
+         "answer": {
+          "en": "the romaji"
+         },
+         "wrong": [
+          {
+           "en": "the voice's melody"
+          },
+          {
+           "en": "the voice's reading of the kanji"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "ほんまに",
+        "おもろい",
+        "な。"
+       ],
+       "reading": "honma ni omoroi na.",
+       "translation": {
+        "en": "It's really funny. (standard: 本当に面白いね)"
+       }
+      },
+      {
+       "tiles": [
+        "関西弁は",
+        "テレビで",
+        "よく",
+        "聞きます。"
+       ],
+       "reading": "Kansai-ben wa terebi de yoku kikimasu.",
+       "translation": {
+        "en": "You often hear Kansai-ben on TV."
+       }
+      },
+      {
+       "tiles": [
+        "めっちゃ",
+        "おいしい",
+        "わ。"
+       ],
+       "reading": "metcha oishii wa.",
+       "translation": {
+        "en": "It's really tasty. (standard: とてもおいしい)"
+       }
+      },
+      {
+       "tiles": [
+        "大阪弁は",
+        "関西の",
+        "方言です。"
+       ],
+       "reading": "Ōsaka-ben wa Kansai no hōgen desu.",
+       "translation": {
+        "en": "Osaka speech is a Kansai dialect."
+       }
+      },
+      {
+       "tiles": [
+        "標準語でも",
+        "大丈夫です。"
+       ],
+       "reading": "hyōjungo demo daijōbu desu.",
+       "translation": {
+        "en": "Standard Japanese is fine too."
+       }
+      },
+      {
+       "tiles": [
+        "おおきに、",
+        "また",
+        "来てな。"
+       ],
+       "reading": "ōkini, mata kite na.",
+       "translation": {
+        "en": "Thanks, come again. (standard: ありがとう、また来てね)"
+       }
+      }
+     ],
+     "words": [
+      "関西",
+      "関西弁",
+      "大阪弁",
+      "方言",
+      "標準語",
+      "似非",
+      {
+       "word": "ほんま",
+       "key": "j:2001000",
+       "meaning": {
+        "en": "really, true (= 本当)"
+       }
+      },
+      {
+       "word": "めっちゃ",
+       "key": "j:2183440",
+       "meaning": {
+        "en": "very (Kansai in origin, now everywhere)"
+       }
+      },
+      {
+       "word": "おもろい",
+       "key": "j:2007560",
+       "meaning": {
+        "en": "funny, interesting (= 面白い)"
+       }
+      },
+      {
+       "word": "おおきに",
+       "key": "j:1412930",
+       "meaning": {
+        "en": "thank you (shops, older speech; = ありがとう)"
+       }
+      },
+      "漫才",
+      "芸人",
+      "箸",
+      "橋",
+      "アクセント",
+      "蚊"
+     ]
+    },
+    {
+     "id": "ks-ya",
+     "title": {
+      "en": "や for だ, and the sentence endings"
+     },
+     "text": {
+      "title": "駅で",
+      "body": "健太：あれ、マリアちゃうん？\nマリア：健太くん！ひさしぶり。\n健太：ほんまにひさしぶりやな。今日、学校休みなん？\nマリア：うん、休みやねん。これからたこ焼き食べに行くねん。\n健太：ええやん。おれも行くわ。\nマリア：でも、雨やろ？\n健太：大丈夫やって。店は駅のすぐ前やで。\nマリア：せやな。ほな、行こ！",
+      "translation": {
+       "en": "At the station\nKenta: Hey, isn't that Maria?\nMaria: Kenta! Long time no see.\nKenta: It really has been a long time. No school today?\nMaria: No, it's a day off. I'm going to eat takoyaki now.\nKenta: Nice. I'll come too.\nMaria: But it's raining, isn't it?\nKenta: It's fine. The shop is right in front of the station.\nMaria: True. Well then, let's go!"
+      }
+     },
+     "notes": [
+      {
+       "id": "ya",
+       "title": {
+        "en": "や instead of だ"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The plain copula だ (is) becomes **や** in Kansai. Everything built on だ follows: そうだ (that's right) becomes そうや or せや, 本当だ becomes ほんまや, だろう (probably, right?) becomes やろ, だった (was) becomes やった, and だから (so) becomes やから or せやから.\n\nThe polite です and ます stay as they are in ordinary polite speech: a Kansai speaker at work says そうです like everyone else. Kansai-ben shows most in casual talk."
+         },
+         "examples": [
+          {
+           "text": "今日は休みや。",
+           "reading": "kyō wa yasumi ya.",
+           "translation": {
+            "en": "Today's a day off. (standard: 今日は休みだ)"
+           }
+          },
+          {
+           "text": "せや、明日は雨やろ？",
+           "reading": "seya, ashita wa ame yaro?",
+           "translation": {
+            "en": "Right, it's going to rain tomorrow, isn't it? (standard: そうだ、明日は雨だろう？)"
+           }
+          },
+          {
+           "text": "昨日は大変やった。",
+           "reading": "kinō wa taihen yatta.",
+           "translation": {
+            "en": "Yesterday was tough. (standard: 昨日は大変だった)"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Two more forms come from や. **やん** and **やんか** are like Tokyo's じゃん (isn't it, you know): ええやん (that's nice, isn't it), 言うたやんか (I told you, didn't I). And **ちゃう** (from 違う) means \"no, that's wrong\" on its own, or \"isn't it?\" at the end of a sentence: あれ、田中さんちゃう？ (isn't that Tanaka?).\n\nNegative や is やない (じゃない), but in daily talk ちゃう often takes its place: 学生ちゃうで (I'm not a student)."
+         },
+         "examples": [
+          {
+           "text": "それ、ええやん。",
+           "reading": "sore, ē yan.",
+           "translation": {
+            "en": "That's nice, isn't it? (standard: それ、いいじゃない)"
+           }
+          },
+          {
+           "text": "ちゃう、ちゃう。",
+           "reading": "chau, chau.",
+           "translation": {
+            "en": "No, no, that's not it. (standard: 違う、違う)"
+           }
+          },
+          {
+           "text": "あの人、先生ちゃう？",
+           "reading": "ano hito, sensei chau?",
+           "translation": {
+            "en": "Isn't that person the teacher? (standard: 先生じゃない？)"
+           }
+          },
+          {
+           "text": "言うたやんか。",
+           "reading": "yūta yanka.",
+           "translation": {
+            "en": "I told you, didn't I? (standard: 言ったじゃないか)"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is 休みだ in Kansai-ben?"
+         },
+         "answer": {
+          "en": "休みや"
+         },
+         "wrong": [
+          {
+           "en": "休みじゃ"
+          },
+          {
+           "en": "休みだべ"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does やろ correspond to?"
+         },
+         "answer": {
+          "en": "だろう (probably, right?)"
+         },
+         "wrong": [
+          {
+           "en": "だった (was)"
+          },
+          {
+           "en": "ですか"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "ちゃう on its own means…"
+         },
+         "answer": {
+          "en": "no, that's wrong"
+         },
+         "wrong": [
+          {
+           "en": "yes, exactly"
+          },
+          {
+           "en": "see you"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "endings",
+       "title": {
+        "en": "ねん, で, わ, な"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "**ねん** (and its relative **んや**) is the Kansai form of のだ / んだ: it explains or stresses. 好きやねん is \"I really like it\" or, famously, \"I love you\"; 何してんねん is \"what on earth are you doing?!\", a retort, not a neutral question (that is 何してるん？). In questions the の of Tokyo speech becomes ん: どこ行くん？ (where are you going?).\n\n**で** at the end is like Tokyo's よ: 行くで (I'm going, OK?), 高いで (it's expensive, I'm telling you). Careful: it is not the particle で of place."
+         },
+         "examples": [
+          {
+           "text": "たこ焼きが好きやねん。",
+           "reading": "takoyaki ga suki ya nen.",
+           "translation": {
+            "en": "I really love takoyaki. (standard: 好きなんだ)"
+           }
+          },
+          {
+           "text": "何してんねん！",
+           "reading": "nani shitennen!",
+           "translation": {
+            "en": "What on earth are you doing?! (standard: 何してるんだよ)"
+           }
+          },
+          {
+           "text": "もう行くで。",
+           "reading": "mō iku de.",
+           "translation": {
+            "en": "I'm going now, OK? (standard: もう行くよ)"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "**わ** at the end gives a light stress, and in Kansai men use it as much as women: 知らんわ (no idea), もう帰るわ (I'm off home). In Tokyo a soft, rising わ sounds feminine; the Kansai わ is short and falling.\n\n**な** and **なあ** are Kansai's ね: ええ天気やな (nice weather, isn't it). ね is also used, but な is more common, from everyone. And いい is **ええ**: ええ天気, ええやん, ええよ."
+         },
+         "examples": [
+          {
+           "text": "そんなん知らんわ。",
+           "reading": "sonnan shiran wa.",
+           "translation": {
+            "en": "I've no idea about that. (standard: そんなの知らないよ)"
+           }
+          },
+          {
+           "text": "ええ天気やなあ。",
+           "reading": "ē tenki ya nā.",
+           "translation": {
+            "en": "Lovely weather, isn't it? (standard: いい天気だね)"
+           }
+          },
+          {
+           "text": "明日、学校休みやねんて。",
+           "reading": "ashita, gakkō yasumi ya nen te.",
+           "translation": {
+            "en": "Apparently there's no school tomorrow. (standard: 休みなんだって)"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "好きやねん is…"
+         },
+         "answer": {
+          "en": "I really like it (好きなんだ)"
+         },
+         "wrong": [
+          {
+           "en": "I don't like it"
+          },
+          {
+           "en": "Do you like it?"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "行くで means…"
+         },
+         "answer": {
+          "en": "I'm going, OK? (行くよ)"
+         },
+         "wrong": [
+          {
+           "en": "I go by …"
+          },
+          {
+           "en": "Let's not go"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Who uses the ending わ in Kansai?"
+         },
+         "answer": {
+          "en": "Men and women alike"
+         },
+         "wrong": [
+          {
+           "en": "Only women"
+          },
+          {
+           "en": "Only older people"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "今日は",
+        "休みや。"
+       ],
+       "reading": "kyō wa yasumi ya.",
+       "translation": {
+        "en": "Today's a day off. (standard: 休みだ)"
+       }
+      },
+      {
+       "tiles": [
+        "明日は",
+        "雨やろ？"
+       ],
+       "reading": "ashita wa ame yaro?",
+       "translation": {
+        "en": "It'll rain tomorrow, won't it? (standard: 雨だろう？)"
+       }
+      },
+      {
+       "tiles": [
+        "それ、",
+        "ええやん。"
+       ],
+       "reading": "sore, ē yan.",
+       "translation": {
+        "en": "That's nice, isn't it? (standard: いいじゃない)"
+       }
+      },
+      {
+       "tiles": [
+        "たこ焼きが",
+        "好きやねん。"
+       ],
+       "reading": "takoyaki ga suki ya nen.",
+       "translation": {
+        "en": "I really love takoyaki. (standard: 好きなんだ)"
+       }
+      },
+      {
+       "tiles": [
+        "もう",
+        "帰るわ。"
+       ],
+       "reading": "mō kaeru wa.",
+       "translation": {
+        "en": "I'm off home. (standard: もう帰るよ)"
+       }
+      },
+      {
+       "tiles": [
+        "ええ",
+        "天気やな。"
+       ],
+       "reading": "ē tenki ya na.",
+       "translation": {
+        "en": "Nice weather, isn't it? (standard: いい天気だね)"
+       }
+      },
+      {
+       "tiles": [
+        "あの人、",
+        "先生",
+        "ちゃう？"
+       ],
+       "reading": "ano hito, sensei chau?",
+       "translation": {
+        "en": "Isn't that the teacher? (standard: 先生じゃない？)"
+       }
+      }
+     ],
+     "words": [
+      {
+       "word": "や",
+       "key": "j:2028960",
+       "meaning": {
+        "en": "is (= だ)"
+       }
+      },
+      {
+       "word": "せや",
+       "key": "j:2771180",
+       "meaning": {
+        "en": "that's right (= そうだ)"
+       }
+      },
+      {
+       "word": "やろ",
+       "key": "j:2083340",
+       "meaning": {
+        "en": "probably, right? (= だろう)"
+       }
+      },
+      {
+       "word": "やん",
+       "key": "j:2529530",
+       "meaning": {
+        "en": "isn't it, you know (= じゃん)"
+       }
+      },
+      {
+       "word": "やんか",
+       "key": "j:2524260",
+       "meaning": {
+        "en": "isn't it, you know (= じゃないか)"
+       }
+      },
+      {
+       "word": "ちゃう",
+       "key": "j:2013805",
+       "meaning": {
+        "en": "no; isn't it? (= 違う)"
+       }
+      },
+      {
+       "word": "ねん",
+       "key": "j:2719560",
+       "meaning": {
+        "en": "you see (= のだ)"
+       }
+      },
+      {
+       "word": "わ",
+       "key": "j:2029100",
+       "meaning": {
+        "en": "sentence-final stress (both sexes)"
+       }
+      },
+      {
+       "word": "ええ",
+       "key": "j:1001140",
+       "meaning": {
+        "en": "good (= いい)"
+       }
+      },
+      {
+       "word": "休み",
+       "meaning": {
+        "en": "day off, holiday"
+       }
+      },
+      "雨",
+      {
+       "word": "大変",
+       "meaning": {
+        "en": "hard, tough"
+       }
+      },
+      "天気",
+      "たこ焼き",
+      "学校"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ks-forms",
+   "level": null,
+   "title": {
+    "en": "Verbs and endings"
+   },
+   "units": [
+    {
+     "id": "ks-hen",
+     "title": {
+      "en": "Saying no: へん and ひん"
+     },
+     "text": {
+      "title": "けえへんバス",
+      "body": "朝、バス停でバスを待っていました。でも、バスがなかなか来ません。\nとなりのおばあさんが「今日はけえへんなあ。雪やからしゃあないわ」と言いました。わたしが「学校に遅れますね」と言うと、おばあさんは「一日ぐらい、かまへんかまへん」と笑いました。\n結局、バスは来なかったので、歩いて行きました。先生は「雪やし、遅れてもええよ」と言ってくれました。",
+      "translation": {
+       "en": "The bus that didn't come\nIn the morning I was waiting at the bus stop, but the bus just didn't come.\nThe old lady next to me said, \"It's not coming today. It's the snow, so it can't be helped.\" When I said, \"I'll be late for school,\" she laughed: \"One day doesn't matter, doesn't matter.\"\nIn the end the bus didn't come, so I walked. My teacher said, \"It's snowing, so it's fine to be late.\""
+      }
+     },
+     "notes": [
+      {
+       "id": "hen",
+       "title": {
+        "en": "〜へん for 〜ない"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The best-known Kansai ending is the negative **へん**, which takes the place of ない. It goes on the same stem as ない: 行かない → 行かへん, 食べない → 食べへん, 書かない → 書かへん. In Osaka you also hear 行けへん and 書けへん, with an e before へん (careful: 行けへん can also mean \"can't go\"; context tells). The past adds かった as in standard Japanese: 行かへんかった (didn't go).\n\nThe short negative **ん** is common too, as in all of western Japan: 知らん (don't know), 分からん (don't understand), 要らん (don't need). 知らんわ and 要らんわ are everyday phrases.\n\nFor **can't**, many Kansai speakers say 行かれへん (can't go) and 食べられへん or 食べれへん (can't eat), which keeps it apart from plain 行かへん. よう + a negative is \"can't bring oneself to\": そんなん、よう言わんわ (I couldn't possibly say that)."
+         },
+         "examples": [
+          {
+           "text": "明日は行かれへんねん。",
+           "reading": "ashita wa ikarehennen.",
+           "translation": {
+            "en": "I can't go tomorrow, you see. (standard: 行けないんだ)"
+           }
+          },
+          {
+           "text": "今日は行かへん。",
+           "reading": "kyō wa ikahen.",
+           "translation": {
+            "en": "I'm not going today. (standard: 行かない)"
+           }
+          },
+          {
+           "text": "肉は食べへんねん。",
+           "reading": "niku wa tabehennen.",
+           "translation": {
+            "en": "I don't eat meat, you see. (standard: 食べないんだ)"
+           }
+          },
+          {
+           "text": "そんなん要らん。",
+           "reading": "sonnan iran.",
+           "translation": {
+            "en": "I don't need that. (standard: そんなの要らない)"
+           }
+          },
+          {
+           "text": "昨日は雨で行かへんかった。",
+           "reading": "kinō wa ame de ikahenkatta.",
+           "translation": {
+            "en": "Yesterday it rained, so I didn't go. (standard: 行かなかった)"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "The two irregular verbs vary most, and the forms tell you where someone is from. する: **せえへん** in Osaka, しいひん in Kyoto. 来る: **けえへん** or こおへん in Osaka and Kobe, きいひん in Kyoto. Kyoto also says ひん after an i-stem (so a Kyoto きいひん can also be 着いひん, \"doesn't wear\"): 見いひん (doesn't see), いいひん (isn't here), where Osaka says 見えへん and いてへん. You will be understood with any of them.\n\nSome set negatives are worth learning whole: **あかん** (no good, you mustn't), **かまへん** (it doesn't matter, = かまわない), **しゃあない** (it can't be helped, = しょうがない) and **あらへん** (there isn't any, = ない)."
+         },
+         "examples": [
+          {
+           "text": "宿題、まだせえへんの？",
+           "reading": "shukudai, mada sēhen no?",
+           "translation": {
+            "en": "Still not doing your homework? (standard: まだしないの？)"
+           }
+          },
+          {
+           "text": "バス、なかなかけえへんな。",
+           "reading": "basu, nakanaka kēhen na.",
+           "translation": {
+            "en": "The bus just isn't coming. (standard: 来ないね)"
+           }
+          },
+          {
+           "text": "ここで写真撮ったらあかんで。",
+           "reading": "koko de shashin tottara akan de.",
+           "translation": {
+            "en": "You mustn't take photos here. (standard: 撮ってはいけないよ)"
+           }
+          },
+          {
+           "text": "遅れても、かまへんよ。",
+           "reading": "okuretemo, kamahen yo.",
+           "translation": {
+            "en": "It doesn't matter if you're late. (standard: かまわないよ)"
+           }
+          },
+          {
+           "text": "お金があらへん。しゃあないなあ。",
+           "reading": "okane ga arahen. shānai nā.",
+           "translation": {
+            "en": "There's no money. Oh well, it can't be helped. (standard: ない。しょうがないね)"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is 行かない in Kansai-ben?"
+         },
+         "answer": {
+          "en": "行かへん"
+         },
+         "wrong": [
+          {
+           "en": "行かんべ"
+          },
+          {
+           "en": "行かねえ"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "A Kyoto speaker says きいひん. What does it mean?"
+         },
+         "answer": {
+          "en": "doesn't come (来ない)"
+         },
+         "wrong": [
+          {
+           "en": "doesn't hear"
+          },
+          {
+           "en": "doesn't listen"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "あかん means…"
+         },
+         "answer": {
+          "en": "no good; you mustn't"
+         },
+         "wrong": [
+          {
+           "en": "it's fine"
+          },
+          {
+           "en": "let's go"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which one means \"it can't be helped\"?"
+         },
+         "answer": {
+          "en": "しゃあない"
+         },
+         "wrong": [
+          {
+           "en": "かまへん"
+          },
+          {
+           "en": "あらへん"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "今日は",
+        "行かへん。"
+       ],
+       "reading": "kyō wa ikahen.",
+       "translation": {
+        "en": "I'm not going today. (standard: 行かない)"
+       }
+      },
+      {
+       "tiles": [
+        "肉は",
+        "食べへん",
+        "ねん。"
+       ],
+       "reading": "niku wa tabehennen.",
+       "translation": {
+        "en": "I don't eat meat, you see. (standard: 食べないんだ)"
+       }
+      },
+      {
+       "tiles": [
+        "宿題、",
+        "まだ",
+        "せえへんの？"
+       ],
+       "reading": "shukudai, mada sēhen no?",
+       "translation": {
+        "en": "Still not doing your homework? (standard: まだしないの？)"
+       }
+      },
+      {
+       "tiles": [
+        "ここで",
+        "写真は",
+        "あかんで。"
+       ],
+       "reading": "koko de shashin wa akan de.",
+       "translation": {
+        "en": "No photos here. (standard: 写真はだめだよ)"
+       }
+      },
+      {
+       "tiles": [
+        "遅れても",
+        "かまへん",
+        "よ。"
+       ],
+       "reading": "okuretemo kamahen yo.",
+       "translation": {
+        "en": "It's fine if you're late. (standard: かまわないよ)"
+       }
+      },
+      {
+       "tiles": [
+        "お金が",
+        "あらへん。"
+       ],
+       "reading": "okane ga arahen.",
+       "translation": {
+        "en": "There's no money. (standard: お金がない)"
+       }
+      },
+      {
+       "tiles": [
+        "しゃあない",
+        "なあ。"
+       ],
+       "reading": "shānai nā.",
+       "translation": {
+        "en": "Oh well, it can't be helped. (standard: しょうがないね)"
+       }
+      }
+     ],
+     "words": [
+      {
+       "word": "へん",
+       "key": "j:2222870",
+       "meaning": {
+        "en": "not (verb ending, = ない)"
+       }
+      },
+      {
+       "word": "せえへん",
+       "key": "j:2834343",
+       "meaning": {
+        "en": "doesn't do (= しない)"
+       }
+      },
+      {
+       "word": "あかん",
+       "key": "j:1000230",
+       "meaning": {
+        "en": "no good; mustn't (= だめ)"
+       }
+      },
+      {
+       "word": "かまへん",
+       "key": "j:2222890",
+       "meaning": {
+        "en": "it doesn't matter (= かまわない)"
+       }
+      },
+      {
+       "word": "しゃあない",
+       "key": "j:2113460",
+       "meaning": {
+        "en": "it can't be helped (= しょうがない)"
+       }
+      },
+      {
+       "word": "あらへん",
+       "key": "j:2756140",
+       "meaning": {
+        "en": "there isn't (= ない)"
+       }
+      },
+      {
+       "word": "要らん",
+       "key": "j:2719580",
+       "meaning": {
+        "en": "don't need (= 要らない)"
+       }
+      },
+      {
+       "word": "肉",
+       "meaning": {
+        "en": "meat"
+       }
+      },
+      "宿題",
+      "写真",
+      "遅れる",
+      "お金",
+      "バス"
+     ]
+    },
+    {
+     "id": "ks-haru",
+     "title": {
+      "en": "はる: friendly respect"
+     },
+     "text": {
+      "title": "新しいアルバイト",
+      "body": "大阪のパン屋でアルバイトを始めました。店長は「お客さん、来はったで」「その方、何て言うてはった？」と、お客さんの話をするとき、いつも「はる」を使います。\nある日、ほかのアルバイトの子に「自分、どこから来たん？」と聞かれました。自分のことかと思って、少し考えてしまいました。「自分」は「あなた」という意味だったんです。\n今では、わたしも「店長は、もう帰らはりました」と言えるようになりました。",
+      "translation": {
+       "en": "A new part-time job\nI started a part-time job at a bakery in Osaka. When the manager talks about customers, she always uses はる: \"A customer has come,\" \"What was that person saying?\"\nOne day another part-timer asked me, \"Jibun, where are you from?\" I thought she meant herself and had to think for a moment. 自分 meant \"you\".\nNow I can say \"The manager has already gone home\" with はる too."
+      }
+     },
+     "notes": [
+      {
+       "id": "haru",
+       "title": {
+        "en": "〜はる"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Kansai has a light honorific that Tokyo lacks: the verb ending **はる**. It shows respect without the stiffness of いらっしゃる or なさる: 先生が来はる (the teacher is coming), 部長、もう帰らはった (the section chief has already left). For う-verbs it goes on the ない-stem (言わはる, 行かはる; in Osaka also the ます-stem, 行きはる), for the other verbs on the ます-stem (食べはる, 来はる, しはる), and 〜ている becomes 〜てはる (言うてはる, \"they are saying\"). Osaka leans toward 行きはる, Kyoto toward 行かはる. Kyoto has two forms of its own: やはる after an i- or e-stem (見やはる, いやはる, 来やはる) and 〜たはる for 〜てはる (何したはるの？).\n\nはる itself changes like a verb: はった (past), はらへん (negative), はります (polite)."
+         },
+         "examples": [
+          {
+           "text": "先生、もう来はった？",
+           "reading": "sensei, mō kihatta?",
+           "translation": {
+            "en": "Has the teacher come yet? (standard: いらっしゃった？)"
+           }
+          },
+          {
+           "text": "お客さん、何て言うてはった？",
+           "reading": "okyakusan, nante yūtehatta?",
+           "translation": {
+            "en": "What was the customer saying? (standard: おっしゃっていた？)"
+           }
+          },
+          {
+           "text": "部長は、今日は来はらへんよ。",
+           "reading": "buchō wa, kyō wa kiharahen yo.",
+           "translation": {
+            "en": "The section chief isn't coming today. (standard: いらっしゃらないよ)"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "はる is used for people you are not close to, older people, customers and teachers, and often simply for someone you talk *about*: あの人、どこに住んではるん？ (where does that person live?). It is friendly and polite at the same time, which is why it is so common. Not for yourself; but unlike standard 敬語, many Kansai speakers also use it for their own family and their own boss, even to outsiders: うちのお父さん、まだ寝てはるわ.\n\nThe opposite of はる is **〜よる**, for friends, children, animals, or someone you are annoyed with: あいつ、また遅れよった (he's late again). Don't use it about someone you respect.\n\nIn Kyoto it goes further: some speakers use it for almost everyone outside the family, even when speaking of children. Do not use はる in a formal letter or a job interview; there, standard 敬語 is expected, in Kansai as elsewhere."
+         },
+         "examples": [
+          {
+           "text": "あの人、どこに住んではるん？",
+           "reading": "ano hito, doko ni sundeharun?",
+           "translation": {
+            "en": "Where does that person live? (standard: 住んでいらっしゃるの？)"
+           }
+          },
+          {
+           "text": "お隣さん、いつも早起きしはるねん。",
+           "reading": "otonari-san, itsumo hayaoki shiharu nen.",
+           "translation": {
+            "en": "The neighbours always get up early, you know."
+           }
+          },
+          {
+           "text": "あいつ、また遅れよった。",
+           "reading": "aitsu, mata okureyotta.",
+           "translation": {
+            "en": "He's late again. (not respectful)"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "先生が来はる means…"
+         },
+         "answer": {
+          "en": "The teacher is coming (respectful)"
+         },
+         "wrong": [
+          {
+           "en": "The teacher has gone"
+          },
+          {
+           "en": "I am coming to the teacher"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Should you use はる about yourself?"
+         },
+         "answer": {
+          "en": "No"
+         },
+         "wrong": [
+          {
+           "en": "Yes, to sound polite"
+          },
+          {
+           "en": "Only in Kyoto"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "あいつ、また遅れよった is said about…"
+         },
+         "answer": {
+          "en": "a friend or someone you don't need to respect"
+         },
+         "wrong": [
+          {
+           "en": "your teacher"
+          },
+          {
+           "en": "a customer"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "In a job interview in Osaka you use…"
+         },
+         "answer": {
+          "en": "standard 敬語"
+         },
+         "wrong": [
+          {
+           "en": "はる"
+          },
+          {
+           "en": "plain や"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "people",
+       "title": {
+        "en": "Calling people: うち, 自分, はん"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Words for people shift too. **うち** (I) is used by many girls and women in Kansai (elsewhere mostly by young girls). **自分**, which means \"oneself\" or \"I\" in standard Japanese, can mean **you** in Kansai: 自分、どこから来たん？ is \"where are you from?\". It is friendly, for people of your age or younger. あんた (you) is common and warmer than in Tokyo, but still too familiar for strangers.\n\nThe old suffix **はん** for さん survives in set words and names, mostly in older or Kyoto speech: お母はん, 旦那はん, and after the names of shrines, temples and well-known shops: 天神はん, お稲荷はん. You will meet it more in older speech and comedy than among young people. (うちの, \"my, our\", is said by everyone, men too.)"
+         },
+         "examples": [
+          {
+           "text": "うちは大阪生まれやねん。",
+           "reading": "uchi wa Ōsaka umare ya nen.",
+           "translation": {
+            "en": "I was born in Osaka. (a woman speaking)"
+           }
+          },
+          {
+           "text": "自分、どこから来たん？",
+           "reading": "jibun, doko kara kitan?",
+           "translation": {
+            "en": "Where are you from? (standard: あなたはどこから来たの)"
+           }
+          },
+          {
+           "text": "あんた、元気やなあ。",
+           "reading": "anta, genki ya nā.",
+           "translation": {
+            "en": "You're full of energy, aren't you."
+           }
+          },
+          {
+           "text": "お母はん、ただいま。",
+           "reading": "okāhan, tadaima.",
+           "translation": {
+            "en": "I'm home, Mother. (old Osaka speech)"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Put together, you can now hear who is speaking and to whom: はる for someone respected, 自分 and あんた for the listener, うち for a woman herself."
+         },
+         "examples": [
+          {
+           "text": "うちのお母さん、先生と話してはったで。",
+           "reading": "uchi no okāsan, sensei to hanashite hatta de.",
+           "translation": {
+            "en": "My mum was talking with the teacher, you know."
+           }
+          },
+          {
+           "text": "先生も来はります？",
+           "reading": "sensei mo kiharimasu?",
+           "translation": {
+            "en": "Are you coming too, sir? (respectful)"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "自分、どこから来たん？ asks about…"
+         },
+         "answer": {
+          "en": "the listener (you)"
+         },
+         "wrong": [
+          {
+           "en": "the speaker (me)"
+          },
+          {
+           "en": "a third person"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Who typically says うち for \"I\" in Kansai?"
+         },
+         "answer": {
+          "en": "many girls and women"
+         },
+         "wrong": [
+          {
+           "en": "only old men"
+          },
+          {
+           "en": "only children under five"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "先生、",
+        "もう",
+        "来はった？"
+       ],
+       "reading": "sensei, mō kihatta?",
+       "translation": {
+        "en": "Has the teacher come yet? (standard: いらっしゃった？)"
+       }
+      },
+      {
+       "tiles": [
+        "部長は",
+        "今日は",
+        "来はらへん",
+        "よ。"
+       ],
+       "reading": "buchō wa kyō wa kiharahen yo.",
+       "translation": {
+        "en": "The section chief isn't coming today."
+       }
+      },
+      {
+       "tiles": [
+        "どこに",
+        "住んではるん？"
+       ],
+       "reading": "doko ni sunde harun?",
+       "translation": {
+        "en": "Where do they live? (respectful)"
+       }
+      },
+      {
+       "tiles": [
+        "自分、",
+        "どこから",
+        "来たん？"
+       ],
+       "reading": "jibun, doko kara kitan?",
+       "translation": {
+        "en": "Where are you from?"
+       }
+      },
+      {
+       "tiles": [
+        "お隣さん、",
+        "早起き",
+        "しはるねん。"
+       ],
+       "reading": "otonari-san, hayaoki shiharu nen.",
+       "translation": {
+        "en": "The neighbours get up early, you know."
+       }
+      },
+      {
+       "tiles": [
+        "お客さん",
+        "何て",
+        "言うてはった？"
+       ],
+       "reading": "okyakusan nan te yūte hatta?",
+       "translation": {
+        "en": "What was the customer saying?"
+       }
+      }
+     ],
+     "words": [
+      {
+       "word": "はる",
+       "key": "j:2113630",
+       "meaning": {
+        "en": "light respectful verb ending (friendlier than なさる)"
+       }
+      },
+      {
+       "word": "はん",
+       "key": "j:2130480",
+       "meaning": {
+        "en": "Mr, Ms (= さん)"
+       }
+      },
+      {
+       "word": "自分",
+       "key": "j:1318610",
+       "meaning": {
+        "en": "you (Kansai); oneself"
+       }
+      },
+      "あんた",
+      "お客さん",
+      "部長",
+      "お隣さん",
+      "早起き",
+      "先生",
+      "元気"
+     ]
+    },
+    {
+     "id": "ks-verbs",
+     "title": {
+      "en": "Verb forms that change: 言うた, とく, てもた"
+     },
+     "text": {
+      "title": "やってもうた",
+      "body": "日曜日、友達の家でパーティーをしました。友達は「料理は任しとき」と言って、たくさん作ってくれました。\nわたしはケーキを買って持って行きました。でも、駅で「しもた、ケーキ忘れた！」。電車に置いてきてしまったんです。\n友達に電話すると、「やってもうたなあ。ええよ、早よおいで」と言ってくれました。その日は、ケーキなしでもめっちゃ楽しかったです。",
+      "translation": {
+       "en": "I've done it now\nOn Sunday we had a party at a friend's place. My friend said, \"Leave the cooking to me,\" and made lots of food.\nI bought a cake to take along. But at the station: \"Oh no, I forgot the cake!\" I had left it on the train.\nWhen I called my friend, she said, \"You've done it now! Never mind, come quickly.\" Even without the cake, that day was great fun."
+      }
+     },
+     "notes": [
+      {
+       "id": "uta",
+       "title": {
+        "en": "買うた, 言うた: the old past tense"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Verbs ending in う (買う, 言う, 思う, 習う) make their past and て-form differently in Kansai. Tokyo says 買った, 言った; Kansai says **買うた** (kōta), **言うた** (yūta), 思うた (omōta, often shortened to 思た), with て-forms 買うて, 言うて. This is the older form of the language, kept in western Japan.\n\nNote the sounds: 買うた is read こうた (kōta) and 言うた ゆうた (yūta). Spelling usually keeps the kanji with う, as here."
+         },
+         "examples": [
+          {
+           "text": "この服、昨日買うてん。",
+           "reading": "kono fuku, kinō kōten.",
+           "translation": {
+            "en": "I bought these clothes yesterday. (standard: 買ったんだ)"
+           }
+          },
+          {
+           "text": "そう言うたやろ。",
+           "reading": "sō yūta yaro.",
+           "translation": {
+            "en": "I said so, didn't I? (standard: 言っただろう)"
+           }
+          },
+          {
+           "text": "先生に習うたとおりにした。",
+           "reading": "sensei ni narōta tōri ni shita.",
+           "translation": {
+            "en": "I did it the way the teacher taught me. (standard: 習ったとおり)"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "〜ている is 〜てる in casual Kansai, as in Tokyo; you also hear **〜とる**, which sounds rough in Osaka mouths (何しとんねん, \"what the hell are you doing\"). Kobe has its own soft **〜とう**: 何しとう？ (what are you doing?), 雨降っとう (it's raining). If you hear とう at the end of a sentence, you are probably talking to someone from Kobe or elsewhere in Hyōgo."
+         },
+         "examples": [
+          {
+           "text": "今、何してるん？",
+           "reading": "ima, nani shiterun?",
+           "translation": {
+            "en": "What are you doing now? (Osaka)"
+           }
+          },
+          {
+           "text": "今、何しとう？",
+           "reading": "ima, nani shitō?",
+           "translation": {
+            "en": "What are you doing now? (Kobe)"
+           }
+          },
+          {
+           "text": "外、雨降っとうで。",
+           "reading": "soto, ame futtō de.",
+           "translation": {
+            "en": "It's raining outside. (Kobe)"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is 買った in Kansai?"
+         },
+         "answer": {
+          "en": "買うた (kōta)"
+         },
+         "wrong": [
+          {
+           "en": "買いた"
+          },
+          {
+           "en": "買っちゃ"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "何しとう？ is typical of…"
+         },
+         "answer": {
+          "en": "Kobe"
+         },
+         "wrong": [
+          {
+           "en": "Kyoto"
+          },
+          {
+           "en": "Tokyo"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "toku",
+       "title": {
+        "en": "とく, てもた, とき"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Two auxiliary verbs shrink. 〜ておく (do in advance) becomes **〜とく**, as in casual Tokyo speech too. 〜てしまう (end up doing) becomes **〜てまう**, and its past **〜てもた** or **〜てもうた**: 食べてもた (I ate it all, oops). しまった (oh no!) is **しもた**, and \"I've done it now!\" is **やってもうた**.\n\nKansai speakers give soft orders and advice with **〜とき** (from ておき): 任しとき (leave it to me), やめとき (better not)."
+         },
+         "examples": [
+          {
+           "text": "ケーキ、全部食べてもた。",
+           "reading": "kēki, zenbu tabetemota.",
+           "translation": {
+            "en": "I ate the whole cake, oops. (standard: 食べてしまった)"
+           }
+          },
+          {
+           "text": "しもた、傘忘れた。",
+           "reading": "shimota, kasa wasureta.",
+           "translation": {
+            "en": "Oh no, I forgot my umbrella. (standard: しまった)"
+           }
+          },
+          {
+           "text": "やってもうた……。",
+           "reading": "yattemōta…",
+           "translation": {
+            "en": "I've done it now… (standard: やってしまった)"
+           }
+          },
+          {
+           "text": "それは任しとき。",
+           "reading": "sore wa makashitoki.",
+           "translation": {
+            "en": "Leave that to me. (standard: 任せておいて)"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "A request not to do something is **〜せんといて** (don't do that) or 〜んといて on a verb: 触らんといて (please don't touch). And **早よ** (quickly) is everywhere: 早よ来て (come quickly)."
+         },
+         "examples": [
+          {
+           "text": "そんなこと、せんといて。",
+           "reading": "sonna koto, sentoite.",
+           "translation": {
+            "en": "Please don't do that. (standard: しないで)"
+           }
+          },
+          {
+           "text": "ひとつも残ってへんやん。全部食べてもたん？",
+           "reading": "hitotsu mo nokottehen yan. zenbu tabetemotan?",
+           "translation": {
+            "en": "There's not one left. Did you eat them all?"
+           }
+          },
+          {
+           "text": "それ、捨てんといて。",
+           "reading": "sore, suten toite.",
+           "translation": {
+            "en": "Please don't throw that away. (standard: 捨てないで)"
+           }
+          },
+          {
+           "text": "早よ来て！",
+           "reading": "hayo kite!",
+           "translation": {
+            "en": "Come quickly! (standard: 早く来て)"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "食べてもた means…"
+         },
+         "answer": {
+          "en": "I (accidentally) ate it all (食べてしまった)"
+         },
+         "wrong": [
+          {
+           "en": "I'll eat it later"
+          },
+          {
+           "en": "I didn't eat"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "任しとき is…"
+         },
+         "answer": {
+          "en": "Leave it to me"
+         },
+         "wrong": [
+          {
+           "en": "Don't leave"
+          },
+          {
+           "en": "Wait a moment"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "早よ is the Kansai form of…"
+         },
+         "answer": {
+          "en": "早く (quickly)"
+         },
+         "wrong": [
+          {
+           "en": "おはよう"
+          },
+          {
+           "en": "もう"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "この服、",
+        "昨日",
+        "買うてん。"
+       ],
+       "reading": "kono fuku, kinō kōten.",
+       "translation": {
+        "en": "I bought these clothes yesterday."
+       }
+      },
+      {
+       "tiles": [
+        "そう",
+        "言うたやろ。"
+       ],
+       "reading": "sō yūta yaro.",
+       "translation": {
+        "en": "I said so, didn't I?"
+       }
+      },
+      {
+       "tiles": [
+        "ケーキ、",
+        "全部",
+        "食べてもた。"
+       ],
+       "reading": "kēki, zenbu tabetemota.",
+       "translation": {
+        "en": "I ate the whole cake, oops."
+       }
+      },
+      {
+       "tiles": [
+        "しもた、",
+        "傘",
+        "忘れた。"
+       ],
+       "reading": "shimota, kasa wasureta.",
+       "translation": {
+        "en": "Oh no, I forgot my umbrella."
+       }
+      },
+      {
+       "tiles": [
+        "それは",
+        "任しとき。"
+       ],
+       "reading": "sore wa makashitoki.",
+       "translation": {
+        "en": "Leave that to me."
+       }
+      },
+      {
+       "tiles": [
+        "それ、",
+        "触らんといて。"
+       ],
+       "reading": "sore, sawarantoite.",
+       "translation": {
+        "en": "Please don't touch that."
+       }
+      },
+      {
+       "tiles": [
+        "早よ",
+        "来て！"
+       ],
+       "reading": "hayo kite!",
+       "translation": {
+        "en": "Come quickly!"
+       }
+      }
+     ],
+     "words": [
+      "買う",
+      "言う",
+      "習う",
+      "服",
+      {
+       "word": "しもた",
+       "key": "j:2719110",
+       "meaning": {
+        "en": "oh no! (= しまった)"
+       }
+      },
+      {
+       "word": "やってもうた",
+       "key": "j:2718300",
+       "meaning": {
+        "en": "I've done it now (= やってしまった)"
+       }
+      },
+      {
+       "word": "任しとき",
+       "key": "j:2869399",
+       "meaning": {
+        "en": "leave it to me (= 任せておいて)"
+       }
+      },
+      {
+       "word": "せんといて",
+       "key": "j:2834341",
+       "meaning": {
+        "en": "please don't (= しないで)"
+       }
+      },
+      {
+       "word": "早よ",
+       "key": "j:2222810",
+       "meaning": {
+        "en": "quickly (= 早く)"
+       }
+      },
+      "全部",
+      "傘",
+      "忘れる",
+      "捨てる"
+     ]
+    },
+    {
+     "id": "ks-because",
+     "title": {
+      "en": "さかい, よって and joining sentences"
+     },
+     "text": {
+      "title": "おじいちゃんの話",
+      "body": "おじいちゃんは話が長いです。「昔な、この町は田んぼばっかりやってん。ほんで、夏は暑いよって、みんなで川で泳いだんや。ほんで……」と、「ほんで」が何回も続きます。\nわたしが「もう遅いさかい、寝なあかんで」とおじいちゃんのまねをすると、おじいちゃんは「せやな。ほな、続きはまた明日や」と笑いました。\n明日の話も、きっと長いです。知らんけど。",
+      "translation": {
+       "en": "Grandpa's stories\nMy grandpa's stories are long. \"In the old days, you see, this town was all rice fields. And so, because summer was hot, we all swam in the river. And so…\" – the \"and so\"s go on and on.\nWhen I copied him and said, \"It's late, so you have to go to bed,\" Grandpa laughed: \"True. Well then, the rest tomorrow.\"\nTomorrow's story will be long too, I'm sure. Don't quote me, though."
+      }
+     },
+     "notes": [
+      {
+       "id": "sakai",
+       "title": {
+        "en": "Because: さかい, よって, から"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "The Kansai word for から (because) is **さかい** (also さけ in some places), and older speakers in Kyoto and elsewhere also use **よって**: 雨やさかい、やめとこ (it's raining, so let's not). Today both sound old-fashioned; you hear them from grandparents, in period dramas and in comedy. Young people in Kansai mostly say **から**, like everyone else, with や in front (雨やから), or **し** for a softer reason: 雨やし、やめとこ.\n\n\"So, therefore\" at the start of a sentence is **せやから** or そやから (= だから). Like だから, it can also mean \"like I said\": せやから言うたやろ (I told you so)."
+         },
+         "examples": [
+          {
+           "text": "雨やさかい、今日はやめとこ。",
+           "reading": "ame ya sakai, kyō wa yametoko.",
+           "translation": {
+            "en": "It's raining, so let's not today. (older speech; standard: 雨だから)"
+           }
+          },
+          {
+           "text": "暑いよって、窓開けて。",
+           "reading": "atsui yotte, mado akete.",
+           "translation": {
+            "en": "It's hot, so open the window. (older speech)"
+           }
+          },
+          {
+           "text": "せやから言うたやろ。",
+           "reading": "seyakara yūta yaro.",
+           "translation": {
+            "en": "That's what I told you. (standard: だから言っただろう)"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "A few small words join sentences in conversation. **ほな** (or ほんなら) is \"well then\" (= じゃあ, それなら): ほな、また明日 (see you tomorrow, then). **ほんで** is \"and then, so\" (= それで), the word storytellers use again and again. **やったら** is \"if that's so\" (= だったら).\n\nAnd Kansai's famous closer: **知らんけど** (\"but I don't know\") after a statement, meaning \"don't quote me on that\". It has become popular across Japan. It is playful: don't use it at work or about serious things."
+         },
+         "examples": [
+          {
+           "text": "ほな、また明日。",
+           "reading": "hona, mata ashita.",
+           "translation": {
+            "en": "See you tomorrow, then. (standard: じゃあ、また明日)"
+           }
+          },
+          {
+           "text": "ほんなら、そうしよか。",
+           "reading": "honnara, sō shiyo ka.",
+           "translation": {
+            "en": "Well then, shall we do that? (standard: それなら)"
+           }
+          },
+          {
+           "text": "ほんで、どうなったん？",
+           "reading": "honde, dō nattan?",
+           "translation": {
+            "en": "And then what happened? (standard: それで、どうなったの？)"
+           }
+          },
+          {
+           "text": "暇やったら、手伝って。",
+           "reading": "hima yattara, tetsudatte.",
+           "translation": {
+            "en": "If you're free, give me a hand. (standard: 暇だったら)"
+           }
+          },
+          {
+           "text": "あの店、明日休みらしいで。知らんけど。",
+           "reading": "ano mise, ashita yasumi rashii de. shiran kedo.",
+           "translation": {
+            "en": "That shop's closed tomorrow, I hear. Don't quote me, though."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "さかい means…"
+         },
+         "answer": {
+          "en": "because (= から)"
+         },
+         "wrong": [
+          {
+           "en": "border"
+          },
+          {
+           "en": "but"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Who mostly says さかい today?"
+         },
+         "answer": {
+          "en": "older people"
+         },
+         "wrong": [
+          {
+           "en": "young people"
+          },
+          {
+           "en": "nobody at all"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "ほな、また明日 means…"
+         },
+         "answer": {
+          "en": "See you tomorrow, then"
+         },
+         "wrong": [
+          {
+           "en": "Not tomorrow"
+          },
+          {
+           "en": "Was it tomorrow?"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "知らんけど at the end means…"
+         },
+         "answer": {
+          "en": "don't quote me on that"
+         },
+         "wrong": [
+          {
+           "en": "I know for sure"
+          },
+          {
+           "en": "I'm angry"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "雨やさかい、",
+        "やめとこ。"
+       ],
+       "reading": "ame ya sakai, yametoko.",
+       "translation": {
+        "en": "It's raining, so let's not. (older speech)"
+       }
+      },
+      {
+       "tiles": [
+        "雨やから、",
+        "傘",
+        "持って行き。"
+       ],
+       "reading": "ame ya kara, kasa motte iki.",
+       "translation": {
+        "en": "It's raining, so take an umbrella."
+       }
+      },
+      {
+       "tiles": [
+        "せやから",
+        "言うたやろ。"
+       ],
+       "reading": "seyakara yūta yaro.",
+       "translation": {
+        "en": "I told you so."
+       }
+      },
+      {
+       "tiles": [
+        "ほな、",
+        "また",
+        "明日。"
+       ],
+       "reading": "hona, mata ashita.",
+       "translation": {
+        "en": "See you tomorrow, then."
+       }
+      },
+      {
+       "tiles": [
+        "ほんで、",
+        "どう",
+        "なったん？"
+       ],
+       "reading": "honde, dō nattan?",
+       "translation": {
+        "en": "And then what happened?"
+       }
+      },
+      {
+       "tiles": [
+        "暇やったら、",
+        "手伝って。"
+       ],
+       "reading": "hima yattara, tetsudatte.",
+       "translation": {
+        "en": "If you're free, give me a hand."
+       }
+      }
+     ],
+     "words": [
+      {
+       "word": "さかい",
+       "key": "j:2576150",
+       "meaning": {
+        "en": "because (old-fashioned; = から)"
+       }
+      },
+      {
+       "word": "よって",
+       "meaning": {
+        "en": "because, so (older speech)"
+       }
+      },
+      {
+       "word": "せやから",
+       "key": "j:2869380",
+       "meaning": {
+        "en": "so; like I said (= だから)"
+       }
+      },
+      {
+       "word": "ほな",
+       "key": "j:2113470",
+       "meaning": {
+        "en": "well then (= じゃあ)"
+       }
+      },
+      {
+       "word": "ほんなら",
+       "key": "j:2840961",
+       "meaning": {
+        "en": "then, if so (= それなら)"
+       }
+      },
+      {
+       "word": "ほんで",
+       "key": "j:2561160",
+       "meaning": {
+        "en": "and then (= それで)"
+       }
+      },
+      {
+       "word": "やったら",
+       "key": "j:2719550",
+       "meaning": {
+        "en": "if so (= だったら)"
+       }
+      },
+      {
+       "word": "知らんけど",
+       "key": "j:2856919",
+       "meaning": {
+        "en": "but don't quote me"
+       }
+      },
+      "暑い",
+      "窓",
+      "暇",
+      "手伝う"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ks-life",
+   "level": null,
+   "title": {
+    "en": "Kansai in everyday life"
+   },
+   "units": [
+    {
+     "id": "ks-words",
+     "title": {
+      "en": "Words you hear every day"
+     },
+     "text": {
+      "title": "「なおして」の意味",
+      "body": "ホームステイの初日、ホストマザーが「その皿、なおしといて」と言いました。わたしは皿を見ましたが、どこもこわれていません。「どこがこわれてるんですか」と聞くと、家族みんなが笑いました。\n関西では「なおす」は「片付ける」という意味でもあるそうです。\nそのあと、ホストファーザーが「えらいしんどかったやろ。飴ちゃん食べ」と言って、飴をようけくれました。けったいな一日でしたが、ことばをぎょうさん覚えました。",
+      "translation": {
+       "en": "What なおして means\nOn the first day of my homestay, my host mother said, \"Naoshitoite that plate.\" I looked at the plate, but nothing was broken. When I asked, \"Where is it broken?\", the whole family laughed.\nIn Kansai, なおす also means \"to put away\".\nAfterwards my host father said, \"That must have been really tiring. Have a sweet,\" and gave me lots of sweets. It was an odd day, but I learned loads of words."
+      }
+     },
+     "notes": [
+      {
+       "id": "everyday",
+       "title": {
+        "en": "Everyday Kansai words"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Some Kansai words have no look-alike in standard Japanese, and you simply learn them: **なんぼ** (how much, = いくら), **しんどい** (tiring, worn out, also unwell; = 疲れた, つらい), **ほかす** (throw away, = 捨てる), **ぎょうさん** and **ようけ** (lots, = たくさん), **けったい** (strange, = 変な; a little old-fashioned) and **おおきに** (thanks), which you already know.\n\nしんどい has spread across Japan and many Tokyo speakers use it too; ほかす still sounds clearly Kansai; なんぼ is western Japanese (and Hokkaidō)."
+         },
+         "examples": [
+          {
+           "text": "これ、なんぼ？",
+           "reading": "kore, nanbo?",
+           "translation": {
+            "en": "How much is this? (standard: いくら？)"
+           }
+          },
+          {
+           "text": "今日はしんどいわ。",
+           "reading": "kyō wa shindoi wa.",
+           "translation": {
+            "en": "I'm worn out today. (standard: 疲れた)"
+           }
+          },
+          {
+           "text": "このゴミ、ほかしといて。",
+           "reading": "kono gomi, hokashitoite.",
+           "translation": {
+            "en": "Throw this rubbish away for me. (standard: 捨てておいて)"
+           }
+          },
+          {
+           "text": "お菓子、ぎょうさんもろた。",
+           "reading": "okashi, gyōsan morota.",
+           "translation": {
+            "en": "I got loads of sweets. (standard: たくさんもらった)"
+           }
+          },
+          {
+           "text": "けったいな人やなあ。",
+           "reading": "kettai na hito ya nā.",
+           "translation": {
+            "en": "What an odd person. (standard: 変な人だね)"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Other words exist in standard Japanese but mean something else in Kansai — the classic trap. **なおす** means \"to put away\" as well as \"to repair\": この本、なおしといて is \"put this book away\", not \"fix it\". **かしこい** (clever) is also said of a child or a dog that behaves well: かしこいなあ (good boy!). **えらい** (great) often means \"awfully, very\": えらい混んでる (it's terribly crowded).\n\nFamily and food words: **おかん** and **おとん** (mum and dad, casual, said by adults too), **飴ちゃん** (sweets: many Osaka aunties carry them in their bags and hand them out), and **マクド** for McDonald's, which Tokyo calls マック."
+         },
+         "examples": [
+          {
+           "text": "この本、棚になおしといて。",
+           "reading": "kono hon, tana ni naoshitoite.",
+           "translation": {
+            "en": "Put this book back on the shelf."
+           }
+          },
+          {
+           "text": "ポチ、かしこいなあ。",
+           "reading": "Pochi, kashikoi nā.",
+           "translation": {
+            "en": "Good boy, Pochi! (said to a dog)"
+           }
+          },
+          {
+           "text": "電車、えらい混んでるわ。",
+           "reading": "densha, erai konderu wa.",
+           "translation": {
+            "en": "The train is terribly crowded."
+           }
+          },
+          {
+           "text": "おかん、今日の晩ご飯何？",
+           "reading": "okan, kyō no bangohan nani?",
+           "translation": {
+            "en": "Mum, what's for dinner tonight?"
+           }
+          },
+          {
+           "text": "飴ちゃん、いる？",
+           "reading": "amechan, iru?",
+           "translation": {
+            "en": "Want a sweet?"
+           }
+          },
+          {
+           "text": "マクド行こか。",
+           "reading": "Makudo iko ka.",
+           "translation": {
+            "en": "Shall we go to McDonald's?"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "この本、なおしといて means…"
+         },
+         "answer": {
+          "en": "Put this book away"
+         },
+         "wrong": [
+          {
+           "en": "Repair this book"
+          },
+          {
+           "en": "Read this book"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "なんぼ asks…"
+         },
+         "answer": {
+          "en": "how much"
+         },
+         "wrong": [
+          {
+           "en": "how many times"
+          },
+          {
+           "en": "why"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "A dog that behaves well is…"
+         },
+         "answer": {
+          "en": "かしこい"
+         },
+         "wrong": [
+          {
+           "en": "けったい"
+          },
+          {
+           "en": "しんどい"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What do people in Osaka call McDonald's?"
+         },
+         "answer": {
+          "en": "マクド"
+         },
+         "wrong": [
+          {
+           "en": "マック"
+          },
+          {
+           "en": "メック"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "これ、",
+        "なんぼ？"
+       ],
+       "reading": "kore, nanbo?",
+       "translation": {
+        "en": "How much is this?"
+       }
+      },
+      {
+       "tiles": [
+        "今日は",
+        "しんどい",
+        "わ。"
+       ],
+       "reading": "kyō wa shindoi wa.",
+       "translation": {
+        "en": "I'm worn out today."
+       }
+      },
+      {
+       "tiles": [
+        "この",
+        "ゴミ、",
+        "ほかしといて。"
+       ],
+       "reading": "kono gomi, hokashitoite.",
+       "translation": {
+        "en": "Throw this rubbish away for me."
+       }
+      },
+      {
+       "tiles": [
+        "本、",
+        "棚に",
+        "なおしといて。"
+       ],
+       "reading": "hon, tana ni naoshitoite.",
+       "translation": {
+        "en": "Put the book back on the shelf."
+       }
+      },
+      {
+       "tiles": [
+        "電車、",
+        "えらい",
+        "混んでるわ。"
+       ],
+       "reading": "densha, erai konderu wa.",
+       "translation": {
+        "en": "The train is terribly crowded."
+       }
+      },
+      {
+       "tiles": [
+        "飴ちゃん、",
+        "いる？"
+       ],
+       "reading": "amechan, iru?",
+       "translation": {
+        "en": "Want a sweet?"
+       }
+      },
+      {
+       "tiles": [
+        "おとん、",
+        "マクド",
+        "行こか。"
+       ],
+       "reading": "oton, Makudo iko ka.",
+       "translation": {
+        "en": "Dad, shall we go to McDonald's?"
+       }
+      }
+     ],
+     "words": [
+      {
+       "word": "なんぼ",
+       "key": "j:2086540",
+       "meaning": {
+        "en": "how much (= いくら)"
+       }
+      },
+      {
+       "word": "しんどい",
+       "key": "j:1005800",
+       "meaning": {
+        "en": "tiring; worn out, unwell (= 疲れた, つらい)"
+       }
+      },
+      {
+       "word": "ほかす",
+       "key": "j:2034570",
+       "meaning": {
+        "en": "to throw away (= 捨てる)"
+       }
+      },
+      {
+       "word": "ぎょうさん",
+       "key": "j:1238920",
+       "meaning": {
+        "en": "lots (= たくさん)"
+       }
+      },
+      {
+       "word": "ようけ",
+       "key": "j:2827766",
+       "meaning": {
+        "en": "lots (= たくさん)"
+       }
+      },
+      {
+       "word": "けったい",
+       "key": "j:2063370",
+       "meaning": {
+        "en": "strange (= 変な)"
+       }
+      },
+      {
+       "word": "なおす",
+       "key": "j:1599390",
+       "meaning": {
+        "en": "to put away (Kansai); to repair"
+       }
+      },
+      {
+       "word": "かしこい",
+       "key": "j:1260260",
+       "meaning": {
+        "en": "well-behaved (Kansai); clever"
+       }
+      },
+      {
+       "word": "えらい",
+       "key": "j:1155780",
+       "meaning": {
+        "en": "awfully, very; great"
+       }
+      },
+      {
+       "word": "おかん",
+       "key": "j:2845173",
+       "meaning": {
+        "en": "mum (= お母さん)"
+       }
+      },
+      {
+       "word": "おとん",
+       "key": "j:2845171",
+       "meaning": {
+        "en": "dad (= お父さん)"
+       }
+      },
+      {
+       "word": "飴ちゃん",
+       "key": "j:2854358",
+       "meaning": {
+        "en": "a sweet, candy (= 飴)"
+       }
+      },
+      {
+       "word": "マクド",
+       "key": "j:2847904",
+       "meaning": {
+        "en": "McDonald's (= マック)"
+       }
+      },
+      "ゴミ",
+      "棚"
+     ]
+    },
+    {
+     "id": "ks-shop",
+     "title": {
+      "en": "At the shop and the market"
+     },
+     "text": {
+      "title": "商店街の八百屋で",
+      "body": "店の人：いらっしゃい！今日はトマトが安いでっせ。\nわたし：これ、なんぼですか。\n店の人：三つで三百円や。\nわたし：うーん、ちょっとまけてえな。\n店の人：上手やなあ、お姉ちゃん。ほな、二百五十円でええわ。おまけにきゅうりも一本入れとくで。\nわたし：ほんまに？おおきに！\n店の人：はい、お釣り五十円。毎度おおきに！また来てな。",
+      "translation": {
+       "en": "At the greengrocer's in the shopping street\nShopkeeper: Welcome! Tomatoes are cheap today, I tell you.\nMe: How much are these?\nShopkeeper: Three for 300 yen.\nMe: Hmm, knock a bit off, will you?\nShopkeeper: You're good at this! All right, 250 yen will do. I'll throw in a cucumber too.\nMe: Really? Thanks!\nShopkeeper: Here's your fifty yen change. Thanks as always! Come again."
+      }
+     },
+     "notes": [
+      {
+       "id": "shop",
+       "title": {
+        "en": "Shopping, the Osaka way"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Osaka has long been a city of merchants, and shop talk is where Kansai-ben is at its liveliest. At a market or a small shop you may hear: **毎度おおきに** (thanks as always; a shopkeeper's greeting, also to first-time customers), **〜まっせ** and **〜でっせ** (old merchant endings, = ますよ, ですよ: 安うしときまっせ, \"I'll make it cheap for you\") and, between shopkeepers, the famous **儲かりまっか** (\"making money?\") answered with **ぼちぼちでんな** (\"so-so\"). Today the last pair is mostly a joke or a cliché, but everyone knows it.\n\nNote 安う (yasū) for 安く: adjectives before a verb take this old form in Kansai too: 高う (takō), 早う (hayō)."
+         },
+         "examples": [
+          {
+           "text": "毎度おおきに！",
+           "reading": "maido ōkini!",
+           "translation": {
+            "en": "Thanks as always! (a shopkeeper)"
+           }
+          },
+          {
+           "text": "安うしときまっせ。",
+           "reading": "yasū shitokimasse.",
+           "translation": {
+            "en": "I'll make it cheap for you. (standard: 安くしておきますよ)"
+           }
+          },
+          {
+           "text": "儲かりまっか。",
+           "reading": "mōkarimakka.",
+           "translation": {
+            "en": "Making money? (a joke greeting)"
+           }
+          },
+          {
+           "text": "ぼちぼちでんな。",
+           "reading": "bochibochi denna.",
+           "translation": {
+            "en": "So-so. (the answer; standard: まあまあですね)"
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Asking for a discount is **まけて** (from まける, \"to give a discount\"): ちょっとまけてえな (knock a bit off, will you?; 〜てえな softens a request, like 〜てよ). In department stores and chains prices are fixed, as everywhere in Japan; at a market or an electronics shop, a friendly question is fine. A small extra thrown in is **おまけ**.\n\nTwo Kansai food words for the café: **冷コー** (iced coffee; older speech) and **豚まん** (a steamed pork bun, which Tokyo calls 肉まん)."
+         },
+         "examples": [
+          {
+           "text": "これ、なんぼにしてくれる？",
+           "reading": "kore, nanbo ni shite kureru?",
+           "translation": {
+            "en": "What price will you do this for?"
+           }
+          },
+          {
+           "text": "ちょっとまけてえな。",
+           "reading": "chotto maketē na.",
+           "translation": {
+            "en": "Knock a bit off, will you? (standard: 少し安くしてよ)"
+           }
+          },
+          {
+           "text": "おまけに一個入れとくわ。",
+           "reading": "omake ni ikko iretoku wa.",
+           "translation": {
+            "en": "I'll throw one in for free."
+           }
+          },
+          {
+           "text": "豚まん二つと冷コーください。",
+           "reading": "butaman futatsu to reikō kudasai.",
+           "translation": {
+            "en": "Two pork buns and an iced coffee, please."
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "儲かりまっか is answered with…"
+         },
+         "answer": {
+          "en": "ぼちぼちでんな"
+         },
+         "wrong": [
+          {
+           "en": "おおきに"
+          },
+          {
+           "en": "なんでやねん"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "まけて asks for…"
+         },
+         "answer": {
+          "en": "a discount"
+         },
+         "wrong": [
+          {
+           "en": "a bag"
+          },
+          {
+           "en": "the change"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "What does Tokyo call 豚まん?"
+         },
+         "answer": {
+          "en": "肉まん"
+         },
+         "wrong": [
+          {
+           "en": "あんまん"
+          },
+          {
+           "en": "餃子"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "毎度",
+        "おおきに！"
+       ],
+       "reading": "maido ōkini!",
+       "translation": {
+        "en": "Thanks as always!"
+       }
+      },
+      {
+       "tiles": [
+        "安う",
+        "しときまっせ。"
+       ],
+       "reading": "yasū shitokimasse.",
+       "translation": {
+        "en": "I'll make it cheap for you."
+       }
+      },
+      {
+       "tiles": [
+        "毎度、",
+        "儲かりまっか。"
+       ],
+       "reading": "maido, mōkarimakka.",
+       "translation": {
+        "en": "Hello again, making money?"
+       }
+      },
+      {
+       "tiles": [
+        "ぼちぼち",
+        "でんな。"
+       ],
+       "reading": "bochibochi denna.",
+       "translation": {
+        "en": "So-so."
+       }
+      },
+      {
+       "tiles": [
+        "ちょっと",
+        "まけてえな。"
+       ],
+       "reading": "chotto maketē na.",
+       "translation": {
+        "en": "Knock a bit off, will you?"
+       }
+      },
+      {
+       "tiles": [
+        "豚まん",
+        "二つ",
+        "ください。"
+       ],
+       "reading": "butaman futatsu kudasai.",
+       "translation": {
+        "en": "Two pork buns, please."
+       }
+      },
+      {
+       "tiles": [
+        "袋は",
+        "要りません。"
+       ],
+       "reading": "fukuro wa irimasen.",
+       "translation": {
+        "en": "I don't need a bag."
+       }
+      }
+     ],
+     "words": [
+      {
+       "word": "毎度",
+       "meaning": {
+        "en": "every time; thanks as always"
+       }
+      },
+      {
+       "word": "儲かりまっか",
+       "key": "j:2222850",
+       "meaning": {
+        "en": "making money? (a greeting)"
+       }
+      },
+      {
+       "word": "ぼちぼち",
+       "key": "j:1011800",
+       "meaning": {
+        "en": "so-so (= まあまあ)"
+       }
+      },
+      {
+       "word": "でっせ",
+       "key": "j:2831493",
+       "meaning": {
+        "en": "it is, I tell you (old merchant speech, = ですよ)"
+       }
+      },
+      {
+       "word": "まける",
+       "key": "j:1497980",
+       "meaning": {
+        "en": "to give a discount"
+       }
+      },
+      "おまけ",
+      {
+       "word": "豚まん",
+       "key": "j:2004130",
+       "meaning": {
+        "en": "steamed pork bun (= 肉まん)"
+       }
+      },
+      {
+       "word": "冷コー",
+       "key": "j:2220690",
+       "meaning": {
+        "en": "iced coffee (older speech)"
+       }
+      },
+      "商店街",
+      "八百屋",
+      "お釣り",
+      "袋",
+      "安い"
+     ]
+    },
+    {
+     "id": "ks-friends",
+     "title": {
+      "en": "With friends: boke and tsukkomi"
+     },
+     "text": {
+      "title": "友達とのボケとツッコミ",
+      "body": "大樹：なあ、聞いて。おれ、昨日、宝くじ当たってん。\nさくら：うそやん！なんぼ？\n大樹：一億円。\nさくら：ほんまに？ほな、今日のお昼はおごってな。\n大樹：ええで。百円までな。\nさくら：なんでやねん！一億円どこ行ったん？\n大樹：ちゃうちゃう、当たったのは三百円やねん。\nさくら：アホやなあ。せやけど、ちょっとおもろかったわ。",
+      "translation": {
+       "en": "Boke and tsukkomi between friends\nDaiki: Hey, listen. I won the lottery yesterday.\nSakura: No way! How much?\nDaiki: A hundred million yen.\nSakura: Really? Then lunch is on you today.\nDaiki: Sure. Up to a hundred yen.\nSakura: Oh come on! Where did the hundred million go?\nDaiki: No no, what I won was three hundred yen.\nSakura: You silly thing. That was a bit funny, though."
+      }
+     },
+     "notes": [
+      {
+       "id": "tsukkomi",
+       "title": {
+        "en": "Boke and tsukkomi"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Manzai comedy has two roles: the **ボケ** (boke), who says something silly, and the **ツッコミ** (tsukkomi), who corrects them, often with a slap on the head or a tap on the chest. In Kansai this is not only on stage: friends play it in everyday talk, and a silly remark that nobody answers feels awkward. The most famous tsukkomi line is **なんでやねん** (\"why on earth?!\", \"what are you on about?\").\n\nOther quick answers: **ちゃうちゃう** (no no, that's wrong), **うそやん** (no way, you're joking), **せやな** (yeah, that's right), **ほんまかいな** (really now?)."
+         },
+         "examples": [
+          {
+           "text": "おれ、昨日、月に行ってん。",
+           "reading": "ore, kinō, tsuki ni itten.",
+           "translation": {
+            "en": "I went to the moon yesterday."
+           }
+          },
+          {
+           "text": "なんでやねん！",
+           "reading": "nande ya nen!",
+           "translation": {
+            "en": "Oh come on! (standard: なんでだよ！ / そんなわけないだろ！)"
+           }
+          },
+          {
+           "text": "宝くじ当たってん。",
+           "reading": "takarakuji atatten.",
+           "translation": {
+            "en": "I won the lottery."
+           }
+          },
+          {
+           "text": "うそやん！",
+           "reading": "uso yan!",
+           "translation": {
+            "en": "No way! (standard: うそでしょう！)"
+           }
+          },
+          {
+           "text": "ちゃうちゃう、そうやない。",
+           "reading": "chau chau, sō ya nai.",
+           "translation": {
+            "en": "No no, that's not it."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Two words that sound rude to outsiders: **アホ** (fool) is the Kansai word for teasing between friends, and it is milder there than バカ; to many Kansai ears バカ sounds cold, while in Tokyo it is the other way round. Both are still insults: use them only with close friends, never with strangers or at work.\n\n**おもんない** (boring, not funny, = 面白くない) is the worst thing a Kansai friend can say about your joke."
+         },
+         "examples": [
+          {
+           "text": "アホやなあ。",
+           "reading": "aho ya nā.",
+           "translation": {
+            "en": "You silly thing. (teasing a friend)"
+           }
+          },
+          {
+           "text": "その話、おもんないわ。",
+           "reading": "sono hanashi, omonnai wa.",
+           "translation": {
+            "en": "That story's not funny. (standard: 面白くない)"
+           }
+          },
+          {
+           "text": "どないしたん？元気ないやん。",
+           "reading": "donai shitan? genki nai yan.",
+           "translation": {
+            "en": "What's up? You don't look yourself. (standard: どうしたの？)"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "Who says なんでやねん in manzai?"
+         },
+         "answer": {
+          "en": "the tsukkomi"
+         },
+         "wrong": [
+          {
+           "en": "the boke"
+          },
+          {
+           "en": "the audience"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "うそやん means…"
+         },
+         "answer": {
+          "en": "No way! / You're joking!"
+         },
+         "wrong": [
+          {
+           "en": "That's a lie, I'm angry"
+          },
+          {
+           "en": "I lied"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Where is it fine to call someone アホ?"
+         },
+         "answer": {
+          "en": "Only with close friends"
+         },
+         "wrong": [
+          {
+           "en": "At work"
+          },
+          {
+           "en": "With a shopkeeper you just met"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "なんで",
+        "やねん！"
+       ],
+       "reading": "nande ya nen!",
+       "translation": {
+        "en": "Oh come on!"
+       }
+      },
+      {
+       "tiles": [
+        "うそやん！",
+        "ほんまに？"
+       ],
+       "reading": "uso yan! honma ni?",
+       "translation": {
+        "en": "No way! Really?"
+       }
+      },
+      {
+       "tiles": [
+        "ちゃうちゃう、",
+        "そうやない。"
+       ],
+       "reading": "chau chau, sō ya nai.",
+       "translation": {
+        "en": "No no, that's not it."
+       }
+      },
+      {
+       "tiles": [
+        "その話、",
+        "おもんない",
+        "わ。"
+       ],
+       "reading": "sono hanashi, omonnai wa.",
+       "translation": {
+        "en": "That story's not funny."
+       }
+      },
+      {
+       "tiles": [
+        "どないしたん？",
+        "元気",
+        "ないやん。"
+       ],
+       "reading": "donai shitan? genki nai yan.",
+       "translation": {
+        "en": "What's up? You don't look yourself."
+       }
+      },
+      {
+       "tiles": [
+        "せやな、",
+        "冗談",
+        "やんな。"
+       ],
+       "reading": "seya na, jōdan yan na.",
+       "translation": {
+        "en": "Right, you're joking, aren't you?"
+       }
+      }
+     ],
+     "words": [
+      {
+       "word": "ボケ",
+       "meaning": {
+        "en": "boke, the comic fool (rude if said to someone)"
+       }
+      },
+      {
+       "word": "ツッコミ",
+       "key": "j:1456930",
+       "meaning": {
+        "en": "tsukkomi, the straight man"
+       }
+      },
+      {
+       "word": "なんでやねん",
+       "key": "j:2730240",
+       "meaning": {
+        "en": "oh come on! (= なんでだよ)"
+       }
+      },
+      {
+       "word": "ちゃうちゃう",
+       "key": "j:2113530",
+       "meaning": {
+        "en": "no, no (= 違う違う)"
+       }
+      },
+      {
+       "word": "うそやん",
+       "key": "j:2113500",
+       "meaning": {
+        "en": "no way! (= うそでしょう)"
+       }
+      },
+      {
+       "word": "せやな",
+       "key": "j:2842068",
+       "meaning": {
+        "en": "yeah, that's right (= そうだね)"
+       }
+      },
+      {
+       "word": "アホ",
+       "key": "j:1586600",
+       "meaning": {
+        "en": "fool (an insult; teasing only between close friends)"
+       }
+      },
+      {
+       "word": "おもんない",
+       "key": "j:2845366",
+       "meaning": {
+        "en": "boring, not funny (= 面白くない)"
+       }
+      },
+      {
+       "word": "どないしたん",
+       "key": "j:2113510",
+       "meaning": {
+        "en": "what's up? (= どうしたの)"
+       }
+      },
+      "冗談",
+      "宝くじ",
+      "月",
+      "友達"
+     ]
+    },
+    {
+     "id": "ks-kyoto",
+     "title": {
+      "en": "Kyoto speech"
+     },
+     "text": {
+      "title": "京都の旅館で",
+      "body": "京都の古い旅館に泊まりました。入り口で、着物の女の人が「おこしやす」と迎えてくれました。部屋に入ると、「お茶、どうぞ。今日はええお天気どしたなあ」。言葉がやわらかくて、はんなりしています。\n夜、わたしは冗談で「ぶぶ漬けが出たら帰らないといけませんか」と聞きました。女の人は笑って「そんなこと、よう言いまへん。いけずなお客さんどすなあ」と言いました。\n次の朝、「おおきに。またおこしやす」と見送ってもらいました。",
+      "translation": {
+       "en": "At a Kyoto inn\nI stayed at an old inn in Kyoto. At the entrance, a woman in a kimono welcomed me with \"Okoshiyasu.\" In the room: \"Here's some tea. It was lovely weather today, wasn't it?\" Her words were soft and elegant.\nIn the evening I joked, \"If you serve bubuzuke, do I have to go home?\" She laughed: \"We could never say such a thing. What a teasing guest you are.\"\nThe next morning she saw me off: \"Thank you. Do come again.\""
+      }
+     },
+     "notes": [
+      {
+       "id": "kyoto",
+       "title": {
+        "en": "Soft and roundabout"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Kyoto speech (京言葉, kyōkotoba) is the softest Kansai variety, long the speech of the old capital and its court. Its best-known words greet visitors: **おいでやす** and the more polite **おこしやす** (welcome), heard at old shops and inns. Kyoto ends polite sentences with **どす** for です (ええ天気どすなあ) and **〜どすえ** for a gentle stress, and makes adjectives polite with **おす**: よろしおす (that's fine), おいしおす (it's delicious). The past of どす is どした (= でした); don't confuse it with どしたん？ (= どうしたの？). Today どす lives mostly in older people's speech, the tourist trade and the speech of maiko and geiko (舞妓, 芸妓), which is a polished variety of its own (花街言葉) that most maiko, coming from all over Japan, learn. Younger Kyoto people say や like the rest of Kansai, though with Kyoto's ひん (見いひん, しいひん, きいひん).\n\n**はんなり** describes the Kyoto ideal: elegant, bright yet gentle, like a kimono in soft colours."
+         },
+         "examples": [
+          {
+           "text": "おいでやす。",
+           "reading": "oideyasu.",
+           "translation": {
+            "en": "Welcome. (a Kyoto shop)"
+           }
+          },
+          {
+           "text": "おこしやす。",
+           "reading": "okoshiyasu.",
+           "translation": {
+            "en": "Welcome. (a Kyoto inn, more polite)"
+           }
+          },
+          {
+           "text": "舞妓さんは、今も「どす」を使います。",
+           "reading": "maiko-san wa, ima mo \"dosu\" o tsukaimasu.",
+           "translation": {
+            "en": "Maiko still use dosu today."
+           }
+          },
+          {
+           "text": "ええお天気どすなあ。",
+           "reading": "ē otenki dosu nā.",
+           "translation": {
+            "en": "Lovely weather, isn't it? (standard: いい天気ですね)"
+           }
+          },
+          {
+           "text": "それでよろしおす。",
+           "reading": "sore de yoroshiosu.",
+           "translation": {
+            "en": "That will be fine. (standard: それでいいです)"
+           }
+          },
+          {
+           "text": "はんなりしたお着物どすなあ。",
+           "reading": "hannari shita okimono dosu nā.",
+           "translation": {
+            "en": "What an elegant kimono."
+           }
+          },
+          {
+           "text": "これ、うちの店のお菓子どすえ。",
+           "reading": "kore, uchi no mise no okashi dosu e.",
+           "translation": {
+            "en": "This is our shop's sweet, you know."
+           }
+          }
+         ]
+        },
+        {
+         "body": {
+          "en": "Kyoto is famous for saying things indirectly, and there are many jokes about it. The best known: if a Kyoto host offers you **ぶぶ漬け** (rice with tea poured over it, お茶漬け), it really means \"please go home\". Most Kyoto people say they have never heard it used that way; take it as a joke about politeness, not as a rule. The word **いけず** (unkind, teasing in a sly way) is everyday Kansai, Osaka too, and Kyoto people use it with a smile.\n\nThe welcomes and **お気張りやす** (do your best, said to someone going off to work or a task) share Kyoto's polite ending **〜やす** (= お〜なさい): おいでやす, おこしやす, おあがりやす (please come in; please eat). **おおきに** (thanks) is heard in Kyoto as in Osaka, mostly from older people and shops. **おまっとうさん** (sorry to keep you waiting) you may hear from older shop staff."
+         },
+         "examples": [
+          {
+           "text": "ぶぶ漬けでもどうどす？",
+           "reading": "bubuzuke demo dō dosu?",
+           "translation": {
+            "en": "How about some rice and tea? (the famous joke line)"
+           }
+          },
+          {
+           "text": "いけずやなあ。",
+           "reading": "ikezu ya nā.",
+           "translation": {
+            "en": "You're mean! (teasing)"
+           }
+          },
+          {
+           "text": "お気張りやす。",
+           "reading": "okibariyasu.",
+           "translation": {
+            "en": "Do your best. (Kyoto)"
+           }
+          },
+          {
+           "text": "おまっとうさんどした。",
+           "reading": "omattōsan doshita.",
+           "translation": {
+            "en": "Sorry to keep you waiting. (older Kyoto speech)"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "What is どす in standard Japanese?"
+         },
+         "answer": {
+          "en": "です"
+         },
+         "wrong": [
+          {
+           "en": "だろう"
+          },
+          {
+           "en": "ない"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Who mostly uses どす today?"
+         },
+         "answer": {
+          "en": "maiko, geiko and older people"
+         },
+         "wrong": [
+          {
+           "en": "Osaka comedians"
+          },
+          {
+           "en": "children at school"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "The ぶぶ漬け story is best taken as…"
+         },
+         "answer": {
+          "en": "a joke about Kyoto politeness"
+         },
+         "wrong": [
+          {
+           "en": "a rule every visitor must know"
+          },
+          {
+           "en": "a recipe"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "はんなり means…"
+         },
+         "answer": {
+          "en": "elegant, softly bright"
+         },
+         "wrong": [
+          {
+           "en": "noisy"
+          },
+          {
+           "en": "cheap"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "build": [
+      {
+       "tiles": [
+        "おこしやす。",
+        "どうぞ。"
+       ],
+       "reading": "okoshiyasu. dōzo.",
+       "translation": {
+        "en": "Welcome. Please come in."
+       }
+      },
+      {
+       "tiles": [
+        "ええ",
+        "お天気",
+        "どすなあ。"
+       ],
+       "reading": "ē otenki dosu nā.",
+       "translation": {
+        "en": "Lovely weather, isn't it?"
+       }
+      },
+      {
+       "tiles": [
+        "それで",
+        "よろしおす。"
+       ],
+       "reading": "sore de yoroshiosu.",
+       "translation": {
+        "en": "That will be fine."
+       }
+      },
+      {
+       "tiles": [
+        "はんなりした",
+        "お着物",
+        "どすなあ。"
+       ],
+       "reading": "hannari shita okimono dosu nā.",
+       "translation": {
+        "en": "What an elegant kimono."
+       }
+      },
+      {
+       "tiles": [
+        "ぶぶ漬けでも",
+        "どうどす？"
+       ],
+       "reading": "bubuzuke demo dō dosu?",
+       "translation": {
+        "en": "How about some rice and tea?"
+       }
+      },
+      {
+       "tiles": [
+        "京都の人は",
+        "遠回しに",
+        "言います。"
+       ],
+       "reading": "Kyōto no hito wa tōmawashi ni iimasu.",
+       "translation": {
+        "en": "People in Kyoto say things indirectly."
+       }
+      }
+     ],
+     "words": [
+      {
+       "word": "おいでやす",
+       "key": "j:1001190",
+       "meaning": {
+        "en": "welcome (Kyoto)"
+       }
+      },
+      {
+       "word": "おこしやす",
+       "key": "j:1001240",
+       "meaning": {
+        "en": "welcome (Kyoto, polite)"
+       }
+      },
+      {
+       "word": "どすえ",
+       "key": "j:2845575",
+       "meaning": {
+        "en": "it is, you know (Kyoto, = ですよ)"
+       }
+      },
+      {
+       "word": "宜しおす|よろしおす",
+       "key": "j:2871672",
+       "meaning": {
+        "en": "that's fine (Kyoto, = よろしい)"
+       }
+      },
+      {
+       "word": "はんなり",
+       "key": "j:2569720",
+       "meaning": {
+        "en": "elegant, softly bright"
+       }
+      },
+      {
+       "word": "ぶぶ漬け",
+       "key": "j:2847759",
+       "meaning": {
+        "en": "rice with tea (Kyoto, = お茶漬け)"
+       }
+      },
+      {
+       "word": "いけず",
+       "key": "j:2064110",
+       "meaning": {
+        "en": "unkind, slyly teasing"
+       }
+      },
+      {
+       "word": "お気張りやす",
+       "key": "j:2871426",
+       "meaning": {
+        "en": "do your best (Kyoto)"
+       }
+      },
+      "舞妓",
+      "着物",
+      "遠回し"
+     ]
+    }
+   ]
+  }
+ ]
+}

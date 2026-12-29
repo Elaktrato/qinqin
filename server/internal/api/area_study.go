@@ -184,6 +184,11 @@ func (s *studyAPI) routes() []route {
 		{"GET /api/library/sources/{source}/browse", s.handleBrowseSource, accUser, nil, noTok, ownServer},
 		{"POST /api/library/sources/{source}/import", s.handleImportSource, accUser, nil, noTok, ownWorkspace},
 		{"GET /api/library/graded", s.handleGradedCatalogue, accUser, nil, noTok, ownServer},
+		// The audiobooks shelf (docs/contracts/audiobooks/README.md): LibriVox books, their word timings and their
+		// recordings, fetched from archive.org once and served from the cache.
+		{"GET /api/library/audiobooks", s.handleAudiobooks, accUser, nil, noTok, ownServer},
+		{"GET /api/library/audiobooks/{id}/timing", s.handleAudiobookTiming, accUser, nil, noTok, ownServer},
+		{"GET /api/library/audiobooks/{id}/chapters/{n}/audio", s.handleAudiobookAudio, accUser, nil, noTok, ownServer},
 		// News and feeds (docs/contracts/library/feeds.json): suggested feeds, a feed read when
 		// opened, and one of its items read into the library.
 		{"GET /api/library/feeds/suggested", s.handleSuggestedFeeds, accUser, nil, noTok, ownServer},

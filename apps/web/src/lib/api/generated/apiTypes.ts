@@ -246,6 +246,7 @@ export interface ApiAnswers {
 	'PUT /api/admin/defaults': DefaultsOut;
 	'POST /api/admin/defaults/apply': ExistingResult;
 	'POST /api/admin/dictionaries': DictionaryBody;
+	'PUT /api/admin/dictionaries/default-order': DictionaryBody[];
 	'GET /api/admin/dictionaries/scoped': {
 		dictionaries: AdminScoped[];
 	};
@@ -277,6 +278,7 @@ export interface ApiAnswers {
 		report: DoctorReport;
 		repairing: string[];
 		pending: string[];
+		slowCheckedAt: string;
 	};
 	'POST /api/admin/health/repair': {
 		repair: string;
@@ -929,7 +931,6 @@ export interface ApiAnswers {
 	'PUT /api/friends/{userId}/mute': void;
 	'POST /api/friends/{userId}/nudges': void;
 	'GET /api/glyph-form-packs': GlyphFormPackBody[];
-	'GET /api/grammar': PackInfo[];
 	'GET /api/grammar/{pack}/{lesson}': LessonResponse;
 	'GET /api/groups': {
 		groups: GroupsView[];
@@ -1154,6 +1155,10 @@ export interface ApiAnswers {
 	'GET /api/legal/{kind}': BrandingPage;
 	'GET /api/lemma-forms/others': LemmaFormOthersBody;
 	'GET /api/lemma-packs': LemmaPackBody[];
+	'GET /api/library/audiobooks': {
+		books: Audiobook[];
+	};
+	'GET /api/library/audiobooks/{id}/timing': AudiobookTiming;
 	'GET /api/library/books': Book[];
 	'DELETE /api/library/books/{id}': void;
 	'GET /api/library/books/{id}': Book;
@@ -1534,6 +1539,10 @@ export interface ApiBodies {
 	'POST /api/admin/defaults/apply': {
 		fields: string[];
 		preview: boolean;
+	};
+	'PUT /api/admin/dictionaries/default-order': {
+		language: string;
+		order: number[];
 	};
 	'DELETE /api/admin/dictionaries/{id}': AdminProof;
 	'POST /api/admin/groups': {
@@ -2277,7 +2286,9 @@ export type ApiOtherRoutes =
 	| 'GET /api/courses/{id}'
 	| 'GET /api/dictionaries/{id}/media'
 	| 'GET /api/export/cards/{ticket}'
+	| 'GET /api/grammar'
 	| 'GET /api/journal/photos/{id}'
+	| 'GET /api/library/audiobooks/{id}/chapters/{n}/audio'
 	| 'GET /api/offline/dictionaries/{id}/{revision}/{chunk}'
 	| 'GET /api/offline/strokes/{lang}/{revision}/{chunk}'
 	| 'GET /api/packages/{id}/{revision}'
@@ -2646,6 +2657,35 @@ export interface Attempt {
 	finishedAt: string | null;
 	resultVersion?: string;
 	maintenance: string;
+}
+
+export interface Audiobook {
+	id: string;
+	language: string;
+	level: string;
+	title: string;
+	author: string;
+	readers: string[];
+	durationMs: number;
+	chapters: AudiobookChapter[];
+	librivoxUrl: string;
+	gutenbergUrl: string;
+}
+
+export interface AudiobookChapter {
+	title: string;
+	readers: string[];
+	durationMs: number;
+}
+
+export interface AudiobookChapterTiming {
+	durationMs: number;
+	words: [number, number, number, number, number][];
+}
+
+export interface AudiobookTiming {
+	id: string;
+	chapters: AudiobookChapterTiming[];
 }
 
 export interface AuditEntry {
@@ -3545,6 +3585,7 @@ export interface DictionaryBody {
 	scope: string;
 	groupId?: number;
 	groupName?: string;
+	defaultRank?: number;
 }
 
 export interface DictionaryCheck {

@@ -95,6 +95,10 @@ An entry is one dictionary headword, either a **word** or a **character** (kanji
   call)", "eat out"), and last one that holds it only inside a longer word ("heat"): searching `hello` in Spanish
   finds hola first, and `eat` in Korean finds 먹다, then 외식하다 (eat out), then 가열하다 (heat), on the device too
   (the device finds no meaning inside a longer word).
+- **The server's default dictionary order**: a server admin can set, per study language, which server dictionary
+  answers first (Server admin → Packs → Default dictionary order). Everyone without an order of their own sees it;
+  dictionaries it leaves out follow, those in your interface language first. **Use the default order** in Settings →
+  Dictionaries and packs drops your own order and goes back to it.
 - **Your dictionary order wins everywhere** (#503). The order you set in Settings → Dictionaries and packs decides
   which dictionary answers first in the Reader's lookup, the browser add-on, on the word page and on every card face.
   The lookup shows your first dictionary's meanings (at most three) and the others, in your order, after **Show n more
@@ -117,7 +121,7 @@ An entry is one dictionary headword, either a **word** or a **character** (kanji
 - **Chinese**: one entry per simplified written form; traditional forms are forms of the same entry, so searching 學習 finds 学习. A written form with several readings (行 xíng, háng) is one entry with all readings.
 - **Japanese**: one entry per JMdict word, with all forms and readings and part-of-speech tags per sense. Homographs are separate entries.
 - **Japanese inflected forms**: looking up an inflected or contracted form finds the dictionary form and shows the inflection chain: 食べちゃった, 飲んでしまいました and 開けておいてください find 食べる, 飲む and 開ける. A word normally written in kanji is ranked below a common kana word when only its kana reading matched (しよう finds する before 使用), and a dictionary phrase that is just a verb's inflection (すれば) comes after the verb.
-- **Japanese headwords**: a word whose main meaning the dictionary marks as usually written in kana is shown in kana (こと, する, これ, わかる) in search results, on the entry page, in decks, on cards and in the Reader popup; its other spellings are listed on the entry page ("Also written: 事"), and searching for a kanji spelling shows that spelling. A spelling the dictionary keeps only for searching is never shown as the headword (の, not 乃). A card added before this rule keeps the form it was added with in the card browser until you add it again.
+- **Japanese headwords**: a word whose main meaning the dictionary marks as usually written in kana is shown in kana (こと, する, これ, わかる) in search results, on the entry page, in decks, on cards and in the Reader popup; its other spellings are listed on the entry page ("Also written: 事"), and searching for a kanji spelling shows that spelling. A meaning the dictionary marks as a dialect carries its label on the entry page and in the Reader popup: **Kansai dialect** (ほんま, あかん, なおす "to put away"), **Kyoto dialect**, **Osaka dialect**, **Tōhoku dialect** and the other regions JMdict names; a JMdict imported before this label existed shows none until it is imported again (Server admin → Packs). A spelling the dictionary keeps only for searching is never shown as the headword (の, not 乃). A card added before this rule keeps the form it was added with in the card browser until you add it again.
 - **Characters** show readings, radicals, variants and stroke counts. Chinese character entries add animated stroke order. A radical entry lists the characters classified under it. A word entry lists its Han characters in order with each character's reading, gloss, radical, stroke count and level, linked to the character entry; a Chinese word lets you pick which character the stroke player shows.
 - **Grammar line** (Russian, Portuguese, Spanish): under the headword, a noun's gender (in its colour with **Gender colours** on), whether
   it is animate, singular or plural only, or indeclinable; a verb's aspect, imperfective or perfective, with its
@@ -203,12 +207,14 @@ page says there are no sayings for the language yet and that an administrator ca
 
 ### Words that go together
 
-For Chinese, Japanese and German words the entry page shows **Words that go together**: the word's typical phrases,
+For Chinese, Japanese, German, Korean, Russian, English, French, Italian, Spanish, Lithuanian and Portuguese words
+the entry page shows **Words that go together**: the word's typical phrases,
 so you learn which words it is used with (*Entscheidung*: *eine Entscheidung treffen*, *eine falsche Entscheidung*;
 电话: 打电话, 接电话; 電話: 電話を切る, 電話をかける). The partner of each phrase is in bold, with the phrase's reading and
 meaning where the data has them; twelve show at first and up to 40 behind **Show n more**, with the count and the credit
-of the data. The phrases come from English Wiktionary's usage examples (Chinese), JMdict's expressions (Japanese) and
-German Wiktionary's "Charakteristische Wortkombinationen" (German) ([Data and licences](Data-and-licences#words-that-go-together-wiktionary-jmdict));
+of the data. The phrases come from English Wiktionary's usage examples (Chinese and the other word languages), JMdict's
+expressions (Japanese), German Wiktionary's "Charakteristische Wortkombinationen" (German) and the Basic Korean
+Dictionary's phrase examples (Korean) ([Data and licences](Data-and-licences#words-that-go-together-wiktionary-jmdict));
 they were picked by a program and may hold a stray idiom. The section needs a connection and a signed-in account, and
 shows nothing when the server has no collocation pack for the language. The [collocation drill](Practice-and-drills#words-that-go-together)
 practises them.

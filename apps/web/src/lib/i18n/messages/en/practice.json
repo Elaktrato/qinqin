@@ -38,7 +38,7 @@
 	"practice.classifiers.gap": "gap",
 	"practice.classifiers.title": "Counting words",
 	"practice.collocations.choicesLabel": "Choose the word that goes in the gap",
-	"practice.collocations.description": "Typical phrases of the words you study, one word missing: eine Entscheidung ___?",
+	"practice.collocations.description": "Typical phrases of the words you study, one word missing: {example}?",
 	"practice.collocations.gap": "gap",
 	"practice.collocations.title": "Words that go together",
 	"practice.conjugation.accepted": "Right. The standard form is {answer}.",

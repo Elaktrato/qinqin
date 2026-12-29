@@ -27,6 +27,10 @@ reading tags nowhere (they are not chips). A database imported before #346 has n
 (`ant:暑い`, `ant:上・うえ・1`, the `<xref>` form). They take no part in this rule, a client shows them nowhere as
 chips, and the word map (`aids/`, "Word maps") lists them as opposites. A database imported before #276 has none until
 JMdict is imported again.
+**Dialect tags** `dial:<code>` (#1041): the importer tags each JMdict sense with its `<dial>` entity names (`dial:ksb`
+for Kansai-ben, `dial:kyb` Kyoto, `dial:osb` Osaka, `dial:thb` Tōhoku…). They take no part in this rule; a client shows
+each as a dialect label in the interface language ("Kansai dialect") on the word page and in the lookup popup, an
+unknown code as itself. A database imported before #1041 has none until JMdict is imported again.
 
 ## The pinned reading
 

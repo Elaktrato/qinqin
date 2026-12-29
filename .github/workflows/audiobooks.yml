@@ -1,0 +1,74 @@
+name: audiobooks
+
+# Matches the LibriVox audiobooks of the shelf (scripts/audiobooks/shelf.json, docs/contracts/audiobooks/README.md)
+# to their texts: for each language, prep.py downloads every section's MP3 from archive.org and its Project Gutenberg
+# text, align.py times every word of the text on the recording with a wav2vec2 speech model (Apache-2.0, pinned by
+# revision, cached), and build.py writes the book files of server/internal/library/sources/librivox/books/. It uploads
+# them as the `audiobooks-<language>` artifacts, with each section's share of letters heard as written in the job
+# summary. Nothing is committed: a maintainer copies the book files into the branch. A pull request runs it when
+# labelled `audiobooks`.
+on:
+  pull_request:
+    types: [labeled]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  align:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'audiobooks'
+    concurrency:
+      group: audiobooks-${{ github.ref }}-${{ matrix.language }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [de, en, es, fr]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install ffmpeg and the Python packages
+        run: |
+          set -euo pipefail
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q --index-url https://download.pytorch.org/whl/cpu torch==2.16.0
+          "$RUNNER_TEMP/venv/bin/pip" install -q -r scripts/audiobooks/requirements.txt
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/hf
+          key: audiobooks-models-${{ matrix.language }}-${{ hashFiles('scripts/audiobooks/align.py') }}
+      - name: Match the books
+        env:
+          LANGUAGE: ${{ matrix.language }}
+          HF_HOME: ${{ runner.temp }}/hf
+          HF_HUB_DISABLE_XET: "1"
+        run: |
+          set -euo pipefail
+          py="$RUNNER_TEMP/venv/bin/python"
+          work="$RUNNER_TEMP/work"
+          out="$RUNNER_TEMP/books"
+          mkdir -p "$work" "$out"
+          books="$(jq -r --arg l "$LANGUAGE" '.books[] | select(.language == $l) | .id' scripts/audiobooks/shelf.json)"
+          printf '## %s\n\n| Book | Section | Heard as written | Words |\n| --- | --- | --- | --- |\n' "$LANGUAGE" >> "$GITHUB_STEP_SUMMARY"
+          for book in $books; do
+            python3 scripts/audiobooks/prep.py --book "$book" --work "$work"
+            for txt in "$work/$book"/*.txt; do
+              base="${txt%.txt}"
+              "$py" scripts/audiobooks/align.py --lang "$LANGUAGE" --audio "$base.mp3" --text "$txt" --out "$base.timing.json"
+            done
+            python3 scripts/audiobooks/build.py --book "$book" --work "$work" --out "$out" >> "$GITHUB_STEP_SUMMARY"
+          done
+      - name: Upload the books
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: audiobooks-${{ matrix.language }}
+          path: ${{ runner.temp }}/books
+          retention-days: 30

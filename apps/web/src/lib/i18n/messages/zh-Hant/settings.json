@@ -409,6 +409,7 @@
 	"settings.dictionaryList.off": "已關閉",
 	"settings.dictionaryList.position": "第 {position} 位",
 	"settings.dictionaryList.title": "{language}詞典",
+	"settings.dictionaryList.useDefault": "使用預設順序",
 	"settings.features.drills.hint": "在 {workspace} 的「練習」中顯示或隱藏每項專項練習（始終只針對此工作區）。隱藏不會刪除任何內容。",
 	"settings.features.drills.title": "專項練習",
 	"settings.features.hint": "牌組、閱讀器、日記、文法、文字和統計都是應用程式的組成部分。關閉其中一項只會對你隱藏它的頁面、導覽連結和小工具；不會刪除任何內容，你在其他裝置上的複習、閱讀和日記仍會計入統計和目標。關閉統計後，你的連續天數、XP、每日目標和每週總結仍會顯示在學習頁面。",

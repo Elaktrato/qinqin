@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/frequency/known.json';
 import { knownEntries, knownIndex } from './known';
-import { MASTERY_THRESHOLD } from './mastery';
+import { KNOWN_THRESHOLD } from './mastery';
 import type { Schedule } from './scheduler';
 import type { StudyCard } from './types';
 
 describe('knownEntries (frequency/known.json)', () => {
-	it('uses the mastery threshold', () => {
-		expect(fixture.threshold).toBe(MASTERY_THRESHOLD);
+	it('uses the known threshold (a Mature word)', () => {
+		expect(fixture.threshold).toBe(KNOWN_THRESHOLD);
 	});
 
 	it.each(fixture.cases)('$name', (c) => {

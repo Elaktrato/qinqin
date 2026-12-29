@@ -130,6 +130,8 @@ export const PROJECT_PACKS = [
 	'ja-culture',
 	'ja-yakuwarigo',
 	'ja-goroawase',
+	'ja-kansai',
+	'ja-decks',
 	'zh-culture',
 	'zh-business',
 	'es-culture',
@@ -534,7 +536,8 @@ export const RUSSIAN_PACKS = {
 	'ru-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ru-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'commons-audio-ru': { kind: 'local', gloss: 'en', licence: 'per file' },
-	'ru-sayings': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
+	'ru-sayings': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ru-collocations': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
 
 /** A licence written as SPDX or in words compares alike: "CC-BY-SA-4.0" and "CC BY-SA 4.0". */
@@ -598,7 +601,8 @@ export const PORTUGUESE_PACKS = {
 	'pt-paperwork': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'pt-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'commons-audio-pt': { kind: 'local', gloss: 'en', licence: 'per file' },
-	'pt-sayings': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
+	'pt-sayings': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'pt-collocations': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
 
 /**
@@ -622,7 +626,8 @@ export const SPANISH_PACKS = {
 	'es-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'es-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'es-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
-	'es-sayings': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
+	'es-sayings': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'es-collocations': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
 
 /** The Malay packs (#210): rule l for "language": "ms" (docs/sources.md, "Malay (#210)"); rule n. */
@@ -674,7 +679,8 @@ export const KOREAN_PACKS = {
 	'ko-exam-topik1': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ko-exam-topik2': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'commons-audio-ko': { kind: 'local', gloss: 'en', licence: 'per file' },
-	'ko-sayings': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
+	'ko-sayings': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ko-collocations': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
 
 // ---- Rule q: the Lithuanian packs (#206) ----
@@ -702,7 +708,8 @@ export const LITHUANIAN_PACKS = {
 	'lt-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'lt-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'lt-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
-	'lt-sayings': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
+	'lt-sayings': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'lt-collocations': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
 
 // ---- Rule s: the English packs (English plan) ----
@@ -730,7 +737,8 @@ export const ENGLISH_PACKS = {
 	'en-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'en-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'en-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
-	'en-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' }
+	'en-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'en-collocations': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
 
 // ---- Rule t: the French packs ----
@@ -754,7 +762,8 @@ export const FRENCH_PACKS = {
 	'fr-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'fr-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'fr-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
-	'fr-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' }
+	'fr-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'fr-collocations': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
 
 /** The Italian packs (rule u): built by server/tools/romancepacks --language it (docs/sources.md, "Italian"). */
@@ -773,7 +782,8 @@ export const ITALIAN_PACKS = {
 	'it-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'it-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'it-culture': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
-	'it-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' }
+	'it-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'it-collocations': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
 };
 
 /** The languages whose packs follow the one-pair rule, each with its table (rules l, m, n, o, p, q, s, t and u). */
@@ -882,7 +892,7 @@ const hexString = (s) => s.slice(0, 3);
  * there. Returns a message or ''.
  */
 function goUnescapeProblem(s, host) {
-	for (let i = 0; i < s.length; ) {
+	for (let i = 0; i < s.length;) {
 		const c = s[i];
 		if (c === '%') {
 			if (i + 2 >= s.length || !isHex(s[i + 1]) || !isHex(s[i + 2])) {
@@ -1201,7 +1211,10 @@ export function checkSources(root) {
 					problems.push(`${rel}/manifest.json: attribution must carry the credit "${PROJECT_CREDIT}"`);
 				}
 				const lic = join(root, rel, 'LICENSE');
-				if (!existsSync(lic) || !readFileSync(lic, 'utf8').includes('Attribution-ShareAlike 4.0 International')) {
+				if (
+					!existsSync(lic) ||
+					!readFileSync(lic, 'utf8').includes('Attribution-ShareAlike 4.0 International')
+				) {
 					problems.push(
 						`${rel}: LICENSE must be the CC BY-SA 4.0 legal code (verbatim from creativecommons.org)`
 					);

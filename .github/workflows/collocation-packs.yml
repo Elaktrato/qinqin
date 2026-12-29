@@ -2,8 +2,10 @@ name: collocation-packs
 
 # Builds the collocation packs (docs/contracts/collocations/) with `go run ./tools/collocationpacks build`:
 # zh-collocations from kaikki.org's extract of English Wiktionary's Chinese entries, ja-collocations from the pinned
-# JMdict pack, de-collocations from German Wiktionary's pages-articles dump (each downloaded here; URL, size and
-# SHA-256 go into the summary). It uploads the pack folders with their reports and the release zips as workflow
+# JMdict pack, de-collocations from German Wiktionary's pages-articles dump, es-, pt-, fr-, it-, ru-, en- and
+# lt-collocations from kaikki.org's extracts of English Wiktionary (with the pinned frequency packs of those languages
+# but Lithuanian), ko-collocations from the Basic Korean Dictionary's export at the commit
+# server/tools/koreanpacks/pin.json pins (each downloaded here; URL, size and SHA-256 go into the summary). It uploads the pack folders with their reports and the release zips as workflow
 # artifacts, with the reports and the pin lines in the job summary. Nothing is published or committed: a maintainer
 # uploads the zips to the data release and commits the pins (docs/wiki/Data-and-licences.md). A pull request runs it
 # when labelled `collocation-packs`.
@@ -25,7 +27,10 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    timeout-minutes: 60
+    timeout-minutes: 90
+    env:
+      # The languages built, each one's pack <code>-collocations.
+      CODES: zh ja de es pt fr it ru en lt ko
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -44,8 +49,33 @@ jobs:
             curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$2" "$1"
             printf -- '- %s (%s bytes, sha256 %s)\n' "$1" "$(stat -c %s "$2")" "$(sha256sum "$2" | cut -d' ' -f1)" >> "$GITHUB_STEP_SUMMARY"
           }
-          fetch https://kaikki.org/dictionary/Chinese/kaikki.org-dictionary-Chinese.jsonl.gz "$up/Chinese.jsonl.gz"
+          for name in Chinese Spanish Portuguese French Italian Russian English Lithuanian; do
+            fetch "https://kaikki.org/dictionary/$name/kaikki.org-dictionary-$name.jsonl.gz" "$up/$name.jsonl.gz"
+          done
           fetch https://dumps.wikimedia.org/dewiktionary/latest/dewiktionary-latest-pages-articles.xml.bz2 "$up/dewiktionary.xml.bz2"
+      - name: Clone the Basic Korean Dictionary's export at the pinned commit
+        run: |
+          set -euo pipefail
+          pin=server/tools/koreanpacks/pin.json
+          repo="$(jq -r .repository "$pin")"
+          commit="$(jq -r .commit "$pin")"
+          up="$RUNNER_TEMP/korean-dict-nikl"
+          git init -q "$up"
+          git -C "$up" fetch -q --depth 1 "$repo" "$commit"
+          git -C "$up" checkout -q FETCH_HEAD
+          printf -- '- %s at %s\n' "$repo" "$(git -C "$up" rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+      # The frequency packs only: datapacks fetch --languages would bring every pack of those languages.
+      - name: Fetch the pinned frequency packs
+        run: |
+          set -euo pipefail
+          freq="$RUNNER_TEMP/frequency"
+          mkdir -p "$freq"
+          for code in es pt fr it ru en ko; do
+            IFS=$'\t' read -r _ _ _ sum url _ < <(grep -P "^$code-frequency\t" plugins/data/remote-packs.tsv)
+            curl -fsSL --retry 6 --retry-delay 20 -o "$freq/$code.zip" "$url"
+            echo "$sum  $freq/$code.zip" | sha256sum -c -
+            unzip -q "$freq/$code.zip" -d "$freq"
+          done
       - name: Fetch the pinned JMdict pack
         working-directory: server
         run: go run ./tools/datapacks fetch --languages ja
@@ -60,12 +90,22 @@ jobs:
           go run ./tools/collocationpacks build --language zh --input "$up/Chinese.jsonl.gz" --version "$today" --out "$RUNNER_TEMP/packs"
           go run ./tools/collocationpacks build --language ja --input ../plugins/data/jmdict/jmdict.xml.gz --version "$jmdict" --out "$RUNNER_TEMP/packs"
           go run ./tools/collocationpacks build --language de --input "$up/dewiktionary.xml.bz2" --version "$today" --out "$RUNNER_TEMP/packs"
-          for code in zh ja de; do
+          freq="$RUNNER_TEMP/frequency"
+          for pair in es:Spanish pt:Portuguese fr:French it:Italian ru:Russian en:English; do
+            code="${pair%%:*}"
+            go run ./tools/collocationpacks build --language "$code" --input "$up/${pair#*:}.jsonl.gz" \
+              --frequency "$freq/$code-frequency" --version "$today" --out "$RUNNER_TEMP/packs"
+          done
+          go run ./tools/collocationpacks build --language lt --input "$up/Lithuanian.jsonl.gz" --version "$today" --out "$RUNNER_TEMP/packs"
+          krdict="$(jq -r .exportDate tools/koreanpacks/pin.json)"
+          go run ./tools/collocationpacks build --language ko --input "$RUNNER_TEMP/korean-dict-nikl/krdict" \
+            --frequency "$freq/ko-frequency" --version "$krdict" --out "$RUNNER_TEMP/packs"
+          for code in $CODES; do
             mv "$RUNNER_TEMP/packs/$code-collocations.report.md" "$RUNNER_TEMP/reports/"
             cat "$RUNNER_TEMP/reports/$code-collocations.report.md" >> "$GITHUB_STEP_SUMMARY"
           done
           # A sample of each pack in the log too (some sandboxes can read job logs but not artifacts).
-          for code in zh ja de; do
+          for code in $CODES; do
             echo "--- $code-collocations sample begin ---"
             awk 'NR % 40 == 2 && n++ < 400' "$RUNNER_TEMP/packs/$code-collocations/collocations.tsv"
             echo "--- $code-collocations sample end ---"
@@ -76,7 +116,8 @@ jobs:
         run: |
           set -euo pipefail
           release="data-$(date -u +%F)"
-          ids="zh-collocations ja-collocations de-collocations"
+          ids=""
+          for code in $CODES; do ids="$ids $code-collocations"; done
           for id in $ids; do
             # This build replaces any pin of the same pack.
             sed -i "/^$id\t/d" ../plugins/data/remote-packs.tsv
