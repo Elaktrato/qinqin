@@ -1,0 +1,1826 @@
+[
+	{
+		"id": "a1-grammar-form-0001",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Где мой словарь? — Вот （　　）, на столе.",
+		"choices": [
+			"он",
+			"она",
+			"оно"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Словарь ends in -ь but is masculine, so it is \"он\".",
+			"de": "Словарь endet auf -ь, ist aber maskulin, also „он“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-gender"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0002",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Это моя тетрадь. （　　） совсем новая.",
+		"choices": [
+			"Она",
+			"Оно",
+			"Он"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Тетрадь is feminine (моя, новая), so it is \"Она\".",
+			"de": "Тетрадь ist feminin (моя, новая), also „Она“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-gender"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0003",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Где твоё пальто? — （　　） в шкафу.",
+		"choices": [
+			"Она",
+			"Он",
+			"Оно"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Пальто is neuter (твоё), so it is \"Оно\".",
+			"de": "Пальто ist ein Neutrum (твоё), also „Оно“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-gender"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0004",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） это? — Это наш новый учитель.",
+		"choices": [
+			"Как",
+			"Кто",
+			"Что"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "We ask about a person with \"Кто\"; \"Что\" is for things.",
+			"de": "Nach einer Person fragt man mit „Кто“; „Что“ fragt nach Dingen."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-eto"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0005",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Что （　　）? — Это словарь.",
+		"choices": [
+			"это",
+			"этот",
+			"эта"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The fixed question is \"Что это?\" (What is this?); \"это\" does not change here.",
+			"de": "Die feste Frage lautet „Что это?“ (Was ist das?); „это“ ändert sich hier nicht."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-eto"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0006",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） это? — Это ключи от квартиры.",
+		"choices": [
+			"Кто",
+			"Где",
+			"Что"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Keys are things, so we ask \"Что это?\".",
+			"de": "Schlüssel sind Dinge, also fragt man „Что это?“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-eto"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0007",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ты знаешь Марата? — Да, （　　） мой сосед.",
+		"choices": [
+			"он",
+			"она",
+			"они"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Марат is one man, so the pronoun is \"он\".",
+			"de": "Марат ist ein Mann, also heißt das Pronomen „он“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-pronouns"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0008",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Артём и Лиза, где （　　） живёте?",
+		"choices": [
+			"ты",
+			"вы",
+			"они"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Two people are addressed and the verb is живёте, so it is \"вы\".",
+			"de": "Es werden zwei Personen angesprochen, und das Verb ist живёте, also „вы“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-pronouns"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0009",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Анна Сергеевна, （　　） говорите по-английски?",
+		"choices": [
+			"они",
+			"Вы",
+			"ты"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Анна Сергеевна is addressed politely by name and patronymic, so it is \"Вы\", which also fits говорите.",
+			"de": "Анна Сергеевна wird höflich mit Vor- und Vatersnamen angesprochen, also „Вы“; das passt auch zu говорите."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-pronouns"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0010",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） ты живёшь? — В Самаре.",
+		"choices": [
+			"Где",
+			"Когда",
+			"Куда"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The answer is a place, and жить goes with \"Где\"; \"Куда\" asks where to.",
+			"de": "Die Antwort ist ein Ort, und жить steht mit „Где“; „Куда“ fragt nach der Richtung."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-questions"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0011",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） ты не на работе? — Потому что сегодня суббота.",
+		"choices": [
+			"Где",
+			"Кто",
+			"Почему"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The answer begins with потому что, so the question is \"Почему\" (why).",
+			"de": "Die Antwort beginnt mit потому что, also fragt man „Почему“ (warum)."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-questions"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0012",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） начинается урок? — В девять часов.",
+		"choices": [
+			"Как",
+			"Когда",
+			"Где"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The answer is a time, so the question word is \"Когда\".",
+			"de": "Die Antwort ist eine Uhrzeit, also heißt das Fragewort „Когда“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-questions"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0013",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "На полке лежат новые （　　）.",
+		"choices": [
+			"книги",
+			"книга",
+			"книгы"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After к we write и, not ы: \"книги\"; лежат and новые need the plural.",
+			"de": "Nach к schreibt man и, nicht ы: „книги“; лежат und новые verlangen den Plural."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-plural"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0014",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "В нашей комнате большие （　　）.",
+		"choices": [
+			"окна",
+			"окно",
+			"окны"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Neuter nouns in -о take -а in the plural: окно — \"окна\".",
+			"de": "Neutra auf -о bilden den Plural auf -а: окно — „окна“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-plural"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0015",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Казань и Самара — большие （　　）.",
+		"choices": [
+			"город",
+			"города",
+			"городы"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The plural of город is \"города\" (with -а); two towns need the plural.",
+			"de": "Der Plural von город ist „города“ (auf -а); zwei Städte verlangen den Plural."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-plural"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0016",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Это （　　） комната, а это комната брата.",
+		"choices": [
+			"моё",
+			"моя",
+			"мой"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Комната is feminine, so the possessive is \"моя\".",
+			"de": "Комната ist feminin, also heißt das Possessivpronomen „моя“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-possessives"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0017",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Где （　　） письмо? — На столе.",
+		"choices": [
+			"твоё",
+			"твой",
+			"твоя"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Письмо is neuter, so it is \"твоё\".",
+			"de": "Письмо ist ein Neutrum, also „твоё“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-possessives"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0018",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Это （　　） дети, Ислам и Сабина.",
+		"choices": [
+			"наш",
+			"наша",
+			"наши"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Дети is plural, so the possessive is \"наши\".",
+			"de": "Дети steht im Plural, also heißt es „наши“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-possessives"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0019",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "У нас теперь （　　） квартира.",
+		"choices": [
+			"новая",
+			"новое",
+			"новый"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Квартира is feminine, so the adjective ends in -ая: \"новая\".",
+			"de": "Квартира ist feminin, also endet das Adjektiv auf -ая: „новая“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-adjectives"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0020",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "У бабушки на кухне （　　） окно.",
+		"choices": [
+			"большая",
+			"большой",
+			"большое"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Окно is neuter, so it is \"большое\".",
+			"de": "Окно ist ein Neutrum, also „большое“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-adjectives"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0021",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Это мой （　　） рюкзак.",
+		"choices": [
+			"синяя",
+			"синий",
+			"синее"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Рюкзак is masculine (мой), so the adjective is \"синий\".",
+			"de": "Рюкзак ist maskulin (мой), also heißt das Adjektiv „синий“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-adjectives"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0022",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Утром мы с папой （　　） газеты.",
+		"choices": [
+			"читаете",
+			"читают",
+			"читаем"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Мы с папой means \"Dad and I\" (мы), so the verb is \"читаем\".",
+			"de": "Мы с папой heißt „Papa und ich“ (мы), also lautet das Verb „читаем“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-present-1"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0023",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ты （　　）, где здесь вокзал?",
+		"choices": [
+			"знаю",
+			"знаешь",
+			"знает"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With ты the ending is -ешь: \"знаешь\".",
+			"de": "Mit ты lautet die Endung -ешь: „знаешь“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-present-1"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0024",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Что они （　　） вечером?",
+		"choices": [
+			"делаешь",
+			"делают",
+			"делаем"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With они the ending is -ют: \"делают\".",
+			"de": "Mit они lautet die Endung -ют: „делают“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-present-1"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0025",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Извините, вы （　　） по-русски?",
+		"choices": [
+			"понимаете",
+			"понимаешь",
+			"понимают"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With вы the ending is -ете: \"понимаете\".",
+			"de": "Mit вы lautet die Endung -ете: „понимаете“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-present-1"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0026",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Мы （　　） по-русски и по-татарски.",
+		"choices": [
+			"говорят",
+			"говорите",
+			"говорим"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "With мы the ending is -им: \"говорим\".",
+			"de": "Mit мы lautet die Endung -им: „говорим“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-present-2"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0027",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Я очень （　　） чай с мёдом.",
+		"choices": [
+			"любю",
+			"любит",
+			"люблю"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Любить adds л in the я form: \"люблю\"; \"любю\" does not exist.",
+			"de": "Любить bekommt in der я-Form ein л: „люблю“; „любю“ gibt es nicht."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-present-2"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0028",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ты （　　） наш дом? Вот он, справа!",
+		"choices": [
+			"видишь",
+			"вижу",
+			"видит"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With ты the form is \"видишь\"; only the я form changes to вижу.",
+			"de": "Mit ты heißt es „видишь“; nur die я-Form wird zu вижу."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-present-2"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0029",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Мои бабушка и дедушка （　　） в деревне.",
+		"choices": [
+			"живём",
+			"живут",
+			"живёт"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Бабушка и дедушка are они, and жить gives \"живут\".",
+			"de": "Бабушка и дедушка sind они, und жить ergibt „живут“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-present-stems"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0030",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Сейчас я （　　） письмо другу в Тулу.",
+		"choices": [
+			"пишут",
+			"пишет",
+			"пишу"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Писать has the stem пиш-, and with я it is \"пишу\".",
+			"de": "Писать hat den Stamm пиш-, mit я heißt es „пишу“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-present-stems"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0031",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Куда ты （　　）? — В магазин.",
+		"choices": [
+			"идёт",
+			"идёшь",
+			"иду"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With ты, идти gives \"идёшь\".",
+			"de": "Mit ты ergibt идти „идёшь“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-present-stems"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0032",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Это твой телефон? — Нет, это （　　） мой телефон.",
+		"choices": [
+			"нет",
+			"ни",
+			"не"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To deny one word we put \"не\" before it: не мой.",
+			"de": "Um ein Wort zu verneinen, setzt man „не“ davor: не мой."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-negation"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0033",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ты работаешь в субботу? — （　　）, я отдыхаю.",
+		"choices": [
+			"Нет",
+			"Ни",
+			"Но"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The answer \"no\" at the start is \"Нет\"; \"но\" means \"but\" and \"ни\" is not an answer.",
+			"de": "Die Antwort „nein“ am Anfang heißt „Нет“; „но“ heißt „aber“, und „ни“ ist keine Antwort."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-negation"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0034",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Вечером я （　　） пью кофе.",
+		"choices": [
+			"ни",
+			"нет",
+			"не"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A verb is negated with \"не\": не пью.",
+			"de": "Ein Verb verneint man mit „не“: не пью."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-negation"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0035",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Мой друг Олжас живёт в （　　）.",
+		"choices": [
+			"Москве",
+			"Москву",
+			"Москва"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Где? needs the prepositional case: в \"Москве\"; в Москву means where to.",
+			"de": "Wo? verlangt den Präpositiv: в „Москве“; в Москву heißt wohin."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-prep-location"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0036",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Дети сейчас гуляют в （　　）.",
+		"choices": [
+			"парка",
+			"парк",
+			"парке"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Where something happens: в + prepositional, \"в парке\".",
+			"de": "Wo etwas geschieht: в + Präpositiv, „в парке“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-prep-location"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0037",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Летом мы часто гуляем в （　　）.",
+		"choices": [
+			"лес",
+			"лесе",
+			"лесу"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Лес has the special form \"в лесу\"; \"в лесе\" is wrong.",
+			"de": "Лес hat die besondere Form „в лесу“; „в лесе“ ist falsch."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-prep-location"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0038",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ахмед уже два года живёт в （　　）.",
+		"choices": [
+			"России",
+			"Россие",
+			"Россия"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Nouns in -ия take -ии in the prepositional: в \"России\".",
+			"de": "Nomen auf -ия enden im Präpositiv auf -ии: в „России“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-prep-location"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0039",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Мама сейчас （　　） почте.",
+		"choices": [
+			"на",
+			"к",
+			"в"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Почта is one of the fixed на-words: \"на почте\".",
+			"de": "Почта gehört zu den festen на-Wörtern: „на почте“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-v-or-na"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0040",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Я всегда покупаю фрукты （　　） рынке.",
+		"choices": [
+			"по",
+			"на",
+			"в"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Рынок is a fixed на-word: \"на рынке\".",
+			"de": "Рынок ist ein festes на-Wort: „на рынке“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-v-or-na"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0041",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Мои дети сейчас （　　） школе.",
+		"choices": [
+			"о",
+			"в",
+			"на"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Школа is a building we are inside: \"в школе\".",
+			"de": "Школа ist ein Gebäude, in dem man ist: „в школе“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-v-or-na"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0042",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Расскажи мне, пожалуйста, о （　　）.",
+		"choices": [
+			"брате",
+			"брата",
+			"брат"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "О needs the prepositional case: о \"брате\".",
+			"de": "О verlangt den Präpositiv: о „брате“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-prep-about"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0043",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Мы долго говорили （　　） Анне.",
+		"choices": [
+			"об",
+			"о",
+			"обо"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Before a vowel sound о becomes \"об\": об Анне.",
+			"de": "Vor einem Vokal wird о zu „об“: об Анне."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-prep-about"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0044",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Бабушка часто думает о （　　）.",
+		"choices": [
+			"нам",
+			"мы",
+			"нас"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After о the pronoun мы becomes \"нас\".",
+			"de": "Nach о wird das Pronomen мы zu „нас“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-prep-about"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0045",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Вечером Зарина читает （　　）.",
+		"choices": [
+			"книга",
+			"книгу",
+			"книге"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Читать takes the accusative: книга becomes \"книгу\".",
+			"de": "Читать verlangt den Akkusativ: книга wird zu „книгу“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-acc-things"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0046",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ты любишь （　　）?",
+		"choices": [
+			"музыка",
+			"музыке",
+			"музыку"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Любить takes the accusative: музыка becomes \"музыку\".",
+			"de": "Любить verlangt den Akkusativ: музыка wird zu „музыку“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-acc-things"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0047",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Вчера Камила купила новый （　　）.",
+		"choices": [
+			"словаря",
+			"словаре",
+			"словарь"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A masculine thing does not change in the accusative: \"словарь\".",
+			"de": "Ein maskulines Ding ändert sich im Akkusativ nicht: „словарь“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-acc-things"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0048",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Утром Игорь едет на （　　）.",
+		"choices": [
+			"работу",
+			"работе",
+			"работа"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Where to? needs на + accusative: \"на работу\".",
+			"de": "Wohin? verlangt на + Akkusativ: „на работу“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-acc-direction"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0049",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "В пятницу мы идём в （　　）.",
+		"choices": [
+			"театра",
+			"театр",
+			"театре"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Where to? в + accusative; театр does not change: \"в театр\".",
+			"de": "Wohin? в + Akkusativ; театр ändert sich nicht: „в театр“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-acc-direction"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0050",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Куда ты идёшь? — В （　　）.",
+		"choices": [
+			"библиотеке",
+			"библиотеку",
+			"библиотека"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Куда? needs the accusative: \"в библиотеку\".",
+			"de": "Куда? verlangt den Akkusativ: „в библиотеку“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-acc-direction"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0051",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Уже поздно, я иду （　　）.",
+		"choices": [
+			"домой",
+			"дома",
+			"дом"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Иду asks where to, so it is \"домой\"; \"дома\" means at home.",
+			"de": "Иду fragt wohin, also „домой“; „дома“ heißt zu Hause."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-here-there"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0052",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Где Тагир? — Он （　　）, в своей комнате.",
+		"choices": [
+			"дома",
+			"домой",
+			"дом"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Где? asks where, so the answer is \"дома\" (at home).",
+			"de": "Где? fragt wo, also lautet die Antwort „дома“ (zu Hause)."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-here-there"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0053",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Приходите （　　） завтра утром, мы будем открыты.",
+		"choices": [
+			"здесь",
+			"сюда",
+			"тут"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Приходить is a movement (where to?), so it is \"сюда\"; здесь and тут mean where.",
+			"de": "Приходить ist eine Bewegung (wohin?), also „сюда“; здесь und тут bedeuten wo."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-here-there"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0054",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "У （　　） есть собака?",
+		"choices": [
+			"тебе",
+			"тебя",
+			"ты"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "After у the pronoun ты becomes \"тебя\".",
+			"de": "Nach у wird das Pronomen ты zu „тебя“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-u-menya-est"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0055",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "У （　　） есть сын и дочь.",
+		"choices": [
+			"его",
+			"он",
+			"него"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After у, он becomes \"него\" (with н after a preposition).",
+			"de": "Nach у wird он zu „него“ (mit н nach einer Präposition)."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-u-menya-est"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0056",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "У нас （　　） большая квартира в Пскове.",
+		"choices": [
+			"ест",
+			"есть",
+			"нет"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"У нас есть\" means \"we have\"; нет would need the genitive, and ест means \"eats\".",
+			"de": "„У нас есть“ heißt „wir haben“; нет bräuchte den Genitiv, und ест heißt „isst“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-u-menya-est"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0057",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "У меня нет （　　）, только сестра.",
+		"choices": [
+			"брат",
+			"брату",
+			"брата"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Нет needs the genitive: брат becomes \"брата\".",
+			"de": "Нет verlangt den Genitiv: брат wird zu „брата“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-net-gen"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0058",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "У Лианы нет （　　）, она ездит на автобусе.",
+		"choices": [
+			"машину",
+			"машины",
+			"машина"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "After нет, машина takes the genitive -ы: \"машины\".",
+			"de": "Nach нет steht машина im Genitiv auf -ы: „машины“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-net-gen"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0059",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Извините, у меня сейчас нет （　　）.",
+		"choices": [
+			"временем",
+			"время",
+			"времени"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Нет needs the genitive, and время has the form \"времени\".",
+			"de": "Нет verlangt den Genitiv, und время lautet dort „времени“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-net-gen"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0060",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Как （　　） зовут? — Меня зовут Тимур.",
+		"choices": [
+			"тебя",
+			"тебе",
+			"ты"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "In \"Как тебя зовут?\" the pronoun is in the accusative: \"тебя\".",
+			"de": "In „Как тебя зовут?“ steht das Pronomen im Akkusativ: „тебя“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-pronoun-objects"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0061",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Это Маша, моя подруга. Ты знаешь （　　）?",
+		"choices": [
+			"ей",
+			"её",
+			"она"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Знать takes the accusative: она becomes \"её\".",
+			"de": "Знать verlangt den Akkusativ: она wird zu „её“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-pronoun-objects"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0062",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Мы здесь, у окна! Вы （　　） видите?",
+		"choices": [
+			"нас",
+			"нам",
+			"мы"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Видеть takes the accusative: мы becomes \"нас\".",
+			"de": "Видеть verlangt den Akkusativ: мы wird zu „нас“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-pronoun-objects"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0063",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "В Ереване у Ашота два （　　）, Давид и Карен.",
+		"choices": [
+			"друзей",
+			"друг",
+			"друга"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After два the noun takes the genitive singular: \"два друга\". \"друзей\" goes with 5 and up.",
+			"de": "Nach два steht das Nomen im Genitiv Singular: „два друга“. „друзей“ steht ab 5."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-numbers"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0064",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "В нашей группе пять （　　）.",
+		"choices": [
+			"студентов",
+			"студенты",
+			"студента"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After пять the noun takes the genitive plural: \"студентов\".",
+			"de": "Nach пять steht das Nomen im Genitiv Plural: „студентов“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-numbers"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0065",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "У Нины （　　） сестра и два брата.",
+		"choices": [
+			"одно",
+			"один",
+			"одна"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Сестра is feminine, so \"one\" is \"одна\".",
+			"de": "Сестра ist feminin, also heißt „eins“ hier „одна“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-numbers"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0066",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "В этом доме двадцать два （　　）.",
+		"choices": [
+			"этажей",
+			"этаж",
+			"этажа"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Numbers ending in два (22) take the genitive singular: \"этажа\".",
+			"de": "Zahlen, die auf два enden (22), verlangen den Genitiv Singular: „этажа“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-numbers"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0067",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Который час? — Сейчас три （　　）.",
+		"choices": [
+			"часа",
+			"час",
+			"часов"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After три, час takes the genitive singular: \"часа\".",
+			"de": "Nach три steht час im Genitiv Singular: „часа“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-time"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0068",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Я встаю в семь （　　）.",
+		"choices": [
+			"час",
+			"часов",
+			"часа"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "After семь, час takes the genitive plural: \"часов\".",
+			"de": "Nach семь steht час im Genitiv Plural: „часов“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-time"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0069",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Мы ходим в бассейн в （　　）.",
+		"choices": [
+			"среду",
+			"среда",
+			"среде"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "On a day: в + accusative, so среда becomes \"в среду\".",
+			"de": "An einem Tag: в + Akkusativ, also wird среда zu „в среду“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-time"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0070",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Вчера Алина весь день （　　） дома.",
+		"choices": [
+			"был",
+			"была",
+			"были"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Алина is a woman, so the past of быть is \"была\".",
+			"de": "Алина ist eine Frau, also lautet die Vergangenheit von быть „была“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-past"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0071",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "В воскресенье мы с Русланом （　　） новый фильм.",
+		"choices": [
+			"смотрела",
+			"смотрели",
+			"смотрел"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Мы needs the plural past form in -ли: \"смотрели\".",
+			"de": "Мы verlangt die Pluralform der Vergangenheit auf -ли: „смотрели“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-past"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0072",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Радио на кухне （　　） всё утро.",
+		"choices": [
+			"работало",
+			"работала",
+			"работал"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Радио is neuter, so the past ends in -ло: \"работало\".",
+			"de": "Радио ist ein Neutrum, also endet die Vergangenheit auf -ло: „работало“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-past"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0073",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ирина, это ты （　　） мне вчера вечером?",
+		"choices": [
+			"звонила",
+			"звонило",
+			"звонил"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Ты here is Ирина, a woman, so the verb ends in -ла: \"звонила\".",
+			"de": "Ты ist hier Ирина, eine Frau, also endet das Verb auf -ла: „звонила“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-past"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0074",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Завтра я （　　） работать дома.",
+		"choices": [
+			"будешь",
+			"буду",
+			"будет"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With я the future helper is \"буду\" + infinitive.",
+			"de": "Mit я lautet das Hilfsverb der Zukunft „буду“ + Infinitiv."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-future-budu"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0075",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Что вы （　　） делать в воскресенье?",
+		"choices": [
+			"будут",
+			"будем",
+			"будете"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "With вы the form is \"будете\".",
+			"de": "Mit вы heißt die Form „будете“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-future-budu"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0076",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Завтра у меня （　　） свободное время.",
+		"choices": [
+			"буду",
+			"будет",
+			"будут"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The subject is время (singular), so it is \"будет\": у меня будет время.",
+			"de": "Das Subjekt ist время (Singular), also „будет“: у меня будет время."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-future-budu"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0077",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Эльдар, ты （　　） пойти в кино в пятницу?",
+		"choices": [
+			"хочет",
+			"хочу",
+			"хочешь"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "With ты, хотеть gives \"хочешь\".",
+			"de": "Mit ты ergibt хотеть „хочешь“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-modal"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0078",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Извините, я не （　　） прийти завтра.",
+		"choices": [
+			"могу",
+			"можем",
+			"может"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With я, мочь gives \"могу\".",
+			"de": "Mit я ergibt мочь „могу“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-modal"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0079",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Моему сыну шесть лет, и он уже （　　） плавать.",
+		"choices": [
+			"умею",
+			"умеют",
+			"умеет"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "With он, уметь gives \"умеет\".",
+			"de": "Mit он ergibt уметь „умеет“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-modal"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0080",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Мне （　　） купить хлеб и молоко.",
+		"choices": [
+			"нужна",
+			"нужен",
+			"надо"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Before an infinitive we use \"надо\"; нужен and нужна go with a noun.",
+			"de": "Vor einem Infinitiv steht „надо“; нужен und нужна stehen mit einem Nomen."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-mozhno-nado"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0081",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Здесь очень жарко. Мне （　　） открыть окно?",
+		"choices": [
+			"может",
+			"можно",
+			"могу"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With мне we ask for permission with \"можно\"; могу would need я.",
+			"de": "Mit мне fragt man mit „можно“ um Erlaubnis; могу bräuchte я."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-mozhno-nado"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0082",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Мой брат Артур （　　） в университете в Перми.",
+		"choices": [
+			"учатся",
+			"учиться",
+			"учится"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "With он the form is \"учится\" (-тся); учиться is the infinitive.",
+			"de": "Mit он heißt die Form „учится“ (-тся); учиться ist der Infinitiv."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-reflexive"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0083",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Где вы （　　） спортом?",
+		"choices": [
+			"заниматься",
+			"занимаетесь",
+			"занимаешься"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With вы the form is \"занимаетесь\".",
+			"de": "Mit вы heißt die Form „занимаетесь“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-reflexive"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0084",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Мы с Дианой （　　） в одном классе.",
+		"choices": [
+			"учимся",
+			"учатся",
+			"учиться"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Мы с Дианой is мы, so the verb is \"учимся\".",
+			"de": "Мы с Дианой ist мы, also lautet das Verb „учимся“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-reflexive"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0085",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Мне очень （　　） эта песня.",
+		"choices": [
+			"нравлюсь",
+			"нравится",
+			"нравятся"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Песня is singular, so it is \"нравится\".",
+			"de": "Песня steht im Singular, also „нравится“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-nravitsya"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0086",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Тебе （　　） кошки?",
+		"choices": [
+			"нравишься",
+			"нравятся",
+			"нравится"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Кошки is plural, so it is \"нравятся\".",
+			"de": "Кошки steht im Plural, also „нравятся“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-nravitsya"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0087",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） нравится гулять в парке.",
+		"choices": [
+			"Её",
+			"Она",
+			"Ей"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "With нравится the person is in the dative: \"Ей\".",
+			"de": "Bei нравится steht die Person im Dativ: „Ей“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-nravitsya"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0088",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ты очень （　　） говоришь по-русски!",
+		"choices": [
+			"хороший",
+			"хорошо",
+			"хорошая"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Говорить is a verb, so we need the adverb \"хорошо\".",
+			"de": "Говорить ist ein Verb, also braucht man das Adverb „хорошо“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-adverbs"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0089",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Говорите, пожалуйста, （　　）, я плохо понимаю.",
+		"choices": [
+			"медленно",
+			"медленная",
+			"медленный"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "To say how someone speaks we use the adverb \"медленно\".",
+			"de": "Wie jemand spricht, sagt man mit dem Adverb „медленно“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-adverbs"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0090",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Мой папа хорошо говорит （　　）.",
+		"choices": [
+			"немецкий",
+			"по-немецкий",
+			"по-немецки"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Говорить + language is по- + -ски: \"по-немецки\".",
+			"de": "Говорить + Sprache heißt по- + -ски: „по-немецки“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-adverbs"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0091",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Идёт дождь, （　　） мы сидим дома.",
+		"choices": [
+			"поэтому",
+			"но",
+			"потому что"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The rain is the reason and staying at home the result, so it is \"поэтому\" (that's why).",
+			"de": "Der Regen ist der Grund, das Zuhausebleiben die Folge, also „поэтому“ (deshalb)."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-conjunctions"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0092",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Сегодня я не иду в школу, （　　） сегодня выходной.",
+		"choices": [
+			"потому что",
+			"поэтому",
+			"но"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The second part gives the reason, so it is \"потому что\" (because).",
+			"de": "Der zweite Teil nennt den Grund, also „потому что“ (weil)."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-conjunctions"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0093",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Я хочу купить эту куртку, （　　） у меня нет денег.",
+		"choices": [
+			"поэтому",
+			"потому что",
+			"но"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Wanting it and having no money are opposed, so it is \"но\" (but).",
+			"de": "Wollen und kein Geld haben stehen im Gegensatz, also „но“ (aber)."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-conjunctions"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0094",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "В субботу Рустам играет в футбол с （　　）.",
+		"choices": [
+			"папа",
+			"папу",
+			"папой"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "С (with) needs the instrumental: папа becomes \"папой\".",
+			"de": "С (mit) verlangt den Instrumental: папа wird zu „папой“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-with"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0095",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Я пью кофе с （　　）.",
+		"choices": [
+			"молоко",
+			"молоком",
+			"молока"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "С (with) needs the instrumental: \"с молоком\".",
+			"de": "С (mit) verlangt den Instrumental: „с молоком“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-with"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0096",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Сегодня мы с （　　） идём в кино.",
+		"choices": [
+			"сестры",
+			"сестра",
+			"сестрой"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Мы с + instrumental means \"my sister and I\": \"с сестрой\".",
+			"de": "Мы с + Instrumental heißt „meine Schwester und ich“: „с сестрой“."
+		},
+		"tests": {
+			"grammar": "ru-grammar:a1-with"
+		}
+	}
+]

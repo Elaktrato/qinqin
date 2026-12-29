@@ -536,12 +536,14 @@ Good, a wrong one Again, and missed items go into the [mistake notebook](Mistake
 The sentences, verbs with their classes and forms, and counters are in
 `apps/web/src/lib/features/practice/grammarData/ko.json` (CC BY-SA 4.0), reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW-ko.md`).
 
-## Practice exams (Japanese, Chinese, German and Korean)
+## Practice exams (Japanese, Chinese, German, Korean, Spanish, French, Italian, English and Russian)
 
-**Practice → Practice exams** offers an exam in the style of the JLPT, the HSK, a common German CEFR exam or the TOPIK
+**Practice → Practice exams** offers an exam in the style of the JLPT, the HSK, a common CEFR exam or the TOPIK
 when the server has an exam pack for the workspace's language (bundled: JLPT N1 to N5, `ja-exam-n1` to `ja-exam-n5`;
 HSK 1 to 6, `zh-exam-hsk1` to `zh-exam-hsk6`; German A1 to B2, `de-exam-a1` to `de-exam-b2`; the reading parts of
-TOPIK I and II, `ko-exam-topik1` and `ko-exam-topik2`). For Japanese: Pick a **full exam** (vocabulary, grammar and reading; 110 minutes at N1, 105 at N2, 100 at N3, 80 at N4, 60 at N5),
+TOPIK I and II, `ko-exam-topik1` and `ko-exam-topik2`; Spanish, French, Italian, English and Russian A1 and A2,
+`es-exam-a1` and `es-exam-a2`, `fr-exam-a1` and `fr-exam-a2`, `it-exam-a1` and `it-exam-a2`, `en-exam-a1` and
+`en-exam-a2`, `ru-exam-a1` and `ru-exam-a2`). For Japanese: Pick a **full exam** (vocabulary, grammar and reading; 110 minutes at N1, 105 at N2, 100 at N3, 80 at N4, 60 at N5),
 a **short exam** (the same parts, fewer questions, 30 minutes) or **one part only**. There is no listening part.
 
 - Every exam is drawn at random from the pack's questions, type by type; questions you have not had come first. A
@@ -580,6 +582,13 @@ short text with numbered gaps) and **reading** (short messages and signs, notice
 a longer text), three choices each, marked a, b, c. Gaps are drawn as a blank line. There is no listening, writing or
 speaking. The **report** scores each part taken out of 100 and estimates a pass at 60% of their total; the grammar to
 repeat links the lessons of the German grammar pack you have installed (English or Croatian).
+
+Spanish, French, Italian, English and Russian have the same kind of exam at A1 and A2 (40 and 50 minutes), in the
+style of the DELE (the Spanish of Spain), the DELF (the French of France), the CELI (standard Italian), the Cambridge
+English exams (British English) and the TORFL (ТРКИ): the same parts, three choices marked a, b, c, and the same
+report. Explanations are in English and German (for English: English, German and Croatian); the grammar to repeat
+links the lessons of the language's grammar pack you have installed (`es-grammar` or `es-grammar-de`, and so on;
+`en-grammar-de` or `en-grammar-hr`).
 
 For Korean, the exams follow the reading parts of TOPIK I and TOPIK II, with four choices marked ①–④. **TOPIK I**
 (levels 1 and 2) is 60 minutes for 40 questions: what a text is about, a word or form for the gap, a notice to check,

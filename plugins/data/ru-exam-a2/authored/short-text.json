@@ -1,0 +1,1612 @@
+[
+	{
+		"id": "a2-short-text-0001",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Рустам, привет!\nСегодня в 18:40 приезжает моя мама. Поезд из Пензы, вагон 7. Я до семи на работе, поэтому встреть её, пожалуйста, на Казанском вокзале. Мама везёт тяжёлую сумку с банками, так что лучше возьмите такси. Ужин я приготовлю, когда приду. Купи только хлеб и сметану.\nЦелую, Лейла"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0001-1",
+				"stem": "Что Лейла просит Рустама сделать?",
+				"choices": [
+					"Встретить её маму на вокзале",
+					"Приготовить ужин для мамы",
+					"Купить маме билет на поезд"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Leyla writes \"встреть её, пожалуйста, на Казанском вокзале\". She will cook dinner herself.",
+					"de": "Leyla schreibt „встреть её, пожалуйста, на Казанском вокзале“. Das Abendessen kocht sie selbst."
+				}
+			},
+			{
+				"id": "a2-short-text-0001-2",
+				"stem": "Почему лучше взять такси?",
+				"choices": [
+					"Поезд приходит очень поздно",
+					"Лейла работает до семи",
+					"У мамы тяжёлая сумка"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The message says \"Мама везёт тяжёлую сумку с банками, так что лучше возьмите такси\": the bag is heavy.",
+					"de": "In der Nachricht steht „Мама везёт тяжёлую сумку с банками, так что лучше возьмите такси“: Die Tasche ist schwer."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0002",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Зубная клиника «Улыбка»\nУважаемые пациенты!\nС 3 по 14 августа в кабинете № 4 идёт ремонт. Доктор Мкртчян принимает в это время в кабинете № 9 на третьем этаже. Лифта в здании нет. Если вам трудно подниматься по лестнице, скажите об этом администратору внизу, и врач примет вас в кабинете № 2 на первом этаже."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0002-1",
+				"stem": "Где принимает доктор Мкртчян с 3 по 14 августа, если пациенту не трудно подниматься по лестнице?",
+				"choices": [
+					"В кабинете № 4",
+					"В кабинете № 9",
+					"В кабинете № 2"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "During the repair the doctor works \"в кабинете № 9 на третьем этаже\". Room 2 is only for patients who cannot climb the stairs; room 4 is being repaired.",
+					"de": "Während der Renovierung arbeitet der Arzt „в кабинете № 9 на третьем этаже“. Zimmer 2 ist nur für Patienten, denen die Treppe schwerfällt; in Zimmer 4 wird renoviert."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0003",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Центральный рынок\nРаботаем каждый день с 7:00 до 19:00.\nМясо и рыба — до 16:00.\nПоследний вторник месяца — санитарный день, рынок закрыт.\nВ субботу и воскресенье у входа № 2 продают овощи и мёд фермеры из деревень рядом с городом.\nПарковка для покупателей бесплатная 2 часа."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0003-1",
+				"stem": "Когда можно купить на рынке рыбу?",
+				"choices": [
+					"В последний вторник месяца в 10:00",
+					"В пятницу в 18:00",
+					"В среду в 11:00"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Fish is sold \"до 16:00\", and the market is closed on the last Tuesday of the month, so only Wednesday at 11:00 works.",
+					"de": "Fisch gibt es „до 16:00“, und am letzten Dienstag im Monat ist der Markt zu. Es passt also nur Mittwoch um 11 Uhr."
+				}
+			},
+			{
+				"id": "a2-short-text-0003-2",
+				"stem": "Мёд от фермеров продают…",
+				"choices": [
+					"по выходным у входа № 2.",
+					"каждый день до 16:00.",
+					"по вторникам у входа № 2."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Farmers sell honey \"в субботу и воскресенье у входа № 2\", that is, at the weekend.",
+					"de": "Die Bauern verkaufen Honig „в субботу и воскресенье у входа № 2“, also am Wochenende."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0004",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Добрый день, это салон «Оптика плюс». Сообщение для Нурлана Ахметова. Ваши новые очки готовы. Забрать их можно с понедельника по субботу с десяти до восьми. Заплатить нужно ещё 2400 рублей: 1000 рублей Вы уже заплатили. Пожалуйста, возьмите с собой старые очки, наш мастер хочет их проверить. Спасибо!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0004-1",
+				"stem": "Что Нурлан должен взять с собой?",
+				"choices": [
+					"1000 рублей",
+					"Старые очки",
+					"Новые очки"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The shop asks: \"возьмите с собой старые очки\", because the optician wants to check them.",
+					"de": "Das Geschäft bittet: „возьмите с собой старые очки“, denn der Optiker will sie prüfen."
+				}
+			},
+			{
+				"id": "a2-short-text-0004-2",
+				"stem": "Сколько Нурлан ещё должен заплатить?",
+				"choices": [
+					"2400 рублей",
+					"3400 рублей",
+					"1000 рублей"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Заплатить нужно ещё 2400 рублей\": the 1000 roubles are already paid.",
+					"de": "„Заплатить нужно ещё 2400 рублей“: Die 1000 Rubel sind schon bezahlt."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0005",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Потерялась собака!\nВчера вечером, 21 сентября, в парке у реки потерялась наша собака Жужа. Она маленькая, белая, с чёрным ухом, на ней красный ошейник. Жужа не кусается, но боится шума и машин. Если вы её видели, позвоните, пожалуйста, Арсену: 8-912-450-33-17. Звоните в любое время!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0005-1",
+				"stem": "Как выглядит Жужа?",
+				"choices": [
+					"Маленькая чёрная собака с белым ухом",
+					"Большая белая собака с красным ухом",
+					"Маленькая белая собака с чёрным ухом"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The ad says \"Она маленькая, белая, с чёрным ухом\". Red is the colour of her collar, not of her ear.",
+					"de": "In der Anzeige steht „Она маленькая, белая, с чёрным ухом“. Rot ist ihr Halsband, nicht ihr Ohr."
+				}
+			},
+			{
+				"id": "a2-short-text-0005-2",
+				"stem": "Когда можно звонить Арсену?",
+				"choices": [
+					"Только вечером",
+					"В любое время",
+					"Только утром"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The ad ends \"Звоните в любое время!\": you can call at any time. The evening is when the dog got lost.",
+					"de": "Die Anzeige endet mit „Звоните в любое время!“: Man kann jederzeit anrufen. Am Abend ist der Hund verloren gegangen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0006",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ветклиника «Айболит»\nЗдравствуйте, Вероника! Напоминаем, что Вашему коту Бублику пора сделать прививку. Записаться можно по телефону 45-12-90 или на нашем сайте. За три часа до прививки кота кормить нельзя. Возьмите, пожалуйста, с собой его ветеринарный паспорт. В четверг клиника работает до 15:00."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0006-1",
+				"stem": "Что Вероника должна взять с собой?",
+				"choices": [
+					"Свой паспорт",
+					"Корм для кота",
+					"Паспорт кота"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The clinic writes \"Возьмите, пожалуйста, с собой его ветеринарный паспорт\": the cat's pet passport. Nobody asks for food: the cat must not eat for three hours before the vaccination.",
+					"de": "Die Klinik schreibt „Возьмите, пожалуйста, с собой его ветеринарный паспорт“, also den Pass der Katze. Drei Stunden vor der Impfung darf die Katze nichts fressen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0007",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Тема: новый сотрудник\nКоллеги, добрый день!\nВ понедельник, 2 февраля, к нам в отдел приходит новый программист — Тигран Саркисян. Он будет сидеть у окна, за столом Олега, который теперь работает на пятом этаже. Ира, покажи, пожалуйста, Тиграну офис и кухню. В 13:00 приглашаю всех на обед в столовую, там и познакомимся!\nМарина Котова"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0007-1",
+				"stem": "Кто покажет Тиграну офис?",
+				"choices": [
+					"Ира",
+					"Олег",
+					"Марина"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Marina writes \"Ира, покажи, пожалуйста, Тиграну офис и кухню\". Oleg now works on the fifth floor.",
+					"de": "Marina schreibt „Ира, покажи, пожалуйста, Тиграну офис и кухню“. Oleg arbeitet jetzt im fünften Stock."
+				}
+			},
+			{
+				"id": "a2-short-text-0007-2",
+				"stem": "Где будет сидеть Тигран?",
+				"choices": [
+					"На пятом этаже",
+					"У окна",
+					"В столовой"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Он будет сидеть у окна, за столом Олега\": by the window. The fifth floor is where Oleg works now.",
+					"de": "„Он будет сидеть у окна, за столом Олега“: am Fenster. Im fünften Stock arbeitet jetzt Oleg."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0008",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Уважаемые родители учеников 5 «А» класса!\nРодительское собрание будет не в среду, 11 ноября, а в четверг, 12 ноября, в 18:30. Мы встречаемся в кабинете математики (№ 214). Будем говорить о зимних каникулах и о новогоднем концерте. Пожалуйста, приходите без детей.\nКлассный руководитель\nКсения Олеговна"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0008-1",
+				"stem": "Когда будет собрание?",
+				"choices": [
+					"В среду, 11 ноября",
+					"В четверг, 11 ноября",
+					"В четверг, 12 ноября"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The meeting is \"не в среду, 11 ноября, а в четверг, 12 ноября\": on Thursday the 12th.",
+					"de": "Die Versammlung ist „не в среду, 11 ноября, а в четверг, 12 ноября“, also am Donnerstag, dem 12."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0009",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Карина, привет! Это Даша с работы. У меня к тебе просьба: можешь поменяться со мной сменами на этой неделе? Я должна работать в субботу утром, а ты — в воскресенье вечером. Я могу работать за тебя в воскресенье вечером, а ты за меня — в субботу утром. В субботу у моего брата свадьба в Твери. Если ты согласна, я сама скажу об этом начальнику. Ответь до завтра, хорошо?"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0009-1",
+				"stem": "Когда Даша хочет работать на этой неделе?",
+				"choices": [
+					"В субботу утром",
+					"В воскресенье вечером",
+					"В субботу вечером"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Dasha writes \"Я могу работать за тебя в воскресенье вечером\": on Saturday morning she has her brother's wedding.",
+					"de": "Dascha schreibt „Я могу работать за тебя в воскресенье вечером“: Am Samstagmorgen ist die Hochzeit ihres Bruders."
+				}
+			},
+			{
+				"id": "a2-short-text-0009-2",
+				"stem": "Что сделает Даша, если Карина согласна?",
+				"choices": [
+					"Скажет начальнику",
+					"Поедет в Тверь в воскресенье",
+					"Позвонит брату"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Dasha writes \"Если ты согласна, я сама скажу об этом начальнику\": she will tell the boss herself.",
+					"de": "Dascha schreibt „Если ты согласна, я сама скажу об этом начальнику“: Sie sagt es selbst dem Chef."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0010",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ремонт обуви и ключей\nМастер Гурген\nПн–пт: 9:00–19:00, сб: 10:00–15:00, вс — выходной.\nОбед: 13:00–14:00.\nСегодня мастер ушёл в магазин за материалами и вернётся в 16:30. Готовые заказы можно забрать в цветочном магазине рядом, у Оксаны."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0010-1",
+				"stem": "Где сейчас можно забрать готовую обувь?",
+				"choices": [
+					"У мастера Гургена",
+					"В цветочном магазине",
+					"В магазине материалов"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The master is out today, and \"Готовые заказы можно забрать в цветочном магазине рядом, у Оксаны\".",
+					"de": "Der Meister ist heute weg, und „Готовые заказы можно забрать в цветочном магазине рядом, у Оксаны“."
+				}
+			},
+			{
+				"id": "a2-short-text-0010-2",
+				"stem": "Сегодня мастер вернётся…",
+				"choices": [
+					"в 13:00.",
+					"в 14:00.",
+					"в 16:30."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The sign says \"вернётся в 16:30\". From 13:00 to 14:00 is the usual lunch break.",
+					"de": "Auf dem Schild steht „вернётся в 16:30“. Von 13 bis 14 Uhr ist sonst Mittagspause."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0011",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Уроки гитары для взрослых и детей от 10 лет\nМеня зовут Ильдар, я играю на гитаре 15 лет. Занимаюсь у себя дома (метро «Горки») или онлайн. Первый урок — бесплатно! Потом урок 60 минут — 1200 рублей, онлайн — 900 рублей. Гитару можно взять у меня, покупать свою не нужно. Пишите в мессенджер: 8-917-300-41-26."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0011-1",
+				"stem": "Сколько стоит обычный урок онлайн?",
+				"choices": [
+					"900 рублей",
+					"1200 рублей",
+					"Он бесплатный"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A normal online lesson costs \"онлайн — 900 рублей\". Only the first lesson is free; 1200 roubles is a lesson at Ildar's home.",
+					"de": "Eine normale Online-Stunde kostet „онлайн — 900 рублей“. Nur die erste Stunde ist gratis; 1200 Rubel kostet eine Stunde bei Ildar zu Hause."
+				}
+			},
+			{
+				"id": "a2-short-text-0011-2",
+				"stem": "Что Ильдар пишет о гитаре?",
+				"choices": [
+					"Ученик должен купить свою гитару.",
+					"Гитару можно взять у Ильдара.",
+					"Гитару нужно взять в магазине."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "He writes \"Гитару можно взять у меня, покупать свою не нужно\": you can use his guitar.",
+					"de": "Er schreibt „Гитару можно взять у меня, покупать свою не нужно“: Man kann seine Gitarre benutzen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0012",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Уважаемые жители домов № 5 и № 7 на улице Гагарина!\nС 6 по 19 июля в ваших домах будут менять старые лифты. В доме № 5 не будут работать лифты в первом и втором подъездах, в доме № 7 — в третьем подъезде. Лифт в третьем подъезде дома № 5 работает, как обычно. Если вам нужна помощь, звоните диспетчеру: 22-48-61 (круглосуточно).\nУправляющая компания «Наш дом»"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0012-1",
+				"stem": "Вы живёте в доме № 5. В каком подъезде лифт будет работать с 6 по 19 июля?",
+				"choices": [
+					"В третьем подъезде.",
+					"В первом подъезде.",
+					"Во втором подъезде."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "In house 5 the lifts in the first and second entrances are being replaced; \"Лифт в третьем подъезде дома № 5 работает, как обычно\". In house 7 it is the third entrance that has no lift.",
+					"de": "In Haus 5 werden die Aufzüge im ersten und zweiten Eingang erneuert; „Лифт в третьем подъезде дома № 5 работает, как обычно“. In Haus 7 fehlt der Aufzug im dritten Eingang."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0013",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Саша, привет!\nЗавтра заеду за тобой не в 8:00, а в 7:45: на мосту ремонт, поедем другой дорогой. Жди меня у аптеки, а не у подъезда, потому что во дворе негде поставить машину. Если опоздаешь, я смогу ждать только пять минут. И возьми, пожалуйста, мою синюю папку, я забыл её у тебя в субботу.\nГоша"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0013-1",
+				"stem": "Где Саша должен ждать Гошу?",
+				"choices": [
+					"У подъезда",
+					"У аптеки",
+					"На мосту"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Gosha writes \"Жди меня у аптеки, а не у подъезда\", because there is no space for the car in the yard.",
+					"de": "Goscha schreibt „Жди меня у аптеки, а не у подъезда“, weil im Hof kein Platz für das Auto ist."
+				}
+			},
+			{
+				"id": "a2-short-text-0013-2",
+				"stem": "Во сколько Гоша заедет за Сашей?",
+				"choices": [
+					"В 7:45",
+					"В 8:00",
+					"В 7:50"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "He comes \"не в 8:00, а в 7:45\" because of the repair on the bridge. Five minutes is only how long he can wait.",
+					"de": "Er kommt „не в 8:00, а в 7:45“, wegen der Baustelle auf der Brücke. Warten kann er höchstens fünf Minuten."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0014",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Мам, я у Вовы, мы вместе делаем проект по биологии. Его мама разрешила мне остаться на ужин. Домой приду в половине десятого, меня привезёт на машине Вовин папа. У меня телефон почти не работает, так что, если что, звони Вове: 8-905-118-62-40. С собакой я уже погулял.\nЭрик"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0014-1",
+				"stem": "Как Эрик вернётся домой?",
+				"choices": [
+					"Придёт пешком с Вовой",
+					"Его заберёт мама",
+					"Его привезёт папа Вовы"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Erik writes \"меня привезёт на машине Вовин папа\": Vova's father will drive him home.",
+					"de": "Erik schreibt „меня привезёт на машине Вовин папа“: Vovas Vater bringt ihn mit dem Auto nach Hause."
+				}
+			},
+			{
+				"id": "a2-short-text-0014-2",
+				"stem": "Почему маме лучше звонить Вове?",
+				"choices": [
+					"У Эрика почти не работает телефон.",
+					"Эрик гуляет с собакой.",
+					"Вова сделал проект один."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Erik says \"У меня телефон почти не работает\", so his mother should call Vova. He has already walked the dog.",
+					"de": "Erik schreibt „У меня телефон почти не работает“, deshalb soll die Mutter Vova anrufen. Mit dem Hund war er schon draußen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0015",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Доставка «Вкусно рядом»\nВаш заказ № 772 (две пиццы, салат и сок) задерживается, извините! Курьер Бахтиёр будет у Вас через 25 минут, примерно в 20:10. Вы получите от нас напиток в подарок, а за доставку платить не нужно. Курьер позвонит Вам за пять минут до приезда."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0015-1",
+				"stem": "Когда приедет курьер?",
+				"choices": [
+					"Через пять минут",
+					"Примерно в 20:10",
+					"Примерно в 20:35"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The message says \"будет у Вас через 25 минут, примерно в 20:10\". Five minutes before that the courier will phone.",
+					"de": "In der Nachricht steht „будет у Вас через 25 минут, примерно в 20:10“. Fünf Minuten vorher ruft der Kurier an."
+				}
+			},
+			{
+				"id": "a2-short-text-0015-2",
+				"stem": "За что клиенту не нужно платить?",
+				"choices": [
+					"За салат",
+					"За вторую пиццу",
+					"За доставку"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Because of the delay \"за доставку платить не нужно\": the delivery is free.",
+					"de": "Wegen der Verspätung gilt „за доставку платить не нужно“: Die Lieferung ist gratis."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0016",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Алло, Олеся, это Тамила. Кажется, я вчера забыла у тебя свой шарф, длинный, зелёный. Наверно, он в прихожей или на кухне, на стуле. Ничего страшного, специально не вози его мне. Мы же увидимся в пятницу на курсах английского, принеси его туда, пожалуйста. Спасибо и до пятницы!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0016-1",
+				"stem": "Что Тамила просит Олесю?",
+				"choices": [
+					"Принести шарф на курсы в пятницу",
+					"Привезти шарф к ней домой",
+					"Купить ей новый шарф"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Tamila asks \"принеси его туда, пожалуйста\", that is, to the English course on Friday. She says \"не вози его мне\".",
+					"de": "Tamila bittet „принеси его туда, пожалуйста“, also zum Englischkurs am Freitag. Sie sagt „не вози его мне“."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0017",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Драматический театр, Саратов\nУважаемые зрители!\nСпектакля «Старый дом» 14 марта не будет: заболел актёр. Билеты на 14 марта действуют на спектакль 28 марта, в то же время и на те же места. Если эта дата вам не подходит, деньги за билеты можно получить в кассе театра до 31 марта."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0017-1",
+				"stem": "Что можно сделать с билетом на 14 марта?",
+				"choices": [
+					"Пойти на этот спектакль 28 марта",
+					"Пойти на другой спектакль 14 марта",
+					"Получить деньги в кассе после 31 марта"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The tickets \"действуют на спектакль 28 марта\". Money can be returned only \"до 31 марта\", not after.",
+					"de": "Die Karten „действуют на спектакль 28 марта“. Geld gibt es nur „до 31 марта“ zurück, nicht danach."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0018",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Кинотеатр «Орбита», зал 2\nСуббота, 18 апреля\n11:00 — «Медведь и лиса» (мультфильм, 6+), 250 ₽\n14:30 — «Последний поезд» (16+), 400 ₽\n17:15 — «Медведь и лиса», 300 ₽\n20:00 — «Дорога домой» (12+), 450 ₽\nДети до 6 лет — бесплатно.\nСтудентам — скидка 20 %."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0018-1",
+				"stem": "Мама хочет посмотреть с сыном мультфильм, но утром она занята. Когда они пойдут в кино?",
+				"choices": [
+					"В 11:00",
+					"В 14:30",
+					"В 17:15"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The cartoon \"Медведь и лиса\" runs at 11:00 and at 17:15. In the morning the mother is busy, so only 17:15 is left; at 14:30 there is a different film.",
+					"de": "Der Zeichentrickfilm „Медведь и лиса“ läuft um 11:00 und um 17:15. Morgens hat die Mutter keine Zeit, also bleibt 17:15; um 14:30 läuft ein anderer Film."
+				}
+			},
+			{
+				"id": "a2-short-text-0018-2",
+				"stem": "Сколько стоит билет на фильм «Дорога домой»?",
+				"choices": [
+					"400 ₽",
+					"450 ₽",
+					"300 ₽"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The line \"20:00 — «Дорога домой» (12+), 450 ₽\" gives the price: 450 roubles.",
+					"de": "Die Zeile „20:00 — «Дорога домой» (12+), 450 ₽“ nennt den Preis: 450 Rubel."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0019",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Тема: домашнее задание\nДорогие студенты!\nНа следующем уроке, в среду, мы будем писать короткий тест. Повторите, пожалуйста, слова из уроков 7 и 8. Упражнения на странице 52 делать не нужно, мы сделаем их вместе на уроке. Не забудьте словари: на тесте ими можно пользоваться. А телефоны нельзя!\nВаша Анна Борисовна"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0019-1",
+				"stem": "Что студенты должны сделать дома?",
+				"choices": [
+					"Упражнения на странице 52",
+					"Повторить слова из уроков 7 и 8",
+					"Купить новый словарь"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The teacher writes \"Повторите, пожалуйста, слова из уроков 7 и 8\". The exercises on page 52 will be done in class.",
+					"de": "Die Lehrerin schreibt „Повторите, пожалуйста, слова из уроков 7 и 8“. Die Übungen auf Seite 52 macht man im Unterricht."
+				}
+			},
+			{
+				"id": "a2-short-text-0019-2",
+				"stem": "На тесте можно пользоваться…",
+				"choices": [
+					"словарём.",
+					"телефоном.",
+					"учебником."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Не забудьте словари: на тесте ими можно пользоваться\": dictionaries are allowed, phones are not.",
+					"de": "„Не забудьте словари: на тесте ими можно пользоваться“: Wörterbücher sind erlaubt, Handys nicht."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0020",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Йога-студия «Лотос»\nДорогие ученики! Наш зал на втором этаже очень маленький, а вас стало много. Поэтому с 1 октября вечерние занятия (в 19:00 и в 20:30) будут в большом зале на четвёртом этаже того же здания. Утренние занятия — как раньше, на втором этаже. Коврики берите, как обычно, у администратора."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0020-1",
+				"stem": "С 1 октября занятие в 20:30 будет…",
+				"choices": [
+					"в другом здании.",
+					"на втором этаже.",
+					"на четвёртом этаже."
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Evening classes, at 19:00 and 20:30, move to the big room \"на четвёртом этаже того же здания\". Only the morning classes stay on the second floor.",
+					"de": "Die Abendkurse um 19:00 und 20:30 sind jetzt „на четвёртом этаже того же здания“. Nur die Morgenkurse bleiben im zweiten Stock."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0021",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Авиакомпания «Северный ветер»\nУважаемый Давид Гогичайшвили! Ваш рейс SV 214 Москва — Мурманск 9 января переносится с 6:50 на 9:20. Регистрация начинается в 7:20 и заканчивается за 40 минут до вылета. Номер выхода на посадку Вы узнаете в аэропорту. Приносим извинения."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0021-1",
+				"stem": "Когда заканчивается регистрация?",
+				"choices": [
+					"В 8:40",
+					"В 6:50",
+					"В 7:20"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The flight now leaves at 9:20, and check-in ends \"за 40 минут до вылета\", so at 8:40. At 7:20 it only begins.",
+					"de": "Der Flug startet jetzt um 9:20, und der Check-in endet „за 40 минут до вылета“, also um 8:40. Um 7:20 beginnt er erst."
+				}
+			},
+			{
+				"id": "a2-short-text-0021-2",
+				"stem": "Во сколько теперь вылетает самолёт?",
+				"choices": [
+					"В 6:50",
+					"В 9:20",
+					"В 7:20"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The flight \"переносится с 6:50 на 9:20\": the new time is 9:20.",
+					"de": "Der Flug „переносится с 6:50 на 9:20“: Die neue Zeit ist 9:20."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0022",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Здравствуйте, Эльмира! Это Галина Ивановна, хозяйка квартиры. Я приду к Вам в воскресенье, 7 июня, около двенадцати: нужно посмотреть счётчики воды. Деньги за июнь можете отдать мне тогда же или перевести на карту, как Вам удобнее. Если Вас не будет дома, скажите, пожалуйста, и я приду в другой день."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0022-1",
+				"stem": "Как Эльмира может отдать деньги за июнь?",
+				"choices": [
+					"Только наличными в воскресенье",
+					"Только переводом на карту",
+					"В воскресенье или переводом на карту"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Galina Ivanovna writes \"можете отдать мне тогда же или перевести на карту, как Вам удобнее\": both ways are fine.",
+					"de": "Galina Iwanowna schreibt „можете отдать мне тогда же или перевести на карту, как Вам удобнее“: Beides geht."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0023",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Дорогие коллеги!\nВ пятницу, 27 ноября, в 17:00 мы моем холодильник на кухне. Пожалуйста, до обеда в пятницу заберите из него свои продукты. Всё, что останется, мы выбросим. Чистые чашки ставьте в шкаф над раковиной, а грязные — в посудомоечную машину, а не в раковину!\nСпасибо, Лиана из бухгалтерии"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0023-1",
+				"stem": "До какого времени нужно забрать свои продукты из холодильника?",
+				"choices": [
+					"До 17:00 в пятницу",
+					"До обеда в пятницу",
+					"До субботы"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Liana asks \"до обеда в пятницу заберите из него свои продукты\". At 17:00 the fridge will be cleaned.",
+					"de": "Liana bittet: „до обеда в пятницу заберите из него свои продукты“. Um 17 Uhr wird der Kühlschrank geputzt."
+				}
+			},
+			{
+				"id": "a2-short-text-0023-2",
+				"stem": "Куда нужно ставить грязные чашки?",
+				"choices": [
+					"В шкаф над раковиной",
+					"В раковину",
+					"В посудомоечную машину"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Dirty cups go \"в посудомоечную машину, а не в раковину\". The cupboard is for clean cups.",
+					"de": "Schmutzige Tassen kommen „в посудомоечную машину, а не в раковину“. Der Schrank ist für saubere Tassen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0024",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Детская художественная студия «Палитра», Ижевск\nКаникулы с красками! Для детей 7–13 лет.\nС 26 по 30 октября, с понедельника по пятницу, с 10:00 до 13:00: рисунок, акварель, лепка из глины.\nЦена за пять дней — 6 500 рублей, для второго ребёнка из семьи — 5 000 рублей.\nКраски и бумагу даём мы, возьмите только фартук.\nЗапись по телефону: 8-341-255-70-09."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0024-1",
+				"stem": "Сколько семья заплатит за двух детей за пять дней?",
+				"choices": [
+					"11 500 рублей",
+					"13 000 рублей",
+					"6 500 рублей"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The first child costs 6 500 roubles, and \"для второго ребёнка из семьи — 5 000 рублей\", so together 11 500.",
+					"de": "Das erste Kind kostet 6 500 Rubel, und „для второго ребёнка из семьи — 5 000 рублей“, zusammen also 11 500."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0025",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Динара, я уже на станции «Площадь Ленина». Выходи из последнего вагона и иди к выходу № 3, к театру. Не к выходу № 1, он сегодня закрыт! Я стою наверху, у киоска с цветами, на мне жёлтая куртка. Билеты в кино у меня, так что не покупай. Жду!\nАлия"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0025-1",
+				"stem": "Где Алия ждёт Динару?",
+				"choices": [
+					"Внизу, у последнего вагона",
+					"Наверху, у киоска с цветами",
+					"У выхода № 1"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Aliya writes \"Я стою наверху, у киоска с цветами\". Exit 1 is closed today.",
+					"de": "Alija schreibt „Я стою наверху, у киоска с цветами“. Ausgang 1 ist heute geschlossen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0026",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Книжный магазин «Читай-ка»\nВ четверг, 10 сентября, в 18:00 к нам приходит детский писатель Марат Гайнуллин. Он прочитает свою новую книгу «Город котов» и ответит на вопросы. Вход свободный, но места нужно заказать заранее по телефону. Книгу с подписью автора в этот день можно купить со скидкой 15 %."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0026-1",
+				"stem": "Что нужно сделать, чтобы прийти на встречу?",
+				"choices": [
+					"Заказать место по телефону",
+					"Купить книгу «Город котов»",
+					"Заплатить за вход"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Entry is free, \"но места нужно заказать заранее по телефону\". Buying the book is possible, not necessary.",
+					"de": "Der Eintritt ist frei, „но места нужно заказать заранее по телефону“. Das Buch kann man kaufen, muss es aber nicht."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0027",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Бассейн «Капля»: правила\nВ бассейн нужно взять шапочку, полотенце и тапочки.\nПеред бассейном обязательно примите душ.\nДети до 14 лет плавают только со взрослыми.\nЕсть и пить у воды нельзя.\nВ среду с 14:00 до 16:00 — уборка, бассейн закрыт.\nНовичкам — бесплатная консультация тренера."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0027-1",
+				"stem": "Мальчику двенадцать лет, он хочет поплавать. Что для этого нужно?",
+				"choices": [
+					"Чтобы он пришёл в среду в 14:00",
+					"Чтобы он сначала поговорил с тренером",
+					"Чтобы с ним был взрослый"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The rules say \"Дети до 14 лет плавают только со взрослыми\": a twelve-year-old needs an adult with him. On Wednesday from 14:00 the pool is closed, and the trainer's advice is only an offer for beginners.",
+					"de": "In den Regeln steht „Дети до 14 лет плавают только со взрослыми“: Ein Zwölfjähriger braucht einen Erwachsenen. Mittwoch ab 14 Uhr ist das Bad zu, und die Beratung durch den Trainer ist nur ein Angebot für Anfänger."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0028",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Родителям команды «Звёздочка» (мальчики 9–10 лет)\nТренировка в субботу будет не на школьном поле, а на стадионе «Труд»: на нашем поле кладут новую траву. Начало, как всегда, в 10:00, но приходите на 15 минут раньше. Нужна спортивная форма тёмного цвета. После тренировки будем фотографировать команду.\nТренер Руслан Ахмедович"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0028-1",
+				"stem": "Во сколько мальчики должны прийти на стадион?",
+				"choices": [
+					"В 9:45",
+					"В 10:00",
+					"В 10:15"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Training starts at 10:00, \"но приходите на 15 минут раньше\", so at 9:45.",
+					"de": "Das Training beginnt um 10 Uhr, „но приходите на 15 минут раньше“, also um 9:45."
+				}
+			},
+			{
+				"id": "a2-short-text-0028-2",
+				"stem": "Почему тренировка будет на стадионе?",
+				"choices": [
+					"На стадионе будут фотографировать команду.",
+					"На школьном поле кладут новую траву.",
+					"На школьном поле в субботу игра."
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The coach explains \"на нашем поле кладут новую траву\". The photo is taken after training, wherever it is.",
+					"de": "Der Trainer erklärt „на нашем поле кладут новую траву“. Das Foto wird nach dem Training gemacht."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0029",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Тема: студенческий билет\nЗдравствуйте, Аминат!\nВаш студенческий билет готов. Забрать его можно в деканате, комната 117, с понедельника по четверг с 10:00 до 16:00. В пятницу деканат не работает. Возьмите с собой паспорт и одну фотографию 3 × 4 для читательского билета в библиотеку.\nСекретарь Ольга Петрова"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0029-1",
+				"stem": "Что Аминат нужно взять с собой?",
+				"choices": [
+					"Только паспорт",
+					"Паспорт и фотографию",
+					"Фотографию и читательский билет"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The secretary writes \"Возьмите с собой паспорт и одну фотографию\": both. The library card is made with the photo.",
+					"de": "Die Sekretärin schreibt „Возьмите с собой паспорт и одну фотографию“: beides. Mit dem Foto wird der Bibliotheksausweis gemacht."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0030",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Дорогие соседи!\nВ субботу, 16 мая, мы празднуем окончание университета нашего сына. Гости будут у нас примерно с 18:00 до 23:00. Простите, если будет немного шумно. Если музыка будет мешать вам после десяти, пожалуйста, позвоните в дверь или по телефону 8-926-771-05-38, и мы сделаем тише.\nСемья Ковальчук, кв. 41"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0030-1",
+				"stem": "О чём семья Ковальчук просит соседей, если музыка мешает после десяти?",
+				"choices": [
+					"Написать им записку",
+					"Позвонить им в дверь или по телефону",
+					"Подождать до 23:00"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The family writes \"позвоните в дверь или по телефону ..., и мы сделаем тише\". The guests stay until about 23:00, but nobody has to wait.",
+					"de": "Die Familie schreibt „позвоните в дверь или по телефону ..., и мы сделаем тише“. Die Gäste bleiben bis etwa 23 Uhr, aber warten muss niemand."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0031",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Прокат велосипедов «Колесо» на набережной\nОткрыто с мая по сентябрь, каждый день с 9:00 до 21:00.\nЧас — 200 рублей, день — 900 рублей.\nЕсть детские велосипеды и шлемы.\nВ прокате нужно оставить паспорт.\nКогда идёт дождь, прокат закрыт.\nЖдём вас!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0031-1",
+				"stem": "Вы берёте один велосипед на три часа. Сколько это стоит?",
+				"choices": [
+					"200 рублей",
+					"600 рублей",
+					"900 рублей"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "One hour costs \"Час — 200 рублей\", so three hours cost 600 roubles. 900 roubles is the price for a whole day.",
+					"de": "Eine Stunde kostet „Час — 200 рублей“, drei Stunden also 600 Rubel. 900 Rubel kostet ein ganzer Tag."
+				}
+			},
+			{
+				"id": "a2-short-text-0031-2",
+				"stem": "Что нужно оставить в прокате?",
+				"choices": [
+					"Шлем",
+					"900 рублей",
+					"Паспорт"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The ad says \"В прокате нужно оставить паспорт\". Helmets are what you can borrow there.",
+					"de": "In der Anzeige steht „В прокате нужно оставить паспорт“. Helme kann man dort ausleihen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0032",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Нияз!\nТорт в холодильнике не трогай, пожалуйста, это на завтра, на день рождения тёти Розы. Если хочешь сладкого, на столе есть печенье. Суп свежий, только разогрей его. У меня сегодня курсы до девяти, приду поздно. Не забудь закрыть окно в своей комнате, ночью будет холодно!\nМама"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0032-1",
+				"stem": "Почему Ниязу нельзя есть торт?",
+				"choices": [
+					"Он для тёти Розы.",
+					"Он не свежий.",
+					"Он для Нияза на завтра."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Mum writes the cake is \"на день рождения тёти Розы\". \"Свежий\" is said about the soup.",
+					"de": "Die Mutter schreibt, die Torte ist „на день рождения тёти Розы“. „Свежий“ sagt sie über die Suppe."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0033",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ресторан «Шашлычный двор»\nЗдравствуйте, Арташес! Ваш стол на 6 человек заказан на пятницу, 23 октября, на 19:30. Мы ждём Вас 20 минут, потом стол могут занять другие гости. Если планы изменятся, позвоните нам: 62-05-14. Парковка у ресторана для наших гостей бесплатная."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0033-1",
+				"stem": "До какого времени ресторан будет ждать Арташеса?",
+				"choices": [
+					"До 20:30",
+					"До 19:30",
+					"До 19:50"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The table is for 19:30 and \"Мы ждём Вас 20 минут\", so until 19:50.",
+					"de": "Der Tisch ist für 19:30 Uhr, und „Мы ждём Вас 20 минут“, also bis 19:50."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0034",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Зоопарк Казани\nОткрыт каждый день с 9:00 до 18:00, касса работает до 17:00.\nКормление животных:\nпингвины — 11:00,\nтигры — 14:00,\nобезьяны — 15:30.\nСамим кормить животных нельзя!\nВзрослые — 500 ₽, дети — 250 ₽, дети до 5 лет — бесплатно."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0034-1",
+				"stem": "Во сколько можно посмотреть, как кормят обезьян?",
+				"choices": [
+					"В 11:00",
+					"В 14:00",
+					"В 15:30"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The timetable says \"обезьяны — 15:30\". At 11:00 the penguins are fed, at 14:00 the tigers.",
+					"de": "Im Plan steht „обезьяны — 15:30“. Um 11 Uhr werden die Pinguine gefüttert, um 14 Uhr die Tiger."
+				}
+			},
+			{
+				"id": "a2-short-text-0034-2",
+				"stem": "До какого времени можно купить билет?",
+				"choices": [
+					"До 17:00",
+					"До 18:00",
+					"До 15:30"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The zoo is open until 18:00, but \"касса работает до 17:00\": tickets are sold until 17:00.",
+					"de": "Der Zoo ist bis 18 Uhr offen, aber „касса работает до 17:00“: Karten gibt es bis 17 Uhr."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0035",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Праздник яблока в парке «Дружба»\nСуббота и воскресенье, 19 и 20 сентября, с 10:00 до 18:00.\nФермеры из Тульской области продают яблоки, соки, пироги и варенье.\nДля детей — мастер-класс «Яблочный пирог» в 12:00, цена 300 рублей, записаться можно на месте.\nВход свободный."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0035-1",
+				"stem": "Что мы знаем о мастер-классе для детей?",
+				"choices": [
+					"Он в 12:00, записаться можно на месте.",
+					"Он бесплатный, как и вход.",
+					"Записаться нужно заранее по телефону."
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The ad says \"в 12:00, цена 300 рублей, записаться можно на месте\". Only the entrance is free.",
+					"de": "In der Anzeige steht „в 12:00, цена 300 рублей, записаться можно на месте“. Nur der Eintritt ist frei."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0036",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Зарема, привет, это Лена, мама Сони. Ты можешь сегодня забрать Соню из школы вместе со своей Ариной? У меня совещание до шести. Уроки у них кончаются в 13:20, но потом у Сони рисование до 14:30. Пусть она побудет у вас до семи, я заберу её после работы. Огромное спасибо!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0036-1",
+				"stem": "Когда Зарема должна забрать Соню?",
+				"choices": [
+					"В 13:20",
+					"В 14:30",
+					"В 18:00"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Lessons end at 13:20, \"но потом у Сони рисование до 14:30\", so Sonya is free at 14:30.",
+					"de": "Der Unterricht endet um 13:20, „но потом у Сони рисование до 14:30“. Sonja ist also um 14:30 fertig."
+				}
+			},
+			{
+				"id": "a2-short-text-0036-2",
+				"stem": "До какого времени Соня будет у Заремы?",
+				"choices": [
+					"До шести",
+					"До 14:30",
+					"До семи"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Lena writes \"Пусть она побудет у вас до семи\". Her meeting lasts until six.",
+					"de": "Lena schreibt „Пусть она побудет у вас до семи“. Ihre Besprechung dauert bis sechs."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0037",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Уважаемые жители!\nВ четверг, 23 апреля, в 19:00 в школе № 12 (зал на первом этаже) будет собрание о новой детской площадке в нашем дворе. Строительная компания покажет три проекта, и мы вместе выберем один. Возьмите, пожалуйста, с собой паспорт: выбирать могут только хозяева квартир. Если вы не можете прийти, напишите своё мнение в чат дома до 22 апреля.\nСовет дома"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0037-1",
+				"stem": "Что жители должны взять с собой на собрание?",
+				"choices": [
+					"Проекты площадки",
+					"Паспорт",
+					"Документы на квартиру"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The notice asks \"Возьмите, пожалуйста, с собой паспорт\". The building company brings the three projects.",
+					"de": "In der Mitteilung steht „Возьмите, пожалуйста, с собой паспорт“. Die drei Entwürfe bringt die Baufirma mit."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0038",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Рената, добрый вечер!\nЗавтра я в командировке в Самаре, поэтому совещание в 10:00 будет по телефону, а не в моём кабинете. Отчёт за октябрь пришлите мне, пожалуйста, не в пятницу, а уже в четверг до обеда. Если будут вопросы, пишите на почту, звонить мне лучше после шести.\nАндрей Викторович"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0038-1",
+				"stem": "Когда Рената должна прислать отчёт?",
+				"choices": [
+					"В четверг до обеда",
+					"В пятницу до обеда",
+					"В четверг после шести"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The boss writes \"не в пятницу, а уже в четверг до обеда\". After six is the best time to phone him.",
+					"de": "Der Chef schreibt „не в пятницу, а уже в четверг до обеда“. Nach sechs kann man ihn am besten anrufen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0039",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Магазин «Северянка»\nТолько с 12 по 18 января — скидка 30 % на все куртки, пальто и шапки! На ботинки и сапоги — скидка 20 %. На новые весенние вещи скидки нет. Каждый покупатель, который купит вещи на 5000 рублей и больше, получит в подарок тёплые носки."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0039-1",
+				"stem": "На что скидка 20 %?",
+				"choices": [
+					"На куртки и пальто",
+					"На весенние вещи",
+					"На ботинки и сапоги"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The ad says \"На ботинки и сапоги — скидка 20 %\". Jackets and coats are 30 % off, spring things have no discount.",
+					"de": "In der Anzeige steht „На ботинки и сапоги — скидка 20 %“. Jacken und Mäntel kosten 30 % weniger, Frühlingssachen sind nicht reduziert."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0040",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Компьютер — это просто!\nБесплатные курсы для пенсионеров в библиотеке № 8 (ул. Чехова, 15).\nВы научитесь писать письма по электронной почте, звонить внукам по видео и платить за квартиру через интернет.\nЗанятия по средам с 11:00 до 12:30, в группе 6 человек.\nСвой ноутбук приносить не нужно.\nЗапись в библиотеке."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0040-1",
+				"stem": "Когда начинаются занятия?",
+				"choices": [
+					"По средам в 12:30",
+					"По пятницам в 11:00",
+					"По средам в 11:00"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Classes are \"по средам с 11:00 до 12:30\": they start on Wednesdays at 11:00 and end at 12:30.",
+					"de": "Der Kurs ist „по средам с 11:00 до 12:30“: Er beginnt mittwochs um 11 Uhr und endet um 12:30."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0041",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Марьям, привет!\nМой брат Самвел приезжает в Петербург в среду и будет жить у меня неделю, пока я в Ереване. Ключи от квартиры я оставлю у соседки из 15-й квартиры, Нины Павловны. Скажи, пожалуйста, Самвелу, что пароль от Wi-Fi написан на холодильнике. И покажи ему, где у нас магазин и остановка 22-го трамвая. Спасибо тебе!\nАрмине"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0041-1",
+				"stem": "У кого Самвел возьмёт ключи от квартиры?",
+				"choices": [
+					"У Нины Павловны",
+					"У Марьям",
+					"У Армине"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Armine writes \"Ключи от квартиры я оставлю у соседки из 15-й квартиры, Нины Павловны\". Maryam should only show him the shop and the stop.",
+					"de": "Armine schreibt „Ключи от квартиры я оставлю у соседки из 15-й квартиры, Нины Павловны“. Marjam soll ihm nur den Laden und die Haltestelle zeigen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0042",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Колесо обозрения «Высота»\nЯрославль, Центральный парк, у главного входа.\nКаждый день: с 10:00 до 20:00, круг — 15 минут, 400 ₽.\nПятница и суббота: с 20:00 до 23:00 — вечером с огнями и музыкой, 600 ₽.\nДети до 5 лет — бесплатно, школьники — 250 ₽.\nБилеты продаются в кассе у колеса."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0042-1",
+				"stem": "Вы хотите покататься на колесе вечером с огнями и музыкой. Когда это можно сделать?",
+				"choices": [
+					"В воскресенье",
+					"В пятницу",
+					"В четверг"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The evening rides with lights and music are only on \"Пятница и суббота\", so Friday is the right day.",
+					"de": "Abendfahrten mit Lichtern und Musik gibt es nur „Пятница и суббота“, also am Freitag."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0043",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Прачечная (подвал, комната 03)\nРаботает с 8:00 до 23:00.\nНа стиральные машины записывайтесь у дежурного на первом этаже.\nОдна стирка — 80 рублей, сушка — 50 рублей.\nПорошок не входит в цену, покупайте его сами.\nПосле 23:00 машины не работают!\nПожалуйста, не оставляйте вещи в машине после стирки."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0043-1",
+				"stem": "Где нужно записаться на стиральную машину?",
+				"choices": [
+					"В подвале",
+					"У дежурного на первом этаже",
+					"В комнате 03"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The sign says \"На стиральные машины записывайтесь у дежурного на первом этаже\". The laundry itself is in the basement, room 03.",
+					"de": "Auf dem Schild steht „На стиральные машины записывайтесь у дежурного на первом этаже“. Die Waschküche selbst ist im Keller, Raum 03."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0044",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Внимание, пассажиры!\nВ субботу и воскресенье, 8 и 9 августа, электрички от станции «Лесная» до Тулы не ходят: ремонт пути. Между «Лесной» и Тулой ходят автобусы. Они отправляются от площади у станции через 10 минут после прихода электрички. Билет на электричку действует и в автобусе."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0044-1",
+				"stem": "Как пассажиры доедут до Тулы в эти дни?",
+				"choices": [
+					"На электричке, как обычно",
+					"На такси от площади у станции",
+					"На автобусе от станции «Лесная»"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Trains do not run, but \"Между «Лесной» и Тулой ходят автобусы\": they leave from the square at the station. Taxis are not mentioned.",
+					"de": "Züge fahren nicht, aber „Между «Лесной» и Тулой ходят автобусы“: Sie fahren am Platz vor dem Bahnhof ab. Von Taxis steht nichts im Text."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0045",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Тимофей, я купила билеты на концерт группы «Белые ночи» в субботу! Начало в 20:00, а зал откроют в 19:00. Места у нас в 12-м ряду, 14 и 15. Билеты у меня в телефоне, так что приходи к главному входу в 19:30, я буду там. Билет стоит 2500, деньги отдашь мне потом.\nВероника"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0045-1",
+				"stem": "Где и когда Вероника будет ждать Тимофея?",
+				"choices": [
+					"У главного входа в 19:30",
+					"У главного входа в 19:00",
+					"В 12-м ряду в 20:00"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Veronika writes \"приходи к главному входу в 19:30, я буду там\". The hall opens at 19:00, the concert starts at 20:00.",
+					"de": "Veronika schreibt „приходи к главному входу в 19:30, я буду там“. Der Saal öffnet um 19 Uhr, das Konzert beginnt um 20 Uhr."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0046",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Здравствуйте, Константин! Это магазин мебели «Уют». Ваш новый шкаф привезут в субботу, 5 декабря, с 9 до 12 часов. Собирать его мастер придёт не в субботу, а в понедельник, 7 декабря, после 17:00. В Вашем доме работает лифт? Если нет, позвоните нам, пожалуйста: за подъём на этаж нужно платить отдельно."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0046-1",
+				"stem": "Когда мастер будет собирать шкаф?",
+				"choices": [
+					"В понедельник после 17:00",
+					"В субботу с 9 до 12",
+					"В субботу после 17:00"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The shop says the fitter comes \"не в субботу, а в понедельник, 7 декабря, после 17:00\". On Saturday morning the wardrobe is only delivered.",
+					"de": "Das Geschäft sagt, der Monteur kommt „не в субботу, а в понедельник, 7 декабря, после 17:00“. Am Samstagvormittag wird der Schrank nur geliefert."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0047",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Интернет «Связь-Онлайн»\nИльнара Маратовна, напоминаем: оплатить интернет за декабрь нужно до 10 декабря. Сумма — 650 рублей. Если Вы оплатите сразу за год, цена будет 6500 рублей вместо 7800. Оплатить можно в приложении или в любом нашем офисе. Если не заплатите вовремя, интернет будет работать медленно."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0047-1",
+				"stem": "Сколько стоит интернет за год, если платить сразу?",
+				"choices": [
+					"650 рублей",
+					"6500 рублей",
+					"7800 рублей"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Paying for the year at once costs \"6500 рублей вместо 7800\". 650 roubles is one month.",
+					"de": "Für ein ganzes Jahr auf einmal zahlt man „6500 рублей вместо 7800“. 650 Rubel kostet ein Monat."
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-short-text-0048",
+		"section": "reading",
+		"type": "short-text",
+		"passage": {
+			"texts": [
+				{
+					"text": "Ищу партнёра для бадминтона!\nМеня зовут Алсу, мне 34 года. Я играю уже пять лет, но пока не очень хорошо. У нас во дворе есть площадка для бадминтона. Хочу играть два раза в неделю: в будни после 19:00 или в воскресенье днём. Всё для игры у меня есть. Звоните или пишите: 8-917-334-08-52."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-short-text-0048-1",
+				"stem": "Когда Алсу удобно играть?",
+				"choices": [
+					"В будни утром",
+					"В субботу днём",
+					"В воскресенье днём"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Alsu writes \"в будни после 19:00 или в воскресенье днём\". Saturday and weekday mornings are not mentioned.",
+					"de": "Alsu schreibt „в будни после 19:00 или в воскресенье днём“. Samstag und Vormittage unter der Woche nennt sie nicht."
+				}
+			}
+		]
+	}
+]

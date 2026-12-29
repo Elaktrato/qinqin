@@ -1,0 +1,1666 @@
+[
+	{
+		"id": "a2-text-grammar-0001",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Aisha,\nHow are you? I've got some exciting news: I've just [1] my driving test! I took it on Tuesday morning in Swindon. I was really nervous, but the examiner was very friendly. I've had lessons [2] last October, so it took quite a long time. My instructor, Gareth, always told me to drive more [3], and this time I listened to him! Now I'm going to save some money for a small car. When I [4] one, I'll drive up to Oxford and visit you. We could have a picnic in the park near [5] flat.\nLove,\nMegan"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0001-1",
+				"stem": "",
+				"choices": [
+					"pass",
+					"passing",
+					"passed"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After “have just” we use the past participle: “I've just passed”.",
+					"de": "Nach „have just“ steht das Partizip Perfekt: „I've just passed“.",
+					"hr": "Nakon „have just“ dolazi particip prošli: „I've just passed“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-present-perfect"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0001-2",
+				"stem": "",
+				"choices": [
+					"since",
+					"for",
+					"ago"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Last October” is a point in time, so we use “since”. “For” goes with a period, such as “for six months”.",
+					"de": "„Last October“ ist ein Zeitpunkt, deshalb „since“. „For“ steht mit einem Zeitraum, z. B. „for six months“.",
+					"hr": "„Last October“ je vremenska točka, zato „since“. „For“ ide uz razdoblje, npr. „for six months“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-for-since"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0001-3",
+				"stem": "",
+				"choices": [
+					"careful",
+					"carefully",
+					"care"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The word describes how she drives, so we need the adverb “carefully”.",
+					"de": "Das Wort beschreibt, wie sie fährt, also braucht man das Adverb „carefully“.",
+					"hr": "Riječ opisuje kako vozi, pa je potreban prilog „carefully“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-adverbs"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0001-4",
+				"stem": "",
+				"choices": [
+					"will buy",
+					"buy",
+					"bought"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After “when” about the future we use the present simple: “When I buy one, I'll drive”. Not “will” after “when”.",
+					"de": "Nach „when“ mit Zukunftsbedeutung steht das Present Simple: „When I buy one, I'll drive“, nicht „will“.",
+					"hr": "Nakon „when“ sa značenjem budućnosti dolazi present simple: „When I buy one, I'll drive“, a ne „will“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-time-clauses"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0001-5",
+				"stem": "",
+				"choices": [
+					"you",
+					"yours",
+					"your"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Before a noun we need the possessive adjective “your”: “your flat”. “Yours” stands alone without a noun.",
+					"de": "Vor einem Nomen steht der Possessivbegleiter „your“: „your flat“. „Yours“ steht allein ohne Nomen.",
+					"hr": "Ispred imenice dolazi posvojna odrednica „your“: „your flat“. „Yours“ stoji samostalno, bez imenice."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-possessives"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0002",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Dear Uncle Dev,\nGreetings from Wales! Nisha and I are on a boat holiday on the Llangollen Canal. Our boat is long and thin, and it is [1] than you think: it has a kitchen, a shower and two beds. Yesterday we [2] slowly along the canal when it started to rain, so we stopped at a small pub and had lunch there. The boat goes very slowly – a person [3] walks fast can go faster than us! Tomorrow we're going to cross a very high bridge over the river. Nisha doesn't like high places, but she's very [4] about it. We're [5] home on Saturday.\nSee you soon!\nKiran"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0002-1",
+				"stem": "",
+				"choices": [
+					"more big",
+					"biggest",
+					"bigger"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "With “than” we need the comparative. Short adjectives add -er: “bigger than”. “More big” is wrong.",
+					"de": "Mit „than“ braucht man den Komparativ. Kurze Adjektive bekommen -er: „bigger than“. „More big“ ist falsch.",
+					"hr": "Uz „than“ treba komparativ. Kratki pridjevi dobivaju -er: „bigger than“. „More big“ nije ispravno."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-comparatives"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0002-2",
+				"stem": "",
+				"choices": [
+					"was moving",
+					"were moving",
+					"are moving"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A longer action in the past was interrupted by the rain: past continuous. With “we” it is “were moving”.",
+					"de": "Eine längere Handlung in der Vergangenheit wurde vom Regen unterbrochen: Past Continuous. Mit „we“ heißt es „were moving“.",
+					"hr": "Dulju radnju u prošlosti prekinula je kiša: past continuous. Uz „we“ ide „were moving“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-past-continuous"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0002-3",
+				"stem": "",
+				"choices": [
+					"which",
+					"who",
+					"where"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "For a person we use “who”: “a person who walks fast”. “Which” is for things, “where” for places.",
+					"de": "Für eine Person steht „who“: „a person who walks fast“. „Which“ steht für Dinge, „where“ für Orte.",
+					"hr": "Za osobu koristimo „who“: „a person who walks fast“. „Which“ je za stvari, „where“ za mjesta."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-relative-clauses"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0002-4",
+				"stem": "",
+				"choices": [
+					"excited",
+					"exciting",
+					"excite"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "We describe how Nisha feels, so we use the -ed adjective: “she's very excited”. “Exciting” describes the thing.",
+					"de": "Es geht darum, wie sich Nisha fühlt, also das Adjektiv auf -ed: „she's very excited“. „Exciting“ beschreibt die Sache.",
+					"hr": "Opisujemo kako se Nisha osjeća, pa koristimo pridjev na -ed: „she's very excited“. „Exciting“ opisuje samu stvar."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-adjectives-ed-ing"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0002-5",
+				"stem": "",
+				"choices": [
+					"come",
+					"coming",
+					"came"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "For a fixed plan we can use the present continuous: “We're coming home on Saturday”.",
+					"de": "Für einen festen Plan kann man das Present Continuous benutzen: „We're coming home on Saturday“.",
+					"hr": "Za čvrst plan možemo upotrijebiti present continuous: „We're coming home on Saturday“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-future-present"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0003",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "My allotment\nHello! I'm Imran and I live in Leicester. For three years I've had an allotment – a small piece of land where I grow vegetables. When I was younger, I [1] hate vegetables! Now I go to my allotment [2] Saturdays and often on Wednesday evenings too. This year I've looked after my tomatoes really [3], and I've got lots of potatoes and beans. My neighbour on the next allotment, Mrs Kowalska, has explained lots of useful things [4] me. She has grown her own vegetables [5] more than forty years! Next week I'm going to make a big pot of bean soup and take some to her."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0003-1",
+				"stem": "",
+				"choices": [
+					"used to",
+					"use to",
+					"was used to"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "For something that was true in the past but isn't now, we use “used to” + base form: “I used to hate”.",
+					"de": "Für etwas, das früher so war, aber heute nicht mehr, steht „used to“ + Grundform: „I used to hate“.",
+					"hr": "Za nešto što je nekad bilo tako, a sada nije, koristimo „used to“ + osnovni oblik: „I used to hate“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-used-to"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0003-2",
+				"stem": "",
+				"choices": [
+					"in",
+					"at",
+					"on"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "With days of the week we use “on”: “on Saturdays”.",
+					"de": "Bei Wochentagen steht „on“: „on Saturdays“.",
+					"hr": "Uz dane u tjednu koristimo „on“: „on Saturdays“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-prepositions-time"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0003-3",
+				"stem": "",
+				"choices": [
+					"good",
+					"well",
+					"nice"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "We say how I have looked after the tomatoes, so we need the adverb “well”. “Good” and “nice” are adjectives.",
+					"de": "Es geht darum, wie ich mich um die Tomaten gekümmert habe, also das Adverb „well“. „Good“ und „nice“ sind Adjektive.",
+					"hr": "Opisujemo kako sam se brinuo o rajčicama, pa treba prilog „well“. „Good“ i „nice“ su pridjevi."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-adverbs"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0003-4",
+				"stem": "",
+				"choices": [
+					"at",
+					"with",
+					"to"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After “explain” the thing comes first and the person follows with “to”: “has explained lots of useful things to me”.",
+					"de": "Nach „explain“ kommt zuerst die Sache, dann die Person mit „to“: „has explained lots of useful things to me“.",
+					"hr": "Iza „explain“ prvo dolazi stvar, a zatim osoba s „to“: „has explained lots of useful things to me“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-two-objects"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0003-5",
+				"stem": "",
+				"choices": [
+					"since",
+					"during",
+					"for"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“More than forty years” is a period of time, so we use “for”. “Since” needs a point in time.",
+					"de": "„More than forty years“ ist ein Zeitraum, deshalb „for“. „Since“ braucht einen Zeitpunkt.",
+					"hr": "„More than forty years“ je razdoblje, zato „for“. „Since“ traži vremensku točku."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-for-since"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0004",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi everyone at number 12,\nThis is Grace from Flat 1. I'm writing [1] tell you about my garden party. On Saturday 13 June about thirty friends and family are [2] come to my flat to celebrate my new job. We'll be in the garden from four o'clock until ten in the evening. I'm afraid it [3] be quite noisy, because my cousin is bringing his guitar. A food van needs space by the gate, so you [4] leave your bikes there on Saturday. Please use the bike stands behind the car park instead. [5] you have any problems, please knock on my door or send me a message. And you're all welcome to come for a drink!\nGrace"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0004-1",
+				"stem": "",
+				"choices": [
+					"for",
+					"to",
+					"at"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "To say why we do something we use “to” + base form: “I'm writing to tell you”.",
+					"de": "Um den Zweck zu nennen, steht „to“ + Grundform: „I'm writing to tell you“.",
+					"hr": "Za izražavanje svrhe koristimo „to“ + osnovni oblik: „I'm writing to tell you“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-ing-or-to"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0004-2",
+				"stem": "",
+				"choices": [
+					"going to",
+					"going",
+					"go to"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "A plan is “be going to” + base form: “are going to come”.",
+					"de": "Ein Plan heißt „be going to“ + Grundform: „are going to come“.",
+					"hr": "Plan se izražava s „be going to“ + osnovni oblik: „are going to come“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-going-to"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0004-3",
+				"stem": "",
+				"choices": [
+					"is",
+					"does",
+					"will"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "For a prediction about the future we use “will” + base form: “it will be quite noisy”.",
+					"de": "Für eine Vorhersage über die Zukunft steht „will“ + Grundform: „it will be quite noisy“.",
+					"hr": "Za predviđanje budućnosti koristimo „will“ + osnovni oblik: „it will be quite noisy“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-will"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0004-4",
+				"stem": "",
+				"choices": [
+					"mustn't",
+					"don't must",
+					"must not to"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Mustn't” + base form means it is not allowed: “you mustn't leave”. We never say “don't must” or “must not to”.",
+					"de": "„Mustn't“ + Grundform heißt, dass es nicht erlaubt ist: „you mustn't leave“. „Don't must“ und „must not to“ gibt es nicht.",
+					"hr": "„Mustn't“ + osnovni oblik znači da nešto nije dopušteno: „you mustn't leave“. „Don't must“ i „must not to“ ne postoje."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-must-have-to"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0004-5",
+				"stem": "",
+				"choices": [
+					"If",
+					"Unless",
+					"Since"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“If you have any problems, please knock” gives a possible situation and what to do. “Unless” means “if not” and makes no sense here.",
+					"de": "„If you have any problems, please knock“ nennt eine mögliche Situation und was dann zu tun ist. „Unless“ bedeutet „if not“ und passt hier nicht.",
+					"hr": "„If you have any problems, please knock“ navodi moguću situaciju i što tada učiniti. „Unless“ znači „if not“ i ovdje nema smisla."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-first-conditional"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0005",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Saturday, 18 April\nToday I did a charity walk from Whitby to Robin Hood's Bay with my friend Rhiannon. It was the [1] day of the year so far – the sun was shining and the sea was blue. We met the other walkers by the harbour at eight o'clock. While we [2] along the cliffs, we saw lots of seabirds and even two seals in the water. [3] of us had a map and a bottle of water. A woman from the walking club drove our bags to the finish in her car. After six hours we were [4], but very happy. I [5] so far in one day before! Together we raised £640 for the lifeboat station in Whitby."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0005-1",
+				"stem": "",
+				"choices": [
+					"most warm",
+					"warmest",
+					"warmer"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“The ... of the year” needs the superlative. Short adjectives add -est: “the warmest day”.",
+					"de": "„The ... of the year“ verlangt den Superlativ. Kurze Adjektive bekommen -est: „the warmest day“.",
+					"hr": "„The ... of the year“ traži superlativ. Kratki pridjevi dobivaju -est: „the warmest day“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-superlatives"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0005-2",
+				"stem": "",
+				"choices": [
+					"were walking",
+					"are walking",
+					"walk"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“While” + past continuous gives the background in the past: “While we were walking”.",
+					"de": "„While“ + Past Continuous beschreibt den Hintergrund in der Vergangenheit: „While we were walking“.",
+					"hr": "„While“ + past continuous opisuje pozadinu u prošlosti: „While we were walking“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-past-continuous"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0005-3",
+				"stem": "",
+				"choices": [
+					"Each",
+					"Every",
+					"Everybody"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Before “of us” we can use “each”: “Each of us had a map”. “Every” and “everybody” cannot go before “of”.",
+					"de": "Vor „of us“ kann „each“ stehen: „Each of us had a map“. „Every“ und „everybody“ stehen nicht vor „of“.",
+					"hr": "Ispred „of us“ može stajati „each“: „Each of us had a map“. „Every“ i „everybody“ ne mogu stajati ispred „of“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-all-every-each"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0005-4",
+				"stem": "",
+				"choices": [
+					"tiring",
+					"tired",
+					"tire"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "We say how the people felt, so we use the -ed adjective: “we were tired”. “Tiring” describes the walk.",
+					"de": "Es geht darum, wie sich die Leute fühlten, also das Adjektiv auf -ed: „we were tired“. „Tiring“ beschreibt die Wanderung.",
+					"hr": "Govorimo kako su se ljudi osjećali, pa koristimo pridjev na -ed: „we were tired“. „Tiring“ opisuje šetnju."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-adjectives-ed-ing"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0005-5",
+				"stem": "",
+				"choices": [
+					"have never walk",
+					"have never walked",
+					"am never walking"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "For experience up to now we use the present perfect with the past participle: “I have never walked so far”.",
+					"de": "Für Erfahrungen bis jetzt steht das Present Perfect mit dem Partizip: „I have never walked so far“.",
+					"hr": "Za iskustvo do sada koristimo present perfect s participom: „I have never walked so far“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-present-perfect"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0006",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Farhan,\nI've been in Dundee [1] two weeks now and I love it! The city is much [2] than Birmingham, and there's a wide river with a long bridge across it. I live in a student flat with four other students. The kitchen isn't very big, but it's [3] for the five of us. One of my flatmates, Ewan, is from Inverness, and he's the [4] person I've ever met – he sings in the shower every morning! The weather here is colder than at home, so I [5] buy a warm coat soon. Can you ask Mum to send my blue scarf, please? I left it in my wardrobe.\nSpeak soon,\nZara"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0006-1",
+				"stem": "",
+				"choices": [
+					"for",
+					"since",
+					"from"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Two weeks” is a period of time, so we use “for”: “I've been here for two weeks”.",
+					"de": "„Two weeks“ ist ein Zeitraum, deshalb „for“: „I've been here for two weeks“.",
+					"hr": "„Two weeks“ je razdoblje, zato „for“: „I've been here for two weeks“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-for-since"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0006-2",
+				"stem": "",
+				"choices": [
+					"more small",
+					"smaller",
+					"smallest"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "With “than” we use the comparative; short adjectives add -er: “much smaller than”.",
+					"de": "Mit „than“ steht der Komparativ; kurze Adjektive bekommen -er: „much smaller than“.",
+					"hr": "Uz „than“ dolazi komparativ; kratki pridjevi dobivaju -er: „much smaller than“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-comparatives"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0006-3",
+				"stem": "",
+				"choices": [
+					"enough big",
+					"big enough",
+					"too enough"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Enough” comes after an adjective: “big enough”.",
+					"de": "„Enough“ steht nach dem Adjektiv: „big enough“.",
+					"hr": "„Enough“ dolazi iza pridjeva: „big enough“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-too-enough"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0006-4",
+				"stem": "",
+				"choices": [
+					"loudest",
+					"most loud",
+					"louder"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“The ... person I've ever met” needs the superlative; “loud” is short, so “the loudest”.",
+					"de": "„The ... person I've ever met“ verlangt den Superlativ; „loud“ ist kurz, also „the loudest“.",
+					"hr": "„The ... person I've ever met“ traži superlativ; „loud“ je kratak, pa „the loudest“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-superlatives"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0006-5",
+				"stem": "",
+				"choices": [
+					"have to",
+					"must to",
+					"has to"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Have to” + base form says something is necessary; with “I” it is “have to”, not “has to”. “Must” has no “to”.",
+					"de": "„Have to“ + Grundform drückt eine Notwendigkeit aus; mit „I“ heißt es „have to“, nicht „has to“. Nach „must“ steht kein „to“.",
+					"hr": "„Have to“ + osnovni oblik izražava potrebu; uz „I“ ide „have to“, a ne „has to“. Iza „must“ nema „to“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-must-have-to"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0007",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "New members: meet Chidi!\nHello, I'm Chidi and I joined the Riverside Runners in January. I'm a nurse at the hospital in Reading, so my working hours change every week. I [1] to run a lot when I was at school, but then I stopped for many years. Last year my doctor told me to do more exercise, so I decided [2] again. At first I was very slow and I couldn't run [3] than two kilometres. Now I really enjoy [4] with the club on Thursday evenings, and I've made some great friends. Next month I'm going to run my first ten-kilometre race in Henley. If I finish it, I [5] buy myself a new pair of running shoes!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0007-1",
+				"stem": "",
+				"choices": [
+					"use",
+					"used",
+					"was used"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "For a past habit we say “used to” + base form: “I used to run”.",
+					"de": "Für eine frühere Gewohnheit steht „used to“ + Grundform: „I used to run“.",
+					"hr": "Za prošlu naviku kažemo „used to“ + osnovni oblik: „I used to run“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-used-to"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0007-2",
+				"stem": "",
+				"choices": [
+					"to start",
+					"starting",
+					"start"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After “decide” we use “to” + base form: “I decided to start”.",
+					"de": "Nach „decide“ steht „to“ + Grundform: „I decided to start“.",
+					"hr": "Iza „decide“ dolazi „to“ + osnovni oblik: „I decided to start“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-ing-or-to"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0007-3",
+				"stem": "",
+				"choices": [
+					"more far",
+					"furthest",
+					"further"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Far” has an irregular comparative: “further than”. “More far” is wrong.",
+					"de": "„Far“ hat einen unregelmäßigen Komparativ: „further than“. „More far“ ist falsch.",
+					"hr": "„Far“ ima nepravilan komparativ: „further than“. „More far“ nije ispravno."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-comparatives"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0007-4",
+				"stem": "",
+				"choices": [
+					"to run",
+					"run",
+					"running"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After “enjoy” we use the -ing form: “I enjoy running”.",
+					"de": "Nach „enjoy“ steht die -ing-Form: „I enjoy running“.",
+					"hr": "Iza „enjoy“ dolazi oblik na -ing: „I enjoy running“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-ing-or-to"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0007-5",
+				"stem": "",
+				"choices": [
+					"am",
+					"did",
+					"will"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "In the first conditional we use “if” + present simple, then “will” + base form: “If I finish it, I will buy”.",
+					"de": "Im First Conditional steht „if“ + Present Simple und dann „will“ + Grundform: „If I finish it, I will buy“.",
+					"hr": "U prvom kondicionalu dolazi „if“ + present simple, a zatim „will“ + osnovni oblik: „If I finish it, I will buy“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-first-conditional"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0008",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Grandad,\nI'm glad you like your new mobile! Here are some tips. Press the small button on the side for three seconds to turn [1] on. If the screen goes black, there's [2] wrong with the phone – it does that to save the battery. Just touch the screen and it comes back. You [3] press hard; a light touch is fine. To call me, open 'Contacts' and choose my name. I've already put Mum's number and my number in for you. At night you should [4] the phone on the charger by your bed. I'll come round on Sunday and show [5] how to send photos.\nLove,\nBethan"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0008-1",
+				"stem": "",
+				"choices": [
+					"its",
+					"it",
+					"it's"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "With a pronoun, the pronoun goes between the verb and the particle: “turn it on”.",
+					"de": "Mit einem Pronomen steht das Pronomen zwischen Verb und Partikel: „turn it on“.",
+					"hr": "Kad je objekt zamjenica, ona stoji između glagola i čestice: „turn it on“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-phrasal-verbs"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0008-2",
+				"stem": "",
+				"choices": [
+					"anything",
+					"nobody",
+					"nothing"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "In a positive sentence “there's nothing wrong” means everything is fine. “Anything” needs a negative verb, and “nobody” is for people.",
+					"de": "Im bejahten Satz bedeutet „there's nothing wrong“, dass alles in Ordnung ist. „Anything“ braucht ein verneintes Verb, „nobody“ steht für Personen.",
+					"hr": "U jesnoj rečenici „there's nothing wrong“ znači da je sve u redu. „Anything“ traži niječni glagol, a „nobody“ se odnosi na osobe."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-somebody-nobody"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0008-3",
+				"stem": "",
+				"choices": [
+					"doesn't have to",
+					"not have to",
+					"don't have to"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Don't have to” means it is not necessary; with “you” we use “don't”: “You don't have to press hard”.",
+					"de": "„Don't have to“ bedeutet, dass es nicht nötig ist; mit „you“ steht „don't“: „You don't have to press hard“.",
+					"hr": "„Don't have to“ znači da nešto nije potrebno; uz „you“ ide „don't“: „You don't have to press hard“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-must-have-to"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0008-4",
+				"stem": "",
+				"choices": [
+					"to put",
+					"putting",
+					"put"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After “should” we use the base form without “to”: “you should put”.",
+					"de": "Nach „should“ steht die Grundform ohne „to“: „you should put“.",
+					"hr": "Iza „should“ dolazi osnovni oblik bez „to“: „you should put“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-should"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0008-5",
+				"stem": "",
+				"choices": [
+					"to you",
+					"you",
+					"for you"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Show” takes the person directly after it, without “to”: “show you how to send photos”.",
+					"de": "Bei „show“ folgt die Person direkt, ohne „to“: „show you how to send photos“.",
+					"hr": "Uz „show“ osoba dolazi odmah iza glagola, bez „to“: „show you how to send photos“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-two-objects"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0009",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "My bread adventure\nLast winter my weekends were a bit [1], so I decided to learn to bake bread. My first loaf was terrible – it was hard and flat. My husband, Dafydd, ate [2] of it and smiled, but I knew the truth! Then my friend Siân came round and showed me what to do. You have to add the water [3], and you shouldn't put the bread in the oven too early. Now I bake every Sunday, and my bread is much [4] than before. On Sunday mornings there [5] a lovely smell in the kitchen, and my children come downstairs before I call them. Next, I want to try bread with olives."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0009-1",
+				"stem": "",
+				"choices": [
+					"bored",
+					"bore",
+					"boring"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The weekends caused the feeling, so we use the -ing adjective: “my weekends were boring”. “Bored” is how a person feels.",
+					"de": "Die Wochenenden lösen das Gefühl aus, also das Adjektiv auf -ing: „my weekends were boring“. „Bored“ beschreibt, wie sich jemand fühlt.",
+					"hr": "Vikendi izazivaju osjećaj, pa koristimo pridjev na -ing: „my weekends were boring“. „Bored“ opisuje kako se netko osjeća."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-adjectives-ed-ing"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0009-2",
+				"stem": "",
+				"choices": [
+					"a little",
+					"a few",
+					"many"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Bread here is uncountable (“of it”), so we use “a little”. “A few” and “many” go with plural nouns.",
+					"de": "Brot ist hier unzählbar („of it“), deshalb „a little“. „A few“ und „many“ stehen bei Nomen im Plural.",
+					"hr": "Kruh je ovdje nebrojiv („of it“), zato „a little“. „A few“ i „many“ idu uz imenice u množini."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-few-little"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0009-3",
+				"stem": "",
+				"choices": [
+					"slowly",
+					"slow",
+					"slowlier"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "We say how to add the water, so we need the adverb “slowly”.",
+					"de": "Es geht darum, wie man das Wasser dazugibt, also das Adverb „slowly“.",
+					"hr": "Govorimo kako dodati vodu, pa je potreban prilog „slowly“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-adverbs"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0009-4",
+				"stem": "",
+				"choices": [
+					"gooder",
+					"best",
+					"better"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Good” has an irregular comparative: “better than”.",
+					"de": "„Good“ hat einen unregelmäßigen Komparativ: „better than“.",
+					"hr": "„Good“ ima nepravilan komparativ: „better than“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-comparatives"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0009-5",
+				"stem": "",
+				"choices": [
+					"are",
+					"has",
+					"is"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“A lovely smell” is singular, so we say “there is”.",
+					"de": "„A lovely smell“ ist Singular, also „there is“.",
+					"hr": "„A lovely smell“ je u jednini, pa kažemo „there is“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-there-is"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0010",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Rosa,\nOur trip to Belfast started badly! When we arrived at the airport on Friday, my suitcase wasn't there. I went to the desk and asked, 'What [1] to my suitcase?' But nobody knew. A woman wrote down my name and the address of our hotel. She said, 'We'll send it to you as soon as we [2] it.' I had [3] to wear except the clothes I was wearing, so I bought a toothbrush and a T-shirt in town. Then, at nine in the evening, somebody knocked on our door. It was a man [4] works for the airline, and he had my suitcase! He gave [5] a form to sign, and I said thank you about ten times.\nLove,\nWiktoria"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0010-1",
+				"stem": "",
+				"choices": [
+					"happened",
+					"did happened",
+					"was happen"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“What” is the subject here, so there is no “did” and the verb is in the past simple: “What happened to my suitcase?”",
+					"de": "„What“ ist hier das Subjekt, also kein „did“, und das Verb steht im Past Simple: „What happened to my suitcase?“",
+					"hr": "„What“ je ovdje subjekt, pa nema „did“, a glagol je u past simpleu: „What happened to my suitcase?“"
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-subject-questions"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0010-2",
+				"stem": "",
+				"choices": [
+					"will find",
+					"found",
+					"find"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After “as soon as” about the future we use the present simple: “as soon as we find it”.",
+					"de": "Nach „as soon as“ mit Zukunftsbedeutung steht das Present Simple: „as soon as we find it“.",
+					"hr": "Nakon „as soon as“ sa značenjem budućnosti dolazi present simple: „as soon as we find it“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-time-clauses"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0010-3",
+				"stem": "",
+				"choices": [
+					"anything",
+					"nothing",
+					"nobody"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The verb “had” is positive, so we need “nothing” for a thing: “I had nothing to wear”. “Anything” needs “didn't have”.",
+					"de": "Das Verb „had“ ist bejaht, also braucht man für eine Sache „nothing“: „I had nothing to wear“. „Anything“ braucht „didn't have“.",
+					"hr": "Glagol „had“ je jesni, pa za stvar treba „nothing“: „I had nothing to wear“. „Anything“ traži „didn't have“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-somebody-nobody"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0010-4",
+				"stem": "",
+				"choices": [
+					"who",
+					"which",
+					"whose"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "For a person who does something we use “who”: “a man who works for the airline”.",
+					"de": "Für eine Person, die etwas tut, steht „who“: „a man who works for the airline“.",
+					"hr": "Za osobu koja nešto radi koristimo „who“: „a man who works for the airline“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-relative-clauses"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0010-5",
+				"stem": "",
+				"choices": [
+					"my",
+					"to me",
+					"me"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After “give” the person can come directly before the thing, without “to”: “He gave me a form”.",
+					"de": "Nach „give“ kann die Person ohne „to“ direkt vor der Sache stehen: „He gave me a form“.",
+					"hr": "Iza „give“ osoba može stajati odmah ispred stvari, bez „to“: „He gave me a form“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-two-objects"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0011",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Marcus,\nGreetings from the Isle of Skye! I'm on a walking week with twelve people from all over Britain, and we're staying in an old farmhouse near Portree. Yesterday we climbed [1] the hill to a famous rock called the Old Man of Storr – the view from the top was amazing. Then we walked [2] the beach below the hill to a little café for hot chocolate. [3] the people in the group are really friendly, and we cook dinner together every evening. The farmhouse is quite small, but it has [4] own little garden with a view of the sea. Our guide, Morag, says we can go out on a boat on Friday if we [5]. See you at work on Monday!\nBest wishes,\nEwa"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0011-1",
+				"stem": "",
+				"choices": [
+					"at",
+					"into",
+					"up"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "To go from the bottom to the top of a hill, we “climb up” it.",
+					"de": "Wenn man von unten nach oben auf einen Hügel geht, heißt es „climb up“.",
+					"hr": "Kad se ide od podnožja do vrha brda, kaže se „climb up“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-prepositions-movement"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0011-2",
+				"stem": "",
+				"choices": [
+					"through",
+					"into",
+					"across"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "We go from one side of the beach to the other: “walked across the beach”. You can't walk “through” or “into” a beach.",
+					"de": "Man geht von einer Seite des Strandes zur anderen: „walked across the beach“. „Through“ oder „into“ passt nicht zu einem Strand.",
+					"hr": "Prelazimo s jedne strane plaže na drugu: „walked across the beach“. „Through“ ili „into“ ne idu uz plažu."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-prepositions-movement"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0011-3",
+				"stem": "",
+				"choices": [
+					"Every",
+					"All",
+					"Each"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Before “the” + a plural noun we use “all”: “All the people”. “Every” and “each” need a singular noun without “the”.",
+					"de": "Vor „the“ + Nomen im Plural steht „all“: „All the people“. „Every“ und „each“ brauchen ein Nomen im Singular ohne „the“.",
+					"hr": "Ispred „the“ + imenice u množini dolazi „all“: „All the people“. „Every“ i „each“ traže imenicu u jednini bez „the“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-all-every-each"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0011-4",
+				"stem": "",
+				"choices": [
+					"it's",
+					"their",
+					"its"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The garden belongs to the farmhouse (one thing), so we use “its”. “It's” means “it is”.",
+					"de": "Der Garten gehört zum Bauernhaus (eine Sache), also „its“. „It's“ bedeutet „it is“.",
+					"hr": "Vrt pripada seoskoj kući (jedna stvar), pa koristimo „its“. „It's“ znači „it is“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-possessives"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0011-5",
+				"stem": "",
+				"choices": [
+					"will want",
+					"want",
+					"wanted"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After “if” about the future we use the present simple: “if we want”.",
+					"de": "Nach „if“ mit Zukunftsbedeutung steht das Present Simple: „if we want“.",
+					"hr": "Nakon „if“ sa značenjem budućnosti dolazi present simple: „if we want“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-first-conditional"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0012",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Tariq,\nAre you free on Thursday? The quiz night at the Red Lion [1] once a month, and this week the questions are about films and music. My sister Gwen and I [2] go, and we need two more people for our team. It starts at eight o'clock, so we could meet at the pub at half past seven. The prize is a £50 voucher for the Italian restaurant on the high street. If we [3], we'll share it, of course! Last time we [4] second, only one point behind the winners. You know a lot about old films, so I'm sure we'll do [5] with you in the team. Let me know by Wednesday!\nCallum"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0012-1",
+				"stem": "",
+				"choices": [
+					"happens",
+					"happen",
+					"happening"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "For something that happens regularly we use the present simple; with “the quiz night” (it) the verb is “happens”.",
+					"de": "Für etwas, das regelmäßig passiert, steht das Present Simple; zu „the quiz night“ (it) passt „happens“.",
+					"hr": "Za nešto što se redovito događa koristimo present simple; uz „the quiz night“ (it) ide „happens“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a1-present-simple"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0012-2",
+				"stem": "",
+				"choices": [
+					"is going to",
+					"going to",
+					"are going to"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "For a plan we use “be going to”; “My sister Gwen and I” is plural, so “are going to”.",
+					"de": "Für einen Plan steht „be going to“; „My sister Gwen and I“ ist Plural, also „are going to“.",
+					"hr": "Za plan koristimo „be going to“; „My sister Gwen and I“ je množina, pa „are going to“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-going-to"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0012-3",
+				"stem": "",
+				"choices": [
+					"will win",
+					"win",
+					"won"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "In the first conditional, “if” takes the present simple: “If we win, we'll share it”.",
+					"de": "Im First Conditional steht nach „if“ das Present Simple: „If we win, we'll share it“.",
+					"hr": "U prvom kondicionalu iza „if“ dolazi present simple: „If we win, we'll share it“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-first-conditional"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0012-4",
+				"stem": "",
+				"choices": [
+					"come",
+					"came",
+					"have come"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Last time” is a finished time, so we use the past simple: “we came second”, not the present perfect.",
+					"de": "„Last time“ ist eine abgeschlossene Zeit, deshalb Past Simple: „we came second“, nicht Present Perfect.",
+					"hr": "„Last time“ je završeno vrijeme, pa koristimo past simple: „we came second“, a ne present perfect."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-perfect-or-past"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0012-5",
+				"stem": "",
+				"choices": [
+					"better",
+					"more good",
+					"more better"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The comparative of “well” is “better”: “we'll do better”. We never add “more” to it.",
+					"de": "Der Komparativ von „well“ ist „better“: „we'll do better“. Davor steht nie „more“.",
+					"hr": "Komparativ od „well“ je „better“: „we'll do better“. Ispred njega nikad ne dolazi „more“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-comparatives"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0013",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Wednesday, 13 May\nTonight was my fourth swimming lesson at the leisure centre. I never learnt to swim as a child, and I've always felt a bit [1] about it. Now I'm forty-two, and I've decided it's not [2] late! There are six people in our group, and our teacher, Lorna, is very patient. Before every lesson, everybody [3] take a shower – it's the rule. Tonight Lorna said, 'You're doing well, Vikram, but you [4] look down at the water so much. Look in front of you!' The water in the small pool was warm [5] for me, so it was easier. Next week we're going to try the big pool. I'm a bit nervous!"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0013-1",
+				"stem": "",
+				"choices": [
+					"sadly",
+					"sadness",
+					"sad"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After “feel” we use an adjective, not an adverb: “I've always felt a bit sad”.",
+					"de": "Nach „feel“ steht ein Adjektiv, kein Adverb: „I've always felt a bit sad“.",
+					"hr": "Iza „feel“ dolazi pridjev, a ne prilog: „I've always felt a bit sad“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-adverbs"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0013-2",
+				"stem": "",
+				"choices": [
+					"enough",
+					"too",
+					"so much"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Too” + adjective means more than is good: “it's not too late”. “Enough” would come after the adjective.",
+					"de": "„Too“ + Adjektiv bedeutet „mehr als gut ist“: „it's not too late“. „Enough“ stünde nach dem Adjektiv.",
+					"hr": "„Too“ + pridjev znači „više nego što je dobro“: „it's not too late“. „Enough“ bi stajao iza pridjeva."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-too-enough"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0013-3",
+				"stem": "",
+				"choices": [
+					"has to",
+					"have to",
+					"must to"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Everybody” takes a singular verb, so “everybody has to”. After “must” there is no “to”.",
+					"de": "„Everybody“ hat ein Verb im Singular, also „everybody has to“. Nach „must“ steht kein „to“.",
+					"hr": "„Everybody“ traži glagol u jednini, pa „everybody has to“. Iza „must“ nema „to“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-must-have-to"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0013-4",
+				"stem": "",
+				"choices": [
+					"don't should",
+					"shouldn't",
+					"shouldn't to"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Advice not to do something is “shouldn't” + base form: “you shouldn't look down”.",
+					"de": "Ein Rat, etwas nicht zu tun, ist „shouldn't“ + Grundform: „you shouldn't look down“.",
+					"hr": "Savjet da se nešto ne radi glasi „shouldn't“ + osnovni oblik: „you shouldn't look down“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-should"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0013-5",
+				"stem": "",
+				"choices": [
+					"enough",
+					"too",
+					"very"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Enough” comes after the adjective: “warm enough for me”.",
+					"de": "„Enough“ steht nach dem Adjektiv: „warm enough for me“.",
+					"hr": "„Enough“ dolazi iza pridjeva: „warm enough for me“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-too-enough"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0014",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Hi Leila,\nI'm sorry you couldn't come to Amira and Josh's wedding on Saturday – it was a wonderful day! The weather was perfect, and the garden [1] they had the party was full of roses. While my uncle [2] the guitar, Grandpa danced with every woman in the garden. He really enjoyed [3]! The food was delicious, and the cake was the [4] one I've ever seen. I took lots of photos, and I'll send [5] to you tomorrow. Amira looked lovely in her long white dress, and Josh cried a little during the speeches. Everybody said it was a perfect day. Let's meet soon and I'll tell you everything!\nLove,\nHana"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0014-1",
+				"stem": "",
+				"choices": [
+					"which",
+					"where",
+					"who"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "For a place where something happens we use “where”: “the garden where they had the party”.",
+					"de": "Für einen Ort, an dem etwas passiert, steht „where“: „the garden where they had the party“.",
+					"hr": "Za mjesto na kojem se nešto događa koristimo „where“: „the garden where they had the party“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-relative-clauses"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0014-2",
+				"stem": "",
+				"choices": [
+					"were playing",
+					"plays",
+					"was playing"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The longer background action in the past is in the past continuous; with “my uncle” (he) it is “was playing”.",
+					"de": "Die längere Hintergrundhandlung in der Vergangenheit steht im Past Continuous; mit „my uncle“ (he) heißt es „was playing“.",
+					"hr": "Dulja pozadinska radnja u prošlosti je u past continuousu; uz „my uncle“ (he) ide „was playing“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-past-continuous"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0014-3",
+				"stem": "",
+				"choices": [
+					"himself",
+					"herself",
+					"itself"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Grandpa” is a man, so the reflexive pronoun is “himself”: “He really enjoyed himself”.",
+					"de": "„Grandpa“ ist ein Mann, also lautet das Reflexivpronomen „himself“: „He really enjoyed himself“.",
+					"hr": "„Grandpa“ je muškarac, pa je povratna zamjenica „himself“: „He really enjoyed himself“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-reflexive"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0014-4",
+				"stem": "",
+				"choices": [
+					"most beautiful",
+					"beautifulest",
+					"more beautiful"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“The ... one I've ever seen” needs the superlative; long adjectives use “most”: “the most beautiful”.",
+					"de": "„The ... one I've ever seen“ verlangt den Superlativ; lange Adjektive bilden ihn mit „most“: „the most beautiful“.",
+					"hr": "„The ... one I've ever seen“ traži superlativ; dugi pridjevi tvore ga s „most“: „the most beautiful“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-superlatives"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0014-5",
+				"stem": "",
+				"choices": [
+					"they",
+					"them",
+					"their"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After “send” we need an object pronoun for “photos”: “I'll send them to you”.",
+					"de": "Nach „send“ braucht man für „photos“ ein Objektpronomen: „I'll send them to you“.",
+					"hr": "Iza „send“ treba objektna zamjenica za „photos“: „I'll send them to you“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-two-objects"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0015",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Why I cycle to work\nI [1] to work by car for ten years, but two years ago I sold my car and bought a bike. Now I cycle from my house in Chesterton to my office near the railway station. Every morning I ride along the river, past the boats and the old college gardens. Then I ride [2] the city centre, where there are lots of other cyclists. The ride takes twenty minutes, and I never get [3], because there's always something to see. I have saved a lot of money [4] I started cycling. My colleague Anjali has [5] bought a bike too, so now we sometimes ride home together after work."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0015-1",
+				"stem": "",
+				"choices": [
+					"have gone",
+					"go",
+					"went"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "This was true for ten years but has finished (“two years ago I sold my car”), so we use the past simple: “I went to work by car”.",
+					"de": "Das galt zehn Jahre lang, ist aber vorbei („two years ago I sold my car“), deshalb Past Simple: „I went to work by car“.",
+					"hr": "To je vrijedilo deset godina, ali je završeno („two years ago I sold my car“), pa koristimo past simple: „I went to work by car“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-perfect-or-past"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0015-2",
+				"stem": "",
+				"choices": [
+					"into",
+					"onto",
+					"at"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "To move from outside to inside a place we use “into”: “I ride into the city centre”.",
+					"de": "Für eine Bewegung von außen nach innen steht „into“: „I ride into the city centre“.",
+					"hr": "Za kretanje izvana prema unutra koristimo „into“: „I ride into the city centre“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-prepositions-movement"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0015-3",
+				"stem": "",
+				"choices": [
+					"boring",
+					"bored",
+					"bore"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "We describe how the writer feels, so we use the -ed adjective: “I never get bored”.",
+					"de": "Es geht um das Gefühl der Person, also das Adjektiv auf -ed: „I never get bored“.",
+					"hr": "Opisujemo kako se osoba osjeća, pa koristimo pridjev na -ed: „I never get bored“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-adjectives-ed-ing"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0015-4",
+				"stem": "",
+				"choices": [
+					"since",
+					"for",
+					"when"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "With the present perfect, “since” + a point or event in the past: “since I started cycling”.",
+					"de": "Mit dem Present Perfect steht „since“ + Zeitpunkt oder Ereignis in der Vergangenheit: „since I started cycling“.",
+					"hr": "Uz present perfect dolazi „since“ + vremenska točka ili događaj u prošlosti: „since I started cycling“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-for-since"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0015-5",
+				"stem": "",
+				"choices": [
+					"yet",
+					"ever",
+					"just"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "“Just” goes between “has” and the participle for something very recent: “has just bought”. “Yet” is used in questions and negatives, at the end.",
+					"de": "„Just“ steht zwischen „has“ und dem Partizip für etwas ganz Neues: „has just bought“. „Yet“ steht in Fragen und Verneinungen am Ende.",
+					"hr": "„Just“ stoji između „has“ i participa za nešto što se upravo dogodilo: „has just bought“. „Yet“ se koristi u pitanjima i niječnim rečenicama, na kraju."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-just-already-yet"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0016",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Dear Mrs Okafor,\nI hope you're well. Do you remember me? I was in your evening English class at Hilltop College in 2024. I'm writing because I have some good news: I [1] my accountancy exams last month! You always told us that we [2] read something in English every day, and I did. This year I've read [3] books in English – about twenty! I haven't found a job [4], but I've had two interviews, and both went well. Next Tuesday I [5] another interview with a big company in Manchester. Wish me luck! Thank you for everything you did for me in your classes.\nBest wishes,\nMehwish Iqbal"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0016-1",
+				"stem": "",
+				"choices": [
+					"passed",
+					"have passed",
+					"pass"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "“Last month” is a finished time, so we use the past simple: “I passed”, not the present perfect.",
+					"de": "„Last month“ ist eine abgeschlossene Zeit, deshalb Past Simple: „I passed“, nicht Present Perfect.",
+					"hr": "„Last month“ je završeno vrijeme, pa koristimo past simple: „I passed“, a ne present perfect."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-perfect-or-past"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0016-2",
+				"stem": "",
+				"choices": [
+					"should",
+					"should to",
+					"shoulded"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "For advice we use “should” + base form, without “to”: “we should read”.",
+					"de": "Für einen Rat steht „should“ + Grundform ohne „to“: „we should read“.",
+					"hr": "Za savjet koristimo „should“ + osnovni oblik bez „to“: „we should read“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-should"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0016-3",
+				"stem": "",
+				"choices": [
+					"a little",
+					"quite a few",
+					"much"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "“Books” is a plural noun, and about twenty is quite a lot: “quite a few books”. “A little” and “much” go with uncountable nouns.",
+					"de": "„Books“ ist ein Nomen im Plural, und etwa zwanzig sind ziemlich viele: „quite a few books“. „A little“ und „much“ stehen bei Unzählbarem.",
+					"hr": "„Books“ je imenica u množini, a dvadesetak je prilično mnogo: „quite a few books“. „A little“ i „much“ idu uz nebrojive imenice."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-few-little"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0016-4",
+				"stem": "",
+				"choices": [
+					"yet",
+					"already",
+					"just"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "In a negative sentence with the present perfect we use “yet” at the end: “I haven't found a job yet”.",
+					"de": "In verneinten Sätzen mit Present Perfect steht „yet“ am Ende: „I haven't found a job yet“.",
+					"hr": "U niječnoj rečenici s present perfectom koristimo „yet“ na kraju: „I haven't found a job yet“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-just-already-yet"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0016-5",
+				"stem": "",
+				"choices": [
+					"have had",
+					"am having",
+					"was having"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "For an arranged meeting in the future we use the present continuous: “Next Tuesday I am having an interview”.",
+					"de": "Für einen festen Termin in der Zukunft steht das Present Continuous: „Next Tuesday I am having an interview“.",
+					"hr": "Za dogovoreni termin u budućnosti koristimo present continuous: „Next Tuesday I am having an interview“."
+				},
+				"tests": {
+					"grammar": "en-grammar-de:a2-future-present"
+				}
+			}
+		]
+	}
+]

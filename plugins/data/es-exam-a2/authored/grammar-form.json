@@ -1,0 +1,1826 @@
+[
+	{
+		"id": "a2-grammar-form-0001",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "¿Has （　　） alguna vez una carta a mano a un amigo?",
+		"choices": [
+			"escribido",
+			"escribiste",
+			"escrito"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The participle of \"escribir\" is irregular: \"escrito\". \"Escribido\" does not exist.",
+			"de": "Das Partizip von „escribir“ ist unregelmäßig: „escrito“. „Escribido“ gibt es nicht."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-perfecto-experiences"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0002",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Esta mañana Nerea ha （　　） un vaso en la cocina.",
+		"choices": [
+			"roto",
+			"rompió",
+			"rompido"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After \"ha\" you need the participle, and the participle of \"romper\" is irregular: \"roto\".",
+			"de": "Nach „ha“ steht das Partizip, und das Partizip von „romper“ ist unregelmäßig: „roto“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-perfecto-experiences"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0003",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "¿Dónde has （　　） las llaves del coche? No las encuentro.",
+		"choices": [
+			"pusiste",
+			"ponido",
+			"puesto"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The participle of \"poner\" is \"puesto\". \"Pusiste\" is the indefinido and cannot follow \"has\".",
+			"de": "Das Partizip von „poner“ ist „puesto“. „Pusiste“ ist Indefinido und kann nicht nach „has“ stehen."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-perfecto-experiences"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0004",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A: ¿（　　） habéis comprado las entradas para el concierto?\nB: Sí, las compramos ayer por internet.",
+		"choices": [
+			"Todavía",
+			"Nunca",
+			"Ya"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Ya\" means \"already\": \"¿Ya habéis comprado...?\" \"Nunca\" (never) contradicts the answer \"Sí, las compramos ayer\", and \"todavía\" (still) does not fit this question.",
+			"de": "„Ya“ bedeutet „schon“: „¿Ya habéis comprado...?“ „Nunca“ (nie) widerspricht der Antwort „Sí, las compramos ayer“, und „todavía“ (noch) passt nicht zu dieser Frage."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-ya-todavia"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0005",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Antes Martina vivía en Zaragoza, pero （　　） no vive allí: ahora está en Huesca.",
+		"choices": [
+			"todavía",
+			"ya",
+			"nunca"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Ya no\" means \"no longer\": she lived there before, but not now. \"Todavía no\" would mean \"not yet\".",
+			"de": "„Ya no“ bedeutet „nicht mehr“: Früher wohnte sie dort, jetzt nicht mehr. „Todavía no“ hieße „noch nicht“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-ya-todavia"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0006",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Son las once de la noche y los niños （　　） están despiertos. ¡Tienen que dormir ya!",
+		"choices": [
+			"todavía no",
+			"ya no",
+			"todavía"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Todavía\" + verb means \"still\": the children are still awake. \"Ya no\" and \"todavía no\" would mean they are not awake.",
+			"de": "„Todavía“ + Verb bedeutet „noch“: Die Kinder sind noch wach. „Ya no“ und „todavía no“ hießen, dass sie nicht wach sind."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-ya-todavia"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0007",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A: ¿Dónde está la mochila de Hugo?\nB: （　　） he dejado en tu habitación.",
+		"choices": [
+			"La",
+			"Le",
+			"Lo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"La mochila\" is feminine and the direct object, so the pronoun is \"la\": \"La he dejado\".",
+			"de": "„La mochila“ ist feminin und direktes Objekt, also heißt das Pronomen „la“: „La he dejado“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-direct-object-pronouns"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0008",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Estos tomates son muy buenos. ¿（　　） compras tú en el mercado?",
+		"choices": [
+			"Las",
+			"Les",
+			"Los"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Los tomates\" is masculine plural and the direct object: \"¿Los compras...?\" \"Les\" is for indirect objects.",
+			"de": "„Los tomates“ ist maskulin Plural und direktes Objekt: „¿Los compras...?“ „Les“ steht für das indirekte Objekt."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-direct-object-pronouns"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0009",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Chicos, si queréis, mañana （　　） llevo a la estación en coche.",
+		"choices": [
+			"los",
+			"nos",
+			"os"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The speaker talks to \"chicos\" as vosotros (\"queréis\"), so the direct object pronoun is \"os\".",
+			"de": "Hier werden die „chicos“ mit vosotros angesprochen („queréis“), also heißt das Objektpronomen „os“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-direct-object-pronouns"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0010",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A: ¿Has visto a Rocío hoy?\nB: No, no （　　） he visto.",
+		"choices": [
+			"la",
+			"le",
+			"lo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Rocío is a woman, so the direct object pronoun is \"la\". In Spain \"le\" is possible for a man, never for a woman.",
+			"de": "Rocío ist eine Frau, also heißt das Objektpronomen „la“. „Le“ geht in Spanien für einen Mann, nie für eine Frau."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-leismo-de-persona"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0011",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A: ¿Y el paraguas azul?\nB: （　　） tiene Pablo en su coche.",
+		"choices": [
+			"Le",
+			"Lo",
+			"La"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"El paraguas\" is a thing and masculine, so only \"lo\" is correct; \"le\" is never used for things.",
+			"de": "„El paraguas“ ist eine Sache und maskulin, also ist nur „lo“ richtig; „le“ steht nie für Sachen."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-leismo-de-persona"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0012",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "¿Conoces al novio de Ainhoa? Yo （　　） conocí ayer en la fiesta.",
+		"choices": [
+			"le",
+			"la",
+			"les"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "For one man, Spain accepts \"le\" (as well as \"lo\"): \"Le conocí\". \"La\" is for a woman and \"les\" is plural.",
+			"de": "Für einen Mann ist in Spanien „le“ (wie „lo“) richtig: „Le conocí“. „La“ steht für eine Frau, „les“ ist Plural."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-leismo-de-persona"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0013",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A mis abuelos （　　） mando una postal desde cada viaje.",
+		"choices": [
+			"las",
+			"les",
+			"los"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"A mis abuelos\" is the indirect object (to whom), plural: \"les mando\". \"Los\" and \"las\" are direct object pronouns.",
+			"de": "„A mis abuelos“ ist das indirekte Objekt (wem), Plural: „les mando“. „Los“ und „las“ sind direkte Objektpronomen."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-indirect-object-pronouns"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0014",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mi hermana （　　） ha regalado un reloj a mi padre.",
+		"choices": [
+			"la",
+			"lo",
+			"le"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The father receives the watch, so he is the indirect object: \"le ha regalado\". The watch itself is the direct object.",
+			"de": "Der Vater bekommt die Uhr, er ist also indirektes Objekt: „le ha regalado“. Die Uhr ist das direkte Objekt."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-indirect-object-pronouns"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0015",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A: ¿Qué （　　） ha dicho el médico, Rafa?\nB: Que tengo que descansar.",
+		"choices": [
+			"te",
+			"tu",
+			"ti"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Before the verb the indirect object pronoun for tú is \"te\": \"¿Qué te ha dicho?\" \"Ti\" is only used after a preposition.",
+			"de": "Vor dem Verb heißt das indirekte Objektpronomen für tú „te“: „¿Qué te ha dicho?“ „Ti“ steht nur nach einer Präposition."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-indirect-object-pronouns"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0016",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A: ¿Me dejas tu cargador?\nB: Sí, ahora （　　） dejo.",
+		"choices": [
+			"te la",
+			"se lo",
+			"te lo"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To you (te) + \"el cargador\" (lo): \"te lo dejo\". \"La\" is feminine and \"se lo\" would mean to him or her.",
+			"de": "Dir (te) + „el cargador“ (lo): „te lo dejo“. „La“ ist feminin, und „se lo“ hieße ihm oder ihr."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-double-pronouns"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0017",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A: ¿Le has dado las llaves a Iratxe?\nB: Sí, ya （　　） he dado.",
+		"choices": [
+			"se los",
+			"se las",
+			"le las"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Le\" becomes \"se\" before \"las\": \"se las he dado\". \"Los\" does not fit, because \"las llaves\" is feminine.",
+			"de": "„Le“ wird vor „las“ zu „se“: „se las he dado“. „Los“ passt nicht, weil „las llaves“ feminin ist."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-double-pronouns"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0018",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A: ¿Quién os ha traído estos pasteles?\nB: （　　） ha traído la vecina del tercero.",
+		"choices": [
+			"Os los",
+			"Nos los",
+			"Nos les"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To us (nos) + \"los pasteles\" (los): \"Nos los ha traído\". \"Les\" is not a direct object pronoun for things.",
+			"de": "Uns (nos) + „los pasteles“ (los): „Nos los ha traído“. „Les“ ist kein direktes Objektpronomen für Sachen."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-double-pronouns"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0019",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Después del partido, a Gorka le （　　） mucho las piernas.",
+		"choices": [
+			"duele",
+			"duelo",
+			"duelen"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Doler\" agrees with the thing that hurts: \"las piernas\" is plural, so \"le duelen\".",
+			"de": "„Doler“ richtet sich nach dem, was wehtut: „las piernas“ ist Plural, also „le duelen“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-gustar-type-verbs"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0020",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A: ¿Qué （　　） este piso?\nB: Me gusta mucho; tiene mucha luz.",
+		"choices": [
+			"tú pareces",
+			"te parece",
+			"te parecen"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Parecer\" works like \"gustar\": \"¿Qué te parece este piso?\" The verb is singular because \"este piso\" is singular.",
+			"de": "„Parecer“ funktioniert wie „gustar“: „¿Qué te parece este piso?“ Das Verb steht im Singular, weil „este piso“ Singular ist."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-gustar-type-verbs"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0021",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "¿Os （　　） ir al cine esta noche?",
+		"choices": [
+			"apetecen",
+			"apetece",
+			"apetecéis"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With an infinitive (\"ir al cine\") the verb stays singular: \"¿Os apetece...?\" The person is shown by \"os\", not by the ending.",
+			"de": "Mit einem Infinitiv („ir al cine“) bleibt das Verb im Singular: „¿Os apetece...?“ Die Person zeigt „os“, nicht die Endung."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-gustar-type-verbs"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0022",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "El tren a Cuenca es （　　） rápido que el autobús.",
+		"choices": [
+			"más",
+			"tan",
+			"tanto"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A comparison with \"que\" needs \"más\" (or \"menos\"): \"más rápido que\". \"Tan\" goes with \"como\".",
+			"de": "Ein Vergleich mit „que“ braucht „más“ (oder „menos“): „más rápido que“. „Tan“ steht mit „como“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-comparatives"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0023",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mi hermana Itziar tiene （　　） libros como yo.",
+		"choices": [
+			"tan",
+			"tantas",
+			"tantos"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Before a noun you use \"tanto\" agreeing with it: \"libros\" is masculine plural, so \"tantos libros como\".",
+			"de": "Vor einem Nomen steht „tanto“, angeglichen: „libros“ ist maskulin Plural, also „tantos libros como“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-comparatives"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0024",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Esta paella está rica, pero la de tu madre es （　　） que esta.",
+		"choices": [
+			"mejor",
+			"más bien",
+			"más mejor"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The comparative of \"bueno\" is \"mejor\", without \"más\". \"Más mejor\" is a typical mistake.",
+			"de": "Der Komparativ von „bueno“ ist „mejor“, ohne „más“. „Más mejor“ ist ein typischer Fehler."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-comparatives"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0025",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Es el restaurante más barato （　　） barrio.",
+		"choices": [
+			"de la",
+			"del",
+			"que el"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The superlative takes \"de\": \"el más barato del barrio\" (de + el = del). \"Barrio\" is masculine, so not \"de la\".",
+			"de": "Der Superlativ steht mit „de“: „el más barato del barrio“ (de + el = del). „Barrio“ ist maskulin, also nicht „de la“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-superlatives"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0026",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "¡Esta sopa de ajo está （　　）!",
+		"choices": [
+			"riquísima",
+			"riquísimo",
+			"muy riquísima"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Rico\" + -ísimo becomes \"riquísimo\", here feminine for \"sopa\": \"riquísima\". \"Muy\" cannot go before an -ísimo form.",
+			"de": "„Rico“ + -ísimo wird zu „riquísimo“, hier feminin wegen „sopa“: „riquísima“. Vor einer -ísimo-Form steht kein „muy“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-superlatives"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0027",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Para mí, julio es （　　） mes del año para viajar: hay mucha gente y hace mucho calor.",
+		"choices": [
+			"la peor",
+			"el peor",
+			"lo peor"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Mes\" is masculine, so \"el peor mes\". \"Lo peor\" is not used before a noun.",
+			"de": "„Mes“ ist maskulin, also „el peor mes“. „Lo peor“ steht nicht vor einem Nomen."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-superlatives"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0028",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A: ¿De quién es esta chaqueta?\nB: Es （　　）. ¡Gracias!",
+		"choices": [
+			"mi",
+			"mía",
+			"mío"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "After \"ser\" you use the stressed possessive, agreeing with \"chaqueta\" (feminine): \"Es mía\". \"Mi\" only goes before a noun.",
+			"de": "Nach „ser“ steht das betonte Possessiv, angeglichen an „chaqueta“ (feminin): „Es mía“. „Mi“ steht nur vor einem Nomen."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-possessive-pronouns"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0029",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Nuestro piso es pequeño, pero （　　） es muy grande, ¿verdad, chicos?",
+		"choices": [
+			"el vuestro",
+			"la vuestra",
+			"vuestro"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Without the noun you need the article: \"el vuestro\" (= vuestro piso). \"Piso\" is masculine, so not \"la vuestra\".",
+			"de": "Ohne Nomen braucht man den Artikel: „el vuestro“ (= vuestro piso). „Piso“ ist maskulin, also nicht „la vuestra“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-possessive-pronouns"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0030",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ayer vi a un amigo （　　） en el metro.",
+		"choices": [
+			"me",
+			"mi",
+			"mío"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After the noun the stressed possessive is used: \"un amigo mío\" (a friend of mine). \"Mi\" only goes before the noun.",
+			"de": "Nach dem Nomen steht das betonte Possessiv: „un amigo mío“ (ein Freund von mir). „Mi“ steht nur vor dem Nomen."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-possessive-pronouns"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0031",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ayer nosotros （　　） en un restaurante gallego.",
+		"choices": [
+			"cenemos",
+			"cenasteis",
+			"cenamos"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Indefinido of \"cenar\" for nosotros: \"cenamos\". \"Cenasteis\" is for vosotros.",
+			"de": "Indefinido von „cenar“ für nosotros: „cenamos“. „Cenasteis“ gehört zu vosotros."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-indefinido-regular"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0032",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "¿A qué hora （　　） vosotros anoche de la fiesta?",
+		"choices": [
+			"salisteis",
+			"salís",
+			"salistes"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Anoche\" needs the indefinido; for vosotros it is \"salisteis\". \"Salistes\" is a common mistake and \"salís\" is present.",
+			"de": "„Anoche“ verlangt den Indefinido; für vosotros heißt er „salisteis“. „Salistes“ ist ein häufiger Fehler, „salís“ ist Präsens."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-indefinido-regular"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0033",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "El sábado pasado mi hijo （　　） su primera carta en español.",
+		"choices": [
+			"escribío",
+			"escribió",
+			"escribe"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"El sábado pasado\" needs the indefinido: \"escribió\", with the accent on the last syllable.",
+			"de": "„El sábado pasado“ verlangt den Indefinido: „escribió“, mit Akzent auf der letzten Silbe."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-indefinido-regular"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0034",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "El verano pasado （　　） dos semanas en Cádiz con unos amigos.",
+		"choices": [
+			"estuví",
+			"estoy",
+			"estuve"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Estar\" has the stem \"estuv-\" and the ending \"-e\" without an accent: \"estuve\".",
+			"de": "„Estar“ hat den Stamm „estuv-“ und die Endung „-e“ ohne Akzent: „estuve“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-indefinido-irregular"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0035",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ayer Ana y Rubén no （　　） venir a clase.",
+		"choices": [
+			"pudo",
+			"pudieron",
+			"podieron"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Poder\" has the stem \"pud-\" in the indefinido; for ellos: \"pudieron\".",
+			"de": "„Poder“ hat im Indefinido den Stamm „pud-“; für ellos: „pudieron“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-indefinido-irregular"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0036",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "¿Qué （　　） tú el domingo por la tarde?",
+		"choices": [
+			"haciste",
+			"hizo",
+			"hiciste"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Hacer\" has the stem \"hic-\" in the indefinido: tú \"hiciste\". \"Hizo\" is the form for él or usted.",
+			"de": "„Hacer“ hat im Indefinido den Stamm „hic-“: tú „hiciste“. „Hizo“ ist die Form für él oder usted."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-indefinido-irregular"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0037",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mis padres me （　　） unos dulces de Portugal.",
+		"choices": [
+			"trajeron",
+			"traieron",
+			"trajieron"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Traer\" has the stem \"traj-\" and, after j, the ellos ending is \"-eron\": \"trajeron\".",
+			"de": "„Traer“ hat den Stamm „traj-“, und nach j heißt die ellos-Endung „-eron“: „trajeron“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-indefinido-irregular"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0038",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "En el restaurante, Lucía （　　） una ensalada y agua con gas.",
+		"choices": [
+			"pidío",
+			"pedió",
+			"pidió"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Pedir\" changes e to i in the él form of the indefinido: \"pidió\", with the accent on the last syllable.",
+			"de": "„Pedir“ wechselt in der él-Form des Indefinido von e zu i: „pidió“, mit Akzent auf der letzten Silbe."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-indefinido-stem-spelling"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0039",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Anoche el bebé de Joana （　　） ocho horas seguidas.",
+		"choices": [
+			"durmió",
+			"dormió",
+			"durmío"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Dormir\" changes o to u in the él form of the indefinido: \"durmió\".",
+			"de": "„Dormir“ wechselt in der él-Form des Indefinido von o zu u: „durmió“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-indefinido-stem-spelling"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0040",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ayer yo （　　） a casa muy tarde por el tráfico.",
+		"choices": [
+			"llegé",
+			"llegué",
+			"lleguí"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "In the yo form \"llegar\" adds a u to keep the hard g sound: \"llegué\".",
+			"de": "In der yo-Form bekommt „llegar“ ein u, damit das g hart bleibt: „llegué“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-indefinido-stem-spelling"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0041",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Vivo en Logroño （　　） 2019.",
+		"choices": [
+			"desde hace",
+			"hace",
+			"desde"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Before a date (a point in time) you use \"desde\": \"desde 2019\". \"Desde hace\" goes before a period, like \"siete años\".",
+			"de": "Vor einem Datum (Zeitpunkt) steht „desde“: „desde 2019“. „Desde hace“ steht vor einem Zeitraum wie „siete años“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-past-time-markers"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0042",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Conocí a mi mujer （　　） doce años, en un viaje a Asturias.",
+		"choices": [
+			"desde",
+			"hace",
+			"desde hace"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With the indefinido, \"hace\" + period says how long ago: \"hace doce años\". \"Desde hace\" goes with the present.",
+			"de": "Mit dem Indefinido sagt „hace“ + Zeitraum, wie lange etwas her ist: „hace doce años“. „Desde hace“ steht mit dem Präsens."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-past-time-markers"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0043",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Estudio alemán （　　） seis meses y ya entiendo bastante.",
+		"choices": [
+			"desde hace",
+			"hace",
+			"desde"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The present + \"desde hace\" + period says how long something has been going on: \"desde hace seis meses\".",
+			"de": "Präsens + „desde hace“ + Zeitraum sagt, seit wann etwas andauert: „desde hace seis meses“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-past-time-markers"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0044",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ayer Carmen （　　） en bici al trabajo por primera vez y le gustó mucho.",
+		"choices": [
+			"iba",
+			"ha ido",
+			"fue"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Ayer\" is a finished time, so Spanish uses the indefinido: \"fue\". The perfecto \"ha ido\" goes with times like \"hoy\", and \"iba\" does not fit a single event \"por primera vez\".",
+			"de": "„Ayer“ ist eine abgeschlossene Zeit, daher steht das Indefinido: „fue“. Das Perfecto „ha ido“ passt zu Zeiten wie „hoy“, und „iba“ passt nicht zu einem einmaligen Ereignis „por primera vez“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-perfecto-vs-indefinido"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0045",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "El año pasado （　　） a Lisboa en tren.",
+		"choices": [
+			"vamos",
+			"fuimos",
+			"hemos ido"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"El año pasado\" is a finished time, so Spain uses the indefinido: \"fuimos\".",
+			"de": "„El año pasado“ ist abgeschlossen, also steht in Spanien der Indefinido: „fuimos“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-perfecto-vs-indefinido"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0046",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Esta semana Pilar （　　） dos veces al gimnasio.",
+		"choices": [
+			"fue",
+			"iba",
+			"ha ido"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Esta semana\" is not finished yet, so it takes the pretérito perfecto: \"ha ido\".",
+			"de": "„Esta semana“ ist noch nicht vorbei, deshalb steht das Pretérito perfecto: „ha ido“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-perfecto-vs-indefinido"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0047",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A: ¿（　　） el piso el mes pasado?\nB: Sí, en dos días. ¿Te gusta el color?",
+		"choices": [
+			"pintasteis",
+			"pintabais",
+			"habéis pintado"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"El mes pasado\" is a finished time, so Spain uses the indefinido: \"pintasteis\". The perfecto \"habéis pintado\" goes with este mes or hoy.",
+			"de": "„El mes pasado“ ist eine abgeschlossene Zeit, daher steht in Spanien das Indefinido: „pintasteis“. Das Perfecto „habéis pintado“ steht bei este mes oder hoy."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-perfecto-vs-indefinido"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0048",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Cuando era niño, Marcos （　　） al fútbol todos los sábados.",
+		"choices": [
+			"juegaba",
+			"jugía",
+			"jugaba"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A past habit takes the imperfecto; \"jugar\" is an -ar verb, so \"jugaba\", without the stem change.",
+			"de": "Eine Gewohnheit in der Vergangenheit steht im Imperfecto; „jugar“ ist ein -ar-Verb, also „jugaba“, ohne Stammwechsel."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-imperfecto"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0049",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "De pequeños, mi hermano y yo （　　） mucho a casa de los abuelos.",
+		"choices": [
+			"íbamos",
+			"iban",
+			"íbais"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Ir\" is irregular in the imperfecto: nosotros \"íbamos\". \"Iban\" is for ellos, and the vosotros form is \"ibais\" without an accent.",
+			"de": "„Ir“ ist im Imperfecto unregelmäßig: nosotros „íbamos“. „Iban“ gehört zu ellos, und die vosotros-Form ist „ibais“ ohne Akzent."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-imperfecto"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0050",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "En mi pueblo antes no （　　） supermercado, solo una tienda pequeña.",
+		"choices": [
+			"había",
+			"hay",
+			"habían"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Antes\" describes the past, so the imperfecto \"había\". \"Hay/había\" has only one form, also with plural nouns.",
+			"de": "„Antes“ beschreibt die Vergangenheit, also Imperfecto „había“. „Hay/había“ hat nur eine Form, auch vor Plural."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-imperfecto"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0051",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "¿Vosotros （　　） mucho la tele de niños?",
+		"choices": [
+			"veíamos",
+			"veíais",
+			"víais"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Imperfecto of \"ver\" for vosotros: \"veíais\" (the stem \"ve-\" stays). \"Veíamos\" is for nosotros.",
+			"de": "Imperfecto von „ver“ für vosotros: „veíais“ (der Stamm „ve-“ bleibt). „Veíamos“ gehört zu nosotros."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-imperfecto"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0052",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Estaba en la ducha y de repente （　　） el teléfono.",
+		"choices": [
+			"sonó",
+			"sonaba",
+			"suena"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"De repente\" introduces a single event, which takes the indefinido: \"sonó\". The background is \"estaba en la ducha\".",
+			"de": "„De repente“ leitet ein einzelnes Ereignis ein, das im Indefinido steht: „sonó“. Der Hintergrund ist „estaba en la ducha“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-imperfecto-vs-indefinido"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0053",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Cuando llegamos a la playa, ya （　　） mucha gente.",
+		"choices": [
+			"hay",
+			"había",
+			"hubo"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The situation when we arrived is background, so the imperfecto: \"había mucha gente\".",
+			"de": "Die Lage bei unserer Ankunft ist Hintergrund, also Imperfecto: „había mucha gente“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-imperfecto-vs-indefinido"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0054",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ayer （　　） dos horas en la cola de la oficina de correos.",
+		"choices": [
+			"estuve",
+			"estaba",
+			"estoy"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A closed period (\"dos horas\") in the past takes the indefinido: \"estuve dos horas\".",
+			"de": "Ein abgeschlossener Zeitraum („dos horas“) in der Vergangenheit steht im Indefinido: „estuve dos horas“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-imperfecto-vs-indefinido"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0055",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Cuando （　　） pequeña, Noa vivía en Vigo.",
+		"choices": [
+			"fue",
+			"era",
+			"es"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Age and descriptions in the past take the imperfecto: \"cuando era pequeña\".",
+			"de": "Alter und Beschreibungen in der Vergangenheit stehen im Imperfecto: „cuando era pequeña“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-imperfecto-vs-indefinido"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0056",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Acabo （　　） llegar a casa; te llamo en diez minutos.",
+		"choices": [
+			"en",
+			"a",
+			"de"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Acabar de\" + infinitive means \"to have just done\": \"Acabo de llegar\".",
+			"de": "„Acabar de“ + Infinitiv bedeutet „gerade etwas getan haben“: „Acabo de llegar“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-periphrases"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0057",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mi padre ha dejado （　　） fumar y ahora corre todas las mañanas.",
+		"choices": [
+			"por",
+			"de",
+			"a"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Dejar de\" + infinitive means \"to stop doing\": \"ha dejado de fumar\".",
+			"de": "„Dejar de“ + Infinitiv bedeutet „mit etwas aufhören“: „ha dejado de fumar“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-periphrases"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0058",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Los domingos mi familia y yo （　　） comer en casa de los abuelos.",
+		"choices": [
+			"solemos",
+			"suelemos",
+			"solimos"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Soler\" changes o to ue only in the stressed forms; nosotros keeps o: \"solemos\".",
+			"de": "„Soler“ wechselt nur in den betonten Formen von o zu ue; nosotros behält o: „solemos“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-periphrases"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0059",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "¿Quieres （　　） café, Amaia?",
+		"choices": [
+			"un otro",
+			"otro",
+			"uno otro"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Otro\" is used without \"un\": \"¿Quieres otro café?\" \"Un otro\" is a typical mistake.",
+			"de": "„Otro“ steht ohne „un“: „¿Quieres otro café?“ „Un otro“ ist ein typischer Fehler."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-indefinites"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0060",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "El domingo no hay （　　） farmacia abierta en este barrio.",
+		"choices": [
+			"alguna",
+			"ninguna",
+			"ningún"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "After \"no\" + verb you use \"ninguno\", here feminine for \"farmacia\": \"ninguna\". \"Ningún\" is masculine.",
+			"de": "Nach „no“ + Verb steht „ninguno“, hier feminin wegen „farmacia“: „ninguna“. „Ningún“ ist maskulin."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-indefinites"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0061",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "¿Ha llamado （　　） esta mañana? Estaba en una reunión.",
+		"choices": [
+			"alguien",
+			"algo",
+			"algún"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Alguien\" means \"somebody\", for people. \"Algo\" is for things and \"algún\" needs a noun after it.",
+			"de": "„Alguien“ bedeutet „jemand“, für Personen. „Algo“ steht für Sachen, und nach „algún“ muss ein Nomen kommen."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-indefinites"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0062",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Espera un momento, todavía no （　　） lista; me estoy peinando.",
+		"choices": [
+			"es",
+			"estoy",
+			"soy"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Estar lista\" means \"to be ready\". \"Ser lista\" means \"to be clever\", which does not fit here.",
+			"de": "„Estar lista“ bedeutet „fertig sein“. „Ser lista“ bedeutet „klug sein“ und passt hier nicht."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-ser-estar-meaning"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0063",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mi primo Unai （　　） muy listo: siempre saca muy buenas notas.",
+		"choices": [
+			"estás",
+			"está",
+			"es"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Ser listo\" means \"to be clever\", which fits the good marks. \"Estar listo\" would mean \"to be ready\".",
+			"de": "„Ser listo“ bedeutet „klug sein“ und passt zu den guten Noten. „Estar listo“ hieße „fertig sein“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-ser-estar-meaning"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0064",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "El concierto de jazz （　　） en la plaza Mayor a las nueve.",
+		"choices": [
+			"está",
+			"es",
+			"hay"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "For where or when an event takes place, Spanish uses \"ser\": \"El concierto es en la plaza Mayor\".",
+			"de": "Für Ort oder Zeit einer Veranstaltung steht „ser“: „El concierto es en la plaza Mayor“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-ser-estar-meaning"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0065",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Hoy no voy a clase porque （　　） mala; tengo fiebre.",
+		"choices": [
+			"estoy",
+			"es",
+			"soy"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Estar mala\" means \"to be ill\". \"Ser mala\" would mean \"to be a bad person\".",
+			"de": "„Estar mala“ bedeutet „krank sein“. „Ser mala“ hieße „ein schlechter Mensch sein“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-ser-estar-meaning"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0066",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Toma, Daniela, este pastel es （　　） ti.",
+		"choices": [
+			"a",
+			"por",
+			"para"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "For the person who receives something, use \"para\": \"es para ti\".",
+			"de": "Für die Person, die etwas bekommt, steht „para“: „es para ti“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-por-para"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0067",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "¡Muchas gracias （　　） las flores, Yolanda!",
+		"choices": [
+			"por",
+			"de",
+			"para"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You thank somebody for something with \"gracias por\": \"gracias por las flores\".",
+			"de": "Man dankt für etwas mit „gracias por“: „gracias por las flores“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-por-para"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0068",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Compré esta lámpara （　　） doce euros en el Rastro.",
+		"choices": [
+			"para",
+			"por",
+			"con"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The price you pay goes with \"por\": \"por doce euros\".",
+			"de": "Der bezahlte Preis steht mit „por“: „por doce euros“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-por-para"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0069",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Este año Sergio ahorra dinero （　　） comprarse una moto.",
+		"choices": [
+			"para",
+			"por",
+			"de"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A purpose (in order to) is \"para\" + infinitive: \"para comprarse una moto\".",
+			"de": "Ein Zweck (um zu) ist „para“ + Infinitiv: „para comprarse una moto“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-por-para"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0070",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Laura, （　　） aquí un momento, por favor.",
+		"choices": [
+			"vienes",
+			"ven",
+			"vene"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The tú imperative of \"venir\" is irregular: \"ven\".",
+			"de": "Der tú-Imperativ von „venir“ ist unregelmäßig: „ven“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-imperative-tu-vosotros"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0071",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Chicos, （　　） la mesa, que vamos a comer.",
+		"choices": [
+			"poned",
+			"pone",
+			"ponid"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The vosotros imperative is the infinitive with -d instead of -r: \"poner\" → \"poned\".",
+			"de": "Der vosotros-Imperativ ist der Infinitiv mit -d statt -r: „poner“ → „poned“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-imperative-tu-vosotros"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0072",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Hugo, （　　） la verdad: ¿te gusta mi nuevo corte de pelo?",
+		"choices": [
+			"dice",
+			"dí",
+			"di"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The tú imperative of \"decir\" is the short form \"di\", written without an accent.",
+			"de": "Der tú-Imperativ von „decir“ ist die Kurzform „di“, ohne Akzent geschrieben."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-imperative-tu-vosotros"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0073",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Señor Aranda, para ir al ayuntamiento, （　　） usted la segunda calle a la derecha.",
+		"choices": [
+			"toma",
+			"tome",
+			"tomé"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The usted imperative of an -ar verb ends in -e: \"tome\". \"Toma\" is the tú form.",
+			"de": "Der usted-Imperativ eines -ar-Verbs endet auf -e: „tome“. „Toma“ ist die tú-Form."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-imperative-usted"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0074",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Por favor, （　　） ustedes aquí su nombre y su teléfono.",
+		"choices": [
+			"escriban",
+			"escribad",
+			"escriben"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The ustedes imperative of an -ir verb ends in -an: \"escriban\".",
+			"de": "Der ustedes-Imperativ eines -ir-Verbs endet auf -an: „escriban“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-imperative-usted"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0075",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Señora Durán, （　　） usted con nosotros, por favor; el tren sale del andén 3.",
+		"choices": [
+			"vienga",
+			"venga",
+			"vengue"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The usted imperative comes from the yo form \"vengo\": \"venga\".",
+			"de": "Der usted-Imperativ kommt von der yo-Form „vengo“: „venga“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-imperative-usted"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0076",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mamá, （　　） la sal, por favor.",
+		"choices": [
+			"pásenme",
+			"pasame",
+			"pásame"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "With tú the pronoun is attached to the imperative, which then needs an accent: \"pásame\". \"Pásenme\" is for ustedes.",
+			"de": "Bei tú wird das Pronomen an den Imperativ angehängt, der dann einen Akzent braucht: „pásame“. „Pásenme“ gehört zu ustedes."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-imperative-pronouns"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0077",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Niños, （　　） ya, que es muy tarde.",
+		"choices": [
+			"acostaos",
+			"acostados",
+			"acostadnos"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Vosotros imperative + \"os\" drops the -d: \"acostad\" + \"os\" = \"acostaos\".",
+			"de": "Vosotros-Imperativ + „os“ verliert das -d: „acostad“ + „os“ = „acostaos“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-imperative-pronouns"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0078",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Señor Pons, （　　）, por favor; la doctora viene enseguida.",
+		"choices": [
+			"siéntese",
+			"siéntase",
+			"síentese"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The usted imperative of \"sentarse\" is \"siéntese\" (sentar → siente + se). \"Siéntase\" comes from \"sentirse\" (to feel).",
+			"de": "Der usted-Imperativ von „sentarse“ ist „siéntese“ (sentar → siente + se). „Siéntase“ kommt von „sentirse“ (sich fühlen)."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-imperative-pronouns"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0079",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Javi, no （　　） la ventana, que hace frío.",
+		"choices": [
+			"abre",
+			"abres",
+			"abras"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The negative tú imperative of an -ir verb ends in -as: \"no abras\". \"Abre\" is only for the positive form.",
+			"de": "Der verneinte tú-Imperativ eines -ir-Verbs endet auf -as: „no abras“. „Abre“ gilt nur für den bejahten Imperativ."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-imperative-negative"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0080",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Chicos, no （　　） tarde esta noche, que mañana hay clase.",
+		"choices": [
+			"volváis",
+			"volved",
+			"volvéis"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The negative vosotros imperative of \"volver\" is \"no volváis\". \"Volved\" is only the positive form.",
+			"de": "Der verneinte vosotros-Imperativ von „volver“ ist „no volváis“. „Volved“ ist nur die bejahte Form."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-imperative-negative"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0081",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "No se （　　）, señora Molina: su maleta está aquí.",
+		"choices": [
+			"preocupa",
+			"preocupes",
+			"preocupe"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "For usted, the negative imperative of \"preocuparse\" is \"no se preocupe\". \"Preocupes\" is the tú form.",
+			"de": "Für usted heißt der verneinte Imperativ von „preocuparse“ „no se preocupe“. „Preocupes“ ist die tú-Form."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-imperative-negative"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0082",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "El próximo año mis padres （　　） en Mallorca.",
+		"choices": [
+			"vivirán",
+			"viverán",
+			"vivieron"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The future is the whole infinitive + ending: \"vivir\" + \"-án\" = \"vivirán\".",
+			"de": "Das Futur ist der ganze Infinitiv + Endung: „vivir“ + „-án“ = „vivirán“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-future"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0083",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mañana no （　　） tiempo para comer con vosotros.",
+		"choices": [
+			"teneré",
+			"tendré",
+			"tenré"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Tener\" has the irregular future stem \"tendr-\": \"tendré\".",
+			"de": "„Tener“ hat den unregelmäßigen Futurstamm „tendr-“: „tendré“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-future"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0084",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Si （　　） tiempo el domingo, te ayudaré a pintar la cocina.",
+		"choices": [
+			"tenía",
+			"tendré",
+			"tengo"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After \"si\" for a possible condition you use the present, not the future: \"Si tengo tiempo, te ayudaré\".",
+			"de": "Nach „si“ steht bei einer möglichen Bedingung das Präsens, nicht das Futur: „Si tengo tiempo, te ayudaré“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-future"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0085",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "¿（　　） cerrar la puerta, por favor? Hay mucho ruido en el pasillo.",
+		"choices": [
+			"Pudrías",
+			"Podrías",
+			"Poderías"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Poder\" has the irregular stem \"podr-\" in the conditional: \"¿Podrías...?\" is a polite request.",
+			"de": "„Poder“ hat im Konditional den unregelmäßigen Stamm „podr-“: „¿Podrías...?“ ist eine höfliche Bitte."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-conditional-courtesy"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0086",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Me （　　） visitar Granada en primavera con mi pareja.",
+		"choices": [
+			"gustaré",
+			"gustaría",
+			"gustarías"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Me gustaría\" (I would like) agrees with the infinitive, so it is singular, third person.",
+			"de": "„Me gustaría“ (ich würde gern) richtet sich nach dem Infinitiv, steht also in der dritten Person Singular."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-conditional-courtesy"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0087",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Estás muy cansado. Yo que tú, me （　　） a la cama ya.",
+		"choices": [
+			"iré",
+			"irías",
+			"iría"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Advice with \"yo que tú\" takes the conditional in the yo form: \"me iría\".",
+			"de": "Ein Rat mit „yo que tú“ steht im Konditional, yo-Form: „me iría“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-conditional-courtesy"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0088",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Esa es la tienda （　　） compré mis gafas nuevas.",
+		"choices": [
+			"que",
+			"lo que",
+			"donde"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After a place, \"donde\" introduces the clause: \"la tienda donde compré\". \"Que\" alone would need \"en la que\".",
+			"de": "Nach einem Ort leitet „donde“ den Satz ein: „la tienda donde compré“. Mit „que“ müsste es „en la que“ heißen."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-relatives-que-donde"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0089",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "La chica （　　） vive en el segundo piso es enfermera.",
+		"choices": [
+			"que",
+			"lo que",
+			"donde"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "For a person or thing, the relative pronoun is \"que\": \"la chica que vive...\".",
+			"de": "Für eine Person oder Sache heißt das Relativpronomen „que“: „la chica que vive...“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-relatives-que-donde"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0090",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "No entiendo （　　） dice el profesor; habla muy rápido.",
+		"choices": [
+			"donde",
+			"lo que",
+			"el que"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Lo que\" means \"what, the thing that\": \"No entiendo lo que dice\". \"Donde\" is for places, and \"el que\" needs a noun it refers to.",
+			"de": "„Lo que“ bedeutet „das, was“: „No entiendo lo que dice“. „Donde“ steht für Orte, und „el que“ braucht ein Nomen, auf das es sich bezieht."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-relatives-que-donde"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0091",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "En este pueblo （　　） muy bien: es tranquilo y la gente es amable.",
+		"choices": [
+			"se vive",
+			"se vivimos",
+			"se viven"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Impersonal \"se\" for people in general takes the verb in the singular: \"se vive\".",
+			"de": "Unpersönliches „se“ für Menschen allgemein steht mit dem Verb im Singular: „se vive“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-se-impersonal"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0092",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "En la tienda de Mercè （　　） libros de segunda mano.",
+		"choices": [
+			"se vende",
+			"se vendemos",
+			"se venden"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "With passive \"se\" the verb agrees with the noun: \"libros\" is plural, so \"se venden\".",
+			"de": "Beim passiven „se“ richtet sich das Verb nach dem Nomen: „libros“ ist Plural, also „se venden“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-se-impersonal"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0093",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "En España （　　） bastante tarde, normalmente a las diez.",
+		"choices": [
+			"se cena",
+			"se cenan",
+			"se ceno"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Impersonal \"se\" + verb in the third person singular: \"se cena\" (people have dinner).",
+			"de": "Unpersönliches „se“ + Verb in der dritten Person Singular: „se cena“ (man isst zu Abend)."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-se-impersonal"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0094",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） llegar al hotel, nos duchamos y salimos a cenar.",
+		"choices": [
+			"Cuando",
+			"Después",
+			"Al"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Al\" + infinitive means \"when\": \"Al llegar\". \"Después\" would need \"de\", and \"cuando\" needs a conjugated verb.",
+			"de": "„Al“ + Infinitiv bedeutet „als“: „Al llegar“. „Después“ bräuchte „de“, und nach „cuando“ steht ein konjugiertes Verb."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-narrative-connectors"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0095",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Primero fuimos al mercado y （　　） comimos en un bar del puerto.",
+		"choices": [
+			"después de",
+			"antes de",
+			"luego"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Luego\" (then) links two events. \"Antes de\" and \"después de\" need an infinitive or a noun, not \"comimos\".",
+			"de": "„Luego“ (dann) verbindet zwei Ereignisse. „Antes de“ und „después de“ brauchen einen Infinitiv oder ein Nomen, nicht „comimos“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-narrative-connectors"
+		}
+	},
+	{
+		"id": "a2-grammar-form-0096",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Antes （　　） salir de casa, Elif siempre mira el tiempo en el móvil.",
+		"choices": [
+			"en",
+			"de",
+			"a"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Antes de\" + infinitive means \"before doing\": \"antes de salir\".",
+			"de": "„Antes de“ + Infinitiv bedeutet „bevor“: „antes de salir“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a2-narrative-connectors"
+		}
+	}
+]

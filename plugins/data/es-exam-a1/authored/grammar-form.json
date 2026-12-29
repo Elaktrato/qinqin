@@ -1,0 +1,1826 @@
+[
+	{
+		"id": "a1-grammar-form-0001",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Señora Ortega, ¿（　　） es la nueva profesora de música?",
+		"choices": [
+			"tú",
+			"usted",
+			"vosotros"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Usted\" is the polite form for one person and takes the verb of él: usted es. \"Tú\" would need eres.",
+			"de": "„Usted“ ist die höfliche Anrede für eine Person und hat die Verbform von él: usted es. Zu „tú“ gehört eres."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-subject-pronouns-address"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0002",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Hola, chicos. ¿（　　） sois los amigos de Iker?",
+		"choices": [
+			"Vosotros",
+			"Ustedes",
+			"Ellos"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Sois\" is the vosotros form, the informal plural you used in Spain: vosotros sois. \"Ustedes\" takes son.",
+			"de": "„Sois“ ist die Form von vosotros, dem informellen „ihr“ in Spanien: vosotros sois. Zu „ustedes“ gehört son."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-subject-pronouns-address"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0003",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mamá, ¿（　　） quieres un café?",
+		"choices": [
+			"usted",
+			"tú",
+			"ella"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Quieres\" is the tú form, and you speak to your mother with tú: tú quieres. \"Usted\" and \"ella\" take quiere.",
+			"de": "„Quieres“ ist die Form von tú, und die Mutter duzt man: tú quieres. Zu „usted“ und „ella“ gehört quiere."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-subject-pronouns-address"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0004",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mis padres viven en Lugo, pero （　　） vivimos en Bilbao.",
+		"choices": [
+			"nosotros",
+			"vosotros",
+			"ellos"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Vivimos\" is the nosotros form, in contrast to my parents: \"nosotros vivimos\".",
+			"de": "„Vivimos“ ist die Form von nosotros, im Gegensatz zu den Eltern: „nosotros vivimos“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-subject-pronouns-address"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0005",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Diego y Lucía （　　） de Sevilla, pero viven en Málaga.",
+		"choices": [
+			"sois",
+			"es",
+			"son"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Two people (ellos) take \"son\": ellos son. \"Sois\" is for vosotros and \"es\" for one person.",
+			"de": "Zwei Personen (ellos) haben „son“: ellos son. „Sois“ gehört zu vosotros, „es“ zu einer Person."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-ser"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0006",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "¿De dónde （　　） tú, Ahmed?",
+		"choices": [
+			"eres",
+			"es",
+			"soy"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With tú, ser is \"eres\": ¿De dónde eres? \"Soy\" is for yo.",
+			"de": "Bei tú heißt ser „eres“: ¿De dónde eres? „Soy“ gehört zu yo."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-ser"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0007",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Vosotros （　　） los nuevos alumnos de la clase, ¿verdad?",
+		"choices": [
+			"son",
+			"sois",
+			"somos"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With vosotros, ser is \"sois\". \"Son\" is for ellos or ustedes.",
+			"de": "Bei vosotros heißt ser „sois“. „Son“ gehört zu ellos oder ustedes."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-ser"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0008",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Necesito （　　） billete para Valencia, por favor.",
+		"choices": [
+			"un",
+			"una",
+			"unos"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Billete\" is masculine singular, so the article is \"un\".",
+			"de": "„Billete“ ist maskulin und Singular, daher steht „un“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-gender-articles"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0009",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） agua del mar está muy fría hoy.",
+		"choices": [
+			"La",
+			"El",
+			"Los"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Agua\" is feminine but starts with a stressed a-, so it takes \"el\": el agua (but: está fría).",
+			"de": "„Agua“ ist feminin, beginnt aber mit betontem a-, daher „el“: el agua (aber: está fría)."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-gender-articles"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0010",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Hoy （　　） clase de español empieza a las seis.",
+		"choices": [
+			"los",
+			"el",
+			"la"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Clase\" is a feminine noun, so it takes \"la\": la clase.",
+			"de": "„Clase“ ist feminin, daher „la“: la clase."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-gender-articles"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0011",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "En mi calle hay dos （　　） nuevas.",
+		"choices": [
+			"tiendes",
+			"tienda",
+			"tiendas"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After \"dos\" the noun is plural; a word ending in a vowel adds -s: tiendas.",
+			"de": "Nach „dos“ steht der Plural; ein Wort auf Vokal bekommt -s: tiendas."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-plural"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0012",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Barcelona y Madrid son dos （　　） muy grandes.",
+		"choices": [
+			"ciudad",
+			"ciudads",
+			"ciudades"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A noun ending in a consonant adds -es in the plural: la ciudad, las ciudades.",
+			"de": "Ein Nomen auf Konsonant bekommt im Plural -es: la ciudad, las ciudades."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-plural"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0013",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） bolígrafos de la mesa son de Wei.",
+		"choices": [
+			"Las",
+			"El",
+			"Los"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Bolígrafos\" is masculine plural, so the article is \"los\".",
+			"de": "„Bolígrafos“ ist maskulin Plural, daher „los“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-plural"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0014",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Vivimos en una casa （　　） con jardín.",
+		"choices": [
+			"pequeño",
+			"pequeña",
+			"pequeñas"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The adjective agrees with \"una casa\" (feminine singular): pequeña.",
+			"de": "Das Adjektiv richtet sich nach „una casa“ (feminin, Singular): pequeña."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-adjective-agreement"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0015",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Los zapatos de Jon son （　　）.",
+		"choices": [
+			"azules",
+			"azul",
+			"azulas"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Azul\" ends in a consonant: it adds -es in the plural and has no feminine form: azules.",
+			"de": "„Azul“ endet auf Konsonant: Plural mit -es, keine eigene feminine Form: azules."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-adjective-agreement"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0016",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mi novia es （　　）; es de Múnich.",
+		"choices": [
+			"alemanes",
+			"alemán",
+			"alemana"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Nationalities have a feminine form in -a: alemán, alemana. \"Mi novia\" is one woman.",
+			"de": "Nationalitäten haben eine feminine Form auf -a: alemán, alemana. „Mi novia“ ist eine Frau."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-adjective-agreement"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0017",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A: ¿（　　） vives?\nB: En la calle Mayor, número 8.",
+		"choices": [
+			"Dónde",
+			"Cuándo",
+			"Quién"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The answer is a place, so the question word is \"dónde\" (where).",
+			"de": "Die Antwort ist ein Ort, also fragt man mit „dónde“ (wo)."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-question-words"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0018",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "¿（　　） es tu número de teléfono?",
+		"choices": [
+			"Qué",
+			"Cuál",
+			"Cómo"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "In Spain you ask for a number, name or address with \"cuál\": ¿Cuál es tu número?",
+			"de": "In Spanien fragt man nach Nummer, Namen oder Adresse mit „cuál“: ¿Cuál es tu número?"
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-question-words"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0019",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "¿（　　） hermanos tienes?",
+		"choices": [
+			"Cuántos",
+			"Cuántas",
+			"Cuánto"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Cuánto\" agrees with the noun: \"hermanos\" is masculine plural, so \"cuántos\".",
+			"de": "„Cuánto“ richtet sich nach dem Nomen: „hermanos“ ist maskulin Plural, also „cuántos“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-question-words"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0020",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Yo （　　） en una oficina del centro.",
+		"choices": [
+			"trabaja",
+			"trabajas",
+			"trabajo"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "With yo, a regular -ar verb ends in -o: trabajo.",
+			"de": "Bei yo endet ein regelmäßiges Verb auf -ar auf -o: trabajo."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-present-ar"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0021",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "¿Vosotros （　　） inglés en el trabajo?",
+		"choices": [
+			"habláis",
+			"hablan",
+			"hablamos"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With vosotros, -ar verbs end in -áis: habláis. \"Hablan\" is for ellos or ustedes.",
+			"de": "Bei vosotros enden Verben auf -ar auf -áis: habláis. „Hablan“ gehört zu ellos oder ustedes."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-present-ar"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0022",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mis abuelos （　　） música todas las mañanas.",
+		"choices": [
+			"escucha",
+			"escuchamos",
+			"escuchan"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Mis abuelos\" is ellos, so the verb ends in -an: escuchan.",
+			"de": "„Mis abuelos“ ist ellos, also endet das Verb auf -an: escuchan."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-present-ar"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0023",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Tú （　　） muy bien, Mireia.",
+		"choices": [
+			"canta",
+			"cantas",
+			"cantáis"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With tú, -ar verbs end in -as: cantas. \"Canta\" is for él, ella or usted.",
+			"de": "Bei tú enden Verben auf -ar auf -as: cantas. „Canta“ gehört zu él, ella oder usted."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-present-ar"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0024",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Nosotros （　　） en un piso cerca de la playa.",
+		"choices": [
+			"vivimos",
+			"vivemos",
+			"viven"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Vivir is an -ir verb: with nosotros it ends in -imos, vivimos. \"Vivemos\" mixes in the -er ending.",
+			"de": "Vivir ist ein Verb auf -ir: bei nosotros endet es auf -imos, vivimos. „Vivemos“ nimmt fälschlich die -er-Endung."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-present-er-ir"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0025",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "¿Qué （　　） vosotros normalmente para desayunar?",
+		"choices": [
+			"comís",
+			"comen",
+			"coméis"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Comer is an -er verb: with vosotros it ends in -éis, coméis. \"Comís\" would be an -ir ending.",
+			"de": "Comer ist ein Verb auf -er: bei vosotros endet es auf -éis, coméis. „Comís“ wäre eine -ir-Endung."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-present-er-ir"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0026",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mi hermano （　　） muchos libros en verano.",
+		"choices": [
+			"leo",
+			"lee",
+			"leen"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Mi hermano\" is él, so leer takes -e: lee.",
+			"de": "„Mi hermano“ ist él, also bekommt leer die Endung -e: lee."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-present-er-ir"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0027",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "El billete cuesta （　　） euros.",
+		"choices": [
+			"ciento",
+			"cientos",
+			"cien"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Exactly 100 before a noun is \"cien\": cien euros. \"Ciento\" is used only in numbers like ciento uno.",
+			"de": "Genau 100 vor einem Nomen heißt „cien“: cien euros. „Ciento“ steht nur in Zahlen wie ciento uno."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-numbers-0-100"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0028",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "El número de mi casa es el 22, el （　　）.",
+		"choices": [
+			"veintidos",
+			"veintidós",
+			"veintedós"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The numbers from 21 to 29 are written as one word, and 22 has an accent: \"veintidós\".",
+			"de": "Die Zahlen von 21 bis 29 schreibt man in einem Wort, und 22 hat einen Akzent: „veintidós“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-numbers-0-100"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0029",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mi hija （　　） ocho años.",
+		"choices": [
+			"es",
+			"tiene",
+			"está"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Age is said with tener in Spanish: tiene ocho años.",
+			"de": "Das Alter drückt man im Spanischen mit tener aus: tiene ocho años."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-tener"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0030",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "¿Vosotros （　　） hambre? Hay bocadillos en la cocina.",
+		"choices": [
+			"tenéis",
+			"tienen",
+			"tienes"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Hunger is said with tener, and with vosotros it is \"tenéis\" (no -ie- here).",
+			"de": "Hunger drückt man mit tener aus; bei vosotros heißt es „tenéis“ (hier ohne -ie-)."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-tener"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0031",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Yo no （　　） coche; voy en metro.",
+		"choices": [
+			"teno",
+			"tiene",
+			"tengo"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Tener is irregular in the yo form: tengo.",
+			"de": "Tener ist in der Form von yo unregelmäßig: tengo."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-tener"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0032",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "¿Dónde （　　） tú ahora? ¿En casa?",
+		"choices": [
+			"está",
+			"eres",
+			"estás"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Where someone is goes with estar; with tú it is \"estás\".",
+			"de": "Wo jemand ist, sagt man mit estar; bei tú heißt es „estás“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-estar"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0033",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Hoy mis hijos （　　） muy cansados.",
+		"choices": [
+			"estamos",
+			"estáis",
+			"están"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Mis hijos\" is ellos, and estar is \"están\" with ellos.",
+			"de": "„Mis hijos“ ist ellos, und estar heißt bei ellos „están“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-estar"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0034",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Nosotros （　　） en la estación, ¿y vosotros?",
+		"choices": [
+			"están",
+			"estamos",
+			"está"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With nosotros, estar is \"estamos\".",
+			"de": "Bei nosotros heißt estar „estamos“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-estar"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0035",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "En mi barrio （　　） dos farmacias.",
+		"choices": [
+			"está",
+			"hay",
+			"están"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To say that something exists, with a number and no article, Spanish uses \"hay\": hay dos farmacias.",
+			"de": "Um zu sagen, dass es etwas gibt (mit Zahl, ohne Artikel), verwendet man „hay“: hay dos farmacias."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-hay"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0036",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "¿Dónde （　　） el museo, por favor?",
+		"choices": [
+			"hay",
+			"está",
+			"están"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With \"el museo\" (a known, definite thing) you use estar: ¿Dónde está el museo? \"Hay\" does not go with el.",
+			"de": "Bei „el museo“ (bestimmt, bekannt) verwendet man estar: ¿Dónde está el museo? „Hay“ steht nicht mit el."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-hay"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0037",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Perdone, ¿（　　） un supermercado por aquí?",
+		"choices": [
+			"hay",
+			"es",
+			"está"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With \"un\" you ask if something exists: ¿Hay un supermercado por aquí?",
+			"de": "Mit „un“ fragt man, ob es etwas gibt: ¿Hay un supermercado por aquí?"
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-hay"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0038",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mi profesora （　　） de Granada, pero vive en Toledo.",
+		"choices": [
+			"está",
+			"es",
+			"son"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Where someone comes from goes with ser: es de Granada.",
+			"de": "Die Herkunft drückt man mit ser aus: es de Granada."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-ser-estar-basics"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0039",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Los lunes el restaurante （　　） cerrado.",
+		"choices": [
+			"es",
+			"son",
+			"está"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Cerrado\" describes a state, so it goes with estar: está cerrado.",
+			"de": "„Cerrado“ beschreibt einen Zustand, daher steht estar: está cerrado."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-ser-estar-basics"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0040",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Hoy Miguel （　　） enfermo y no va a trabajar.",
+		"choices": [
+			"es",
+			"está",
+			"son"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Being ill is a state, so it goes with estar: está enfermo.",
+			"de": "Krank sein ist ein Zustand, daher steht estar: está enfermo."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-ser-estar-basics"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0041",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mis amigos （　　） estudiantes de la universidad.",
+		"choices": [
+			"son",
+			"están",
+			"estáis"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Who someone is (a student, a job) goes with ser: son estudiantes.",
+			"de": "Wer jemand ist (Student, Beruf), sagt man mit ser: son estudiantes."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-ser-estar-basics"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0042",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A: ¿Qué es （　　）?\nB: Es la llave de la oficina.",
+		"choices": [
+			"esto",
+			"este",
+			"esta"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "For a thing you don't know yet, without a noun, Spanish uses the neuter \"esto\": ¿Qué es esto?",
+			"de": "Für eine unbekannte Sache ohne Nomen verwendet man das neutrale „esto“: ¿Qué es esto?"
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-demonstratives"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0043",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） camisa de aquí es muy bonita.",
+		"choices": [
+			"Este",
+			"Esta",
+			"Estos"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Camisa\" is feminine singular, so the demonstrative is \"esta\".",
+			"de": "„Camisa“ ist feminin und Singular, daher „esta“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-demonstratives"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0044",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Estos son （　　） hijos, Pablo y Sara.",
+		"choices": [
+			"mi",
+			"mis",
+			"míos"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Mi agrees in number with what is owned: \"hijos\" is plural, so \"mis\".",
+			"de": "Mi richtet sich in der Zahl nach dem Besitz: „hijos“ ist Plural, also „mis“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-possessives"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0045",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Chicos, ¿dónde están （　　） libros?",
+		"choices": [
+			"vuestros",
+			"vuestras",
+			"vuestro"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Vuestro agrees with \"libros\" (masculine plural): vuestros libros.",
+			"de": "Vuestro richtet sich nach „libros“ (maskulin Plural): vuestros libros."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-possessives"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0046",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Vivimos en Gijón. （　　） casa está cerca del mar.",
+		"choices": [
+			"Nuestras",
+			"Nuestro",
+			"Nuestra"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Nuestro agrees with \"casa\" (feminine singular): nuestra casa.",
+			"de": "Nuestro richtet sich nach „casa“ (feminin Singular): nuestra casa."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-possessives"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0047",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mi abuelo trabaja （　　） en el jardín.",
+		"choices": [
+			"muy",
+			"mucho",
+			"mucha"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "After a verb, \"a lot\" is \"mucho\" (it does not change): trabaja mucho. \"Muy\" goes before an adjective.",
+			"de": "Nach einem Verb heißt „viel“ „mucho“ (unveränderlich): trabaja mucho. „Muy“ steht vor einem Adjektiv."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-muy-mucho"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0048",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Este hotel es （　　） caro.",
+		"choices": [
+			"muy",
+			"mucho",
+			"muchos"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Before an adjective like \"caro\", \"very\" is \"muy\".",
+			"de": "Vor einem Adjektiv wie „caro“ heißt „sehr“ „muy“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-muy-mucho"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0049",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Hoy hay （　　） gente en la playa.",
+		"choices": [
+			"mucho",
+			"muy",
+			"mucha"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Before a noun, mucho agrees with it: \"gente\" is feminine singular, so \"mucha gente\".",
+			"de": "Vor einem Nomen richtet sich mucho danach: „gente“ ist feminin Singular, also „mucha gente“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-muy-mucho"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0050",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A: ¿Qué hora es?\nB: （　　） la una y media.",
+		"choices": [
+			"Son",
+			"Es",
+			"Están"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "One o'clock is singular: es la una. From two on it is son las dos, son las tres…",
+			"de": "Ein Uhr steht im Singular: es la una. Ab zwei heißt es son las dos, son las tres …"
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-telling-time"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0051",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "La clase de yoga empieza （　　） las nueve.",
+		"choices": [
+			"a",
+			"en",
+			"de"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"At\" a time is \"a\" in Spanish: a las nueve.",
+			"de": "„Um“ bei der Uhrzeit heißt auf Spanisch „a“: a las nueve."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-telling-time"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0052",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） sábados voy al mercado con mi madre.",
+		"choices": [
+			"Los",
+			"El",
+			"En"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "For a habit on a weekday, Spanish uses \"los\" + the day: los sábados (on Saturdays), with no preposition.",
+			"de": "Für eine Gewohnheit an einem Wochentag steht „los“ + Tag: los sábados (samstags), ohne Präposition."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-days-dates"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0053",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mi cumpleaños es （　　） doce de marzo.",
+		"choices": [
+			"en",
+			"el",
+			"a"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A date takes \"el\": el doce de marzo. Spanish uses no \"en\" before the day.",
+			"de": "Ein Datum steht mit „el“: el doce de marzo. Vor dem Tag steht kein „en“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-days-dates"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0054",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Yo （　　） un café con leche, por favor.",
+		"choices": [
+			"quero",
+			"quiero",
+			"quiere"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Querer changes e to ie in the yo form: quiero.",
+			"de": "Querer ändert in der Form von yo e zu ie: quiero."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-stem-e-ie"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0055",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "¿A qué hora （　　） la película?",
+		"choices": [
+			"empieza",
+			"empeza",
+			"empiezan"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Empezar changes e to ie; with \"la película\" (one thing) it is empieza.",
+			"de": "Empezar ändert e zu ie; bei „la película“ (eine Sache) heißt es empieza."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-stem-e-ie"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0056",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Nosotros （　　） ir en tren, no en coche.",
+		"choices": [
+			"prefierimos",
+			"prefieren",
+			"preferimos"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "With nosotros the stem does not change: preferimos. Only yo, tú, él and ellos take -ie-.",
+			"de": "Bei nosotros ändert sich der Stamm nicht: preferimos. Nur yo, tú, él und ellos haben -ie-."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-stem-e-ie"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0057",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Yo no （　　） venir el sábado; trabajo.",
+		"choices": [
+			"podo",
+			"puedo",
+			"puede"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Poder changes o to ue in the yo form: puedo.",
+			"de": "Poder ändert in der Form von yo o zu ue: puedo."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-stem-o-ue"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0058",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "¿Cuánto （　　） estos zapatos?",
+		"choices": [
+			"cuesta",
+			"cuestan",
+			"costan"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Estos zapatos\" is plural, and costar changes o to ue: cuestan.",
+			"de": "„Estos zapatos“ ist Plural, und costar ändert o zu ue: cuestan."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-stem-o-ue"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0059",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Vosotros （　　） muy poco, ¿no? Siempre estáis cansados.",
+		"choices": [
+			"dormís",
+			"duermís",
+			"duermen"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With vosotros the stem does not change: dormís. \"Duermen\" is for ellos or ustedes.",
+			"de": "Bei vosotros ändert sich der Stamm nicht: dormís. „Duermen“ gehört zu ellos oder ustedes."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-stem-o-ue"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0060",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "En el restaurante, mi padre siempre （　　） pescado.",
+		"choices": [
+			"pede",
+			"pide",
+			"piden"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Pedir changes e to i: él pide. \"Piden\" is plural.",
+			"de": "Pedir ändert e zu i: él pide. „Piden“ ist Plural."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-stem-e-i"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0061",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Nosotros （　　） la cuenta al camarero.",
+		"choices": [
+			"pedimos",
+			"pidimos",
+			"piden"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With nosotros pedir keeps its e: pedimos.",
+			"de": "Bei nosotros behält pedir das e: pedimos."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-stem-e-i"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0062",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Perdone, ¿me （　　） la pregunta, por favor?",
+		"choices": [
+			"repito",
+			"repete",
+			"repite"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You ask the other person (usted), and repetir changes e to i: ¿Me repite…?",
+			"de": "Man bittet den anderen (usted), und repetir ändert e zu i: ¿Me repite …?"
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-stem-e-i"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0063",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Los domingos yo （　　） la comida para toda la familia.",
+		"choices": [
+			"hago",
+			"haco",
+			"hace"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Hacer is irregular in the yo form: hago.",
+			"de": "Hacer ist in der Form von yo unregelmäßig: hago."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-yo-irregulars"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0064",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Yo no （　　） a tu hermana Carmen.",
+		"choices": [
+			"conoco",
+			"conozco",
+			"sé"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To know a person is conocer, with a + person, and its yo form is conozco. Saber is for facts.",
+			"de": "Eine Person kennen heißt conocer (mit a + Person); die Form von yo ist conozco. Saber gilt für Wissen."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-yo-irregulars"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0065",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Yo （　　） de casa a las ocho.",
+		"choices": [
+			"salo",
+			"sale",
+			"salgo"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Salir takes -go in the yo form: salgo.",
+			"de": "Salir hat in der Form von yo -go: salgo."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-yo-irregulars"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0066",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Esta tarde vamos （　　） cine.",
+		"choices": [
+			"a el",
+			"al",
+			"en el"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Ir goes with a, and a + el becomes \"al\": vamos al cine.",
+			"de": "Ir steht mit a, und a + el wird zu „al“: vamos al cine."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-ir-contractions"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0067",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mi madre viene （　　） trabajo a las seis.",
+		"choices": [
+			"de la",
+			"de el",
+			"del"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "de + el becomes \"del\": viene del trabajo. \"Trabajo\" is masculine, so not de la.",
+			"de": "de + el wird zu „del“: viene del trabajo. „Trabajo“ ist maskulin, also nicht de la."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-ir-contractions"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0068",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mañana yo （　　） a Salamanca en tren.",
+		"choices": [
+			"va",
+			"voy",
+			"vamos"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Ir is irregular: with yo it is \"voy\".",
+			"de": "Ir ist unregelmäßig: bei yo heißt es „voy“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-ir-contractions"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0069",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "La farmacia está al lado （　　） banco.",
+		"choices": [
+			"de",
+			"al",
+			"del"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Al lado de\" + el banco gives \"al lado del banco\" (de + el = del).",
+			"de": "„Al lado de“ + el banco ergibt „al lado del banco“ (de + el = del)."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-prepositions-place"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0070",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "El gato duerme （　　） la cama.",
+		"choices": [
+			"debajo",
+			"debajo de",
+			"encima"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Before a noun the place word needs \"de\": debajo de la cama.",
+			"de": "Vor einem Nomen braucht die Ortsangabe „de“: debajo de la cama."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-prepositions-place"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0071",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Esta noche Laia y yo （　　） a cenar en un restaurante.",
+		"choices": [
+			"vamos",
+			"van",
+			"vais"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Laia y yo\" is nosotros, so ir is \"vamos\": vamos a cenar.",
+			"de": "„Laia y yo“ ist nosotros, also heißt ir „vamos“: vamos a cenar."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-ir-a-infinitive"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0072",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mañana voy （　　） estudiar en casa.",
+		"choices": [
+			"de",
+			"a",
+			"por"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A plan is ir + a + infinitive: voy a estudiar.",
+			"de": "Einen Plan drückt man mit ir + a + Infinitiv aus: voy a estudiar."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-ir-a-infinitive"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0073",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "¿Qué （　　） a hacer vosotros el fin de semana?",
+		"choices": [
+			"van",
+			"vas",
+			"vais"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "With vosotros, ir is \"vais\": ¿Qué vais a hacer?",
+			"de": "Bei vosotros heißt ir „vais“: ¿Qué vais a hacer?"
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-ir-a-infinitive"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0074",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Hoy tengo （　　） trabajar hasta las ocho.",
+		"choices": [
+			"de",
+			"que",
+			"a"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Obligation is tener que + infinitive: tengo que trabajar.",
+			"de": "Eine Pflicht drückt man mit tener que + Infinitiv aus: tengo que trabajar."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-tener-que-hay-que"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0075",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "En este restaurante （　　） reservar mesa los viernes.",
+		"choices": [
+			"hay que",
+			"hay",
+			"tener que"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A general rule without a subject is \"hay que\" + infinitive: hay que reservar.",
+			"de": "Eine allgemeine Regel ohne Subjekt drückt man mit „hay que“ + Infinitiv aus: hay que reservar."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-tener-que-hay-que"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0076",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "¿Vosotros （　　） que trabajar el domingo?",
+		"choices": [
+			"tienen",
+			"tenéis",
+			"tienes"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With vosotros, tener is \"tenéis\": ¿tenéis que trabajar?",
+			"de": "Bei vosotros heißt tener „tenéis“: ¿tenéis que trabajar?"
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-tener-que-hay-que"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0077",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Yo （　　） a las siete todos los días.",
+		"choices": [
+			"me levanto",
+			"se levanto",
+			"levanto"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Levantarse is reflexive; with yo the pronoun is \"me\": me levanto.",
+			"de": "Levantarse ist reflexiv; bei yo ist das Pronomen „me“: me levanto."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-reflexive-verbs"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0078",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "¿A qué hora （　　） vosotros?",
+		"choices": [
+			"se acuestan",
+			"os acostáis",
+			"nos acostamos"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With vosotros the reflexive pronoun is \"os\" and the verb ends in -áis: os acostáis.",
+			"de": "Bei vosotros ist das Reflexivpronomen „os“, das Verb endet auf -áis: os acostáis."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-reflexive-verbs"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0079",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Después de comer, Rosa se lava （　　） dientes.",
+		"choices": [
+			"sus",
+			"las",
+			"los"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "With body parts Spanish uses the article, not the possessive: se lava los dientes. \"Dientes\" is masculine.",
+			"de": "Bei Körperteilen steht im Spanischen der Artikel, nicht das Possessiv: se lava los dientes. „Dientes“ ist maskulin."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-reflexive-verbs"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0080",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Juego al fútbol （　　） a la semana.",
+		"choices": [
+			"una veces",
+			"un vez",
+			"una vez"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Vez\" is a feminine noun: una vez a la semana (once a week); its plural is veces.",
+			"de": "„Vez“ ist ein feminines Nomen: una vez a la semana (einmal pro Woche); der Plural ist veces."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-frequency-adverbs"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0081",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Comemos con mis abuelos （　　） los domingos.",
+		"choices": [
+			"todos",
+			"todo",
+			"todas"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Todos\" agrees with \"los domingos\" (masculine plural): todos los domingos.",
+			"de": "„Todos“ richtet sich nach „los domingos“ (maskulin Plural): todos los domingos."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-frequency-adverbs"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0082",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "No viene （　　） a la fiesta; todos mis amigos están de vacaciones.",
+		"choices": [
+			"nadie",
+			"nada",
+			"alguien"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "For people, the negative word is \"nadie\": no viene nadie. \"Nada\" is for things.",
+			"de": "Für Personen ist das verneinende Wort „nadie“: no viene nadie. „Nada“ steht für Dinge."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-negative-words"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0083",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Yo （　　） bebo café por la noche.",
+		"choices": [
+			"no nunca",
+			"nada",
+			"nunca"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "When \"nunca\" stands before the verb, there is no \"no\": nunca bebo café.",
+			"de": "Steht „nunca“ vor dem Verb, fällt „no“ weg: nunca bebo café."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-negative-words"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0084",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A: No tengo coche.\nB: Yo （　　）.",
+		"choices": [
+			"tampoco",
+			"también",
+			"nada"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "To agree with a negative sentence (me neither) you say \"yo tampoco\". \"Yo también\" answers a positive one.",
+			"de": "Um einem verneinten Satz zuzustimmen (ich auch nicht), sagt man „yo tampoco“. „Yo también“ antwortet auf einen bejahten Satz."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-negative-words"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0085",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A mí me （　　） mucho las tapas de este bar.",
+		"choices": [
+			"gustan",
+			"gusta",
+			"gusto"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The verb agrees with what you like: \"las tapas\" is plural, so me gustan.",
+			"de": "Das Verb richtet sich nach dem, was gefällt: „las tapas“ ist Plural, also me gustan."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-gustar"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0086",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "A Pedro （　　） gusta bailar.",
+		"choices": [
+			"lo",
+			"se",
+			"le"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "With gustar the person who likes takes le (a él, a Pedro): a Pedro le gusta.",
+			"de": "Bei gustar steht für die Person, der etwas gefällt, le (a él, a Pedro): a Pedro le gusta."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-gustar"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0087",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "¿A vosotros （　　） gusta el fútbol?",
+		"choices": [
+			"os",
+			"les",
+			"nos"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With \"a vosotros\" the pronoun is \"os\": ¿A vosotros os gusta…? \"Les\" goes with ellos or ustedes.",
+			"de": "Zu „a vosotros“ gehört das Pronomen „os“: ¿A vosotros os gusta …? „Les“ gehört zu ellos oder ustedes."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-gustar"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0088",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "En el trabajo hablo español （　　） inglés.",
+		"choices": [
+			"y",
+			"u",
+			"e"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Before a word starting with i-, \"y\" becomes \"e\": español e inglés.",
+			"de": "Vor einem Wort mit i- wird „y“ zu „e“: español e inglés."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-connectors-basic"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0089",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "¿Quieres siete （　　） ocho naranjas?",
+		"choices": [
+			"e",
+			"o",
+			"u"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Before a word starting with o-, \"o\" becomes \"u\": siete u ocho.",
+			"de": "Vor einem Wort mit o- wird „o“ zu „u“: siete u ocho."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-connectors-basic"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0090",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Estudio español （　　） vivo en Madrid.",
+		"choices": [
+			"porque",
+			"por qué",
+			"porqué"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Because\" is \"porque\", one word without an accent. \"Por qué\" is the question word why.",
+			"de": "„Weil“ heißt „porque“, in einem Wort ohne Akzent. „Por qué“ ist das Fragewort „warum“."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-connectors-basic"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0091",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ahora mismo Javier está （　　） la cena.",
+		"choices": [
+			"haciendo",
+			"hacendo",
+			"hace"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Estar + gerund: -er verbs take -iendo, hacer → haciendo.",
+			"de": "Estar + Gerundium: Verben auf -er bekommen -iendo, hacer → haciendo."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-estar-gerund"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0092",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Los niños están （　　） en el jardín.",
+		"choices": [
+			"juegan",
+			"juegando",
+			"jugando"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The gerund keeps the infinitive stem: jugar → jugando (no -ue-).",
+			"de": "Das Gerundium behält den Stamm des Infinitivs: jugar → jugando (ohne -ue-)."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-estar-gerund"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0093",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mi abuelo está （　　） un libro en el sofá.",
+		"choices": [
+			"leiendo",
+			"lee",
+			"leyendo"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Leer has the gerund \"leyendo\": the i between two vowels is written y.",
+			"de": "Leer hat das Gerundium „leyendo“: i zwischen zwei Vokalen wird y geschrieben."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-estar-gerund"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0094",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Hoy yo （　　） comido con Luisa en un bar.",
+		"choices": [
+			"he",
+			"ha",
+			"hemos"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The pretérito perfecto is haber + participle; with yo, haber is \"he\": he comido.",
+			"de": "Das Pretérito perfecto ist haber + Partizip; bei yo heißt haber „he“: he comido."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-preterito-perfecto"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0095",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Esta mañana mis padres （　　） el desayuno.",
+		"choices": [
+			"han hacido",
+			"ha hecho",
+			"han hecho"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Mis padres\" takes han, and hacer has the irregular participle \"hecho\": han hecho.",
+			"de": "„Mis padres“ verlangt han, und hacer hat das unregelmäßige Partizip „hecho“: han hecho."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-preterito-perfecto"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0096",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "¿Ya （　　） esta película, Marta?",
+		"choices": [
+			"has visto",
+			"has veído",
+			"has vido"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Ver has the irregular participle \"visto\": has visto.",
+			"de": "Ver hat das unregelmäßige Partizip „visto“: has visto."
+		},
+		"tests": {
+			"grammar": "es-grammar:a1-preterito-perfecto"
+		}
+	}
+]

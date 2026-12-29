@@ -1,0 +1,1586 @@
+[
+	{
+		"id": "a2-text-grammar-0001",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Cher Bastien,\nJe t'écris de Sarlat, où nous [1] arrivés samedi dernier. Le premier jour, il y [2] beaucoup de monde dans les rues et il faisait très chaud, mais maintenant c'est plus calme. Hier, nous avons visité quatre villages du Périgord [3] une seule journée, en voiture ! Le soir, nous avons mangé un confit de canard dans un petit restaurant [4] se trouve près de la rivière. Je t'ai acheté un pot de miel de la région ; je te [5] donnerai à mon retour, le vendredi 14 août.\nGrosses bises,\nGuilhem"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0001-1",
+				"stem": "",
+				"choices": [
+					"sommes",
+					"avons",
+					"sont"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Arriver\" takes être in the passé composé, and with \"nous\" it is \"nous sommes arrivés\".",
+					"de": "„Arriver“ bildet das Passé composé mit être, bei „nous“ also „nous sommes arrivés“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-passe-compose-etre"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0001-2",
+				"stem": "",
+				"choices": [
+					"avaient",
+					"avait",
+					"était"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Il y a\" becomes \"il y avait\" in the imparfait to describe the scene that day (\"beaucoup de monde\"); the subject \"il\" is singular.",
+					"de": "„Il y a“ wird im Imparfait zu „il y avait“, hier für die Beschreibung der Situation („beaucoup de monde“); das Subjekt „il“ ist Singular."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-imparfait"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0001-3",
+				"stem": "",
+				"choices": [
+					"à",
+					"depuis",
+					"en"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"En\" + a length of time says how long something took: \"en une seule journée\". \"À\" cannot express a length of time.",
+					"de": "„En“ + Zeitdauer sagt, wie lange etwas gedauert hat: „en une seule journée“. „À“ kann keine Zeitdauer ausdrücken."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-time-expressions"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0001-4",
+				"stem": "",
+				"choices": [
+					"que",
+					"qui",
+					"où"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The restaurant is the subject of \"se trouve\", so the relative pronoun is \"qui\".",
+					"de": "Das Restaurant ist das Subjekt von „se trouve“, darum steht das Relativpronomen „qui“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-relative-qui-que"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0001-5",
+				"stem": "",
+				"choices": [
+					"le",
+					"lui",
+					"la"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Le\" replaces \"un pot de miel\" (masculine): \"je te le donnerai\". \"Lui\" cannot follow \"te\".",
+					"de": "„Le“ ersetzt „un pot de miel“ (maskulin): „je te le donnerai“. „Lui“ kann nicht nach „te“ stehen."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-pronoun-order"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0002",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Chère Mamie,\nÇa y est, j'étudie à Porto [1] trois semaines déjà ! Ma chambre chez Mme Costa est petite, mais elle est [2] calme que ma chambre de Lyon, et de la fenêtre, je vois le fleuve. Tu te souviens de la vieille valise [3] tu m'as donnée ? Elle est bien pratique ! Il y a un marché le jeudi matin près de chez moi ; j'[4] vais avec Mme Costa. Elle a soixante-dix ans et elle connaît tout le monde ici. Quand tu viendras en mai, je te [5] présenterai, elle sera contente de te rencontrer.\nJe t'embrasse fort,\nNadia"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0002-1",
+				"stem": "",
+				"choices": [
+					"pendant",
+					"il y a",
+					"depuis"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "With a present tense for something that started in the past and still goes on, French uses \"depuis\": \"j'étudie à Porto depuis trois semaines déjà\".",
+					"de": "Mit Präsens für etwas, das in der Vergangenheit begonnen hat und noch andauert, steht „depuis“: „j'étudie à Porto depuis trois semaines déjà“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-time-expressions"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0002-2",
+				"stem": "",
+				"choices": [
+					"autant",
+					"plus",
+					"meilleur"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "Before an adjective the comparative is \"plus … que\": \"plus calme que ma chambre de Lyon\". \"Autant\" goes with a verb or a noun, \"meilleur\" is already a comparative.",
+					"de": "Vor einem Adjektiv steht „plus … que“: „plus calme que ma chambre de Lyon“. „Autant“ steht bei Verben oder Nomen, „meilleur“ ist schon ein Komparativ."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-comparatives"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0002-3",
+				"stem": "",
+				"choices": [
+					"que",
+					"qui",
+					"dont"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The suitcase (\"la valise\") is the object of \"tu m'as donnée\" and a subject (\"tu\") follows, so it is \"que\".",
+					"de": "Der Koffer („la valise“) ist das Objekt von „tu m'as donnée“, und es folgt ein Subjekt („tu“), also „que“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-relative-qui-que"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0002-4",
+				"stem": "",
+				"choices": [
+					"en",
+					"le",
+					"y"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Y\" replaces a place, here \"au marché\": \"j'y vais\".",
+					"de": "„Y“ ersetzt einen Ort, hier „au marché“: „j'y vais“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-pronoun-y"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0002-5",
+				"stem": "",
+				"choices": [
+					"lui",
+					"la",
+					"leur"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The direct object is Mme Costa (feminine): \"je te la présenterai\". \"Lui\" and \"leur\" cannot follow \"te\".",
+					"de": "Das direkte Objekt ist Mme Costa (feminin): „je te la présenterai“. „Lui“ und „leur“ können nicht nach „te“ stehen."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-pronoun-order"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0003",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Jeudi 12 mars 2026\nQuelle soirée ! Je suis rentrée du travail à dix-neuf heures. Il [1] déjà nuit et il pleuvait. Devant la porte, j'ai cherché mes clés dans mon sac, mais je ne les ai pas [2] : elles étaient restées au bureau ! Je ne connaissais [3] dans l'immeuble, parce que je suis arrivée il y a seulement deux semaines. J'ai téléphoné à ma collègue Ophélie et je [4] ai expliqué le problème. Elle m'a apporté les clés en voiture une heure plus tard. Demain, je demanderai une deuxième clé à la propriétaire et je la [5] à ma voisine du premier étage."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0003-1",
+				"stem": "",
+				"choices": [
+					"faisait",
+					"faisais",
+					"faisaient"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The subject is \"il\", so the imparfait ending is -ait: \"il faisait déjà nuit\".",
+					"de": "Das Subjekt ist „il“, also endet das Imparfait auf -ait: „il faisait déjà nuit“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-imparfait"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0003-2",
+				"stem": "",
+				"choices": [
+					"trouvé",
+					"trouvés",
+					"trouvées"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The object pronoun \"les\" (= \"mes clés\", feminine plural) comes before \"avoir\", so the participle agrees: \"trouvées\".",
+					"de": "Das Objektpronomen „les“ (= „mes clés“, feminin Plural) steht vor „avoir“, also wird angeglichen: „trouvées“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-participle-agreement"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0003-3",
+				"stem": "",
+				"choices": [
+					"plus",
+					"personne",
+					"jamais"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Connaître\" needs an object; \"ne … personne\" gives it: \"je ne connaissais personne\".",
+					"de": "„Connaître“ braucht ein Objekt; „ne … personne“ liefert es: „je ne connaissais personne“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-negation-more"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0003-4",
+				"stem": "",
+				"choices": [
+					"la",
+					"leur",
+					"lui"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Expliquer quelque chose à quelqu'un\": one person, so \"lui\". \"La\" would be a direct object, \"leur\" is for several people.",
+					"de": "„Expliquer quelque chose à quelqu'un“: eine Person, also „lui“. „La“ wäre direktes Objekt, „leur“ steht für mehrere Personen."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-indirect-object-pronouns"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0003-5",
+				"stem": "",
+				"choices": [
+					"donnerai",
+					"donnais",
+					"donner"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The plan is for tomorrow, like \"je demanderai\", so the future tense: \"je la donnerai\".",
+					"de": "Es geht um morgen, wie bei „je demanderai“, also Futur: „je la donnerai“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-futur-simple"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0004",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mon nouveau loisir : l'accordéon\nBonjour à tous ! Je m'appelle Yannick, j'ai quarante-cinq ans et j'habite à Lorient. L'année dernière, j'ai décidé [1] apprendre l'accordéon. Mon grand-père en jouait aux fêtes du village quand j'[2] petit, et j'adorais l'écouter. Maintenant, je vais à mon cours [3] les mardis soir, chez Gwenola, une professeure très gentille. Au début, c'était difficile, mais je commence [4] jouer quelques chansons bretonnes. Bien sûr, je joue encore [5] que mon grand-père, mais je fais des progrès ! En juin, je jouerai pour la première fois devant toute ma famille."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0004-1",
+				"stem": "",
+				"choices": [
+					"à",
+					"d'",
+					"pour"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Décider\" is followed by \"de\" before an infinitive: \"j'ai décidé d'apprendre\".",
+					"de": "Nach „décider“ steht „de“ vor dem Infinitiv: „j'ai décidé d'apprendre“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-verbs-preposition"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0004-2",
+				"stem": "",
+				"choices": [
+					"étais",
+					"ai été",
+					"suis"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Childhood is a background state in the past, so the imparfait: \"quand j'étais petit\".",
+					"de": "Die Kindheit ist ein Zustand im Hintergrund, also Imparfait: „quand j'étais petit“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-pc-or-imparfait"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0004-3",
+				"stem": "",
+				"choices": [
+					"toutes",
+					"tout",
+					"tous"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Les mardis\" is masculine plural, so \"tous les mardis\".",
+					"de": "„Les mardis“ ist maskulin Plural, also „tous les mardis“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-indefinites"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0004-4",
+				"stem": "",
+				"choices": [
+					"en",
+					"à",
+					"pour"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Commencer\" takes \"à\" before an infinitive: \"je commence à jouer\".",
+					"de": "„Commencer“ steht mit „à“ vor dem Infinitiv: „je commence à jouer“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-verbs-preposition"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0004-5",
+				"stem": "",
+				"choices": [
+					"moins bon",
+					"moins bien",
+					"moins mieux"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Jouer\" is a verb, so it needs the adverb \"bien\": \"je joue moins bien que\". \"Bon\" is an adjective, and \"mieux\" is already a comparative.",
+					"de": "„Jouer“ ist ein Verb und braucht das Adverb „bien“: „je joue moins bien que“. „Bon“ ist ein Adjektiv, „mieux“ schon ein Komparativ."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-comparatives"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0005",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Salut Bérénice,\nTu m'as demandé la recette du clafoutis aux cerises de ma mère. C'est très simple ! Il [1] cinq cents grammes de cerises, trois œufs, cent grammes de sucre, un peu de farine et un demi-litre de lait. Tu n'as pas de cerises ? Ce n'est pas grave, tu peux [2] remplacer par des abricots. Mélange [3] les œufs et le sucre, puis ajoute la farine et le lait. Mets les fruits dans un plat, verse le mélange dessus et laisse cuire quarante minutes. Si tu [4] le temps dimanche, viens le goûter chez moi : j'en ferai un ! Ma mère dit que c'est le [5] dessert de l'été.\nBisous,\nAmina"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0005-1",
+				"stem": "",
+				"choices": [
+					"doit",
+					"faut",
+					"faire"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "To say what you need, French uses \"il faut\" + noun: \"il faut cinq cents grammes de cerises\".",
+					"de": "Um zu sagen, was man braucht, steht „il faut“ + Nomen: „il faut cinq cents grammes de cerises“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-il-faut"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0005-2",
+				"stem": "",
+				"choices": [
+					"leur",
+					"la",
+					"les"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The pronoun replaces \"les cerises\", a direct object in the plural: \"tu peux les remplacer\".",
+					"de": "Das Pronomen ersetzt „les cerises“, ein direktes Objekt im Plural: „tu peux les remplacer“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-direct-object-pronouns"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0005-3",
+				"stem": "",
+				"choices": [
+					"doucement",
+					"doux",
+					"douce"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The word describes the verb \"mélange\", so it must be the adverb \"doucement\", not the adjective \"doux\" or \"douce\".",
+					"de": "Das Wort beschreibt das Verb „mélange“, also braucht man das Adverb „doucement“, nicht das Adjektiv „doux“ oder „douce“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-adverbs-ment"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0005-4",
+				"stem": "",
+				"choices": [
+					"auras",
+					"as",
+					"aurais"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "After \"si\" for a real condition, French uses the present: \"si tu as le temps\", never the future.",
+					"de": "Nach „si“ bei einer realen Bedingung steht das Präsens: „si tu as le temps“, nie das Futur."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-si-present"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0005-5",
+				"stem": "",
+				"choices": [
+					"meilleur",
+					"mieux",
+					"plus bon"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The superlative of the adjective \"bon\" is \"le meilleur\": \"le meilleur dessert\". \"Plus bon\" does not exist, and \"mieux\" is an adverb.",
+					"de": "Der Superlativ des Adjektivs „bon“ ist „le meilleur“: „le meilleur dessert“. „Plus bon“ gibt es nicht, „mieux“ ist ein Adverb."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-superlatives"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0006",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour !\nJe m'appelle Thảo Võ, j'ai trente et un ans et je vis à Lyon. Je suis née à Dalat, au Viêt Nam, une ville [1] il y a beaucoup de fleurs. Je suis infirmière : c'est un métier [2] j'ai toujours rêvé. Je parle bien français, mais j'apprends aussi l'espagnol. Pour le moment, je ne connais [3] quelques phrases simples ! Je cherche donc quelqu'un [4] parle espagnol et qui peut m'aider avec mes devoirs pour mon cours du soir. Je peux vous préparer un bon repas pour vous remercier ! Attention, l'espagnol n'est pas facile [5] prononcer pour moi, mais je suis patiente !\nÀ bientôt, j'espère !"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0006-1",
+				"stem": "",
+				"choices": [
+					"dont",
+					"où",
+					"que"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "For a place, the relative pronoun is \"où\": \"une ville où il y a beaucoup de fleurs\".",
+					"de": "Bei einem Ort steht das Relativpronomen „où“: „une ville où il y a beaucoup de fleurs“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-relative-ou-dont"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0006-2",
+				"stem": "",
+				"choices": [
+					"que",
+					"où",
+					"dont"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The verb is \"rêver de\", so the relative pronoun is \"dont\": \"un métier dont j'ai rêvé\".",
+					"de": "Das Verb heißt „rêver de“, darum steht „dont“: „un métier dont j'ai rêvé“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-relative-ou-dont"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0006-3",
+				"stem": "",
+				"choices": [
+					"rien",
+					"que",
+					"jamais"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Ne … que\" means \"only\": \"je ne connais que quelques phrases\".",
+					"de": "„Ne … que“ bedeutet „nur“: „je ne connais que quelques phrases“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-ne-que"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0006-4",
+				"stem": "",
+				"choices": [
+					"qui",
+					"que",
+					"où"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The person is the subject of \"parle\", so the relative pronoun is \"qui\".",
+					"de": "Die Person ist das Subjekt von „parle“, darum steht „qui“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-relative-qui-que"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0006-5",
+				"stem": "",
+				"choices": [
+					"d'",
+					"pour",
+					"à"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After a noun subject + \"être\" + adjective, the infinitive comes with \"à\": \"l'espagnol n'est pas facile à prononcer\".",
+					"de": "Nach Nomen + „être“ + Adjektiv steht der Infinitiv mit „à“: „l'espagnol n'est pas facile à prononcer“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-cest-il-est"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0007",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Chers voisins,\nNous [1] d'acheter l'appartement du troisième étage, et nous allons faire des travaux dans la cuisine et la salle de bains. Les ouvriers travailleront du lundi 4 au vendredi 15 mai, de huit heures à dix-sept heures. Il y aura sûrement du bruit, et nous nous [2] excusons. Le week-end, ils ne viendront pas. Si vous avez un problème, vous [3] nous appeler au 06 41 27 85 90 ou laisser un mot dans notre boîte aux lettres. Nous avons déjà parlé aux Martin, du deuxième étage, et nous [4] avons donné notre numéro. Après les travaux, nous [5] vous inviter à prendre un verre chez nous.\nEwa et Bartek Nowak"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0007-1",
+				"stem": "",
+				"choices": [
+					"allons",
+					"venons",
+					"sommes"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "For something that has just happened, French uses \"venir de\" + infinitive: \"nous venons d'acheter\".",
+					"de": "Für etwas, das gerade passiert ist, steht „venir de“ + Infinitiv: „nous venons d'acheter“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-venir-de"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0007-2",
+				"stem": "",
+				"choices": [
+					"en",
+					"y",
+					"le"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The verb is \"s'excuser de quelque chose\", and \"de\" + thing is replaced by \"en\": \"nous nous en excusons\".",
+					"de": "Das Verb heißt „s'excuser de quelque chose“; „de“ + Sache wird durch „en“ ersetzt: „nous nous en excusons“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-pronoun-en"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0007-3",
+				"stem": "",
+				"choices": [
+					"pourront",
+					"pourrons",
+					"pourrez"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The subject is \"vous\", so the future ending is -ez: \"vous pourrez\".",
+					"de": "Das Subjekt ist „vous“, also endet das Futur auf -ez: „vous pourrez“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-futur-simple"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0007-4",
+				"stem": "",
+				"choices": [
+					"leur",
+					"les",
+					"lui"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Donner quelque chose à quelqu'un\", and the Martins are several people, so \"leur\": \"nous leur avons donné\".",
+					"de": "„Donner quelque chose à quelqu'un“, und die Martins sind mehrere Personen, also „leur“: „nous leur avons donné“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-indirect-object-pronouns"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0007-5",
+				"stem": "",
+				"choices": [
+					"aimions",
+					"aimerions",
+					"aimerez"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A polite wish uses the conditionnel: \"nous aimerions vous inviter\". \"Aimions\" is the imparfait.",
+					"de": "Ein höflicher Wunsch steht im Conditionnel: „nous aimerions vous inviter“. „Aimions“ ist Imparfait."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-conditionnel-politeness"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0008",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Salut Matthieu,\nMe voici en Corse avec mon frère Rui ! Nous marchons sur le GR20, un chemin de montagne très connu. Hier, nous avons [1] la plus longue étape : neuf heures de marche ! En haut, nous [2] vu des chèvres et toute la côte. C'est le paysage le [3] beau de tout mon voyage. Le soir, nous dormons dans de petites maisons en pierre pour les randonneurs. Il y a de l'eau, mais pas beaucoup de nourriture : il faut [4] apporter dans son sac. Hier soir, pendant que nous [5] le dîner, un gros orage a commencé, mais à l'intérieur, nous étions bien.\nÀ bientôt,\nJoana"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0008-1",
+				"stem": "",
+				"choices": [
+					"faite",
+					"fait",
+					"faits"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The object \"la plus longue étape\" comes after the verb, so the participle does not agree: \"nous avons fait\".",
+					"de": "Das Objekt „la plus longue étape“ steht nach dem Verb, also keine Angleichung: „nous avons fait“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-participle-agreement"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0008-2",
+				"stem": "",
+				"choices": [
+					"sommes",
+					"ont",
+					"avons"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Voir\" takes avoir in the passé composé: \"nous avons vu\".",
+					"de": "„Voir“ bildet das Passé composé mit avoir: „nous avons vu“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-passe-compose-irregular"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0008-3",
+				"stem": "",
+				"choices": [
+					"plus",
+					"mieux",
+					"meilleur"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After the noun the superlative is \"le plus\" + adjective: \"le paysage le plus beau\".",
+					"de": "Nach dem Nomen steht der Superlativ „le plus“ + Adjektiv: „le paysage le plus beau“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-superlatives"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0008-4",
+				"stem": "",
+				"choices": [
+					"en",
+					"les",
+					"y"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"En\" replaces a partitive or \"de\" + noun, here \"de la nourriture\": \"il faut en apporter\".",
+					"de": "„En“ ersetzt einen Teilungsartikel oder „de“ + Nomen, hier „de la nourriture“: „il faut en apporter“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-pronoun-en"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0008-5",
+				"stem": "",
+				"choices": [
+					"avons préparé",
+					"préparons",
+					"préparions"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "An action in progress when something else happens is in the imparfait: \"pendant que nous préparions le dîner\".",
+					"de": "Eine Handlung, die gerade läuft, als etwas anderes passiert, steht im Imparfait: „pendant que nous préparions le dîner“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-pc-or-imparfait"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0009",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Mon petit jardin sur le balcon\nDepuis deux ans, je fais pousser des légumes sur mon balcon, au cinquième étage d'un immeuble de Toulouse. Au début, je ne savais rien, alors j'ai acheté trois livres et je [1] ai lus pendant l'hiver. Maintenant, j'ai des tomates, des salades et des herbes. Je mets les grands pots [2] la fenêtre de la cuisine, parce que c'est l'endroit le plus ensoleillé. J'arrose les plantes [3] soir, quand il fait moins chaud. Cet été, j'ai eu beaucoup trop de tomates. Mes voisins du dessous [4] ont pris deux kilos pour faire de la sauce. Mes salades sont petites, mais je les préfère à [5] du supermarché !\nLucie"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0009-1",
+				"stem": "",
+				"choices": [
+					"leur",
+					"les",
+					"en"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Les\" replaces \"trois livres\", the direct object: \"je les ai lus\".",
+					"de": "„Les“ ersetzt „trois livres“, das direkte Objekt: „je les ai lus“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-direct-object-pronouns"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0009-2",
+				"stem": "",
+				"choices": [
+					"avant",
+					"en",
+					"devant"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "For a place, \"in front of\" is \"devant\": \"devant la fenêtre\". \"Avant\" is about time.",
+					"de": "Für einen Ort heißt „vor“ „devant“: „devant la fenêtre“. „Avant“ ist zeitlich."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-prepositions-more"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0009-3",
+				"stem": "",
+				"choices": [
+					"tous",
+					"chaque",
+					"chacun"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Chaque\" goes before a singular noun: \"chaque soir\". \"Tous\" needs \"les\" and a plural, \"chacun\" stands alone.",
+					"de": "„Chaque“ steht vor einem Nomen im Singular: „chaque soir“. „Tous“ braucht „les“ und Plural, „chacun“ steht allein."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-indefinites"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0009-4",
+				"stem": "",
+				"choices": [
+					"en",
+					"les",
+					"y"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "With a quantity (\"deux kilos\"), the tomatoes are replaced by \"en\": \"ils en ont pris deux kilos\".",
+					"de": "Bei einer Mengenangabe („deux kilos“) werden die Tomaten durch „en“ ersetzt: „ils en ont pris deux kilos“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-pronoun-en"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0009-5",
+				"stem": "",
+				"choices": [
+					"ceux",
+					"celle",
+					"celles"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "It stands for \"les salades\", feminine plural, so \"celles\": \"celles du supermarché\".",
+					"de": "Es steht für „les salades“, feminin Plural, also „celles“: „celles du supermarché“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-demonstrative-pronouns"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0010",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Coucou Inès,\nTu as reçu l'invitation pour le mariage de notre cousin Samir ? C'est le samedi 11 juillet, à Avignon. J'ai déjà acheté ma robe, mais je n'ai pas encore de chaussures. Tu pourrais me prêter [1] ? Tu sais, les noires que tu as mises pour Noël. Nous faisons la même pointure ! Et toi, [2] robe vas-tu porter ? Pour le voyage, je ne veux pas prendre ma voiture, parce qu'elle est trop petite. Papa propose [3] : elle est plus grande et plus confortable. Nous [4] partir vers dix heures, car la cérémonie commence à quinze heures. Je [5] appellerai ce soir pour en parler.\nBises,\nYasmine"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0010-1",
+				"stem": "",
+				"choices": [
+					"les tiens",
+					"les tiennes",
+					"la tienne"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "It replaces \"tes chaussures\", feminine plural: \"les tiennes\".",
+					"de": "Es ersetzt „tes chaussures“, feminin Plural: „les tiennes“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-possessive-pronouns"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0010-2",
+				"stem": "",
+				"choices": [
+					"laquelle",
+					"quel",
+					"quelle"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Before a noun we use \"quel\", and \"robe\" is feminine: \"quelle robe\". \"Laquelle\" stands without a noun.",
+					"de": "Vor einem Nomen steht „quel“, und „robe“ ist feminin: „quelle robe“. „Laquelle“ steht ohne Nomen."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-quel-lequel"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0010-3",
+				"stem": "",
+				"choices": [
+					"la sienne",
+					"le sien",
+					"la leur"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "It means Dad's car (\"sa voiture\", feminine, one owner): \"la sienne\". \"La leur\" would be for several owners.",
+					"de": "Gemeint ist Papas Auto („sa voiture“, feminin, ein Besitzer): „la sienne“. „La leur“ stünde für mehrere Besitzer."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-possessive-pronouns"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0010-4",
+				"stem": "",
+				"choices": [
+					"devront",
+					"devrons",
+					"devrez"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The subject is \"nous\", so the future ending is -ons: \"nous devrons partir\".",
+					"de": "Das Subjekt ist „nous“, also endet das Futur auf -ons: „nous devrons partir“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-futur-simple"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0010-5",
+				"stem": "",
+				"choices": [
+					"te",
+					"toi",
+					"t'"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Appeler quelqu'un\" takes a direct object; \"te\" becomes \"t'\" before a vowel: \"je t'appellerai\".",
+					"de": "„Appeler quelqu'un“ hat ein direktes Objekt; „te“ wird vor Vokal zu „t'“: „je t'appellerai“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-direct-object-pronouns"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0011",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Samedi 9 mai 2026\nÇa y est, j'ai mon permis de conduire ! Je [1] de rentrer à la maison et je suis encore très contente. Ce matin, je me suis [2] à six heures, parce que je n'arrivais pas à dormir. À l'examen, l'inspecteur était gentil et il parlait [3], alors j'ai tout compris. J'ai conduit vingt-cinq minutes dans le centre de Nancy. Au début, j'avais peur, mais je n'ai fait [4] petite faute. Quand il m'a dit « C'est bon », j'ai crié de joie ! Ce soir, toute la famille vient dîner : [5] sera une belle fête."
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0011-1",
+				"stem": "",
+				"choices": [
+					"vais",
+					"viens",
+					"suis"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "For the recent past, French uses \"venir de\" + infinitive: \"je viens de rentrer\".",
+					"de": "Für die gerade vergangene Zeit steht „venir de“ + Infinitiv: „je viens de rentrer“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-venir-de"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0011-2",
+				"stem": "",
+				"choices": [
+					"levée",
+					"levé",
+					"lever"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Reflexive verbs take être, and the writer is a woman (\"contente\"), so the participle agrees: \"je me suis levée\".",
+					"de": "Reflexive Verben stehen mit être, und die Schreiberin ist eine Frau („contente“), also: „je me suis levée“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-passe-compose-etre"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0011-3",
+				"stem": "",
+				"choices": [
+					"calme",
+					"calmement",
+					"calmes"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "The word describes the verb \"parlait\", so it is the adverb of \"calme\": \"calmement\".",
+					"de": "Das Wort beschreibt das Verb „parlait“, also das Adverb von „calme“: „calmement“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-adverbs-ment"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0011-4",
+				"stem": "",
+				"choices": [
+					"qu'une",
+					"pas une",
+					"plus une"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Ne … que\" means \"only\": \"je n'ai fait qu'une petite faute\". \"Pas\" and \"plus\" would come before the participle.",
+					"de": "„Ne … que“ bedeutet „nur“: „je n'ai fait qu'une petite faute“. „Pas“ und „plus“ stünden vor dem Partizip."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-ne-que"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0011-5",
+				"stem": "",
+				"choices": [
+					"il",
+					"elle",
+					"ce"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Before \"être\" + article + noun we use \"ce\": \"ce sera une belle fête\".",
+					"de": "Vor „être“ + Artikel + Nomen steht „ce“: „ce sera une belle fête“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-cest-il-est"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0012",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour Madame Guérin,\nVous vous souvenez de moi ? Je suis Ousmane Konaté, j'étais dans votre classe de CM2 à Évreux, il y a dix ans. Aujourd'hui, j'apprends le métier de pâtissier à Rouen. J'ai [1] mon diplôme l'été dernier, et maintenant je travaille dans une pâtisserie [2] on fait les meilleurs croissants de la ville ! Je pense souvent à vous : c'est vous qui m'avez appris [3] faire mon premier gâteau, en classe. Le mois prochain, je vais à Évreux pour voir mes parents. Si vous [4] d'accord, je passerai à l'école avec des gâteaux pour vos élèves. J'[5] serai le jeudi 16 avril.\nBien à vous,\nOusmane"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0012-1",
+				"stem": "",
+				"choices": [
+					"été",
+					"eue",
+					"eu"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The participle of \"avoir\" is \"eu\": \"j'ai eu mon diplôme\". The object comes after, so there is no agreement.",
+					"de": "Das Partizip von „avoir“ ist „eu“: „j'ai eu mon diplôme“. Das Objekt steht danach, also keine Angleichung."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-passe-compose-irregular"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0012-2",
+				"stem": "",
+				"choices": [
+					"que",
+					"où",
+					"dont"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "For a place, the relative pronoun is \"où\": \"une pâtisserie où on fait les meilleurs croissants\".",
+					"de": "Bei einem Ort steht „où“: „une pâtisserie où on fait les meilleurs croissants“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-relative-ou-dont"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0012-3",
+				"stem": "",
+				"choices": [
+					"à",
+					"de",
+					"pour"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Apprendre à quelqu'un à faire quelque chose\": \"vous m'avez appris à faire\".",
+					"de": "„Apprendre à quelqu'un à faire quelque chose“: „vous m'avez appris à faire“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-verbs-preposition"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0012-4",
+				"stem": "",
+				"choices": [
+					"serez",
+					"seriez",
+					"êtes"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "After \"si\" for a real condition, the present: \"si vous êtes d'accord\", then the future \"je passerai\".",
+					"de": "Nach „si“ bei einer realen Bedingung steht das Präsens: „si vous êtes d'accord“, danach das Futur „je passerai“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-si-present"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0012-5",
+				"stem": "",
+				"choices": [
+					"en",
+					"y",
+					"la"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Y\" replaces the place \"à Évreux\": \"j'y serai\".",
+					"de": "„Y“ ersetzt den Ort „à Évreux“: „j'y serai“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-pronoun-y"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0013",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Les étés de mon enfance\nQuand j'étais enfant, je passais tous mes étés chez mes grands-parents, dans une ferme près d'Aurillac. Chaque année, mon frère et moi, nous [1] le train à Paris le premier jour des vacances. Le matin, mon grand-père nous réveillait à sept heures et nous l'aidions [2] donner à manger aux vaches. L'après-midi, nous nous baignions dans la petite rivière [3] coulait derrière la maison. Pour aller au village, il y avait deux chemins, mais [4] de la forêt était le plus joli. Aujourd'hui, la ferme n'existe [5], mais je n'ai pas oublié ces étés.\nFlorian"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0013-1",
+				"stem": "",
+				"choices": [
+					"prenions",
+					"prenaient",
+					"prenais"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The subject is \"nous\", so the imparfait ending is -ions: \"nous prenions le train\".",
+					"de": "Das Subjekt ist „nous“, also endet das Imparfait auf -ions: „nous prenions le train“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-imparfait"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0013-2",
+				"stem": "",
+				"choices": [
+					"à",
+					"de",
+					"par"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Aider quelqu'un à faire quelque chose\": \"nous l'aidions à donner à manger\".",
+					"de": "„Aider quelqu'un à faire quelque chose“: „nous l'aidions à donner à manger“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-verbs-preposition"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0013-3",
+				"stem": "",
+				"choices": [
+					"où",
+					"que",
+					"qui"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "The river is the subject of \"coulait\", so the relative pronoun is \"qui\".",
+					"de": "Der Fluss ist das Subjekt von „coulait“, darum steht „qui“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-relative-qui-que"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0013-4",
+				"stem": "",
+				"choices": [
+					"celui",
+					"celle",
+					"ceux"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "It replaces \"le chemin\", masculine singular: \"celui de la forêt\".",
+					"de": "Es ersetzt „le chemin“, maskulin Singular: „celui de la forêt“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-demonstrative-pronouns"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0013-5",
+				"stem": "",
+				"choices": [
+					"jamais",
+					"plus",
+					"rien"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Ne … plus\" says that something has stopped: \"la ferme n'existe plus\".",
+					"de": "„Ne … plus“ sagt, dass etwas aufgehört hat: „la ferme n'existe plus“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-negation-more"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0014",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Salut Gaëlle,\nGrande nouvelle : nous avons adopté un chien ! Samedi, nous sommes allés au refuge de Saint-Brieuc. Il y avait trois petits chiens très mignons, et les enfants ne savaient pas [1] choisir. Finalement, c'est une chienne marron, Galipette, que nous avons [2]. Elle a deux ans et elle est très calme. Le premier soir, elle dormait déjà sous la table quand mon mari [3] du travail. Maintenant, elle suit les enfants partout ! Elle a besoin [4] sortir trois fois par jour, alors je marche beaucoup. Tu [5] venir la voir mercredi après-midi ? Je suis sûre qu'elle va t'adorer.\nBisous,\nMaïwenn"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0014-1",
+				"stem": "",
+				"choices": [
+					"laquelle",
+					"quel",
+					"lequel"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Which one\" without a noun is \"lequel\", masculine because it is about \"les chiens\".",
+					"de": "„Welchen“ ohne Nomen heißt „lequel“, maskulin, weil es um „les chiens“ geht."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-quel-lequel"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0014-2",
+				"stem": "",
+				"choices": [
+					"choisie",
+					"choisi",
+					"choisies"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Que\" (= \"une chienne\", feminine singular) comes before \"avoir\", so the participle agrees: \"choisie\".",
+					"de": "„Que“ (= „une chienne“, feminin Singular) steht vor „avoir“, also wird angeglichen: „choisie“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-participle-agreement"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0014-3",
+				"stem": "",
+				"choices": [
+					"est rentré",
+					"a rentré",
+					"est rentrée"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Rentrer\" takes être, and \"mon mari\" is masculine: \"il est rentré\".",
+					"de": "„Rentrer“ steht mit être, und „mon mari“ ist maskulin: „il est rentré“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-passe-compose-etre"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0014-4",
+				"stem": "",
+				"choices": [
+					"de",
+					"à",
+					"pour"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "The expression is \"avoir besoin de\": \"elle a besoin de sortir\".",
+					"de": "Der Ausdruck heißt „avoir besoin de“: „elle a besoin de sortir“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-il-faut"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0014-5",
+				"stem": "",
+				"choices": [
+					"pourrait",
+					"pourrais",
+					"pourrai"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "A polite question with \"tu\" uses the conditionnel: \"tu pourrais venir ?\". \"Pourrait\" is for \"il\", \"pourrai\" is the future with \"je\".",
+					"de": "Eine höfliche Frage mit „tu“ steht im Conditionnel: „tu pourrais venir ?“. „Pourrait“ passt zu „il“, „pourrai“ ist Futur mit „je“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-conditionnel-politeness"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0015",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Salut Thomas,\nJe m'entraîne pour le semi-marathon de Nantes, le dimanche 18 octobre ! J'ai commencé à courir [1] six mois, après une visite chez le médecin. Au début, je ne pouvais courir que dix minutes. Maintenant, je cours trois fois par semaine, une heure à chaque fois. Le dimanche, je cours avec Amadou, un collègue : il va plus vite que moi, mais je cours [2] longtemps que lui. [3] partir, je mange toujours une banane, et au retour je bois beaucoup d'eau. Je me sens [4] qu'avant : je dors bien et je ne suis plus fatigué au bureau. Si tu viens à Nantes ce jour-là, tu [5] m'attendre à l'arrivée ? Ce serait super !\nPaul"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0015-1",
+				"stem": "",
+				"choices": [
+					"il y a",
+					"depuis",
+					"pendant"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "With a passé composé, \"il y a\" says how long ago something happened: \"j'ai commencé il y a six mois\".",
+					"de": "Mit Passé composé sagt „il y a“, wie lange etwas her ist: „j'ai commencé il y a six mois“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-time-expressions"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0015-2",
+				"stem": "",
+				"choices": [
+					"autant",
+					"même",
+					"aussi"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "Before an adverb (\"longtemps\") the comparison of equality is \"aussi … que\". \"Autant\" goes with a verb or \"de\" + noun.",
+					"de": "Vor einem Adverb („longtemps“) steht beim Vergleich „aussi … que“. „Autant“ steht bei Verben oder „de“ + Nomen."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-comparatives"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0015-3",
+				"stem": "",
+				"choices": [
+					"Avant de",
+					"Avant",
+					"Après de"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "Before an infinitive, \"before\" is \"avant de\": \"avant de partir\". \"Après\" is not followed by \"de\".",
+					"de": "Vor einem Infinitiv heißt „bevor“ „avant de“: „avant de partir“. Nach „après“ steht kein „de“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-prepositions-more"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0015-4",
+				"stem": "",
+				"choices": [
+					"meilleur",
+					"mieux",
+					"plus bien"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "\"Se sentir\" is described by an adverb, and the comparative of \"bien\" is \"mieux\": \"je me sens mieux\".",
+					"de": "„Se sentir“ wird mit einem Adverb beschrieben, und der Komparativ von „bien“ ist „mieux“: „je me sens mieux“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-comparatives"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0015-5",
+				"stem": "",
+				"choices": [
+					"pourras",
+					"pourra",
+					"pourront"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "After \"si\" + present, the main clause can be in the future; with \"tu\" it is \"tu pourras\".",
+					"de": "Nach „si“ + Präsens kann der Hauptsatz im Futur stehen; mit „tu“ heißt es „tu pourras“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-si-present"
+				}
+			}
+		]
+	},
+	{
+		"id": "a2-text-grammar-0016",
+		"section": "grammar",
+		"type": "text-grammar",
+		"passage": {
+			"texts": [
+				{
+					"text": "Bonjour Monsieur Ferreira,\nMerci beaucoup pour l'échelle ! Grâce à vous, j'ai pu repeindre le plafond de ma chambre ce week-end. Je vous [1] ai rapportée ce matin, mais vous n'étiez pas là, alors je l'ai laissée devant votre garage. J'espère que ce n'est pas un problème. Pour vous remercier, j'ai préparé [2] de bon : une tarte aux pommes ! Ma fille vous l'apportera ce soir, à la sortie [3] école. Et si un jour vous avez besoin d'aide pour votre jardin, dites-le-[4] ! Je suis libre presque [5] les samedis.\nBonne journée,\nKasia Wójcik, au numéro 12"
+				}
+			]
+		},
+		"questions": [
+			{
+				"id": "a2-text-grammar-0016-1",
+				"stem": "",
+				"choices": [
+					"lui",
+					"la",
+					"l'"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"L'\" replaces \"l'échelle\" (feminine) and is written \"l'\" before \"ai\": \"je vous l'ai rapportée\".",
+					"de": "„L'“ ersetzt „l'échelle“ (feminin) und wird vor „ai“ zu „l'“: „je vous l'ai rapportée“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-pronoun-order"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0016-2",
+				"stem": "",
+				"choices": [
+					"quelque chose",
+					"quelqu'un",
+					"chaque chose"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "For a thing: \"quelque chose de bon\". \"Quelqu'un\" is a person, and \"chaque\" needs a noun.",
+					"de": "Für eine Sache: „quelque chose de bon“. „Quelqu'un“ ist eine Person, „chaque“ braucht ein Nomen."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-indefinites"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0016-3",
+				"stem": "",
+				"choices": [
+					"de l'",
+					"du",
+					"de la"
+				],
+				"answer": 0,
+				"explanation": {
+					"en": "\"Sortie de\" + \"l'école\": before a vowel it is \"de l'\", so \"à la sortie de l'école\".",
+					"de": "„Sortie de“ + „l'école“: vor Vokal steht „de l'“, also „à la sortie de l'école“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a1-contractions"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0016-4",
+				"stem": "",
+				"choices": [
+					"me",
+					"moi",
+					"m'"
+				],
+				"answer": 1,
+				"explanation": {
+					"en": "In a positive imperative, \"me\" becomes \"moi\" at the end: \"dites-le-moi\".",
+					"de": "Im bejahten Imperativ wird „me“ am Ende zu „moi“: „dites-le-moi“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-pronoun-order"
+				}
+			},
+			{
+				"id": "a2-text-grammar-0016-5",
+				"stem": "",
+				"choices": [
+					"tout",
+					"toutes",
+					"tous"
+				],
+				"answer": 2,
+				"explanation": {
+					"en": "\"Les samedis\" is masculine plural, so \"tous les samedis\".",
+					"de": "„Les samedis“ ist maskulin Plural, also „tous les samedis“."
+				},
+				"tests": {
+					"grammar": "fr-grammar:a2-indefinites"
+				}
+			}
+		]
+	}
+]

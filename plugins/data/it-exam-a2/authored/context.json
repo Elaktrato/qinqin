@@ -1,0 +1,2018 @@
+[
+	{
+		"id": "a2-context-0001",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Questa torta è buonissima! Mi dai la （　　）? Voglio farla anch'io.",
+		"choices": [
+			"cartolina",
+			"busta",
+			"ricetta"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To make the same cake you need the recipe: \"ricetta\". A \"cartolina\" is a postcard, a \"busta\" an envelope.",
+			"de": "Um denselben Kuchen zu backen, braucht man das Rezept: „ricetta“. Eine „cartolina“ ist eine Postkarte, eine „busta“ ein Umschlag."
+		},
+		"tests": {
+			"word": {
+				"form": "ricetta"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0002",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Vorrei cambiare questa camicetta, è troppo piccola.\nB: Certo, signora. Ha lo （　　）?",
+		"choices": [
+			"scontrino",
+			"specchio",
+			"zaino"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "To exchange something in a shop you show the receipt: \"scontrino\". \"specchio\" is a mirror, \"zaino\" a backpack.",
+			"de": "Zum Umtauschen zeigt man im Geschäft den Kassenbon: „scontrino“. „specchio“ ist ein Spiegel, „zaino“ ein Rucksack."
+		},
+		"tests": {
+			"word": {
+				"form": "scontrino"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0003",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Per spedire questa cartolina in Croazia mi serve un （　　）.",
+		"choices": [
+			"biscotto",
+			"calendario",
+			"francobollo"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To send a postcard you need a stamp: \"francobollo\". A \"biscotto\" is a biscuit.",
+			"de": "Um eine Postkarte zu verschicken, braucht man eine Briefmarke: „francobollo“. Ein „biscotto“ ist ein Keks."
+		},
+		"tests": {
+			"word": {
+				"form": "francobollo"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0004",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Queste scarpe sono molto （　　）: cammino tutto il giorno e non mi fanno male i piedi.",
+		"choices": [
+			"sporche",
+			"strette",
+			"comode"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Shoes that do not hurt after a whole day are comfortable: \"comode\". \"strette\" (tight) shoes would hurt.",
+			"de": "Schuhe, die nach einem ganzen Tag nicht wehtun, sind bequem: „comode“. „strette“ (enge) Schuhe würden wehtun."
+		},
+		"tests": {
+			"word": {
+				"form": "comodo"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0005",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Cerco un （　　） in affitto a Cagliari, con due camere da letto e un balcone.",
+		"choices": [
+			"ascensore",
+			"appartamento",
+			"armadio"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A home to rent with two bedrooms and a balcony is a flat: \"appartamento\". An \"armadio\" is a wardrobe.",
+			"de": "Ein Zuhause zur Miete mit zwei Schlafzimmern und Balkon ist eine Wohnung: „appartamento“. Ein „armadio“ ist ein Schrank."
+		},
+		"tests": {
+			"word": {
+				"form": "appartamento"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0006",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La valigia di Mirela è troppo （　　）: ci sono 30 chili di libri! La aiuti a portarla?",
+		"choices": [
+			"timida",
+			"leggera",
+			"pesante"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A suitcase with 30 kilos of books is heavy: \"pesante\". \"leggera\" (light) is the opposite.",
+			"de": "Ein Koffer mit 30 Kilo Büchern ist schwer: „pesante“. „leggera“ (leicht) ist das Gegenteil."
+		},
+		"tests": {
+			"word": {
+				"form": "pesante"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0007",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Oggi nel negozio di scarpe c'è uno （　　） del 30%: le scarpe costano solo 49 euro.",
+		"choices": [
+			"sconto",
+			"scontrino",
+			"specchio"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "30% off the price is a discount: \"sconto\". The \"scontrino\" is the receipt, which looks similar but means something else.",
+			"de": "30 % weniger beim Preis ist ein Rabatt: „sconto“. Das „scontrino“ ist der Kassenbon, ähnlich im Klang, aber etwas anderes."
+		},
+		"tests": {
+			"word": {
+				"form": "sconto"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0008",
+		"section": "vocab",
+		"type": "context",
+		"stem": "L'agenzia organizza il viaggio ad Assisi: andiamo con un （　　） da cinquanta posti.",
+		"choices": [
+			"ascensore",
+			"motorino",
+			"pullman"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A vehicle with fifty seats for a trip is a coach: \"pullman\". A \"motorino\" (scooter) has room for one or two.",
+			"de": "Ein Fahrzeug mit fünfzig Plätzen für eine Reise ist ein Reisebus: „pullman“. Ein „motorino“ (Roller) hat Platz für ein oder zwei."
+		},
+		"tests": {
+			"word": {
+				"form": "pullman"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0009",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Faccio la spesa e （　　） a casa verso le sette.",
+		"choices": [
+			"nasco",
+			"cado",
+			"torno"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After shopping you go back home: \"torno\" (from \"tornare\"). \"nasco\" means I am born.",
+			"de": "Nach dem Einkaufen kehrt man nach Hause zurück: „torno“ (von „tornare“). „nasco“ bedeutet „ich werde geboren“."
+		},
+		"tests": {
+			"word": {
+				"form": "tornare"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0010",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Abito al sesto piano, ma l'（　　） è rotto: oggi faccio le scale.",
+		"choices": [
+			"ascensore",
+			"ospite",
+			"orario"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "If you must take the stairs, the lift is broken: \"ascensore\". \"orario\" is a timetable, \"ospite\" a guest.",
+			"de": "Wenn man die Treppe nehmen muss, ist der Aufzug kaputt: „ascensore“. „orario“ ist ein Fahrplan, „ospite“ ein Gast."
+		},
+		"tests": {
+			"word": {
+				"form": "ascensore"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0011",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il bagno è la prima porta （　　） alla cucina.",
+		"choices": [
+			"insieme",
+			"accanto",
+			"intorno"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A door right next to the kitchen is \"accanto alla cucina\". \"insieme a\" (together with) is used for people.",
+			"de": "Eine Tür direkt neben der Küche ist „accanto alla cucina“. „insieme a“ (zusammen mit) sagt man von Personen."
+		},
+		"tests": {
+			"word": {
+				"form": "accanto"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0012",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Scusi se La （　　） a quest'ora, ma la Sua macchina è davanti al mio garage.",
+		"choices": [
+			"disturbo",
+			"ringrazio",
+			"saluto"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You apologise for bothering someone late: \"disturbo\" (from \"disturbare\"). You do not say sorry for thanking someone (\"ringrazio\").",
+			"de": "Man entschuldigt sich, wenn man jemanden spät stört: „disturbo“ (von „disturbare“). Für ein Danke („ringrazio“) entschuldigt man sich nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "disturbare"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0013",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Per il ragù compro mezzo chilo di manzo in （　　）.",
+		"choices": [
+			"tabaccheria",
+			"macelleria",
+			"panetteria"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Beef is bought at the butcher's: \"macelleria\". A \"panetteria\" sells bread, a \"tabaccheria\" tobacco and stamps.",
+			"de": "Rindfleisch kauft man in der Metzgerei: „macelleria“. Eine „panetteria“ verkauft Brot, eine „tabaccheria“ Tabak und Briefmarken."
+		},
+		"tests": {
+			"word": {
+				"form": "macelleria"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0014",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Attenzione: il treno regionale per Lecco parte dal （　　） 4.",
+		"choices": [
+			"corridoio",
+			"semaforo",
+			"binario"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "At the station a train leaves from a platform: \"binario\". A \"semaforo\" is a traffic light, a \"corridoio\" a corridor.",
+			"de": "Am Bahnhof fährt ein Zug von einem Gleis ab: „binario“. Ein „semaforo“ ist eine Ampel, ein „corridoio“ ein Flur."
+		},
+		"tests": {
+			"word": {
+				"form": "binario"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0015",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Dietro la casa abbiamo un piccolo （　　） con fiori e due alberi di limoni.",
+		"choices": [
+			"giardino",
+			"pavimento",
+			"salotto"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Flowers and trees behind the house grow in a garden: \"giardino\". A \"salotto\" is a living room.",
+			"de": "Blumen und Bäume hinter dem Haus wachsen im Garten: „giardino“. Ein „salotto“ ist ein Wohnzimmer."
+		},
+		"tests": {
+			"word": {
+				"form": "giardino"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0016",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Non posso chiamarti con il mio telefono: è caduto per terra ed è （　　）.",
+		"choices": [
+			"sereno",
+			"stretto",
+			"rotto"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A phone that fell and no longer works is broken: \"rotto\". \"stretto\" means narrow, \"sereno\" clear (sky).",
+			"de": "Ein Handy, das heruntergefallen ist und nicht mehr geht, ist kaputt: „rotto“. „stretto“ bedeutet eng, „sereno“ heiter."
+		},
+		"tests": {
+			"word": {
+				"form": "rotto"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0017",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il nostro autobus arriva sempre alle 7:32 precise: è molto （　　）.",
+		"choices": [
+			"piccante",
+			"puntuale",
+			"pesante"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A bus that always comes at the exact time is punctual: \"puntuale\". \"pesante\" means heavy.",
+			"de": "Ein Bus, der immer genau pünktlich kommt, ist „puntuale“. „pesante“ bedeutet schwer."
+		},
+		"tests": {
+			"word": {
+				"form": "puntuale"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0018",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Daniela lavora in banca da dieci anni. Lei e i suoi （　　） lavorano nella stessa stanza e pranzano insieme ogni giorno.",
+		"choices": [
+			"passeggeri",
+			"colleghi",
+			"clienti"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "People who work in the same room are colleagues: \"colleghi\". \"clienti\" (customers) come to the bank but do not work there.",
+			"de": "Menschen, die im selben Raum arbeiten, sind Kollegen: „colleghi“. „clienti“ (Kunden) kommen in die Bank, arbeiten dort aber nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "collega"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0019",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Questo bar non accetta la carta: si paga solo in （　　）.",
+		"choices": [
+			"francobolli",
+			"guanti",
+			"contanti"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "If you cannot pay by card, you pay in cash: \"in contanti\". \"francobolli\" are stamps, \"guanti\" gloves.",
+			"de": "Wenn man nicht mit Karte zahlen kann, zahlt man bar: „in contanti“. „francobolli“ sind Briefmarken, „guanti“ Handschuhe."
+		},
+		"tests": {
+			"word": {
+				"form": "contanti"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0020",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le magliette sono sporche: le metto in （　　） stasera.",
+		"choices": [
+			"lavagna",
+			"lavatrice",
+			"lavastoviglie"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Dirty T-shirts go into the washing machine: \"lavatrice\". The \"lavastoviglie\" is the dishwasher, for plates and glasses.",
+			"de": "Schmutzige T-Shirts kommen in die Waschmaschine: „lavatrice“. Die „lavastoviglie“ ist die Spülmaschine für Teller und Gläser."
+		},
+		"tests": {
+			"word": {
+				"form": "lavatrice"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0021",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Nella foto Amina è davanti e suo fratello è （　　） di lei, perché è più alto.",
+		"choices": [
+			"sotto",
+			"dietro",
+			"dentro"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The opposite of \"davanti\" (in front) is \"dietro\" (behind). \"sotto\" means under.",
+			"de": "Das Gegenteil von „davanti“ (vorn) ist „dietro“ (hinter). „sotto“ bedeutet unter."
+		},
+		"tests": {
+			"word": {
+				"form": "dietro"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0022",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A Firenze c'è un （　　）, l'Arno, con tanti ponti.",
+		"choices": [
+			"fiume",
+			"bosco",
+			"porto"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Water with bridges over it that runs through a town is a river: \"fiume\". A \"bosco\" is a wood.",
+			"de": "Wasser mit Brücken, das durch eine Stadt fließt, ist ein Fluss: „fiume“. Ein „bosco“ ist ein Wald."
+		},
+		"tests": {
+			"word": {
+				"form": "fiume"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0023",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Vuoi il tè o il caffè?\nB: （　　） il tè, grazie: il caffè la sera non mi fa dormire.",
+		"choices": [
+			"Ricordo",
+			"Dimentico",
+			"Preferisco"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Choosing between tea and coffee, you say which one you prefer: \"Preferisco\" (from \"preferire\"). \"Ricordo\" means I remember.",
+			"de": "Bei der Wahl zwischen Tee und Kaffee sagt man, was man lieber möchte: „Preferisco“ (von „preferire“). „Ricordo“ bedeutet „ich erinnere mich“."
+		},
+		"tests": {
+			"word": {
+				"form": "preferire"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0024",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Abbiamo vinto la partita! Stasera andiamo in pizzeria a （　　）.",
+		"choices": [
+			"festeggiare",
+			"respirare",
+			"piangere"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After a win you celebrate: \"festeggiare\". \"piangere\" means to cry.",
+			"de": "Nach einem Sieg feiert man: „festeggiare“. „piangere“ bedeutet weinen."
+		},
+		"tests": {
+			"word": {
+				"form": "festeggiare"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0025",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il nuovo direttore dell'albergo è molto （　　）: ha solo 32 anni.",
+		"choices": [
+			"anziano",
+			"giovane",
+			"alto"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"solo 32 anni\" means he is young: \"giovane\". \"anziano\" (old) is the opposite.",
+			"de": "„solo 32 anni“ heißt, er ist jung: „giovane“. „anziano“ (alt) ist das Gegenteil."
+		},
+		"tests": {
+			"word": {
+				"form": "giovane"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0026",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il nostro appartamento ha un piccolo （　　）: d'estate ceniamo fuori, con vista sul lago.",
+		"choices": [
+			"balcone",
+			"pavimento",
+			"soffitto"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A place of a flat where you can eat outside is a balcony: \"balcone\". \"soffitto\" is the ceiling, \"pavimento\" the floor.",
+			"de": "Ein Ort der Wohnung, an dem man draußen essen kann, ist ein Balkon: „balcone“. „soffitto“ ist die Decke, „pavimento“ der Fußboden."
+		},
+		"tests": {
+			"word": {
+				"form": "balcone"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0027",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Abito a Milano da un anno, lontano da casa: la mia famiglia mi （　　） tanto e la chiamo ogni sera.",
+		"choices": [
+			"basta",
+			"manca",
+			"serve"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Living far from your family, you miss them: \"mi manca\" (from \"mancare\"). \"mi serve\" means I need it.",
+			"de": "Wer weit weg von der Familie lebt, vermisst sie: „mi manca“ (von „mancare“). „mi serve“ bedeutet „ich brauche es“."
+		},
+		"tests": {
+			"word": {
+				"form": "mancare"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0028",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Vado alla posta a （　　） un pacchetto a mia sorella in Perù.",
+		"choices": [
+			"ricevere",
+			"spedire",
+			"tradurre"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "At the post office you send a parcel to someone: \"spedire\". \"ricevere\" (to receive) does not fit with \"a mia sorella\".",
+			"de": "Auf der Post schickt man jemandem ein Paket: „spedire“. „ricevere“ (bekommen) passt nicht zu „a mia sorella“."
+		},
+		"tests": {
+			"word": {
+				"form": "spedire"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0029",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il bicchiere è vuoto: lo puoi （　　） d'acqua?",
+		"choices": [
+			"riempire",
+			"rompere",
+			"attraversare"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You put water into an empty glass: you fill it, \"riempire\". \"rompere\" means to break.",
+			"de": "In ein leeres Glas gießt man Wasser, man füllt es: „riempire“. „rompere“ bedeutet zerbrechen."
+		},
+		"tests": {
+			"word": {
+				"form": "riempire"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0030",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Dopo dieci ore di lavoro voglio solo stare sul divano e （　　）.",
+		"choices": [
+			"discutere",
+			"correre",
+			"riposare"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After a long day on the sofa you want to rest: \"riposare\". \"correre\" (to run) does not go with the sofa.",
+			"de": "Nach einem langen Tag auf dem Sofa will man sich ausruhen: „riposare“. „correre“ (laufen) passt nicht zum Sofa."
+		},
+		"tests": {
+			"word": {
+				"form": "riposare"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0031",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Tre volte alla settimana Rodrigo va in （　　）: fa ginnastica e poi la sauna.",
+		"choices": [
+			"farmacia",
+			"biblioteca",
+			"palestra"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You do exercise and use a sauna at the gym: \"palestra\". A \"biblioteca\" is a library.",
+			"de": "Sport treiben und in die Sauna gehen kann man im Fitnessstudio: „palestra“. Eine „biblioteca“ ist eine Bibliothek."
+		},
+		"tests": {
+			"word": {
+				"form": "palestra"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0032",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Questo computer è vecchio e molto （　　）: per aprire una pagina ci vuole un minuto.",
+		"choices": [
+			"lento",
+			"piccante",
+			"timido"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A computer that needs a minute to open a page is slow: \"lento\". \"timido\" (shy) is said of people.",
+			"de": "Ein Computer, der eine Minute für eine Seite braucht, ist langsam: „lento“. „timido“ (schüchtern) sagt man von Menschen."
+		},
+		"tests": {
+			"word": {
+				"form": "lento"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0033",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Al ristorante il cameriere arriva al tavolo e chiede: «Allora, signori, cosa （　　）?»",
+		"choices": [
+			"sognano",
+			"ordinano",
+			"vendono"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A waiter asks guests what they want to order: \"ordinano\" (from \"ordinare\"). \"vendono\" means they sell.",
+			"de": "Der Kellner fragt die Gäste, was sie bestellen: „ordinano“ (von „ordinare“). „vendono“ bedeutet verkaufen."
+		},
+		"tests": {
+			"word": {
+				"form": "ordinare"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0034",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mia madre lavora in （　　） dalle 8:30 alle 17: scrive email e risponde al telefono.",
+		"choices": [
+			"cucina",
+			"piscina",
+			"ufficio"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Writing emails and answering the phone is work in an office: \"ufficio\". A \"piscina\" is a swimming pool.",
+			"de": "E-Mails schreiben und ans Telefon gehen ist Arbeit im Büro: „ufficio“. Eine „piscina“ ist ein Schwimmbad."
+		},
+		"tests": {
+			"word": {
+				"form": "ufficio"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0035",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Oggi non posso uscire alle cinque: in ufficio abbiamo una （　　） con il capo fino alle sei.",
+		"choices": [
+			"ricetta",
+			"riunione",
+			"pensione"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "When colleagues meet with the boss at work, it is a meeting: \"riunione\". \"ricetta\" is a recipe.",
+			"de": "Wenn Kollegen sich bei der Arbeit mit dem Chef treffen, ist das eine Besprechung: „riunione“. „ricetta“ ist ein Rezept."
+		},
+		"tests": {
+			"word": {
+				"form": "riunione"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0036",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il ristorante è sempre pieno il sabato: telefono adesso per （　　） un tavolo.",
+		"choices": [
+			"tagliare",
+			"restituire",
+			"prenotare"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You phone a full restaurant to book a table: \"prenotare\". \"tagliare\" means to cut.",
+			"de": "Man ruft in einem vollen Restaurant an, um einen Tisch zu reservieren: „prenotare“. „tagliare“ bedeutet schneiden."
+		},
+		"tests": {
+			"word": {
+				"form": "prenotare"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0037",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La pizza è quasi pronta: deve stare ancora dieci minuti nel （　　）.",
+		"choices": [
+			"forno",
+			"cortile",
+			"lavandino"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Pizza is baked in the oven: \"forno\". A \"lavandino\" is a sink, a \"cortile\" a courtyard.",
+			"de": "Pizza wird im Ofen gebacken: „forno“. Ein „lavandino“ ist ein Waschbecken, ein „cortile“ ein Innenhof."
+		},
+		"tests": {
+			"word": {
+				"form": "forno"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0038",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Per il corso di yoga bisogna （　　） un modulo con nome, indirizzo e numero di telefono.",
+		"choices": [
+			"spegnere",
+			"tagliare",
+			"compilare"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Writing your name and address on a form is filling it in: \"compilare\". \"spegnere\" means to switch off.",
+			"de": "Name und Adresse in ein Formular schreiben heißt es ausfüllen: „compilare“. „spegnere“ bedeutet ausschalten."
+		},
+		"tests": {
+			"word": {
+				"form": "compilare"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0039",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Sono già le otto! I bambini devono （　　） in fretta: pantaloni, maglietta e scarpe.",
+		"choices": [
+			"vestirsi",
+			"fermarsi",
+			"sedersi"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Putting on trousers, a T-shirt and shoes is getting dressed: \"vestirsi\". \"sedersi\" means to sit down.",
+			"de": "Hose, T-Shirt und Schuhe anziehen heißt sich anziehen: „vestirsi“. „sedersi“ bedeutet sich hinsetzen."
+		},
+		"tests": {
+			"word": {
+				"form": "vestirsi"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0040",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Per andare da Livorno in Corsica prendiamo il （　　）: il viaggio dura quattro ore sul mare.",
+		"choices": [
+			"motorino",
+			"traghetto",
+			"pullman"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A trip across the sea is made by ferry: \"traghetto\". A \"pullman\" (coach) and a \"motorino\" (scooter) travel on roads.",
+			"de": "Über das Meer fährt man mit der Fähre: „traghetto“. Ein „pullman“ (Reisebus) und ein „motorino“ (Roller) fahren auf der Straße."
+		},
+		"tests": {
+			"word": {
+				"form": "traghetto"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0041",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ho aspettato l'autobus per quaranta minuti, ma （　　） è arrivato!",
+		"choices": [
+			"volentieri",
+			"purtroppo",
+			"finalmente"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Something good after a long wait comes at last: \"finalmente\". \"purtroppo\" (unfortunately) is for bad news.",
+			"de": "Etwas Gutes nach langem Warten kommt endlich: „finalmente“. „purtroppo“ (leider) steht bei schlechten Nachrichten."
+		},
+		"tests": {
+			"word": {
+				"form": "finalmente"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0042",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Quando esci dalla stanza, ricordati di （　　） la luce.",
+		"choices": [
+			"accendere",
+			"spegnere",
+			"toccare"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "When you leave a room you switch the light off: \"spegnere\". \"accendere\" is the opposite, to switch on.",
+			"de": "Wenn man ein Zimmer verlässt, macht man das Licht aus: „spegnere“. „accendere“ ist das Gegenteil, einschalten."
+		},
+		"tests": {
+			"word": {
+				"form": "spegnere"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0043",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mia figlia ha la （　　） a 38,5: oggi resta a casa da scuola.",
+		"choices": [
+			"febbre",
+			"pancia",
+			"tosse"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A temperature of 38.5 degrees is a fever: \"febbre\". You can have \"la tosse\" (a cough), but it has no degrees.",
+			"de": "Eine Temperatur von 38,5 Grad ist Fieber: „febbre“. „la tosse“ (Husten) kann man haben, aber er hat keine Grad."
+		},
+		"tests": {
+			"word": {
+				"form": "febbre"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0044",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Giovedì alle dieci ho un （　　） di lavoro in un'azienda di computer: sono un po' nervoso.",
+		"choices": [
+			"premio",
+			"passaporto",
+			"colloquio"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Before getting a job you have a job interview: \"colloquio di lavoro\". \"premio\" is a prize, \"passaporto\" a passport.",
+			"de": "Vor einer neuen Stelle hat man ein Vorstellungsgespräch: „colloquio di lavoro“. „premio“ ist ein Preis, „passaporto“ ein Reisepass."
+		},
+		"tests": {
+			"word": {
+				"form": "colloquio"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0045",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Prima di （　　） la strada, guarda a destra e a sinistra.",
+		"choices": [
+			"spegnere",
+			"attraversare",
+			"riempire"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You look left and right before crossing the road: \"attraversare\". \"riempire\" means to fill, \"spegnere\" to switch off.",
+			"de": "Man schaut nach links und rechts, bevor man die Straße überquert: „attraversare“. „riempire“ bedeutet füllen, „spegnere“ ausschalten."
+		},
+		"tests": {
+			"word": {
+				"form": "attraversare"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0046",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Non ho contanti: c'è un （　　） qui vicino?",
+		"choices": [
+			"incrocio",
+			"semaforo",
+			"bancomat"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Without cash you look for a cash machine: \"bancomat\". A \"semaforo\" is a traffic light, an \"incrocio\" a crossroads.",
+			"de": "Ohne Bargeld sucht man einen Geldautomaten: „bancomat“. Ein „semaforo“ ist eine Ampel, ein „incrocio“ eine Kreuzung."
+		},
+		"tests": {
+			"word": {
+				"form": "bancomat"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0047",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: A che ora è la （　　） del volo per Manila?\nB: Alle 22:15, ma dobbiamo essere in aeroporto due ore prima.",
+		"choices": [
+			"partenza",
+			"patente",
+			"valigia"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The time a flight leaves is its departure: \"partenza\". A \"valigia\" is a suitcase, a \"patente\" a driving licence.",
+			"de": "Die Zeit, zu der ein Flug startet, ist der Abflug: „partenza“. Eine „valigia“ ist ein Koffer, eine „patente“ ein Führerschein."
+		},
+		"tests": {
+			"word": {
+				"form": "partenza"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0048",
+		"section": "vocab",
+		"type": "context",
+		"stem": "（　　） l'esame gli studenti devono stare in silenzio e non possono usare il telefono.",
+		"choices": [
+			"Contro",
+			"Dopo",
+			"Durante"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Silence and no phone are rules for the time of the exam: \"durante\" (during). After it (\"dopo\") you can talk again.",
+			"de": "Ruhe und kein Handy gelten während der Prüfung: „durante“. Danach („dopo“) darf man wieder sprechen."
+		},
+		"tests": {
+			"word": {
+				"form": "durante"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0049",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Quando mangio il gelato sento un dolore forte in bocca: devo andare dal （　　）.",
+		"choices": [
+			"dentista",
+			"parrucchiere",
+			"meccanico"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Pain in the mouth means a visit to the dentist: \"dentista\". A \"meccanico\" repairs cars, a \"parrucchiere\" cuts hair.",
+			"de": "Schmerzen im Mund bedeuten einen Besuch beim Zahnarzt: „dentista“. Ein „meccanico“ repariert Autos, ein „parrucchiere“ schneidet Haare."
+		},
+		"tests": {
+			"word": {
+				"form": "dentista"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0050",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Domani devo prendere il treno delle 5:40, quindi metto la （　　） alle quattro e mezza.",
+		"choices": [
+			"sveglia",
+			"lampada",
+			"coperta"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "To wake up early you set the alarm clock: \"sveglia\". \"coperta\" is a blanket, \"lampada\" a lamp.",
+			"de": "Um früh aufzuwachen, stellt man den Wecker: „sveglia“. „coperta“ ist eine Decke, „lampada“ eine Lampe."
+		},
+		"tests": {
+			"word": {
+				"form": "sveglia"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0051",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il meteo dice che oggi pomeriggio piove: prendi l'（　　）!",
+		"choices": [
+			"asciugamano",
+			"ombrello",
+			"ascensore"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "When it rains you take an umbrella: \"ombrello\". \"asciugamano\" is a towel, \"ascensore\" a lift.",
+			"de": "Wenn es regnet, nimmt man den Regenschirm mit: „ombrello“. „asciugamano“ ist ein Handtuch, „ascensore“ ein Aufzug."
+		},
+		"tests": {
+			"word": {
+				"form": "ombrello"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0052",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La camicia è pulita ma non è liscia: la devo （　　） prima della riunione.",
+		"choices": [
+			"stirare",
+			"lavare",
+			"firmare"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A clean shirt that is not smooth must be ironed: \"stirare\". It is already clean, so \"lavare\" (to wash) does not fit.",
+			"de": "Ein sauberes, aber zerknittertes Hemd muss man bügeln: „stirare“. Es ist schon sauber, also passt „lavare“ (waschen) nicht."
+		},
+		"tests": {
+			"word": {
+				"form": "stirare"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0053",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Vuoi （　　） un po' di questa minestra? L'ho fatta io.",
+		"choices": [
+			"riempire",
+			"assaggiare",
+			"lavare"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Trying a little of some food is tasting it: \"assaggiare\". \"riempire\" means to fill.",
+			"de": "Ein bisschen von einem Essen probieren heißt kosten: „assaggiare“. „riempire“ bedeutet füllen."
+		},
+		"tests": {
+			"word": {
+				"form": "assaggiare"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0054",
+		"section": "vocab",
+		"type": "context",
+		"stem": "In questa strada non si può （　　）: lascio la macchina nel garage.",
+		"choices": [
+			"parcheggiare",
+			"cucinare",
+			"sciare"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "If you leave the car in a garage, it is because you cannot park in the street: \"parcheggiare\". \"sciare\" means to ski.",
+			"de": "Man lässt das Auto in der Garage, weil man auf der Straße nicht parken darf: „parcheggiare“. „sciare“ bedeutet Ski fahren."
+		},
+		"tests": {
+			"word": {
+				"form": "parcheggiare"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0055",
+		"section": "vocab",
+		"type": "context",
+		"stem": "La lezione di chitarra （　　） alle 18 e finisce alle 19.",
+		"choices": [
+			"costa",
+			"comincia",
+			"dura"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The opposite of \"finisce\" is \"comincia\" (begins). \"dura\" (lasts) needs a length of time, not a clock time.",
+			"de": "Das Gegenteil von „finisce“ ist „comincia“ (beginnt). „dura“ (dauert) braucht eine Zeitdauer, keine Uhrzeit."
+		},
+		"tests": {
+			"word": {
+				"form": "cominciare"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0056",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il （　　） è rosso: fermati e aspetta il verde!",
+		"choices": [
+			"tetto",
+			"binario",
+			"semaforo"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Red and green that tell you to stop or go belong to a traffic light: \"semaforo\". A \"tetto\" is a roof.",
+			"de": "Rot und Grün zum Anhalten oder Fahren zeigt die Ampel: „semaforo“. Ein „tetto“ ist ein Dach."
+		},
+		"tests": {
+			"word": {
+				"form": "semaforo"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0057",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Nel sugo metto poco pepe, perché ai bambini non piace il cibo （　　）.",
+		"choices": [
+			"rumoroso",
+			"piccante",
+			"puntuale"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Food with a lot of pepper is hot (spicy): \"piccante\". \"puntuale\" and \"rumoroso\" (noisy) are not said of food.",
+			"de": "Essen mit viel Pfeffer ist scharf: „piccante“. „puntuale“ und „rumoroso“ (laut) sagt man nicht von Essen."
+		},
+		"tests": {
+			"word": {
+				"form": "piccante"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0058",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Prima di giocare, i bambini devono fare i （　　） di matematica per domani.",
+		"choices": [
+			"compiti",
+			"quaderni",
+			"voti"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Work for school that children do at home is homework: \"compiti\". \"voti\" are marks; you get them, you do not \"do\" them.",
+			"de": "Arbeit für die Schule, die Kinder zu Hause machen, sind die Hausaufgaben: „compiti“. „voti“ sind Noten, die man bekommt, nicht „macht“."
+		},
+		"tests": {
+			"word": {
+				"form": "compito"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0059",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Quest'anno non andiamo in vacanza: vogliamo （　　） soldi per comprare una macchina.",
+		"choices": [
+			"dimenticare",
+			"risparmiare",
+			"buttare"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Not spending money on a holiday so you can buy a car is saving: \"risparmiare\". \"buttare\" means to throw away.",
+			"de": "Kein Geld für Urlaub ausgeben, um ein Auto zu kaufen, heißt sparen: „risparmiare“. „buttare“ bedeutet wegwerfen."
+		},
+		"tests": {
+			"word": {
+				"form": "risparmiare"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0060",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mi piacerebbe venire al cinema con voi, ma （　　） stasera devo lavorare fino alle dieci.",
+		"choices": [
+			"finalmente",
+			"purtroppo",
+			"volentieri"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Bad news you are sorry about goes with \"purtroppo\" (unfortunately). \"finalmente\" (at last) is for good news.",
+			"de": "Eine schlechte Nachricht, die man bedauert, steht mit „purtroppo“ (leider). „finalmente“ (endlich) passt zu guten Nachrichten."
+		},
+		"tests": {
+			"word": {
+				"form": "purtroppo"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0061",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Mi aiuti a portare queste borse?\nB: Sì, （　　）! Dove le porto?",
+		"choices": [
+			"volentieri",
+			"purtroppo",
+			"invece"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Saying yes gladly is \"sì, volentieri\". \"purtroppo\" (unfortunately) does not go with a happy yes.",
+			"de": "Gern ja sagen heißt „sì, volentieri“. „purtroppo“ (leider) passt nicht zu einem frohen Ja."
+		},
+		"tests": {
+			"word": {
+				"form": "volentieri"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0062",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il mio appartamento a Bari è piccolo, ma l'（　　） è solo 400 euro al mese.",
+		"choices": [
+			"ingresso",
+			"affitto",
+			"orario"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The money you pay every month for a flat is the rent: \"affitto\". \"ingresso\" is the entrance, \"orario\" the timetable.",
+			"de": "Das Geld, das man jeden Monat für eine Wohnung zahlt, ist die Miete: „affitto“. „ingresso“ ist der Eingang, „orario“ der Fahrplan."
+		},
+		"tests": {
+			"word": {
+				"form": "affitto"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0063",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Di solito vado al lavoro in macchina, oggi （　　） prendo la bicicletta perché c'è il sole.",
+		"choices": [
+			"ancora",
+			"quasi",
+			"invece"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Doing something different from usual is said with \"invece\" (instead). \"ancora\" means still or again.",
+			"de": "Etwas anders als sonst machen drückt man mit „invece“ (stattdessen) aus. „ancora“ bedeutet noch oder wieder."
+		},
+		"tests": {
+			"word": {
+				"form": "invece"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0064",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Scusi, è libero questo posto?\nB: No, mi dispiace, è （　　）: c'è mia moglie.",
+		"choices": [
+			"puntuale",
+			"occupato",
+			"aperto"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A seat that is not free is taken: \"occupato\". \"aperto\" (open) is said of a shop or a door.",
+			"de": "Ein Platz, der nicht frei ist, ist besetzt: „occupato“. „aperto“ (geöffnet) sagt man von einem Geschäft oder einer Tür."
+		},
+		"tests": {
+			"word": {
+				"form": "occupato"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0065",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Per le vacanze vogliamo （　　） una casa al mare per due settimane, non comprarla.",
+		"choices": [
+			"affittare",
+			"vendere",
+			"restituire"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Using a house for two weeks without buying it means renting it: \"affittare\". \"vendere\" means to sell.",
+			"de": "Ein Haus für zwei Wochen nutzen, ohne es zu kaufen, heißt mieten: „affittare“. „vendere“ bedeutet verkaufen."
+		},
+		"tests": {
+			"word": {
+				"form": "affittare"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0066",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mio cugino fa l'infermiere: lavora di notte in （　　）.",
+		"choices": [
+			"edicola",
+			"biblioteca",
+			"ospedale"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A nurse working at night works in a hospital: \"ospedale\". An \"edicola\" is a newspaper kiosk.",
+			"de": "Ein Krankenpfleger mit Nachtdienst arbeitet im Krankenhaus: „ospedale“. Eine „edicola“ ist ein Zeitungskiosk."
+		},
+		"tests": {
+			"word": {
+				"form": "ospedale"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0067",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Fa buio in soggiorno: puoi （　　） la lampada, per favore?",
+		"choices": [
+			"accendere",
+			"spegnere",
+			"rompere"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "When it is dark you switch the lamp on: \"accendere\". \"spegnere\" means to switch off, \"rompere\" to break.",
+			"de": "Wenn es dunkel ist, schaltet man die Lampe ein: „accendere“. „spegnere“ bedeutet ausschalten, „rompere“ zerbrechen."
+		},
+		"tests": {
+			"word": {
+				"form": "accendere"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0068",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il cane ha giocato in giardino dopo la pioggia e adesso è tutto （　　）.",
+		"choices": [
+			"lento",
+			"sporco",
+			"puntuale"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A dog playing in a wet garden gets dirty: \"sporco\". \"lento\" means slow.",
+			"de": "Ein Hund, der im nassen Garten spielt, wird schmutzig: „sporco“. „lento“ bedeutet langsam."
+		},
+		"tests": {
+			"word": {
+				"form": "sporco"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0069",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Prima di cominciare il nuovo lavoro, Nicolò deve （　　） il contratto.",
+		"choices": [
+			"firmare",
+			"cuocere",
+			"attraversare"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You put your name on a contract: you sign it, \"firmare\". \"cuocere\" means to cook.",
+			"de": "Einen Vertrag unterschreibt man: „firmare“. „cuocere“ bedeutet kochen."
+		},
+		"tests": {
+			"word": {
+				"form": "firmare"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0070",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il treno delle otto è sempre （　　）: non c'è un posto libero e molti viaggiano in piedi.",
+		"choices": [
+			"lento",
+			"pieno",
+			"pulito"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A train with no free seat is full: \"pieno\". \"lento\" (slow) says nothing about the seats.",
+			"de": "Ein Zug ohne freien Platz ist voll: „pieno“. „lento“ (langsam) sagt nichts über die Plätze."
+		},
+		"tests": {
+			"word": {
+				"form": "pieno"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0071",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Puoi portare giù la （　　）? Il sacchetto in cucina è pieno.",
+		"choices": [
+			"spazzatura",
+			"minestra",
+			"lettura"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A full bag in the kitchen that you take downstairs is the rubbish: \"spazzatura\". \"minestra\" is soup, \"lettura\" reading.",
+			"de": "Ein voller Beutel in der Küche, den man hinunterbringt, ist der Müll: „spazzatura“. „minestra“ ist Suppe, „lettura“ Lektüre."
+		},
+		"tests": {
+			"word": {
+				"form": "spazzatura"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0072",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ion parla romeno e italiano: in ufficio （　　） le lettere dei clienti di Bucarest.",
+		"choices": [
+			"attraversa",
+			"cuoce",
+			"traduce"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Someone who speaks two languages puts letters into the other one: he translates, \"traduce\" (from \"tradurre\").",
+			"de": "Wer zwei Sprachen spricht, überträgt Briefe in die andere Sprache: Er übersetzt, „traduce“ (von „tradurre“)."
+		},
+		"tests": {
+			"word": {
+				"form": "tradurre"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0073",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Sono uscita senza ombrello e adesso ho i capelli （　　）: fuori piove tanto.",
+		"choices": [
+			"biondi",
+			"bagnati",
+			"eleganti"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Hair in the rain without an umbrella gets wet: \"bagnati\". \"biondi\" (blond) and \"eleganti\" (elegant) do not come from rain.",
+			"de": "Haare im Regen ohne Schirm werden nass: „bagnati“. „biondi“ (blond) und „eleganti“ (elegant) kommen nicht vom Regen."
+		},
+		"tests": {
+			"word": {
+				"form": "bagnato"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0074",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Al centro commerciale ho （　　） 200 euro in vestiti: troppo!",
+		"choices": [
+			"speso",
+			"risparmiato",
+			"vinto"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Paying too much for clothes means you spent the money: \"speso\" (from \"spendere\"). \"risparmiato\" means saved.",
+			"de": "Zu viel Geld für Kleidung bezahlt heißt ausgegeben: „speso“ (von „spendere“). „risparmiato“ bedeutet gespart."
+		},
+		"tests": {
+			"word": {
+				"form": "spendere"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0075",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Dopo la doccia Ivana cerca un （　　） pulito, ma sono tutti in lavatrice.",
+		"choices": [
+			"cucchiaio",
+			"asciugamano",
+			"francobollo"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "After a shower you dry yourself with a towel: \"asciugamano\". A \"cucchiaio\" is a spoon.",
+			"de": "Nach dem Duschen trocknet man sich mit einem Handtuch ab: „asciugamano“. Ein „cucchiaio“ ist ein Löffel."
+		},
+		"tests": {
+			"word": {
+				"form": "asciugamano"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0076",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Non compro tutti i libri: li prendo in prestito in （　　） e li restituisco dopo tre settimane.",
+		"choices": [
+			"libreria",
+			"edicola",
+			"biblioteca"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You borrow books and bring them back at the library: \"biblioteca\". In a \"libreria\" (bookshop) you buy books.",
+			"de": "Bücher ausleihen und zurückgeben kann man in der Bibliothek: „biblioteca“. In einer „libreria“ (Buchhandlung) kauft man Bücher."
+		},
+		"tests": {
+			"word": {
+				"form": "biblioteca"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0077",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Torno a casa un attimo: ho （　　） il portafoglio sul tavolo della cucina.",
+		"choices": [
+			"dimenticato",
+			"risparmiato",
+			"trovato"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You go back home because you forgot your wallet there: \"dimenticato\". If you had \"trovato\" (found) it, you would not go back.",
+			"de": "Man geht zurück nach Hause, weil man den Geldbeutel dort vergessen hat: „dimenticato“. Hätte man ihn „trovato“ (gefunden), müsste man nicht zurück."
+		},
+		"tests": {
+			"word": {
+				"form": "dimenticare"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0078",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Buonasera, abbiamo una （　　） per quattro persone alle 20.\nB: Sì, a nome di chi?",
+		"choices": [
+			"prenotazione",
+			"ricetta",
+			"partenza"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A table booked for four people at 8 p.m. is a reservation: \"prenotazione\". \"partenza\" means departure.",
+			"de": "Ein Tisch für vier Personen um 20 Uhr ist eine Reservierung: „prenotazione“. „partenza“ bedeutet Abfahrt."
+		},
+		"tests": {
+			"word": {
+				"form": "prenotazione"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0079",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le fragole del （　　） sotto casa sono sempre fresche e costano poco.",
+		"choices": [
+			"meccanico",
+			"benzinaio",
+			"fruttivendolo"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Strawberries are sold by the greengrocer: \"fruttivendolo\". A \"benzinaio\" sells petrol.",
+			"de": "Erdbeeren verkauft der Obst- und Gemüsehändler: „fruttivendolo“. Ein „benzinaio“ verkauft Benzin."
+		},
+		"tests": {
+			"word": {
+				"form": "fruttivendolo"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0080",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il treno da Verona arriva alle 18:40 invece che alle 18:10: ha mezz'ora di （　　）.",
+		"choices": [
+			"ritardo",
+			"silenzio",
+			"riposo"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Arriving thirty minutes later than planned is a delay: \"ritardo\". \"riposo\" is rest, \"silenzio\" silence.",
+			"de": "Dreißig Minuten später als geplant ankommen ist eine Verspätung: „ritardo“. „riposo“ ist Ruhe, „silenzio“ Stille."
+		},
+		"tests": {
+			"word": {
+				"form": "ritardo"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0081",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Devo （　　） il libro alla biblioteca entro venerdì 15 maggio.",
+		"choices": [
+			"firmare",
+			"prestare",
+			"restituire"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A library book must be given back by a date: \"restituire\". \"prestare\" means to lend; the library lends, you do not.",
+			"de": "Ein Buch aus der Bibliothek muss man bis zu einem Datum zurückgeben: „restituire“. „prestare“ heißt leihen – das tut die Bibliothek, nicht man selbst."
+		},
+		"tests": {
+			"word": {
+				"form": "restituire"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0082",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ogni estate facciamo una settimana in （　　） in Trentino: camminiamo tra boschi e laghi.",
+		"choices": [
+			"montagna",
+			"piazza",
+			"spiaggia"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Walking through woods and past lakes is a holiday in the mountains: \"in montagna\". A \"spiaggia\" is a beach.",
+			"de": "Wandern durch Wälder und an Seen vorbei ist Urlaub in den Bergen: „in montagna“. Eine „spiaggia“ ist ein Strand."
+		},
+		"tests": {
+			"word": {
+				"form": "montagna"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0083",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Non mi piace questo ristorante: è troppo （　　） e non riesco a sentire i miei amici.",
+		"choices": [
+			"pulito",
+			"rumoroso",
+			"gentile"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "If you cannot hear your friends, the place is too noisy: \"rumoroso\". \"pulito\" means clean.",
+			"de": "Wenn man seine Freunde nicht hört, ist das Lokal zu laut: „rumoroso“. „pulito“ bedeutet sauber."
+		},
+		"tests": {
+			"word": {
+				"form": "rumoroso"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0084",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Per il volo per Tirana mi serve il （　　） o la carta d'identità.",
+		"choices": [
+			"contratto",
+			"francobollo",
+			"passaporto"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "For a flight you need an identity document like the passport: \"passaporto\". A \"francobollo\" is a stamp.",
+			"de": "Für einen Flug braucht man ein Ausweisdokument wie den Reisepass: „passaporto“. Ein „francobollo“ ist eine Briefmarke."
+		},
+		"tests": {
+			"word": {
+				"form": "passaporto"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0085",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Al teatro i posti per stasera si comprano alla （　　）, aperta dalle 17.",
+		"choices": [
+			"palestra",
+			"biglietteria",
+			"piscina"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Theatre seats are bought at the box office: \"biglietteria\". A \"palestra\" is a gym, a \"piscina\" a swimming pool.",
+			"de": "Theaterplätze kauft man an der Kasse: „biglietteria“. Eine „palestra“ ist ein Fitnessstudio, eine „piscina“ ein Schwimmbad."
+		},
+		"tests": {
+			"word": {
+				"form": "biglietteria"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0086",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Il frigo è （　　）: non c'è niente da mangiare, dobbiamo fare la spesa.",
+		"choices": [
+			"pieno",
+			"vuoto",
+			"pulito"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A fridge with nothing in it is empty: \"vuoto\". \"pieno\" (full) is the opposite.",
+			"de": "Ein Kühlschrank, in dem nichts ist, ist leer: „vuoto“. „pieno“ (voll) ist das Gegenteil."
+		},
+		"tests": {
+			"word": {
+				"form": "vuoto"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0087",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ho 18 anni e da ieri ho la （　　）: adesso posso guidare la macchina di mia madre.",
+		"choices": [
+			"laurea",
+			"pensione",
+			"patente"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "To drive a car you need a driving licence: \"patente\". \"laurea\" is a university degree, \"pensione\" a pension.",
+			"de": "Um Auto zu fahren, braucht man den Führerschein: „patente“. „laurea“ ist ein Hochschulabschluss, „pensione“ die Rente."
+		},
+		"tests": {
+			"word": {
+				"form": "patente"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0088",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Kemal lavora in una fabbrica di scarpe. Il suo （　　） arriva il 27 di ogni mese.",
+		"choices": [
+			"ufficio",
+			"mestiere",
+			"stipendio"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The money that arrives every month for work is the salary: \"stipendio\". \"mestiere\" is a trade or job, which does not \"arrive\".",
+			"de": "Das Geld, das jeden Monat für die Arbeit kommt, ist das Gehalt: „stipendio“. „mestiere“ ist ein Beruf, der nicht „ankommt“."
+		},
+		"tests": {
+			"word": {
+				"form": "stipendio"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0089",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Ho dimenticato la penna. Mi puoi （　　） la tua?\nB: Certo, eccola.",
+		"choices": [
+			"prestare",
+			"restituire",
+			"spedire"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Asking for someone's pen for a moment means asking them to lend it: \"prestare\". \"restituire\" means to give back.",
+			"de": "Wer kurz einen fremden Stift braucht, bittet darum, ihn zu leihen: „prestare“. „restituire“ bedeutet zurückgeben."
+		},
+		"tests": {
+			"word": {
+				"form": "prestare"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0090",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Domenica è l'anniversario dei miei genitori: compro un （　　） per loro, forse una lampada.",
+		"choices": [
+			"resto",
+			"regalo",
+			"cassetto"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Something you buy for someone on a special day is a present: \"regalo\". \"resto\" is the change you get back.",
+			"de": "Etwas, das man für jemanden zu einem besonderen Tag kauft, ist ein Geschenk: „regalo“. „resto“ ist das Wechselgeld."
+		},
+		"tests": {
+			"word": {
+				"form": "regalo"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0091",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Quanto （　　） queste ciliegie?\nB: Tre euro al chilo.",
+		"choices": [
+			"costano",
+			"crescono",
+			"pesano"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The answer is a price, so the question asks what they cost: \"costano\". \"pesano\" (weigh) would need kilos as an answer.",
+			"de": "Die Antwort ist ein Preis, also fragt man, was sie kosten: „costano“. Auf „pesano“ (wiegen) antwortet man mit Kilo."
+		},
+		"tests": {
+			"word": {
+				"form": "costare"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0092",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Prima di mettere le cipolle in padella, le devi （　　） a pezzi piccoli.",
+		"choices": [
+			"buttare",
+			"restituire",
+			"tagliare"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You make small pieces of onion by cutting it: \"tagliare\". \"buttare\" means to throw away, \"restituire\" to give back.",
+			"de": "Kleine Zwiebelstücke macht man durch Schneiden: „tagliare“. „buttare“ bedeutet wegwerfen, „restituire“ zurückgeben."
+		},
+		"tests": {
+			"word": {
+				"form": "tagliare"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0093",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Domani parto per Lecce: stasera preparo la （　　） con i vestiti per una settimana.",
+		"choices": [
+			"valigia",
+			"padella",
+			"lavagna"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Clothes for a trip go into a suitcase: \"valigia\". A \"padella\" is a frying pan, a \"lavagna\" a blackboard.",
+			"de": "Kleidung für eine Reise packt man in den Koffer: „valigia“. Eine „padella“ ist eine Pfanne, eine „lavagna“ eine Tafel."
+		},
+		"tests": {
+			"word": {
+				"form": "valigia"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0094",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Stamattina c'è tanta （　　） sulla pianura: non si vede niente a cinquanta metri.",
+		"choices": [
+			"luce",
+			"fortuna",
+			"nebbia"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "When you cannot see anything fifty metres away, there is fog: \"nebbia\". With a lot of \"luce\" (light) you see well.",
+			"de": "Wenn man nach fünfzig Metern nichts mehr sieht, ist Nebel: „nebbia“. Bei viel „luce“ (Licht) sieht man gut."
+		},
+		"tests": {
+			"word": {
+				"form": "nebbia"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0095",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Le forchette e i coltelli sono nel primo （　　） a destra del lavandino.",
+		"choices": [
+			"cuscino",
+			"soffitto",
+			"cassetto"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "In a kitchen, cutlery is kept in a drawer: \"cassetto\". A \"cuscino\" is a cushion, the \"soffitto\" the ceiling.",
+			"de": "In der Küche liegt das Besteck in einer Schublade: „cassetto“. Ein „cuscino“ ist ein Kissen, der „soffitto“ die Zimmerdecke."
+		},
+		"tests": {
+			"word": {
+				"form": "cassetto"
+			}
+		}
+	},
+	{
+		"id": "a2-context-0096",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Oggi c'è molto （　　）: tieni bene il cappello!",
+		"choices": [
+			"rumore",
+			"vento",
+			"traffico"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You hold on to your hat when it is windy: \"vento\". \"traffico\" is traffic, \"rumore\" noise.",
+			"de": "Man hält den Hut fest, wenn es windig ist: „vento“. „traffico“ ist Verkehr, „rumore“ Lärm."
+		},
+		"tests": {
+			"word": {
+				"form": "vento"
+			}
+		}
+	}
+]

@@ -1,0 +1,2114 @@
+[
+	{
+		"id": "a1-context-0001",
+		"section": "vocab",
+		"type": "context",
+		"stem": "I'm at the （　　） now, but my train is twenty minutes late.",
+		"choices": [
+			"beach",
+			"farm",
+			"station"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You wait for a train at the “station”, not at the beach or on a farm.",
+			"de": "Auf einen Zug wartet man am Bahnhof: „station“. Am Strand oder auf dem Bauernhof gibt es keine Züge.",
+			"hr": "Na vlak se čeka na kolodvoru: „station“. Na plaži ili na farmi nema vlakova."
+		},
+		"tests": {
+			"word": {
+				"form": "station"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0002",
+		"section": "vocab",
+		"type": "context",
+		"stem": "I didn't have breakfast this morning, so I'm very （　　） now.",
+		"choices": [
+			"tall",
+			"funny",
+			"hungry"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "No breakfast means you want food: you are “hungry”.",
+			"de": "Ohne Frühstück möchte man essen: Man ist „hungry“ (hungrig).",
+			"hr": "Bez doručka želimo jesti: gladni smo, „hungry“."
+		},
+		"tests": {
+			"word": {
+				"form": "hungry"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0003",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mum is cooking dinner in the （　　）.",
+		"choices": [
+			"bathroom",
+			"bedroom",
+			"kitchen"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "People cook in the “kitchen”, not in the bedroom or the bathroom.",
+			"de": "Man kocht in der Küche: „kitchen“, nicht im Schlafzimmer oder im Bad.",
+			"hr": "Kuha se u kuhinji: „kitchen“, a ne u spavaćoj sobi ili kupaonici."
+		},
+		"tests": {
+			"word": {
+				"form": "kitchen"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0004",
+		"section": "vocab",
+		"type": "context",
+		"stem": "This jacket costs £300. It's too （　　） for me.",
+		"choices": [
+			"early",
+			"cheap",
+			"expensive"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "£300 is a lot of money, so the jacket is too “expensive”. “Cheap” means it costs little.",
+			"de": "300 Pfund sind viel Geld, die Jacke ist also zu teuer: „expensive“. „Cheap“ bedeutet billig.",
+			"hr": "300 funti je mnogo novca, pa je jakna preskupa: „expensive“. „Cheap“ znači jeftino."
+		},
+		"tests": {
+			"word": {
+				"form": "expensive"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0005",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Do you （　　） my phone number, or shall I write it down?",
+		"choices": [
+			"remember",
+			"sell",
+			"wash"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "If you “remember” the number, you don't need to write it down.",
+			"de": "Wenn man sich die Nummer merkt („remember“), muss man sie nicht aufschreiben.",
+			"hr": "Ako zapamtiš broj („remember“), ne moraš ga zapisati."
+		},
+		"tests": {
+			"word": {
+				"form": "remember"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0006",
+		"section": "vocab",
+		"type": "context",
+		"stem": "You can read books and newspapers for free at the city （　　）.",
+		"choices": [
+			"zoo",
+			"library",
+			"farm"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A “library” is the place for reading books and newspapers for free.",
+			"de": "In der Bibliothek („library“) kann man kostenlos Bücher und Zeitungen lesen.",
+			"hr": "U knjižnici („library“) možemo besplatno čitati knjige i novine."
+		},
+		"tests": {
+			"word": {
+				"form": "library"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0007",
+		"section": "vocab",
+		"type": "context",
+		"stem": "I worked for twelve hours today. I'm really （　　）.",
+		"choices": [
+			"tall",
+			"tired",
+			"young"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "After twelve hours of work you are “tired”. Work doesn't make you young or tall.",
+			"de": "Nach zwölf Stunden Arbeit ist man müde: „tired“. Arbeit macht nicht jung oder groß.",
+			"hr": "Nakon dvanaest sati rada čovjek je umoran: „tired“. Od posla ne postajemo mladi ni visoki."
+		},
+		"tests": {
+			"word": {
+				"form": "tired"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0008",
+		"section": "vocab",
+		"type": "context",
+		"stem": "What's the （　　） like in Edinburgh today? Is it raining?",
+		"choices": [
+			"weather",
+			"money",
+			"music"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Rain is part of the “weather”.",
+			"de": "Regen gehört zum Wetter: „weather“.",
+			"hr": "Kiša je dio vremena (vremenskih prilika): „weather“."
+		},
+		"tests": {
+			"word": {
+				"form": "weather"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0009",
+		"section": "vocab",
+		"type": "context",
+		"stem": "My son's ear hurts, so we're going to see the （　　） this afternoon.",
+		"choices": [
+			"doctor",
+			"teacher",
+			"singer"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "When you are ill or something hurts, you see a “doctor”.",
+			"de": "Wenn man krank ist oder etwas wehtut, geht man zum Arzt: „doctor“.",
+			"hr": "Kad smo bolesni ili nas nešto boli, idemo liječniku: „doctor“."
+		},
+		"tests": {
+			"word": {
+				"form": "doctor"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0010",
+		"section": "vocab",
+		"type": "context",
+		"stem": "I start work at 6 a.m., so I always get up very （　　）.",
+		"choices": [
+			"late",
+			"often",
+			"early"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Work at 6 a.m. means you get up “early”. “Late” is the opposite.",
+			"de": "Wer um 6 Uhr anfängt, steht früh auf: „early“. „Late“ ist das Gegenteil.",
+			"hr": "Tko počinje raditi u 6 sati, ustaje rano: „early“. „Late“ je suprotno."
+		},
+		"tests": {
+			"word": {
+				"form": "early"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0011",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Tickets for the bus are only £1.50. They're very （　　）.",
+		"choices": [
+			"tall",
+			"cheap",
+			"hot"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Only £1.50 is not much money, so the tickets are “cheap”.",
+			"de": "Nur 1,50 Pfund ist wenig Geld, die Fahrkarten sind also billig: „cheap“.",
+			"hr": "Samo 1,50 funti nije mnogo novca, pa su karte jeftine: „cheap“."
+		},
+		"tests": {
+			"word": {
+				"form": "cheap"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0012",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The sea is really warm today. Let's （　　）!",
+		"choices": [
+			"cook",
+			"swim",
+			"sleep"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Warm sea water is good for swimming: “swim”.",
+			"de": "Warmes Meerwasser ist gut zum Schwimmen: „swim“.",
+			"hr": "Toplo more je dobro za kupanje i plivanje: „swim“."
+		},
+		"tests": {
+			"word": {
+				"form": "swim"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0013",
+		"section": "vocab",
+		"type": "context",
+		"stem": "You need a （　　） for the bus. You can buy one from the driver.",
+		"choices": [
+			"letter",
+			"ticket",
+			"map"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You buy a “ticket” from the bus driver so you can travel.",
+			"de": "Beim Busfahrer kauft man eine Fahrkarte: „ticket“.",
+			"hr": "Od vozača autobusa kupuje se karta: „ticket“."
+		},
+		"tests": {
+			"word": {
+				"form": "ticket"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0014",
+		"section": "vocab",
+		"type": "context",
+		"stem": "My sister isn't （　　）. She hasn't got a husband.",
+		"choices": [
+			"busy",
+			"married",
+			"hungry"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A woman without a husband isn't “married”.",
+			"de": "Eine Frau ohne Ehemann ist nicht verheiratet: „married“.",
+			"hr": "Žena bez muža nije udana: „married“."
+		},
+		"tests": {
+			"word": {
+				"form": "married"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0015",
+		"section": "vocab",
+		"type": "context",
+		"stem": "After dinner, I （　　） the kitchen and wash the cups.",
+		"choices": [
+			"sell",
+			"draw",
+			"clean"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After dinner you “clean” the kitchen. You don't sell or draw it.",
+			"de": "Nach dem Essen putzt man die Küche: „clean“. Man verkauft oder zeichnet sie nicht.",
+			"hr": "Nakon večere čisti se kuhinja: „clean“. Kuhinju ne prodajemo i ne crtamo."
+		},
+		"tests": {
+			"word": {
+				"form": "clean"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0016",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Sorry I'm （　　）. My bus didn't come.",
+		"choices": [
+			"early",
+			"late",
+			"tall"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The bus didn't come, so the person arrives “late”.",
+			"de": "Der Bus kam nicht, also kommt die Person zu spät: „late“.",
+			"hr": "Autobus nije došao, pa osoba kasni: „late“."
+		},
+		"tests": {
+			"word": {
+				"form": "late"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0017",
+		"section": "vocab",
+		"type": "context",
+		"stem": "It's my （　　） on Saturday. I'm going to be thirty.",
+		"choices": [
+			"weekend",
+			"birthday",
+			"holiday"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "On your “birthday” you become one year older.",
+			"de": "Am Geburtstag („birthday“) wird man ein Jahr älter.",
+			"hr": "Na rođendan („birthday“) postajemo godinu dana stariji."
+		},
+		"tests": {
+			"word": {
+				"form": "birthday"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0018",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The beach isn't （　　） from our hotel. We can walk there.",
+		"choices": [
+			"free",
+			"different",
+			"far"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You can walk there because it isn't “far”.",
+			"de": "Man kann zu Fuß gehen, weil es nicht weit ist: „far“.",
+			"hr": "Može se pješice jer nije daleko: „far“."
+		},
+		"tests": {
+			"word": {
+				"form": "far"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0019",
+		"section": "vocab",
+		"type": "context",
+		"stem": "I always have （　　） at 7 a.m. before work: toast and a cup of tea.",
+		"choices": [
+			"dinner",
+			"breakfast",
+			"lunch"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The meal at 7 in the morning is “breakfast”. Lunch and dinner come later in the day.",
+			"de": "Die Mahlzeit um 7 Uhr morgens ist das Frühstück: „breakfast“. „Lunch“ und „dinner“ kommen später.",
+			"hr": "Obrok u 7 ujutro je doručak: „breakfast“. „Lunch“ i „dinner“ dolaze kasnije tijekom dana."
+		},
+		"tests": {
+			"word": {
+				"form": "breakfast"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0020",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Tonight I'm going to （　　） my new red dress to Amira's party.",
+		"choices": [
+			"wear",
+			"draw",
+			"sell"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You put on clothes and have them on: you “wear” a dress to a party.",
+			"de": "Kleidung hat man an, man trägt sie: „wear“. Man trägt ein Kleid auf einer Party.",
+			"hr": "Odjeću imamo na sebi, nosimo je: „wear“. Haljinu nosimo na zabavu."
+		},
+		"tests": {
+			"word": {
+				"form": "wear"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0021",
+		"section": "vocab",
+		"type": "context",
+		"stem": "I （　　） eat meat. I don't like it.",
+		"choices": [
+			"never",
+			"always",
+			"often"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You don't like meat, so you “never” eat it.",
+			"de": "Wer kein Fleisch mag, isst es nie: „never“.",
+			"hr": "Tko ne voli meso, nikad ga ne jede: „never“."
+		},
+		"tests": {
+			"word": {
+				"form": "never"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0022",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Don't drink the tea yet. It's very （　　）.",
+		"choices": [
+			"cold",
+			"cheap",
+			"hot"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You wait because the tea is very “hot”.",
+			"de": "Man wartet, weil der Tee sehr heiß ist: „hot“.",
+			"hr": "Čekamo jer je čaj jako vruć: „hot“."
+		},
+		"tests": {
+			"word": {
+				"form": "hot"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0023",
+		"section": "vocab",
+		"type": "context",
+		"stem": "We're going to （　　） my grandparents in Swansea this weekend.",
+		"choices": [
+			"visit",
+			"wash",
+			"sell"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You “visit” people: you go to see them at their home.",
+			"de": "Man besucht Menschen: „visit“.",
+			"hr": "Ljude posjećujemo: „visit“."
+		},
+		"tests": {
+			"word": {
+				"form": "visit"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0024",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Is the bank （　　） on Saturdays? I need to go there.",
+		"choices": [
+			"tired",
+			"open",
+			"hungry"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You can only go into the bank when it is “open”. A bank can't be hungry or tired.",
+			"de": "Man kann nur zur Bank gehen, wenn sie geöffnet ist: „open“. Eine Bank ist nicht hungrig oder müde.",
+			"hr": "U banku možemo ući samo kad je otvorena: „open“. Banka ne može biti gladna ni umorna."
+		},
+		"tests": {
+			"word": {
+				"form": "open"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0025",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The （　　） is upstairs, next to my bedroom. There's a shower and a toilet in it.",
+		"choices": [
+			"bathroom",
+			"kitchen",
+			"garden"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The room with a shower and a toilet is the “bathroom”.",
+			"de": "Der Raum mit Dusche und Toilette ist das Badezimmer: „bathroom“.",
+			"hr": "Prostorija s tušem i zahodom je kupaonica: „bathroom“."
+		},
+		"tests": {
+			"word": {
+				"form": "bathroom"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0026",
+		"section": "vocab",
+		"type": "context",
+		"stem": "We want to （　　） our old car. Do you want to buy it?",
+		"choices": [
+			"sell",
+			"drive",
+			"wash"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "If someone can buy the car from you, you “sell” it.",
+			"de": "Wenn jemand das Auto kaufen kann, verkauft man es: „sell“.",
+			"hr": "Ako netko može kupiti auto, mi ga prodajemo: „sell“."
+		},
+		"tests": {
+			"word": {
+				"form": "sell"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0027",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Aisha is my （　　）. We have the same mother and father.",
+		"choices": [
+			"aunt",
+			"sister",
+			"wife"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A girl with the same mother and father as you is your “sister”.",
+			"de": "Ein Mädchen mit denselben Eltern ist die Schwester: „sister“.",
+			"hr": "Djevojka s istim roditeljima je sestra: „sister“."
+		},
+		"tests": {
+			"word": {
+				"form": "sister"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0028",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Put on your coat. It's very （　　） outside today.",
+		"choices": [
+			"cold",
+			"hot",
+			"warm"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You need a coat because it is “cold”. In warm or hot weather you don't.",
+			"de": "Man braucht einen Mantel, weil es kalt ist: „cold“. Bei warmem Wetter braucht man keinen.",
+			"hr": "Kaput nam treba jer je hladno: „cold“. Kad je toplo, ne treba nam."
+		},
+		"tests": {
+			"word": {
+				"form": "cold"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0029",
+		"section": "vocab",
+		"type": "context",
+		"stem": "My dad's mother is my （　　）.",
+		"choices": [
+			"grandmother",
+			"sister",
+			"aunt"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Your father's mother is your “grandmother”. Your aunt is your father's sister.",
+			"de": "Die Mutter des Vaters ist die Großmutter: „grandmother“. „Aunt“ ist die Tante.",
+			"hr": "Očeva majka je baka: „grandmother“. „Aunt“ je teta."
+		},
+		"tests": {
+			"word": {
+				"form": "grandmother"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0030",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Our plane leaves at 6 a.m., so we need to be at the （　　） at four.",
+		"choices": [
+			"museum",
+			"farm",
+			"airport"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Planes leave from the “airport”.",
+			"de": "Flugzeuge starten am Flughafen: „airport“.",
+			"hr": "Avioni polijeću sa zračne luke: „airport“."
+		},
+		"tests": {
+			"word": {
+				"form": "airport"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0031",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Sorry, I can't talk now. I'm very （　　） at work.",
+		"choices": [
+			"busy",
+			"free",
+			"tall"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You can't talk because you have a lot to do: you are “busy”. “Free” is the opposite.",
+			"de": "Man kann nicht reden, weil man viel zu tun hat: „busy“. „Free“ ist das Gegenteil.",
+			"hr": "Ne možemo razgovarati jer imamo puno posla: „busy“. „Free“ je suprotno."
+		},
+		"tests": {
+			"word": {
+				"form": "busy"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0032",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Can I see the （　　）, please? I'd like to choose a pizza.",
+		"choices": [
+			"map",
+			"ticket",
+			"menu"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "In a restaurant you choose your food from the “menu”.",
+			"de": "Im Restaurant wählt man das Essen aus der Speisekarte: „menu“.",
+			"hr": "U restoranu jelo biramo s jelovnika: „menu“."
+		},
+		"tests": {
+			"word": {
+				"form": "menu"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0033",
+		"section": "vocab",
+		"type": "context",
+		"stem": "I go to work by （　　）. It's good exercise.",
+		"choices": [
+			"bus",
+			"bike",
+			"car"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Riding a “bike” is exercise. Going by car or by bus isn't.",
+			"de": "Radfahren („bike“) ist Bewegung, Auto- oder Busfahren nicht.",
+			"hr": "Vožnja bicikla („bike“) je tjelovježba, a vožnja autom ili autobusom nije."
+		},
+		"tests": {
+			"word": {
+				"form": "bike"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0034",
+		"section": "vocab",
+		"type": "context",
+		"stem": "This film is very （　　）. Let's watch something else.",
+		"choices": [
+			"good",
+			"boring",
+			"funny"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You want to watch something else because the film is “boring”.",
+			"de": "Man will etwas anderes sehen, weil der Film langweilig ist: „boring“.",
+			"hr": "Želimo gledati nešto drugo jer je film dosadan: „boring“."
+		},
+		"tests": {
+			"word": {
+				"form": "boring"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0035",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Take your coat. It's going to （　　） this afternoon.",
+		"choices": [
+			"cook",
+			"rain",
+			"swim"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You take a coat because it's going to “rain”. The weather can't cook or swim.",
+			"de": "Man nimmt einen Mantel mit, weil es regnen wird: „rain“.",
+			"hr": "Uzimamo kaput jer će padati kiša: „rain“."
+		},
+		"tests": {
+			"word": {
+				"form": "rain"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0036",
+		"section": "vocab",
+		"type": "context",
+		"stem": "We have a small （　　） with flowers and an apple tree.",
+		"choices": [
+			"garden",
+			"kitchen",
+			"bedroom"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Flowers and trees grow in a “garden”.",
+			"de": "Blumen und Bäume wachsen im Garten: „garden“.",
+			"hr": "Cvijeće i drveće rastu u vrtu: „garden“."
+		},
+		"tests": {
+			"word": {
+				"form": "garden"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0037",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The music at the party was great, so we （　　） all night.",
+		"choices": [
+			"danced",
+			"cooked",
+			"washed"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Great music at a party makes people dance: “danced”.",
+			"de": "Bei guter Musik auf einer Party tanzt man: „danced“.",
+			"hr": "Uz dobru glazbu na zabavi pleše se: „danced“."
+		},
+		"tests": {
+			"word": {
+				"form": "dance"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0038",
+		"section": "vocab",
+		"type": "context",
+		"stem": "It's hot today, and I'm very （　　）. Can I have some water?",
+		"choices": [
+			"hungry",
+			"bored",
+			"thirsty"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You want water because you are “thirsty”. When you are hungry, you want food.",
+			"de": "Man möchte Wasser, weil man durstig ist: „thirsty“. „Hungry“ heißt hungrig.",
+			"hr": "Želimo vodu jer smo žedni: „thirsty“. „Hungry“ znači gladan."
+		},
+		"tests": {
+			"word": {
+				"form": "thirsty"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0039",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Please （　　） your hands before lunch.",
+		"choices": [
+			"open",
+			"wash",
+			"sell"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Before you eat, you “wash” your hands.",
+			"de": "Vor dem Essen wäscht man sich die Hände: „wash“.",
+			"hr": "Prije jela peremo ruke: „wash“."
+		},
+		"tests": {
+			"word": {
+				"form": "wash"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0040",
+		"section": "vocab",
+		"type": "context",
+		"stem": "My grandfather reads the （　　） every morning with his coffee.",
+		"choices": [
+			"newspaper",
+			"television",
+			"radio"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You read a “newspaper”. You listen to the radio and watch television.",
+			"de": "Eine Zeitung („newspaper“) liest man. Radio hört man, Fernsehen sieht man.",
+			"hr": "Novine („newspaper“) se čitaju. Radio slušamo, a televiziju gledamo."
+		},
+		"tests": {
+			"word": {
+				"form": "newspaper"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0041",
+		"section": "vocab",
+		"type": "context",
+		"stem": "This car is very （　　）. It can go 150 miles an hour.",
+		"choices": [
+			"fast",
+			"small",
+			"cheap"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A car that can go 150 miles an hour is “fast”.",
+			"de": "Ein Auto, das 150 Meilen pro Stunde fahren kann, ist schnell: „fast“.",
+			"hr": "Auto koji može voziti 150 milja na sat je brz: „fast“."
+		},
+		"tests": {
+			"word": {
+				"form": "fast"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0042",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mrs Lewis and her （　　） Daniel got married in 2015. They have three children.",
+		"choices": [
+			"brother",
+			"husband",
+			"son"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A woman gets married to her “husband”. You can't marry your brother or your son.",
+			"de": "Eine Frau heiratet ihren Ehemann: „husband“. Bruder und Sohn kann man nicht heiraten.",
+			"hr": "Žena se udaje za svog muža: „husband“. Žena se ne može udati za brata ili sina."
+		},
+		"tests": {
+			"word": {
+				"form": "husband"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0043",
+		"section": "vocab",
+		"type": "context",
+		"stem": "I want to （　　） Spanish because I often go to Spain.",
+		"choices": [
+			"learn",
+			"sell",
+			"teach"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You “learn” a language when you don't know it yet. To teach, you must already know it.",
+			"de": "Eine Sprache lernt man („learn“), wenn man sie noch nicht kann. „Teach“ heißt unterrichten.",
+			"hr": "Jezik učimo („learn“) kad ga još ne znamo. „Teach“ znači podučavati."
+		},
+		"tests": {
+			"word": {
+				"form": "learn"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0044",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Put some cheese between two pieces of bread, and you have a （　　）.",
+		"choices": [
+			"soup",
+			"salad",
+			"sandwich"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Bread with cheese in the middle is a “sandwich”.",
+			"de": "Brot mit Käse dazwischen ist ein Sandwich: „sandwich“.",
+			"hr": "Kruh sa sirom u sredini je sendvič: „sandwich“."
+		},
+		"tests": {
+			"word": {
+				"form": "sandwich"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0045",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: What's your （　　）?\nB: 14 Park Road, Norwich.",
+		"choices": [
+			"job",
+			"name",
+			"address"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“14 Park Road, Norwich” tells you where someone lives: it's an “address”.",
+			"de": "„14 Park Road, Norwich“ ist eine Adresse: „address“.",
+			"hr": "„14 Park Road, Norwich“ je adresa: „address“."
+		},
+		"tests": {
+			"word": {
+				"form": "address"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0046",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mia got 100% in her test, so she's very （　　） today.",
+		"choices": [
+			"hungry",
+			"happy",
+			"sad"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A very good test result makes you “happy”, not sad.",
+			"de": "Ein sehr gutes Testergebnis macht froh: „happy“, nicht traurig.",
+			"hr": "Odličan rezultat testa nas veseli: „happy“, a ne rastužuje."
+		},
+		"tests": {
+			"word": {
+				"form": "happy"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0047",
+		"section": "vocab",
+		"type": "context",
+		"stem": "I need to （　　） some milk. Is the shop open?",
+		"choices": [
+			"sell",
+			"cook",
+			"buy"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You go to an open shop to “buy” milk.",
+			"de": "Man geht in den Laden, um Milch zu kaufen: „buy“.",
+			"hr": "U trgovinu idemo kupiti mlijeko: „buy“."
+		},
+		"tests": {
+			"word": {
+				"form": "buy"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0048",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ravi is married. His （　　） is a teacher at my school, and her name is Leela.",
+		"choices": [
+			"wife",
+			"brother",
+			"son"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "A married man's “wife” is a woman, and the sentence says “her name”.",
+			"de": "Die Ehefrau („wife“) eines verheirateten Mannes ist eine Frau; der Satz sagt „her name“.",
+			"hr": "Supruga („wife“) oženjenog muškarca je žena, a rečenica kaže „her name“."
+		},
+		"tests": {
+			"word": {
+				"form": "wife"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0049",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Today is Monday, so （　　） is Tuesday.",
+		"choices": [
+			"yesterday",
+			"tonight",
+			"tomorrow"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The day after today is “tomorrow”. Yesterday was Sunday.",
+			"de": "Der Tag nach heute ist morgen: „tomorrow“. Gestern war Sonntag.",
+			"hr": "Dan nakon danas je sutra: „tomorrow“. Jučer je bila nedjelja."
+		},
+		"tests": {
+			"word": {
+				"form": "tomorrow"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0050",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Today is Friday, so （　　） was Thursday.",
+		"choices": [
+			"tomorrow",
+			"yesterday",
+			"tonight"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The day before Friday is Thursday, and the day before today is “yesterday”.",
+			"de": "Der Tag vor heute ist gestern: „yesterday“.",
+			"hr": "Dan prije današnjeg je jučer: „yesterday“."
+		},
+		"tests": {
+			"word": {
+				"form": "yesterday"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0051",
+		"section": "vocab",
+		"type": "context",
+		"stem": "There are seven days in a （　　）.",
+		"choices": [
+			"year",
+			"week",
+			"month"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Seven days make one “week”.",
+			"de": "Sieben Tage sind eine Woche: „week“.",
+			"hr": "Sedam dana čini jedan tjedan: „week“."
+		},
+		"tests": {
+			"word": {
+				"form": "week"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0052",
+		"section": "vocab",
+		"type": "context",
+		"stem": "My aunt is a doctor. She works at the city （　　） in Bristol.",
+		"choices": [
+			"bank",
+			"hospital",
+			"library"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Doctors work at a “hospital”.",
+			"de": "Ärzte arbeiten im Krankenhaus: „hospital“.",
+			"hr": "Liječnici rade u bolnici: „hospital“."
+		},
+		"tests": {
+			"word": {
+				"form": "hospital"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0053",
+		"section": "vocab",
+		"type": "context",
+		"stem": "It's cold in here. Can you （　　） the window, please?",
+		"choices": [
+			"open",
+			"clean",
+			"close"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "When it's cold, you “close” the window. Opening it makes the room colder.",
+			"de": "Wenn es kalt ist, macht man das Fenster zu: „close“. „Open“ würde es kälter machen.",
+			"hr": "Kad je hladno, zatvaramo prozor: „close“. „Open“ bi sobu još više ohladio."
+		},
+		"tests": {
+			"word": {
+				"form": "close"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0054",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The park is very near my house, so I usually （　　） there.",
+		"choices": [
+			"fly",
+			"swim",
+			"walk"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Near places are easy to reach on foot: you “walk”.",
+			"de": "Wenn etwas nah ist, geht man zu Fuß: „walk“.",
+			"hr": "Kad je nešto blizu, idemo pješice: „walk“."
+		},
+		"tests": {
+			"word": {
+				"form": "walk"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0055",
+		"section": "vocab",
+		"type": "context",
+		"stem": "My dad likes to （　　）. He makes great pasta.",
+		"choices": [
+			"sing",
+			"cook",
+			"draw"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Someone who makes great pasta likes to “cook”.",
+			"de": "Wer tolle Pasta macht, kocht gern: „cook“.",
+			"hr": "Tko radi odličnu tjesteninu, voli kuhati: „cook“."
+		},
+		"tests": {
+			"word": {
+				"form": "cook"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0056",
+		"section": "vocab",
+		"type": "context",
+		"stem": "These （　　） are too small for my feet.",
+		"choices": [
+			"shirts",
+			"shoes",
+			"hats"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "You wear “shoes” on your feet.",
+			"de": "Schuhe („shoes“) trägt man an den Füßen.",
+			"hr": "Cipele („shoes“) nosimo na nogama."
+		},
+		"tests": {
+			"word": {
+				"form": "shoe"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0057",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The test was very （　　）. I knew all the answers.",
+		"choices": [
+			"expensive",
+			"easy",
+			"difficult"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "If you know all the answers, the test is “easy”, not difficult.",
+			"de": "Wenn man alle Antworten weiß, ist der Test leicht: „easy“, nicht schwer.",
+			"hr": "Ako znamo sve odgovore, test je lak: „easy“, a ne težak."
+		},
+		"tests": {
+			"word": {
+				"form": "easy"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0058",
+		"section": "vocab",
+		"type": "context",
+		"stem": "This homework is very （　　）. Can you help me, please?",
+		"choices": [
+			"easy",
+			"short",
+			"difficult"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You ask for help because the homework is “difficult”.",
+			"de": "Man bittet um Hilfe, weil die Hausaufgabe schwer ist: „difficult“.",
+			"hr": "Tražimo pomoć jer je zadaća teška: „difficult“."
+		},
+		"tests": {
+			"word": {
+				"form": "difficult"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0059",
+		"section": "vocab",
+		"type": "context",
+		"stem": "You can see old pictures and things from history at the （　　）.",
+		"choices": [
+			"airport",
+			"museum",
+			"supermarket"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Old pictures and things from history are in a “museum”.",
+			"de": "Alte Bilder und Dinge aus der Geschichte sieht man im Museum: „museum“.",
+			"hr": "Stare slike i predmete iz povijesti vidimo u muzeju: „museum“."
+		},
+		"tests": {
+			"word": {
+				"form": "museum"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0060",
+		"section": "vocab",
+		"type": "context",
+		"stem": "I need some （　　） for the sandwiches.",
+		"choices": [
+			"soup",
+			"juice",
+			"bread"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You make sandwiches with “bread”.",
+			"de": "Sandwiches macht man mit Brot: „bread“.",
+			"hr": "Sendviči se rade od kruha: „bread“."
+		},
+		"tests": {
+			"word": {
+				"form": "bread"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0061",
+		"section": "vocab",
+		"type": "context",
+		"stem": "In （　　）, it's hot and the days are long.",
+		"choices": [
+			"winter",
+			"summer",
+			"autumn"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Hot weather and long days come in “summer”.",
+			"de": "Heißes Wetter und lange Tage gibt es im Sommer: „summer“.",
+			"hr": "Vruće vrijeme i dugi dani su ljeti: „summer“."
+		},
+		"tests": {
+			"word": {
+				"form": "summer"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0062",
+		"section": "vocab",
+		"type": "context",
+		"stem": "In （　　）, the days are short and it's often very cold.",
+		"choices": [
+			"summer",
+			"spring",
+			"winter"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Short, cold days come in “winter”.",
+			"de": "Kurze, kalte Tage gibt es im Winter: „winter“.",
+			"hr": "Kratki i hladni dani su zimi: „winter“."
+		},
+		"tests": {
+			"word": {
+				"form": "winter"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0063",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Green is my （　　） colour. I've got lots of green clothes.",
+		"choices": [
+			"favourite",
+			"cheap",
+			"different"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The colour you like best is your “favourite” colour.",
+			"de": "Die Farbe, die man am liebsten mag, ist die Lieblingsfarbe: „favourite“.",
+			"hr": "Boja koju najviše volimo je omiljena boja: „favourite“."
+		},
+		"tests": {
+			"word": {
+				"form": "favourite"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0064",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Mr Davies is our English （　　）. He gives us homework every week.",
+		"choices": [
+			"singer",
+			"teacher",
+			"farmer"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A “teacher” gives homework.",
+			"de": "Ein Lehrer („teacher“) gibt Hausaufgaben.",
+			"hr": "Učitelj („teacher“) zadaje zadaću."
+		},
+		"tests": {
+			"word": {
+				"form": "teacher"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0065",
+		"section": "vocab",
+		"type": "context",
+		"stem": "I'm very tired. I want to go to bed and （　　）.",
+		"choices": [
+			"sleep",
+			"swim",
+			"cook"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "When you are tired, you go to bed and “sleep”.",
+			"de": "Wenn man müde ist, geht man ins Bett und schläft: „sleep“.",
+			"hr": "Kad smo umorni, idemo u krevet i spavamo: „sleep“."
+		},
+		"tests": {
+			"word": {
+				"form": "sleep"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0066",
+		"section": "vocab",
+		"type": "context",
+		"stem": "I'd like two fried （　　） with my toast, please.",
+		"choices": [
+			"eggs",
+			"cakes",
+			"oranges"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You fry “eggs” and eat them with toast.",
+			"de": "Spiegeleier („fried eggs“) isst man zum Toast.",
+			"hr": "Pržena jaja („fried eggs“) jedu se uz tost."
+		},
+		"tests": {
+			"word": {
+				"form": "egg"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0067",
+		"section": "vocab",
+		"type": "context",
+		"stem": "I can see the sea from my bedroom （　　）.",
+		"choices": [
+			"wall",
+			"floor",
+			"window"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You look out of a “window”. You can't see through a floor or a wall.",
+			"de": "Man schaut aus dem Fenster: „window“. Durch Boden oder Wand sieht man nichts.",
+			"hr": "Gledamo kroz prozor: „window“. Kroz pod ili zid ne vidimo."
+		},
+		"tests": {
+			"word": {
+				"form": "window"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0068",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Let's go to the （　　） and swim in the sea.",
+		"choices": [
+			"library",
+			"farm",
+			"beach"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You swim in the sea at the “beach”.",
+			"de": "Am Strand („beach“) schwimmt man im Meer.",
+			"hr": "Na plaži („beach“) plivamo u moru."
+		},
+		"tests": {
+			"word": {
+				"form": "beach"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0069",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Can I （　　） to you for a minute? It's about the party.",
+		"choices": [
+			"write",
+			"sell",
+			"talk"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“Talk to you for a minute” means have a short conversation.",
+			"de": "„Talk to you“ heißt mit jemandem sprechen.",
+			"hr": "„Talk to you“ znači razgovarati s nekim."
+		},
+		"tests": {
+			"word": {
+				"form": "talk"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0070",
+		"section": "vocab",
+		"type": "context",
+		"stem": "What time is it? There's no （　　） in this room.",
+		"choices": [
+			"chair",
+			"bed",
+			"clock"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A “clock” tells you the time.",
+			"de": "Eine Uhr („clock“) zeigt die Zeit.",
+			"hr": "Sat („clock“) pokazuje vrijeme."
+		},
+		"tests": {
+			"word": {
+				"form": "clock"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0071",
+		"section": "vocab",
+		"type": "context",
+		"stem": "My brother has a new （　　）. He works in a bank now.",
+		"choices": [
+			"job",
+			"car",
+			"flat"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "He works in a different place now, so he has a new “job”.",
+			"de": "Er arbeitet jetzt woanders, er hat also eine neue Arbeitsstelle: „job“.",
+			"hr": "Sada radi na drugom mjestu, dakle ima novi posao: „job“."
+		},
+		"tests": {
+			"word": {
+				"form": "job"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0072",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Sorry, I don't （　　）. Can you say that again, please?",
+		"choices": [
+			"understand",
+			"swim",
+			"sell"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You ask someone to say it again when you don't “understand”.",
+			"de": "Man bittet um Wiederholung, wenn man nicht versteht: „understand“.",
+			"hr": "Molimo da netko ponovi kad ne razumijemo: „understand“."
+		},
+		"tests": {
+			"word": {
+				"form": "understand"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0073",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Can I ask you a （　　）? What time does the lesson start?",
+		"choices": [
+			"letter",
+			"colour",
+			"question"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“What time does the lesson start?” is a “question”.",
+			"de": "„What time does the lesson start?“ ist eine Frage: „question“.",
+			"hr": "„What time does the lesson start?“ je pitanje: „question“."
+		},
+		"tests": {
+			"word": {
+				"form": "question"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0074",
+		"section": "vocab",
+		"type": "context",
+		"stem": "I phoned Sam three times, but he didn't （　　）.",
+		"choices": [
+			"wash",
+			"sell",
+			"answer"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Sam didn't pick up the phone: he didn't “answer”.",
+			"de": "Sam ist nicht ans Telefon gegangen: Er hat nicht geantwortet („answer“, hier: abnehmen).",
+			"hr": "Sam se nije javio na telefon: nije odgovorio („answer“, ovdje: javiti se)."
+		},
+		"tests": {
+			"word": {
+				"form": "answer"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0075",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Our flat is on the third （　　）. There's a lift, so it's easy.",
+		"choices": [
+			"street",
+			"floor",
+			"room"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A flat high up in a building is on the third “floor”.",
+			"de": "Eine Wohnung im Haus liegt im dritten Stock: „floor“.",
+			"hr": "Stan u zgradi nalazi se na trećem katu: „floor“."
+		},
+		"tests": {
+			"word": {
+				"form": "floor"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0076",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Saturday and Sunday are the （　　）.",
+		"choices": [
+			"month",
+			"week",
+			"weekend"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Saturday and Sunday together are the “weekend”.",
+			"de": "Samstag und Sonntag zusammen sind das Wochenende: „weekend“.",
+			"hr": "Subota i nedjelja zajedno su vikend: „weekend“."
+		},
+		"tests": {
+			"word": {
+				"form": "weekend"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0077",
+		"section": "vocab",
+		"type": "context",
+		"stem": "My little daughter drew a （　　） of our cat.",
+		"choices": [
+			"letter",
+			"song",
+			"picture"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "When you draw, you make a “picture”.",
+			"de": "Wenn man zeichnet, entsteht ein Bild: „picture“.",
+			"hr": "Kad crtamo, nastaje slika: „picture“."
+		},
+		"tests": {
+			"word": {
+				"form": "picture"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0078",
+		"section": "vocab",
+		"type": "context",
+		"stem": "We watched a funny （　　） at the cinema last night.",
+		"choices": [
+			"film",
+			"song",
+			"book"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "At the cinema you watch a “film”.",
+			"de": "Im Kino sieht man einen Film: „film“.",
+			"hr": "U kinu gledamo film: „film“."
+		},
+		"tests": {
+			"word": {
+				"form": "film"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0079",
+		"section": "vocab",
+		"type": "context",
+		"stem": "We have （　　） at one o'clock. Today it's soup and bread.",
+		"choices": [
+			"lunch",
+			"breakfast",
+			"homework"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "At one o'clock, in the middle of the day, the meal is “lunch”. Breakfast is in the morning.",
+			"de": "Um ein Uhr mittags isst man das Mittagessen: „lunch“. Frühstück („breakfast“) gibt es am Morgen.",
+			"hr": "U jedan sat, usred dana, jede se ručak: „lunch“. Doručak („breakfast“) je ujutro."
+		},
+		"tests": {
+			"word": {
+				"form": "lunch"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0080",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Amir is in a new film. He's a great （　　）.",
+		"choices": [
+			"farmer",
+			"actor",
+			"doctor"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "People in films are “actors”.",
+			"de": "Menschen, die in Filmen spielen, sind Schauspieler: „actor“.",
+			"hr": "Ljudi koji glume u filmovima su glumci: „actor“."
+		},
+		"tests": {
+			"word": {
+				"form": "actor"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0081",
+		"section": "vocab",
+		"type": "context",
+		"stem": "France is a big （　　） in Europe.",
+		"choices": [
+			"river",
+			"country",
+			"city"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "France is a “country”, not a city or a river.",
+			"de": "Frankreich ist ein Land: „country“, keine Stadt und kein Fluss.",
+			"hr": "Francuska je država: „country“, a ne grad ili rijeka."
+		},
+		"tests": {
+			"word": {
+				"form": "country"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0082",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Ewa loves music. She （　　） in a band every Saturday.",
+		"choices": [
+			"sings",
+			"sleeps",
+			"cooks"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "In a band you make music, so Ewa “sings”.",
+			"de": "In einer Band macht man Musik, Ewa singt also: „sings“.",
+			"hr": "U bendu se svira i pjeva, dakle Ewa pjeva: „sings“."
+		},
+		"tests": {
+			"word": {
+				"form": "sing"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0083",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Can I use your （　　）? I need to call my mum.",
+		"choices": [
+			"phone",
+			"bike",
+			"pen"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You call someone with a “phone”.",
+			"de": "Man ruft mit dem Telefon an: „phone“.",
+			"hr": "Nekoga zovemo telefonom: „phone“."
+		},
+		"tests": {
+			"word": {
+				"form": "phone"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0084",
+		"section": "vocab",
+		"type": "context",
+		"stem": "I （　　） drink coffee in the morning. I have it every day!",
+		"choices": [
+			"always",
+			"sometimes",
+			"never"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Every day means “always”. “Sometimes” is only on some days.",
+			"de": "Jeden Tag heißt immer: „always“. „Sometimes“ ist nur manchmal.",
+			"hr": "Svaki dan znači uvijek: „always“. „Sometimes“ je samo ponekad."
+		},
+		"tests": {
+			"word": {
+				"form": "always"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0085",
+		"section": "vocab",
+		"type": "context",
+		"stem": "My grandfather is ninety, but my sister is very （　　）. She's only four.",
+		"choices": [
+			"old",
+			"busy",
+			"young"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A four-year-old girl is very “young”.",
+			"de": "Ein vierjähriges Mädchen ist sehr jung: „young“.",
+			"hr": "Djevojčica od četiri godine je jako mlada: „young“."
+		},
+		"tests": {
+			"word": {
+				"form": "young"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0086",
+		"section": "vocab",
+		"type": "context",
+		"stem": "We're going to （　　） to Dublin. The plane leaves at ten.",
+		"choices": [
+			"fly",
+			"swim",
+			"walk"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You travel by plane, so you “fly”.",
+			"de": "Mit dem Flugzeug fliegt man: „fly“.",
+			"hr": "Avionom letimo: „fly“."
+		},
+		"tests": {
+			"word": {
+				"form": "fly"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0087",
+		"section": "vocab",
+		"type": "context",
+		"stem": "My books, my pen and my phone are all in my （　　）.",
+		"choices": [
+			"hat",
+			"shoe",
+			"bag"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "You carry books and a pen in a “bag”.",
+			"de": "Bücher und Stifte trägt man in einer Tasche: „bag“.",
+			"hr": "Knjige i olovke nosimo u torbi: „bag“."
+		},
+		"tests": {
+			"word": {
+				"form": "bag"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0088",
+		"section": "vocab",
+		"type": "context",
+		"stem": "Laila has got long black （　　）.",
+		"choices": [
+			"eyes",
+			"hair",
+			"ears"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "“Long” and “black” describe “hair”. Eyes and ears aren't long.",
+			"de": "„Long“ und „black“ beschreiben die Haare: „hair“. Augen und Ohren sind nicht lang.",
+			"hr": "„Long“ i „black“ opisuju kosu: „hair“. Oči i uši nisu duge."
+		},
+		"tests": {
+			"word": {
+				"form": "hair"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0089",
+		"section": "vocab",
+		"type": "context",
+		"stem": "We get （　　） from cows.",
+		"choices": [
+			"milk",
+			"juice",
+			"eggs"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Cows give us “milk”. Eggs come from chickens.",
+			"de": "Kühe geben Milch: „milk“. Eier kommen von Hühnern.",
+			"hr": "Krave daju mlijeko: „milk“. Jaja dolaze od kokoši."
+		},
+		"tests": {
+			"word": {
+				"form": "milk"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0090",
+		"section": "vocab",
+		"type": "context",
+		"stem": "There are four of us, but only three （　　）. Can someone stand?",
+		"choices": [
+			"plates",
+			"cups",
+			"chairs"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Somebody must stand because there aren't enough “chairs” to sit on.",
+			"de": "Jemand muss stehen, weil es nicht genug Stühle gibt: „chairs“.",
+			"hr": "Netko mora stajati jer nema dovoljno stolica: „chairs“."
+		},
+		"tests": {
+			"word": {
+				"form": "chair"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0091",
+		"section": "vocab",
+		"type": "context",
+		"stem": "It's warm and （　　） today, so let's eat in the garden.",
+		"choices": [
+			"sunny",
+			"cold",
+			"dark"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Warm and “sunny” weather is good for eating outside.",
+			"de": "Warmes, sonniges Wetter („sunny“) ist gut zum Essen im Garten.",
+			"hr": "Toplo i sunčano vrijeme („sunny“) dobro je za jelo u vrtu."
+		},
+		"tests": {
+			"word": {
+				"form": "sunny"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0092",
+		"section": "vocab",
+		"type": "context",
+		"stem": "I have a （　　） every morning before work.",
+		"choices": [
+			"shower",
+			"holiday",
+			"party"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You wash every morning: you have a “shower”.",
+			"de": "Man wäscht sich jeden Morgen: Man duscht („shower“).",
+			"hr": "Svako jutro se peremo: tuširamo se („shower“)."
+		},
+		"tests": {
+			"word": {
+				"form": "shower"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0093",
+		"section": "vocab",
+		"type": "context",
+		"stem": "A: Did you （　　） the party?\nB: Yes, it was great!",
+		"choices": [
+			"sell",
+			"clean",
+			"enjoy"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "“It was great” answers “Did you enjoy the party?”: did you like it?",
+			"de": "„It was great“ antwortet auf „Did you enjoy …?“ (Hat es dir gefallen?).",
+			"hr": "„It was great“ odgovor je na „Did you enjoy …?“ (Je li ti se svidjelo?)."
+		},
+		"tests": {
+			"word": {
+				"form": "enjoy"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0094",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The children don't go to school in August. It's the summer （　　）.",
+		"choices": [
+			"weekend",
+			"holiday",
+			"party"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Weeks with no school are the summer “holiday”.",
+			"de": "Wochen ohne Schule sind die Sommerferien: „summer holiday“.",
+			"hr": "Tjedni bez škole su ljetni praznici: „summer holiday“."
+		},
+		"tests": {
+			"word": {
+				"form": "holiday"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0095",
+		"section": "vocab",
+		"type": "context",
+		"stem": "The museum was very （　　）. We stayed there for four hours.",
+		"choices": [
+			"interesting",
+			"boring",
+			"small"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "You stay four hours in a museum because it is “interesting”.",
+			"de": "Man bleibt vier Stunden im Museum, weil es interessant ist: „interesting“.",
+			"hr": "U muzeju ostajemo četiri sata jer je zanimljiv: „interesting“."
+		},
+		"tests": {
+			"word": {
+				"form": "interesting"
+			}
+		}
+	},
+	{
+		"id": "a1-context-0096",
+		"section": "vocab",
+		"type": "context",
+		"stem": "We take our （　　） for a walk in the park every day.",
+		"choices": [
+			"bird",
+			"dog",
+			"fish"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "People take a “dog” for a walk. A fish or a bird doesn't go for walks.",
+			"de": "Mit einem Hund („dog“) geht man spazieren, nicht mit einem Fisch oder Vogel.",
+			"hr": "Psa („dog“) vodimo u šetnju, a ribu ili pticu ne."
+		},
+		"tests": {
+			"word": {
+				"form": "dog"
+			}
+		}
+	}
+]

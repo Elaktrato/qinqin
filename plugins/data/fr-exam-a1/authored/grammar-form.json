@@ -1,0 +1,1826 @@
+[
+	{
+		"id": "a1-grammar-form-0001",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Madame Leroy, est-ce que （　　） habitez à Rennes ?",
+		"choices": [
+			"vous",
+			"tu",
+			"nous"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The verb form \"habitez\" goes only with \"vous\", the polite form for one person.",
+			"de": "Die Verbform „habitez“ passt nur zu „vous“, der höflichen Anrede für eine Person."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-subject-pronouns"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0002",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Marc et Julie sont en retard : （　　） arrivent à dix heures.",
+		"choices": [
+			"elles",
+			"il",
+			"ils"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A man and a woman together take \"ils\"; \"elles\" is only for women, and \"il\" is singular.",
+			"de": "Ein Mann und eine Frau zusammen sind „ils“; „elles“ steht nur für Frauen, „il“ ist Singular."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-subject-pronouns"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0003",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ma sœur et moi, （　　） faisons du vélo le dimanche.",
+		"choices": [
+			"nous",
+			"on",
+			"vous"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Ma sœur et moi\" means \"we\", and \"faisons\" is the form of \"nous\". With \"on\" the verb would be \"fait\".",
+			"de": "„Ma sœur et moi“ bedeutet „wir“, und „faisons“ ist die Form zu „nous“. Mit „on“ hieße es „fait“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-subject-pronouns"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0004",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Vous （　　） professeur de musique ?",
+		"choices": [
+			"es",
+			"êtes",
+			"sont"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With \"vous\", être is \"êtes\" (vous êtes). \"es\" goes with \"tu\", \"sont\" with \"ils/elles\".",
+			"de": "Mit „vous“ heißt être „êtes“ (vous êtes). „es“ gehört zu „tu“, „sont“ zu „ils/elles“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-etre"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0005",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Nous （　　） à la gare depuis vingt minutes.",
+		"choices": [
+			"sont",
+			"sommes",
+			"êtes"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With \"nous\", être is \"sommes\" (nous sommes).",
+			"de": "Mit „nous“ heißt être „sommes“ (nous sommes)."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-etre"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0006",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Karim et Inès （　　） très contents de leur appartement.",
+		"choices": [
+			"sont",
+			"est",
+			"sommes"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Two people (ils) take \"sont\". \"est\" is singular, \"sommes\" goes with \"nous\".",
+			"de": "Zwei Personen (ils) verlangen „sont“. „est“ ist Singular, „sommes“ gehört zu „nous“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-etre"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0007",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Lucas cherche （　　） pharmacie près de la gare.",
+		"choices": [
+			"un",
+			"une",
+			"le"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Pharmacie\" is feminine, so the article is \"une\". \"un\" and \"le\" are masculine.",
+			"de": "„Pharmacie“ ist feminin, also „une“. „un“ und „le“ sind maskulin."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-gender-nouns"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0008",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Il y a （　　） problème avec mon téléphone.",
+		"choices": [
+			"un",
+			"une",
+			"la"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Problème\" ends in -e but is masculine: \"un problème\".",
+			"de": "„Problème“ endet auf -e, ist aber maskulin: „un problème“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-gender-nouns"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0009",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Sophie travaille dans un magasin de chaussures, elle est （　　）.",
+		"choices": [
+			"vendeur",
+			"vendeuse",
+			"vendeurs"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Sophie is a woman, so the feminine form \"vendeuse\" is right; \"vendeur\" is for a man.",
+			"de": "Sophie ist eine Frau, also ist die weibliche Form „vendeuse“ richtig; „vendeur“ steht für einen Mann."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-gender-nouns"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0010",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Samedi, nous visitons （　　）école de notre fille.",
+		"choices": [
+			"la",
+			"l'",
+			"le"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Before a vowel, \"le\" and \"la\" become \"l'\": \"l'école\".",
+			"de": "Vor einem Vokal werden „le“ und „la“ zu „l'“: „l'école“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-definite-articles"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0011",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "J'aime beaucoup （　　） chocolat noir.",
+		"choices": [
+			"le",
+			"la",
+			"les"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Chocolat\" is masculine singular, so it takes \"le\". After \"aimer\" French uses the definite article.",
+			"de": "„Chocolat“ ist maskulin Singular, also „le“. Nach „aimer“ steht im Französischen der bestimmte Artikel."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-definite-articles"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0012",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） enfants de Mme Diallo vont à l'école à pied.",
+		"choices": [
+			"L'",
+			"La",
+			"Les"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Enfants\" is plural, so the article is \"Les\". \"L'\" is only for a singular noun.",
+			"de": "„Enfants“ ist Plural, also „Les“. „L'“ steht nur vor einem Nomen im Singular."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-definite-articles"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0013",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Dans mon sac, il y a （　　） pommes et une bouteille d'eau.",
+		"choices": [
+			"des",
+			"un",
+			"une"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Pommes\" is plural, so the indefinite article is \"des\".",
+			"de": "„Pommes“ ist Plural, also steht der unbestimmte Artikel „des“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-indefinite-articles"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0014",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Gwenaël a （　　） chien et deux chats.",
+		"choices": [
+			"un",
+			"une",
+			"des"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Chien\" is masculine singular: \"un chien\".",
+			"de": "„Chien“ ist maskulin Singular: „un chien“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-indefinite-articles"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0015",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Linh ? C'est （　　） amie de ma mère.",
+		"choices": [
+			"un",
+			"des",
+			"une"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Amie\" with -e is a woman, so \"une amie\". \"un ami\" would be a man.",
+			"de": "„Amie“ mit -e ist eine Frau, also „une amie“. „un ami“ wäre ein Mann."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-indefinite-articles"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0016",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "À la boulangerie, j'achète deux （　　） pour la fête de Théo.",
+		"choices": [
+			"gâteaus",
+			"gâteaux",
+			"gâteau"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Nouns in -eau take -x in the plural: \"deux gâteaux\".",
+			"de": "Nomen auf -eau bekommen im Plural ein -x: „deux gâteaux“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-plural-nouns"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0017",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mon grand-père lit trois （　　） chaque matin.",
+		"choices": [
+			"journals",
+			"journaux",
+			"journal"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Nouns in -al usually have the plural -aux: \"un journal, des journaux\".",
+			"de": "Nomen auf -al haben meist den Plural -aux: „un journal, des journaux“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-plural-nouns"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0018",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Élodie est très （　　） dans son nouveau travail.",
+		"choices": [
+			"heureux",
+			"heureuse",
+			"heureuses"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Élodie is one woman: \"heureux\" becomes \"heureuse\" in the feminine singular.",
+			"de": "Élodie ist eine Frau: „heureux“ wird im Feminin Singular zu „heureuse“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-adjective-agreement"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0019",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Les chaussures de Yanis sont （　　）.",
+		"choices": [
+			"noir",
+			"noire",
+			"noires"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Chaussures\" is feminine plural, so the adjective is \"noires\".",
+			"de": "„Chaussures“ ist feminin Plural, also heißt das Adjektiv „noires“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-adjective-agreement"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0020",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Après le match, Hamid et Clara sont très （　　）.",
+		"choices": [
+			"fatigué",
+			"fatigués",
+			"fatiguées"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "A man and a woman together take the masculine plural: \"fatigués\". \"fatiguées\" would be for two women only.",
+			"de": "Ein Mann und eine Frau zusammen verlangen den maskulinen Plural: „fatigués“. „fatiguées“ stünde nur bei zwei Frauen."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-adjective-agreement"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0021",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ils habitent dans un （　　） appartement au centre-ville.",
+		"choices": [
+			"beau",
+			"belle",
+			"bel"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Before a masculine noun starting with a vowel, \"beau\" becomes \"bel\": \"un bel appartement\".",
+			"de": "Vor einem maskulinen Nomen mit Vokal am Anfang wird „beau“ zu „bel“: „un bel appartement“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-adjective-position"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0022",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Notre voisin a un （　　） ordinateur pour son travail.",
+		"choices": [
+			"nouveau",
+			"nouvel",
+			"nouvelle"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Ordinateur\" is masculine and starts with a vowel, so \"nouveau\" becomes \"nouvel\".",
+			"de": "„Ordinateur“ ist maskulin und beginnt mit einem Vokal, deshalb wird „nouveau“ zu „nouvel“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-adjective-position"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0023",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Dans le parc, un （　　） homme donne du pain aux oiseaux.",
+		"choices": [
+			"vieil",
+			"vieux",
+			"vieille"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Before a masculine noun with a mute h, \"vieux\" becomes \"vieil\": \"un vieil homme\".",
+			"de": "Vor einem maskulinen Nomen mit stummem h wird „vieux“ zu „vieil“: „un vieil homme“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-adjective-position"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0024",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ma fille （　　） sept ans.",
+		"choices": [
+			"a",
+			"est",
+			"as"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Age is said with avoir: \"elle a sept ans\". \"est\" is from être, \"as\" goes with \"tu\".",
+			"de": "Das Alter drückt man mit avoir aus: „elle a sept ans“. „est“ kommt von être, „as“ gehört zu „tu“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-avoir"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0025",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Tu （　　） faim ? Il y a du pain dans la cuisine.",
+		"choices": [
+			"es",
+			"as",
+			"a"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "French says \"avoir faim\", and with \"tu\" avoir is \"as\".",
+			"de": "Im Französischen heißt es „avoir faim“, und mit „tu“ lautet avoir „as“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-avoir"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0026",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Les enfants （　　） froid, ils veulent rentrer.",
+		"choices": [
+			"sont",
+			"ont",
+			"avons"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Avoir froid\" means \"to be cold\"; with \"ils\" the form is \"ont\".",
+			"de": "„Avoir froid“ bedeutet „frieren“; mit „ils“ heißt die Form „ont“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-avoir"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0027",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Le midi, nous （　　） à la cantine de l'entreprise.",
+		"choices": [
+			"mangeons",
+			"mangons",
+			"mangez"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Manger keeps an e before -ons: \"nous mangeons\". \"mangez\" goes with \"vous\".",
+			"de": "Manger behält vor -ons ein e: „nous mangeons“. „mangez“ gehört zu „vous“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-present-er"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0028",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mes parents （　　） espagnol et portugais.",
+		"choices": [
+			"parlent",
+			"parle",
+			"parlez"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With \"ils\" (mes parents), the -er ending is \"-ent\": \"parlent\".",
+			"de": "Mit „ils“ (mes parents) lautet die Endung der Verben auf -er „-ent“: „parlent“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-present-er"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0029",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Demain, j'（　　） un cadeau pour mon frère.",
+		"choices": [
+			"achète",
+			"achètes",
+			"achetons"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With \"je\", acheter is \"achète\" (with è). \"achètes\" goes with \"tu\", \"achetons\" with \"nous\".",
+			"de": "Mit „je“ heißt acheter „achète“ (mit è). „achètes“ gehört zu „tu“, „achetons“ zu „nous“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-present-er"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0030",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Tu （　　） ta grand-mère ce soir ?",
+		"choices": [
+			"appelle",
+			"appelez",
+			"appelles"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "With \"tu\", appeler doubles the l and ends in -s: \"tu appelles\".",
+			"de": "Mit „tu“ verdoppelt appeler das l und endet auf -s: „tu appelles“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-present-er"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0031",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Je n'ai pas （　　） voiture, je prends le bus.",
+		"choices": [
+			"de",
+			"des",
+			"du"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After a negation, \"une\" becomes \"de\": \"je n'ai pas de voiture\".",
+			"de": "Nach einer Verneinung wird „une“ zu „de“: „je n'ai pas de voiture“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-negation"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0032",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Thomas （　　） travaille pas le lundi.",
+		"choices": [
+			"n'",
+			"ne",
+			"non"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The negation is \"ne ... pas\" around the verb; \"n'\" is only used before a vowel.",
+			"de": "Die Verneinung ist „ne ... pas“ um das Verb; „n'“ steht nur vor einem Vokal."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-negation"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0033",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ce n'est pas （　　） problème, on peut changer la date.",
+		"choices": [
+			"de",
+			"un",
+			"d'"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With être the article stays after the negation: \"ce n'est pas un problème\".",
+			"de": "Bei être bleibt der Artikel nach der Verneinung: „ce n'est pas un problème“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-negation"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0034",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） tu viens au cinéma avec nous ?",
+		"choices": [
+			"Est-ce qu'",
+			"Qu'est-ce que",
+			"Est-ce que"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Est-ce que\" makes a yes/no question; \"est-ce qu'\" is only before a vowel. \"Qu'est-ce que\" asks \"what\".",
+			"de": "„Est-ce que“ bildet eine Ja/Nein-Frage; „est-ce qu'“ steht nur vor einem Vokal. „Qu'est-ce que“ fragt nach „was“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-questions"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0035",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "— Tu ne viens pas à la fête ?\n— （　　）, je viens à huit heures !",
+		"choices": [
+			"Oui",
+			"Si",
+			"Non"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "To say yes to a negative question, French uses \"si\".",
+			"de": "Um eine verneinte Frage zu bejahen, sagt man auf Französisch „si“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-questions"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0036",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Votre fille parle（　　） allemand ?",
+		"choices": [
+			"-elle",
+			"-t-elle",
+			"-t-il"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "In inversion, a -t- goes between a verb ending in a vowel and \"il/elle\"; \"fille\" takes \"elle\".",
+			"de": "Bei der Inversion steht ein -t- zwischen einem Verb auf Vokal und „il/elle“; „fille“ verlangt „elle“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-questions"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0037",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "— （　　） habites-tu ?\n— À Nantes, près du port.",
+		"choices": [
+			"Où",
+			"Quand",
+			"Comment"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The answer is a place, so the question word is \"où\" (where).",
+			"de": "Die Antwort ist ein Ort, also heißt das Fragewort „où“ (wo)."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-question-words"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0038",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "— （　　） d'enfants avez-vous ?\n— Trois : deux filles et un garçon.",
+		"choices": [
+			"Combien",
+			"Comment",
+			"Pourquoi"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "The answer is a number, so the question asks \"combien\" (how many): \"Combien d'enfants avez-vous ?\"",
+			"de": "Die Antwort ist eine Zahl, also fragt man mit „combien“ (wie viele): „Combien d'enfants avez-vous ?“"
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-question-words"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0039",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "— （　　） tu ne manges pas ?\n— Parce que je n'ai pas faim.",
+		"choices": [
+			"Quand",
+			"Qui",
+			"Pourquoi"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "An answer with \"parce que\" (because) goes with \"pourquoi\" (why).",
+			"de": "Eine Antwort mit „parce que“ (weil) passt zu „pourquoi“ (warum)."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-question-words"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0040",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Dans l'école, il y a huit classes de dix élèves : （　　） élèves en tout.",
+		"choices": [
+			"quatre-vingts",
+			"quatre-vingt",
+			"quatres-vingts"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "80 is \"quatre-vingts\", with -s at the end when no number follows; \"quatre\" never takes an -s.",
+			"de": "80 heißt „quatre-vingts“, mit -s am Ende, wenn keine Zahl folgt; „quatre“ bekommt nie ein -s."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-numbers"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0041",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ma grand-mère a soixante-dix ans aujourd'hui. L'année prochaine, elle va avoir （　　） ans.",
+		"choices": [
+			"soixante-onze",
+			"soixante et onze",
+			"soixante-dix-un"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Seventy plus one is 71: \"soixante et onze\" (60 and 11), like 21 \"vingt et un\".",
+			"de": "Siebzig plus eins ist 71: „soixante et onze“ (60 und 11), wie 21 „vingt et un“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-numbers"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0042",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Dans ma rue, il （　　） deux boulangeries et un café.",
+		"choices": [
+			"a",
+			"est",
+			"y a"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"There are\" is \"il y a\"; without \"y\" the sentence would mean \"he has\".",
+			"de": "„Es gibt“ heißt „il y a“; ohne „y“ würde es „er hat“ bedeuten."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-il-y-a"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0043",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Il n'y a pas （　　） banque dans le village de Mathis.",
+		"choices": [
+			"des",
+			"du",
+			"de"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After \"il n'y a pas\", \"une\" becomes \"de\": \"pas de banque\".",
+			"de": "Nach „il n'y a pas“ wird „une“ zu „de“: „pas de banque“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-il-y-a"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0044",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ewa a visité Marseille （　　） deux ans, en été.",
+		"choices": [
+			"depuis",
+			"il y a",
+			"dans"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With a past event, \"il y a\" means \"ago\": \"il y a deux ans\". \"dans deux ans\" is in the future.",
+			"de": "Bei einem vergangenen Ereignis bedeutet „il y a“ „vor“: „il y a deux ans“. „dans deux ans“ liegt in der Zukunft."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-il-y-a"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0045",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ce soir, nous （　　） regarder un film chez Amandine.",
+		"choices": [
+			"allez",
+			"allons",
+			"vont"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "The near future is aller + infinitive; with \"nous\", aller is \"allons\".",
+			"de": "Die nahe Zukunft ist aller + Infinitiv; mit „nous“ heißt aller „allons“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-aller-futur-proche"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0046",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Demain, je （　　） au marché avec ma mère.",
+		"choices": [
+			"vais",
+			"vas",
+			"va"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With \"je\", aller is \"vais\". \"vas\" goes with \"tu\", \"va\" with \"il/elle\".",
+			"de": "Mit „je“ heißt aller „vais“. „vas“ gehört zu „tu“, „va“ zu „il/elle“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-aller-futur-proche"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0047",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mes cousins （　　） partir en Bretagne en juillet.",
+		"choices": [
+			"va",
+			"allons",
+			"vont"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "With \"ils\" (mes cousins), aller is \"vont\": \"ils vont partir\".",
+			"de": "Mit „ils“ (mes cousins) heißt aller „vont“: „ils vont partir“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-aller-futur-proche"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0048",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Vous （　　） du sport le week-end ?",
+		"choices": [
+			"faisez",
+			"font",
+			"faites"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Faire is irregular: \"vous faites\", not \"faisez\". \"font\" goes with \"ils\".",
+			"de": "Faire ist unregelmäßig: „vous faites“, nicht „faisez“. „font“ gehört zu „ils“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-faire"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0049",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Aujourd'hui, il （　　） très beau à Nice : vingt-deux degrés !",
+		"choices": [
+			"a",
+			"fais",
+			"fait"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The weather is said with faire: \"il fait beau\". \"fais\" goes with \"je/tu\".",
+			"de": "Das Wetter beschreibt man mit faire: „il fait beau“. „fais“ gehört zu „je/tu“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-faire"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0050",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Le soir, mes enfants （　　） leurs devoirs dans la cuisine.",
+		"choices": [
+			"font",
+			"faisent",
+			"fait"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With \"ils\", faire is \"font\" (irregular), not \"faisent\".",
+			"de": "Mit „ils“ heißt faire „font“ (unregelmäßig), nicht „faisent“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-faire"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0051",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Nous （　　） le travail à cinq heures le vendredi.",
+		"choices": [
+			"finons",
+			"finisons",
+			"finissons"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Finir takes -iss- in the plural: \"nous finissons\".",
+			"de": "Finir bekommt im Plural -iss-: „nous finissons“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-present-ir"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0052",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Les enfants （　　） un gâteau à la boulangerie.",
+		"choices": [
+			"choisient",
+			"choisissent",
+			"choisit"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With \"ils\", choisir is \"choisissent\" (with -iss-). \"choisit\" is singular.",
+			"de": "Mit „ils“ heißt choisir „choisissent“ (mit -iss-). „choisit“ ist Singular."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-present-ir"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0053",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Le dimanche, je （　　） jusqu'à dix heures.",
+		"choices": [
+			"dors",
+			"dort",
+			"dormons"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Dormir has no -iss-: \"je dors\". \"dort\" goes with \"il/elle\".",
+			"de": "Dormir hat kein -iss-: „je dors“. „dort“ gehört zu „il/elle“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-present-ir"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0054",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Le matin, je （　　） le bus de 7 h 30.",
+		"choices": [
+			"prends",
+			"prend",
+			"prenons"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With \"je\", prendre is \"prends\" (with -s). \"prend\" goes with \"il/elle\".",
+			"de": "Mit „je“ heißt prendre „prends“ (mit -s). „prend“ gehört zu „il/elle“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-present-irregular"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0055",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Aminata et Moussa （　　） de Dakar, mais ils habitent à Lyon.",
+		"choices": [
+			"venent",
+			"viennent",
+			"vient"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With \"ils\", venir is \"viennent\". \"vient\" is singular.",
+			"de": "Mit „ils“ heißt venir „viennent“. „vient“ ist Singular."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-present-irregular"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0056",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Où est-ce que vous （　　） vos clés le soir ?",
+		"choices": [
+			"mettons",
+			"mettez",
+			"met"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With \"vous\", mettre is \"mettez\".",
+			"de": "Mit „vous“ heißt mettre „mettez“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-present-irregular"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0057",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Nous （　　） le train sur le quai depuis une heure.",
+		"choices": [
+			"attendez",
+			"attendons",
+			"attendent"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With \"nous\", attendre ends in -ons: \"nous attendons\".",
+			"de": "Mit „nous“ endet attendre auf -ons: „nous attendons“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-present-irregular"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0058",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Est-ce que je （　　） venir avec toi au marché samedi ?",
+		"choices": [
+			"peut",
+			"pouvons",
+			"peux"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "With \"je\", pouvoir is \"peux\" (with -x).",
+			"de": "Mit „je“ heißt pouvoir „peux“ (mit -x)."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-modal-verbs"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0059",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Les élèves （　　） arriver à l'école à huit heures.",
+		"choices": [
+			"doivent",
+			"doit",
+			"devons"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With \"ils\" (les élèves), devoir is \"doivent\".",
+			"de": "Mit „ils“ (les élèves) heißt devoir „doivent“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-modal-verbs"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0060",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Lina, tu （　　） nager ? On va à la piscine samedi.",
+		"choices": [
+			"sait",
+			"sais",
+			"savez"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With \"tu\", savoir is \"sais\". \"sait\" goes with \"il/elle\", \"savez\" with \"vous\".",
+			"de": "Mit „tu“ heißt savoir „sais“. „sait“ gehört zu „il/elle“, „savez“ zu „vous“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-modal-verbs"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0061",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ce soir, je vais （　　） cinéma avec Hugo.",
+		"choices": [
+			"à le",
+			"à la",
+			"au"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"À + le\" always fuses to \"au\": \"au cinéma\". \"Cinéma\" is masculine.",
+			"de": "„À + le“ wird immer zu „au“: „au cinéma“. „Cinéma“ ist maskulin."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-contractions"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0062",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Le professeur parle （　　） parents de Léo après le cours.",
+		"choices": [
+			"à les",
+			"aux",
+			"au"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"À + les\" fuses to \"aux\": \"aux parents\".",
+			"de": "„À + les“ wird zu „aux“: „aux parents“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-contractions"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0063",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Voici le numéro de téléphone （　　） restaurant.",
+		"choices": [
+			"de le",
+			"du",
+			"de la"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"De + le\" fuses to \"du\": \"le numéro du restaurant\".",
+			"de": "„De + le“ wird zu „du“: „le numéro du restaurant“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-contractions"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0064",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Les amis de Quentin habitent （　　） Japon, à Osaka.",
+		"choices": [
+			"en",
+			"à",
+			"au"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Japon\" is a masculine country, so it takes \"au\".",
+			"de": "„Japon“ ist ein maskulines Land, deshalb steht „au“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-prepositions-place"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0065",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Cet été, nous allons （　　） Espagne pour deux semaines.",
+		"choices": [
+			"en",
+			"au",
+			"à"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Espagne\" is a feminine country, so it takes \"en\".",
+			"de": "„Espagne“ ist ein feminines Land, deshalb steht „en“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-prepositions-place"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0066",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ce soir, on mange （　　） Yann, il fait une pizza.",
+		"choices": [
+			"chez",
+			"à",
+			"au"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "To be at someone's home, French uses \"chez\" + the person: \"chez Yann\".",
+			"de": "Für „bei jemandem (zu Hause)“ benutzt man „chez“ + Person: „chez Yann“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-prepositions-place"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0067",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Je te présente （　　） amie Claire.",
+		"choices": [
+			"mon",
+			"ma",
+			"mes"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Before a vowel, \"ma\" becomes \"mon\", even for a woman: \"mon amie\".",
+			"de": "Vor einem Vokal wird „ma“ zu „mon“, auch bei einer Frau: „mon amie“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-possessives"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0068",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Nous partons en vacances avec （　　） enfants.",
+		"choices": [
+			"notre",
+			"nous",
+			"nos"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Enfants\" is plural, so \"notre\" becomes \"nos\". \"nous\" is a pronoun, not a possessive.",
+			"de": "„Enfants“ ist Plural, deshalb wird „notre“ zu „nos“. „nous“ ist ein Pronomen, kein Possessivbegleiter."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-possessives"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0069",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Jade donne （　　） vieux livres à la bibliothèque.",
+		"choices": [
+			"sa",
+			"ses",
+			"son"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Livres\" is plural, so the possessive is \"ses\".",
+			"de": "„Livres“ ist Plural, also heißt der Possessivbegleiter „ses“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-possessives"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0070",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "（　　） hôtel est très cher pour nous.",
+		"choices": [
+			"Ce",
+			"Cet",
+			"Cette"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Hôtel\" is masculine with a mute h, so \"ce\" becomes \"cet\".",
+			"de": "„Hôtel“ ist maskulin mit stummem h, deshalb wird „ce“ zu „cet“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-demonstratives"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0071",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Tu aimes （　　） robe bleue ?",
+		"choices": [
+			"cet",
+			"ces",
+			"cette"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Robe\" is feminine singular, so the demonstrative is \"cette\".",
+			"de": "„Robe“ ist feminin Singular, also heißt der Demonstrativbegleiter „cette“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-demonstratives"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0072",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Bonjour, je voudrais essayer （　　） chaussures en 38.",
+		"choices": [
+			"ce",
+			"ces",
+			"cette"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Chaussures\" is plural, so the demonstrative is \"ces\".",
+			"de": "„Chaussures“ ist Plural, also heißt der Demonstrativbegleiter „ces“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-demonstratives"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0073",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Le matin, je bois （　　） café avec un croissant.",
+		"choices": [
+			"de la",
+			"du",
+			"des"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "\"Café\" is masculine, so \"some coffee\" is \"du café\".",
+			"de": "„Café“ ist maskulin, also heißt „etwas Kaffee“ „du café“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-partitive"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0074",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Tu veux （　　）eau ? Elle est bien froide.",
+		"choices": [
+			"du",
+			"de la",
+			"de l'"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Before a vowel, the partitive is \"de l'\": \"de l'eau\".",
+			"de": "Vor einem Vokal heißt der Teilungsartikel „de l'“: „de l'eau“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-partitive"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0075",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Pour la soupe, j'achète un kilo （　　） carottes.",
+		"choices": [
+			"de",
+			"des",
+			"du"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After a quantity (un kilo), only \"de\" is used: \"un kilo de carottes\".",
+			"de": "Nach einer Mengenangabe (un kilo) steht nur „de“: „un kilo de carottes“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-partitive"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0076",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Il est 8 h 45 : il est neuf heures （　　）.",
+		"choices": [
+			"et quart",
+			"et demie",
+			"moins le quart"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "8.45 is a quarter to nine: \"neuf heures moins le quart\". \"Et quart\" would be 9.15, \"et demie\" 9.30.",
+			"de": "8.45 Uhr ist Viertel vor neun: „neuf heures moins le quart“. „Et quart“ wäre 9.15 Uhr, „et demie“ 9.30 Uhr."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-time"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0077",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Le cours de yoga commence （　　） dix heures.",
+		"choices": [
+			"en",
+			"de",
+			"à"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "A clock time takes \"à\": \"à dix heures\".",
+			"de": "Bei einer Uhrzeit steht „à“: „à dix heures“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-time"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0078",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mon anniversaire, c'est （　　） mai.",
+		"choices": [
+			"le un",
+			"la première",
+			"le premier"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The first day of a month is \"le premier\": \"le premier mai\". Other days use the plain number.",
+			"de": "Der erste Tag eines Monats heißt „le premier“: „le premier mai“. Sonst steht die einfache Zahl."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-days-dates"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0079",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Nos amis de Cracovie arrivent à Brest （　　） août.",
+		"choices": [
+			"au",
+			"le",
+			"en"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "With a month alone, French uses \"en\": \"en juillet\".",
+			"de": "Bei einem Monat allein steht „en“: „en juillet“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-days-dates"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0080",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Gaëlle a un cours de danse （　　） mardi soir, toutes les semaines.",
+		"choices": [
+			"le",
+			"au",
+			"en"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "\"Le mardi\" means \"on Tuesdays\" (every week); days take no preposition.",
+			"de": "„Le mardi“ bedeutet „dienstags“ (jede Woche); Wochentage stehen ohne Präposition."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-days-dates"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0081",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Tiago adore （　　） football.",
+		"choices": [
+			"du",
+			"de",
+			"le"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "After adorer, aimer and détester, French uses the definite article: \"adorer le football\".",
+			"de": "Nach adorer, aimer und détester steht der bestimmte Artikel: „adorer le football“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-likes"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0082",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mes filles aiment （　　） avec leurs amies le samedi.",
+		"choices": [
+			"dansent",
+			"de danser",
+			"danser"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Aimer is followed directly by the infinitive, without \"de\": \"aimer danser\".",
+			"de": "Auf aimer folgt direkt der Infinitiv, ohne „de“: „aimer danser“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-likes"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0083",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Nous （　　） le thé au café.",
+		"choices": [
+			"préférons",
+			"préfèrons",
+			"préfère"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With \"nous\", préférer keeps é: \"nous préférons\". The è is only in je, tu, il and ils forms.",
+			"de": "Mit „nous“ behält préférer das é: „nous préférons“. Das è steht nur bei je, tu, il und ils."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-likes"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0084",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Le matin, je （　　） lève à six heures.",
+		"choices": [
+			"se",
+			"me",
+			"te"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "With \"je\", the reflexive pronoun is \"me\": \"je me lève\".",
+			"de": "Mit „je“ heißt das Reflexivpronomen „me“: „je me lève“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-reflexive-verbs"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0085",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Bonjour, madame. Comment est-ce que vous （　　） appelez ?",
+		"choices": [
+			"vous",
+			"se",
+			"nous"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "With \"vous\", the reflexive pronoun is also \"vous\": \"vous vous appelez\".",
+			"de": "Mit „vous“ ist das Reflexivpronomen ebenfalls „vous“: „vous vous appelez“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-reflexive-verbs"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0086",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Les enfants （　　） brossent les dents après le dîner.",
+		"choices": [
+			"s'",
+			"leur",
+			"se"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "With \"ils\", the reflexive pronoun is \"se\"; \"s'\" is only before a vowel.",
+			"de": "Mit „ils“ heißt das Reflexivpronomen „se“; „s'“ steht nur vor einem Vokal."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-reflexive-verbs"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0087",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Léa, （　　） la porte, s'il te plaît !",
+		"choices": [
+			"ferme",
+			"fermes",
+			"fermez"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "In the tu imperative, -er verbs lose the -s: \"ferme !\". \"fermez\" does not fit \"s'il te plaît\".",
+			"de": "Im Imperativ mit tu verlieren Verben auf -er das -s: „ferme !“. „fermez“ passt nicht zu „s'il te plaît“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-imperative"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0088",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Les enfants, （　　） vite ! Le bus arrive.",
+		"choices": [
+			"viennent",
+			"venez",
+			"vient"
+		],
+		"answer": 1,
+		"explanation": {
+			"en": "Speaking to several people, the imperative is the vous form without the pronoun: \"venez !\".",
+			"de": "Spricht man mehrere Personen an, ist der Imperativ die vous-Form ohne Pronomen: „venez !“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-imperative"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0089",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Tu es fatigué ? （　　）, il est déjà onze heures !",
+		"choices": [
+			"Te couche",
+			"Couches-toi",
+			"Couche-toi"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "In the positive imperative, the pronoun goes after the verb as \"toi\", and the -s is dropped: \"couche-toi\".",
+			"de": "Im bejahten Imperativ steht das Pronomen als „toi“ nach dem Verb, und das -s fällt weg: „couche-toi“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-imperative"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0090",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Ce soir, Julien mange chez （　　）.",
+		"choices": [
+			"moi",
+			"me",
+			"je"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After a preposition such as \"chez\", French uses the stressed pronoun: \"chez moi\".",
+			"de": "Nach einer Präposition wie „chez“ steht das betonte Pronomen: „chez moi“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-stressed-pronouns"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0091",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Tes parents arrivent ? Je vais dîner avec （　　）.",
+		"choices": [
+			"eux",
+			"ils",
+			"leur"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "After \"avec\", the stressed pronoun for \"ils\" is \"eux\": \"avec eux\".",
+			"de": "Nach „avec“ heißt das betonte Pronomen zu „ils“ „eux“: „avec eux“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-stressed-pronouns"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0092",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Je ne viens pas à la piscine （　　） je travaille ce soir.",
+		"choices": [
+			"pour",
+			"pourquoi",
+			"parce que"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Parce que\" (because) gives the reason: I work tonight. \"Pourquoi\" asks a question, and \"pour\" cannot start a part with \"je travaille\".",
+			"de": "„Parce que“ (weil) nennt den Grund: Ich arbeite heute Abend. „Pourquoi“ ist ein Fragewort, und „pour“ kann keinen Satzteil mit „je travaille“ einleiten."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-connectors-basic"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0093",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Mon frère parle anglais, et il parle （　　） italien.",
+		"choices": [
+			"ou",
+			"et",
+			"aussi"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "\"Aussi\" (also) goes after the verb: \"il parle aussi italien\".",
+			"de": "„Aussi“ (auch) steht nach dem Verb: „il parle aussi italien“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-connectors-basic"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0094",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Hier soir, nous （　　） une pizza chez Romain.",
+		"choices": [
+			"sommes mangé",
+			"avons manger",
+			"avons mangé"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "Manger forms the passé composé with avoir and the participle \"mangé\".",
+			"de": "Manger bildet das Passé composé mit avoir und dem Partizip „mangé“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-passe-compose-avoir"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0095",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "Tu （　　） le livre de Pauline ? Il est bien ?",
+		"choices": [
+			"as finir",
+			"es fini",
+			"as fini"
+		],
+		"answer": 2,
+		"explanation": {
+			"en": "The passé composé is avoir + participle; for finir the participle is \"fini\".",
+			"de": "Das Passé composé ist avoir + Partizip; das Partizip von finir ist „fini“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-passe-compose-avoir"
+		}
+	},
+	{
+		"id": "a1-grammar-form-0096",
+		"section": "grammar",
+		"type": "grammar-form",
+		"stem": "J'（　　） Malika une heure devant la gare.",
+		"choices": [
+			"ai attendu",
+			"ai attendé",
+			"suis attendu"
+		],
+		"answer": 0,
+		"explanation": {
+			"en": "Verbs in -re have a participle in -u: \"attendre → attendu\", with avoir: \"j'ai attendu\".",
+			"de": "Verben auf -re haben ein Partizip auf -u: „attendre → attendu“, mit avoir: „j'ai attendu“."
+		},
+		"tests": {
+			"grammar": "fr-grammar:a1-passe-compose-avoir"
+		}
+	}
+]

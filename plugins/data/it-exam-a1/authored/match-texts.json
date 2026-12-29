@@ -1,0 +1,978 @@
+[
+	{
+		"id": "a1-match-texts-0001",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Yoga la mattina presto\nDal lunedì al venerdì, 7.00–8.00\nNel parco vicino al fiume\nNon costa niente!",
+			"Pittura per bambini\nPer bambini da 6 a 10 anni\nMartedì pomeriggio, 16.30–18.00\nBiblioteca comunale, 25 euro al mese",
+			"Pittura per adulti\nGiovedì sera, 19.00–21.00\nBiblioteca comunale\nAnche per chi comincia. 40 euro al mese",
+			"Corso di cucina: la pizza\nDomenica, 10.00–13.00\nRistorante Da Gino\nImpari a fare la pizza e poi la mangi! 30 euro",
+			"Ballo latino per coppie\nVenerdì sera, 21.00–22.30\nPalestra Sole, piazza Garibaldi\nVenite in due! 15 euro a sera",
+			"Corso di italiano per stranieri\nLunedì e mercoledì, 18.00–19.30\nScuola Dante, via Roma 12, Parma\nPer chi non parla italiano. 80 euro al mese",
+			"Italiano: corso del sabato\nSabato mattina, 9.00–12.00\nSolo per studenti che parlano già bene italiano\nScuola Dante, 60 euro al mese"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0001-1",
+				"stem": "Sei in Italia da due settimane e non parli italiano. Puoi studiare solo la sera.",
+				"answer": 5,
+				"explanation": {
+					"en": "The Monday and Wednesday evening course (18.00–19.30) is \"per chi non parla italiano\"; the Saturday course is in the morning and only for people who already speak well.",
+					"de": "Der Kurs am Montag- und Mittwochabend (18.00–19.30) ist „per chi non parla italiano“; der Samstagskurs ist vormittags und nur für Leute, die schon gut sprechen."
+				}
+			},
+			{
+				"id": "a1-match-texts-0001-2",
+				"stem": "Vuoi imparare a ballare con tua moglie.",
+				"answer": 4,
+				"explanation": {
+					"en": "\"Ballo latino per coppie\" is a dance class for two people: \"Venite in due!\"",
+					"de": "„Ballo latino per coppie“ ist ein Tanzkurs für Paare: „Venite in due!“"
+				}
+			},
+			{
+				"id": "a1-match-texts-0001-3",
+				"stem": "Tua figlia ha 8 anni e ama i colori. Cerchi un corso per lei il pomeriggio.",
+				"answer": 1,
+				"explanation": {
+					"en": "The painting course for children aged 6 to 10 is on Tuesday afternoon; the other painting course is for adults in the evening.",
+					"de": "Der Malkurs für Kinder von 6 bis 10 Jahren ist am Dienstagnachmittag; der andere Malkurs ist abends für Erwachsene."
+				}
+			},
+			{
+				"id": "a1-match-texts-0001-4",
+				"stem": "Vuoi fare sport prima di andare al lavoro e non vuoi pagare.",
+				"answer": 0,
+				"explanation": {
+					"en": "Yoga is early in the morning (7.00–8.00) and \"non costa niente\" (it is free).",
+					"de": "Yoga ist früh am Morgen (7.00–8.00) und „non costa niente“ (kostet nichts)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0001-5",
+				"stem": "La domenica non lavori e vuoi imparare a cucinare un piatto italiano.",
+				"answer": 3,
+				"explanation": {
+					"en": "The pizza cooking course is on Sunday (\"Domenica, 10.00–13.00\").",
+					"de": "Der Pizza-Kochkurs ist am Sonntag („Domenica, 10.00–13.00“)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0002",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Cerchiamo casa!\nSiamo una famiglia con due bambini.\nCerchiamo tre camere da letto a Bologna.\nPossiamo pagare 800 euro al mese.",
+			"Appartamento per le vacanze al mare\nRimini, due camere, vicino alla spiaggia\nSolo luglio e agosto\n700 euro a settimana",
+			"Camera singola per un ragazzo\nVia Saragozza, 20 minuti a piedi dall'università\n350 euro al mese\nChiama Davide: 347 220 5813",
+			"Appartamento con due camere da letto\nBologna, zona Fiera, terzo piano\nCucina nuova e balcone\n750 euro al mese",
+			"Bologna centro: piccolo appartamento\nUna stanza, cucina e bagno\nVicino alla stazione, 550 euro al mese\nNo animali. Tel. 333 418 2290",
+			"Camera per una studentessa\nIn un appartamento con altre due ragazze\nVia Zamboni, vicino all'università\n380 euro al mese",
+			"Appartamento grande con giardino\nTre camere da letto e due bagni\nA 10 km da Bologna, 900 euro al mese\nAnche con cani e gatti!"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0002-1",
+				"stem": "Hai un cane e vuoi una casa con giardino. Puoi abitare anche fuori città.",
+				"answer": 6,
+				"explanation": {
+					"en": "The big flat with a garden is 10 km from Bologna and allows animals: \"Anche con cani e gatti!\"",
+					"de": "Die große Wohnung mit Garten liegt 10 km von Bologna entfernt, und Tiere sind erlaubt: „Anche con cani e gatti!“"
+				}
+			},
+			{
+				"id": "a1-match-texts-0002-2",
+				"stem": "Sei una ragazza, studi all'università e vuoi abitare con altre ragazze.",
+				"answer": 5,
+				"explanation": {
+					"en": "The room \"per una studentessa\" is in a flat \"con altre due ragazze\"; the other student room is for a boy.",
+					"de": "Das Zimmer „per una studentessa“ ist in einer Wohnung „con altre due ragazze“; das andere Studentenzimmer ist für einen jungen Mann."
+				}
+			},
+			{
+				"id": "a1-match-texts-0002-3",
+				"stem": "Sei un ragazzo e studi all'università. Cerchi una camera e puoi pagare 400 euro al mese.",
+				"answer": 2,
+				"explanation": {
+					"en": "The single room \"per un ragazzo\" costs 350 euros; the room for 380 euros is only for a female student.",
+					"de": "Das Einzelzimmer „per un ragazzo“ kostet 350 Euro; das Zimmer für 380 Euro ist nur für eine Studentin."
+				}
+			},
+			{
+				"id": "a1-match-texts-0002-4",
+				"stem": "Lavori a Bologna, vivi da solo e arrivi spesso in treno. Vuoi un piccolo appartamento in centro.",
+				"answer": 4,
+				"explanation": {
+					"en": "The small flat in the centre is \"vicino alla stazione\" and has one room, good for one person.",
+					"de": "Die kleine Wohnung im Zentrum ist „vicino alla stazione“ und hat ein Zimmer, gut für eine Person."
+				}
+			},
+			{
+				"id": "a1-match-texts-0002-5",
+				"stem": "Vivi con tuo marito e tua figlia. Volete abitare a Bologna in un appartamento con due camere da letto.",
+				"answer": 3,
+				"explanation": {
+					"en": "The flat \"con due camere da letto\" is in Bologna; the holiday flat in Rimini is not in Bologna, and the flat with a garden has three bedrooms and is 10 km outside the town.",
+					"de": "Die Wohnung „con due camere da letto“ ist in Bologna; die Ferienwohnung ist in Rimini, und die Wohnung mit Garten hat drei Schlafzimmer und liegt 10 km außerhalb."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0003",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Vendo scarpe da calcio per bambini\nNumero 30, per bambini di 6–7 anni, nere\n15 euro\nChiamate Ion: 351 908 2214",
+			"Vendo libri di italiano per stranieri\nLivello A1 e A2, come nuovi\n5 euro a libro\nScrivete a Xiaoyan: 329 455 6610",
+			"Regalo armadio bianco\nVecchio ma buono. Non costa niente!\nSolo sabato 14 marzo, dalle 10 alle 12\nVia Tiziano 21, Padova",
+			"Vendo bicicletta da uomo\nNera, quasi nuova\n80 euro\nTel. 392 610 4485",
+			"Vendo tavolo piccolo\nPer quattro persone, bianco\n60 euro\nTel. 338 770 4521",
+			"Vendo bicicletta da donna\nRossa, quasi nuova\n90 euro\nTel. 340 112 7734 (Giulia, solo la sera)",
+			"Tavolo bianco per sei persone\nCome nuovo, 150 euro\nDovete venire a prendere il tavolo voi: secondo piano, via Belzoni 8, Padova"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0003-1",
+				"stem": "Tuo figlio gioca a calcio e porta il numero 30.",
+				"answer": 0,
+				"explanation": {
+					"en": "Ion sells \"scarpe da calcio per bambini\", size 30.",
+					"de": "Ion verkauft „scarpe da calcio per bambini“ in Größe 30."
+				}
+			},
+			{
+				"id": "a1-match-texts-0003-2",
+				"stem": "Vuoi un armadio, ma non hai soldi.",
+				"answer": 2,
+				"explanation": {
+					"en": "\"Regalo armadio bianco\": the wardrobe is given away and \"non costa niente\".",
+					"de": "„Regalo armadio bianco“: Der Schrank wird verschenkt und „non costa niente“ (kostet nichts)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0003-3",
+				"stem": "Studi italiano da una settimana e cerchi un libro per la lezione.",
+				"answer": 1,
+				"explanation": {
+					"en": "Xiaoyan sells \"libri di italiano per stranieri\", level A1 and A2.",
+					"de": "Xiaoyan verkauft „libri di italiano per stranieri“, Niveau A1 und A2."
+				}
+			},
+			{
+				"id": "a1-match-texts-0003-4",
+				"stem": "Cerchi un tavolo per sei persone e puoi pagare 200 euro.",
+				"answer": 6,
+				"explanation": {
+					"en": "The white table is \"per sei persone\" and costs 150 euros, not the small one \"per quattro persone\".",
+					"de": "Der weiße Tisch ist „per sei persone“ und kostet 150 Euro, das für vier Personen nicht."
+				}
+			},
+			{
+				"id": "a1-match-texts-0003-5",
+				"stem": "Sei una donna e vuoi comprare una bicicletta per te. Puoi pagare 100 euro.",
+				"answer": 5,
+				"explanation": {
+					"en": "The red \"bicicletta da donna\" costs 90 euros and is almost new, not the one \"da uomo\".",
+					"de": "Das rote Fahrrad „bicicletta da donna“ kostet 90 Euro und ist fast neu, das „da uomo“ nicht."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0004",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Trattoria da Rosa\nCucina toscana: bistecca e carne alla griglia\nChiusa il lunedì\nPranzo e cena, via dei Neri 9, Firenze",
+			"Bar Centrale\nColazione con cappuccino e cornetto: 2,50 euro\nApre alle 6.30 la mattina\nPiazza della Repubblica",
+			"Ristorante Mare Blu\nSolo pesce fresco\nMenù del pranzo a 15 euro\nChiuso la domenica",
+			"Ristorante La Terrazza\nCene per feste e compleanni\nUna sala per 50 persone\nSolo il venerdì e il sabato sera",
+			"Ristorante Verde\nNiente carne e niente pesce: verdura, formaggi e pasta\nAperto dal martedì alla domenica, pranzo e cena",
+			"Gelateria Polo Nord\nGelato, frutta e cioccolato caldo\nAperta tutti i giorni dalle 12 alle 24",
+			"Pizzeria Il Forno\nPizza da portare a casa\nAperta solo la sera, dalle 18 alle 23\nTelefono: 055 234 771"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0004-1",
+				"stem": "Non mangi carne e non mangi pesce. Domenica vuoi pranzare con un'amica.",
+				"answer": 4,
+				"explanation": {
+					"en": "Ristorante Verde has \"niente carne e niente pesce\" and is open on Sunday; Mare Blu serves only fish and is closed on Sunday.",
+					"de": "Das Ristorante Verde hat „niente carne e niente pesce“ und ist am Sonntag geöffnet; Mare Blu hat nur Fisch und ist sonntags geschlossen."
+				}
+			},
+			{
+				"id": "a1-match-texts-0004-2",
+				"stem": "Il martedì a pranzo vuoi mangiare carne.",
+				"answer": 0,
+				"explanation": {
+					"en": "Trattoria da Rosa serves \"bistecca e carne\" at lunch and is closed only on Monday.",
+					"de": "Die Trattoria da Rosa bietet mittags „bistecca e carne“ und ist nur montags geschlossen."
+				}
+			},
+			{
+				"id": "a1-match-texts-0004-3",
+				"stem": "Stasera vuoi mangiare una pizza a casa tua.",
+				"answer": 6,
+				"explanation": {
+					"en": "Pizzeria Il Forno makes \"pizza da portare a casa\" in the evening.",
+					"de": "Die Pizzeria Il Forno macht abends „pizza da portare a casa“ (Pizza zum Mitnehmen)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0004-4",
+				"stem": "Alle 7 di mattina, prima del lavoro, vuoi bere un cappuccino.",
+				"answer": 1,
+				"explanation": {
+					"en": "Bar Centrale \"apre alle 6.30\" and serves cappuccino for breakfast; the ice-cream shop opens only at 12.",
+					"de": "Die Bar Centrale „apre alle 6.30“ und hat Cappuccino zum Frühstück; die Eisdiele öffnet erst um 12."
+				}
+			},
+			{
+				"id": "a1-match-texts-0004-5",
+				"stem": "Vuoi fare una festa di compleanno con 40 amici.",
+				"answer": 3,
+				"explanation": {
+					"en": "La Terrazza does dinners \"per feste e compleanni\" and has a room for 50 people.",
+					"de": "La Terrazza macht Abendessen „per feste e compleanni“ und hat einen Saal für 50 Personen."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0005",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Camminare in montagna\nOgni domenica partiamo alle 7 da piazza Castello\nPortate acqua e panini!\n10 euro all'anno",
+			"Coro Voci Allegre\nCantiamo musica italiana e straniera\nOgni giovedì, 20.30–22.00\nCerchiamo uomini e donne di tutte le età",
+			"Calcio per donne\nLa squadra Le Leonesse cerca ragazze e donne da 18 anni\nOgni lunedì sera alle 20\nCampo sportivo di via Nizza",
+			"Calcio Aurora, Torino\nCerchiamo ragazzi da 10 a 14 anni\nGiochiamo il martedì e il giovedì, 17.00–18.30\n20 euro al mese",
+			"Nuoto per bambini\nDa 4 a 8 anni, con mamma o papà\nSabato mattina, 9.00–10.00\nPiscina comunale, 50 euro per 10 lezioni",
+			"Nuoto per adulti\nLunedì, mercoledì e venerdì\n7.00–8.00 e 13.00–14.00\nPiscina comunale, 60 euro al mese",
+			"Gruppo di lettura\nLeggiamo un libro al mese e poi parliamo insieme\nL'ultimo mercoledì del mese, ore 18\nBiblioteca civica, gratis"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0005-1",
+				"stem": "Ti piace cantare e il giovedì sera sei libero.",
+				"answer": 1,
+				"explanation": {
+					"en": "The choir \"Voci Allegre\" sings every Thursday evening (\"Ogni giovedì, 20.30–22.00\").",
+					"de": "Der Chor „Voci Allegre“ singt jeden Donnerstagabend („Ogni giovedì, 20.30–22.00“)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0005-2",
+				"stem": "Tuo figlio ha 12 anni e ama il calcio.",
+				"answer": 3,
+				"explanation": {
+					"en": "Calcio Aurora is looking for \"ragazzi da 10 a 14 anni\"; the other football team is for women from 18.",
+					"de": "Calcio Aurora sucht „ragazzi da 10 a 14 anni“; die andere Fußballmannschaft ist für Frauen ab 18."
+				}
+			},
+			{
+				"id": "a1-match-texts-0005-3",
+				"stem": "Vuoi nuotare all'ora di pranzo, tre volte alla settimana.",
+				"answer": 5,
+				"explanation": {
+					"en": "Swimming for adults is on three days, also from 13.00 to 14.00; the children's course is only on Saturday morning.",
+					"de": "Schwimmen für Erwachsene ist an drei Tagen, auch von 13.00 bis 14.00; der Kinderkurs ist nur am Samstagvormittag."
+				}
+			},
+			{
+				"id": "a1-match-texts-0005-4",
+				"stem": "Ti piacciono la natura e le montagne. Hai tempo la domenica.",
+				"answer": 0,
+				"explanation": {
+					"en": "The walking group goes to the mountains \"ogni domenica\".",
+					"de": "Die Wandergruppe geht „ogni domenica“ (jeden Sonntag) in die Berge."
+				}
+			},
+			{
+				"id": "a1-match-texts-0005-5",
+				"stem": "Sei una donna, hai 25 anni e vuoi giocare a calcio.",
+				"answer": 2,
+				"explanation": {
+					"en": "Le Leonesse are looking for \"ragazze e donne da 18 anni\"; Calcio Aurora is for boys from 10 to 14.",
+					"de": "Le Leonesse suchen „ragazze e donne da 18 anni“; Calcio Aurora ist für Jungen von 10 bis 14."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0006",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Dentista Dott. Luca Ferrara\nAperto anche il sabato, 9–13\nPiazza Dante 3\nPrima visita: 40 euro",
+			"Dentista Dott.ssa Sara Russo\nSolo dal lunedì al venerdì, 15–19\nCorso Umberto 120\nTelefonare prima: 081 663 2045",
+			"Studio medico Mergellina\nIl dottore parla anche inglese e francese\nDal lunedì al venerdì, 8–11\nNon è necessario telefonare prima",
+			"Farmacia Centrale\nAperta anche di notte e la domenica\nPiazza Garibaldi 1\nTelefono: 081 551 0098",
+			"Ottica Greco\nControllo degli occhi gratis\nNuovi occhiali in un'ora!\nMartedì e giovedì, 10–18\nVia dei Mille 8",
+			"Dott.ssa Fatima Benali, medico per donne\nMercoledì e venerdì, 14–18\nVia Chiaia 22\nTelefonare al 081 404 7712",
+			"Dott.ssa Anna Esposito, medico per bambini\nDal lunedì al venerdì, 9–12\nVia Toledo 45, Napoli\nTelefonare prima: 081 552 3190"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0006-1",
+				"stem": "Ti fa male un dente. Lavori tutta la settimana e sei libero solo il sabato.",
+				"answer": 0,
+				"explanation": {
+					"en": "Dentist Ferrara is open \"anche il sabato\"; the other dentist works only from Monday to Friday.",
+					"de": "Zahnarzt Ferrara hat „anche il sabato“ geöffnet; die andere Zahnärztin arbeitet nur von Montag bis Freitag."
+				}
+			},
+			{
+				"id": "a1-match-texts-0006-2",
+				"stem": "Tuo figlio ha 3 anni ed è malato.",
+				"answer": 6,
+				"explanation": {
+					"en": "Dr Esposito is a \"medico per bambini\" (a children's doctor).",
+					"de": "Dr. Esposito ist „medico per bambini“ (Kinderärztin)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0006-3",
+				"stem": "Non vedi bene e vuoi occhiali nuovi.",
+				"answer": 4,
+				"explanation": {
+					"en": "Ottica Greco checks your eyes and makes \"nuovi occhiali in un'ora\".",
+					"de": "Ottica Greco kontrolliert die Augen und macht „nuovi occhiali in un'ora“ (neue Brille in einer Stunde)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0006-4",
+				"stem": "È domenica sera e cerchi una medicina per il mal di testa.",
+				"answer": 3,
+				"explanation": {
+					"en": "The pharmacy is open \"anche di notte e la domenica\"; the doctors are not open on Sunday.",
+					"de": "Die Apotheke ist „anche di notte e la domenica“ geöffnet; die Ärzte haben sonntags nicht offen."
+				}
+			},
+			{
+				"id": "a1-match-texts-0006-5",
+				"stem": "Sei a Napoli da due giorni e stai male. Non parli italiano, ma parli francese.",
+				"answer": 2,
+				"explanation": {
+					"en": "At Studio medico Mergellina \"il dottore parla anche inglese e francese\".",
+					"de": "In der Praxis Mergellina „il dottore parla anche inglese e francese“ (spricht auch Englisch und Französisch)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0007",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Il centro di Milano a piedi\nOgni sabato alle 15, due ore\nSolo in italiano\n10 euro",
+			"Una giornata in montagna per famiglie\nDomenica 24 maggio\nBambini fino a 10 anni: gratis\nAdulti: 30 euro",
+			"Gita al Lago di Como\nSabato 9 maggio 2026\nIn autobus da piazza Duomo, partenza alle 8, ritorno alle 19\n45 euro, con il pranzo",
+			"Gita a Venezia in treno\nDomenica 17 maggio\nPartenza alle 7, ritorno alle 22\n70 euro, pranzo non compreso",
+			"Il centro di Milano a piedi\nOgni venerdì alle 10, due ore\nIn inglese e in cinese\n15 euro",
+			"Una giornata in spiaggia in Liguria\nSabato 6 giugno\nPartenza alle 6.30 in autobus\n40 euro",
+			"Una sera a Verona: concerto all'Arena\nSabato 13 giugno, musica classica\nPartenza alle 16, ritorno alle 2 di notte\n90 euro"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0007-1",
+				"stem": "Vuoi visitare il centro di Milano, ma non parli italiano. Parli cinese.",
+				"answer": 4,
+				"explanation": {
+					"en": "The Friday walk is \"in inglese e in cinese\"; the Saturday walk is \"solo in italiano\".",
+					"de": "Der Rundgang am Freitag ist „in inglese e in cinese“; der am Samstag ist „solo in italiano“."
+				}
+			},
+			{
+				"id": "a1-match-texts-0007-2",
+				"stem": "Ami la musica e vuoi fare una gita di sera.",
+				"answer": 6,
+				"explanation": {
+					"en": "The trip to Verona is an evening with a concert of \"musica classica\" at the Arena.",
+					"de": "Der Ausflug nach Verona ist ein Abend mit einem Konzert mit „musica classica“ in der Arena."
+				}
+			},
+			{
+				"id": "a1-match-texts-0007-3",
+				"stem": "Hai due bambini di 5 e 7 anni. Volete passare una domenica in montagna.",
+				"answer": 1,
+				"explanation": {
+					"en": "The day in the mountains \"per famiglie\" is on Sunday 24 May, and children up to 10 go free.",
+					"de": "Der Tag in den Bergen „per famiglie“ ist am Sonntag, dem 24. Mai, und Kinder bis 10 Jahre zahlen nichts."
+				}
+			},
+			{
+				"id": "a1-match-texts-0007-4",
+				"stem": "Vuoi fare una gita al lago e non vuoi portare il pranzo.",
+				"answer": 2,
+				"explanation": {
+					"en": "The trip to Lake Como costs 45 euros \"con il pranzo\" (lunch included).",
+					"de": "Der Ausflug zum Comer See kostet 45 Euro „con il pranzo“ (mit Mittagessen)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0007-5",
+				"stem": "Un sabato di giugno vuoi andare al mare.",
+				"answer": 5,
+				"explanation": {
+					"en": "The beach day in Liguria is on \"Sabato 6 giugno\"; the other June Saturday trip is a concert in Verona.",
+					"de": "Der Strandtag in Ligurien ist am „Sabato 6 giugno“; der andere Samstagsausflug im Juni ist ein Konzert in Verona."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0008",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Minimarket da Kamal\nFrutta, verdura, latte e uova\nAperto tutti i giorni fino alle 23\nVia Oreto 14",
+			"Fiori di Mimma\nFiori per compleanni e feste\nVia della Libertà 99\nChiuso la domenica",
+			"Negozio di animali Fido\nCibo per cani e gatti\nPortiamo il cibo a casa tua!\nTel. 091 655 3021",
+			"Libreria Il Gattopardo\nLibri in italiano, inglese e arabo\nLibri per bambini al primo piano\nAperta tutti i giorni, 10–20",
+			"Scarpe Passo Lungo\nScarpe per bambini da 20 euro\nVia Roma 55\nDal lunedì al sabato, 9–20",
+			"Abbigliamento Lucia\nVestiti, gonne e giacche da donna\nVia Ruggero Settimo 30\nDal martedì al sabato, 10–19",
+			"Panificio Santa Rosalia\nPane, pizza e dolci siciliani\nAperto anche la domenica mattina, 7–13\nVia Maqueda 210, Palermo"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0008-1",
+				"stem": "Sono le 22 e non hai latte per la colazione di domani.",
+				"answer": 0,
+				"explanation": {
+					"en": "Kamal's minimarket sells \"latte\" and is open \"fino alle 23\".",
+					"de": "Kamals Minimarkt verkauft „latte“ und hat „fino alle 23“ (bis 23 Uhr) geöffnet."
+				}
+			},
+			{
+				"id": "a1-match-texts-0008-2",
+				"stem": "Domenica mattina vuoi comprare pane fresco.",
+				"answer": 6,
+				"explanation": {
+					"en": "The bakery sells \"pane\" and is open \"anche la domenica mattina\".",
+					"de": "Die Bäckerei verkauft „pane“ und hat „anche la domenica mattina“ geöffnet."
+				}
+			},
+			{
+				"id": "a1-match-texts-0008-3",
+				"stem": "Vuoi comprare scarpe nuove per tua figlia di 6 anni.",
+				"answer": 4,
+				"explanation": {
+					"en": "Passo Lungo sells \"scarpe per bambini\".",
+					"de": "Passo Lungo verkauft „scarpe per bambini“ (Kinderschuhe)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0008-4",
+				"stem": "Cerchi un libro in arabo per tuo figlio.",
+				"answer": 3,
+				"explanation": {
+					"en": "The bookshop has books \"in italiano, inglese e arabo\" and children's books.",
+					"de": "Die Buchhandlung hat Bücher „in italiano, inglese e arabo“ und Kinderbücher."
+				}
+			},
+			{
+				"id": "a1-match-texts-0008-5",
+				"stem": "Vuoi comprare una gonna per tua madre.",
+				"answer": 5,
+				"explanation": {
+					"en": "Abbigliamento Lucia sells \"vestiti, gonne e giacche da donna\".",
+					"de": "Abbigliamento Lucia verkauft „vestiti, gonne e giacche da donna“ (Damenkleidung, auch Röcke)."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0009",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Cerchiamo studenti per la biblioteca dell'università\n10 ore alla settimana, il pomeriggio\n8 euro all'ora",
+			"Famiglia cerca studente per lezioni di inglese\nPer un ragazzo di 14 anni\nDue volte alla settimana, 15 euro all'ora",
+			"Albergo cerca studente per la notte\nDalle 23 alle 7, tre notti alla settimana\nPer rispondere al telefono",
+			"Pizzeria cerca ragazzo o ragazza con la bicicletta\nPer portare le pizze a casa dei clienti\nVenerdì e sabato sera, 19–23",
+			"Cercasi cameriere o cameriera\nBar sul mare a Marina di Pisa, luglio e agosto\nDal lunedì al venerdì, 18–24\nParli inglese? Meglio!",
+			"Ristorante cerca aiuto in cucina\nLavare i piatti e preparare la verdura\nTutti i giorni, 11–15",
+			"Negozio di vestiti cerca una ragazza per il sabato\n9–13 e 15–19\nVia Borgo Stretto, Pisa"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0009-1",
+				"stem": "Sei di Londra e studi a Pisa. Vuoi dare lezioni nella tua lingua.",
+				"answer": 1,
+				"explanation": {
+					"en": "A family is looking for a student for \"lezioni di inglese\"; for the bar job English is only a plus.",
+					"de": "Eine Familie sucht einen Studenten für „lezioni di inglese“; bei der Bar ist Englisch nur ein Vorteil."
+				}
+			},
+			{
+				"id": "a1-match-texts-0009-2",
+				"stem": "La mattina e la sera vai a lezione. Puoi lavorare solo il pomeriggio e ami i libri.",
+				"answer": 0,
+				"explanation": {
+					"en": "The university library needs students \"il pomeriggio\"; the kitchen job starts at 11 in the morning.",
+					"de": "Die Universitätsbibliothek sucht Studenten „il pomeriggio“ (am Nachmittag); die Küchenarbeit beginnt schon um 11 Uhr vormittags."
+				}
+			},
+			{
+				"id": "a1-match-texts-0009-3",
+				"stem": "Hai una bicicletta e sei libero solo il fine settimana, la sera.",
+				"answer": 3,
+				"explanation": {
+					"en": "The pizzeria needs someone \"con la bicicletta\" on \"venerdì e sabato sera\"; the bar job is from Monday to Friday.",
+					"de": "Die Pizzeria sucht jemanden „con la bicicletta“ am „venerdì e sabato sera“; die Bar sucht für Montag bis Freitag."
+				}
+			},
+			{
+				"id": "a1-match-texts-0009-4",
+				"stem": "Di giorno studi. Puoi lavorare solo di notte.",
+				"answer": 2,
+				"explanation": {
+					"en": "The hotel needs a student \"per la notte\", from 23 to 7.",
+					"de": "Das Hotel sucht einen Studenten „per la notte“, von 23 bis 7 Uhr."
+				}
+			},
+			{
+				"id": "a1-match-texts-0009-5",
+				"stem": "Sei una studentessa e puoi lavorare solo il sabato.",
+				"answer": 6,
+				"explanation": {
+					"en": "The clothes shop is looking for a girl \"per il sabato\"; the pizzeria also needs Friday.",
+					"de": "Das Kleidergeschäft sucht eine junge Frau „per il sabato“; die Pizzeria braucht auch den Freitag."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0010",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Teatro per bambini\nDomenica 12 luglio, ore 17\nTeatro Kismet\nPer bambini da 4 a 10 anni\nBiglietto: 8 euro",
+			"Corsa nel parco: 5 km\nDomenica 19 luglio, ore 8\nPer tutti, anche per chi non è veloce!\n10 euro, con una maglietta",
+			"Cinema all'aperto: film per bambini\nOgni mercoledì di luglio, ore 20.30\nParco 2 Giugno\nBiglietto: 3 euro",
+			"Serata di ballo latino\nSabato 18 luglio, ore 22\nSulla spiaggia di San Francesco\n12 euro con una birra o un succo",
+			"Cinema all'aperto: film in inglese\nOgni giovedì di luglio, ore 21.30\nParco 2 Giugno\nBiglietto: 6 euro",
+			"Festa del pesce al porto\nSabato 11 e domenica 12 luglio\nPiatti di pesce a 5 euro\nMusica fino alle 24",
+			"Jazz in piazza\nVenerdì 10 luglio, ore 21\nPiazza del Ferrarese, Bari\nSuonano quattro ragazzi di Bari\nIngresso gratis"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0010-1",
+				"stem": "Ami il jazz e non vuoi pagare.",
+				"answer": 6,
+				"explanation": {
+					"en": "\"Jazz in piazza\" has \"ingresso gratis\" (free entry).",
+					"de": "„Jazz in piazza“ hat „ingresso gratis“ (freier Eintritt)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0010-2",
+				"stem": "Vuoi vedere un film in inglese.",
+				"answer": 4,
+				"explanation": {
+					"en": "The open-air cinema shows \"film in inglese\" on Thursdays; on Wednesdays it shows films for children.",
+					"de": "Das Freiluftkino zeigt donnerstags „film in inglese“; mittwochs zeigt es Kinderfilme."
+				}
+			},
+			{
+				"id": "a1-match-texts-0010-3",
+				"stem": "Ti piace correre e la domenica mattina sei libero.",
+				"answer": 1,
+				"explanation": {
+					"en": "The 5 km run is on \"Domenica 19 luglio, ore 8\".",
+					"de": "Der 5-km-Lauf ist am „Domenica 19 luglio, ore 8“."
+				}
+			},
+			{
+				"id": "a1-match-texts-0010-4",
+				"stem": "Nel fine settimana vuoi mangiare pesce e ascoltare musica.",
+				"answer": 5,
+				"explanation": {
+					"en": "The fish festival is on Saturday and Sunday, with fish dishes and \"musica fino alle 24\".",
+					"de": "Das Fischfest ist am Samstag und Sonntag, mit Fischgerichten und „musica fino alle 24“."
+				}
+			},
+			{
+				"id": "a1-match-texts-0010-5",
+				"stem": "Vuoi portare i tuoi bambini al cinema.",
+				"answer": 2,
+				"explanation": {
+					"en": "The open-air cinema shows a \"film per bambini\" every Wednesday; the children's event on Sunday is theatre, not cinema.",
+					"de": "Das Freiluftkino zeigt jeden Mittwoch einen „film per bambini“; die Kinderveranstaltung am Sonntag ist Theater, kein Kino."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0011",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Asilo nido Il Girasole, Genova\nPer bambini da 6 mesi a 3 anni\nDal lunedì al venerdì, 7.30–16.30",
+			"Centro estivo per bambini da 6 a 11 anni\nGiugno e luglio, 8–17\nSport, giochi e piscina\nAnche il pranzo",
+			"Babysitter la sera e nel fine settimana\nMi chiamo Ana, ho 24 anni e sono peruviana.\nParlo italiano e spagnolo.\n9 euro all'ora. Tel. 348 301 9926",
+			"Babysitter la mattina\nMi chiamo Li Na. Parlo cinese e italiano.\nDal lunedì al venerdì, 8–13\nTel. 380 552 1170",
+			"Feste di compleanno per bambini\nFacciamo la festa a casa tua:\ngiochi, musica e una grande torta\nTel. 010 287 6634",
+			"Spazio giochi Bimbi Felici\nPer bambini da 3 a 8 anni\nSabato pomeriggio, 15–19\nI genitori possono andare a fare la spesa!",
+			"Aiuto con i compiti\nStudentessa di università aiuta bambini della scuola elementare\nIl pomeriggio, 10 euro all'ora"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0011-1",
+				"stem": "Tuo figlio ha un anno. Tu e tua moglie lavorate tutto il giorno, dal lunedì al venerdì.",
+				"answer": 0,
+				"explanation": {
+					"en": "The nursery \"Il Girasole\" is for children \"da 6 mesi a 3 anni\", Monday to Friday, 7.30–16.30.",
+					"de": "Die Kinderkrippe „Il Girasole“ ist für Kinder „da 6 mesi a 3 anni“, Montag bis Freitag, 7.30–16.30."
+				}
+			},
+			{
+				"id": "a1-match-texts-0011-2",
+				"stem": "Sabato sera vai al cinema con tuo marito. Cerchi qualcuno per i tuoi bambini.",
+				"answer": 2,
+				"explanation": {
+					"en": "Ana works as a babysitter \"la sera e nel fine settimana\"; the play area on Saturday closes at 19.",
+					"de": "Ana arbeitet als Babysitterin „la sera e nel fine settimana“; der Spielraum am Samstag schließt um 19 Uhr."
+				}
+			},
+			{
+				"id": "a1-match-texts-0011-3",
+				"stem": "Tua figlia impara il cinese. Cerchi una babysitter per la mattina.",
+				"answer": 3,
+				"explanation": {
+					"en": "Li Na speaks \"cinese e italiano\" and works in the morning (8–13).",
+					"de": "Li Na spricht „cinese e italiano“ und arbeitet vormittags (8–13)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0011-4",
+				"stem": "In estate lavori, e tuo figlio di 8 anni non va a scuola.",
+				"answer": 1,
+				"explanation": {
+					"en": "The summer centre is for children \"da 6 a 11 anni\" in June and July, all day.",
+					"de": "Das Sommerprogramm ist für Kinder „da 6 a 11 anni“ im Juni und Juli, den ganzen Tag."
+				}
+			},
+			{
+				"id": "a1-match-texts-0011-5",
+				"stem": "Tuo figlio ha 7 anni e vuole una festa per il suo compleanno.",
+				"answer": 4,
+				"explanation": {
+					"en": "This notice offers \"feste di compleanno per bambini\" at your home.",
+					"de": "Diese Anzeige bietet „feste di compleanno per bambini“ zu Hause an."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0012",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Il tuo cellulare non funziona?\nLo ripariamo in 30 minuti!\nAnche computer\nCorso Porta Nuova 40",
+			"Biciclette da Stefano\nRipariamo la tua bici in un giorno\nVia Mazzini 7, Verona\nChiuso il lunedì",
+			"Scarpe come nuove!\nRipariamo scarpe e borse\nPiazza Erbe 12\nDal martedì al sabato, 9–13 e 16–19",
+			"Officina Rossi\nRipariamo auto e moto\nDal lunedì al venerdì, 8–18\nVia Fiume 3\nTel. 045 800 2231",
+			"Sartoria Elena\nPantaloni troppo lunghi? Giacca troppo grande?\nTutto pronto in un giorno\nVia Cappello 18",
+			"Problemi con l'acqua in bagno o in cucina?\nMario arriva subito, anche di notte\nTel. 345 980 1123",
+			"Problemi con la luce in casa?\nChiamate Dorin, elettricista\nDal lunedì al sabato, 8–18\nTel. 329 774 0651"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0012-1",
+				"stem": "La tua bicicletta non funziona.",
+				"answer": 1,
+				"explanation": {
+					"en": "Stefano's shop repairs bikes: \"Ripariamo la tua bici in un giorno\".",
+					"de": "Stefanos Laden repariert Fahrräder: „Ripariamo la tua bici in un giorno“."
+				}
+			},
+			{
+				"id": "a1-match-texts-0012-2",
+				"stem": "È notte e hai un problema con l'acqua in bagno.",
+				"answer": 5,
+				"explanation": {
+					"en": "Mario helps with \"problemi con l'acqua\" and comes \"anche di notte\".",
+					"de": "Mario hilft bei „problemi con l'acqua“ und kommt „anche di notte“ (auch nachts)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0012-3",
+				"stem": "Hai comprato pantaloni nuovi, ma sono troppo lunghi.",
+				"answer": 4,
+				"explanation": {
+					"en": "Sartoria Elena asks \"Pantaloni troppo lunghi?\" and fixes clothes in a day.",
+					"de": "Die Schneiderei Elena fragt „Pantaloni troppo lunghi?“ und ändert Kleidung in einem Tag."
+				}
+			},
+			{
+				"id": "a1-match-texts-0012-4",
+				"stem": "Hai una borsa vecchia e la vuoi come nuova.",
+				"answer": 2,
+				"explanation": {
+					"en": "This shop repairs \"scarpe e borse\" (shoes and bags).",
+					"de": "Dieser Laden repariert „scarpe e borse“ (Schuhe und Taschen)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0012-5",
+				"stem": "La sera non c'è luce nella tua camera da letto.",
+				"answer": 6,
+				"explanation": {
+					"en": "Dorin is an electrician for \"problemi con la luce in casa\".",
+					"de": "Dorin ist Elektriker für „problemi con la luce in casa“."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0013",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Mercato di frutta e verdura\nPiazza Vittorio, Roma\nDal lunedì al sabato, 7–14\nAnche frutta e verdura da altri paesi",
+			"Mercatino dell'usato\nMobili, libri e dischi vecchi\nOgni prima domenica del mese\nPonte Milvio, 8–18",
+			"Mercato del sabato\nFormaggi, pane e vino dalla campagna\nSabato, 8–13\nPiazza di Testaccio\nVenite presto!",
+			"Mercato di sera\nCibo di strada da tutto il mondo\nVenerdì e sabato, 18–24\nZona Ostiense",
+			"Mercato dei fiori\nFiori e piante per la casa e il giardino\nOgni martedì mattina\nVia Trionfale",
+			"Mercato dei vestiti usati\nGiacche, scarpe e borse da 2 euro\nOgni domenica, 9–14\nVia Portuense",
+			"Mercato del pesce, Ostia\nPesce fresco ogni mattina\nDal martedì al sabato, 6–11\nVicino alla stazione del treno"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0013-1",
+				"stem": "Giovedì mattina vuoi comprare pesce fresco.",
+				"answer": 6,
+				"explanation": {
+					"en": "The fish market in Ostia is open \"dal martedì al sabato\" in the morning.",
+					"de": "Der Fischmarkt in Ostia ist „dal martedì al sabato“ am Morgen geöffnet."
+				}
+			},
+			{
+				"id": "a1-match-texts-0013-2",
+				"stem": "La domenica vuoi cercare libri vecchi.",
+				"answer": 1,
+				"explanation": {
+					"en": "The flea market sells \"mobili, libri e dischi vecchi\" on the first Sunday of the month; the Sunday clothes market has no books.",
+					"de": "Der Flohmarkt verkauft „mobili, libri e dischi vecchi“ am ersten Sonntag im Monat; der Kleidermarkt am Sonntag hat keine Bücher."
+				}
+			},
+			{
+				"id": "a1-match-texts-0013-3",
+				"stem": "Vuoi comprare una giacca, ma hai pochi soldi.",
+				"answer": 5,
+				"explanation": {
+					"en": "The second-hand clothes market sells \"giacche, scarpe e borse da 2 euro\".",
+					"de": "Der Secondhand-Kleidermarkt verkauft „giacche, scarpe e borse da 2 euro“."
+				}
+			},
+			{
+				"id": "a1-match-texts-0013-4",
+				"stem": "Il venerdì sera vuoi mangiare con gli amici cibo di altri paesi.",
+				"answer": 3,
+				"explanation": {
+					"en": "The evening market has \"cibo di strada da tutto il mondo\" on Friday and Saturday evening.",
+					"de": "Der Abendmarkt hat „cibo di strada da tutto il mondo“ am Freitag- und Samstagabend."
+				}
+			},
+			{
+				"id": "a1-match-texts-0013-5",
+				"stem": "È mercoledì e vuoi comprare pomodori e arance.",
+				"answer": 0,
+				"explanation": {
+					"en": "The fruit and vegetable market is open \"dal lunedì al sabato\", so also on Wednesday.",
+					"de": "Der Obst- und Gemüsemarkt ist „dal lunedì al sabato“ geöffnet, also auch am Mittwoch."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0014",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Museo d'Arte Moderna\nDal martedì alla domenica, 10–19\nLa prima domenica del mese: ingresso gratis per tutti",
+			"Museo della Scienza, Trento\nDal martedì alla domenica, 10–18\nBambini fino a 6 anni: gratis\nAdulti: 12 euro",
+			"Museo del Castello\nIl giovedì aperto anche la sera, fino alle 22\nBiglietto: 10 euro",
+			"Museo degli Animali\nAnimali di tutto il mondo\nAperto tutti i giorni, 9–18\nGiochi per bambini il mercoledì pomeriggio\nBiglietto: 7 euro",
+			"Museo della Montagna\nAperto tutti i giorni, 9–17\nVisite in inglese il sabato alle 11\nBiglietto: 8 euro",
+			"Museo della Pasta e del Formaggio\nLa storia di due cibi italiani\nAperto dal mercoledì alla domenica, 11–15\nAlla fine c'è un piccolo pranzo con prodotti della regione\n15 euro",
+			"Museo della Bicicletta\nBiciclette vecchie e nuove\nAperto solo il sabato e la domenica, 14–18"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0014-1",
+				"stem": "La prima domenica del mese vuoi visitare un museo e non vuoi pagare.",
+				"answer": 0,
+				"explanation": {
+					"en": "The modern art museum has \"ingresso gratis per tutti\" on the first Sunday of the month; at the science museum only small children go free.",
+					"de": "Das Museum für moderne Kunst hat am ersten Sonntag im Monat „ingresso gratis per tutti“; im Wissenschaftsmuseum zahlen nur kleine Kinder nichts."
+				}
+			},
+			{
+				"id": "a1-match-texts-0014-2",
+				"stem": "Non parli italiano, ma parli inglese. Sabato mattina sei libero.",
+				"answer": 4,
+				"explanation": {
+					"en": "The mountain museum has \"visite in inglese il sabato alle 11\".",
+					"de": "Das Bergmuseum hat „visite in inglese il sabato alle 11“ (Führungen auf Englisch, samstags um 11)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0014-3",
+				"stem": "Lavori tutto il giorno. Puoi andare al museo solo dopo le 20.",
+				"answer": 2,
+				"explanation": {
+					"en": "The castle museum is open on Thursday \"fino alle 22\"; the others close earlier.",
+					"de": "Das Schlossmuseum hat donnerstags „fino alle 22“ geöffnet; die anderen schließen früher."
+				}
+			},
+			{
+				"id": "a1-match-texts-0014-4",
+				"stem": "Vuoi visitare un museo e poi mangiare qualcosa.",
+				"answer": 5,
+				"explanation": {
+					"en": "At the pasta and cheese museum \"alla fine c'è un piccolo pranzo\".",
+					"de": "Im Nudel- und Käsemuseum gibt es „alla fine ... un piccolo pranzo“ (am Ende ein kleines Mittagessen)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0014-5",
+				"stem": "Tuo figlio ama gli animali.",
+				"answer": 3,
+				"explanation": {
+					"en": "The animal museum shows \"animali di tutto il mondo\" and has games for children.",
+					"de": "Das Tiermuseum zeigt „animali di tutto il mondo“ und hat Spiele für Kinder."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0015",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Albergo Stazione, Lecce\nA due minuti dalla stazione dei treni\nCamera singola: 55 euro a notte, senza colazione",
+			"Hotel Neve, Cortina\nAperto solo in inverno\nPer chi ama la neve e la montagna",
+			"Hotel Parco, Lecce\nCon piscina e giardino\nAnche per cani e gatti\n90 euro a notte",
+			"Hotel Bellavista, Taormina\nCamere con vista sul mare\n120 euro a notte, con la colazione",
+			"Casa di Nonna Lina, Matera\nTre camere, colazione con dolci fatti in casa\nNo animali",
+			"Casa in campagna vicino a Siena\nCamere per famiglie con bambini\nLa sera, cena con cibo fatto da noi",
+			"Ostello di Bari\nLetti in camere da sei persone\n25 euro a notte\nUna cucina per tutti gli ospiti"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0015-1",
+				"stem": "Arrivi a Lecce in treno tardi la sera e vuoi dormire vicino alla stazione.",
+				"answer": 0,
+				"explanation": {
+					"en": "Albergo Stazione is \"a due minuti dalla stazione dei treni\"; the other hotel in Lecce does not say it is near the station.",
+					"de": "Das Albergo Stazione liegt „a due minuti dalla stazione dei treni“; beim anderen Hotel in Lecce steht nichts vom Bahnhof."
+				}
+			},
+			{
+				"id": "a1-match-texts-0015-2",
+				"stem": "Viaggi con il tuo cane e cerchi un albergo a Lecce.",
+				"answer": 2,
+				"explanation": {
+					"en": "Hotel Parco in Lecce is \"anche per cani e gatti\".",
+					"de": "Das Hotel Parco in Lecce ist „anche per cani e gatti“ (auch für Hunde und Katzen)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0015-3",
+				"stem": "Sei uno studente, hai pochi soldi e vuoi cucinare.",
+				"answer": 6,
+				"explanation": {
+					"en": "The hostel costs 25 euros a night and has \"una cucina per tutti\".",
+					"de": "Das Hostel kostet 25 Euro pro Nacht und hat „una cucina per tutti“ (eine Küche für alle)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0015-4",
+				"stem": "Vuoi vedere il mare dalla finestra della tua camera.",
+				"answer": 3,
+				"explanation": {
+					"en": "Hotel Bellavista has \"camere con vista sul mare\".",
+					"de": "Das Hotel Bellavista hat „camere con vista sul mare“ (Zimmer mit Meerblick)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0015-5",
+				"stem": "A gennaio vuoi andare in montagna con la neve.",
+				"answer": 1,
+				"explanation": {
+					"en": "Hotel Neve is open \"solo in inverno\" and is \"per chi ama la neve e la montagna\".",
+					"de": "Das Hotel Neve ist „solo in inverno“ geöffnet und „per chi ama la neve e la montagna“."
+				}
+			}
+		]
+	},
+	{
+		"id": "a1-match-texts-0016",
+		"section": "reading",
+		"type": "match-texts",
+		"bank": [
+			"Biblioteca comunale di Parma: prestito\nPuoi prendere 5 libri per 30 giorni\nLa tessera della biblioteca è gratis",
+			"Libri in altre lingue\nAl secondo piano: libri in inglese, francese, arabo, cinese e romeno",
+			"Parliamo italiano!\nPer stranieri: un'ora di conversazione in italiano\nOgni martedì, 18–19.30, sala 2, gratis",
+			"Sala computer\nComputer e internet gratis, un'ora al giorno\nDal lunedì al venerdì, 9–19\nPiano terra",
+			"Storie per bambini\nOgni sabato alle 10.30 leggiamo storie per bambini da 3 a 6 anni\nSala ragazzi, gratis",
+			"Sala studio\nTavoli per studiare da soli\nAperta anche la domenica, 9–13\nPrimo piano. Niente telefoni!",
+			"Film in biblioteca\nOgni giovedì alle 20.30 un film italiano\nSala grande, 80 posti\nIngresso gratis"
+		],
+		"questions": [
+			{
+				"id": "a1-match-texts-0016-1",
+				"stem": "Lunedì hai un esame. Domenica mattina vuoi studiare fuori casa.",
+				"answer": 5,
+				"explanation": {
+					"en": "The study room is open \"anche la domenica, 9–13\"; the computer room is only open from Monday to Friday.",
+					"de": "Der Lesesaal hat „anche la domenica, 9–13“ geöffnet; der Computerraum nur von Montag bis Freitag."
+				}
+			},
+			{
+				"id": "a1-match-texts-0016-2",
+				"stem": "Sei straniero e vuoi parlare italiano con altre persone.",
+				"answer": 2,
+				"explanation": {
+					"en": "\"Parliamo italiano!\" is an hour of \"conversazione in italiano\" for foreigners.",
+					"de": "„Parliamo italiano!“ ist eine Stunde „conversazione in italiano“ für Ausländer."
+				}
+			},
+			{
+				"id": "a1-match-texts-0016-3",
+				"stem": "Sei romena e vuoi leggere un libro nella tua lingua.",
+				"answer": 1,
+				"explanation": {
+					"en": "On the second floor there are books in several languages, also \"romeno\" (Romanian).",
+					"de": "Im zweiten Stock gibt es Bücher in mehreren Sprachen, auch „romeno“ (Rumänisch)."
+				}
+			},
+			{
+				"id": "a1-match-texts-0016-4",
+				"stem": "Tua figlia ha 4 anni e le piace ascoltare storie.",
+				"answer": 4,
+				"explanation": {
+					"en": "On Saturdays the library reads \"storie per bambini da 3 a 6 anni\".",
+					"de": "Samstags liest die Bibliothek „storie per bambini da 3 a 6 anni“ vor."
+				}
+			},
+			{
+				"id": "a1-match-texts-0016-5",
+				"stem": "Non hai un computer a casa e devi scrivere un'email.",
+				"answer": 3,
+				"explanation": {
+					"en": "The computer room has \"computer e internet gratis\".",
+					"de": "Der Computerraum hat „computer e internet gratis“."
+				}
+			}
+		]
+	}
+]
