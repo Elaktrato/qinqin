@@ -1,0 +1,11 @@
+{
+  "of": "lt",
+  "heading": "# Lithuanian grammar explained in Spanish — coverage",
+  "source": "Lithuanian grammar explained in Spanish, for Spanish speakers: the lessons of lt-grammar under the same ids, with the same Lithuanian examples. The CEFR describes what a learner can do, not which grammar to teach: the selection and order of grammar points per level are qinqin’s own, and the levels are estimates. Explanations, translations and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents acting as Spanish-speaking teachers of Lithuanian, not yet by a person (REVIEW.md).",
+  "levels": {
+    "sounds": "Sonidos y ortografía",
+    "a1": "Nivel A1 · Primeros pasos",
+    "a2": "Nivel A2 · El lituano de cada día",
+    "b1": "Nivel B1 · Hablar con fluidez"
+  }
+}

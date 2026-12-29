@@ -23,6 +23,7 @@
  "grammarLanguages": {
   "lt-grammar": {
    "de": "lt-grammar-de",
+   "es": "lt-grammar-es",
    "hr": "lt-grammar-hr"
   }
  },
