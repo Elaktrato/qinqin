@@ -4,7 +4,7 @@
 	"safety.action.suspend": "Bloquer le compte",
 	"safety.action.unhide": "Réafficher",
 	"safety.action.warn": "Avertir",
-	"safety.block.alsoReport": "Signaler aussi {name} à l’administration du serveur",
+	"safety.block.alsoReport": "Signaler aussi {name} aux admins",
 	"safety.block.confirm": "Bloquer",
 	"safety.block.done": "Vous avez bloqué {name}.",
 	"safety.block.error": "Impossible de bloquer cette personne.",

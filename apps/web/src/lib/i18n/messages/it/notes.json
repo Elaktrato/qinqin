@@ -32,7 +32,7 @@
 	"notes.shared.form.whoGroup": "I membri del gruppo {name} possono vederlo, votarlo e copiarlo.",
 	"notes.shared.form.whoServer": "Tutti su questo server che usano i trucchi mnemonici condivisi possono vederlo, votarlo e copiarlo.",
 	"notes.shared.group": "Gruppo {name}",
-	"notes.shared.hidden": "Nascosto da un moderatore: solo tu puoi vederlo.",
+	"notes.shared.hidden": "Nascosto dalla moderazione: solo tu puoi vederlo.",
 	"notes.shared.loadFailed": "Non è stato possibile caricare i trucchi mnemonici condivisi.",
 	"notes.shared.loading": "Caricamento dei trucchi mnemonici condivisi…",
 	"notes.shared.mineAnonymous": "Condiviso in forma anonima: solo tu sai che è tuo.",

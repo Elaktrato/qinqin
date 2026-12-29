@@ -15,7 +15,7 @@
 	"challenges.create.nameMissing": "Dai un nome alla sfida.",
 	"challenges.create.noTotal": "Nessun totale comune",
 	"challenges.create.placeholder": "Ad esempio: 500 ripassi insieme",
-	"challenges.create.privacy": "I membri scelgono se partecipare. Chi partecipa e chi amministra il gruppo vede solo i numeri dei progressi di ciascuno, mai cosa studia.",
+	"challenges.create.privacy": "I membri scelgono se partecipare. Chi partecipa e chi amministra il gruppo vedono i numeri dei progressi di ciascuno, mai cosa studia.",
 	"challenges.create.rankingShort": "Mostra una classifica",
 	"challenges.create.rankingSub": "Vengono confrontate solo le persone con lo stesso obiettivo.",
 	"challenges.create.submit": "Crea sfida",
@@ -90,5 +90,5 @@
 	"challenges.tab.running": "In corso · {count}",
 	"challenges.title": "Sfide",
 	"challenges.total.bar": "Totale comune",
-	"challenges.total.hint": "Il totale conta le persone che puoi vedere."
+	"challenges.total.hint": "Il totale include solo le persone che puoi vedere."
 }

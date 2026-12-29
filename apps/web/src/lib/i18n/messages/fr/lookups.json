@@ -21,7 +21,7 @@
 	"lookups.deckSheet.title": "Ajouter à un paquet",
 	"lookups.emptyText": "Survolez ou sélectionnez un mot dans le Lecteur, ou ouvrez un résultat de recherche.",
 	"lookups.emptyTitle": "Aucune recherche pour l’instant",
-	"lookups.eventsNotDeleted": "L’historique est effacé, mais les anciens enregistrements de recherche n’ont pas pu être supprimés. Réessayez « Effacer l’historique ».",
+	"lookups.eventsNotDeleted": "L’historique est effacé, mais les anciens enregistrements de recherche n’ont pas pu être supprimés. Appuyez à nouveau sur « Effacer l’historique ».",
 	"lookups.filter.noCard": "Sans carte",
 	"lookups.forget": "{count, plural, one {L’oublier} many {Les oublier} other {Les oublier}}",
 	"lookups.last": "dernière fois le {day}",

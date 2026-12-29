@@ -57,7 +57,7 @@
 	"common.state.noWorkspace.title": "Choisissez d’abord un espace de travail",
 	"common.state.notFound.text": "Il a peut-être été supprimé ou déplacé.",
 	"common.state.notFound.title": "Ce contenu n’existe plus ici",
-	"common.state.off.text": "Pour la réactiver, ouvrez « Paramètres → Fonctionnalités ».",
+	"common.state.off.text": "Pour réactiver cette fonctionnalité, ouvrez « Paramètres → Fonctionnalités ».",
 	"common.state.saved": "Enregistré.",
 	"common.state.saving": "Enregistrement…",
 	"common.tags.more": "{count, plural, one {# autre étiquette} many {# d’autres étiquettes} other {# autres étiquettes}}",

@@ -5,7 +5,7 @@
 	"pwa.app.httpsNote": "L'installazione e lo studio offline richiedono HTTPS (o localhost). Questo server è raggiungibile solo via HTTP semplice, quindi qui qinqin funziona come un normale sito web.",
 	"pwa.app.install": "Installa qinqin",
 	"pwa.app.installed": "qinqin è installata su questo dispositivo.",
-	"pwa.app.iosHint": "Per installarla su iPhone o iPad: tocca Condividi, poi Aggiungi alla schermata Home.",
+	"pwa.app.iosHint": "Per installarla su iPhone o iPad: tocca «Condividi», poi «Aggiungi alla schermata Home».",
 	"pwa.app.nothingWaiting": "Nulla in attesa di invio.",
 	"pwa.app.offlineNotPrepared": "Offline: non ancora pronta. Apri l'app online e salverà le schede di oggi.",
 	"pwa.app.offlineReady": "{count, plural, one {Offline: pronta – # scheda salvata alle {time}} many {Offline: pronta – # di schede salvate alle {time}} other {Offline: pronta – # schede salvate alle {time}}}",

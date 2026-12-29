@@ -47,7 +47,7 @@
 	"grammar.practice.progress": "Exercice {n} sur {total}",
 	"grammar.practice.result": "Résultat",
 	"grammar.practice.retry": "Réessayer",
-	"grammar.practice.saveFailed": "Cette série n’a pas été enregistrée : son espace de travail a été supprimé.",
+	"grammar.practice.saveFailed": "Cet entraînement n’a pas été enregistré : son espace de travail a été supprimé.",
 	"grammar.practice.score": "Score : {score}/{total}",
 	"grammar.practice.sentence": "La phrase",
 	"grammar.practice.title": "{point} · entraînement",

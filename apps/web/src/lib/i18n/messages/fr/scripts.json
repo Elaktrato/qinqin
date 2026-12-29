@@ -109,7 +109,7 @@
 	"scripts.systems.label": "Systèmes d’écriture",
 	"scripts.title": "Écritures",
 	"scripts.widget.description": "Le nombre de lettres que vous connaissez dans chaque système d’écriture.",
-	"scripts.widget.empty": "Aucun entraînement pour l’instant. Ouvrez l’entraîneur pour commencer.",
+	"scripts.widget.empty": "Aucun entraînement pour l’instant. Ouvrez « Écritures » pour commencer.",
 	"scripts.widget.loadFailed": "Impossible de charger l’entraînement aux écritures.",
 	"scripts.widget.loading": "Chargement de l’entraînement aux écritures…",
 	"scripts.widget.noWorkspace": "Choisissez un espace de travail pour voir votre entraînement aux écritures.",

@@ -33,7 +33,7 @@
 	"announcements.editor.startHint": "Vide : maintenant.",
 	"announcements.editor.title": "Titre",
 	"announcements.editor.translations": "Traductions",
-	"announcements.editor.translationsHint": "Facultatif. Chaque personne voit le texte dans sa langue de l’interface s’il existe.",
+	"announcements.editor.translationsHint": "Facultatif. Chaque personne voit le texte dans la langue de son interface, si une traduction existe.",
 	"announcements.error.delete": "Impossible de supprimer l’annonce.",
 	"announcements.error.dismiss": "Impossible de masquer l’annonce. Réessayez.",
 	"announcements.error.load": "Impossible de charger les annonces.",
