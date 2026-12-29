@@ -233,6 +233,13 @@
 		gap: var(--space-2);
 	}
 
+	/* The tick sits on the label's line: an Icon is a block, which inside the tag broke it onto a line of its own. */
+	.in-study :global(.icon) {
+		display: inline-block;
+		vertical-align: -0.1875em;
+		margin-inline-end: var(--space-1);
+	}
+
 	.note,
 	.error {
 		margin: 0;
