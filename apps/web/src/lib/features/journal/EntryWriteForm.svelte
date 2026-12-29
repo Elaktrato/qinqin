@@ -74,15 +74,18 @@
 		bind:element={textarea}
 		maxlength={ENTRY_MAX_CHARS}
 		style="min-height: 18rem; line-height: 1.9"
-		aria-describedby="entry-count"
+		aria-describedby={reviewGate.off ? undefined : 'entry-count'}
 		oninput={() => draft.touch()}
 		onblur={() => void draft.flush()}
 	/>
-	<p id="entry-count" class="count" class:over={chars > MAX_REVIEW_CHARS}>
-		{t('journal.editor.count', { count: formatNumber(chars), max: formatNumber(MAX_REVIEW_CHARS) })}
-	</p>
-	{#if chars > MAX_REVIEW_CHARS}
-		<p class="count over">{tooLongHint(chars)}</p>
+	<!-- The review limit means nothing where there is no Review (no AI key, or AI switched off). -->
+	{#if !reviewGate.off}
+		<p id="entry-count" class="count" class:over={chars > MAX_REVIEW_CHARS}>
+			{t('journal.editor.count', { count: formatNumber(chars), max: formatNumber(MAX_REVIEW_CHARS) })}
+		</p>
+		{#if chars > MAX_REVIEW_CHARS}
+			<p class="count over">{tooLongHint(chars)}</p>
+		{/if}
 	{/if}
 	{#if draft.text.length >= ENTRY_MAX_CHARS}
 		<p class="count over">{t('journal.editor.longest')}</p>

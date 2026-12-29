@@ -87,7 +87,7 @@ cannot reach its own address (common where the server cannot resolve or route to
 
 - **The first administrator**: use the generated password from the log or `QINQIN_BOOTSTRAP_PASSWORD`, and **remove
   `QINQIN_BOOTSTRAP_PASSWORD` from the stack** after the first sign-in ([the bootstrap administrator](Admin-deploying#the-bootstrap-administrator)).
-- **Give every administrator a second step**: an authenticator app or a passkey (Settings → Account). Admin changes
+- **Give every administrator a second step**: an authenticator app or a passkey (Settings → Profile and sign-in). Admin changes
   that lower protection, the server backup and updates then ask for it. With email set up you can require two-step
   sign-in for everyone ([Email, two-step sign-in and security](Admin-email-and-security#two-step-sign-in)).
 - **Registration** is closed by default; open it only as far as you need, or use invites or the approval mode

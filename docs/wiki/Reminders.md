@@ -34,7 +34,7 @@ after the minute you chose, or leave out those due just before it. It is a count
 
 ## Email
 
-Needs a **verified email address** (Settings → Account → Ways to sign in → Email) and an administrator who has set up
+Needs a **verified email address** (Settings → Profile and sign-in → Ways to sign in → Email) and an administrator who has set up
 [email](Admin-email-and-security). The kinds that are due at the same time arrive as **one** email. The subject never
 names your study; the body has counts, a link to qinqin and **one-click unsubscribe**: the link in every message, and
 the unsubscribe button of mail apps that show one. Unsubscribing only turns the email channel off; turn it on again in

@@ -15,6 +15,28 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   each other's language; Korean in Croatian, Japanese and Chinese; Spanish, Portuguese, French and Italian in
   Croatian and in each other; German, English, Russian, Lithuanian and Malay in more interface languages. The
   courses name them in `grammarLanguages`. No change to the routes or the lesson format.
+## Audiobooks in nine languages, texts from more libraries (contract 341)
+
+- **[`audiobooks/`](audiobooks/README.md)**: a book's text may come from Project Gutenberg, Aozora Bunko or Wikisource.
+  The book file's `gutenberg` number is now `text` (`{library, url}`) and each chapter has its own `textUrl`; the
+  languages are de, en, es, fr, it, ja, pt, ru and zh (Chinese and Japanese are matched by sound, see the README).
+- **`GET /api/library/audiobooks`**: each book's `gutenbergUrl` is replaced by `textLibrary` and `textUrl`.
+
+## Settings and admin rework: a Community switch (contract 340)
+
+- **`features/switches.json`**: a new switch-only feature **`community`** (last in `features`, also in `switchOnly`).
+  `GET /api/features` lists it; `PUT /api/features/community` switches it. Off, the client leaves the Community
+  place (friends, groups, challenges, the activity feed) out of the navigation and the community pages say it is
+  switched off; the server keeps every community route and its data as they are, like every other switch.
+
+## French, Italian, Portuguese and Russian interface (contract 339)
+
+- **`i18n/README.md`**: the interface catalogues are now `en`, `de`, `es`, `fr`, `hr`, `it`, `ja`, `ko`, `lt`, `ms`,
+  `pt`, `ru`, `zh-Hans` and `zh-Hant`; `pt` holds European Portuguese.
+- **`i18n/plural-categories.json`**: a bare `pt` locale takes the pt-PT plural rules (0 is `other`), because the `pt`
+  catalogue is European Portuguese; `pt-BR` keeps CLDR's rule (0 is `one`). New cases for `pt`, `pt-PT` and `pt-BR`.
+- **`journal/entries.json`**: `interfaceLanguages` gains `fr`, `it`, `pt` and `ru`; the "language the interface lacks"
+  case now uses `nl`.
 
 ## English clitics read as their full words (contract 338)
 

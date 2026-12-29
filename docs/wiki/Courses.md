@@ -302,7 +302,7 @@ beside it.
     which the course does not include) added to your decks, with Starter mode on (offered where the language has
     them).
   - **Find my level first**: [Find your place](#find-your-place).
-  - **I know some already**: mark a level as known, in Settings → Study → What you already know.
+  - **I know some already**: mark a level as known, in Settings → What you already know.
 
   The card replaces the separate Starter and placement offers for such a language and goes away once you have a
   card, a known word or a finished lesson, or when you choose **Not now** (on this device; in the home page's edit
@@ -327,7 +327,7 @@ The course and your place in it are kept on the device: the roadmap opens offlin
 units whose words were loaded while you were online (the current unit and the next one are fetched ahead). The
 Android app shows the same pages.
 
-Courses is a feature you can switch off in Settings → Features; switching it off hides it and deletes nothing. It is
+Courses is a feature you can switch off in Settings → Parts of the app; switching it off hides it and deletes nothing. It is
 one of the Study place's tiles; you can also pin it to the bottom bar under **Bottom bar** in the home page's edit mode ([Editing the home page](Finding-your-way#editing-the-home-page)).
 
 For developers: [Courses data model](Courses-data-model).

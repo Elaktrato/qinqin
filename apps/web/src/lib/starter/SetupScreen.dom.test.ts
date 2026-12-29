@@ -282,7 +282,7 @@ describe('Setup', () => {
 		show();
 		expect(screen.getByRole('heading', { level: 1, name: 'How do you want to study?' })).toBeTruthy();
 		expect((screen.getByRole('checkbox', { name: /^Learn words/ }) as HTMLInputElement).checked).toBe(true);
-		expect((screen.getByRole('checkbox', { name: /^Read real texts/ }) as HTMLInputElement).checked).toBe(true);
+		expect((screen.getByRole('checkbox', { name: /^Reading and grammar/ }) as HTMLInputElement).checked).toBe(true);
 		expect((screen.getByRole('checkbox', { name: /^Listen and speak/ }) as HTMLInputElement).checked).toBe(false);
 		// Every mode is behind "Choose each one".
 		expect(screen.queryByRole('switch', { name: /^Reader/ })).toBeNull();

@@ -65,7 +65,7 @@
 	"packs.error.uninstall": "Das Paket ließ sich nicht deinstallieren.",
 	"packs.installed": "{name} installiert: {summary}.",
 	"packs.installedDone": "fertig",
-	"packs.intro": "Wörterbücher, Häufigkeitslisten, Stufenlisten, Sätze und Grammatiklektionen, die auf diesem Server installiert sind. Lizenzen werden so angezeigt, wie jedes Paket sie angibt; qinqin prüft sie nicht. Ein Yomitan-Wörterbuch kann als ZIP so hochgeladen werden, wie es ist: Es bleibt die eigene Kopie dieses Servers.",
+	"packs.intro": "Daten, die alle auf diesem Server nutzen können. Lizenzen werden so gezeigt, wie jedes Paket sie angibt; qinqin prüft sie nicht. Ein Yomitan-Wörterbuch-ZIP kann so hochgeladen werden, wie es ist.",
 	"packs.languages.cards": "{count, plural, one {# Karte} other {# Karten}}",
 	"packs.languages.failed": "Die Installation von {language} wurde unterbrochen; der Grund steht im Serverprotokoll. Versuchen Sie es erneut.",
 	"packs.languages.install": "Installieren",

@@ -1,5 +1,5 @@
-// Package librivox holds the audiobooks shelf: LibriVox recordings of public-domain books with the Project Gutenberg
-// text they were read from, every word of the text timed on the recording (docs/contracts/audiobooks/README.md). The
+// Package librivox holds the audiobooks shelf: LibriVox recordings of public-domain books with the text they were
+// read from (Project Gutenberg, Aozora Bunko or Wikisource), every word of the text timed on the recording (docs/contracts/audiobooks/README.md). The
 // books are embedded project data (books/*.json, written by scripts/audiobooks/build.py); the recordings stay on
 // archive.org and are fetched once per chapter into the server's cache when a learner first plays them. A book is
 // added to a workspace's library like any library source's ("librivox"): one chapter per recorded section.
@@ -45,7 +45,7 @@ type Book struct {
 	AuthorDied int       `json:"authorDied"`
 	Edition    string    `json:"edition"`
 	LibriVox   LibriVox  `json:"librivox"`
-	Gutenberg  Gutenberg `json:"gutenberg"`
+	Text       Text      `json:"text"`
 	Chapters   []Chapter `json:"chapters"`
 }
 
@@ -56,10 +56,22 @@ type LibriVox struct {
 	Archive string `json:"archive"`
 }
 
-// Gutenberg names the Project Gutenberg book the text is from.
-type Gutenberg struct {
-	ID  int    `json:"id"`
-	URL string `json:"url"`
+// Text names the library and the page the text is from.
+type Text struct {
+	Library string `json:"library"`
+	URL     string `json:"url"`
+}
+
+// textURLs are the libraries a text may come from, each with the form of its page addresses.
+var textURLs = map[string]*regexp.Regexp{
+	"Project Gutenberg": regexp.MustCompile(`^https://www\.gutenberg\.org/ebooks/[1-9][0-9]{0,6}$`),
+	"Aozora Bunko":      regexp.MustCompile(`^https://www\.aozora\.gr\.jp/cards/[0-9]{6}/files/[0-9]+_[0-9]+\.html$`),
+	"Wikisource":        regexp.MustCompile(`^https://[a-z]{2}\.wikisource\.org/wiki/[^\s?#]+$`),
+}
+
+func (t Text) valid() bool {
+	re, ok := textURLs[t.Library]
+	return ok && re.MatchString(t.URL)
 }
 
 // Word is one word's place and time: paragraph, start and end code-point offsets in it, start and end milliseconds
@@ -70,7 +82,7 @@ type Word [5]int
 // of letters the speech model heard as written, its paragraphs and the time of every word.
 type Chapter struct {
 	Title      string   `json:"title"`
-	Gutenberg  int      `json:"gutenberg"`
+	TextURL    string   `json:"textUrl"`
 	Readers    []string `json:"readers"`
 	File       string   `json:"file"`
 	DurationMs int      `json:"durationMs"`
@@ -128,7 +140,7 @@ var (
 	archivePattern = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$`)
 	filePattern    = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._-]{0,150}\.mp3$`)
 	levels         = []string{"A1", "A2", "B1", "B2", "C1", "C2"}
-	languages      = []string{"de", "en", "es", "fr"}
+	languages      = []string{"de", "en", "es", "fr", "it", "ja", "pt", "ru", "zh"}
 )
 
 func (b Book) check() error {
@@ -145,12 +157,15 @@ func (b Book) check() error {
 		return errors.New("authorDied is required")
 	case b.LibriVox.ID <= 0 || !strings.HasPrefix(b.LibriVox.URL, "https://librivox.org/") || !archivePattern.MatchString(b.LibriVox.Archive):
 		return errors.New("bad librivox reference")
-	case b.Gutenberg.ID <= 0 || b.Gutenberg.URL != fmt.Sprintf("https://www.gutenberg.org/ebooks/%d", b.Gutenberg.ID):
-		return errors.New("bad gutenberg reference")
+	case !b.Text.valid():
+		return errors.New("bad text reference")
 	case len(b.Chapters) == 0 || len(b.Chapters) > maxChapters:
 		return fmt.Errorf("%d chapters (1 to %d)", len(b.Chapters), maxChapters)
 	}
 	for i, c := range b.Chapters {
+		if !(Text{Library: b.Text.Library, URL: c.TextURL}).valid() {
+			return fmt.Errorf("chapter %d: textUrl %q is not a page of %s", i+1, c.TextURL, b.Text.Library)
+		}
 		if err := c.check(); err != nil {
 			return fmt.Errorf("chapter %d: %w", i+1, err)
 		}
@@ -160,8 +175,8 @@ func (b Book) check() error {
 
 func (c Chapter) check() error {
 	switch {
-	case c.Title == "" || len(c.Readers) == 0 || c.Gutenberg <= 0:
-		return errors.New("title, readers and gutenberg are required")
+	case c.Title == "" || len(c.Readers) == 0:
+		return errors.New("title and readers are required")
 	case !filePattern.MatchString(c.File):
 		return fmt.Errorf("bad file %q", c.File)
 	case c.DurationMs <= 0 || c.DurationMs > MaxChapterMs:

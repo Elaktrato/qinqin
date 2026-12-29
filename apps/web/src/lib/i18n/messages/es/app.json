@@ -146,7 +146,7 @@
 	"app.setup.modes.customise": "Elegir uno a uno",
 	"app.setup.modes.goal.listening": "Escuchar y hablar",
 	"app.setup.modes.goal.listeningSub": "Tarjetas de oído y en voz alta, ejercicios de tonos y acento tonal, dictado, conversar con la IA",
-	"app.setup.modes.goal.reading": "Leer textos reales",
+	"app.setup.modes.goal.reading": "Lectura y gramática",
 	"app.setup.modes.goal.readingSub": "El lector y las noticias, gramática, frases con hueco, traducción, conjugación",
 	"app.setup.modes.goal.words": "Aprender palabras",
 	"app.setup.modes.goal.wordsSub": "Tus mazos con tarjetas inversas, lecciones en orden, clasificadores",

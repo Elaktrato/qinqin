@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- European Portuguese. app_name comes from identity.json (app/build.gradle resValue). -->
+    <string name="title_activity_main">qinqin</string>
+    <string name="shortcut_change_server">Mudar de servidor</string>
+    <string name="lookup_in_qinqin">Consultar no qinqin</string>
+    <string name="shortcut_study">Estudar</string>
+    <string name="shortcut_look_up">Consultar</string>
+    <string name="shortcut_add_word">Adicionar uma palavra</string>
+    <string name="widget_label">Estudo de hoje</string>
+    <string name="widget_description">Os cartões para rever, os cartões novos que restam hoje e a sua série, com os botões Consultar e Adicionar uma palavra.</string>
+    <string name="widget_due">para rever</string>
+    <string name="widget_new">novos</string>
+    <string name="widget_streak_preview">dias seguidos</string>
+    <string name="widget_open_to_update">Abrir para atualizar</string>
+    <string name="widget_updated">Atualizado %1$s</string>
+    <string name="widget_look_up">Consultar</string>
+    <string name="widget_add_word">Adicionar uma palavra</string>
+    <string name="widget_a11y_counts">%1$s: %2$s, %3$s, %4$s. %5$s. Abre «Estudar».</string>
+    <string name="widget_a11y_stale">%1$s: abrir para atualizar. Abre «Estudar».</string>
+    <plurals name="widget_streak">
+        <item quantity="one">dia seguido</item>
+        <item quantity="many">dias seguidos</item>
+        <item quantity="other">dias seguidos</item>
+    </plurals>
+    <plurals name="widget_a11y_due">
+        <item quantity="one">%d cartão para rever</item>
+        <item quantity="many">%d de cartões para rever</item>
+        <item quantity="other">%d cartões para rever</item>
+    </plurals>
+    <plurals name="widget_a11y_new">
+        <item quantity="one">resta hoje %d cartão novo</item>
+        <item quantity="many">restam hoje %d de cartões novos</item>
+        <item quantity="other">restam hoje %d cartões novos</item>
+    </plurals>
+    <plurals name="widget_a11y_streak">
+        <item quantity="one">Série: %d dia</item>
+        <item quantity="many">Série: %d de dias</item>
+        <item quantity="other">Série: %d dias</item>
+    </plurals>
+</resources>

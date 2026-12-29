@@ -4,3 +4,5 @@ numpy==2.6.0
 tokenizers==0.23.3
 transformers==5.27.1
 huggingface_hub==2.8.0
+pypinyin==0.56.0
+pykakasi==2.3.0

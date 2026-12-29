@@ -124,7 +124,7 @@
 	"app.setup.modes.goal.listening": "Setup step 4: a study goal (check row). Turns on listening/dictation/speaking cards, listening drills, the journal.",
 	"app.setup.modes.goal.listeningSub": "Setup step 4: sub line of the Listen and speak goal. Tone drills are Chinese, pitch accent drills Japanese.",
 	"app.setup.modes.goal.reading": "Setup step 4: a study goal (check row). Turns on the reader, grammar, cloze cards, translation and conjugation.",
-	"app.setup.modes.goal.readingSub": "Setup step 4: sub line of the Read real texts goal.",
+	"app.setup.modes.goal.readingSub": "Setup step 4: sub line of the Reading and grammar goal.",
 	"app.setup.modes.goal.words": "Setup step 4: a study goal (check row). Turns on courses, reverse cards and the measure-word/counter drills.",
 	"app.setup.modes.goal.wordsSub": "Setup step 4: sub line of the Learn words goal. Measure words (Chinese) and counters (Japanese).",
 	"app.setup.modes.goal.writing": "Setup step 4: a study goal (check row). Turns on the writing-system trainer, look-alike characters, the journal.",

@@ -73,6 +73,10 @@
 <section aria-labelledby="ai-budgets-head">
 	<SectionHeading text={t('admin.aiServer.budget.title')} id="ai-budgets-head" />
 	<p class="hint">{t('admin.aiServer.budget.intro')}</p>
+	<details class="how">
+		<summary>{t('admin.aiServer.budget.how')}</summary>
+		<p class="hint">{t('admin.aiServer.budget.details')}</p>
+	</details>
 	{#if error}<p class="error" role="alert">{error}</p>{/if}
 	{#if notice}<p role="status" class="notice">{notice}</p>{/if}
 	{#if answer}

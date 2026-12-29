@@ -42,7 +42,7 @@ stays usable meanwhile.
   again when needed, with the person's own key, so their provider may charge them again. The action is in the audit
   log with the number of clips and bytes.
 - **Remove older copies** (under **Clean up**): before a restore, the server keeps a copy of the person's data (`backups/pre-restore/`).
-  This removes every copy except each person's newest one, which is the one they can download (Settings → Account →
+  This removes every copy except each person's newest one, which is the one they can download (Settings → Profile and sign-in →
   Your data). It is in the audit log with the number of files and bytes.
 
 Nothing on this page deletes a person's own content, except files no entry points to any more (below).
@@ -72,7 +72,7 @@ generous quota among their groups, then the server default.
 An upload that would go over a limit is refused with "This upload doesn't fit your storage quota", and so is a book
 imported from Aozora or Gutenberg. Nothing is ever
 deleted because of a quota, also not when you lower one below what someone already stores. People see their own usage,
-their limits and a notice when they are close to a limit in Settings → Account → Your files. Every quota change is in
+their limits and a notice when they are close to a limit in Settings → Your data → Storage used. Every quota change is in
 the audit log. Pack, dictionary and backup uploads are not limited.
 
 ## For scripts

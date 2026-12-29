@@ -16,8 +16,9 @@ import (
 )
 
 // IDs are the core features, in the order of the navigation, then the switches that are no page of their own: `ai`
-// (every AI-powered part of the app, off for a learner who does not want AI; the client hides them).
-var IDs = []string{"flashcards", "reader", "journal", "grammar", "scripts", "practice", "courses", "stats", "ai"}
+// (every AI-powered part of the app, off for a learner who does not want AI; the client hides them) and `community`
+// (the Community place: friends, groups, challenges, the activity feed; off hides it in the client, 2026-12-29).
+var IDs = []string{"flashcards", "reader", "journal", "grammar", "scripts", "practice", "courses", "stats", "ai", "community"}
 
 // ErrUnknown reports an id that names no feature.
 var ErrUnknown = errors.New("features: unknown feature")

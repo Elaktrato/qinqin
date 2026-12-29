@@ -37,7 +37,11 @@ const languages = {
 	hr: strings('values-hr'),
 	ko: strings('values-ko'),
 	lt: strings('values-lt'),
-	ms: strings('values-ms')
+	ms: strings('values-ms'),
+	fr: strings('values-fr'),
+	it: strings('values-it'),
+	pt: strings('values-pt'),
+	ru: strings('values-ru')
 };
 /** The format arguments of an Android string, in order of appearance. */
 const args = (s: string) => [...s.matchAll(/%(\d+\$)?[sd]/g)].map((m) => m[0]).sort();
@@ -149,7 +153,7 @@ describe('the widget’s strings', () => {
 			expect(args(l.strings.get(k) ?? ''), k).toEqual(args(en.strings.get(k) ?? ''));
 		}
 	});
-	it('German has one and other, Spanish one, many and other, Croatian one, few and other, Lithuanian one, few, many and other, Japanese, Korean, Malay and Chinese other only, each with the count', () => {
+	it('German has one and other, Spanish one, many and other, Croatian one, few and other, Lithuanian and Russian one, few, many and other, French, Italian and Portuguese one, many and other, Japanese, Korean, Malay and Chinese other only, each with the count', () => {
 		for (const k of widgetPlurals) {
 			expect([...(languages.de.plurals.get(k)?.keys() ?? [])], k).toEqual(['one', 'other']);
 			expect([...(languages.es.plurals.get(k)?.keys() ?? [])], k).toEqual(['one', 'many', 'other']);
@@ -158,6 +162,9 @@ describe('the widget’s strings', () => {
 			expect([...(languages.ko.plurals.get(k)?.keys() ?? [])], k).toEqual(['other']);
 			expect([...(languages.lt.plurals.get(k)?.keys() ?? [])], k).toEqual(['one', 'few', 'many', 'other']);
 			expect([...(languages.ms.plurals.get(k)?.keys() ?? [])], k).toEqual(['other']);
+			for (const l of [languages.fr, languages.it, languages.pt])
+				expect([...(l.plurals.get(k)?.keys() ?? [])], k).toEqual(['one', 'many', 'other']);
+			expect([...(languages.ru.plurals.get(k)?.keys() ?? [])], k).toEqual(['one', 'few', 'many', 'other']);
 			expect([...(languages['zh-Hans'].plurals.get(k)?.keys() ?? [])], k).toEqual(['other']);
 			expect([...(languages['zh-Hant'].plurals.get(k)?.keys() ?? [])], k).toEqual(['other']);
 			const counted = [...(en.plurals.get(k)?.values() ?? [])].some((v) => v.includes('%d'));
@@ -169,6 +176,10 @@ describe('the widget’s strings', () => {
 				languages.ko,
 				languages.lt,
 				languages.ms,
+				languages.fr,
+				languages.it,
+				languages.pt,
+				languages.ru,
 				languages['zh-Hans'],
 				languages['zh-Hant']
 			])

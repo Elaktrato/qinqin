@@ -42,8 +42,8 @@ describe('Settings > Study > Romanisation (#284)', () => {
 	it('Japanese: the section names romaji and says furigana stay (owner, 2026-12-08)', () => {
 		open('ja');
 		expect(screen.getByRole('heading', { name: 'Romaji' })).toBeTruthy();
-		expect(screen.getByText(/^Hide romaji \(Latin letters/)).toBeTruthy();
-		expect(screen.getByText(/does not hide furigana/)).toBeTruthy();
+		expect(screen.getByText(/^Hides romaji \(such as suki/)).toBeTruthy();
+		expect(screen.getByText(/Furigana \(kana over kanji\) stay/)).toBeTruthy();
 	});
 
 	it('Chinese: the section keeps the general title', () => {
