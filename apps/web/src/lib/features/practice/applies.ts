@@ -22,7 +22,19 @@ export const SOUND_PAIR_LANGUAGES: readonly string[] = ['de', 'es', 'ja', 'ko', 
 /** The languages with similar-word data (similarWords/data.ts, SIMILAR_WORD_FILES; a test checks the two lists match). */
 export const SIMILAR_WORD_LANGUAGES: readonly string[] = ['de', 'en', 'es', 'ja', 'ko', 'lt', 'ms', 'pt', 'ru', 'zh'];
 /** The primary languages with a bundled collocation pack (server/tools/collocationpacks). */
-export const COLLOCATION_LANGUAGES: readonly string[] = ['de', 'en', 'es', 'fr', 'it', 'ja', 'ko', 'lt', 'pt', 'ru', 'zh'];
+export const COLLOCATION_LANGUAGES: readonly string[] = [
+	'de',
+	'en',
+	'es',
+	'fr',
+	'it',
+	'ja',
+	'ko',
+	'lt',
+	'pt',
+	'ru',
+	'zh'
+];
 
 /** The sample drill's id: the test harness, offered only behind the developer flag (drills.ts). */
 export const SAMPLE_DRILL = 'sample';
