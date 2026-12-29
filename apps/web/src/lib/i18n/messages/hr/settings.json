@@ -645,6 +645,7 @@
 	"settings.placement.know": "Znam",
 	"settings.placement.noneKnown": "Tek počinješ: još nijedna razina nije savladana.",
 	"settings.placement.nothing": "Ništa",
+	"settings.placement.nothingMarked": "Ništa se ne označava kao poznato: počinješ od početka.",
 	"settings.placement.progress": "Pitanje {n}",
 	"settings.placement.promptChar": "Znaš li ovaj znak?",
 	"settings.placement.promptWord": "Znaš li ovu riječ?",
