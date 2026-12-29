@@ -153,6 +153,7 @@
 	"reader.groupHighlights.none": "Empty state of the group highlights.",
 	"reader.groupHighlights.show": "Checkbox, off by default: the reader's own highlights on this shared book become visible to the group.",
 	"reader.groupHighlights.title": "Heading in the reader's Highlights tab (#322): highlights others in the group show on this book.",
+	"reader.highlights.caption": "The visible word in front of the four colour circles in the reader's selection popup (a verb: pick a colour to highlight the selected text). Keep it to one short word.",
 	"reader.highlights.name": "Lower case: used inside other messages (\"Delete highlight 猫…\").",
 	"reader.highlights.noteFollows": "Screen-reader text between the highlight's colour and its note; starts with a comma.",
 	"reader.import.characters": "The length of a text in characters (Han, kana, punctuation).",

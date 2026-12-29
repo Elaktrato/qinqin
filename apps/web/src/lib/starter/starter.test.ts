@@ -172,6 +172,19 @@ describe('starterFront', () => {
 			annotationLang: 'zh-Latn-pinyin'
 		});
 	});
+	it('Chinese shows the characters on the answer only while the front is pinyin alone', () => {
+		const zh = { language: 'zh', written: '茶', readings: [{ type: 'pinyin', value: 'chá' }] };
+		const plain = { usuallyKana: false };
+		expect([1, 2, 3, 4].map((s) => starterFront('zh', s, plain, zh)?.writtenOnAnswer)).toEqual([
+			true,
+			undefined,
+			undefined,
+			undefined
+		]);
+		// Japanese keeps its own order (kana before kanji): no characters on the answer before stage 5.
+		const ja = { language: 'ja', written: '林檎', readings: [{ type: 'kana', value: 'りんご' }] };
+		expect(starterFront('ja', 1, plain, ja)?.writtenOnAnswer).toBeUndefined();
+	});
 });
 
 describe('Russian Starter fronts (#724)', () => {
