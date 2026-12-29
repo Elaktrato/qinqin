@@ -1,0 +1,2398 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 16,
+			"label": "単純未来：活用",
+			"lesson": {
+				"id": "a2-future",
+				"level": "a2",
+				"title": "単純未来（futuro semplice）：規則変化と不規則変化",
+				"summary": "単純未来はこれから起こることを表します（domani partirò、l'anno prossimo andremo in Sicilia）。規則動詞は不定詞の語末の -e を取り、-ò, -ai, -à, -emo, -ete, -anno を付けます（-are の a は e に変わります）。よく使う動詞は語幹が縮まります：andrò、sarò、avrò、verrò。",
+				"pattern": [
+					"parlare: parlerò, parlerai, parlerà, parleremo, parlerete, parleranno",
+					"prendere: prenderò; dormire: dormirò; pagare: pagherò; cominciare: comincerò",
+					"不規則：sarò, avrò, andrò, potrò, dovrò, vedrò, saprò · verrò, vorrò, berrò, rimarrò, terrò"
+				],
+				"body": [
+					"未来形は不定詞をもとに作ります。語末の -e を取り、すべての動詞に共通の語尾 -ò, -ai, -à, -emo, -ete, -anno を付けます。prendere なら prenderò, prenderai, prenderà, prenderemo, prenderete, prenderanno、dormire なら dormirò, dormirai, dormirà となります。-are 動詞では不定詞の a が e に変わります。parlare は parlerò であって parlarò ではなく、規則的な -are 動詞はすべて同じです（lavorerò、comprerò、arriverò）。io と lui/lei の形は最後の母音に強勢があり、書くときは必ずアクセント記号（grave）を付けます：parlerò、parlerà。語幹の音を保つための綴りの規則が二つあります。-care と -gare で終わる動詞は h を加え（cercherò、pagherò、giocherò）、-ciare と -giare で終わる動詞は不要になった i を落とします（comincerò、mangerò、viaggerò）。短い動詞 fare、dare、stare は a を残します：farò、darò、starò。",
+					"日常的な動詞の多くは語幹が縮まりますが、語尾は変わりません。一つ目のグループでは r の前の母音が落ちるだけです。andare は andrò、avere は avrò、dovere は dovrò、potere は potrò、sapere は saprò、vedere は vedrò、vivere は vivrò、cadere は cadrò になります。二つ目のグループでは r が二重になります。venire は verrò、volere は vorrò、bere は berrò、tenere は terrò、rimanere は rimarrò です。essere は独自の語幹をもちます：sarò, sarai, sarà, saremo, sarete, saranno。io の形を覚えれば、その時制全体がわかります：verrò, verrai, verrà, verremo, verrete, verranno。",
+					"未来形は、これから起こること、まだ先の予定、予測、約束に使います：Domani pioverà; L'anno prossimo andremo in Sicilia。quando や appena が未来のことを指すとき、イタリア語では普通、文の前半にも後半にも未来形を使います：Quando arriverò a Roma, ti chiamerò（ローマに着いたら電話するね）。日本語の「着いたら」には未来の印がないので、前半を現在形にしてしまいがちですが、イタリア語では前半も未来形が基本です。くだけた会話では両方とも現在形にした言い方（quando arrivo, ti chiamo）も聞かれ、これも正しい言い方です。次の課では、イタリア人が未来のことに現在形を好む場面と、未来形で推量を表す使い方を扱います。",
+					"日本語には未来を表す特別な語形がなく、「明日出発します」のように現在と同じ形で未来を言いますが、イタリア語の未来形では語尾そのものが未来を表します。なお、andare a + 不定詞は「〜しに行く」という意味で、予定を表すものではありません。Vado a mangiare は「食べに行く」です。よくある間違いは、-erò の代わりに -arò を使うこと（parlarò）、縮んだ語幹の代わりに規則的な語幹を使うこと（andarò、vederò、venirò）、アクセント記号を書き忘れること（parlero）です。quando arrivo, ti chiamerò のように前半だけを現在形にする混ぜ方は会話ではよくあり、許容されていますが、改まった言い方では両方を未来形にします。また、parleremo（私たちは話すだろう）は m が一つで、m が二つの parleremmo は条件法（私たちなら話すのだが）です。"
+				],
+				"examples": [
+					{
+						"id": "a2-future-1",
+						"text": "Domani mattina partirò presto per Milano.",
+						"reading": "/doˈmani matˈtina partiˈrɔ ˈprɛsto per miˈlano/",
+						"translation": "明日の朝、早くミラノへ出発します。",
+						"focus": "partirò",
+						"distractors": [
+							"partirè",
+							"partirrò",
+							"partarò"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-2",
+						"text": "L'anno prossimo parleremo meglio l'italiano.",
+						"translation": "来年、私たちはもっと上手にイタリア語を話すでしょう。",
+						"focus": "parleremo",
+						"distractors": [
+							"parlaremo",
+							"parliremo",
+							"parlerammo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-3",
+						"text": "La prossima volta ti pagherò io il caffè.",
+						"translation": "次は僕が君にコーヒーをおごるよ。",
+						"focus": "pagherò",
+						"distractors": [
+							"pagerò",
+							"pagarò",
+							"pagherrò"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-4",
+						"text": "Stasera saremo a casa dopo le otto.",
+						"translation": "今夜、私たちは8時過ぎには家にいます。",
+						"focus": "saremo",
+						"distractors": [
+							"esseremo",
+							"sarremo",
+							"saramo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-5",
+						"text": "Quando andrai in Italia, vedrai tanti posti bellissimi.",
+						"translation": "イタリアに行ったら、すばらしい場所をたくさん見ることになるよ。",
+						"focus": "andrai",
+						"distractors": [
+							"andarai",
+							"anderai",
+							"andrari"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-6",
+						"text": "I miei genitori verranno a trovarci a Natale.",
+						"translation": "クリスマスに両親が私たちに会いに来ます。",
+						"focus": "verranno",
+						"distractors": [
+							"veniranno",
+							"venirano",
+							"verrano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-7",
+						"text": "Non so ancora se potrò venire alla tua festa.",
+						"translation": "君のパーティーに行けるかどうか、まだわかりません。",
+						"focus": "potrò",
+						"distractors": [
+							"poterò",
+							"potrerò",
+							"puoterò"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-8",
+						"text": "Comincerete il corso a settembre?",
+						"translation": "君たちは9月に講座を始めるの？",
+						"focus": "Comincerete",
+						"distractors": [
+							"Cominciarete",
+							"Comincierete",
+							"Comincerette"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "予定と推量の未来形",
+			"lesson": {
+				"id": "a2-future-uses",
+				"level": "a2",
+				"title": "予定と推量を表す未来形、近い未来を表す現在形",
+				"summary": "イタリア語では近い未来をよく現在形で表します（domani vado al mare）。未来形はもっと先の予定、予測、約束、そして現在についての推量に使います：sarà vero?（本当だろうか）、saranno le dieci（10時ごろだろう）。",
+				"pattern": [
+					"近くて確定した予定：現在形 + 時の語（stasera esco, domani lavoro, il treno parte alle otto）",
+					"先の予定・予測・約束：未来形（un giorno vivrò al mare, domani pioverà）",
+					"今についての推量：未来形（sarà a casa, avrà trent'anni, che ore saranno?）"
+				],
+				"body": [
+					"話し言葉では、時を表す語や状況から明らかであれば、近い未来は現在形で言うのが普通です：Stasera esco con Marco; Domani lavoro fino alle sei; Il treno parte alle otto e mezza; Sabato andiamo al mare? これは日本語の「今夜マルコと出かけます」「明日は6時まで仕事です」とよく似ているので、日本語の感覚に頼ってかまいません。ここで未来形を使っても間違いではありませんが、自分の予定について話すにしては、よそよそしく改まった響きになります。",
+					"未来形が自然なのは、もっと先の、あるいはまだ不確かな予定（Un giorno comprerò una casa al mare; Dopo la laurea lavorerò all'estero）、予測や予報（Domani pioverà al nord; Vedrai che andrà tutto bene）、約束や決意（Te lo prometto: non lo farò più）、そして前の課で見たように quando や appena の後です。アナウンス、改まった文体の時刻表、天気予報でもよく使われます。",
+					"未来形は現在についての推量も表し、この用法は日常会話でとてもよく使われます。日本語の「〜だろう」「〜でしょう」に当たります。Dov'è Luca? — Sarà ancora in ufficio（たぶんまだ会社にいるでしょう）。Che ore sono? — Saranno le dieci（10時ごろでしょう）。Quanti anni ha? — Avrà trent'anni（30歳くらいでしょう）。疑問文では「〜だろうか」の意味になります：Sarà vero?（本当だろうか）、Chi sarà a quest'ora?（こんな時間に誰だろう）。ma（しかし）の前で、相手の言い分をいったん認める言い方にもなります：Sarà anche simpatico, ma non mi fido（感じのいい人なのかもしれないけど、私は信用しない）。日本語では「だろう」「かもしれない」などの言葉を加えますが、イタリア語では動詞の語尾だけで足ります。",
+					"andare a + 不定詞を予定の意味で使わないようにしましょう（英語の be going to を知っている人は特に注意）。Vado a studiare medicina は「（どこかへ）医学を勉強しに行く」という意味です。予定なら Studierò medicina または Ho intenzione di studiare medicina と言います。学習者は推量の未来形をあまり使わず、Forse è a casa と言いがちです。これも正しい文ですが、Sarà a casa のほうがイタリア語らしい言い方です。Sarà a casa と聞いたら、「（その時には）家にいるだろう」なのか「今たぶん家にいる」なのかは文脈で判断します。"
+				],
+				"examples": [
+					{
+						"id": "a2-future-uses-1",
+						"text": "Stasera esco con i colleghi.",
+						"translation": "今夜は同僚たちと出かけます。",
+						"focus": "esco",
+						"distractors": [
+							"escio",
+							"usco",
+							"uscirrò"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-uses-2",
+						"text": "Domani lavoro fino alle sei.",
+						"translation": "明日は6時まで仕事です。",
+						"focus": "lavoro",
+						"distractors": [
+							"lavorò",
+							"lavorai",
+							"lavorato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-uses-3",
+						"text": "Un giorno vivrò in una casa vicino al mare.",
+						"translation": "いつか海の近くの家に住むつもりです。",
+						"focus": "vivrò",
+						"distractors": [
+							"viverò",
+							"vivarò",
+							"vivrrò"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-uses-4",
+						"text": "Non preoccuparti: vedrai che andrà tutto bene.",
+						"translation": "心配しないで。見ていてごらん、全部うまくいくから。",
+						"focus": "andrà",
+						"distractors": [
+							"anderà",
+							"andarà",
+							"vadrà"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-uses-5",
+						"text": "Dov'è Luca? Sarà ancora in ufficio.",
+						"translation": "ルカはどこ？　たぶんまだ会社にいるんでしょう。",
+						"focus": "Sarà",
+						"distractors": [
+							"Esserà",
+							"Sarrà",
+							"Serà"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-uses-6",
+						"text": "Che ore sono? Saranno le dieci.",
+						"reading": "/ke ˈore ˈsono saˈranno le ˈdjɛt͡ʃi/",
+						"translation": "何時ですか？　10時ごろでしょう。",
+						"focus": "Saranno",
+						"distractors": [
+							"Sarano",
+							"Esseranno",
+							"Sarranno"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-uses-7",
+						"text": "Non lo conosco bene, ma avrà più o meno trent'anni.",
+						"translation": "彼のことはよく知らないけど、だいたい30歳くらいだろう。",
+						"focus": "avrà",
+						"distractors": [
+							"averà",
+							"avrrà",
+							"averrà"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-uses-8",
+						"text": "Te lo prometto: non lo farò più.",
+						"translation": "約束する。もう二度としないよ。",
+						"focus": "farò",
+						"distractors": [
+							"farrò",
+							"facerò",
+							"fairò"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "条件法：依頼・願望・助言",
+			"lesson": {
+				"id": "a2-conditional",
+				"level": "a2",
+				"title": "条件法現在：丁寧な依頼、願望、助言",
+				"summary": "条件法現在は言い方をやわらげます。丁寧な依頼（vorrei un caffè, potrebbe aiutarmi?）、願望（mi piacerebbe vedere Napoli）、助言（dovresti dormire di più）に使います。未来形と同じ語幹に -ei, -esti, -ebbe, -emmo, -este, -ebbero を付けます。",
+				"pattern": [
+					"parlare: parlerei, parleresti, parlerebbe, parleremmo, parlereste, parlerebbero",
+					"未来形と同じ語幹：sarei, avrei, farei, andrei, potrei, dovrei, vorrei, verrei",
+					"vorrei + 名詞・不定詞 · potresti/potrebbe + 不定詞? · dovresti + 不定詞"
+				],
+				"body": [
+					"条件法は未来形とまったく同じ語幹を使い、独自の語尾 -ei, -esti, -ebbe, -emmo, -este, -ebbero を付けて作ります。parlare は parlerei, parleresti, parlerebbe, parleremmo, parlereste, parlerebbero、prendere は prenderei、dormire は dormirei です。未来形で不規則なものは、ここでも同じように不規則です：andrò と andrei、sarò と sarei、verrò と verrei、vorrò と vorrei、potrò と potrei。綴りの規則も同じです：pagherei、cercherei、comincerei、mangerei。noi の形に注意しましょう。parleremmo（私たちなら話すのだが）ははっきり聞こえる長い mm をもち、m が一つの parleremo は未来形（私たちは話すだろう）です。",
+					"日常生活での第一の役割は丁寧さです。Vorrei un caffè, per favore は、注文したり何かを頼んだりするときの標準的な言い方で、日本語の「〜をお願いします」「〜が欲しいのですが」に当たります。voglio は家族以外の相手には要求がましく響きます。依頼は potresti（tu）や potrebbe（Lei）を使うとやわらかくなります：Potresti chiudere la finestra? Scusi, potrebbe ripetere? Mi daresti una mano? Avrei bisogno di un'informazione。願望は vorrei または mi piacerebbe に不定詞を続け、前置詞は入れません：Vorrei imparare il giapponese; Mi piacerebbe vivere a Firenze。助言には dovresti などの形や al posto tuo（私が君の立場なら）を使います：Dovresti dormire di più; Al posto tuo non lo farei; Sarebbe meglio partire presto。",
+					"条件法は、ニュースで未確認の情報を伝えるときにも使われます（secondo i giornali, il ministro sarebbe malato：新聞によれば大臣は病気だという）。日本語の「〜とのことだ」「〜らしい」に近い用法です。また se（もし）を使う文にも現れますが、そこでは接続法が必要になるので B1 で学びます。今のところは主節で使い、依頼や願望や助言を丁寧に響かせましょう。日本語で「〜ていただけますか」「〜したほうがいいですよ」と言う場面です。",
+					"日本語の「〜たい」が語尾で願望を表すように、イタリア語の条件法も補助的な語を使わず、語尾だけで働きます（vorrei、potrebbe）。ただし、過去の習慣は条件法では表しません。「子供のころ毎日外で遊んだものだ」は半過去を使い、giocavo であって giocherei ではありません。過去に「できなかった」ことも条件法ではなく、「昨日は来られなかった」は Ieri non sono potuto venire です（英語の would や could を知っている人は、この二つに引きずられやすいので注意）。mi piacerebbe や vorrei の後に di を加えてはいけません。また、書くときに -emo と -emmo を混同しやすいので気をつけましょう。"
+				],
+				"examples": [
+					{
+						"id": "a2-conditional-1",
+						"text": "Vorrei un cappuccino e un cornetto, per favore.",
+						"reading": "/vorˈrɛi uŋ kapputˈt͡ʃino e uŋ korˈnetto per faˈvore/",
+						"translation": "カプチーノとコルネットをお願いします。",
+						"focus": "Vorrei",
+						"distractors": [
+							"Volerei",
+							"Vorrebbi",
+							"Vorei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-2",
+						"text": "Scusi, potrebbe ripetere più lentamente?",
+						"translation": "すみません、もう少しゆっくり繰り返していただけますか？",
+						"focus": "potrebbe",
+						"distractors": [
+							"poterebbe",
+							"potrebbi",
+							"potrebe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-3",
+						"text": "Mi piacerebbe vivere qualche anno a Firenze.",
+						"translation": "フィレンツェに何年か住んでみたいです。",
+						"focus": "piacerebbe",
+						"distractors": [
+							"piacerei",
+							"piacerebbi",
+							"piacrebbe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-4",
+						"text": "Sei stanco: dovresti dormire di più.",
+						"translation": "疲れているね。もっと寝たほうがいいよ。",
+						"focus": "dovresti",
+						"distractors": [
+							"doveresti",
+							"dovressi",
+							"dovrebbi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-5",
+						"text": "Potresti chiudere la finestra? Fa freddo.",
+						"translation": "窓を閉めてくれる？　寒いよ。",
+						"focus": "Potresti",
+						"distractors": [
+							"Poteresti",
+							"Potrestu",
+							"Potressi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-6",
+						"text": "Al posto tuo, non lo farei.",
+						"translation": "僕が君なら、そうはしないな。",
+						"focus": "farei",
+						"distractors": [
+							"facerei",
+							"farrei",
+							"farebbi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-7",
+						"text": "Noi verremmo volentieri, ma abbiamo già un impegno.",
+						"translation": "ぜひ行きたいところなんですが、私たちはもう予定が入っているんです。",
+						"focus": "verremmo",
+						"distractors": [
+							"veniremmo",
+							"verremo",
+							"verebbemo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-8",
+						"text": "Da bambino giocavo sempre in cortile.",
+						"translation": "子供のころ、いつも中庭で遊んでいました。",
+						"focus": "giocavo",
+						"distractors": [
+							"giocherei",
+							"giocerei",
+							"giocarei"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "命令法：tu, noi, voi",
+			"lesson": {
+				"id": "a2-imperative-tu-voi",
+				"level": "a2",
+				"title": "命令法：tu、noi、voi（parla, prendi, finite; non parlare）",
+				"summary": "命令法は命令、指示、助言を表します。tu に対しては、-are 動詞は -a（parla!）、それ以外は -i（prendi!, dormi!, finisci!）で終わり、noi と voi は現在形と同じです（andiamo!, finite!）。tu の否定は non + 不定詞です：non parlare!",
+				"pattern": [
+					"tu: parla, prendi, dormi, finisci · noi: parliamo, prendiamo · voi: parlate, prendete, finite",
+					"不規則な tu：va'/vai, fa'/fai, da'/dai, sta'/stai, di' · essere: sii, siate · avere: abbi, abbiate",
+					"否定：tu は non + 不定詞（non parlare!）· noi, voi は non + 命令形（non parlate!）"
+				],
+				"body": [
+					"tu に対しては、-are 動詞は -a で終わります：parla、guarda、aspetta、mangia。-ere 動詞と -ire 動詞は -i で終わります：prendi、scrivi、dormi、senti、apri。-isc- 型の動詞は -isc- を残します：finisci、pulisci、capisci。現在形で不規則な動詞は、その語幹を使います：vieni、esci、tieni、bevi、scegli。noi と voi の形は現在形と同じです（ただし essere、avere、sapere は siate、abbiate、sappiate）：parliamo!、andiamo!、parlate!、prendete!、finite!、venite! noi の形は「〜しよう」という意味です：Andiamo!（行こう！）、Mangiamo fuori stasera（今夜は外で食べよう）。",
+					"よく使う五つの動詞には、アポストロフィ付きで書く短い tu の形があります：andare は va'、fare は fa'、dare は da'、stare は sta'、dire は di'。最初の四つについては vai、fai、dai、stai も同じくらいよく見聞きし、どちらも正しい形ですが、dire には di' しかありません。essere と avere には独自の形があります：sii, siate（Sii gentile!, Siate puntuali!）と abbi, abbiate（Abbi pazienza!, Abbiate fiducia!）。Dai だけで、日常的な「さあ！」「ほら！」の意味にもなります。",
+					"tu に対する否定の命令は non + 不定詞です：Non parlare!、Non toccare!、Non correre! Non parla! は命令ではなく、「彼（彼女）は話さない」という平叙文です。noi と voi では、単に non を前に置きます：Non parliamo di lavoro; Non correte nel corridoio! 日本語の命令形「話せ」「走るな」はきつく響きますが、イタリア語の tu の命令法は日本語の「〜して」「〜しないで」くらいの感じで、友人や家族の間では失礼ではありません。さらにやわらげるには pure（Entra pure!：どうぞ入って！）、dai、un po'（Senti un po'...：ちょっと聞いて…）を使います。",
+					"学習者は tu の命令形を現在形から取ったり（parli!）、次の課で学ぶ Lei の形を使ったり（prenda!）しがちです。tu には parla、prendi という入れ替わりを意識しましょう。いちばん多い間違いは「話さないで」を non parla と言うことで、tu に対しては必ず non parlare です。-ere 動詞と -ire 動詞で lui/lei の形を使ってしまう間違い（prendi!、vieni! の代わりに prende!、viene!）や、sii と abbi の形を忘れることもよくあります。また、アポストロフィ付きの va' と fa' は命令法で、アポストロフィのない va と fa は現在形です（「彼は行く」「彼はする」。fa は「〜前」の意味にもなります）。"
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-tu-voi-1",
+						"text": "Marco, parla più piano: il bambino dorme!",
+						"translation": "マルコ、もっと小さな声で話して。赤ちゃんが寝ているんだから！",
+						"focus": "parla",
+						"distractors": [
+							"parle",
+							"parlare",
+							"parlà"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-voi-2",
+						"text": "Giulia, prendi l'ombrello: sta per piovere.",
+						"translation": "ジュリア、傘を持っていきなさい。雨が降りそうだよ。",
+						"focus": "prendi",
+						"distractors": [
+							"prende",
+							"prendere",
+							"prendà"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-voi-3",
+						"text": "Ragazzi, finite i compiti prima di uscire!",
+						"translation": "みんな、出かける前に宿題を終わらせなさい！",
+						"focus": "finite",
+						"distractors": [
+							"finiscete",
+							"finisceti",
+							"finita"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-voi-4",
+						"text": "Dai, andiamo a mangiare una pizza!",
+						"translation": "さあ、ピザを食べに行こう！",
+						"focus": "andiamo",
+						"distractors": [
+							"andamo",
+							"vadiamo",
+							"andiammo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-voi-5",
+						"text": "Luca, non parlare con la bocca piena!",
+						"translation": "ルカ、口に物を入れたまましゃべらないの！",
+						"focus": "parlare",
+						"distractors": [
+							"parla",
+							"parlate",
+							"parlando"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-voi-6",
+						"text": "Ragazzi, non correte nel corridoio!",
+						"translation": "みんな、廊下を走らないで！",
+						"focus": "correte",
+						"distractors": [
+							"corrite",
+							"corrette",
+							"corra"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-voi-7",
+						"text": "Sii gentile con tua sorella!",
+						"translation": "妹にやさしくしなさい！",
+						"focus": "Sii",
+						"distractors": [
+							"Essi",
+							"Siate",
+							"Essere"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-voi-8",
+						"text": "Vai sempre dritto e poi gira a destra.",
+						"translation": "ずっとまっすぐ行って、それから右に曲がって。",
+						"focus": "gira",
+						"distractors": [
+							"girate",
+							"gire",
+							"girare"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Lei に対する命令法",
+			"lesson": {
+				"id": "a2-imperative-lei",
+				"level": "a2",
+				"title": "Lei に対する命令法：scusi, prenda, venga",
+				"summary": "Lei で話す相手に丁寧に指示するときは、接続法現在の形を使います。-are 動詞は -i（scusi, guardi）、-ere 動詞と -ire 動詞は -a（prenda, senta）で終わります。不規則動詞は現在形の io の形をもとに作ります：vengo から venga、faccio から faccia。",
+				"pattern": [
+					"-are: scusi, parli, guardi, aspetti · -ere/-ire: prenda, scriva, senta, finisca",
+					"io の形から：vengo > venga, faccio > faccia, dico > dica, esco > esca, vado > vada",
+					"sia, abbia, dia, stia, sappia · 代名詞は前：si accomodi, mi dica · 否定：non + 命令形"
+				],
+				"body": [
+					"見知らぬ人、客、年上の人、あまり親しくない同僚など、Lei で話す相手に対しては、命令法に接続法現在（congiuntivo。本格的には B1 で学びます）の形を使います。日本語で「〜して」と「〜してください」を使い分けるように、イタリア語でも相手との距離によって動詞の形そのものが変わります。tu の形と比べると母音が入れ替わります。-are 動詞は -i で終わり（parli、scusi、guardi、aspetti）、-ere 動詞と -ire 動詞は -a で終わります（prenda、scriva、senta、apra、finisca）。否定は non を加えるだけです：non si preoccupi、non tocchi、non parli。-care と -gare で終わる動詞は h を加えます：cerchi、paghi。",
+					"不規則動詞は、現在形の io の形から始めれば簡単です。語末の -o を取って -a を付けます。vengo は venga、faccio は faccia、dico は dica、esco は esca、vado は vada、bevo は beva、tengo は tenga、rimango は rimanga、scelgo は scelga になります。次の五つの動詞は個別に覚える必要があります：essere は sia、avere は abbia、dare は dia、stare は stia、sapere は sappia。Lei に対しては、代名詞は動詞の前に置きます：Si accomodi、Mi dica、Lo prenda pure、Non si preoccupi。",
+					"これらの形の多くは、日常生活の決まり文句になっています。Scusi!（すみません）、Senta!（人の注意を引くときの「すみません」）、Prego, si accomodi（どうぞおかけください）、Mi dica（窓口や店で「ご用件をどうぞ」）、Guardi, ...（説明の前の「あのですね、…」）、Venga pure（どうぞお入りください）、Abbia pazienza（少々お待ちください、ご辛抱ください）。複数の相手に対しては、現代イタリア語では丁寧な場面でも voi を使います：Accomodatevi! Loro の形（si accomodino）は非常に改まった接客の場でだけ残っていて、聞いてわかれば十分で、自分で使う必要はありません。",
+					"学習者は一つの文の中で tu の形と Lei の形を混ぜたり、見知らぬ人に scusa と言ったりしがちです。知らない人には scusi と言いましょう。母音の入れ替わりは逆のように感じられるため、客に prendi や parla と言ってしまうのはよくある間違いです。ときどき耳にする venghi や dichi は地方的な形で標準語ではありません。venga、dica と言いましょう。Prenda Lei のように代名詞を添えるのは強調や対比のときだけで、普通は動詞だけで言います。代名詞を動詞の後ろに付けるのも間違いです（dicami）。Lei に対しては、代名詞は必ず前に置きます。"
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-lei-1",
+						"text": "Scusi, sa dov'è la stazione?",
+						"translation": "すみません、駅がどこかご存じですか？",
+						"focus": "Scusi",
+						"distractors": [
+							"Scusa",
+							"Scuse",
+							"Scusate"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-lei-2",
+						"text": "Signora, prenda la seconda a sinistra e poi vada sempre dritto.",
+						"translation": "奥さま、2本目の道を左に曲がって、それからまっすぐ行ってください。",
+						"focus": "prenda",
+						"distractors": [
+							"prendi",
+							"prendete",
+							"prendà"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-lei-3",
+						"text": "Prego, si accomodi: il dottore arriva subito.",
+						"translation": "どうぞおかけください。先生はすぐに参ります。",
+						"focus": "accomodi",
+						"distractors": [
+							"accomoda",
+							"accomodo",
+							"accomodate"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-lei-4",
+						"text": "Buongiorno, mi dica: che cosa desidera?",
+						"translation": "いらっしゃいませ、ご用件をどうぞ。何になさいますか？",
+						"focus": "dica",
+						"distractors": [
+							"dici",
+							"dire",
+							"dichi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-lei-5",
+						"text": "Signor Rossi, venga pure avanti!",
+						"translation": "ロッシさん、どうぞこちらへお進みください！",
+						"focus": "venga",
+						"distractors": [
+							"venghi",
+							"vena",
+							"venisca"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-lei-6",
+						"text": "Non si preoccupi, è tutto a posto.",
+						"translation": "ご心配なく、すべて大丈夫です。",
+						"focus": "preoccupi",
+						"distractors": [
+							"preoccupo",
+							"preoccupare",
+							"preoccupe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-lei-7",
+						"text": "Signora, abbia pazienza ancora un momento.",
+						"translation": "奥さま、もう少しだけお待ちください。",
+						"focus": "abbia",
+						"distractors": [
+							"abbie",
+							"avi",
+							"abbiasse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-lei-8",
+						"text": "Signore, faccia attenzione: il pavimento è bagnato.",
+						"translation": "すみません、お気をつけください。床が濡れています。",
+						"focus": "faccia",
+						"distractors": [
+							"faci",
+							"facca",
+							"facia"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "命令法と代名詞",
+			"lesson": {
+				"id": "a2-imperative-pronouns",
+				"level": "a2",
+				"title": "命令法と代名詞：dimmi, fammi, dallo; non dirlo / non lo dire",
+				"summary": "tu、noi、voi の命令法では、代名詞は動詞の末尾に付けます：guardalo, prendetene, andiamoci。va', fa', da', sta', di' の後では子音が重なります：dimmi, fammi, dallo（ただし dagli）。Lei に対しては前に置きます：me lo dia, si sieda。",
+				"pattern": [
+					"tu, noi, voi：動詞 + 代名詞を一語に：scrivimi, mangiatelo, parliamone",
+					"va', fa', da', sta', di' + 代名詞で子音が重なる：vacci, fammi, dallo, dimmi（ただし dagli）",
+					"tu の否定：non dirlo または non lo dire · Lei：代名詞は前：mi dica, lo prenda"
+				],
+				"body": [
+					"tu、noi、voi の肯定命令では、非強勢代名詞（mi, ti, lo, la, ci, vi, li, le, gli, ne、および結合形の me lo, te la, glielo...）を動詞の末尾に付け、一語として書きます：Aspettami!（待って！）、Chiamala stasera、Prendine due、Diteglielo、Mettiamoci qui。強勢の位置は変わらないので、語が後ろに伸びていくだけです：aspetta、aspettami。racconta、raccontamelo。",
+					"tu の短い五つの形 va'、fa'、da'、sta'、di' は、アポストロフィがなくなり、代名詞の最初の子音を二重にします。di' + mi で dimmi（言って）、fa' + mi で fammi（〜させて）、da' + lo で dallo（それをあげて）、da' + me + lo で dammelo、va' + ci で vacci（そこへ行って）、sta' + mi で stammi bene（元気でね）となります。唯一の例外は gli で、決して二重になりません：digli、dagli、fagli。これらの動詞では vai、fai、dai ではなく短い形を使います。dammi が正しく、daimi とは決して言いません。",
+					"tu の否定命令（non + 不定詞）では、代名詞を不定詞に付けるか（不定詞は語末の -e を落とします）、不定詞の前に置くかのどちらかで、どちらも標準的です：Non dirlo! と Non lo dire!、Non preoccuparti と Non ti preoccupare。noi と voi でも同じ選択ができます：Non ditelo と Non lo dite。Lei に対しては、肯定でも代名詞はいつも動詞の前です：Me lo dia、Si sieda、Mi scusi、Non lo tocchi。",
+					"現在形と同じように代名詞を前に置くと、命令ではなく疑問になります。Mi dici la verità? は「本当のことを言ってくれる？」という質問で、命令は Dimmi la verità です。綴りでいちばん多い間違いは子音を一つしか書かないこと（dimi、fami、dalo）で、二重子音は長く発音されるので、耳で聞いても間違いとわかります。日本語の促音「っ」のように子音をためて発音すると近くなります（ただしカタカナは目安にすぎません）。「それを私にあげて」を語順どおりに並べた da lo a me も誤りで、dallo a me と言います。Lei に対する dicami や siedasi は誤り、または非常に古風な形です。mi dica、si sieda と言いましょう。"
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-pronouns-1",
+						"text": "Dimmi la verità, per favore.",
+						"translation": "本当のことを言って、お願い。",
+						"focus": "Dimmi",
+						"distractors": [
+							"Dimi",
+							"Dicimi",
+							"Dirmi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-2",
+						"text": "Fammi vedere le foto delle vacanze!",
+						"translation": "休暇の写真を見せて！",
+						"focus": "Fammi",
+						"distractors": [
+							"Fami",
+							"Faimi",
+							"Facimi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-3",
+						"text": "Se ti piace questo libro, prendilo pure.",
+						"translation": "この本が気に入ったなら、遠慮なく持っていって。",
+						"focus": "prendilo",
+						"distractors": [
+							"prendelo",
+							"prendila",
+							"prendigli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-4",
+						"text": "Il libro è mio: dallo a me, non a lui!",
+						"translation": "その本は僕のだよ。彼じゃなくて僕に渡して！",
+						"focus": "dallo",
+						"distractors": [
+							"dalo",
+							"dailo",
+							"dalla"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-5",
+						"text": "Non dirlo a nessuno, è un segreto.",
+						"translation": "誰にも言わないで、秘密だから。",
+						"focus": "dirlo",
+						"distractors": [
+							"dillo",
+							"dirlò",
+							"dicerlo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-6",
+						"text": "Ragazzi, scriveteci quando arrivate a Roma!",
+						"translation": "みんな、ローマに着いたら私たちにメッセージを書いてね！",
+						"focus": "scriveteci",
+						"distractors": [
+							"scrivetici",
+							"scrivteci",
+							"scrivetecci"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-7",
+						"text": "Signora, si sieda qui, prego.",
+						"translation": "奥さま、どうぞこちらにお座りください。",
+						"focus": "si sieda",
+						"distractors": [
+							"siedasi",
+							"si siedi",
+							"si siede"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-8",
+						"text": "Non ti preoccupare, ci penso io.",
+						"translation": "心配しないで、僕がなんとかするから。",
+						"focus": "preoccupare",
+						"distractors": [
+							"preoccupi",
+							"preoccupa",
+							"preoccuparti"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "ci と ne：さらに広い用法",
+			"lesson": {
+				"id": "a2-ci-ne-more",
+				"level": "a2",
+				"title": "ci と ne のさらに広い用法：ci penso, ne parliamo, ce l'ho, non ne posso più",
+				"summary": "ci は a + 物事・考え（pensare a, credere a, riuscire a）の代わりになります：ci penso io。ne は di + 物事（parlare di, avere bisogno di）の代わりになります：ne parliamo domani。ce l'ho（持っている）や non ne posso più（もう限界だ）は日常的な表現です。",
+				"pattern": [
+					"ci = a (in, su) + 物事・考え：penso al lavoro > ci penso · credi ai fantasmi? > ci credi?",
+					"ne = di + 物事：parliamo del viaggio > ne parliamo · ho bisogno di aiuto > ne ho bisogno",
+					"ce l'ho, ce le ho, ce la faccio, non ne posso più, che ne pensi?, ci vuole un'ora"
+				],
+				"body": [
+					"場所を表す ci（ci vado）と数量を表す ne（ne voglio due）はすでに使っています。ci は、pensare a、credere a、riuscire a、provare a、tenere a などの動詞の後で、a + 物事・考えの代わりにもなります：Pensi alle vacanze? Sì, ci penso spesso。Ci credi?（それを信じる？）。Ho provato ad aprire la porta, ma non ci riesco。人の場合、標準イタリア語では a lui や a lei を使います。Penso a Maria は Penso a lei になります（人を ci で受けるのはくだけた会話では聞かれますが、避けましょう）。ci はとてもよく使う動詞の一部にもなっています：Ci vuole un'ora, ci vogliono due ore（1時間かかる、2時間かかる）、Ci metto dieci minuti（私は10分かかる）、Che c'entra?（それが何の関係があるの？）。",
+					"ne は、parlare di、avere bisogno di、avere voglia di、avere paura di、essere sicuro di、そして意見を尋ねる pensare di などの後で、di + 物事の代わりにもなります：Ne parliamo domani（明日その話をしよう）、Hai bisogno della macchina? No, non ne ho bisogno、Sei sicuro? Sì, ne sono sicuro、Che ne pensi?（それについてどう思う？）。ci と同じく、活用した動詞の前に置き、不定詞や命令形には後ろに付けます：Vorrei parlarne con te; Parliamone!",
+					"話し言葉では、avere に lo、la、li、le が付くとほとんどいつも ci が加わり、ci は代名詞の前で ce になります：Hai la patente? Sì, ce l'ho。Hai le chiavi? No, non ce le ho。lo と la は ho、hai、ha、hanno の前で母音が省略されますが（ce l'ho、ce l'hai）、li と le は省略されません（ce li ho、ce le ho）。次のような決まった表現は、まるごと覚えておく価値があります：Ce la faccio（なんとかできる）、Non ce la faccio più（もう無理だ）、Non ne posso più（もう我慢できない、うんざりだ）、Ne vale la pena（それだけの価値がある）。",
+					"日本語では「はい、考えます」「持ってるよ」のように目的語を言わないのが自然なので、日本語話者は ci や ne を落としがちです。しかしイタリア語ではこれらを省けません。Sì, penso は答えとして不完全です（「はい、それについて考えます」は Sì, ci penso、「そう思います」は Penso di sì）。「持ってる？」に Ho だけでは答えられず、Ce l'ho と言います。また、人について ci を使いすぎる（人のことなのに ci penso と言う。改まった言い方では penso a lui、a lei）間違いや、c'e l'ho、ce lo ho と書く間違いもよくあります。標準的な綴りは ce l'ho です。"
+				],
+				"examples": [
+					{
+						"id": "a2-ci-ne-more-1",
+						"text": "Non preoccuparti per la cena, ci penso io.",
+						"translation": "夕食のことは心配しないで、私がやるから。",
+						"focus": "ci",
+						"distractors": [
+							"ne",
+							"gli",
+							"si"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ci-ne-more-2",
+						"text": "Hai bisogno della macchina? No, non ne ho bisogno.",
+						"translation": "車が必要？　いいえ、いりません。",
+						"focus": "ne",
+						"distractors": [
+							"ci",
+							"lo",
+							"la"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ci-ne-more-3",
+						"text": "È una storia lunga: ne parliamo domani.",
+						"translation": "長い話なんだ。明日その話をしよう。",
+						"focus": "ne",
+						"distractors": [
+							"la",
+							"lo",
+							"li"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ci-ne-more-4",
+						"text": "Hai le chiavi di casa? Sì, ce le ho.",
+						"translation": "家の鍵を持ってる？　うん、持ってるよ。",
+						"focus": "ce",
+						"distractors": [
+							"ci",
+							"se",
+							"ne"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ci-ne-more-5",
+						"text": "Hai la patente? Sì, ce l'ho da due anni.",
+						"translation": "運転免許を持ってる？　うん、2年前から持ってるよ。",
+						"focus": "l'ho",
+						"distractors": [
+							"la ho",
+							"lo ho",
+							"l'hai"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ci-ne-more-6",
+						"text": "Ho provato ad aprire la finestra, ma non ci riesco.",
+						"translation": "窓を開けようとしたけど、どうしても開けられない。",
+						"focus": "ci",
+						"distractors": [
+							"ne",
+							"lo",
+							"gli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ci-ne-more-7",
+						"text": "Che ne pensi del nuovo ristorante in piazza?",
+						"translation": "広場の新しいレストランをどう思う？",
+						"focus": "ne",
+						"distractors": [
+							"ci",
+							"lo",
+							"la"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ci-ne-more-8",
+						"text": "Basta, sono stanchissimo: non ne posso più!",
+						"reading": "/ˈbasta ˈsono staŋkisˈsimo non ne ˈpɔsso ˈpju/",
+						"translation": "もうだめ、くたくただよ。もう限界！",
+						"focus": "ne",
+						"distractors": [
+							"ci",
+							"lo",
+							"mi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "関係代名詞：che と cui",
+			"lesson": {
+				"id": "a2-relative-che-cui",
+				"level": "a2",
+				"title": "関係代名詞 che と cui（la città in cui vivo）",
+				"summary": "che は人や物を説明する節を導き、その節の中で主語または直接目的語になります：il ragazzo che parla, il libro che leggo。前置詞の後では cui を使います：la città in cui vivo, l'amico con cui esco。どちらも形が変わらず、決して省略できません。",
+				"pattern": [
+					"主語・目的語：che（la donna che lavora qui; il film che abbiamo visto）",
+					"前置詞の後：cui（la casa in cui abito, la persona a cui ho scritto, di cui ti ho parlato）",
+					"場所：in cui または dove（la città dove vivo）· 時：il giorno in cui（話し言葉では che も）"
+				],
+				"body": [
+					"che は人にも物にも使う関係代名詞で、節の中で主語になる場合にも直接目的語になる場合にも使います：Il ragazzo che parla con Anna è mio fratello（主語）、Il libro che sto leggendo è bellissimo（目的語）。性や数によって形が変わることはありません：la ragazza che、i libri che、le case che。この用法の che は疑問詞ではなく、chi とも違います。chi は疑問文の「誰？」や「〜する人は誰でも」の意味です（Chi trova un amico trova un tesoro）。",
+					"前置詞の後では cui を使います。cui も形が変わりません：la città in cui vivo、l'amica con cui vado in palestra、il motivo per cui ti chiamo、il collega a cui ho mandato la mail、il libro di cui ti ho parlato、il negozio da cui compro il pane。前置詞は動詞が必要とするもの（vivere in、parlare di、scrivere a）で、必ず cui の前に置き、節の最後に回すことはありません。場所については、in cui の代わりに dove もよく使います：la città dove vivo。改まった書き言葉では、a cui の代わりに cui だけを使う形（la persona cui ho scritto）や、より長い il quale、la quale も見かけますが、これは B1 で扱います。",
+					"時については il giorno in cui ci siamo conosciuti と言います。くだけた会話では il giorno che ci siamo conosciuti もよく使われ、許容されています。la casa che ho comprato（che は comprare の目的語）と la casa in cui abito（abitare in）を比べてみましょう。その名詞を前置詞の後に置いて文が言えるなら（abito in una casa）、前置詞 + cui が必要です。",
+					"日本語には関係代名詞がなく、「私が読んでいる本」「私が住んでいる町」のように説明を名詞の前に置き、しかも節の中の助詞（「町に住む」の「に」）は消えてしまいます。イタリア語では名詞が先に来て、che や cui で始まる節がその後に続き、どちらも省略できません：il libro che sto leggendo、l'amico con cui esco。日本語の感覚で前置詞を落とした la città che vivo や la ragazza che ho parlato は、とてもよくある間違いです。正しくは la città in cui vivo、la ragazza con cui ho parlato です。形の変わる関係代名詞を探す必要はなく、使うのは che と cui だけです。quale を単独で使う（il libro quale leggo）のも誤りです。関係代名詞の quale には必ず冠詞が付き、直接目的語には che しか使えません（il libro che leggo）。"
+				],
+				"examples": [
+					{
+						"id": "a2-relative-che-cui-1",
+						"text": "Il ragazzo che parla con Anna è mio fratello.",
+						"translation": "アンナと話している男の子は私の兄です。",
+						"focus": "che",
+						"distractors": [
+							"chi",
+							"cui",
+							"quale"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-che-cui-2",
+						"text": "Il libro che sto leggendo è molto divertente.",
+						"translation": "今読んでいる本はとてもおもしろいです。",
+						"focus": "che",
+						"distractors": [
+							"cui",
+							"chi",
+							"quale"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-che-cui-3",
+						"text": "Questa è la città in cui sono nato.",
+						"translation": "ここは私が生まれた町です。",
+						"focus": "cui",
+						"distractors": [
+							"che",
+							"quale",
+							"dove"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-che-cui-4",
+						"text": "Ti presento l'amica con cui vado in palestra.",
+						"translation": "一緒にジムに通っている友達を紹介するね。",
+						"focus": "cui",
+						"distractors": [
+							"che",
+							"chi",
+							"quale"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-che-cui-5",
+						"text": "È il film di cui ti ho parlato ieri.",
+						"translation": "昨日君に話した映画だよ。",
+						"focus": "di",
+						"distractors": [
+							"a",
+							"in",
+							"con"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-che-cui-6",
+						"text": "Non capisco il motivo per cui è arrabbiato.",
+						"translation": "彼がなぜ怒っているのかわかりません。",
+						"focus": "per",
+						"distractors": [
+							"di",
+							"a",
+							"da"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-che-cui-7",
+						"text": "La signora a cui ho scritto non mi ha ancora risposto.",
+						"translation": "私が手紙を書いた女性は、まだ返事をくれていません。",
+						"focus": "cui",
+						"distractors": [
+							"che",
+							"chi",
+							"quale"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relative-che-cui-8",
+						"text": "Ricordi il giorno in cui ci siamo conosciuti?",
+						"translation": "私たちが知り合った日を覚えてる？",
+						"focus": "cui",
+						"distractors": [
+							"quale",
+							"chi",
+							"quando"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "非人称の si",
+			"lesson": {
+				"id": "a2-si-impersonale",
+				"level": "a2",
+				"title": "非人称の si：in Italia si mangia bene, si parla italiano",
+				"summary": "si + 動詞の lui/lei の形で、人々一般がすることを表します：in Italia si mangia bene。複数の名詞が来ると動詞も複数になります：si vendono case。再帰動詞では ci si を使います：ci si alza presto。日本語ではふつう主語を言わずに表す内容です。",
+				"pattern": [
+					"si + 3人称単数：si mangia, si dorme, come si dice...?, qui non si fuma",
+					"si + 3人称複数（複数の名詞と）：si vendono biciclette, si parlano tre lingue",
+					"再帰動詞：ci si（ci si diverte）· si è + 複数の形容詞（quando si è stanchi）"
+				],
+				"body": [
+					"人々一般がすることを言うには、si に動詞の3人称単数を続けます：In Italia si mangia bene（イタリアでは食事がおいしい）、Come si dice ... in italiano?（…はイタリア語で何と言いますか）、Qui non si fuma（ここは禁煙です）、Come si arriva alla stazione? si には独自の主語がなく、「人は」「私たちは」「みんな」といった一般の人を表します。dovere や potere などの動詞も同じように使えます：Qui non si può parcheggiare; Si deve prenotare。",
+					"動詞に目的語の名詞があると、動詞はその名詞に一致します：si parla italiano ですが si parlano molte lingue、si vende una casa ですが si vendono case、In questo ristorante si mangiano ottime lasagne。文法書ではこれを si passivante（受動の si）と呼びます。名詞が実際には主語だからで（「ラザニアが食べられる」）、日本語の「〜が売られている」「〜が話されている」という受け身に近い考え方です。くだけた会話では si vende case も聞かれますが、店の看板にあるように、標準イタリア語では複数の動詞が必要です：Si vendono biciclette usate。",
+					"再帰動詞にはもともと si があり、si を二つ続けることはできないので、最初の si が ci になります：Ci si alza presto in campagna（田舎では人は早起きする）、Ci si diverte molto qui。essere、diventare などの後では、si が人々を表すため、形容詞は男性複数形になります：Quando si è stanchi, si lavora male; Si diventa vecchi senza accorgersene。近過去では非人称の si は essere をとります（si è mangiato bene：おいしく食べた）。これは後で練習します。",
+					"日本語では「イタリアではおいしいものを食べる」のように主語を言わずに済みますが、イタリア語で主語を省いたつもりで In Italia mangia bene と言うと、「彼（彼女）はイタリアでよく食べる」という意味になってしまいます。一般の人のことを言うときは si が必要です。tu を使った In Italia tu mangi bene は、聞き手個人のことを言っているように響きます。くだけた会話では uno（Uno non sa mai cosa dire）も使いますが、普通は si を選びます。複数の名詞があるのに動詞を単数にする間違い（si vendono biglietti の代わりに si vende biglietti）にも注意しましょう。再帰動詞で si si alza と書いたり、形容詞を単数にしたり（quando si è stanco）するのも誤りで、ci si alza、quando si è stanchi と言います。"
+				],
+				"examples": [
+					{
+						"id": "a2-si-impersonale-1",
+						"text": "In Italia si mangia molto bene.",
+						"reading": "/in iˈtalja si ˈmand͡ʒa ˈmolto ˈbɛne/",
+						"translation": "イタリアでは、とてもおいしいものが食べられます。",
+						"focus": "si",
+						"distractors": [
+							"ce",
+							"se",
+							"gli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-impersonale-2",
+						"text": "Scusi, come si arriva alla stazione?",
+						"translation": "すみません、駅へはどう行けばいいですか？",
+						"focus": "arriva",
+						"distractors": [
+							"arrivano",
+							"arrivi",
+							"arrivare"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-impersonale-3",
+						"text": "In questo negozio si vendono biciclette usate.",
+						"translation": "この店では中古の自転車を売っています。",
+						"focus": "vendono",
+						"distractors": [
+							"vende",
+							"vendano",
+							"vendiamo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-impersonale-4",
+						"text": "In Svizzera si parlano quattro lingue.",
+						"translation": "スイスでは4つの言語が話されています。",
+						"focus": "parlano",
+						"distractors": [
+							"parla",
+							"parlino",
+							"parlate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-impersonale-5",
+						"text": "In campagna ci si alza presto.",
+						"translation": "田舎では、みんな朝早く起きます。",
+						"focus": "ci",
+						"distractors": [
+							"si",
+							"se",
+							"ne"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-impersonale-6",
+						"text": "Quando si è stanchi, si lavora male.",
+						"translation": "疲れているときは、仕事がはかどりません。",
+						"focus": "stanchi",
+						"distractors": [
+							"stanco",
+							"stanca",
+							"stanchezza"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-impersonale-7",
+						"text": "Qui non si può parcheggiare.",
+						"translation": "ここには車を止められません。",
+						"focus": "può",
+						"distractors": [
+							"possono",
+							"puoi",
+							"potere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-impersonale-8",
+						"text": "In quella trattoria si spende poco e si mangia bene.",
+						"translation": "あのトラットリアでは、お金をあまりかけずにおいしく食べられます。",
+						"focus": "spende",
+						"distractors": [
+							"spendono",
+							"spenda",
+							"spendi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "再帰動詞の近過去と相互動詞",
+			"lesson": {
+				"id": "a2-reflexive-reciprocal",
+				"level": "a2",
+				"title": "再帰動詞の近過去、「お互いに」を表す動詞（ci siamo conosciuti）",
+				"summary": "再帰動詞の近過去は必ず essere を使い、過去分詞は主語に一致します：mi sono alzato, Anna si è alzata。複数形は「お互いに」の意味にもなります：ci siamo conosciuti a Roma（私たちはローマで知り合った）、si scrivono ogni giorno。",
+				"pattern": [
+					"代名詞 + essere + 一致した過去分詞：mi sono svegliato/a, si è vestita, ci siamo divertiti",
+					"お互いに：ci, vi, si + 複数の動詞（si amano, vi conoscete?, ci siamo visti ieri）",
+					"dovere などと：mi sono dovuto alzare または ho dovuto alzarmi"
+				],
+				"body": [
+					"再帰動詞はすべて essere を使って近過去を作り、代名詞は助動詞の前に置きます：mi sono alzato、ti sei lavato、si è seduto、ci siamo riposati、vi siete divertiti、si sono addormentati。essere をとるほかの動詞と同じく、過去分詞は主語に一致します：Giulia si è svegliata tardi; Le ragazze si sono divertite; Marco e Sara si sono seduti。否定では non を代名詞の前に置きます：Non mi sono alzato presto。",
+					"主語が複数のとき、ci、vi、si は「お互いに」の意味にもなります。日本語の「〜し合う」に当たります：Marco e Sara si amano（愛し合っている）、Ci vediamo domani（また明日。直訳は「明日お互いに会う」）、Vi conoscete?（お知り合いですか）。よく使う相互の動詞には conoscersi、incontrarsi、vedersi、sentirsi（連絡を取り合う：Ci sentiamo!＝また連絡するね）、salutarsi、abbracciarsi、baciarsi、sposarsi、lasciarsi（別れる）があります。近過去では再帰動詞と同じように使います：Ci siamo conosciuti all'università（私たちは大学で知り合った）、Si sono sposati nel 2010、Le due amiche si sono salutate。conoscersi を過去で使うと「初めて知り合う」という意味になります。",
+					"dovere、potere、volere と使う場合は、二つの標準的な言い方があります。代名詞を不定詞に付けるなら助動詞は avere です：Ho dovuto alzarmi presto。代名詞を dovere などの前に置くなら助動詞は essere で、過去分詞が一致します：Mi sono dovuto alzare presto; Laura si è dovuta alzare presto。どちらも同じ意味です。",
+					"学習者は、ほかの多くの動詞と同じ感覚で avere を使ってしまいがちです（mi ho lavato）。正しくは mi sono lavato です。日本語の自動詞と他動詞の区別が手がかりになります。alzarsi は「起きる」、alzare は「起こす、上げる」です。sposarsi（結婚する）も再帰動詞で、abbiamo sposato は（司祭のように）誰かを結婚させた、という意味になります。「私たちは会った、知り合った」は ci siamo incontrati または ci siamo conosciuti で、abbiamo incontrato だけでは目的語が必要です。主語が女性や複数なのに過去分詞を一致させ忘れる間違い（Anna si è alzato）にも注意しましょう。"
+				],
+				"examples": [
+					{
+						"id": "a2-reflexive-reciprocal-1",
+						"text": "Stamattina mi sono svegliato alle sei.",
+						"translation": "今朝は6時に目が覚めました。",
+						"focus": "sono",
+						"distractors": [
+							"ho",
+							"è",
+							"sei"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-reciprocal-2",
+						"text": "Giulia si è alzata tardi perché era stanca.",
+						"translation": "ジュリアは疲れていたので遅く起きました。",
+						"focus": "alzata",
+						"distractors": [
+							"alzato",
+							"alzate",
+							"alzati"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-reciprocal-3",
+						"text": "Ieri sera ci siamo divertiti moltissimo alla festa.",
+						"translation": "昨夜はパーティーでとても楽しく過ごしました。",
+						"focus": "divertiti",
+						"distractors": [
+							"divertito",
+							"divertuti",
+							"divertiamo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-reciprocal-4",
+						"text": "Marco e Sara si sono conosciuti in vacanza.",
+						"translation": "マルコとサラは休暇中に知り合いました。",
+						"focus": "conosciuti",
+						"distractors": [
+							"conosciuto",
+							"conosciute",
+							"conoscuti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-reciprocal-5",
+						"text": "Ci vediamo domani davanti alla scuola?",
+						"translation": "明日、学校の前で会おうか？",
+						"focus": "Ci",
+						"distractors": [
+							"Si",
+							"Se",
+							"Ne"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-reciprocal-6",
+						"text": "I miei genitori si sono sposati nel 1985.",
+						"translation": "私の両親は1985年に結婚しました。",
+						"focus": "sono",
+						"distractors": [
+							"hanno",
+							"è",
+							"siamo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-reciprocal-7",
+						"text": "Le due sorelle si scrivono ogni settimana.",
+						"translation": "その二人の姉妹は毎週手紙を書き合っています。",
+						"focus": "scrivono",
+						"distractors": [
+							"scrive",
+							"scriviamo",
+							"scrivete"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-reflexive-reciprocal-8",
+						"text": "Laura si è dovuta alzare presto per prendere il treno.",
+						"translation": "ラウラは電車に乗るために早起きしなければなりませんでした。",
+						"focus": "dovuta",
+						"distractors": [
+							"dovuto",
+							"dovute",
+							"doputa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "前置詞と a/di をとる動詞",
+			"lesson": {
+				"id": "a2-prepositions-more",
+				"level": "a2",
+				"title": "前置詞 di, a, da, in, con, su, per, tra/fra、a または di + 不定詞をとる動詞",
+				"summary": "よく使う単純前置詞の用法のまとめ（di は所有者と材料、da は「〜の家・店で」「〜以来」と用途、per は期間、tra/fra は「〜の間」と「今から〜後に」）と、不定詞の前に a または di をとる動詞です：comincio a capire, ho deciso di partire。",
+				"pattern": [
+					"di: di Marco, di legno, di sera · da: da Luca, da due anni, da Roma, occhiali da sole",
+					"con: con gli amici · su: sul tavolo, un libro su Roma · per: per te, per tre anni · tra/fra: tra un'ora",
+					"a + 不定詞：cominciare, imparare, aiutare, riuscire · di + 不定詞：decidere, finire, cercare, sperare"
+				],
+				"body": [
+					"イタリア語の前置詞は、日本語の助詞と違って名詞の前に置かれ、一つの前置詞がいくつもの意味をもちます。di は所有者（la macchina di Paolo）、材料（un tavolo di legno）、essere とともに出身地（sono di Firenze）、一日の時間帯（di mattina、di sera）を表します。da は「〜の家で、〜の店で」（vado da Luca、dal medico）、「〜から」（arrivo da Roma）、現在形とともに「〜以来、〜前から」（abito qui da tre anni）、物の用途（occhiali da sole、scarpe da ginnastica）、「〜だったころ」（da bambino）を表します。a は都市（a Milano）、時刻（alle otto）、方法（a piedi、fatto a mano）に使います。in は国、州、大きな島（in Italia、in Toscana、in Sicilia）、交通手段（in treno、in macchina）、多くの部屋や店（in cucina、in farmacia）に使います。",
+					"con は「〜と一緒に」（con gli amici）の意味で、冠詞を付けて交通手段にも使います（con il treno は in treno と同じ）。su は「〜の上に」（sul tavolo）、「〜について」（un libro su Leonardo）、数とともに「およそ」（sui trent'anni）の意味です。per は「〜のために、〜するために」（per te、per lavoro、per imparare）、今まで続いていない期間（ho vissuto a Londra per due anni、resto qui per una settimana）、電車やバスの行き先（il treno per Napoli）を表します。tra と fra はまったく同じ意味で、響きで選びます（tra tre giorni より fra tre giorni、fra fratelli より tra fratelli）。意味は「〜の間に」（tra la banca e il bar）と、「今から〜後に」です：tra dieci minuti（10分後に）。",
+					"不定詞の前に a をとる動詞と di をとる動詞があり、頼れる規則はありません。動詞を前置詞と一緒に覚えましょう。a をとるもの：cominciare a、iniziare a、continuare a、imparare a、insegnare a、aiutare a、riuscire a、provare a、そして目的を表す andare a、venire a（vado a dormire）。di をとるもの：decidere di、finire di、smettere di、cercare di（〜しようとする）、sperare di、pensare di（〜するつもりだ）、dimenticare di、ricordarsi di、avere paura di、avere voglia di。dovere、potere、volere や、preferire、sapere、desiderare、piacere などは不定詞を直接とります：voglio partire、preferisco restare、so nuotare、mi piace ballare。",
+					"in dieci minuti は「10分以内に」という意味で、「今から10分後に」は tra dieci minuti です。日本語の「後に」と「以内に」の区別がそのまま使えます。今も続いていることには、日本語の「3年前から住んでいる」と同じく現在形を使い、前置詞は per ではなく da にします：abito qui da tre anni。過去形にしないよう注意しましょう。「ルカの家で」は da Luca で、a Luca ではありません。「〜しようとする」は cercare di です。ho deciso a partire は誤り、正しくは decidere di です。逆に「始める」は cominciare a で、cominciare di ではありません。"
+				],
+				"examples": [
+					{
+						"id": "a2-prepositions-more-1",
+						"text": "Stasera ceniamo da Luca: porta tu il vino.",
+						"translation": "今夜はルカの家で夕食だよ。ワインは君が持ってきて。",
+						"focus": "da",
+						"distractors": [
+							"a",
+							"in",
+							"di"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-2",
+						"text": "Abito a Bologna da cinque anni.",
+						"translation": "ボローニャに住んで5年になります。",
+						"focus": "da",
+						"distractors": [
+							"per",
+							"in",
+							"di"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-3",
+						"text": "Il treno parte tra dieci minuti.",
+						"translation": "電車は10分後に出発します。",
+						"focus": "tra",
+						"distractors": [
+							"in",
+							"per",
+							"da"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-4",
+						"text": "Mi sono comprato degli occhiali da sole nuovi.",
+						"translation": "新しいサングラスを買いました。",
+						"focus": "da",
+						"distractors": [
+							"di",
+							"per",
+							"a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-5",
+						"text": "Ho vissuto a Londra per due anni, poi sono tornata in Italia.",
+						"translation": "ロンドンに2年間住んで、それからイタリアに戻りました。",
+						"focus": "per",
+						"distractors": [
+							"da",
+							"tra",
+							"in"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-6",
+						"text": "Abbiamo deciso di passare l'estate in Sardegna.",
+						"translation": "私たちは夏をサルデーニャで過ごすことに決めました。",
+						"focus": "di",
+						"distractors": [
+							"a",
+							"da",
+							"per"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-7",
+						"text": "Mio figlio sta imparando a nuotare.",
+						"translation": "息子は今、泳ぎを習っています。",
+						"focus": "a nuotare",
+						"distractors": [
+							"di nuotare",
+							"nuotare",
+							"da nuotare"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-8",
+						"text": "Cerca di arrivare in orario, per favore.",
+						"translation": "時間どおりに着くようにしてね。",
+						"focus": "di",
+						"distractors": [
+							"a",
+							"da",
+							"in"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "開始・継続・終了の動詞表現",
+			"lesson": {
+				"id": "a2-periphrases",
+				"level": "a2",
+				"title": "動詞表現：cominciare a, finire di, smettere di, continuare a, stare per",
+				"summary": "動詞 + 不定詞で、動作の段階を表す表現があります。始まる（cominciare a, mettersi a）、続く（continuare a）、終わる（finire di, smettere di）、今にも起こる（stare per）。前置詞は動詞ごとに決まっていて、二つ目の動詞はいつも不定詞です。",
+				"pattern": [
+					"開始：cominciare a, iniziare a, mettersi a + 不定詞（ha cominciato a piovere）",
+					"継続：continuare a · 終了：finire di（し終える）, smettere di（やめる）",
+					"直前：stare per + 不定詞（sto per uscire, stavo per chiamarti）"
+				],
+				"body": [
+					"何かが始まることを言うには、cominciare a または iniziare a + 不定詞を使います。日本語の「〜し始める」に当たります：Ho cominciato a studiare l'italiano due anni fa; Inizia a fare freddo。mettersi a は「急に〜し出す、〜に取りかかる」という意味です：Si è messo a ridere（彼は急に笑い出した）、Mi metto a lavorare dopo pranzo。人が何かを始める場合、cominciare の近過去は avere をとります（ho cominciato a lavorare）。天気については ha cominciato a piovere と è cominciato a piovere の両方が聞かれますが、avere のほうが無難です。",
+					"continuare a は「〜し続ける」です：Continua a piovere; Perché continui a ridere? finire di は「〜し終える」、つまり最後までやり終えることです：Quando finisci di mangiare, lava i piatti。smettere di は「〜するのをやめる」です：Ho smesso di fumare（たばこをやめた）、Smetti di lamentarti! Smettila!（やめて！）。過去分詞は不規則で smesso です。ricominciare a や tornare a は「再び〜し始める」という意味です：È tornato a piovere。",
+					"stare per + 不定詞は「今にも〜しようとしている、〜するところだ」という意味です：Sto per uscire, ti richiamo dopo（ちょうど出かけるところだから、後でかけ直すね）、Il film sta per cominciare。過去では半過去を使い、近過去は決して使いません：Stavo per chiamarti quando mi hai scritto。stare を使う表現と appena を比べてみましょう。日本語の「〜ところ」の使い分けとよく対応しています：sto per mangiare（食べるところ）、sto mangiando（食べているところ）、ho appena mangiato（食べたところ）。イタリア中部では sta piovendo の代わりに sta a piovere と言うのを耳にしますが、これは地方的な言い方で、標準イタリア語では stare + ジェルンディオを使います。",
+					"これらの表現の後の動詞は、いつも前置詞 + 不定詞です。ho smesso fumando や continuo studiando のようにジェルンディオを使うのは誤りで（英語の -ing 形を知っている人がよくする間違いです）、ho smesso di fumare、continuo a studiare と言います。finire di と smettere di は別物で、日本語の「終える」と「やめる」の区別がそのまま当てはまります。Ho finito di fumare は「（今の1本を）吸い終わった」、Ho smesso di fumare は「たばこをやめた」です。smettere di からの類推で cominciare di と言ってしまう人がいますが、cominciare a が正しい形です。「〜するところだ」には stare per を使いましょう：sto per uscire。"
+				],
+				"examples": [
+					{
+						"id": "a2-periphrases-1",
+						"text": "Ha cominciato a piovere proprio quando siamo usciti.",
+						"translation": "ちょうど私たちが外に出たときに雨が降り始めました。",
+						"focus": "a piovere",
+						"distractors": [
+							"di piovere",
+							"piovere",
+							"per piovere"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-2",
+						"text": "Mio padre ha smesso di fumare dieci anni fa.",
+						"translation": "父は10年前にたばこをやめました。",
+						"focus": "smesso",
+						"distractors": [
+							"smettuto",
+							"smettito",
+							"smise"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-3",
+						"text": "Quando finisci di mangiare, lava i piatti, per favore.",
+						"translation": "食べ終わったら、お皿を洗ってね。",
+						"focus": "di",
+						"distractors": [
+							"a",
+							"da",
+							"con"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-4",
+						"text": "Nonostante la pioggia, i bambini continuano a giocare in giardino.",
+						"translation": "雨にもかかわらず、子供たちは庭で遊び続けています。",
+						"focus": "a giocare",
+						"distractors": [
+							"di giocare",
+							"giocare",
+							"da giocare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-5",
+						"text": "Sbrigati, il film sta per cominciare!",
+						"translation": "急いで、映画がもうすぐ始まるよ！",
+						"focus": "per",
+						"distractors": [
+							"di",
+							"da",
+							"con"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-6",
+						"text": "Quando Anna ha sentito la notizia, si è messa a piangere.",
+						"translation": "その知らせを聞いて、アンナは泣き出しました。",
+						"focus": "messa",
+						"distractors": [
+							"messo",
+							"mettuta",
+							"mesa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-7",
+						"text": "Ho appena finito di lavorare: ci vediamo tra mezz'ora?",
+						"translation": "ちょうど仕事が終わったところ。30分後に会おうか？",
+						"focus": "finito",
+						"distractors": [
+							"finuto",
+							"finisciuto",
+							"finisco"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-8",
+						"text": "Stavo per chiamarti quando mi hai scritto.",
+						"translation": "ちょうど君に電話しようとしていたら、君からメッセージが来たんだ。",
+						"focus": "Stavo",
+						"distractors": [
+							"Sono stato",
+							"Stato",
+							"Stando"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "sapere と conoscere、potere と riuscire",
+			"lesson": {
+				"id": "a2-sapere-conoscere",
+				"level": "a2",
+				"title": "sapere と conoscere、potere と riuscire",
+				"summary": "sapere は事実を知っていること、やり方を知っていること（so dove abita, so nuotare）、conoscere は人・場所・物を経験から知っていること（conosco Marco, conosci Roma?）です。potere は許可や可能性、riuscire a は「なんとか〜できる」ことを表します。",
+				"pattern": [
+					"sapere + che, dove, come, se... または + 不定詞（技能）：so che è vero, sai guidare?",
+					"conoscere + 人・場所・物、近過去では「知り合う」：l'ho conosciuta ieri",
+					"potere = 〜してよい、〜できる（許可・可能性）· riuscire a = なんとか〜できる（non riesco a dormire）"
+				],
+				"body": [
+					"sapere（so, sai, sa, sappiamo, sapete, sanno）は、事実や情報を知っていることです。後には che、dove、come、quando、se などの疑問詞が続いたり（So che hai ragione; Sai dove abita Paolo?）、情報にあたる名詞が続いたり（Sai il numero di Anna? So la risposta）、lo が付いたりします：Non lo so（知りません）。不定詞が続くと「〜のしかたを知っている」、つまり身につけた技能を表します：So nuotare; Sai guidare?（運転できる？）、Mia figlia sa già leggere。",
+					"conoscere は、人や場所や物を経験から知っていること、なじみがあることです：Conosci Marco?; Conosco bene Napoli; Conosci un buon ristorante qui vicino?; Conosce la cucina giapponese? 近過去では「初めて会う、知り合う」という意味になります：Ho conosciuto Giulia a una festa。sapere の近過去は「知る、耳にする」という意味です：Ho saputo che ti sposi!（結婚するんだってね！）。半過去ではどちらも単に「知っていた」です：sapevo、conoscevo。",
+					"potere は許可と可能性を表します：Posso entrare?; Qui non si può fumare; Domani posso venire, sono libero。riuscire a（riesco, riesci, riesce, riusciamo, riuscite, riescono。近過去は essere をとり sono riuscito）は、多くの場合努力して「なんとか〜できる」ことを表します：Non riesco ad aprire la porta; Sei riuscito a trovare casa? 身につけた技能にはイタリア語では potere ではなく sapere を使います：So suonare la chitarra（ギターが弾けます）。Non posso suonare は、何かの事情で弾けないことを表します：Oggi non posso suonare, mi fa male la mano。",
+					"日本語の「知っている」は sapere と conoscere の両方に、「できる」は potere、sapere、riuscire のすべてに当たるので、日本語から考えると混同しやすくなります。「泳げる」は posso nuotare ではなく so nuotare、眠ろうとしても「眠れない」は non posso dormire ではなく non riesco a dormire です。「マルコを知っている」は so Marco ではなく conosco Marco、「〜ということを知っている」は conosco che... ではなく so che... です。「イタリア語ができる」は So l'italiano または Parlo italiano と言います。過去については、「知り合った」は ho conosciuto で、riuscire は essere をとり sono riuscito となること（ho riuscito ではありません）に注意しましょう。"
+				],
+				"examples": [
+					{
+						"id": "a2-sapere-conoscere-1",
+						"text": "Sai dove abita Paolo?",
+						"reading": "/ˈsai ˈdove ˈabita ˈpaolo/",
+						"translation": "パオロがどこに住んでいるか知ってる？",
+						"focus": "Sai",
+						"distractors": [
+							"Conosci",
+							"Puoi",
+							"Sapi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-sapere-conoscere-2",
+						"text": "Conosci mia sorella Chiara?",
+						"translation": "私の妹のキアラを知ってる？",
+						"focus": "Conosci",
+						"distractors": [
+							"Sai",
+							"Sapi",
+							"Conoschi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-sapere-conoscere-3",
+						"text": "Mia figlia ha sei anni e sa già nuotare.",
+						"translation": "娘は6歳で、もう泳げます。",
+						"focus": "sa",
+						"distractors": [
+							"conosce",
+							"sape",
+							"sai"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-sapere-conoscere-4",
+						"text": "Ho conosciuto Giulia a una festa l'anno scorso.",
+						"translation": "去年、パーティーでジュリアと知り合いました。",
+						"focus": "conosciuto",
+						"distractors": [
+							"saputo",
+							"conosco",
+							"conoscito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-sapere-conoscere-5",
+						"text": "So che hai ragione, ma sono ancora arrabbiato.",
+						"translation": "君が正しいのはわかっているけど、まだ腹が立っているんだ。",
+						"focus": "So",
+						"distractors": [
+							"Conosco",
+							"Posso",
+							"Sapo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-sapere-conoscere-6",
+						"text": "C'è troppo rumore, non riesco a dormire.",
+						"translation": "うるさすぎて眠れない。",
+						"focus": "riesco",
+						"distractors": [
+							"riusco",
+							"riuscio",
+							"risco"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-sapere-conoscere-7",
+						"text": "Scusi, posso aprire la finestra?",
+						"translation": "すみません、窓を開けてもいいですか？",
+						"focus": "posso",
+						"distractors": [
+							"riesco",
+							"poto",
+							"possi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-sapere-conoscere-8",
+						"text": "Finalmente siamo riusciti a trovare un appartamento.",
+						"translation": "やっとアパートを見つけることができました。",
+						"focus": "siamo",
+						"distractors": [
+							"abbiamo",
+							"avete",
+							"hanno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "-mente の副詞と副詞の位置",
+			"lesson": {
+				"id": "a2-adverbs-mente",
+				"level": "a2",
+				"title": "-mente で終わる副詞と副詞の位置（bene, già, sempre）",
+				"summary": "多くの副詞は形容詞の女性形に -mente を付けて作ります：lento から lentamente、facile から facilmente。短い副詞は動詞の後に置き（parla bene, mangio sempre a casa）、複合時制では già, sempre, mai, ancora を助動詞と過去分詞の間に置きます：ho già mangiato。",
+				"pattern": [
+					"-o の形容詞：女性形 + mente：lenta > lentamente, sicura > sicuramente",
+					"-e の形容詞：+ mente（veloce > velocemente）、-le, -re は e を落とす：facile > facilmente",
+					"動詞 + 副詞（parla bene）· 助動詞 + già, sempre, mai, ancora + 過去分詞（ho già visto）"
+				],
+				"body": [
+					"様態の副詞は、形容詞の女性単数形に -mente を付けて作ります。日本語で「静かな」から「静かに」、「早い」から「早く」を作るのと似た考え方です。lenta は lentamente、vera は veramente、tranquilla は tranquillamente、sicura は sicuramente になります。-e で終わる形容詞はそのまま付けます：veloce は velocemente、forte は fortemente。母音の後の -le や -re で終わる形容詞は -e を落とします：facile は facilmente、gentile は gentilmente、probabile は probabilmente、regolare は regolarmente、particolare は particolarmente。特別なものもいくつかあります：buono は bene、cattivo は male、leggero は leggermente になります。-mente の副詞の強勢は men に置かれます：lentaMENte。",
+					"よく使う副詞の多くは -mente で終わりません：bene、male、presto、tardi、già、ancora、sempre、mai、spesso、subito、piano、forte、molto、poco。日常のイタリア語では、形容詞の中にはそのままの形で副詞として使うものもあります：parla piano（小さな声で話して）、va' forte（速く行って）、lavora sodo（よく働く）、vedere chiaro（はっきり見る）。",
+					"副詞は普通、動詞のすぐ後に置きます：Parli molto bene l'italiano; Mangio sempre a casa; Vado spesso al cinema。複合時制では、già、sempre、mai、ancora、appena、più、anche などの短い副詞は、普通は助動詞と過去分詞の間に入ります：Ho già mangiato; Non sono mai stato a Venezia; Hai sempre lavorato qui? bene、male、presto、tardi や -mente の副詞は、普通は過去分詞の後に来ます：Ho dormito bene; Ha risposto gentilmente。probabilmente、sicuramente、fortunatamente、purtroppo のように文全体について述べる副詞は、文の初めに置くこともできます：Probabilmente arriva domani; Fortunatamente nessuno si è fatto male。",
+					"日本語では「いつも家で食べる」のように副詞を動詞の前に置くので、そのまま io sempre mangio a casa と言ってしまいがちですが、これは誤りで、mangio sempre a casa と言います。ho mangiato già も誤りで、già は過去分詞の前に置きます（ho già mangiato）。日本語の「いい」に引かれて、副詞の bene の代わりに形容詞の buono を使わないようにしましょう。Parli buono l'italiano は誤りで、parli bene です。-mente の形や別の語が必要なところで形容詞をそのまま使うのも誤りで、guida lentamente、parla bene と言い、parla buono とは言いません。-le の形容詞の綴りにも注意しましょう：facilmente が正しく、facilemente ではありません。"
+				],
+				"examples": [
+					{
+						"id": "a2-adverbs-mente-1",
+						"text": "Guida lentamente, la strada è bagnata.",
+						"translation": "ゆっくり運転して。道が濡れているから。",
+						"focus": "lentamente",
+						"distractors": [
+							"lentomente",
+							"lentemente",
+							"lentammente"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-mente-2",
+						"text": "Ho trovato la casa facilmente.",
+						"translation": "その家は簡単に見つかりました。",
+						"focus": "facilmente",
+						"distractors": [
+							"facilemente",
+							"facilmento",
+							"facilimente"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-mente-3",
+						"text": "Parli molto bene l'italiano!",
+						"translation": "イタリア語がとても上手ですね！",
+						"focus": "bene",
+						"distractors": [
+							"buono",
+							"bena",
+							"buonamente"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-mente-4",
+						"text": "Ho già mangiato, grazie.",
+						"translation": "もう食べました、ありがとう。",
+						"focus": "già",
+						"distractors": [
+							"giù",
+							"mai",
+							"dopo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-mente-5",
+						"text": "Non sono mai stato a Venezia.",
+						"translation": "ヴェネツィアには一度も行ったことがありません。",
+						"focus": "mai",
+						"distractors": [
+							"già",
+							"nessuno",
+							"niente"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-mente-6",
+						"text": "Probabilmente Marta arriva domani sera.",
+						"translation": "マルタはたぶん明日の晩に着きます。",
+						"focus": "Probabilmente",
+						"distractors": [
+							"Probabilemente",
+							"Probabilmento",
+							"Probabile"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-mente-7",
+						"text": "Mio nonno va sempre a letto presto.",
+						"translation": "祖父はいつも早く寝ます。",
+						"focus": "sempre",
+						"distractors": [
+							"mai",
+							"sempremente",
+							"semprè"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-mente-8",
+						"text": "Fortunatamente nessuno si è fatto male.",
+						"translation": "幸い、誰もけがをしませんでした。",
+						"focus": "Fortunatamente",
+						"distractors": [
+							"Fortunatemente",
+							"Fortunatomente",
+							"Fortunamente"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "話を語るための接続表現",
+			"lesson": {
+				"id": "a2-narrative-connectors",
+				"level": "a2",
+				"title": "話を語るための接続表現：prima, poi, dopo, alla fine, mentre, quando, allora",
+				"summary": "話を順序立てて語るには、prima, poi, dopo, a un certo punto, alla fine で出来事をつなぎます。mentre と quando は二つの動作を時間で結び（mentre cucinavo, è arrivato Luca）、allora, così, quindi は結果を導きます。",
+				"pattern": [
+					"順序：prima, poi, dopo, a un certo punto, all'improvviso, alla fine",
+					"時：quando + 近過去または半過去 · mentre + 半過去 · prima di + 不定詞",
+					"結果：allora, così, quindi · 〜した後：dopo aver mangiato, dopo essere arrivato"
+				],
+				"body": [
+					"出来事を順に語るには、prima（まず）で始め、poi や dopo（それから、その後）で続け、alla fine（最後に、結局）で締めくくります：Prima siamo andati al museo, poi abbiamo pranzato in trattoria e alla fine siamo tornati in albergo。一連の流れの中では poi がふつうの語で、話し言葉では e poi がとてもよく使われます。dopo は、何かが後から起こったことを強調します。a un certo punto（ある時点で、そのうち）と all'improvviso（突然）は、話の流れを変える出来事を導きます。finalmente は待った末の「やっと、ついに」で、列挙の最後の項目を示す語ではありません。それには alla fine、改まった文体では infine を使います。",
+					"quando（〜とき）は、一回の出来事には近過去（Quando ho aperto la porta, ho visto il gatto）、背景や習慣には半過去（Quando ero piccolo, vivevo a Bari）とともに使います。mentre（〜している間に）の後には、ほとんどいつも進行中の動作を表す半過去が来ます：Mentre cucinavo, è arrivato Luca; Mentre leggevo, ha suonato il telefono。prima di + 不定詞は「〜する前に」です：Prima di uscire, ho chiuso le finestre。「〜した後で」は dopo + aver または essere + 過去分詞です：Dopo aver mangiato, abbiamo fatto una passeggiata; Dopo essere arrivati, ci siamo riposati。日本語でも「出かける前に」「食べた後で」と、前と後で動詞の形が変わるのと似ています。",
+					"結果を導くには、allora（それで、じゃあ。話し言葉でとてもよく使い、Allora, ... と間をつなぐ言葉にもなります）、così（それで、だから）、quindi（したがって。やや改まった語）を使います：Era tardi, così abbiamo preso un taxi; Pioveva, allora siamo rimasti a casa; Il museo era chiuso, quindi siamo andati al parco。allora は「当時」の意味にもなります：allora non c'erano i cellulari。",
+					"日本語でも「最後に」と「やっと」は別の言葉なので、その区別に頼れます。列挙の最後に finalmente を使うと、待ちくたびれていたように聞こえます（英語の finally を知っている人は特に注意）。「行く前に」「食べた後で」をジェルンディオで prima di andando、dopo mangiando と言うのは誤りで、prima di andare、dopo aver mangiato と言います。mentre の後に近過去を使う間違い（mentre ho letto）もよくあります。進行中の動作には半過去が必要で、mentre leggevo です。主語が同じなら「〜する前に」は prima di + 不定詞で、prima di uscire と言い、prima che esco とは言いません。"
+				],
+				"examples": [
+					{
+						"id": "a2-narrative-connectors-1",
+						"text": "Prima siamo andati al museo, poi abbiamo pranzato in trattoria.",
+						"translation": "まず美術館に行って、それからトラットリアで昼食をとりました。",
+						"focus": "poi",
+						"distractors": [
+							"mentre",
+							"durante",
+							"quando"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-2",
+						"text": "Mentre cucinavo, è arrivato Luca con i suoi amici.",
+						"translation": "私が料理をしていると、ルカが友達と一緒にやって来ました。",
+						"focus": "Mentre",
+						"distractors": [
+							"Durante",
+							"Poi",
+							"Dopo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-3",
+						"text": "Mentre leggevo, ha suonato il telefono.",
+						"translation": "本を読んでいると、電話が鳴りました。",
+						"focus": "leggevo",
+						"distractors": [
+							"ho letto",
+							"leggendo",
+							"leggerei"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-4",
+						"text": "A un certo punto è andata via la luce.",
+						"translation": "途中で停電しました。",
+						"focus": "certo",
+						"distractors": [
+							"sicuro",
+							"giusto",
+							"corto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-5",
+						"text": "Abbiamo aspettato due ore e alla fine il treno è partito.",
+						"translation": "2時間待って、結局電車は出発しました。",
+						"focus": "fine",
+						"distractors": [
+							"finale",
+							"finalmente",
+							"ultimo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-6",
+						"text": "Finalmente sei arrivato! Ti aspettavo da un'ora.",
+						"translation": "やっと来たね！　1時間前から待ってたんだよ。",
+						"focus": "Finalmente",
+						"distractors": [
+							"Finale",
+							"Finamente",
+							"Finalemente"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-7",
+						"text": "Prima di uscire, ho chiuso tutte le finestre.",
+						"translation": "出かける前に、窓を全部閉めました。",
+						"focus": "uscire",
+						"distractors": [
+							"uscendo",
+							"esco",
+							"uscito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-8",
+						"text": "Pioveva molto, così siamo rimasti a casa.",
+						"translation": "雨がひどく降っていたので、家にいました。",
+						"focus": "così",
+						"distractors": [
+							"durante",
+							"senza",
+							"prima di"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

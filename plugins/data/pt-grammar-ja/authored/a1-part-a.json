@@ -1,0 +1,2259 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "名詞の性：o と a",
+			"lesson": {
+				"id": "a1-gender",
+				"level": "a1",
+				"title": "名詞の性：o と a、男性と女性",
+				"summary": "ポルトガル語の名詞は、物を表す名詞も含めて、すべて男性か女性のどちらかです。語尾が手がかりになります（-o はたいてい男性、-a はたいてい女性）が、例外もあるので、名詞は冠詞といっしょに覚えましょう：o livro、a casa。",
+				"pattern": [
+					"o + 男性名詞：o livro, o carro, o dia",
+					"a + 女性名詞：a casa, a mesa, a mão",
+					"-ção, -são, -dade, -gem：女性（ただし o coração）；-or, -ema：たいてい男性"
+				],
+				"body": [
+					"ポルトガル語の名詞は、人を表すものだけでなく、物や考えを表すものも、すべて男性名詞か女性名詞のどちらかです。日本語の名詞には文法上の性がないので、最初はなじみにくいかもしれません。性は冠詞に表れます。定冠詞 o は男性名詞に、a は女性名詞につきます：o livro（本）、a mesa（テーブル）。性が大切なのは、名詞のまわりの語（冠詞や形容詞など）が性に合わせて形を変えるからです。これは次の課以降で見ていきます。語尾は最初の手がかりになります。-o で終わる名詞の多くは男性（o carro、o comboio、o quarto）、-a で終わる名詞の多くは女性です（a casa、a janela、a rapariga）。",
+					"ほかにも頼りになる語尾があります。-ção、-são、-dade、-gem で終わる名詞は女性です：a estação（駅）、a televisão（テレビ）、a cidade（町、都市）、a viagem（旅行）。日常語でただ一つの例外は o coração（心臓、心）です。-or で終わる名詞は男性です：o computador（コンピューター）、o elevador（エレベーター）、o professor（先生）。女性の先生は a professora です。人を表す -or の語の多くは、女性を表すときに -a を加えますが、o ator（俳優）、a atriz（女優）のような例もあります。よく使う例外は a flor（花）、a cor（色）、a dor（痛み）の三つです。-ema で終わる名詞もたいてい男性です：o problema、o sistema、o tema。-e で終わる名詞には手がかりがないので、一つずつ覚えるしかありません：o leite（牛乳）、o nome（名前）、a noite（夜）、a parte（部分）。人を表す -e の語の多くと、-ista で終わる人を表す語のすべては、男性にも女性にも同じ形を使い、冠詞だけが変わります：o estudante、a estudante；o artista、a artista。名詞のまわりの語も性を示します：A estudante é portuguesa（女子学生）、O estudante é português（男子学生）。",
+					"-o と -a の手がかりが当てはまらない、よく使う語に注意してください。o dia（日）、o mapa（地図）、o programa（番組、プログラム）、o problema、o sistema は -a で終わりますが男性です。a foto（写真）は -o で終わりますが女性です。a fotografia を短くした語だからです。-ção、-são 以外の -ão で終わる名詞はたいてい男性ですが（o pão、o cão、o avião）、a mão（手）は女性で、a opinião（意見）、a razão（理由）のように考えを表すいくつかの語も女性です。だから O problema é sério、A foto é bonita と言います。日本語には文法上の性がないので、つい忘れがちです。名詞は必ず冠詞といっしょに覚える習慣をつけましょう。casa ではなく a casa、dia ではなく o dia と覚えるのです。"
+				],
+				"examples": [
+					{
+						"id": "a1-gender-1",
+						"text": "A casa é grande.",
+						"translation": "家は大きいです。",
+						"focus": "A casa",
+						"distractors": [
+							"O casa",
+							"Os casa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-2",
+						"text": "O carro é novo.",
+						"translation": "車は新しいです。",
+						"focus": "O carro",
+						"distractors": [
+							"A carro",
+							"As carro"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-3",
+						"text": "A estação é nova.",
+						"translation": "駅は新しいです。",
+						"focus": "A estação",
+						"distractors": [
+							"O estação",
+							"Os estação"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-4",
+						"text": "O computador é caro.",
+						"translation": "コンピューターは高いです。",
+						"focus": "O computador",
+						"distractors": [
+							"A computador",
+							"As computador"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-5",
+						"text": "A estudante é portuguesa.",
+						"translation": "その（女子）学生はポルトガル人です。",
+						"focus": "A estudante",
+						"distractors": [
+							"O estudante",
+							"Os estudante"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-6",
+						"text": "O problema é sério.",
+						"translation": "問題は深刻です。",
+						"focus": "O problema",
+						"distractors": [
+							"A problema",
+							"As problema"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-7",
+						"text": "A foto é bonita.",
+						"translation": "写真はすてきです。",
+						"focus": "A foto",
+						"distractors": [
+							"O foto",
+							"Os foto"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "定冠詞：o, a, os, as",
+			"lesson": {
+				"id": "a1-articles",
+				"level": "a1",
+				"title": "定冠詞：o, a, os, as",
+				"summary": "定冠詞には o、a、os、as の四つの形があり、名詞の性と数に合わせます。ポルトガル語では定冠詞をよく使います。物事を一般的に言うとき、ほとんどの国名、そしてポルトガルでは人の名前の前にもつけます。",
+				"pattern": [
+					"o livro, a casa, os livros, as casas",
+					"O café é bom para acordar.（コーヒー一般について）",
+					"O João não está. / o Brasil, a França（ただし Portugal には冠詞なし）"
+				],
+				"body": [
+					"定冠詞には四つの形があり、名詞の性と数に一致します。男性単数には o（o livro）、女性単数には a（a casa）、男性複数には os（os livros）、女性複数には as（as casas）を使います。男女が混ざったグループには男性形を使います：os alunos（男女の生徒たち）、os pais（両親）。冠詞は短く、強勢がありません。o は /u/、a は /ɐ/、os は /uʃ/、as は /ɐʃ/ と発音します（/ɐ/ は口をあまり開けない弱い「ア」です）。有声子音の前では -s が /ʒ/ になります：os livros /uʒ ˈlivɾuʃ/。母音の前では /z/ として次の語につながります：os alunos /uz‿ɐˈlunuʃ/。",
+					"日本語には冠詞がないので、どこに冠詞をつけるかは一つずつ身につける必要があります。ポルトガル語では、物事を一般的に言うときにも冠詞をつけます：O café é bom para acordar（コーヒーは目覚めによい）、Os gatos são independentes（猫は自立心が強い）。所有詞の前にもつけます：o meu carro（私の車）。これはまもなく学びます。ほとんどの国名にも冠詞がつきます：a França、a Espanha、o Brasil、o Japão、os Estados Unidos。冠詞のつかない国もいくつかあり、Portugal、Angola、Moçambique、Cabo Verde がその例です。em（〜に、〜で）のあとでは、ヨーロッパのポルトガル語ではいくつかのヨーロッパの国名で冠詞を省きます：Vivo em França（私はフランスに住んでいます）、em Espanha、em Itália、em Inglaterra。そのほかの国の多くは冠詞を残します：na Alemanha、no Brasil、nos Estados Unidos。（na França という言い方も耳にします。na は em + a です。ブラジルではこれがふつうの形ですが、ポルトガルでは em França を覚えましょう。）文の主語になるときは冠詞が残ります：A França é bonita。都市名にはふつう冠詞がつきませんが（Lisboa、Paris、Londres）、つくものもいくつかあり、いちばん大事なのが o Porto です：O Porto é bonito。",
+					"ポルトガルのふだんの話し言葉では、人について話すとき、名前の前にも o や a をつけます：O João não está（ジョアンはいません）、A Rita é de Lisboa。知っている人について話すときのごく普通の中立的な言い方で、冠詞を省くと距離を感じさせたり、不自然に聞こえたりします。（ブラジルの一部では冠詞を省きます。）ただし、名前で呼びかけたり、あいさつしたりするときは、名前だけを使います：Bom dia, Ana! Olá, João.（A Ana quer um café? のように、アナ本人に向かって言う形も耳にします。この丁寧な話し方は後の課で扱います。）つまり、O Brasil é grande ですが Portugal é pequeno、A Ana é simpática ですが Olá, Ana となります。"
+				],
+				"examples": [
+					{
+						"id": "a1-articles-1",
+						"text": "O café é bom para acordar.",
+						"translation": "コーヒーは目覚めによいです。",
+						"focus": "O café",
+						"distractors": [
+							"A café",
+							"Os café",
+							"As café"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-articles-2",
+						"text": "Os livros são novos.",
+						"translation": "本は新しいです。",
+						"focus": "Os livros",
+						"distractors": [
+							"As livros",
+							"O livros"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-articles-3",
+						"text": "As janelas são grandes.",
+						"translation": "窓は大きいです。",
+						"focus": "As janelas",
+						"distractors": [
+							"Os janelas",
+							"A janelas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-articles-4",
+						"text": "O Brasil é grande.",
+						"translation": "ブラジルは大きいです。",
+						"focus": "O Brasil",
+						"distractors": [
+							"Brasil",
+							"A Brasil",
+							"Os Brasil"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-articles-5",
+						"text": "O João não está.",
+						"translation": "ジョアンはいません。",
+						"focus": "O João",
+						"distractors": [
+							"A João",
+							"Os João"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-articles-6",
+						"text": "Portugal é pequeno.",
+						"translation": "ポルトガルは小さいです。",
+						"focus": "Portugal",
+						"distractors": [
+							"O Portugal",
+							"A Portugal"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-articles-7",
+						"text": "Bom dia, Ana!",
+						"translation": "おはよう、アナ！",
+						"focus": "Ana",
+						"distractors": [
+							"a Ana",
+							"o Ana"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "不定冠詞：um, uma, uns, umas",
+			"lesson": {
+				"id": "a1-indefinite",
+				"level": "a1",
+				"title": "不定冠詞：um, uma, uns, umas",
+				"summary": "um、uma、uns、umas は「ある〜、一つの〜、いくつかの〜」を表し、名詞の性と数に合わせます。数の前の uns、umas は「約〜」の意味です。ser で職業を言うときは冠詞を使いません（Sou enfermeira）が、形容詞がつくとふつう冠詞が戻ります（É um professor muito simpático）。",
+				"pattern": [
+					"um livro, uma casa, uns livros, umas casas",
+					"uns dez minutos = 約10分",
+					"Sou enfermeira. / É um professor muito simpático."
+				],
+				"body": [
+					"不定冠詞には四つの形があり、名詞に一致します。男性単数は um（um livro）、女性単数は uma（uma casa）、男性複数は uns（uns livros）、女性複数は umas（umas casas）です。um と uma は数の「1」でもあるので、Um café, por favor は単に「コーヒーをください」とも、数を意識した「コーヒーを一つください」とも取れます。Só um bilhete は「切符を一枚だけ」という意味です。",
+					"uns と umas は「いくつかの」という意味です：umas flores（何本かの花）。ただし複数では、冠詞をまったく使わないことがとても多いです：Tenho amigos em Lisboa（リスボンに友達がいます）、Há flores na mesa（テーブルの上に花があります）。数の前では「約〜、〜くらい」の意味になり、名詞に一致します：uns dez minutos（約10分）、umas vinte pessoas（20人くらい）。ポルトガルでおおよその数を言うときにとてもよく使う言い方なので、聞き取れるようにしておきましょう。em（〜に、〜で）のあとでは冠詞が em と結びつき、num、numa、nuns、numas になります：Vivo numa casa grande（私は大きな家に住んでいます）。ポルトガルではこれがふつうの形で、ブラジルの文章で見かける em uma はヨーロッパのポルトガル語では使いません。",
+					"ser で職業を言うとき、ポルトガル語では冠詞をつけません：Sou enfermeira（私は看護師です）、O Pedro é médico（ペドロは医者です）。国籍も同じです：Sou português（私はポルトガル人です）、Ela é alemã（彼女はドイツ人です）、É americano（彼はアメリカ人です）。日本語の「看護師です」にも冠詞はないので、この点は日本語の感覚のままで大丈夫です。英語を学んだ人は I'm a nurse につられて um や uma を入れがちなので、Sou enfermeira をひとかたまりで覚えましょう。形容詞で人を描写するときは、ふつう冠詞が戻ります：A Rita é uma boa médica（リタはいい医者です）、É um professor muito simpático（とても感じのいい先生です）。bom や boa の場合は冠詞なしでも聞かれます：É boa médica。"
+				],
+				"examples": [
+					{
+						"id": "a1-indefinite-1",
+						"text": "É uma casa grande.",
+						"translation": "大きな家です。",
+						"focus": "uma casa",
+						"distractors": [
+							"um casa",
+							"umas casa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-2",
+						"text": "Só um bilhete, por favor.",
+						"translation": "切符を一枚だけお願いします。",
+						"focus": "um bilhete",
+						"distractors": [
+							"uma bilhete",
+							"uns bilhete"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-3",
+						"text": "A viagem demora uns dez minutos.",
+						"translation": "移動には10分ほどかかります。",
+						"focus": "uns",
+						"distractors": [
+							"umas",
+							"um"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-4",
+						"text": "Tenho umas flores para ti.",
+						"translation": "君にあげる花があるんだ。",
+						"focus": "umas flores",
+						"distractors": [
+							"uns flores",
+							"uma flores"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-5",
+						"text": "— O que é que faz na vida? — Sou enfermeira.",
+						"translation": "— お仕事は何をなさっていますか。— 看護師です。",
+						"focus": "enfermeira",
+						"distractors": [
+							"uma enfermeira",
+							"um enfermeira"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-6",
+						"text": "O Pedro é um professor muito simpático.",
+						"translation": "ペドロはとても感じのいい先生です。",
+						"focus": "um professor",
+						"distractors": [
+							"professor",
+							"uma professor"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "名詞と形容詞の複数形",
+			"lesson": {
+				"id": "a1-plural",
+				"level": "a1",
+				"title": "名詞と形容詞の複数形：-s, -es, -ns, -ais, -ões",
+				"summary": "複数形はふつう -s をつけて作ります。-r、-z、強勢のある語末の -s（país）で終わる語は -es をつけ、-m は -ns になります。-al、-el、-ol、-ul では -l が -is になり（animais、papéis）、強勢のある -il は -is（gentis）、強勢のない -il は -eis（fáceis）になります。-ão には三通りの複数形があり、一語ずつ覚えます。",
+				"pattern": [
+					"casa → casas; mulher → mulheres; luz → luzes; homem → homens",
+					"animal → animais; papel → papéis; espanhol → espanhóis; azul → azuis; agradável → agradáveis; fácil → fáceis",
+					"mão → mãos; pão → pães; avião → aviões"
+				],
+				"body": [
+					"ほとんどの複数形は -s をつけるだけです。母音で終わる名詞と形容詞は -s をつけます：casa、casas；livro、livros；café、cafés；grande、grandes（-ão で終わる語は別です。後で説明します）。冠詞と形容詞も複数形になります：o carro novo、os carros novos。日本語の名詞はふつう単数と複数で形が変わらないので、冠詞・名詞・形容詞をそろえて複数にすることを意識しましょう。語によっては、強勢のある o が複数形で開いた音になり、形容詞では女性形でも開きます：novo /ˈnovu/、nova /ˈnɔvɐ/、novos /ˈnɔvuʃ/、novas /ˈnɔvɐʃ/；ovo /ˈovu/、ovos /ˈɔvuʃ/。閉じたままの語も多くあります：bolo /ˈbolu/、bolos /ˈboluʃ/。（/o/ は唇を丸めて口を狭くした「オ」、/ɔ/ は口を大きく開けた「オ」です。日本語の「オ」はその中間くらいの音です。）ヨーロッパのポルトガル語では語末の -s は /ʃ/ で、「シ」の子音に近い音です。有声子音の前では /ʒ/ になります。「ジ」の子音に近いですが、舌を上あごにつけずに出す摩擦音です：os livros /uʒ ˈlivɾuʃ/。母音の前では /z/ として次の語につながります：os amigos /uz‿ɐˈmiɡuʃ/。",
+					"子音で終わる語はもう少し変化します。-r と -z のあと、そして強勢のある最後の音節の -s のあとでは -es をつけます：mulher、mulheres；flor、flores；luz、luzes；país、países（アクセント記号は残ります。強勢のある i が独立した音節であることを示すからです：pa-í-ses）；português、portugueses；inglês、ingleses（強勢の位置は変わりませんが、複数形にはアクセント記号が要りません）。語末の -m は -ns になります：homem、homens；jardim、jardins；bom、bons。-al、-el、-ol、-ul で終わる語は -l を -is に変えます：animal、animais；azul、azuis。-el、-ol の e や o に強勢があるときは、複数形でアクセント記号がつきます：papel、papéis；hotel、hotéis；espanhol、espanhóis。-el に強勢がないときは、e にアクセント記号はつきません：amável、amáveis；agradável、agradáveis；possível、possíveis。強勢のない -il で終わる語は -eis になります：fácil、fáceis；difícil、difíceis。強勢のある -il は -is になるだけです：gentil、gentis。",
+					"-ão で終わる語には三通りの複数形があり、一語ずつ覚える必要があります：mão、mãos（手）；irmão、irmãos（兄弟）；pão、pães（パン）；cão、cães（犬）；alemão、alemães（ドイツ人）；avião、aviões（飛行機）；estação、estações（駅）；lição、lições（課、レッスン）。いちばん多いのは -ões で、-ção で終わる語はすべて -ões になります。最後に、強勢のない語末の -s と強勢のある -s を混同しないようにしましょう。lápis（鉛筆）は lá に強勢があるので、形がまったく変わりません：o lápis、os lápis。一方 país は -es をつけます。だから Os lápis são azuis ですが、Os países são grandes となります。"
+				],
+				"examples": [
+					{
+						"id": "a1-plural-1",
+						"text": "As mulheres são altas.",
+						"translation": "女性たちは背が高いです。",
+						"focus": "mulheres",
+						"distractors": [
+							"mulhers",
+							"mulher"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-2",
+						"text": "Os bolos são bons.",
+						"reading": "/uʒ ˈboluʃ ˈsɐ̃w̃ ˈbõʃ/",
+						"translation": "ケーキはおいしいです。",
+						"focus": "bons",
+						"distractors": [
+							"bom",
+							"boms"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-3",
+						"text": "Os hotéis são caros.",
+						"translation": "ホテルは高いです。",
+						"focus": "hotéis",
+						"distractors": [
+							"hotels",
+							"hoteles",
+							"hotel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-4",
+						"text": "Os pães estão frescos.",
+						"reading": "/uʃ ˈpɐ̃j̃z‿ɨʃˈtɐ̃w̃ ˈfɾeʃkuʃ/",
+						"translation": "パンは焼きたてです。",
+						"focus": "pães",
+						"distractors": [
+							"pãos",
+							"pões"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-5",
+						"text": "Os aviões são grandes.",
+						"reading": "/uz‿ɐˈvjõj̃ʃ ˈsɐ̃w̃ ˈɡɾɐ̃dɨʃ/",
+						"translation": "飛行機は大きいです。",
+						"focus": "aviões",
+						"distractors": [
+							"aviãos",
+							"aviães"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-6",
+						"text": "Os portugueses são simpáticos.",
+						"translation": "ポルトガル人は感じがいいです。",
+						"focus": "portugueses",
+						"distractors": [
+							"português",
+							"portuguêses"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-7",
+						"text": "Os lápis são azuis.",
+						"translation": "鉛筆は青いです。",
+						"focus": "lápis",
+						"distractors": [
+							"lápises",
+							"lápisses"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "形容詞：一致と位置",
+			"lesson": {
+				"id": "a1-adjectives",
+				"level": "a1",
+				"title": "形容詞：一致と位置（novo, nova, grande）",
+				"summary": "ポルトガル語の形容詞は名詞の性と数に一致します（um carro novo、uma casa nova）。ほとんどの形容詞は名詞のあとに置きますが、bom、grande、velho などよく使う一部の形容詞は前に置くことも多くあります。",
+				"pattern": [
+					"um carro novo, uma casa nova, uns carros novos, umas casas novas",
+					"grande, feliz, azul：男女同形 / português → portuguesa, trabalhador → trabalhadora",
+					"ふつうは名詞のあと（um carro novo）；bom, grande, velho は前に置くことも多い（um grande amigo）"
+				],
+				"body": [
+					"ポルトガル語の形容詞は、修飾する名詞の性と数に合わせて形を変えます。日本語の形容詞は名詞によって形が変わらないので、ここは新しく慣れる必要があります。-o で終わる形容詞には四つの形があります：novo、nova、novos、novas（新しい）。強勢のある母音に耳を傾けてください。novo /ˈnovu/ では閉じた音ですが、nova /ˈnɔvɐ/、novos /ˈnɔvuʃ/、novas /ˈnɔvɐʃ/ では開いた音です。-oso で終わる形容詞も同じです：famoso、famosa（有名な）。ただし、すべての形容詞がこうなるわけではありません。gordo /ˈɡoɾdu/、gorda /ˈɡoɾdɐ/（太った）は四つの形すべてで閉じた音のままなので、音も一語ずつ覚えましょう。-e で終わる形容詞と、子音で終わる形容詞の多くは男女同形で、複数のときだけ変わります：um carro grande、uma casa grande；feliz、felizes（幸せな）；azul、azuis（青い）。女性形で -a を加える形容詞もあります。-ês は -esa になり（português、portuguesa；inglês、inglesa）、語尾がつくとアクセント記号は消えます：portuguesa、portugueses。-or は -ora になります（trabalhador、trabalhadora：働き者の）。ただし melhor（よりよい、最もよい）、pior（より悪い、最も悪い）、maior（より大きい、最も大きい）、menor（より小さい、最も小さい。ポルトガルのふだんの会話では mais pequeno のほうがよく聞かれます）は男女同形です：a minha melhor amiga（私の親友）、uma casa maior（もっと大きな家）。子音や -ão で終わるほかの国籍の形容詞にも女性形があります：espanhol、espanhola；alemão、alemã（ドイツの）。男女混合のグループには男性複数形を使います：o Pedro e a Rita são simpáticos。",
+					"ほとんどの形容詞は名詞のあとに置きます。日本語の「新しい車」とは逆の語順です：um carro novo（新しい車）、uma camisola azul（青いセーター）、um vinho português（ポルトガルのワイン）。色と国籍は必ず名詞のあとです。短くてよく使う一部の形容詞は、名詞の前に置かれることが多くあります：bom、mau、grande、pequeno、velho（um bom vinho、uma pequena aldeia）。bom の女性形は boa、mau の女性形は má です（複数は bons、boas；maus、más）：uma boa ideia（いい考え）、uma má notícia（悪い知らせ）。日本語の語順に引きずられて形容詞をすべて前に置いてしまうのが、いちばんよくある間違いです：uma bicicleta azul と言い、uma azul bicicleta とは決して言いません。",
+					"これらの形容詞の中には位置によって意味が変わるものがあり、最初に覚えたいのが grande です。人について使うとき、名詞のあとの grande は「体が大きい」という意味です：um amigo grande は体の大きな友達です。名詞の前では「偉大な、すばらしい」という意味になります：O Tiago é um grande amigo（ティアゴは大の親友です）。具体的な物では、前に置いた grande でも「大きい」の意味のままで、強調が加わるだけです：uma grande casa（大きな家）。抽象名詞や映画・本などの作品では、ふつう「大きな、重要な、すばらしい」の意味になります：um grande problema（大問題）、um grande filme（すばらしい映画）。velho も人については grande と同じように働きます：um velho amigo は昔からの友達、um amigo velho は年をとった友達です。novo も、特にニュースでは名詞の前に置かれることがあり、その場合は前のものに代わる「新しい、最新の」という意味になることが多いです：o novo hospital（新しい病院）、a nova ministra（新しい女性大臣）。自分の持ち物については、新品でも自分にとって新しいだけでも、ふつう o meu carro novo（私の新しい車）の語順です。人について ser のあとで novo を使うと、たいてい「若い」という意味です：O Rui é muito novo（ルイはとても若い）。迷ったら名詞のあとに置きましょう。それが中立的な位置です。色はこのように動くことはなく、必ず名詞のあとに来ます：O Rui tem uma camisola azul（ルイは青いセーターを持っています）と言い、uma azul camisola とは言いません。"
+				],
+				"examples": [
+					{
+						"id": "a1-adjectives-1",
+						"text": "A Ana tem uma casa nova.",
+						"translation": "アナは新しい家を持っています。",
+						"focus": "nova",
+						"distractors": [
+							"novo",
+							"novas",
+							"novos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"reading": "/ɐ ˈɐnɐ ˈtɐ̃j̃ ˈumɐ ˈkazɐ ˈnɔvɐ/"
+					},
+					{
+						"id": "a1-adjectives-2",
+						"text": "O Miguel é português e a Inês é inglesa.",
+						"translation": "ミゲルはポルトガル人で、イネスはイギリス人です。",
+						"focus": "inglesa",
+						"distractors": [
+							"inglês",
+							"ingleses",
+							"inglesas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-3",
+						"text": "As raparigas são muito simpáticas.",
+						"translation": "その女の子たちはとても感じがいいです。",
+						"focus": "simpáticas",
+						"distractors": [
+							"simpáticos",
+							"simpática",
+							"simpático"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-9",
+						"text": "As bicicletas da Sofia são azuis.",
+						"translation": "ソフィアの自転車は青いです。",
+						"focus": "azuis",
+						"distractors": [
+							"azul",
+							"azulas",
+							"azuls"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-5",
+						"text": "A Beatriz é muito trabalhadora.",
+						"translation": "ベアトリスはとても働き者です。",
+						"focus": "trabalhadora",
+						"distractors": [
+							"trabalhador",
+							"trabalhadoras",
+							"trabalhadores"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-6",
+						"text": "É uma boa ideia.",
+						"translation": "いい考えですね。",
+						"focus": "boa",
+						"distractors": [
+							"bom",
+							"boas",
+							"bons"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-7",
+						"text": "O Tiago é um grande amigo.",
+						"translation": "ティアゴは大の親友です。",
+						"focus": "um grande amigo",
+						"distractors": [
+							"um amigo grande",
+							"uma grande amiga",
+							"um grandes amigo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjectives-8",
+						"text": "O Rui tem uma camisola azul.",
+						"translation": "ルイは青いセーターを持っています。",
+						"focus": "camisola azul",
+						"distractors": [
+							"azul camisola",
+							"camisola azula",
+							"camisolas azul"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "主語人称代名詞とその省略",
+			"lesson": {
+				"id": "a1-subject-pronouns",
+				"level": "a1",
+				"title": "主語人称代名詞（eu, tu, ele, ela, nós…）と省略のしかた",
+				"summary": "主語人称代名詞（eu、tu、ele、ela、nós、eles、elas、você、vocês）は、だれが行うかを表します。動詞の語尾で人称がわかるので、ポルトガル語ではふつう eu、tu、nós を省きます。",
+				"pattern": [
+					"eu, tu, ele / ela / você, nós, eles / elas / vocês",
+					"Moro em Lisboa. Falamos inglês.（eu も nós も不要：語尾が人称を示す）",
+					"vocês + 三人称複数の動詞：vocês moram, eles moram"
+				],
+				"body": [
+					"ヨーロッパのポルトガル語の主語人称代名詞は次のとおりです：eu（私）、tu（親しい相手一人に対する「君」）、ele（彼）、ela（彼女）、nós（私たち）、eles（彼ら。男性だけ、または男女混合）、elas（彼女ら。女性だけ）、さらに você（あなた。ポルトガルでは面と向かっては避けられることが多いです。呼びかけ方の課を参照）と vocês（あなたたち、君たち）。グループに男性が一人でもいれば eles を使います：o Pedro e a Ana は eles です。vós（あなたがた）は古い文章や祈り、北部の一部の農村で見聞きすることがありますが、ふだんのヨーロッパのポルトガル語では使いません。vocês は友人にも知らない人にも使える複数の「あなたたち」で、eles と同じ動詞の形をとります：vocês moram、eles moram。くだけた話し言葉では、a gente（私たち）を三人称単数の動詞といっしょに使うのもよく耳にします：A gente mora em Lisboa は Moramos em Lisboa と同じ意味です。聞いてわかれば十分で、自分では nós を使いましょう。",
+					"ポルトガル語では、動詞の語尾がすでにだれが行うかを示しています：moro（私は住んでいる）、moras（君は住んでいる）、moramos（私たちは住んでいる）。そのため eu、tu、nós はふつう省きます：Moro em Lisboa（リスボンに住んでいます）、Falamos inglês（私たちは英語を話します）。日本語でも「私は」「私たちは」をいちいち言わないので、この感覚はそのまま生かせます。毎回 eu を入れても間違いではありませんが、日本語で文ごとに「私は」と言うのと同じように、いつも「私」を強調しているようでくどく聞こえます。eu は、より長い主語の一部になるときは残ります：O Rui e eu falamos inglês（ルイと私は英語を話します）。tu も、特に疑問文ではかなりよく残ります：Tu falas inglês? も Falas inglês? もごく普通です。天気や時刻を言うときの形式的な主語もポルトガル語にはなく、日本語と同じく主語なしで言います：É bom（いいですね）、São três horas（3時です）。ele と ela は物を指すこともできますが、主語としてはふつう省きます：A casa? É nova.（家？新しいよ。）",
+					"ele、ela、eles、elas は比較的よく残ります。三人称の動詞の形はいろいろな人に共通だからです：é は「彼は〜だ」「彼女は〜だ」「それは〜だ」「あなたは〜です」のどれにもなります。だれのことかはっきりしないとき、そして二人を対比するときは代名詞を残しましょう：Ela é médica e ele é professor（彼女は医者で、彼は教師です）。ここでは二つの代名詞が対比を担っているので、どちらも必要です。日本語の「彼女は〜、彼は〜」の「は」による対比に似た働きです。前の文でだれのことかがはっきりしたら、また省いてかまいません。eu、tu、nós もほかの人と対比するときは残します：Eles moram em Faro e eu moro em Braga では、eles と対比しているので eu を残しています。"
+				],
+				"examples": [
+					{
+						"id": "a1-subject-pronouns-1",
+						"text": "Ela é médica e ele é professor.",
+						"translation": "彼女は医者で、彼は教師です。",
+						"focus": "ele é",
+						"distractors": [
+							"é",
+							"ela é",
+							"ele és"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-2",
+						"text": "Sou a Rita e moro em Braga.",
+						"translation": "リタです。ブラガに住んでいます。",
+						"focus": "moro",
+						"distractors": [
+							"mora",
+							"moras",
+							"moramos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-3",
+						"text": "Vocês moram em Faro?",
+						"translation": "あなたたちはファロに住んでいるんですか。（複数の人に）",
+						"focus": "Vocês",
+						"distractors": [
+							"Vós",
+							"Tu",
+							"Ele"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-4",
+						"text": "O Pedro e a Ana? Eles moram em Faro e eu moro em Braga.",
+						"translation": "ペドロとアナ？彼らはファロに住んでいて、私はブラガに住んでいます。",
+						"focus": "Eles",
+						"distractors": [
+							"Elas",
+							"Ela",
+							"Ele"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-5",
+						"text": "O Rui e eu falamos inglês.",
+						"translation": "ルイと私は英語を話します。",
+						"focus": "eu",
+						"distractors": [
+							"mim",
+							"ele",
+							"tu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-6",
+						"text": "Tu falas inglês?",
+						"translation": "君は英語を話す？（友達や家族に）",
+						"focus": "falas",
+						"distractors": [
+							"falam",
+							"falamos",
+							"falo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "呼びかけ方：tu, o senhor, a senhora, você",
+			"lesson": {
+				"id": "a1-address",
+				"level": "a1",
+				"title": "呼びかけ方：tu, o senhor, a senhora, você",
+				"summary": "ポルトガル語には「あなた」を表す言い方がいくつもあります。家族や友人には tu、丁寧に話す大人には o senhor か a senhora を使います。você は距離を感じさせることがあるので、ポルトガルでは相手の名前を言うか、動詞だけで済ませることもよくあります。",
+				"pattern": [
+					"tu + 二人称の動詞：Tu moras aqui? / Moras aqui?",
+					"o senhor / a senhora / a Ana + 三人称の動詞：O senhor mora aqui?",
+					"複数：vocês moram（だれにでも）、os senhores / as senhoras moram（改まった言い方）"
+				],
+				"body": [
+					"ポルトガルでは、「あなた」にあたる言葉は話す相手によって変わります。家族、友人、子ども、同年代の若い人、そして多くの場合は同僚には、tu と二人称の動詞を使います。二人称の動詞は現在形では -s で終わります：Tu moras aqui?（ここに住んでるの？）。語尾で tu のことだとわかるので、代名詞はよく省かれます：Moras aqui?",
+					"よく知らない大人、年上の人、店やホテル、役所の人などに丁寧に話すときは、o senhor（男性に）または a senhora（女性に）を、ele や ela と同じ三人称の動詞といっしょに使います：O senhor é de cá?（こちらの方ですか）、A senhora mora aqui perto?（この近くにお住まいですか）。複数では、vocês が友人にも知らない人にも使えるふつうの「あなたたち」で、三人称複数の動詞をとります：Vocês são de Lisboa? 年配のお客さんに対してなど、とても丁寧に言いたいときは os senhores または as senhoras を使います：Os senhores falam inglês?",
+					"você という語もあり、やはり三人称の動詞をとりますが、ポルトガルでは面と向かって言うと、特に年上の人に対しては、よそよそしく、ときには失礼に聞こえることがあります。日本語で目上の人に「あなた」と言うと失礼に響くのに少し似ています。そのため、tu で話さない知り合いには、相手の名前や肩書きを三人称の動詞といっしょに使うことがよくあります：A Ana quer um café? アナについて話しているように見えますが、「アナさん、コーヒーはいかがですか」という意味です。日本語で「あなたは」の代わりに「田中さんは」と言うのと同じ発想です。これを tu と混ぜないでください。冠詞のあとでは、動詞は必ず三人称です。アナと tu で話す間柄なら、冠詞のない名前と tu の形を使います：Ana, queres um café? A Ana queres um café? のように混ぜた形は誤りです。年配の女性には、名前の前に Dona をつけるのが普通です：A Dona Maria quer um café? 年配の男性には、o senhor を名前といっしょに使います：O senhor João quer um café? 両親や祖父母にこのように話す家庭も多くあります：A avó quer um café?（おばあちゃん、コーヒーはいかが？）大学の学位を持つ人、たとえば医者や弁護士には、o senhor doutor、a senhora doutora とよく言います。doutor は博士号を持つ人に限らず、学位のある人に広く使う呼び方です：A senhora doutora pode ver-me hoje?（先生、今日診ていただけますか）。代名詞をまったく使わないこともとても多いです：Quer um café? この問題は単数のときだけで、複数の vocês はどんなグループにも使えるふつうの「あなたたち」です。ブラジルでは você がごく普通の「あなた」なので、ブラジルの映画や歌ではいつも耳にします。ポルトガルでは、tu、o senhor か a senhora、相手の名前、あるいは動詞だけを選びましょう。"
+				],
+				"examples": [
+					{
+						"id": "a1-address-1",
+						"text": "Tu moras em Braga, Inês?",
+						"translation": "イネス、ブラガに住んでるの？",
+						"focus": "moras",
+						"distractors": [
+							"mora",
+							"moram",
+							"moro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-address-2",
+						"text": "O senhor é de cá?",
+						"translation": "こちらの方ですか。（男性に丁寧に）",
+						"focus": "O senhor",
+						"distractors": [
+							"Tu",
+							"Vocês",
+							"Os senhores"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-address-3",
+						"text": "A senhora mora aqui perto?",
+						"translation": "この近くにお住まいですか。（女性に丁寧に）",
+						"focus": "mora",
+						"distractors": [
+							"moras",
+							"moram",
+							"moro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-address-4",
+						"text": "A Ana quer um café?",
+						"translation": "アナさん、コーヒーはいかがですか。（tu で話さない相手、アナ本人に）",
+						"focus": "quer",
+						"distractors": [
+							"queres",
+							"querem",
+							"quero"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-address-5",
+						"text": "Vocês são de Lisboa?",
+						"translation": "あなたたちはリスボンの出身ですか。（複数の人に）",
+						"focus": "são",
+						"distractors": [
+							"és",
+							"é",
+							"somos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-address-6",
+						"text": "Os senhores falam inglês?",
+						"translation": "英語をお話しになりますか。（複数の人に丁寧に）",
+						"focus": "falam",
+						"distractors": [
+							"falamos",
+							"fala",
+							"falas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "ser：だれか、何か",
+			"lesson": {
+				"id": "a1-ser",
+				"level": "a1",
+				"title": "ser：だれか、何であるか（sou, és, é, somos, são）",
+				"summary": "ser（〜である）は、人や物がだれか、何か（名前、職業、国籍、出身、材料、変わらない特徴）を表し、時刻や曜日を言うときにも使います。現在形は sou、és、é、somos、são です。",
+				"pattern": [
+					"eu sou, tu és, ele / ela / você é, nós somos, eles / elas / vocês são",
+					"Sou professora. Sou inglesa. Sou de Lisboa. Sou do Porto.",
+					"A Rita é alta. A mesa é de madeira."
+				],
+				"body": [
+					"ser（〜である）は不規則動詞で、現在形は初日から必要です：eu sou、tu és、ele / ela / você é、nós somos、eles / elas / vocês são。ほかの動詞と同じく、eu、tu、nós はふつう省きます：Sou a Rita. Somos de Coimbra. ser は人や物がだれか、何かを表します。たとえば名前（Sou o Rui。ポルトガルでは名前にふつう o や a をつけますが、Chamo-me Rui のように chamo-me のあとや、Tu és inglês, Rui? のように名前で呼びかけるときはつけません）、国籍（Sou inglesa：私はイギリス人です）、そして de を使って物の材料を表します：A mesa é de madeira（そのテーブルは木製です）。ser は時刻や曜日も表します：São três horas（3時です）。ただし1時、正午、午前0時は動詞が単数になります：É uma hora、É meio-dia（正午です）、É meia-noite（午前0時です）。Hoje é segunda-feira（今日は月曜日です）。",
+					"ser は、人や物に備わっていて、その時々で変わらない特徴も表します：A Rita é alta（リタは背が高い）、O Pedro é simpático（ペドロは感じがいい）。職業には冠詞をつけません：Sou professor（私は教師です）、O Pedro é médico（ペドロは医者です）。é um médico と言うと、é um médico muito bom のように何か続けるつもりのように聞こえます。日本語の「〜です」は何にでも使えるので、日本語話者は「です」をすべて ser にしがちです。今いる場所や今の気分・状態には、次の課で学ぶ estar を使います。建物や場所がどこにあるかは、estar よりも ficar か ser を使うのが普通です：Onde fica a estação?（駅はどこですか）Onde é a casa de banho?（トイレはどこですか）",
+					"出身を言うには ser de を使います：Sou de Lisboa（リスボン出身です）。ほとんどの町には冠詞がないので、de Lisboa、de Coimbra、de Faro、de Braga と言います。冠詞がつく地名もいくつかあり、その場合 de が冠詞と結びつきます：o Porto は do Porto、o Algarve は do Algarve になります。だから O Miguel e a Rita são do Porto と言い、de Porto とは言いません。国名はその逆で、ほとんどに冠詞があるので de が冠詞と結びつきます：Sou do Brasil、Sou da Alemanha、Sou dos Estados Unidos。Portugal は冠詞のない数少ない国の一つです：Sou de Portugal。Angola、Moçambique、Cabo Verde にも冠詞はありません：Sou de Angola、Sou de Cabo Verde。ヨーロッパのポルトガル語では、Inglaterra、França、Espanha、Itália も de のあとではふつう冠詞を省きます：Sou de Inglaterra、Sou de França（ブラジルでは da Inglaterra、da França と言います）。これらの結合形は、de と em の縮約の課で詳しく学びます。"
+				],
+				"examples": [
+					{
+						"id": "a1-ser-1",
+						"text": "A Inês e eu somos de Coimbra.",
+						"translation": "イネスと私はコインブラ出身です。",
+						"focus": "somos",
+						"distractors": [
+							"são",
+							"sou",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-2",
+						"text": "O Pedro é médico.",
+						"translation": "ペドロは医者です。",
+						"focus": "é médico",
+						"distractors": [
+							"está médico",
+							"é médica",
+							"são médico"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-3",
+						"text": "Tu és inglês, Rui?",
+						"translation": "ルイ、君はイギリス人なの？",
+						"focus": "és",
+						"distractors": [
+							"é",
+							"são",
+							"sou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-4",
+						"text": "O Miguel e a Rita são do Porto.",
+						"translation": "ミゲルとリタはポルト出身です。",
+						"focus": "do Porto",
+						"distractors": [
+							"de Porto",
+							"da Porto",
+							"no Porto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-5",
+						"text": "A Rita e o Tiago são altos.",
+						"translation": "リタとティアゴは背が高いです。",
+						"focus": "são altos",
+						"distractors": [
+							"são altas",
+							"é altos",
+							"é alto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-6",
+						"text": "As cadeiras são de madeira.",
+						"translation": "その椅子は木製です。",
+						"focus": "são",
+						"distractors": [
+							"é",
+							"somos",
+							"sou"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ser"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "estar：どこに、どんな状態か",
+			"lesson": {
+				"id": "a1-estar",
+				"level": "a1",
+				"title": "estar：どこにいるか、どんな状態か（estou, está, estão）",
+				"summary": "estar は、人や動かせる物がどこにあるか、また疲れている、病気だなど変わりうる状態や気持ちを表す「〜である、〜にいる」です。estar com fome（おなかがすいている。ポルトガルでは tenho fome も同じくらい使います）や está bem（いいよ、わかった）にも使います。",
+				"pattern": [
+					"eu estou, tu estás, ele/ela/você está, nós estamos, eles/elas/vocês estão",
+					"estar em + 場所：O Rui está em casa. / estar + 状態：Estou cansada.",
+					"estar com fome, sede, frio, calor, sono"
+				],
+				"body": [
+					"estar はポルトガル語の二つ目の「〜である」です。presente（直説法現在）の形は、eu estou、tu estás、ele、ela、você、o senhor、a senhora は está、nós estamos、eles、elas、vocês は estão です。語尾でだれのことかわかるので、ふつう代名詞は省きます：Estou em Lisboa（リスボンにいます）。アクセント記号に注意してください。está（〜にいる、〜である）は語末に強勢があり /ɨʃˈta/、esta（この）/ˈɛʃtɐ/ とは別の語です。",
+					"estar は、人や動かせる物が今どこにあるかを表します：O Rui está em casa（ルイは家にいます）、O carro está ali（車はあそこにあります）。日本語の「いる」「ある」に近い使い方です。また、その時の状態や気持ち、つまり変わりうることにも使います：Estou cansada（疲れています）、A Inês está doente（イネスは病気です）、Estamos contentes（私たちはうれしいです）。形容詞は人に一致するので、女性は estou cansada、男性は estou cansado と言います。日常の決まり文句を二つ覚えましょう。está bem は「いいよ、わかった」、Estou? はポルトガルで多くの人が電話に出るときの言葉（「もしもし」）です。",
+					"空腹、のどの渇き、寒さ、暑さ、眠気は estar com で表します：estou com fome（おなかがすいている）、estás com sede（君はのどが渇いている）、estamos com frio（私たちは寒い）、ele está com sono（彼は眠い）。ポルトガルでは ter（持つ）を使う言い方も同じくらいよく聞かれ、こちらを好む人も多くいます：tenho fome、tenho sede、tenho frio、tenho calor、tenho sono。ter はまもなく学びます。どちらも正しく、よく使われます。estar を使うときは com を省かないでください：estou com fome と言い、estou fome とは言いません。天気と混同しないようにしましょう。Hoje está frio（今日は寒い）には com も人もなく、天気のことです。estou com frio（私は寒い）は自分の感じ方のことです。日本語ではどちらも「寒い」なので、特に注意が必要です。",
+					"出身地と今いる場所を取り違えないようにしましょう。出身は変わらない事実なので ser を使います：O Tiago é de Lisboa（ティアゴはリスボン出身です）。今どこにいるかは estar です：O Tiago é de Lisboa, mas está em Faro。日本語でも「リスボン出身です」と「ファロにいます」は言い分けるので、その区別をそのまま当てはめれば大丈夫です。出身地のことか、今日いる場所のことかを考えてください。"
+				],
+				"examples": [
+					{
+						"id": "a1-estar-1",
+						"text": "O Rui está em casa.",
+						"translation": "ルイは家にいます。",
+						"focus": "está",
+						"distractors": [
+							"é",
+							"estão",
+							"estou"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-2",
+						"text": "Hoje estou muito cansada.",
+						"translation": "今日はとても疲れています。",
+						"focus": "estou",
+						"distractors": [
+							"sou",
+							"estamos",
+							"estão"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-3",
+						"text": "A Ana e o Pedro estão em Braga.",
+						"translation": "アナとペドロはブラガにいます。",
+						"focus": "estão",
+						"distractors": [
+							"está",
+							"estamos",
+							"são"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-4",
+						"text": "Estamos com muita fome.",
+						"translation": "私たちはとてもおなかがすいています。",
+						"focus": "Estamos com",
+						"distractors": [
+							"Somos com",
+							"Estamos em",
+							"Estamos de"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-5",
+						"text": "Está bem, até logo.",
+						"translation": "わかった、じゃあまたあとで。",
+						"focus": "Está",
+						"distractors": [
+							"É",
+							"Sou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-6",
+						"text": "O Tiago é de Lisboa, mas está em Faro.",
+						"translation": "ティアゴはリスボン出身ですが、ファロにいます。",
+						"focus": "está",
+						"distractors": [
+							"é",
+							"estão",
+							"são"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"estar"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "ser か estar か",
+			"lesson": {
+				"id": "a1-ser-estar",
+				"level": "a1",
+				"title": "ser か estar か：ふだんどうか、今どうか",
+				"summary": "ser も estar も「〜である」ですが、ser は物事が一般にどうであるかと催しが行われる場所に、estar は今どうであるかと、人や動かせる物の居場所に使います。建物や町にはふつう ficar か ser を使います：Onde fica a estação?",
+				"pattern": [
+					"ser：一般にどうか（A sopa é boa.）/ estar：今どうか（A sopa está boa.）",
+					"人・動かせる物：estar；建物：ふつう ficar か ser（Onde fica / é a estação?）",
+					"催し：ser + 場所（A festa é em casa da Rita.）"
+				],
+				"body": [
+					"ポルトガル語には「〜である」を表す動詞が二つあり、どちらを使うかは言いたいことによって決まります。ser は、物事が何であるか、一般にどうであるかを表します。性質や性格、職業などです（職業には um や uma をつけません：A Beatriz é professora、ベアトリスは教師です）。estar は、その時どうであるか、つまり変わりうる状態を表します。A sopa é boa（このスープはおいしい：いつもよく作られている、おいしいスープだ）と A sopa está boa（スープがおいしい：今のこのスープの味）を比べてみましょう。同じように、O Pedro é alegre は彼が陽気な人だという意味で、O Pedro está alegre は今日は機嫌がいいという意味です。",
+					"場所については、何の場所を言うのかを考えます。人や動かせる物には estar を使います：Hoje o Rui está em Coimbra、O telemóvel está aqui。建物、町など決して動かないものには、ポルトガルでとてもよく使う ficar（位置する）か ser を使うのが普通です：Onde fica a estação? も Onde é a estação? も「駅はどこですか」という意味です。Onde está a estação? も耳にしますが、fica と é のほうが自然です。日本語では人には「いる」、物には動くか動かないかに関係なく「ある」を使いますが、ポルトガル語で大事なのは動くかどうかです。建物の「ある」をそのまま estar にしないようにしましょう。パーティー、授業、会議、コンサートなどの催しが行われる場所には ser を使います：A festa é em casa da Rita（da は de と a の結合形です。まもなく学びます）。",
+					"間違えやすい点が二つあります。一つ目は、意味が変わる形容詞です。O Miguel é aborrecido は「ミゲルは退屈な人だ」という意味ですが、Hoje o Miguel está aborrecido com o irmão は、今日は兄弟にうんざりしている、腹を立てているという意味です。ポルトガルでは、com のない estou aborrecido は単に「退屈している」という意味になることが多いです。二つ目は、パーティーは場所に置かれた人や物ではなく催しだということです。そのため A festa é em casa da Rita は場所の話でも ser を使い、estar を使うと不自然に聞こえます。日本語でも催しについては「リタの家にある」ではなく「リタの家で開かれる」と言うのと似た区別です。"
+				],
+				"examples": [
+					{
+						"id": "a1-ser-estar-1",
+						"text": "A Beatriz é professora, mas hoje está doente.",
+						"translation": "ベアトリスは教師ですが、今日は病気です。",
+						"focus": "está",
+						"distractors": [
+							"é",
+							"estão",
+							"são"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-2",
+						"text": "Hoje o Rui está em Coimbra.",
+						"translation": "ルイは今日コインブラにいます。",
+						"focus": "está",
+						"distractors": [
+							"é",
+							"são",
+							"estão"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-3",
+						"text": "O telemóvel está aqui.",
+						"translation": "携帯電話はここにあります。",
+						"focus": "está",
+						"distractors": [
+							"é",
+							"estão",
+							"és"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-4",
+						"text": "A estação fica longe, mas o Rui já está lá.",
+						"translation": "駅は遠いですが、ルイはもうそこにいます。",
+						"focus": "está",
+						"distractors": [
+							"é",
+							"estão",
+							"são"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-5",
+						"text": "Hoje o Miguel está aborrecido com o irmão.",
+						"translation": "ミゲルは今日、兄弟に腹を立てています。",
+						"focus": "está",
+						"distractors": [
+							"é",
+							"estão",
+							"estou"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-6",
+						"text": "A festa é em casa da Rita.",
+						"translation": "パーティーはリタの家で開かれます。",
+						"focus": "é",
+						"distractors": [
+							"está",
+							"estão",
+							"são"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-9",
+						"text": "A Rita é calma, mas hoje está nervosa.",
+						"translation": "リタは落ち着いた人ですが、今日は緊張しています。",
+						"focus": "está",
+						"distractors": [
+							"é",
+							"estão",
+							"estou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-8",
+						"text": "Hoje é segunda-feira.",
+						"translation": "今日は月曜日です。",
+						"focus": "é",
+						"distractors": [
+							"está",
+							"estão",
+							"és"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ser",
+					"estar",
+					"ficar"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "直説法現在：-ar 動詞",
+			"lesson": {
+				"id": "a1-present-ar",
+				"level": "a1",
+				"title": "-ar 動詞の直説法現在：falo, falas, fala",
+				"summary": "presente（直説法現在）では、-ar 動詞は -ar を取って -o、-as、-a、-amos、-am をつけます：falo、falas、fala、falamos、falam。習慣、事実、今当てはまること（Moro em Lisboa）、決まった予定に使います。今まさに進行中の動作には、ポルトガルでは estar a + 不定詞を使います。",
+				"pattern": [
+					"falar：eu falo, tu falas, ele/ela/você fala, nós falamos, eles/elas/vocês falam",
+					"o senhor / a senhora fala; os senhores / as senhoras falam",
+					"時を表す語 + presente で予定：Amanhã trabalho em casa."
+				],
+				"body": [
+					"ポルトガル語の動詞の大部分は -ar で終わります。presente（直説法現在）を作るには、-ar を取って語尾をつけます：falar は eu falo、tu falas、ele fala、nós falamos、eles falam となります。日本語の動詞と違い、主語の人称と数によって語尾が変わります。você、o senhor、a senhora は ele と同じ形（O senhor fala inglês）、vocês、os senhores、as senhoras は eles と同じ形です。ポルトガルでは você は安心して使える丁寧な「あなた」ではありません。面と向かって言うと、よそよそしく、ときには失礼に聞こえることがあります。丁寧に言うには、o senhor / a senhora、相手の名前（A Ana fala inglês?）、または動詞だけ（Fala inglês?）を使います。友人、家族、子どもには tu を使い、複数の相手にはふつう vocês を使います。語尾がそれぞれ違うので、eu、tu、nós はふつう省きます：Moro em Lisboa（リスボンに住んでいます）。練習問題ではだれのことかわかるように代名詞を残すことが多いですが、会話ではふつう Moro em Lisboa とだけ言います。強勢に注意してください。falo、falas、fala、falam は fa- に強勢がありますが、falamos は -la- に強勢があります：/fɐˈlɐmuʃ/。強勢が移ると、語幹の母音も変わることがよくあります：moro /ˈmɔɾu/、mora /ˈmɔɾɐ/ ですが、moramos /muˈɾɐmuʃ/ です。-am の語尾は鼻音化した二重母音 /ɐ̃w̃/ で、não と同じ音です。鼻にかけた「アウン」に近いと言えますが、日本語にはない音です：falam は /ˈfalɐ̃w̃/ です。すべての -ar 動詞がこの型に従うわけではありません。すでに学んだ estar（estou、estás、está、estamos、estão）や、dar（与える）の dou、dás、dá、damos、dão がその例です。ポルトガルでは、完全過去（pretérito perfeito）は開いた a の falámos /fɐˈlamuʃ/ と書き、現在形の falamos と区別します。ブラジルではどちらも falamos と書きます。",
+					"presente は、習慣（Trabalho em Braga、ブラガで働いています）、事実（O comboio chega sempre tarde、電車はいつも遅れて着きます）、今当てはまること（Moro com a Rita、リタと住んでいます）に使います。ポルトガルでは、presente の文では sempre（いつも）はふつう動詞のあとに置きます：chega sempre tarde。動詞の前に置くと、特に疑問文では「結局、やはり」の意味になることが多いです：Sempre ficas?（結局、残るの？）。よく使う動詞：morar（住む）、trabalhar（働く）、estudar（勉強する）、chegar（着く）、ficar（とどまる。Onde fica a estação? のように「位置する」の意味もあります）、falar（話す）、gostar de（好きだ）。gostar は好きなものの前に de をとります：Gosto de café、Gosto do Porto（do は de と o の結合形です）。短い答えでは単独で使います：Gostas? Gosto! 疑問文や否定文でも動詞の形はそのままで、ほかに語を加える必要はありません。時を表す語といっしょに使うと、予定も表します（Amanhã falo com a Rita。下を参照）。今この瞬間に進行中の動作には、ポルトガルでは estar a と不定詞を使うのが普通です（estou a trabalhar、今働いているところです）。日本語の「〜しているところだ」にあたり、まもなく学びます。ブラジルでは代わりに estou trabalhando と言います。",
+					"予定を言うとき、日本語では「明日は家で仕事をします」のように、過去ではない形をそのまま使います。ポルトガル語も同じで、時を表す語といっしょに presente を使うだけです：Amanhã a Sofia trabalha em casa（ソフィアは明日、在宅で働きます）。amanhã、hoje、logo のような時を表す語が、未来のことだと示します。日本語の感覚がそのまま使えるところです。決まった予定や約束にこの言い方を使いましょう。あとで ir と不定詞の形（vou trabalhar）も学びます。"
+				],
+				"examples": [
+					{
+						"id": "a1-present-ar-1",
+						"text": "Eu moro em Lisboa.",
+						"translation": "私はリスボンに住んでいます。",
+						"focus": "moro",
+						"distractors": [
+							"mora",
+							"moras",
+							"moram"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-2",
+						"text": "Tu trabalhas muito.",
+						"translation": "君はよく働くね。",
+						"focus": "trabalhas",
+						"distractors": [
+							"trabalha",
+							"trabalho",
+							"trabalham"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-3",
+						"text": "Nós falamos português em casa.",
+						"reading": "/ˈnɔʃ fɐˈlɐmuʃ puɾtuˈɡez‿ɐ̃j̃ ˈkazɐ/",
+						"translation": "私たちは家ではポルトガル語を話します。",
+						"focus": "falamos",
+						"distractors": [
+							"falam",
+							"falo",
+							"fala"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-4",
+						"text": "O senhor fala muito bem português.",
+						"translation": "ポルトガル語がとてもお上手ですね。（男性に丁寧に）",
+						"focus": "fala",
+						"distractors": [
+							"falas",
+							"falo",
+							"falam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-5",
+						"text": "Hoje a Ana e o Rui ficam em casa.",
+						"translation": "アナとルイは今日、家にいます。",
+						"focus": "ficam",
+						"distractors": [
+							"fica",
+							"ficamos",
+							"fico"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-6",
+						"text": "O comboio chega sempre tarde.",
+						"translation": "電車はいつも遅れて着きます。",
+						"focus": "chega",
+						"distractors": [
+							"chegas",
+							"chego",
+							"chegam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-7",
+						"text": "Amanhã a Sofia trabalha em casa.",
+						"translation": "ソフィアは明日、在宅で働きます。",
+						"focus": "trabalha",
+						"distractors": [
+							"trabalho",
+							"trabalhar",
+							"trabalham"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-8",
+						"text": "A Rita gosta de café.",
+						"translation": "リタはコーヒーが好きです。",
+						"focus": "gosta de",
+						"distractors": [
+							"gosta",
+							"gosta em",
+							"gostas de"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "直説法現在：-er 動詞と -ir 動詞",
+			"lesson": {
+				"id": "a1-present-er-ir",
+				"level": "a1",
+				"title": "-er 動詞と -ir 動詞の直説法現在：como, abro, durmo",
+				"summary": "-er 動詞と -ir 動詞は -o、-es、-e、-emos または -imos、-em をとります：como、comes、come、comemos、comem；abro、abres、abre、abrimos、abrem。conheço、sigo、durmo、sinto、prefiro のように、eu の形だけが変わる動詞もあります。",
+				"pattern": [
+					"comer：como, comes, come, comemos, comem",
+					"abrir：abro, abres, abre, abrimos, abrem",
+					"eu の形だけ変わる：conheço, sigo, durmo, sinto, prefiro"
+				],
+				"body": [
+					"-er と -ir で終わる動詞も、presente（直説法現在）では -ar 動詞と同じように、語尾を取って新しい語尾をつけます。-er 動詞の comer は como、comes、come、comemos、comem になります。-ir 動詞の語尾は nós 以外は同じです：abrir は abro、abres、abre、abrimos、abrem です。いつものように、você と o senhor は ele の形（come、abre）、vocês は eles の形（comem、abrem）をとります。-em の語尾は em（〜に、〜で）という語と同じ /ɐ̃j̃/ と発音します。鼻にかけた「アイン」に近いと言えますが、正確には日本語にない音です：comem は /ˈkɔmɐ̃j̃/ です。母音にも耳を傾けてください。多くの -er 動詞では、強勢のある母音が eu の形では閉じ、tu、ele、eles の形では開きます：como /ˈkomu/ ですが comes /ˈkɔmɨʃ/、come /ˈkɔmɨ/；bebo /ˈbebu/ ですが bebes /ˈbɛbɨʃ/。（/ɨ/ は口をほとんど動かさない、ごく弱い母音で、聞こえないほど弱くなることもあります。）よく使う動詞：beber（飲む）、viver（住む、生きる。住んでいる場所には morar も同じくらい使います：vivo em Braga とも moro em Braga とも言えます）、escrever（書く）、abrir（開ける）、partir（出発する、壊す）、decidir（決める）。",
+					"eu の形だけが変わる動詞もあります。conhecer（人や場所を知っている）では、/s/ の音を保つために conheço で c が ç になります。また bebo と bebes と同じように、e は conheço /kuˈɲesu/ では閉じ、conheces /kuˈɲɛsɨʃ/ では開きます。語幹の母音が変わる動詞もあります。dormir（眠る）では o が u になって durmo、sentir（感じる）、preferir（より好む）、seguir（ついて行く、続ける）では e が i になって sinto、prefiro、sigo になります。sigo では u も消えます。o の前の g はそれだけで /ɡ/ の音になるからです。ほかの形のつづりは規則的なままです：conheces、segues、dormes、sentes、preferes。dormes /ˈdɔɾmɨʃ/、segues /ˈsɛɡɨʃ/、preferes /pɾɨˈfɛɾɨʃ/ では、comes や conheces と同じく強勢のある母音が開きます。ほかにもよく使う動詞で eu の形だけが変わるものがあります。たとえば pedir（頼む、注文する：peço、pedes）や poder（〜できる：posso、podes）です。ser、ter、fazer、ir、ver、dizer などのとてもよく使う動詞は、いくつもの形が不規則なので、それぞれ別の課で扱います。querer は quer（ele quer、-e がつかない）以外は規則的です。",
+					"典型的な間違いが二つあります。一つ目は -ir 動詞の nós の形です。abrimos、partimos、decidimos が正しく、abremos とは言いません。-emos の語尾は -er 動詞だけのものです（comemos、bebemos）。二つ目は dormir のような動詞の eu の形です：Eu durmo muito mal が正しく、dormo という形は存在しません。これらの eu の形は別の単語として覚え、O Rui prefere chá と eu prefiro café を比べてみましょう。"
+				],
+				"examples": [
+					{
+						"id": "a1-present-er-ir-1",
+						"text": "Eu como muita fruta.",
+						"translation": "私は果物をたくさん食べます。",
+						"focus": "como",
+						"distractors": [
+							"come",
+							"comes",
+							"comem"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-2",
+						"text": "Tu bebes muito café.",
+						"translation": "君はコーヒーをたくさん飲むね。",
+						"focus": "bebes",
+						"distractors": [
+							"bebe",
+							"bebo",
+							"bebem"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-3",
+						"text": "A Inês vive em Braga.",
+						"translation": "イネスはブラガに住んでいます。",
+						"focus": "vive",
+						"distractors": [
+							"vives",
+							"vivo",
+							"vivem"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-4",
+						"text": "Nós abrimos a janela todas as manhãs.",
+						"translation": "私たちは毎朝、窓を開けます。",
+						"focus": "abrimos",
+						"distractors": [
+							"abremos",
+							"abrem",
+							"abro"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-5",
+						"text": "Os alunos escrevem muito bem.",
+						"reading": "/uz‿ɐˈlunuz‿ɨʃˈkɾɛvɐ̃j̃ ˈmũj̃tu ˈbɐ̃j̃/",
+						"translation": "生徒たちはとても上手に書きます。",
+						"focus": "escrevem",
+						"distractors": [
+							"escreve",
+							"escrevemos",
+							"escrevo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-6",
+						"text": "Eu conheço bem o Porto.",
+						"translation": "私はポルトをよく知っています。",
+						"focus": "conheço",
+						"distractors": [
+							"conheco",
+							"conhece",
+							"conheces"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-7",
+						"text": "Eu durmo muito mal.",
+						"translation": "私は本当によく眠れません。",
+						"focus": "durmo",
+						"distractors": [
+							"dormo",
+							"dorme",
+							"dormes"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-8",
+						"text": "O Rui prefere chá, mas eu prefiro café.",
+						"translation": "ルイは紅茶のほうが好きですが、私はコーヒーのほうが好きです。",
+						"focus": "prefiro",
+						"distractors": [
+							"prefero",
+							"prefere",
+							"preferes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "否定：não, nada, ninguém, nunca",
+			"lesson": {
+				"id": "a1-negation",
+				"level": "a1",
+				"title": "否定：não, nada, ninguém, nunca",
+				"summary": "文を否定にするには、動詞のすぐ前に não を置きます。動詞のあとに nada（何も）、ninguém（だれも）、nunca（決して）が来るときも、動詞の前に não が必要です。ただし nunca、ninguém、nada が動詞の前に来るときは、それが não の代わりになります。",
+				"pattern": [
+					"não + 動詞：Não falo alemão. Não me lembro.",
+					"não + 動詞 + nada / ninguém / nunca / nem ... nem：Não como nada. Não fumo nunca.",
+					"nunca / ninguém / nada + 動詞（não なし）：Nunca bebo café. Nada funciona."
+				],
+				"body": [
+					"ポルトガル語で否定するには、動詞のすぐ前に não を置きます。Falo alemão（ドイツ語を話します）は Não falo alemão（ドイツ語は話しません）になります。日本語のように動詞を否定の形に変える必要はなく、動詞はふつうの形のままです：A Ana não mora em Lisboa（アナはリスボンには住んでいません）。動詞に me のような小さな代名詞がついているときは、não が先に来て、代名詞を動詞の前に引き寄せます：Lembro-me（覚えています）ですが、Não me lembro（覚えていません）。não は「いいえ」の意味もあるので、短い答えでは二回出てくることがよくあります：És inglesa? Não, não sou.（イギリス人？いいえ、違います。）最初の não が質問への答え、二つ目が動詞の否定です。「はい」と言うときは、sim だけで答えるより動詞を繰り返すのが普通です：Falas inglês? – Falo.（英語話す？——話すよ。）日本語でも「話しますか」「話します」と動詞で答えるので、なじみやすいでしょう。「いいえ」は Não. だけでも、Não, não falo でもかまいません。",
+					"nada（何も）と ninguém（だれも）はよく動詞のあとに来ます。nunca（決して〜ない）も動詞のあとに来ることがあります（ただし、下で見るように前に来るほうが普通です）。その場合も、動詞の前に não が必要です：Não como nada（何も食べません）、Não está ninguém em casa（家にはだれもいません）、Não fumo nunca（私は決してたばこを吸いません）。この二重の否定はふつうの正しいポルトガル語で、間違いではありません。日本語でも「何も食べない」「だれもいない」のように、「何も」「だれも」といっしょに動詞を否定の形にするので、この感覚はそのまま使えます。O Rui come nada は誤りで、O Rui não come nada と言います。nem ... nem（〜も〜もない）も同じです：Não bebo nem chá nem café（紅茶もコーヒーも飲みません）、もっと簡単に Não bebo chá nem café とも言えます。",
+					"例外が一つあり、学習者が混同しやすいのはここです。nunca や ninguém が動詞の前に来ると、それだけで文が否定になるので、não は消えます：Nunca bebo café（コーヒーは決して飲みません）、Aqui ninguém fala inglês（ここではだれも英語を話しません）。Não nunca bebo や ninguém não fala は誤りです。日本語では「だれも話さない」のように語順に関係なく動詞を否定の形にするので、日本語話者はここでつい não を入れたくなります。気をつけましょう。覚え方は簡単で、動詞の前に何があるかを見ます。nunca や ninguém がすでにあれば、não は加えません。動詞のあとに来るなら、動詞の前に não が必要です：Não fumo nunca、Não está ninguém em casa。nada も主語になるときは同じです：Nada funciona（何も動きません）。つまり動詞の前には não か、nunca、ninguém、nada などの否定語のどちらか一方を置き、não とそれらをいっしょに置くことはありません。não と同じく、nunca と ninguém も小さな代名詞を動詞の前に引き寄せます：Nunca me lembro（いつも思い出せません）、Ninguém me telefona（だれも私に電話してくれません）。ninguém は ele と同じく単数扱いなので、動詞は fala で、falam にはなりません。"
+				],
+				"examples": [
+					{
+						"id": "a1-negation-1",
+						"text": "A Ana não mora em Lisboa.",
+						"translation": "アナはリスボンには住んでいません。",
+						"focus": "não mora",
+						"distractors": [
+							"mora não",
+							"não moras",
+							"não moro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-2",
+						"text": "Não, não sou inglesa.",
+						"translation": "いいえ、イギリス人ではありません。",
+						"focus": "não sou",
+						"distractors": [
+							"sou não",
+							"não estou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-3",
+						"text": "O Rui não come nada.",
+						"translation": "ルイは何も食べません。",
+						"focus": "não come nada",
+						"distractors": [
+							"come nada",
+							"nada come não"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-4",
+						"text": "Não está ninguém em casa.",
+						"translation": "家にはだれもいません。",
+						"focus": "Não está",
+						"distractors": [
+							"Está",
+							"Não estão",
+							"Não é"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-5",
+						"text": "Não me lembro.",
+						"translation": "覚えていません。",
+						"focus": "Não me lembro",
+						"distractors": [
+							"Não lembro-me",
+							"Lembro-me não",
+							"Me não lembro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-6",
+						"text": "Não bebo nem chá nem café.",
+						"translation": "紅茶もコーヒーも飲みません。",
+						"focus": "nem chá nem café",
+						"distractors": [
+							"ou chá ou café",
+							"nem chá ou café"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-7",
+						"text": "Nunca bebo café.",
+						"translation": "コーヒーは決して飲みません。",
+						"focus": "Nunca bebo",
+						"distractors": [
+							"Nunca não bebo",
+							"Não nunca bebo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-8",
+						"text": "Aqui ninguém fala inglês.",
+						"translation": "ここではだれも英語を話しません。",
+						"focus": "ninguém fala",
+						"distractors": [
+							"ninguém não fala",
+							"não ninguém fala",
+							"ninguém falam"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"não",
+					"nada",
+					"ninguém",
+					"nunca",
+					"nem"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "疑問文の作り方",
+			"lesson": {
+				"id": "a1-questions",
+				"level": "a1",
+				"title": "疑問文：Falas inglês? Onde é que moras?",
+				"summary": "平叙文を「はい・いいえ」で答える疑問文にするには、文末で声を上げるだけです：Falas inglês? それ以外の疑問文は疑問詞（onde、quem、quando、como、quanto、qual、o que）で始め、ポルトガルではそのあとに é que を続けることがとても多いです。",
+				"pattern": [
+					"はい・いいえ：Falas inglês?（平叙文と同じ語順で、文末を上げる）",
+					"疑問詞 + 動詞：Onde moras? Quantas línguas falas?",
+					"疑問詞 + é que + 動詞：Onde é que moras? Porque é que estudas português?"
+				],
+				"body": [
+					"「はい・いいえ」で答える疑問文は、平叙文とまったく同じ語を使います。変えるのはイントネーションだけで、文末で声を上げます。Falas inglês.（君は英語を話す。）は Falas inglês?（英語を話す？）になります。日本語の「か」のような疑問の助詞はありませんが、日本語のくだけた会話で「英語話す？」と語尾を上げるのに似ています。主語と動詞を入れ替える必要もありません：A Rita mora em Braga?（リタはブラガに住んでいますか）。丁寧な質問には、o senhor（男性に）や a senhora（女性に）を三人称の動詞といっしょに使います：O senhor fala inglês?（英語をお話しになりますか）。o senhor や a senhora はよく省かれ、Fala inglês? でも同じくらい丁寧です。この課の falas、moras、bebes、estudas は tu の形（親しい相手への「君」）で、友人、家族、子どもに使います。ポルトガルでは、知らない人に você を使うのは避けましょう。ぶっきらぼうに聞こえることがあります。ブラジルでは você が日常の「あなた」です。",
+					"その他の疑問文は疑問詞で始めます：o que または que だけ（何）、quem（だれ）、onde（どこ）、quando（いつ）、como（どう、どのように）、quanto（いくら、いくつ）、qual（どれ、何）。quanto は後ろの名詞に一致して quanto、quanta、quantos、quantas と変わります：Quantas línguas falas?（何か国語を話すの？）。単独で「いくら」の意味のときは quanto のままです：Quanto custa?（いくらですか）。qual（複数形 quais）は、ある範囲の中から一つを選ばせる疑問詞です。é と名詞の前に置いて、特定の情報を尋ねるときに使います：Qual é a capital de Portugal?（ポルトガルの首都はどこですか）、Qual é o teu número?（君の番号は何番？）。しかし、物が何であるか、語が何を意味するかを尋ねるには o que を使います：O que é isto?（これは何ですか）。Qual é isto? とは言いません。que は名詞の直前に置くこともできます：Que horas são?（何時ですか）、Que dia é hoje?（今日は何日ですか）。ポルトガルでは、話し言葉でもふだんの書き言葉でも、疑問詞のあとに é que を加えることがとても多いです：Onde é que moras?（どこに住んでるの？）、O que é que bebes?（何を飲む？）、Quando é que chegas?（いつ着くの？）。é que には意味はなく、そのほうが自然に聞こえるだけです。é que のあとでは、主語はふつう動詞の前に来ます：Onde é que a Ana mora?（Onde é que mora a Ana? も正しい形です）。é que がないときは、主語はふつう動詞のあとに来ます：Onde mora a Ana?（Onde a Ana mora? はブラジルの言い方です）。疑問文の最後では、o que はアクセント記号つきの o quê になります：Bebes o quê?（何を飲む？）",
+					"「なぜ」の尋ね方には注意が必要です。疑問文の始めでは porque é que と言います（porque だけでも正しいですが、話し言葉では porque é que のほうが一般的です）：Porque é que estudas português?（なぜポルトガル語を勉強しているの？）。疑問文の最後や単独では、アクセント記号つきの porquê を使います（最後の音節に強勢があり /puɾˈke/、porque は最初の音節に強勢があり /ˈpuɾkɨ/ です）：Estudas português porquê? または単に Porquê? 答えは porque（なぜなら、〜だから）で始めます：Porque moro em Lisboa. つまり次の三つを区別しましょう：porque é que（なぜ。文頭）、porquê（なぜ。文末または単独）、porque（なぜなら）。ブラジルでは「なぜ」をよく por que と書きますが、ポルトガルでは文頭は porque é que または porque、文末は porquê と書きます。"
+				],
+				"examples": [
+					{
+						"id": "a1-questions-1",
+						"text": "O senhor fala inglês?",
+						"translation": "英語をお話しになりますか。（男性に丁寧に）",
+						"focus": "fala",
+						"distractors": [
+							"falas",
+							"falo",
+							"falam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-2",
+						"text": "Onde é que moras?",
+						"translation": "どこに住んでるの？",
+						"focus": "é que",
+						"distractors": [
+							"que é",
+							"é o que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-3",
+						"text": "O que é que bebes?",
+						"translation": "何を飲む？",
+						"focus": "O que é que",
+						"distractors": [
+							"O que é",
+							"Que é o que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-4",
+						"text": "Quantas línguas falas?",
+						"translation": "何か国語を話すの？",
+						"focus": "Quantas",
+						"distractors": [
+							"Quantos",
+							"Quanto",
+							"Quanta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-5",
+						"text": "Qual é a capital de Portugal?",
+						"translation": "ポルトガルの首都はどこですか。",
+						"focus": "Qual",
+						"distractors": [
+							"Quais",
+							"Quem",
+							"Quantos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-6",
+						"text": "Porque é que estudas português?",
+						"translation": "なぜポルトガル語を勉強しているの？",
+						"focus": "Porque é que",
+						"distractors": [
+							"Porquê é que",
+							"Porque é"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-7",
+						"text": "Estudas português porquê?",
+						"reading": "/ɨʃˈtudɐʃ puɾtuˈɡeʃ puɾˈke/",
+						"translation": "ポルトガル語を勉強しているのはなぜ？",
+						"focus": "porquê",
+						"distractors": [
+							"porque",
+							"por que"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "de と em と冠詞：do, na, num",
+			"lesson": {
+				"id": "a1-contractions-de-em",
+				"level": "a1",
+				"title": "de と em の縮約形：do, da, no, na, num, dele",
+				"summary": "de（〜の、〜から）と em（〜に、〜で）は、後ろに来る冠詞と結びついて一語になります：do、da、no、na、num、numa。de は ele、ela とも結びついて dele、dela（彼の、彼女の）になります。",
+				"pattern": [
+					"de + o, a, os, as = do, da, dos, das",
+					"em + o, a, os, as = no, na, nos, nas；em + um, uma = num, numa",
+					"de + ele, ela, eles, elas = dele, dela, deles, delas"
+				],
+				"body": [
+					"de（〜の、〜から）と em（〜に、〜で）は、後ろに来る定冠詞と結びつき、二語が一語になります。このような文では結びつけるのが決まりで、de o や em a とは言いませんし、書きません。de + o = do、de + a = da、de + os = dos、de + as = das。em + o = no、em + a = na、em + os = nos、em + as = nas。例：Sou do Porto（ポルト出身です）、as praias do Algarve（アルガルヴェの海岸）、O livro está na mesa（本はテーブルの上にあります）、Os livros estão nas malas（本はスーツケースの中にあります）。ほとんどの都市名には冠詞がないので、何も結びつかないことを思い出してください：Sou de Lisboa、Moro em Faro。しかし o Porto と o Algarve には冠詞があるので、do Porto、no Algarve と言います。国名はさまざまです：Sou da Alemanha、dos Estados Unidos、do Brasil ですが、Sou de Portugal、Moro em Inglaterra です。ポルトガルでは、Inglaterra、França、Espanha は em や de のあとでふつう冠詞をつけません：Moro em Espanha、Sou de França。na Inglaterra や na França はブラジルでふつうの形です。文の主語になるときは冠詞が残ります：A Inglaterra é bonita。",
+					"em は不定冠詞とも結びつきます：em + um = num、em + uma = numa、複数では nuns、numas。ポルトガルでは num と numa は話し言葉でも書き言葉でもふつうに使います：Moro num apartamento pequeno（小さなアパートに住んでいます）、Trabalho numa escola（学校で働いています）。ブラジルでは書き言葉で em um、em uma がふつうです。de も um、uma と結びつくことがあります（dum、duma）。話し言葉では de um と dum は同じに聞こえますが、書き言葉では de um、de uma がふつうです：de um amigo（ある友人の）。de は ele、ela、eles、elas とも結びつきます：dele、dela、deles、delas。これが「彼の、彼女の、彼らの」を言ういちばんはっきりした方法で、ポルトガルのふだんの話し言葉でもふつうの言い方です。seu と sua も「彼の、彼女の」の意味になり、O João vendeu a sua casa（ジョアンは自分の家を売った）のように使いますが、você や o senhor / a senhora に対する所有詞（あなたの）でもあるため、o seu carro はあいまいになることがあります。o carro dele ならあいまいではありません。dele と dela は名詞のあとに置き、持ち物ではなく持ち主に一致します：a casa dela（彼女の家）、o carro dele（彼の車）。日本語の「彼の」「彼女の」と違って名詞のあとに来る点に注意しましょう。母音にも注意が必要です。dela と delas の e は開いた音 /ˈdɛlɐ/、dele と deles の e は閉じた音 /ˈdelɨ/ です。前に置く冠詞は、やはり持ち物に一致します：a casa dele（彼の家）。",
+					"形の似た語に注意してください。no（em と冠詞 o の結合形）は短く強勢のない /nu/ で、não（〜ない、いいえ）は鼻音で強勢のある /ˈnɐ̃w̃/ です。二つが並ぶこともあります：Não moro no centro（中心部には住んでいません）。同じように、do（de と冠詞 o の結合形）/du/ は、動詞の dou（私は与える）/ˈdo/ とは別の語です。見分け方は簡単です。no と do は no centro、do Porto のように名詞の前に来ます。não は não moro のように動詞の前に来て、dou はそれ自体が動詞です。"
+				],
+				"examples": [
+					{
+						"id": "a1-contractions-de-em-1",
+						"text": "Sou do Porto.",
+						"translation": "ポルト出身です。",
+						"focus": "do",
+						"distractors": [
+							"da",
+							"de o",
+							"no"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-de-em-2",
+						"text": "O livro está na mesa.",
+						"translation": "本はテーブルの上にあります。",
+						"focus": "na",
+						"distractors": [
+							"no",
+							"em a",
+							"da"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-de-em-3",
+						"text": "Moro num apartamento pequeno.",
+						"translation": "小さなアパートに住んでいます。",
+						"focus": "num",
+						"distractors": [
+							"numa",
+							"no um",
+							"dum"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-de-em-4",
+						"text": "A casa dela é grande.",
+						"reading": "/ɐ ˈkazɐ ˈdɛlɐ ˈɛ ˈɡɾɐ̃dɨ/",
+						"translation": "彼女の家は大きいです。",
+						"focus": "dela",
+						"distractors": [
+							"de ela",
+							"da ela",
+							"nela"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-de-em-5",
+						"text": "As praias do Algarve são bonitas.",
+						"translation": "アルガルヴェの海岸は美しいです。",
+						"focus": "do",
+						"distractors": [
+							"da",
+							"dos",
+							"de o"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-de-em-6",
+						"text": "Os livros estão nas malas.",
+						"translation": "本はスーツケースの中にあります。",
+						"focus": "nas",
+						"distractors": [
+							"nos",
+							"na",
+							"em as"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-de-em-7",
+						"text": "Não moro no centro.",
+						"reading": "/ˈnɐ̃w̃ ˈmɔɾu nu ˈsẽtɾu/",
+						"translation": "中心部には住んでいません。",
+						"focus": "no",
+						"distractors": [
+							"não",
+							"na",
+							"em o"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "a と por と冠詞：ao, à, pelo",
+			"lesson": {
+				"id": "a1-contractions-a-por",
+				"level": "a1",
+				"title": "a と por の縮約形：ao, à, aos, às, pelo, pela",
+				"summary": "前置詞 a（〜へ、〜に）は冠詞と結びついて ao、à、aos、às になり、por（〜を通って、〜によって、〜に対して）は pelo、pela、pelos、pelas になります。行き先を言うとき、時刻を言うとき、お礼を言うときに必要です。",
+				"pattern": [
+					"a + o, a, os, as = ao, à, aos, às",
+					"por + o, a, os, as = pelo, pela, pelos, pelas",
+					"Vou ao café. Vou à praia. A aula é às nove. Passo pelo parque."
+				],
+				"body": [
+					"前置詞 a（〜へ、〜に）は、de や em と同じように定冠詞と結びつきます：a + o = ao、a + a = à、a + os = aos、a + as = às。これは必ず結びつき、a o や a a とは決して言いません：Vou ao café（カフェに行きます）、Vou à praia（海に行きます）、Amanhã telefono aos pais da Rita（明日リタの両親に電話します）。à と às の上の記号（acento grave、重アクセント記号）は二つのことを示しています。二つの a が一つに溶け合ったこと、そして母音が開いた /a/ であることです。/a/ は日本語の「ア」に近い、口を大きく開けた音です。冠詞の a と前置詞の a は、単独では短く閉じた /ɐ/ です（口をあまり開けない弱い「ア」）。そのため à praia は a praia（海辺）とは違って聞こえます。時刻を言うときにも às を使います：A aula começa às nove（授業は9時に始まります）。1時、正午、午前0時は単数です：à uma（1時に）、ao meio-dia（正午に）、à meia-noite（午前0時に）。",
+					"por（〜を通って、〜に沿って、〜によって、〜に対して）も冠詞と結びつきますが、形が変わります：por + o = pelo、por + a = pela、por + os = pelos、por + as = pelas。por o や por a とは決して言いません。ある場所を通り抜けたり、そばを通ったりすることを言うのに使います：Passamos pelo parque（公園を通ります、または公園のそばを通ります）。お礼にも使います：Obrigado pela ajuda（手伝ってくれてありがとう）。女性は Obrigada と言います。",
+					"学習者が混同しやすいのは都市名です。ほとんどの都市名には冠詞がないので、a が結びつく相手がなく、閉じた /ɐ/ の a だけを言います：Amanhã vou a Lisboa（明日リスボンに行きます）。冠詞のある場所だけが ao や à をとります：Vou ao Porto、Vou ao Algarve、Vou à praia。その場所にふつう o や a がつくかどうかを考えましょう。o café、a praia、o Porto はつきますが、Lisboa、Faro、Braga はつきません。国名も同じです：Vou à Alemanha、Vou ao Brasil ですが、Vou a Portugal、Vou a Inglaterra です。À Lisboa は誤りです。ブラジルでは vou na praia と言うのを耳にすることがありますが、ポルトガルでは vou à praia と言います。特に長く滞在する場合には para もよく聞かれます：vou para Lisboa（リスボンに行きます。しばらく滞在するつもりで）。「家」の意味の casa には冠詞がつきません：vou para casa（家に帰ります）、estou em casa（家にいます）。ポルトガルでは、だれかの名前が続いても冠詞なしのことが多いです：vou a casa da Ana（アナの家に行きます）。ただし à casa da Ana も耳にします。"
+				],
+				"examples": [
+					{
+						"id": "a1-contractions-a-por-1",
+						"text": "Vou ao café.",
+						"translation": "カフェに行きます。",
+						"focus": "ao",
+						"distractors": [
+							"à",
+							"a o",
+							"aos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-a-por-2",
+						"text": "Vou à praia amanhã.",
+						"reading": "/ˈvo a ˈpɾajɐ ɐmɐˈɲɐ̃/",
+						"translation": "明日、海に行きます。",
+						"focus": "à praia",
+						"distractors": [
+							"a praia",
+							"ao praia",
+							"às praia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-a-por-3",
+						"text": "A aula começa às nove.",
+						"translation": "授業は9時に始まります。",
+						"focus": "às",
+						"distractors": [
+							"as",
+							"à",
+							"aos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-a-por-4",
+						"text": "Amanhã telefono aos pais da Rita.",
+						"translation": "明日リタの両親に電話します。",
+						"focus": "aos",
+						"distractors": [
+							"às",
+							"ao",
+							"a os"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-a-por-5",
+						"text": "Passamos pelo parque.",
+						"translation": "私たちは公園を通ります（または公園のそばを通ります）。",
+						"focus": "pelo",
+						"distractors": [
+							"pela",
+							"por o",
+							"pelos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-a-por-6",
+						"text": "Obrigado pela ajuda.",
+						"translation": "手伝ってくれてありがとう。",
+						"focus": "pela",
+						"distractors": [
+							"pelo",
+							"por a",
+							"para a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-contractions-a-por-7",
+						"text": "Amanhã vou a Lisboa.",
+						"reading": "/ɐmɐˈɲɐ̃ ˈvo ɐ liʒˈboɐ/",
+						"translation": "明日リスボンに行きます。",
+						"focus": "a Lisboa",
+						"distractors": [
+							"à Lisboa",
+							"ao Lisboa"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

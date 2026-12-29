@@ -1,0 +1,1461 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "7つの母音とアクセント記号",
+			"lesson": {
+				"id": "sounds-vowels",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "7つの母音：狭い e・o と広い e・o、そしてアクセント記号",
+				"summary": "イタリア語の母音字は5つですが、母音は7つあります。e と o には狭い音（/e/, /o/）と広い音（/ɛ/, /ɔ/）があり、pésca（釣り）と pèsca（桃）のように区別されます。アクセント記号は語末の強勢母音にだけ付き、重アクセントと鋭アクセントがあります：città, caffè, perché。",
+				"pattern": [
+					"a /a/, i /i/, u /u/；e：狭い /e/（sera）か広い /ɛ/（bene）；o：狭い /o/（sole）か広い /ɔ/（nove）",
+					"母音は強勢の有無にかかわらず純粋にはっきりと：pomodoro /pomoˈdɔro/、ほかの音へ滑らず、弱めず、無声化もしない",
+					"語末の強勢母音に記号：à ì ò ù、è（広い）、é（狭い）：città, caffè, perché；è（〜である）≠ e（と）"
+				],
+				"body": [
+					"イタリア語の母音字は5つ、母音は7つです。このアプリの発音表記は標準的な発音をスラッシュではさんだIPA（国際音声記号）で示し、ˈ の印は強勢のある音節の直前に置かれます。/a/ は日本語の「ア」に近い、口を開けた短い a です：casa（家）/ˈkasa/。/i/ は「イ」に近い音です。/u/ は日本語の「ウ」と違い、唇をしっかり丸めて前に突き出します。日本語の「ウ」のままでは、イタリア人にはあいまいに聞こえます。e の文字には2つの音があります。狭い /e/ は「エ」より口をやや狭くして「イ」に少し近づけた音で、sera（夕方）/ˈsera/、広い /ɛ/ は「エ」より口を大きく開けて「ア」に少し近づけた音で、bene（よく）/ˈbɛne/ です。o にも2つあります。狭い /o/ は「オ」より唇を丸めて口を狭くした音で、sole（太陽）/ˈsole/、広い /ɔ/ は「オ」より口を大きく開けた音で、nove（9）/ˈnɔve/ です。日本語の「エ」「オ」はほぼその中間にあたり、どちらとも同じではありません。この区別があるのは強勢のある音節だけで、強勢のない e と o は常に狭い音です。この違いだけで区別される語もあります：pésca（釣り）/ˈpeska/ と pèsca（桃）/ˈpɛska/、vénti（20）/ˈventi/ と vènti（風、複数）/ˈvɛnti/。普通のつづりでは区別を示さず、辞書が é/è、ó/ò で示します。また、語の最後以外の開音節（母音で終わる音節）にある強勢母音は少し長めになります（casa）。発音表記ではこの長さは示しません。",
+					"標準の発音はトスカーナ地方に由来し、イタリア中部でよく保たれています。北部や南部では多くの語で e や o の開き方が標準と逆になり（ミラノの人は perché を広い e で、bene を狭い e で言うことがよくあります）、教養のある話者にもよく見られます。これは地方差であって誤りではなく、誤解の原因になることはほとんどありません。よく使う語は標準の母音と一緒に覚えましょう。広い音は è, bene, sette, bello, nove, otto, buono、狭い音は perché, sera, sole, nome, molto です。便利な規則として、強勢のある二重母音 ie と uo の母音はほぼ常に広い音です：piede（足）/ˈpjɛde/, buono（よい）/ˈbwɔno/。",
+					"日本語の母音も、英語のように途中で別の音へ滑る（二重母音化する）ことのない純粋な母音なので、その点は日本語の感覚をそのまま生かせます。注意したいのは母音の無声化です。日本語では「です」「ました」の「す」「し」のように、無声子音にはさまれた i と u や文末の u がほとんど聞こえなくなりますが、イタリア語では強勢のない母音もすべてはっきり発音します。pomodoro（トマト）/pomoˈdɔro/ には4つの明確な母音があり、語末の母音は文法上の意味を担います：amico, amica, amici, amiche。語末の e も弱めてはいけません。bene は最後まではっきりした /e/ で終わります。",
+					"アクセント記号が付くのは次の場合だけです。まず、2音節以上の語で最後の母音に強勢があるとき。次に、母音字2つで終わり、2つ目の母音に強勢がある1音節語（può, già, più, giù。ただし qui と qua には付かず、最初の母音に強勢がある mai, poi, lui にも必要ありません）。そして、同じつづりの別の語と区別するための少数の1音節語です：è（〜である）と e（と）、sì（はい）と si、là（あそこに）と la、dà（与える）と da、né と ne、tè（お茶）と te。a, i, o, u に付くのは常に重アクセント（accento grave）です：città, lunedì, però, virtù。e の上では音を示し、広い e には重アクセント（è, caffè, cioè）、狭い e には鋭アクセント（accento acuto）が付きます（perché, poiché, benché, né, ventitré）。perchè や caffé と書くのはよくある誤りで、イタリア人もよく間違えます。大文字は È で、E にアポストロフィを付けた形ではありません。"
+				],
+				"examples": [
+					{
+						"id": "sounds-vowels-1",
+						"text": "Vado in città.",
+						"reading": "/ˈvado in t͡ʃitˈta/",
+						"translation": "町へ行きます。",
+						"focus": "città",
+						"distractors": [
+							"cittá",
+							"citta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-2",
+						"text": "Perché no?",
+						"reading": "/perˈke nɔ/",
+						"translation": "いいじゃない？（どうしていけないの？）",
+						"focus": "Perché",
+						"distractors": [
+							"Perchè",
+							"Perche"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-3",
+						"text": "Il caffè è pronto.",
+						"reading": "/il kafˈfɛ ɛ ˈpronto/",
+						"translation": "コーヒーができました。",
+						"focus": "caffè",
+						"distractors": [
+							"caffé",
+							"caffe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-4",
+						"text": "Lei è italiana.",
+						"reading": "/lɛi ɛ itaˈljana/",
+						"translation": "彼女はイタリア人です。",
+						"focus": "è",
+						"distractors": [
+							"e",
+							"é"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-5",
+						"text": "Marco e Anna sono qui.",
+						"reading": "/ˈmarko e ˈanna ˈsono kwi/",
+						"translation": "マルコとアンナはここにいます。",
+						"focus": "e",
+						"distractors": [
+							"è",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-6",
+						"text": "Questa pesca è dolce.",
+						"reading": "/ˈkwesta ˈpɛska ɛ ˈdolt͡ʃe/",
+						"translation": "この桃は甘いです。",
+						"focus": "pesca",
+						"distractors": [
+							"pescha",
+							"pessca"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-7",
+						"text": "Mio nonno ama la pesca.",
+						"reading": "/ˈmio ˈnɔnno ˈama la ˈpeska/",
+						"translation": "私の祖父は釣りが大好きです。",
+						"focus": "pesca",
+						"distractors": [
+							"pescha",
+							"peska"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-vowels-8",
+						"text": "Sono le nove.",
+						"reading": "/ˈsono le ˈnɔve/",
+						"translation": "9時です。",
+						"focus": "nove",
+						"distractors": [
+							"nuve",
+							"novi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "強勢の位置",
+			"lesson": {
+				"id": "sounds-stress",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "強勢の位置：parole piane, sdrucciole, tronche",
+				"summary": "イタリア語の大部分の語は後ろから2番目の音節に強勢があり（parlo）、後ろから3番目の語も多く（tavolo, parlano）、最後の音節に強勢がある語もあって、その場合はアクセント記号が付きます（città）。語の途中には記号を書かないので、強勢の位置は語と一緒に覚えます。",
+				"pattern": [
+					"piana：後ろから2番目の音節に強勢（大部分の語）：parlo, amico, ragazza",
+					"sdrucciola：後ろから3番目：tavolo, telefono, macchina；parla → parlano, abita → abitano",
+					"tronca：最後の音節、必ず記号付き：città, perché, lunedì；語中には付けない：tàvolo ではなく tavolo"
+				],
+				"body": [
+					"イタリア語には強勢の位置を決める単一の規則はありませんが、強い傾向があります。大部分の語は parole piane（後ろから2番目の音節に強勢がある語）です：parlo（私は話す）/ˈparlo/, amico /aˈmiko/, ragazza /raˈɡatt͡sa/。よく使う語にも parole sdrucciole（後ろから3番目の音節に強勢がある語）がたくさんあります：tavolo（テーブル）/ˈtavolo/, telefono /teˈlɛfono/, macchina（車）/ˈmakkina/, piccolo /ˈpikkolo/。parole tronche は最後の音節に強勢がある語で、必ずアクセント記号が付きます：città /t͡ʃitˈta/, perché, caffè, lunedì /luneˈdi/。動詞では、loro（彼ら）の形が単数形と同じ音節に強勢を保つので、強勢は語末から1音節遠くなります：parla /ˈparla/ に対して parlano /ˈparlano/、abita に対して abitano /ˈabitano/、telefona に対して telefonano /teˈlɛfonano/ で、最後の例は後ろから4番目に強勢があります。",
+					"スペイン語などと違い、イタリア語は語の途中にアクセント記号を書きません。tavolo, telefono, macchina は記号なしで書かれ、イタリア人と同じように、強勢の位置は語と一緒に覚えます。辞書には強勢が示されています。また、文脈で区別できないときには、書き手が区別のために記号を付けることもあります：àncora（錨）/ˈankora/ と ancora（また、まだ）/anˈkora/、prìncipi（王子たち）と princìpi（原理）。ただし日常の文章では、これらにも普通は記号を付けません。一方、語末の強勢母音のアクセント記号はつづりの一部で、省略できません。citta は誤りで、città が正しいつづりです。",
+					"日本語のアクセントは主に声の高低で表され、拍の長さはほぼ均等です。イタリア語の強勢は、強勢のある母音を長く、強く、高く発音することで生まれます。強勢のない母音はそのまま全部はっきり発音し、強勢のある母音だけを際立たせましょう。カタカナ語にも注意が必要です。カタカナは強勢を示さないので、日本語の「ミラノ」「ナポリ」の言い方につられないようにしましょう：telefono は te-LE-fo-no、Milano は mi-LA-no、Napoli は NA-po-li です。最もよくある誤りは動詞の loro の形です。parlano, abitano, lavorano は parlo, abito, lavoro と同じ位置に強勢があり、parLAno や abiTAno にはなりません。強勢の位置で別の語になることもあります：papa（ローマ教皇）/ˈpapa/ と papà（パパ）/paˈpa/、parlo（私は話す）と parlò（彼は話した。主に書き言葉で使う遠過去）、ancora と àncora。"
+				],
+				"examples": [
+					{
+						"id": "sounds-stress-1",
+						"text": "Io parlo italiano.",
+						"reading": "/ˈio ˈparlo itaˈljano/",
+						"translation": "私はイタリア語を話します。",
+						"focus": "parlo",
+						"distractors": [
+							"parló",
+							"pàrlo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-2",
+						"text": "Il tavolo è libero.",
+						"reading": "/il ˈtavolo ɛ ˈlibero/",
+						"translation": "そのテーブルは空いています。",
+						"focus": "tavolo",
+						"distractors": [
+							"tàvolo",
+							"tavólo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-3",
+						"text": "Loro parlano inglese.",
+						"reading": "/ˈloro ˈparlano iŋˈɡlese/",
+						"translation": "彼らは英語を話します。",
+						"focus": "parlano",
+						"distractors": [
+							"parlàno",
+							"parláno"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-4",
+						"text": "Vivo in una città piccola.",
+						"reading": "/ˈvivo in ˈuna t͡ʃitˈta ˈpikkola/",
+						"translation": "私は小さな町に住んでいます。",
+						"focus": "città",
+						"distractors": [
+							"citta",
+							"cittá"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-5",
+						"text": "Il telefono suona.",
+						"reading": "/il teˈlɛfono ˈswɔna/",
+						"translation": "電話が鳴っています。",
+						"focus": "telefono",
+						"distractors": [
+							"telèfono",
+							"telefóno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-6",
+						"text": "Lunedì lavoro.",
+						"reading": "/luneˈdi laˈvoro/",
+						"translation": "月曜日は仕事です。",
+						"focus": "Lunedì",
+						"distractors": [
+							"Lunedi",
+							"Lunédi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-7",
+						"text": "Vuoi ancora del pane?",
+						"reading": "/vwɔi anˈkora del ˈpane/",
+						"translation": "パン、もう少しほしい？",
+						"focus": "ancora",
+						"distractors": [
+							"àncora",
+							"ancorà"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-8",
+						"text": "Dove abitano?",
+						"reading": "/ˈdove ˈabitano/",
+						"translation": "彼らはどこに住んでいますか。",
+						"focus": "abitano",
+						"distractors": [
+							"abitàno",
+							"àbitano"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "c と g：硬い音と柔らかい音",
+			"lesson": {
+				"id": "sounds-c-g",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "c と g：硬い音と柔らかい音、ch と gh、読まない i",
+				"summary": "c と g は a, o, u の前では硬い音（/k/, /ɡ/）、e と i の前では柔らかい音（/t͡ʃ/, /d͡ʒ/）になります：casa, cena, gatto, gelato。h を書くと e, i の前でも硬い音のまま（chi, ghiaccio）、読まない i を書くと a, o, u の前でも柔らかい音になります（ciao, giallo）。",
+				"pattern": [
+					"c, g + a, o, u または子音 → 硬い /k/, /ɡ/：casa, cuore, classe；gatto, gola, grande",
+					"c, g + e, i → 柔らかい /t͡ʃ/, /d͡ʒ/：cena, cinema；gelato, giro",
+					"ch, gh + e, i → 硬い：chi, che, ghiaccio；ci, gi + a, o, u → 柔らかい、i は読まない：ciao, giallo, giorno"
+				],
+				"body": [
+					"c と g の文字にはそれぞれ2つの音があり、次に来る文字で決まります。a, o, u の前と子音の前では硬い音で、c は /k/（カ行の子音）：casa（家）/ˈkasa/, cosa, classe、g は /ɡ/（ガ行の子音）：gatto（猫）/ˈɡatto/, gola, grande です。e と i の前では柔らかい音になり、c は /t͡ʃ/（「チャ・チ・チュ・チェ・チョ」の子音に近い音）：cena（夕食）/ˈt͡ʃena/, cinema /ˈt͡ʃinema/、g は /d͡ʒ/（「ジャ・ジ・ジュ・ジェ・ジョ」の子音に近い音）：gelato /d͡ʒeˈlato/, giro /ˈd͡ʒiro/ です。日本語の「チ」「ジ」は舌の位置がやや前寄りなので、近い音ではあっても同じではありません。イタリア語では唇を少し丸め、舌をやや後ろに引いて発音します。同じ語の変化形でも音が変わることがあります：amico /aˈmiko/ に対して amici /aˈmit͡ʃi/。",
+					"この規則を変えるつづりの工夫が2つあります。e や i の前でも c と g を硬い音にするには、後ろに h を書きます：chi（誰）/ki/, che /ke/, chiave（鍵）/ˈkjave/, ghiaccio（氷）/ˈɡjatt͡ʃo/, spaghetti /spaˈɡetti/。h 自体は発音しません。a, o, u の前で c と g を柔らかい音にするには、読まない i を書きます：ciao /ˈt͡ʃao/, cioccolato /t͡ʃokkoˈlato/, giallo（黄色い）/ˈd͡ʒallo/, giorno（日）/ˈd͡ʒorno/, giugno。ciao は3音節ではなく2音節、giorno も2音節です。原則として、この i が発音されるのは強勢があるときだけです：farmacia（薬局）/farmaˈt͡ʃia/, bugia（うそ）/buˈd͡ʒia/。",
+					"ローマ字の習慣に注意しましょう。ヘボン式ローマ字では chi は「チ」ですが、イタリア語の ch は常に /k/ です。chi は「キ」に近く、Chianti は /ˈkjanti/、Michele は /miˈkɛle/ で、「チ」の音は c や ci と書きます。同じように gi は「ギ」ではなく /d͡ʒi/ で、「ギ」の音は ghi と書きます。e と i の前の c は常に /t͡ʃ/ です。カタカナ語の「シネマ」につられて cinema を「シ」で始めないようにしましょう。二重になると、これらの音は長く保たれます：faccia（顔）/ˈfatt͡ʃa/, oggi（今日）/ˈɔdd͡ʒi/。日本語の促音「っ」を入れた「ファッチャ」「オッジ」に近い感覚です（カタカナはあくまで目安です）。",
+					"地方の特徴を2つ知っておくと役に立ちますが、まねる必要はありません。トスカーナでは母音にはさまれた c が息の音になることが多く、la casa は「ラ・ハーサ」のように聞こえます。ローマとイタリア中部の多くの地域では、母音にはさまれた1つの柔らかい c が /ʃ/ の音になり、la cena は「ラ・シェーナ」のように聞こえます。どちらも地方の発音で、標準では /k/ と /t͡ʃ/ を保ちます。"
+				],
+				"examples": [
+					{
+						"id": "sounds-c-g-1",
+						"text": "La casa è gialla.",
+						"reading": "/la ˈkasa ɛ ˈd͡ʒalla/",
+						"translation": "その家は黄色です。",
+						"focus": "gialla",
+						"distractors": [
+							"ghialla",
+							"jalla"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-2",
+						"text": "La cena è pronta.",
+						"reading": "/la ˈt͡ʃena ɛ ˈpronta/",
+						"translation": "夕食の用意ができました。",
+						"focus": "cena",
+						"distractors": [
+							"ciena",
+							"chena"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-3",
+						"text": "Ciao, come stai?",
+						"reading": "/ˈt͡ʃao ˈkome stai/",
+						"translation": "やあ、元気？",
+						"focus": "Ciao",
+						"distractors": [
+							"Cao",
+							"Chao"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-4",
+						"text": "Chi è?",
+						"reading": "/ki ɛ/",
+						"translation": "どなたですか。",
+						"focus": "Chi",
+						"distractors": [
+							"Ki",
+							"Cchi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-5",
+						"text": "Il gatto dorme.",
+						"reading": "/il ˈɡatto ˈdɔrme/",
+						"translation": "猫が寝ています。",
+						"focus": "gatto",
+						"distractors": [
+							"ghatto",
+							"giatto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-6",
+						"text": "Un gelato, per favore.",
+						"reading": "/un d͡ʒeˈlato per faˈvore/",
+						"translation": "ジェラートを1つください。",
+						"focus": "gelato",
+						"distractors": [
+							"ghelato",
+							"gielato"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-7",
+						"text": "Che giorno è oggi?",
+						"reading": "/ke ˈd͡ʒorno ɛ ˈɔdd͡ʒi/",
+						"translation": "今日は何曜日ですか。",
+						"focus": "giorno",
+						"distractors": [
+							"gorno",
+							"ghiorno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-c-g-8",
+						"text": "Il ghiaccio è freddo.",
+						"reading": "/il ˈɡjatt͡ʃo ɛ ˈfreddo/",
+						"translation": "氷は冷たいです。",
+						"focus": "ghiaccio",
+						"distractors": [
+							"giaccio",
+							"ghiacio"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "gli, gn, sc",
+			"lesson": {
+				"id": "sounds-gl-gn-sc",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "gli, gn, sc：2文字以上で書く3つの音",
+				"summary": "gli は1つの音 /ʎ/ です（figlio）。gn は /ɲ/ で、日本語の「ニャ・ニョ」の子音に近い音（bagno）、e と i の前の sc は /ʃ/ で、「シ」に近い音です（pesce, sciarpa）。a, o, u と h の前では sc は /sk/ のまま（scuola, schiena）。母音にはさまれると、3つとも常に長く発音されます。",
+				"pattern": [
+					"gli /ʎ/：gli, figlio, famiglia；gl + a, e, o, u は /ɡl/：gloria, inglese",
+					"gn /ɲ/：bagno, signora, gnocchi",
+					"sc + e, i → /ʃ/：pesce, sci；sci + a, o, u → /ʃ/、i は読まない：sciarpa；sc + a, o, u, h → /sk/：scuola, schiena"
+				],
+				"body": [
+					"gli は1つの音 /ʎ/ を表します。舌の中ほどを硬口蓋（上あごの硬い部分）に平らに付け、舌の両脇から息を流して出す音です。日本語にはこの音がありません。「リャ・リョ」に近く聞こえることもありますが、日本語のラ行のように舌先ではじくのではなく、舌の中ほどを上あごに付けたまま「ヤ」行の音に移るように発音します。冠詞・代名詞の gli /ʎi/、figlio（息子）/ˈfiʎʎo/, famiglia（家族）/faˈmiʎʎa/, aglio（ニンニク）/ˈaʎʎo/ で聞かれます。別の母音の前では i はつづりの上だけのもので、figlio は fi-glio の2音節です。i がなければ gl は普通の g と l です：gloria /ˈɡlɔrja/, inglese /iŋˈɡlese/。i の前でも /ɡl/ と読む学術的な語も少しあり、glicine（フジ）がその例です。",
+					"gn は /ɲ/ で、スペイン語の ñ やフランス語の gn と同じ音です。日本語の「ニャ・ニュ・ニョ」や「ニ」の子音にかなり近いので、その感覚を生かせます：bagno（浴室）/ˈbaɲɲo/, signora /siɲˈɲora/, montagna（山）/monˈtaɲɲa/, gnocchi /ˈɲɔkki/。g と n を別々に「グ・ン」のように発音してはいけません。e と i の前の sc は /ʃ/ です。日本語の「シ」に近い音ですが、唇を少し丸め、舌をやや後ろに引きます：pesce（魚）/ˈpeʃʃe/, scena /ˈʃɛna/, uscire（外に出る）/uʃˈʃire/。a, o, u の前では、つづりに読まない i を加えます：sciarpa（マフラー）/ˈʃarpa/, lasciare /laʃˈʃare/。それ以外の sc は s と k です：scuola /ˈskwɔla/, scala。e と i の前で h が入った sch も /sk/ です：schiena（背中）/ˈskjɛna/, scherzo（冗談）/ˈskert͡so/。",
+					"イタリア語の sch は「シ」ではありません。schiena は sk で始まります。メニューでおなじみの bruschetta も /bruˈsketta/ で、「ブルシェッタ」ではなく「ブルスケッタ」に近い発音です。gli と gn も1つの音として発音しましょう。famiglia は「ファミグリア」ではありませんし、lasagne の終わりはカタカナ語「ラザニア」の「ニア」ではなく /ɲe/ です。",
+					"母音にはさまれると、この3つの音はつづりが重ならなくても常に長く、ほかの子音1つより少し長めに保たれます。発音表記では二重に書きます：/ˈfiʎʎo/, /ˈbaɲɲo/, /ˈpeʃʃe/。カタカナで言えば「フィッリョ」「バンニョ」「ペッシェ」のような感覚です（あくまで目安です）。北部の一部では短く発音されますが、これは地方差です。"
+				],
+				"examples": [
+					{
+						"id": "sounds-gl-gn-sc-1",
+						"text": "Mio figlio ha dieci anni.",
+						"reading": "/ˈmio ˈfiʎʎo a ˈdjɛt͡ʃi ˈanni/",
+						"translation": "私の息子は10歳です。",
+						"focus": "figlio",
+						"distractors": [
+							"filio",
+							"figlo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-2",
+						"text": "Gli amici arrivano.",
+						"reading": "/ʎi aˈmit͡ʃi arˈrivano/",
+						"translation": "友人たちがやって来ます。",
+						"focus": "Gli",
+						"distractors": [
+							"Li",
+							"Ghli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-3",
+						"text": "Il bagno è libero.",
+						"reading": "/il ˈbaɲɲo ɛ ˈlibero/",
+						"translation": "お手洗いは空いています。",
+						"focus": "bagno",
+						"distractors": [
+							"banio",
+							"bangno"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-4",
+						"text": "La montagna è alta.",
+						"reading": "/la monˈtaɲɲa ɛ ˈalta/",
+						"translation": "その山は高いです。",
+						"focus": "montagna",
+						"distractors": [
+							"montania",
+							"montanya"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-5",
+						"text": "Il pesce è fresco.",
+						"reading": "/il ˈpeʃʃe ɛ ˈfresko/",
+						"translation": "この魚は新鮮です。",
+						"focus": "pesce",
+						"distractors": [
+							"pesche",
+							"pessce"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-6",
+						"text": "Vado a scuola.",
+						"reading": "/ˈvado a ˈskwɔla/",
+						"translation": "私は学校に行きます。",
+						"focus": "scuola",
+						"distractors": [
+							"sciuola",
+							"shuola"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-7",
+						"text": "Ho una sciarpa rossa.",
+						"reading": "/ɔ ˈuna ˈʃarpa ˈrossa/",
+						"translation": "私は赤いマフラーを持っています。",
+						"focus": "sciarpa",
+						"distractors": [
+							"sharpa",
+							"sciarppa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-gl-gn-sc-8",
+						"text": "Ho mal di schiena.",
+						"reading": "/ɔ mal di ˈskjɛna/",
+						"translation": "背中が痛いです。",
+						"focus": "schiena",
+						"distractors": [
+							"sciena",
+							"skiena"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "二重子音",
+			"lesson": {
+				"id": "sounds-double-consonants",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "二重子音：長く保つと、別の語になる",
+				"summary": "二重子音は長く発音され、語の意味を変えます：caro（親愛な、高い）と carro（荷車）、sete（のどの渇き）と sette（7）、nono（9番目の）と nonno（祖父）。子音を一瞬保ち、その前の母音は短くします。日本語の促音「っ」の感覚が役に立ちます。",
+				"pattern": [
+					"二重子音は長く保つ：sette /ˈsɛtte/, palla /ˈpalla/, nonno /ˈnɔnno/",
+					"語の意味が変わる：caro ≠ carro, sete ≠ sette, nono ≠ nonno, fato ≠ fatto, camino ≠ cammino",
+					"二重子音の前の母音は短く、単子音の前ではやや長い：casa, cassa"
+				],
+				"body": [
+					"イタリア語の子音の多くには単子音と二重子音があり、二重子音は実際に長く発音されます。p, t, k, b, d, g では、口の閉じを一瞬保ってから開きます：sette（7）/ˈsɛtte/。これは日本語の促音「っ」とよく似ていて、「きた」と「きった」の違いと同じ感覚で「セッテ」と言えば近くなります。l, m, n, r, s, f, v では音そのものを伸ばします：palla（ボール）/ˈpalla/, mamma, nonno（祖父）/ˈnɔnno/, rosso, caffè。mm と nn は「マンマ」「ノンノ」の「ン」の感覚で言えますが、ll や rr にあたる音は日本語にないので、l や r を途切れさせずに伸ばす練習が必要です。二重子音の前の強勢母音は短く、単子音の前ではやや長くなるので、casa（家）と cassa（レジ）は2つの点で違います。発音表記では二重子音を二重に書きます：/ˈpalla/。",
+					"この長さは飾りではなく、語を区別します。pala（シャベル）と palla（ボール）、caro（親愛な、値段が高い）と carro（荷車）、sete（のどの渇き）と sette（7）、nono（9番目の）と nonno（祖父）、fato（運命）と fatto（した、事実）、camino（暖炉）と cammino（私は歩く）、papa（ローマ教皇）と pappa（離乳食）。恥ずかしい思いをするペアもあります。anno（年）の n を短く言うと、食卓では口にしたくない語になってしまうので、年齢を尋ねるときは n をしっかり長く言いましょう。",
+					"日本語の話者は「っ」に慣れているので、二重子音の聞き分けも発音も比較的得意で、その感覚を信頼してかまいません。ただし、カタカナ語では二重子音が書き表されないことが多いので注意しましょう。「カプチーノ」は cappuccino /kapputˈt͡ʃino/ で pp と cc の2か所が長く、「ピザ」は pizza /ˈpitt͡sa/ です。最初は大げさなくらいに区切って練習しましょう：tut-ta, pal-la, non-no。1つの文字で書かれても、母音にはさまれると常に長い音もあります。gli, gn, sc（figlio, bagno, pesce）と z（azione）です。北部の一部では二重子音をやや短く発音しますが、これは地方差で、ペアの区別は保たれます。"
+				],
+				"examples": [
+					{
+						"id": "sounds-double-consonants-1",
+						"text": "Mio nonno è simpatico.",
+						"reading": "/ˈmio ˈnɔnno ɛ simˈpatiko/",
+						"translation": "私の祖父は感じのいい人です。",
+						"focus": "nonno",
+						"distractors": [
+							"nono",
+							"nonnno"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-2",
+						"text": "È il nono giorno.",
+						"reading": "/ɛ il ˈnɔno ˈd͡ʒorno/",
+						"translation": "9日目です。",
+						"focus": "nono",
+						"distractors": [
+							"nonno",
+							"noono"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-3",
+						"text": "È molto caro.",
+						"reading": "/ɛ ˈmolto ˈkaro/",
+						"translation": "とても高いです。",
+						"focus": "caro",
+						"distractors": [
+							"carro",
+							"karo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-4",
+						"text": "Abbiamo molta sete.",
+						"reading": "/abˈbjamo ˈmolta ˈsete/",
+						"translation": "私たちはとてものどが渇いています。",
+						"focus": "sete",
+						"distractors": [
+							"sette",
+							"seete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-5",
+						"text": "La settimana ha sette giorni.",
+						"reading": "/la settiˈmana a ˈsɛtte ˈd͡ʒorni/",
+						"translation": "1週間は7日です。",
+						"focus": "sette",
+						"distractors": [
+							"sete",
+							"sett"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-6",
+						"text": "Abbiamo fatto la spesa.",
+						"reading": "/abˈbjamo ˈfatto la ˈspesa/",
+						"translation": "私たちは買い物をしました。",
+						"focus": "fatto",
+						"distractors": [
+							"fato",
+							"fatoo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-7",
+						"text": "Cammino ogni giorno.",
+						"reading": "/kamˈmino ˈoɲɲi ˈd͡ʒorno/",
+						"translation": "私は毎日歩きます。",
+						"focus": "Cammino",
+						"distractors": [
+							"Camino",
+							"Caminno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-double-consonants-8",
+						"text": "Abbiamo mangiato tutta la torta.",
+						"reading": "/abˈbjamo manˈd͡ʒato ˈtutta la ˈtorta/",
+						"translation": "私たちはケーキを全部食べてしまいました。",
+						"focus": "tutta",
+						"distractors": [
+							"tuta",
+							"tutte"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "s と z：無声音と有声音",
+			"lesson": {
+				"id": "sounds-s-z",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "s と z：無声音と有声音、標準と地方差",
+				"summary": "s は無声の /s/ ですが（sole, rosso, scuola）、有声子音の前では /z/ になります（sbaglio）。母音にはさまれた s の発音は地域によって異なります（casa, rosa）。z は /t͡s/ か /d͡z/ で（zio, zero）、母音にはさまれると常に長く発音されます（pizza）。",
+				"pattern": [
+					"s /s/：語頭の母音の前、二重、無声子音の隣、子音の後：sole, rosso, scuola, penso",
+					"s /z/：b, d, g, l, m, n, r, v の前：sbaglio, smettere, sveglia；母音間：casa /s/, rosa /z/、地方差あり",
+					"z /t͡s/（zio, grazie）か /d͡z/（zero, mezzo）；母音間では常に長い：pizza /ˈpitt͡sa/"
+				],
+				"body": [
+					"s の文字には、無声の /s/ と有声の /z/ の2つの音があります。/s/ は「サ・ス・セ・ソ」の子音、/z/ は母音にはさまれた「ザ・ズ・ゼ・ゾ」の子音に近い音です。i の前には注意が必要です。日本語の「シ」は /ʃ/ に近い別の音なので、si は「シ」ではなく「スィ」のように発音します：sì（はい）/si/。s が無声音になるのは、語頭の母音の前（sole /ˈsole/, sera）、二重のとき（rosso, passo）、無声子音の隣（scuola, spesa, studio）、子音の後（penso /ˈpɛnso/, borsa /ˈborsa/）です。有声子音 b, d, g, l, m, n, r, v の前では、語頭でも有声音になります：sbaglio（間違い）/ˈzbaʎʎo/, smettere /ˈzmettere/, sveglia（目覚まし時計）/ˈzveʎʎa/。このとき s と次の子音の間に「ズ」の u のような母音を入れないようにしましょう。また、ローマ字の z の感覚で読まないよう注意しましょう。イタリア語の /z/ の音は必ず s と書き、z の文字は /t͡s/ か /d͡z/ を表します。",
+					"母音にはさまれた1つの s は、イタリア国内でも発音が分かれるところです。トスカーナに由来する伝統的な規範では語ごとに決まっていて、casa /ˈkasa/, cosa, così, mese, naso と語尾 -oso, -ese（famoso, inglese）では無声音、rosa /ˈrɔza/, chiesa, viso, musica では有声音です。北部ではこの位置の s はほぼすべて有声音になり（casa が caza のように聞こえます）、中部と南部ではほとんどが無声音です（rosa を /s/ で言います）。どちらも全国放送で聞かれ、どちらも認められています。このアプリの発音表記は伝統的な規範に従います。大切なのは s と ss の区別です。rosa（バラ）の s は短く、rossa（赤い）の ss は長く発音します。",
+					"z の文字にも2つの音があります。無声の /t͡s/ は「ツ」の子音、有声の /d͡z/ は語頭の「ズ」（「ずっと」の「ず」）の子音に近い音です。簡単な規則はないので、語と一緒に覚えます。/t͡s/ は zio（おじ）/ˈt͡sio/, zucca, grazie /ˈɡratt͡sje/, stazione と、-zione で終わるすべての語、/d͡z/ は zero /ˈd͡zɛro/, zaino, zona, mezzo（半分）/ˈmɛdd͡zo/ です。語頭では、zio, zucca, zitto など一部の語を除き、今日では多くの話者が /d͡z/ で発音します。母音にはさまれた z は、zz と書かれていてもいなくても常に長い音です：pizza /ˈpitt͡sa/, ragazzo /raˈɡatt͡so/, azione /atˈt͡sjone/。カタカナ語の「ピザ」は短い /z/ ですが、イタリア語の pizza は「ピッツァ」に近い発音です。",
+					"地方の習慣を2つ挙げておきます。中部と南部の多くの地域では n, l, r の後の s が /t͡s/ になり（penso が pentso、insalata が intsalata のように聞こえます）、北部では母音にはさまれた z が短くなることがあります。どちらも地方の発音で、標準では子音の後の s は /s/ のまま、z は長く保ちます。"
+				],
+				"examples": [
+					{
+						"id": "sounds-s-z-1",
+						"text": "Il sole è caldo.",
+						"reading": "/il ˈsole ɛ ˈkaldo/",
+						"translation": "日差しが暑いです。",
+						"focus": "sole",
+						"distractors": [
+							"solle",
+							"zole"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-2",
+						"text": "Una rosa rossa.",
+						"reading": "/ˈuna ˈrɔza ˈrossa/",
+						"translation": "赤いバラが1本。",
+						"focus": "rosa",
+						"distractors": [
+							"roza",
+							"rossa"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-3",
+						"text": "Abbiamo fatto uno sbaglio.",
+						"reading": "/abˈbjamo ˈfatto ˈuno ˈzbaʎʎo/",
+						"translation": "私たちは間違いをしてしまいました。",
+						"focus": "sbaglio",
+						"distractors": [
+							"zbaglio",
+							"sbalio"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-4",
+						"text": "La casa è nuova.",
+						"reading": "/la ˈkasa ɛ ˈnwɔva/",
+						"translation": "その家は新しいです。",
+						"focus": "casa",
+						"distractors": [
+							"caza",
+							"kasa"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-5",
+						"text": "Mio zio abita a Roma.",
+						"reading": "/ˈmio ˈt͡sio ˈabita a ˈroma/",
+						"translation": "私のおじはローマに住んでいます。",
+						"focus": "zio",
+						"distractors": [
+							"tsio",
+							"zzio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-6",
+						"text": "Una pizza, per favore.",
+						"reading": "/ˈuna ˈpitt͡sa per faˈvore/",
+						"translation": "ピザを1枚ください。",
+						"focus": "pizza",
+						"distractors": [
+							"piza",
+							"pitsa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-7",
+						"text": "Oggi ci sono zero gradi.",
+						"reading": "/ˈɔdd͡ʒi t͡ʃi ˈsono ˈd͡zɛro ˈɡradi/",
+						"translation": "今日は気温が0度です。",
+						"focus": "zero",
+						"distractors": [
+							"sero",
+							"dzero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-8",
+						"text": "Il ragazzo è alto.",
+						"reading": "/il raˈɡatt͡so ɛ ˈalto/",
+						"translation": "その男の子は背が高いです。",
+						"focus": "ragazzo",
+						"distractors": [
+							"ragazo",
+							"ragasso"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "巻き舌の r",
+			"lesson": {
+				"id": "sounds-r",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "巻き舌の r：母音間の r、rr、子音と結びつく r",
+				"summary": "イタリア語の r は舌先で作ります。単独の r は1、2回のすばやいはじき（caro）、rr は長い巻き舌（carro）、子音と結びつくときは短いはじきです（treno）。子音の前でも語末でも必ず発音します：porta, per。",
+				"pattern": [
+					"単独の r：舌先を1、2回すばやくはじく：caro, mare, Roma",
+					"rr：長い巻き舌で、語の意味が変わる：carro, ferro, terra；caro ≠ carro",
+					"子音と結びつく r も子音の前の r も必ず発音：treno, tre, prendo, porta, per"
+				],
+				"body": [
+					"イタリア語の r は舌先で作るふるえ音で、舌先で上の前歯のすぐ裏の歯ぐきをはじきます。単独の r は短く、1、2回のすばやいはじきです：caro（親愛な）/ˈkaro/, mare（海）/ˈmare/, Roma /ˈroma/。母音にはさまれた r は日本語のラ行の子音（「から」の「ら」）にかなり近いので、そこから始めるとよいでしょう。ただし日本語のラ行は舌の当て方が人によってまちまちで、l のように聞こえることもあるので、舌先ではっきりはじきます。二重の rr は数回はじく長い巻き舌です：carro（荷車）/ˈkarro/, ferro（鉄）/ˈfɛrro/, terra（大地）/ˈtɛrra/。長さで語が変わるので、caro と carro は違って聞こえなければなりません。発音表記では単独の r を /r/、二重を /rr/ と書きます。",
+					"子音と結びつく r は1回の短いはじきで、間に母音を入れません：treno（列車）/ˈtrɛno/, tre, prendo, grazie。子音の前や語末の r も必ず発音します：porta（ドア）/ˈpɔrta/, parlare, per。日本語の話者は子音の後ろに母音を入れがちで、treno が「トゥレーノ」、per が「ペル」のように u の入った発音になりやすいので注意しましょう。porta も「ポルタ」の「ル」ではなく、母音なしの r です。r の後ろに母音を足さず、舌先のはじきだけで終えます。巻き舌がなかなかできないときは、舌先で「ドドドド」とすばやく言ってみたり、tre や pre を何度も繰り返したりしてみましょう。t や p の後のはじきは、学習者が最初にできるようになることが多い音です。",
+					"イタリア語は l と r をはっきり区別します。日本語のラ行は1種類なので、両方を同じ音にしないよう気をつけましょう。l は舌先を歯ぐきに付けたまま、舌の両脇から声を出す音です。caro（高い）と calo（減少）は別の語です。また、一部のイタリア人は r を口の奥で発音します。これは erre moscia と呼ばれ、ピエモンテの一部やパルマ周辺、そしてどの地方でも一部の家庭で聞かれます。地方的・個人的な発音で標準ではありませんが、まったく問題なく通じます。学習者は舌先の r を目指しましょう。"
+				],
+				"examples": [
+					{
+						"id": "sounds-r-1",
+						"text": "Roma è bella.",
+						"reading": "/ˈroma ɛ ˈbɛlla/",
+						"translation": "ローマは美しいです。",
+						"focus": "Roma",
+						"distractors": [
+							"Rroma",
+							"Romma"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-2",
+						"text": "Il treno parte.",
+						"reading": "/il ˈtrɛno ˈparte/",
+						"translation": "列車が出発します。",
+						"focus": "treno",
+						"distractors": [
+							"trenno",
+							"treeno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-3",
+						"text": "Il mare è calmo.",
+						"reading": "/il ˈmare ɛ ˈkalmo/",
+						"translation": "海は穏やかです。",
+						"focus": "mare",
+						"distractors": [
+							"marre",
+							"maree"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-4",
+						"text": "Questo vino è caro.",
+						"reading": "/ˈkwesto ˈvino ɛ ˈkaro/",
+						"translation": "このワインは高いです。",
+						"focus": "caro",
+						"distractors": [
+							"carro",
+							"karo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-5",
+						"text": "Un carro di fieno.",
+						"reading": "/un ˈkarro di ˈfjɛno/",
+						"translation": "荷車1台分の干し草。",
+						"focus": "carro",
+						"distractors": [
+							"caro",
+							"karro"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-6",
+						"text": "Grazie per tutto.",
+						"reading": "/ˈɡratt͡sje per ˈtutto/",
+						"translation": "いろいろとありがとう。",
+						"focus": "per",
+						"distractors": [
+							"pe",
+							"perr"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-7",
+						"text": "La porta è aperta.",
+						"reading": "/la ˈpɔrta ɛ aˈpɛrta/",
+						"translation": "ドアが開いています。",
+						"focus": "porta",
+						"distractors": [
+							"pora",
+							"porrta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-r-8",
+						"text": "Il ferro è duro.",
+						"reading": "/il ˈfɛrro ɛ ˈduro/",
+						"translation": "鉄は硬いです。",
+						"focus": "ferro",
+						"distractors": [
+							"fero",
+							"ferrro"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "読まない h、qu と cu",
+			"lesson": {
+				"id": "sounds-h-qu",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "読まない h（ho, ha, hanno）と /kw/ を表す qu, cu",
+				"summary": "h は決して発音しません。ho, hai, ha, hanno では、o, ai, a, anno と区別するためだけに書かれます。qu は /kw/ です（quando, quattro）。一部の語では同じ音を cu と書き（cuore, scuola）、長い /kkw/ は cqu と書きます（acqua）。",
+				"pattern": [
+					"h は読まない：ho /ɔ/, hai, ha /a/, hanno /ˈanno/；ha（持っている）≠ a（〜へ）、hanno（彼らは持っている）≠ anno（年）",
+					"qu /kw/：quando, quattro, questo, qui；cu /kw/：cuore, cuoco, scuola",
+					"長い /kkw/ は cqu と書く：acqua, acquistare；qual è にはアポストロフィなし"
+				],
+				"body": [
+					"イタリア語の h は決して発音しません。h には3つの役割があります。ch と gh では c と g を硬い音に保ちます（chi, ghiaccio）。avere（持つ）の4つの形では、書いたときに語を区別します。ho（私は持っている）/ɔ/, hai /ai/, ha /a/, hanno /ˈanno/ は、o（または）、ai（前置詞 a と冠詞 i の結合形）、a（〜へ）、anno（年）と同じように聞こえ、h は音を加えません（標準では ho は広い o、o（または）は狭い o です）。さらに、間投詞（ah, oh, eh, ahi）や hotel /oˈtɛl/, hobby などの外来語にも現れますが、こうした語でもたいていのイタリア人は h を発音しません。日本語の「ホテル」「ホビー」のようにハ行の音を出すと、すぐに外国人の発音だとわかります。ho は広い o 1つだけです。",
+					"書くときには ha と a の区別が典型的な落とし穴で、イタリアの子どもたちもよく間違えます。ha は動詞（Lei ha un cane. 彼女は犬を飼っています）、a は前置詞です（Vado a Roma. 私はローマへ行きます）。その語を aveva に置き換えられれば ha、置き換えられなければ a と書きます。同じように、hanno（彼らは持っている）と anno（年）、ho（私は持っている）と o（または）も区別します。",
+					"q の後には必ず u が続き、qu は /kw/ と読みます。日本語の「クァ・クィ・クェ・クォ」に近い音です：quando（いつ）/ˈkwando/, quattro /ˈkwattro/, questo, qui /kwi/。w の部分では、日本語の「ワ」よりも唇をはっきり丸めます：quello。スペイン語やフランス語を学んだことがある人は、そこでは qu が単に /k/ になることが多い（que, qui）ので注意しましょう。イタリア語では u が聞こえ、qui は /ki/ ではなく /kwi/ です。よく使う語の一部では、主に uo の前で、同じ /kw/ を cu と書きます：cuore（心臓）/ˈkwɔre/, cuoco（料理人）, scuola, cuocere。quore や squola は典型的な誤りです。長い /kkw/ は cqu と書きます：acqua（水）/ˈakkwa/, acquistare, nacque。qq と書くのは soqquadro だけです。商品名などで見かける「アクア」につられて、ラテン語のつづり aqua と書かないようにしましょう。",
+					"qual è はアポストロフィなしで書きます。qual は子音の前にも立つ短縮形（qual buon vento）で、母音の省略（elisione）ではないからです。qual'è はイタリア語の文章で最もよく見られる誤りの1つです。"
+				],
+				"examples": [
+					{
+						"id": "sounds-h-qu-1",
+						"text": "Ho fame.",
+						"reading": "/ɔ ˈfame/",
+						"translation": "おなかがすいています。",
+						"focus": "Ho",
+						"distractors": [
+							"O",
+							"Hò"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-2",
+						"text": "Lei ha un cane.",
+						"reading": "/lɛi a un ˈkane/",
+						"translation": "彼女は犬を飼っています。",
+						"focus": "ha",
+						"distractors": [
+							"a",
+							"à"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-3",
+						"text": "Vado a Roma.",
+						"reading": "/ˈvado a ˈroma/",
+						"translation": "私はローマへ行きます。",
+						"focus": "a Roma",
+						"distractors": [
+							"ha Roma",
+							"à Roma"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-4",
+						"text": "Hanno due figli.",
+						"reading": "/ˈanno ˈdue ˈfiʎʎi/",
+						"translation": "彼らには子どもが2人います。",
+						"focus": "Hanno",
+						"distractors": [
+							"Anno",
+							"Ano"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-5",
+						"text": "Quando arrivi?",
+						"reading": "/ˈkwando arˈrivi/",
+						"translation": "いつ着くの？",
+						"focus": "Quando",
+						"distractors": [
+							"Cuando",
+							"Qando"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-6",
+						"text": "Il cuore batte.",
+						"reading": "/il ˈkwɔre ˈbatte/",
+						"translation": "心臓が脈打っています。",
+						"focus": "cuore",
+						"distractors": [
+							"quore",
+							"cuorre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-7",
+						"text": "Bevo molta acqua.",
+						"reading": "/ˈbevo ˈmolta ˈakkwa/",
+						"translation": "私は水をたくさん飲みます。",
+						"focus": "acqua",
+						"distractors": [
+							"aqua",
+							"acqa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-h-qu-8",
+						"text": "Qual è il tuo nome?",
+						"reading": "/kwal ɛ il ˈtuo ˈnome/",
+						"translation": "きみの名前は何？",
+						"focus": "Qual",
+						"distractors": [
+							"Qual'",
+							"Cual"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "語のつながりとイントネーション",
+			"lesson": {
+				"id": "sounds-linking-intonation",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "語の連結と母音省略、raddoppiamento sintattico、疑問文のイントネーション",
+				"summary": "話し言葉のイタリア語は語と語をつなげます。強勢のない母音は別の母音の前で落ち（l'amico, c'è）、a, che, è などの後では、次の語の最初の子音が1文字で書かれていても二重になります（a casa /akˈkasa/）。はい・いいえで答える疑問文は平叙文と同じ語順で、文末を上げます。",
+				"pattern": [
+					"母音省略：l'amico, un'amica, c'è, dov'è；語尾切断：un po'（アポストロフィあり）、qual è（なし）",
+					"子音の重複：a, da, e, è, che, chi, ma, o, tre, ho, ha と語末強勢の語の後：a casa /akˈkasa/",
+					"はい・いいえ疑問文 = 平叙文 + 文末の上昇：Parli italiano? / Parli italiano."
+				],
+				"body": [
+					"イタリア語は流れるようにつながって話され、母音で終わる語は切れ目なく次の語に続きます。母音の前では多くの短い語が強勢のない母音を落とし、書くときはアポストロフィで示します：l'amico /laˈmiko/（lo amico とは言いません）, un'amica, c'è /t͡ʃɛ/, dov'è /doˈvɛ/, anch'io /aŋˈkio/。話し言葉では書き言葉以上に母音が落ちますが、まず書くときの形を覚えましょう。un po'（少し）は事情が違い、poco の短縮形で、アポストロフィは失われた音節を示します。pò ではなく po' と書きます。qual è にはアポストロフィをまったく付けません。",
+					"標準の発音では、特定の語の後で次の語の最初の子音が、つづりは1文字のままでも二重になります。これを raddoppiamento sintattico（統語的子音重複）といいます。a, da, e, è, che, chi, ma, o, tre, più, sì, tu, ho, ha, va, fa, come, dove, qualche と、最後の音節に強勢があるすべての語（città, perché, caffè）の後で起こります。a casa は /akˈkasa/、che cosa は /kekˈkɔsa/、è vero は /ɛvˈvero/ と発音し、perché no では n が長くなります。促音を入れて a casa を「アッカーサ」と言うような感覚です（カタカナはあくまで目安です）。つづりに表れている複合語もあります：davvero（da vero）, soprattutto, appena, chissà。この現象はトスカーナ、ローマ、南部のもので、北部の話者の多くは行いませんが、それも認められています。この課の発音表記ではこれを示しますが、ほかの課では各語を単独で言ったときの形で示します。",
+					"はい・いいえで答えられる疑問文は、平叙文と同じ語を同じ語順で使い、変わるのはメロディーだけです。Parli italiano. は文末が下がり、Parli italiano? は最後の強勢のある音節で上がります。日本語の「か」のような疑問の助詞はなく、語順も変えません。日本語のくだけた会話で「イタリア語、話す？」と文末を上げるだけで質問になるのと同じように、Marco parla italiano? もそのままで疑問文です。すべては声の調子が担います。疑問詞（dove, quando, che cosa）を使う疑問文は、たいてい高く始まって下がります。付加疑問は上がります：Sei di Roma, vero?（ローマ出身だよね？）疑問文のメロディーは地方によって大きく異なり（ナポリやバーリでは文末が下がることもあります）、イタリア人はそれで話し手の出身地を聞き分けます。"
+				],
+				"examples": [
+					{
+						"id": "sounds-linking-intonation-1",
+						"text": "Conosci l'amico di Marco?",
+						"reading": "/koˈnoʃʃi laˈmiko di ˈmarko/",
+						"translation": "マルコの友達を知ってる？",
+						"focus": "l'amico",
+						"distractors": [
+							"lo amico",
+							"la amico"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-2",
+						"text": "C'è un problema.",
+						"reading": "/t͡ʃɛ un proˈblɛma/",
+						"translation": "問題があります。",
+						"focus": "C'è",
+						"distractors": [
+							"Cè",
+							"Ce"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-3",
+						"text": "Dov'è la stazione?",
+						"reading": "/doˈvɛlla statˈt͡sjone/",
+						"translation": "駅はどこですか。",
+						"focus": "Dov'è",
+						"distractors": [
+							"Dovè",
+							"Dov è"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-4",
+						"text": "Vado a casa.",
+						"reading": "/ˈvado akˈkasa/",
+						"translation": "家に帰ります。",
+						"focus": "casa",
+						"distractors": [
+							"cassa",
+							"kasa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-5",
+						"text": "Che cosa fai?",
+						"reading": "/kekˈkɔsa fai/",
+						"translation": "何をしているの？",
+						"focus": "cosa",
+						"distractors": [
+							"cossa",
+							"coza"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-6",
+						"text": "È davvero buono.",
+						"reading": "/ɛddavˈvero ˈbwɔno/",
+						"translation": "本当においしいです。",
+						"focus": "davvero",
+						"distractors": [
+							"da vero",
+							"davero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-7",
+						"text": "Parli italiano?",
+						"reading": "/ˈparli itaˈljano/",
+						"translation": "イタリア語を話す？",
+						"focus": "italiano",
+						"distractors": [
+							"Italiano",
+							"italiana"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-linking-intonation-8",
+						"text": "Parli italiano.",
+						"reading": "/ˈparli itaˈljano/",
+						"translation": "きみはイタリア語を話す。",
+						"focus": "italiano",
+						"distractors": [
+							"Italiano",
+							"italiana"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

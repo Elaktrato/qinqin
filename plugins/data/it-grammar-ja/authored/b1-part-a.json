@@ -1,0 +1,2193 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "大過去：過去のさらに前",
+			"lesson": {
+				"id": "b1-trapassato-prossimo",
+				"level": "b1",
+				"title": "Trapassato prossimo（大過去）：過去より前の過去",
+				"summary": "大過去（trapassato prossimo：avevo finito, ero uscita）は、過去のある出来事よりさらに前に起きたことを表します：quando siamo arrivati, il treno era già partito。作り方は近過去（passato prossimo）と同じで、助動詞を半過去にします。",
+				"pattern": [
+					"avere または essere の半過去 + 過去分詞：avevo finito, eri partita, erano usciti",
+					"Quando siamo arrivati, il treno era già partito.（先に partito、あとで arrivati）",
+					"già, mai, ancora, appena は助動詞と過去分詞の間に：non avevo mai visto il mare"
+				],
+				"body": [
+					"大過去は、近過去を一段階過去へずらした形です。近過去で使うのと同じ助動詞を半過去にして、過去分詞を加えます：avevo, avevi, aveva, avevamo, avevate, avevano + finito；ero, eri, era, eravamo, eravate, erano + partito。近過去について学んだことはそのまま当てはまります。ある場所への移動や状態の変化を表す動詞の多くと、すべての再帰動詞は essere をとり、essere のときは過去分詞が主語と性・数一致します（le ragazze erano già uscite, mi ero addormentata）。avere のときは、前に置かれた代名詞とだけ一致します：l'avevo già vista。",
+					"話題にしている過去の時点で、すでに終わっていた出来事に使います。Quando siamo arrivati alla stazione, il treno era già partito は、まず電車が出て、それから私たちが着いたという意味です。Quando siamo arrivati, il treno è partito と比べてください。こちらは私たちが着いたあと、着いたその瞬間に電車が出ます。大過去はほかに、過去の状況の理由（Ero stanchissima perché la notte prima non avevo dormito）、初めての経験（Non avevo mai visto il mare prima di quel viaggio）、以前の出来事について誰かが言ったことや気づいたこと（Marta mi ha detto che aveva perso le chiavi）も表します。",
+					"短い副詞は、近過去と同じく助動詞と過去分詞の間に入ります：avevo già mangiato, non era ancora tornato, non l'avevo mai sentito, ero appena uscito（ちょうど出かけたところだった）。小説や歴史書では前過去（trapassato remoto）の ebbi finito, fu partito にも出会います。これは時を表す節（appena, dopo che, quando の後）だけで使われ、主節は遠過去（passato remoto）になります：Dopo che ebbe finito, uscì。見て分かれば十分で、話し言葉では誰も使いません。",
+					"日本語には大過去という独立した時制はなく、「着いたら電車はもう出ていた」「財布を忘れたことに気づいた」のように、「もう〜ていた」や文脈で順序を示します。そのつもりで近過去だけを使うと、イタリア語では出来事の順序がはっきりしません。Mi sono accorto che avevo dimenticato il portafoglio のように、先に起きたことは大過去にしましょう。また、助動詞は動詞ごとに選びます：avevo nuotato, avevo camminato ですが、mi era piaciuto, era costato molto です。近過去のときと同じように選んでください。"
+				],
+				"examples": [
+					{
+						"id": "b1-trapassato-prossimo-1",
+						"text": "Quando siamo arrivati alla stazione, il treno era già partito.",
+						"translation": "駅に着いたときには、電車はもう出てしまっていた。",
+						"focus": "era",
+						"distractors": [
+							"aveva",
+							"ha",
+							"fosse"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-trapassato-prossimo-2",
+						"text": "Ero stanchissima perché la notte prima non avevo dormito.",
+						"translation": "前の晩に眠っていなかったので、私はくたくただった。",
+						"focus": "avevo dormito",
+						"distractors": [
+							"ero dormita",
+							"avevo dormita",
+							"avevo dormire"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-trapassato-prossimo-3",
+						"text": "Marta mi ha detto che aveva perso le chiavi di casa.",
+						"translation": "マルタは、家の鍵をなくしたと私に言った。",
+						"focus": "aveva perso",
+						"distractors": [
+							"era persa",
+							"aveva perdere",
+							"avevo persa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-trapassato-prossimo-4",
+						"text": "Non avevo mai visto il mare prima di quel viaggio.",
+						"reading": "/non aˈvevo ˈmai ˈvisto il ˈmare ˈprima di kwel ˈvjadd͡ʒo/",
+						"translation": "あの旅行の前には、海を一度も見たことがなかった。",
+						"focus": "avevo",
+						"distractors": [
+							"ero",
+							"abbia",
+							"avuto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-trapassato-prossimo-5",
+						"text": "Le ragazze erano già uscite quando ho chiamato.",
+						"translation": "私が電話したとき、女の子たちはもう出かけていた。",
+						"focus": "uscite",
+						"distractors": [
+							"uscito",
+							"uscita",
+							"usciti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-trapassato-prossimo-6",
+						"text": "Mi sono accorto che avevo dimenticato il portafoglio a casa.",
+						"translation": "財布を家に忘れてきたことに気づいた。",
+						"focus": "avevo dimenticato",
+						"distractors": [
+							"ero dimenticato",
+							"avevo dimenticata",
+							"avevo dimenticare"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-trapassato-prossimo-7",
+						"text": "Avevo già letto quel libro, quindi non l'ho comprato.",
+						"translation": "その本はもう読んでいたので、買わなかった。",
+						"focus": "già",
+						"distractors": [
+							"mai",
+							"ancora",
+							"niente"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "遠過去：見て分かるようにする、いつ使われるか",
+			"lesson": {
+				"id": "b1-passato-remoto",
+				"level": "b1",
+				"title": "Passato remoto（遠過去）：本の中と南イタリアで出会う形",
+				"summary": "遠過去（passato remoto：parlò, fu, nacque）は、歴史・小説・おとぎ話で完了した出来事を語る時制です。日常の会話ではほとんどのイタリア人が近過去を使いますが、南部では遠過去を口にする人もいます。",
+				"pattern": [
+					"-are：parlai, parlasti, parlò, parlammo, parlaste, parlarono",
+					"-ere：credei (credetti), credé (credette), crederono (credettero) / -ire：partii, partì, partirono",
+					"不規則なのは io, lui/lei, loro：ebbi, ebbe, ebbero; feci, fece, fecero; nacqui, nacque, nacquero"
+				],
+				"body": [
+					"遠過去は書かれた物語の時制です。規則動詞の語尾は、-are 動詞が -ai, -asti, -ò, -ammo, -aste, -arono、-ere 動詞が -ei, -esti, -é, -emmo, -este, -erono（多くは -etti, -ette, -ettero も使えます：credetti, credette）、-ire 動詞が -ii, -isti, -ì, -immo, -iste, -irono です。よく使う動詞の多くは不規則ですが、ほとんどの場合、不規則なのは io、lui/lei、loro の三つの人称だけで、ほかの人称は規則的です：ebbi, avesti, ebbe, avemmo, aveste, ebbero。io の形を覚えれば残りも分かります：feci (fece, fecero), dissi (disse, dissero), vidi, venni, volli, presi, misi, scrissi, lessi, scelsi, nacqui, diedi, stetti。essere はすべての人称で不規則です：fui, fosti, fu, fummo, foste, furono。",
+					"出会う場面は、歴史（Dante nacque a Firenze nel 1265; Nel 1946 gli italiani scelsero la repubblica）、伝記、過去を語る新聞記事、そしてあらゆる小説やおとぎ話です（C'era una volta un re... Il principe salì sul cavallo e partì）。半過去はここでも背景や描写の役割をそのまま受け持っていることに注意してください：C'era una volta, era un periodo difficile。時制が変わるのは出来事の部分だけです。",
+					"話し言葉での使い方は地域によって違います。北部では遠過去は会話からほぼ消えていて、ieri ho visto un film と言います。トスカーナでは両方が使われ、遠い昔のことと感じる出来事には遠過去を使います。南部の多くの地域、たとえばシチリア、カラブリア、プーリアでは、昨日のことでも、終わった出来事なら何でも遠過去で言う人がたくさんいます：Ieri andai al mare。これは地域的な用法です。学習者は日常の話は近過去で語り、遠過去は書くとき、歴史、読書のためにとっておきましょう。",
+					"強勢の位置に注意してください。規則動詞の loro の形では、-rono の直前の母音に強勢があります：parlàrono, arrivàrono, finìrono, credérono。現在形の pàrlano とは違います。不規則な loro の形は語幹に強勢があります：èbbero, fécero, dìssero。-ò, -é, -ì で終わる形にはアクセント記号がつき、それで意味が変わります：parlo は「私は話す」、parlò は「彼は話した」です。fu（essere）、fece（fare）、ebbe（avere）のような不規則形は元の動詞が見抜きにくいので、単語として覚えておきましょう。会話で過去のことを言うときに使うのは ero, avevo, sono stato のような形で、fui や ebbi ではありません。"
+				],
+				"examples": [
+					{
+						"id": "b1-passato-remoto-1",
+						"text": "Dante nacque a Firenze nel 1265.",
+						"translation": "ダンテは1265年にフィレンツェで生まれた。",
+						"focus": "nacque",
+						"distractors": [
+							"naque",
+							"nascè",
+							"nascì"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-2",
+						"text": "Il principe salì sul cavallo e partì.",
+						"translation": "王子は馬に乗って去っていった。",
+						"focus": "partì",
+						"distractors": [
+							"partò",
+							"partiò",
+							"partette"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-3",
+						"text": "Quando lo vide, capì subito che qualcosa non andava.",
+						"translation": "彼を見たとき、彼は何かがおかしいとすぐに分かった。",
+						"focus": "vide",
+						"distractors": [
+							"vedì",
+							"vise",
+							"vedò"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-4",
+						"text": "Gli invitati arrivarono tardi e mangiarono in silenzio.",
+						"reading": "/ʎi inviˈtati arriˈvarono ˈtardi e manˈd͡ʒarono in siˈlɛnt͡sjo/",
+						"translation": "招待客たちは遅れて到着し、黙って食事をした。",
+						"focus": "arrivarono",
+						"distractors": [
+							"arrivorono",
+							"arrivarano",
+							"arrivettero"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-5",
+						"text": "Nel 1946 gli italiani scelsero la repubblica.",
+						"translation": "1946年、イタリア人は共和制を選んだ。",
+						"focus": "scelsero",
+						"distractors": [
+							"scegliettero",
+							"scelserono",
+							"sceglirono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-6",
+						"text": "Ieri sera ho visto un film bellissimo.",
+						"translation": "昨夜、とてもいい映画を見た。",
+						"focus": "ho visto",
+						"distractors": [
+							"ho vista",
+							"ho vedere",
+							"sono visto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-7",
+						"text": "Fu un periodo difficile, ma ebbero il coraggio di ricominciare.",
+						"translation": "苦しい時期だったが、彼らにはやり直す勇気があった。",
+						"focus": "ebbero",
+						"distractors": [
+							"ebberono",
+							"averono",
+							"abbero"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passato-remoto-8",
+						"text": "Mi dissero che era tutto pronto.",
+						"translation": "すべて準備ができていると、彼らは私に言った。",
+						"focus": "dissero",
+						"distractors": [
+							"dicerono",
+							"disserono",
+							"dicettero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "ジェルンディオ：過去の stare + ジェルンディオ、「〜して」「〜しながら」",
+			"lesson": {
+				"id": "b1-gerund-periphrases",
+				"level": "b1",
+				"title": "ジェルンディオ：stavo facendo, stavo per, そして sbagliando s'impara",
+				"summary": "stavo facendo は、別の出来事に割り込まれた過去の進行中の動作、stavo per fare は「〜するところだった」です。ジェルンディオ単独では、方法（〜することで）、時（〜しながら、〜する途中で）、理由（〜なので）を表します：sbagliando s'impara, essendo stanco。",
+				"pattern": [
+					"stare の半過去 + ジェルンディオ：stavo uscendo quando ha squillato il telefono",
+					"stare per + 不定詞：stavamo per partire（出発するところだった）",
+					"ジェルンディオ単独、主語は同じ：imparo guardando film / tornando a casa, ho incontrato Luca"
+				],
+				"body": [
+					"ジェルンディオは -are 動詞では -ando、それ以外の動詞では -endo で終わります：parlando, leggendo, partendo, finendo。いくつかの動詞は古い語幹、つまり半過去と同じ語幹を使います：facendo, dicendo, bevendo。今起きていることを表す sto facendo はもう使っていますね。過去では同じ構文を半過去にして、別の出来事が起きたときに進行中だった動作を表します：Stavo uscendo di casa quando ha squillato il telefono。この構文は近過去にはできません。ある期間続いて終わったことには普通の近過去を使い、Ieri ho studiato tutto il pomeriggio と言います。sono stato studiando とは決して言いません。sapere, avere, essere のような状態を表す動詞は、そもそも stare + ジェルンディオになりません。",
+					"stare per + 不定詞は「（まさに）〜するところだ」という意味です：Stavamo per partire quando ha cominciato a piovere; Sto per uscire, ti richiamo dopo。ローマや中部イタリアの多くの地域では、進行中の動作に stare a + 不定詞を使うのを耳にします（sto mangiando の代わりに sto a mangià）。これは地域的な言い方なので、自分では stare + ジェルンディオを使いましょう。",
+					"ジェルンディオは単独で節全体の代わりになり、その主語は主節の動詞の主語と同じです。方法を表して「〜することで」：Ho imparato l'italiano guardando film in lingua originale、ことわざの Sbagliando s'impara（間違えることで人は学ぶ）。時を表して「〜しながら」「〜する途中で」：Tornando a casa, ho incontrato Luca。理由を表して「〜なので」：Essendo stanco, sono rimasto a casa。日本語の「〜して」「〜しながら」と同じように、接続詞は要りません。代名詞は語末につけます：Ascoltandolo parlare, ho capito che era nervoso。stare と一緒のときは前にも後ろにも置けます：lo stavo guardando または stavo guardandolo。",
+					"日本語の「〜ている」「〜ていた」は進行だけでなく状態や結果にも使うので、そのまま stare + ジェルンディオに置き換えないように注意してください。「知っていた」は sapevo、「昨日は午後ずっと勉強していた」は Ieri ho studiato tutto il pomeriggio です。英語の -ing を知っている人は、動詞を名詞のように使うところにもジェルンディオを入れがちですが、イタリア語では不定詞です：「泳ぐのが好き」は mi piace nuotare、「出発する前に」は prima di partire、「来てくれてありがとう」は grazie di essere venuto。主語にも注意しましょう：L'ho visto uscendo は「私が出かけるときに彼を見た」であって、「彼が出かけるところを見た」ではありません。"
+				],
+				"examples": [
+					{
+						"id": "b1-gerund-periphrases-1",
+						"text": "Stavo uscendo di casa quando ha squillato il telefono.",
+						"translation": "家を出ようとしていたら、電話が鳴った。",
+						"focus": "Stavo uscendo",
+						"distractors": [
+							"Sono stato uscendo",
+							"Stavo uscito",
+							"Sto uscendo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-2",
+						"text": "Sbagliando s'impara.",
+						"translation": "人は間違えながら学ぶものだ。",
+						"focus": "Sbagliando",
+						"distractors": [
+							"Sbagliato",
+							"Sbagliare",
+							"Sbaglando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-3",
+						"text": "Ho imparato l'italiano guardando film in lingua originale.",
+						"translation": "私は原語の映画を見てイタリア語を身につけた。",
+						"focus": "guardando",
+						"distractors": [
+							"guardare",
+							"guardato",
+							"guardendo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-4",
+						"text": "Ieri ho studiato tutto il pomeriggio.",
+						"translation": "昨日は午後ずっと勉強した。",
+						"focus": "ho studiato",
+						"distractors": [
+							"sono stato studiando",
+							"stavo studiato",
+							"ho stato studiando"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-5",
+						"text": "Essendo stanco, sono rimasto a casa.",
+						"translation": "疲れていたので、家にいた。",
+						"focus": "Essendo",
+						"distractors": [
+							"Essente",
+							"Essere",
+							"Essuto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-6",
+						"text": "Tornando a casa, ho incontrato Luca.",
+						"reading": "/torˈnando a ˈkasa ɔ iŋkonˈtrato ˈluka/",
+						"translation": "家に帰る途中で、ルカに会った。",
+						"focus": "Tornando",
+						"distractors": [
+							"Tornare",
+							"Tornendo",
+							"Tornante"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-7",
+						"text": "Stavamo per partire quando ha cominciato a piovere.",
+						"translation": "出発しようとしていたところへ、雨が降り出した。",
+						"focus": "per",
+						"distractors": [
+							"di",
+							"da",
+							"che"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-8",
+						"text": "Ascoltandolo parlare, ho capito che era nervoso.",
+						"translation": "彼が話すのを聞いていて、緊張しているのだと分かった。",
+						"focus": "Ascoltandolo",
+						"distractors": [
+							"Lo ascoltando",
+							"Ascoltandogli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "前未来：「〜し終えたら」と過去の推量",
+			"lesson": {
+				"id": "b1-futuro-anteriore",
+				"level": "b1",
+				"title": "Futuro anteriore（前未来）：quando avrai finito と sarà uscito",
+				"summary": "前未来（futuro anteriore：avrò finito, sarà uscito）は、未来の別の出来事より前に終わっている未来の出来事（quando avrai finito）と、過去についての推量（non risponde, sarà già uscito）を表します。",
+				"pattern": [
+					"avere または essere の未来形 + 過去分詞：avrò finito, sarai arrivata, saranno usciti",
+					"quando, appena, dopo che + 前未来、主節は未来形：appena sarò arrivata, ti scriverò",
+					"推量：sarà a casa（今）/ sarà uscito（過去）/ avrà avuto ottant'anni"
+				],
+				"body": [
+					"前未来は近過去と同じ作り方で、助動詞を未来形にします：avrò, avrai, avrà, avremo, avrete, avranno + finito；sarò, sarai, sarà, saremo, sarete, saranno + partito。essere のときの一致はいつもどおりです。一つめの用法は、未来の別の動作より前に終わっている未来の動作で、ふつう quando、appena（〜するとすぐ）、dopo che の後に来ます：Quando avrai finito i compiti, potrai uscire; Appena sarò arrivata a Roma, ti scriverò。entro と一緒に使うと期限を表します：Entro venerdì avremo finito il lavoro。日本語では「〜し終わったら」の「た」で先後関係を示しますが、イタリア語ではそれを動詞の形で表します。",
+					"くだけた話し言葉では、多くのイタリア人が現在形で簡単に quando finisci, chiamami や appena arrivo, ti scrivo と言います。これはごく普通で、正しい言い方です。前未来はきちんとした言い方で、書かれた文章で目にする形です。近過去を使った quando hai finito, chiamami も耳にします。話し言葉ではよくありますが、書くときは前未来にしましょう。",
+					"二つめの用法は会話でとてもよく使われます。過去についての推量です。未来形が現在について推量するように（Sarà a casa, a quest'ora：今ごろは家にいるだろう）、前未来はすでに起きたことについて推量します：Non risponde al telefono: sarà già uscito（もう出かけたんだろう）；Quando l'ho conosciuto, avrà avuto più di ottant'anni。独り言で首をかしげるときにも使います：Dove avrò messo gli occhiali?（眼鏡をどこに置いたんだろう？）。Deve essere uscito もほぼ同じ意味で、どちらも会話でよく使われます。",
+					"日本語では推量を「〜だろう」「〜でしょう」「〜たのかな」のような文末の表現で表します。イタリア語では、その「だろう」が動詞の未来形そのものに入っていると考えると分かりやすいでしょう：sarà uscito は「出かけたのだろう」です。dovere や forse ばかりに頼らず、sarà uscito も積極的に使ってください。少なくとも同じくらいよく使われる形です。未来の先後関係では、quando hai finito は話し言葉なら通りますが、書くときは quando avrai finito にします。どちらの用法でも、助動詞は近過去と同じものを選びます：sarà uscito, avrà mangiato。"
+				],
+				"examples": [
+					{
+						"id": "b1-futuro-anteriore-1",
+						"text": "Quando avrai finito i compiti, potrai uscire.",
+						"translation": "宿題が終わったら、出かけていいよ。",
+						"focus": "avrai finito",
+						"distractors": [
+							"sarai finito",
+							"avrai finita",
+							"avrai finire"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-anteriore-2",
+						"text": "Non risponde al telefono: sarà già uscito.",
+						"translation": "電話に出ない。もう出かけたんだろう。",
+						"focus": "sarà",
+						"distractors": [
+							"avrà",
+							"sia",
+							"è stato"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-anteriore-3",
+						"text": "Dove avrò messo gli occhiali?",
+						"translation": "眼鏡をどこに置いたんだろう？",
+						"focus": "avrò messo",
+						"distractors": [
+							"sarò messo",
+							"avrò mettuto",
+							"avrò messi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-anteriore-4",
+						"text": "Appena sarò arrivata a Roma, ti scriverò.",
+						"translation": "ローマに着いたらすぐ、あなたに書いて送るね。",
+						"focus": "sarò arrivata",
+						"distractors": [
+							"avrò arrivata",
+							"avrò arrivato",
+							"sarò arrivare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-anteriore-5",
+						"text": "Sarà a casa, a quest'ora.",
+						"reading": "/saˈra a ˈkasa a kwesˈtora/",
+						"translation": "今ごろは家にいるだろう。",
+						"focus": "Sarà",
+						"distractors": [
+							"Sia",
+							"Sarrà",
+							"Avrà"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-anteriore-6",
+						"text": "Quando l'ho conosciuto, avrà avuto più di ottant'anni.",
+						"translation": "私が知り合ったとき、彼は80歳を超えていただろう。",
+						"focus": "avrà avuto",
+						"distractors": [
+							"sarà avuto",
+							"avrà stato",
+							"avrà avere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-anteriore-7",
+						"text": "Entro venerdì avremo finito il lavoro.",
+						"translation": "金曜日までには、この仕事を終えているだろう。",
+						"focus": "avremo finito",
+						"distractors": [
+							"saremo finiti",
+							"avremo finire",
+							"avessimo finito"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "条件法過去：後悔と過去から見た未来",
+			"lesson": {
+				"id": "b1-condizionale-passato",
+				"level": "b1",
+				"title": "Condizionale passato（条件法過去）：avrei voluto と ha detto che sarebbe venuto",
+				"summary": "条件法過去（condizionale passato：avrei fatto, sarei venuto）は、起こったはずのこと、すべきだったことを表します。イタリア語ではさらに、過去から見た未来にも使います：ha detto che sarebbe venuto（来ると言った）。",
+				"pattern": [
+					"avere または essere の条件法 + 過去分詞：avrei voluto, saresti venuta, avrebbero vinto",
+					"後悔や非難：avrei voluto, avrei potuto, avresti dovuto dirmelo",
+					"過去から見た未来：Marco ha detto che sarebbe venuto（verrebbe ではない）"
+				],
+				"body": [
+					"助動詞を条件法にして過去分詞を加えます：avrei, avresti, avrebbe, avremmo, avreste, avrebbero + fatto；sarei, saresti, sarebbe, saremmo, sareste, sarebbero + venuto。一致はいつもどおりです。実際には起こらなかったが、起こり得たことを表します：Al tuo posto, avrei accettato subito; Sarei venuto volentieri, ma avevo la febbre。補助動詞（volere, potere, dovere）と組み合わせると、後悔や非難を表します：Avrei voluto studiare medicina（勉強したかったのに）；Avrei potuto aiutarti（手伝えたのに）；Avresti dovuto dirmelo prima!（もっと早く言うべきだったのに）。日本語の「〜のに」「〜ばよかった」にあたる気持ちです。",
+					"二つめの用法は、イタリア語を学ぶ人を誰でも驚かせます。過去のある時点から見た未来を表すのです：Marco ha detto che sarebbe venuto alla festa; Ero sicura che avrebbero vinto loro。パーティーがまだ行われていなくても、標準イタリア語では条件法過去を使います：Ieri mi ha detto che domani sarebbe passato。日本語では「来ると言った」「勝つと思っていた」のように引用の中は現在形のままなので、ha detto che viene や ha detto che verrà と言いたくなりますが、この用法での標準的な形は sarebbe venuto です。話し言葉では半過去を使った ha detto che veniva も耳にします。くだけた言い方ですが、よく使われます。",
+					"新聞では、確認されていない情報を伝えるのにも使います：Secondo i giornali, il ladro sarebbe fuggito in Svizzera（泥棒はスイスに逃亡したとみられる）。この動詞の形によって、記者は報じる内容から距離を置いています。日本語の「〜したとみられる」「〜したもようだ」にあたります。これと組み合わせる se の節（se avessi saputo, sarei venuto）は、あとで接続法大過去と一緒に学びます。",
+					"「言うべきだった」「できたのに」を単語ごとに組み立てると dovresti avere detto のようになりますが、これはイタリア語では推量にしかなりません（dovresti averlo già ricevuto：もう受け取っているはずだ）。非難を表すときは、補助動詞そのものを過去にします：avresti dovuto dire, avrei potuto fare。助動詞はふつう不定詞の動詞に合わせます：avrei dovuto studiare、しかし sarei dovuto partire。どの学習者にもいちばん多い間違いは ha detto che verrebbe です。sarebbe venuto が自然に出てくるまで練習しましょう。avere と essere の選び方は近過去と同じです：avrei camminato、しかし mi sarebbe piaciuto。"
+				],
+				"examples": [
+					{
+						"id": "b1-condizionale-passato-1",
+						"text": "Avrei voluto studiare medicina, ma non ho superato il test d'ingresso.",
+						"translation": "医学を勉強したかったけれど、入学試験に受からなかった。",
+						"focus": "Avrei voluto",
+						"distractors": [
+							"Vorrei avuto",
+							"Avrei volere",
+							"Sarei voluto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-condizionale-passato-2",
+						"text": "Avresti dovuto dirmelo prima!",
+						"translation": "もっと早く言ってくれればよかったのに！",
+						"focus": "Avresti dovuto",
+						"distractors": [
+							"Dovresti avere",
+							"Avresti dovere",
+							"Saresti dovuto"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-condizionale-passato-3",
+						"text": "Sarei venuto volentieri, ma avevo la febbre.",
+						"translation": "本当なら喜んで行ったんだけど、熱があったんだ。",
+						"focus": "Sarei venuto",
+						"distractors": [
+							"Avrei venuto",
+							"Verrei stato",
+							"Sarei venire"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-condizionale-passato-4",
+						"text": "Marco ha detto che sarebbe venuto alla festa.",
+						"reading": "/ˈmarko a ˈdetto ke saˈrɛbbe veˈnuto alla ˈfɛsta/",
+						"translation": "マルコはパーティーに来ると言った。",
+						"focus": "sarebbe venuto",
+						"distractors": [
+							"verrebbe",
+							"avrebbe venuto",
+							"sarebbe venire"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-condizionale-passato-5",
+						"text": "Ero sicura che avrebbero vinto loro.",
+						"translation": "私は、彼らが勝つと確信していた。",
+						"focus": "avrebbero vinto",
+						"distractors": [
+							"vincerebbero",
+							"sarebbero vinti",
+							"avrebbero vincere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-condizionale-passato-6",
+						"text": "Al tuo posto, avrei accettato subito.",
+						"translation": "私が君の立場だったら、すぐに引き受けていただろう。",
+						"focus": "avrei accettato",
+						"distractors": [
+							"avrei accettare",
+							"sarei accettato",
+							"accetterei avuto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-condizionale-passato-7",
+						"text": "Secondo i giornali, il ladro sarebbe fuggito in Svizzera.",
+						"translation": "新聞によると、泥棒はスイスに逃亡したとみられる。",
+						"focus": "sarebbe fuggito",
+						"distractors": [
+							"avrebbe fuggito",
+							"sarebbe fuggire",
+							"sarebbe fuggita"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "接続法現在：活用",
+			"lesson": {
+				"id": "b1-subjunctive-present-forms",
+				"level": "b1",
+				"title": "Congiuntivo presente（接続法現在）：活用形",
+				"summary": "接続法現在は母音を入れ替えて作ります。-are 動詞は -i（parli）、-ere 動詞と -ire 動詞は -a（prenda, parta, finisca）。不規則動詞は直説法現在の io の形から作ります：faccio, faccia; vengo, venga。",
+				"pattern": [
+					"parlare：parli, parli, parli, parliamo, parliate, parlino",
+					"prendere：prenda, prenda, prenda, prendiamo, prendiate, prendano / finire：finisca, finiscano",
+					"essere sia, avere abbia, andare vada, fare faccia, stare stia, dare dia, sapere sappia"
+				],
+				"body": [
+					"接続法は、意見・願望・感情を表す動詞の後や、ある種の接続詞の後でイタリア語が使う法です。どこで使うかは次の課から見ていきます。まずは活用です。規則動詞は語幹をとり、直説法現在の母音を入れ替えます。-are 動詞は -i、それ以外は -a になります。Parlare：che io parli, che tu parli, che lui parli, che noi parliamo, che voi parliate, che loro parlino。Prendere：prenda, prenda, prenda, prendiamo, prendiate, prendano。Partire：parta, partiamo, partiate, partano。-isc- 型の動詞は、直説法現在で -isc- が入る人称ではそれを残します：finisca, finiamo, finiate, finiscano。",
+					"覚えやすくする点が三つあります。単数の三つの人称は同じ形なので、分かりにくいときは主語をつけます：è meglio che tu prenda un taxi。noi の形は直説法現在と同じです（che andiamo, che parliamo）。voi の形は必ず -iate で終わります。つづりは発音に合わせます：cercare は cerchi、pagare は paghi, paghino。mangiare は mangi、studiare は studi で、i は一つだけです。",
+					"不規則動詞の多くは、直説法現在の io の形をもとに接続法を作ります：faccio, che faccia; vengo, venga; dico, dica; esco, esca; bevo, beva; posso, possa; voglio, voglia; devo, debba; piaccio, piaccia; rimango, rimanga。noi と voi の形は、直説法現在の noi の語幹から作ります：facciamo, facciate; veniamo, veniate。次の六つはそのまま覚えましょう：essere（sia, siamo, siate, siano）、avere（abbia, abbiamo, abbiate, abbiano）、andare（vada, andiamo, andiate, vadano）、stare（stia）、dare（dia）、sapere（sappia）。",
+					"イタリア人が che io vadi, che lui abbi, che tu venghi と言うのを聞いても、惑わされないでください。これらは標準イタリア語では誤りとされる俗な形で、学校では直されます。日本語の動詞は「〜と思う」「〜てほしい」の前でも形が変わらないので、日本語を話す人は直説法のままにしがちです（penso che parla）。che io sia, che tu abbia のように、che をつけてひとまとまりで覚えましょう。"
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-present-forms-1",
+						"text": "Penso che Luca parli bene il tedesco.",
+						"translation": "ルカはドイツ語が上手だと思う。",
+						"focus": "parli",
+						"distractors": [
+							"parle",
+							"parlia",
+							"parlo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-2",
+						"text": "È meglio che tu prenda un taxi.",
+						"translation": "タクシーに乗ったほうがいいよ。",
+						"focus": "prenda",
+						"distractors": [
+							"prende",
+							"prendia",
+							"prendessi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-3",
+						"text": "Voglio che i bambini finiscano i compiti prima di cena.",
+						"translation": "子どもたちには、夕食の前に宿題を終えてほしい。",
+						"focus": "finiscano",
+						"distractors": [
+							"finino",
+							"finiscono",
+							"finischino"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-4",
+						"text": "Spero che tu abbia ragione.",
+						"reading": "/ˈspɛro ke tu ˈabbja raˈd͡ʒone/",
+						"translation": "君の言うとおりだといいな。",
+						"focus": "abbia",
+						"distractors": [
+							"abbi",
+							"avi",
+							"abbii"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-5",
+						"text": "Bisogna che andiamo subito.",
+						"translation": "私たちはすぐに行かなければならない。",
+						"focus": "andiamo",
+						"distractors": [
+							"vadiamo",
+							"andiammo",
+							"andassimo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-6",
+						"text": "Non credo che sia una buona idea.",
+						"translation": "いい考えだとは思わない。",
+						"focus": "sia",
+						"distractors": [
+							"sii",
+							"sie",
+							"esse"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-7",
+						"text": "Il professore vuole che facciate attenzione.",
+						"translation": "先生は、君たちに注意してほしいと思っている。",
+						"focus": "facciate",
+						"distractors": [
+							"faciate",
+							"facete",
+							"faccete"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-present-forms-8",
+						"text": "Mi sembra strano che non paghino mai il conto.",
+						"translation": "彼らが一度も勘定を払わないなんて、変だと思う。",
+						"focus": "paghino",
+						"distractors": [
+							"pagino",
+							"paghano",
+							"pagini"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "接続法：意見と考え",
+			"lesson": {
+				"id": "b1-subjunctive-opinion",
+				"level": "b1",
+				"title": "意見を表す動詞の後の接続法：penso che, credo che, mi sembra che",
+				"summary": "意見や考えを表す動詞の後は接続法です：penso che abbia ragione, mi sembra che sia tardi。secondo me の後は直説法で、主語が同じなら penso di + 不定詞が好まれます。",
+				"pattern": [
+					"penso, credo, immagino, suppongo che + 接続法：credo che sia vero",
+					"mi sembra, mi pare, ho l'impressione, non sono sicuro che + 接続法",
+					"secondo me, per me + 直説法 / 主語が同じ：penso di avere ragione"
+				],
+				"body": [
+					"ある内容を事実としてではなく、自分の意見・考え・印象として示すとき、イタリア語では che の後の動詞を接続法にします：Penso che Giulia abbia ragione; Credo che sia una buona idea; Mi sembra che il treno sia in ritardo; Immagino che siate stanchi dopo il viaggio; Ho l'impressione che non ci dica la verità。相手の意見を尋ねる疑問文（Credi che domani piova?）や、疑いを表すときも同じです：Non sono sicuro che Paolo venga stasera; Dubito che sia vero。",
+					"secondo me や per me も意見を表しますが、動詞ではなく、che も導かないので、後の動詞は直説法です：Secondo me, questo ristorante è troppo caro。penso che で始めたら接続法に切り替えます：Penso che questo ristorante sia troppo caro。未来の出来事なら、penso che や credo che の後に未来形を使うのも標準的です：Credo che domani pioverà は Credo che domani piova と同じく正しい文です。",
+					"二つの部分の主語が同じときは、di + 不定詞が好まれます：Penso di avere ragione（自分が正しいと思う）、Credo di aver capito、Mi sembra di conoscerlo。Penso che io abbia ragione は重たく、ふつうは使いません。Mi sembra di + 不定詞は、mi が指す人が後の動詞の主語でもあるときに使います：mi sembra di sognare。",
+					"日本語の「〜と思う」は、その前の動詞の形を変えません。「彼は正しいと思う」をそのまま移すと penso che ha ragione になります。くだけた会話ではイタリア人もそう言うことがありますが、書くとき、仕事の場、試験では誤りとされます。この点は「直説法か接続法か」の課でもう一度扱います。逆の間違いも同じくらいよくあります。規則を覚えたとたん、secondo me や sono sicuro che の後まで接続法にしてしまうのです。接続法を呼ぶのは「意見」という内容ではなく、意見を表す動詞だということを覚えておきましょう。"
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-opinion-1",
+						"text": "Penso che Giulia abbia ragione.",
+						"translation": "ジュリアの言うとおりだと思う。",
+						"focus": "abbia",
+						"distractors": [
+							"abbi",
+							"avia",
+							"abbiamo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-2",
+						"text": "Secondo me, questo ristorante è troppo caro.",
+						"translation": "私の考えでは、このレストランは高すぎる。",
+						"focus": "è",
+						"distractors": [
+							"sia",
+							"essere",
+							"sii"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-3",
+						"text": "Mi sembra che il treno sia in ritardo.",
+						"translation": "電車が遅れているようだ。",
+						"focus": "sia",
+						"distractors": [
+							"sii",
+							"sie",
+							"siano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-4",
+						"text": "Credi che domani piova?",
+						"reading": "/ˈkredi ke doˈmani ˈpjɔva/",
+						"translation": "明日、雨が降ると思う？",
+						"focus": "piova",
+						"distractors": [
+							"piovi",
+							"piovia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-5",
+						"text": "Non sono sicuro che Paolo venga stasera.",
+						"translation": "パオロが今晩来るかどうか、確かではない。",
+						"focus": "venga",
+						"distractors": [
+							"vienga",
+							"venghi",
+							"vena"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-6",
+						"text": "Penso di avere ragione.",
+						"translation": "自分が正しいと思う。",
+						"focus": "di",
+						"distractors": [
+							"che",
+							"per",
+							"da"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-7",
+						"text": "Immagino che siate stanchi dopo il viaggio.",
+						"translation": "旅のあとだから、君たちは疲れているだろうね。",
+						"focus": "siate",
+						"distractors": [
+							"sieste",
+							"sate",
+							"siato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-opinion-8",
+						"text": "Ho l'impressione che non ci dica la verità.",
+						"translation": "彼は私たちに本当のことを言っていない気がする。",
+						"focus": "dica",
+						"distractors": [
+							"dichi",
+							"dicia",
+							"disca"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "接続法：願望・依頼・感情",
+			"lesson": {
+				"id": "b1-subjunctive-will-emotion",
+				"level": "b1",
+				"title": "願望と感情の後の接続法：voglio che, spero che, sono contento che",
+				"summary": "望む、期待する、心配する、うれしいなど、願望や感情を表す動詞の後に別の主語が来るときは che + 接続法です：voglio che tu venga, sono contenta che tu sia qui。主語が同じなら不定詞を使います：voglio venire, spero di vederti。",
+				"pattern": [
+					"voglio, preferisco, spero, ho paura che + 接続法：voglio che tu venga",
+					"sono contento, mi dispiace, mi fa piacere, non vedo l'ora che + 接続法",
+					"主語が同じ：voglio venire, spero di vederti, sono contento di essere qui"
+				],
+				"body": [
+					"望む人と行動する人が違うとき、「望む」「〜のほうがいい」を表す動詞は che + 接続法をとります：Voglio che tu venga con me; I miei genitori preferiscono che io torni a casa prima di mezzanotte; Il professore vuole che facciate attenzione。期待や心配（Spero che vi piaccia la torta; Ho paura che il negozio chiuda prima delle sette）、他人のすることや起きることへの感情も同じです：Sono contenta che tu sia qui; Mi dispiace che tu non possa venire alla festa; Mi fa piacere che ti trovi bene; Non vedo l'ora che arrivi l'estate。",
+					"主語が同じときは che も接続法も使わず、不定詞だけにします。volere, preferire, desiderare は直接不定詞をとります：Voglio venire con te; Preferisco restare a casa。sperare, avere paura、そして感情を表す表現は di をとります：Spero di vederti presto; Ho paura di sbagliare; Sono contento di essere qui; Mi dispiace di non poter venire。Voglio che io venga はイタリア語として成り立ちません。",
+					"人に何かを頼んだり言いつけたりするときは、ふつう a + 人 + di + 不定詞の形をとります：Ti chiedo di aspettare; Gli ho detto di stare zitto。chiedere che + 接続法もありますが、改まった依頼の言い方です：Chiedo che la riunione sia rinviata。spero che の後では、明らかに未来のことなら未来形も使えます：Spero che domani farà bel tempo。",
+					"日本語の「君に来てほしい」は「〜てほしい」をつけるだけで、「来る」の形は変わりません。イタリア語では che の節が必要で、その動詞を接続法にします：Voglio che tu venga。voglio che vieni のように直説法のままにする間違いがとても多いので注意しましょう。英語の I want you to come を知っている人は voglio te venire や voglio tu vieni としがちですが、どちらも誤りです。また、sperare の後の di を忘れないこと：spero di vederti であって、spero vederti ではありません。"
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-will-emotion-1",
+						"text": "Voglio che tu venga con me.",
+						"translation": "君に一緒に来てほしい。",
+						"focus": "venga",
+						"distractors": [
+							"venghi",
+							"vienga",
+							"venire"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-2",
+						"text": "Voglio venire con te.",
+						"translation": "君と一緒に行きたい。",
+						"focus": "venire",
+						"distractors": [
+							"vengo",
+							"venuto",
+							"di venire"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-3",
+						"text": "Spero che vi piaccia la torta.",
+						"reading": "/ˈspɛro ke vi ˈpjatt͡ʃa la ˈtorta/",
+						"translation": "君たちがケーキを気に入ってくれるといいな。",
+						"focus": "piaccia",
+						"distractors": [
+							"piacia",
+							"piaccie",
+							"piacca"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-4",
+						"text": "Sono contenta che tu sia qui.",
+						"translation": "君がここにいてくれてうれしい。",
+						"focus": "sia",
+						"distractors": [
+							"sii",
+							"sie",
+							"essa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-5",
+						"text": "Mi dispiace che tu non possa venire alla festa.",
+						"translation": "君がパーティーに来られなくて残念だ。",
+						"focus": "possa",
+						"distractors": [
+							"potia",
+							"posse",
+							"possi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-6",
+						"text": "Ho paura che il negozio chiuda prima delle sette.",
+						"translation": "店が7時前に閉まってしまうんじゃないかと心配だ。",
+						"focus": "chiuda",
+						"distractors": [
+							"chiudi",
+							"chiudia",
+							"chiusa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-7",
+						"text": "Spero di vederti presto.",
+						"translation": "近いうちに会えるといいな。",
+						"focus": "di",
+						"distractors": [
+							"che",
+							"a",
+							"da"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-will-emotion-8",
+						"text": "I miei genitori preferiscono che io torni a casa prima di mezzanotte.",
+						"translation": "両親は、私が夜12時前に家に帰るほうがいいと思っている。",
+						"focus": "torni",
+						"distractors": [
+							"torna",
+							"tornia",
+							"tornare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "非人称表現の後の接続法",
+			"lesson": {
+				"id": "b1-subjunctive-impersonal",
+				"level": "b1",
+				"title": "bisogna che, è importante che, è meglio che の後の接続法",
+				"summary": "必要・重要・可能性・判断を表す非人称表現は、特定の主語を示すとき che + 接続法をとります：bisogna che tu dorma di più。主語がなければ、前置詞なしの不定詞です：è importante dormire。",
+				"pattern": [
+					"bisogna, occorre, è necessario, è importante, è meglio che + 接続法",
+					"è possibile, è probabile, può darsi, è un peccato, è strano, basta che + 接続法",
+					"主語なし：è importante dormire（di なし）/ 確実さ：è vero che + 直説法"
+				],
+				"body": [
+					"非人称表現で始まる文はたくさんあります：bisogna, occorre, è necessario, è importante, è meglio, è possibile, è probabile, può darsi（〜かもしれない）, è un peccato（残念だ）, è strano, è normale, basta（〜さえすればいい）。特定の人について言うときは、che + 接続法が続きます：Bisogna che tu dorma di più; È meglio che partiate presto, c'è traffico; È possibile che stasera nevichi; Può darsi che abbia ragione tu; È un peccato che non restiate a cena; Basta che tu mi avvisi prima。",
+					"一般的なことで誰も指さないときは不定詞を使い、これらの表現では不定詞の前に前置詞をつけません：È importante dormire bene prima di un esame; Bisogna studiare; È meglio partire presto。È importante di dormire は誤りです。è + 形容詞の形では、人を間接目的語の代名詞で示して不定詞を残すこともできます（Mi è impossibile venire）が、日常的には che + 接続法がふつうです。",
+					"確実さを表す表現は逆で、事実を示すので直説法をとります：è vero che, è chiaro che, è evidente che, è certo che。È vero che Marco si è trasferito a Milano。これを否定したり疑ったりすると接続法になります：Non è vero che sia partito。このような対は「直説法か接続法か」の課にもっと出てきます。",
+					"日本語では「君はもっと寝る必要がある」「早く出たほうがいい」のように、動詞は普通の形のままです。そのまま移すと è importante che dormi になりがちですが、これは誤りで、è importante che tu dorma と言います。特に bisogna che に注意してください。「〜する必要がある」という意味で、早口の会話でも後には接続法が来ます。ここに直説法を置くと、イタリア人の耳にははっきり間違いに聞こえます。"
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-impersonal-1",
+						"text": "Bisogna che tu dorma di più.",
+						"translation": "君はもっと寝る必要がある。",
+						"focus": "dorma",
+						"distractors": [
+							"dormi",
+							"dormisca",
+							"dormia"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-2",
+						"text": "È importante dormire bene prima di un esame.",
+						"translation": "試験の前によく眠ることは大切だ。",
+						"focus": "dormire",
+						"distractors": [
+							"di dormire",
+							"che dormire",
+							"dormendo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-3",
+						"text": "È meglio che partiate presto, c'è traffico.",
+						"translation": "君たちは早めに出発したほうがいい、道が混んでいるから。",
+						"focus": "partiate",
+						"distractors": [
+							"partite",
+							"partiste",
+							"partiscate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-4",
+						"text": "È possibile che stasera nevichi.",
+						"reading": "/ɛ posˈsibile ke staˈsera ˈneviki/",
+						"translation": "今夜は雪が降るかもしれない。",
+						"focus": "nevichi",
+						"distractors": [
+							"nevica",
+							"nevicchi",
+							"neva"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-5",
+						"text": "Basta che tu mi avvisi prima.",
+						"translation": "前もって知らせてくれさえすればいいよ。",
+						"focus": "avvisi",
+						"distractors": [
+							"avvisa",
+							"avvisassi",
+							"avvischi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-6",
+						"text": "È vero che Marco si è trasferito a Milano.",
+						"translation": "マルコがミラノに引っ越したのは本当だ。",
+						"focus": "si è trasferito",
+						"distractors": [
+							"si sia trasferito",
+							"si fosse trasferito",
+							"si ha trasferito"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-7",
+						"text": "Può darsi che abbia ragione tu.",
+						"translation": "君の言うとおりかもしれない。",
+						"focus": "abbia",
+						"distractors": [
+							"abbi",
+							"avia",
+							"abbiano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-8",
+						"text": "È un peccato che non restiate a cena.",
+						"translation": "君たちが夕食までいられないのは残念だ。",
+						"focus": "restiate",
+						"distractors": [
+							"restate",
+							"restiete",
+							"restaste"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "接続詞の後の接続法",
+			"lesson": {
+				"id": "b1-subjunctive-conjunctions",
+				"level": "b1",
+				"title": "接続詞の後の接続法：benché, affinché, prima che, senza che, a patto che",
+				"summary": "いくつかの接続詞は必ず接続法をとります：benché と sebbene（〜だけれども）、affinché（〜するように）、prima che、senza che、a patto che と purché（〜という条件で）、a meno che（〜でない限り）。anche se は直説法をとります。",
+				"pattern": [
+					"benché, sebbene, nonostante + 接続法 / anche se + 直説法",
+					"affinché, prima che, senza che, a patto che, purché, a meno che non + 接続法",
+					"主語が同じ：prima di partire, senza dire niente（不定詞）"
+				],
+				"body": [
+					"主節の動詞に関係なく、接続法を伴う接続詞があります。譲歩：benché, sebbene, nonostante（〜だけれども、〜にもかかわらず）：Benché sia stanca, stasera esco con le amiche。目的：affinché、および「〜するように」の意味の perché：Te lo ripeto affinché tu lo capisca bene。「〜する前に」：prima che：Torniamo a casa prima che cominci a piovere。「〜せずに」：senza che：Esco di casa senza che i miei genitori se ne accorgano。条件：a patto che, a condizione che, purché（〜という条件で、〜さえすれば）：Ti presto la macchina a patto che tu me la riporti stasera。そして a meno che（〜でない限り）。ふつう non が加わりますが、この non は否定の意味をもちません：Domani vengo, a meno che non ci sia uno sciopero dei treni。",
+					"anche se（たとえ〜でも、〜だけれども）は benché の日常的な言い換えで、直説法をとります：Anche se piove, andiamo al mare。この二つを混同するのが典型的な間違いで、benché è も anche se sia も誤りです。perché は一語で二役をこなします。直説法なら「〜なので」（Resto a casa perché sono stanco）、接続法なら「〜するように」（Parlo piano perché il bambino dorma）です。dopo che と quando は直説法をとります。",
+					"prima che と senza che には、二つの異なる主語が必要です。主語が同じなら prima di、senza + 不定詞を使います：Prima di partire, chiudi bene le finestre; È uscito senza dire niente。Prima che tu parta が使えるのは、主節の動作を別の人がするときだけです：Ti chiamo prima che tu parta。",
+					"日本語の「〜けれども」「〜前に」「〜という条件で」の前では動詞の形が変わらないので、接続法を忘れがちです。「雨が降っているけれど」は benché piova です。接続詞は動詞とセットで覚えましょう：prima che cominci, a patto che tu riporti。もう一つよくある間違いは、prima di partire のつもりで prima che partire と言ってしまうことです。覚え方のこつ：これらの接続詞が語るのは、まだ現実になっていないこと、望まれていること、あるいは事実に反してでも成り立つことです。"
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-conjunctions-1",
+						"text": "Benché sia stanca, stasera esco con le amiche.",
+						"translation": "疲れているけれど、今夜は友だちと出かける。",
+						"focus": "sia",
+						"distractors": [
+							"sono",
+							"sii",
+							"essere"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-2",
+						"text": "Anche se piove, andiamo al mare.",
+						"translation": "雨が降っても、私たちは海に行く。",
+						"focus": "piove",
+						"distractors": [
+							"piova",
+							"piovi",
+							"piovere"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-3",
+						"text": "Te lo ripeto affinché tu lo capisca bene.",
+						"translation": "よく分かるように、もう一度言うね。",
+						"focus": "capisca",
+						"distractors": [
+							"capisci",
+							"capia",
+							"capiscia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-4",
+						"text": "Torniamo a casa prima che cominci a piovere.",
+						"reading": "/torˈnjamo a ˈkasa ˈprima ke koˈmint͡ʃi a ˈpjɔvere/",
+						"translation": "雨が降り出す前に家に帰ろう。",
+						"focus": "cominci",
+						"distractors": [
+							"comincia",
+							"cominca",
+							"cominciasse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-5",
+						"text": "Prima di partire, spegni la luce.",
+						"translation": "出かける前に、電気を消して。",
+						"focus": "di",
+						"distractors": [
+							"che",
+							"a",
+							"per"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-6",
+						"text": "Esco di casa senza che i miei genitori se ne accorgano.",
+						"translation": "両親に気づかれずに家を出る。",
+						"focus": "accorgano",
+						"distractors": [
+							"accorgono",
+							"accorgino",
+							"accorghino"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-7",
+						"text": "Ti presto la macchina a patto che tu me la riporti stasera.",
+						"translation": "今晩返してくれるという条件で、車を貸してあげる。",
+						"focus": "riporti",
+						"distractors": [
+							"riporta",
+							"riportassi",
+							"riportare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-conjunctions-8",
+						"text": "Domani vengo, a meno che non ci sia uno sciopero dei treni.",
+						"translation": "明日は行くよ、電車のストライキがない限りね。",
+						"focus": "sia",
+						"distractors": [
+							"sii",
+							"essere",
+							"sarebbe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "接続法過去",
+			"lesson": {
+				"id": "b1-subjunctive-passato",
+				"level": "b1",
+				"title": "Congiuntivo passato（接続法過去）：penso che sia partito",
+				"summary": "接続法過去（congiuntivo passato：abbia fatto, sia partito）は、すでに起きたことを表す接続法です：penso che sia partito ieri, sono contenta che tu sia venuto。主語が同じなら penso di aver sbagliato と言います。",
+				"pattern": [
+					"avere または essere の接続法現在 + 過去分詞：abbia capito, sia partita, siano entrati",
+					"より前：penso che sia partito ieri / 同時またはより後：penso che parta domani",
+					"主語が同じ：penso di aver sbagliato, sono contento di essere venuto"
+				],
+				"body": [
+					"接続法過去は近過去と同じ作り方で、助動詞を接続法現在にします：abbia, abbia, abbia, abbiamo, abbiate, abbiano + capito；sia, sia, sia, siamo, siate, siano + partito。助動詞の選び方と一致は近過去と同じです：sia partita, siano entrati, abbiamo visto。",
+					"接続法現在と同じ動詞や表現の後で、主節の動詞が現在形、che の節の出来事がそれより前に起きたときに使います。Penso che Anna arrivi domani（より後）と Penso che Luca sia partito ieri sera（より前）を比べてください。感情や疑いの後も同じです：Sono contenta che tu sia venuto; Mi dispiace che non abbiate potuto venire; Non credo che abbiano capito la domanda; Sembra che i ladri siano entrati dalla finestra。",
+					"最上級や il primo, l'unico の後にも出てきます。きちんとしたイタリア語では、これらの後は接続法です：È il film più bello che io abbia mai visto; Sei l'unica persona che mi abbia capito。二つの部分の主語が同じなら、di + 不定詞の過去形（aver または essere + 過去分詞）を使います：Penso di aver sbagliato strada; Sono contento di essere venuto; Mi sembra di averlo già visto。過去分詞の前では、aver の語末の e がよく落ちます。",
+					"「彼は出発したと思う」を、日本語の「た」に引かれて近過去で言うと penso che è partito になりますが、che の節には sia partito が必要です。時制は時間の前後で選びます。出来事が「思う」時点より前なら接続法過去、同時かそれより後なら接続法現在です。che abbino capito のような俗な形は標準イタリア語では誤りで、loro の形は abbiano です。主節が過去のとき（pensavo che fosse partito）の接続法は次の段階で、接続法半過去と接続法大過去を使います。"
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-passato-1",
+						"text": "Penso che Luca sia partito ieri sera.",
+						"translation": "ルカは昨夜出発したと思う。",
+						"focus": "sia partito",
+						"distractors": [
+							"abbia partito",
+							"sia partire",
+							"parta stato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-2",
+						"text": "Sono contenta che tu sia venuto.",
+						"translation": "君が来てくれてうれしい。",
+						"focus": "sia venuto",
+						"distractors": [
+							"abbia venuto",
+							"sia venire",
+							"sii venuto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-3",
+						"text": "È il film più bello che io abbia mai visto.",
+						"reading": "/ɛ il ˈfilm ˈpju ˈbɛllo ke ˈio ˈabbja ˈmai ˈvisto/",
+						"translation": "今まで見た中でいちばんいい映画だ。",
+						"focus": "abbia",
+						"distractors": [
+							"sia",
+							"abbi",
+							"abbiamo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-4",
+						"text": "Penso che Anna arrivi domani.",
+						"translation": "アンナは明日着くと思う。",
+						"focus": "arrivi",
+						"distractors": [
+							"sia arrivata",
+							"abbia arrivato",
+							"arrivasse"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-5",
+						"text": "Non credo che abbiano capito la domanda.",
+						"translation": "彼らが質問を理解したとは思わない。",
+						"focus": "abbiano capito",
+						"distractors": [
+							"siano capiti",
+							"abbiano capita",
+							"abbino capito"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-6",
+						"text": "Mi dispiace che non abbiate potuto venire.",
+						"translation": "君たちが来られなかったのは残念だ。",
+						"focus": "abbiate",
+						"distractors": [
+							"abbiete",
+							"avate",
+							"abbiati"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-7",
+						"text": "Penso di aver sbagliato strada.",
+						"translation": "道を間違えたと思う。",
+						"focus": "di",
+						"distractors": [
+							"che",
+							"a",
+							"da"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-passato-8",
+						"text": "Sembra che i ladri siano entrati dalla finestra.",
+						"translation": "泥棒は窓から入ったらしい。",
+						"focus": "siano entrati",
+						"distractors": [
+							"abbiano entrato",
+							"siano entrato",
+							"siano entrare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "直説法か接続法か（so che, è vero che、話し言葉での使い方）",
+			"lesson": {
+				"id": "b1-indicative-or-subjunctive",
+				"level": "b1",
+				"title": "直説法か接続法か：So che hai ragione と penso che tu abbia ragione",
+				"summary": "事実や確信は直説法（so che, sono sicuro che, è vero che, siccome）、意見・疑い・願望・感情は接続法です。くだけた会話では penso che の後に直説法を使うこともよくありますが、標準イタリア語ではそうしません。",
+				"pattern": [
+					"確信 + 直説法：so che hai ragione, sono sicura che farà bel tempo",
+					"意見・疑い + 接続法：penso che tu abbia ragione, non è vero che sia così",
+					"non so se + 直説法または接続法：non so se è / sia arrivata"
+				],
+				"body": [
+					"どちらを選ぶかは、内容を事実として示すか、不確かなこと・望むこと・感じることとして示すかで決まります。知識や確信を表す動詞や表現は直説法をとります：so che, sono sicuro che, è vero che, è chiaro che, vedo che, ho saputo che, ho sentito che。So che hai ragione ですが、Penso che tu abbia ragione です。Sono sicura che domani farà bel tempo; È chiaro che non vuole parlarne; Ho saputo che vi siete sposati!。理由や時を表す接続詞も直説法です：siccome, perché（〜なので）, quando, dopo che：Siccome è tardi, ti accompagno a casa。",
+					"否定や疑いが入ると確信は不確かさに変わり、接続法になります：Non è vero che gli italiani mangino pasta tutti i giorni; Non sono sicuro che sia così。se, dove, come で始まる間接疑問ではどちらも使えます：Non so se Marta è già arrivata は日常的なイタリア語、Non so se Marta sia già arrivata はよりきちんとした言い方です。dire は事実を伝えるときは直説法（Dice che è stanco）、命令を伝えるときは接続法か di + 不定詞です（Digli di aspettare）。",
+					"イタリア中どこでも、くだけた会話では意見を表す動詞の後に直説法が聞かれます：penso che è giusto, credo che ha ragione。多くのイタリア人は気づかずにそう言いますが、ぞんざいな言い方と受け取られます。書くとき、試験、就職の面接、改まったメールでは接続法を使いましょう。volere che, bisogna che, benché, prima che の後の直説法は、話し言葉でもはっきりした間違いです。また、敬語とは違い、接続法は丁寧に聞こえるための手段ではありません。so che や siccome の後に使えば、ただの誤りです。",
+					"接続法を知ると、どの言語の学習者も使いすぎるようになります：so che abbia ragione, secondo me sia vero, anche se piova。簡単な問いを立ててみましょう。話し手は事実を述べているのか、それとも意見・疑い・願望・感情を述べているのか。大まかな目安として、日本語で「たぶん」「〜かもしれない」を添えられそうな内容なら接続法になることが多く、「〜と知っている」「〜は確かだ」なら直説法です。直説法を基本と考え、接続法を呼ぶ表現を一覧にして覚えるのが近道です。"
+				],
+				"examples": [
+					{
+						"id": "b1-indicative-or-subjunctive-1",
+						"text": "So che hai ragione.",
+						"translation": "君の言うとおりだと分かっている。",
+						"focus": "hai",
+						"distractors": [
+							"abbia",
+							"avessi",
+							"abbi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-2",
+						"text": "Penso che tu abbia ragione.",
+						"translation": "君の言うとおりだと思う。",
+						"focus": "abbia",
+						"distractors": [
+							"abbi",
+							"avi",
+							"avia"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-3",
+						"text": "Sono sicura che domani farà bel tempo.",
+						"translation": "明日はきっといい天気になる。",
+						"focus": "farà",
+						"distractors": [
+							"farei",
+							"facesse",
+							"fosse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-4",
+						"text": "Non è vero che gli italiani mangino pasta tutti i giorni.",
+						"translation": "イタリア人が毎日パスタを食べるというのは本当ではない。",
+						"focus": "mangino",
+						"distractors": [
+							"mangiono",
+							"mangiino",
+							"mangiare"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-5",
+						"text": "È chiaro che non vuole parlarne.",
+						"translation": "彼がその話をしたくないのは明らかだ。",
+						"focus": "vuole",
+						"distractors": [
+							"voglia",
+							"volesse",
+							"vuoli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-6",
+						"text": "Non so se Marta sia già arrivata.",
+						"translation": "マルタがもう着いたかどうか分からない。",
+						"focus": "sia",
+						"distractors": [
+							"sii",
+							"abbia",
+							"sei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-7",
+						"text": "Siccome è tardi, ti accompagno a casa.",
+						"reading": "/sikˈkome ɛ ˈtardi ti akkomˈpaɲɲo a ˈkasa/",
+						"translation": "もう遅いから、家まで送るよ。",
+						"focus": "è",
+						"distractors": [
+							"sia",
+							"fosse",
+							"essere"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-indicative-or-subjunctive-8",
+						"text": "Ho saputo che vi siete sposati!",
+						"translation": "君たちが結婚したって聞いたよ！",
+						"focus": "siete",
+						"distractors": [
+							"siate",
+							"foste",
+							"abbiate"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "関係詞：il quale, chi, quello che, ciò che",
+			"lesson": {
+				"id": "b1-relative-extended",
+				"level": "b1",
+				"title": "関係詞：il quale, chi, quello che と ciò che",
+				"summary": "il quale（la quale, i quali, le quali）は、改まった文体や前置詞の後で che や cui の代わりに使います。chi は「〜する人（は誰でも）」で、動詞は単数です。quello che と ciò che は「〜すること、〜するもの」です。",
+				"pattern": [
+					"il quale, la quale, i quali, le quali：la ditta per la quale lavoro",
+					"chi + 単数の動詞 =「〜する人（は誰でも）」：chi trova un amico trova un tesoro",
+					"quello che, ciò che, tutto quello che =「〜すること」「〜するものすべて」"
+				],
+				"body": [
+					"il quale は性と数を示す関係代名詞で、前に定冠詞をつけます：il quale, la quale, i quali, le quali。前置詞の後では cui の代わりになり、定冠詞は di, a, da, in, su と結合します（del quale, alla quale）：la ditta per la quale lavoro（= per cui lavoro）、i ragazzi con i quali vai in vacanza、il libro del quale ti ho parlato。主語として che の代わりにもなりますが、主に書き言葉です。che では何を指すか曖昧になるときに便利です：La sorella di Marco, la quale vive a Londra, viene a trovarci a Natale と言えば、ロンドンに住んでいるのはマルコではなく姉妹のほうだと分かります。日常の会話では che と cui のほうが自然です。",
+					"chi は「〜する人」「〜する人は誰でも」という意味です。先行詞を自分の中に含んでいるので、前に名詞を置きません。そして、多くの人を指していても動詞は必ず単数です：Chi trova un amico trova un tesoro; Chi vuole venire in gita deve iscriversi entro venerdì; Chi ha finito può uscire。疑問詞と混同しないように：Chi è? は「誰？」と尋ねる文ですが、ここでの chi は二つの動詞をつなぐ働きをしています。",
+					"「〜すること」「〜するもの」の意味には quello che、書き言葉では ciò che を使います：Non ho capito quello che hai detto; Ciò che conta è la salute。tutto と一緒なら tutto quello che, tutto ciò che です：Puoi prendere tutto quello che vuoi。間接疑問では che cosa や cosa も使えます（non so cosa vuoi）が、文の主語や目的語になれるのは quello che と ciò che だけです：Quello che mi piace è il mare。",
+					"日本語には関係代名詞がなく、「君が言ったこと」「大事なのは」のように、修飾する部分を名詞の前に置き、「こと」「の」でまとめます。イタリア語でこの「こと」「もの」にあたるのが quello の部分なので、省かないようにしましょう：「君が言ったこと」は quello che hai detto で、che hai detto ではありません。「欲しいものは全部」は tutto quello che vuoi で、tutto che vuoi は誤りです。chi は「〜する人たち」と複数の意味でも、動詞は単数のままで、chi vogliono とは言いません。il quale は話し言葉では控えめに使いましょう。che で済むところで使うと、堅苦しく、お役所的に聞こえます。"
+				],
+				"examples": [
+					{
+						"id": "b1-relative-extended-1",
+						"text": "Chi trova un amico trova un tesoro.",
+						"translation": "友を見つける者は宝を見つける。",
+						"focus": "Chi",
+						"distractors": [
+							"Che",
+							"Cui",
+							"Il quale"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-2",
+						"text": "Ciò che conta è la salute.",
+						"reading": "/ˈt͡ʃɔ ke ˈkonta ɛ la saˈlute/",
+						"translation": "大切なのは健康だ。",
+						"focus": "Ciò",
+						"distractors": [
+							"Che",
+							"Cui",
+							"Quale"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-3",
+						"text": "Non ho capito quello che hai detto.",
+						"translation": "君が言ったことが分からなかった。",
+						"focus": "quello",
+						"distractors": [
+							"quale",
+							"cui",
+							"chi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-4",
+						"text": "La sorella di Marco, la quale vive a Londra, viene a trovarci a Natale.",
+						"translation": "マルコの姉は、ロンドンに住んでいるのだが、クリスマスに私たちに会いに来る。",
+						"focus": "la quale",
+						"distractors": [
+							"le quali",
+							"cui",
+							"quale"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-5",
+						"text": "Questa è la ditta per la quale lavoro da dieci anni.",
+						"translation": "これが、私が10年前から勤めている会社だ。",
+						"focus": "la quale",
+						"distractors": [
+							"che",
+							"il quale",
+							"chi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-6",
+						"text": "Chi vuole venire in gita deve iscriversi entro venerdì.",
+						"translation": "遠足に参加したい人は、金曜日までに申し込まなければならない。",
+						"focus": "vuole",
+						"distractors": [
+							"vogliono",
+							"volete",
+							"vuoi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-7",
+						"text": "Puoi prendere tutto quello che vuoi.",
+						"translation": "欲しいものは何でも持っていっていいよ。",
+						"focus": "quello",
+						"distractors": [
+							"che",
+							"cui",
+							"quale"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-extended-8",
+						"text": "Ho conosciuto i ragazzi con i quali vai in vacanza.",
+						"translation": "君が一緒に休暇に行く男の子たちと知り合ったよ。",
+						"focus": "i quali",
+						"distractors": [
+							"le quali",
+							"il quale",
+							"che"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "近過去の ne と ci、andarsene, farcela, metterci, volerci",
+			"lesson": {
+				"id": "b1-ne-ci-advanced",
+				"level": "b1",
+				"title": "複合時制の ne と ci、そして andarsene, farcela, metterci, volerci",
+				"summary": "ne を使うと、過去分詞は ne が指すものと一致します：ne ho fatte cento。ci は助動詞の前に置きます：ci sono stato。この代名詞を含む日常的な動詞が四つあります：me ne vado, ce l'ho fatta, ci metto un'ora, ci vuole un'ora。",
+				"pattern": [
+					"ne + 一致する過去分詞：ne ho fatte cento / ci sono stato due volte",
+					"andarsene：me ne vado, se n'è andato / farcela：ce la faccio, ce l'ho fatta",
+					"metterci（人が主語）：ci metto mezz'ora / volerci（時間・ものが主語）：ci vuole un'ora, ci vogliono due ore"
+				],
+				"body": [
+					"近過去では、ne と ci もほかの代名詞と同じく助動詞の前に置きます。ne が数量を表すときは、過去分詞はそれが置き換える名詞と一致します：Quante foto hai fatto? Ne ho fatte più di cento; Di pizza ne ho mangiata solo una fetta。ne ho fatto も耳にしますが、一致させるのがきちんとした形です。場所の ci は、essere のときのいつもの一致以外、過去分詞を変えません：Sei mai stato a Napoli? Sì, ci sono stato due volte。",
+					"andarsene は「立ち去る、帰る」という意味です：me ne vado, te ne vai, se ne va, ce ne andiamo, ve ne andate, se ne vanno。再帰代名詞は ne の前で me, te, se, ce, ve に変わります。近過去では essere をとります：me ne sono andata, se n'è andato senza salutare。farcela は「やり遂げる、なんとかできる」という意味で、la を残します：ce la faccio, ce la fai。過去では過去分詞がこの la と一致するので ce l'ho fatta となり、ce l'ho fatto とは言いません。",
+					"metterci と volerci はどちらも「（時間が）かかる」にあたりますが、イタリア人は主語で使い分けます。metterci は人（または乗り物：il treno ci mette tre ore）が主語で、動詞はその主語に合わせます：Ci metto mezz'ora per andare al lavoro; Quanto ci mettete?。volerci は必要な時間やものが主語なので、それに合わせて単数にも複数にもなります：Ci vuole un'ora; Per fare il ragù ci vogliono almeno tre ore; ci vuole pazienza。過去では volerci は essere をとって一致します：Ci sono voluti due anni per finire la casa; Ci è voluta un'ora。",
+					"日本語の「時間がかかる」は時間が主語なので、volerci の考え方に近いと言えます。そのため「私は30分かかる」を mi ci vuole mezz'ora と言いたくなります。この言い方もありますが、日常的な答えは ci metto mezz'ora です。また、日本語の動詞は数で形が変わらないので、volerci の複数を忘れがちです：ci vuole tre ore はイタリア人の耳にすぐ引っかかります。正しくは ci vogliono tre ore です。小さな代名詞を省かないことも大切です。vado は「行く」、me ne vado は「もう行くね、帰るね」、faccio は「する」、ce la faccio は「なんとかできる」で、意味がはっきり変わります。"
+				],
+				"examples": [
+					{
+						"id": "b1-ne-ci-advanced-1",
+						"text": "Quante foto hai fatto? Ne ho fatte più di cento.",
+						"translation": "写真を何枚撮ったの？ 100枚以上撮ったよ。",
+						"focus": "fatte",
+						"distractors": [
+							"fatta",
+							"fatti",
+							"fare"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-2",
+						"text": "Sei mai stato a Napoli? Sì, ci sono stato due volte.",
+						"translation": "ナポリに行ったことある？ うん、2回行ったことがあるよ。",
+						"focus": "ci",
+						"distractors": [
+							"ne",
+							"si",
+							"gli"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-3",
+						"text": "È tardi, me ne vado.",
+						"reading": "/ɛ ˈtardi me ne ˈvado/",
+						"translation": "もう遅いから、帰るね。",
+						"focus": "me ne vado",
+						"distractors": [
+							"mi ne vado",
+							"me ne va",
+							"ne me vado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-4",
+						"text": "Ieri sera Luca se n'è andato senza salutare.",
+						"translation": "昨夜ルカは、あいさつもせずに帰ってしまった。",
+						"focus": "se n'è andato",
+						"distractors": [
+							"se n'ha andato",
+							"si ne è andato",
+							"se ne andato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-5",
+						"text": "Ce l'ho fatta: ho passato l'esame!",
+						"translation": "やった、試験に受かった！",
+						"focus": "Ce l'ho fatta",
+						"distractors": [
+							"Ce l'ho fatto",
+							"Ci l'ho fatta",
+							"La ce ho fatta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-6",
+						"text": "Quanto ci metti per andare al lavoro? Ci metto mezz'ora.",
+						"translation": "職場まで行くのにどのくらいかかる？ 30分かかるよ。",
+						"focus": "metto",
+						"distractors": [
+							"voglio",
+							"vuoi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-7",
+						"text": "Per fare il ragù ci vogliono almeno tre ore.",
+						"translation": "ラグーを作るには少なくとも3時間かかる。",
+						"focus": "vogliono",
+						"distractors": [
+							"vuole",
+							"voglio",
+							"vogliamo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ne-ci-advanced-8",
+						"text": "Ci sono voluti due anni per finire la casa.",
+						"translation": "家を完成させるのに2年かかった。",
+						"focus": "voluti",
+						"distractors": [
+							"voluto",
+							"volute",
+							"voluta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

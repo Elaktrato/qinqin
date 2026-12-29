@@ -1,0 +1,2226 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "接続法現在：形の作り方",
+			"lesson": {
+				"id": "b1-conjuntivo-forms",
+				"level": "b1",
+				"title": "接続法現在の形（fale, coma, parta）",
+				"summary": "接続法現在（presente do conjuntivo）は、espero que や quero que などの後で使う、もう一組の現在形です。直説法現在の eu の形の語尾の母音を入れ替えて作ります：falo → fale、como → coma、faço → faça。",
+				"pattern": [
+					"eu falo → fale、eu como → coma、eu parto → parta（-o を取り、もう一方の母音を付ける）",
+					"fale (eu), fales (tu), fale (ele, você), falemos (nós), falem (eles, vocês)；coma, comas, coma, comamos, comam",
+					"不規則な7つの動詞：seja, esteja, vá (vamos, vão), haja, saiba, queira, dê (demos, deem)"
+				],
+				"body": [
+					"接続法現在（presente do conjuntivo）は、espero que（〜だといいと思う）、quero que（〜してほしい）、é preciso que（〜する必要がある）などの表現の後に置く動詞の形です。いつ使うかは次の課から学びます。この課では形の作り方を扱います。直説法現在の eu の形から最後の -o を取り、「もう一方の」母音を付けます。-ar 動詞は e、-er 動詞と -ir 動詞は a です。つまり falo は fale に、como は coma に、parto は parta になります。そこに、すでに知っている人称語尾を付けます：fale, fales, fale, falemos, falem；coma, comas, coma, comamos, comam。eu の形と ele の形（você や o senhor にも使います）は必ず同じ形です：É preciso que eu fale com ela、É preciso que ele fale com ela。日本語の動詞は人称で形が変わりませんが、ポルトガル語では語尾が主語を示すので、人称ごとの形を確実に覚えてください。",
+					"eu の形から作るので、eu の形が不規則な動詞はその形を保ちます：faço → faça、digo → diga、tenho → tenha、venho → venha、ponho → ponha、vejo → veja、posso → possa、durmo → durma、peço → peça、ouço → ouça、perco → perca、saio → saia。新しい語幹は nós を含むすべての人称で保たれます：façamos, tenhamos, durmamos, peçamos（「fazamos」「dormamos」とは言いません）。この規則に従わないのは7つの動詞だけで、これはそのまま覚えます：ser (seja)、estar (esteja)、ir (vá)、haver (haja)、saber (saiba)、querer (queira)、dar (dê)。ir と dar は nós と eles の形に注意してください：vá, vás, vá, vamos, vão；dê, dês, dê, demos, deem（1990年の正書法協定以降、deem にはアクセント記号を付けません）。「〜がある」の意味の haver は単数形しか使いません：haja lugares であり、「hajam」とは言いません。うれしいことに、この形はもう知っています。丁寧な命令（Fale mais devagar、Venha cá）と tu に対する否定命令（Não fales、Não venhas）は接続法の形なのです。子音の音を保つために綴りが変わる点にも注意してください：chegar → chegue, cheguemos；ficar → fique, fiquemos；começar → comece, comecemos。",
+					"間違えやすい点が二つあります。一つ目は語尾の入れ替わりです。接続法では -er 動詞と -ir 動詞が -a、-am で終わるので、-ar 動詞の直説法現在のように見えます。逆に -ar 動詞は -e、-em で終わり、-er 動詞のように見えます。Espero que comam bem では comer の接続法 comam を使い、直説法現在の comem ではありません。発音でも区別できます。comam /ˈkomɐ̃w̃/ は como /ˈkomu/ と同じ閉じた o を保ち、/ɐ̃w̃/ で終わります。一方 comem /ˈkɔmɐ̃j̃/ は開いた o で、/ɐ̃j̃/ で終わります。ですから、まず動詞のグループを確かめ（-ar → e、-er/-ir → a）、それから母音を入れ替えてください。二つ目は、不定詞ではなく eu の形から作ることです。ter は tenho になるので Espero que o Pedro tenha tempo、dizer は digo になるので diga（「diza」ではありません）、fazer は faço になるので faças（「fazas」ではありません）です。"
+				],
+				"examples": [
+					{
+						"id": "b1-conjuntivo-forms-1",
+						"text": "Espero que a Ana goste da prenda.",
+						"translation": "アナがプレゼントを気に入ってくれるといいな。",
+						"focus": "goste",
+						"distractors": [
+							"gosta",
+							"gostas",
+							"gostes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-forms-2",
+						"text": "Quero que faças o jantar hoje.",
+						"translation": "今日は君に夕飯を作ってほしい。",
+						"focus": "faças",
+						"distractors": [
+							"fazes",
+							"fazas",
+							"fazer"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-forms-3",
+						"text": "Espero que comam bem no Porto.",
+						"translation": "ポルトで皆さんがおいしいものを食べられるといいですね。",
+						"focus": "comam",
+						"distractors": [
+							"comem",
+							"come",
+							"comer"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						],
+						"reading": "/ɨʃˈpɛɾu kɨ ˈkomɐ̃w̃ ˈbɐ̃j̃ nu ˈpoɾtu/"
+					},
+					{
+						"id": "b1-conjuntivo-forms-4",
+						"text": "Espero que haja lugares no comboio das oito.",
+						"translation": "8時の列車に席があるといいのだけど。",
+						"focus": "haja",
+						"distractors": [
+							"há",
+							"haje",
+							"hajam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-forms-5",
+						"text": "É preciso que sejas paciente com os alunos.",
+						"translation": "君は生徒たちに対して辛抱強くなる必要がある。",
+						"focus": "sejas",
+						"distractors": [
+							"és",
+							"sejes",
+							"seres"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-forms-6",
+						"text": "Espero que chegues a horas ao trabalho.",
+						"translation": "君が時間どおりに職場に着くといいね。",
+						"focus": "chegues",
+						"distractors": [
+							"chegas",
+							"cheges",
+							"chegar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-forms-7",
+						"text": "Espero que o Pedro tenha tempo amanhã.",
+						"translation": "ペドロが明日時間があるといいのだけど。",
+						"focus": "tenha",
+						"distractors": [
+							"tem",
+							"tena",
+							"tenhe"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "願望・依頼の後の接続法",
+			"lesson": {
+				"id": "b1-conjuntivo-wishes",
+				"level": "b1",
+				"title": "願望・依頼の後の接続法：quero que, espero que",
+				"summary": "ほかの人に何かをしてほしい、してくれるよう望む・頼む・その方がいいと言うとき、que の後の動詞は接続法になります：Quero que venhas。望む人と行う人が同じなら不定詞を使います：Quero ir。",
+				"pattern": [
+					"querer / esperar / pedir / preferir que + 接続法：Quero que venhas. Oxalá + 接続法：Oxalá faça sol!",
+					"同じ人 → 不定詞：Quero ir.（Quero que eu vá とは言わない）",
+					"deixar + 人 + 不定詞（普通）または deixar que + 接続法：Não me deixam sair."
+				],
+				"body": [
+					"ほかの人に何かをしてほしい、してくれるといい、してくれるよう頼む、その方がいいと言うとき、ポルトガル語では二つの内容を que でつなぎ、後ろの動詞を接続法（conjuntivo）にします。このような文で前の動詞が直説法現在なら、後ろの動詞は接続法現在になります：Quero que venhas（君に来てほしい）、Espero que estejas bem（君が元気だといいな）、Prefiro que fiques em casa（君には家にいてもらう方がいい）。このように使う動詞には、querer que（〜してほしい）、esperar que（〜だといいと思う）、pedir que（〜するよう頼む）、preferir que（〜の方がいい）、deixar que（〜させておく、許す）などがあります。pedir では、頼む相手がふつう a を伴って先に来ます：O professor pede aos alunos que desliguem os telemóveis。",
+					"日本語では「君に来てほしい」と言いますが、querer、esperar、preferir ではこの「相手 + 動詞」の形をそのまま作ることはできず、「Quero-te vir」とは言えません。代わりに、相手を新しい節の主語にし、接続法の語尾でそれが誰かを示します：Quero que venhas (tu)、Quero que venha (ele, ela, você, o senhor)、Quero que venham (eles, elas, vocês)。pedir では、相手は a（または me、te、lhe）を伴う目的語のままですが、que の後の動詞はやはり接続法です：Peço-te que venhas。日常会話では pedir para + 不定詞もよく聞きます：Pedi-lhe para vir。deixar は少し違います。deixar que + 接続法のほかに、人を目的語にして不定詞を続けることもでき、日常会話ではこちらが普通です：Os meus pais não me deixam sair à noite。また Oxalá（〜だといいのだが）という語にも出会います。アラビア語に由来する古い語で、後には必ず接続法が来ます：Oxalá faça sol no fim de semana! ポルトガルではよく耳にします。Espero que も同じ働きをし、こちらの方が中立的です。",
+					"接続法には二人の別々の人が必要です。望む人と行う人です。同じ人の場合は、動詞のすぐ後に不定詞を置きます：Quero ir ao cinema（映画に行きたい）、Espero chegar a horas（時間どおりに着きたいと思っている）、Prefiro ficar em casa。日本語でも、自分のことは「行きたい」、相手のことは「来てほしい」と言い分けるので、この区別は感覚的に分かりやすいはずです。「Quero que eu vá」は誤りです。querer や preferir では主語が同じになったとたん、que と接続法はなくなります。esperar でも、同じ人なら不定詞が普通です。Espero chegar a horas（私が時間どおりに着きたい）と Espero que chegues a horas（君が時間どおりに着くといい）を比べてください。"
+				],
+				"examples": [
+					{
+						"id": "b1-conjuntivo-wishes-1",
+						"text": "Quero que venhas jantar connosco no sábado.",
+						"translation": "土曜日にうちに夕飯を食べに来てほしいな。",
+						"focus": "venhas",
+						"distractors": [
+							"vens",
+							"vir",
+							"vinhas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-2",
+						"text": "Espero que estejas melhor da constipação.",
+						"translation": "風邪がよくなっているといいね。",
+						"focus": "estejas",
+						"distractors": [
+							"estás",
+							"sejas",
+							"estares"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-3",
+						"text": "O professor pede aos alunos que desliguem os telemóveis.",
+						"translation": "先生は生徒たちに携帯電話の電源を切るよう求めます。",
+						"focus": "desliguem",
+						"distractors": [
+							"desligam",
+							"desligar",
+							"desligem"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-4",
+						"text": "Prefiro que fiques em casa hoje, porque está muito frio.",
+						"translation": "今日はとても寒いから、君には家にいてほしい。",
+						"focus": "fiques",
+						"distractors": [
+							"ficas",
+							"ficar",
+							"ficavas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-5",
+						"text": "Quero ir ao cinema contigo amanhã.",
+						"translation": "明日、君と一緒に映画に行きたい。",
+						"focus": "ir",
+						"distractors": [
+							"que eu vá",
+							"vá",
+							"vou"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-6",
+						"text": "Os meus pais não querem que eu saia à noite.",
+						"translation": "両親は私が夜に出かけるのを望んでいない。",
+						"focus": "saia",
+						"distractors": [
+							"saio",
+							"sair",
+							"sais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-7",
+						"text": "Oxalá faça sol no fim de semana!",
+						"translation": "週末は晴れるといいなあ！",
+						"focus": "faça",
+						"distractors": [
+							"faz",
+							"fazer",
+							"faças"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-wishes-8",
+						"text": "Os meus pais não me deixam sair à noite.",
+						"translation": "両親は私に夜の外出を許してくれない。",
+						"focus": "sair",
+						"distractors": [
+							"saia",
+							"saio",
+							"saiam"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "感情・疑いの後の接続法",
+			"lesson": {
+				"id": "b1-conjuntivo-doubt",
+				"level": "b1",
+				"title": "感情・疑いの後の接続法：tenho pena que, duvido que, talvez",
+				"summary": "感情（Tenho pena que、Estou contente que、Lamento que）や疑い（Duvido que、Não acho que、Talvez）の後では接続法を使います。自分が信じていることを述べる Acho que や Penso que の後は直説法です。",
+				"pattern": [
+					"Tenho pena que / Estou contente que / Lamento que / Duvido que + 接続法",
+					"Acho que / Penso que + 直説法；Não acho que / Não creio que + 接続法",
+					"Talvez + 接続法：Talvez chova amanhã."
+				],
+				"body": [
+					"ある事柄に感情で反応するとき、que の後の動詞は接続法現在になります。事実そのものではなく、それについての気持ちが文の中心だからです。Tenho pena que não possas vir（君が来られなくて残念だ）、Estou contente que estejas aqui（君がここにいてうれしい）、Lamento que a loja esteja fechada（店が閉まっていて残念です）。Lamento は Tenho pena より少し改まった言い方です。願望の場合と同じく、二人の別々の人が必要です。同じ人なら不定詞を使います。ter pena と estar contente の後には de または por を付け（Tenho pena de não poder ir、Estou contente por estar aqui）、lamentar はそのまま不定詞を続けます（Lamento não poder ir）。",
+					"疑いも同じです。Duvido que（〜ではないと思う、〜か疑わしい）の後には必ず接続法が来ます：Duvido que o Rui saiba a resposta。Talvez（たぶん、もしかすると）も、動詞の前に置くとき（これが普通の位置です）は接続法をとります：Talvez chova amanhã（明日は雨かもしれない）、Talvez o Tiago tenha razão。ここで直説法（chove、vai chover）を使ってはいけません。「Talvez chove」はポルトガル人の耳には誤りに聞こえます。talvez の後に ir + 不定詞は要りません。接続法現在がすでに未来も表すからです：Talvez venham amanhã（明日来るかもしれない）。日常会話では se calhar（もしかすると）もよく聞きますが、こちらは直説法をとります：Se calhar chove amanhã。",
+					"意見を表す動詞には注意が必要です。Acho que、Penso que、Creio que（〜と思う）は自分の意見を真実として示すので、直説法をとります：Acho que a Sofia tem razão。「Acho que tenha razão」とは決して言いません。前に não を付けると意見は疑いになり、動詞は接続法に変わります：Não acho que seja boa ideia sair agora、Não creio que ele venha。つまり achar 自体が否定かどうかで、後ろの法が変わるのです。日本語の「いい考えだとは思わない」が Não acho que seja...、「よくない考えだと思う」が Acho que não é... に近いと考えると分かりやすいでしょう。日常会話では não を acho que の後に置くことが多い点にも注意してください。その場合 não は後ろの動詞だけを否定し、その動詞は直説法のままです：Acho que não é boa ideia sair agora。こちらの方が Não acho que seja boa ideia よりよく使われます。"
+				],
+				"examples": [
+					{
+						"id": "b1-conjuntivo-doubt-1",
+						"text": "Tenho pena que não possas vir à festa.",
+						"translation": "君がパーティーに来られなくて残念だ。",
+						"focus": "possas",
+						"distractors": [
+							"podes",
+							"pode",
+							"poder"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-doubt-2",
+						"text": "Estou contente que estejas aqui connosco.",
+						"translation": "君が私たちと一緒にここにいてくれてうれしい。",
+						"focus": "estejas",
+						"distractors": [
+							"estás",
+							"sejas",
+							"estar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-doubt-3",
+						"text": "Lamento que a loja esteja fechada hoje.",
+						"translation": "今日はお店が閉まっていて残念です。",
+						"focus": "esteja",
+						"distractors": [
+							"está",
+							"estejam",
+							"estar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-doubt-4",
+						"text": "Duvido que o Rui saiba a resposta.",
+						"translation": "ルイが答えを知っているとは思えない。",
+						"focus": "saiba",
+						"distractors": [
+							"sabe",
+							"saibe",
+							"saber"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-doubt-5",
+						"text": "Acho que a Sofia tem razão.",
+						"translation": "ソフィアの言うとおりだと思う。",
+						"focus": "tem",
+						"distractors": [
+							"tenha",
+							"tens",
+							"ter"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-doubt-6",
+						"text": "Não acho que seja boa ideia sair agora.",
+						"translation": "今出かけるのはいい考えだとは思わない。",
+						"focus": "seja",
+						"distractors": [
+							"é",
+							"seje",
+							"ser"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-doubt-7",
+						"text": "Talvez chova amanhã à tarde.",
+						"translation": "明日の午後は雨かもしれない。",
+						"focus": "chova",
+						"distractors": [
+							"chove",
+							"chovam",
+							"chover"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"talvez",
+					"duvidar"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "é importante que, é preciso que の後の接続法",
+			"lesson": {
+				"id": "b1-conjuntivo-impersonal",
+				"level": "b1",
+				"title": "é importante que, é preciso que の後の接続法",
+				"summary": "必要・助言・可能性・評価を表す非人称表現（É importante que、É preciso que、É possível que など）は接続法をとります。特定の人を指さないときは不定詞を使います。事実を述べる É verdade que、É claro que は直説法です。",
+				"pattern": [
+					"É importante / melhor / preciso / possível que + 接続法；Convém que + 接続法",
+					"É verdade que / É claro que + 直説法",
+					"人を指さない → 不定詞：É importante dormir bem."
+				],
+				"body": [
+					"ポルトガル語には、é + 形容詞 + que という非人称表現で始まる文がたくさんあります。その表現が必要・助言・可能性を表すとき、que の後の動詞は接続法現在になります。É importante que bebas muita água（水をたくさん飲むことが大切だ）、É melhor que leves um guarda-chuva（傘を持って行った方がいい）、É preciso que façamos as reservas（私たちは予約をしなければならない）、É possível que o voo chegue atrasado（飛行機は遅れて着くかもしれない）。Convém que（〜した方がいい、convir から）は少し改まった言い方で、同じように使います：Convém que vás ao médico。事柄を評価したり、それに反応したりする表現も同じです：É pena que não possas vir、É normal que estejas cansado。",
+					"日本語では「〜しなければならない」「〜した方がいい」「〜かもしれない」と言い、誰がするのかは文脈に任せることがよくあります。ポルトガル語では行う人を接続法の語尾で示すので、誰が行うのかを確かめてそれに合う形を選んでください：É preciso que vás（君）、É preciso que vamos（私たち。直説法現在と同じ形）、É preciso que vão（彼ら、vocês。これも直説法現在と同じ形）。否定文でも使えます：Não é preciso que venhas（君は来なくてもいい）。É possível que は talvez と意味が近く、どちらも接続法をとります。",
+					"接続法をとらない場合が二つあります。一つ目は、É verdade que、É claro que、É certo que です。これらは事柄を事実として示すので、Acho que と同じく直説法をとります：É verdade que o Miguel vive em Braga。前に não を付けると疑いになり、接続法をとります：Não é verdade que ele viva em Braga。二つ目は、一般論として誰も指さないときです。この場合は que を使わず、不定詞にします：É importante dormir bem antes de um exame、É preciso ter paciência。特定の人を指すときだけ que と接続法を加えます：É importante que durmas bem。同じ意味で人称不定詞も耳にし、目にします。ポルトガルでは非常によく使われます：É importante dormires bem、É melhor levares um guarda-chuva。どちらも正しい形ですが、この課では接続法を練習します。"
+				],
+				"examples": [
+					{
+						"id": "b1-conjuntivo-impersonal-1",
+						"text": "É importante que bebas muita água no verão.",
+						"translation": "夏は水をたくさん飲むことが大切だよ。",
+						"focus": "bebas",
+						"distractors": [
+							"bebes",
+							"beber",
+							"bebias"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-impersonal-2",
+						"text": "É melhor que leves um guarda-chuva.",
+						"translation": "傘を持って行った方がいいよ。",
+						"focus": "leves",
+						"distractors": [
+							"levas",
+							"levar",
+							"levaste"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-impersonal-3",
+						"text": "É preciso que façamos as reservas hoje.",
+						"translation": "私たちは今日のうちに予約をしなければならない。",
+						"focus": "façamos",
+						"distractors": [
+							"fazemos",
+							"fazamos",
+							"fizemos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-impersonal-4",
+						"text": "É possível que o voo chegue atrasado.",
+						"translation": "飛行機は遅れて着くかもしれない。",
+						"focus": "chegue",
+						"distractors": [
+							"chega",
+							"chegar",
+							"chegou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-impersonal-5",
+						"text": "Convém que vás ao médico esta semana.",
+						"translation": "今週は医者に行った方がいいよ。",
+						"focus": "vás",
+						"distractors": [
+							"vais",
+							"ir",
+							"fores"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-impersonal-6",
+						"text": "É verdade que o Miguel vive em Braga.",
+						"translation": "ミゲルがブラガに住んでいるのは本当だ。",
+						"focus": "vive",
+						"distractors": [
+							"viva",
+							"vivas",
+							"viver"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-impersonal-7",
+						"text": "É importante dormir bem antes de um exame.",
+						"translation": "試験の前はよく眠ることが大切だ。",
+						"focus": "dormir",
+						"distractors": [
+							"durmas",
+							"dormes",
+							"dorme"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "para que, embora, antes que, até que の後の接続法",
+			"lesson": {
+				"id": "b1-conjuntivo-conjunctions",
+				"level": "b1",
+				"title": "para que, embora, antes que：接続法をとる接続詞",
+				"summary": "para que、embora、antes que、até que、sem que、caso は接続法（ここでは接続法現在）をとります。前後の主語が同じなら para、antes de、sem、até + 不定詞を使います（Estudo para aprender）。動詞の前の depois de は常に不定詞をとります（Depois de jantar）。",
+				"pattern": [
+					"para que, embora, antes que, até que, sem que, caso + 接続法：Explico outra vez para que percebas.",
+					"主語が同じ：para, antes de, sem, até + 不定詞：Estudo para aprender.",
+					"depois de + 不定詞：Depois de jantar, vamos sair."
+				],
+				"body": [
+					"接続法が後に来る接続詞があります。この課のように主節の動詞が直説法現在・未来・命令法なら、接続法現在を使います。主節の動詞が過去や条件法なら接続法不完全過去が必要で、これは後の課で学びます。特によく使うのは para que（〜するように）、embora（〜けれども）、antes que（〜する前に）、até que（〜するまで）、sem que（〜せずに、〜しないうちに）、caso（もし〜なら、〜の場合は）です。Vou falar devagar para que todos percebam（皆が分かるようにゆっくり話します）。Caso precises de ajuda, liga-me（助けが必要なら電話して）。注意：caso は接続法現在をとり、caso precises です。接続法未来の se precisares は se と組み合わせるもので（後の課で学びます）、「caso precisares」は誤りです。embora は意外に感じるかもしれません。単なる事実を述べるときでも、動詞は接続法です。Embora esteja a chover, vamos sair（雨が降っているけれど、出かけよう）。「Embora está a chover」は誤りです。物語で出会う例外が一つあります。até que が過去に実際に起きたことを述べるときは直説法をとります：Andou, andou, até que encontrou uma casa（彼は歩きに歩いて、ついに一軒の家を見つけた）。",
+					"para que、antes que、sem que、até que は、ふつう主語の違う二つの部分をつなぎます（私が話す、皆が分かる）。両方の主語が同じなら、ポルトガル語ではふつう代わりに前置詞 + 不定詞を使います：para（〜するために）、antes de（〜する前に。que ではなく de であることに注意）、sem（〜せずに）、até（〜するまで）。Estudo para aprender（学ぶために勉強する）であり、para que eu aprenda ではありません。Saí sem dizer nada（何も言わずに出た）。Lava as mãos antes de comer（食べる前に手を洗いなさい）。Fico aqui até acabar o trabalho（仕事が終わるまでここにいる）。depois de（〜した後で）も不定詞をとります：Depois de jantar, vamos ver um filme。antes de と違って、que + 接続法現在の形の相方はありません。主語が違うときは、ヨーロッパのポルトガル語では depois de + 人称不定詞を使います（下を参照）。embora と caso は変わりません。主語が同じでも接続法のままです。Embora esteja cansado, vou ao ginásio（疲れているけれどジムに行く）。Caso precises de ajuda, liga-me：必要とするのも電話するのも君です。apesar de（〜にもかかわらず）+ 不定詞も使えます：Apesar de estar cansado, vou ao ginásio；Apesar de estar a chover, vamos sair。主語が違う場合も、ヨーロッパのポルトガル語では para、antes de、sem、até + 人称不定詞がとてもよく使われます：para todos perceberem（= para que todos percebam）、até eu voltar（= até que eu volte）。depois de ではこれが普通の言い方です：depois de eles chegarem。人称不定詞は後の課で学びます。",
+					"例文の para passar と Antes de sair が落とし穴を示しています。para que や antes que を覚えると、「〜するように」「〜する前に」と言いたいたびに使いたくなります。日本語の「出かける前に」「合格するために」は主語が同じでも違っても形が変わらないので、なおさらです。しかし A Rita estuda muito para passar no exame では、勉強するのも合格するのもリタです。主語が一つなので para + 不定詞です。Antes de sair, fecho sempre as janelas でも、出かけるのも窓を閉めるのも私で、やはり主語は一つです。para que と antes que は主語が二つのときのためにとっておきましょう：Explico outra vez para que percebas；Fecha a janela antes que chova。（antes que では主語が一つの場合も耳にすることがあります：Vou-me embora antes que me arrependa、antes que me esqueça。主語が一つの para que も主に改まった書き言葉で見かけますが、日常会話では para + 不定詞を使ってください。Estudo para que eu aprenda はポルトガル人の耳には不自然に聞こえます。）小さな語にも注意してください。antes que には que と接続法、antes de には de と不定詞が必要です。「Antes sair」も「antes que sair」も誤りです。"
+				],
+				"examples": [
+					{
+						"id": "b1-conjuntivo-conjunctions-1",
+						"text": "Vou falar devagar para que todos percebam.",
+						"translation": "皆が分かるように、ゆっくり話します。",
+						"focus": "percebam",
+						"distractors": [
+							"percebem",
+							"perceberam",
+							"percebe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-2",
+						"text": "Embora esteja a chover, vamos dar um passeio.",
+						"translation": "雨が降っているけれど、散歩に行こう。",
+						"focus": "esteja",
+						"distractors": [
+							"está",
+							"estar",
+							"estava"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-3",
+						"text": "Caso precises de ajuda, liga-me.",
+						"translation": "助けが必要なら電話してね。",
+						"focus": "precises",
+						"distractors": [
+							"precisas",
+							"precisares",
+							"precisa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-4",
+						"text": "Espera aqui até que eu volte.",
+						"translation": "私が戻るまでここで待っていて。",
+						"focus": "volte",
+						"distractors": [
+							"volto",
+							"voltava",
+							"voltei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-5",
+						"text": "O Pedro sai à noite sem que os pais saibam.",
+						"translation": "ペドロは両親に知られずに夜出かける。",
+						"focus": "saibam",
+						"distractors": [
+							"sabem",
+							"saber",
+							"souberam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-6",
+						"text": "A Rita estuda muito para passar no exame.",
+						"translation": "リタは試験に合格するために一生懸命勉強している。",
+						"focus": "passar",
+						"distractors": [
+							"passe",
+							"passa",
+							"passou"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-7",
+						"text": "Antes de sair, fecho sempre as janelas.",
+						"translation": "出かける前に、私はいつも窓を閉める。",
+						"focus": "Antes de",
+						"distractors": [
+							"Antes que",
+							"Antes",
+							"Antes da"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-conjunctions-8",
+						"text": "Depois de jantar, vamos ver um filme.",
+						"translation": "夕飯の後で映画を見よう。",
+						"focus": "Depois de",
+						"distractors": [
+							"Depois a",
+							"Depois",
+							"Depois da"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"para que",
+					"embora",
+					"antes que",
+					"até que",
+					"sem que",
+					"caso"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "関係節の接続法：alguém que saiba",
+			"lesson": {
+				"id": "b1-conjuntivo-relative",
+				"level": "b1",
+				"title": "Alguém que saiba：関係節の中の接続法",
+				"summary": "まだ特定できていない人や物（条件に合えばどれでもよいもの、存在しないかもしれないもの）を説明するとき、que の後の動詞は接続法になります：Procuro uma casa que tenha jardim。存在を知っているなら直説法です：Tenho uma casa que tem jardim。",
+				"pattern": [
+					"procuro / quero / preciso de + um, uma, alguém + que + 接続法：uma casa que tenha jardim",
+					"Há alguém que...? / não há nada que... / não conheço ninguém que + 接続法",
+					"実在し、知っている人・物 + que + 直説法：Tenho uma casa que tem jardim."
+				],
+				"body": [
+					"que で始まる関係節はもう知っています：O homem que vive aqui é médico。その人や物が実際に存在し、自分がそれを知っているとき、que の後の動詞は直説法です。まだ探している、欲しい、必要としているもので、存在するかどうか分からないものを説明するときは、動詞は接続法現在になります。Procuro um apartamento que tenha varanda（ベランダのあるアパートを探しています。ベランダさえあればどのアパートでもよい）。これは procurar、querer、precisar de、preferir の後に um、uma、algum、alguém が続くときによく起こります。ただし、知っている特定のものを指していないことが条件です。Procuro um livro que deixei aqui ontem は実在する本のことなので、deixei は直説法のままです。Há alguém que fale alemão? や Conheces algum restaurante que abra ao domingo? のような疑問文でも起こります。こうした疑問文では直説法（Há alguém que fala alemão?）も耳にしますが、接続法は常に正しいので接続法を使いましょう。主節の動詞が過去なら、代わりに接続法不完全過去を使います：Procurava um apartamento que tivesse varanda。これは後の課で学びます。",
+					"否定文も同じです。何かが存在しないと言うとき、que の後の動詞は接続法になります：Não conheço ninguém que viva no Algarve；Não há nada que eu possa fazer。onde も同じ規則に従います：Quero viver numa cidade onde haja praia。人や物を導く語にも目を向けてください。um、uma、algum、alguém はまだ特定できないものを指すことが多いので、接続法を伴うことがよくあります。o や a はふつう特定できるものを指します。Procuro a rapariga que trabalha aqui は、ここで働いている実在の女の子のことです。ただ見つからないだけなので、動詞は直説法のままです。",
+					"Tenho uma casa que tem jardim と Procuro uma casa que tenha jardim を比べてください。持っている家は実在するので tem、探している家は存在しないかもしれないので tenha です。同じように、Conheço uma rapariga que fala alemão では、その子を知っていて実際にドイツ語を話すので fala を使います。日本語ではどちらも「庭のある家」「ドイツ語を話す子」で形が変わりません。そこで、自分にこう問いかけてください。この人や物が存在すると知っているか。知っているなら直説法、知らない、あるいは存在しないと言っているなら接続法です。"
+				],
+				"examples": [
+					{
+						"id": "b1-conjuntivo-relative-1",
+						"text": "Procuro um apartamento que tenha varanda.",
+						"translation": "ベランダのあるアパートを探しています。",
+						"focus": "tenha",
+						"distractors": [
+							"tenhas",
+							"tenham",
+							"ter"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-2",
+						"text": "Há aqui alguém que fale alemão?",
+						"translation": "ここにドイツ語を話せる人はいますか。",
+						"focus": "fale",
+						"distractors": [
+							"falem",
+							"falar",
+							"falas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-3",
+						"text": "Não conheço ninguém que viva no Algarve.",
+						"translation": "アルガルヴェに住んでいる人は一人も知らない。",
+						"focus": "viva",
+						"distractors": [
+							"vive",
+							"vivam",
+							"viver"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-4",
+						"text": "Não há nada que eu possa fazer.",
+						"translation": "私にできることは何もない。",
+						"focus": "possa",
+						"distractors": [
+							"posso",
+							"possas",
+							"poder"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-5",
+						"text": "A Inês precisa de alguém que a ajude nas mudanças.",
+						"translation": "イネスは引っ越しを手伝ってくれる人を必要としている。",
+						"focus": "ajude",
+						"distractors": [
+							"ajudem",
+							"ajudar",
+							"ajuda"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-6",
+						"text": "Quero viver numa cidade onde haja praia.",
+						"translation": "ビーチのある町に住みたい。",
+						"focus": "haja",
+						"distractors": [
+							"hajam",
+							"haver",
+							"houvesse"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-7",
+						"text": "Tenho uma casa que tem jardim.",
+						"translation": "私は庭付きの家を持っている。",
+						"focus": "tem",
+						"distractors": [
+							"tenha",
+							"têm",
+							"tenho"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conjuntivo-relative-8",
+						"text": "Conheço uma rapariga que fala alemão.",
+						"translation": "ドイツ語を話す女の子を一人知っている。",
+						"focus": "fala",
+						"distractors": [
+							"fale",
+							"falam",
+							"falar"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "接続法未来：quando puderes, se quiseres",
+			"lesson": {
+				"id": "b1-futuro-conjuntivo",
+				"level": "b1",
+				"title": "接続法未来：quando puderes, se quiseres",
+				"summary": "接続法未来（futuro do conjuntivo）は、quando、se、assim que、enquanto、como、quem、onde の後で、これから起こるかもしれないことを表します：Quando puderes, liga-me。ポルトガルではとてもよく使われ、規則動詞の eu と ele の形は不定詞と同じ形です。",
+				"pattern": [
+					"eles falaram → falar, falares, falar, falarmos, falarem",
+					"fizer, tiver, puder, quiser, for (ser/ir), vier (vir), vir (ver), disser, houver, estiver, souber, der, puser",
+					"quando / se / assim que / enquanto / como / quem / onde + 接続法未来：Se quiseres, vamos."
+				],
+				"body": [
+					"接続法未来（futuro do conjuntivo）は簡単に作れます。完全過去（pretérito perfeito）の eles の形から -ram を取り、語尾 -r, -res, -r, -rmos, -rem を付けます：falaram から falar, falares, falar, falarmos, falarem、comeram から comer、abriram から abrir。規則動詞では eu と ele の形が不定詞とまったく同じなので、気づかないうちにもう使っていたかもしれません。また五つの形はすべて、para todos perceberem や depois de eles chegarem で見た人称不定詞と同じです。見分けるのは前にある語です。para や depois de などの前置詞の後なら人称不定詞、quando や se などこの課の語の後なら接続法未来です。不規則動詞ではこの時制がはっきり見えます：fizeram → fizer、tiveram → tiver、puderam → puder、quiseram → quiser、vieram → vier、disseram → disser、estiveram → estiver、souberam → souber、deram → der、puseram → puser。haver は houver になります。「〜がある」の意味では単数形だけを使います：houve problemas（houveram problemas ではない）、se houver problemas（se houverem problemas ではない）。ser と ir は foram から作る同じ形を共有します：se eu for は「もし私が〜なら」とも「もし私が行くなら」とも読めます。ver と vir に注意してください。viram からは vir（見たら）、vieram からは vier（来たら）ができます。不規則動詞では不定詞に頼らないでください：quando puderes（quando poderes ではない）、se fores（se ires ではない）、quando estiveres（quando estares ではない）。ver と vir はネイティブでも間違えます：se eu vier（私が来たら。se eu vir は「私が見たら」の意味）、se eu vir（私が見たら。se eu ver ではない）。",
+					"この形は、節がこれから起こるかもしれないことを述べるときに使います。quando（〜とき）、se（もし〜なら）、assim que と logo que（〜するとすぐ）、enquanto（〜している間、〜する限り）の後、そして como、quem、o que、onde が「どのように〜しても」「〜する人は誰でも」「〜するものは何でも」「〜するところならどこでも」の意味のときに使います。Quando puderes, liga-me。Se quiseres, vamos ao cinema。Quem tiver bilhete pode entrar。Faz como quiseres。もう一方の動詞はふつう直説法現在、未来、ir + 不定詞、命令法です。日本語の「〜できるときに」「〜したければ」では動詞の形がこの区別を示さないので、quando podes と言ってしまいがちです。ポルトガルでは quando puderes を日常会話でも書き言葉でもいつも耳にするので、習慣にしてください。落とし穴が二つあります。直接・間接の疑問文では quando は直説法をとり（Quando vens? Não sei quando ele vem）、「〜かどうか」の意味の se も同じです（Não sei se ele vem）。また se がすでに分かっていること、事実と受け止めていること（目に見えている、相手が今言った）を受けるときは、直説法現在が普通です：Se estás cansado, vai deitar-te（疲れていると言うのなら）。単に仮定しているだけなら接続法未来も正しい形です：Se estiveres cansado, vai deitar-te。",
+					"Quando chove, costumo ir de autocarro para o trabalho は接続法未来ではなく直説法現在を使っています。これは雨が降るたびに起こる習慣だからです。習慣や一般的な真理では、quando、se、sempre que は直説法現在をとります：Se chove, fico em casa。enquanto も「今」「いつも」の意味なら同じです：Enquanto o jantar está no forno, ponho a mesa。Quando chover, levo o guarda-chuva は違います。まだ来ていない、ある一日の雨の話です。規則や指示も、これから起こりうる一つ一つの場合を見越しているので、接続法未来をとります：Quem chegar atrasado não pode entrar；Quando a água ferver, junta o arroz。日本語の「雨が降ると」（いつものこと）と「雨が降ったら」（これからの一回）の違いに少し似ています。ですから、自分にこう問いかけてください。いつも起こることを話しているのか、これから起こることを話しているのか。習慣なら直説法現在（Quando chove...、Se chove...）、未来・規則・指示なら接続法未来（Quando chover...、Se chover...）です。"
+				],
+				"examples": [
+					{
+						"id": "b1-futuro-conjuntivo-1",
+						"text": "Quando puderes, liga-me.",
+						"translation": "都合がついたら電話して。",
+						"focus": "puderes",
+						"distractors": [
+							"poderes",
+							"pudesses",
+							"podias"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-2",
+						"text": "Se quiseres, vamos ao cinema no sábado.",
+						"translation": "よかったら、土曜日に映画に行こう。",
+						"focus": "quiseres",
+						"distractors": [
+							"quereres",
+							"quisesses",
+							"quererás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-3",
+						"text": "Assim que chegarmos a Lisboa, mandamos-te uma mensagem.",
+						"translation": "リスボンに着いたらすぐ、君にメッセージを送るよ。",
+						"focus": "chegarmos",
+						"distractors": [
+							"chegaríamos",
+							"chegássemos",
+							"chegaremos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-4",
+						"text": "Faz como quiseres.",
+						"translation": "好きなようにしなさい。",
+						"focus": "quiseres",
+						"distractors": [
+							"quereres",
+							"quisesses",
+							"quererás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-5",
+						"text": "Quem tiver bilhete pode entrar já.",
+						"translation": "チケットをお持ちの方は、もう入れます。",
+						"focus": "tiver",
+						"distractors": [
+							"tiveres",
+							"terá",
+							"tivesse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-6",
+						"text": "Enquanto estiveres em Faro, fica na nossa casa.",
+						"translation": "ファロにいる間は、うちに泊まって。",
+						"focus": "estiveres",
+						"distractors": [
+							"estivesses",
+							"estiveste",
+							"estares"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-7",
+						"text": "Se fores ao Porto, visita a Ribeira.",
+						"translation": "ポルトに行くなら、リベイラを訪ねてね。",
+						"focus": "fores",
+						"distractors": [
+							"ires",
+							"fosses",
+							"vás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-futuro-conjuntivo-8",
+						"text": "Quando chove, costumo ir de autocarro para o trabalho.",
+						"translation": "雨の日は、たいていバスで通勤します。",
+						"focus": "chove",
+						"distractors": [
+							"chovesse",
+							"chova",
+							"choveu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "接続法不完全過去",
+			"lesson": {
+				"id": "b1-imperfeito-conjuntivo",
+				"level": "b1",
+				"title": "接続法不完全過去：queria que viesses",
+				"summary": "接続法不完全過去（pretérito imperfeito do conjuntivo）は、主節の動詞が過去や条件法のときに使う接続法です：Queria que viesses、Pedi-lhe que esperasse。como se の後や、se を使う非現実の条件でも必要です。",
+				"pattern": [
+					"eles falaram → falasse, falasses, falasse, falássemos, falassem",
+					"fizesse, tivesse, fosse, estivesse, viesse, dissesse, pudesse, quisesse, soubesse",
+					"過去・条件法 + que + 接続法不完全過去：Pedi-lhe que esperasse."
+				],
+				"body": [
+					"接続法不完全過去（pretérito imperfeito do conjuntivo）も、完全過去の eles の形から作ります。-ram を取り、-sse, -sses, -sse, -ssemos, -ssem を付けます。falaram から falasse, falasses, falasse, falássemos, falassem、comeram から comesse、partiram から partisse、saíram から saísse。nós の形では -ssemos の直前の母音にアクセント記号が付き、その記号は eles の形でのその母音の音を写します：falaram → falássemos、partiram → partíssemos、comeram（閉じた e）→ comêssemos（lêssemos も同様）、fizeram（開いた e）→ fizéssemos（tivéssemos、estivéssemos、viéssemos、déssemos も同様）、viram → víssemos、foram（閉じた o）→ fôssemos。不規則動詞も同じ規則に従うので、完全過去を知っていればこの時制も分かります：fizesse, tivesse, estivesse, viesse, dissesse, pudesse, quisesse, soubesse。foram からは fosse ができ、ser と ir の両方に使います。",
+					"使う場面は接続法現在と同じです（願望、依頼、感情、疑い、é importante que、para que、embora など）。違いは、主節の動詞が過去または条件法であることです。Quero que venhas は Queria que viesses（君に来てほしかった、または丁寧に、来てもらえるとうれしい）になります。Peço ao Rui que espere は Pedi ao Rui que esperasse になります。Era importante que todos estivessem a horas。Gostava que me dissesses a verdade。ポルトガルの話し言葉では、特に丁寧な願望を言うとき、条件法（quereria、gostaria、iria）の代わりに直説法不完全過去（queria、gostava、ia）を使うのが普通です。どちらの場合も que の後の動詞は接続法不完全過去です：Gostava que viesses、Gostaria que viesses。como se（まるで〜のように）の後でも、現在のことであってもこの時制を使うのが普通です：O Tiago fala como se fosse o chefe。また非現実の条件を表す se の後にも現れます：Se tivesse tempo, ia contigo（ia = iria）。これは次の課で練習します。",
+					"例文 A Sofia quer que eu vá com ela は逆の場合を示しています。quer は直説法現在なので、接続法も現在のままで、fosse ではなく vá です。原則として、主節の動詞の時制が決め手です。主節が直説法現在・未来・命令法なら接続法現在。完全過去・不完全過去・条件法なら、ふつう接続法不完全過去です。日本語では「来てほしい」「来てほしかった」のように変わるのは前の動詞だけで、後ろの動詞の形はそのままなので、queria que venhas や quer que eu fosse のように混ぜてしまいがちです。後ろの動詞を選ぶ前に、前の動詞を確かめてください。（後で出会う例外が二つあります。完全過去の後でも、目的が今もこれからのことであれば接続法現在を保てます：Trouxe-te este livro para que o leias。また、接続法の内容が過去の状態であれば、現在の主節の動詞の後に不完全過去が来ることがあります：Duvido que ele soubesse a resposta。）"
+				],
+				"examples": [
+					{
+						"id": "b1-imperfeito-conjuntivo-1",
+						"text": "Queria que viesses jantar connosco.",
+						"translation": "うちに夕飯を食べに来てもらえるとうれしいな。",
+						"focus": "viesses",
+						"distractors": [
+							"venhas",
+							"vieste",
+							"vinhas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-2",
+						"text": "Pedi ao Rui que esperasse uns minutos.",
+						"translation": "ルイに数分待ってくれるよう頼んだ。",
+						"focus": "esperasse",
+						"distractors": [
+							"esperou",
+							"esperava",
+							"esperar"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-3",
+						"text": "O Tiago fala como se fosse o chefe.",
+						"translation": "チアゴはまるで自分がボスであるかのような話し方をする。",
+						"focus": "fosse",
+						"distractors": [
+							"é",
+							"seja",
+							"foi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-4",
+						"text": "Era importante que todos estivessem a horas.",
+						"translation": "全員が時間どおりに来ることが大切だった。",
+						"focus": "estivessem",
+						"distractors": [
+							"estejam",
+							"estavam",
+							"estivesse"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-5",
+						"text": "Gostava que me dissesses a verdade.",
+						"translation": "本当のことを言ってくれるとうれしいんだけど。",
+						"focus": "dissesses",
+						"distractors": [
+							"digas",
+							"disseste",
+							"dizias"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-6",
+						"text": "Os meus pais não queriam que eu saísse sozinho.",
+						"translation": "両親は私が一人で出かけるのを望んでいなかった。",
+						"focus": "saísse",
+						"distractors": [
+							"saia",
+							"saí",
+							"saíssem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-7",
+						"text": "A professora explicou tudo outra vez para que percebêssemos.",
+						"translation": "先生は私たちが分かるように、全部もう一度説明してくれた。",
+						"focus": "percebêssemos",
+						"distractors": [
+							"percebíamos",
+							"percebemos",
+							"perceberíamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfeito-conjuntivo-8",
+						"text": "A Sofia quer que eu vá com ela.",
+						"translation": "ソフィアは私に一緒に行ってほしがっている。",
+						"focus": "vá",
+						"distractors": [
+							"fosse",
+							"vou",
+							"ir"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Se：現実の条件と非現実の条件",
+			"lesson": {
+				"id": "b1-conditions",
+				"level": "b1",
+				"title": "Se：現実の条件と非現実の条件（se chover, se tivesse）",
+				"summary": "現実的・起こりそうな未来の条件は se + 接続法未来（Se chover, fico em casa）、現在についての条件は se + 直説法現在（Se estás cansada, vai deitar-te）です。非現実的・起こりそうにない条件は se + 接続法不完全過去です（Se tivesse tempo, ia contigo）。",
+				"pattern": [
+					"se + 接続法未来、後半は直説法現在・未来・命令法：Se chover, fico em casa.",
+					"se + 接続法不完全過去、後半は条件法（話し言葉では不完全過去）：Se tivesse tempo, ia contigo.",
+					"「〜かどうか」の se + 直説法：Não sei se ele vem."
+				],
+				"body": [
+					"se（もし〜なら）は条件を表します。条件が現実的・起こりそうなことで、未来についてのものなら、se の後の動詞は前の課で学んだ接続法未来になります：se chover（雨が降ったら）、se puderes（できたら）、se tivermos tempo（時間があったら）。日本語の「降ったら」「できたら」は動詞の形から未来かどうかが分からないので、明日のことなのに se chove と書いてしまう学習者がいます。きちんとしたヨーロッパのポルトガル語では、これは誤りに聞こえます。文のもう半分は直説法現在、未来、または命令法です：Se chover, fico em casa。Se puderes, liga-me。条件が現在についてのもの（今まさに本当かもしれないこと、相手から今聞いたこと）なら、se は直説法現在をとります：Se estás cansada, vai deitar-te。一般的な法則にはどちらも使われます：Se misturas azul e amarelo, dá verde、または Se misturares azul e amarelo, dá verde（青と黄色を混ぜると緑になる）。過去について、本当かもしれない条件は直説法の過去時制をとります：Se ele disse isso, enganou-se（彼がそう言ったのなら、彼は間違っていた）。過去の非現実の条件（se tivesse sabido、もし知っていたら）は複合時制を使うので、ここでは扱いません。",
+					"条件が非現実的・起こりそうにないこと（想像していること。今は本当でない、または起こるとは思っていないこと）なら、se + 接続法不完全過去を使います：se tivesse、se fosse、se pudesse、se soubesse。Se ganharmos a lotaria（ありうること）と Se ganhássemos a lotaria（当たるとは思っていない）を比べてください。日本語の「もし宝くじが当たったら」はどちらの意味にもなりますが、ポルトガル語では動詞の形で区別します。書き言葉では、文のもう半分は条件法になります：Se tivesse tempo, iria contigo。ポルトガルの日常会話では、代わりに直説法不完全過去を使うことがとても多いです：Se tivesse tempo, ia contigo。どちらも正しく、不完全過去の方がくだけた感じになるだけです。決まった言い方 Se eu fosse a ti（私が君だったら）を覚えておきましょう。条件の se の直後に決して来ない形が三つあります。直説法未来（se choverá は誤り）、条件法（se teria は誤り）、接続法現在（se tenha は誤り）です。二つの型を混ぜてもいけません。se tiver は fico または ficarei と、se tivesse は ficava または ficaria と組み合わせます。",
+					"se がいつも「もし」の意味とは限りません。saber、perguntar、ver、não ter a certeza の後では、se は「〜かどうか」の意味で、条件ではなく間接疑問を導きます。このとき動詞は、直接の疑問文と同じく直説法です。Ele vem? は Não sei se ele vem（彼が来るかどうか分からない）になります。Pergunta-lhe se ela já chegou（彼女がもう着いたかどうか彼に聞いて）。条件の se と違って、「〜かどうか」の se の後には直説法未来や条件法も来ます：Não sei se ele virá、Perguntei se ele viria。簡単な見分け方があります。日本語で「〜かどうか」と言い換えられるなら間接疑問で、直説法をとります。「もし〜なら」しか意味をなさないなら条件で、上の規則が当てはまります。起こりそうな未来なら接続法未来（se chover）、今本当のことなら直説法現在（se estás cansada）、実際の過去なら直説法の過去時制（se ele disse）、想像のことなら接続法不完全過去（se chovesse）です。"
+				],
+				"examples": [
+					{
+						"id": "b1-conditions-1",
+						"text": "Se chover amanhã, fico em casa a ler.",
+						"translation": "明日雨が降ったら、家で読書をする。",
+						"focus": "chover",
+						"distractors": [
+							"chovesse",
+							"choverá",
+							"chova"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditions-2",
+						"text": "Se puderes, liga-me logo à noite.",
+						"translation": "できたら今晩電話して。",
+						"focus": "puderes",
+						"distractors": [
+							"pudesses",
+							"poderes",
+							"possas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditions-3",
+						"text": "Se tivesse mais tempo, ia contigo ao Porto.",
+						"translation": "もっと時間があったら、君と一緒にポルトへ行くのに。",
+						"focus": "tivesse",
+						"distractors": [
+							"tiver",
+							"tenho",
+							"teria"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditions-4",
+						"text": "Se eu fosse a ti, falava com a diretora.",
+						"translation": "私が君だったら、部長と話すけどね。",
+						"focus": "fosse",
+						"distractors": [
+							"for",
+							"seria",
+							"sou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditions-5",
+						"text": "Se ganhássemos a lotaria, compraríamos uma casa no Algarve.",
+						"translation": "宝くじが当たったら、アルガルヴェに家を買うのになあ。",
+						"focus": "compraríamos",
+						"distractors": [
+							"compramos",
+							"compraremos",
+							"comprássemos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditions-6",
+						"text": "Se estás cansada, vai deitar-te mais cedo.",
+						"translation": "疲れているなら、もっと早く寝なさい。",
+						"focus": "estás",
+						"distractors": [
+							"estivesses",
+							"estejas",
+							"estarás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditions-7",
+						"text": "Não sei se o Pedro vem ao jantar.",
+						"translation": "ペドロが夕食に来るかどうか分からない。",
+						"focus": "vem",
+						"distractors": [
+							"vier",
+							"viesse",
+							"venha"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "人称不定詞：para fazermos",
+			"lesson": {
+				"id": "b1-personal-infinitive",
+				"level": "b1",
+				"title": "人称不定詞：para fazermos, antes de chegarem",
+				"summary": "ポルトガル語の不定詞には人称語尾を付けることができます：falares、falarmos、falarem。この人称不定詞（infinitivo pessoal）は、不定詞が独自の主語を持つとき、主に前置詞や é melhor の後で使います：para tu perceberes、antes de eles chegarem、é melhor irmos。",
+				"pattern": [
+					"falar, falares, falar, falarmos, falarem（eu と ele/ela は語尾なし）",
+					"前置詞 +（主語）+ 人称不定詞：para tu perceberes, antes de eles chegarem, ao chegarmos",
+					"para que percebas = para perceberes；É melhor irmos."
+				],
+				"body": [
+					"ポルトガル語には、ほとんどの言語にないものがあります。人称語尾の付く不定詞、人称不定詞（infinitivo pessoal）です。日本語の動詞には人称による形の変化がまったくないので、最初は不思議に感じるでしょう。作り方は、不定詞に tu なら -es、nós なら -mos、eles・elas・vocês なら -em を付けるだけです：falar, falares, falar, falarmos, falarem。eu、ele、ela、você、o senhor では何も付けないので、普通の不定詞と同じ形に見えます。不規則な形はありません：sermos, termos, fazermos, irem, porem。アクセント記号が付くのは語尾のない pôr だけなので、pores, pormos, porem は記号なしで書きます。接続法未来と混同しないよう注意してください。規則動詞（se falarmos）や、直説法現在だけが不規則な動詞（se pedirmos、se ouvirmos）では両者は同じ形ですが、完全過去が不規則な動詞（fiz、tive、fui）では違います：para fazermos と se fizermos、para termos と se tivermos、é melhor irmos と se formos。特に ver と vir に注意してください：para vermos と se virmos、para virmos と se viermos。",
+					"人称不定詞は、不定詞が独自の主語を持つとき、特にその主語が主節の動詞の主語と違うとき、あるいは誰が行うのかをはっきりさせたいときに使います。最もよく使うのは、para（〜するように）、antes de、depois de、sem、até、ao（〜するとき、〜したとき）などの前置詞の後です：para tu perceberes、antes de eles chegarem、ao chegarmos（私たちが着いたとき）。é melhor、é importante、é preciso の後にも来ます：É melhor irmos。que + 接続法の節の代わりになることも多く、短いので好んで使われます：para que percebas = para perceberes、antes que eles cheguem = antes de eles chegarem。きちんとした書き言葉では、de を主語の冠詞と縮約しません：antes de os alunos chegarem。話し言葉では antes dos alunos chegarem も耳にします。",
+					"どこにでも語尾を付けてはいけません。不定詞が動詞を補い、その動詞と主語が同じなら、普通の不定詞を使います。これは直接不定詞が続く動詞（querer、poder、saber、ir）と、決まった前置詞を伴う動詞（gostar de、ter de、começar a、acabar de）の両方に当てはまります：Queremos sair cedo（queremos sairmos とは決して言わない）、Temos de sair（temos de sairmos とは決して言わない）。Vocês podem entrar。語尾を付けるのは不定詞が独自の主語を持つ場合で、主に para、antes de、depois de、sem、ao などの前置詞の後と、é melhor の後です。これらの前置詞の後で主語が主節の動詞と同じときは、どちらの形も使えます：Lavámos as mãos antes de comer、または antes de comermos。"
+				],
+				"examples": [
+					{
+						"id": "b1-personal-infinitive-1",
+						"text": "Vou explicar outra vez para tu perceberes melhor.",
+						"translation": "君がもっとよく分かるように、もう一度説明するね。",
+						"focus": "perceberes",
+						"distractors": [
+							"perceber",
+							"percebes",
+							"perceberem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-personal-infinitive-2",
+						"text": "Temos de sair antes de eles chegarem.",
+						"translation": "彼らが着く前に出なければならない。",
+						"focus": "chegarem",
+						"distractors": [
+							"chegar",
+							"chegam",
+							"chegamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-personal-infinitive-3",
+						"text": "É melhor irmos de comboio para o Porto.",
+						"translation": "ポルトへは列車で行った方がいいね。",
+						"focus": "irmos",
+						"distractors": [
+							"vamos",
+							"iremos",
+							"formos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-personal-infinitive-4",
+						"text": "Ao chegarmos a Coimbra, ligámos à Rita.",
+						"translation": "コインブラに着いたとき、私たちはリタに電話した。",
+						"focus": "chegarmos",
+						"distractors": [
+							"chegamos",
+							"chegámos",
+							"chegaremos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-personal-infinitive-5",
+						"text": "Obrigado por me ajudares com as malas.",
+						"translation": "スーツケースを運ぶのを手伝ってくれてありがとう。",
+						"focus": "ajudares",
+						"distractors": [
+							"ajudas",
+							"ajudaste",
+							"ajudasses"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-personal-infinitive-6",
+						"text": "Fechei a janela para as crianças não terem frio.",
+						"translation": "子どもたちが寒くないように窓を閉めた。",
+						"focus": "terem",
+						"distractors": [
+							"ter",
+							"tenham",
+							"têm"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-personal-infinitive-7",
+						"text": "Nós queremos sair cedo amanhã.",
+						"translation": "私たちは明日早く出発したい。",
+						"focus": "sair",
+						"distractors": [
+							"sairmos",
+							"saímos",
+							"sairemos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "二つの代名詞の結合：mo, lho",
+			"lesson": {
+				"id": "b1-clitic-contractions",
+				"level": "b1",
+				"title": "二つの代名詞の結合：mo, to, lho",
+				"summary": "間接目的語の代名詞と直接目的語の代名詞が並ぶと、ヨーロッパのポルトガル語では一語に結合します：me + o = mo、te + a = ta、lhe + os = lhos。ポルトガルでは書き言葉では普通の形で、日常会話でもよく使います：Dá-mo. Ela deu-ma. Já lho disse.",
+				"pattern": [
+					"me + o, a, os, as = mo, ma, mos, mas；te + o, a, os, as = to, ta, tos, tas",
+					"lhe または lhes + o, a, os, as = lho, lha, lhos, lhas",
+					"Dá-mo. Ela deu-ma. Já lho disse."
+				],
+				"body": [
+					"動詞が二つの目的語代名詞を持つことがあります。間接目的語（me、te、lhe、lhes。日本語の「〜に」にあたる）と直接目的語（o、a、os、as。「〜を」にあたる）です。ヨーロッパのポルトガル語では、この二つを一語に結合します。間接目的語が先に来て e を落とし、そこに直接目的語が付きます：me + o = mo、te + a = ta、lhe + os = lhos。こうして mo, ma, mos, mas；to, ta, tos, tas；lho, lha, lhos, lhas ができます。lhes も lho になるので、Dei-lho は「それを彼に／彼女に／あなたに／彼らに渡した」のどれにもなりえます。後ろの部分は人ではなく物の性・数に一致します。本（o livro）なら mo、鍵（a chave）なら ma、切符（os bilhetes）なら mos です。nos と vos では s が落ち、直接目的語は lo になります：no-lo、vo-las。これらは改まった形なので、見て分かれば十分です。",
+					"結合した形は、代名詞が一つのときと同じ位置に置きます。普通の平叙文や命令文では、ハイフンでつないで動詞の後に置きます：Dá-mo（それを私にちょうだい）、Ela deu-ma（彼女はそれを私にくれた）、Podes dar-lhos? mo、to、lho などは子音で始まるので、o、a、os、as が単独で付くとき（dá-los、damo-lo）と違って、動詞は語末の r や s を保ちます：dar-lhos（dá-lhos ではない）、damos-lho（damo-lho ではない）。não、já、nunca、também、que、quem などの引き金になる語の後では、ハイフンなしで動詞の前に移ります：Já lho disse（もう彼に言った）、Não ta dou（それは君にあげない）。二つの代名詞を離したままにしてはいけません。dá-me-o や lhe-o はヨーロッパのポルトガル語では誤りです。ブラジルではこの結合形はほとんど使われませんが、ポルトガルでは書き言葉では普通の形で、日常会話でも、特に mo と lho はよく使います。",
+					"結合するのは、本当に直接目的語の代名詞があるときだけです。dizer、perguntar、pedir の後では、言った内容が que で始まる節全体であることが多く、そのときは lhe だけを使います：Disse-lhe que não podia ir（行けないと彼に言った）。disse-lho que とは決して言いません。くだけた日常会話では、何のことか明らかなら直接目的語の代名詞を省くこともよくあります：Já lhe disse、Dás-me?（それ、くれる？）、Empresto-te。これは普通のことですが、きちんとした書き言葉ではヨーロッパの規範として結合形を使います。"
+				],
+				"examples": [
+					{
+						"id": "b1-clitic-contractions-1",
+						"text": "Esse livro é meu. Dá-mo, por favor.",
+						"translation": "その本は私のだよ。返してちょうだい。",
+						"focus": "Dá-mo",
+						"distractors": [
+							"Dá-me-o",
+							"Dá-ma",
+							"Mo dá"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-contractions-2",
+						"text": "A Rita pediu-me a chave e eu dei-lha logo.",
+						"translation": "リタが私に鍵を貸してと言ったので、すぐに渡した。",
+						"focus": "dei-lha",
+						"distractors": [
+							"dei-lho",
+							"dei-ma",
+							"dei-lhe-a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-contractions-3",
+						"text": "Deste o recado à Sofia? Sim, já lho dei.",
+						"translation": "ソフィアに伝言を伝えた？――うん、もう伝えたよ。",
+						"focus": "lho",
+						"distractors": [
+							"lha",
+							"mo",
+							"lhe-o"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-contractions-4",
+						"text": "Pedi a receita à avó e ela deu-ma.",
+						"translation": "祖母にレシピを教えてと頼んだら、教えてくれた。",
+						"focus": "deu-ma",
+						"distractors": [
+							"deu-mo",
+							"deu-me-a",
+							"ma deu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-contractions-5",
+						"text": "O Tiago precisa dos bilhetes. Podes dar-lhos?",
+						"translation": "チアゴは切符が要るんだ。彼に渡してくれる？",
+						"focus": "dar-lhos",
+						"distractors": [
+							"dar-lhe-os",
+							"dar-lho",
+							"dar-lha",
+							"dá-lhos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-contractions-6",
+						"text": "Se precisares do meu carro, eu empresto-to.",
+						"translation": "私の車が必要なら、貸してあげるよ。",
+						"focus": "empresto-to",
+						"distractors": [
+							"empresto-ta",
+							"empresto-te-o",
+							"to empresto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-contractions-7",
+						"text": "Disse-lhe que não podia ir à festa.",
+						"translation": "パーティーには行けないと彼に言った。",
+						"focus": "Disse-lhe",
+						"distractors": [
+							"Disse-lho",
+							"Disse-o",
+							"Lhe disse"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "動詞の中に入る代名詞：dar-lhe-ei",
+			"lesson": {
+				"id": "b1-mesoclisis",
+				"level": "b1",
+				"title": "動詞の中に入る代名詞：dar-lhe-ei, dir-te-ia",
+				"summary": "直説法未来と条件法では、動詞の後に来るはずの代名詞が動詞の中に入ります：dar-lhe-ei、dir-te-ia、fá-lo-ei。これは改まった書き言葉の形なので、見て分かるようにしておきましょう。話し言葉では Vou dizer-te と言うか、não の後で代名詞を前に置きます。",
+				"pattern": [
+					"語幹 + 代名詞 + 語尾：dar-lhe-ei, dir-te-ia, far-se-á",
+					"o, a, os, as では r が落ちる：fá-lo-ei, comprá-la-ia, vê-los-emos",
+					"話し言葉：Vou dizer-te. 引き金の後：Não te direi."
+				],
+				"body": [
+					"直説法未来と条件法は不定詞をもとに作ります：dar + ei = darei、dar + ia = daria。dizer、fazer、trazer は dir-、far-、trar- を使います：direi、faria、trarei。こうした動詞の後に代名詞が来るはずのとき、ヨーロッパのポルトガル語では代名詞を動詞の中、つまり語幹と語尾の間に二つのハイフンで挟んで入れます：dar-lhe-ei（彼に／彼女に／あなたに与えるだろう）、dir-te-ia（君に言うだろうに）、far-se-á（それは行われるだろう）、ver-nos-emos（私たちはまた会うだろう）。o、a、os、as の場合は語幹の r が落ち、代名詞は lo、la、los、las になります。そのとき語末の a には鋭アクセント、語末の e には曲折アクセントが付きます：fá-lo-ei（それをするだろう）、comprá-la-ia（それを買うだろうに）、vê-los-emos（彼らに会うだろう）。語末の o には曲折アクセントが付きます：pô-lo-ei（それを置くだろう）。語末の i にはふつう何も付きません：di-lo-ei（それを言うだろう）、parti-lo-ei（それを壊すだろう）。例外は -uir と -air の動詞で、i が別の母音のすぐ後で強勢を持つからです：construí-lo-emos（それを建てるだろう）、incluí-la-ia（それを含めるだろうに）。これを中間語法（mesóclise）と呼びます。",
+					"中間語法は、ヨーロッパのポルトガル語の改まった書き言葉の形です。公式の手紙、法律、新聞、本、一部の演説などで使われます。読むときに分かる必要はありますが、自分で使う必要はありません。日常会話で dar-lhe-ei と言う人はいません。代わりに ir + 不定詞（Vou dizer-te、話し言葉ではとてもよく Vou-te dizer）、未来を表す直説法現在（Amanhã dou-lhe a resposta）、条件法の代わりの直説法不完全過去（Se pudesse, dizia-te）を使います。代名詞を動詞全体の後に置いてはいけません（darei-lhe、diria-te）。ヨーロッパのポルトガル語では単純に誤りです。文を代名詞で始めること（Lhe darei）はブラジルの言い方で、ポルトガルではこれも誤りです。",
+					"中間語法が起こるのは、代名詞が動詞の後に来るはずの場合だけです。引き金になる語（não、nunca、já、também、que、quem、se）が動詞の前にあれば、代名詞は動詞全体の前に置かれ、直説法未来や条件法は一つにまとまったままです：Não lhe direi nada（彼には何も言わない）、Disse que te telefonaria（彼は君に電話すると言った）。動詞の前の主語は引き金になりません：Eu dar-lhe-ei a resposta、A reunião realizar-se-á amanhã（eu lhe darei とは言わない。これはブラジルの言い方）。例外は ninguém、alguém、tudo のような主語で、これらは引き金になります：Ninguém lhe dirá nada。se が引き金になるのは自分の節の中だけです：Não sei se lhe direi（彼に言うかどうか分からない）。se の節に続く主節は普通の語順のままです：Se pudesse, dir-te-ia a verdade（話し言葉では dizia-te）。引き金がある場合は分ける必要がないので、代名詞の位置は話し言葉でも書き言葉でも同じです。ただし日常会話では、それでも Não lhe vou dizer nada や Não lhe digo nada と言う方が多いでしょう。"
+				],
+				"examples": [
+					{
+						"id": "b1-mesoclisis-1",
+						"text": "Dar-lhe-ei uma resposta até sexta-feira.",
+						"translation": "金曜日までにお返事いたします。",
+						"focus": "Dar-lhe-ei",
+						"distractors": [
+							"Darei-lhe",
+							"Lhe darei",
+							"Dar-ei-lhe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mesoclisis-2",
+						"text": "A reunião realizar-se-á no gabinete do diretor.",
+						"translation": "会議は所長室にて行われます。",
+						"focus": "realizar-se-á",
+						"distractors": [
+							"realizará-se",
+							"realizar-se-ão",
+							"realizar-se-ei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mesoclisis-3",
+						"text": "Se pudesse, dir-te-ia a verdade.",
+						"translation": "もしできるなら、君に本当のことを言うのだが。",
+						"focus": "dir-te-ia",
+						"distractors": [
+							"diria-te",
+							"dir-te-ei",
+							"dizer-te-ia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mesoclisis-4",
+						"text": "Quanto aos documentos, enviá-los-emos amanhã por correio.",
+						"translation": "書類につきましては、明日郵便でお送りいたします。",
+						"focus": "enviá-los-emos",
+						"distractors": [
+							"enviaremo-los",
+							"enviar-os-emos",
+							"enviá-las-emos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mesoclisis-5",
+						"text": "Esta casa agrada-me muito. Comprá-la-ia, se o preço não fosse tão elevado.",
+						"translation": "この家はとても気に入っています。値段がこれほど高くなければ、買うのですが。",
+						"focus": "Comprá-la-ia",
+						"distractors": [
+							"Compraria-a",
+							"Comprar-a-ia",
+							"Comprá-lo-ia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mesoclisis-6",
+						"text": "Logo à noite vou dizer-te o que aconteceu.",
+						"translation": "今晩、何があったか話すね。",
+						"focus": "dizer-te",
+						"distractors": [
+							"dir-te",
+							"dir-te-ei",
+							"direi-te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mesoclisis-7",
+						"text": "Não lhe direi nada sem falar com o advogado.",
+						"translation": "弁護士と話すまでは、彼には何も言いません。",
+						"focus": "lhe direi",
+						"distractors": [
+							"dir-lhe-ei",
+							"direi-lhe",
+							"lhe-direi"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "代名詞の位置（続き）",
+			"lesson": {
+				"id": "b1-clitic-placement-2",
+				"level": "b1",
+				"title": "代名詞の位置（続き）：alguém me ligou, estou a vê-lo",
+				"summary": "alguém、ninguém、toda a gente、também、só、até や、Deus te ajude のような願いの表現は、目的語代名詞を動詞の前に引き寄せます。estar a では estar か不定詞に付け、para、de、sem の後では不定詞の前でも後でもかまいませんが、文頭には決して置きません。",
+				"pattern": [
+					"alguém, ninguém, toda a gente, todos + 代名詞 + 動詞：Alguém me ligou. Ninguém o viu.",
+					"também, só, até, já + 代名詞 + 動詞：Também te vi. 願い：Deus te ajude!",
+					"Estou a vê-lo = Estou-o a ver；para te ver = para ver-te"
+				],
+				"body": [
+					"普通の平叙文では目的語代名詞がハイフンでつながって動詞の後に来ること（Vejo-te amanhã）、そして não、nunca、疑問詞、que が代名詞を動詞の前に引き寄せることは、もう知っています。同じ働きをする語はほかにもあります。主語が alguém（誰か）、ninguém（誰も〜ない）、toda a gente や todos（皆）、tudo（すべて）、nada（何も〜ない）のとき、代名詞は動詞の前に来ます：Alguém me ligou（誰かが私に電話してきた）、Ninguém o viu（誰も彼を見なかった）、Toda a gente a conhece（皆が彼女を知っている）。toda a gente は「皆」を表す日常語で、動詞は単数形です（ブラジルのポルトガル語では todo mundo と言います）。todos は少し改まった響きで、同じように働きます：Todos a conhecem。toda a gente と todos では代名詞が動詞の後に来るのも耳にしますが、前に置くのが無難です。動詞の前に置く短い副詞のいくつかも代名詞を引き寄せます：também（〜も）、só（〜だけ）、até（〜さえ）、já（もう）、ainda（まだ）、sempre（いつも）。ですから Eu também te vi（私も君を見た）、Só nos falta o pão（足りないのはパンだけだ）、Já lhe disse（もう彼／彼女に言った）、Sempre te disse que ele era assim（彼はそういう人だといつも言っていたでしょう）と言います。só や até が名詞の主語の前に来るときも同じです：Até o meu pai se riu（父さえ笑った）、Só a Rita me ligou（電話をくれたのはリタだけだった）。ここで代名詞を引き寄せているのは até や só で、o meu pai や a Rita ではありません。ontem、hoje、amanhã、depois などほかの副詞は引き寄せません：Ontem vi-te na rua、Depois disse-lhe a verdade。",
+					"願いや感嘆の表現でも、何かが先に来れば代名詞は動詞の前に来ます。願いには接続法現在を使います：Deus te ajude!（神のご加護がありますように）、Que tudo lhe corra bem!（彼／彼女にとってすべてがうまくいきますように）。Valha-me Deus!（ああ、なんということだ）のように動詞が先に来れば、代名詞はその後に付きます。que や como で始まる感嘆文も同じです：Que bem te fica esse casaco!（そのコート、本当によく似合うね）。estar a + 不定詞では二通りの置き方があります。不定詞に付ける Estou a vê-lo と、estar に付ける Estou-o a ver です。não があれば、estar の前に置くか不定詞に付けたままにします：Não o estou a ver、Não estou a vê-lo。ポルトガルでは、estar a でもほかの動詞 + a（começar a、voltar a、aprender a）でも、代名詞を a と不定詞の間に置くことは決してありません：Comecei a conhecer-te、Voltei a ver-te であり、Comecei a te conhecer や Voltei a te ver（ブラジルの言い方）ではありません。estar a と同様に、代名詞を前の動詞に付けることもできます：Voltei-o a ver、Nunca mais o voltei a ver。それ以外の前置詞（para、de、sem）+ 不定詞の後では、どちらの語順も正しい形です：para te ver と para ver-te、Gosto de te ouvir と Gosto de ouvir-te。話し言葉では前者の方がよく使われます。",
+					"例外のない規則が一つあります。ヨーロッパのポルトガル語では、強勢のない代名詞で文を始めることは決してありません。Me chamo Rita はブラジルの言い方で、ポルトガルでは Chamo-me Rita と言います。主語にもよく注意してください。代名詞を引き寄せるのは alguém、ninguém、toda a gente のような語だけです。名前や名詞などの普通の主語は、それだけでは引き寄せません。ですから Alguém me ligou ontem à noite と言いますが、A Rita ligou-me ontem à noite です。Alguém me ligou を覚えた後で A Rita me ligou と書いてしまう学習者がよくいます。名前は何も変えないので、代名詞は動詞の後のままです。人称代名詞が主語のときも同じです：Ele ligou-me、Eu amo-te であり、Ele me ligou、Eu te amo（ブラジルの言い方）ではありません。"
+				],
+				"examples": [
+					{
+						"id": "b1-clitic-placement-2-1",
+						"text": "Alguém me ligou enquanto eu tomava banho.",
+						"translation": "私がシャワーを浴びている間に、誰かから電話があった。",
+						"focus": "me ligou",
+						"distractors": [
+							"ligou-me",
+							"me liguei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-2",
+						"text": "Ninguém nos disse que a reunião era hoje.",
+						"translation": "会議が今日だとは誰も私たちに言わなかった。",
+						"focus": "nos disse",
+						"distractors": [
+							"disse-nos",
+							"nos disseram"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-3",
+						"text": "Aqui no bairro, toda a gente a conhece.",
+						"translation": "この界隈では、皆が彼女を知っている。",
+						"focus": "a conhece",
+						"distractors": [
+							"lhe conhece",
+							"a conhecem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-4",
+						"text": "Eu também te vi na festa da Sofia.",
+						"translation": "私もソフィアのパーティーで君を見かけたよ。",
+						"focus": "te vi",
+						"distractors": [
+							"vi-te",
+							"te viu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-5",
+						"text": "Deus te ajude no exame de amanhã!",
+						"translation": "明日の試験、うまくいきますように！",
+						"focus": "te ajude",
+						"distractors": [
+							"ajude-te",
+							"te ajudes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-10",
+						"text": "Estou à procura da Rita, mas não a estou a ver.",
+						"translation": "リタを探しているんだけど、見当たらない。",
+						"focus": "a estou",
+						"distractors": [
+							"estou-a",
+							"lhe estou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-9",
+						"text": "Voltei a ver-te ontem no café.",
+						"translation": "昨日カフェでまた君を見かけたよ。",
+						"focus": "ver-te",
+						"distractors": [
+							"te ver",
+							"vê-te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-clitic-placement-2-8",
+						"text": "A Rita ligou-me ontem à noite.",
+						"translation": "リタが昨夜電話をくれた。",
+						"focus": "ligou-me",
+						"distractors": [
+							"me ligou",
+							"liguei-me"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "過去完了：tinha feito",
+			"lesson": {
+				"id": "b1-mais-que-perfeito",
+				"level": "b1",
+				"title": "過去完了：tinha feito、過去よりさらに前の過去",
+				"summary": "tinha + 過去分詞は、過去のある時点よりも前に何かがすでに起きていたことを表します：Quando cheguei, ele já tinha saído。一語の形（fizera、dissera）は書物の言葉で、見て分かれば十分です。",
+				"pattern": [
+					"ter の不完全過去 + 過去分詞：eu tinha falado, tu tinhas comido, ele tinha saído",
+					"nós tínhamos feito, eles tinham visto",
+					"書物では：falara, fizera, dissera = tinha falado, tinha feito, tinha dito"
+				],
+				"body": [
+					"過去完了（pretérito mais-que-perfeito）は、「（その時には）もう〜していた」を表す時制です。ter の不完全過去と過去分詞で作ります：eu tinha falado、tu tinhas comido、ele tinha saído、nós tínhamos feito、eles tinham visto。ter の後の過去分詞は変化しません：A Ana tinha saído、As raparigas tinham chegado。不規則な過去分詞はすでに知っているものです：feito, dito, visto, escrito, aberto, posto, vindo。目的語代名詞は、普通の平叙文では tinha の後に（Tinha-lhe dito）、já、não、nunca などの語の後では tinha の前に置きます（Ela já o tinha comprado）。過去分詞に付けることは決してありません：Tinha dito-lhe は誤りです。改まった書き言葉では ter の代わりに haver も見かけます：havia feito = tinha feito。",
+					"過去のある時点より前に起きたことに使います：Quando cheguei à estação, o comboio já tinha partido（列車が先に出て、その後で私が着いた）。já（もう）、ainda não（まだ〜ない）、nunca（それまで一度も〜ない）とよく合います：Ainda não tínhamos jantado、A Sofia nunca tinha visto o mar。比べてみましょう。Quando cheguei, ele saiu は、私が着いたときに彼が出て行ったという意味です。Quando cheguei, ele já tinha saído は、私が来る前に彼はもういなかったという意味です。また、話し手の言葉が完全過去だった場合、間接話法ではこの時制になります：「Já li o livro」は O Miguel disse-me que já tinha lido o livro になります。小説、新聞、改まった書き言葉では、一語の形にも出会います：fizera、dissera、chegara、falara。完全過去の eles の形の -ram を -ra に変えたものです：fizeram → fizera、disseram → dissera。意味は tinha feito、tinha dito と同じです。アクセント記号に注意してください。falara（話していた）は falará（話すだろう）とは違います。この形は見て分かれば十分で、話すときは tinha + 過去分詞を使ってください。例外は日常会話でもよく使ういくつかの決まった言い方で、そこではこの形は「〜していた」の意味を失っています：Quem me dera!（そうだったらいいのに！）、Pudera!（無理もない！）。",
+					"日本語の「もう」が「もう出発した」と「もう出発していた」の両方に使えるように、ポルトガル語の já も二つの時制と一緒に使います。終わっていて今に関係があることには、tinha ではなく完全過去 + já を使います。8時5分に O comboio das oito já partiu, por isso temos de apanhar o próximo（8時の列車はもう出てしまった）と言います。tinha partido には、Quando cheguei のような、過去のもう一つの時点が必要です。また「もう〜した」に tenho + 過去分詞を使ってはいけません。tenho feito（複合完全過去）は、今まで繰り返し、または継続して起きていること（「最近ずっと〜している」）を表します：Tenho trabalhado muito（このところずっとよく働いている）、Tenho estado doente（このところずっと体調が悪い）。"
+				],
+				"examples": [
+					{
+						"id": "b1-mais-que-perfeito-1",
+						"text": "Quando chegámos ao cinema, o filme já tinha começado.",
+						"translation": "私たちが映画館に着いたとき、映画はもう始まっていた。",
+						"focus": "tinha começado",
+						"distractors": [
+							"tinha começada",
+							"tem começado",
+							"tinham começado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mais-que-perfeito-2",
+						"text": "A Sofia nunca tinha visto o mar antes daquela viagem.",
+						"translation": "ソフィアはその旅行までは一度も海を見たことがなかった。",
+						"focus": "tinha visto",
+						"distractors": [
+							"tinha vido",
+							"tinha vista",
+							"tenho visto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mais-que-perfeito-3",
+						"text": "Nós ainda não tínhamos jantado quando o João telefonou.",
+						"translation": "ジョアンが電話してきたとき、私たちはまだ夕食を食べていなかった。",
+						"focus": "tínhamos jantado",
+						"distractors": [
+							"tinham jantado",
+							"tínhamos jantar",
+							"temos jantado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mais-que-perfeito-4",
+						"text": "O Miguel disse-me que já tinha lido o livro.",
+						"translation": "ミゲルは、その本はもう読んだと私に言った。",
+						"focus": "tinha lido",
+						"distractors": [
+							"tinha lida",
+							"tem lido",
+							"tinha ler"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mais-que-perfeito-5",
+						"text": "Ofereci-lhe o livro, mas ela já o tinha comprado.",
+						"translation": "彼女にその本を贈ったが、彼女はもう買っていた。",
+						"focus": "tinha comprado",
+						"distractors": [
+							"tinha comprada",
+							"tinha comprar",
+							"tem comprado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mais-que-perfeito-6",
+						"text": "Ele nunca contou a ninguém o que fizera naquela noite.",
+						"translation": "彼はその夜自分が何をしたのか、誰にも話さなかった。",
+						"focus": "fizera",
+						"distractors": [
+							"fazera",
+							"fezera"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-mais-que-perfeito-7",
+						"text": "São oito e cinco: o comboio das oito já partiu, por isso temos de apanhar o próximo.",
+						"translation": "8時5分だ。8時の列車はもう出てしまったから、次のに乗らなければ。",
+						"focus": "partiu",
+						"distractors": [
+							"tinha partido",
+							"tem partido"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "受動態：ser + 過去分詞",
+			"lesson": {
+				"id": "b1-passive",
+				"level": "b1",
+				"title": "受動態：foi escrito, foram vendidas",
+				"summary": "行為者ではなく対象に焦点を当てるには ser + 過去分詞を使います：O livro foi escrito em 1990。過去分詞は性・数が一致し、行為者は por（pelo、pela）で示します。estar + 過去分詞はその結果の状態を表します。",
+				"pattern": [
+					"ser + 過去分詞（一致する）；行為者：por + 冠詞：As casas foram vendidas pela Câmara.",
+					"状態：estar + 過去分詞：A porta está fechada.",
+					"日常的には se + 動詞：A casa já se vendeu. Vendem-se casas."
+				],
+				"body": [
+					"受動態では、行為を受けるものが主語になります。ser と過去分詞で作り、過去分詞は形容詞のように主語の性・数に一致します：O livro foi escrito em 1990、A ponte foi construída nos anos sessenta、As casas foram vendidas、Os resultados serão publicados amanhã。ser はどの時制にもなれます：é feito、foi feito、era feito、será feito。誰がしたかを言うには、por を冠詞と一緒に使います：pelo arquiteto、pela Câmara（市役所）、pelos alunos、pelas autoridades。ポルトガルでは、知り合いの名前には冠詞を付けます：pelo Pedro、pela Rita。ニュースや本などで有名人のフルネームを言うときは、ふつう冠詞を付けません：escrito por José Saramago。誰がしたのか分からない、または重要でないので、行為者をまったく示さないことも非常に多いです。主語になれるのは直接目的語だけです。日本語の「私は財布を盗まれた」「私は本をもらった」のように人を主語にする言い方はそのまま写せません。Roubaram-me a carteira や Deram-me um livro（改まった書き言葉では Foi-me dado um livro）と言い、Eu fui dado um livro とは決して言いません。",
+					"ser を使う受動態は、ニュース、歴史、掲示、改まった書き言葉に典型的な形です。会話では、ポルトガルの人々は se + 三人称の動詞を使うことの方が多いです：A casa vendeu-se（家は売れた）、Alugam-se quartos（貸し部屋あり）。se を使う場合、動詞は対象に一致します：Vende-se casa、Vendem-se casas。Vende-se apartamentos のような看板をよく見かけますが、標準形は Vendem-se apartamentos です。もう一つの日常的な言い方は、主語なしの eles の形の動詞です：Roubaram-me a carteira（財布を盗まれた）。代名詞の位置の規則はいつもどおりです：A casa vendeu-se、しかし A casa já se vendeu。se を使う形では行為者を言えません。行為者が必要なら ser を使ってください：A casa foi vendida pela Câmara であり、A casa vendeu-se pela Câmara ではありません。",
+					"ポルトガル語では、行為と状態をはっきり分けます。日本語の「閉められた」と「閉まっている」の違いに近いと考えてください。ser + 過去分詞は行為です：A farmácia foi fechada pela Câmara（誰かが閉めた。永久に閉鎖したのかもしれない）。estar + 過去分詞はその結果の状態です：Desculpe, a farmácia já está fechada（今は開いていない）、Quando lá cheguei, a farmácia estava fechada（開いていなかった）。ですから、開いている・閉まっているのを見つけたドア、店、窓には estar を使います：A janela está aberta、As lojas estão fechadas。A farmácia é fechada は、今の様子ではなく、誰かが（繰り返し行う行為として）閉めるという意味になってしまいます。店が何時に閉まるかを言うには fechar を使います：A farmácia fecha às oito。"
+				],
+				"examples": [
+					{
+						"id": "b1-passive-1",
+						"text": "Este livro foi escrito por uma professora de Coimbra.",
+						"translation": "この本はコインブラ出身のある先生によって書かれた。",
+						"focus": "foi escrito",
+						"distractors": [
+							"foi escrita",
+							"foi escrevido",
+							"foram escritos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-2",
+						"text": "As casas da aldeia foram vendidas no ano passado.",
+						"translation": "村の家々は去年売却された。",
+						"focus": "foram vendidas",
+						"distractors": [
+							"foram vendidos",
+							"foi vendidas",
+							"foram vendido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-3",
+						"text": "O jardim foi renovado pela Câmara.",
+						"translation": "その公園は市役所によって改修された。",
+						"focus": "pela Câmara",
+						"distractors": [
+							"pelo Câmara",
+							"por a Câmara",
+							"pelas Câmara"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-4",
+						"text": "Os resultados serão publicados na próxima semana.",
+						"translation": "結果は来週発表される。",
+						"focus": "serão publicados",
+						"distractors": [
+							"serão publicadas",
+							"serão publicado",
+							"estarão publicado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-5",
+						"text": "A casa vendeu-se em menos de um mês.",
+						"translation": "その家は1か月足らずで売れた。",
+						"focus": "vendeu-se",
+						"distractors": [
+							"se vendeu",
+							"venderam-se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-6",
+						"text": "A carta foi enviada ontem, mas ainda não chegou.",
+						"translation": "手紙は昨日送られたが、まだ届いていない。",
+						"focus": "foi enviada",
+						"distractors": [
+							"foi enviado",
+							"está enviada",
+							"foi enviar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-7",
+						"text": "Desculpe, a farmácia já está fechada.",
+						"translation": "申し訳ありませんが、薬局はもう閉まっています。",
+						"focus": "está fechada",
+						"distractors": [
+							"é fechada",
+							"está fechado"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

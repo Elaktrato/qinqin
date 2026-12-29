@@ -1,0 +1,2560 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "主語人称代名詞：tú, vosotros, usted, ustedes",
+			"lesson": {
+				"id": "a1-subject-pronouns-address",
+				"level": "a1",
+				"title": "主語人称代名詞：yo, tú, vosotros, usted と「あなた」の4つの言い方",
+				"summary": "スペイン語には人称ごとに代名詞があり、「あなた」を表す言い方が4つあります。tú と vosotros（親しい相手、1人と複数）、usted と ustedes（丁寧）です。スペインでは親しい形がふだんの標準で、主語の代名詞はふつう省略します。",
+				"pattern": [
+					"yo, tú, él / ella / usted, nosotros / nosotras, vosotros / vosotras, ellos / ellas / ustedes",
+					"1人：tú（親しい）、usted（丁寧）／複数：vosotros（親しい）、ustedes（丁寧）",
+					"usted は él の動詞の形をとる：¿Cómo estás?（tú）／¿Cómo está usted?（usted）"
+				],
+				"body": [
+					"主語人称代名詞は yo（私）、tú（君、あなた）、él（彼）、ella（彼女）、nosotros（私たち）、vosotros（君たち）、ellos と ellas（彼ら、彼女ら）、それに丁寧な usted と ustedes（あなた、あなた方）です。tú と él にはアクセント記号が付きます。これで tu（君の）や el（定冠詞）と区別します。nosotros、vosotros、ellos には女性形 nosotras、vosotras、ellas があり、グループ全員が女性のときだけ使います。男女が混ざったグループは男性形です。Ana と Pedro は ellos で、女性9人と男性1人のグループでもやはり ellos です。書き言葉では usted と ustedes はよく Ud.、Uds.、または Vd.、Vds. と略されます。",
+					"スペインには「あなた」の言い方が4つあります。tú は知り合いや対等な1人の相手に使います。友人、家族、同僚、クラスメート、バルの店員、そして実際には50歳くらいまでのたいていの人です。vosotros（女性だけのグループなら vosotras）は tú の複数形で、友人たち、両親、同僚たちに向かって使います。usted（1人）と ustedes（複数）は丁寧な形で、年配の見知らぬ人、とても改まった場面、公式の手紙などに使います。スペインでは中南米よりずっと usted を使う機会が少なく、若い人や同僚に usted を使うと冷たく、少し皮肉にさえ聞こえます。日本語では初対面や職場でまず「です・ます」を使うのが普通なので、その感覚で usted を選びがちですが、スペインでは同僚にも tú が普通です。迷ったら年配の人にはまず usted で話し始め、相手に合わせましょう。相手が tú で話してきたら、こちらも tú にします。中南米では vosotros は使わず、友人同士でも複数には ustedes を使います。また国によっては tú の代わりに vos を使います。スペインでは vosotros が必要で、いつも耳にします。",
+					"usted と ustedes は vuestra merced（「閣下、あなた様」にあたる古い敬称）から来ているので、tú や vosotros の形ではなく、él や ellos と同じ動詞の形をとります。友人には ¿Cómo estás?（元気？）、年配の見知らぬ人には ¿Cómo está usted?、友人たちには ¿Cómo estáis?、見知らぬ人たちには ¿Cómo están ustedes? と言います。同様に ¿Cómo te llamas?（tú）に対して ¿Cómo se llama usted?（お名前は何ですか）です。動詞の形はこれからの課で一つずつ学びます。今は usted が él や ella と同じ形をとることに注意しておきましょう。",
+					"スペイン語の動詞は人称ごとに語尾が変わるので、語尾だけで誰のことかわかり、主語の代名詞はふつう省略されます。日本語でも「私は」を毎回言わないのと同じで、この点は日本語の感覚がそのまま役に立ちます。毎回 yo を付けると、いちいち「この私が」と強調しているように聞こえます。主語の代名詞を使うのは、対比や強調のとき、短い答えで単独のとき（¿Quién? Yo. 誰？ 私。）、短い質問で y の後（Bien, ¿y tú? 元気だよ、君は？）、そして usted の場合です。usted は丁寧さを出すため、また él や ella との混同を避けるために、よく省略せずに言います。"
+				],
+				"examples": [
+					{
+						"id": "a1-subject-pronouns-address-1",
+						"text": "Bien, gracias. ¿Y tú?",
+						"translation": "元気だよ、ありがとう。君は？",
+						"focus": "tú",
+						"distractors": [
+							"tu",
+							"ti",
+							"te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-2",
+						"text": "Buenos días, señora Martín. ¿Cómo está usted?",
+						"translation": "おはようございます、マルティンさん。お元気ですか。",
+						"focus": "usted",
+						"distractors": [
+							"tú",
+							"vosotros"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-3",
+						"text": "Muy bien. ¿Y vosotros, chicos?",
+						"translation": "とても元気だよ。君たちはどう、みんな？",
+						"focus": "vosotros",
+						"distractors": [
+							"vosotras",
+							"os",
+							"ti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-4",
+						"text": "—¿Quién? ¿Marta y Juan? —Sí, ellos.",
+						"translation": "「誰？ マルタとフアン？」「うん、あの二人だよ。」",
+						"focus": "ellos",
+						"distractors": [
+							"ellas",
+							"él",
+							"nosotros"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-5",
+						"text": "Y tú, ¿cómo te llamas?",
+						"translation": "で、君は、名前は何ていうの？",
+						"focus": "tú",
+						"distractors": [
+							"usted",
+							"ti",
+							"yo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-6",
+						"text": "Y usted, ¿cómo se llama?",
+						"translation": "それで、あなたは、お名前は何とおっしゃいますか。",
+						"focus": "usted",
+						"distractors": [
+							"tú",
+							"vosotros",
+							"ti"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-address-7",
+						"text": "Buenas tardes, señores. ¿Cómo están ustedes?",
+						"translation": "こんにちは、皆さん。お元気ですか。",
+						"focus": "ustedes",
+						"distractors": [
+							"vosotros",
+							"usted",
+							"tú"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "ser：誰か、どこの出身か",
+			"lesson": {
+				"id": "a1-ser",
+				"level": "a1",
+				"title": "ser：誰か、どこの出身か（soy, eres, es, somos, sois, son）",
+				"summary": "ser（～である）は、名前、出身、国籍、職業など、その人が誰かを言います。職業には冠詞を付けません（soy profesora）。人や物がどんなものかを描写するのにも使います。主語の代名詞はふつう省略します：soy de Valencia。",
+				"pattern": [
+					"yo soy, tú eres, él / ella / usted es, nosotros somos, vosotros sois, ellos / ellas / ustedes son",
+					"Soy Ana. Soy de Valencia. Soy española. Soy profesora.",
+					"職業の前に冠詞なし：Laura es médica（es una médica ではない）"
+				],
+				"body": [
+					"ser は不規則動詞です。soy（私は～です）、eres（君は～です）、es（彼・彼女・それは～です、usted es あなたは～です）、somos（私たちは～です）、sois（君たちは～です）、son（彼らは～です、ustedes son あなた方は～です）。sois は vosotros に対応し、スペインではいつも使われます：¿Sois de aquí?（君たち、ここの出身？）。中南米では代わりに ustedes son と言います。前の課で見たとおり、usted は3人称の形をとります：Usted es el señor García, ¿verdad?（あなたはガルシアさんですよね）。",
+					"ser は自己紹介や人の紹介に使います。名前は Soy Ana（私はアナです）。Me llamo Ana もよく使われ、同じくらい一般的です。出身は ser + de で言います：Soy de Valencia（バレンシア出身です）、Somos de Londres（私たちはロンドン出身です）。国籍は形容詞で、話す人の性に一致させます。男性なら Soy inglés、soy alemán、soy español、女性なら Soy inglesa、soy alemana、soy española です。職業は ser + 職業名で、冠詞を付けません：Soy profesora（私は教師です）、Luis es camarero（ルイスはウェイターです）。冠詞を付けて soy una profesora と言うと、単に職業を言う文としては不自然です。職業名も女性形に変わります：profesor、profesora、médico、médica、camarero、camarera。また ser は人や物がどんなものかを描写します：Las chicas son simpáticas（その女の子たちは感じがいい）、La casa es grande（その家は大きい）。",
+					"語尾で人称がわかるので、主語の代名詞はふつう言いません。Soy de Bilbao が普通の言い方で、Yo soy de Bilbao も間違いではありませんが「私は」を強調する響きになります。代名詞は対比のときだけ入れます：Ella es de Sevilla, pero yo soy de Bilbao（彼女はセビーリャ出身だけど、私はビルバオ出身です）。es は「彼は」「彼女は」「それは」「あなた（usted）は」のどれにもなるので、文脈ではっきりしないときは名前か代名詞を加えます。自分を含めた2人について言うときは、動詞は nosotros の形です：Mark y yo somos de Londres（マークと私はロンドン出身です）。"
+				],
+				"examples": [
+					{
+						"id": "a1-ser-1",
+						"text": "Me llamo Carmen y soy de Valencia.",
+						"translation": "私の名前はカルメンで、バレンシア出身です。",
+						"focus": "soy",
+						"distractors": [
+							"eres",
+							"es",
+							"sois"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-2",
+						"text": "¿Vosotros sois de Madrid?",
+						"translation": "君たちはマドリード出身？",
+						"focus": "sois",
+						"distractors": [
+							"son",
+							"somos",
+							"eres"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-3",
+						"text": "Laura es profesora.",
+						"translation": "ラウラは教師です。",
+						"focus": "es profesora",
+						"distractors": [
+							"es profesor",
+							"son profesora",
+							"somos profesora"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-4",
+						"text": "¿Eres inglesa, Sarah?",
+						"translation": "サラ、君はイギリス人？",
+						"focus": "Eres",
+						"distractors": [
+							"Sois",
+							"Somos",
+							"Son"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-5",
+						"text": "Mark y yo somos de Londres.",
+						"translation": "マークと私はロンドン出身です。",
+						"focus": "somos",
+						"distractors": [
+							"son",
+							"sois",
+							"soy"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-6",
+						"text": "Ella es de Sevilla, pero yo soy de Bilbao.",
+						"translation": "彼女はセビーリャ出身ですが、私はビルバオ出身です。",
+						"focus": "yo soy",
+						"distractors": [
+							"yo es",
+							"yo eres",
+							"me soy"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-7",
+						"text": "Usted es el señor García, ¿verdad?",
+						"translation": "あなたはガルシアさんですよね。",
+						"focus": "es",
+						"distractors": [
+							"eres",
+							"sois",
+							"soy"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-8",
+						"text": "Las chicas son simpáticas.",
+						"translation": "その女の子たちは感じがいいです。",
+						"focus": "son",
+						"distractors": [
+							"es",
+							"eres",
+							"soy"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ser"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "名詞の性と冠詞",
+			"lesson": {
+				"id": "a1-gender-articles",
+				"level": "a1",
+				"title": "名詞の性と冠詞：el, la, un, una",
+				"summary": "スペイン語の名詞は、物を表すものも含めてすべて男性か女性です。語尾が手がかりになります（-o は男性、-a、-ción、-dad は女性）が例外もあるので、名詞は冠詞と一緒に覚えましょう：el coche, la casa, un día, una mano。",
+				"pattern": [
+					"el + 男性名詞：el coche, el libro, el día／un coche, un día",
+					"la + 女性名詞：la casa, la canción, la ciudad／una casa, una mano",
+					"強勢のある a- で始まる語の前は el：el agua, el aula（ただし女性名詞のまま）"
+				],
+				"body": [
+					"スペイン語の名詞は、物や考えも含めてすべて男性名詞か女性名詞で、冠詞がそれを示します。定冠詞は男性名詞なら el、女性名詞なら la です：el libro（その本）、la mesa（そのテーブル）。不定冠詞は男性名詞なら un、女性名詞なら una です：un libro、una mesa。スペイン語には中性名詞がないので、物のための第3の冠詞もありません。日本語には冠詞も文法上の性もないので、これは一から身につける必要があります。名詞を言うたびに、冠詞を付けることと、その冠詞を名詞の性に合わせることの両方を忘れないようにしましょう。",
+					"語尾はよい手がかりです。-o で終わる名詞の大部分は男性（el libro、el piso、el vaso）、-a で終わる名詞の大部分は女性（la casa、la mesa、la playa）です。-ción、-sión、-dad で終わる名詞は女性です：la canción（歌）、la estación（駅）、la televisión、la ciudad（都市）、la universidad。-e や子音で終わるその他の名詞は手がかりにならないので、一つずつ覚えます：el coche（車）、el café、el hotel、la calle（通り）、la noche（夜）、la luz（光）。ごく身近な語のなかに規則に合わないものがあります。el día（日）、el mapa（地図）、el problema、el programa、el idioma（言語）、el sistema は -a で終わりますが男性です。la mano（手）は -o で終わりますが女性で、la foto と la moto も女性です。これは la fotografía と la motocicleta の短縮形だからです。ですから el problema es el precio、la foto es de Toledo と言います。",
+					"強勢のある a- で始まる女性名詞は、a の音が二つぶつかるのを避けるためだけに、la の代わりに el を付けます：el agua（水）、el aula（教室）。不定冠詞もふつう una ではなく un になります（un águila 1羽の鷲。una águila も正しい形です）。名詞は女性のままなので、後に続く形容詞は女性形です：el agua fría（冷たい水）。名詞は必ず冠詞と一緒に覚える習慣をつけましょう。coche ではなく el coche、mano ではなく la mano です。複数形は次の課で学びます。"
+				],
+				"examples": [
+					{
+						"id": "a1-gender-articles-1",
+						"text": "El coche es nuevo.",
+						"translation": "その車は新しいです。",
+						"focus": "El coche",
+						"distractors": [
+							"La coche",
+							"Lo coche"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-2",
+						"text": "La canción es preciosa.",
+						"translation": "その歌はとても美しいです。",
+						"focus": "La canción",
+						"distractors": [
+							"El canción",
+							"Lo canción"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-3",
+						"text": "El problema es el precio.",
+						"translation": "問題は値段です。",
+						"focus": "El problema",
+						"distractors": [
+							"La problema",
+							"Lo problema"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-4",
+						"text": "La foto es de Toledo.",
+						"translation": "その写真はトレドの写真です。",
+						"focus": "La foto",
+						"distractors": [
+							"El foto",
+							"Lo foto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-5",
+						"text": "La ciudad es bonita.",
+						"translation": "その街はきれいです。",
+						"focus": "La ciudad",
+						"distractors": [
+							"El ciudad",
+							"Lo ciudad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-6",
+						"text": "Es un mapa de Madrid.",
+						"translation": "それはマドリードの地図です。",
+						"focus": "un mapa",
+						"distractors": [
+							"una mapa",
+							"uno mapa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-7",
+						"text": "El agua de Madrid es buena.",
+						"reading": "/el ˈaɣwa ðe maˈðɾið es ˈβwena/",
+						"translation": "マドリードの水はおいしいです。",
+						"focus": "El agua",
+						"distractors": [
+							"La agua",
+							"Lo agua"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-articles-8",
+						"text": "Es una universidad.",
+						"translation": "それは大学です。",
+						"focus": "una universidad",
+						"distractors": [
+							"un universidad",
+							"uno universidad"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "名詞と冠詞の複数形",
+			"lesson": {
+				"id": "a1-plural",
+				"level": "a1",
+				"title": "名詞と冠詞の複数形：los, las, unos, unas",
+				"summary": "母音で終わる名詞は -s を付け（casas, cafés）、子音で終わる名詞は -es を付けます（ciudades, canciones）。冠詞も複数形になります：los, las, unos, unas。男女混合のグループは男性形です：los padres。",
+				"pattern": [
+					"母音 + s：la casa, las casas／el café, los cafés",
+					"子音 + es：la ciudad, las ciudades／la canción, las canciones／la luz, las luces",
+					"el, la, un, una → los, las, unos, unas"
+				],
+				"body": [
+					"母音で終わる名詞は -s を付けます：la casa、las casas（家々）、el libro、los libros、el café、los cafés、la calle、las calles。子音で終わる名詞は -es を付けます：la ciudad、las ciudades（都市）、el mes、los meses（月）、el hotel、los hoteles、el color、los colores。日本語では「家」が1軒でも何軒でも形は同じで、「たち」もふつう人にしか付けませんが、スペイン語では2つ以上なら、物でも必ず複数形にします。語末の z は -es の前で c になります：la luz、las luces（明かり）、el lápiz、los lápices。-ción と -sión で終わる名詞は複数形でアクセント記号がなくなります。強勢は同じ音節にあるものの、その音節がもう最後の音節ではなくなるからです：la canción、las canciones、la estación、las estaciones。",
+					"冠詞も変わります。el は los、la は las、un は unos、una は unas になります：los coches、las casas、unos amigos、unas amigas。名詞だけ複数にして冠詞を単数のまま残した la casas は誤りです。冠詞と名詞の両方に複数を付けましょう。unos と unas は「いくつかの、何人かの」という意味です：Son unos amigos de Ana（アナの友達です）。数の前では「約、およそ」の意味になります：Son unos veinte euros（だいたい20ユーロです）。",
+					"男女が混ざったグループには、スペイン語では男性複数形を使います。los padres は「両親（父と母）」、los hermanos は「兄弟」または「兄弟姉妹」、mis tíos（おじたち）は「おじとおば」の意味にもなります。ですから ¿Tienes hermanos? は兄弟姉妹がいるかどうかを、男女の区別なく尋ねる質問です。las madres は母親だけ、las hermanas は姉妹だけを指します。"
+				],
+				"examples": [
+					{
+						"id": "a1-plural-1",
+						"text": "Las casas son grandes.",
+						"translation": "その家々は大きいです。",
+						"focus": "Las casas",
+						"distractors": [
+							"La casas",
+							"Los casas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-2",
+						"text": "Los cafés son baratos.",
+						"translation": "コーヒーは安いです。",
+						"focus": "cafés",
+						"distractors": [
+							"cafées",
+							"café"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-3",
+						"text": "Madrid y Barcelona son ciudades grandes.",
+						"translation": "マドリードとバルセロナは大都市です。",
+						"focus": "ciudades",
+						"distractors": [
+							"ciudads",
+							"ciudadas",
+							"ciudad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-4",
+						"text": "Las canciones son preciosas.",
+						"translation": "その歌はどれもとても美しいです。",
+						"focus": "canciones",
+						"distractors": [
+							"canciónes",
+							"cancións",
+							"canción"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-5",
+						"text": "Las luces son nuevas.",
+						"translation": "その照明は新しいです。",
+						"focus": "luces",
+						"distractors": [
+							"luzes",
+							"luzs",
+							"luz"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-6",
+						"text": "Los padres de Ana son de Cádiz.",
+						"translation": "アナの両親はカディス出身です。",
+						"focus": "Los padres",
+						"distractors": [
+							"Las padres",
+							"Los padre"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-7",
+						"text": "Son unos veinte euros.",
+						"translation": "だいたい20ユーロです。",
+						"focus": "unos",
+						"distractors": [
+							"unas",
+							"uno",
+							"un"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "形容詞：一致と位置",
+			"lesson": {
+				"id": "a1-adjective-agreement",
+				"level": "a1",
+				"title": "形容詞：一致と位置（un piso pequeño, una casa pequeña）",
+				"summary": "形容詞は名詞と性・数を一致させ、ふつう名詞の後に置きます：un piso pequeño, unas casas pequeñas。-e や子音で終わる形容詞は男女同形です：grande, azul, joven。",
+				"pattern": [
+					"-o の形容詞：pequeño, pequeña, pequeños, pequeñas",
+					"-e・子音で終わる形容詞：grande, grandes／azul, azules／joven, jóvenes",
+					"国籍：español, española／alemán, alemana／inglés, inglesa"
+				],
+				"body": [
+					"スペイン語の形容詞は名詞と性・数を一致させます。-o で終わる形容詞には4つの形があります：un piso pequeño（小さなマンション）、una casa pequeña、unos pisos pequeños、unas casas pequeñas。-e や子音で終わる形容詞は男性と女性が同じ形で、複数のときだけ -s か -es を付けます：un coche grande、una casa grande、unas casas grandes、un coche azul、unas camisetas azules、un chico joven、unas chicas jóvenes（jóvenes は強勢を jo- に保つためにアクセント記号が必要です）。ほとんどの場合、形容詞は名詞の後に来ます：un coche rojo（赤い車）、una ciudad bonita（きれいな街）、unos amigos simpáticos（感じのいい友人たち）。日本語では「赤い車」のように形容詞が名詞の前に来るので、un rojo coche と言ってしまいがちですが、これは誤りです。名詞の前に置いて少しニュアンスを変えられる形容詞もありますが、今は後に置きましょう。",
+					"一致は ser の後、名詞から離れた位置でも起こります。La casa es pequeña が正しく、la casa es pequeño ではありません。Los pisos son caros も同様です。日本語の「小さい」は何について言っても形が変わらないので、ここは特に注意が必要です。色の形容詞もほかの形容詞と同じように変化します：rojo、roja、rojos、rojas（赤い）、blanco（白い）、negro（黒い）、amarillo（黄色い）。ただし azul（青い）、verde（緑の）、gris（灰色の）は男女同形です。人や場所についてよく使う形容詞には、alto と bajo（背が高い、低い）、simpático（感じがいい）、antiguo（古い、建物について）、moderno、bonito（きれいな）、feo（醜い）、caro と barato（高い、安い）、grande、pequeño、nuevo と viejo（古い、年取った）があります。",
+					"子音で終わる国籍の形容詞は特別で、女性形では -a を付けます：español、española（スペインの）、alemán、alemana（ドイツの）、inglés、inglesa（イギリスの）、francés、francesa（フランスの）。alemán、inglés、francés のアクセント記号は、強勢が最後の音節に来なくなるので、女性形と複数形では消えます：Emma es inglesa、los chicos son ingleses。スペイン語では国籍や言語名は小文字で書きます。"
+				],
+				"examples": [
+					{
+						"id": "a1-adjective-agreement-1",
+						"text": "Es un piso pequeño.",
+						"translation": "小さなマンションです。",
+						"focus": "pequeño",
+						"distractors": [
+							"pequeña",
+							"pequeños"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-2",
+						"text": "Son unas casas pequeñas.",
+						"translation": "小さな家々です。",
+						"focus": "pequeñas",
+						"distractors": [
+							"pequeños",
+							"pequeña",
+							"pequeñes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-3",
+						"text": "La casa es pequeña.",
+						"translation": "その家は小さいです。",
+						"focus": "pequeña",
+						"distractors": [
+							"pequeño",
+							"pequeños"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-4",
+						"text": "Es un coche azul.",
+						"translation": "青い車です。",
+						"focus": "azul",
+						"distractors": [
+							"azula",
+							"azulo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-5",
+						"text": "Las chicas son jóvenes.",
+						"translation": "その女の子たちは若いです。",
+						"focus": "jóvenes",
+						"distractors": [
+							"jóvenas",
+							"joven",
+							"jovenes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-6",
+						"text": "Anna es alemana.",
+						"translation": "アンナはドイツ人です。",
+						"focus": "alemana",
+						"distractors": [
+							"alemán",
+							"alemána",
+							"alemanes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-7",
+						"text": "Emma es inglesa y Tom es inglés.",
+						"translation": "エマはイギリス人で、トムもイギリス人です。",
+						"focus": "inglesa",
+						"distractors": [
+							"inglés",
+							"inglésa",
+							"ingleses"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-8",
+						"text": "Es una mesa grande.",
+						"translation": "大きなテーブルです。",
+						"focus": "grande",
+						"distractors": [
+							"granda",
+							"grando"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "疑問文と疑問詞",
+			"lesson": {
+				"id": "a1-question-words",
+				"level": "a1",
+				"title": "疑問文と疑問詞：qué, quién, dónde, cómo, cuál, cuánto",
+				"summary": "はい・いいえで答える疑問文は、平叙文と同じ語順で文末を上げて言います。疑問詞には必ずアクセント記号が付き、そのすぐ後に動詞が来ます：¿De dónde eres? ser と一緒に使うときは qué でなく cuál：¿Cuál es tu número?",
+				"pattern": [
+					"はい・いいえ：¿Eres de Madrid?（文末を上げる）",
+					"疑問詞 + 動詞：¿De dónde eres? ¿Quiénes son? ¿Cuántas personas sois?",
+					"¿Cuál es tu número? ただし ¿Qué día es hoy?／¿Por qué? Porque..."
+				],
+				"body": [
+					"書き言葉では、スペイン語の疑問文は ¿ で始まり ? で終わります。はい・いいえで答える疑問文はふつう平叙文と同じ語で、文末で声を上げます：Eres de Madrid（君はマドリード出身だ）が ¿Eres de Madrid?（君はマドリード出身？）になります。日本語のくだけた話し言葉で「マドリード出身？」と語尾を上げるのと同じ感覚です。疑問詞は qué（何）、quién と quiénes（誰）、dónde（どこ）、de dónde（どこから）、cómo（どのように）、cuál と cuáles（どれ、何）、cuánto、cuánta、cuántos、cuántas（どれだけ、いくつ）、cuándo（いつ）、por qué（なぜ）です。疑問文の中では必ずアクセント記号が付きます。動詞は疑問詞のすぐ後に来て、主語がある場合は動詞の後に置きます：¿De dónde es Lucía?（ルシアはどこの出身ですか）。日本語では疑問詞を文の途中に置けますが、スペイン語では疑問詞を文頭に出します。前置詞は疑問詞の前に置き、そこから動きません。日本語の「どこから」は「から」が後ろに来ますが、スペイン語では ¿De dónde eres? で、de を後ろに回すことはありません。¿Cómo te llamas?（名前は何？）は決まった言い方なので、まとめて覚えましょう。",
+					"cuánto は尋ねる名詞に一致します：¿Cuántas personas sois?（君たちは何人？）、¿Cuántos años...?（何年…？）。quién は2人以上なら quiénes になります：¿Quiénes son Pedro y Lola? qué も cuál も日本語では「何」や「どれ」にあたることがあります。名詞の前では qué を使います：¿Qué día es hoy?（今日は何曜日？）、¿Qué número? 中南米では名詞の前で cuál を聞くこともありますが、スペインでは qué です。ser と一緒に、一つの情報を尋ねるときは cuál を使います：¿Cuál es tu número de móvil?（携帯の番号は何番？）、¿Cuál es la capital de Australia? Qué es tu número は誤りです。¿Qué es? は定義を尋ねる質問で、¿Qué es un pincho?（pincho って何？）のように使います。日本語では「番号は何？」と「何」を使うので、qué を選んでしまいやすい点に注意しましょう。",
+					"「なぜ」と「なぜなら」は音が似ていますが、書き方が違います。質問は por qué で、2語に分けアクセント記号を付けます：¿Por qué es tan caro?（どうしてそんなに高いの？）。答えは porque で、1語でアクセント記号なしです：Porque es nuevo（新しいからだよ）。話すときは強勢の位置が違い、por qué は qué に、porque は por に強勢があります。"
+				],
+				"examples": [
+					{
+						"id": "a1-question-words-1",
+						"text": "¿De dónde eres?",
+						"translation": "どこの出身？",
+						"focus": "De dónde",
+						"distractors": [
+							"Dónde",
+							"De donde",
+							"Dónde de"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-2",
+						"text": "¿Cómo te llamas?",
+						"translation": "名前は何ていうの？",
+						"focus": "Cómo",
+						"distractors": [
+							"Qué",
+							"Cuál",
+							"Como"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-3",
+						"text": "¿Cuál es tu número de móvil?",
+						"translation": "携帯の番号は何番？",
+						"focus": "Cuál",
+						"distractors": [
+							"Qué",
+							"Cuáles",
+							"Quién"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-4",
+						"text": "¿Qué día es hoy?",
+						"translation": "今日は何曜日？",
+						"focus": "Qué",
+						"distractors": [
+							"Cuál",
+							"Quién",
+							"Cómo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-5",
+						"text": "¿Quiénes son Pedro y Lola?",
+						"translation": "ペドロとロラって誰？",
+						"focus": "Quiénes",
+						"distractors": [
+							"Quién",
+							"Cuál",
+							"Dónde"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-6",
+						"text": "¿Cuántas personas sois?",
+						"translation": "君たちは何人？",
+						"focus": "Cuántas",
+						"distractors": [
+							"Cuántos",
+							"Cuánta",
+							"Cuánto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-7",
+						"text": "—¿Por qué es tan caro? —Porque es nuevo.",
+						"reading": "/poɾ ˈke es tan ˈkaɾo ˈpoɾke es ˈnweβo/",
+						"translation": "「どうしてそんなに高いの？」「新しいからだよ。」",
+						"focus": "Por qué",
+						"distractors": [
+							"Porque",
+							"Por que",
+							"Porqué"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-8",
+						"text": "¿Cuándo es tu cumpleaños?",
+						"translation": "君の誕生日はいつ？",
+						"focus": "Cuándo",
+						"distractors": [
+							"Cuando",
+							"Quién",
+							"Quiénes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "直説法現在：-ar 動詞",
+			"lesson": {
+				"id": "a1-present-ar",
+				"level": "a1",
+				"title": "直説法現在：規則活用の -ar 動詞（hablo, hablas, habla, hablamos, habláis, hablan）",
+				"summary": "規則活用の -ar 動詞は -ar を取って -o, -as, -a, -amos, -áis, -an を付けます。否定文は動詞の前に no を置くだけです：no hablo alemán。現在形は習慣や予定も表します：mañana trabajo。",
+				"pattern": [
+					"hablar：hablo, hablas, habla, hablamos, habláis, hablan",
+					"no + 動詞：No hablo alemán.（補助の語は不要）",
+					"習慣と予定：Trabajo en un banco. Mañana Lucía trabaja en casa."
+				],
+				"body": [
+					"スペイン語の動詞の大部分は、不定詞が -ar で終わります：hablar（話す）、trabajar（働く）、estudiar（勉強する）、comprar（買う）、tomar（取る、飲む）、llegar（着く）。-ar を取って語尾を付けます：hablo（私は話す）、hablas（君は話す）、habla（彼・彼女は話す、usted habla）、hablamos（私たちは話す）、habláis（君たちは話す）、hablan（彼らは話す、ustedes hablan）。vosotros の形 habláis には á にアクセント記号が付きます。強勢は -áis にあり、/aˈβlajs/ と発音します。書くときに落としやすいので注意しましょう。ser で見たように、語尾で人称がわかるので代名詞はふつう省略します：Me llamo Tom y trabajo en un banco（私の名前はトムで、銀行で働いています）。Me llamo は今のところ決まった言い方として覚えておきましょう。yo は対比のときだけ使います：Yo tomo un café con leche, ¿y tú?（私はカフェ・コン・レチェにするけど、君は？）。",
+					"否定は、動詞のすぐ前に no を置きます：No hablo alemán（私はドイツ語を話しません）、Lucía no trabaja hoy（ルシアは今日は仕事がありません）。日本語では「話さない」「話しません」のように否定が動詞の後ろに付きますが、スペイン語では動詞の前です。文末に no を足すのではありません。否定のための補助の動詞もいりません。疑問文にも特別な語は不要で、語順もそのままです：¿Hablas inglés?（英語を話す？）。",
+					"スペイン語の現在形が表す範囲は広く、事実や習慣（Estudiamos inglés los lunes 私たちは毎週月曜日に英語を勉強します）、今していること（¿Qué compras? 何を買っているの？）、そして近い未来の決まった予定にも使います。予定にはよく時を表す語を添えます：Mañana trabajo en casa（明日は家で仕事をします）。日本語の「明日働きます」が「～ます」の形のまま未来を表すのと似ているので、この使い方は自然に感じられるでしょう。よく使う -ar 動詞のなかには語幹が変わるものがあり、また多くの動詞は再帰動詞です。どちらも後の課で学びます。"
+				],
+				"examples": [
+					{
+						"id": "a1-present-ar-1",
+						"text": "Me llamo Tom y trabajo en un banco.",
+						"translation": "私の名前はトムで、銀行で働いています。",
+						"focus": "trabajo",
+						"distractors": [
+							"trabajas",
+							"trabajáis",
+							"trabajan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-2",
+						"text": "¿Vosotros habláis inglés?",
+						"reading": "/boˈsotɾos aˈβlajs inˈɡles/",
+						"translation": "君たちは英語を話す？",
+						"focus": "habláis",
+						"distractors": [
+							"hablais",
+							"hablan",
+							"hablamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-3",
+						"text": "No hablo alemán.",
+						"translation": "私はドイツ語を話しません。",
+						"focus": "No hablo",
+						"distractors": [
+							"Hablo no",
+							"No hago hablar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-4",
+						"text": "Mañana Lucía trabaja en casa.",
+						"translation": "明日、ルシアは家で仕事をします。",
+						"focus": "trabaja",
+						"distractors": [
+							"trabajas",
+							"trabajo",
+							"trabajan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-5",
+						"text": "Pablo y yo estudiamos inglés.",
+						"translation": "パブロと私は英語を勉強しています。",
+						"focus": "estudiamos",
+						"distractors": [
+							"estudian",
+							"estudiáis",
+							"estudio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-6",
+						"text": "Ana y Marta compran fruta en el mercado.",
+						"translation": "アナとマルタは市場で果物を買います。",
+						"focus": "compran",
+						"distractors": [
+							"compra",
+							"compráis",
+							"compramos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-ar-7",
+						"text": "Yo tomo un café con leche, ¿y tú?",
+						"translation": "私はカフェ・コン・レチェにするけど、君は？",
+						"focus": "tomo",
+						"distractors": [
+							"toma",
+							"tomas",
+							"tomamos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "直説法現在：-er 動詞と -ir 動詞",
+			"lesson": {
+				"id": "a1-present-er-ir",
+				"level": "a1",
+				"title": "直説法現在：規則活用の -er 動詞と -ir 動詞（como, comes／vivo, vives）",
+				"summary": "規則活用の -er 動詞の語尾は -o, -es, -e, -emos, -éis, -en です。-ir 動詞は nosotros と vosotros 以外は同じ語尾です：vivimos, vivís。つまり coméis ですが vivís です。",
+				"pattern": [
+					"comer：como, comes, come, comemos, coméis, comen",
+					"vivir：vivo, vives, vive, vivimos, vivís, viven",
+					"違うのは nosotros と vosotros だけ：comemos, coméis／vivimos, vivís"
+				],
+				"body": [
+					"2つ目のグループの動詞は -er で終わります：comer（食べる）、beber（飲む）、leer（読む）、aprender（学ぶ）、comprender（理解する）。-er を取って -o、-es、-e、-emos、-éis、-en を付けます：como（私は食べる）、comes、come、comemos、coméis、comen。3つ目のグループは -ir で終わります：vivir（住む、生きる）、escribir（書く）、abrir（開ける）。その語尾は4つの人称で -er 動詞と同じです：vivo、vives、vive、viven。違うのは nosotros と vosotros だけで、不定詞の i を保ちます：vivimos（私たちは住んでいる）、vivís（君たちは住んでいる）。",
+					"学習者がよく間違えるのは vosotros の形です。-er 動詞は -éis：coméis、bebéis、leéis、aprendéis。-ir 動詞は -ís：vivís、escribís、abrís。vivéis や escribéis という形は存在しません。友人たちに「どこに住んでいるの？」と聞くなら ¿Dónde vivís? です。どちらの語尾も強勢が最後の音節にあるので、アクセント記号が付きます：/koˈmejs/、/biˈβis/。中南米では vosotros vivís の代わりに ustedes viven を使いますが、スペインではこれらの形が毎日必要になります。",
+					"-er 動詞と -ir 動詞の3人称単数は -e で終わり、-s は付きません。Lucía lee el periódico（ルシアは新聞を読みます）であり、lees ではありません。lees は tú の形です。否定文と疑問文は -ar 動詞と同じ作り方です：Marta no bebe café（マルタはコーヒーを飲みません）、¿Vosotros coméis en casa?（君たちは家で食事をする？）。よく使う -er 動詞と -ir 動詞には不規則なものが多くあります。それは後の課で学びます。"
+				],
+				"examples": [
+					{
+						"id": "a1-present-er-ir-1",
+						"text": "¿Vosotros vivís en Madrid?",
+						"reading": "/boˈsotɾos βiˈβis em maˈðɾið/",
+						"translation": "君たちはマドリードに住んでいるの？",
+						"focus": "vivís",
+						"distractors": [
+							"vivéis",
+							"viven",
+							"vivimos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-2",
+						"text": "¿Vosotros coméis en casa?",
+						"translation": "君たちは家で食事をするの？",
+						"focus": "coméis",
+						"distractors": [
+							"comís",
+							"comen",
+							"comeis"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-3",
+						"text": "Yo vivo en Madrid y mis padres viven en Toledo.",
+						"translation": "私はマドリードに住んでいて、両親はトレドに住んでいます。",
+						"focus": "viven",
+						"distractors": [
+							"vive",
+							"vivís",
+							"vivimos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-4",
+						"text": "Lucía lee el periódico.",
+						"translation": "ルシアは新聞を読みます。",
+						"focus": "lee",
+						"distractors": [
+							"lees",
+							"leen",
+							"leo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-5",
+						"text": "Nosotros comemos a las dos.",
+						"translation": "私たちは2時に昼ごはんを食べます。",
+						"focus": "comemos",
+						"distractors": [
+							"comen",
+							"coméis",
+							"como"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-6",
+						"text": "Mis amigos y yo escribimos en español.",
+						"translation": "友達と私はスペイン語で書きます。",
+						"focus": "escribimos",
+						"distractors": [
+							"escribemos",
+							"escriben",
+							"escribís"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-7",
+						"text": "Marta no bebe café.",
+						"translation": "マルタはコーヒーを飲みません。",
+						"focus": "bebe",
+						"distractors": [
+							"bebes",
+							"beben",
+							"bebo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-ir-8",
+						"text": "Las tiendas abren a las diez.",
+						"translation": "お店は10時に開きます。",
+						"focus": "abren",
+						"distractors": [
+							"abre",
+							"abrís",
+							"abrimos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "数 0～100",
+			"lesson": {
+				"id": "a1-numbers-0-100",
+				"level": "a1",
+				"title": "0から100までの数",
+				"summary": "30までの数は1語で書きます（dieciséis, veintidós）。31からは十の位と一の位を y でつなぎます：treinta y uno, cuarenta y cinco。uno は男性名詞の前で un、女性名詞の前で una になります。",
+				"pattern": [
+					"0～15：cero, uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez, once, doce, trece, catorce, quince",
+					"16～29は1語：dieciséis, diecisiete, veinte, veintiuno, veintidós, veintitrés",
+					"30～100：treinta y uno, cuarenta y cinco, cincuenta, sesenta, setenta, ochenta, noventa, cien"
+				],
+				"body": [
+					"cero から quince までは、どの数にもそれぞれの語があります：cero、uno、dos、tres、cuatro、cinco、seis、siete、ocho、nueve、diez、once、doce、trece、catorce、quince。16から29までは1語で書きます：dieciséis、diecisiete、dieciocho、diecinueve、veinte、veintiuno、veintidós、veintitrés、veinticuatro、veinticinco、veintiséis、veintisiete、veintiocho、veintinueve。dieciséis、veintidós、veintitrés、veintiséis は最後の音節にアクセント記号が付きます：/djeθiˈsejs/、/bejntiˈðos/。3語に分けた veinte y dos は古風な書き方です。veintidós と書きましょう。",
+					"十の位は treinta、cuarenta、cincuenta、sesenta、setenta、ochenta、noventa で、100は cien です。31からは、十の位の後に一の位を y（そして）でつないで続けます：treinta y uno、cuarenta y cinco、noventa y nueve。十の位、一の位の順に言うのは日本語の「四十五」と同じなので、順番は日本語どおりで大丈夫です。忘れやすいのは間の y で、cuarenta cinco は誤りです。cien はそれだけで100で、前に un は付けません：Son cien euros（100ユーロです）。日本語でも「百」の前に「一」を付けないのと同じです。100を超える数は日付の課で学びます。",
+					"uno と、uno で終わるすべての数は名詞の前で形が変わり、男性名詞の前では un、女性名詞の前では una になります：veintiún euros（21ユーロ）、treinta y un años（31歳）、一方で veintiuna personas（21人）。単独では uno のままです：¿Cuántos? Veintiuno. 数は値段（Son treinta y cinco euros 35ユーロです）や年齢（Mi abuela tiene noventa y un años 祖母は91歳です）に使います。スペインでは電話番号はふつう2桁ずつ読みます。645 28 19 07 は seis, cuarenta y cinco, veintiocho, diecinueve, cero siete です（最初のまとまりを seiscientos cuarenta y cinco と読む人もいます）。"
+				],
+				"examples": [
+					{
+						"id": "a1-numbers-0-100-1",
+						"text": "Son veintidós euros.",
+						"translation": "22ユーロです。",
+						"focus": "veintidós",
+						"distractors": [
+							"veinte dos",
+							"veintedós",
+							"veintidos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-2",
+						"text": "Somos dieciséis en clase.",
+						"reading": "/ˈsomos ðjeθiˈsejs en ˈklase/",
+						"translation": "クラスは私たち16人です。",
+						"focus": "dieciséis",
+						"distractors": [
+							"diesiséis",
+							"dieciseis",
+							"dieceséis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-3",
+						"text": "Son treinta y cinco euros.",
+						"translation": "35ユーロです。",
+						"focus": "treinta y cinco",
+						"distractors": [
+							"treinta cinco",
+							"cinco y treinta",
+							"treintecinco"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-4",
+						"text": "Son veintiún euros.",
+						"reading": "/son bejnˈtjun ˈewɾos/",
+						"translation": "21ユーロです。",
+						"focus": "veintiún",
+						"distractors": [
+							"veintiuno",
+							"veintiuna",
+							"veintiunos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-5",
+						"text": "Somos veintiuna personas.",
+						"translation": "私たちは21人です。",
+						"focus": "veintiuna",
+						"distractors": [
+							"veintiuno",
+							"veintiunas",
+							"veinte una"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-6",
+						"text": "Es el seis, cuarenta y cinco, veintiocho, diecinueve, cero siete.",
+						"translation": "番号は645 28 19 07です。",
+						"focus": "cuarenta y cinco",
+						"distractors": [
+							"cinco y cuarenta",
+							"cuarenta cinco",
+							"cuarentaycinco"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-7",
+						"text": "Mi abuela tiene noventa y un años.",
+						"translation": "祖母は91歳です。",
+						"focus": "noventa y un",
+						"distractors": [
+							"noventa y uno",
+							"noventa y una",
+							"uno y noventa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-0-100-8",
+						"text": "Son cien euros.",
+						"translation": "100ユーロです。",
+						"focus": "cien",
+						"distractors": [
+							"ciento",
+							"un cien",
+							"un ciento"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "tener：所有、年齢、状態",
+			"lesson": {
+				"id": "a1-tener",
+				"level": "a1",
+				"title": "tener：持っていること、年齢、体の感覚（tengo, tienes, tiene）",
+				"summary": "tener（持つ）は不規則動詞です：tengo, tienes, tiene, tenemos, tenéis, tienen。スペイン語では年齢（tengo treinta años）や、空腹、喉の渇き、寒さ、暑さなどにもこの動詞を使います：tengo hambre, tengo frío。",
+				"pattern": [
+					"tengo, tienes, tiene, tenemos, tenéis, tienen",
+					"年齢：Tengo treinta años. ¿Cuántos años tienes?（soy treinta とは言わない）",
+					"tener hambre, sed, frío, calor, sueño, prisa, miedo／tengo mucha hambre"
+				],
+				"body": [
+					"tener（持つ）は不規則動詞です。yo の形は tengo で、語幹に強勢がある形では e が ie になります：tienes、tiene、tienen。tenemos と tenéis は不定詞の e のままです：tengo（私は持っている）、tienes（君は持っている）、tiene（彼・彼女は持っている、usted tiene）、tenemos（私たちは持っている）、tenéis（君たちは持っている）、tienen（彼らは持っている、ustedes tienen）。持ち物や家族について言うときに使います：Mis padres tienen una casa en el pueblo（両親は村に家を持っています）、¿Vosotros tenéis coche?（君たち、車持ってる？）、Tengo dos hermanos（兄弟が2人います。兄弟と姉妹1人ずつの場合も含みます）。日本語では家族や兄弟は「いる」と言いますが、スペイン語では tener を使います。",
+					"スペイン語では年齢は「持つ」ものです：Tengo treinta años（私は30歳です。直訳すると「30年を持っている」）、¿Cuántos años tienes?（何歳？）。日本語の「30歳です」の「です」につられて soy treinta や estoy treinta と言うのは誤りです。質問から数がすでに明らかな場合を除いて、años を必ず付けましょう。",
+					"体の感覚の多くも、tener と名詞の組み合わせで表します：tener hambre（お腹がすいている）、tener sed（喉が渇いている）、tener frío（寒い）、tener calor（暑い）、tener sueño（眠い）、tener prisa（急いでいる）、tener miedo（怖い）。日本語の「寒い」「眠い」は形容詞なので、形容詞を探して estoy frío と言いたくなりますが、正しくは Tengo frío です。Lo siento, tengo prisa（ごめん、急いでるんだ）、Los niños tienen sueño（子どもたちは眠たがっています）。estoy hambriento という言い方もありますが、「腹ぺこで死にそう」のような大げさな響きがあり、ふだんの言い方は tengo hambre です。これらは名詞なので、「とても」は muy ではなく、名詞に一致させた mucho を使います：tengo mucho frío、tengo mucho calor、女性名詞の hambre と sed には tengo mucha hambre、tengo mucha sed。tener que（～しなければならない）は後の課で別に学びます。"
+				],
+				"examples": [
+					{
+						"id": "a1-tener-1",
+						"text": "Tengo treinta años.",
+						"translation": "私は30歳です。",
+						"focus": "Tengo",
+						"distractors": [
+							"Soy",
+							"Estoy",
+							"Hay"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-2",
+						"text": "¿Cuántos años tienes?",
+						"translation": "何歳？",
+						"focus": "tienes",
+						"distractors": [
+							"eres",
+							"estás"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-3",
+						"text": "¿Vosotros tenéis coche?",
+						"translation": "君たち、車持ってる？",
+						"focus": "tenéis",
+						"distractors": [
+							"tienéis",
+							"tienes",
+							"tenemos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-4",
+						"text": "Tengo mucha hambre.",
+						"translation": "すごくお腹がすいています。",
+						"focus": "mucha hambre",
+						"distractors": [
+							"mucho hambre",
+							"muy hambre"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-5",
+						"text": "Mis padres tienen una casa en el pueblo.",
+						"translation": "両親は村に家を持っています。",
+						"focus": "tienen",
+						"distractors": [
+							"tiene",
+							"tenen",
+							"tienéis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-6",
+						"text": "—¿Tienes frío? —No, tengo calor.",
+						"translation": "「寒い？」「ううん、暑いよ。」",
+						"focus": "tengo calor",
+						"distractors": [
+							"estoy calor",
+							"soy calor",
+							"tengo caliente"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-7",
+						"text": "Lo siento, tengo prisa.",
+						"translation": "ごめん、急いでるんだ。",
+						"focus": "tengo prisa",
+						"distractors": [
+							"estoy prisa",
+							"soy prisa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-8",
+						"text": "Los niños tienen sueño.",
+						"translation": "子どもたちは眠たがっています。",
+						"focus": "tienen sueño",
+						"distractors": [
+							"están sueño",
+							"son sueño"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tener"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "estar：どこにあるか、どんな状態か",
+			"lesson": {
+				"id": "a1-estar",
+				"level": "a1",
+				"title": "estar：物のある場所と今の状態（estoy, estás, está）",
+				"summary": "estar は「～である」を表す2つ目の動詞です。人や物がどこにあるか（Madrid está en el centro）、そして人が今どう感じているか、どんな状態か（estoy cansado, ¿cómo estás?）を言うのに使います。",
+				"pattern": [
+					"estoy, estás, está, estamos, estáis, están",
+					"場所：Madrid está en el centro. ¿Dónde estás? Estoy en el trabajo.",
+					"状態：Estoy cansado. Elena está cansada. ¿Cómo estás? Estoy bien."
+				],
+				"body": [
+					"estar（～にいる、～である）は、yo の形と強勢の位置が不規則です：estoy（私は～にいる）、estás（君は～にいる）、está（彼・彼女・それは～にある、usted está）、estamos（私たちは～にいる）、estáis（君たちは～にいる）、están（彼らは～にいる、ustedes están）。está、están、estás は最後の音節にアクセント記号が付きます。記号がないと esta、estas は別の語（この、これらの）になってしまうので、アクセント記号を書くことが大切です。",
+					"estar の第一の用法は場所、つまり人や物や場所がどこにあるかです：Madrid está en el centro de España（マドリードはスペインの中央にあります）、Mis padres están en Sevilla（両親はセビーリャにいます）、¿Dónde estás? Estoy en el trabajo（どこにいるの？ 仕事場だよ）。日本語では「駅はどこですか」「トイレはあそこです」のように場所も「です」で言えるので、「です」＝ ser と考えて es en la calle のように言ってしまいがちです。日本語の「いる・ある」で考え、どこにあるかを言うときは estar を使いましょう。",
+					"第二の用法は状態や気持ち、つまり今その人がどんな状態かです：Estoy cansado（私は疲れています）、Elena está enfadada（エレナは怒っています）、Estamos contentos（私たちは満足しています）。あいさつの ¿Cómo estás?（元気？）はこの状態を尋ねていて、答えは Estoy bien, gracias、または単に Bien です。形容詞は人に一致します。男性なら estoy cansado、女性なら estoy cansada、グループなら estamos cansados です。bien と mal は副詞なので変化しません：estamos bien。人を描写するときに ser と estar のどちらを使うかは、もうすぐ別の課で学びます。"
+				],
+				"examples": [
+					{
+						"id": "a1-estar-1",
+						"text": "Madrid está en el centro de España.",
+						"translation": "マドリードはスペインの中央にあります。",
+						"focus": "está",
+						"distractors": [
+							"es",
+							"esta",
+							"hay"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-2",
+						"text": "—¿Cómo estás? —Muy bien, gracias.",
+						"translation": "「元気？」「すごく元気だよ、ありがとう。」",
+						"focus": "estás",
+						"distractors": [
+							"eres",
+							"estas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-3",
+						"text": "Hoy Elena está cansada.",
+						"translation": "今日、エレナは疲れています。",
+						"focus": "está cansada",
+						"distractors": [
+							"es cansada",
+							"está cansado",
+							"está cansados"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-4",
+						"text": "Mis padres están en Sevilla.",
+						"translation": "両親はセビーリャにいます。",
+						"focus": "están",
+						"distractors": [
+							"son",
+							"estan",
+							"estáis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-5",
+						"text": "¿Vosotros estáis bien?",
+						"translation": "君たち、大丈夫？",
+						"focus": "estáis",
+						"distractors": [
+							"estás",
+							"estan",
+							"sois"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-6",
+						"text": "Marta y Luis están enfadados.",
+						"translation": "マルタとルイスは怒っています。",
+						"focus": "enfadados",
+						"distractors": [
+							"enfadado",
+							"enfadadas",
+							"enfadada"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-7",
+						"text": "—Ana, ¿dónde estás? —Estoy en el trabajo.",
+						"translation": "「アナ、どこにいるの？」「仕事場だよ。」",
+						"focus": "Estoy",
+						"distractors": [
+							"Soy",
+							"Estás",
+							"Es"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"estar"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "hay と estar",
+			"lesson": {
+				"id": "a1-hay",
+				"level": "a1",
+				"title": "hay か estar か：「～がある」と、物のある場所",
+				"summary": "hay は「～がある、～がいる」の意味で、単数にも複数にも同じ形を使います。初めて話題にする物には hay（hay un bar, no hay leche）、特定の、すでにわかっている物の場所には estar を使います（el bar está en la plaza）。",
+				"pattern": [
+					"hay + un / una / unos / 数 / 冠詞なし：Hay un bar. Hay dos farmacias. No hay leche.",
+					"el / la / 固有名詞 + estar：El bar está en la plaza. El Museo del Prado está en Madrid.",
+					"¿Hay un cajero por aquí?／¿Dónde está el cajero?"
+				],
+				"body": [
+					"hay は単数・複数どちらにも使える「～がある、～がいる」で、形は変わりません：Hay un bar en la plaza（広場にバルがあります）、Hay dos farmacias en la calle Mayor（マヨール通りに薬局が2軒あります）。否定は no hay です：No hay leche（牛乳がありません）。疑問文は ¿Hay...? だけです：¿Hay un cajero por aquí?（この辺にATMはありますか）。hay は動詞 haber から来ていますが、今はこの形だけ知っていれば十分です。hay の前に主語は置かず、複数の物にも hay を使います。複数だからといって están dos bancos と言うのは誤りです。",
+					"hay は新しいもの、つまり尋ねているものや初めて話題にするものを導入します。estar は特定の、すでにわかっているものがどこにあるかを言います。そういうものには el、la、los、las、固有名詞、mi や tu が付いています。Hay un bar en la plaza（広場にバルがあります。バルがあるということを伝えている）と El bar está en la plaza（そのバルは広場にあります。どのバルかは相手もわかっていて、その場所を伝えている）を比べてみましょう。これは日本語の「広場にバルがある」と「バルは広場にある」の違い、つまり「が」と「は」の使い分けによく似ています。「が」で新しく導入するものは hay、「は」で話題にするすでに知っているものは estar と考えると、大まかな目安になります。目安として、hay の後には un、una、unos、unas、数、mucho、または冠詞のない名詞が来ます。estar の前には el、la、los、las か固有名詞が来ます。ですから Hay un museo ですが、El Museo del Prado está en el paseo del Prado です。Hay el museo や están dos bancos は典型的な誤りです。",
+					"そのため、質問の形も変わります。¿Hay una farmacia por aquí? は近くに薬局があるかどうかを尋ね、¿Dónde está la farmacia? は特定の薬局がどこにあるかを尋ねます。haber のほかの時制はずっと後で学びます。"
+				],
+				"examples": [
+					{
+						"id": "a1-hay-1",
+						"text": "Hay un bar en la plaza.",
+						"translation": "広場にバルがあります。",
+						"focus": "Hay",
+						"distractors": [
+							"Está",
+							"Ha",
+							"Están"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-2",
+						"text": "El bar está en la plaza.",
+						"translation": "そのバルは広場にあります。",
+						"focus": "está",
+						"distractors": [
+							"hay",
+							"es",
+							"están"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-3",
+						"text": "Hay dos farmacias en la calle Mayor.",
+						"translation": "マヨール通りに薬局が2軒あります。",
+						"focus": "Hay",
+						"distractors": [
+							"Están",
+							"Hayan",
+							"Ha"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-4",
+						"text": "No hay leche.",
+						"translation": "牛乳がありません。",
+						"focus": "hay",
+						"distractors": [
+							"está",
+							"están",
+							"hayan"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-5",
+						"text": "¿Hay un cajero por aquí?",
+						"translation": "この辺にATMはありますか。",
+						"focus": "Hay",
+						"distractors": [
+							"Está",
+							"Es",
+							"Están"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-6",
+						"text": "El Museo del Prado está en el paseo del Prado.",
+						"translation": "プラド美術館はプラド通りにあります。",
+						"focus": "está",
+						"distractors": [
+							"hay",
+							"es",
+							"están"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-hay-7",
+						"text": "Hay muchos turistas en Madrid.",
+						"translation": "マドリードには観光客がたくさんいます。",
+						"focus": "Hay",
+						"distractors": [
+							"Es",
+							"Ha",
+							"Hayan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "ser か estar か：基本の対比",
+			"lesson": {
+				"id": "a1-ser-estar-basics",
+				"level": "a1",
+				"title": "ser か estar か：基本の対比",
+				"summary": "ser は人や物が何であるか（正体、出身、職業、性格、材料、時刻）を言います。estar はどこにあるか、今どんな状態かを言います：Carlos es guapo、でも hoy Carlos está muy guapo。",
+				"pattern": [
+					"ser：正体、出身、職業、特徴、材料、時刻：Es de Granada. Son las tres.",
+					"estar：場所と状態：Estamos en Toledo. Estoy enfadada.",
+					"es guapo（いつも）／está guapo hoy（今日は素敵に見える）"
+				],
+				"body": [
+					"スペイン語には「～である」を表す動詞が2つあり、日本語の「です」はその両方にあたるので、訳して考えても選べません。ser は人や物が何であるかを表します。正体（Soy Ana）、出身（Lucía es de Granada）、職業（Marta y yo somos profesoras）、その人や物を特徴づける性質（Carlos es alto、La casa es grande）、材料（La mesa es de madera そのテーブルは木製です）、そして時刻（Son las tres 3時です）です。",
+					"estar は、物がどこにあるかと、今どんな状態にあるかを表します。場所（Marta y yo estamos en Toledo マルタと私はトレドにいます）、そして変わりうる状態や気持ち（Hoy estoy enfadada con Luis 今日はルイスに腹を立てています、El café está frío コーヒーが冷めています）です。「疲れています」「マドリードにいます」を「です」から考えて soy cansado や es en Madrid と言う誤りがよく見られます。疲れは状態、マドリードは場所なので、どちらも estar です。",
+					"形容詞によってはどちらの動詞も使え、動詞によって意味が変わります。Carlos es guapo は「カルロスはハンサムだ」という意味で、彼を描写しています。¡Hoy estás muy guapa! は「今日はとても素敵だね」で、今の見た目についての言葉です。同じように La película es aburrida（その映画は退屈だ）は映画を描写し、Estoy aburrido（私は退屈している）は自分の気持ちを表します。迷ったら、「これがどんなものかを言っているのか、今どうなっているかを言っているのか」と自問してみましょう。ser と estar で意味がまったく変わる形容詞もあり、それは A2 で学びます。"
+				],
+				"examples": [
+					{
+						"id": "a1-ser-estar-basics-1",
+						"text": "¡Hoy estás muy guapa!",
+						"translation": "今日はとても素敵だね！",
+						"focus": "estás",
+						"distractors": [
+							"eres",
+							"estáis"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-2",
+						"text": "Lucía es de Granada.",
+						"translation": "ルシアはグラナダ出身です。",
+						"focus": "es",
+						"distractors": [
+							"está",
+							"hay"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-3",
+						"text": "Hoy estoy enfadada con Luis.",
+						"translation": "今日はルイスに腹を立てています。",
+						"focus": "estoy",
+						"distractors": [
+							"soy",
+							"es"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-4",
+						"text": "¡Uf! El café está frío.",
+						"translation": "うわっ、コーヒーが冷めてる。",
+						"focus": "está",
+						"distractors": [
+							"es",
+							"hay"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-5",
+						"text": "La mesa es de madera.",
+						"translation": "そのテーブルは木製です。",
+						"focus": "es de madera",
+						"distractors": [
+							"está de madera",
+							"hay de madera"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-6",
+						"text": "Son las tres.",
+						"translation": "3時です。",
+						"focus": "Son",
+						"distractors": [
+							"Están",
+							"Hay",
+							"Es"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-7",
+						"text": "Marta y yo somos profesoras.",
+						"translation": "マルタと私は教師です。",
+						"focus": "somos",
+						"distractors": [
+							"estamos",
+							"son",
+							"sois"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ser-estar-basics-8",
+						"text": "Marta y yo estamos en Toledo.",
+						"translation": "マルタと私はトレドにいます。",
+						"focus": "estamos",
+						"distractors": [
+							"somos",
+							"son",
+							"están"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "指示詞：este, ese, aquel",
+			"lesson": {
+				"id": "a1-demonstratives",
+				"level": "a1",
+				"title": "「この・その・あの」：este, ese, aquel と esto, eso, aquello",
+				"summary": "スペイン語の指示詞は3つです：este（この、話し手の近く）、ese（その、聞き手の近く、またはそれほど遠くない）、aquel（あの、遠く）。どれも名詞に一致します。何かわからない物には esto, eso, aquello を使います：¿Qué es esto?",
+				"pattern": [
+					"este, esta, estos, estas（aquí：話し手の近く）",
+					"ese, esa, esos, esas（ahí：聞き手の近く）／aquel, aquella, aquellos, aquellas（allí：遠く）",
+					"わからない物や考えには esto, eso, aquello：¿Qué es esto?"
+				],
+				"body": [
+					"スペイン語の指示詞は3つで、日本語の「こ・そ・あ」とよく対応しています。este（この）は話し手の近くにあるもので、aquí（ここ）と結びつきます：Este libro es muy bueno（この本はとてもいいです）。ese（その）は話し相手の近くにあるもの、またはそれほど遠くないもので、ahí（そこ）と結びつきます：Esas gafas son de Ana（そのめがねはアナのです）。aquel（あの）は2人のどちらからも遠いもので、allí（あそこ）と結びつきます：Aquella casa de allí es de mis abuelos（あそこのあの家は祖父母の家です）。どれも名詞に一致します：este、esta、estos、estas／ese、esa、esos、esas／aquel、aquella、aquellos、aquellas。男性形の este と ese は -e で終わり、男性複数形は estos と esos になる点に注意しましょう。",
+					"スペインのふだんの話し言葉では ese がとてもよく使われ、aquel を使える場面でも ese を使う人が多くいます。ese はすでに話に出た時を指すのにも使います：Ese día no trabajo（その日は仕事がありません）。日本語の「その日」と同じ使い方です。aquel を使う機会はそれほど多くありませんが、はっきり遠くにあるものには使いましょう：aquellas montañas（あの山々）。",
+					"何かわからないものや、状況や考えを指すときは、一致させる名詞がないので、中性形の esto、eso、aquello を使います。これらは変化しません：¿Qué es esto?（これは何？）、¿Qué es aquello de allí?（あそこのあれは何？）、Eso es（そのとおり）。este は男性名詞を念頭に置いた形なので、名前のわからない物を指して ¿Qué es este? と言うのは誤りで、esto を使います。指示詞は単独で使うとき以前はアクセント記号を付けていました（éste）が、RAE（スペイン王立アカデミー）に従った現在の正書法では付けません：Este es mi hermano（こちらは私の兄です）。"
+				],
+				"examples": [
+					{
+						"id": "a1-demonstratives-1",
+						"text": "¿Qué es esto?",
+						"translation": "これは何？",
+						"focus": "esto",
+						"distractors": [
+							"estos",
+							"estas",
+							"ésto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-2",
+						"text": "Este libro es muy bueno.",
+						"translation": "この本はとてもいいです。",
+						"focus": "Este",
+						"distractors": [
+							"Esto",
+							"Esta",
+							"Estos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-3",
+						"text": "Esas gafas son de Ana.",
+						"translation": "そのめがねはアナのです。",
+						"focus": "Esas",
+						"distractors": [
+							"Esos",
+							"Esa",
+							"Eso"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-4",
+						"text": "Aquella casa de allí es de mis abuelos.",
+						"translation": "あそこのあの家は祖父母の家です。",
+						"focus": "Aquella",
+						"distractors": [
+							"Aquel",
+							"Aquello",
+							"Aquellas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-5",
+						"text": "Ese día no trabajo.",
+						"translation": "その日は仕事がありません。",
+						"focus": "Ese",
+						"distractors": [
+							"Esa",
+							"Eso",
+							"Esos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-6",
+						"text": "¿Qué es aquello de allí?",
+						"translation": "あそこのあれは何？",
+						"focus": "aquello",
+						"distractors": [
+							"aquellos",
+							"aquellas",
+							"aquéllo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-demonstratives-7",
+						"text": "Estos zapatos son nuevos.",
+						"translation": "この靴は新しいです。",
+						"focus": "Estos",
+						"distractors": [
+							"Estas",
+							"Este",
+							"Estes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "所有詞：mi, tu, su, vuestro",
+			"lesson": {
+				"id": "a1-possessives",
+				"level": "a1",
+				"title": "所有詞：mi, tu, su, nuestro, vuestro",
+				"summary": "所有詞は持ち主ではなく、所有されている物に一致します：mis amigos, nuestras casas, vuestro piso。su は「彼の、彼女の、それの、彼らの、あなた（usted, ustedes）の」のどれにもなるので、はっきりしないときは de + 人を加えます。",
+				"pattern": [
+					"mi / mis, tu / tus, su / sus（数だけ一致）",
+					"nuestro, nuestra, nuestros, nuestras／vuestro, vuestra, vuestros, vuestras",
+					"su casa = la casa de él, de ella, de usted, de ellos, de ustedes"
+				],
+				"body": [
+					"所有詞は名詞の前に置きます：mi（私の）、tu（君の）、su（彼の、彼女の、それの、usted の）、nuestro（私たちの）、vuestro（君たちの）、そしてもう一度 su（彼らの、ustedes の）。mi、tu、su は複数の名詞の前で -s を付けるだけです：mi amigo、mis amigos、tu llave、tus llaves（君の鍵）。nuestro と vuestro には4つの形があります：nuestro piso、nuestra casa、nuestros amigos、nuestras casas。所有詞の tu にはアクセント記号がありません。アクセント記号の付いた tú は代名詞の「君」です。",
+					"所有詞は持ち主ではなく、所有されている物に一致します。日本語の「の」は何にでも同じ形で付くので、形を変えること自体に慣れが必要です。Ana vive con sus padres（アナは両親と暮らしています）では、padres が複数なので sus が複数になっていて、アナとは関係ありません。Nuestra casa（私たちの家）は、私たちが全員男性でも、casa が女性名詞なので女性形です。",
+					"su はこのように多くの意味になるので、文脈だけでは足りないときは de + 人を加えます。Es su coche は彼の車、彼女の車、彼らの車、あなたの車のどれにもなりうるので、el coche de él、el coche de ella、el coche de usted と言うことができます。usted に対しては su が「あなたの」を表す普通の語です：¿Este es su coche, señor Martín?（マルティンさん、これはあなたの車ですか）。友人たちに対しては、vosotros と対になる vuestro を使います：Chicos, ¿dónde están vuestras mochilas?（みんな、リュックはどこ？）、¿Vuestro piso es grande? 中南米では vosotros を使わないので、ここでも su、sus を使いますが、スペインでは vuestro が普通の形です。mío や el mío という形は A2 で学びます。"
+				],
+				"examples": [
+					{
+						"id": "a1-possessives-1",
+						"text": "Nuestra casa es pequeña.",
+						"translation": "私たちの家は小さいです。",
+						"focus": "Nuestra",
+						"distractors": [
+							"Nuestro",
+							"Nuestras",
+							"Nuestros"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-2",
+						"text": "¿Vuestro piso es grande?",
+						"translation": "君たちのマンションは広い？",
+						"focus": "Vuestro",
+						"distractors": [
+							"Vuestra",
+							"Vuestros",
+							"Vosotros"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-3",
+						"text": "Mis amigos son de Bilbao.",
+						"translation": "私の友達はビルバオ出身です。",
+						"focus": "Mis",
+						"distractors": [
+							"Mi",
+							"Míos",
+							"Mías"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-4",
+						"text": "Ana vive con sus padres.",
+						"translation": "アナは両親と暮らしています。",
+						"focus": "sus",
+						"distractors": [
+							"su",
+							"suyos",
+							"ses"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-5",
+						"text": "¿Este es su coche, señor Martín?",
+						"translation": "マルティンさん、これはあなたの車ですか。",
+						"focus": "su",
+						"distractors": [
+							"sus",
+							"suyo",
+							"vuestro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-6",
+						"text": "Tus llaves están en la mesa.",
+						"translation": "君の鍵はテーブルの上にあるよ。",
+						"focus": "Tus",
+						"distractors": [
+							"Tu",
+							"Tús",
+							"Tuyas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-possessives-7",
+						"text": "Chicos, ¿dónde están vuestras mochilas?",
+						"translation": "みんな、リュックはどこ？",
+						"focus": "vuestras",
+						"distractors": [
+							"vuestros",
+							"vuestra",
+							"vosotras"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "muy か mucho か",
+			"lesson": {
+				"id": "a1-muy-mucho",
+				"level": "a1",
+				"title": "muy か mucho か：「とても」と「たくさん」",
+				"summary": "muy（とても）は形容詞や副詞の前に置きます：muy grande, muy bien。mucho は動詞の後に置き（trabaja mucho）、名詞の前では名詞に一致します（mucha gente, muchos amigos）。muy mucho とは決して言いません。",
+				"pattern": [
+					"muy + 形容詞・副詞：muy grande, muy bien, muy cerca",
+					"動詞 + mucho：Trabaja mucho.／mucho, mucha, muchos, muchas + 名詞：mucha gente",
+					"poco と bastante も同様：poca leche, pocos amigos, bastante grande"
+				],
+				"body": [
+					"muy は「とても」の意味で、形容詞や副詞の前にだけ置きます：Madrid es muy grande（マドリードはとても大きい）、Estoy muy bien（とても元気です）、Vivimos muy cerca del centro（私たちは中心部のすぐ近くに住んでいます）。形は決して変わりません。",
+					"mucho には2つの役割があります。動詞の後では「たくさん、よく」の意味で、形は変わりません：Mi padre trabaja mucho（父はよく働きます）、Lees mucho（君はよく本を読むね）。名詞の前では「多くの、たくさんの」の意味で、名詞に一致します：mucho dinero（たくさんのお金）、mucha gente（たくさんの人。gente は女性単数名詞です）、muchos amigos（たくさんの友達）、muchas casas。日本語でも「とても大きい」の「とても」と「たくさん働く」の「たくさん」は別の語なので、muy と mucho の区別はその感覚で考えるとわかりやすいでしょう。mucho は答えとして単独でも使えます：—¿Estás cansado? —Sí, mucho（「疲れてる？」「うん、すごく。」）。muy は単独では使えず、sí, muy は誤りです。",
+					"日本語の「とてもお腹がすいた」「とても忙しい」から考えて muy hambre や muy trabajo と言ってしまう誤りがあります。tengo hambre の hambre は名詞なので、mucha が必要です：Tengo mucha hambre（すごくお腹がすいています）、Tengo mucho trabajo（仕事がたくさんあります）。「とてもたくさん」と言いたくても muy mucho とは言わず、単に mucho です：Trabaja mucho。poco（少し、あまり～ない、少ない）は mucho とまったく同じように使います：Como poco（私はあまり食べません）、poca leche、pocos amigos。bastante（かなり、十分）は形容詞の前では muy と同じように使い（La casa es bastante grande その家はかなり大きい）、名詞の前では数だけ一致します：bastantes bares。語尾 -ísimo（grandísimo）は後で学びます。"
+				],
+				"examples": [
+					{
+						"id": "a1-muy-mucho-1",
+						"text": "Madrid es muy grande.",
+						"translation": "マドリードはとても大きいです。",
+						"focus": "muy",
+						"distractors": [
+							"mucho",
+							"mucha",
+							"muchos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-2",
+						"text": "Mi padre trabaja mucho.",
+						"translation": "父はよく働きます。",
+						"focus": "mucho",
+						"distractors": [
+							"muy",
+							"mucha",
+							"muchos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-3",
+						"text": "Hay mucha gente en la plaza.",
+						"translation": "広場にはたくさんの人がいます。",
+						"focus": "mucha",
+						"distractors": [
+							"mucho",
+							"muy",
+							"muchas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-4",
+						"text": "Tengo muchos amigos en Sevilla.",
+						"translation": "セビーリャには友達がたくさんいます。",
+						"focus": "muchos",
+						"distractors": [
+							"muy",
+							"mucho",
+							"muchas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-5",
+						"text": "Tengo mucho trabajo.",
+						"translation": "仕事がたくさんあります。",
+						"focus": "mucho",
+						"distractors": [
+							"muy",
+							"mucha"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-6",
+						"text": "—¿Estás cansado? —Sí, mucho.",
+						"translation": "「疲れてる？」「うん、すごく。」",
+						"focus": "mucho",
+						"distractors": [
+							"muy",
+							"mucha"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-7",
+						"text": "La casa es bastante grande.",
+						"translation": "その家はかなり大きいです。",
+						"focus": "bastante",
+						"distractors": [
+							"bastantes",
+							"mucho",
+							"mucha"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-muy-mucho-8",
+						"text": "Vivimos muy cerca del centro.",
+						"translation": "私たちは中心部のすぐ近くに住んでいます。",
+						"focus": "muy",
+						"distractors": [
+							"mucho",
+							"mucha"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "時刻の言い方",
+			"lesson": {
+				"id": "a1-telling-time",
+				"level": "a1",
+				"title": "時刻の言い方：¿Qué hora es? Son las dos y media",
+				"summary": "¿Qué hora es? Es la una; son las dos, las tres... に y cuarto, y media, menos cuarto や分を加えます。¿A qué hora...? A las ocho. スペインでは la tarde はおよそ午後2時から夜9時ごろまでです。",
+				"pattern": [
+					"¿Qué hora es? Es la una. Son las dos. Son las tres y cuarto / y media / menos cuarto.",
+					"¿A qué hora...? A la una, a las ocho, a las 17:30",
+					"de la mañana, de la tarde（夜9時ごろまで）, de la noche"
+				],
+				"body": [
+					"時刻を尋ねるときは ¿Qué hora es?（何時？）と言います。答えには ser と冠詞 la または las を使います。hora（時間）が女性名詞で、それが省略されているからです。1時は単数なので es と la を使って Es la una（1時です）、それ以外の時刻はすべて son las です：Son las dos、son las diez。冠詞は省略できません。日本語の「2時です」には冠詞がないので son dos と言ってしまいがちですが、誤りです。過ぎた分は y（そして）で加えます：Son las dos y cinco、y cuarto（15分）、y veinte、y media（半）。前の分は menos（引く）で引きます：Son las ocho menos cuarto（8時15分前です）、Son las ocho menos diez。",
+					"「半」に注目しましょう。Son las dos y media は2時半、2:30です。日本語の「2時半」と同じように、すでに過ぎた時刻から数えるので、この点は日本語の感覚に頼れます。また menos cuarto は日本語の「8時15分前」と同じ考え方です。何かが何時に起こるかを尋ねるには ¿A qué hora...?（何時に…？）を使い、a la または a las で答えます：El autobús llega a las ocho（バスは8時に着きます）、a la una。時刻表、店、ラジオでは24時間制を使います：El autobús llega a las 17:30 は a las diecisiete treinta と読みます。",
+					"話し言葉では de la mañana（午前の、朝の）、de la tarde（午後の、夕方の）、de la noche（夜の）を添えます。スペインでは1日の区切り方が独特です。la mañana は昼食の時間、2時ごろまで続きます。mediodía は昼食時で2時ごろ、la tarde は夜9時ごろまで続くので、las ocho de la tarde は夜8時です。la noche はその後に始まります。時刻の後では de la tarde と言い、時刻なしで言うときは por を使います：Trabajo por la mañana（午前中に働きます）、Por la tarde estudio（中南米では、ここで en la tarde と言うのも耳にします）。スペイン人は食事の時間が遅く、En España comemos a las dos（スペインでは2時に昼ごはんを食べます）、夕食はよく9時か10時です。¿A qué hora cenáis?（君たち、晩ごはんは何時？）は友人同士でごく普通の質問です。"
+				],
+				"examples": [
+					{
+						"id": "a1-telling-time-1",
+						"text": "—¿Qué hora es? —Es la una.",
+						"translation": "「何時？」「1時だよ。」",
+						"focus": "Es la una",
+						"distractors": [
+							"Son la una",
+							"Es una",
+							"Son las una"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-2",
+						"text": "Son las dos y cuarto.",
+						"translation": "2時15分です。",
+						"focus": "Son las",
+						"distractors": [
+							"Es las",
+							"Son",
+							"Están las"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-3",
+						"text": "Son las dos y media.",
+						"translation": "2時半です。",
+						"focus": "las dos y media",
+						"distractors": [
+							"las media tres",
+							"las dos media",
+							"la media dos"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-4",
+						"text": "Son las ocho menos cuarto.",
+						"translation": "8時15分前です。",
+						"focus": "menos cuarto",
+						"distractors": [
+							"menos de cuarto",
+							"cuarto menos",
+							"antes cuarto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-5",
+						"text": "El autobús llega a las 17:30.",
+						"translation": "バスは17時30分に着きます。",
+						"focus": "a las",
+						"distractors": [
+							"en las",
+							"a la",
+							"las"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-6",
+						"text": "En España comemos a las dos.",
+						"translation": "スペインでは2時に昼ごはんを食べます。",
+						"focus": "a las dos",
+						"distractors": [
+							"en las dos",
+							"a dos",
+							"las dos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-7",
+						"text": "Lucía trabaja hasta las ocho de la tarde.",
+						"translation": "ルシアは夜8時まで働きます。",
+						"focus": "de la tarde",
+						"distractors": [
+							"de las tarde",
+							"en la tarde",
+							"a la tarde"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-telling-time-8",
+						"text": "¿A qué hora cenáis?",
+						"translation": "君たち、晩ごはんは何時？",
+						"focus": "A qué hora",
+						"distractors": [
+							"Qué hora",
+							"En qué hora",
+							"A cuál hora"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

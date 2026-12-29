@@ -1,0 +1,2725 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "主語人称代名詞：je, tu, il, elle, on, nous, vous, ils, elles／tu と vous",
+			"lesson": {
+				"id": "a1-subject-pronouns",
+				"level": "a1",
+				"title": "主語人称代名詞：je, tu, il, elle, on, nous, vous, ils, elles／tu と vous",
+				"summary": "フランス語では主語を必ず言います。je parle と言い、parle だけでは文になりません。相手が一人なら tu（親しい相手）か vous（改まった相手）、複数なら必ず vous です。on は「人は一般に」、話し言葉では「私たち」の意味です。ils は男性や男女混合のグループ、elles は全員が女性のグループにだけ使います。",
+				"pattern": [
+					"je (j'), tu, il / elle / on, nous, vous, ils / elles",
+					"相手が一人：tu（親しい）または vous（改まった）／複数：vous",
+					"Je suis anglais.（代名詞は決して省略しない）"
+				],
+				"body": [
+					"主語人称代名詞は je（私）、tu（君）、il（彼）、elle（彼女）、on（人は、人々、私たち）、nous（私たち）、vous（あなた、あなたたち）、ils と elles（彼ら、彼女ら）です。je は母音または無音の h の前で j' になります：j'aime, j'habite。日本語では「パリに住んでいます」のように主語を言わないのが普通ですが、フランス語では主語代名詞を省略しません。多くの動詞の形が同じ発音だからです。je parle, tu parles, il parle, ils parlent はどれも /paʁl/ で、誰が話しているかを示すのは代名詞だけです。il と elle は物も指し、その名詞の性で選びます：le livre → il est sur la table、la voiture → elle est rouge。「それ」にあたる別の語はありません。",
+					"ils は男性、男女混合のグループ（女性十人の中に男性が一人いるだけでも ils）、男性名詞の物に使います。elles は全員が女性のグループと女性名詞の物だけに使います：Marie et Sophie? Elles sont au travail. 速い会話では、子音の前の il と ils はしばしば /i/ のように聞こえます（il vient /i vjɛ̃/）が、書くときは省略せずに書きます。",
+					"相手が一人のときは、tu と vous のどちらかを選びます。tu は家族、友人、子ども、動物、若者同士、そして多くの同僚に使います。vous は知らない大人、店員、役所の人、医者、年上の隣人、大学の先生などに使います。相手が複数なら、改まった場面でもそうでなくても vous が正しい形です：Vous venez, les enfants? vous は一人に対して使っても動詞は複数の形ですが（vous êtes）、形容詞は実際の相手に一致させます：Vous êtes prêt, monsieur? Vous êtes prête, madame? tu で話すことを tutoyer、vous で話すことを vouvoyer と言い、切り替えは普通、年上の人や上司のほうから持ちかけます：On se tutoie? 日本語の丁寧語とくだけた話し方の使い分けに似ていますが、日本語のように名前や肩書きで呼んで代名詞を避けることはできず、相手に向けた文ではほぼ必ず tu か vous のどちらかを選ぶことになります。",
+					"on は動詞の il の形をとります。一般論では「人は」「人々は」の意味です：En France, on dîne tard. 日常会話では、ほとんどの場面で nous の代わりに使われます：On va au cinéma ce soir?（今夜、映画に行く？）動詞は単数のままで、on est と言い、on sommes とは決して言いません。書き言葉や改まった話し方では、今も nous が標準です。代名詞を単独で使うときや強調するときは moi, toi, lui を使います：Qui parle allemand? Moi! 「私です」は C'est moi で、C'est je とは言いません（強勢形の人称代名詞の課を参照）。"
+				],
+				"examples": [
+					{
+						"id": "a1-subject-pronouns-1",
+						"text": "Je suis anglais, mais j'habite à Lyon.",
+						"translation": "私はイギリス人ですが、リヨンに住んでいます。",
+						"focus": "Je",
+						"distractors": [
+							"Moi",
+							"Me",
+							"J'"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-2",
+						"text": "Vous êtes française, madame ?",
+						"translation": "マダム、フランスの方ですか？",
+						"focus": "Vous",
+						"distractors": [
+							"Tu",
+							"On",
+							"Elles"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-3",
+						"text": "Salut, Léa ! Tu viens avec nous ?",
+						"translation": "やあ、レア！一緒に来る？",
+						"focus": "Tu",
+						"distractors": [
+							"Vous",
+							"Te",
+							"Toi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-4",
+						"text": "Paul est mon frère. Il habite à Paris.",
+						"translation": "ポールは私の兄です。彼はパリに住んでいます。",
+						"focus": "Il",
+						"distractors": [
+							"Elle",
+							"Le",
+							"Ils"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-5",
+						"text": "Où est la voiture ? Elle est devant la maison.",
+						"translation": "車はどこですか？家の前にあります。",
+						"focus": "Elle",
+						"distractors": [
+							"Il",
+							"La",
+							"Elles"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-6",
+						"text": "Ce soir, on va au cinéma.",
+						"translation": "今夜、私たちは映画に行きます。",
+						"focus": "on",
+						"distractors": [
+							"nous",
+							"vous",
+							"ils"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-7",
+						"text": "Marie et Sophie ? Elles sont au travail.",
+						"translation": "マリーとソフィー？彼女たちは仕事中です。",
+						"focus": "Elles",
+						"distractors": [
+							"Ils",
+							"Elle",
+							"Les"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-subject-pronouns-8",
+						"text": "Pierre et Julie sont mariés. Ils habitent à Nantes.",
+						"translation": "ピエールとジュリーは結婚しています。二人はナントに住んでいます。",
+						"focus": "Ils",
+						"distractors": [
+							"Elles",
+							"Il",
+							"Les"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"je",
+					"tu",
+					"il",
+					"elle",
+					"on",
+					"nous",
+					"vous",
+					"ils",
+					"elles"
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Être：誰か、どこにいるか",
+			"lesson": {
+				"id": "a1-etre",
+				"level": "a1",
+				"title": "Être：誰か、どこにいるか、どんな様子か",
+				"summary": "être（〜である、〜にいる）は不規則動詞です：je suis, tu es, il est, nous sommes, vous êtes, ils sont。国籍、職業、場所、性質を表します。être のあとの職業には冠詞をつけません：je suis professeur。人や物を指し示すときは c'est を使います：c'est mon frère。",
+				"pattern": [
+					"je suis, tu es, il / elle / on est, nous sommes, vous êtes, ils / elles sont",
+					"Je suis médecin. Elle est italienne. Nous sommes à Paris.",
+					"c'est + 名前、または冠詞つきの名詞：C'est Marc. C'est un ami."
+				],
+				"body": [
+					"être はフランス語でいちばん不規則な動詞で、しかも最初から全部の形が必要です：je suis, tu es, il est, nous sommes, vous êtes, ils sont。tu es と il est は同じ発音 /ɛ/ です。vous êtes はリエゾンして /vuz‿ɛt/ と言います。ils sont /il sɔ̃/（彼らは〜である）と ils ont /ilz‿ɔ̃/（彼らは持っている、avoir から）の違いをよく聞き分けましょう。区別の手がかりは s の音か z の音かだけです。c'est は ce + est で、/sɛ/ と発音します。",
+					"être は国籍や出身（Je suis anglaise. Il est de Lyon.）、職業（Elle est avocate.）、人や物のある場所（Nous sommes à la gare. Où est la poste?）、人や物の性質（Le café est chaud. Ils sont fatigués.）を表します。日本語の「〜です」と「〜にいる・ある」の両方にあたると考えてよいでしょう。形容詞は主語に一致します：il est content, elle est contente。être のあとの職業、国籍、宗教には冠詞をつけません：Mon frère est médecin であり、est un médecin ではありません。日本語には冠詞がないので、ここは日本語の感覚のままで大丈夫ですが、次に見る c'est では冠詞が必要になります。",
+					"人を紹介したり物を指し示したりするときは、c'est に名前か冠詞つきの名詞を続けます：C'est Paul. C'est un bon médecin. C'est ma voiture. il est と elle est は、冠詞のない形容詞か冠詞のない職業名と組み合わせます：Il est médecin, il est sympa. つまり「彼は医者です」は il est médecin ですが、「彼はいい医者です」は c'est un bon médecin になります。c'est + 男性形の形容詞は、状況についての感想も表します：C'est beau! C'est cher. 複数のときは、きちんとしたフランス語では ce sont を使います（ce sont mes parents）が、話し言葉では c'est のままのこともよくあります。",
+					"日本語で「〜です」や形容詞で言うことの中には、フランス語では être 以外の動詞を使うものがあります。年齢、空腹、のどの渇き、暑さや寒さの感覚は avoir を使います：j'ai vingt ans, j'ai faim, j'ai froid。「20歳です」につられて je suis vingt ans と言わないように注意しましょう。天気は faire を使います：il fait beau, il fait froid。"
+				],
+				"examples": [
+					{
+						"id": "a1-etre-1",
+						"text": "Nous sommes à la gare.",
+						"translation": "私たちは駅にいます。",
+						"focus": "sommes",
+						"distractors": [
+							"sont",
+							"êtes",
+							"avons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-2",
+						"text": "Vous êtes français ?",
+						"translation": "フランスの方ですか？",
+						"focus": "êtes",
+						"distractors": [
+							"est",
+							"sommes",
+							"sont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-3",
+						"text": "Mes parents sont à Marseille.",
+						"translation": "両親はマルセイユにいます。",
+						"focus": "sont",
+						"distractors": [
+							"ont",
+							"est",
+							"sommes"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-4",
+						"text": "Tu es de Bordeaux ?",
+						"translation": "ボルドー出身なの？",
+						"focus": "es",
+						"distractors": [
+							"est",
+							"suis",
+							"as"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-5",
+						"text": "Mon frère est médecin.",
+						"translation": "兄は医者です。",
+						"focus": "est",
+						"distractors": [
+							"es",
+							"a",
+							"sont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-6",
+						"text": "C'est mon ami Paul.",
+						"translation": "こちらは友だちのポールです。",
+						"focus": "C'est",
+						"distractors": [
+							"Il est",
+							"Elle est",
+							"Ce sont"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-7",
+						"text": "La soupe est trop chaude.",
+						"translation": "スープが熱すぎます。",
+						"focus": "est",
+						"distractors": [
+							"a",
+							"es",
+							"sont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-etre-8",
+						"text": "On est en retard !",
+						"translation": "遅刻だ！",
+						"focus": "est",
+						"distractors": [
+							"sommes",
+							"sont",
+							"es"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"être"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "名詞の性：男性と女性、語尾の手がかり",
+			"lesson": {
+				"id": "a1-gender-nouns",
+				"level": "a1",
+				"title": "名詞の性：男性か女性か、そして手がかりになる語尾",
+				"summary": "フランス語の名詞は、物を表すものも含めてすべて男性か女性です：le livre, la table。中性はありません。名詞は un か une をつけて覚えましょう。語尾がよい手がかりになります：-age, -ment, -eau はたいてい男性、-tion, -sion, -té, -ure, -ette はたいてい女性です。",
+				"pattern": [
+					"男性：le / un livre／女性：la / une table（名詞は un か une とセットで覚える）",
+					"男性が多い：-age, -ment, -eau, -isme／女性が多い：-tion, -sion, -té, -ure, -ette, -ie",
+					"人：un ami, une amie; un vendeur, une vendeuse; un acteur, une actrice"
+				],
+				"body": [
+					"フランス語には男性と女性の二つの性があり、中性はありません。人、動物、物、考えのどれを表す名詞も、必ずどちらかの性に属します。性は物そのものではなく単語に属しています：la table, le bureau。la personne は男性を指していても女性名詞です。性によって冠詞（le, la, un, une）、形容詞の形、名詞を受ける代名詞（il, elle）が決まります。日本語には文法上の性がないので最初は負担に感じるかもしれませんが、名詞は必ず性と一緒に覚えるのが近道です。その際は le や la ではなく un や une をつけて覚えましょう。l' は性を隠してしまうからです：l'école は女性、l'hôtel は男性です。意味から性を推測してはいけません：la table, la voiture, le soleil, la lune は冠詞と一緒に覚えるしかありません。",
+					"語尾が手がかりになります。たいてい男性：-age（le fromage, le voyage）、-ment（le moment, l'appartement）、-eau（le bureau, le gâteau）、-isme（le tourisme）、-ier（le cahier）。たいてい女性：-tion と -sion（la question, la télévision）、-té（la santé, la liberté）、-ure（la voiture, la culture）、-ette（la baguette）、-ance と -ence（la chance, la France）、-ie（la boulangerie）。どの規則にもよく使う例外がいくつかあるので、覚えておきましょう：la plage, la page, l'image（女性）、l'eau, la peau（女性）、l'été, le côté（男性）、le silence。語末の -e だけでは何もわかりません：le livre, le musée, le lycée は男性です。",
+					"性が決まっているグループもあります。曜日、月、季節、言語は男性です：le lundi, le printemps, le français。-e で終わる国名の多くは女性（la France, la Chine）、それ以外は男性（le Japon, le Canada）ですが、le Mexique のような例外もあります。",
+					"人や多くの動物では、女性形は男性形に -e をつけた形であることがよくあります：un ami, une amie（発音は同じ）、un étudiant, une étudiante（t が聞こえる）。ほかの型：-eur → -euse（un vendeur, une vendeuse）、-teur → -trice（un acteur, une actrice）、-ien → -ienne（un musicien, une musicienne）、-er → -ère（un boulanger, une boulangère）。冠詞だけが変わる名詞もあります：un ou une élève, un ou une journaliste, un ou une enfant。まったく別の単語になる組もあります：un homme, une femme; un garçon, une fille; le père, la mère。"
+				],
+				"examples": [
+					{
+						"id": "a1-gender-nouns-1",
+						"text": "J'ai une question.",
+						"translation": "質問があります。",
+						"focus": "une",
+						"distractors": [
+							"un",
+							"des"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-2",
+						"text": "Le fromage est sur la table.",
+						"translation": "チーズはテーブルの上にあります。",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-3",
+						"text": "La voiture de Marc est rouge.",
+						"translation": "マルクの車は赤いです。",
+						"focus": "La",
+						"distractors": [
+							"Le",
+							"Un"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-4",
+						"text": "Le musée est fermé le lundi.",
+						"translation": "美術館は月曜日が休館です。",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Une"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-5",
+						"text": "C'est une belle plage.",
+						"translation": "美しい浜辺です。",
+						"focus": "une",
+						"distractors": [
+							"un",
+							"des"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-6",
+						"text": "Ma sœur est vendeuse dans une boulangerie.",
+						"translation": "姉はパン屋で販売員をしています。",
+						"focus": "vendeuse",
+						"distractors": [
+							"vendeur",
+							"vendrice"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-7",
+						"text": "Julie est actrice.",
+						"translation": "ジュリーは女優です。",
+						"focus": "actrice",
+						"distractors": [
+							"acteur",
+							"acteuse"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gender-nouns-8",
+						"text": "La télévision est dans le salon.",
+						"translation": "テレビはリビングにあります。",
+						"focus": "La",
+						"distractors": [
+							"Le",
+							"Un"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"question",
+					"fromage",
+					"voiture",
+					"musée",
+					"plage",
+					"vendeur",
+					"acteur",
+					"télévision"
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "定冠詞：le, la, l', les",
+			"lesson": {
+				"id": "a1-definite-articles",
+				"level": "a1",
+				"title": "定冠詞：le, la, l', les",
+				"summary": "定冠詞は le（男性）、la（女性）、母音や無音の h の前では l'、複数はすべて les です。フランス語では定冠詞をとてもよく使います。物事を一般的に言うとき、好き嫌いを言うとき、言語名や国名にもつけます：j'aime le café, le français, la France。",
+				"pattern": [
+					"le livre, la table, l'ami, l'école, l'hôtel; les livres, les tables",
+					"les amis /lez‿ami/：母音の前ではリエゾン",
+					"一般的な意味：J'aime le chocolat. Les chats sont curieux."
+				],
+				"body": [
+					"定冠詞には単数形が三つ、複数形が一つあります。le は男性名詞（le livre）、la は女性名詞（la table）につき、どちらも母音または無音の h の前では l' になります：l'ami, l'amie, l'école, l'hôtel, l'heure。les はそのすべての複数形です：les livres, les tables, les écoles。h で始まる語の中には、エリジオンもリエゾンもしないものが少しあります。いわゆる有音の h です：le héros, le haricot, la honte, les héros /le eʁo/。辞書には印がついていて、このレベルではそれほど多くありません。",
+					"名詞の複数の -s は発音しないので、耳に聞こえる違いは冠詞だけということがよくあります：le livre /lə livʁ/, les livres /le livʁ/。le は短く軽い /ə/ で、les ははっきりした /e/ で発音しましょう。母音の前では les はリエゾンします：les‿enfants /lez‿ɑ̃fɑ̃/。à と de のあとでは、le と les は縮約して au, aux, du, des になります（縮約の課を参照）。",
+					"フランス語では、日本語なら何もつけないところで le, la, les を使います。物事を一般的に言うとき：Le sucre est mauvais pour la santé. Les Français aiment le pain. 好き嫌いを表す動詞のあと：J'aime le café, je déteste les épinards。j'aime café とは決して言いません。言語名や国名：Le français est beau. La Suisse est petite. 体の部分：Il a les yeux bleus（彼は青い目をしている）。肩書きとともに：le docteur Martin。曜日につくと「毎週〜」の意味になります：le lundi（毎週月曜日に）。日本語には冠詞がないので、冠詞を落としてしまう間違いが起きやすいところです。フランス語ではここに冠詞が必要です。",
+					"parler と言語名の組み合わせでは、ふつう冠詞を省きます：je parle français。一般的な意味の le と、部分冠詞の du（いくらかの）を混同しないようにしましょう：j'aime le pain（パン全般が好き）、一方 j'achète du pain（パンを買う）。"
+				],
+				"examples": [
+					{
+						"id": "a1-definite-articles-1",
+						"text": "L'école est à côté de la gare.",
+						"translation": "学校は駅の隣にあります。",
+						"focus": "L'école",
+						"distractors": [
+							"La école",
+							"Le école"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-2",
+						"text": "Les enfants sont dans le jardin.",
+						"translation": "子どもたちは庭にいます。",
+						"focus": "Les",
+						"distractors": [
+							"Le",
+							"La"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-3",
+						"text": "J'aime beaucoup le chocolat.",
+						"translation": "私はチョコレートが大好きです。",
+						"focus": "le",
+						"distractors": [
+							"du",
+							"de"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-4",
+						"text": "Le français n'est pas difficile.",
+						"translation": "フランス語は難しくありません。",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-5",
+						"text": "L'hôtel est près de la mer.",
+						"translation": "ホテルは海の近くにあります。",
+						"focus": "L'hôtel",
+						"distractors": [
+							"Le hôtel",
+							"La hôtel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-6",
+						"text": "Les Français mangent beaucoup de pain.",
+						"translation": "フランス人はパンをたくさん食べます。",
+						"focus": "Les",
+						"distractors": [
+							"Le",
+							"La"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-7",
+						"text": "Mon frère a les yeux bleus.",
+						"translation": "兄は青い目をしています。",
+						"focus": "les",
+						"distractors": [
+							"le",
+							"la"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-definite-articles-8",
+						"text": "La Suisse est un beau pays.",
+						"translation": "スイスは美しい国です。",
+						"focus": "La",
+						"distractors": [
+							"Le",
+							"Les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"le",
+					"la",
+					"les"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "不定冠詞：un, une, des",
+			"lesson": {
+				"id": "a1-indefinite-articles",
+				"level": "a1",
+				"title": "不定冠詞：un, une, des",
+				"summary": "un（男性）と une（女性）は「ある一つの」を表し、des はその複数形です。日本語なら何もつけない場合でも、フランス語では des を省けません：j'ai des amis à Lyon。否定のあとでは un, une, des は de になります：je n'ai pas de voiture。",
+				"pattern": [
+					"un livre, une table; des livres, des tables",
+					"un ami /œ̃n‿ami/, des amis /dez‿ami/",
+					"Il y a des pommes. Je n'ai pas de pommes."
+				],
+				"body": [
+					"un は男性名詞に、une は女性名詞につきます：un livre, une table, un hôtel, une école。un は数の「1」でもあります：un café et deux croissants。辞書では un は /œ̃/ ですが、フランスでは今では多くの人が /ɛ̃/ と発音します。une は /yn/ です。母音の前ではリエゾンします：un‿enfant /œ̃n‿ɑ̃fɑ̃/, des‿enfants /dez‿ɑ̃fɑ̃/。",
+					"des は un と une の複数形で、省略することはできません。日本語では「子どもがいます」と言えば済みますが、フランス語では J'ai des enfants と言い、des を落として j'ai enfants とは言えません。Il y a des pommes sur la table は「テーブルの上にりんごがある」という意味です。des は特定しない「いくつかの」を表し、les は「その」、または一般的な意味で「〜というもの」を表します：J'achète des pommes（りんごを買う）、一方 J'aime les pommes（りんごが好き）。",
+					"être のあとの職業や国籍には冠詞をつけません（Elle est avocate）が、形容詞がつくときや c'est のあとでは un や une が戻ってきます：C'est une avocate. C'est un très bon médecin. きちんとした書き言葉では、名詞の前に置かれた形容詞の前で des が de になります：de bons amis。話し言葉では des もよく使われます。",
+					"否定のあとでは、un, une, des は de（母音の前では d'）になります：J'ai une voiture → Je n'ai pas de voiture. Il y a des enfants → Il n'y a pas d'enfants. être のときは冠詞はそのまま残ります：C'est un problème → Ce n'est pas un problème（否定の課を参照）。"
+				],
+				"examples": [
+					{
+						"id": "a1-indefinite-articles-1",
+						"text": "Je voudrais un café, s'il vous plaît.",
+						"translation": "コーヒーを一杯お願いします。",
+						"focus": "un",
+						"distractors": [
+							"une",
+							"des"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-2",
+						"text": "Il y a une pharmacie dans la rue.",
+						"translation": "その通りには薬局があります。",
+						"focus": "une",
+						"distractors": [
+							"un",
+							"des"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-3",
+						"text": "J'ai des amis à Lyon.",
+						"translation": "リヨンに友だちがいます。",
+						"focus": "des",
+						"distractors": [
+							"de",
+							"un"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-4",
+						"text": "Elle a un frère et une sœur.",
+						"translation": "彼女には兄弟が一人、姉妹が一人います。",
+						"focus": "une",
+						"distractors": [
+							"un",
+							"des"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-5",
+						"text": "Nous achetons des pommes au marché.",
+						"translation": "私たちは市場でりんごを買います。",
+						"focus": "des",
+						"distractors": [
+							"une",
+							"de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-6",
+						"text": "Je n'ai pas de voiture.",
+						"translation": "私は車を持っていません。",
+						"focus": "de",
+						"distractors": [
+							"des",
+							"un"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-7",
+						"text": "C'est un hôtel très calme.",
+						"translation": "とても静かなホテルです。",
+						"focus": "un",
+						"distractors": [
+							"une",
+							"des"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-indefinite-articles-8",
+						"text": "Tu as un stylo ?",
+						"translation": "ペン持ってる？",
+						"focus": "un",
+						"distractors": [
+							"une",
+							"des"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"un",
+					"une",
+					"des"
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "名詞の複数形：-s, -x, -aux／耳で聞く複数",
+			"lesson": {
+				"id": "a1-plural-nouns",
+				"level": "a1",
+				"title": "名詞の複数形：-s, -x, -aux、そして冠詞で聞き取る複数",
+				"summary": "ほとんどの名詞は -s をつけます：un livre, des livres。-eau と -eu で終わる名詞は -x をつけ、-al で終わる名詞の多くは -aux になります。-s, -x, -z で終わる名詞は変わりません。語尾はふつう発音しないので、複数は冠詞で聞き取ります：le livre /lə livʁ/, les livres /le livʁ/。",
+				"pattern": [
+					"un livre, des livres; un gâteau, des gâteaux; un journal, des journaux",
+					"変化なし：un bus, des bus; un prix, des prix; un nez, des nez",
+					"冠詞で聞こえる：le chat /lə ʃa/, les chats /le ʃa/"
+				],
+				"body": [
+					"フランス語の名詞の大部分は、-s をつけて複数形を作ります：un livre, des livres; une table, des tables; un enfant, des enfants。この -s は発音しないので、livre と livres は同じ音です。話し言葉では、複数は冠詞（le や la /lə, la/ に対して les /le/、un や une に対して des）、リエゾン（les‿enfants /lez‿ɑ̃fɑ̃/）、ときには動詞で聞こえます。名詞の前の小さな語に耳を傾けましょう。日本語の「本」は一冊でも何冊でも同じ形ですが、フランス語では単数か複数かを必ず区別し、冠詞や形容詞、動詞もそれに合わせます。",
+					"-eau と -eu で終わる名詞は -x をつけます：un gâteau, des gâteaux; un oiseau, des oiseaux; un jeu, des jeux; un cheveu, des cheveux（ただし un pneu, des pneus）。-ou で終わる名詞の多くは -s をつけますが（des trous）、よく使う七つの名詞は -x をとります：bijou, caillou, chou, genou, hibou, joujou, pou。-al で終わる名詞の多くは -aux に変わり、こちらは発音も変わります：un journal /ʒuʁnal/, des journaux /ʒuʁno/; un animal, des animaux; un cheval, des chevaux。-als のままのものも少しあります：des festivals, des bals, des carnavals。-ail で終わる名詞の中にも -aux をとるものがあります：le travail, les travaux。",
+					"すでに -s, -x, -z で終わる名詞は変わりません：un bus, des bus; le fils, les fils; un prix, des prix; une voix, des voix; un nez, des nez。不規則な複数形も少しあります：un œil, des yeux /dez‿jø/; monsieur, messieurs; madame, mesdames。名字には -s をつけません：les Martin。",
+					"ふつう複数形で使う名詞もあります（un cheveu は髪の毛一本）：les cheveux（髪）、les vacances（休暇）、les gens（人々。それ自体が複数）。gens は複数の動詞をとります：les gens sont sympas。"
+				],
+				"examples": [
+					{
+						"id": "a1-plural-nouns-1",
+						"text": "J'ai deux enfants.",
+						"translation": "子どもが二人います。",
+						"focus": "enfants",
+						"distractors": [
+							"enfant",
+							"enfantes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-2",
+						"text": "Les gâteaux sont délicieux.",
+						"translation": "ケーキはどれもとてもおいしいです。",
+						"focus": "gâteaux",
+						"distractors": [
+							"gâteaus",
+							"gâteau"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-3",
+						"text": "Il lit deux journaux par jour.",
+						"translation": "彼は一日に新聞を二紙読みます。",
+						"focus": "journaux",
+						"distractors": [
+							"journals",
+							"journal"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-4",
+						"text": "Il y a beaucoup d'animaux à la ferme.",
+						"translation": "農場にはたくさんの動物がいます。",
+						"focus": "animaux",
+						"distractors": [
+							"animals",
+							"animal"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-5",
+						"text": "Elle a les yeux verts.",
+						"translation": "彼女は緑色の目をしています。",
+						"focus": "yeux",
+						"distractors": [
+							"œils",
+							"œil"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-6",
+						"text": "Il y a trois bus par heure.",
+						"translation": "バスは一時間に三本あります。",
+						"focus": "bus",
+						"distractors": [
+							"buss",
+							"buses"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-7",
+						"text": "Les festivals d'été commencent en juin.",
+						"translation": "夏のフェスティバルは六月に始まります。",
+						"focus": "festivals",
+						"distractors": [
+							"festivaux",
+							"festival"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-plural-nouns-8",
+						"text": "Mes cheveux sont longs.",
+						"translation": "私の髪は長いです。",
+						"focus": "cheveux",
+						"distractors": [
+							"cheveus",
+							"cheveu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"enfant",
+					"gâteau",
+					"journal",
+					"animal",
+					"œil",
+					"bus",
+					"festival",
+					"cheveu"
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "形容詞：性と数の一致",
+			"lesson": {
+				"id": "a1-adjective-agreement",
+				"level": "a1",
+				"title": "形容詞：性と数の一致（petit, petite, petits, petites）",
+				"summary": "フランス語の形容詞は名詞に一致します。女性形は -e、複数形は -s をつけます：un livre vert, une robe verte, des livres verts, des robes vertes。もともと -e で終わる形容詞には、さらに -e をつけません。もっと大きく変わるものもあります：heureux, heureuse; gentil, gentille; blanc, blanche。",
+				"pattern": [
+					"vert, verte, verts, vertes; jeune, jeune, jeunes, jeunes",
+					"-eux → -euse, -if → -ive, -el → -elle, -en → -enne, -on → -onne, -er → -ère",
+					"男女混合のグループは男性複数：Paul et Marie sont contents."
+				],
+				"body": [
+					"形容詞は、名詞のすぐそばにあっても être のあとにあっても、名詞の性と数に合わせます：un petit garçon, une petite fille; la maison est grande; elles sont fatiguées。基本は女性形が -e、複数形が -s、女性複数形が -es です。-s は発音しませんが、-e はしばしば聞こえる音を変えます。直前の子音が発音されるようになるからです：petit /pəti/, petite /pətit/; grand /ɡʁɑ̃/, grande /ɡʁɑ̃d/; français /fʁɑ̃sɛ/, française /fʁɑ̃sɛz/。母音や発音される子音のあとでは、音は変わりません：vrai, vraie; noir, noire。",
+					"もともと -e で終わる形容詞には、さらに -e をつけません：un jeune garçon, une jeune fille; un vélo rouge, une voiture rouge; facile, calme。-s や -x で終わる形容詞は、男性複数でも -s をつけません：un homme heureux, des hommes heureux; des vins français。女性形のほかの規則的な変化：-eux → -euse（heureux, heureuse）、-if → -ive（sportif, sportive）、-el → -elle（naturel, naturelle）、-il → -ille（gentil, gentille /ʒɑ̃tij/）、-en → -enne（italien, italienne）、-on → -onne（bon, bonne）、-er → -ère（cher, chère）。-al で終わる形容詞の多くは、男性複数で -aux になります：un problème national, des problèmes nationaux（女性複数は nationales）。",
+					"女性形が不規則で、覚えるしかないものもあります：blanc, blanche; long, longue; frais, fraîche; doux, douce; beau, belle; nouveau, nouvelle; vieux, vieille（形容詞の位置の課を参照）。名詞から来た色の語の中には、決して変化しないものがあります：des chaussures orange, des yeux marron。",
+					"男女混合のグループを形容するときは、男性が一人だけでも男性複数形を使います：Paul et Marie sont contents。一人の相手に vous を使うときは、形容詞は単数で、その人の性に合わせます：Vous êtes prête, madame? 日本語の形容詞は名詞の性や数によって形が変わらないので、特に être のあとでは一致を忘れがちです。注意しましょう。"
+				],
+				"examples": [
+					{
+						"id": "a1-adjective-agreement-1",
+						"text": "Ma sœur est petite et blonde.",
+						"translation": "姉は小柄で金髪です。",
+						"focus": "petite",
+						"distractors": [
+							"petit",
+							"petits"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-2",
+						"text": "Les chaussures sont vertes.",
+						"translation": "その靴は緑色です。",
+						"focus": "vertes",
+						"distractors": [
+							"verts",
+							"verte"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-3",
+						"text": "Elle est très heureuse aujourd'hui.",
+						"translation": "彼女は今日とても幸せです。",
+						"focus": "heureuse",
+						"distractors": [
+							"heureux",
+							"heureuxe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-4",
+						"text": "C'est une ville italienne.",
+						"translation": "イタリアの町です。",
+						"focus": "italienne",
+						"distractors": [
+							"italien",
+							"italiene"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-5",
+						"text": "Mes parents sont très gentils.",
+						"translation": "両親はとても親切です。",
+						"focus": "gentils",
+						"distractors": [
+							"gentil",
+							"gentilles"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-6",
+						"text": "Paul et Marie sont fatigués.",
+						"translation": "ポールとマリーは疲れています。",
+						"focus": "fatigués",
+						"distractors": [
+							"fatiguées",
+							"fatigué"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-7",
+						"text": "J'aime les chemises blanches.",
+						"translation": "私は白いシャツが好きです。",
+						"focus": "blanches",
+						"distractors": [
+							"blancs",
+							"blanche"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-agreement-8",
+						"text": "Ma fille est encore jeune.",
+						"translation": "娘はまだ若いです。",
+						"focus": "jeune",
+						"distractors": [
+							"jeunes",
+							"jeunee"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"petit",
+					"vert",
+					"heureux",
+					"italien",
+					"gentil",
+					"fatigué",
+					"blanc",
+					"jeune"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "形容詞の位置：名詞のあと、短い形容詞は前（beau, petit, grand, bon...）",
+			"lesson": {
+				"id": "a1-adjective-position",
+				"level": "a1",
+				"title": "形容詞の位置：名詞のあと、短い形容詞は前（beau, petit, grand, bon）",
+				"summary": "フランス語の形容詞の多くは名詞のあとに置きます：une voiture rouge, un film intéressant。短くよく使う少数の形容詞は前に置きます：beau, joli, bon, mauvais, grand, petit, gros, jeune, vieux, nouveau。母音の前では beau, nouveau, vieux は bel, nouvel, vieil になります：un bel appartement。",
+				"pattern": [
+					"名詞のあと：un livre intéressant, une robe noire, un restaurant italien",
+					"名詞の前：un petit chat, une belle maison, un bon repas, une jeune femme",
+					"beau / bel / belle, nouveau / nouvel / nouvelle, vieux / vieil / vieille"
+				],
+				"body": [
+					"フランス語では、形容詞はふつう名詞のあとに来ます：une voiture rouge, une table ronde, un homme fatigué, la cuisine française, un film intéressant。色、形、国籍、過去分詞は必ずあとに置き、長い形容詞の多くもあとに置きます。日本語では「赤い車」のように形容詞を名詞の前に置くので、つい une rouge voiture と言ってしまいがちですが、これは誤りです。",
+					"よく使う短い形容詞の一群は、名詞の前に来ます。「美しさ・年齢・よしあし・大きさ」と覚えると便利です：beau と joli、jeune, vieux と nouveau、bon と mauvais、grand, petit と gros。たとえば une jolie maison, un vieux monsieur, un bon restaurant, une grande ville, un petit appartement。母音の前では名詞とつなげて発音します：un petit‿appartement /pətit‿apaʁtəmɑ̃/, un grand‿homme /ɡʁɑ̃t‿ɔm/。名詞の前後に一つずつ形容詞を置いたり、前に二つ並べたりすることもできます：une belle voiture rouge, une jolie petite maison。",
+					"beau, nouveau, vieux には男性単数のもう一つの形があり、母音や無音の h の前で使って、語がなめらかにつながるようにします：un bel appartement, un nouvel ami, un vieil homme。bel, nouvel, vieil は、女性形の belle, nouvelle, vieille と同じ発音です。複数形は規則的です：de beaux appartements, de nouveaux amis, de vieux amis。きちんとした書き言葉では、名詞の前の形容詞の前で des が de になります：de beaux jardins。話し言葉では des beaux jardins も耳にします。",
+					"位置によって意味が変わる形容詞もいくつかあります。un grand homme は「偉大な人」、un homme grand は「背の高い人」です。mon ancien professeur は「私の以前の先生」、une maison ancienne は「古い家」です。un pauvre homme は「気の毒な人」、un homme pauvre は「お金のない人」です。このレベルでは基本の規則を守り、これらは組にして覚えましょう。"
+				],
+				"examples": [
+					{
+						"id": "a1-adjective-position-1",
+						"text": "J'habite dans un petit appartement.",
+						"translation": "私は小さなアパートに住んでいます。",
+						"focus": "petit",
+						"distractors": [
+							"petite",
+							"petits"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-2",
+						"text": "Elle porte une robe noire.",
+						"translation": "彼女は黒いワンピースを着ています。",
+						"focus": "noire",
+						"distractors": [
+							"noir",
+							"noires"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-3",
+						"text": "Paris est une belle ville.",
+						"translation": "パリは美しい街です。",
+						"focus": "belle",
+						"distractors": [
+							"beau",
+							"bel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-4",
+						"text": "Il a un bel appartement.",
+						"translation": "彼はすてきなアパートを持っています。",
+						"focus": "bel",
+						"distractors": [
+							"beau",
+							"belle"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-5",
+						"text": "C'est un vieil ami.",
+						"translation": "彼は古くからの友人です。",
+						"focus": "vieil",
+						"distractors": [
+							"vieux",
+							"vieille"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-6",
+						"text": "J'ai un nouveau vélo.",
+						"translation": "新しい自転車を持っています。",
+						"focus": "nouveau",
+						"distractors": [
+							"nouvel",
+							"nouvelle"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-7",
+						"text": "On regarde un film intéressant.",
+						"translation": "私たちはおもしろい映画を見ています。",
+						"focus": "intéressant",
+						"distractors": [
+							"intéressante",
+							"intéressants"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-adjective-position-8",
+						"text": "Ils ont une jolie maison blanche.",
+						"translation": "彼らはかわいらしい白い家を持っています。",
+						"focus": "jolie",
+						"distractors": [
+							"joli",
+							"jolis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"beau",
+					"joli",
+					"bon",
+					"mauvais",
+					"grand",
+					"petit",
+					"jeune",
+					"vieux",
+					"nouveau"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Avoir：持つこと、年齢、空腹、寒さ（avoir faim, avoir 20 ans）",
+			"lesson": {
+				"id": "a1-avoir",
+				"level": "a1",
+				"title": "Avoir：持つこと、年齢、空腹、のどの渇き、暑さと寒さ",
+				"summary": "avoir（持つ）は不規則動詞です：j'ai, tu as, il a, nous avons, vous avez, ils ont。物を持つことのほか、年齢（j'ai vingt ans）や、日本語なら「〜です」や形容詞で言う多くの状態を表します：avoir faim, soif, chaud, froid, peur, raison, sommeil。",
+				"pattern": [
+					"j'ai, tu as, il / elle / on a, nous avons, vous avez, ils / elles ont",
+					"J'ai vingt ans.（je suis vingt ではない）",
+					"avoir faim, soif, chaud, froid, peur, sommeil, raison, tort, besoin de, mal à"
+				],
+				"body": [
+					"avoir は不規則動詞です：j'ai /ʒe/, tu as, il a, nous avons, vous avez, ils ont。tu as と il a はどちらも /a/ です。nous avons と vous avez はリエゾンします：/nuz‿avɔ̃/, /vuz‿ave/。いちばん聞き分けが大切なのは ils ont /ilz‿ɔ̃/（彼らは持っている）と ils sont /il sɔ̃/（彼らは〜である、être から）の組で、違いはリエゾンの z の音だけです。il a（彼は持っている）と il y a（〜がある）を混同しないようにしましょう。",
+					"avoir は「持つ」という意味です：J'ai deux frères. Tu as un stylo? Elle a une grande maison. 日本語で「兄弟が二人いる」「ペンある？」のように「いる・ある」で言う所有も、フランス語では avoir で表します。否定では un, une, des が de になります：Je n'ai pas de voiture. 年齢も avoir で言い、必ず ans をつけます：Quel âge as-tu? J'ai trente ans. 日本語の「30歳です」につられて je suis trente と言うのは典型的な間違いです。ans を省くこともできません。",
+					"体や気持ちの多くの状態は、avoir + 冠詞のない名詞で表します：avoir faim（お腹がすいている）、avoir soif（のどが渇いている）、avoir chaud（暑い）、avoir froid（寒い）、avoir peur（怖い）、avoir sommeil（眠い）、avoir raison（正しい）、avoir tort（間違っている）、avoir besoin de（〜が必要だ）、avoir mal à（〜が痛い）：J'ai mal à la tête。faim や soif は名詞ですが、「とても」は très で表します：j'ai très faim であり、beaucoup ではありません。",
+					"avoir chaud と avoir froid は、人がどう感じるかを表します。天気には faire（il fait froid）、物には être（la soupe est froide）を使います。日本語では「私は寒い」も「今日は寒い」も「寒い」で言えますが、フランス語では言い方が分かれます。また avoir は、複合過去でほとんどの動詞の助動詞になります：j'ai mangé（複合過去の課を参照）。"
+				],
+				"examples": [
+					{
+						"id": "a1-avoir-1",
+						"text": "Nous avons une maison à la campagne.",
+						"translation": "私たちは田舎に家を持っています。",
+						"focus": "avons",
+						"distractors": [
+							"avez",
+							"sommes",
+							"ont"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-2",
+						"text": "J'ai trente ans.",
+						"translation": "私は30歳です。",
+						"focus": "J'ai",
+						"distractors": [
+							"Je suis",
+							"Je as"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-3",
+						"text": "Tu as faim ?",
+						"translation": "お腹すいてる？",
+						"focus": "as",
+						"distractors": [
+							"es",
+							"a",
+							"ai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-4",
+						"text": "Les enfants ont froid.",
+						"translation": "子どもたちは寒がっています。",
+						"focus": "ont",
+						"distractors": [
+							"sont",
+							"a"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-5",
+						"text": "Vous avez raison.",
+						"translation": "おっしゃるとおりです。",
+						"focus": "avez",
+						"distractors": [
+							"êtes",
+							"avons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-6",
+						"text": "Elle a très soif.",
+						"translation": "彼女はとてものどが渇いています。",
+						"focus": "a",
+						"distractors": [
+							"est",
+							"as"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-7",
+						"text": "On a sommeil.",
+						"translation": "私たちは眠いです。",
+						"focus": "a",
+						"distractors": [
+							"est",
+							"ont"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-avoir-8",
+						"text": "Tu as mal à la tête ?",
+						"translation": "頭が痛いの？",
+						"focus": "mal",
+						"distractors": [
+							"faim",
+							"soif"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avoir",
+					"faim",
+					"soif",
+					"froid",
+					"chaud",
+					"peur",
+					"raison",
+					"sommeil",
+					"besoin",
+					"mal"
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "-er 動詞の現在形（parler）、つづりの変化（manger, commencer）",
+			"lesson": {
+				"id": "a1-present-er",
+				"level": "a1",
+				"title": "-er 動詞の現在形（parler）と、つづりの変化（manger, commencer, acheter）",
+				"summary": "フランス語の動詞の多くは -er で終わり、parler と同じように活用します：je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent。そのうち四つの形は同じ発音です。現在形は「話す」と「話している」の両方を表します。音を保つためにつづりが変わる動詞もあります：nous mangeons, nous commençons, j'achète。",
+				"pattern": [
+					"je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent",
+					"parle, parles, parlent：どれも /paʁl/",
+					"nous mangeons, nous commençons; j'achète, je préfère, j'appelle"
+				],
+				"body": [
+					"フランス語の動詞の約九割は -er で終わり、そのほとんどが規則的です。本当の例外は aller だけです。-er を取って -e, -es, -e, -ons, -ez, -ent をつけます：je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent。ils parlent の -ent は発音しないので、parle, parles, parlent はどれも /paʁl/ と聞こえます。語尾が耳で聞こえるのは nous と vous の形だけです。日本語の動詞は主語によって形が変わりませんが、フランス語では主語に合わせた語尾を書き分ける必要があります。je は母音や無音の h の前で j' になります：j'aime, j'habite。母音の前ではリエゾンします：nous‿aimons /nuz‿ɛmɔ̃/, ils‿habitent /ilz‿abit/。",
+					"フランス語の現在形は一つで、日本語の「〜する」と「〜している」の両方にあたります：je travaille は「働く」とも「働いている」とも訳せ、tu regardes la télé? は「テレビを見る？」とも「テレビを見ている？」とも訳せます。英語の進行形（-ing）を知っている人は être を使いたくなるかもしれませんが、je suis travaille は誤りです。",
+					"語幹の音を保つために、つづりが変わる動詞もあります。-ger で終わる動詞は -ons の前に e を残し、g の音を /ʒ/ のまま保ちます：nous mangeons, nous voyageons。-cer で終わる動詞は -ons の前で ç と書きます：nous commençons。語幹の最後の音節に e または é がある動詞は、語尾を発音しない形でそれを è に変えます：acheter → j'achète, ils achètent。ただし nous achetons です。préférer → je préfère。ただし vous préférez です。appeler と jeter は、代わりに子音字を重ねます：j'appelle, je jette。ただし nous appelons です。",
+					"-yer で終わる動詞は、語尾を発音しない形で y を i に変えます：payer → je paie, envoyer → j'envoie, nettoyer → je nettoie。ただし nous payons です。payer では je paye も正しい形です。"
+				],
+				"examples": [
+					{
+						"id": "a1-present-er-1",
+						"text": "Je parle anglais et un peu français.",
+						"translation": "私は英語と、フランス語を少し話します。",
+						"focus": "parle",
+						"distractors": [
+							"parles",
+							"parlons"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-2",
+						"text": "Vous habitez à Lille ?",
+						"translation": "リールにお住まいですか？",
+						"focus": "habitez",
+						"distractors": [
+							"habitons",
+							"habite"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-3",
+						"text": "Nous mangeons à midi.",
+						"translation": "私たちは正午に食事をします。",
+						"focus": "mangeons",
+						"distractors": [
+							"mangons",
+							"mangez"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-4",
+						"text": "Mes amis travaillent dans un hôpital.",
+						"translation": "友人たちは病院で働いています。",
+						"focus": "travaillent",
+						"distractors": [
+							"travaille",
+							"travaillons"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-5",
+						"text": "Tu regardes la télé ?",
+						"translation": "テレビ見てるの？",
+						"focus": "regardes",
+						"distractors": [
+							"regarde",
+							"regardez"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-6",
+						"text": "Nous commençons à neuf heures.",
+						"translation": "私たちは9時に始めます。",
+						"focus": "commençons",
+						"distractors": [
+							"commencons",
+							"commencez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-7",
+						"text": "J'achète du pain tous les matins.",
+						"translation": "毎朝パンを買います。",
+						"focus": "achète",
+						"distractors": [
+							"achete",
+							"achètons"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-present-er-8",
+						"text": "Elle aime beaucoup danser.",
+						"translation": "彼女は踊るのが大好きです。",
+						"focus": "aime",
+						"distractors": [
+							"aimes",
+							"aiment"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"parler",
+					"habiter",
+					"manger",
+					"travailler",
+					"regarder",
+					"commencer",
+					"acheter",
+					"aimer"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "否定：ne... pas／否定のあとの pas de",
+			"lesson": {
+				"id": "a1-negation",
+				"level": "a1",
+				"title": "否定：ne... pas と、un, une, des の代わりの pas de",
+				"summary": "フランス語の否定は動詞を二つの語ではさみます。動詞の前に ne、あとに pas です：je ne parle pas。ne は母音の前で n' になります。否定のあとでは un, une, des や du, de la は de (d') になります：je n'ai pas de voiture。日常会話では ne がよく落ちます：je sais pas。",
+				"pattern": [
+					"Je ne travaille pas. Il n'aime pas le café.",
+					"J'ai une voiture. → Je n'ai pas de voiture.",
+					"ただし être では：C'est un problème. → Ce n'est pas un problème."
+				],
+				"body": [
+					"否定文では、活用した動詞の前に ne、あとに pas を置きます：Je ne parle pas allemand. Nous ne travaillons pas le dimanche. ne は母音または無音の h の前で n' になります：Il n'habite pas ici. Elle n'aime pas le froid. 動詞のあとに不定詞が続くときは、ne と pas は活用した動詞をはさみます：Je ne vais pas sortir。c'est では ne... pas が est をはさみます：ce n'est pas。日本語では「〜ない」を動詞の最後につけるだけですが、フランス語では二つの語が必要です。",
+					"否定のあとでは、un, une, des と部分冠詞の du, de la, de l' は、「一つも〜ない」「少しも〜ない」の意味のとき de（母音の前では d'）になります：J'ai une voiture → Je n'ai pas de voiture. Il y a du lait → Il n'y a pas de lait. Nous avons des enfants → Nous n'avons pas d'enfants. 定冠詞は変わりません：Je n'aime pas le poisson（魚というもの全般が好きではない）。être のあとでも un や une はそのまま残ります。存在そのものを否定しているわけではないからです：Ce n'est pas un problème。",
+					"日常会話では、年齢や社会階層を問わず誰もが ne を落とします：Je sais pas /ʃɛ pa/. C'est pas grave. J'aime pas ça. いつも耳にする形なので、くだけた会話では使ってかまいませんが、書くときやきちんと話すときは ne を残しましょう。pas は単独でも使えます：pas moi（私は違う）、pas encore（まだ）、pas du tout（全然）、pas de problème（問題ない）。",
+					"否定の疑問文に、内容を打ち消して「いいえ、〜する」と答えるときは、oui ではなく si を使います：Tu ne viens pas? Si, je viens. 日本語では「来ないの？」に「うん、行かない」「ううん、行く」と答えるので、取り違えやすいところです。フランス語では、答えの内容が肯定なら si、否定なら non です。ne... jamais, ne... rien, ne... plus などのほかの否定も同じ型になります（A2 の課を参照）。"
+				],
+				"examples": [
+					{
+						"id": "a1-negation-1",
+						"text": "Je ne parle pas allemand.",
+						"translation": "私はドイツ語を話しません。",
+						"focus": "pas",
+						"distractors": [
+							"non",
+							"rien"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-2",
+						"text": "Il n'habite pas à Paris.",
+						"translation": "彼はパリに住んでいません。",
+						"focus": "n'habite",
+						"distractors": [
+							"ne habite",
+							"n'habites"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-3",
+						"text": "Nous n'avons pas d'enfants.",
+						"translation": "私たちには子どもがいません。",
+						"focus": "d'enfants",
+						"distractors": [
+							"des enfants",
+							"un enfants"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-4",
+						"text": "Il n'y a pas de lait dans le frigo.",
+						"translation": "冷蔵庫に牛乳がありません。",
+						"focus": "de",
+						"distractors": [
+							"un",
+							"des"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-5",
+						"text": "Ce n'est pas un problème.",
+						"translation": "それは問題ではありません。",
+						"focus": "un",
+						"distractors": [
+							"de",
+							"des"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-6",
+						"text": "Je n'aime pas le poisson.",
+						"translation": "私は魚が好きではありません。",
+						"focus": "le",
+						"distractors": [
+							"de",
+							"du"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-7",
+						"text": "Tu ne travailles pas demain ?",
+						"translation": "明日は仕事じゃないの？",
+						"focus": "ne",
+						"distractors": [
+							"n'",
+							"non"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negation-8",
+						"text": "Elle ne mange pas d'œufs.",
+						"translation": "彼女は卵を食べません。",
+						"focus": "d'œufs",
+						"distractors": [
+							"des œufs",
+							"de œufs"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ne",
+					"pas"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "疑問文：イントネーション、est-ce que、倒置",
+			"lesson": {
+				"id": "a1-questions",
+				"level": "a1",
+				"title": "はい・いいえで答える疑問文：イントネーション、est-ce que、倒置",
+				"summary": "フランス語の疑問文の作り方は三つあります。文末を上げるイントネーション（Tu viens ?）、文頭に est-ce que を置く（Est-ce que tu viens ?）、代名詞と動詞を倒置する（Viens-tu ?）です。一つ目は日常会話、二つ目は中立、三つ目は改まった言い方です。否定の疑問に肯定で答えるときは si を使います。",
+				"pattern": [
+					"Tu parles anglais ? / Est-ce que tu parles anglais ? / Parles-tu anglais ?",
+					"母音の前では est-ce qu'／倒置で -t-：a-t-il, parle-t-elle",
+					"Tu ne viens pas ? — Si !（否定の疑問への肯定の答え）"
+				],
+				"body": [
+					"いちばん簡単な疑問文は、平叙文の語順のまま文末を上げて言います：Tu parles anglais? Vous avez une chambre? 日本語でも「英語話せる？」と語尾を上げて尋ねるので、感覚はつかみやすいでしょう。会話、メッセージ、くだけたメールではこれが普通です。フランス語の書き言葉では、疑問符の前にスペースを入れます。",
+					"est-ce que（直訳は「〜ということか」、発音は /ɛskə/）は、平叙文の前に置くだけで、ほかは何も変えません：Est-ce que tu parles anglais? 母音の前では est-ce qu' になります：Est-ce qu'il pleut? Est-ce qu'elle travaille? 市場から職場までどんな場面にも合うので、学習者にとっていちばん安全な選択です。日本語の文末の「か」のような疑問の目印だと考えるとよいでしょう。ただし置くのは文の頭です。",
+					"倒置では、主語代名詞を動詞のあとに置き、ハイフンでつなぎます：Parlez-vous français? Avez-vous une chambre? 動詞が母音で終わり、代名詞が il, elle, on のときは、発音のために -t- を入れます：Parle-t-il anglais? A-t-elle des enfants? 主語が名詞のときは、名詞は前に残し、動詞のあとに代名詞を加えます：Marie est-elle à la maison? je はほとんど倒置しません。倒置は改まった書き言葉的な言い方ですが、日常の決まった言い回しには生きています：Comment allez-vous? Quelle heure est-il?",
+					"答えは oui と non ですが、否定の疑問の内容を打ち消して肯定で答えるときは si を使います：Tu n'as pas faim? Si, un peu（ううん、少しすいてる）。日本語の「うん」「ううん」とは向きが逆になることがあるので注意しましょう。確認するには、文末に n'est-ce pas? をつけます（Tu aimes le jazz, n'est-ce pas?）。話し言葉では non? や hein? のほうがよく使われます。"
+				],
+				"examples": [
+					{
+						"id": "a1-questions-1",
+						"text": "Est-ce que tu parles anglais ?",
+						"translation": "英語、話せる？",
+						"focus": "Est-ce que",
+						"distractors": [
+							"Est-ce",
+							"Qu'est-ce que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-2",
+						"text": "Est-ce qu'il pleut ?",
+						"translation": "雨が降っていますか？",
+						"focus": "qu'il",
+						"distractors": [
+							"que il",
+							"qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-3",
+						"text": "Parlez-vous français ?",
+						"translation": "フランス語をお話しになりますか？",
+						"focus": "Parlez-vous",
+						"distractors": [
+							"Parlez-tu",
+							"Vous-parlez"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-4",
+						"text": "Parle-t-elle italien ?",
+						"translation": "彼女はイタリア語を話しますか？",
+						"focus": "Parle-t-elle",
+						"distractors": [
+							"Parle-elle",
+							"Parlet-elle"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-5",
+						"text": "— Tu n'as pas faim ? — Si, un peu.",
+						"translation": "「お腹すいてないの？」「ううん、少しすいてる。」",
+						"focus": "Si",
+						"distractors": [
+							"Oui",
+							"Ouais"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-6",
+						"text": "Marie est-elle à la maison ?",
+						"translation": "マリーは家にいますか？",
+						"focus": "est-elle",
+						"distractors": [
+							"est-il",
+							"est-Marie"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-7",
+						"text": "Avez-vous une chambre pour ce soir ?",
+						"translation": "今夜、部屋は空いていますか？",
+						"focus": "Avez-vous",
+						"distractors": [
+							"Avez-tu",
+							"Avons-vous"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-questions-8",
+						"text": "Tu aimes le jazz, n'est-ce pas ?",
+						"translation": "ジャズ、好きだよね？",
+						"focus": "n'est-ce pas",
+						"distractors": [
+							"est-ce pas",
+							"n'est pas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"est-ce que",
+					"si",
+					"oui",
+					"non"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "疑問詞：qui, que/quoi, où, quand, comment, combien, pourquoi",
+			"lesson": {
+				"id": "a1-question-words",
+				"level": "a1",
+				"title": "疑問詞：qui, que / quoi, où, quand, comment, combien, pourquoi",
+				"summary": "疑問詞は est-ce que や倒置とともに文頭に置くか（Où est-ce que tu habites ? Où habites-tu ?）、話し言葉ではしばしば文末に置きます（Tu habites où ?）。「何」は文頭では qu'est-ce que、文末では quoi です：Tu fais quoi ? pourquoi には parce que で答えます。",
+				"pattern": [
+					"qui（誰）, que / quoi（何）, où（どこ）, quand（いつ）, comment（どのように）, combien（いくつ、いくら）, pourquoi（なぜ）",
+					"Où est-ce que tu habites ? / Où habites-tu ? / Tu habites où ?",
+					"Qu'est-ce que tu fais ? / Que fais-tu ? / Tu fais quoi ?"
+				],
+				"body": [
+					"疑問詞は qui（誰）、que と quoi（何）、où（どこ）、quand（いつ）、comment（どのように）、combien（いくつ、いくら）、pourquoi（なぜ）です。combien は名詞の前で de をとります：Combien de frères avez-vous? Combien ça coûte? pourquoi には parce que（なぜなら）で答えます：Pourquoi tu ris? Parce que c'est drôle. où にはアクサン・グラーヴがつきます。つかない ou は「または」の意味です。Comment? だけで言うと聞き返しになりますが、Pardon? のほうが丁寧です。",
+					"疑問詞の使い方は、はい・いいえの疑問文と同じく三通りです。中立：疑問詞 + est-ce que + ふつうの語順（Où est-ce que tu habites? Quand est-ce que le train arrive?）。改まった言い方：疑問詞 + 倒置（Où habites-tu? Quand arrive le train?）。日常会話：ふつうの語順のまま疑問詞を文末に置くか（Tu habites où? Tu pars quand?）、est-ce que なしで文頭に置きます（Où tu habites?）。疑問詞を文末に置く形は、語順を変えずに疑問詞を入れる日本語（「どこに住んでるの？」）と発想が近く、なじみやすいでしょう。疑問詞のあとに主語の名詞だけが続くときは、どの文体でも単純な倒置が普通です：Où est la gare? Comment va ta mère?",
+					"「何」にはいくつかの形があります。文頭では qu'est-ce que（Qu'est-ce que tu fais?）、倒置なら que（Que fais-tu?）です。文末や前置詞のあとでは quoi になります：Tu fais quoi? De quoi tu parles? Quoi? だけだとぶっきらぼうに聞こえます。「誰」はどこでも qui です：Qui est-ce? Qui parle? Tu cherches qui? 「どの〜」「何の〜」のように名詞と組み合わせるときは quel を使います：Quelle heure est-il?（A2 の quel の課を参照）。",
+					"疑問詞を使った疑問文でも、主語は省略しません。日本語の「どこで働いてるの？」につられて主語を落とさず、Où est-ce que tu travailles? のように主語代名詞を必ず入れましょう。"
+				],
+				"examples": [
+					{
+						"id": "a1-question-words-1",
+						"text": "Où est-ce que tu habites ?",
+						"translation": "どこに住んでるの？",
+						"focus": "Où",
+						"distractors": [
+							"Ou",
+							"Qui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-2",
+						"text": "Qu'est-ce que tu fais ce week-end ?",
+						"translation": "今週末は何をするの？",
+						"focus": "Qu'est-ce que",
+						"distractors": [
+							"Quoi est-ce que",
+							"Que est-ce que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-3",
+						"text": "Tu fais quoi ce soir ?",
+						"translation": "今夜は何するの？",
+						"focus": "quoi",
+						"distractors": [
+							"que",
+							"qu'"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-4",
+						"text": "Quand est-ce que le train arrive ?",
+						"translation": "電車はいつ着きますか？",
+						"focus": "Quand",
+						"distractors": [
+							"Quant",
+							"Combien"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-5",
+						"text": "Comment allez-vous ?",
+						"translation": "お元気ですか？",
+						"focus": "Comment",
+						"distractors": [
+							"Que",
+							"Combien"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-6",
+						"text": "Combien de frères avez-vous ?",
+						"translation": "ご兄弟は何人いらっしゃいますか？",
+						"focus": "Combien de",
+						"distractors": [
+							"Combien",
+							"Combien des"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-7",
+						"text": "Pourquoi est-ce que vous étudiez le français ?",
+						"translation": "なぜフランス語を勉強しているのですか？",
+						"focus": "Pourquoi",
+						"distractors": [
+							"Parce que",
+							"Quoi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-question-words-8",
+						"text": "Qui est-ce ? C'est mon voisin.",
+						"translation": "あの人は誰ですか？うちの隣の人です。",
+						"focus": "Qui",
+						"distractors": [
+							"Que",
+							"Quoi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"qui",
+					"que",
+					"quoi",
+					"où",
+					"quand",
+					"comment",
+					"combien",
+					"pourquoi",
+					"parce que"
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "数 0〜100（soixante-dix, quatre-vingts）とそれ以上",
+			"lesson": {
+				"id": "a1-numbers",
+				"level": "a1",
+				"title": "数 0〜100（soixante-dix, quatre-vingts）とそれ以上",
+				"summary": "フランス語は69までは10ずつ数え、そこから先は20ずつ数えます：70は soixante-dix（60と10）、80は quatre-vingts（4つの20）、90は quatre-vingt-dix です。21, 31…71 には et が入ります：vingt et un。ベルギーとスイスのフランス語では septante, nonante と言いますが、フランスでは使いません。",
+				"pattern": [
+					"17 dix-sept, 21 vingt et un, 22 vingt-deux, 31 trente et un",
+					"70 soixante-dix, 71 soixante et onze, 80 quatre-vingts, 81 quatre-vingt-un, 90 quatre-vingt-dix",
+					"100 cent, 200 deux cents, 250 deux cent cinquante, 1000 mille, 3000 trois mille"
+				],
+				"body": [
+					"0から16までは、それぞれ独自の名前があります：zéro, un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix, onze, douze, treize, quatorze, quinze, seize。続いて dix-sept, dix-huit, dix-neuf, vingt です。日本語の「十一」「十二」のように組み立てられるのは17からなので、11から16は一つずつ覚えましょう。語末の子音に注意が必要です：six と dix は単独では /sis/, /dis/、子音の前では /si/, /di/（six livres）、母音の前では /siz/, /diz/（six‿amis）です。huit は /ɥit/ ですが子音の前では /ɥi/（huit jours）、vingt は単独では /vɛ̃/、vingt-deux では /vɛ̃t/ です。neuf ans は /nœv‿ɑ̃/ になります。",
+					"十の位は vingt, trente, quarante, cinquante, soixante です。各十の位で、1は et で、それ以外はハイフンでつなぎます：vingt et un, vingt-deux, trente et un, trente-cinq。70からは20ずつ数えます：soixante-dix（70）、soixante et onze（71）、soixante-douze（72）から soixante-dix-neuf まで。quatre-vingts（80、s がつく）、quatre-vingt-un（81、s も et もつかない）、quatre-vingt-dix（90）、quatre-vingt-onze（91）から quatre-vingt-dix-neuf まで。ベルギーとスイスでは septante（70）、nonante（90）、スイスの一部では huitante（80）と言いますが、フランスではこれらは地方の言い方なので、soixante-dix と言いましょう。1990年のつづり改革以降、複合数詞はすべてハイフンでつないで書いてもかまいません（vingt-et-un）。",
+					"cent は100で、掛けられて数の最後に来るときだけ s がつきます：deux cents、ただし deux cent trois。mille（1000）には決して s がつきません：deux mille, trois mille。un million と un milliard は名詞で、名詞の前では de をとります：un million d'habitants。年号はふつうの数として読みます：deux mille vingt-cinq。un は女性名詞の前で une になります：vingt et une personnes。日本語は「万」を単位に数えますが、フランス語には「万」にあたる語がなく、10 000 は dix mille（10の千）と言います。",
+					"書くときは、小数点にコンマを使い、千の位の区切りにスペースを入れます：2,5（deux virgule cinq）、10 000。日本語の 2.5 や 10,000 とは記号の使い方が逆なので注意しましょう。電話番号は二桁ずつ読みます：06 12 34 56 78 は zéro six, douze, trente-quatre, cinquante-six, soixante-dix-huit です。"
+				],
+				"examples": [
+					{
+						"id": "a1-numbers-1",
+						"text": "Mon grand-père a quatre-vingts ans.",
+						"translation": "祖父は80歳です。",
+						"focus": "quatre-vingts",
+						"distractors": [
+							"quatre-vingt",
+							"quatre-vingtes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-2",
+						"text": "J'ai vingt et un ans.",
+						"translation": "私は21歳です。",
+						"focus": "vingt et un",
+						"distractors": [
+							"vingt-un",
+							"vingt et une"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-3",
+						"text": "Ça fait soixante-dix euros, s'il vous plaît.",
+						"translation": "70ユーロになります。お願いします。",
+						"focus": "soixante-dix",
+						"distractors": [
+							"sept-dix",
+							"soixante-et-dix"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-4",
+						"text": "Il y a trente et une personnes dans la salle.",
+						"translation": "会場には31人います。",
+						"focus": "trente et une",
+						"distractors": [
+							"trente et un",
+							"trente-une"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-5",
+						"text": "Elle habite au numéro soixante-quinze.",
+						"translation": "彼女は75番地に住んでいます。",
+						"focus": "soixante-quinze",
+						"distractors": [
+							"sept-cinq",
+							"soixante-et-quinze"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-6",
+						"text": "La maison a deux cents ans.",
+						"translation": "その家は築200年です。",
+						"focus": "deux cents",
+						"distractors": [
+							"deux cent",
+							"deux centes"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-7",
+						"text": "Paris est à quatre cent cinquante kilomètres.",
+						"translation": "パリまでは450キロです。",
+						"focus": "cent",
+						"distractors": [
+							"cents",
+							"centes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-numbers-8",
+						"text": "Il y a trois mille habitants dans le village.",
+						"translation": "その村には3000人が住んでいます。",
+						"focus": "mille",
+						"distractors": [
+							"milles",
+							"millier"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"vingt",
+					"trente",
+					"soixante",
+					"soixante-dix",
+					"quatre-vingts",
+					"cent",
+					"mille"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Il y a",
+			"lesson": {
+				"id": "a1-il-y-a",
+				"level": "a1",
+				"title": "Il y a：〜がある、〜がいる",
+				"summary": "il y a は「〜がある」「〜がいる」の意味で、単数でも複数でも形が変わりません：il y a un problème, il y a deux problèmes。否定は il n'y a pas de、疑問は est-ce qu'il y a か y a-t-il です。時間の長さと組み合わせると「〜前」の意味になります：il y a deux ans。",
+				"pattern": [
+					"Il y a une banque. Il y a des banques.",
+					"Il n'y a pas de banque. Est-ce qu'il y a une banque ? Y a-t-il une banque ?",
+					"il y a deux ans（2年前）"
+				],
+				"body": [
+					"il y a は決まった言い回しです。il は意味をもたない形式上の主語、y は「そこに」、a は avoir から来ています。数によって変わることはありません：Il y a un chat dans le jardin. Il y a trois chambres dans l'appartement. 日本語の「ある」「いる」も単数・複数で形が変わらないので、この点は日本語と同じ感覚で使えます。また、日本語では物には「ある」、人や動物には「いる」を使い分けますが、il y a はどちらにも使います。速い会話では il y a はしばしば /ja/ に縮まります（y a pas de problème）が、書くときは il y a と書きましょう。",
+					"否定では ne... pas が y a をはさみ、un, une, des, du は de になります：Il n'y a pas de bus le dimanche. Il n'y a pas d'eau. 疑問文は Il y a un parking?（話し言葉）、Est-ce qu'il y a un parking?（中立）、Y a-t-il un parking?（改まった言い方、-t- が入る）です。Qu'est-ce qu'il y a? は「何がありますか」のほか、「どうしたの？」の意味にもなります。Combien de... est-ce qu'il y a? は数を尋ねます。",
+					"il y a は、会話に新しいものを持ち出すときに使います。すでに話に出ているものについては、それを主語にして être を使います：Il y a un chat dans le jardin、一方 Le chat est dans le jardin。日本語の「庭に猫がいる」と「猫は庭にいる」の、「が」と「は」の違いに少し似ています。il y a は voilà とは違います。voilà は目の前に見えるものを指します：Voilà le bus!（ほら、バスが来た！）",
+					"時間の長さが続くと、il y a は「〜前」の意味になります：il y a dix minutes, il y a deux ans。ふつうは過去の時制と一緒に使います：Le film a commencé il y a dix minutes. 日本語の「10分前」「2年前」と同じように使えますが、il y a が時間の長さの前に来ます。depuis（〜から、〜前から）と混同しないようにしましょう。depuis は A2 で学びます。"
+				],
+				"examples": [
+					{
+						"id": "a1-il-y-a-1",
+						"text": "Il y a une boulangerie au coin de la rue.",
+						"translation": "通りの角にパン屋があります。",
+						"focus": "y",
+						"distractors": [
+							"là",
+							"le"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-2",
+						"text": "Il y a trois chambres dans l'appartement.",
+						"translation": "そのアパートには寝室が三つあります。",
+						"focus": "Il y a",
+						"distractors": [
+							"Il y ont",
+							"Il y sont"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-3",
+						"text": "Il n'y a pas de bus le dimanche.",
+						"translation": "日曜日はバスがありません。",
+						"focus": "de",
+						"distractors": [
+							"des",
+							"du"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-4",
+						"text": "Est-ce qu'il y a une pharmacie près d'ici ?",
+						"translation": "この近くに薬局はありますか？",
+						"focus": "il y a",
+						"distractors": [
+							"il y est",
+							"il y ont"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-5",
+						"text": "Y a-t-il un restaurant dans l'hôtel ?",
+						"translation": "ホテルにレストランはありますか？",
+						"focus": "Y a-t-il",
+						"distractors": [
+							"Y a-il",
+							"Il y a-t"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-6",
+						"text": "Le chat est dans le jardin.",
+						"translation": "猫は庭にいます。",
+						"focus": "est",
+						"distractors": [
+							"il y a",
+							"y a"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-7",
+						"text": "Le film a commencé il y a dix minutes.",
+						"translation": "映画は10分前に始まりました。",
+						"focus": "il y a",
+						"distractors": [
+							"pendant",
+							"dans"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-il-y-a-8",
+						"text": "Il y a beaucoup de monde aujourd'hui.",
+						"translation": "今日は人がたくさんいます。",
+						"focus": "Il y a",
+						"distractors": [
+							"Il y ont",
+							"Y est"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"il y a",
+					"y"
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Aller：行くこと、aller + 不定詞の近接未来",
+			"lesson": {
+				"id": "a1-aller-futur-proche",
+				"level": "a1",
+				"title": "Aller：行くこと、aller + 不定詞の近接未来",
+				"summary": "aller（行く）は不規則動詞です：je vais, tu vas, il va, nous allons, vous allez, ils vont。場所には à（je vais à Paris, au cinéma）、人のところには chez を使います。aller + 不定詞は日常的な未来の表現です：je vais travailler（これから働きます）。Ça va? にも aller が使われています。",
+				"pattern": [
+					"je vais, tu vas, il / elle / on va, nous allons, vous allez, ils / elles vont",
+					"Je vais à Rome / au marché / à la plage / chez Paul.",
+					"Ce soir, je vais regarder un film. Je ne vais pas sortir."
+				],
+				"body": [
+					"aller は -er 動詞の中で唯一の本当の不規則動詞で、とてもよく使います：je vais, tu vas, il va, nous allons, vous allez, ils vont。nous allons と vous allez はリエゾンします：/nuz‿alɔ̃/, /vuz‿ale/。ils vont であり、ils allent とは決して言いません。あいさつにも使う動詞です：Comment allez-vous? Ça va? Ça va bien, merci.",
+					"aller には行き先が必要です。日本語では「行く？」だけでも通じますが、フランス語では je vais だけでは言いません。場所には à を使い（je vais à Paris, à la plage, à l'école）、à + le は au になります（au cinéma, au marché）。人やその人の家、店、診療所には chez を使います（je vais chez Julie, chez le médecin）。日本語の「〜の家に行く」「〜（医者）に行く」にあたります。女性名詞の国には en を使います：je vais en France（縮約の課と場所の課を参照）。場所がすでに話に出ているときは、y で置き換えます：On y va?（行こうか？）Allons-y! 交通手段は à pied, à vélo, en voiture, en train です。",
+					"aller の現在形 + 不定詞は近接未来で、これから起こることを言う日常的な言い方です：Je vais partir demain. Ce soir, nous allons regarder un film. Attention, tu vas tomber! 話し言葉では単純未来よりずっとよく使われます。否定では、ne... pas は不定詞ではなく aller をはさみます：Je ne vais pas sortir. Je vais aller（行くつもりだ）もまったく正しいフランス語です。",
+					"日本語には未来専用の動詞の形がなく、「明日出発する」のように同じ形で未来も表しますが、フランス語でこれから起こることを言うときは、この aller + 不定詞がとても便利です。英語の be going to を知っている人は、同じ組み立てだと考えるとわかりやすいでしょう。aller のあとの不定詞は -er, -ir, -oir, -re で終わります（pleuvoir, faire）。活用した形を書いてはいけません：je vais regarder であり、je vais regarde ではありません。"
+				],
+				"examples": [
+					{
+						"id": "a1-aller-futur-proche-1",
+						"text": "Je vais à la piscine le samedi.",
+						"translation": "毎週土曜日はプールに行きます。",
+						"focus": "vais",
+						"distractors": [
+							"vas",
+							"va",
+							"allons"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-2",
+						"text": "Nous allons au cinéma ce soir.",
+						"translation": "私たちは今夜、映画に行きます。",
+						"focus": "allons",
+						"distractors": [
+							"allez",
+							"vont"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-3",
+						"text": "Mes parents vont en Espagne cet été.",
+						"translation": "両親はこの夏、スペインに行きます。",
+						"focus": "vont",
+						"distractors": [
+							"vas",
+							"allent"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-4",
+						"text": "Tu vas chez Julie ?",
+						"translation": "ジュリーの家に行くの？",
+						"focus": "chez",
+						"distractors": [
+							"à",
+							"au"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-5",
+						"text": "Ce soir, je vais regarder un film.",
+						"translation": "今夜は映画を見るつもりです。",
+						"focus": "regarder",
+						"distractors": [
+							"regarde",
+							"regardé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-6",
+						"text": "Attention, tu vas tomber !",
+						"translation": "気をつけて、転ぶよ！",
+						"focus": "vas",
+						"distractors": [
+							"va",
+							"vais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-7",
+						"text": "Il ne va pas pleuvoir demain.",
+						"translation": "明日は雨は降らないでしょう。",
+						"focus": "va",
+						"distractors": [
+							"vais",
+							"est"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-aller-futur-proche-8",
+						"text": "— Comment allez-vous ? — Très bien, merci.",
+						"translation": "「お元気ですか？」「とても元気です、ありがとうございます。」",
+						"focus": "allez-vous",
+						"distractors": [
+							"allons-vous",
+							"vas-vous"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"aller",
+					"chez"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Faire：する、天気、活動（faire du sport, il fait beau）",
+			"lesson": {
+				"id": "a1-faire",
+				"level": "a1",
+				"title": "Faire：する・作る、天気、活動（faire du sport, il fait beau）",
+				"summary": "faire（する、作る）は不規則動詞です：je fais, tu fais, il fait, nous faisons, vous faites, ils font。日常の多くの言い回しに使います：faire les courses, faire la cuisine, faire du sport, faire du vélo。天気は il fait で表します：il fait beau, il fait froid。",
+				"pattern": [
+					"je fais, tu fais, il / elle / on fait, nous faisons, vous faites, ils / elles font",
+					"faire du sport, du vélo, de la natation, du piano; faire les courses, la cuisine",
+					"Il fait beau / chaud / froid / vingt degrés. Quel temps fait-il ?"
+				],
+				"body": [
+					"faire は不規則動詞です：je fais, tu fais, il fait, nous faisons, vous faites, ils font。最初の三つは同じ発音 /fɛ/ です。nous faisons の ai はあいまいな e と同じように発音し、/fəzɔ̃/ となります。vous faites は、vous êtes, vous dites と同じく -ez で終わりません。vous faisez はよくある間違いです。faire は「する」と「作る」の両方を表します：Je fais mes devoirs（宿題をしている）。Elle fait un gâteau（ケーキを作っている）。Qu'est-ce que tu fais? は今何をしているかを尋ね、Qu'est-ce que tu fais dans la vie? は仕事を尋ねます。",
+					"スポーツや活動は faire + du, de la, de l', des で表します：faire du sport, du foot, du vélo, de la natation, de la danse, du piano。ゲームや球技、楽器には jouer も使います：jouer au foot, jouer du piano。否定では冠詞が de になります：Je ne fais pas de sport. 日本語では「スポーツをする」「ピアノを弾く」「泳ぎに行く」と動詞を使い分けますが、フランス語ではどれも faire で言えます（「泳ぎに行く」は faire de la natation）。",
+					"家事や毎日の用事の多くは faire + 名詞です：faire les courses（買い物をする）、faire la cuisine（料理をする）、faire le ménage（掃除をする）、faire la vaisselle（皿洗いをする）、faire une promenade（散歩をする）、faire la queue（列に並ぶ）、faire attention（気をつける）。日本語の「名詞 + する」に似た組み立てが多く、なじみやすいでしょう。faire は合計を言うときにも使います：Ça fait dix euros（合計10ユーロです）。",
+					"天気は il fait + 形容詞で表します：il fait beau, il fait mauvais, il fait chaud, il fait froid, il fait doux、そして il fait vingt degrés。Quel temps fait-il? は天気を尋ねる言い方です。日本語でも天気や体感の「寒い」と物の「冷たい」を使い分けますが、フランス語では天気は il fait froid、体感は j'ai froid です。c'est froid や il est froid は、コーヒーのような物について言う言い方になります。雨と雪には専用の動詞があります：il pleut, il neige。風と日差しには il y a を使います：il y a du vent, il y a du soleil。"
+				],
+				"examples": [
+					{
+						"id": "a1-faire-1",
+						"text": "Qu'est-ce que tu fais dans la vie ?",
+						"translation": "仕事は何してるの？",
+						"focus": "fais",
+						"distractors": [
+							"fait",
+							"faites"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-2",
+						"text": "Nous faisons les courses le samedi.",
+						"translation": "私たちは土曜日に買い物をします。",
+						"focus": "faisons",
+						"distractors": [
+							"faites",
+							"fesons"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-3",
+						"text": "Vous faites du sport ?",
+						"translation": "スポーツはされていますか？",
+						"focus": "faites",
+						"distractors": [
+							"faisez",
+							"faisons"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-4",
+						"text": "Aujourd'hui, il fait très beau.",
+						"translation": "今日はとてもいい天気です。",
+						"focus": "fait",
+						"distractors": [
+							"fais",
+							"font"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-5",
+						"text": "Mes enfants font du judo.",
+						"translation": "うちの子どもたちは柔道をしています。",
+						"focus": "font",
+						"distractors": [
+							"faisent",
+							"fait"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-6",
+						"text": "Je fais de la natation le mardi.",
+						"translation": "毎週火曜日に泳ぎに行きます。",
+						"focus": "de la",
+						"distractors": [
+							"du",
+							"le"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-7",
+						"text": "Il fait vingt-cinq degrés à Nice.",
+						"translation": "ニースは25度です。",
+						"focus": "fait",
+						"distractors": [
+							"est",
+							"fais"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-faire-8",
+						"text": "Elle fait un gâteau pour ton anniversaire.",
+						"translation": "彼女は君の誕生日のためにケーキを作っています。",
+						"focus": "fait",
+						"distractors": [
+							"fais",
+							"faite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"faire",
+					"sport",
+					"cuisine",
+					"temps",
+					"beau"
+				]
+			}
+		}
+	]
+}
