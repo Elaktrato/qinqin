@@ -96,11 +96,13 @@ export function createSetupPlanner(session: Session, app: AppContext, opts: { ac
 			: null
 	);
 	const levelName = $derived(levelSchemeId === null ? null : (setup?.levelName ?? null));
+	const levelUnit = $derived(scheme?.unit === 'character' ? 'character' : 'word');
 	$effect(() => {
 		const id = levelSchemeId;
 		const level = levelName;
+		const unit = levelUnit;
 		if (id === null || level === null) data.clearLevel();
-		else void data.loadLevel(id, level);
+		else void data.loadLevel(id, level, unit);
 	});
 
 	const plan = $derived(

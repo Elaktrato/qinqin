@@ -144,7 +144,7 @@
 				? setup.levelName
 				: null;
 		if (level === null || scheme === null) data.clearLevel();
-		else void data.loadLevel(scheme.id, level);
+		else void data.loadLevel(scheme.id, level, scheme.unit === 'character' ? 'character' : 'word');
 	});
 
 	// The scheme's characters per level (for "L of N learned"); optional decoration.

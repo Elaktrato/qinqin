@@ -46920,7 +46920,7 @@
 		},
 		"/api/schemes/{id}/entries": {
 			"get": {
-				"description": "Serves GET /api/schemes/{id}/entries: the scheme's member entries — words and derived characters — across all its active levels, or only one level's when ?level names it, for a signed-in caller; an unknown scheme or level name is 404.",
+				"description": "Serves GET /api/schemes/{id}/entries: the scheme's member entries — words and derived characters — across all its active levels, or only one level's when ?level names it, for a signed-in caller; with ?level and direct=1 only the entries the pack lists, without the derived characters (a words deck's members). An unknown scheme or level name is 404.",
 				"operationId": "get_api_schemes_id_entries",
 				"parameters": [
 					{
@@ -46934,6 +46934,13 @@
 					{
 						"in": "query",
 						"name": "level",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "direct",
 						"schema": {
 							"type": "string"
 						}

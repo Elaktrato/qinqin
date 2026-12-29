@@ -37,13 +37,16 @@ export function levelDecks(schemes: readonly Scheme[], language: string): LevelD
 	return out;
 }
 
-/** The entries a level deck studies: a character scheme keeps characters, every other scheme words. */
+/**
+ * The entries a level deck studies: a character scheme keeps characters; every other scheme keeps the members its
+ * pack lists (`getSchemeEntries` with the deck's unit), words and one-character words (HSK 1's 好) alike.
+ */
 export function levelItems(deck: LevelDeck, entries: readonly EntryBase[]): EntryBase[] {
-	const wanted = deck.unit === 'character' ? 'character' : 'word';
 	const seen = new Set<number>();
 	const out: EntryBase[] = [];
 	for (const entry of entries) {
-		if (entry.kind !== wanted || seen.has(entry.id)) continue;
+		if (deck.unit === 'character' && entry.kind !== 'character') continue;
+		if (seen.has(entry.id)) continue;
 		seen.add(entry.id);
 		out.push(entry);
 	}

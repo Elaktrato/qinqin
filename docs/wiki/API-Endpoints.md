@@ -8762,11 +8762,11 @@ Answer 200: Not JSON the generator can type: a file, bytes, a stream, a redirect
 
 ### GET /api/schemes/{id}/entries
 
-Serves GET /api/schemes/{id}/entries: the scheme's member entries — words and derived characters — across all its active levels, or only one level's when ?level names it, for a signed-in caller; an unknown scheme or level name is 404.
+Serves GET /api/schemes/{id}/entries: the scheme's member entries — words and derived characters — across all its active levels, or only one level's when ?level names it, for a signed-in caller; with ?level and direct=1 only the entries the pack lists, without the derived characters (a words deck's members). An unknown scheme or level name is 404.
 
 Who: Signed-in user · Token: read · Owner: server
 
-Parameters: path `id`; query `level`
+Parameters: path `id`; query `level`, `direct`
 
 Answer 200:
 

@@ -288,6 +288,11 @@ func TestSchemeEntriesRoute(t *testing.T) {
 		t.Errorf("GET scheme entries level 2 ids = %v, want %v", ids, level2)
 	}
 
+	// direct=1 leaves out the derived characters: a words deck's members.
+	if ids := entryIDsOf(schemeEntries(t, ts.URL, s.ID, "?level=1&direct=1")); !slices.Equal(ids, []int64{nihao, xiexie}) {
+		t.Errorf("GET scheme entries level 1 direct ids = %v, want %v", ids, []int64{nihao, xiexie})
+	}
+
 	// Unknown scheme, malformed scheme id, and unknown level are 404.
 	for _, path := range []string{
 		"/api/schemes/999999/entries",
