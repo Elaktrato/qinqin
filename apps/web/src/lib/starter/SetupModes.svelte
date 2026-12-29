@@ -95,13 +95,16 @@
 		/>
 	{/each}
 </div>
-<!-- No goal turns AI on or off: a learner who wants none says so here, once (Settings → Features later). -->
-<SwitchRow
-	label={t('app.setup.modes.ai.title')}
-	sub={t('app.setup.modes.ai.sub')}
-	checked={own[AI_MODE] ?? true}
-	onchange={(on) => (own = { ...own, [AI_MODE]: on })}
-/>
+<!-- No goal turns AI on or off: a learner who wants none says so here, once (Settings → Features later). Only with an
+     AI key (owner rule, aiReady): without one there is nothing to switch, and the switch would offer what cannot run. -->
+{#if session.ai.available}
+	<SwitchRow
+		label={t('app.setup.modes.ai.title')}
+		sub={t('app.setup.modes.ai.sub')}
+		checked={own[AI_MODE] ?? true}
+		onchange={(on) => (own = { ...own, [AI_MODE]: on })}
+	/>
+{/if}
 <p class="hint">{t('app.setup.modes.note')}</p>
 
 <div class="more">

@@ -645,6 +645,7 @@
 	"settings.placement.know": "Lo sé",
 	"settings.placement.noneKnown": "Estás al principio: ningún nivel superado.",
 	"settings.placement.nothing": "Nada",
+	"settings.placement.nothingMarked": "No se marca nada como conocido: empiezas desde el principio.",
 	"settings.placement.progress": "Pregunta {n}",
 	"settings.placement.promptChar": "¿Conoces este carácter?",
 	"settings.placement.promptWord": "¿Conoces esta palabra?",
