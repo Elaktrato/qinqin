@@ -1,0 +1,4437 @@
+{
+ "level": {
+  "id": "hsk-7-9"
+ },
+ "rows": [
+  {
+   "row": 25,
+   "label": "四字格: 半A半B, 不A不B, 非A非B, 不A而B",
+   "lesson": {
+    "id": "hsk79-sizige-ban-bu-fei",
+    "level": "hsk-7-9",
+    "title": "Fórmulas de cuatro caracteres 半A半B, 不A不B, 非A非B, 不A而B: mitad y mitad, ni lo uno ni lo otro, sin",
+    "summary": "Estos moldes fijos de cuatro caracteres admiten dos sílabas sueltas: 半A半B indica que algo es en parte una cosa y en parte otra; 不A不B, el punto justo o una negación enfática; 非A非B, ni lo uno ni lo otro, y 不A而B, que B ocurre sin A.",
+    "pattern": [
+     "半 + A + 半 + B (半信半疑)",
+     "不 + A + 不 + B / 非 + A + 非 + B (不多不少, 非亲非故)",
+     "不 + A + 而 + B (不约而同)"
+    ],
+    "body": [
+     "Las fórmulas de cuatro caracteres (四字格) rellenan dos huecos de un molde fijo con un par de sílabas sueltas y funcionan como frases hechas. 半A半B expresa que algo es en parte A y en parte B, normalmente con un par de opuestos: 半信半疑 («entre la fe y la duda», a medio creérselo), 半真半假, 半工半读. 不A不B con dos opuestos significa «en su justa medida», sin irse a ningún extremo (不大不小, 不多不少, 不冷不热); con dos palabras de sentido parecido es una negación enfática (不慌不忙, «con calma, sin prisas»; 不知不觉, «sin darse cuenta»).",
+     "非A非B significa «ni A ni B»: 非亲非故 («ni pariente ni amigo»), 非驴非马 («ni burro ni caballo», ni chicha ni limonada). 不A而B dice que B se produce sin que haya A: 不约而同 («hacer lo mismo sin haberlo acordado»), 不劳而获 («obtener algo sin trabajar»), 不言而喻 («ser evidente, no hacer falta decirlo»). Las palabras del molde no se pueden cambiar: 半信非疑 o 不约又同 no existen.",
+     "El ejemplo de contraste usa 既A又B, una estructura corriente para «tanto A como B» (既省钱又省时间). Admite sintagmas verbales completos y no es un repertorio cerrado; no la confundas con 不A不B, que suele significar «ni un extremo ni el otro». Un error frecuente es inventar libremente fórmulas nuevas de cuatro caracteres: usa las expresiones ya establecidas y comprueba que la segunda mitad repite la palabra correcta del molde (半信半疑, no 半信不疑)."
+    ],
+    "examples": [
+     {
+      "id": "hsk79-sizige-ban-bu-fei-1",
+      "text": "他的解释让人半信半疑。",
+      "reading": "tā de jiěshì ràng rén bàn xìn bàn yí.",
+      "translation": "Su explicación deja a la gente sin terminar de creérsela.",
+      "focus": "半疑",
+      "distractors": [
+       "不疑",
+       "而疑",
+       "无疑"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-sizige-ban-bu-fei-2",
+      "text": "这双鞋不大不小，正合适。",
+      "reading": "zhè shuāng xié bú dà bù xiǎo, zhèng héshì.",
+      "translation": "Estos zapatos no me están ni grandes ni pequeños; me quedan perfectos.",
+      "focus": "不小",
+      "distractors": [
+       "又小",
+       "半小",
+       "而小"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-sizige-ban-bu-fei-3",
+      "text": "他不慌不忙地把问题解释清楚了。",
+      "reading": "tā bù huāng bù máng de bǎ wèntí jiěshì qīngchu le.",
+      "translation": "Con calma y sin prisas, explicó el problema con toda claridad.",
+      "focus": "不忙",
+      "distractors": [
+       "又忙",
+       "而忙",
+       "非忙"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-sizige-ban-bu-fei-4",
+      "text": "我们非亲非故，他却一直在帮我。",
+      "reading": "wǒmen fēi qīn fēi gù, tā què yìzhí zài bāng wǒ.",
+      "translation": "No somos ni parientes ni amigos y, sin embargo, él no deja de ayudarme.",
+      "focus": "非故",
+      "distractors": [
+       "不故",
+       "而故",
+       "半故"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-sizige-ban-bu-fei-5",
+      "text": "会议一结束，大家不约而同地站了起来。",
+      "reading": "huìyì yì jiéshù, dàjiā bù yuē ér tóng de zhàn le qǐlai.",
+      "translation": "En cuanto terminó la reunión, todos se levantaron a la vez, como si se hubieran puesto de acuerdo.",
+      "focus": "而",
+      "distractors": [
+       "又",
+       "就",
+       "不"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-sizige-ban-bu-fei-6",
+      "text": "不劳而获的钱，他一分也不要。",
+      "reading": "bù láo ér huò de qián, tā yì fēn yě bú yào.",
+      "translation": "No quiere ni un céntimo de dinero que no se haya ganado trabajando.",
+      "focus": "不劳",
+      "distractors": [
+       "半劳",
+       "非劳",
+       "无劳"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-sizige-ban-bu-fei-7",
+      "text": "这个办法既省钱又省时间。",
+      "reading": "zhège bànfǎ jì shěng qián yòu shěng shíjiān.",
+      "translation": "Este método ahorra tanto dinero como tiempo.",
+      "focus": "既",
+      "distractors": [
+       "而",
+       "非",
+       "半"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 25,
+   "label": "四字格: 忽A忽B, 时A时B, 或A或B, 东A西B, 七A八B",
+   "lesson": {
+    "id": "hsk79-sizige-hu-shi-dong-qi",
+    "level": "hsk-7-9",
+    "title": "Fórmulas de cuatro caracteres 忽A忽B, 时A时B, 或A或B, 东A西B, 七A八B: alternancia y desorden",
+    "summary": "忽A忽B y 时A时B oscilan entre dos opuestos; 或A或B significa «de una u otra manera»; 东A西B, «por aquí y por allá», y 七A八B, «mucho y en desorden».",
+    "pattern": [
+     "忽 + A + 忽 + B / 时 + A + 时 + B (忽冷忽热, 时好时坏)",
+     "或 + A + 或 + B (或多或少)",
+     "东 + V + 西 + V / 七 + A + 八 + B (东张西望, 七嘴八舌)"
+    ],
+    "body": [
+     "Esta familia describe cosas que se alternan o que están dispersas. 忽A忽B y 时A时B hacen alternar dos opuestos: 忽冷忽热 («ahora frío, ahora calor»), 忽高忽低; 时好时坏 («unas veces bien, otras mal»), 时多时少. 忽 sugiere cambios bruscos; 时, una alternancia más suelta, a ratos. 或A或B significa «en cierta medida» o «de una u otra forma»: 或多或少 («más o menos»), 或早或晚 («tarde o temprano»).",
+     "东A西B usa dos verbos relacionados para acciones hechas aquí y allá, en todas direcciones: 东张西望 («mirar a todos lados»), 东奔西走 («ir de un lado para otro»). 七A八B, con dos sustantivos o verbos relacionados, significa «mucho y en desorden»: 七嘴八舌 («todos hablando a la vez»), 七手八脚 («muchas manos atropelladamente»), 七上八下 («con el corazón en un puño», muy inquieto).",
+     "El ejemplo de contraste usa 忽然, el adverbio corriente «de repente» (灯忽然灭了). En 忽冷忽热 la sílaba 忽 forma parte del molde; en el chino de todos los días un 忽 suelto no sustituye a 忽然 delante de un verbo (忽听, 忽见 son literarios), y tampoco 时 y 或 significan por sí solos «a veces» o «quizá» en la lengua hablada. Un error frecuente es romper la pareja: los números y las direcciones son fijos (七……八……, 东……西……), así que 七嘴九舌 o 东张东望 son incorrectos."
+    ],
+    "examples": [
+     {
+      "id": "hsk79-sizige-hu-shi-dong-qi-1",
+      "text": "最近的天气忽冷忽热，很容易感冒。",
+      "reading": "zuìjìn de tiānqì hū lěng hū rè, hěn róngyì gǎnmào.",
+      "translation": "Últimamente el tiempo pasa del frío al calor sin parar, así que es fácil resfriarse.",
+      "focus": "忽热",
+      "distractors": [
+       "不热",
+       "而热",
+       "非热"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-sizige-hu-shi-dong-qi-2",
+      "text": "他的成绩时好时坏，很不稳定。",
+      "reading": "tā de chéngjì shí hǎo shí huài, hěn bù wěndìng.",
+      "translation": "Sus notas unas veces son buenas y otras malas; son muy irregulares.",
+      "focus": "时坏",
+      "distractors": [
+       "而坏",
+       "不坏",
+       "无坏"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-sizige-hu-shi-dong-qi-3",
+      "text": "他的话或多或少有些道理。",
+      "reading": "tā de huà huò duō huò shǎo yǒuxiē dàolǐ.",
+      "translation": "Lo que dice tiene algo de razón, más o menos.",
+      "focus": "或少",
+      "distractors": [
+       "而少",
+       "非少",
+       "不少"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-sizige-hu-shi-dong-qi-4",
+      "text": "他在门口东张西望，好像在找人。",
+      "reading": "tā zài ménkǒu dōng zhāng xī wàng, hǎoxiàng zài zhǎo rén.",
+      "translation": "Está en la puerta mirando a todos lados, como si buscara a alguien.",
+      "focus": "西望",
+      "distractors": [
+       "东望",
+       "南望",
+       "而望"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-sizige-hu-shi-dong-qi-5",
+      "text": "他东奔西走，忙得连饭都顾不上吃。",
+      "reading": "tā dōng bēn xī zǒu, máng de lián fàn dōu gù bu shàng chī.",
+      "translation": "Va de un lado para otro, tan ocupado que ni siquiera tiene tiempo para comer.",
+      "focus": "东奔",
+      "distractors": [
+       "西奔",
+       "北奔",
+       "忽奔"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-sizige-hu-shi-dong-qi-6",
+      "text": "大家七嘴八舌地讨论起来。",
+      "reading": "dàjiā qī zuǐ bā shé de tǎolùn qǐlai.",
+      "translation": "Todos se pusieron a discutirlo hablando a la vez.",
+      "focus": "八舌",
+      "distractors": [
+       "九舌",
+       "八嘴",
+       "而舌"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-sizige-hu-shi-dong-qi-7",
+      "text": "这个消息让他心里七上八下的。",
+      "reading": "zhège xiāoxi ràng tā xīnli qī shàng bā xià de.",
+      "translation": "La noticia lo tiene con el corazón en un puño.",
+      "focus": "八下",
+      "distractors": [
+       "九下",
+       "七下",
+       "东下"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-sizige-hu-shi-dong-qi-8",
+      "text": "灯忽然灭了。",
+      "reading": "dēng hūrán miè le.",
+      "translation": "La luz se apagó de repente.",
+      "focus": "忽然",
+      "distractors": [
+       "时",
+       "或",
+       "东"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 25,
+   "label": "四字格: 无A不B, 无A可B, 可A可B, 连A带B, 自A自B",
+   "lesson": {
+    "id": "hsk79-sizige-wu-ke-lian-zi",
+    "level": "hsk-7-9",
+    "title": "Fórmulas de cuatro caracteres 无A不B, 无A可B, 可A可B, 连A带B, 自A自B: totalidad, elección y uno mismo",
+    "summary": "无A不B significa «todo, sin excepción»; 无A可B, «no hay nada que B»; 可A可B, «da igual una cosa que otra»; 连A带B, «las dos cosas a la vez», y 自A自B, «por uno mismo» o «a uno mismo».",
+    "pattern": [
+     "无 + A + 不 + B / 无 + A + 可 + B (无话不谈, 无话可说)",
+     "可 + A + 可 + B (可有可无)",
+     "连 + A + 带 + B / 自 + A + 自 + B (连蹦带跳, 自言自语)"
+    ],
+    "body": [
+     "Estos moldes expresan totalidad, elección o algo que uno hace por sí mismo. 无A不B es una doble negación que significa «todo, sin excepción»: 无话不谈 («hablar de todo»), 无所不知 («saberlo todo»), 无恶不作 («no detenerse ante ninguna maldad»). 无A可B significa que no hay ningún A que se pueda B: 无话可说 («no tener nada que decir»), 无家可归 («no tener adónde ir, estar sin hogar»), 无路可走. Se parecen, pero son opuestos: 无话不谈 indica una amistad íntima; 无话可说, que a uno ya no le queda nada que decir.",
+     "可A可B, a menudo con una palabra y su contraria, significa que cualquiera de las dos opciones vale, es decir, que no importa mucho: 可有可无 («prescindible»), 可大可小. 连A带B une dos acciones o cosas que se hacen o se toman juntas: 连蹦带跳 («dando brincos y saltos»), 连吃带喝, 连人带车. 自A自B indica que la persona hace las dos cosas por sí misma o a sí misma: 自言自语 («hablar solo»), 自作自受 («cada uno recoge lo que siembra»), 自给自足 («autosuficiente»).",
+     "El ejemplo de contraste usa 自己, la palabra corriente para «uno mismo» (你得自己决定). El 自 de 自言自语 es una sílaba ligada y no puede sustituir a 自己 delante de un verbo de dos sílabas como 决定 (en la lengua escrita se dice 自行决定). Un error frecuente es confundir 不 y 可 en los moldes con 无, lo que invierte el sentido."
+    ],
+    "examples": [
+     {
+      "id": "hsk79-sizige-wu-ke-lian-zi-1",
+      "text": "他俩是知心朋友，无话不谈。",
+      "reading": "tā liǎ shì zhīxīn péngyou, wú huà bù tán.",
+      "translation": "Esos dos son amigos íntimos y se lo cuentan todo.",
+      "focus": "不谈",
+      "distractors": [
+       "可谈",
+       "而谈",
+       "非谈"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-sizige-wu-ke-lian-zi-2",
+      "text": "证据摆在面前，他无话可说。",
+      "reading": "zhèngjù bǎi zài miànqián, tā wú huà kě shuō.",
+      "translation": "Con las pruebas delante, no tuvo nada que decir.",
+      "focus": "可说",
+      "distractors": [
+       "而说",
+       "非说",
+       "自说"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-sizige-wu-ke-lian-zi-3",
+      "text": "这些装饰可有可无，去掉也行。",
+      "reading": "zhèxiē zhuāngshì kě yǒu kě wú, qùdiào yě xíng.",
+      "translation": "Estos adornos son prescindibles; se pueden quitar.",
+      "focus": "可无",
+      "distractors": [
+       "不无",
+       "而无",
+       "自无"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-sizige-wu-ke-lian-zi-4",
+      "text": "孩子们连蹦带跳地跑进了教室。",
+      "reading": "háizimen lián bèng dài tiào de pǎo jìn le jiàoshì.",
+      "translation": "Los niños entraron en el aula dando brincos y saltos.",
+      "focus": "带",
+      "distractors": [
+       "和",
+       "而",
+       "又"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-sizige-wu-ke-lian-zi-5",
+      "text": "他一个人坐在那儿自言自语。",
+      "reading": "tā yí ge rén zuò zài nàr zì yán zì yǔ.",
+      "translation": "Está ahí sentado, solo, hablando consigo mismo.",
+      "focus": "自语",
+      "distractors": [
+       "而语",
+       "不语",
+       "无语"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-sizige-wu-ke-lian-zi-6",
+      "text": "他什么都懂，好像无所不知。",
+      "reading": "tā shénme dōu dǒng, hǎoxiàng wú suǒ bù zhī.",
+      "translation": "Lo entiende todo; parece que lo sabe todo.",
+      "focus": "不知",
+      "distractors": [
+       "可知",
+       "而知",
+       "自知"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-sizige-wu-ke-lian-zi-7",
+      "text": "这是你自作自受，怪不了别人。",
+      "reading": "zhè shì nǐ zì zuò zì shòu, guài bu liǎo biérén.",
+      "translation": "Te lo has buscado tú solo; no puedes echarle la culpa a nadie.",
+      "focus": "自受",
+      "distractors": [
+       "他受",
+       "而受",
+       "无受"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-sizige-wu-ke-lian-zi-8",
+      "text": "这件事你得自己决定。",
+      "reading": "zhè jiàn shì nǐ děi zìjǐ juédìng.",
+      "translation": "Esto tienes que decidirlo tú mismo.",
+      "focus": "自己",
+      "distractors": [
+       "自言",
+       "自",
+       "连"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 26,
+   "label": "话语标记: 不瞒你说, 老实说, 说真的, 要（让）我说, （你）还别说",
+   "lesson": {
+    "id": "hsk79-marker-frankness",
+    "level": "hsk-7-9",
+    "title": "Marcadores discursivos de franqueza y opinión: 不瞒你说, 老实说, 说真的, 要我说, 你还别说",
+    "summary": "Estas frases hechas, al principio de la oración, anuncian una confesión sincera, una opinión honesta, un consejo o el reconocimiento, a regañadientes, de que algo funciona.",
+    "pattern": [
+     "不瞒你说 / 老实说 / 说真的，+ oración",
+     "要（让）我说，+ consejo",
+     "（你）还别说，+ oración"
+    ],
+    "body": [
+     "Los marcadores discursivos (话语标记) son frases hechas que van al principio de la oración, normalmente seguidas de una coma, e indican al oyente cómo debe interpretar lo que viene a continuación. Este grupo señala franqueza o un punto de vista personal. 不瞒你说 («para serte sincero», «no te lo voy a ocultar») confiesa algo que el hablante se había callado; 老实说 y 说真的 («sinceramente», «la verdad es que») anuncian una opinión franca; 要我说 o 让我说 («si me preguntas a mí», «yo que tú») ofrecen un consejo; 你还别说, o simplemente 还别说 («pues mira», «la verdad es que sí»), reconocen con cierta sorpresa que algo es mejor de lo esperado.",
+     "Su forma es fija: no puedes cambiar la persona (不瞒我说), suprimir una palabra (说老实) ni alterar el orden (真的说). Además necesitan una oración detrás; solos no dicen nada.",
+     "El ejemplo de contraste usa 老实 como adjetivo corriente, «honrado» (一个很老实的人). Solo 老实说, con 说, funciona como marcador, y un marcador no puede modificar a un sustantivo. Un error frecuente es poner en el lugar del marcador una conjunción como 虽然 o 由于: estas necesitan una segunda oración enlazada con 但是 o 所以 y no introducen un comentario sincero."
+    ],
+    "examples": [
+     {
+      "id": "hsk79-marker-frankness-1",
+      "text": "不瞒你说，这家公司我早就不想待了。",
+      "reading": "bù mán nǐ shuō, zhè jiā gōngsī wǒ zǎo jiù bù xiǎng dāi le.",
+      "translation": "Para serte sincero, hace tiempo que no quiero seguir en esta empresa.",
+      "focus": "不瞒你说",
+      "distractors": [
+       "不瞒我说",
+       "不是我说你",
+       "虽然"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-marker-frankness-2",
+      "text": "老实说，你这篇文章写得不怎么样。",
+      "reading": "lǎoshi shuō, nǐ zhè piān wénzhāng xiě de bù zěnmeyàng.",
+      "translation": "Sinceramente, este artículo tuyo no es gran cosa.",
+      "focus": "老实说",
+      "distractors": [
+       "老实地",
+       "说老实",
+       "由于"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk79-marker-frankness-3",
+      "text": "说真的，我挺羡慕你的。",
+      "reading": "shuō zhēn de, wǒ tǐng xiànmù nǐ de.",
+      "translation": "La verdad es que te tengo bastante envidia.",
+      "focus": "说真的",
+      "distractors": [
+       "真的说",
+       "说真地",
+       "因为"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk79-marker-frankness-4",
+      "text": "要我说，这件事你就别管了。",
+      "reading": "yào wǒ shuō, zhè jiàn shì nǐ jiù bié guǎn le.",
+      "translation": "Si me preguntas a mí, tú no te metas en este asunto.",
+      "focus": "要我说",
+      "distractors": [
+       "把我说",
+       "被我说",
+       "虽然"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-marker-frankness-5",
+      "text": "让我说，你应该先跟他道个歉。",
+      "reading": "ràng wǒ shuō, nǐ yīnggāi xiān gēn tā dào ge qiàn.",
+      "translation": "Yo que tú, primero le pediría perdón.",
+      "focus": "让我说",
+      "distractors": [
+       "让说我",
+       "我让说",
+       "因为"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-marker-frankness-6",
+      "text": "你还别说，这个办法真管用。",
+      "reading": "nǐ hái bié shuō, zhège bànfǎ zhēn guǎnyòng.",
+      "translation": "Pues mira, este método funciona de verdad.",
+      "focus": "还别说",
+      "distractors": [
+       "还不说",
+       "别还说",
+       "还没说"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-marker-frankness-7",
+      "text": "他是个很老实的人。",
+      "reading": "tā shì ge hěn lǎoshi de rén.",
+      "translation": "Es una persona muy honrada.",
+      "focus": "老实",
+      "distractors": [
+       "老实说",
+       "说真的",
+       "不瞒你说"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "老实说",
+     "说真的"
+    ]
+   }
+  },
+  {
+   "row": 26,
+   "label": "话语标记: 换句话说, 反过来（说）, 简（而）言之, 总的来说, 总而言之, 概括来说, 综上所述, 归根到底",
+   "lesson": {
+    "id": "hsk79-marker-summing-up",
+    "level": "hsk-7-9",
+    "title": "Marcadores discursivos para reformular y resumir: 换句话说, 反过来说, 简而言之, 总而言之, 综上所述…",
+    "summary": "Reformula con 换句话说, cambia la perspectiva con 反过来说, abrevia con 简而言之 y concluye con 总的来说, 总而言之, 概括来说, 综上所述 o 归根到底.",
+    "pattern": [
+     "换句话说 / 反过来（说） / 简（而）言之，+ oración",
+     "总的来说 / 总而言之 / 概括来说 / 综上所述，+ conclusión",
+     "A + 归根到底 + 是 + B"
+    ],
+    "body": [
+     "Estos marcadores reformulan o resumen. 换句话说 («dicho de otro modo», «en otras palabras») dice lo mismo de otra manera; 反过来 o 反过来说 («a la inversa», «visto al revés») lo considera desde el lado opuesto; 简而言之, también 简言之 («en resumen», «en pocas palabras»), lo abrevia.",
+     "Para cerrar un pasaje, 总的来说 («en general», «en conjunto») y 总而言之 («en definitiva», «en suma») dan un juicio global; 概括来说 («resumiendo») condensa las ideas principales; 综上所述 («por todo lo expuesto», «en conclusión») es formal y escrito, propio del final de un informe o de una redacción; 归根到底 («en el fondo», «en última instancia») va a la causa de raíz y a menudo se coloca delante del verbo: ……归根到底是…….",
+     "El ejemplo de contraste usa 概括 como verbo corriente, «resumir» (概括一下内容); solo 概括来说 es el marcador. Un error frecuente es desordenar las formas de cuatro caracteres, que tienen estructura de chino clásico: 总而言之 y 简而言之 siguen ambas el molde A而言之 y no pueden convertirse en 总而说之."
+    ],
+    "examples": [
+     {
+      "id": "hsk79-marker-summing-up-1",
+      "text": "他从来不迟到，换句话说，他很守时。",
+      "reading": "tā cónglái bù chídào, huàn jù huà shuō, tā hěn shǒushí.",
+      "translation": "Nunca llega tarde; en otras palabras, es muy puntual.",
+      "focus": "换句话说",
+      "distractors": [
+       "换话句说",
+       "反过来说",
+       "虽然"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-marker-summing-up-2",
+      "text": "工作太累会影响健康，反过来说，身体不好也影响工作。",
+      "reading": "gōngzuò tài lèi huì yǐngxiǎng jiànkāng, fǎn guòlai shuō, shēntǐ bù hǎo yě yǐngxiǎng gōngzuò.",
+      "translation": "Trabajar demasiado afecta a la salud; a la inversa, la mala salud también afecta al trabajo.",
+      "focus": "反过来说",
+      "distractors": [
+       "换句话说",
+       "过来反说",
+       "虽然"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-marker-summing-up-3",
+      "text": "总的来说，这次旅行还是很愉快的。",
+      "reading": "zǒng de lái shuō, zhè cì lǚxíng háishi hěn yúkuài de.",
+      "translation": "En general, este viaje ha sido bastante agradable.",
+      "focus": "总的来说",
+      "distractors": [
+       "总来的说",
+       "总是",
+       "由于"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk79-marker-summing-up-4",
+      "text": "简而言之，我们需要更多的时间。",
+      "reading": "jiǎn ér yán zhī, wǒmen xūyào gèng duō de shíjiān.",
+      "translation": "En pocas palabras, necesitamos más tiempo.",
+      "focus": "简而言之",
+      "distractors": [
+       "简而说之",
+       "简直",
+       "因为"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-marker-summing-up-5",
+      "text": "综上所述，这个方案是可行的。",
+      "reading": "zōng shàng suǒ shù, zhège fāng'àn shì kěxíng de.",
+      "translation": "Por todo lo expuesto, este plan es viable.",
+      "focus": "综上所述",
+      "distractors": [
+       "上述",
+       "所述综上",
+       "因为"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-marker-summing-up-6",
+      "text": "这些问题归根到底是钱的问题。",
+      "reading": "zhèxiē wèntí guī gēn dào dǐ shì qián de wèntí.",
+      "translation": "En el fondo, todos estos problemas son una cuestión de dinero.",
+      "focus": "归根到底",
+      "distractors": [
+       "归纳",
+       "到底归根",
+       "虽然"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-marker-summing-up-7",
+      "text": "总而言之，安全最重要。",
+      "reading": "zǒng ér yán zhī, ānquán zuì zhòngyào.",
+      "translation": "En definitiva, lo más importante es la seguridad.",
+      "focus": "总而言之",
+      "distractors": [
+       "总算",
+       "言而总之",
+       "虽然"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-marker-summing-up-8",
+      "text": "请你概括一下这篇文章的主要内容。",
+      "reading": "qǐng nǐ gàikuò yíxià zhè piān wénzhāng de zhǔyào nèiróng.",
+      "translation": "Resume, por favor, el contenido principal de este artículo.",
+      "focus": "概括",
+      "distractors": [
+       "概括来说",
+       "总而言之",
+       "综上所述"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "换句话说",
+     "反过来说",
+     "简而言之",
+     "总而言之",
+     "综上所述"
+    ]
+   }
+  },
+  {
+   "row": 26,
+   "label": "话语标记: 可不（是嘛）, 这不, 不是, 不是我说你, 你看你, 说到哪儿去了, 真是的",
+   "lesson": {
+    "id": "hsk79-marker-reacting",
+    "level": "hsk-7-9",
+    "title": "Marcadores discursivos para asentir, objetar y reprochar: 可不是嘛, 这不, 不是, 你看你, 真是的…",
+    "summary": "可不是嘛 expresa acuerdo, 这不 aporta una prueba, 不是 objeta, y 不是我说你, 你看你, 说到哪儿去了 y 真是的 reprochan o quitan importancia a algo.",
+    "pattern": [
+     "可不（是嘛） / 这不，+ oración",
+     "不是，+ objeción",
+     "不是我说你 / 你看你 / 你说到哪儿去了 / 真是的"
+    ],
+    "body": [
+     "Estos marcadores reaccionan a lo que otra persona ha dicho o hecho. 可不是嘛, o simplemente 可不, expresa un acuerdo entusiasta («¡y que lo digas!», «¡exacto!»). 这不 («mira», «sin ir más lejos») introduce un hecho nuevo que demuestra lo que se acaba de decir. 不是 al principio de una respuesta objeta o interrumpe («no, espera»; «un momento»).",
+     "Los demás sirven para reprochar. 不是我说你 («no es por nada, pero», «siento decírtelo, pero») suaviza la crítica que viene detrás; 你看你 («¡mírate!», «¡pero mira que eres…!») regaña a alguien por un descuido; 你说到哪儿去了 («¡pero qué dices!») rechaza con cortesía una disculpa, un agradecimiento o una sospecha por innecesarios; 真是的 («¡hay que ver!», «¡vaya, hombre!») muestra fastidio y puede ir al principio o al final de lo que se dice.",
+     "El ejemplo de contraste usa 不是 con su sentido corriente dentro de una oración: 我不是不想去 («no es que no quiera ir»). Como marcador, 不是 va solo y seguido de coma. Un error frecuente es interpretar estos marcadores al pie de la letra: 你说到哪儿去了 no pregunta «adónde», y 可不是嘛 es un asentimiento, no una pregunta negativa."
+    ],
+    "examples": [
+     {
+      "id": "hsk79-marker-reacting-1",
+      "text": "可不是嘛，今天热得要命。",
+      "reading": "kě bú shì ma, jīntiān rè de yàomìng.",
+      "translation": "¡Y que lo digas! Hoy hace un calor horrible.",
+      "focus": "可不是嘛",
+      "distractors": [
+       "可是不嘛",
+       "难道",
+       "虽然"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-marker-reacting-2",
+      "text": "他最近特别忙，这不，周末又去加班了。",
+      "reading": "tā zuìjìn tèbié máng, zhè bù, zhōumò yòu qù jiābān le.",
+      "translation": "Últimamente está muy ocupado; sin ir más lejos, este fin de semana ha vuelto a ir a trabajar.",
+      "focus": "这不",
+      "distractors": [
+       "这是",
+       "不这",
+       "因为"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-marker-reacting-3",
+      "text": "不是，你先听我把话说完。",
+      "reading": "bú shì, nǐ xiān tīng wǒ bǎ huà shuō wán.",
+      "translation": "No, espera, déjame terminar primero.",
+      "focus": "不是",
+      "distractors": [
+       "没是",
+       "别是",
+       "因为"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-marker-reacting-4",
+      "text": "不是我说你，你也太粗心了。",
+      "reading": "bú shì wǒ shuō nǐ, nǐ yě tài cūxīn le.",
+      "translation": "No es por nada, pero eres demasiado descuidado.",
+      "focus": "不是我说你",
+      "distractors": [
+       "不是你说我",
+       "是我不说你",
+       "虽然"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-marker-reacting-5",
+      "text": "你看你，又把衣服弄脏了。",
+      "reading": "nǐ kàn nǐ, yòu bǎ yīfu nòngzāng le.",
+      "translation": "¡Mírate! Ya te has vuelto a manchar la ropa.",
+      "focus": "你看你",
+      "distractors": [
+       "看你说的",
+       "看你你",
+       "因为"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-marker-reacting-6",
+      "text": "你说到哪儿去了，我怎么会怪你呢？",
+      "reading": "nǐ shuō dào nǎr qù le, wǒ zěnme huì guài nǐ ne?",
+      "translation": "¡Pero qué dices! ¿Cómo te voy a echar la culpa?",
+      "focus": "哪儿",
+      "distractors": [
+       "这儿",
+       "什么",
+       "谁"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-marker-reacting-7",
+      "text": "真是的，他怎么又迟到了！",
+      "reading": "zhēn shì de, tā zěnme yòu chídào le!",
+      "translation": "¡Hay que ver! ¿Cómo puede llegar tarde otra vez?",
+      "focus": "真是的",
+      "distractors": [
+       "真是地",
+       "认真",
+       "因为"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk79-marker-reacting-8",
+      "text": "我不是不想去，是没时间。",
+      "reading": "wǒ bú shì bù xiǎng qù, shì méi shíjiān.",
+      "translation": "No es que no quiera ir; es que no tengo tiempo.",
+      "focus": "不是",
+      "distractors": [
+       "没是",
+       "别",
+       "不有"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "这不",
+     "不是",
+     "真是的"
+    ]
+   }
+  },
+  {
+   "row": 26,
+   "label": "话语标记: 话是这么说, 话（又）说回来, 退一步说, 无论如何, 这样一来",
+   "lesson": {
+    "id": "hsk79-marker-concession",
+    "level": "hsk-7-9",
+    "title": "Marcadores discursivos para conceder, matizar y sacar consecuencias: 话又说回来, 退一步说, 无论如何…",
+    "summary": "话是这么说 y 话又说回来 conceden un punto y dan un giro; 退一步说 concede a efectos de argumentación; 无论如何 mantiene una postura firme, y 这样一来 extrae el resultado.",
+    "pattern": [
+     "话是这么说，可 / 但……",
+     "……，话（又）说回来，…… / 退一步说，就算……也……",
+     "无论如何，…… / ……，这样一来，……"
+    ],
+    "body": [
+     "Estos marcadores conceden un punto y luego dan un giro, o extraen una consecuencia. 话是这么说 («eso es verdad, pero», «sí, pero») acepta lo dicho y va seguido de 可 o 但; 话又说回来, también 话说回来 («por otro lado», «dicho esto»), introduce la otra cara después de una crítica o una afirmación; 退一步说 («en el peor de los casos», «suponiendo lo peor») concede algo para poder seguir argumentando y suele ir seguido de 就算 o 即使.",
+     "无论如何 («pase lo que pase», «en cualquier caso») expresa una decisión firme ocurra lo que ocurra; 这样一来 («así», «de este modo», «como consecuencia») extrae la consecuencia del hecho que se acaba de mencionar.",
+     "El ejemplo de contraste usa 无论 como conjunción corriente seguida de una oración interrogativa y de 都 (无论天气怎么样，……都……). El marcador 无论如何 es completo por sí mismo y va delante de una coma. Un error frecuente es romper estas frases hechas: 话又说回来 usa 回来 («volver» al otro lado de la cuestión), no 过来 ni 下去, y 退一步说 no puede convertirse en 下一步 («el siguiente paso»)."
+    ],
+    "examples": [
+     {
+      "id": "hsk79-marker-concession-1",
+      "text": "话是这么说，可真做起来并不容易。",
+      "reading": "huà shì zhème shuō, kě zhēn zuò qǐlai bìng bù róngyì.",
+      "translation": "Eso es verdad, pero a la hora de hacerlo no es nada fácil.",
+      "focus": "话是这么说",
+      "distractors": [
+       "话这么是说",
+       "说话",
+       "因为"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-marker-concession-2",
+      "text": "他脾气不好，话又说回来，人还是挺好的。",
+      "reading": "tā píqi bù hǎo, huà yòu shuō huílai, rén háishi tǐng hǎo de.",
+      "translation": "Tiene mal carácter; por otro lado, en el fondo es bastante buena persona.",
+      "focus": "说回来",
+      "distractors": [
+       "说出来",
+       "说下去",
+       "回来说"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-marker-concession-3",
+      "text": "话说回来，这也不全是他的错。",
+      "reading": "huà shuō huílai, zhè yě bù quán shì tā de cuò.",
+      "translation": "Dicho esto, tampoco es todo culpa suya.",
+      "focus": "话说回来",
+      "distractors": [
+       "话回来说",
+       "说话回来",
+       "因为"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-marker-concession-4",
+      "text": "退一步说，就算失败了，也能学到东西。",
+      "reading": "tuì yí bù shuō, jiùsuàn shībài le, yě néng xuédào dōngxi.",
+      "translation": "En el peor de los casos, aunque fracasemos, algo aprenderemos.",
+      "focus": "退一步说",
+      "distractors": [
+       "下一步",
+       "一步退说",
+       "因为"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-marker-concession-5",
+      "text": "无论如何，你都得把他找回来。",
+      "reading": "wúlùn rúhé, nǐ dōu děi bǎ tā zhǎo huílai.",
+      "translation": "Pase lo que pase, tienes que encontrarlo y traerlo de vuelta.",
+      "focus": "如何",
+      "distractors": [
+       "什么",
+       "谁",
+       "哪儿"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk79-marker-concession-6",
+      "text": "地铁修好了，这样一来，上班方便多了。",
+      "reading": "dìtiě xiū hǎo le, zhèyàng yì lái, shàngbān fāngbiàn duō le.",
+      "translation": "Ya han terminado la línea de metro; así, ir al trabajo es mucho más cómodo.",
+      "focus": "这样一来",
+      "distractors": [
+       "一来",
+       "一来这样",
+       "虽然"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-marker-concession-7",
+      "text": "无论天气怎么样，比赛都照常进行。",
+      "reading": "wúlùn tiānqì zěnmeyàng, bǐsài dōu zhàocháng jìnxíng.",
+      "translation": "Haga el tiempo que haga, el partido se jugará como estaba previsto.",
+      "focus": "无论",
+      "distractors": [
+       "虽然",
+       "因为",
+       "如何"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ]
+   }
+  },
+  {
+   "row": 27,
+   "label": "固定格式: X到这个地步/份上, X得要命/要死, 别提（有）多……了, 不知X是/才好, 你说你一个X",
+   "lesson": {
+    "id": "hsk79-format-strong-feeling",
+    "level": "hsk-7-9",
+    "title": "Estructuras fijas de sentimiento intenso: 到这个地步, 得要命, 别提多……了, 不知……才好, 你说你一个X",
+    "summary": "Estas estructuras coloquiales subrayan hasta dónde ha llegado una situación, un grado extremo, una sensación de impotencia o un reproche.",
+    "pattern": [
+     "X + 到这个地步 / 份上",
+     "adjetivo + 得要命 / 要死；别提（有）多 + adjetivo + 了",
+     "不知 + X + 是好 / 才好；你说你一个 + sustantivo，……"
+    ],
+    "body": [
+     "Estas estructuras coloquiales expresan un sentimiento intenso. X到这个地步 o X到这个份上 («haber llegado a tal punto», «a estos extremos») subraya que una situación ha ido demasiado lejos, normalmente para mal: 闹到这个地步, 说到这个份上. X得要命 y X得要死 («horrores», «de muerte») colocan un grado extremo, con 得, detrás de un adjetivo o de un verbo de sentimiento: 重得要命, 饿得要死. 别提（有）多 + adjetivo + 了 («no te imaginas lo…», «no veas qué…») es una exclamación de grado: 别提多美了, 别提有多高兴了.",
+     "不知X是好 o 不知X才好 («no saber qué demonios hacer») muestra impotencia; X suele ser un sintagma interrogativo: 不知说什么才好, 不知如何是好. 你说你一个X，…… («¡pero hombre, tú, que eres un X, y…!») reprocha a alguien que no esté a la altura de lo que es: 你说你一个大学生，连这个都不会？",
+     "El ejemplo de contraste usa 极了, que va directamente detrás del adjetivo, sin 得 (好吃极了). 要命 y 要死 necesitan 得 delante: 好吃得要命, nunca 好吃要命. Un error frecuente es omitir el 了 final de 别提多……了, que la exclamación necesita."
+    ],
+    "examples": [
+     {
+      "id": "hsk79-format-strong-feeling-1",
+      "text": "事情已经闹到这个地步，再后悔也没用了。",
+      "reading": "shìqing yǐjīng nào dào zhège dìbù, zài hòuhuǐ yě méi yòng le.",
+      "translation": "Las cosas ya han llegado a este punto; ahora de nada sirve arrepentirse.",
+      "focus": "地步",
+      "distractors": [
+       "地点",
+       "面子",
+       "样子上"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-format-strong-feeling-2",
+      "text": "都说到这个份上了，你还不明白吗？",
+      "reading": "dōu shuō dào zhège fèn shang le, nǐ hái bù míngbai ma?",
+      "translation": "Te lo he dicho ya con todas las letras, ¿y todavía no lo entiendes?",
+      "focus": "份上",
+      "distractors": [
+       "份下",
+       "地上",
+       "面上"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-format-strong-feeling-3",
+      "text": "这个箱子重得要命，我一个人搬不动。",
+      "reading": "zhège xiāngzi zhòng de yàomìng, wǒ yí ge rén bān bu dòng.",
+      "translation": "Esta caja pesa una barbaridad; yo solo no puedo moverla.",
+      "focus": "要命",
+      "distractors": [
+       "要紧",
+       "要求",
+       "命要"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-format-strong-feeling-4",
+      "text": "我一天没吃饭，饿得要死。",
+      "reading": "wǒ yì tiān méi chī fàn, è de yàosǐ.",
+      "translation": "No he comido en todo el día; me muero de hambre.",
+      "focus": "要死",
+      "distractors": [
+       "要命死",
+       "死要",
+       "要活"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-format-strong-feeling-5",
+      "text": "那里的风景别提多美了！",
+      "reading": "nàli de fēngjǐng bié tí duō měi le!",
+      "translation": "¡No te imaginas lo bonito que es el paisaje allí!",
+      "focus": "别提",
+      "distractors": [
+       "不提",
+       "没提",
+       "别看"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-format-strong-feeling-6",
+      "text": "他哭得这么伤心，我真不知说什么才好。",
+      "reading": "tā kū de zhème shāngxīn, wǒ zhēn bù zhī shuō shénme cái hǎo.",
+      "translation": "Llora con tanta pena que de verdad no sé qué decirle.",
+      "focus": "才好",
+      "distractors": [
+       "才坏",
+       "刚好",
+       "很好"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-format-strong-feeling-7",
+      "text": "你说你一个大学生，连这个都不会？",
+      "reading": "nǐ shuō nǐ yí ge dàxuéshēng, lián zhège dōu bú huì?",
+      "translation": "Hay que ver: un universitario como tú, ¿y no sabes hacer ni esto?",
+      "focus": "你说你",
+      "distractors": [
+       "说你你",
+       "你和你",
+       "因为"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-format-strong-feeling-8",
+      "text": "这个菜好吃极了。",
+      "reading": "zhège cài hǎochī jí le.",
+      "translation": "Este plato está riquísimo.",
+      "focus": "极了",
+      "distractors": [
+       "要命",
+       "要死",
+       "别提"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 27,
+   "label": "固定格式: 不亚于, 仅次于, 莫过于, 何至于, 谈何……, 有何X",
+   "lesson": {
+    "id": "hsk79-format-compare-rhetorical",
+    "level": "hsk-7-9",
+    "title": "Estructuras fijas de comparación y preguntas retóricas: 不亚于, 仅次于, 莫过于, 何至于, 谈何容易, 有何",
+    "summary": "Estas estructuras formales comparan (不亚于, 仅次于, 莫过于) o hacen una pregunta retórica (何至于, 谈何, 有何) para negar algo.",
+    "pattern": [
+     "A + 不亚于 / 仅次于 + B；最…… + 莫过于 + B",
+     "何至于 + verbo；…… + 谈何容易",
+     "有何 + X (有何不可)"
+    ],
+    "body": [
+     "Estas estructuras formales comparan o hacen preguntas retóricas. 不亚于 («no ser inferior a», «no tener nada que envidiar a») dice que A es al menos tan bueno como B; 仅次于 («solo por detrás de») sitúa a A justo por debajo de B; 莫过于 («nada supera a») nombra el caso más extremo, a menudo después de 最: 最大的快乐莫过于…….",
+     "何至于 («¿hace falta llegar a…?», «¿a qué viene…?») indica que una reacción es desproporcionada; 谈何 («cómo se puede hablar de»), casi siempre en 谈何容易, dice que algo dista mucho de ser fácil; 有何 + X («qué X hay») es la forma escrita de 有什么: 有何不可 («¿por qué no?»), 有何意见, 有何区别. 何至于 y 谈何 son siempre retóricos, y 有何 suele serlo (también puede hacer una pregunta real y cortés: 您有何意见？): 这样做有何不可？ quiere decir que hacerlo así está perfectamente bien.",
+     "El ejemplo de contraste usa 何况 («y mucho menos», «cuanto más»), que añade un caso más fuerte después de un primero (大人都搬不动，何况孩子呢). No cuestiona la intensidad de una reacción como 何至于. Un error frecuente es omitir 于 en 不亚于, 仅次于 y 莫过于: ese 于 introduce el término de la comparación y no se puede suprimir, igual que la preposición en «inferior a»."
+    ],
+    "examples": [
+     {
+      "id": "hsk79-format-compare-rhetorical-1",
+      "text": "她的中文水平不亚于中国人。",
+      "reading": "tā de Zhōngwén shuǐpíng bú yà yú Zhōngguó rén.",
+      "translation": "Su nivel de chino no tiene nada que envidiar al de un nativo.",
+      "focus": "不亚于",
+      "distractors": [
+       "不如于",
+       "不比于",
+       "仅次"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-format-compare-rhetorical-2",
+      "text": "他的成绩仅次于班长，排第二。",
+      "reading": "tā de chéngjì jǐn cì yú bānzhǎng, pái dì èr.",
+      "translation": "Sus notas solo están por detrás de las del delegado de clase; es el segundo.",
+      "focus": "仅次于",
+      "distractors": [
+       "莫过于",
+       "次于仅",
+       "仅于次"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-format-compare-rhetorical-3",
+      "text": "人生最大的快乐莫过于帮助别人。",
+      "reading": "rénshēng zuì dà de kuàilè mò guò yú bāngzhù biérén.",
+      "translation": "No hay mayor alegría en la vida que ayudar a los demás.",
+      "focus": "莫过于",
+      "distractors": [
+       "过于",
+       "不过于",
+       "仅次于"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-format-compare-rhetorical-4",
+      "text": "一点小事，何至于发这么大的火？",
+      "reading": "yìdiǎn xiǎo shì, hé zhìyú fā zhème dà de huǒ?",
+      "translation": "Por una tontería así, ¿a qué viene enfadarse tanto?",
+      "focus": "何至于",
+      "distractors": [
+       "何况",
+       "至于何",
+       "莫过于"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-format-compare-rhetorical-5",
+      "text": "没有资金，开公司谈何容易？",
+      "reading": "méiyǒu zījīn, kāi gōngsī tán hé róngyì?",
+      "translation": "Sin capital, ¿montar una empresa? Eso es más fácil decirlo que hacerlo.",
+      "focus": "谈何",
+      "distractors": [
+       "说何",
+       "谈谁",
+       "不亚于"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-format-compare-rhetorical-6",
+      "text": "这样做有何不可？",
+      "reading": "zhèyàng zuò yǒu hé bù kě?",
+      "translation": "¿Qué tiene de malo hacerlo así?",
+      "focus": "有何",
+      "distractors": [
+       "有什",
+       "没何",
+       "何有"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-format-compare-rhetorical-7",
+      "text": "大人都搬不动，何况孩子呢？",
+      "reading": "dàrén dōu bān bu dòng, hékuàng háizi ne?",
+      "translation": "Si ni siquiera los adultos pueden moverlo, ¡cuánto menos un niño!",
+      "focus": "何况",
+      "distractors": [
+       "何至于",
+       "谈何",
+       "有何"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "不亚于",
+     "仅次于",
+     "莫过于"
+    ]
+   }
+  },
+  {
+   "row": 27,
+   "label": "固定格式: 没什么/有什么+V+头儿, 没什么好+V+的, 无非/不过/只是……罢了/而已",
+   "lesson": {
+    "id": "hsk79-format-not-worth",
+    "level": "hsk-7-9",
+    "title": "Estructuras fijas para quitar importancia: 没什么看头儿, 没什么好说的, 无非……罢了, 不过……而已",
+    "summary": "没什么 / 有什么 + verbo + 头儿 y 没什么好 + verbo + 的 dicen que algo no vale la pena; 无非 / 不过 / 只是 …… 罢了 / 而已 dicen que se trata solo de eso.",
+    "pattern": [
+     "没什么 / 有什么 + verbo + 头儿",
+     "没什么好 + verbo + 的",
+     "无非 / 不过 / 只是 + …… + 罢了 / 而已"
+    ],
+    "body": [
+     "Estas estructuras quitan importancia a algo. 没什么 + verbo + 头儿 («no hay nada que valga la pena + infinitivo») usa un verbo convertido en sustantivo mediante 头儿: 没什么看头儿 («no merece la pena verlo»), 没什么吃头儿. 有什么 + verbo + 头儿 es la versión retórica, una pregunta que significa lo mismo: 这种游戏有什么玩头儿？ 没什么好 + verbo + 的 («no hay nada de qué + infinitivo») descarta una conversación o una preocupación: 没什么好说的, 没什么好怕的.",
+     "无非, 不过 o 只是 delante del predicado y 罢了 o 而已 al final presentan algo como «solo eso y nada más»: 他无非是想多赚点儿钱罢了 («lo único que quiere es ganar un poco más, nada más»). Cada extremo puede usarse solo, pero juntos subrayan lo poco que es, como en español «no es más que… y ya está».",
+     "El ejemplo de contraste usa 而且 («además»), que añade otra idea entre dos oraciones; se parece a 而已 en la forma, pero hace lo contrario: añade en lugar de limitar. Un error frecuente es omitir 头儿 o 的: 没什么看 y 没什么好说 están incompletos."
+    ],
+    "examples": [
+     {
+      "id": "hsk79-format-not-worth-1",
+      "text": "这部电影没什么看头儿。",
+      "reading": "zhè bù diànyǐng méi shénme kàntour.",
+      "translation": "No merece la pena ver esta película.",
+      "focus": "看头儿",
+      "distractors": [
+       "看着",
+       "看看",
+       "看过"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-format-not-worth-2",
+      "text": "这种游戏有什么玩头儿？",
+      "reading": "zhè zhǒng yóuxì yǒu shénme wántour?",
+      "translation": "¿Qué gracia tiene un juego como este?",
+      "focus": "有什么",
+      "distractors": [
+       "有多么",
+       "有哪个",
+       "有怎么"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-format-not-worth-3",
+      "text": "这点小伤没什么好担心的。",
+      "reading": "zhè diǎn xiǎo shāng méi shénme hǎo dānxīn de.",
+      "translation": "Esta herida de nada no es para preocuparse.",
+      "focus": "好",
+      "distractors": [
+       "很",
+       "坏",
+       "太"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-format-not-worth-4",
+      "text": "他无非是想多赚点儿钱罢了。",
+      "reading": "tā wúfēi shì xiǎng duō zhuàn diǎnr qián bàle.",
+      "translation": "Lo único que quiere es ganar un poco más de dinero, nada más.",
+      "focus": "罢了",
+      "distractors": [
+       "而且",
+       "了罢",
+       "算了"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-format-not-worth-5",
+      "text": "我不过是随便问问而已。",
+      "reading": "wǒ búguò shì suíbiàn wènwen éryǐ.",
+      "translation": "Solo preguntaba por preguntar, nada más.",
+      "focus": "而已",
+      "distractors": [
+       "而且",
+       "已而",
+       "罢"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-format-not-worth-6",
+      "text": "这只是我的个人看法罢了。",
+      "reading": "zhè zhǐshì wǒ de gèrén kànfǎ bàle.",
+      "translation": "Es solo mi opinión personal, nada más.",
+      "focus": "只是",
+      "distractors": [
+       "只有",
+       "不只",
+       "既然"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-format-not-worth-7",
+      "text": "这家店不但便宜，而且服务好。",
+      "reading": "zhè jiā diàn búdàn piányi, érqiě fúwù hǎo.",
+      "translation": "Esta tienda no solo es barata, sino que además atienden bien.",
+      "focus": "而且",
+      "distractors": [
+       "而已",
+       "罢了",
+       "无非"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "罢了",
+     "而已"
+    ]
+   }
+  },
+  {
+   "row": 27,
+   "label": "固定格式: X都不/没X, X就X个Y, 动词+个X, 动词+得个……, 动不动就……",
+   "lesson": {
+    "id": "hsk79-format-verb-frames",
+    "level": "hsk-7-9",
+    "title": "Estructuras verbales fijas: 看都不看, 玩就玩个痛快, 说个不停, 落得个……, 动不动就……",
+    "summary": "Repite o amplía un verbo para decir que alguien ni siquiera lo hizo, que hay que hacerlo a fondo, que lo hizo sin parar, que acabó con un resultado o que lo hace a la mínima.",
+    "pattern": [
+     "verbo + 都 / 也 + 不 / 没 + verbo",
+     "verbo + 就 + verbo + 个 + Y；verbo + 个 + X / verbo + 得个 + resultado",
+     "动不动就 + verbo"
+    ],
+    "body": [
+     "Estas estructuras coloquiales se construyen sobre un verbo. X都不X y X都没X («ni siquiera X») repiten el verbo alrededor de 都 para decir que alguien no hizo ni lo más fácil: 看都不看 («no quiso ni mirarlo»), 试都没试 («ni se lo probó»). 也 puede sustituir a 都. X就X个Y («si vas a X, hazlo a lo grande») anima a hacer algo a fondo: 玩就玩个痛快, 吃就吃个饱.",
+     "Verbo + 个 + X añade con 个 un resultado o un estado expresivo: 说个不停 («hablar sin parar»), 玩个痛快, 问个明白. Verbo + 得个 + ……, a menudo con 落 o 闹, nombra el resultado, normalmente malo, con el que alguien acaba: 落得个两手空空 («quedarse con las manos vacías»). 动不动就 + verbo («a la mínima», «por cualquier cosa») describe una costumbre molesta: 动不动就发脾气.",
+     "El ejemplo de contraste usa el complemento de grado corriente verbo + 得 + 很 + adjetivo (游得很快). Detrás de 个 no puede ir 很: 说个不停 es correcto, pero 游个很快 está mal. Un error frecuente es pasar por alto la diferencia entre 不 y 没 en X都不X: 不 subraya el rechazo o la falta de voluntad (看都不看, «no quiso ni mirarlo»), mientras que 没 solo informa de que no ocurrió (试都没试)."
+    ],
+    "examples": [
+     {
+      "id": "hsk79-format-verb-frames-1",
+      "text": "他看都不看就把信扔了。",
+      "reading": "tā kàn dōu bú kàn jiù bǎ xìn rēng le.",
+      "translation": "Tiró la carta sin mirarla siquiera.",
+      "focus": "都",
+      "distractors": [
+       "就",
+       "才",
+       "还"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-format-verb-frames-2",
+      "text": "这件衣服她试都没试就买了。",
+      "reading": "zhè jiàn yīfu tā shì dōu méi shì jiù mǎi le.",
+      "translation": "Se compró este vestido sin probárselo siquiera.",
+      "focus": "没",
+      "distractors": [
+       "别",
+       "无",
+       "非"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk79-format-verb-frames-3",
+      "text": "周末要玩就玩个痛快。",
+      "reading": "zhōumò yào wán jiù wán ge tòngkuai.",
+      "translation": "El fin de semana, si vas a divertirte, diviértete a lo grande.",
+      "focus": "个",
+      "distractors": [
+       "了",
+       "着",
+       "过"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-format-verb-frames-4",
+      "text": "吃就吃个饱，今天我请客。",
+      "reading": "chī jiù chī ge bǎo, jīntiān wǒ qǐngkè.",
+      "translation": "Ya que comes, come hasta hartarte; hoy invito yo.",
+      "focus": "就",
+      "distractors": [
+       "都",
+       "才",
+       "还"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk79-format-verb-frames-5",
+      "text": "他辛苦了一辈子，最后落得个两手空空。",
+      "reading": "tā xīnkǔ le yí bèizi, zuìhòu luò de ge liǎng shǒu kōngkōng.",
+      "translation": "Se pasó la vida trabajando duro y al final se quedó con las manos vacías.",
+      "focus": "得",
+      "distractors": [
+       "着",
+       "过",
+       "地"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-format-verb-frames-6",
+      "text": "他一回家就说个不停。",
+      "reading": "tā yì huí jiā jiù shuō ge bù tíng.",
+      "translation": "En cuanto llega a casa, se pone a hablar sin parar.",
+      "focus": "个",
+      "distractors": [
+       "了",
+       "着",
+       "过"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-format-verb-frames-7",
+      "text": "他动不动就发脾气。",
+      "reading": "tā dòngbudòng jiù fā píqi.",
+      "translation": "Se enfada a la mínima.",
+      "focus": "动不动",
+      "distractors": [
+       "动没动",
+       "不动动",
+       "一动不动"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-format-verb-frames-8",
+      "text": "他游得很快。",
+      "reading": "tā yóu de hěn kuài.",
+      "translation": "Él nada muy rápido.",
+      "focus": "得",
+      "distractors": [
+       "个",
+       "了",
+       "过"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 27,
+   "label": "固定格式: X了Y，Y了X, X也好，Y也罢, 该X（就）X，该Y（就）Y, 要X有/没X，要Y有/没Y, 什么A的B的, 看在X的面子上",
+   "lesson": {
+    "id": "hsk79-format-paired",
+    "level": "hsk-7-9",
+    "title": "Estructuras fijas emparejadas: 吃了睡，睡了吃, X也好，Y也罢, 该X就X, 要什么有什么, 什么A的B的, 看在……的面子上",
+    "summary": "Estas estructuras coloquiales emparejadas describen una rutina monótona, alternativas con el mismo resultado, actuar según lo que pida el momento, abundancia o carencia total, enumeraciones despectivas y favores que se hacen por alguien.",
+    "pattern": [
+     "X了Y，Y了X；X也好，Y也罢",
+     "该X（就）X，该Y（就）Y；要X有/没X，要Y有/没Y",
+     "什么A的B的；看在 + sustantivo + 的面子上"
+    ],
+    "body": [
+     "Estas estructuras van de dos en dos. X了Y，Y了X («hacer X, luego Y y otra vez X») describe una rutina monótona y repetitiva: 吃了睡，睡了吃. X也好，Y也罢 («tanto si X como si Y», «sea X o sea Y») enumera alternativas y dice que el resultado es el mismo; suele ir seguido de 都: 成功也好，失败也罢，我都不后悔. 该X（就）X，该Y（就）Y («cuando toca X, X») dice que hay que actuar según lo que pida la situación: 该吃就吃，该喝就喝.",
+     "要X有X，要Y有Y («tiene todo el X y todo el Y que quieras») elogia la abundancia, y 要X没X，要Y没Y dice que a algo le falta de todo; con un interrogativo se convierte en 要什么有什么 («hay de todo»). 什么A的B的 («A, B y cosas así») enumera ejemplos con desdén: 什么房子车子的. 看在X的面子上 («por X», «en consideración a X») pide o concede un favor por respeto a alguien: 看在我的面子上帮帮他.",
+     "El ejemplo de contraste usa 不管……都 («tanto si… como si»), la condicional corriente con una pregunta alternativa (不管你去不去，我都去). 也好……也罢 cumple la misma función en un par de oraciones coloquiales. Un error frecuente es poner 也罢 en la primera oración: el orden habitual es X也好，Y也罢, o bien 也好 dos veces."
+    ],
+    "examples": [
+     {
+      "id": "hsk79-format-paired-1",
+      "text": "他每天吃了睡，睡了吃，什么也不干。",
+      "reading": "tā měitiān chī le shuì, shuì le chī, shénme yě bú gàn.",
+      "translation": "Se pasa los días comiendo y durmiendo, durmiendo y comiendo, sin hacer nada más.",
+      "focus": "睡了吃",
+      "distractors": [
+       "睡着吃",
+       "睡过吃",
+       "睡就吃"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk79-format-paired-2",
+      "text": "成功也好，失败也罢，我都不后悔。",
+      "reading": "chénggōng yě hǎo, shībài yě bà, wǒ dōu bù hòuhuǐ.",
+      "translation": "Tanto si sale bien como si sale mal, no me arrepentiré.",
+      "focus": "也罢",
+      "distractors": [
+       "也不",
+       "罢了",
+       "也好了"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk79-format-paired-3",
+      "text": "你别客气，该吃就吃，该喝就喝。",
+      "reading": "nǐ bié kèqi, gāi chī jiù chī, gāi hē jiù hē.",
+      "translation": "No te cortes: come y bebe lo que te apetezca.",
+      "focus": "该喝",
+      "distractors": [
+       "该了喝",
+       "喝该",
+       "着喝"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk79-format-paired-4",
+      "text": "这家店要什么有什么。",
+      "reading": "zhè jiā diàn yào shénme yǒu shénme.",
+      "translation": "En esta tienda tienen todo lo que puedas querer.",
+      "focus": "有",
+      "distractors": [
+       "对",
+       "在",
+       "了"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-format-paired-5",
+      "text": "他只关心什么房子车子的。",
+      "reading": "tā zhǐ guānxīn shénme fángzi chēzi de.",
+      "translation": "Lo único que le importa son las casas, los coches y cosas así.",
+      "focus": "什么",
+      "distractors": [
+       "哪些",
+       "这么",
+       "怎么"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-format-paired-6",
+      "text": "请你看在我的面子上帮帮他。",
+      "reading": "qǐng nǐ kàn zài wǒ de miànzi shang bāngbang tā.",
+      "translation": "Ayúdalo, por favor, hazlo por mí.",
+      "focus": "面子",
+      "distractors": [
+       "脸色",
+       "样子",
+       "面前"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-format-paired-7",
+      "text": "不管你去不去，我都去。",
+      "reading": "bùguǎn nǐ qù bu qù, wǒ dōu qù.",
+      "translation": "Vayas o no, yo voy.",
+      "focus": "不管",
+      "distractors": [
+       "也好",
+       "也罢",
+       "什么"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ],
+    "words": [
+     "也罢",
+     "该",
+     "什么"
+    ]
+   }
+  },
+  {
+   "row": 27,
+   "label": "固定格式: 视……而定, 因……而……, 想X之所想，急X之所急, 向……致以……, （在）……之余, 值此……之际",
+   "lesson": {
+    "id": "hsk79-format-formal",
+    "level": "hsk-7-9",
+    "title": "Estructuras fijas formales: 视……而定, 因……而……, 想X之所想, 向……致以……, ……之余, 值此……之际",
+    "summary": "Estas estructuras escritas expresan de qué depende algo, por qué varía y cómo atender a los demás, y sirven para abrir saludos y agradecimientos en ocasiones formales.",
+    "pattern": [
+     "视 + sustantivo + 而定；因 + sustantivo + 而 + verbo",
+     "想X之所想，急X之所急；向 + sustantivo + 致以 + sustantivo",
+     "（在）……之余；值此 + …… + 之际，……"
+    ],
+    "body": [
+     "Estas estructuras pertenecen al chino formal y escrito. 视……而定 («depender de», «según») dice que una decisión se tomará en función de algo: 视天气而定, 视情况而定. 因……而…… («variar u ocurrir a causa de») une una causa y un resultado dentro de una sola oración: 因地区而不同, 因人而异 («depende de cada persona»).",
+     "想X之所想，急X之所急 («pensar lo que piensa X y preocuparse por lo que preocupa a X») es un lema de atención al cliente: ponerse en el lugar del otro. 向……致以…… («hacer llegar a», «expresar a») transmite saludos o agradecimientos en discursos y cartas: 向大家致以衷心的感谢. （在）……之余 («en el tiempo que deja libre», «además de») indica el tiempo que queda al margen de una actividad principal: 工作之余. 值此……之际 («con motivo de», «en esta ocasión de») abre un saludo formal: 值此新年到来之际.",
+     "El ejemplo de contraste usa 因为……所以……, la estructura cotidiana de causa y consecuencia repartida en dos oraciones. 因……而…… se queda dentro de una sola oración y usa 而, no 所以. Un error frecuente es escribir 致以 como 以致, que significa «de modo que», o sustituir 之 por 的 en 之余 y 之际."
+    ],
+    "examples": [
+     {
+      "id": "hsk79-format-formal-1",
+      "text": "具体时间视天气而定。",
+      "reading": "jùtǐ shíjiān shì tiānqì ér dìng.",
+      "translation": "La hora exacta dependerá del tiempo.",
+      "focus": "视",
+      "distractors": [
+       "看见",
+       "让",
+       "被"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-format-formal-2",
+      "text": "价格因地区而不同。",
+      "reading": "jiàgé yīn dìqū ér bùtóng.",
+      "translation": "Los precios varían según la región.",
+      "focus": "而",
+      "distractors": [
+       "就",
+       "才",
+       "又"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-format-formal-3",
+      "text": "我们要想顾客之所想，急顾客之所急。",
+      "reading": "wǒmen yào xiǎng gùkè zhī suǒ xiǎng, jí gùkè zhī suǒ jí.",
+      "translation": "Debemos pensar como piensan nuestros clientes y ocuparnos de lo que les preocupa.",
+      "focus": "之所急",
+      "distractors": [
+       "的所急",
+       "之急",
+       "所之急"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-format-formal-4",
+      "text": "我们向全体员工致以衷心的感谢。",
+      "reading": "wǒmen xiàng quántǐ yuángōng zhì yǐ zhōngxīn de gǎnxiè.",
+      "translation": "Expresamos nuestro más sincero agradecimiento a toda la plantilla.",
+      "focus": "致以",
+      "distractors": [
+       "致到",
+       "送以",
+       "以致"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-format-formal-5",
+      "text": "他把工作之余的时间都用来读书。",
+      "reading": "tā bǎ gōngzuò zhī yú de shíjiān dōu yònglái dúshū.",
+      "translation": "Dedica a la lectura todo el tiempo que le deja libre el trabajo.",
+      "focus": "之余",
+      "distractors": [
+       "余之",
+       "之后余",
+       "之所余"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-format-formal-6",
+      "text": "值此新年到来之际，祝大家身体健康。",
+      "reading": "zhí cǐ xīnnián dàolái zhī jì, zhù dàjiā shēntǐ jiànkāng.",
+      "translation": "Con motivo de la llegada del Año Nuevo, les deseamos a todos mucha salud.",
+      "focus": "之际",
+      "distractors": [
+       "之余",
+       "的际",
+       "之间"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-format-formal-7",
+      "text": "因为下雨，所以比赛推迟了。",
+      "reading": "yīnwèi xià yǔ, suǒyǐ bǐsài tuīchí le.",
+      "translation": "Como llovió, el partido se aplazó.",
+      "focus": "所以",
+      "distractors": [
+       "而",
+       "却",
+       "不但"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "视",
+     "而",
+     "致以",
+     "之际"
+    ]
+   }
+  },
+  {
+   "row": 28,
+   "label": "比较句5: A+形容词+于/过+B",
+   "lesson": {
+    "id": "hsk79-compare-adj-yu-guo",
+    "level": "hsk-7-9",
+    "title": "Comparación con 于 y 过: A + adjetivo + 于 / 过 + B (高于去年, 大过我)",
+    "summary": "En chino formal el adjetivo va delante del término de comparación con 于 (高于去年); en la lengua hablada 过 puede hacer lo mismo (大过我).",
+    "pattern": [
+     "A + adjetivo + 于 + B (高于, 多于, 重于)",
+     "A + adjetivo + 过 + B (大过, 高过)",
+     "A + 远 / 略 + adjetivo + 于 + B"
+    ],
+    "body": [
+     "En chino formal y escrito, una comparación puede colocar primero el adjetivo y después, tras 于, el término comparado: A + adjetivo + 于 + B («A es más adjetivo que B»): 今年的产量高于去年, 健康重于一切. El orden recuerda al español «superior a» o «mayor que»: el adjetivo va justo delante de lo comparado. Los adjetivos más habituales son 高, 低, 大, 小, 多, 少, 重 y 强; las palabras de grado como 远 o 略 van delante del adjetivo: 远大于 («muy superior a»), 略高于 («algo más alto que»). En la lengua hablada, sobre todo en el sur, 过 cumple la misma función: 他的力气大过我, 电费高过上个月.",
+     "El ejemplo de contraste usa la comparación cotidiana con 比, A + 比 + B + adjetivo (今年夏天比去年热). Con 比 el adjetivo va al final; con 于 o 过 va justo delante de B. Un error frecuente es mezclar las dos: 高比去年 o 比去年高于 son incorrectos."
+    ],
+    "examples": [
+     {
+      "id": "hsk79-compare-adj-yu-guo-1",
+      "text": "今年的产量高于去年。",
+      "reading": "jīnnián de chǎnliàng gāo yú qùnián.",
+      "translation": "La producción de este año es superior a la del año pasado.",
+      "focus": "于",
+      "distractors": [
+       "比",
+       "在",
+       "对"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-compare-adj-yu-guo-2",
+      "text": "健康重于一切。",
+      "reading": "jiànkāng zhòng yú yíqiè.",
+      "translation": "La salud está por encima de todo.",
+      "focus": "重于",
+      "distractors": [
+       "重比",
+       "比重",
+       "重对"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-compare-adj-yu-guo-3",
+      "text": "这次的困难远大于我们的想象。",
+      "reading": "zhè cì de kùnnan yuǎn dà yú wǒmen de xiǎngxiàng.",
+      "translation": "Esta vez las dificultades son mucho mayores de lo que imaginábamos.",
+      "focus": "大于",
+      "distractors": [
+       "大比",
+       "比大",
+       "大对"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-compare-adj-yu-guo-4",
+      "text": "女生人数多于男生。",
+      "reading": "nǚshēng rénshù duō yú nánshēng.",
+      "translation": "El número de alumnas es superior al de alumnos.",
+      "focus": "多于",
+      "distractors": [
+       "多比",
+       "比多",
+       "多在"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-compare-adj-yu-guo-5",
+      "text": "他的力气大过我。",
+      "reading": "tā de lìqi dà guò wǒ.",
+      "translation": "Tiene más fuerza que yo.",
+      "focus": "过",
+      "distractors": [
+       "了",
+       "比",
+       "着"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-compare-adj-yu-guo-6",
+      "text": "这个月的电费高过上个月。",
+      "reading": "zhège yuè de diànfèi gāo guò shàng ge yuè.",
+      "translation": "La factura de la luz de este mes es más alta que la del mes pasado.",
+      "focus": "高过",
+      "distractors": [
+       "高了",
+       "比高",
+       "高着"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-compare-adj-yu-guo-7",
+      "text": "今年夏天比去年热。",
+      "reading": "jīnnián xiàtiān bǐ qùnián rè.",
+      "translation": "Este verano hace más calor que el del año pasado.",
+      "focus": "比",
+      "distractors": [
+       "于",
+       "过",
+       "对"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "于",
+     "过"
+    ]
+   }
+  },
+  {
+   "row": 29,
+   "label": "并列复句: 一来……，二来……，三来……; 一则……，二则……，三则……",
+   "lesson": {
+    "id": "hsk79-yilai-yize",
+    "level": "hsk-7-9",
+    "title": "Enumerar razones: 一来……，二来……，三来…… y el formal 一则……，二则……，三则……",
+    "summary": "一来……二来……(三来……) enumera razones o finalidades una a una; 一则……二则……(三则……) hace lo mismo en estilo formal.",
+    "pattern": [
+     "……，一来 + A，二来 + B（，三来 + C）",
+     "……，一则 + A，二则 + B（，三则 + C）"
+    ],
+    "body": [
+     "一来……，二来……（，三来……） («por un lado… por otro…», «primero… segundo…») enumera razones o finalidades, normalmente después de la decisión que explican: 我不想去，一来太远，二来也没时间. 一则……，二则……（，三则……） significa lo mismo y es más formal y escrito, como «en primer lugar… en segundo lugar…». En las dos series 一 se lee yī, porque cuenta los elementos. Por lo general, las razones pueden enumerarse en cualquier orden.",
+     "Mantén la serie coherente: 一来 va con 二来 y 三来; 一则, con 二则 y 三则. El ejemplo de contraste usa 一 + 来 en la estructura 一……就…… («en cuanto»): 他一来，会议就开始了. Ahí 来 es el verbo «venir», 一 se lee yì y significa «en cuanto», y la segunda oración necesita 就, no 二来. Un error frecuente es mezclar las series, como en 一来……二则……."
+    ],
+    "examples": [
+     {
+      "id": "hsk79-yilai-yize-1",
+      "text": "一来太远，二来也没时间，所以我不想去。",
+      "reading": "yī lái tài yuǎn, èr lái yě méi shíjiān, suǒyǐ wǒ bù xiǎng qù.",
+      "translation": "Por un lado, está demasiado lejos, y por otro, tampoco tengo tiempo, así que no quiero ir.",
+      "focus": "二来",
+      "distractors": [
+       "二则",
+       "二去",
+       "第二来"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-yilai-yize-2",
+      "text": "选这家公司，一来工资高，二来离家近，三来同事好相处。",
+      "reading": "xuǎn zhè jiā gōngsī, yī lái gōngzī gāo, èr lái lí jiā jìn, sān lái tóngshì hǎo xiāngchǔ.",
+      "translation": "Elegí esta empresa porque, para empezar, pagan bien; además, está cerca de casa, y encima es fácil llevarse bien con los compañeros.",
+      "focus": "三来",
+      "distractors": [
+       "三去",
+       "最后来",
+       "第三来"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk79-yilai-yize-3",
+      "text": "这次旅行一来可以放松，二来还能见见老朋友。",
+      "reading": "zhè cì lǚxíng yī lái kěyǐ fàngsōng, èr lái hái néng jiànjian lǎo péngyou.",
+      "translation": "Con este viaje, por un lado, puedo descansar y, por otro, ver a unos viejos amigos.",
+      "focus": "一来",
+      "distractors": [
+       "一去",
+       "一则",
+       "一下"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-yilai-yize-4",
+      "text": "我拒绝了，一则身体不好，二则也缺乏经验。",
+      "reading": "wǒ jùjué le, yī zé shēntǐ bù hǎo, èr zé yě quēfá jīngyàn.",
+      "translation": "Lo rechacé: en primer lugar, no estoy bien de salud, y en segundo lugar, me falta experiencia.",
+      "focus": "二则",
+      "distractors": [
+       "二来",
+       "二则来",
+       "二去"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-yilai-yize-5",
+      "text": "这个计划一则成本太高，二则风险太大，三则时间不够。",
+      "reading": "zhège jìhuà yī zé chéngběn tài gāo, èr zé fēngxiǎn tài dà, sān zé shíjiān bú gòu.",
+      "translation": "Este plan, en primer lugar, es demasiado caro; en segundo lugar, tiene demasiado riesgo, y en tercer lugar, no hay tiempo suficiente.",
+      "focus": "三则",
+      "distractors": [
+       "三来",
+       "三去",
+       "三来则"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk79-yilai-yize-6",
+      "text": "他一来，会议就开始了。",
+      "reading": "tā yì lái, huìyì jiù kāishǐ le.",
+      "translation": "En cuanto llegó él, empezó la reunión.",
+      "focus": "就",
+      "distractors": [
+       "二来",
+       "二则",
+       "却"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "一来",
+     "二来"
+    ]
+   }
+  },
+  {
+   "row": 30,
+   "label": "解说复句: 所谓……，就是……",
+   "lesson": {
+    "id": "hsk79-suowei-jiushi",
+    "level": "hsk-7-9",
+    "title": "Explicar un término: 所谓……，就是…… (lo que se llama X es…)",
+    "summary": "所谓 introduce un término o una expresión conocida, y 就是, 指的是 o, en negativo, 并不是 explican lo que significa en realidad.",
+    "pattern": [
+     "所谓 + término，就是 / 指的是 + explicación",
+     "所谓 + término，并不是 + ……"
+    ],
+    "body": [
+     "所谓……，就是…… («lo que llamamos X es…», «X quiere decir…») introduce un término o una expresión conocida y luego la explica: 所谓双赢，就是双方都得到好处. 就是 puede sustituirse por 指的是 o 是指, y la explicación puede ser negativa, para corregir una idea muy extendida: 所谓休息，并不是整天睡觉.",
+     "El ejemplo de contraste usa 所谓的 delante de un sustantivo, «el supuesto», «el llamado», que a menudo suena escéptico o irónico (那些所谓的专家), como el español «los supuestos expertos». Ahí 所谓 no introduce una definición y no va seguido de 就是. Un error frecuente es confundir 所谓 con 所以 («por eso») o con 所有 («todo»), que se le parecen."
+    ],
+    "examples": [
+     {
+      "id": "hsk79-suowei-jiushi-1",
+      "text": "所谓低碳生活，就是少浪费能源。",
+      "reading": "suǒwèi dī tàn shēnghuó, jiùshì shǎo làngfèi néngyuán.",
+      "translation": "Llevar una vida baja en carbono significa, sencillamente, desperdiciar menos energía.",
+      "focus": "所谓",
+      "distractors": [
+       "所以",
+       "所有",
+       "以为"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-suowei-jiushi-2",
+      "text": "所谓双赢，就是双方都得到好处。",
+      "reading": "suǒwèi shuāngyíng, jiùshì shuāngfāng dōu dédào hǎochu.",
+      "translation": "Lo que llamamos «ganar-ganar» significa que las dos partes salen beneficiadas.",
+      "focus": "就是",
+      "distractors": [
+       "而是",
+       "可是",
+       "还是"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-suowei-jiushi-3",
+      "text": "所谓代沟，指的是两代人之间的差距。",
+      "reading": "suǒwèi dàigōu, zhǐ de shì liǎng dài rén zhījiān de chājù.",
+      "translation": "Lo que llamamos brecha generacional es la distancia que separa a dos generaciones.",
+      "focus": "指的是",
+      "distractors": [
+       "指着是",
+       "的指是",
+       "指得是"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-suowei-jiushi-4",
+      "text": "所谓朋友，就是在你困难的时候帮你的人。",
+      "reading": "suǒwèi péngyou, jiùshì zài nǐ kùnnan de shíhou bāng nǐ de rén.",
+      "translation": "Un amigo es alguien que te ayuda cuando estás en apuros.",
+      "focus": "所谓",
+      "distractors": [
+       "所以",
+       "以为",
+       "那么"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-suowei-jiushi-5",
+      "text": "所谓休息，并不是整天睡觉。",
+      "reading": "suǒwèi xiūxi, bìng bú shì zhěngtiān shuìjiào.",
+      "translation": "Descansar no significa dormir todo el día.",
+      "focus": "并不是",
+      "distractors": [
+       "并没是",
+       "而不是",
+       "并别是"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-suowei-jiushi-6",
+      "text": "那些所谓的专家，其实什么都不懂。",
+      "reading": "nàxiē suǒwèi de zhuānjiā, qíshí shénme dōu bù dǒng.",
+      "translation": "Esos supuestos expertos, en realidad, no saben nada.",
+      "focus": "所谓的",
+      "distractors": [
+       "所以的",
+       "以为的",
+       "可谓的"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "所谓",
+     "就是"
+    ]
+   }
+  },
+  {
+   "row": 31,
+   "label": "选择复句: 或……，或……",
+   "lesson": {
+    "id": "hsk79-huo-huo",
+    "level": "hsk-7-9",
+    "title": "Enumerar alternativas por escrito: 或……，或…… (unos… otros; o… o)",
+    "summary": "或……，或…… presenta en una afirmación alternativas o casos distintos uno al lado del otro: 人们或站或坐.",
+    "pattern": [
+     "或 + verbo1 / adjetivo1，或 + verbo2 / adjetivo2",
+     "或 + A + 或 + B (或站或坐, 或大或小)"
+    ],
+    "body": [
+     "或……，或…… («unos… otros…», «o… o…») es una forma escrita de enumerar alternativas o casos distintos uno junto a otro: 人们或站或坐 («la gente, unos de pie y otros sentados»). Cada 或 suele ir justo delante de su verbo o adjetivo, sin sujeto en medio, y la oración es una afirmación, no una pregunta. 或者……，或者…… es la forma hablada, más llana.",
+     "El ejemplo de contraste usa 还是 en una pregunta disyuntiva (你喝茶还是喝咖啡). En una pregunta que pide al oyente que elija, usa 还是, no 或; el español usa «o» en los dos casos, pero el chino los distingue. Un error frecuente es usar 或 una sola vez y unir el segundo elemento con 和: 或站或坐, no 或站和坐."
+    ],
+    "examples": [
+     {
+      "id": "hsk79-huo-huo-1",
+      "text": "人们或站或坐，安静地等着。",
+      "reading": "rénmen huò zhàn huò zuò, ānjìng de děng zhe.",
+      "translation": "La gente esperaba en silencio, unos de pie y otros sentados.",
+      "focus": "或坐",
+      "distractors": [
+       "和坐",
+       "还坐",
+       "被坐"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk79-huo-huo-2",
+      "text": "大家或唱歌，或跳舞，玩得很开心。",
+      "reading": "dàjiā huò chàng gē, huò tiàowǔ, wán de hěn kāixīn.",
+      "translation": "Unos cantaban, otros bailaban; todos se lo pasaron en grande.",
+      "focus": "或跳舞",
+      "distractors": [
+       "还跳舞",
+       "和跳舞",
+       "而跳舞"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk79-huo-huo-3",
+      "text": "这些问题或大或小，都要认真对待。",
+      "reading": "zhèxiē wèntí huò dà huò xiǎo, dōu yào rènzhēn duìdài.",
+      "translation": "Sean grandes o pequeños, todos estos problemas hay que tomárselos en serio.",
+      "focus": "或小",
+      "distractors": [
+       "和小",
+       "又小",
+       "而小"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-huo-huo-4",
+      "text": "他每天或骑车或步行去上班，从不开车。",
+      "reading": "tā měitiān huò qí chē huò bùxíng qù shàngbān, cóng bù kāi chē.",
+      "translation": "Todos los días va al trabajo o en bici o a pie; nunca va en coche.",
+      "focus": "或步行",
+      "distractors": [
+       "和步行",
+       "还步行",
+       "而步行"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk79-huo-huo-5",
+      "text": "你喝茶还是喝咖啡？",
+      "reading": "nǐ hē chá háishi hē kāfēi?",
+      "translation": "¿Quieres té o café?",
+      "focus": "还是",
+      "distractors": [
+       "和",
+       "而",
+       "并且"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "或"
+    ]
+   }
+  },
+  {
+   "row": 31,
+   "label": "选择复句: 宁可/宁愿……，也不……; 与其……，宁愿/宁可……",
+   "lesson": {
+    "id": "hsk79-ningke-yuqi",
+    "level": "hsk-7-9",
+    "title": "Preferir una opción: 宁可……，也不…… y 与其……，宁可……",
+    "summary": "宁可 / 宁愿 …，也不 … acepta una opción dura para evitar otra peor; 与其 …，宁可 / 宁愿 … nombra primero la opción que se rechaza.",
+    "pattern": [
+     "宁可 / 宁愿 + A，也不 + B",
+     "与其 + A，宁可 / 宁愿 + B"
+    ],
+    "body": [
+     "宁可 o 宁愿 …，也不…… («prefiero… antes que…») indica que el hablante acepta la primera opción, aunque sea desagradable, para evitar la segunda: 我宁可走路，也不坐他的车. Aquí 宁可 y 宁愿 son intercambiables.",
+     "与其……，宁可 / 宁愿…… («en lugar de…, prefiero…») le da la vuelta: la opción rechazada va primero, tras 与其, y la preferida en segundo lugar: 与其在这儿等，宁可自己走回去.",
+     "El ejemplo de contraste usa 与其……不如…… («más vale B que A», «no tanto A como B»), que compara dos juicios u opciones sin la idea de sacrificio (与其说他聪明，不如说他勤奋). Un error frecuente es poner la opción preferida después de 与其: 与其 marca siempre la opción que rechazas."
+    ],
+    "examples": [
+     {
+      "id": "hsk79-ningke-yuqi-1",
+      "text": "我宁可走路，也不坐他的车。",
+      "reading": "wǒ nìngkě zǒu lù, yě bú zuò tā de chē.",
+      "translation": "Prefiero ir andando antes que subirme a su coche.",
+      "focus": "也不",
+      "distractors": [
+       "就不",
+       "还是",
+       "却不"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-ningke-yuqi-2",
+      "text": "她宁愿自己吃苦，也不让孩子受委屈。",
+      "reading": "tā nìngyuàn zìjǐ chī kǔ, yě bú ràng háizi shòu wěiqu.",
+      "translation": "Prefiere pasarlo mal ella antes que dejar que su hijo sufra una injusticia.",
+      "focus": "宁愿",
+      "distractors": [
+       "与其",
+       "虽然",
+       "因为"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-ningke-yuqi-3",
+      "text": "我宁可少赚点儿，也不愿意天天加班。",
+      "reading": "wǒ nìngkě shǎo zhuàn diǎnr, yě bú yuànyì tiāntiān jiābān.",
+      "translation": "Prefiero ganar un poco menos antes que hacer horas extra todos los días.",
+      "focus": "宁可",
+      "distractors": [
+       "与其",
+       "虽然",
+       "不管"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-ningke-yuqi-4",
+      "text": "与其在这儿等，宁可自己走回去。",
+      "reading": "yǔqí zài zhèr děng, nìngkě zìjǐ zǒu huíqu.",
+      "translation": "En lugar de esperar aquí, prefiero volver andando yo solo.",
+      "focus": "与其",
+      "distractors": [
+       "宁愿",
+       "虽然",
+       "不但"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-ningke-yuqi-5",
+      "text": "与其花钱买新的，我宁愿把旧的修一修。",
+      "reading": "yǔqí huā qián mǎi xīn de, wǒ nìngyuàn bǎ jiù de xiū yi xiū.",
+      "translation": "En lugar de gastar dinero en uno nuevo, prefiero arreglar el viejo.",
+      "focus": "宁愿",
+      "distractors": [
+       "也不",
+       "虽然",
+       "而且"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk79-ningke-yuqi-6",
+      "text": "与其说他聪明，不如说他勤奋。",
+      "reading": "yǔqí shuō tā cōngming, bùrú shuō tā qínfèn.",
+      "translation": "No es tanto que sea listo como que es muy trabajador.",
+      "focus": "不如",
+      "distractors": [
+       "宁可",
+       "也不",
+       "而且"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "宁可",
+     "与其"
+    ]
+   }
+  },
+  {
+   "row": 32,
+   "label": "转折复句: X（倒）是X（了），……",
+   "lesson": {
+    "id": "hsk79-x-dao-shi-x",
+    "level": "hsk-7-9",
+    "title": "Conceder repitiendo una palabra: X（倒）是X（了），就是 / 可是…… (X sí, pero…)",
+    "summary": "Repite una palabra alrededor de 是, opcionalmente con 倒, para conceder un punto y luego plantear una reserva con 就是, 可是, 但 o 可惜.",
+    "pattern": [
+     "X + （倒）是 + X，就是 / 可是 / 但 + ……",
+     "verbo + 是 + verbo + 了，可是 + ……"
+    ],
+    "body": [
+     "X（倒）是X（了），…… («X, sí, pero…»; «lo que es X, lo es, pero…») repite una palabra alrededor de 是 para conceder un punto y luego plantear una reserva, que se introduce con 就是, 可是, 但(是) o 可惜: 好是好，可惜太大了. Añadir 倒 (好看倒是好看) hace que la concesión suene más a regañadientes. Con un verbo, 了 indica que la acción sí se realizó: 我去是去了，可是没见到他. El español tiene un recurso parecido: «Bonito, es bonito, pero…».",
+     "El ejemplo de contraste usa 倒 solo, delante de un verbo o de una comparación, con el sentido de «en cambio», «contra lo esperado» (弟弟倒比哥哥高). En la estructura concesiva, 倒 va delante de 是, entre dos copias de la misma palabra. Un error frecuente es repetir dos palabras distintas (好是漂亮): las dos X deben ser iguales."
+    ],
+    "examples": [
+     {
+      "id": "hsk79-x-dao-shi-x-1",
+      "text": "这件衣服好看倒是好看，就是太贵了。",
+      "reading": "zhè jiàn yīfu hǎokàn dào shì hǎokàn, jiùshì tài guì le.",
+      "translation": "Bonito, este vestido es bonito, pero es demasiado caro.",
+      "focus": "倒",
+      "distractors": [
+       "才",
+       "都",
+       "被"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-x-dao-shi-x-2",
+      "text": "这东西好是好，可惜太大了。",
+      "reading": "zhè dōngxi hǎo shì hǎo, kěxī tài dà le.",
+      "translation": "Bueno, es bueno, pero por desgracia es demasiado grande.",
+      "focus": "是",
+      "distractors": [
+       "不",
+       "就",
+       "很"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-x-dao-shi-x-3",
+      "text": "我去是去了，可是没见到他。",
+      "reading": "wǒ qù shì qù le, kěshì méi jiàn dào tā.",
+      "translation": "Ir, sí que fui, pero no llegué a verlo.",
+      "focus": "去了",
+      "distractors": [
+       "去着",
+       "去吗",
+       "去呢"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-x-dao-shi-x-4",
+      "text": "这个办法简单倒是简单，但效果不好。",
+      "reading": "zhège bànfǎ jiǎndān dào shì jiǎndān, dàn xiàoguǒ bù hǎo.",
+      "translation": "Este método es sencillo, eso sí, pero no da buen resultado.",
+      "focus": "但",
+      "distractors": [
+       "而且",
+       "所以",
+       "因为"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-x-dao-shi-x-5",
+      "text": "他聪明是聪明，就是不太用功。",
+      "reading": "tā cōngming shì cōngming, jiùshì bú tài yònggōng.",
+      "translation": "Listo sí que es, pero no se esfuerza mucho.",
+      "focus": "就是",
+      "distractors": [
+       "而且",
+       "所以",
+       "于是"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-x-dao-shi-x-6",
+      "text": "弟弟倒比哥哥高。",
+      "reading": "dìdi dào bǐ gēge gāo.",
+      "translation": "Curiosamente, el hermano pequeño es más alto que el mayor.",
+      "focus": "倒",
+      "distractors": [
+       "了",
+       "着",
+       "过"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "是",
+     "就是"
+    ]
+   }
+  },
+  {
+   "row": 32,
+   "label": "转折复句: 别看……，……; 虽说……，但/可……",
+   "lesson": {
+    "id": "hsk79-biekan-suishuo",
+    "level": "hsk-7-9",
+    "title": "Conceder una apariencia: 别看……，…… y 虽说……，但 / 可……",
+    "summary": "别看 admite una apariencia antes de un hecho sorprendente; 虽说 es un «aunque» propio de la lengua hablada, seguido de 但, 可 o 却.",
+    "pattern": [
+     "别看 + oración，（可 / 却）+ oración",
+     "虽说 + oración，但 / 可 + oración"
+    ],
+    "body": [
+     "别看……，…… («no te dejes engañar por…», «puede que… pero…») admite una apariencia en la primera oración y luego da el hecho sorprendente, a menudo con 可, 却 o 倒: 别看他年纪小，懂的事可不少. 虽说……，但 / 可…… («aunque», «si bien es cierto que») es una concesión propia de la lengua hablada, cercana a 虽然; la segunda oración suele llevar 但, 可, 可是 o 却: 虽说下着大雨，可大家还是来了. 虽说 también puede ir detrás del sujeto: 这个方法虽说麻烦了点儿…….",
+     "El ejemplo de contraste usa 别看 en su sentido literal, «no mires» (别看手机了). En la estructura concesiva, 别看 va seguido de una oración completa y de un giro. Un error frecuente es continuar 别看 o 虽说 con 所以 o 因此: la segunda oración va en contra de la primera, no es una consecuencia de ella."
+    ],
+    "examples": [
+     {
+      "id": "hsk79-biekan-suishuo-1",
+      "text": "别看他年纪小，懂的事可不少。",
+      "reading": "bié kàn tā niánjì xiǎo, dǒng de shì kě bù shǎo.",
+      "translation": "Será muy joven, pero sabe un montón de cosas.",
+      "focus": "别看",
+      "distractors": [
+       "不看",
+       "看见",
+       "因为"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk79-biekan-suishuo-2",
+      "text": "别看这家店不大，生意却特别好。",
+      "reading": "bié kàn zhè jiā diàn bú dà, shēngyi què tèbié hǎo.",
+      "translation": "La tienda no será grande, pero el negocio va de maravilla.",
+      "focus": "却",
+      "distractors": [
+       "所以",
+       "因为",
+       "因此"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk79-biekan-suishuo-3",
+      "text": "虽说下着大雨，可大家还是准时来了。",
+      "reading": "suīshuō xià zhe dà yǔ, kě dàjiā háishi zhǔnshí lái le.",
+      "translation": "Aunque llovía a cántaros, todos llegaron puntuales.",
+      "focus": "虽说",
+      "distractors": [
+       "因为",
+       "所以",
+       "不但"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-biekan-suishuo-4",
+      "text": "虽说只学了半年，但她的发音已经很标准了。",
+      "reading": "suīshuō zhǐ xué le bàn nián, dàn tā de fāyīn yǐjīng hěn biāozhǔn le.",
+      "translation": "Aunque solo lleva medio año estudiando, su pronunciación ya es muy correcta.",
+      "focus": "但",
+      "distractors": [
+       "所以",
+       "而且",
+       "就"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-biekan-suishuo-5",
+      "text": "这个方法虽说麻烦了点儿，效果却很好。",
+      "reading": "zhège fāngfǎ suīshuō máfan le diǎnr, xiàoguǒ què hěn hǎo.",
+      "translation": "Este método, aunque es un poco engorroso, da muy buenos resultados.",
+      "focus": "虽说",
+      "distractors": [
+       "所以",
+       "因为",
+       "不仅"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk79-biekan-suishuo-6",
+      "text": "别看手机了，快吃饭吧。",
+      "reading": "bié kàn shǒujī le, kuài chī fàn ba.",
+      "translation": "Deja de mirar el móvil y come.",
+      "focus": "别",
+      "distractors": [
+       "没",
+       "无",
+       "非"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "别看",
+     "虽说",
+     "但"
+    ]
+   }
+  },
+  {
+   "row": 33,
+   "label": "条件复句: 无论……与否，都……",
+   "lesson": {
+    "id": "hsk79-wulun-yufou",
+    "level": "hsk-7-9",
+    "title": "Tanto si… como si no: 无论……与否，都…… (condición formal)",
+    "summary": "无论 + verbo / adjetivo + 与否 plantea una condición formal con dos posibilidades, y 都 en la oración principal dice que el resultado se mantiene en cualquier caso.",
+    "pattern": [
+     "无论 + verbo / adjetivo + 与否，都 + ……",
+     "sustantivo / verbo + 与否，+ 取决于 / 关系到 + ……"
+    ],
+    "body": [
+     "无论……与否，都…… («tanto si… como si no…, …») es una condición formal: 与否 («o no»), detrás de un verbo o un adjetivo, sustituye a la forma hablada verbo不verbo, y 都 en la oración principal dice que el resultado se mantiene en los dos casos: 无论成功与否，我们都要试一试. 与否 también puede usarse sin 无论, detrás de un sintagma que hace de sujeto: 考试通过与否，取决于你的努力.",
+     "El ejemplo de contraste usa la forma hablada 不管 + verbo不verbo (不管去不去，你都得告诉我). El formal 与否 y el hablado verbo不verbo no se combinan entre sí: no escribas 无论去不去与否. Un error frecuente es omitir 都 en la oración principal."
+    ],
+    "examples": [
+     {
+      "id": "hsk79-wulun-yufou-1",
+      "text": "无论成功与否，我们都要试一试。",
+      "reading": "wúlùn chénggōng yǔfǒu, wǒmen dōu yào shì yi shì.",
+      "translation": "Tanto si lo conseguimos como si no, tenemos que intentarlo.",
+      "focus": "与否",
+      "distractors": [
+       "不否",
+       "与不",
+       "是否"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk79-wulun-yufou-2",
+      "text": "无论你同意与否，这件事都已经定了。",
+      "reading": "wúlùn nǐ tóngyì yǔfǒu, zhè jiàn shì dōu yǐjīng dìng le.",
+      "translation": "Estés de acuerdo o no, el asunto ya está decidido.",
+      "focus": "都",
+      "distractors": [
+       "就",
+       "才",
+       "却"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk79-wulun-yufou-3",
+      "text": "无论参加与否，都请在周五前回复。",
+      "reading": "wúlùn cānjiā yǔfǒu, dōu qǐng zài zhōuwǔ qián huífù.",
+      "translation": "Tanto si asisten como si no, les rogamos que respondan antes del viernes.",
+      "focus": "无论",
+      "distractors": [
+       "虽然",
+       "因为",
+       "既然"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-wulun-yufou-4",
+      "text": "考试通过与否，取决于你的努力。",
+      "reading": "kǎoshì tōngguò yǔfǒu, qǔjué yú nǐ de nǔlì.",
+      "translation": "Que apruebes o no el examen depende de tu esfuerzo.",
+      "focus": "与否",
+      "distractors": [
+       "与非",
+       "与不",
+       "否与"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-wulun-yufou-5",
+      "text": "不管去不去，你都得告诉我。",
+      "reading": "bùguǎn qù bu qù, nǐ dōu děi gàosu wǒ.",
+      "translation": "Vayas o no, tienes que decírmelo.",
+      "focus": "不管",
+      "distractors": [
+       "与否",
+       "虽然",
+       "因为"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ],
+    "words": [
+     "无论",
+     "与否",
+     "都"
+    ]
+   }
+  },
+  {
+   "row": 33,
+   "label": "条件复句: 凡……（者），均（可）……",
+   "lesson": {
+    "id": "hsk79-fan-jun",
+    "level": "hsk-7-9",
+    "title": "Normas para todo un grupo: 凡……（者），均（可）……",
+    "summary": "凡 o 凡是 abre un sujeto que abarca a todos los miembros de un grupo, 者 puede cerrarlo, y 均, 都 o 一律 en la oración principal los engloba a todos.",
+    "pattern": [
+     "凡 / 凡是 + sustantivo / sintagma verbal（+ 者），均 / 都 + （可 / 须）+ verbo",
+     "凡 + sintagma verbal + 者，一律 + verbo"
+    ],
+    "body": [
+     "凡……（者），均（可）…… («todos los que…», «todo aquel que… podrá») enuncia una norma que abarca a todos los miembros de un grupo, como en avisos y reglamentos. 凡 o 凡是 abre el sujeto; 者 («el que», «quien») puede cerrar un sintagma verbal para convertirlo en sustantivo: 凡年满十八岁者 («quienes hayan cumplido dieciocho años»). 均 («todos», el 都 de la lengua escrita) o 一律 («sin excepción») en la oración principal los engloba, a menudo con 可 («podrá») o 须 («deberá»).",
+     "El ejemplo de contraste usa 只要 («con tal de que», «siempre que»), que plantea una condición suficiente para un caso concreto en vez de abarcar a todo un grupo (只要你愿意，……). Un error frecuente es omitir 均 o 都: 凡 necesita en la oración principal una palabra que englobe a todos."
+    ],
+    "examples": [
+     {
+      "id": "hsk79-fan-jun-1",
+      "text": "凡年满十八岁者，均可报名参加。",
+      "reading": "fán nián mǎn shíbā suì zhě, jūn kě bàomíng cānjiā.",
+      "translation": "Podrá inscribirse toda persona que haya cumplido dieciocho años.",
+      "focus": "均",
+      "distractors": [
+       "才",
+       "却",
+       "虽"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-fan-jun-2",
+      "text": "凡是会员，都可以享受八折优惠。",
+      "reading": "fánshì huìyuán, dōu kěyǐ xiǎngshòu bā zhé yōuhuì.",
+      "translation": "Todos los socios disfrutan de un veinte por ciento de descuento.",
+      "focus": "凡是",
+      "distractors": [
+       "只是",
+       "但是",
+       "可是"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-fan-jun-3",
+      "text": "凡参加比赛的选手，均须提前报到。",
+      "reading": "fán cānjiā bǐsài de xuǎnshǒu, jūn xū tíqián bàodào.",
+      "translation": "Todos los participantes en la competición deberán acreditarse con antelación.",
+      "focus": "凡",
+      "distractors": [
+       "但",
+       "即",
+       "若"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-fan-jun-4",
+      "text": "凡违反规定者，一律取消资格。",
+      "reading": "fán wéifǎn guīdìng zhě, yílǜ qǔxiāo zīgé.",
+      "translation": "Quien incumpla las normas quedará descalificado, sin excepción.",
+      "focus": "者",
+      "distractors": [
+       "们",
+       "家",
+       "了"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-fan-jun-5",
+      "text": "只要你愿意，我们随时欢迎。",
+      "reading": "zhǐyào nǐ yuànyì, wǒmen suíshí huānyíng.",
+      "translation": "Mientras tú quieras, aquí siempre serás bienvenido.",
+      "focus": "只要",
+      "distractors": [
+       "凡",
+       "均",
+       "凡者"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ],
+    "words": [
+     "凡",
+     "均"
+    ]
+   }
+  },
+  {
+   "row": 34,
+   "label": "假设复句: 假若/假使……，……; 纵然/纵使……，也……",
+   "lesson": {
+    "id": "hsk79-jiaruo-zongran",
+    "level": "hsk-7-9",
+    "title": "Hipótesis en registro escrito: 假若 / 假使 (si) y 纵然 / 纵使……，也…… (aunque, incluso si)",
+    "summary": "假若 y 假使 son formas escritas de «si»; 纵然 y 纵使 son formas escritas de «aunque», «incluso si», y necesitan 也 en la oración principal.",
+    "pattern": [
+     "假若 / 假使 + condición，（就）+ resultado",
+     "纵然 / 纵使 + caso extremo，也 + resultado"
+    ],
+    "body": [
+     "假若 y 假使 («si», «suponiendo que») equivalen en la lengua escrita a 如果; a menudo se usan para algo poco probable o contrario a la realidad: 假使没有你的帮助，我不可能成功. La oración principal puede llevar 就, 那么 o 会. Fíjate en que el chino no conjuga: lo que en español marca el subjuntivo o el condicional («si no me hubieras ayudado, no lo habría conseguido») se deduce aquí del contexto.",
+     "纵然 y 纵使 («aunque», «por mucho que», «incluso si») equivalen en la lengua escrita a 即使: la primera oración presenta un caso extremo y la principal, con 也, dice que el resultado no cambia: 纵然困难再大，也要坚持下去. El ejemplo de contraste usa 即使……也……, la forma habitual de la misma idea; 纵然 y 纵使 suenan más literarios. Un error frecuente es usar 就 detrás de 纵然: la concesión necesita 也."
+    ],
+    "examples": [
+     {
+      "id": "hsk79-jiaruo-zongran-1",
+      "text": "假若下雨，比赛就改到下周。",
+      "reading": "jiǎruò xià yǔ, bǐsài jiù gǎi dào xià zhōu.",
+      "translation": "Si llueve, el partido se trasladará a la semana que viene.",
+      "focus": "假若",
+      "distractors": [
+       "虽然",
+       "纵然",
+       "尽管"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-jiaruo-zongran-2",
+      "text": "假使没有你的帮助，我不可能成功。",
+      "reading": "jiǎshǐ méiyǒu nǐ de bāngzhù, wǒ bù kěnéng chénggōng.",
+      "translation": "Sin tu ayuda, nunca lo habría conseguido.",
+      "focus": "假使",
+      "distractors": [
+       "尽管",
+       "虽然",
+       "不但"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-jiaruo-zongran-3",
+      "text": "纵然困难再大，也要坚持下去。",
+      "reading": "zòngrán kùnnan zài dà, yě yào jiānchí xiàqu.",
+      "translation": "Por grandes que sean las dificultades, hay que seguir adelante.",
+      "focus": "也",
+      "distractors": [
+       "就",
+       "才",
+       "却"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-jiaruo-zongran-4",
+      "text": "纵使失败一百次，他的决心也不会改变。",
+      "reading": "zòngshǐ shībài yì bǎi cì, tā de juéxīn yě bú huì gǎibiàn.",
+      "translation": "Aunque fracasara cien veces, su determinación no cambiaría.",
+      "focus": "纵使",
+      "distractors": [
+       "因为",
+       "所以",
+       "既然"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-jiaruo-zongran-5",
+      "text": "即使下雨，我们也去。",
+      "reading": "jíshǐ xià yǔ, wǒmen yě qù.",
+      "translation": "Aunque llueva, iremos.",
+      "focus": "即使",
+      "distractors": [
+       "幸亏",
+       "否则",
+       "所以"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ],
+    "words": [
+     "假若",
+     "假使",
+     "纵使",
+     "也"
+    ]
+   }
+  },
+  {
+   "row": 34,
+   "label": "假设复句: 幸亏/幸好……，不然/否则……",
+   "lesson": {
+    "id": "hsk79-xingkui-buran",
+    "level": "hsk-7-9",
+    "title": "Salvarse por suerte: 幸亏 / 幸好……，不然 / 否则…… (menos mal que…, si no…)",
+    "summary": "幸亏 o 幸好 nombra un hecho afortunado, y 不然, 否则 o 要不 introducen el mal resultado que se habría producido sin él.",
+    "pattern": [
+     "幸亏 / 幸好 + hecho，不然 / 否则 / 要不 + （就）+ resultado"
+    ],
+    "body": [
+     "幸亏 o 幸好 («menos mal que», «por suerte») …，不然 / 否则 …… nombra un hecho afortunado y luego, tras 不然 o 否则 («si no», «de lo contrario»), el mal resultado que se habría producido sin él: 幸亏你提醒我，不然我就忘了. 要不 es una alternativa hablada a 不然. La segunda oración suele llevar 就 o 早就 y terminar en 了.",
+     "El ejemplo de contraste usa 可惜 («es una pena») con 不然: lamenta un hecho e imagina el buen resultado que se ha perdido (可惜他没来，不然大家会更开心). Con 幸亏 el resultado imaginado es malo; con 可惜, bueno. Un error frecuente es poner 所以 detrás de 幸亏: la segunda oración describe algo que no ocurrió, así que necesita 不然 o 否则."
+    ],
+    "examples": [
+     {
+      "id": "hsk79-xingkui-buran-1",
+      "text": "幸亏你提醒我，不然我就忘了。",
+      "reading": "xìngkuī nǐ tíxǐng wǒ, bùrán wǒ jiù wàng le.",
+      "translation": "Menos mal que me lo recordaste; si no, se me habría olvidado.",
+      "focus": "不然",
+      "distractors": [
+       "所以",
+       "因此",
+       "而且"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-xingkui-buran-2",
+      "text": "幸好带了伞，否则全身都湿了。",
+      "reading": "xìnghǎo dài le sǎn, fǒuzé quán shēn dōu shī le.",
+      "translation": "Menos mal que traje paraguas; si no, estaría empapado.",
+      "focus": "幸好",
+      "distractors": [
+       "虽然",
+       "即使",
+       "假若"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-xingkui-buran-3",
+      "text": "幸亏抢救及时，否则后果不堪设想。",
+      "reading": "xìngkuī qiǎngjiù jíshí, fǒuzé hòuguǒ bùkān shèxiǎng.",
+      "translation": "Por suerte, la atención de urgencia llegó a tiempo; de lo contrario, las consecuencias habrían sido terribles.",
+      "focus": "否则",
+      "distractors": [
+       "所以",
+       "于是",
+       "而且"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-xingkui-buran-4",
+      "text": "幸好出发得早，要不就赶不上飞机了。",
+      "reading": "xìnghǎo chūfā de zǎo, yàobù jiù gǎn bu shàng fēijī le.",
+      "translation": "Menos mal que salimos temprano; si no, habríamos perdido el avión.",
+      "focus": "要不",
+      "distractors": [
+       "要是",
+       "可是",
+       "于是"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-xingkui-buran-5",
+      "text": "幸亏他会游泳，不然早就出事了。",
+      "reading": "xìngkuī tā huì yóuyǒng, bùrán zǎo jiù chūshì le.",
+      "translation": "Menos mal que sabe nadar; si no, habría pasado una desgracia.",
+      "focus": "幸亏",
+      "distractors": [
+       "即使",
+       "虽然",
+       "只要"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk79-xingkui-buran-6",
+      "text": "可惜他没来，不然大家会更开心。",
+      "reading": "kěxī tā méi lái, bùrán dàjiā huì gèng kāixīn.",
+      "translation": "Es una pena que no viniera; si hubiera venido, lo habríamos pasado todos aún mejor.",
+      "focus": "可惜",
+      "distractors": [
+       "幸亏",
+       "否则",
+       "既然"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "幸亏",
+     "幸好",
+     "不然",
+     "否则"
+    ]
+   }
+  },
+  {
+   "row": 35,
+   "label": "因果复句: （因）……，故……; ……，以至（于）……",
+   "lesson": {
+    "id": "hsk79-gu-yizhiyu",
+    "level": "hsk-7-9",
+    "title": "Causa y consecuencia en registro formal: （因）……，故…… y ……，以至（于）…… (hasta tal punto que)",
+    "summary": "故 es el «por lo tanto» escrito que sigue a una causa introducida con 因; 以至于 dice que una situación llegó tan lejos que se produjo otra consecuencia.",
+    "pattern": [
+     "（因）+ causa，故 + consecuencia",
+     "……（太 / 很 + adjetivo），以至（于）+ consecuencia"
+    ],
+    "body": [
+     "（因）……，故…… («debido a…, por lo tanto…») es una estructura formal y escrita de causa y consecuencia, frecuente en avisos, cartas e informes: 因天气原因，故航班推迟起飞. 因 puede omitirse, y 故 va al principio de la oración de consecuencia, a menudo delante de un verbo o de un verbo modal: 此药有副作用，故不宜长期服用.",
+     "……，以至（于）…… («hasta tal punto que», «tanto que») dice que una situación llegó tan lejos que se produjo otra consecuencia, a menudo inesperada: 他太专心了，以至于没听见有人叫他. La primera oración suele llevar una palabra de grado como 太 o 很, o un complemento de grado (下得很大).",
+     "El ejemplo de contraste usa 所以, la palabra cotidiana de consecuencia (他病了，所以没来上课). 故 es su equivalente escrito, y 以至于 añade la idea de grado. Un error frecuente es confundir 以至于 con 以便 («para que», «a fin de») o con 以免 («para evitar»), que expresan finalidad, no consecuencia."
+    ],
+    "examples": [
+     {
+      "id": "hsk79-gu-yizhiyu-1",
+      "text": "因天气原因，故航班推迟起飞。",
+      "reading": "yīn tiānqì yuányīn, gù hángbān tuīchí qǐfēi.",
+      "translation": "Debido a las condiciones meteorológicas, la salida del vuelo se ha retrasado.",
+      "focus": "故",
+      "distractors": [
+       "但",
+       "而且",
+       "却"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-gu-yizhiyu-2",
+      "text": "因身体不适，故申请请假一天。",
+      "reading": "yīn shēntǐ búshì, gù shēnqǐng qǐngjià yì tiān.",
+      "translation": "Por encontrarme indispuesto, solicito un día de permiso.",
+      "focus": "因",
+      "distractors": [
+       "虽",
+       "即",
+       "若"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-gu-yizhiyu-3",
+      "text": "此药有副作用，故不宜长期服用。",
+      "reading": "cǐ yào yǒu fùzuòyòng, gù bù yí chángqī fúyòng.",
+      "translation": "Este medicamento tiene efectos secundarios, por lo que no se recomienda tomarlo durante periodos prolongados.",
+      "focus": "故",
+      "distractors": [
+       "虽",
+       "若",
+       "即使"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-gu-yizhiyu-4",
+      "text": "他太专心了，以至于没听见有人叫他。",
+      "reading": "tā tài zhuānxīn le, yǐzhìyú méi tīngjiàn yǒu rén jiào tā.",
+      "translation": "Estaba tan concentrado que no oyó que alguien lo llamaba.",
+      "focus": "以至于",
+      "distractors": [
+       "以便",
+       "以免",
+       "至于"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-gu-yizhiyu-5",
+      "text": "雨下得很大，以至交通完全中断。",
+      "reading": "yǔ xià de hěn dà, yǐzhì jiāotōng wánquán zhōngduàn.",
+      "translation": "Llovió tanto que el tráfico quedó totalmente cortado.",
+      "focus": "以至",
+      "distractors": [
+       "以便",
+       "以免",
+       "以为"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-gu-yizhiyu-6",
+      "text": "他病了，所以没来上课。",
+      "reading": "tā bìng le, suǒyǐ méi lái shàngkè.",
+      "translation": "Estaba enfermo, así que no vino a clase.",
+      "focus": "所以",
+      "distractors": [
+       "但是",
+       "而且",
+       "虽然"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "故",
+     "以至"
+    ]
+   }
+  },
+  {
+   "row": 36,
+   "label": "递进复句: 别说……，都/也……; ……不说，还……",
+   "lesson": {
+    "id": "hsk79-bieshuo-bushuo",
+    "level": "hsk-7-9",
+    "title": "No digamos ya… y no solo…: 别说……，都 / 也…… y ……不说，还……",
+    "summary": "别说 descarta un caso más difícil antes de decir que incluso uno más fácil falla; ……不说，还…… añade un segundo hecho, normalmente peor.",
+    "pattern": [
+     "别说 + caso difícil，（连）+ caso fácil + 都 / 也 + ……",
+     "A + 不说，还 + B"
+    ],
+    "body": [
+     "别说……，都 / 也…… («no digamos ya…», «y no hablemos de…») nombra primero un caso más difícil o mayor y lo descarta, y luego dice que ni siquiera un caso más fácil se cumple, o que sí se cumple: 别说一百块，十块钱我都没有. La segunda oración suele llevar 都 o 也, a menudo con 连 o 就是: 别说是你，就是老师也答不上来.",
+     "……不说，还…… («no solo…, sino que además…») presenta un primer hecho seguido de 不说 y añade con 还 un segundo hecho, normalmente peor: 他迟到不说，还找了一堆借口. Es coloquial y a menudo sirve para quejarse, aunque también puede elogiar: 菜好吃不说，价格还便宜.",
+     "El ejemplo de contraste usa 不但……而且…… («no solo… sino también…»), la forma neutra de añadir una idea. 不说 va detrás de su oración, mientras que 不但 va delante. Un error frecuente es poner el caso más fácil detrás de 别说: lo que va detrás de 别说 es lo que queda aún más fuera de alcance."
+    ],
+    "examples": [
+     {
+      "id": "hsk79-bieshuo-bushuo-1",
+      "text": "别说一百块，连十块钱都拿不出来。",
+      "reading": "bié shuō yì bǎi kuài, lián shí kuài qián dōu ná bu chūlai.",
+      "translation": "No puedo juntar ni diez yuanes, así que imagínate cien.",
+      "focus": "别说",
+      "distractors": [
+       "别看",
+       "除了",
+       "虽然"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-bieshuo-bushuo-2",
+      "text": "别说跑步了，他连走路都困难。",
+      "reading": "bié shuō pǎobù le, tā lián zǒu lù dōu kùnnan.",
+      "translation": "Olvídate de correr: si casi no puede ni andar.",
+      "focus": "都",
+      "distractors": [
+       "就",
+       "才",
+       "却"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk79-bieshuo-bushuo-3",
+      "text": "别说是你，就是老师也答不上来。",
+      "reading": "bié shuō shì nǐ, jiùshì lǎoshī yě dá bu shànglai.",
+      "translation": "Y no solo tú: ni siquiera el profesor sabría contestarlo.",
+      "focus": "别说",
+      "distractors": [
+       "别看",
+       "除了",
+       "虽然"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-bieshuo-bushuo-4",
+      "text": "这家餐厅菜好吃不说，价格还便宜。",
+      "reading": "zhè jiā cāntīng cài hǎochī bù shuō, jiàgé hái piányi.",
+      "translation": "En este restaurante no solo se come bien, sino que además es barato.",
+      "focus": "不说",
+      "distractors": [
+       "别说",
+       "不但",
+       "没说"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-bieshuo-bushuo-5",
+      "text": "他迟到不说，还找了一堆借口。",
+      "reading": "tā chídào bù shuō, hái zhǎo le yì duī jièkǒu.",
+      "translation": "No solo llegó tarde, sino que encima vino con un montón de excusas.",
+      "focus": "还",
+      "distractors": [
+       "才",
+       "就",
+       "却"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-bieshuo-bushuo-6",
+      "text": "他不但会说英语，而且会说法语。",
+      "reading": "tā búdàn huì shuō Yīngyǔ, érqiě huì shuō Fǎyǔ.",
+      "translation": "No solo habla inglés, sino también francés.",
+      "focus": "不但",
+      "distractors": [
+       "不说",
+       "别说",
+       "只要"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "别说",
+     "都",
+     "还"
+    ]
+   }
+  },
+  {
+   "row": 36,
+   "label": "递进复句: 连……都……，更不用说……了; ……尚且……，（更）何况……; ……，更不用说……了",
+   "lesson": {
+    "id": "hsk79-geng-buyong-shuo",
+    "level": "hsk-7-9",
+    "title": "Si ni siquiera…, menos aún…: 连……都……，更不用说……了 y ……尚且……，更何况……",
+    "summary": "Se razona de un caso más fácil a otro más difícil: si ni siquiera el primero se cumple, el segundo tampoco; 尚且……何况 es la forma escrita.",
+    "pattern": [
+     "连 + A + 都 + ……，更不用说 + B + 了",
+     "A + 尚且 + ……，（更）何况 + B（呢）"
+    ],
+    "body": [
+     "Estas estructuras razonan de un caso a otro más difícil. 连……都……，更不用说……了 («ni siquiera…, y mucho menos…») dice que si ni siquiera el caso sencillo se cumple, el difícil seguro que tampoco: 他连自己的名字都写不好，更不用说写文章了. La segunda mitad también puede ir detrás de cualquier oración por sí sola: ……，更不用说……了.",
+     "……尚且……，（更）何况…… («si incluso…, cuánto más…», «si ni siquiera…, cuánto menos…») es la versión escrita: 尚且 marca el primer caso, el más fuerte, y 何况, a menudo con 更 y con 呢 al final, plantea una pregunta retórica sobre el segundo: 专家尚且解决不了，何况我们呢？",
+     "El ejemplo de contraste usa 况且 («además», «por si fuera poco»), que simplemente añade otra razón (天已经黑了，况且又下着雨). No compara un caso más fuerte con uno más débil como 尚且……何况. Un error frecuente es omitir el 了 final de 更不用说……了 o poner 尚且 en la segunda oración."
+    ],
+    "examples": [
+     {
+      "id": "hsk79-geng-buyong-shuo-1",
+      "text": "他连自己的名字都写不好，更不用说写文章了。",
+      "reading": "tā lián zìjǐ de míngzi dōu xiě bu hǎo, gèng búyòng shuō xiě wénzhāng le.",
+      "translation": "Ni siquiera sabe escribir bien su propio nombre, y mucho menos una redacción.",
+      "focus": "更不用说",
+      "distractors": [
+       "更不说",
+       "不用更说",
+       "但是"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-geng-buyong-shuo-2",
+      "text": "这里连水都没有，更不用说电了。",
+      "reading": "zhèlǐ lián shuǐ dōu méiyǒu, gèng búyòng shuō diàn le.",
+      "translation": "Aquí no hay ni agua, y mucho menos electricidad.",
+      "focus": "连",
+      "distractors": [
+       "别",
+       "就",
+       "把"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-geng-buyong-shuo-3",
+      "text": "最近连周末都没空，更不用说平时了。",
+      "reading": "zuìjìn lián zhōumò dōu méi kòng, gèng búyòng shuō píngshí le.",
+      "translation": "Últimamente no tengo tiempo libre ni los fines de semana, y mucho menos entre semana.",
+      "focus": "了",
+      "distractors": [
+       "过",
+       "着",
+       "吗"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-geng-buyong-shuo-4",
+      "text": "这个问题专家尚且解决不了，何况我们呢？",
+      "reading": "zhège wèntí zhuānjiā shàngqiě jiějué bu liǎo, hékuàng wǒmen ne?",
+      "translation": "Si ni siquiera los expertos pueden resolver este problema, ¿cómo vamos a hacerlo nosotros?",
+      "focus": "尚且",
+      "distractors": [
+       "何况",
+       "而且",
+       "况且"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk79-geng-buyong-shuo-5",
+      "text": "大人尚且觉得累，更何况孩子？",
+      "reading": "dàrén shàngqiě juéde lèi, gèng hékuàng háizi?",
+      "translation": "Si hasta a los adultos les resulta agotador, ¡cuánto más a los niños!",
+      "focus": "何况",
+      "distractors": [
+       "况且",
+       "而且",
+       "尚且"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-geng-buyong-shuo-6",
+      "text": "天已经黑了，况且又下着雨，你别走了。",
+      "reading": "tiān yǐjīng hēi le, kuàngqiě yòu xià zhe yǔ, nǐ bié zǒu le.",
+      "translation": "Ya es de noche y, además, está lloviendo; no te vayas.",
+      "focus": "况且",
+      "distractors": [
+       "尚且",
+       "更不用说",
+       "连"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "连",
+     "了",
+     "尚且"
+    ]
+   }
+  },
+  {
+   "row": 37,
+   "label": "目的复句: 为（了）……起见，……; ……，以……",
+   "lesson": {
+    "id": "hsk79-qijian-yi",
+    "level": "hsk-7-9",
+    "title": "Finalidad en registro formal: 为（了）……起见，…… y ……，以……",
+    "summary": "为……起见 nombra al principio de la oración una finalidad como la seguridad o la comodidad; 以 enlaza una segunda oración que dice lo que se pretende conseguir.",
+    "pattern": [
+     "为（了）+ 安全 / 保险 / 方便 + 起见，……",
+     "……，以 + sintagma verbal"
+    ],
+    "body": [
+     "为（了）……起见，…… («por…», «en aras de…», «por si acaso») nombra al principio de la oración una finalidad como la seguridad o la comodidad: 为安全起见，请系好安全带. El hueco suele ocuparlo una palabra abstracta breve: 安全, 保险, 方便, 慎重. Sin 起见, la oración pasa a ser una simple expresión de finalidad con 为了.",
+     "……，以…… («para», «con el fin de», «a fin de») es el enlace escrito de finalidad al principio de la segunda oración; 以 va seguido directamente de un sintagma verbal: 我们要努力学习，以适应社会的需要.",
+     "El ejemplo de contraste usa 以免 («para evitar», «para que no»), que introduce lo que quieres impedir (以免感冒), mientras que 以 introduce lo que quieres conseguir. Un error frecuente es poner un resultado negativo detrás de 以: di 以免感冒, no 以感冒."
+    ],
+    "examples": [
+     {
+      "id": "hsk79-qijian-yi-1",
+      "text": "为安全起见，请系好安全带。",
+      "reading": "wèi ānquán qǐjiàn, qǐng jì hǎo ānquándài.",
+      "translation": "Por su seguridad, abróchense el cinturón.",
+      "focus": "起见",
+      "distractors": [
+       "看见",
+       "意见",
+       "以后"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-qijian-yi-2",
+      "text": "为了保险起见，最好再检查一遍。",
+      "reading": "wèile bǎoxiǎn qǐjiàn, zuìhǎo zài jiǎnchá yí biàn.",
+      "translation": "Por si acaso, más vale revisarlo otra vez.",
+      "focus": "为了",
+      "distractors": [
+       "对于",
+       "所以",
+       "因此"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-qijian-yi-3",
+      "text": "为方便起见，会议改在线上进行。",
+      "reading": "wèi fāngbiàn qǐjiàn, huìyì gǎi zài xiànshàng jìnxíng.",
+      "translation": "Por comodidad, la reunión se celebrará en línea.",
+      "focus": "为",
+      "distractors": [
+       "从",
+       "被",
+       "对"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk79-qijian-yi-4",
+      "text": "我们要努力学习，以适应社会的需要。",
+      "reading": "wǒmen yào nǔlì xuéxí, yǐ shìyìng shèhuì de xūyào.",
+      "translation": "Debemos estudiar con empeño a fin de responder a las necesidades de la sociedad.",
+      "focus": "以",
+      "distractors": [
+       "对",
+       "被",
+       "从"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-qijian-yi-5",
+      "text": "公司降低了价格，以吸引更多顾客。",
+      "reading": "gōngsī jiàngdī le jiàgé, yǐ xīyǐn gèng duō gùkè.",
+      "translation": "La empresa bajó los precios para atraer a más clientes.",
+      "focus": "以",
+      "distractors": [
+       "而且",
+       "可是",
+       "把"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-qijian-yi-6",
+      "text": "出门多穿点儿，以免感冒。",
+      "reading": "chūmén duō chuān diǎnr, yǐmiǎn gǎnmào.",
+      "translation": "Abrígate bien al salir para no resfriarte.",
+      "focus": "以免",
+      "distractors": [
+       "以",
+       "以便",
+       "为了起见"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "为",
+     "起见",
+     "以"
+    ]
+   }
+  },
+  {
+   "row": 38,
+   "label": "紧缩复句: 非得……才……; 任……也……",
+   "lesson": {
+    "id": "hsk79-feidei-ren",
+    "level": "hsk-7-9",
+    "title": "Oraciones contraídas: 非得……才…… (solo si) y 任……也…… (por mucho que)",
+    "summary": "非得……才…… dice que solo esa condición funcionará; 任……也…… dice que, haga lo que haga alguien, el resultado sigue siendo el mismo.",
+    "pattern": [
+     "非得 + condición + 才 + 行 / 能 + verbo",
+     "任 + sustantivo（+ 怎么）+ verbo，也 + resultado"
+    ],
+    "body": [
+     "Las oraciones compuestas contraídas (紧缩复句) condensan dos oraciones en una, normalmente sin pausa. 非得……才…… («solo si…», «hace falta… para que…») dice que solo esa condición servirá: 这件事非得你亲自去才行. 才 va seguido de 行, 能 o un verbo.",
+     "任……也…… («por mucho que…», «haga lo que haga…») dice que, haga lo que haga alguien o algo, el resultado sigue igual: 任你怎么劝，他也不听. 任 va seguido de una persona o una cosa y, a menudo, de un interrogativo como 怎么 o de una expresión gráfica como 风吹雨打; 也 marca el resultado que no cambia.",
+     "El ejemplo de contraste usa 非……不可 («tener que», «no hay más remedio que»), que cierra la oración con una doble negación en lugar de 才 (我非去不可). Un error frecuente es usar 就 en lugar de 才 después de 非得: la condición es imprescindible, no simplemente suficiente."
+    ],
+    "examples": [
+     {
+      "id": "hsk79-feidei-ren-1",
+      "text": "这件事非得你亲自去才行。",
+      "reading": "zhè jiàn shì fēiděi nǐ qīnzì qù cái xíng.",
+      "translation": "Esto solo se arreglará si vas tú en persona.",
+      "focus": "才",
+      "distractors": [
+       "就",
+       "也",
+       "都"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-feidei-ren-2",
+      "text": "这种病非得做手术才能治好。",
+      "reading": "zhè zhǒng bìng fēiděi zuò shǒushù cái néng zhì hǎo.",
+      "translation": "Esta enfermedad solo se cura con una operación.",
+      "focus": "非得",
+      "distractors": [
+       "只要",
+       "虽然",
+       "即使"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-feidei-ren-3",
+      "text": "任你怎么劝，他也不听。",
+      "reading": "rèn nǐ zěnme quàn, tā yě bù tīng.",
+      "translation": "Por mucho que intentes convencerlo, no te hará caso.",
+      "focus": "任",
+      "distractors": [
+       "被",
+       "把",
+       "对"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk79-feidei-ren-4",
+      "text": "任他说得多好听，我也不信。",
+      "reading": "rèn tā shuō de duō hǎotīng, wǒ yě bú xìn.",
+      "translation": "Por muy bonito que lo pinte, no me lo creo.",
+      "focus": "也",
+      "distractors": [
+       "就",
+       "才",
+       "却"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-feidei-ren-5",
+      "text": "任风吹雨打，这棵树也没倒。",
+      "reading": "rèn fēng chuī yǔ dǎ, zhè kē shù yě méi dǎo.",
+      "translation": "Por mucho viento y lluvia que hubiera, este árbol nunca cayó.",
+      "focus": "任",
+      "distractors": [
+       "把",
+       "对",
+       "往"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk79-feidei-ren-6",
+      "text": "这个会我非去不可。",
+      "reading": "zhège huì wǒ fēi qù bù kě.",
+      "translation": "A esta reunión tengo que ir sí o sí.",
+      "focus": "不可",
+      "distractors": [
+       "才",
+       "也",
+       "不能"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ],
+    "words": [
+     "非得",
+     "才",
+     "任",
+     "也"
+    ]
+   }
+  },
+  {
+   "row": 39,
+   "label": "多重复句: 多重并列, 多重转折, 多重假设, 多重因果, 多重递进",
+   "lesson": {
+    "id": "hsk79-multiple-clauses",
+    "level": "hsk-7-9",
+    "title": "Oraciones compuestas de varios niveles (多重复句): coordinadas, adversativas, hipotéticas, causales y de gradación",
+    "summary": "Una oración larga puede tener dos o más niveles de nexos; para leerla, busca primero el nexo del nivel superior y luego los de cada parte.",
+    "pattern": [
+     "一方面……，另一方面……，同时……",
+     "虽然……，但是……，可…… / 由于……，……，因此……",
+     "只要……，即使……，也…… / 不但……，而且……，甚至……"
+    ],
+    "body": [
+     "Una oración compuesta de varios niveles (多重复句) tiene tres o más oraciones repartidas en al menos dos niveles: la primera división parte la oración en dos grandes bloques, y uno de ellos es a su vez una oración compuesta. Las coordinadas de varios niveles (多重并列) enumeran varias partes (一方面……另一方面……同时……); las adversativas (多重转折) cambian de dirección más de una vez (虽然……但是……可……); las hipotéticas (多重假设) ponen dos condiciones una junto a otra (如果……就……；要是……就……); las causales (多重因果) encadenan causas y consecuencias (由于……，……，因此……), y las de gradación (多重递进) suben escalón a escalón (不但……而且……甚至……).",
+     "Para leer una oración así, busca el nexo que hace la primera división y después los que hay dentro de cada bloque. En 只要大家齐心协力，即使困难再多，我们也能完成任务, 只要 rige toda la oración, y 即使……也…… es una concesión dentro de su parte principal. Cada nexo debe ir con su pareja: 由于 va con 因此; 即使, con 也.",
+     "El ejemplo de contraste es una oración compuesta sencilla, de un solo nivel (虽然下雨了，但是比赛照常进行). Fíjate en que el chino, a diferencia del español, combina sin problema 虽然 con 但是 («aunque… pero…») en la misma oración. Un error frecuente en las oraciones largas es acumular dos nexos del mismo nivel, como 因为……所以……因此……: cada nivel necesita su propio enlace."
+    ],
+    "examples": [
+     {
+      "id": "hsk79-multiple-clauses-1",
+      "text": "一方面要发展经济，另一方面要保护环境，同时还要改善民生。",
+      "reading": "yì fāngmiàn yào fāzhǎn jīngjì, lìng yì fāngmiàn yào bǎohù huánjìng, tóngshí hái yào gǎishàn mínshēng.",
+      "translation": "Por un lado, hay que desarrollar la economía; por otro, hay que proteger el medio ambiente, y al mismo tiempo hay que mejorar las condiciones de vida de la población.",
+      "focus": "另一方面",
+      "distractors": [
+       "反而",
+       "于是",
+       "因为"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-multiple-clauses-2",
+      "text": "虽然他很努力，但是成绩一直不好，可他从来没有放弃。",
+      "reading": "suīrán tā hěn nǔlì, dànshì chéngjì yìzhí bù hǎo, kě tā cónglái méiyǒu fàngqì.",
+      "translation": "Aunque se esforzaba mucho, sus notas seguían siendo malas; sin embargo, nunca se rindió.",
+      "focus": "可",
+      "distractors": [
+       "既然",
+       "如果",
+       "因为"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-multiple-clauses-3",
+      "text": "如果明天不下雨，我们就去爬山；要是下雨，就在家看电影。",
+      "reading": "rúguǒ míngtiān bú xià yǔ, wǒmen jiù qù pá shān; yàoshi xià yǔ, jiù zài jiā kàn diànyǐng.",
+      "translation": "Si mañana no llueve, iremos a la montaña; si llueve, veremos una película en casa.",
+      "focus": "要是",
+      "distractors": [
+       "虽然",
+       "因为",
+       "不但"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk79-multiple-clauses-4",
+      "text": "由于天气不好，航班推迟了，因此我们只好在机场过夜。",
+      "reading": "yóuyú tiānqì bù hǎo, hángbān tuīchí le, yīncǐ wǒmen zhǐhǎo zài jīchǎng guòyè.",
+      "translation": "Por el mal tiempo, el vuelo se retrasó, así que tuvimos que pasar la noche en el aeropuerto.",
+      "focus": "因此",
+      "distractors": [
+       "虽然",
+       "尽管",
+       "不但"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-multiple-clauses-5",
+      "text": "这本书不但内容丰富，而且语言生动，甚至连小学生都看得懂。",
+      "reading": "zhè běn shū búdàn nèiróng fēngfù, érqiě yǔyán shēngdòng, shènzhì lián xiǎoxuéshēng dōu kàn de dǒng.",
+      "translation": "Este libro no solo tiene un contenido rico, sino también un lenguaje vivo; hasta los alumnos de primaria pueden entenderlo.",
+      "focus": "甚至",
+      "distractors": [
+       "但是",
+       "虽然",
+       "既然"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-multiple-clauses-6",
+      "text": "只要大家齐心协力，即使困难再多，我们也能完成任务。",
+      "reading": "zhǐyào dàjiā qíxīn xiélì, jíshǐ kùnnan zài duō, wǒmen yě néng wánchéng rènwu.",
+      "translation": "Con tal de que todos arrimemos el hombro, por muchas dificultades que haya, podremos cumplir la tarea.",
+      "focus": "即使",
+      "distractors": [
+       "因为",
+       "所以",
+       "不但"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-multiple-clauses-7",
+      "text": "虽然下雨了，但是比赛照常进行。",
+      "reading": "suīrán xià yǔ le, dànshì bǐsài zhàocháng jìnxíng.",
+      "translation": "Aunque llovió, el partido se jugó con normalidad.",
+      "focus": "但是",
+      "distractors": [
+       "所以",
+       "因此",
+       "而且"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 40,
+   "label": "语段（句群）: 时间顺序, 空间顺序, 逻辑顺序",
+   "lesson": {
+    "id": "hsk79-text-order",
+    "level": "hsk-7-9",
+    "title": "Cohesión textual por el orden: orden temporal, espacial y lógico en un párrafo",
+    "summary": "Un párrafo se mantiene unido cuando sigue un orden claro, marcado con palabras de tiempo, de lugar o de pasos y consecuencias.",
+    "pattern": [
+     "先……，然后……，最后…… / 起初……，后来……，如今……",
+     "……左边……，右边…… / 山脚下……，半山腰……，山顶上……",
+     "首先……，其次……，最后…… / ……，于是……"
+    ],
+    "body": [
+     "Un fragmento de texto (语段 o 句群) es un grupo de oraciones sobre un mismo tema. Se mantiene unido cuando sus partes siguen un orden claro, señalado con conectores. El orden temporal (时间顺序) usa 先, 然后, 接着, 最后, o bien 起初, 后来, 如今. El orden espacial (空间顺序) pasa de un lugar al siguiente con palabras como 左边, 右边, 前面, 山脚下, 半山腰, 山顶上.",
+     "El orden lógico (逻辑顺序) sigue los pasos de un razonamiento: 首先, 其次, 最后 o 第一, 第二 para enumerar puntos; 于是, 因此, 随之 para causas y efectos; 总之 para una conclusión. Elige un tipo de orden y mantenlo, para que el lector sepa siempre hacia dónde va el texto.",
+     "El ejemplo de contraste usa 以前 y 现在 para comparar dos épocas (我以前住在北京，现在住在上海), no para contar una secuencia de hechos. Un error frecuente es confundir 其次 («en segundo lugar») con 其实 («en realidad») o con 尤其 («sobre todo»), que no marcan un paso."
+    ],
+    "examples": [
+     {
+      "id": "hsk79-text-order-1",
+      "text": "他先去了银行，然后去超市买菜，最后才回家。",
+      "reading": "tā xiān qù le yínháng, ránhòu qù chāoshì mǎi cài, zuìhòu cái huí jiā.",
+      "translation": "Primero fue al banco, luego al supermercado a hacer la compra y, por último, volvió a casa.",
+      "focus": "然后",
+      "distractors": [
+       "虽然",
+       "既然",
+       "可是"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-text-order-2",
+      "text": "起初大家都反对，后来慢慢接受了，如今已经离不开它了。",
+      "reading": "qǐchū dàjiā dōu fǎnduì, hòulái mànman jiēshòu le, rújīn yǐjīng lí bu kāi tā le.",
+      "translation": "Al principio todos estaban en contra, luego poco a poco lo aceptaron y hoy ya no pueden vivir sin ello.",
+      "focus": "后来",
+      "distractors": [
+       "因为",
+       "既然",
+       "假如"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-text-order-3",
+      "text": "进门是客厅，客厅左边是厨房，右边是卧室。",
+      "reading": "jìn mén shì kètīng, kètīng zuǒbian shì chúfáng, yòubian shì wòshì.",
+      "translation": "Al entrar está el salón; a la izquierda del salón, la cocina, y a la derecha, el dormitorio.",
+      "focus": "左边",
+      "distractors": [
+       "以后",
+       "然后",
+       "上次"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk79-text-order-4",
+      "text": "山脚下是一条小河，半山腰有几户人家，山顶上是一片树林。",
+      "reading": "shānjiǎo xià shì yì tiáo xiǎo hé, bàn shānyāo yǒu jǐ hù rénjiā, shāndǐng shang shì yí piàn shùlín.",
+      "translation": "Al pie de la montaña hay un riachuelo, a media ladera unas cuantas casas y en la cima un bosque.",
+      "focus": "半山腰",
+      "distractors": [
+       "半天",
+       "半年",
+       "一半"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk79-text-order-5",
+      "text": "首先要明确目标，其次要制订计划，最后要坚持执行。",
+      "reading": "shǒuxiān yào míngquè mùbiāo, qícì yào zhìdìng jìhuà, zuìhòu yào jiānchí zhíxíng.",
+      "translation": "En primer lugar, hay que fijar un objetivo claro; en segundo lugar, hacer un plan, y por último, cumplirlo con constancia.",
+      "focus": "其次",
+      "distractors": [
+       "其实",
+       "尤其",
+       "其中"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-text-order-6",
+      "text": "城市人口越来越多，于是住房越来越紧张，房价也随之上涨。",
+      "reading": "chéngshì rénkǒu yuè lái yuè duō, yúshì zhùfáng yuè lái yuè jǐnzhāng, fángjià yě suí zhī shàngzhǎng.",
+      "translation": "La población de la ciudad no deja de crecer; por eso cada vez hay menos vivienda, y los precios suben en consecuencia.",
+      "focus": "于是",
+      "distractors": [
+       "然而",
+       "尽管",
+       "既然"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-text-order-7",
+      "text": "我以前住在北京，现在住在上海。",
+      "reading": "wǒ yǐqián zhù zài Běijīng, xiànzài zhù zài Shànghǎi.",
+      "translation": "Antes vivía en Pekín; ahora vivo en Shanghái.",
+      "focus": "以前",
+      "distractors": [
+       "然后",
+       "最后",
+       "首先"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ]
+   }
+  },
+  {
+   "row": 40,
+   "label": "语段（句群）: 话题延伸, 话题转换, 承前省略, 蒙后省略",
+   "lesson": {
+    "id": "hsk79-text-topic-ellipsis",
+    "level": "hsk-7-9",
+    "title": "Cohesión textual por el tema y la elipsis: ampliación del tema, cambio de tema y omisión de lo evidente",
+    "summary": "Las oraciones se encadenan retomando una palabra del comentario anterior o cambiando de tema con 至于; un sujeto que ya está claro, antes o después, se omite.",
+    "pattern": [
+     "A 有 B，B + ……，B 的一部分 + …… (话题延伸)",
+     "……，至于 + tema nuevo，…… (话题转换)",
+     "sujeto + verbo1，（ ）verbo2，（ ）verbo3 / （ ）verbo1，sujeto + verbo2 (省略)"
+    ],
+    "body": [
+     "Un texto también se mantiene unido por la forma en que se enlazan sus temas. En la ampliación del tema (话题延伸), una palabra del comentario de una oración se convierte en el tema de la siguiente: 我家附近有个公园，公园里有个湖，湖边常有人钓鱼. En el cambio de tema (话题转换), el hablante cierra un tema y abre otro con un marcador como 至于 («en cuanto a») o 另外 («además»), o con una expresión como 说完了……，再来看看…….",
+     "El chino omite a menudo un sujeto o un complemento que el contexto deja claro. En la elipsis anafórica (承前省略), las oraciones posteriores omiten lo que ya se ha mencionado: 他吃完饭，洗了碗，又出门了 (él hace las tres cosas). En la elipsis catafórica (蒙后省略), una oración anterior omite un sujeto que solo se nombra después: 看到妈妈回来，孩子高兴地跑了过去. Palabras como 那里 también pueden remitir a un lugar ya nombrado. El español también omite el sujeto, pero porque la conjugación indica la persona; el chino no conjuga, y es el contexto el que lo deja claro.",
+     "El ejemplo de contraste vuelve a nombrar el sujeto con un pronombre (小李发烧了，他没来上班). Es correcto, pero dentro de una misma oración el chino prefiere omitir el sujeto una vez que está claro; repetir 他 en cada oración suena pesado. Un error frecuente es el contrario: omitir el sujeto cuando cambia. Si la siguiente acción la hace otra persona, nómbrala."
+    ],
+    "examples": [
+     {
+      "id": "hsk79-text-topic-ellipsis-1",
+      "text": "我家附近有个公园，公园里有个湖，湖边常有人钓鱼。",
+      "reading": "wǒ jiā fùjìn yǒu ge gōngyuán, gōngyuán li yǒu ge hú, hú biān cháng yǒu rén diào yú.",
+      "translation": "Cerca de mi casa hay un parque; en el parque hay un lago, y a la orilla del lago suele haber gente pescando.",
+      "focus": "湖边",
+      "distractors": [
+       "湖水",
+       "一边",
+       "时候"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-text-topic-ellipsis-2",
+      "text": "她买了一条裙子，裙子是红色的，颜色特别鲜艳。",
+      "reading": "tā mǎi le yì tiáo qúnzi, qúnzi shì hóngsè de, yánsè tèbié xiānyàn.",
+      "translation": "Se compró una falda; la falda es roja, y el color es muy vivo.",
+      "focus": "颜色",
+      "distractors": [
+       "时间",
+       "地方",
+       "以后"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-text-topic-ellipsis-3",
+      "text": "工作的事就说到这儿，至于下周的旅行，明天再商量吧。",
+      "reading": "gōngzuò de shì jiù shuō dào zhèr, zhìyú xià zhōu de lǚxíng, míngtiān zài shāngliang ba.",
+      "translation": "Del trabajo ya está todo dicho; en cuanto al viaje de la semana que viene, lo hablamos mañana.",
+      "focus": "至于",
+      "distractors": [
+       "因为",
+       "所以",
+       "尽管"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-text-topic-ellipsis-4",
+      "text": "说完了经济，再来看看教育方面的问题。",
+      "reading": "shuō wán le jīngjì, zài lái kànkan jiàoyù fāngmiàn de wèntí.",
+      "translation": "Una vez tratada la economía, pasemos a ver los problemas de la educación.",
+      "focus": "再来",
+      "distractors": [
+       "因此",
+       "既然",
+       "虽然"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-text-topic-ellipsis-5",
+      "text": "他吃完饭，洗了碗，又出门了。",
+      "reading": "tā chī wán fàn, xǐ le wǎn, yòu chūmén le.",
+      "translation": "Terminó de comer, fregó los platos y volvió a salir.",
+      "focus": "又",
+      "distractors": [
+       "才",
+       "被",
+       "在"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "hsk79-text-topic-ellipsis-6",
+      "text": "看到妈妈回来，孩子高兴地跑了过去。",
+      "reading": "kàndào māma huílai, háizi gāoxìng de pǎo le guòqu.",
+      "translation": "Al ver volver a su madre, el niño corrió hacia ella muy contento.",
+      "focus": "孩子",
+      "distractors": [
+       "这儿",
+       "以后",
+       "他们的"
+      ],
+      "contrast": false,
+      "kinds": [
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk79-text-topic-ellipsis-7",
+      "text": "虽然没去过上海，但他对那里很了解。",
+      "reading": "suīrán méi qù guo Shànghǎi, dàn tā duì nàli hěn liǎojiě.",
+      "translation": "Aunque nunca ha estado en Shanghái, conoce muy bien la ciudad.",
+      "focus": "那里",
+      "distractors": [
+       "这么",
+       "那样",
+       "怎么"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "hsk79-text-topic-ellipsis-8",
+      "text": "小李发烧了，他没来上班。",
+      "reading": "Xiǎo Lǐ fāshāo le, tā méi lái shàngbān.",
+      "translation": "Xiao Li tiene fiebre; no ha venido a trabajar.",
+      "focus": "他",
+      "distractors": [
+       "它",
+       "她们",
+       "这"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

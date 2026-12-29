@@ -1,0 +1,2143 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 17,
+			"label": "Долженствование: ter de, precisar de, dever",
+			"lesson": {
+				"id": "a2-obligation",
+				"level": "a2",
+				"title": "Долженствование: ter de, precisar de, dever",
+				"summary": "Чтобы сказать, что вам надо что-то сделать, используйте ter de + инфинитив. Precisar de (с de перед существительным или инфинитивом) значит «нуждаться», dever — «следует» или «наверное», а é preciso — «нужно, необходимо».",
+				"pattern": [
+					"tenho de, tens de, tem de, temos de, têm de + инфинитив",
+					"precisar de + существительное или инфинитив: preciso de ajuda, preciso de sair",
+					"dever + инфинитив (следует, наверное); é preciso + инфинитив"
+				],
+				"body": [
+					"Ter de + инфинитив — обычный способ сказать «надо, приходится, должен»: tenho de sair (мне надо уйти), tens de ver isto (тебе надо это увидеть), temos de pagar (нам надо заплатить), eles têm de esperar (им придётся подождать). Têm (они имеют; также vocês têm — вы имеете, во множественном числе) пишется с циркумфлексом и звучит иначе, чем tem (он, она или você имеет): têm — /ˈtɐ̃j̃ɐ̃j̃/, носовой звук в нём повторяется дважды, а tem — /ˈtɐ̃j̃/. В русском носовых гласных нет, поэтому этот звук придётся учить на слух. В Португалии нормой считается ter de, особенно на письме. В разговоре вы услышите и ter que — это допустимо, но пишите ter de. É preciso + инфинитив говорит о том, что что-то нужно вообще, не называя, кто именно должен это сделать, — как русское «нужно» или «надо»: é preciso comprar pão (нужно купить хлеба). Обратите внимание: после é preciso нет de — é preciso comprar pão, а не é preciso de comprar pão. Предлог de нужен только глаголу precisar.",
+					"Precisar de значит «нуждаться», и de ставится и перед существительным, и перед инфинитивом: preciso de ajuda (мне нужна помощь), preciso de falar contigo (мне нужно с тобой поговорить). Только перед que + целое придаточное предложение de выпадает (preciso que me ajudes); это вы пройдёте позже. De сливается с определённым артиклем: preciso do carro, precisas da chave. Перед um и uma его обычно пишут отдельно: o Rui precisa de um carro novo (в речи вы услышите dum, duma). Учтите, что по-русски тот, кому нужно, стоит в дательном падеже, а нужная вещь — подлежащее («мне нужна помощь»). В португальском наоборот: подлежащее — тот, кому нужно, глагол согласуется с ним, а нужная вещь стоит после de. Не пропускайте de: в Португалии preciso ajuda — ошибка. Перед инфинитивом вы услышите и прочтёте также preciso falar без de, прежде всего в бразильском варианте, но в Португалии говорите и пишите preciso de falar.",
+					"Dever + инфинитив мягче, чем ter de. Он даёт совет, как русское «следует» или «стоит»: deves descansar (тебе следует отдохнуть). В Португалии для дружеского совета очень часто говорят devias (прошедшая форма dever, здесь в значении «тебе бы»): devias descansar (тебе бы отдохнуть). В объявлениях и правилах dever выражает и строгую обязанность: os passageiros devem validar o bilhete (пассажиры должны прокомпостировать билет). Кроме того, dever говорит о том, что, вероятно, так и есть: a Ana deve estar em casa (Ана, должно быть, дома). Здесь можно опираться на русское «должен»: «она должна быть дома» тоже может значить и обязанность, и предположение. Dever — правильный глагол на -er: devo, deves, deve, devemos, devem. Следите за гласным: в devo закрытое e, /ˈdevu/, а в deves, deve и devem — открытое: /ˈdɛvɨʃ/, /ˈdɛvɨ/, /ˈdɛvɐ̃j̃/. Закрытое /e/ примерно как э в слове «эти», открытое /ɛ/ шире, примерно как э в слове «это».",
+					"Осторожно с отрицаниями: «не надо» и «нельзя» — совсем разные вещи, и в португальском они выражаются разными глаголами. Não é preciso, não precisas de и não tens de значат «не нужно, не обязательно»: não é preciso trazer nada (ничего приносить не нужно; если хотите, можете что-нибудь принести). Для «нельзя» (это запрещено) говорите não podes: não podes fumar aqui (здесь нельзя курить). Для «не стоит, не следует» (это плохая мысль) — não deves: tu não deves beber café à noite (тебе не стоит пить кофе на ночь). В объявлениях и правилах não deve и não devem могут значить и «запрещается», так же как devem значит «должны»: os passageiros não devem atravessar a linha (пассажирам запрещается переходить через пути). Никогда не используйте não tens de в значении «нельзя» или «не следует»: это только «тебе не обязательно, тебе не надо». Русское «ты не должен» часто звучит как запрет, но não tens de так никогда не понимают."
+				],
+				"examples": [
+					{
+						"id": "a2-obligation-1",
+						"text": "Hoje tenho de trabalhar até tarde.",
+						"translation": "Сегодня мне придётся работать допоздна.",
+						"focus": "tenho de",
+						"distractors": [
+							"tenho a",
+							"tenho em",
+							"tenho"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-obligation-2",
+						"text": "Vocês têm de pagar na receção.",
+						"reading": "/vɔˈseʃ ˈtɐ̃j̃ɐ̃j̃ dɨ pɐˈɡaɾ nɐ ʁɨsɛˈsɐ̃w̃/",
+						"translation": "Вам нужно заплатить на ресепшене.",
+						"focus": "têm de",
+						"distractors": [
+							"tem de",
+							"têm a",
+							"têm"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-obligation-3",
+						"text": "Preciso de falar contigo.",
+						"translation": "Мне нужно с тобой поговорить.",
+						"focus": "Preciso de",
+						"distractors": [
+							"Preciso que",
+							"Preciso a",
+							"Preciso em"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-obligation-4",
+						"text": "O Rui precisa de um carro novo.",
+						"translation": "Рую нужна новая машина.",
+						"focus": "precisa de",
+						"distractors": [
+							"precisa",
+							"precisa a",
+							"tem de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-obligation-5",
+						"text": "A Ana não atende, deve estar no comboio.",
+						"translation": "Ана не берёт трубку — наверное, она в поезде.",
+						"focus": "deve",
+						"distractors": [
+							"deves",
+							"dever",
+							"devem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-obligation-6",
+						"text": "Não é preciso trazer nada.",
+						"translation": "Ничего приносить не нужно.",
+						"focus": "é preciso",
+						"distractors": [
+							"é precisa",
+							"é precisar",
+							"é preciso de"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-obligation-7",
+						"text": "Tu não deves beber café à noite.",
+						"translation": "Тебе не стоит пить кофе на ночь.",
+						"focus": "deves",
+						"distractors": [
+							"deve",
+							"tens",
+							"devem"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ter",
+					"precisar",
+					"dever"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Сравнение: mais ... do que, tão ... como",
+			"lesson": {
+				"id": "a2-comparatives",
+				"level": "a2",
+				"title": "Сравнение: mais ... do que, tão ... como",
+				"summary": "Чтобы сравнить два предмета, используйте mais или menos + прилагательное + do que (более ..., чем; менее ..., чем) и tão + прилагательное + como (такой же ..., как). У bom, mau и grande есть свои формы: melhor, pior, maior.",
+				"pattern": [
+					"mais / menos + прилагательное + do que: mais rápido do que o autocarro",
+					"tão + прилагательное + como; tanto / tanta / tantos / tantas + существительное + como",
+					"melhor (лучше), pior (хуже), maior (больше), mais pequeno (меньше)"
+				],
+				"body": [
+					"Чтобы сказать, что у одного предмета признак выражен больше или меньше, чем у другого, поставьте mais (более) или menos (менее) перед прилагательным и do que (чем) после него: o comboio é mais rápido do que o autocarro (поезд быстрее автобуса), este hotel é menos caro do que aquele (этот отель дешевле, чем тот). Можно сказать и просто que: mais rápido que o autocarro. Окончания вроде русского -ее (быстрее, дороже) в португальском нет: всю работу делает слово mais, как в русском «более быстрый». Нет и конструкции без «чем», как «быстрее автобуса»: сравниваемое всегда вводится через do que или que (с числом — через de, см. ниже). Прилагательное, как всегда, согласуется с тем, что вы описываете: a casa é mais cara, os sapatos são mais caros. После do que ставьте eu и tu, а не mim и ti: ele trabalha menos do que eu (он работает меньше, чем я). Здесь можно опираться на русский: после «чем» тоже стоит именительный падеж — «чем я», «чем ты». С числом вместо do que используется de: custa mais de cem euros (стоит больше ста евро), menos de dez pessoas (меньше десяти человек).",
+					"Чтобы сказать, что два предмета равны, используйте tão + прилагательное + como (такой же ..., как): a Inês é tão alta como o irmão (Инеш такая же высокая, как её брат). После como тоже ставьте eu и tu, как после do que: ela é tão alta como tu, а не como ti. Вы можете услышать или прочесть и tão ... quanto: это обычная форма в бразильском варианте, а в Португалии она звучит книжно, поэтому говорите tão ... como. С существительным используйте tanto, которое согласуется с ним: tanto trabalho, tanta gente, tantos livros, tantas pessoas. Обратите внимание: gente (люди) в португальском — существительное женского рода единственного числа, как русское «молодёжь»: по смыслу это много людей, а по грамматике одно слово. Поэтому говорят tanta gente, muita gente, никогда tantas gente. После глагола используйте просто tanto como: durmo tanto como tu (я сплю столько же, сколько ты).",
+					"У нескольких прилагательных есть свои формы: bom превращается в melhor (лучше), mau — в pior (хуже), grande — в maior (больше). Mais bom и mais grande — ошибка, поэтому говорят este bolo é melhor do que o outro, а не mais bom. Эти формы одинаковы для мужского и женского рода, а во множественном числе получают -es: estes bolos são melhores, as casas são maiores. С pequeno иначе: в Португалии mais pequeno (меньше) — обычная повседневная форма, например a minha casa é mais pequena do que a tua, а menor звучит официально или книжно. В Бразилии обычное слово — menor, так что в бразильских текстах вы будете часто его видеть. Melhor, pior, maior и menor уже значат «более», поэтому mais перед ними не ставится: mais melhor, mais maior и mais menor — ошибки, так же как по-русски нельзя сказать «более лучше». «Намного лучше» — muito melhor. Наречия bem и mal тоже превращаются в melhor и pior: hoje sinto-me melhor (сегодня я чувствую себя лучше)."
+				],
+				"examples": [
+					{
+						"id": "a2-comparatives-1",
+						"text": "O comboio é mais rápido do que o autocarro.",
+						"translation": "Поезд быстрее автобуса.",
+						"focus": "do que",
+						"distractors": [
+							"como",
+							"de",
+							"que do"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-2",
+						"text": "A Inês é tão alta como o irmão.",
+						"translation": "Инеш такая же высокая, как её брат.",
+						"focus": "tão",
+						"distractors": [
+							"tanto",
+							"tanta",
+							"mais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-3",
+						"text": "Hoje há tanta gente como ontem.",
+						"translation": "Сегодня столько же народу, сколько вчера.",
+						"focus": "tanta",
+						"distractors": [
+							"tão",
+							"tanto",
+							"tantas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-4",
+						"text": "O Tiago trabalha menos do que eu.",
+						"translation": "Тиагу работает меньше, чем я.",
+						"focus": "eu",
+						"distractors": [
+							"mim",
+							"me",
+							"a mim"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-5",
+						"text": "Lisboa é maior do que Coimbra.",
+						"translation": "Лиссабон больше Коимбры.",
+						"focus": "maior",
+						"distractors": [
+							"mais grande",
+							"mais maior",
+							"grande"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-6",
+						"text": "Este bolo é melhor do que o outro.",
+						"translation": "Этот торт лучше, чем другой.",
+						"focus": "melhor",
+						"distractors": [
+							"mais bom",
+							"mais melhor",
+							"bom"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-7",
+						"text": "A minha casa é mais pequena do que a tua.",
+						"translation": "Мой дом меньше, чем твой.",
+						"focus": "mais pequena",
+						"distractors": [
+							"mais pequeno",
+							"mais pequenas",
+							"mais menor"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"mais",
+					"menos",
+					"tão",
+					"tanto",
+					"melhor",
+					"pior",
+					"maior"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Самый и -íssimo",
+			"lesson": {
+				"id": "a2-superlatives",
+				"level": "a2",
+				"title": "Самый и -íssimo: o mais bonito, lindíssimo",
+				"summary": "Чтобы сказать «самый» или «наименее» в группе, используйте o, a, os или as (+ существительное) + mais (или menos) + прилагательное + de: a cidade mais bonita de Portugal. Для «очень» берите muito + прилагательное или более сильное окончание -íssimo: caríssimo, lindíssimo.",
+				"pattern": [
+					"o / a / os / as + существительное + mais + прилагательное + de: a vila mais bonita de Portugal",
+					"o melhor, o pior, o maior: o melhor café da rua",
+					"muito caro, caríssimo; muito bom, ótimo; muito mau, péssimo"
+				],
+				"body": [
+					"Чтобы сказать, что что-то самое (или наименее) какое-то в группе, используйте определённый артикль и существительное, затем mais или menos и прилагательное: a cidade mais bonita (самый красивый город), o hotel menos caro (самый недорогой отель). Отдельного слова вроде русского «самый» в португальском нет: его роль играют артикль и mais. Группа вводится предлогом de, который сливается с артиклем: o mais alto da turma (самый высокий в классе), o rio mais longo de Portugal (самая длинная река Португалии). Существительное можно опустить: o Rui é o mais alto. Особые формы из прошлого урока возвращаются с артиклем: o melhor (лучший), o pior (худший), o maior (самый большой), и обычно стоят перед существительным: o melhor café da rua.",
+					"Чтобы сказать «очень», можно использовать muito + прилагательное: muito caro, muito bonita. Для более сильного эффекта отбросьте последний гласный прилагательного и добавьте -íssimo: caro превращается в caríssimo, lindo — в lindíssimo, и даже muito — в muitíssimo. По смыслу это похоже на русские формы на -ейший и -айший (интереснейший, глубочайший), но в португальском такие формы гораздо обычнее в повседневной речи. Прилагательные на -r или -al обычно просто добавляют -íssimo: normal становится normalíssimo, popular — popularíssimo. Ударение всегда переходит на новое окончание, поэтому прилагательное со знаком ударения теряет этот знак: rápido становится rapidíssimo, simpático — simpaticíssimo. Окончание согласуется, как у любого прилагательного: caríssima, lindíssimos. Форма на -íssimo уже значит «очень», поэтому muito или mais перед ней не ставят: muito lindíssimo и mais caríssimo — ошибки.",
+					"Некоторые окончания меняются по правилу: -vel превращается в -bilíssimo (agradável, agradabilíssimo; confortável, confortabilíssimo), а -z — в -císsimo (feliz, felicíssimo). У прилагательных на -co буква c меняется на qu, чтобы сохранился звук к: rico, riquíssimo; pouco, pouquíssimo; fresco, fresquíssimo. Но прилагательные на -ico со знаком ударения, у которых ударение стоит дальше от конца, как simpático и prático, сохраняют c, и тогда эта буква читается как с: simpaticíssimo, praticíssimo. Некоторые формы пока нужно только узнавать: fácil даёт facílimo, difícil — dificílimo. В повседневной речи вы услышите и facilíssimo, dificilíssimo. Ótimo (отличный, прекрасный) и péssimo (ужасный) уже сами по себе превосходная степень, поэтому muito перед ними тоже не ставят: o jantar estava ótimo, а не muito ótimo. После соглашения об орфографии 1990 года в Португалии пишут ótimo, без p старого написания óptimo.",
+					"Поскольку большинство превосходных форм строится с mais, учащиеся пытаются сказать o mais bom. Форма o melhor (лучший) полностью её заменяет: é o melhor restaurante da cidade (это лучший ресторан в городе), а не o mais bom. Точно так же говорят o maior, а не o mais grande, и o pior, а не o mais mau. Но o mais pequeno (самый маленький) — в Португалии обычная форма. Обратите внимание и на маленькое слово после превосходной степени: по-русски говорят «в классе», «в городе» или используют родительный падеж («лучший ресторан города»), а португальский обычно ставит de, а не em: da turma, da cidade, de Portugal."
+				],
+				"examples": [
+					{
+						"id": "a2-superlatives-1",
+						"text": "Sintra é a vila mais bonita de Portugal.",
+						"translation": "Синтра — самый красивый городок Португалии.",
+						"focus": "mais bonita",
+						"distractors": [
+							"mais bonito",
+							"muito bonita",
+							"bonitíssima"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-2",
+						"text": "O Rui é o mais alto da turma.",
+						"translation": "Руй — самый высокий в классе.",
+						"focus": "da turma",
+						"distractors": [
+							"do turma",
+							"das turma",
+							"de a turma"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-3",
+						"text": "Este casaco é caríssimo!",
+						"translation": "Это пальто безумно дорогое!",
+						"focus": "caríssimo",
+						"distractors": [
+							"caríssima",
+							"caríssimos",
+							"mais caríssimo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-4",
+						"text": "As praias do Algarve são lindíssimas.",
+						"translation": "Пляжи Алгарве невероятно красивые.",
+						"focus": "lindíssimas",
+						"distractors": [
+							"lindíssimos",
+							"lindíssima",
+							"muito lindíssimas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-5",
+						"text": "O jantar estava ótimo.",
+						"translation": "Ужин был отличный.",
+						"focus": "ótimo",
+						"distractors": [
+							"ótima",
+							"ótimos",
+							"muito ótimo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-6",
+						"text": "É o melhor restaurante da cidade.",
+						"translation": "Это лучший ресторан в городе.",
+						"focus": "melhor",
+						"distractors": [
+							"mais bom",
+							"mais melhor",
+							"muito bom"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Por или para?",
+			"lesson": {
+				"id": "a2-por-para",
+				"level": "a2",
+				"title": "Por или para? Цель, путь, причина и обмен",
+				"summary": "Para указывает на цель: куда вы направляетесь, зачем, для кого, к какому сроку. Por указывает на путь, причину или обмен (через какое-то место, из-за, за какую-то цену, «в» при частоте, около какого-то часа) и сливается с артиклем: pelo, pela, pelos, pelas.",
+				"pattern": [
+					"para + место назначения, цель, адресат, срок: vou para casa, para aprender, para ti, para amanhã",
+					"por + путь, причина, цена, частота, время: pelo parque, por causa de, por dez euros, por semana, pelas cinco",
+					"por + o, a, os, as: pelo, pela, pelos, pelas"
+				],
+				"body": [
+					"Para смотрит вперёд, на цель. Используйте его для места назначения: vou para casa (я иду домой), o comboio para Faro (поезд на Фару). С глаголом ir предлог a обычно означает короткий визит, после которого вы вернётесь: vou ao ginásio, vou a Faro amanhã. Para делает акцент на месте назначения и часто предполагает, что вы там задержитесь: vou para Lisboa (чтобы пожить там какое-то время или переехать). «Идти домой» — обычно vou para casa, а vou a casa значит «заскочить домой на минутку». В повседневной речи para очень часто используют и для обычных ежедневных поездок: vou para o trabalho, vou para a escola. Para выражает цель, часто с инфинитивом, как русское «чтобы»: estudo português para trabalhar em Lisboa (я учу португальский, чтобы работать в Лиссабоне), preciso de óculos para ler (мне нужны очки, чтобы читать). Para указывает на того, кому что-то предназначено, как русское «для»: este presente é para ti (этот подарок для тебя). Para выражает и срок, как русское «к»: o relatório é para sexta-feira (отчёт нужно сдать к пятнице).",
+					"Para mim, para ti выражают и мнение, как русское «по-моему», «для меня»: para mim, o Porto é mais bonito do que Lisboa (по-моему, Порту красивее Лиссабона). После para и por ставьте mim и ti, а не eu и tu: para mim, para ti, por ti. (После do que и como — наоборот: mais alto do que eu, tão alto como tu.) Одно исключение: если местоимение обозначает того, кто выполняет следующий глагол, ставьте eu: este livro é para eu ler (эта книга для того, чтобы я её прочитал), explica outra vez para eu perceber (объясни ещё раз, чтобы я понял), а не para mim ler. С tu глагол тогда получает окончание — para tu leres; это вы пройдёте позже.",
+					"Por говорит о пути, причине или обмене. Используйте его для движения через какое-то место или по нему: o gato entrou pela janela (кот залез через окно), passeamos pelo parque (мы гуляем по парку). Для причины, как русское «из-за»: por causa da chuva (из-за дождя), por isso (поэтому). Для обмена или цены, как русское «за»: comprei o bilhete por dez euros (я купил билет за десять евро). Для частоты и скорости, где по-русски «в»: duas vezes por semana (два раза в неделю), cem quilómetros por hora (сто километров в час). Не путайте это с para a semana и para o ano, которые в Португалии значат «на следующей неделе» и «в следующем году»: vou ao Porto para a semana (я поеду в Порту на следующей неделе). Со временем суток por значит «около»: chegamos pelas cinco (мы приедем около пяти). В повседневной речи ещё чаще говорят por volta das cinco. Por может значить и «от имени, за»: falo por todos (я говорю за всех). Por всегда сливается с определённым артиклем: pelo, pela, pelos, pelas.",
+					"Каждый раз думайте о смысле, а не о русском предлоге. «Спасибо за» — всегда obrigado (говорит мужчина) или obrigada (говорит женщина) + por, потому что благодарят в обмен на что-то; здесь русское «за» подсказывает верно: obrigada pela ajuda, а не para a ajuda. Сравните comprei um livro para ti (я купил книгу для тебя, ты её получишь) и paguei dez euros pelo livro (я заплатил за книгу десять евро, в обмен на неё). Если подходит «чтобы», «для», «в направлении» или «к такому-то сроку», выбирайте para. Если подходит «через, по», «из-за», «за (в обмен)», «в (раз в неделю)», «около (о времени)» или «от имени», выбирайте por. Продолжительность обычно не выражается ни por, ни para: estive lá duas semanas или estive lá durante duas semanas (я пробыл там две недели). Если что-то продолжается до сих пор, используйте há: estou cá há duas semanas (я здесь уже две недели). В Португалии для запланированного пребывания нормально и por: vou a Londres por uma semana (я еду в Лондон на неделю). Для законченного пребывания estive lá por duas semanas скорее характерно для бразильского варианта; в Португалии говорите estive lá duas semanas. Не путайте эти три: duas vezes por semana (два раза в неделю), vou ao Porto para a semana (я поеду в Порту на следующей неделе), vou a Londres por uma semana (я еду в Лондон на неделю)."
+				],
+				"examples": [
+					{
+						"id": "a2-por-para-1",
+						"text": "Vou para casa às seis.",
+						"translation": "Я иду домой в шесть.",
+						"focus": "para",
+						"distractors": [
+							"por",
+							"pelo",
+							"em"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-2",
+						"text": "Preciso de óculos para ler.",
+						"translation": "Мне нужны очки, чтобы читать.",
+						"focus": "para",
+						"distractors": [
+							"por",
+							"pelo",
+							"a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-3",
+						"text": "Este presente é para ti.",
+						"translation": "Этот подарок для тебя.",
+						"focus": "para ti",
+						"distractors": [
+							"para tu",
+							"para te",
+							"por tu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-4",
+						"text": "O relatório é para sexta-feira.",
+						"translation": "Отчёт нужно сдать к пятнице.",
+						"focus": "para",
+						"distractors": [
+							"por",
+							"pela",
+							"em"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-5",
+						"text": "O gato entrou pela janela.",
+						"translation": "Кот залез через окно.",
+						"focus": "pela",
+						"distractors": [
+							"pelo",
+							"para a",
+							"por a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-6",
+						"text": "Ficámos em casa por causa da chuva.",
+						"translation": "Мы остались дома из-за дождя.",
+						"focus": "por",
+						"distractors": [
+							"para",
+							"pela",
+							"pelo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-7",
+						"text": "Vou ao ginásio duas vezes por semana.",
+						"translation": "Я хожу в спортзал два раза в неделю.",
+						"focus": "por",
+						"distractors": [
+							"para",
+							"pela",
+							"em"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-8",
+						"text": "Obrigada pela ajuda.",
+						"translation": "Спасибо за помощь.",
+						"focus": "pela",
+						"distractors": [
+							"para a",
+							"pelo",
+							"por a"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"por",
+					"para"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Há, desde, durante, daqui a",
+			"lesson": {
+				"id": "a2-time-expressions",
+				"level": "a2",
+				"title": "Há, desde, durante, daqui a: назад, с, в течение, через",
+				"summary": "Há с промежутком времени значит «назад» после прошедшего времени, а с presente — «уже столько-то». Desde значит «с (какого-то момента)», durante — «во время» или «в течение» законченного отрезка, daqui a — «через» (от сейчас), dentro de — «в течение, не позже чем через».",
+				"pattern": [
+					"pretérito perfeito + há + время = назад: Cheguei há dois dias.",
+					"presente + há + время = уже столько-то: Moro aqui há dois anos. = Há dois anos que moro aqui.",
+					"desde + начальный момент; durante + отрезок; daqui a + время (через); dentro de + время (в течение)"
+				],
+				"body": [
+					"Há вы знаете по фразе há um café aqui perto (тут рядом есть кафе), но перед промежутком времени оно смотрит назад. С pretérito perfeito (простым прошедшим временем) оно значит «назад»: Cheguei há dois dias (я приехал два дня назад). Обратите внимание на порядок: há стоит перед промежутком, а русское «назад» — после него. С presente (настоящим временем) та же конструкция говорит, что действие началось в прошлом и продолжается сейчас: Moro em Lisboa há três anos (я живу в Лиссабоне уже три года). Здесь можно опираться на русский: в нём в таком случае тоже используется настоящее время. Можно начать и с há, добавив que: Há três anos que moro em Lisboa. Оба предложения значат одно и то же. Так же говорят «давно не»: Não vejo a Rita há muito tempo (я давно не видел Риту). Вопрос: Há quanto tempo moras em Lisboa? (Сколько ты уже живёшь в Лиссабоне?)",
+					"Desde значит «с» и требует начального момента, а не промежутка: desde janeiro, desde segunda-feira, desde as oito, desde 2020. Если ситуация продолжается, здесь тоже используйте presente, как и в русском: Trabalho nesta loja desde março (я работаю в этом магазине с марта). Durante значит «во время» или «в течение» отрезка времени, увиденного целиком: durante o jantar, durante a viagem, durante uma semana. С прошедшим временем он часто обозначает период, который закончился: Morei em Faro durante dois anos (а теперь живу в другом месте). Daqui a смотрит вперёд от настоящего момента, как русское «через»: daqui a uma hora (через час), daqui a dois dias. Dentro de значит «в течение, не позже чем»: dentro de trinta dias. В речи его часто используют и как daqui a: Volto dentro de uma hora (вернусь через час).",
+					"Больше всего ошибок бывает с длительностью и с «через». Moro no Porto há cinco anos значит, что вы всё ещё там живёте, поэтому используйте há с presente: не durante (законченный период) и не desde само по себе, которому нужна дата или момент: desde cinco anos — ошибка. (Вы можете услышать и desde há cinco anos — это значит то же самое; на этом уровне просто используйте há.) Не используйте и pretérito perfeito: Morei no Porto há cinco anos значит «я жил в Порту пять лет назад». Не подходит и tenho morado no Porto: это значит «в последнее время я живу в Порту» и ничего не говорит о длительности; для «уже пять лет» нужен presente с há. О будущем: O comboio parte daqui a dez minutos — «через десять минут» от сейчас — это daqui a, а не há, которое смотрит назад. Há /a/ и предлог a /ɐ/ — разные гласные, но после daqui в быстрой речи они сливаются и их трудно различить, поэтому следите за написанием: daqui a dez minutos, никогда daqui há. Не путайте и два русских «через»: «через окно» — это por (pela janela), а «через час» — daqui a. А em dez minutos чаще всего говорит о том, сколько времени что-то занимает, как русское «за»: Faço o jantar em vinte minutos (я готовлю ужин за двадцать минут). Вы услышите и Chego aí em dez minutos (буду у вас через десять минут), но для «через ... от сейчас» daqui a всегда правильно."
+				],
+				"examples": [
+					{
+						"id": "a2-time-expressions-1",
+						"text": "Cheguei a Lisboa há dois dias.",
+						"translation": "Я приехал в Лиссабон два дня назад.",
+						"focus": "há",
+						"distractors": [
+							"desde",
+							"durante",
+							"daqui a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-2",
+						"text": "Há dois anos que a Ana estuda português.",
+						"translation": "Ана учит португальский уже два года.",
+						"focus": "Há",
+						"distractors": [
+							"Desde",
+							"Durante",
+							"Daqui a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-3",
+						"text": "Trabalho nesta loja desde o ano passado.",
+						"translation": "Я работаю в этом магазине с прошлого года.",
+						"focus": "desde",
+						"distractors": [
+							"há",
+							"durante",
+							"daqui a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-4",
+						"text": "A Rita dormiu durante a viagem.",
+						"translation": "Рита спала во время поездки.",
+						"focus": "durante",
+						"distractors": [
+							"há",
+							"daqui a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-5",
+						"text": "O comboio parte daqui a dez minutos.",
+						"translation": "Поезд отправляется через десять минут.",
+						"focus": "daqui a",
+						"distractors": [
+							"há",
+							"desde",
+							"durante"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-6",
+						"text": "O senhor tem de pagar a fatura dentro de trinta dias.",
+						"translation": "Вы должны оплатить счёт в течение тридцати дней.",
+						"focus": "dentro de",
+						"distractors": [
+							"desde",
+							"há"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-7",
+						"text": "Moro no Porto há cinco anos.",
+						"translation": "Я живу в Порту уже пять лет.",
+						"focus": "há",
+						"distractors": [
+							"desde",
+							"durante"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"haver",
+					"desde",
+					"durante",
+					"daqui a",
+					"dentro de"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Acabar de, começar a, voltar a, deixar de",
+			"lesson": {
+				"id": "a2-periphrases",
+				"level": "a2",
+				"title": "Acabar de, começar a, voltar a, deixar de: глагол + инфинитив",
+				"summary": "Некоторые глаголы присоединяют инфинитив и показывают, на какой стадии действие: acabar de (только что), começar a (начать), continuar a (продолжать), voltar a (снова), deixar de (перестать), costumar (обычно) и estar para (вот-вот, собираться).",
+				"pattern": [
+					"acabar de + инфинитив = только что: Acabei de chegar.",
+					"começar a, continuar a, voltar a (снова), deixar de (перестать) + инфинитив",
+					"costumar + инфинитив (обычно); estar para + инфинитив (вот-вот, собираться)"
+				],
+				"body": [
+					"В португальском часто добавляют второй глагол в инфинитиве, чтобы показать, на какой стадии действие: только что завершилось, начинается, продолжается, повторяется или прекратилось. Русский передаёт многое из этого видом и приставками (заговорил, перестал, допил), а португальский — такими сочетаниями. Первый глагол меняется по лицам и временам, второй остаётся в инфинитиве. Маленькое слово между ними (a, de или para; costumar обходится без него) относится к первому глаголу, поэтому учите их вместе. Acabar de значит «только что»: Acabei de chegar (я только что пришёл), O Pedro acabou de sair (Педру только что ушёл). Он может значить и «закончить что-то делать»: Já acabaste de comer? (Ты уже поел?), Ainda não acabei de ler o livro (я ещё не дочитал книгу). Что имеется в виду, подскажет контекст: Acabei de jantar может значить «я только что поужинал» или «я закончил ужинать». С существительным acabar значит «закончить» без de: Acabei o trabalho (я закончил работу).",
+					"Começar a значит «начать»: A Inês começou a trabalhar aqui em maio. Continuar a значит «продолжать» или «всё ещё»: Continuo a viver em Coimbra (я всё ещё живу в Коимбре). В Бразилии говорят continuo vivendo, с герундием; в Португалии используют a и инфинитив — continuo a viver, так же как с estar a. Voltar a — очень частый способ сказать «снова» с глаголом: Voltei a ligar à Rita (я снова позвонил Рите). Можно сказать и outra vez или de novo: Liguei outra vez à Rita. Deixar de значит «перестать» или «бросить»: Deixei de fumar. Costumar значит «обычно делать» и присоединяет инфинитив напрямую, без маленького слова: Costumo almoçar em casa. Estar para значит «вот-вот, собираться»: Está para chover (вот-вот пойдёт дождь). Особенно часто его употребляют в прошедшем: Estava para te ligar (я как раз собирался тебе позвонить). (После para местоимение обычно стоит перед инфинитивом, para te ligar; estava para ligar-te тоже правильно.) О том, что вот-вот произойдёт, говорят и estar quase a или estar prestes a: O autocarro está quase a partir (автобус вот-вот отправится).",
+					"Типичные ошибки связаны с маленьким словом. Deixar в значении «перестать» всегда требует de, никогда a: Deixei de fumar há dois anos (я бросил курить два года назад). Без de глагол deixar значит «позволять» или «оставлять», так что de действительно важно. Вы услышите и parar de, особенно о том, что происходит прямо сейчас: Parou de chover (дождь перестал). С costumar наоборот: после него ничего не ставится, поэтому говорите Costumo almoçar em casa, а не costumo de almoçar или costumo a almoçar. По-русски здесь используют наречие «обычно» (я обычно обедаю дома), а по-португальски самый естественный способ — глагол costumar. В прошедшем pretérito imperfeito (имперфект) глагола costumar значит «раньше обычно»: Costumava jantar tarde (раньше я обычно поздно ужинал)."
+				],
+				"examples": [
+					{
+						"id": "a2-periphrases-1",
+						"text": "O Pedro acabou de sair.",
+						"translation": "Педру только что ушёл.",
+						"focus": "acabou de",
+						"distractors": [
+							"acabou",
+							"começou de",
+							"deixou a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-2",
+						"text": "A Inês começou a trabalhar aqui em maio.",
+						"translation": "Инеш начала работать здесь в мае.",
+						"focus": "começou a",
+						"distractors": [
+							"começou de",
+							"começou",
+							"começou em"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-3",
+						"text": "Continuo a viver em Coimbra.",
+						"translation": "Я всё ещё живу в Коимбре.",
+						"focus": "Continuo a",
+						"distractors": [
+							"Continuo de",
+							"Continuo",
+							"Continuo em"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-4",
+						"text": "Voltei a ligar à Rita.",
+						"translation": "Я снова позвонил Рите.",
+						"focus": "Voltei a",
+						"distractors": [
+							"Voltei de",
+							"Voltei"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-5",
+						"text": "Deixei de fumar há dois anos.",
+						"translation": "Я бросил курить два года назад.",
+						"focus": "Deixei de",
+						"distractors": [
+							"Deixei a",
+							"Deixei em"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-6",
+						"text": "Costumo almoçar em casa.",
+						"translation": "Я обычно обедаю дома.",
+						"focus": "Costumo almoçar",
+						"distractors": [
+							"Costumo de almoçar",
+							"Costumo a almoçar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-7",
+						"text": "Que coincidência! Estava mesmo para te ligar.",
+						"translation": "Какое совпадение! Я как раз собирался тебе позвонить.",
+						"focus": "para",
+						"distractors": [
+							"de",
+							"em"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"acabar",
+					"começar",
+					"continuar",
+					"voltar",
+					"deixar",
+					"costumar"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "A gente: разговорное «мы»",
+			"lesson": {
+				"id": "a2-a-gente",
+				"level": "a2",
+				"title": "A gente: разговорное «мы»",
+				"summary": "В непринуждённом разговоре a gente — разговорный способ сказать «мы», с глаголом в 3-м лице единственного числа, как после ele или ela (a gente vai = nós vamos). Nós всегда правильно; это форма для письма и официальной речи.",
+				"pattern": [
+					"a gente + глагол как для ele/ela: a gente vai, a gente fala, a gente levanta-se",
+					"a gente vai = nós vamos (то же значение, разговорнее)",
+					"«наш» по-прежнему o nosso, a nossa: A gente gosta da nossa rua."
+				],
+				"body": [
+					"Gente значит «люди» (muita gente — много людей; gente simpática — приятные люди), но в непринуждённом разговоре a gente само по себе часто значит «мы». Грамматически это единственное число, поэтому глагол стоит в той же форме, что после ele или ela: A gente vai à praia amanhã (завтра мы идём на пляж), A gente fala português em casa (дома мы говорим по-португальски). A gente vai значит ровно то же, что nós vamos. В русском похожей формы нет, поэтому просто запомните: по смыслу «мы», а глагол — как для «он, она». Всё, что относится к глаголу, тоже остаётся в 3-м лице единственного числа, включая возвратное местоимение se: a gente levanta-se. Прилагательные после a gente согласуются по смыслу, с теми, кто имеется в виду, и строгого правила здесь нет: вы услышите и a gente está cansado, и a gente está cansados (мы устали), а женщины говорят cansada или cansadas. Если сомневаетесь, используйте nós: Nós estamos cansados (или cansadas, если вы все женщины).",
+					"В Португалии a gente — разговорная форма, а обычной даже в беседе остаётся nós (или просто окончание глагола: vamos, temos); в Бразилии a gente распространено гораздо шире. Используйте a gente в разговоре с друзьями, семьёй и хорошо знакомыми людьми. Вы часто услышите его в непринуждённом прощании: A gente vê-se! (Увидимся!). Nós никогда не ошибка, и это правильный выбор для письма и официальной речи: в электронном письме, на работе или в официальном выступлении говорите Nós temos uma reunião com o diretor. Своего притяжательного местоимения у a gente нет: «наш» — это по-прежнему o nosso, a nossa, os nossos, as nossas, как с nós: A gente gosta muito da nossa rua (нам очень нравится наша улица). Для «нас» в роли дополнения в Португалии сохраняется nos: Ele conhece-nos (он нас знает); ele conhece a gente звучит по-бразильски. Стандартное «с нами» — connosco, «для нас» — para nós; в непринуждённой речи в Португалии вы услышите и com a gente (с нами), и para a gente (для нас).",
+					"Поскольку a gente значит «мы», хочется поставить окончание nós: a gente falamos, a gente vamos. Так говорят в очень небрежной речи, но это не литературная норма и считается ошибкой; глагол должен быть в единственном числе: A gente fala português em casa. То же с возвратным местоимением: Ao sábado, a gente levanta-se tarde (по субботам мы поздно встаём), а не a gente levantamo-nos. Levantamo-nos — форма для nós: Ao sábado, nós levantamo-nos tarde."
+				],
+				"examples": [
+					{
+						"id": "a2-a-gente-1",
+						"text": "A gente vai à praia amanhã.",
+						"translation": "Завтра мы идём на пляж.",
+						"focus": "A gente",
+						"distractors": [
+							"Nós",
+							"Eu",
+							"Vocês"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-a-gente-2",
+						"text": "A gente fala português em casa.",
+						"translation": "Дома мы говорим по-португальски.",
+						"focus": "fala",
+						"distractors": [
+							"falamos",
+							"falam",
+							"falo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-a-gente-3",
+						"text": "Nós temos uma reunião com o diretor.",
+						"translation": "У нас встреча с директором.",
+						"focus": "Nós",
+						"distractors": [
+							"A gente",
+							"Eles",
+							"Vocês"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-a-gente-4",
+						"text": "A gente gosta muito da nossa rua.",
+						"translation": "Нам очень нравится наша улица.",
+						"focus": "nossa",
+						"distractors": [
+							"nosso",
+							"nossas",
+							"seu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-a-gente-5",
+						"text": "Ao sábado, a gente levanta-se tarde.",
+						"translation": "По субботам мы поздно встаём.",
+						"focus": "levanta-se",
+						"distractors": [
+							"levantamo-nos",
+							"levanta-nos",
+							"levantam-se"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-a-gente-6",
+						"text": "A gente ainda não sabe a resposta.",
+						"translation": "Мы пока не знаем ответа.",
+						"focus": "sabe",
+						"distractors": [
+							"sabemos",
+							"sabem",
+							"sei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"gente"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Уменьшительные: -inho и -zinho",
+			"lesson": {
+				"id": "a2-diminutives",
+				"level": "a2",
+				"title": "Уменьшительные формы: -inho и -zinho (casinha, cafezinho)",
+				"summary": "Добавьте к слову -inho или -inha (или -zinho, -zinha), чтобы сделать его маленьким, ласковым или вежливым: casa превращается в casinha, café — в cafezinho. Португальцы, как и русские, постоянно используют уменьшительные формы, очень часто просто для теплоты.",
+				"pattern": [
+					"отбросить последний безударный гласный + -inho/-inha: casa → casinha, livro → livrinho, pouco → pouquinho",
+					"после ударного гласного, носового или дифтонга + -zinho/-zinha: café → cafezinho, pão → pãozinho, mãe → mãezinha",
+					"для узнавания: увеличительное -ão (большой): carro → carrão"
+				],
+				"body": [
+					"Чтобы образовать уменьшительную форму, возьмите существительное (или прилагательное, или наречие). Если оно оканчивается на безударное -o или -a, отбросьте этот гласный и добавьте -inho после -o и -inha после -a: livro, livrinho; casa, casinha. Слово мужского рода на -a тоже получает -inha: o problema, o probleminha. Если слово оканчивается на безударное -e, отбросьте его и выбирайте окончание по роду: o leite, o leitinho; a noite, a noitinha. Некоторые слова на -e вместо этого получают -zinho: o nome, o nomezinho; a ponte, a pontezinha. Род никогда не меняется: o livrinho, a casinha, o probleminha. Иногда меняется написание, чтобы сохранить звучание: pouco превращается в pouquinho, amigo — в amiguinho, braço — в bracinho. После ударного гласного, носового звука или дифтонга добавьте -zinho или -zinha (по роду) к целому слову: café, cafezinho; avó, avozinha; pão, pãozinho; mãe, mãezinha. Многие слова на -r или -l поступают так же: flor, florzinha; papel, papelzinho. Слова на -s или -z просто добавляют -inho или -inha: rapaz, rapazinho. Конечное -m перед -zinho превращается в -n: bom, bonzinho; jardim, jardinzinho.",
+					"Знак акута исчезает (cafezinho, avozinha), потому что главное ударение переходит на -zi-, но гласный сохраняет открытое звучание: cafezinho /kɐfɛˈziɲu/, avozinha /ɐvɔˈziɲɐ/. Тильда остаётся (pãozinho, mãezinha), потому что она обозначает носовой звук, а не ударение. Во множественном числе слов на -zinho возьмите множественное число исходного слова, отбросьте конечное -s (и знак акута, если он есть) и добавьте -zinhos или -zinhas: pão, pães, pãezinhos; café, cafés, cafezinhos; flor, flores, florezinhas.",
+					"Уменьшительная форма может значить «маленький» (uma casinha — домик), но очень часто она выражает нежность или дружелюбие: o meu filhinho, a avozinha. Здесь русский — хорошая опора: «сыночек», «бабуля», «минуточку» работают так же. Она смягчает и просьбу или благодарность: Espere só um minutinho (минуточку, вежливо), obrigadinho или obrigadinha, если вы женщина (спасибочки, тепло). В Португалии вы постоянно будете слышать um bocadinho (чуть-чуть, немножко): Espera um bocadinho (подожди минутку — тому, к кому вы обращаетесь на tu), Pode falar um bocadinho mais devagar? (Не могли бы вы говорить чуть помедленнее?). В Португалии встречается и окончание -ito или -ita (-zito или -zita там, где используется -zinho) с тем же значением: um bocadito (немножко), um cafezito (кофеёк), um rapazito (мальчуган). Его достаточно узнавать; -inho подходит всегда. С прилагательными и наречиями уменьшительная форма часто усиливает значение: pertinho (совсем близко), cedinho (пораньше, ранёхонько). Неуместным тоном она может звучать иронично или пренебрежительно: um ordenadinho (жалкая зарплатка). Противоположное окончание, увеличительное -ão, делает вещи большими или впечатляющими: um carrão (большая шикарная машина), um calorão (страшная жара: Está um calorão!). Его в основном нужно узнавать, хотя carrão и calorão достаточно употребительны, чтобы использовать их самим; обратите внимание, что слова женского рода с ним часто становятся мужского: uma casa, um casarão.",
+					"Следите за двумя вещами. Во-первых, за выбором окончания: -inho заменяет последний гласный, а -zinho добавляется к целому слову. Поэтому pão даёт pãozinho, а не pãoinho, и слово остаётся мужского рода: Queres um pãozinho com manteiga? Слышно, что носовой дифтонг pão сохраняется: /pɐ̃w̃ˈziɲu/. Во-вторых, уменьшительная форма часто вовсе не о размере. В Espere só um minutinho, por favor минута не становится короче: -inho просто делает просьбу мягче и дружелюбнее, как русское «минуточку». Сохраняйте род и число существительного: um minutinho, а не minutinha или minutinhos."
+				],
+				"examples": [
+					{
+						"id": "a2-diminutives-1",
+						"text": "Moramos numa casinha perto do mar.",
+						"translation": "Мы живём в домике у моря.",
+						"focus": "casinha",
+						"distractors": [
+							"casinho",
+							"casinhas",
+							"casarão"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-diminutives-2",
+						"text": "O meu filho tem um livrinho de animais.",
+						"translation": "У моего сына есть книжечка про животных.",
+						"focus": "livrinho",
+						"distractors": [
+							"livrinha",
+							"livrinhos",
+							"livroinho"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-diminutives-3",
+						"text": "Bebo só um pouquinho de vinho.",
+						"translation": "Я выпью совсем чуть-чуть вина.",
+						"focus": "pouquinho",
+						"distractors": [
+							"poucinho",
+							"pouquinha",
+							"pouquinhos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-diminutives-4",
+						"text": "Vamos tomar um cafezinho?",
+						"translation": "Выпьем кофейку?",
+						"focus": "cafezinho",
+						"distractors": [
+							"cafeinho",
+							"cafézinho",
+							"cafezinha"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-diminutives-5",
+						"text": "Queres um pãozinho com manteiga?",
+						"reading": "/ˈkɛɾɨz‿ũ pɐ̃w̃ˈziɲu kõ mɐ̃ˈtɐjɡɐ/",
+						"translation": "Хочешь булочку с маслом?",
+						"focus": "pãozinho",
+						"distractors": [
+							"pãoinho",
+							"pãozinha",
+							"pãezinhos"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-diminutives-6",
+						"text": "Espere só um minutinho, por favor.",
+						"translation": "Подождите минуточку, пожалуйста.",
+						"focus": "minutinho",
+						"distractors": [
+							"minutinha",
+							"minutinhos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-diminutives-7",
+						"text": "O Rui comprou um carrão novo.",
+						"translation": "Руй купил себе новую шикарную машину.",
+						"focus": "carrão",
+						"distractors": [
+							"carrões",
+							"carroão",
+							"carrona"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Algum, nenhum, alguém, ninguém, tudo, nada",
+			"lesson": {
+				"id": "a2-indefinites",
+				"level": "a2",
+				"title": "Algum, nenhum, alguém, ninguém, tudo, nada: кто-то, никто, всё",
+				"summary": "Слова для людей и вещей, которых вы не называете: algum (какой-то, некоторый), nenhum (никакой), alguém (кто-то), ninguém (никто), alguma coisa (что-то), nada (ничего) и tudo (всё). Если ninguém, nada или nenhum стоят после глагола, перед глаголом ставится não.",
+				"pattern": [
+					"algum, alguma, alguns, algumas · nenhum, nenhuma + сущ. · alguém / ninguém (люди) · alguma coisa / nada (вещи)",
+					"não + глагол + ninguém / nada / nenhum: Não vi ninguém.",
+					"tudo (всё) · todo o dia (весь день) · todos os dias (каждый день)"
+				],
+				"body": [
+					"Algum ведёт себя как прилагательное и согласуется со своим существительным: algum livro, alguma pergunta, alguns amigos, algumas lojas. В единственном числе оно значит «какой-нибудь, какой-то» (Tens alguma pergunta? У тебя есть какие-нибудь вопросы?). Во множественном — «некоторые, несколько». Его отрицательная пара — nenhum, nenhuma (никакой, ни один), почти всегда в единственном числе: Não há nenhuma farmácia aqui perto. Для людей используются alguém (кто-то, кто-нибудь) и ninguém (никто). Для вещей — alguma coisa (что-то, что-нибудь) и nada (ничего). Algo тоже значит «что-то», но звучит книжно; в повседневной речи говорят alguma coisa. Alguém, ninguém, algo, nada и tudo никогда не меняют окончания.",
+					"Вспомните двойное отрицание из урока о não: если ninguém, nada или nenhum стоят после глагола, перед глаголом ставится não. Não vi ninguém (я никого не видел), Não comprei nada (я ничего не купил), Não tenho nenhum irmão (у меня нет ни одного брата). Здесь можно опираться на русский: «никого не видел» тоже строится с двумя отрицаниями, и O Rui sabe nada так же неправильно, как «Руй знает ничего»; говорите O Rui não sabe nada. А вот когда отрицательное слово стоит первым, não не ставится, и в этом португальский расходится с русским: Ninguém sabe (никто не знает), Nada mudou (ничего не изменилось). Не говорите Ninguém não sabe по образцу «никто не знает». В вопросе или в утверждении без não используйте alguém или alguma coisa: Alguém quer café? Queres comer alguma coisa? Tudo значит «всё» и стоит самостоятельно: Está tudo bem? O Rui sabe tudo sobre o Porto.",
+					"Учащиеся часто путают tudo и todo. Tudo стоит самостоятельно, а todo, toda, todos, todas сочетаются с существительным и согласуются с ним. В единственном числе, с последующим артиклем, todo значит «весь, целый»: todo o dia (весь день), toda a semana (всю неделю). Во множественном — «каждый»: todos os dias (каждый день), todas as semanas (каждую неделю). Поэтому Ontem choveu todo o dia — это «вчера весь день шёл дождь», а Vou ao ginásio todos os dias — «я хожу в спортзал каждый день». В Португалии артикль сохраняется: todo o dia. Не менее часто в речи todo ставится после существительного: o dia todo, a semana toda. По той же схеме строится toda a gente (все) — обычный способ сказать «все» в Португалии, с глаголом в единственном числе: Toda a gente sabe (все знают). Не ставьте глагол во множественное число по образцу русского «все знают». В Бразилии todo dia (без артикля) значит «каждый день», а todo mundo — «все»; в Португалии говорят todos os dias и toda a gente (а todo o mundo в Португалии значит «весь мир»)."
+				],
+				"examples": [
+					{
+						"id": "a2-indefinites-1",
+						"text": "Tenho alguns amigos em Coimbra.",
+						"translation": "У меня есть несколько друзей в Коимбре.",
+						"focus": "alguns",
+						"distractors": [
+							"algumas",
+							"algum",
+							"nenhuns"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-2",
+						"text": "Queres comer alguma coisa?",
+						"translation": "Хочешь что-нибудь поесть?",
+						"focus": "alguma coisa",
+						"distractors": [
+							"algum coisa",
+							"alguém",
+							"nenhuma coisa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-3",
+						"text": "Não falei com ninguém.",
+						"translation": "Я ни с кем не разговаривал.",
+						"focus": "ninguém",
+						"distractors": [
+							"nada",
+							"tudo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-4",
+						"text": "Não há nenhuma farmácia aqui perto.",
+						"translation": "Здесь поблизости нет ни одной аптеки.",
+						"focus": "nenhuma",
+						"distractors": [
+							"nenhum",
+							"nenhumas",
+							"ninguém"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-5",
+						"text": "O Rui sabe tudo sobre o Porto.",
+						"translation": "Руй знает о Порту всё.",
+						"focus": "tudo",
+						"distractors": [
+							"todo",
+							"todos",
+							"nada"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-6",
+						"text": "Vou ao ginásio todos os dias.",
+						"translation": "Я хожу в спортзал каждый день.",
+						"focus": "todos",
+						"distractors": [
+							"todo",
+							"tudo",
+							"todas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-7",
+						"text": "Ontem choveu todo o dia.",
+						"translation": "Вчера весь день шёл дождь.",
+						"focus": "todo",
+						"distractors": [
+							"todos",
+							"tudo",
+							"toda"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"algum",
+					"nenhum",
+					"alguém",
+					"ninguém",
+					"algo",
+					"nada",
+					"tudo",
+					"todo"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Относительные слова: que, quem, onde, o que",
+			"lesson": {
+				"id": "a2-relatives",
+				"level": "a2",
+				"title": "Относительные слова: que, quem, onde, o que",
+				"summary": "Que, quem и onde связывают две мысли об одном и том же человеке, предмете или месте: o homem que mora aqui, a pessoa com quem falei, a cidade onde nasci. O que значит «то, что» или относится к целому предложению.",
+				"pattern": [
+					"существительное + que + глагол: o livro que li, a senhora que trabalha aqui",
+					"предлог + quem (люди): a pessoa com quem falei · место + onde: a cidade onde nasci",
+					"o que = то, что: Não sei o que queres. · Chegou tarde, o que é normal."
+				],
+				"body": [
+					"Относительное слово связывает две мысли об одном и том же человеке или предмете. Самое частое из них — que, и оно годится и для людей, и для вещей любого рода и числа, как русское «который»: o homem que mora aqui (человек, который здесь живёт), a casa que comprámos (дом, который мы купили), os livros que li (книги, которые я прочитал). Но в отличие от «который», que никогда не меняется: у него нет ни рода, ни числа, ни падежа. Que может быть подлежащим (o homem que mora aqui) или дополнением (o livro que li). Даже для людей сразу после существительного используйте que, а не quem: o homem que mora aqui, никогда не o homem quem mora aqui. После существительного quem появляется только после предлога (см. ниже). Que никогда не опускается, как и русское «который»: «книга, которую ты мне подарил» — всегда o livro que me deste. Обратите внимание и на то, что que притягивает местоимение-дополнение и ставит его перед глаголом, как вы видели в уроке о месте местоимений: que me deste, que te disse.",
+					"После предлога (com, de, para, a) для людей используйте quem: a pessoa com quem falei (человек, с которым я говорил), o amigo de quem te falei (друг, о котором я тебе рассказывал), a senhora para quem trabalho (женщина, на которую я работаю). Предлог всегда стоит перед относительным словом, так же как в русском «с которым», «о котором»: в конце предложения он не остаётся никогда. Для вещей после короткого предлога (a, com, de, em) используйте que и сохраняйте предлог: a caneta com que escrevo (ручка, которой я пишу), o filme de que te falei (фильм, о котором я тебе рассказывал), а не o filme que te falei. Вы услышите и o qual, a qual, os quais, as quais (o filme do qual te falei); после более длинных предлогов, таких как sobre или entre, это обычный выбор. Они ближе всего к русскому «который»: меняются по роду и числу. Для мест используйте onde или em que: a cidade onde nasci (город, где я родился), a cidade em que nasci, o café onde trabalho. Onde никогда не меняется.",
+					"Учащиеся часто пишут que там, где по-португальски нужно o que. Если перед относительным словом нет существительного и вы имеете в виду «то, что», используйте o que — это прямое соответствие русскому «то, что»: Não percebi o que disseste (я не понял, что ты сказал), Não sei o que queres, O que disseste não é verdade (то, что ты сказал, неправда). O que может относиться и к целому предложению, как русское «что» после запятой: O comboio chegou atrasado, o que é normal (поезд опоздал, что нормально). Одно que здесь — ошибка: que относится к существительному прямо перед ним, а здесь вы ссылаетесь на целую мысль, поэтому перед ним нужно o («то, тот факт»): o que. (В прямом вопросе говорят O que queres?, но вы услышите и одно que, Que queres?, и чаще всего в повседневной речи — O que é que queres? Все три значат «Что ты хочешь?». Этот урок — о que и o que как об относительных словах.)"
+				],
+				"examples": [
+					{
+						"id": "a2-relatives-1",
+						"text": "O homem que mora aqui é médico.",
+						"translation": "Человек, который здесь живёт, — врач.",
+						"focus": "que",
+						"distractors": [
+							"quem",
+							"onde",
+							"o que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-2",
+						"text": "Gostei muito do livro que me deste.",
+						"translation": "Мне очень понравилась книга, которую ты мне подарил.",
+						"focus": "que",
+						"distractors": [
+							"quem",
+							"onde",
+							"o que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-3",
+						"text": "O João é o amigo de quem te falei.",
+						"translation": "Жуан — тот друг, о котором я тебе рассказывал.",
+						"focus": "quem",
+						"distractors": [
+							"onde",
+							"o que",
+							"qual"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-4",
+						"text": "Vivo numa rua onde há muitas lojas.",
+						"translation": "Я живу на улице, где много магазинов.",
+						"focus": "onde",
+						"distractors": [
+							"quem",
+							"o que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-5",
+						"text": "O que disseste não é verdade.",
+						"translation": "То, что ты сказал, неправда.",
+						"focus": "O que",
+						"distractors": [
+							"Que",
+							"Quem",
+							"Onde"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-6",
+						"text": "O comboio chegou atrasado, o que é normal.",
+						"translation": "Поезд опоздал, что нормально.",
+						"focus": "o que",
+						"distractors": [
+							"que",
+							"quem",
+							"onde"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Saber, conhecer, poder, conseguir",
+			"lesson": {
+				"id": "a2-saber-conhecer",
+				"level": "a2",
+				"title": "Saber, conhecer, poder, conseguir: знать, уметь, мочь",
+				"summary": "Saber — знать факт или уметь что-то делать; conhecer — знать человека или место. Poder — «мочь» в смысле «можно, есть возможность»; conseguir — «мочь» в смысле «суметь, получиться».",
+				"pattern": [
+					"saber + факт / + инфинитив: Sei onde ela mora. Sei nadar.",
+					"conhecer + человек или место: Conheço o Porto. Conheci-a ontem (я познакомился с ней вчера).",
+					"poder + инфинитив (можно, возможно): Posso entrar? · conseguir + инфинитив (суметь): Não consigo abrir a porta."
+				],
+				"body": [
+					"Русскому «знать» соответствуют два португальских глагола. Saber (sei, sabes, sabe, sabemos, sabem) — знать факт или сведения: Sei onde ela mora, Sabes a que horas abre? С инфинитивом saber значит «уметь», и так по-португальски говорят о навыках: Sei nadar (я умею плавать), A Inês sabe tocar piano. Здесь можно опираться на русский: где по-русски «умею», там почти всегда saber. Conhecer (conheço, conheces, conhece, conhecemos, conhecem) — знать человека или место, быть с ним знакомым: Conheces a minha irmã? Não conheço o Porto. В pretérito perfeito (простом прошедшем времени) conhecer значит «познакомиться»: Conheci-a ontem (я познакомился с ней вчера). Saber в pretérito perfeito значит «узнать, услышать»: Soube a notícia ontem (я узнал новость вчера). Поэтому «я познакомился с Тиагу» — Conheci o Tiago, никогда не Soube o Tiago. Если вы встретили уже знакомого человека, используйте encontrar или estar com: Encontrei o Tiago no café (я случайно встретил Тиагу в кафе), Ontem estive com o Tiago (вчера я виделся с Тиагу).",
+					"Русское «мочь» тоже делится на два глагола. Poder (posso, podes, pode, podemos, podem) значит «можно» или «есть возможность»: им просят или дают разрешение (Posso entrar? Можно войти?) и говорят, что что-то возможно или невозможно (Hoje não posso, tenho de trabalhar). Conseguir (consigo, consegues, consegue, conseguimos, conseguem) значит «суметь, справиться»: речь идёт об усилии, часто с não: Não consigo abrir a porta (у меня не получается открыть дверь). Следите за гласным: в обычном настоящем времени (presente do indicativo) только consigo пишется с i; в consegues, consegue, conseguimos, conseguem — e (seguir устроен так же: sigo, segues).",
+					"Поэтому у русского «я могу плавать» три португальских варианта с разным смыслом, а учащиеся склонны выбирать poder для любого «могу». Sei nadar — «я умею плавать» (навык, которому вы научились). Posso nadar — «мне можно плавать» или «у меня сейчас есть возможность поплавать». Consigo nadar — «я в состоянии плавать (физически)», например после травмы. В Sei nadar, mas hoje não posso первый глагол говорит, что навык у вас есть, а второй — что сегодня это невозможно. Точно так же перед человеком или местом используйте conhecer, никогда не saber: Conheces a minha irmã?"
+				],
+				"examples": [
+					{
+						"id": "a2-saber-conhecer-1",
+						"text": "Sabes onde é a estação?",
+						"translation": "Ты знаешь, где вокзал?",
+						"focus": "Sabes",
+						"distractors": [
+							"Conheces",
+							"Podes",
+							"Consegues"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-saber-conhecer-2",
+						"text": "Conheces a minha irmã?",
+						"translation": "Ты знаешь мою сестру?",
+						"focus": "Conheces",
+						"distractors": [
+							"Sabes",
+							"Podes",
+							"Consegues"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-saber-conhecer-3",
+						"text": "Conheci o Tiago numa festa em Faro.",
+						"translation": "Я познакомился с Тиагу на вечеринке в Фару.",
+						"focus": "Conheci",
+						"distractors": [
+							"Soube",
+							"Sabia",
+							"Conhecia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-saber-conhecer-4",
+						"text": "Posso entrar?",
+						"translation": "Можно войти?",
+						"focus": "Posso",
+						"distractors": [
+							"Conheço",
+							"Sei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-saber-conhecer-5",
+						"text": "Eu não consigo abrir a porta.",
+						"translation": "У меня не получается открыть дверь.",
+						"focus": "consigo",
+						"distractors": [
+							"consegue",
+							"consegues",
+							"consego",
+							"conheço"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-saber-conhecer-6",
+						"text": "Sei nadar, mas hoje não posso, tenho de trabalhar.",
+						"translation": "Я умею плавать, но сегодня не могу: мне надо работать.",
+						"focus": "posso",
+						"distractors": [
+							"sei",
+							"conheço"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"saber",
+					"conhecer",
+					"poder",
+					"conseguir"
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Ficar: находиться, оставаться, стать",
+			"lesson": {
+				"id": "a2-ficar",
+				"level": "a2",
+				"title": "Ficar: находиться, оставаться, стать, оставить себе, идти (об одежде)",
+				"summary": "Ficar — ключевой глагол в Португалии: он говорит, где находятся места (Onde fica o museu?), что вы остаётесь (Fico em casa), что вы становитесь какими-то (Fiquei contente), что вы что-то оставляете себе (Fique com o troco) и что одежда вам идёт.",
+				"pattern": [
+					"fico, ficas, fica, ficamos, ficam · fiquei, ficaste, ficou, ficámos, ficaram",
+					"ficar (находиться): Onde fica o museu? · ficar (оставаться): Fico em casa. · + прил. (стать): Fiquei contente.",
+					"ficar com (оставить себе, взять): Fique com o troco. · ficar bem a (идти): Esse casaco fica-te bem."
+				],
+				"body": [
+					"Ficar — правильный глагол на -ar: fico, ficas, fica, ficamos, ficam; в pretérito perfeito (простом прошедшем времени) — fiquei, ficaste, ficou, ficámos, ficaram. Следите за знаком ударения: ficamos /fiˈkɐmuʃ/ — «мы остаёмся» (настоящее время), ficámos /fiˈkamuʃ/ — «мы остались» (прошедшее); в Португалии a в прошедшей форме открытое. Перед e буква c превращается в qu: fiquei, fique. Первое значение — «находиться», о зданиях и местах, которые не перемещаются: Onde fica o museu? A farmácia fica ao lado do banco. Вы будете постоянно слышать это, когда спрашиваете дорогу в Португалии. О местах говорят и ser: Onde é a estação? значит то же, что Onde fica a estação? По-русски в таком вопросе глагола часто нет вовсе («Где музей?»), а по-португальски он нужен. Второе значение — «оставаться»: Hoje fico em casa, Ficámos num hotel em Faro, Fica mais um bocado! (Побудь ещё немножко!)",
+					"Ficar + прилагательное значит «стать», то есть изменение состояния, часто реакцию на что-то: Fiquei contente (я обрадовался), O Pedro ficou doente (Педру заболел), A Rita ficou cansada depois da viagem (Рита устала после поездки). Русский часто передаёт это одним глаголом совершенного вида («обрадовался», «заболел», «устал»), а португальский — сочетанием ficar с прилагательным. Ficar com значит «оставить себе» или «взять»: Pode ficar com o troco (можете оставить сдачу себе), или, как вежливая повелительная форма для того, к кому вы обращаетесь o senhor или a senhora, Fique com o troco (оставьте сдачу себе). В магазине Fico com este значит «я возьму вот это». Ficar com + существительное значит и «почувствовать что-то»: Fiquei com fome (я проголодался), O Pedro ficou com medo (Педру испугался). Наконец, ficar bem или mal a alguém — так по-португальски говорят, что одежда кому-то идёт или не идёт: Esse casaco fica-te bem (это пальто тебе идёт), O vermelho não me fica bem (красный мне не идёт). Как и в русском «тебе идёт», человек выражен косвенным дополнением: в простом утверждении местоимение стоит после глагола через дефис, после não — перед глаголом.",
+					"Учащиеся часто используют ser или estar для чувства в какой-то момент в прошлом. Estou contente описывает, как вы себя чувствуете сейчас. Но если что-то в прошлом вызвало у вас какое-то чувство, португальский использует ficar в pretérito perfeito: Quando ouvi a notícia, fiquei muito contente (когда я услышал новость, я очень обрадовался). Fui contente здесь ошибка, а sou или estou к моменту в прошлом не подходят. Estava contente — правильный португальский, но так описывают, как вы уже себя чувствовали в то время, а не вашу реакцию на новость. Здесь помогает русский вид: если по-русски напрашивается глагол совершенного вида («обрадовался», «расстроился»), выбирайте ficar; если речь о состоянии («был рад»), подойдёт estava."
+				],
+				"examples": [
+					{
+						"id": "a2-ficar-1",
+						"text": "Onde fica o museu?",
+						"translation": "Где находится музей?",
+						"focus": "fica",
+						"distractors": [
+							"ficam",
+							"fico",
+							"ficas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ficar-2",
+						"text": "Eu fico em casa e tu vais à praia.",
+						"translation": "Я остаюсь дома, а ты идёшь на пляж.",
+						"focus": "fico",
+						"distractors": [
+							"fica",
+							"ficas",
+							"fique"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ficar-3",
+						"text": "Ontem o Pedro ficou doente.",
+						"translation": "Вчера Педру заболел.",
+						"focus": "ficou",
+						"distractors": [
+							"fiquei",
+							"ficaste",
+							"fica"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ficar-4",
+						"text": "Obrigado, pode ficar com o troco.",
+						"translation": "Спасибо, сдачу можете оставить себе.",
+						"focus": "com",
+						"distractors": [
+							"para",
+							"de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ficar-5",
+						"text": "Esse casaco fica-te muito bem.",
+						"translation": "Это пальто тебе очень идёт.",
+						"focus": "fica-te",
+						"distractors": [
+							"fica-o",
+							"fico-te",
+							"te fica"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ficar-6",
+						"text": "Quando ouvi a notícia, fiquei muito contente.",
+						"translation": "Когда я услышал новость, я очень обрадовался.",
+						"focus": "fiquei",
+						"distractors": [
+							"fui",
+							"sou",
+							"estou"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ficar"
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "Se: «говорят», «продаётся»",
+			"lesson": {
+				"id": "a2-se-impersonal",
+				"level": "a2",
+				"title": "Безличное se: fala-se, vende-se, como se diz?",
+				"summary": "Используйте se с глаголом в 3-м лице, когда речь идёт о том, что делают люди вообще (Aqui fala-se português), и на вывесках (Vende-se casa, Vendem-se casas). Обычно se стоит после глагола через дефис, но перед ним после não или вопросительного слова (Não se pode fumar, Como se diz?).",
+				"pattern": [
+					"глагол + -se: fala-se, janta-se, aluga-se",
+					"один предмет: Vende-se casa. / несколько: Vendem-se casas.",
+					"вопросительное слово / que / não / também + se + глагол: Como se diz...? Aqui não se pode..."
+				],
+				"body": [
+					"Часто в португальском не говорят, кто выполняет действие: имеются в виду люди вообще. Тогда используют se с глаголом в 3-м лице: Aqui fala-se português (здесь говорят по-португальски), Em Portugal janta-se tarde (в Португалии ужинают поздно). По-русски в таких случаях обычно говорят без подлежащего, с глаголом во множественном числе («говорят», «ужинают»), или с глаголом на -ся («как это делается», «здесь продаётся хлеб»). В простом утверждении se стоит после глагола через дефис, так же как в Chamo-me. Перед глаголом оно перемещается в тех же случаях, что и другие местоимения-дополнения: после вопросительного слова (Como se diz \"fork\" em português? Onde se compra o bilhete?), после que (Acho que se janta tarde), после não (Aqui não se pode fumar) и после таких слов, как também, já и só (Aqui também se fala inglês).",
+					"Такие слова, как aqui, hoje или em Portugal, в начале предложения не перемещают se: Aqui fala-se português, Hoje janta-se tarde, Em Portugal janta-se tarde. В общем вопросе без вопросительного слова se остаётся после глагола: Pode-se pagar com cartão? Никогда не ставьте se в начало предложения: Se fala português — разговорное бразильское употребление, а в Португалии это звучит неправильно. В начале предложения португалец слышит se как «если»: Se fala português... звучит как «Если вы говорите по-португальски...» или «Если он (она) говорит по-португальски...».",
+					"На вывесках и в объявлениях вы увидите то же se: Vende-se (продаётся), Aluga-se quarto (сдаётся комната). Для квартир и домов также очень часто пишут Arrenda-se (сдаётся в аренду): Arrenda-se apartamento. Здесь существительное — это то, что продают или сдают, и глагол согласуется с ним, точно как в русском «продаётся дом» и «продаются дома», так что здесь можно опираться на русский. Один предмет — глагол в единственном числе: Vende-se casa, Aluga-se apartamento. Несколько — во множественном: Vendem-se casas, Alugam-se quartos. Иногда на стене вы увидите Vende-se casas, но правильная форма, которую нужно учить, — множественное число. Существительное может стоять и перед глаголом, и глагол всё равно с ним согласуется: Estas casas vendem-se depressa (эти дома быстро продаются). Если такого существительного вообще нет (Janta-se tarde, Não se pode fumar), глагол всегда в единственном числе. Если существительное стоит после de, глагол тоже остаётся в единственном числе, даже перед существительным во множественном: Precisa-se de empregados (требуются сотрудники). Здесь русский не помогает: «требуются» стоит во множественном числе, а precisa-se — в единственном.",
+					"Не путайте это с se возвратных глаголов, таких как levantar-se или chamar-se. В O Pedro levanta-se às sete (Педру встаёт в семь) есть настоящее подлежащее, Pedro, и se указывает на него. Это se меняется по лицам: levanto-me, levantas-te, levanta-se. При безличном se тот, кто выполняет действие, не назван: мы не говорим, кто продаёт дом или кто поздно ужинает, и это всегда se, никогда me или te. Быстрая проверка: поставьте предложение в форму eu. Если получается (levanta-se → levanto-me), это возвратный глагол, даже если подлежащее опущено: Levanta-se às sete может значить просто «он (она) встаёт в семь». Если не получается (Fala-se português → Falo-me português не имеет смысла), это безличное se, и его можно перевести неопределённо-личным предложением («говорят», «продают») или глаголом на -ся."
+				],
+				"examples": [
+					{
+						"id": "a2-se-impersonal-1",
+						"text": "Aqui fala-se português.",
+						"translation": "Здесь говорят по-португальски.",
+						"focus": "fala-se",
+						"distractors": [
+							"falam-se",
+							"falas-te",
+							"falo-me"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-2",
+						"text": "Como se diz \"fork\" em português?",
+						"translation": "Как по-португальски сказать «fork»?",
+						"focus": "se diz",
+						"distractors": [
+							"diz-se",
+							"se dizem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-3",
+						"text": "Vende-se casa com jardim.",
+						"translation": "Продаётся дом с садом.",
+						"focus": "Vende-se",
+						"distractors": [
+							"Vendem-se",
+							"Se vende",
+							"Vendes-te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-4",
+						"text": "Alugam-se quartos perto da praia.",
+						"translation": "Сдаются комнаты недалеко от пляжа.",
+						"focus": "Alugam-se",
+						"distractors": [
+							"Aluga-se",
+							"Se alugam",
+							"Alugo-me"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-5",
+						"text": "Em Portugal janta-se tarde.",
+						"translation": "В Португалии ужинают поздно.",
+						"focus": "janta-se",
+						"distractors": [
+							"jantam-se",
+							"janta-me",
+							"se janta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-6",
+						"text": "Aqui não se pode fumar.",
+						"translation": "Здесь нельзя курить.",
+						"focus": "se pode",
+						"distractors": [
+							"pode-se",
+							"se podem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-7",
+						"text": "O Pedro levanta-se às sete.",
+						"translation": "Педру встаёт в семь.",
+						"focus": "levanta-se",
+						"distractors": [
+							"levantam-se",
+							"se levanta",
+							"levanto-me"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "Наречия: -mente, bem и mal",
+			"lesson": {
+				"id": "a2-adverbs",
+				"level": "a2",
+				"title": "Наречия: rapidamente, bem и mal",
+				"summary": "Наречия говорят, как что-то делается, и многие из них — это форма женского рода прилагательного плюс -mente (rápida → rapidamente). Bem и mal говорят, как что-то делается; bom и mau описывают существительное — рядом с ним или после ser и estar (um bom livro, O livro é bom).",
+				"pattern": [
+					"прилагательное в женском роде + -mente: lenta → lentamente, fácil → facilmente",
+					"два подряд: lenta e claramente (обычно -mente получает только последнее)",
+					"falar bem / mal (с глаголом), но um bom / mau livro, o livro é bom (с существительным)"
+				],
+				"body": [
+					"Наречие говорит, как что-то делается. Многие португальские наречия оканчиваются на -mente, как многие русские — на -о (медленно, спокойно). Возьмите форму женского рода прилагательного и добавьте -mente: lento, lenta → lentamente (медленно); calmo, calma → calmamente (спокойно); rápido, rápida → rapidamente (быстро). Прилагательные с одной формой для обоих родов просто добавляют -mente: fácil → facilmente, feliz → felizmente (обычно «к счастью»: Felizmente, não choveu), normal → normalmente, simples → simplesmente. Знак ударения исчезает, потому что ударение переходит на -men-: rápida, но rapidamente; fácil, но facilmente. Бывший ударный гласный при этом сохраняет полное звучание: первое a в rapidamente звучит как a в rápida. Наречие обычно стоит после глагола (A Sofia fala calmamente); такие слова, как normalmente и felizmente, часто стоят и в начале предложения. В повседневной речи devagar (медленно) и depressa (быстро) гораздо употребительнее, чем lentamente и rapidamente: Fale mais devagar, por favor (Говорите, пожалуйста, медленнее).",
+					"Когда два наречия на -mente стоят рядом через e, обычно только последнее сохраняет -mente, а первое остаётся в форме женского рода: O Rui fala lenta e claramente (Руй говорит медленно и чётко). Lentamente e claramente тоже правильно, но звучит тяжеловеснее. Muito работает двумя способами. Как наречие — рядом с глаголом, прилагательным или другим наречием — оно никогда не меняется: Ela trabalha muito, As ruas são muito bonitas, Falas muito bem. Перед существительным оно значит «много» и согласуется, как прилагательное: muito tempo, muita gente, muitos amigos, muitas casas. Этим оно отличается от русского «много», которое не меняется и требует родительного падежа.",
+					"Чаще всего путают bem и bom (а также mal и mau). Bem (хорошо) и mal (плохо) — наречия: они относятся к глаголу и никогда не меняются: Falas português muito bem, Dormi mal esta noite (я плохо спал этой ночью; с прошедшим временем esta noite — это только что прошедшая ночь). Bom (хороший) и mau (плохой) — прилагательные: они относятся к существительному и согласуются с ним: um bom restaurante, uma boa ideia, um mau dia, uma má notícia. Здесь можно опираться на русский: «говоришь хорошо», но «хороший ресторан». Это правило действует и после ser, где прилагательное описывает подлежащее: O livro é bom, а не O livro é bem. Осторожно с русским «это хорошо»: по-португальски это é bom, а не é bem. В Португалии mal и mau звучат по-разному: mal оканчивается на твёрдое, «тёмное» l, примерно как л в русском «мал», а mau — на неслоговое у, как в русском «ау», произнесённом в один слог. В Бразилии они звучат одинаково, и это одна из причин, по которым их путают. Falas bom — просто ошибка. У bem и bom одна сравнительная степень, melhor: Falas melhor do que eu, Este restaurante é melhor. Так же у mal и mau общая форма pior: Dormi pior, um dia pior. Не говорите mais bom.",
+					"Полезная пара с estar: Está bem (ладно, хорошо), но A sopa está boa (суп вкусный). Чтобы спросить, как у человека дела, в Португалии употребительны оба варианта: Estás bem? и Estás bom? (Estás boa? — женщине). Здесь bom и boa согласуются с человеком: Estou boa, obrigada. Но осторожно: о внешности женщины boa может значить «привлекательная, сексуальная» (Ela é boa, Ela está mesmo boa!). Разницу создают ситуация и тон, поэтому как приветствие Estás boa? вполне нормально. С существительным проблем нет: Ela é boa pessoa, Ela é uma boa professora. Если сомневаетесь, используйте bem: Estás bem? — с тем, к кому вы обращаетесь на tu, и Está bem? или Como está? — с малознакомыми людьми (o senhor, a senhora)."
+				],
+				"examples": [
+					{
+						"id": "a2-adverbs-1",
+						"text": "A Sofia fala calmamente.",
+						"translation": "София говорит спокойно.",
+						"focus": "calmamente",
+						"distractors": [
+							"calmomente",
+							"calmo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-2",
+						"text": "Resolvi o problema facilmente.",
+						"translation": "Я легко решил проблему.",
+						"focus": "facilmente",
+						"distractors": [
+							"fácilmente",
+							"facilamente"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-3",
+						"text": "O Rui fala lenta e claramente.",
+						"translation": "Руй говорит медленно и чётко.",
+						"focus": "lenta e claramente",
+						"distractors": [
+							"lenta e clara",
+							"lento e claramente",
+							"lentamente e clara"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-4",
+						"text": "Falas português muito bem.",
+						"translation": "Ты очень хорошо говоришь по-португальски.",
+						"focus": "bem",
+						"distractors": [
+							"bom",
+							"boa",
+							"boas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-5",
+						"text": "Este é um bom restaurante.",
+						"translation": "Это хороший ресторан.",
+						"focus": "bom",
+						"distractors": [
+							"bem",
+							"boa",
+							"bons"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-6",
+						"text": "Dormi mal esta noite.",
+						"translation": "Я плохо спал этой ночью.",
+						"focus": "mal",
+						"distractors": [
+							"mau",
+							"má",
+							"maus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-7",
+						"text": "A Inês tem muitos amigos.",
+						"translation": "У Инеш много друзей.",
+						"focus": "muitos",
+						"distractors": [
+							"muito",
+							"muitas",
+							"muita"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-8",
+						"text": "As ruas de Lisboa são muito bonitas.",
+						"translation": "Улицы Лиссабона очень красивые.",
+						"focus": "muito",
+						"distractors": [
+							"muitas",
+							"muitos",
+							"muita"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"bem",
+					"mal",
+					"bom",
+					"mau",
+					"muito"
+				]
+			}
+		},
+		{
+			"row": 31,
+			"label": "Как отвечать «да» и «нет» по-португальски",
+			"lesson": {
+				"id": "a2-answers",
+				"level": "a2",
+				"title": "Краткие ответы: Gosto. Posso. Pois é.",
+				"summary": "На общий вопрос по-португальски обычно отвечают, повторяя глагол (Gostas? Gosto.), а не просто словом sim. Согласие выражают Pois é или É verdade, отказ — Não, não posso, а подтверждения просят с помощью концовок não é? и pois não?",
+				"pattern": [
+					"Gostas? Gosto. / Podes vir? Posso. / Não, não posso.",
+					"Já jantaste? Já. / Ainda não.",
+					"концовки: ..., não é? (после любого предложения) / ..., pois não? (только после отрицательного)"
+				],
+				"body": [
+					"Вместо короткого «да» на общий вопрос по-португальски обычно отвечают, повторяя его глагол в своём лице: Gostas de peixe? Gosto. Tens tempo? Tenho. Podes vir? Posso. Estás cansado? Estou. Здесь можно опираться на русский: «Любишь рыбу? — Люблю», «Можешь прийти? — Могу» устроено так же, только в португальском это ещё обычнее. Если в вопросе o senhor или a senhora, глагол в нём стоит в 3-м лице, но ваш ответ — о вас: O senhor é de Lisboa? Sou, sim. Если в вопросе есть já, можно ответить просто Já (да, уже) или Ainda não (ещё нет). Одно sim понятно, но часто звучит отрывисто или холодно; Sim, gosto или Gosto, sim — дружелюбнее.",
+					"Чтобы сказать «нет», по-португальски обычно говорят não дважды: первое — это ответ, второе относится к глаголу: Não, não posso (нет, не могу), Não, não gosto (нет, не люблю) — как в русском «нет, не могу». Чтобы согласиться с тем, что говорит собеседник, используйте Pois é (вот именно, да уж): Hoje está frio. Pois é. Одно Pois тоже выражает согласие, но может звучать как уклончивое «ну да». É verdade (это правда) работает так же, как Pois é. Чтобы попросить подтверждения, добавьте в конце короткую концовку, как русское «да?» или «правда?»: não é? после утвердительного предложения (O comboio sai às dez, não é?) и pois não? после отрицательного (Não tens carro, pois não?). После отрицательного предложения вы часто услышите и não é: Não tens carro, não é? Очень часто концовка просто повторяет глагол: O comboio sai às dez, não sai? Отвечают на неё снова глаголом: Sai. / Não tenho. Чтобы подтвердить отрицательное предложение, можно просто сказать Pois não: Não tens carro, pois não? Pois não. Чтобы возразить на отрицательное предложение, ответьте глаголом и sim: Não tens carro, pois não? Tenho, sim. (Почему же, есть.)",
+					"Повторяйте глагол из вопроса, а не заменяйте его другим. Fazer значит «делать», и его нельзя использовать как короткий ответ вместо другого глагола: на Gostas de peixe? ответ Faço не годится. Повторите глагол из вопроса в нужном лице: Gostas? Gosto. Comes carne? Como. Следите и за лицом: если вас спрашивают Gostas?, ответ Gostas просто повторяет вопрос, а Gosta значит «он (она) любит» (это также форма для o senhor или a senhora). Отвечайте своей формой: Gosto. Русское «Любишь? — Люблю» здесь хорошая подсказка: в ответе стоит ваше собственное лицо."
+				],
+				"examples": [
+					{
+						"id": "a2-answers-1",
+						"text": "— Gostas de peixe? — Gosto muito.",
+						"translation": "— Любишь рыбу? — Очень люблю.",
+						"focus": "Gosto",
+						"distractors": [
+							"Faço",
+							"Gostas",
+							"Gosta"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-answers-2",
+						"text": "— Podes vir amanhã? — Não, não posso.",
+						"translation": "— Можешь прийти завтра? — Нет, не могу.",
+						"focus": "não posso",
+						"distractors": [
+							"não podes",
+							"não pode",
+							"não poder"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-answers-3",
+						"text": "— O senhor é de Lisboa? — Sou, sim.",
+						"translation": "— Вы из Лиссабона? — Да, из Лиссабона.",
+						"focus": "Sou",
+						"distractors": [
+							"É",
+							"És",
+							"Estou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-answers-4",
+						"text": "— Já jantaste? — Ainda não.",
+						"translation": "— Ты уже поужинал? — Ещё нет.",
+						"focus": "Ainda não",
+						"distractors": [
+							"Já não",
+							"Não ainda"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-answers-5",
+						"text": "— Hoje está frio. — Pois é.",
+						"translation": "— Сегодня холодно. — Да уж.",
+						"focus": "Pois é",
+						"distractors": [
+							"Pois não",
+							"Pois és",
+							"Pois sou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-answers-6",
+						"text": "— O Porto é muito bonito. — É verdade.",
+						"translation": "— Порту очень красивый. — Это правда.",
+						"focus": "É verdade",
+						"distractors": [
+							"Está verdade",
+							"És verdade",
+							"Tem verdade"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-answers-7",
+						"text": "O comboio sai às dez, não é?",
+						"translation": "Поезд отправляется в десять, да?",
+						"focus": "não é",
+						"distractors": [
+							"pois não",
+							"não está",
+							"não és"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-answers-8",
+						"text": "Não tens carro, pois não?",
+						"translation": "У тебя ведь нет машины?",
+						"focus": "pois não",
+						"distractors": [
+							"pois é",
+							"pois sim"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"pois"
+				]
+			}
+		}
+	]
+}

@@ -2044,7 +2044,7 @@
 				"id": "b1-reported-questions",
 				"level": "b1",
 				"title": "Perguntas indiretas (si, ce que, ce qui)",
-				"summary": "Uma pergunta indireta não tem inversão nem est-ce que. Uma pergunta de sim ou não leva «si» (il me demande si je viens); as palavras interrogativas mantêm-se (où, quand, pourquoi); qu'est-ce que passa a ce que e qu'est-ce qui passa a ce qui.",
+				"summary": "Uma pergunta indireta não tem inversão nem est-ce que. Uma pergunta de sim ou não leva «si» (il me demande si je viens); as palavras interrogativas mantêm-se (où, quand, pourquoi); «qu'est-ce que» passa a «ce que», e «qu'est-ce qui» a «ce qui».",
 				"pattern": [
 					"Tu viens ? → Il me demande si je viens. (s'il, mas si elle)",
 					"Qu'est-ce que tu veux ? → ce que tu veux; Qu'est-ce qui se passe ? → ce qui se passe",

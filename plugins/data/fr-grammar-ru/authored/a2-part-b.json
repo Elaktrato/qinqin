@@ -1,0 +1,2495 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 16,
+			"label": "Отрицание: jamais, rien, personne, plus",
+			"lesson": {
+				"id": "a2-negation-more",
+				"level": "a2",
+				"title": "Другие отрицания: ne... jamais, ne... rien, ne... personne, ne... plus",
+				"summary": "У ne... pas есть родственники: ne... jamais (никогда), ne... rien (ничего), ne... personne (никого), ne... plus (больше не). Ne стоит перед глаголом, второе слово — после него; rien и personne могут начинать предложение: Personne n'est venu.",
+				"pattern": [
+					"ne + глагол + jamais / rien / plus: je ne fume plus, il ne mange rien",
+					"je n'ai jamais vu, je n'ai rien dit · но je n'ai vu personne",
+					"Rien ne marche. Personne n'est venu. · plus de, jamais de + существительное"
+				],
+				"body": [
+					"Ne... pas — лишь одно из целого семейства отрицаний, устроенных одинаково: ne (n' перед гласной) ставится перед глаголом, а второе слово — после него. Ne... jamais значит «никогда»: Il ne boit jamais d'alcool. Ne... rien значит «ничего»: Je ne comprends rien. Ne... personne значит «никого, никто»: Je ne connais personne ici. Ne... plus значит «больше не, уже не»: Elle n'habite plus à Lyon. Второе слово заменяет pas, а не добавляется к нему, поэтому je ne fume pas plus в значении «я больше не курю» — ошибка. Местоимения-дополнения, как и при pas, стоят между ne и глаголом: Je ne le vois jamais.",
+					"В passé composé jamais, rien и plus стоят между вспомогательным глаголом и причастием, точно как pas: Je n'ai jamais mangé d'escargots; Il n'a rien dit; Nous ne sommes plus retournés là-bas. Исключение — personne: оно стоит после причастия, на месте дополнения-существительного: Je n'ai vu personne; Elle n'a invité personne. После jamais и plus, как и после pas, un, une, du, de la и des превращаются в de: Je n'ai plus de pain; Il ne mange jamais de viande. Это немного напоминает русский родительный падеж после отрицания: «хлеба больше нет», «мяса не ест».",
+					"Rien и personne могут быть и подлежащим. Тогда они открывают предложение, ne по-прежнему стоит перед глаголом, а pas нет: Rien ne change; Personne n'a téléphoné. Эти слова можно сочетать, тоже без pas: Je ne vois plus rien («Я больше ничего не вижу»); On ne dit jamais rien («Никто никогда ничего не говорит»). Поодиночке они служат ответом на вопрос: Qui est là ? Personne. Qu'est-ce que tu veux ? Rien. В разговорной речи ne очень часто опускают (J'ai rien vu, Je fume plus): отрицание несёт второе слово. На письме ne всё же пишите. Ne... que похоже на эти конструкции, но значит «только»; ему посвящён отдельный урок этого уровня.",
+					"Здесь французский близок к русскому: как в «я никого не видел», отрицательное слово сочетается с отрицательной частицей, а смысл остаётся просто отрицательным. Пара ne + personne соответствует русскому «не... никого», ne + rien — «не... ничего». Поэтому не добавляйте ещё и pas: Je n'ai vu personne, а не je n'ai pas vu personne. Следите за местом personne в passé composé (je n'ai vu personne, а не je n'ai personne vu) и не забывайте ne, когда rien или personne — подлежащее. И помните про de после jamais и plus: Je ne bois plus de café."
+				],
+				"examples": [
+					{
+						"id": "a2-negation-more-1",
+						"text": "Je ne fume plus depuis deux ans.",
+						"translation": "Я не курю уже два года.",
+						"focus": "plus",
+						"distractors": [
+							"personne",
+							"non",
+							"aucun"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-2",
+						"text": "Il n'y a rien dans le frigo.",
+						"translation": "В холодильнике ничего нет.",
+						"focus": "rien",
+						"distractors": [
+							"pas",
+							"aucun",
+							"nul"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-3",
+						"text": "Je n'ai vu personne au bureau ce matin.",
+						"translation": "Сегодня утром я никого не видел в офисе.",
+						"focus": "personne",
+						"distractors": [
+							"rien",
+							"pas",
+							"aucun"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-4",
+						"text": "Nous n'avons jamais mangé d'escargots.",
+						"translation": "Мы никогда не ели улиток.",
+						"focus": "jamais",
+						"distractors": [
+							"personne",
+							"toujours",
+							"non"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-5",
+						"text": "Personne n'a répondu à mon message.",
+						"translation": "Никто не ответил на моё сообщение.",
+						"focus": "Personne",
+						"distractors": [
+							"Personnes",
+							"Jamais",
+							"Pas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-6",
+						"text": "Rien ne change dans ce village.",
+						"translation": "В этой деревне ничего не меняется.",
+						"focus": "Rien",
+						"distractors": [
+							"Jamais",
+							"Pas",
+							"Plus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-7",
+						"text": "Elle ne boit plus de café le soir.",
+						"translation": "Она больше не пьёт кофе по вечерам.",
+						"focus": "de",
+						"distractors": [
+							"du",
+							"des",
+							"de la"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-negation-more-8",
+						"text": "Je ne vois plus rien sans mes lunettes.",
+						"translation": "Без очков я больше ничего не вижу.",
+						"focus": "plus rien",
+						"distractors": [
+							"rien plus",
+							"plus pas",
+							"jamais pas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"jamais",
+					"rien",
+					"personne",
+					"plus",
+					"ne"
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Depuis, il y a, pendant, dans",
+			"lesson": {
+				"id": "a2-time-expressions",
+				"level": "a2",
+				"title": "Выражения времени: depuis, il y a, pendant, dans, en",
+				"summary": "Depuis + настоящее время говорит, сколько длится то, что ещё продолжается (j'habite ici depuis trois ans — «живу здесь три года»); il y a значит «назад»; pendant называет длительность; dans значит «через», en — «за» (сколько времени занимает дело).",
+				"pattern": [
+					"depuis + настоящее время: J'habite ici depuis trois ans. (и живу до сих пор)",
+					"il y a + прошедшее время: Je suis arrivé il y a trois ans. · pendant: J'ai dormi pendant dix heures.",
+					"dans = через: Le train part dans dix minutes. · en = за: J'ai lu le livre en deux jours."
+				],
+				"body": [
+					"Depuis значит «с» (какого-то момента) или передаёт длительность, когда действие началось в прошлом и продолжается сейчас. Французский тогда ставит настоящее время, потому что действие всё ещё происходит: J'habite à Paris depuis trois ans («Я живу в Париже три года»); Il pleut depuis lundi («Дождь идёт с понедельника»). Здесь французский устроен как русский: мы тоже говорим «живу три года», а не «прожил», так что на это чутьё можно положиться. Depuis сочетается и с отрезком времени (depuis trois ans), и с начальной точкой (depuis lundi, depuis 2020). Чтобы поставить длительность в начало, говорят Ça fait trois ans que j'habite à Paris или Il y a trois ans que j'habite à Paris. Вопрос звучит Depuis combien de temps... ? («сколько времени?») или Depuis quand... ? («с каких пор?»).",
+					"Il y a + отрезок времени значит «назад» и сочетается с прошедшим временем: Je suis arrivé il y a trois ans («Я приехал три года назад»); Elle a téléphoné il y a une heure. Pendant называет длительность законченного или запланированного действия и рассматривает его целиком: J'ai dormi pendant dix heures; Nous allons rester pendant une semaine. Перед отрезком времени pendant часто опускают, как в русском «я ждал два часа»: J'ai attendu deux heures. С глаголами partir, venir и aller запланированный срок вводится словом pour, как русским «на»: Je pars pour deux semaines («Я уезжаю на две недели»).",
+					"О будущем dans значит «через» (столько-то времени от настоящего момента): Le film commence dans dix minutes; Je reviens dans une heure. En говорит, за сколько времени что-то делается, как русское «за»: J'ai lu ce livre en deux jours; On peut aller à Lyon en deux heures. Сравните Je fais le trajet en vingt minutes («Я доезжаю за двадцать минут») и Je pars dans vingt minutes («Я уезжаю через двадцать минут»): различие то же, что между русскими «за» и «через», так что его легко запомнить. En употребляется также с месяцами, годами и большинством времён года (en mai, en 2025, en été); об этом — в одном из следующих уроков этого уровня.",
+					"Не ставьте после depuis прошедшее время, когда действие продолжается: вместо j'ai habité ici depuis trois ans, которого француз не скажет, нужно J'habite ici depuis trois ans. Не путайте il y a («назад», с прошедшим временем) и depuis (с настоящим временем для того, что ещё длится). Русское «на» (две недели) передавайте словом pour только после partir, venir и aller. И не используйте en в значении «через»: «через десять минут» — dans dix minutes."
+				],
+				"examples": [
+					{
+						"id": "a2-time-expressions-1",
+						"text": "J'apprends le français depuis six mois.",
+						"translation": "Я учу французский уже шесть месяцев.",
+						"focus": "depuis",
+						"distractors": [
+							"il y a",
+							"avant",
+							"vers"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-2",
+						"text": "Je suis arrivé à Paris il y a trois ans.",
+						"translation": "Я приехал в Париж три года назад.",
+						"focus": "il y a",
+						"distractors": [
+							"dans",
+							"pendant",
+							"avant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-3",
+						"text": "Nous avons attendu le bus pendant quarante minutes.",
+						"translation": "Мы ждали автобус сорок минут.",
+						"focus": "pendant",
+						"distractors": [
+							"depuis",
+							"dans",
+							"pour"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-4",
+						"text": "Le film commence dans dix minutes.",
+						"translation": "Фильм начинается через десять минут.",
+						"focus": "dans",
+						"distractors": [
+							"en",
+							"depuis",
+							"il y a"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-5",
+						"text": "J'ai lu ce livre en deux jours.",
+						"translation": "Я прочитал эту книгу за два дня.",
+						"focus": "en",
+						"distractors": [
+							"dans",
+							"depuis",
+							"pour"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-6",
+						"text": "Il pleut depuis lundi.",
+						"translation": "Дождь идёт с понедельника.",
+						"focus": "depuis",
+						"distractors": [
+							"pendant",
+							"il y a",
+							"dans"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-7",
+						"text": "Ça fait une heure que je t'attends !",
+						"translation": "Я жду тебя уже целый час!",
+						"focus": "fait",
+						"distractors": [
+							"est",
+							"a",
+							"y a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-8",
+						"text": "Je pars en vacances pour deux semaines.",
+						"translation": "Я уезжаю в отпуск на две недели.",
+						"focus": "pour",
+						"distractors": [
+							"depuis",
+							"il y a",
+							"avant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"depuis",
+					"pendant",
+					"dans",
+					"pour",
+					"en"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Venir de, être en train de",
+			"lesson": {
+				"id": "a2-venir-de",
+				"level": "a2",
+				"title": "Venir de + инфинитив (недавнее прошлое) и être en train de",
+				"summary": "Venir de + инфинитив говорит, что что-то только что произошло: Je viens de manger («Я только что поел»). Être en train de + инфинитив подчёркивает, что действие идёт сейчас: Je suis en train de travailler («Я как раз работаю»). Вместе с aller + инфинитив они помещают действие рядом с настоящим.",
+				"pattern": [
+					"venir (настоящее время) + de + инфинитив: Je viens de manger. (Я только что поел.)",
+					"être en train de + инфинитив: Il est en train de travailler. (Он сейчас работает.)",
+					"прошлое: je venais de... / j'étais en train de... quand... · aller + инфинитив: скоро"
+				],
+				"body": [
+					"Недавнее прошлое строится так: venir в настоящем времени, de (d' перед гласной) и инфинитив: je viens de finir, tu viens de partir, il vient d'arriver, nous venons de manger, vous venez de voir, ils viennent de rentrer. Значение — «только что»: Le train vient de partir («Поезд только что ушёл»). Местоимения-дополнения стоят перед инфинитивом: Je viens de le voir; Elle vient de me l'expliquer. Это зеркальное отражение конструкции aller + инфинитив, ближайшего будущего: je vais manger («я сейчас поем, собираюсь поесть»), je viens de manger («я только что поел»).",
+					"В рассказе о прошлом venir ставится в imparfait: je venais de, nous venions de. Тогда это значит «только что (перед тем)» и часто служит фоном для следующего события: Nous venions de nous coucher quand le téléphone a sonné. Без de глагол venir сохраняет обычное значение «приходить»: Il vient manger ce soir значит «Он придёт сегодня вечером поесть», а Il vient de manger — «Он только что поел». Одно маленькое слово меняет всё предложение, так что прислушивайтесь к нему.",
+					"Être en train de + инфинитив говорит, что действие происходит прямо сейчас, в этот самый момент: Ne le dérange pas, il est en train de travailler. Французское настоящее время, как и русское, само по себе может означать действие в процессе (je travaille — и «я работаю вообще», и «я работаю сейчас»), поэтому en train de нужно, только когда вы хотите подчеркнуть процесс, часто чтобы объяснить, почему кто-то не может заняться другим. В прошлом эта конструкция стоит в imparfait и часто прерывается действием в passé composé: J'étais en train de cuisiner quand tu as appelé.",
+					"Русское «только что» соблазняет перевести дословно, но j'ai juste mangé значит «я лишь поел» (и ничего больше), а не «я только что поел». Используйте venir de; в речи вы услышите и je viens juste de — это усиление. Не путайте venir de («только что») с venir + инфинитив без de («прийти, чтобы...»). И не злоупотребляйте en train de: чаще всего достаточно обычного настоящего времени."
+				],
+				"examples": [
+					{
+						"id": "a2-venir-de-1",
+						"text": "Je viens de finir mon travail.",
+						"translation": "Я только что закончил работу.",
+						"focus": "viens",
+						"distractors": [
+							"vais",
+							"suis",
+							"venu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-2",
+						"text": "Le train vient de partir, on l'a raté.",
+						"translation": "Поезд только что ушёл, мы на него опоздали.",
+						"focus": "de",
+						"distractors": [
+							"que",
+							"en",
+							"du"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-3",
+						"text": "Mes parents viennent d'arriver à la gare.",
+						"translation": "Мои родители только что приехали на вокзал.",
+						"focus": "viennent",
+						"distractors": [
+							"vient",
+							"venons",
+							"venez"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-4",
+						"text": "Nous venions de nous coucher quand le téléphone a sonné.",
+						"translation": "Мы только что легли спать, когда зазвонил телефон.",
+						"focus": "venions",
+						"distractors": [
+							"sommes venus",
+							"venons",
+							"viendrons"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-5",
+						"text": "Ne le dérange pas, il est en train de travailler.",
+						"translation": "Не мешай ему, он сейчас работает.",
+						"focus": "en train de",
+						"distractors": [
+							"en train à",
+							"au train de",
+							"dans le train de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-6",
+						"text": "Nous étions en train de dîner quand tu as appelé.",
+						"translation": "Мы как раз ужинали, когда ты позвонил.",
+						"focus": "étions",
+						"distractors": [
+							"sommes",
+							"avons été",
+							"avions"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-7",
+						"text": "Elle vient de me l'expliquer.",
+						"translation": "Она только что мне это объяснила.",
+						"focus": "me",
+						"distractors": [
+							"moi",
+							"je",
+							"m'a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-venir-de-8",
+						"text": "Qu'est-ce que tu es en train de lire ?",
+						"translation": "Что ты сейчас читаешь?",
+						"focus": "tu es",
+						"distractors": [
+							"tu as",
+							"tu est",
+							"tu sois"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"venir",
+					"être",
+					"train"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Quel и lequel",
+			"lesson": {
+				"id": "a2-quel-lequel",
+				"level": "a2",
+				"title": "Какой? Который? Quel, quelle и lequel, laquelle",
+				"summary": "Quel («какой, который») стоит при существительном и согласуется с ним: quel train, quelle heure, quels livres, quelles robes. Оно же стоит перед être (Quelle est ton adresse ?) и в восклицаниях (Quel dommage !). Lequel, laquelle, lesquels, lesquelles заменяют quel + существительное.",
+				"pattern": [
+					"quel, quelle, quels, quelles + существительное: Quel train ? Quelle heure ? Quels livres ?",
+					"quel + être + существительное: Quelle est ton adresse ? · восклицание: Quelle belle journée !",
+					"lequel, laquelle, lesquels, lesquelles: который (из них) · auquel, duquel"
+				],
+				"body": [
+					"Quel спрашивает «какой? который?» о существительном и согласуется с ним в роде и числе, как русское «какой, какая, какие»: quel train, quelle heure, quels films, quelles chaussures. Все четыре формы звучат одинаково, /kɛl/, кроме связывания перед гласной во множественном числе: quels amis /kɛlz‿ami/. Quel может стоять в начале (Quel film tu veux voir ?), оставаться после глагола в непринуждённой речи (Tu veux voir quel film ?) или сочетаться с инверсией (Quel film veux-tu voir ?). Предлог, как и в русском, ставится впереди: À quelle heure ? De quel côté ? Dans quelle ville ?",
+					"Перед être quel стоит без существительного и согласуется с тем существительным, которое следует за глаголом: Quel est ton numéro ? Quelle est la date d'aujourd'hui ? Quels sont tes horaires ? Так французский спрашивает об адресе, имени, проблеме: Quelle est ton adresse ? (но никогда qu'est ton adresse). Русскому это близко: мы тоже спрашиваем «Какой у тебя адрес?», а не «Что твой адрес?». Quel открывает и восклицания, как русское «какой»: Quel dommage ! («Как жаль!»), Quelle chance ! («Какая удача!»), Quelle belle journée ! («Какой прекрасный день!»). Артикля после quel здесь нет.",
+					"Lequel заменяет quel + существительное, когда существительное уже известно: «который (из них)». Это le, la, les, слитые с quel, и обе части согласуются: lequel, laquelle, lesquels, lesquelles. J'ai deux vélos. Lequel veux-tu ? Parmi ces robes, laquelle préfères-tu ? После à и de артикль, как обычно, сливается с предлогом: auquel, auxquels, auxquelles (но à laquelle), duquel, desquels, desquelles (но de laquelle): Il y a trois musées. Auquel veux-tu aller ?",
+					"Не стройте вопрос об имени с que: qu'est-ce que est ton nom — ошибка; говорите Quel est ton nom ? или, естественнее, Comment tu t'appelles ? (как русское «Как тебя зовут?»). Русское «какой» без существительного («Какой ты хочешь?») передаётся не через quel, а через lequel: не Quel veux-tu ?, а Lequel veux-tu ? И не ставьте артикль в восклицаниях: Quelle surprise !, а не quelle une surprise."
+				],
+				"examples": [
+					{
+						"id": "a2-quel-lequel-1",
+						"text": "Quelle heure est-il ?",
+						"translation": "Который час?",
+						"focus": "Quelle",
+						"distractors": [
+							"Quel",
+							"Quelles",
+							"Qu'elle"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-2",
+						"text": "Quel est ton numéro de téléphone ?",
+						"translation": "Какой у тебя номер телефона?",
+						"focus": "Quel",
+						"distractors": [
+							"Qu'est",
+							"Quelle",
+							"Que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-3",
+						"text": "Quels films est-ce que tu aimes ?",
+						"translation": "Какие фильмы ты любишь?",
+						"focus": "Quels",
+						"distractors": [
+							"Quelles",
+							"Quel",
+							"Lesquels"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-4",
+						"text": "Tu préfères quelle robe, la bleue ou la rouge ?",
+						"translation": "Какое платье тебе больше нравится, синее или красное?",
+						"focus": "quelle",
+						"distractors": [
+							"quel",
+							"laquelle",
+							"que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-5",
+						"text": "J'ai deux vélos. Lequel veux-tu ?",
+						"translation": "У меня два велосипеда. Который ты хочешь?",
+						"focus": "Lequel",
+						"distractors": [
+							"Quel",
+							"Laquelle",
+							"Lesquels"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-6",
+						"text": "Parmi ces chaussures, lesquelles te plaisent ?",
+						"translation": "Какие из этих туфель тебе нравятся?",
+						"focus": "lesquelles",
+						"distractors": [
+							"lesquels",
+							"quelles",
+							"laquelle"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-7",
+						"text": "Quelle belle journée !",
+						"translation": "Какой прекрасный день!",
+						"focus": "Quelle",
+						"distractors": [
+							"Quelle une",
+							"Quel",
+							"Comme"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-quel-lequel-8",
+						"text": "Il y a trois musées ici. Auquel veux-tu aller ?",
+						"translation": "Здесь три музея. В какой ты хочешь пойти?",
+						"focus": "Auquel",
+						"distractors": [
+							"Lequel",
+							"À lequel",
+							"Duquel"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"quel",
+					"lequel"
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Quelque chose, quelqu'un, chaque, tout",
+			"lesson": {
+				"id": "a2-indefinites",
+				"level": "a2",
+				"title": "Неопределённые слова: quelque chose, quelqu'un, chaque, chacun, tout, tous",
+				"summary": "Quelque chose («что-то») и quelqu'un («кто-то») присоединяют прилагательное через de: quelque chose de bon. Chaque («каждый») стоит при существительном в единственном числе, chacun — самостоятельно. Tout согласуется: tout le temps, toute la journée, tous les jours, toutes les semaines.",
+				"pattern": [
+					"quelque chose, quelqu'un · quelque chose de bon, quelqu'un d'intéressant",
+					"chaque + существительное в ед. ч.: chaque jour · chacun, chacune: каждый (глагол в ед. ч.)",
+					"tout le, toute la, tous les, toutes les + сущ. · tout (всё) · tous /tus/ (все они)"
+				],
+				"body": [
+					"Quelque chose значит «что-то», а в вопросе — «что-нибудь»: Tu veux quelque chose ? Quelqu'un значит «кто-то», в вопросе — «кто-нибудь»: Quelqu'un a appelé ? Оба слова мужского рода и единственного числа, а прилагательное после них присоединяется через de: quelque chose de bon, quelque chose d'important, quelqu'un de sympathique, quelqu'un d'intelligent. Их отрицательные пары — слова из урока об отрицании: ne... rien и ne... personne. Tu as vu quelqu'un ? Non, je n'ai vu personne.",
+					"Chaque значит «каждый». Оно стоит перед существительным в единственном числе и никогда не изменяется: chaque jour, chaque semaine, chaque élève. Множественного числа у него нет, формы chaques не существует. Если существительное опущено, нужно местоимение chacun, или chacune для женского рода: Chacun apporte quelque chose («Каждый что-нибудь приносит»); Les chambres ont chacune une salle de bains. Глагол после chacun стоит в единственном числе.",
+					"Tout согласуется со своим существительным, и за ним следует артикль: tout le temps, toute la journée, tous les jours, toutes les semaines. Tous les jours и chaque jour оба значат «каждый день»; toute la journée — «весь день». Tout le monde значит «все» и требует глагола в единственном числе: Tout le monde est là. Само по себе tout значит «всё»: J'ai tout compris. Tous и toutes бывают и местоимениями со значением «все они»: Mes amis sont tous venus. Местоимение tous произносится /tus/, с s, а tous перед существительным — /tu/: tous les jours /tu le ʒuʁ/, ils sont tous là /il sɔ̃ tus la/.",
+					"В русском прилагательное просто ставится рядом: «что-то интересное», «кто-то приятный». По-французски нужен de: quelque chose d'intéressant, а не quelque chose intéressant. Русское «все» требует множественного числа («все пришли»), а tout le monde — единственного: Tout le monde est là, а tout le monde sont — ошибка. Русское «каждый» может стоять и без существительного («каждый принесёт»), французское chaque — нет: без существительного говорите chacun. «Каждый день» — это либо tous les jours, с существительным во множественном числе, либо chaque jour, с существительным в единственном."
+				],
+				"examples": [
+					{
+						"id": "a2-indefinites-1",
+						"text": "Tu veux boire quelque chose ?",
+						"translation": "Хочешь что-нибудь выпить?",
+						"focus": "quelque chose",
+						"distractors": [
+							"quelque choses",
+							"quelqu'un",
+							"chaque"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-2",
+						"text": "J'ai rencontré quelqu'un de très sympathique.",
+						"translation": "Я познакомился с очень приятным человеком.",
+						"focus": "de",
+						"distractors": [
+							"d'un",
+							"qui",
+							"du"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-3",
+						"text": "Chaque matin, je prends le bus à sept heures.",
+						"translation": "Каждое утро я сажусь на автобус в семь часов.",
+						"focus": "Chaque",
+						"distractors": [
+							"Chaques",
+							"Chacun",
+							"Tous"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-4",
+						"text": "Chacun apporte quelque chose à manger.",
+						"translation": "Каждый приносит что-нибудь поесть.",
+						"focus": "Chacun",
+						"distractors": [
+							"Chaque",
+							"Chacuns",
+							"Tous"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-5",
+						"text": "Il a plu toute la journée.",
+						"translation": "Дождь шёл весь день.",
+						"focus": "toute",
+						"distractors": [
+							"tout",
+							"toutes",
+							"tous"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-6",
+						"text": "Je vais à la piscine tous les samedis.",
+						"translation": "Я хожу в бассейн каждую субботу.",
+						"focus": "tous",
+						"distractors": [
+							"tout",
+							"toutes",
+							"chaque"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-7",
+						"text": "Mes amis sont tous venus à ma fête.",
+						"translation": "Все мои друзья пришли ко мне на праздник.",
+						"focus": "tous",
+						"distractors": [
+							"tout",
+							"toutes",
+							"chaque"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-8",
+						"text": "Tout le monde est content.",
+						"translation": "Все довольны.",
+						"focus": "est",
+						"distractors": [
+							"sont",
+							"êtes",
+							"sommes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"quelque chose",
+					"quelqu'un",
+					"chaque",
+					"chacun",
+					"tout"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Притяжательные местоимения: le mien, le tien...",
+			"lesson": {
+				"id": "a2-possessive-pronouns",
+				"level": "a2",
+				"title": "Притяжательные местоимения: le mien, la tienne, les leurs",
+				"summary": "Притяжательное местоимение заменяет притяжательное слово вместе с существительным: ta voiture превращается в la tienne («твоя»). Артикль и местоимение согласуются с предметом, а не с владельцем: Paul cherche sa veste, c'est la sienne. В le nôtre и le vôtre есть циркумфлекс.",
+				"pattern": [
+					"le mien, la mienne, les miens, les miennes · le tien... · le sien...",
+					"le nôtre, la nôtre, les nôtres · le vôtre... · le leur, la leur, les leurs",
+					"согласуется с предметом: ta voiture → la tienne · au mien, du tien, des leurs"
+				],
+				"body": [
+					"Притяжательные местоимения заменяют притяжательное слово вместе с существительным, чтобы его не повторять: Ce n'est pas mon vélo, c'est le tien («это твой»). Каждое состоит из артикля и притяжательной формы: le mien, la mienne, les miens, les miennes («мой»); le tien, la tienne, les tiens, les tiennes («твой», для tu); le sien, la sienne, les siens, les siennes («его, её»). Для нескольких владельцев: le nôtre, la nôtre, les nôtres («наш»); le vôtre, la vôtre, les vôtres («ваш», для vous); le leur, la leur, les leurs («их»). В русском «мой» служит и при существительном, и без него («мой велосипед», «это мой»); во французском это разные формы: mon vélo, но le mien.",
+					"Как и mon, ma, mes, местоимение согласуется с предметом, а не с владельцем. В Paul cherche sa veste. C'est la sienne ? стоит la sienne, потому что veste женского рода, хотя Paul — мужчина; в Marie a perdu son sac, et Paul a perdu le sien для обоих стоит le sien. Значит, и le sien, и la sienne могут значить «его» или «её», и только контекст подсказывает, что именно. В le nôtre и le vôtre есть циркумфлекс и закрытое o, /lə notʁ/, а в притяжательных прилагательных notre и votre его нет, и o там открытое, /nɔtʁ/.",
+					"Артикль сливается с à и de как обычно: au mien, aux tiens, du sien, des leurs. Je pense à mes vacances, et toi, tu penses aux tiennes; Ils ont parlé des leurs. Чтобы просто сказать, кому что принадлежит, французы часто предпочитают être à + ударное местоимение: Ce stylo est à moi («Эта ручка моя»); C'est à qui ? C'est à elle. Le mien употребляют, когда выбирают одну вещь из нескольких или сравнивают: Ton jardin est plus grand que le mien.",
+					"Русские «его» и «её» выбираются по владельцу, и эту привычку легко перенести: le sien для куртки Поля (la veste) или la sienne для сумки Мари (le sac) — ошибки. Пусть решает существительное. Не забывайте артикль (c'est mien в современном французском неправильно) и циркумфлекс в nôtre и vôtre."
+				],
+				"examples": [
+					{
+						"id": "a2-possessive-pronouns-1",
+						"text": "Ce n'est pas ma clé, c'est la tienne.",
+						"translation": "Это не мой ключ, это твой.",
+						"focus": "la tienne",
+						"distractors": [
+							"le tien",
+							"la tien",
+							"les tiennes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-2",
+						"text": "Mon vélo est rouge, et le tien ?",
+						"translation": "Мой велосипед красный, а твой?",
+						"focus": "le tien",
+						"distractors": [
+							"la tienne",
+							"le tienne",
+							"ton"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-3",
+						"text": "Marie a oublié son parapluie, alors je lui prête le mien.",
+						"translation": "Мари забыла зонтик, поэтому я одалживаю ей свой.",
+						"focus": "le mien",
+						"distractors": [
+							"la mienne",
+							"mon",
+							"les miens"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-4",
+						"text": "Paul cherche sa veste. C'est la sienne ?",
+						"translation": "Поль ищет свою куртку. Это его?",
+						"focus": "la sienne",
+						"distractors": [
+							"le sien",
+							"la sien",
+							"sa"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-5",
+						"text": "Nos enfants jouent avec les vôtres.",
+						"translation": "Наши дети играют с вашими.",
+						"focus": "les vôtres",
+						"distractors": [
+							"les votres",
+							"vos",
+							"les vôtre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-6",
+						"text": "Leur maison est plus grande que la nôtre.",
+						"translation": "Их дом больше нашего.",
+						"focus": "la nôtre",
+						"distractors": [
+							"la notre",
+							"notre",
+							"le nôtre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-7",
+						"text": "J'ai parlé de mes vacances, ils ont parlé des leurs.",
+						"translation": "Я рассказал о своём отпуске, а они — о своём.",
+						"focus": "des leurs",
+						"distractors": [
+							"de les leurs",
+							"de leurs",
+							"des leur"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-8",
+						"text": "Ce stylo est à moi, pas à toi.",
+						"translation": "Эта ручка моя, а не твоя.",
+						"focus": "à moi",
+						"distractors": [
+							"à me",
+							"à mien",
+							"de moi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"mien",
+					"tien",
+					"sien",
+					"nôtre",
+					"vôtre",
+					"leur"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Celui, celle, ceux, celles",
+			"lesson": {
+				"id": "a2-demonstrative-pronouns",
+				"level": "a2",
+				"title": "Указательные местоимения: celui, celle, ceux, celles (-ci, -là)",
+				"summary": "Celui, celle, ceux, celles значат «тот (который)», «те» и заменяют уже названное существительное. Одни они не стоят: после них идёт -ci или -là (celle-ci, «вот эта»), de (celui de Marc, «Марка») или qui, que (ceux qui veulent). Ça обозначает то, что не названо.",
+				"pattern": [
+					"celui (м. р.), celle (ж. р.), ceux (м. р. мн. ч.), celles (ж. р. мн. ч.)",
+					"+ -ci / -là: celui-ci, celle-là · + de: celui de Marc · + qui / que: celle que je préfère",
+					"ça, cela — для мысли или неназванной вещи: Ça coûte combien ?"
+				],
+				"body": [
+					"Celui и его формы заменяют уже известное существительное, чтобы его не повторять, и согласуются с ним: celui для мужского рода единственного числа, celle для женского рода единственного числа, ceux для мужского рода множественного числа, celles для женского рода множественного числа. Ceux произносится /sø/. В отличие от русских «этот» и «тот», которые могут стоять одни («возьми тот»), эти местоимения никогда не стоят самостоятельно: после них всегда что-то нужно — -ci или -là, de или относительное местоимение.",
+					"С -ci и -là они значат «этот» и «тот»: Quelle veste préfères-tu ? Celle-ci ou celle-là ? Строго говоря, -ci указывает на более близкое, а -là на более далёкое, но в обычной речи -là употребляют в обоих случаях, а -ci появляется в основном при противопоставлении двух предметов. С de они говорят, чей это предмет, там, где в русском стоит родительный падеж: Ce n'est pas mon livre, c'est celui de Marc («это книга Марка»). Так же уточняют, какой именно: Je préfère le train de huit heures à celui de dix heures.",
+					"Перед qui, que, où и dont они значат «тот, кто», «тот, который», «те, кто», как русское «тот, который»: Ceux qui veulent venir peuvent s'inscrire; C'est celle que j'écoute tout le temps; Parmi les chambres, celle qui donne sur la mer est la plus chère. Для вещи или мысли без существительного французский использует ça в речи и cela на письме, примерно как русское «это»: Ça ne me plaît pas; Cela dépend. Ceci («вот это») встречается редко, в основном на письме. Ça никогда не заменяет человека или уже названное существительное в значении «тот, который».",
+					"По-русски можно сказать «это не моя книга, а Марка», опустив существительное; по-французски нужно celui de Marc, а не c'est le de Marc. По той же причине не оставляйте celui одно, как в je préfère celui: нужно -ci или -là. Не ставьте ça вместо уже названного существительного, когда имеете в виду «вот этот»: Tu veux quelle pomme ? Celle-ci (а не ça). Местоимение берёт род того существительного, которое заменяет."
+				],
+				"examples": [
+					{
+						"id": "a2-demonstrative-pronouns-1",
+						"text": "Quelle veste préfères-tu ? Celle-ci ou celle-là ?",
+						"translation": "Какая куртка тебе больше нравится? Эта или та?",
+						"focus": "celle-là",
+						"distractors": [
+							"celui-là",
+							"celles-là",
+							"cela"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-2",
+						"text": "Ce n'est pas mon livre, c'est celui de Marc.",
+						"translation": "Это не моя книга, это книга Марка.",
+						"focus": "celui",
+						"distractors": [
+							"celle",
+							"ce",
+							"ceux"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-3",
+						"text": "Ces gâteaux sont bons, mais je préfère ceux de ma grand-mère.",
+						"translation": "Эти пирожные вкусные, но мне больше нравятся пирожные моей бабушки.",
+						"focus": "ceux",
+						"distractors": [
+							"celles",
+							"ceux-ci",
+							"cela"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-4",
+						"text": "Parmi les chambres, celle qui donne sur la mer est la plus chère.",
+						"translation": "Из всех номеров самый дорогой тот, окна которого выходят на море.",
+						"focus": "celle",
+						"distractors": [
+							"celui",
+							"celles",
+							"ce"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-5",
+						"text": "Tu connais cette chanson ? C'est celle que j'écoute tout le temps.",
+						"translation": "Ты знаешь эту песню? Это та, которую я всё время слушаю.",
+						"focus": "celle",
+						"distractors": [
+							"celui",
+							"celles",
+							"cette"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-6",
+						"text": "Ceux qui veulent venir peuvent s'inscrire ici.",
+						"translation": "Те, кто хочет прийти, могут записаться здесь.",
+						"focus": "Ceux",
+						"distractors": [
+							"Celui",
+							"Ces",
+							"Ce"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-7",
+						"text": "Ça ne me plaît pas du tout.",
+						"translation": "Мне это совсем не нравится.",
+						"focus": "Ça",
+						"distractors": [
+							"Celui",
+							"Ce",
+							"Celle"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-demonstrative-pronouns-8",
+						"text": "Mes clés ? Ce sont celles-ci, sur la table.",
+						"translation": "Мои ключи? Вот они, на столе.",
+						"focus": "celles-ci",
+						"distractors": [
+							"ceux-ci",
+							"celle-ci",
+							"ces-ci"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"celui",
+					"ça",
+					"cela"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Conditionnel: вежливость и пожелания",
+			"lesson": {
+				"id": "a2-conditionnel-politeness",
+				"level": "a2",
+				"title": "Conditionnel présent для вежливости и пожеланий: je voudrais, tu pourrais",
+				"summary": "Conditionnel смягчает просьбы и выражает желания и советы: Je voudrais un café; Pourriez-vous m'aider ? J'aimerais voyager; Tu devrais te reposer. Он образуется от основы futur simple с окончаниями imparfait: -ais, -ais, -ait, -ions, -iez, -aient.",
+				"pattern": [
+					"основа futur simple + окончания imparfait: -ais, -ais, -ait, -ions, -iez, -aient",
+					"je voudrais, j'aimerais, tu pourrais, vous pourriez, tu devrais, il faudrait",
+					"Je voudrais un café. Pourriez-vous m'aider ? Tu devrais te reposer."
+				],
+				"body": [
+					"Conditionnel présent соединяет две вещи, которые вы уже знаете: основу futur simple и окончания imparfait. От parler получается je parlerais, tu parlerais, il parlerait, nous parlerions, vous parleriez, ils parleraient; от finir — je finirais, от prendre — je prendrais. Каждый глагол, неправильный в будущем времени, точно так же неправилен и здесь: vouloir даёт je voudrais, pouvoir — je pourrais, devoir — je devrais, avoir — j'aurais, être — je serais, faire — je ferais, aller — j'irais, venir — je viendrais, falloir — il faudrait.",
+					"На этом уровне чаще всего он нужен для вежливости. Je voudrais — обычный способ попросить что-то в магазине или кафе, тогда как je veux звучит резко, примерно как русское «я хочу» вместо «я бы хотел»: Je voudrais deux croissants, s'il vous plaît. Pourriez-vous... ? и Tu pourrais... ? смягчают просьбу, как русское «не могли бы вы...?»: Pourriez-vous parler plus lentement ? Vous auriez... ? спрашивает, есть ли что-то в наличии: Vous auriez une table pour quatre ?",
+					"Conditionnel выражает также желания и советы. J'aimerais и je voudrais говорят о том, чего вам хотелось бы: J'aimerais visiter le Japon un jour; Ça me ferait plaisir. Tu devrais и vous devriez дают совет («тебе стоило бы», «вам следовало бы»): Tu devrais te reposer. Il faudrait значит «надо бы, следовало бы». On pourrait — мягкое предложение («можно было бы»): On pourrait aller au cinéma. Предложения с si («если бы я был богат, я бы...») будут на следующем уровне.",
+					"Je voudrais /vudʁɛ/ и будущее время je voudrai /vudʁe/ различают те, кто следит за произношением, но многие во Франции произносят их одинаково; на письме conditionnel для je оканчивается на -s: je voudrais, j'aimerais. Русское сослагательное наклонение строится из формы прошедшего времени и отдельной частицы «бы» («я хотел бы»), а во французском никакого отдельного слова нет: всё значение несёт окончание. Не ищите французского «бы» и не берите прошедшее время: «я хотел бы» — это просто je voudrais. Русские «я бы хотел», «не могли бы вы», «тебе бы стоило» соответствуют conditionnel глаголов vouloir, pouvoir и devoir."
+				],
+				"examples": [
+					{
+						"id": "a2-conditionnel-politeness-1",
+						"text": "Je voudrais deux croissants, s'il vous plaît.",
+						"translation": "Я бы хотел два круассана, пожалуйста.",
+						"focus": "voudrais",
+						"distractors": [
+							"vouldrais",
+							"vouderais",
+							"voudrai"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-2",
+						"text": "Pourriez-vous parler plus lentement ?",
+						"translation": "Не могли бы вы говорить помедленнее?",
+						"focus": "Pourriez",
+						"distractors": [
+							"Pouvriez",
+							"Pourraient",
+							"Pourrais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-3",
+						"text": "J'aimerais visiter le Japon un jour.",
+						"translation": "Я бы хотел когда-нибудь побывать в Японии.",
+						"focus": "aimerais",
+						"distractors": [
+							"aimrais",
+							"aimerait",
+							"aimeriez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-4",
+						"text": "Tu devrais te reposer un peu.",
+						"translation": "Тебе стоило бы немного отдохнуть.",
+						"focus": "devrais",
+						"distractors": [
+							"devrait",
+							"doivrais",
+							"deverais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-5",
+						"text": "Vous auriez une table pour quatre ?",
+						"translation": "У вас не найдётся столика на четверых?",
+						"focus": "auriez",
+						"distractors": [
+							"avriez",
+							"auraient",
+							"aurait"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-6",
+						"text": "On pourrait aller au cinéma ce soir.",
+						"translation": "Можно было бы сходить сегодня вечером в кино.",
+						"focus": "pourrait",
+						"distractors": [
+							"pourraient",
+							"pouvrait",
+							"pourrions"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-7",
+						"text": "Ça me ferait très plaisir de te revoir.",
+						"translation": "Я был бы очень рад снова тебя увидеть.",
+						"focus": "ferait",
+						"distractors": [
+							"faisrait",
+							"faierait",
+							"ferais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditionnel-politeness-8",
+						"text": "Il faudrait réserver avant vendredi.",
+						"translation": "Надо бы забронировать до пятницы.",
+						"focus": "faudrait",
+						"distractors": [
+							"faudrais",
+							"falloirait",
+							"faudraient"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"vouloir",
+					"pouvoir",
+					"aimer",
+					"devoir",
+					"falloir"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Il faut, devoir, avoir besoin de",
+			"lesson": {
+				"id": "a2-il-faut",
+				"level": "a2",
+				"title": "Необходимость и долженствование: il faut, devoir, avoir besoin de",
+				"summary": "Il faut + инфинитив выражает общую необходимость (Il faut réserver — «надо забронировать»); devoir говорит, что должен конкретный человек (Je dois partir); avoir besoin de — что вам нужно (J'ai besoin d'aide). Il ne faut pas значит «нельзя»; «не обязательно» — ne pas être obligé de.",
+				"pattern": [
+					"il faut + инфинитив: Il faut réserver. · il faut + существительное: Il faut quatre œufs.",
+					"devoir + инфинитив: je dois, tu dois, il doit, nous devons, vous devez, ils doivent",
+					"avoir besoin de: J'ai besoin d'aide. · il ne faut pas = нельзя · pas obligé de = не обязательно"
+				],
+				"body": [
+					"Falloir существует только с безличным il: il faut, il fallait, il a fallu, il faudra, il faudrait. Il faut + инфинитив говорит о том, что нужно вообще, не называя, кто должен это сделать, как русское безличное «надо, нужно»: Il faut réserver pour ce restaurant; Il faut parler plus fort. С существительным il faut значит «нужно, требуется»: Il faut quatre œufs pour cette recette; Il faut trois heures pour aller à Marseille. Чтобы назвать человека в полном предложении, французский использует il faut que с subjonctif; о нём пойдёт речь на следующем уровне.",
+					"Devoir — личный и неправильный глагол: je dois, tu dois, il doit, nous devons, vous devez, ils doivent; passé composé j'ai dû. С инфинитивом он значит «должен, приходится»: Je dois partir, mon train est à huit heures. Он выражает и уверенное предположение, как русское «должно быть, наверное»: Elle doit être fatiguée («Она, наверное, устала»). С существительным devoir значит «быть должным»: Je te dois dix euros («Я тебе должен десять евро»). Как видите, devoir во многом совпадает с русским «должен».",
+					"Avoir besoin de говорит, что вам нужно, перед существительным или инфинитивом: J'ai besoin d'un nouveau téléphone; Nous avons besoin de dormir. Перед существительным в общем значении артикля после de нет: J'ai besoin d'aide, d'argent, de temps. Осторожно с отрицанием: il ne faut pas и tu ne dois pas значат «нельзя, запрещено» (Il ne faut pas toucher les tableaux). «Не обязательно, не нужно» передаётся словами tu n'es pas obligé de, ce n'est pas la peine de или pas besoin de: Tu n'es pas obligé de venir.",
+					"Русское «не надо» бывает и запретом, и отсутствием необходимости, и в этом главная ловушка: il ne faut pas и tu ne dois pas — только «нельзя», а «тебе не обязательно приходить» — Tu n'es pas obligé de venir. В русском «мне надо» человек стоит в дательном падеже, но il faut никогда не меняет подлежащего: je faut и nous faut не существуют; говорите je dois или il faut que je (позже). Не переводите «нуждаться, требоваться» глаголом nécessiter: он книжный и редко подходит; берите avoir besoin de или il faut. В разговорной речи il faut очень частотно там, где по-русски говорят «надо» или «нужно»."
+				],
+				"examples": [
+					{
+						"id": "a2-il-faut-1",
+						"text": "Il faut réserver pour ce restaurant.",
+						"translation": "В этом ресторане нужно бронировать столик.",
+						"focus": "faut",
+						"distractors": [
+							"faux",
+							"fallu",
+							"faudre"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-2",
+						"text": "Je dois partir, mon train est à huit heures.",
+						"translation": "Мне надо идти, у меня поезд в восемь.",
+						"focus": "dois",
+						"distractors": [
+							"doit",
+							"devoir",
+							"faut"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-3",
+						"text": "Nous devons finir ce projet avant lundi.",
+						"translation": "Мы должны закончить этот проект до понедельника.",
+						"focus": "devons",
+						"distractors": [
+							"doivons",
+							"devez",
+							"doivent"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-4",
+						"text": "Il ne faut pas toucher les tableaux.",
+						"translation": "Картины трогать нельзя.",
+						"focus": "faut",
+						"distractors": [
+							"faux",
+							"faudre",
+							"fallu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-5",
+						"text": "Tu n'es pas obligé de venir si tu es fatigué.",
+						"translation": "Тебе не обязательно приходить, если ты устал.",
+						"focus": "obligé",
+						"distractors": [
+							"besoin",
+							"devoir",
+							"faut"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-6",
+						"text": "J'ai besoin d'un nouveau téléphone.",
+						"translation": "Мне нужен новый телефон.",
+						"focus": "besoin",
+						"distractors": [
+							"besoins",
+							"bésoin",
+							"nécessaire"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-7",
+						"text": "Pour cette recette, il faut quatre œufs.",
+						"translation": "Для этого рецепта нужно четыре яйца.",
+						"focus": "il faut",
+						"distractors": [
+							"il faut des",
+							"il besoin",
+							"il est"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-il-faut-8",
+						"text": "Elle doit être fatiguée après ce voyage.",
+						"translation": "Она, наверное, устала после этой поездки.",
+						"focus": "doit",
+						"distractors": [
+							"faut",
+							"dois",
+							"devoit"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"falloir",
+					"devoir",
+					"besoin",
+					"obligé"
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Il est + прилагательное + de; c'est или il est",
+			"lesson": {
+				"id": "a2-cest-il-est",
+				"level": "a2",
+				"title": "Безличные обороты и выбор между c'est и il est",
+				"summary": "«Важно (что-то сделать)» по-французски — il est (в речи c'est) + прилагательное + de + инфинитив: Il est important de boire. C'est + одно прилагательное говорит об уже сказанном; перед существительным с артиклем — c'est (c'est un médecin), без артикля — il est (il est médecin).",
+				"pattern": [
+					"il est + прилагательное + de + инфинитив: Il est important de dormir. (в речи: c'est important de...)",
+					"c'est + одно прилагательное: C'est difficile. · сущ. + être + прил. + à: Ce texte est facile à lire.",
+					"c'est + артикль + сущ.: C'est un médecin. · il / elle est + сущ. без артикля: Il est médecin."
+				],
+				"body": [
+					"Чтобы сказать, что что-то важно, трудно или возможно сделать, французский использует il est + прилагательное + de + инфинитив: Il est important de boire beaucoup d'eau; Il est difficile de trouver un appartement. Il здесь безличное: в русском на его месте ничего нет («важно пить», «трудно найти»), а во французском подлежащее обязательно, и опустить его нельзя. В обычной речи il est заменяют на c'est, с тем же de: C'est difficile de trouver un appartement à Paris. Когда прилагательное стоит одно и относится к уже сказанному, употребляйте c'est: Trouver un appartement ? C'est difficile. Прилагательное после c'est всегда мужского рода единственного числа, к чему бы оно ни относилось, примерно как русское «красиво!»: La mer ? C'est beau !",
+					"Когда то, что легко или трудно, само является подлежащим, инфинитив присоединяется через à: Ce texte est facile à comprendre; C'est facile à faire (речь об уже упомянутой вещи). Сравните Il est facile de comprendre ce texte (de, дополнение стоит после инфинитива) и Ce texte est facile à comprendre (à, дополнение стало подлежащим). Обычные прилагательные здесь: facile, difficile, important, possible, impossible, nécessaire, agréable, intéressant.",
+					"Для людей и предметов выбор зависит от того, что следует дальше. Il est и elle est сочетаются с прилагательным или с существительным без артикля, обозначающим профессию, национальность или религию: Il est médecin; Elle est italienne. Это похоже на русское «он врач», где тоже ничего лишнего нет. C'est (во множественном числе ce sont) сочетается с существительным с любым определителем, с именем или с ударным местоимением, примерно как русское «это»: C'est un très bon médecin; C'est mon voisin; C'est Paul; C'est moi. Как только у существительного появляется артикль или прилагательное, переходите на c'est: Il est médecin, но C'est un médecin и C'est un bon médecin.",
+					"Русскоговорящие часто опускают безличное подлежащее, по образцу «важно пить»: important de boire без il est или c'est — ошибка. Не говорите и il est un médecin: с артиклем нужно c'est, а после il est артикля нет. И не говорите c'est difficile à trouver un appartement: когда дополнение инфинитива стоит после него, нужен предлог de."
+				],
+				"examples": [
+					{
+						"id": "a2-cest-il-est-1",
+						"text": "Il est important de boire beaucoup d'eau.",
+						"translation": "Важно пить много воды.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour",
+							"que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-2",
+						"text": "Il est médecin dans un hôpital de Lyon.",
+						"translation": "Он врач в больнице в Лионе.",
+						"focus": "Il est",
+						"distractors": [
+							"Il est un",
+							"C'est",
+							"Il c'est"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-3",
+						"text": "C'est un très bon médecin.",
+						"translation": "Он очень хороший врач.",
+						"focus": "C'est",
+						"distractors": [
+							"Il est",
+							"Elle est",
+							"Ce est"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-4",
+						"text": "Ce texte est facile à comprendre.",
+						"translation": "Этот текст легко понять.",
+						"focus": "à",
+						"distractors": [
+							"de",
+							"pour",
+							"en"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-5",
+						"text": "Tu as vu la mer ce matin ? C'est beau !",
+						"translation": "Ты видел море сегодня утром? Красиво!",
+						"focus": "beau",
+						"distractors": [
+							"belle",
+							"bel",
+							"beaux"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-6",
+						"text": "C'est difficile de trouver un appartement à Paris.",
+						"translation": "В Париже трудно найти квартиру.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour",
+							"que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-7",
+						"text": "Elle est italienne, elle vient de Turin.",
+						"translation": "Она итальянка, она из Турина.",
+						"focus": "Elle est",
+						"distractors": [
+							"C'est",
+							"Elle est une",
+							"Elle c'est"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-cest-il-est-8",
+						"text": "Qui est-ce ? C'est mon voisin.",
+						"translation": "Кто это? Это мой сосед.",
+						"focus": "C'est",
+						"distractors": [
+							"Il est",
+							"Ce sont",
+							"Ce est"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"être",
+					"ce",
+					"important",
+					"difficile",
+					"facile"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Глаголы + à или de + инфинитив",
+			"lesson": {
+				"id": "a2-verbs-preposition",
+				"level": "a2",
+				"title": "Глаголы с à или de перед инфинитивом: commencer à, essayer de",
+				"summary": "Когда за одним глаголом следует другой, второй стоит в инфинитиве. Одни глаголы присоединяют его напрямую (je veux partir), другие через à (j'apprends à nager), третьи через de (j'essaie de dormir). Предлог зависит от первого глагола: учите его вместе с глаголом.",
+				"pattern": [
+					"глагол + инфинитив: aimer, vouloir, pouvoir, devoir, aller, préférer, savoir, espérer",
+					"+ à: commencer à, apprendre à, continuer à, réussir à, aider quelqu'un à, hésiter à",
+					"+ de: essayer de, décider de, finir de, oublier de, arrêter de, accepter de, refuser de"
+				],
+				"body": [
+					"Во французском, как и в русском, глагол, который следует за другим глаголом, стоит в инфинитиве, но связь между ними зависит от первого глагола. Первая группа присоединяет инфинитив напрямую: aimer, adorer, préférer, vouloir, pouvoir, devoir, savoir, aller, venir, espérer, détester. Elle préfère rester à la maison; Nous espérons venir. Вторая группа добавляет à: commencer à, apprendre à, continuer à, réussir à, hésiter à, penser à, s'habituer à. Les enfants apprennent à nager. Третья, самая большая, добавляет de: essayer de, décider de, finir de, oublier de, arrêter de, accepter de, refuser de, choisir de, avoir envie de.",
+					"De превращается в d' перед гласной или немым h (Il a décidé d'acheter, Elle a refusé d'habiter là), а à никогда не сокращается. Местоимения-дополнения стоят между предлогом и инфинитивом: J'ai oublié de le faire; Il commence à la comprendre. При отрицании инфинитива ne pas стоят вместе перед ним: J'ai décidé de ne pas partir. Некоторые глаголы допускают оба варианта: continuer à и continuer de одинаково употребительны, а commencer de — редкий и книжный вариант рядом с обычным commencer à.",
+					"Многие глаголы со значением «сказать, попросить, посоветовать кому-то что-то сделать» присоединяют человека через à, а инфинитив через de: demander à quelqu'un de faire, dire à quelqu'un de faire, conseiller à quelqu'un de faire, permettre à quelqu'un de faire. J'ai demandé à Léa de m'aider; Le médecin m'a conseillé d'arrêter de fumer. Часто это совпадает с русским дательным падежом («сказать кому», «посоветовать кому», «разрешить кому»), но не всегда: «попросить кого» — тоже demander à quelqu'un. С aider наоборот: aider quelqu'un à faire, человек — прямое дополнение, хотя по-русски «помогать кому»: J'aide ma mère à préparer le repas, а не à ma mère.",
+					"Правила, которое подсказывало бы предлог, нет, поэтому учите каждый глагол вместе с ним, как его даёт словарь: essayer de, commencer à. Русский язык здесь не помогает: в нём инфинитив присоединяется без всякого предлога («пытаюсь спать», «начинаю понимать», «бросил курить»), а во французском предлог часто нужен: Il a arrêté de fumer; J'ai fini de manger. И наоборот, после vouloir предлога нет: «хочу уехать» — je veux partir, а je veux de partir — ошибка."
+				],
+				"examples": [
+					{
+						"id": "a2-verbs-preposition-1",
+						"text": "J'essaie de dormir un peu.",
+						"translation": "Я пытаюсь немного поспать.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour",
+							"en"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-2",
+						"text": "Les enfants apprennent à nager cet été.",
+						"translation": "Этим летом дети учатся плавать.",
+						"focus": "à",
+						"distractors": [
+							"de",
+							"pour",
+							"en"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-3",
+						"text": "Nous avons décidé de vendre la voiture.",
+						"translation": "Мы решили продать машину.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour",
+							"par"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-4",
+						"text": "Il a commencé à pleuvoir vers midi.",
+						"translation": "Около полудня начался дождь.",
+						"focus": "à",
+						"distractors": [
+							"pour",
+							"en",
+							"dans"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-5",
+						"text": "N'oublie pas de fermer la porte à clé.",
+						"translation": "Не забудь запереть дверь на ключ.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour",
+							"en"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-6",
+						"text": "Ce soir, elle préfère rester à la maison.",
+						"translation": "Сегодня вечером она предпочитает остаться дома.",
+						"focus": "rester",
+						"distractors": [
+							"de rester",
+							"à rester",
+							"pour rester"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-7",
+						"text": "Mon père a arrêté de fumer il y a un an.",
+						"translation": "Мой отец бросил курить год назад.",
+						"focus": "de",
+						"distractors": [
+							"à",
+							"pour",
+							"en"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-verbs-preposition-8",
+						"text": "J'aide ma mère à préparer le repas.",
+						"translation": "Я помогаю маме готовить еду.",
+						"focus": "à",
+						"distractors": [
+							"de",
+							"en",
+							"par"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"essayer",
+					"apprendre",
+					"décider",
+					"commencer",
+					"oublier",
+					"arrêter",
+					"aider",
+					"conseiller"
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Предлоги времени и места",
+			"lesson": {
+				"id": "a2-prepositions-more",
+				"level": "a2",
+				"title": "Предлоги времени и места: avant, après, en, sur, sous, devant",
+				"summary": "Avant и après указывают на время (avant le dîner, après le travail); перед инфинитивом говорят avant de partir и après avoir mangé. En стоит с месяцами, годами и большинством времён года. Sur, sous, devant, derrière, entre и à côté de указывают место.",
+				"pattern": [
+					"время: avant (le dîner), après (le travail), pendant (les vacances), en (mai, 2025, été)",
+					"место: sur, sous, devant, derrière, dans, entre, à côté de, en face de, près de",
+					"avant de + инфинитив: avant de partir · après + avoir / être + причастие: après avoir mangé"
+				],
+				"body": [
+					"Avant («до, перед») и après («после») сочетаются с существительным или указанием времени: avant midi, avant le dîner, après le travail, après les vacances. Перед инфинитивом avant требует de: Lave-toi les mains avant de manger. После après ставится инфинитив прошедшего времени, то есть avoir или être и причастие: Après avoir mangé, nous sommes allés nous promener; Après être arrivée, elle a appelé sa mère. По смыслу это близко к русскому деепричастию («поев», «приехав»), и, как с деепричастием, у обеих частей должно быть одно подлежащее. Pendant («во время») сочетается с существительным: pendant les vacances, pendant le film.",
+					"En стоит с месяцами, годами и тремя временами года: en mai, en 2025, en été, en automne, en hiver. Исключение — весна: au printemps. С месяцем можно сказать и au mois de mai. Дни недели, в отличие от русского «в понедельник», употребляются без предлога: Je viens lundi («в этот понедельник»); le lundi значит «по понедельникам». En semaine значит «в будни», а le week-end — «в выходные».",
+					"В пространстве sur значит «на», sous — «под»: Le livre est sur la table; Le chat dort sous la table. Devant — «перед», derrière — «за, позади»: devant la maison, derrière l'église. Entre — «между»: entre la banque et la poste. Несколько предлогов строятся с de, которое, как обычно, сливается с артиклем: à côté de («рядом с»), en face de («напротив»), près de («около, недалеко от»), loin de («далеко от»): La pharmacie est à côté de la boulangerie; Il habite près du parc. Dans значит «в, внутри»: dans la boîte, dans la cuisine.",
+					"Некоторые случаи совпадают с русским, другие нет. Sur la photo — как русское «на фото», dans le train — как «в поезде», но «на улице» — это dans la rue. «На машине» — en voiture, а «на велосипеде» и «пешком» — à vélo и à pied. Русское «перед» служит и для места, и для времени («перед домом», «перед обедом»), а во французском оно делится надвое: devant только для места, avant для времени. «До полудня» — avant midi, никогда не devant midi. И не говорите avant manger или après manger: нужно avant de manger и après avoir mangé."
+				],
+				"examples": [
+					{
+						"id": "a2-prepositions-more-1",
+						"text": "Lave-toi les mains avant de manger.",
+						"translation": "Вымой руки перед едой.",
+						"focus": "avant de",
+						"distractors": [
+							"avant",
+							"avant que",
+							"après de"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-2",
+						"text": "Après avoir mangé, nous sommes allés nous promener.",
+						"translation": "Поев, мы пошли погулять.",
+						"focus": "avoir",
+						"distractors": [
+							"être",
+							"avons",
+							"a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-3",
+						"text": "Mes grands-parents partent en vacances en septembre.",
+						"translation": "Мои бабушка и дедушка едут в отпуск в сентябре.",
+						"focus": "en septembre",
+						"distractors": [
+							"au septembre",
+							"dans septembre",
+							"à septembre"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-4",
+						"text": "Au printemps, le jardin est plein de fleurs.",
+						"translation": "Весной сад полон цветов.",
+						"focus": "Au",
+						"distractors": [
+							"En",
+							"Dans",
+							"À le"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-5",
+						"text": "Le chat dort sous la table.",
+						"translation": "Кот спит под столом.",
+						"focus": "sous",
+						"distractors": [
+							"sou",
+							"dessous",
+							"en dessous"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-6",
+						"text": "Il y a une voiture garée devant la maison.",
+						"translation": "Перед домом припаркована машина.",
+						"focus": "devant",
+						"distractors": [
+							"dedans",
+							"devant de",
+							"au devant"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-7",
+						"text": "Tu es très beau sur cette photo.",
+						"translation": "Ты очень красивый на этой фотографии.",
+						"focus": "sur",
+						"distractors": [
+							"par",
+							"en",
+							"à"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-prepositions-more-8",
+						"text": "La pharmacie est à côté de la boulangerie.",
+						"translation": "Аптека находится рядом с булочной.",
+						"focus": "à côté de",
+						"distractors": [
+							"à côté",
+							"à côté du",
+							"au côté de"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avant",
+					"après",
+					"pendant",
+					"sur",
+					"sous",
+					"devant",
+					"derrière",
+					"entre",
+					"côté"
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Согласование причастия с avoir",
+			"lesson": {
+				"id": "a2-participle-agreement",
+				"level": "a2",
+				"title": "Согласование причастия прошедшего времени с avoir: les fleurs que j'ai achetées",
+				"summary": "С avoir причастие прошедшего времени не согласуется с подлежащим. Оно согласуется с прямым дополнением, если это дополнение стоит перед глаголом: в виде местоимения (Ces fleurs, je les ai achetées) или через que (la robe que j'ai mise).",
+				"pattern": [
+					"avoir + причастие, дополнение после: согласования нет: Elle a acheté des fleurs.",
+					"прямое дополнение-местоимение впереди: Ces fleurs ? Je les ai achetées. · Ta lettre ? Je l'ai lue.",
+					"que + avoir: la robe que j'ai mise · Quelles villes as-tu visitées ? · не с lui, leur, en"
+				],
+				"body": [
+					"Вы уже знаете, что с être причастие согласуется с подлежащим (elle est partie). С avoir оно никогда не согласуется с подлежащим: Elle a mangé; Elles ont acheté des chaussures. Есть только один случай, когда оно согласуется: если прямое дополнение глагола стоит перед ним. Тогда причастие, как прилагательное, получает -e при дополнении женского рода, -s при дополнении мужского рода во множественном числе и -es при дополнении женского рода во множественном числе.",
+					"Прямое дополнение оказывается впереди в трёх частых случаях. Во-первых, когда это местоимение le, la, l', les, me, te, nous или vous: Ces fleurs, je les ai achetées au marché; Ta lettre ? Je l'ai lue hier soir; Paul nous a invités à dîner. Во-вторых, в относительном придаточном с que, где причастие согласуется с существительным, которое заменяет que: La robe que j'ai mise hier; Les photos que tu as prises. В-третьих, в вопросе с quel + существительное: Quelles villes as-tu visitées ?",
+					"Учитываются только прямые дополнения. С косвенными местоимениями lui и leur, а также с en согласования нет: Mes cousines ? Je leur ai téléphoné; Des pommes ? J'en ai mangé. Если дополнение стоит после глагола, ничего не согласуется: Elle a acheté des chaussures rouges. Чаще всего согласование видно только на письме, потому что achetée и acheté звучат одинаково. Его слышно у причастий, которые на письме оканчиваются на согласную букву: mis, mise /mi, miz/; pris, prise; fait, faite; écrit, écrite; ouvert, ouverte.",
+					"В обиходной речи многие французы не произносят согласование (la robe que j'ai mis), но в нормативной устной речи и во всём письменном французском его соблюдают. Главная опасность для русскоговорящих — русское прошедшее время, которое согласуется с подлежащим в роде («она купила»). Отсюда соблазн написать elle a achetée, а это ошибка: с avoir подлежащее никогда не влияет на причастие. Прежде чем добавить окончание, задайте себе два вопроса: есть ли прямое дополнение? Стоит ли оно перед глаголом? Только два ответа «да» дают согласование."
+				],
+				"examples": [
+					{
+						"id": "a2-participle-agreement-1",
+						"text": "Ces fleurs, je les ai achetées au marché.",
+						"translation": "Эти цветы я купил на рынке.",
+						"focus": "achetées",
+						"distractors": [
+							"acheté",
+							"achetés",
+							"achetée"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-2",
+						"text": "La robe que j'ai mise hier était trop chaude.",
+						"translation": "Платье, которое я надела вчера, было слишком тёплым.",
+						"focus": "mise",
+						"distractors": [
+							"mis",
+							"mises",
+							"mit"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-3",
+						"text": "Elle a acheté des chaussures rouges.",
+						"translation": "Она купила красные туфли.",
+						"focus": "acheté",
+						"distractors": [
+							"achetée",
+							"achetées",
+							"achetés"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-4",
+						"text": "Ta lettre ? Je l'ai lue hier soir.",
+						"translation": "Твоё письмо? Я прочитал его вчера вечером.",
+						"focus": "lue",
+						"distractors": [
+							"lu",
+							"lues",
+							"lus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-5",
+						"text": "Quelles villes as-tu visitées en Espagne ?",
+						"translation": "Какие города ты посетил в Испании?",
+						"focus": "visitées",
+						"distractors": [
+							"visité",
+							"visités",
+							"visitée"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-6",
+						"text": "Mes cousines ? Je leur ai téléphoné ce matin.",
+						"translation": "Мои двоюродные сёстры? Я звонил им сегодня утром.",
+						"focus": "téléphoné",
+						"distractors": [
+							"téléphonées",
+							"téléphonée",
+							"téléphonés"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-7",
+						"text": "Les photos que tu as prises sont superbes.",
+						"translation": "Фотографии, которые ты сделал, великолепны.",
+						"focus": "prises",
+						"distractors": [
+							"pris",
+							"prise",
+							"prit"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-participle-agreement-8",
+						"text": "Paul nous a invités à dîner samedi.",
+						"translation": "Поль пригласил нас на ужин в субботу.",
+						"focus": "invités",
+						"distractors": [
+							"invité",
+							"invitée",
+							"invitait"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"avoir",
+					"acheter",
+					"mettre",
+					"prendre",
+					"lire"
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "Si + настоящее время: реальное условие",
+			"lesson": {
+				"id": "a2-si-present",
+				"level": "a2",
+				"title": "Si + настоящее время: реальное условие (si tu veux, on y va)",
+				"summary": "При реальном или вероятном условии после si («если») стоит настоящее время, а в другой части — настоящее, будущее, aller + инфинитив или повелительное наклонение: S'il pleut, nous resterons à la maison. Будущее после si не ставят. Si даёт s' только перед il и ils.",
+				"pattern": [
+					"si + настоящее, настоящее: Si tu veux, on y va.",
+					"si + настоящее, будущее: S'il pleut demain, nous resterons à la maison.",
+					"si + настоящее, повелительное: Si tu as le temps, appelle-moi. · s'il, s'ils, но si elle, si on"
+				],
+				"body": [
+					"Предложение с si («если») описывает условие и его следствие. Когда условие реальное или вероятное, в части с si стоит настоящее время: Si tu veux, on va au cinéma; Si vous avez des questions, écrivez-moi. Следствие может стоять в настоящем времени (общее или немедленное следствие), в будущем или в форме aller + инфинитив (следствие в будущем) или в повелительном наклонении (указание): Si tu finis tes devoirs, tu pourras jouer; Si elle arrive en retard, elle va rater le début du film.",
+					"Единственное твёрдое правило: в таком предложении будущее время и conditionnel никогда не стоят сразу после si: S'il pleut demain, nous resterons à la maison, а не s'il pleuvra. Здесь русский подводит: мы говорим «если завтра будет дождь», с будущим временем, и эта привычка — самая частая ошибка русскоговорящих. После si в этом значении ставьте настоящее время, даже если речь идёт о будущем. Предложения о нереальных ситуациях (si j'étais riche, je voyagerais) строятся с imparfait и conditionnel и будут на следующем уровне.",
+					"Si сокращается до s' только перед il и ils: s'il, s'ils. Перед любой другой гласной оно остаётся полным: si elle, si on, si un ami, si Anne. Части предложения могут стоять в любом порядке. Когда часть с si идёт первой, их разделяет запятая: Si j'ai un problème, je t'appelle. Когда она идёт второй, запятой обычно нет: Je t'appelle si j'ai un problème.",
+					"Не путайте это si с si в косвенных вопросах, которое соответствует русскому «ли» и допускает любое время: Je ne sais pas s'il viendra («Я не знаю, придёт ли он»). Типичные ошибки: si + будущее время (si tu viendras), si ils вместо s'ils и s'elle вместо si elle. После si в значении «если» ставьте настоящее время и обычный порядок слов «подлежащее + глагол»: Si tu veux, on y va."
+				],
+				"examples": [
+					{
+						"id": "a2-si-present-1",
+						"text": "Si tu veux, on va au cinéma ce soir.",
+						"translation": "Если хочешь, пойдём сегодня вечером в кино.",
+						"focus": "veux",
+						"distractors": [
+							"voudras",
+							"voudrais",
+							"veut"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-2",
+						"text": "S'il pleut demain, nous resterons à la maison.",
+						"translation": "Если завтра будет дождь, мы останемся дома.",
+						"focus": "pleut",
+						"distractors": [
+							"pleuvra",
+							"pleuvrait",
+							"pleuvait"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-3",
+						"text": "Si vous avez des questions, écrivez-moi.",
+						"translation": "Если у вас есть вопросы, пишите мне.",
+						"focus": "écrivez",
+						"distractors": [
+							"écrivé",
+							"écrivons",
+							"écriviez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-4",
+						"text": "Si elle arrive en retard, elle va rater le début du film.",
+						"translation": "Если она опоздает, она пропустит начало фильма.",
+						"focus": "arrive",
+						"distractors": [
+							"arrivera",
+							"arriverait",
+							"arrivée"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-5",
+						"text": "S'ils ont faim, ils peuvent manger avant nous.",
+						"translation": "Если они голодны, они могут поесть раньше нас.",
+						"focus": "S'ils",
+						"distractors": [
+							"Si ils",
+							"Si'ls",
+							"Ce ils"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-6",
+						"text": "Si on part maintenant, on arrivera avant midi.",
+						"translation": "Если мы выедем сейчас, то приедем до полудня.",
+						"focus": "part",
+						"distractors": [
+							"partira",
+							"partait",
+							"partirait"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-7",
+						"text": "Je t'appelle si j'ai un problème.",
+						"translation": "Я тебе позвоню, если у меня будет проблема.",
+						"focus": "si",
+						"distractors": [
+							"que",
+							"comme si",
+							"s'il"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-si-present-8",
+						"text": "Si tu finis tes devoirs, tu pourras jouer.",
+						"translation": "Если сделаешь уроки, сможешь поиграть.",
+						"focus": "pourras",
+						"distractors": [
+							"pourriez",
+							"pouvras",
+							"pourra"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"si",
+					"vouloir",
+					"pleuvoir",
+					"pouvoir"
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "Ne... que: только",
+			"lesson": {
+				"id": "a2-ne-que",
+				"level": "a2",
+				"title": "Ne... que: как сказать «только»",
+				"summary": "Ne... que значит «только»: Je n'ai que dix euros. Это не настоящее отрицание: ne стоит перед глаголом, que — прямо перед словом, которое ограничивается, а артикли не меняются (Je ne bois que de l'eau). Ne... pas que значит «не только».",
+				"pattern": [
+					"ne + глагол + que + то, что ограничивается: Je n'ai que dix euros. (= seulement)",
+					"que стоит прямо перед ограничиваемым словом: Il ne travaille que le matin.",
+					"артикли не меняются: Je ne bois que de l'eau. · ne... pas que = не только · ne... plus que"
+				],
+				"body": [
+					"Ne... que выглядит как отрицание, но значит «только»: Je n'ai que dix euros («У меня только десять евро»); Il ne travaille que le matin («Он работает только по утрам»). Ne (n') стоит перед глаголом, как при отрицании, а que — непосредственно перед словом или группой слов, которые ограничиваются, и они могут стоять довольно далеко от глагола: Je ne l'ai dit qu'à toi («Я сказал это только тебе»); Nous n'avons visité qu'un musée à Rome. Que перед гласной превращается в qu'.",
+					"Поскольку предложение на самом деле не отрицательное, артикли не превращаются в de: Il ne mange que des légumes; Je ne bois que de l'eau. Сравните Je ne bois pas de vin (настоящее отрицание, de) и Je ne bois que du vin («пью только вино», du сохраняется). Похоже и в русском: «не пью вина», но «пью только вино» — форма меняется только при настоящем отрицании. В passé composé que обычно стоит после причастия, потому что ограничиваемое слово идёт после него: Je n'ai mangé qu'une pomme.",
+					"Ne... que сочетается с другими словами. Ne... plus que значит «осталось только, не больше чем»: Il ne reste plus que deux places. Ne... pas que значит «не только»: Ce n'est pas qu'une question d'argent. Наречие seulement имеет то же значение и может заменить конструкцию, без ne: J'ai seulement cinq minutes. В речи, как и при других отрицаниях, ne часто опускают (J'ai que dix euros), и тогда que после глагола само значит «только»; на письме ne пишите.",
+					"Увидев ne, легко решить, что предложение отрицательное, и добавить pas, но je n'ai pas que dix euros значит «у меня не только десять евро» (а больше), а не «у меня только десять». Не соединяйте ne с seulement (je n'ai seulement dix euros — ошибка) и не меняйте des на de после que. Воспринимайте ne... que как «только» из двух частей и ставьте que туда, где по-русски стоит «только», — перед ограничиваемым словом: Je n'ai que dix euros («У меня только десять евро»)."
+				],
+				"examples": [
+					{
+						"id": "a2-ne-que-1",
+						"text": "Je n'ai que dix euros sur moi.",
+						"translation": "У меня с собой только десять евро.",
+						"focus": "que",
+						"distractors": [
+							"qui",
+							"rien",
+							"seulement"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-2",
+						"text": "Il ne travaille que le matin.",
+						"translation": "Он работает только по утрам.",
+						"focus": "que",
+						"distractors": [
+							"qui",
+							"quoi",
+							"seul"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-3",
+						"text": "Je ne bois que de l'eau pendant les repas.",
+						"translation": "Во время еды я пью только воду.",
+						"focus": "de l'eau",
+						"distractors": [
+							"d'eau",
+							"des eau",
+							"du eau"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-4",
+						"text": "Nous n'avons visité qu'un musée à Rome.",
+						"translation": "В Риме мы посетили только один музей.",
+						"focus": "qu'un",
+						"distractors": [
+							"que un",
+							"qu'une",
+							"seulement un"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-5",
+						"text": "Il ne reste plus que deux places.",
+						"translation": "Осталось всего два места.",
+						"focus": "plus que",
+						"distractors": [
+							"plus pas",
+							"que plus",
+							"rien que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-6",
+						"text": "Ce n'est pas qu'une question d'argent.",
+						"translation": "Дело не только в деньгах.",
+						"focus": "pas qu'une",
+						"distractors": [
+							"que pas une",
+							"pas que une",
+							"qu'une pas"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-7",
+						"text": "Je ne l'ai dit qu'à toi.",
+						"translation": "Я сказал это только тебе.",
+						"focus": "qu'à",
+						"distractors": [
+							"que à",
+							"à que",
+							"qu'aux"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ne-que-8",
+						"text": "J'ai seulement cinq minutes, désolé.",
+						"translation": "У меня всего пять минут, извини.",
+						"focus": "seulement",
+						"distractors": [
+							"seul",
+							"ne",
+							"rien"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ne",
+					"que",
+					"seulement",
+					"rester"
+				]
+			}
+		}
+	]
+}

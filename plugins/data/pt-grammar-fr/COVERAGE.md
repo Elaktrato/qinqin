@@ -93,7 +93,7 @@ teachers, not yet by a person (REVIEW.md).
 | 26 | Les relatifs : que, quem, onde, o que | a2-relatives |
 | 27 | Saber, conhecer, poder, conseguir | a2-saber-conhecer |
 | 28 | Ficar : rester, se trouver, devenir | a2-ficar |
-| 29 | Se : « on » et « à vendre » | a2-se-impersonal |
+| 29 | « Se » : « on » et « à vendre » | a2-se-impersonal |
 | 30 | Les adverbes : -mente, bem et mal | a2-adverbs |
 | 31 | Répondre oui et non à la portugaise | a2-answers |
 

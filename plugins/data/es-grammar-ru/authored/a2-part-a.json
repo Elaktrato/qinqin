@@ -1,0 +1,2237 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Perfecto: неправильные причастия, опыт",
+			"lesson": {
+				"id": "a2-perfecto-experiences",
+				"level": "a2",
+				"title": "Pretérito perfecto: неправильные причастия и жизненный опыт",
+				"summary": "Около дюжины частых глаголов имеют неправильное причастие: abierto, escrito, puesto, vuelto, roto, muerto, cubierto, descubierto, resuelto, hecho, visto, dicho. Perfecto также говорит об опыте без даты: ¿Has estado alguna vez en Galicia?",
+				"pattern": [
+					"abrir → abierto, escribir → escrito, poner → puesto, volver → vuelto, romper → roto",
+					"morir → muerto, (des)cubrir → (des)cubierto, resolver → resuelto; hecho, visto, dicho",
+					"¿Has + причастие + alguna vez...? — Sí, dos veces. / No, nunca he..."
+				],
+				"body": [
+					"Pretérito perfecto вы уже знаете: he, has, ha, hemos, habéis, han + причастие на -ado или -ido, а также три неправильных причастия hecho (hacer), visto (ver) и dicho (decir). У небольшой группы очень частых глаголов причастие тоже неправильное, и его нужно просто выучить: abrir → abierto (открытый), escribir → escrito (написанный), poner → puesto (положенный, поставленный), volver → vuelto (вернувшийся), romper → roto (разбитый, сломанный), morir → muerto (умерший), cubrir → cubierto (покрытый), descubrir → descubierto (открытый, обнаруженный) и resolver → resuelto (решённый). Производные глаголы сохраняют ту же форму: devolver → devuelto, describir → descrito, deshacer → deshecho. После haber окончание причастия никогда не меняется: Marta ha abierto la ventana, а не ha abierta.",
+					"Perfecto — это также время для жизненного опыта до настоящего момента, когда вы не говорите, когда именно это было: ¿Has estado alguna vez en Galicia? (Ты когда-нибудь бывал в Галисии?) — Sí, he estado dos veces (Да, был два раза). Nunca he comido percebes (Я никогда не ел морских уточек). Обычные слова здесь: alguna vez (когда-нибудь), nunca (никогда), una vez, dos veces, muchas veces. Nunca может стоять перед всей глагольной группой (nunca he comido) или после неё, и тогда перед глаголом нужно no (no he comido nunca) — двойное отрицание, как в русском «никогда не ел», вам привычно. Как только вы называете дату, например en 2019 или el verano pasado, испанский переходит на другое прошедшее время, indefinido; оно будет позже на этом уровне.",
+					"В Испании perfecto — это ещё и обычное время для всего, что произошло сегодня, даже несколько часов назад: Esta mañana he desayunado churros (Сегодня утром я ел на завтрак чуррос), ¿Qué has hecho hoy? (Что ты сегодня делал?). В Латинской Америке, а также в Галисии, Астурии и на Канарских островах здесь используют простое прошедшее, но в Мадриде и в большей части Испании нормой является perfecto, и именно его использует этот курс. В русском одно прошедшее время, и хочется выбирать между perfecto и indefinido по виду глагола, но решает не вид, а то, о каком отрезке времени идёт речь.",
+					"Типичных ошибок две. Во-первых, haber и причастие образуют единый блок, который ничем нельзя разорвать. В русском прошедшем времени нет вспомогательного глагола, поэтому he и comido легко воспринять как два отдельных слова и вставить между ними наречие: He ya comido или He nunca estado. В испанском местоимения ставятся перед haber (me he levantado, а не he me levantado), а слова вроде nunca — перед всем блоком (nunca he comido) или после него с no впереди (no he comido nunca). Во-вторых, причастия «выравнивают» по правилу: escribido, rompido, abrido, ponido и volvido не существуют; правильно escrito, roto, abierto, puesto, vuelto."
+				],
+				"examples": [
+					{
+						"id": "a2-perfecto-experiences-1",
+						"text": "Chicos, ¿habéis estado alguna vez en Galicia?",
+						"translation": "Ребята, вы когда-нибудь бывали в Галисии?",
+						"focus": "habéis",
+						"distractors": [
+							"habés",
+							"sois",
+							"estáis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-experiences-2",
+						"text": "Yo nunca he comido percebes.",
+						"translation": "Я никогда не ел морских уточек.",
+						"focus": "nunca he comido",
+						"distractors": [
+							"he nunca comido",
+							"nunca comido he",
+							"nunca he comiendo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-experiences-3",
+						"text": "¿Quién ha abierto la ventana?",
+						"translation": "Кто открыл окно?",
+						"focus": "abierto",
+						"distractors": [
+							"abrido",
+							"abierta",
+							"abriendo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-experiences-4",
+						"text": "Esta mañana he desayunado churros con chocolate.",
+						"translation": "Сегодня утром я ел на завтрак чуррос с шоколадом.",
+						"focus": "he desayunado",
+						"distractors": [
+							"hay desayunado",
+							"he desayunando",
+							"soy desayunado"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-experiences-5",
+						"text": "¿Dónde has puesto las llaves del coche?",
+						"translation": "Куда ты положил ключи от машины?",
+						"focus": "puesto",
+						"distractors": [
+							"ponido",
+							"puesta",
+							"pongado"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-experiences-6",
+						"text": "El niño ha roto un vaso.",
+						"translation": "Мальчик разбил стакан.",
+						"focus": "roto",
+						"distractors": [
+							"rompido",
+							"rota",
+							"rompiendo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-experiences-7",
+						"text": "Hoy me he levantado a las siete.",
+						"translation": "Сегодня я встал в семь.",
+						"focus": "me he levantado",
+						"distractors": [
+							"he me levantado",
+							"he levantado me",
+							"me he levantada"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Ya, todavía и todavía no",
+			"lesson": {
+				"id": "a2-ya-todavia",
+				"level": "a2",
+				"title": "Ya, todavía и todavía no: уже, ещё, ещё не",
+				"summary": "Ya значит «уже», todavía no и aún no — «ещё не», todavía и aún без no — «ещё, всё ещё», а ya no — «уже не, больше не». С perfecto с их помощью спрашивают и отвечают, произошло ли уже что-то: ¿Ya has terminado? — Todavía no.",
+				"pattern": [
+					"ya + глагол = уже: Ya he comido. ¿Ya has terminado? / ¿Has terminado ya?",
+					"todavía no / aún no + глагол = ещё не; также no + глагол + todavía",
+					"todavía / aún + глагол = всё ещё; ya no + глагол = уже не, больше не"
+				],
+				"body": [
+					"Ya значит «уже». Обычно оно стоит перед глаголом, а с perfecto — перед всем блоком: Ya he comido (Я уже поел), ¿Ya has terminado? (Ты уже закончил?). В вопросах ya часто ставят и в конец: ¿Has terminado ya? Но никогда не ставьте его между haber и причастием: He ya comido — ошибка. Краткие ответы: Sí, ya (Да, уже) или Todavía no (Ещё нет). В разговоре ya может значить и «сейчас, сию минуту»: ¡Ya voy! (Иду!).",
+					"Todavía no и aún no значат «ещё не»: Todavía no he comido (Я ещё не ел), Aún no han llegado (Они ещё не пришли). Можно также поставить no перед глаголом, а todavía в конец: No he comido todavía. Без no слова todavía и aún значат «всё ещё»: Todavía vivo con mis padres (Я всё ещё живу с родителями), ¿Aún estás en la oficina? (Ты всё ещё в офисе?). Aún со знаком ударения значит то же, что todavía; aun без знака ударения значит «даже», оно вам пока не нужно.",
+					"Ya no значит «уже не, больше не»: Ya no vivo en Madrid (Я больше не живу в Мадриде), Ya no fumo (Я бросил курить, дословно «я уже не курю»). Это противоположность todavía: Todavía vivo aquí (Я всё ещё живу здесь) и Ya no vivo aquí (Я здесь больше не живу).",
+					"Для русскоговорящих эта система почти совпадает с русской: ya = «уже», todavía = «ещё», todavía no = «ещё не», ya no = «уже не». На это можно опираться. Следите только за двумя вещами. Во-первых, «ещё» и «ещё не» различает только no: Todavía he comido ничего не значит, «я ещё не ел» — это Todavía no he comido. Во-вторых, не путайте «ещё не» и «уже не»: Ya no vivo en Berlín — «я больше не живу в Берлине», а Todavía no vivo en Berlín значило бы, что вы собираетесь туда переехать, но пока не переехали."
+				],
+				"examples": [
+					{
+						"id": "a2-ya-todavia-1",
+						"text": "Tengo mucha hambre: son las tres y todavía no he comido.",
+						"translation": "Я ужасно голоден: уже три часа, а я ещё не обедал.",
+						"focus": "todavía no",
+						"distractors": [
+							"todavía",
+							"no todavía",
+							"aún sí"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ya-todavia-2",
+						"text": "Tengo treinta años y todavía vivo con mis padres.",
+						"translation": "Мне тридцать лет, а я всё ещё живу с родителями.",
+						"focus": "todavía",
+						"distractors": [
+							"no todavía",
+							"ya todavía",
+							"todavía ya"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ya-todavia-3",
+						"text": "Ya no vivo en Berlín: ahora vivo en Sevilla.",
+						"translation": "Я больше не живу в Берлине: теперь я живу в Севилье.",
+						"focus": "Ya no",
+						"distractors": [
+							"No ya",
+							"Más no",
+							"No todavía"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ya-todavia-4",
+						"text": "¿Habéis comprado ya los billetes?",
+						"translation": "Вы уже купили билеты?",
+						"focus": "ya",
+						"distractors": [
+							"todavía",
+							"no ya"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ya-todavia-5",
+						"text": "No he terminado todavía.",
+						"translation": "Я ещё не закончил.",
+						"focus": "todavía",
+						"distractors": [
+							"todavía no",
+							"aún no",
+							"ya sí"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ya-todavia-6",
+						"text": "—¿Ha llegado Pablo? —No, todavía no.",
+						"translation": "— Пабло пришёл? — Нет, ещё нет.",
+						"focus": "todavía no",
+						"distractors": [
+							"todavía",
+							"ya",
+							"ya sí"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ya",
+					"todavía",
+					"aún"
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Прямое дополнение: lo, la, los, las",
+			"lesson": {
+				"id": "a2-direct-object-pronouns",
+				"level": "a2",
+				"title": "Местоимения прямого дополнения: me, te, lo, la, nos, os, los, las",
+				"summary": "Местоимения прямого дополнения заменяют лицо или предмет, на которые направлено действие. Они стоят перед спрягаемым глаголом (lo compro, no la veo) и могут присоединяться к инфинитиву или герундию (voy a comprarlo = lo voy a comprar). Перед человеком-дополнением ставится a: veo a María → la veo.",
+				"pattern": [
+					"me, te, lo / la, nos, os, los / las",
+					"(no) + местоимение + спрягаемый глагол: Lo compro. No la veo. Lo he comprado.",
+					"Voy a comprarlo. = Lo voy a comprar. Estoy leyéndolo. = Lo estoy leyendo."
+				],
+				"body": [
+					"Прямое дополнение — это лицо или предмет, на которые направлено действие (в русском оно обычно стоит в винительном падеже: кого? что?). В Compro el pan прямое дополнение — el pan. Чтобы не повторять его, используют местоимение: ¿El pan? Lo compro yo (Хлеб? Его куплю я). Формы: me (меня), te (тебя), lo (его — о мужчине или предмете мужского рода; также вас при обращении на usted к мужчине), la (её — о женщине или предмете женского рода; также вас при usted к женщине), nos (нас), os (вас — множественное число Испании для vosotros: Os veo mañana, Увидимся завтра), los (их — мужской род или смешанная группа; также вас при ustedes) и las (их, женский род). Для предметов местоимение следует роду и числу существительного: el libro → lo, la casa → la, los zapatos → los, las llaves → las. Помните, что род испанского слова может не совпадать с русским: la llave (ключ) — женского рода, поэтому ключ — это la.",
+					"Местоимение стоит непосредственно перед спрягаемым глаголом, после no, если оно есть: Lo compro. No la veo. ¿Me oyes? С perfecto оно стоит перед haber: Lo he comprado. С инфинитивом или герундием есть выбор: присоединить его к концу (Voy a comprarlo, Estoy leyéndolo — со знаком ударения, чтобы ударение осталось на прежнем месте) или поставить перед всей группой (Lo voy a comprar, Lo estoy leyendo). Оба варианта одинаково правильны. Но никогда — в середину (voy lo a comprar) и никогда — после спрягаемого глагола (compro lo).",
+					"Когда прямое дополнение — конкретный человек, испанский ставит перед ним a, так называемое личное a: Veo a María. Conozco a tu hermano. Busco a mi hijo. С предметами a нет (Veo la tele), и обычно его нет после tener (Tengo dos hermanos). Местоимение заменяет всю группу вместе с a: Veo a María → La veo. Lo может заменять и целую мысль: ¿Sabes dónde está Pablo? — No, no lo sé (Нет, не знаю).",
+					"В русском порядок слов свободный, и можно сказать и «я его покупаю», и «покупаю его». Поэтому русскоговорящие часто ставят местоимение после глагола и говорят compro lo, а также забывают личное a (veo María), ведь в русском падеж уже показывает, кто кого видит. В испанском местоимение идёт первым: lo compro, la veo, а перед человеком стоит a. В центральной Испании вы часто услышите le вместо lo применительно к мужчине (le veo); об этом следующий урок."
+				],
+				"examples": [
+					{
+						"id": "a2-direct-object-pronouns-1",
+						"text": "¿El pan? Lo compro yo.",
+						"translation": "Хлеб? Его куплю я.",
+						"focus": "Lo compro",
+						"distractors": [
+							"Compro lo",
+							"La compro",
+							"Compro la"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-2",
+						"text": "¿Las llaves? No las encuentro.",
+						"translation": "Ключи? Не могу их найти.",
+						"focus": "No las encuentro",
+						"distractors": [
+							"No encuentro las",
+							"Las no encuentro",
+							"No los encuentro"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-3",
+						"text": "Este libro es muy bueno. Voy a comprarlo.",
+						"translation": "Эта книга очень хорошая. Я её куплю.",
+						"focus": "comprarlo",
+						"distractors": [
+							"comprar lo",
+							"comprarla",
+							"comprarlos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-4",
+						"text": "¿La tortilla? La estoy haciendo ahora.",
+						"translation": "Тортилья? Я её как раз сейчас готовлю.",
+						"focus": "La estoy haciendo",
+						"distractors": [
+							"Estoy la haciendo",
+							"Estoy haciendo la",
+							"La estoy haciéndola"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-5",
+						"text": "Mañana veo a María en el centro.",
+						"translation": "Завтра я увижусь с Марией в центре.",
+						"focus": "a María",
+						"distractors": [
+							"María",
+							"de María",
+							"en María"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-6",
+						"text": "Chicos, ¿os veo mañana en la fiesta?",
+						"translation": "Ребята, увидимся завтра на вечеринке?",
+						"focus": "os veo",
+						"distractors": [
+							"vos veo",
+							"vosotros veo",
+							"veo os"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-7",
+						"text": "—¿Sabes a qué hora abre el museo? —No, no lo sé.",
+						"translation": "— Ты знаешь, во сколько открывается музей? — Нет, не знаю.",
+						"focus": "lo sé",
+						"distractors": [
+							"sé lo",
+							"la sé",
+							"le sé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Leísmo de persona в Испании",
+			"lesson": {
+				"id": "a2-leismo-de-persona",
+				"level": "a2",
+				"title": "Leísmo: le о мужчине в Испании",
+				"summary": "В центральной и северной Испании многие говорят le вместо lo, когда прямое дополнение — мужчина: ¿A Juan? No le conozco. Королевская академия (RAE) допускает это для одного лица мужского пола, lo тоже правильно, так что о мужчинах можно говорить и так, и так. О женщинах и предметах — всегда la и lo.",
+				"pattern": [
+					"мужчина: Le veo. = Lo veo. (в Испании правильно и то и другое)",
+					"женщина: La veo. (никогда le) / предмет: ¿El libro? Lo tengo yo. (никогда le)",
+					"usted: Le acompaño, señor. / La acompaño, señora."
+				],
+				"body": [
+					"В стандартной системе из прошлого урока lo и la — прямое дополнение, а le — косвенное (ему, ей). Однако в Мадриде и во многих районах центральной и северной Испании le употребляют и как прямое дополнение, когда речь о мужчине: A Juan le veo mañana (Я увижу Хуана завтра), ¿A tu hermano? No le conozco (Твой брат? Я его не знаю). Это явление называется leísmo. Королевская академия испанского языка (Real Academia Española) допускает его для одного лица мужского пола, а lo остаётся правильным везде: No lo conozco. Le о мужчинах вы будете постоянно встречать в испанских книгах, газетах и по телевизору, поэтому учитесь его узнавать; в своей речи можете использовать любой вариант. В Латинской Америке, Андалусии и на Канарах говорят lo. Когда дополнение стоит в начале, как в A Juan le veo, испанский повторяет его местоимением.",
+					"На этом leísmo заканчивается. Для женщины прямое дополнение всегда la: ¿A Ana? La veo mañana, а не le veo. Для предметов всегда lo или la, даже в Мадриде: ¿El coche? Lo tengo en el garaje, а не le tengo. О нескольких мужчинах можно услышать les (a mis primos les veo), но в нормативном языке это не принято: пишите los (a mis primos los veo). Встречается и обратная привычка, laísmo, тоже в мадридской речи: la как косвенное дополнение для женщины, например La digo la verdad. Это считается ошибкой; с decir, dar и другими глаголами со значением «давать» и «говорить» женщина получает le: A mi madre le digo la verdad.",
+					"Leísmo очень распространено с usted, особенно в магазинах, ресторанах и учреждениях: Le acompaño, señor (Я вас провожу, сеньор), ¿Le ayudo? (Вам помочь?). Lo acompaño, señor тоже правильно. Для женщины используйте la: La acompaño, señora. В устойчивых формулах вежливости вы увидите le и при обращении на usted к женщине (Le saludo atentamente), но в собственной речи надёжнее la acompaño, señora.",
+					"Учащиеся, заметившие le о людях в испанских текстах, часто распространяют его слишком широко: a María le veo и el coche le tengo — обе фразы неправильны. Простое правило для собственной речи: le как прямое дополнение — только там, где можно сказать и lo, и только об одном мужчине. Если сомневаетесь, lo и la правильны всегда."
+				],
+				"examples": [
+					{
+						"id": "a2-leismo-de-persona-1",
+						"text": "¿A tu hermano? No le conozco.",
+						"translation": "Твой брат? Я его не знаю.",
+						"focus": "le",
+						"distractors": [
+							"la",
+							"les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-leismo-de-persona-2",
+						"text": "¿A tu hermana? No la conozco.",
+						"translation": "Твоя сестра? Я её не знаю.",
+						"focus": "la",
+						"distractors": [
+							"le",
+							"lo",
+							"les"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-leismo-de-persona-3",
+						"text": "¿El coche? Lo tengo en el garaje.",
+						"translation": "Машина? Она у меня в гараже.",
+						"focus": "Lo",
+						"distractors": [
+							"Le",
+							"La",
+							"Les"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-leismo-de-persona-4",
+						"text": "A Juan le veo mañana en la oficina.",
+						"translation": "С Хуаном я увижусь завтра в офисе.",
+						"focus": "le veo",
+						"distractors": [
+							"veo le",
+							"la veo",
+							"les veo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-leismo-de-persona-5",
+						"text": "Buenos días, señor. ¿Le acompaño a su mesa?",
+						"translation": "Доброе утро, сеньор. Проводить вас к вашему столику?",
+						"focus": "Le acompaño",
+						"distractors": [
+							"La acompaño",
+							"Acompaño le",
+							"Les acompaño"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-leismo-de-persona-6",
+						"text": "A mis primos los veo en Navidad.",
+						"translation": "Двоюродных братьев я вижу на Рождество.",
+						"focus": "los veo",
+						"distractors": [
+							"las veo",
+							"lo veo",
+							"veo los"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-leismo-de-persona-7",
+						"text": "A mi madre le digo siempre la verdad.",
+						"translation": "Маме я всегда говорю правду.",
+						"focus": "le digo",
+						"distractors": [
+							"la digo",
+							"lo digo",
+							"digo le"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Косвенное дополнение: le, les",
+			"lesson": {
+				"id": "a2-indirect-object-pronouns",
+				"level": "a2",
+				"title": "Местоимения косвенного дополнения: me, te, le, nos, os, les",
+				"summary": "Местоимения косвенного дополнения показывают, кому или для кого что-то делается: me, te, le, nos, os, les. Испанский обычно сохраняет le или les, даже когда человек назван: Le doy el libro a mi madre. Они стоят там же, где местоимения прямого дополнения.",
+				"pattern": [
+					"me, te, le, nos, os, les",
+					"Le doy el libro a mi madre. A mis amigos les mando un mensaje.",
+					"dar, decir, regalar, mandar, preguntar, explicar, enseñar + a alguien"
+				],
+				"body": [
+					"Косвенное дополнение — это человек, который что-то получает или которому что-то говорят, о чём-то спрашивают, что-то показывают; в русском оно обычно стоит в дательном падеже (кому?). В Doy el libro a mi madre косвенное дополнение — a mi madre. Местоимения: me (мне), te (тебе), le (ему, ей или вам при usted), nos (нам), os (вам — множественное число Испании для vosotros: Os explico el plan) и les (им или вам при ustedes). У le и les нет рода: le doy может значить «я даю ему», «я даю ей» или «я даю вам» (usted). Правила места те же, что у lo и la: перед спрягаемым глаголом (Le doy el libro), в конце инфинитива или герундия или перед всей группой (Voy a decirle la verdad = Le voy a decir la verdad).",
+					"Испанский сохраняет местоимение, даже когда человек назван: Le doy el libro a mi madre. Les mando un mensaje a mis amigos. По-русски «ей маме» звучит странно, но в испанском такое удвоение — обычный способ сказать это с dar, decir, regalar (дарить), mandar (посылать), preguntar (спрашивать), explicar (объяснять) и enseñar (показывать, учить), а когда человек стоит в начале, удвоение обязательно: A mi madre le doy el libro. Получатель вводится предлогом a, а не para: para mi madre значит, что вещь предназначена для неё (Este regalo es para mi madre), а не кому вы её вручаете.",
+					"Некоторые глаголы управляют не так, как в русском. Preguntar требует косвенного дополнения, поэтому le: Le pregunto a la profesora (Я спрашиваю учительницу), а не la pregunto, хотя по-русски «спросить» требует винительного падежа (кого?). Ayudar, наоборот, требует прямого дополнения, поэтому о женщине la: ¿Tu madre? La ayudo en la tienda, хотя по-русски «помогать» требует дательного (кому?). О мужчине — lo ayudo или, в Испании, le ayudo (leísmo из прошлого урока). Llamar (звонить) тоже требует прямого дополнения: La llamo esta noche, хотя по-русски «звонить ей».",
+					"Русскоговорящие часто пропускают удваивающее le, что в повседневном испанском звучит неестественно, и ставят para вместо a (doy el libro para mi madre). Кроме того, они переносят русский падеж: la pregunto (по образцу «спрошу её»), le ayudo для женщины (по образцу «помогу ей»), le llamo о женщине (по образцу «позвоню ей»). С ayudar надёжный выбор для женщины — la ayudo, хотя в Испании можно услышать и le ayudo. Два местоимения вместе, как в se lo doy, — тема следующего урока."
+				],
+				"examples": [
+					{
+						"id": "a2-indirect-object-pronouns-1",
+						"text": "Le doy el libro a mi madre.",
+						"translation": "Я даю книгу маме.",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Lo",
+							"Les"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-2",
+						"text": "¿Qué le regalas a tu novio?",
+						"translation": "Что ты даришь своему парню?",
+						"focus": "le",
+						"distractors": [
+							"lo",
+							"la",
+							"les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-3",
+						"text": "Chicos, ahora os explico el plan.",
+						"translation": "Так, ребята, сейчас я вам объясню план.",
+						"focus": "os explico",
+						"distractors": [
+							"vos explico",
+							"explico os",
+							"vosotros explico"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-4",
+						"text": "Voy a preguntarle a la profesora.",
+						"translation": "Я спрошу учительницу.",
+						"focus": "preguntarle",
+						"distractors": [
+							"preguntarla",
+							"preguntar la",
+							"preguntarles"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-5",
+						"text": "¿Tu madre? La ayudo los sábados en la tienda.",
+						"translation": "Твоя мама? Я помогаю ей в магазине по субботам.",
+						"focus": "La ayudo",
+						"distractors": [
+							"Ayudo la",
+							"Ayudo a ella",
+							"Las ayudo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-6",
+						"text": "Pablo me ha dicho la verdad.",
+						"translation": "Пабло сказал мне правду.",
+						"focus": "me",
+						"distractors": [
+							"mí",
+							"yo",
+							"a mí"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-7",
+						"text": "A mis abuelos les mando una postal cada verano.",
+						"translation": "Бабушке и дедушке я каждое лето посылаю открытку.",
+						"focus": "les mando",
+						"distractors": [
+							"los mando",
+							"se mando",
+							"mando les"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Два местоимения: me lo, se lo",
+			"lesson": {
+				"id": "a2-double-pronouns",
+				"level": "a2",
+				"title": "Два местоимения вместе: me lo, te la, se lo",
+				"summary": "Когда у глагола есть местоимения косвенного и прямого дополнения, первым идёт косвенное: me lo das, te la compro, nos los traen. Le и les перед lo, la, los, las превращаются в se: se lo doy, и никогда — le lo.",
+				"pattern": [
+					"косвенное + прямое + глагол: ¿Me lo das? Te la compro. Nos los traen.",
+					"le / les + lo, la, los, las → se lo, se la, se los, se las",
+					"Voy a dártelo. = Te lo voy a dar. Ya se lo he dado."
+				],
+				"body": [
+					"Когда встречаются оба местоимения, косвенное (человек) стоит перед прямым (предметом): ¿Me das el libro? → ¿Me lo das? (Дашь мне это?). Te compro la camiseta → Te la compro. Nos traen los platos → Nos los traen. Os doy las llaves → Os las doy. Запомнить легко: человек идёт первым, поэтому me, te, nos и os всегда стоят перед lo, la, los и las.",
+					"Le и les не могут стоять перед lo, la, los или las: они превращаются в se. Le doy el libro → Se lo doy (Я даю это ему, ей или вам). Les mando las fotos → Se las mando. Сочетаний le lo и les las не существует. Это se — не se возвратных глаголов, оно лишь заменяет le и les. Поскольку se может значить «ему», «ей», «вам» или «им», для ясности можно добавить a él, a ella, a usted или a ellos: Se lo doy a ella.",
+					"Пара ведёт себя как единое целое и подчиняется обычным правилам места. Она стоит перед спрягаемым глаголом, в том числе в perfecto: Se lo he dado. С инфинитивом или герундием оба местоимения можно присоединить в том же порядке, а глагол получает знак ударения, чтобы ударение не сдвинулось: dar + te + lo → dártelo, explicar + se + lo → explicárselo, contando + te + lo → contándotelo. Или оба ставятся перед всей группой: Te lo voy a dar. Разрывать их нельзя: te voy a darlo — ошибка. В ответе на вопрос и человек, и предмет становятся местоимениями: ¿Le has dado el regalo a tu hermana? — Sí, ya se lo he dado. Lo мужского рода, потому что el regalo мужского рода.",
+					"По-русски можно сказать и «дай мне его», и «дай его мне», поэтому русскоговорящие нередко ставят предмет первым и говорят lo me das или la te compro; по-испански только me lo das, te la compro. Вторая классическая ошибка — le lo вместо se lo. Повелительные формы вроде dámelo будут позже, вместе с imperativo."
+				],
+				"examples": [
+					{
+						"id": "a2-double-pronouns-1",
+						"text": "¿El libro? Mañana te lo doy.",
+						"translation": "Книга? Завтра я тебе её отдам.",
+						"focus": "te lo",
+						"distractors": [
+							"lo te",
+							"te le",
+							"lo a ti"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-double-pronouns-2",
+						"text": "—¿Le has dado el regalo a tu hermana? —Sí, ya se lo he dado.",
+						"translation": "— Ты отдал подарок сестре? — Да, я ей его уже отдал.",
+						"focus": "se lo he dado",
+						"distractors": [
+							"le lo he dado",
+							"lo le he dado",
+							"se la he dado"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-double-pronouns-3",
+						"text": "¿La bici nueva? Me la han regalado mis padres.",
+						"translation": "Новый велосипед? Мне его подарили родители.",
+						"focus": "Me la",
+						"distractors": [
+							"La me",
+							"Me lo",
+							"Me le"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-double-pronouns-4",
+						"text": "¿Las fotos? Se las mando ahora a tus padres.",
+						"translation": "Фотографии? Сейчас я пошлю их твоим родителям.",
+						"focus": "Se las",
+						"distractors": [
+							"Les las",
+							"Las les",
+							"Se los"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-double-pronouns-5",
+						"text": "Es una historia muy bonita. Voy a contártela.",
+						"translation": "Это очень красивая история. Я тебе её расскажу.",
+						"focus": "contártela",
+						"distractors": [
+							"contarte la",
+							"contárlate",
+							"contarlate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-double-pronouns-6",
+						"text": "No te lo voy a explicar otra vez.",
+						"translation": "Я не буду объяснять тебе это ещё раз.",
+						"focus": "te lo voy a explicar",
+						"distractors": [
+							"te voy a explicarlo",
+							"lo te voy a explicar",
+							"voy te lo a explicar"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-double-pronouns-7",
+						"text": "¿Las llaves? Ya os las he dejado en la mesa.",
+						"translation": "Ключи? Я вам их уже оставил на столе.",
+						"focus": "os las",
+						"distractors": [
+							"las os",
+							"os les",
+							"vos las"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Другие глаголы типа gustar",
+			"lesson": {
+				"id": "a2-gustar-type-verbs",
+				"level": "a2",
+				"title": "Другие глаголы типа gustar: doler, apetecer, parecer, quedar",
+				"summary": "Многие глаголы устроены как gustar: предмет — подлежащее, а человек выражен местоимением косвенного дополнения. Глагол согласуется с предметом: me duele la cabeza, me duelen los pies, ¿te apetece un café?",
+				"pattern": [
+					"(a mí) me / te / le / nos / os / les + глагол, согласованный с предметом",
+					"Me duele la cabeza. Me duelen los pies. Nos interesa el arte. ¿Qué te parece?",
+					"interesar, molestar, preocupar, importar, doler, parecer, quedar, faltar, apetecer"
+				],
+				"body": [
+					"Gustar вы знаете: me gusta el café, me gustan las tapas. Так же построены многие другие глаголы, и русскому языку эта схема хорошо знакома: «мне нравится», «мне интересно», «у меня болит», «мне не хватает». Предмет — грамматическое подлежащее, поэтому глагол стоит в единственном числе, если предмет один или это инфинитив, и во множественном, если предметов несколько; человек выражен местоимением косвенного дополнения: Me interesa la historia (Мне интересна история), Me interesan los idiomas, Me apetece salir. Чтобы выделить или уточнить человека, добавьте a + местоимение или имя: A Luis le molesta el ruido (Луису мешает шум). Самые полезные глаголы: interesar (интересовать), molestar (мешать, раздражать), preocupar (беспокоить), importar (быть важным; ¿Te importa cerrar la ventana? — Тебе не трудно закрыть окно?), faltar (не хватать: Me faltan dos euros), doler (болеть, с чередованием o на ue: duele, duelen), parecer (казаться; ¿Qué te parece el piso? Me parece caro) и quedar (быть впору, идти: Esa camisa te queda bien; Los zapatos me quedan pequeños).",
+					"Apetecer — одно из самых типичных слов Испании: оно значит «хотеться» и его слышно на каждом шагу: ¿Te apetece un café? (Хочешь кофе?), Hoy no me apetece salir (Сегодня мне не хочется никуда идти), ¿Os apetece ir al cine? Построение то же, что в русском «мне хочется». В Латинской Америке в этом смысле чаще говорят tener ganas de или querer.",
+					"С doler и частями тела испанский использует артикль, а не притяжательное местоимение, потому что me уже показывает, чья голова: Me duele la cabeza (У меня болит голова), Me duelen las piernas. Притяжательное здесь не нужно, как и в русском «у меня болит голова». Но поскольку в русском нет артиклей, русскоговорящие часто его теряют: me duele cabeza — ошибка. Говорите me duele la cabeza; не добавляйте и притяжательное (me duele mi cabeza).",
+					"Самая частая ошибка со всеми этими глаголами — согласование: глагол согласуется с предметом, а не с человеком. Me duelen los pies, а не me duele los pies (как и «у меня болят ноги»); nos preocupa el precio, а не nos preocupamos el precio. Здесь можно смело опираться на русское «мне нравятся», «у меня болят». Предложения вроде me molesta que + другой глагол будут на уровне B1."
+				],
+				"examples": [
+					{
+						"id": "a2-gustar-type-verbs-1",
+						"text": "Me duelen mucho los pies.",
+						"translation": "У меня очень болят ноги.",
+						"focus": "duelen",
+						"distractors": [
+							"duele",
+							"dolen",
+							"duelo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gustar-type-verbs-2",
+						"text": "Me duele la cabeza: no voy a salir.",
+						"translation": "У меня болит голова, никуда не пойду.",
+						"focus": "la",
+						"distractors": [
+							"mi",
+							"mía",
+							"una"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gustar-type-verbs-3",
+						"text": "¿Te apetece un café?",
+						"translation": "Хочешь кофе?",
+						"focus": "apetece",
+						"distractors": [
+							"apeteces",
+							"apetezco",
+							"apetecen"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gustar-type-verbs-4",
+						"text": "¿Qué os parece el piso nuevo?",
+						"translation": "Как вам новая квартира?",
+						"focus": "os parece",
+						"distractors": [
+							"parecéis",
+							"os parecen",
+							"vos parece"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gustar-type-verbs-5",
+						"text": "Esa camisa te queda muy bien.",
+						"translation": "Эта рубашка тебе очень идёт.",
+						"focus": "te queda",
+						"distractors": [
+							"quedas",
+							"te quedas",
+							"tú quedas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gustar-type-verbs-6",
+						"text": "A mis padres les preocupa el precio de los pisos.",
+						"translation": "Моих родителей беспокоят цены на квартиры.",
+						"focus": "les preocupa",
+						"distractors": [
+							"preocupan",
+							"les preocupan",
+							"se preocupa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gustar-type-verbs-7",
+						"text": "Solo me faltan dos euros.",
+						"translation": "Мне не хватает всего двух евро.",
+						"focus": "me faltan",
+						"distractors": [
+							"me falta",
+							"falto",
+							"me faltas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"interesar",
+					"molestar",
+					"preocupar",
+					"importar",
+					"doler",
+					"parecer",
+					"quedar",
+					"faltar",
+					"apetecer"
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Сравнение: más que, tan como",
+			"lesson": {
+				"id": "a2-comparatives",
+				"level": "a2",
+				"title": "Сравнительные конструкции: más que, menos que, tan como, tanto como",
+				"summary": "Для сравнения: más или menos + прилагательное, существительное или наречие + que; tan + прилагательное или наречие + como; tanto, tanta, tantos, tantas + существительное + como; глагол + tanto como. Mejor, peor, mayor и menor неправильные, а с числами — más de.",
+				"pattern": [
+					"más / menos + прилагательное, существительное или наречие + que: El AVE es más rápido que el coche.",
+					"tan + прилагательное / наречие + como; tanto/a/os/as + существительное + como; глагол + tanto como",
+					"bueno → mejor, malo → peor, mayor / menor (возраст); más de / menos de + число"
+				],
+				"body": [
+					"Чтобы сказать «больше» и «меньше», поставьте más или menos перед прилагательным, существительным или наречием, а que — перед вторым членом сравнения: El AVE es más rápido que el coche (AVE быстрее машины), Tengo menos tiempo que tú (У меня меньше времени, чем у тебя), Vivo más lejos que Ana. После глагола más que и menos que стоят вместе: Mi hermano trabaja más que yo. В русском есть простая форма «быстрее», а в испанском почти всегда нужно más + прилагательное. После que используются местоимения подлежащего yo и tú, как в русском «выше, чем я»: más alto que yo, а не que mí.",
+					"Для «такой же..., как» есть три формы. С прилагательным или наречием — tan... como: Toledo es tan bonito como Segovia, Hablo tan rápido como tú. С существительным — tanto... como, причём tanto согласуется с существительным: tanto dinero, tanta gente, tantos amigos, tantas horas como. С глаголом — tanto como после глагола: Mi padre trabaja tanto como mi madre. Типичных ошибок две: tan gente como (правильно tanta gente como) и tan... que, которое значит «так..., что» (es tan caro que no lo compro).",
+					"Четыре сравнительные формы неправильные: bueno и bien → mejor (лучше), malo и mal → peor (хуже), а для возраста mayor (старше) и menor (младше): Este restaurante es mejor que el otro, Mi hermana es mayor que yo. Для размера говорят más grande и más pequeño: Mi piso es más grande que el de Ana. Mejor уже сравнительная форма, поэтому más mejor — всегда ошибка, как и «более лучше» по-русски. О качестве говорите mejor (este coche es mejor), а не más bueno; más bueno встречается только о добром человеке или вкусной еде (este pan está más bueno), а mejor всегда надёжен.",
+					"С числами «больше» и «меньше» — это más de и menos de: Hay más de veinte personas, Cuesta menos de diez euros. Это особое правило для чисел: в русском «больше двадцати» и «быстрее машины» строятся одинаково, а в испанском перед числом стоит de, а не que. Поэтому más que veinte в этом значении — ошибка. Превосходная степень (el más caro) — тема следующего урока."
+				],
+				"examples": [
+					{
+						"id": "a2-comparatives-1",
+						"text": "Mi hermano es mayor que yo.",
+						"translation": "Мой брат старше меня.",
+						"focus": "que yo",
+						"distractors": [
+							"que mí",
+							"como yo",
+							"de yo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-2",
+						"text": "El AVE es más rápido que el coche.",
+						"translation": "AVE (скоростной поезд) быстрее машины.",
+						"focus": "más rápido que",
+						"distractors": [
+							"más rápido de",
+							"tan rápido que",
+							"más rápido como"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-3",
+						"text": "En mi clase hay más de veinte personas.",
+						"translation": "В моей группе больше двадцати человек.",
+						"focus": "más de",
+						"distractors": [
+							"más que",
+							"más como",
+							"mucho que"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-4",
+						"text": "Toledo es tan bonito como Segovia.",
+						"translation": "Толедо такой же красивый, как Сеговия.",
+						"focus": "tan bonito como",
+						"distractors": [
+							"tan bonito que",
+							"tanto bonito como",
+							"más bonito como"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-5",
+						"text": "No tengo tanto tiempo como tú.",
+						"translation": "У меня не так много времени, как у тебя.",
+						"focus": "tanto",
+						"distractors": [
+							"tan",
+							"tanta",
+							"tantos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-6",
+						"text": "En verano hay tanta gente como en Navidad.",
+						"translation": "Летом здесь столько же народу, сколько на Рождество.",
+						"focus": "tanta",
+						"distractors": [
+							"tan",
+							"tanto",
+							"tantas"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-7",
+						"text": "Este restaurante es mejor que el de mi barrio.",
+						"translation": "Этот ресторан лучше, чем тот, что у меня в районе.",
+						"focus": "mejor",
+						"distractors": [
+							"más mejor",
+							"más bien",
+							"bueno"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-8",
+						"text": "Mi padre trabaja tanto como mi madre.",
+						"translation": "Мой отец работает столько же, сколько мама.",
+						"focus": "tanto como",
+						"distractors": [
+							"tan como",
+							"tanto que",
+							"tan mucho como"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"más",
+					"menos",
+					"tan",
+					"tanto",
+					"mejor",
+					"peor",
+					"mayor",
+					"menor"
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Превосходная степень: el más, -ísimo",
+			"lesson": {
+				"id": "a2-superlatives",
+				"level": "a2",
+				"title": "Превосходная степень: el más caro, la mejor, buenísimo",
+				"summary": "Превосходная степень: el, la, los или las + существительное + más или menos + прилагательное + de: el piso más caro del barrio. Mejor и peor стоят перед существительным: la mejor paella de Valencia. Для значения «очень-очень» добавляют -ísimo: carísimo, buenísimo, riquísimo.",
+				"pattern": [
+					"el / la / los / las + существительное + más / menos + прилагательное + de: el piso más caro del barrio",
+					"el mejor, la peor + существительное + de: la mejor paella de Valencia",
+					"прилагательное + -ísimo: caro → carísimo, rico → riquísimo, largo → larguísimo"
+				],
+				"body": [
+					"Чтобы сказать «самый» или «наименее», испанский использует артикль и сравнительную форму: el piso más caro (самая дорогая квартира), la calle más bonita, los meses menos fríos. Существительное стоит между артиклем и más, и второго артикля нет: el piso más caro, а не el piso el más caro. Без существительного — el más caro, la más alta: Lucía es la más alta de la clase. Группа, внутри которой сравнивают, вводится предлогом de (с формами del и de la): el piso más caro del barrio, el mejor día del año.",
+					"Mejor и peor обычно стоят перед существительным: la mejor paella de Valencia, el peor día de mi vida. Mayor и menor используются для возраста: mi hermano mayor, la menor de la familia. Mejor уже значит «лучше», поэтому más mejor — всегда ошибка.",
+					"Для значения «очень, чрезвычайно» испанский добавляет к прилагательному -ísimo, и оно согласуется, как любое прилагательное: caro → carísimo, guapa → guapísima, bueno → buenísimo, fácil → facilísimo, а -ble превращается в -bilísimo: amable → amabilísimo. Это похоже на русские формы вроде «вкуснейший», «дорогущий», но в испанском они гораздо обычнее. Некоторые написания меняются, чтобы сохранить звук: c → qu (rico → riquísimo, poco → poquísimo), g → gu (largo → larguísimo), z → c (feliz → felicísimo). На первом i в -ísimo всегда стоит знак ударения. Эта форма сильнее, чем muy (caro, muy caro, carísimo), и в Испании звучит очень часто, особенно о еде: ¡Está buenísimo! Никогда не соединяйте их: muy carísimo — ошибка.",
+					"Русскоговорящие переводят «самый высокий в классе» дословно и говорят el más alto en la clase. В испанском после превосходной степени стоит de: el más alto de la clase. И, как по-русски нельзя сказать «более лучший», по-испански нельзя сказать la más mejor: говорите la mejor."
+				],
+				"examples": [
+					{
+						"id": "a2-superlatives-1",
+						"text": "Es el piso más caro del barrio.",
+						"translation": "Это самая дорогая квартира в районе.",
+						"focus": "del",
+						"distractors": [
+							"de el",
+							"que el",
+							"como el"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-2",
+						"text": "Esta es la mejor paella de Valencia.",
+						"translation": "Это лучшая паэлья в Валенсии.",
+						"focus": "la mejor",
+						"distractors": [
+							"la más mejor",
+							"la mejora",
+							"lo mejor"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-3",
+						"text": "Este jamón está riquísimo.",
+						"translation": "Этот хамон просто восхитительный.",
+						"focus": "riquísimo",
+						"distractors": [
+							"ricísimo",
+							"riquísima",
+							"más riquísimo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-4",
+						"text": "Lucía es la más alta de la clase.",
+						"translation": "Лусия самая высокая в классе.",
+						"focus": "la más alta",
+						"distractors": [
+							"la alta más",
+							"más alta",
+							"la mayor alta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-5",
+						"text": "El viaje en autobús es larguísimo.",
+						"reading": "/el ˈβjaxe en awtoˈβus es laɾˈɣisimo/",
+						"translation": "Поездка на автобусе ужасно долгая.",
+						"focus": "larguísimo",
+						"distractors": [
+							"largísimo",
+							"larguisimo",
+							"muy larguísimo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-6",
+						"text": "Diciembre y enero son los meses más fríos del año.",
+						"translation": "Декабрь и январь — самые холодные месяцы в году.",
+						"focus": "los meses más fríos",
+						"distractors": [
+							"los más fríos meses",
+							"los meses los más fríos",
+							"los meses mayor fríos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-7",
+						"text": "La camarera ha sido amabilísima.",
+						"translation": "Официантка была очень-очень любезной.",
+						"focus": "amabilísima",
+						"distractors": [
+							"amablísima",
+							"amabilísimo",
+							"muy amabilísima"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Ударные притяжательные: mío, el tuyo",
+			"lesson": {
+				"id": "a2-possessive-pronouns",
+				"level": "a2",
+				"title": "Ударные притяжательные: mío, tuyo, el nuestro",
+				"summary": "Ударные притяжательные mío, tuyo, suyo, nuestro, vuestro и suyo согласуются с тем, чем владеют. Они стоят после ser (es mío), после существительного (un amigo mío) и с артиклем заменяют существительное (mi casa y la tuya).",
+				"pattern": [
+					"mío, tuyo, suyo, nuestro, vuestro, suyo + -o / -a / -os / -as",
+					"ser + притяжательное: Es mío. ¿Es vuestra? / существительное + притяжательное: un amigo mío",
+					"артикль + притяжательное: mi coche y el tuyo; ¿Este es el vuestro?"
+				],
+				"body": [
+					"Кроме кратких притяжательных mi, tu, su, в испанском есть ударные формы: mío (мой), tuyo (твой), suyo (его, её, их, а также ваш при usted и ustedes), nuestro (наш) и vuestro (ваш, при vosotros). Как прилагательные, они согласуются с тем, чем владеют, а не с владельцем — так же, как русское «мой, моя, мои»: mío, mía, míos, mías (со знаком ударения), tuyo, tuya, tuyos, tuyas и так далее. После ser они обычно стоят без артикля: ¿De quién es esta chaqueta? — Es mía (Чья это куртка? — Моя). Chicos, ¿estas maletas son vuestras?",
+					"После существительного они значат «один из моих, один из твоих»: un amigo mío (один мой друг, мой знакомый), una prima suya (его или её двоюродная сестра), unos compañeros nuestros. Сказать un mi amigo, по образцу русского «один мой друг», или un amigo de mí нельзя. Вы знаете и устойчивое восклицание ¡Dios mío! (Боже мой!).",
+					"С артиклем они заменяют уже упомянутое существительное: Mi casa es pequeña y la tuya es grande (Мой дом маленький, а твой большой), Tu móvil es mejor que el mío, Nuestro piso tiene dos habitaciones y el vuestro tres. Здесь артикль обязателен: mi coche es más pequeño que el tuyo, а не que tuyo. После ser возможны оба варианта с небольшой разницей: ¿Este coche es vuestro? спрашивает, кому принадлежит машина, а ¿Este coche es el vuestro? — какая из машин ваша. Так как suyo может значить очень многое, часто говорят el de él, el de ella или el de usted.",
+					"В русском артиклей нет, и «твоя» спокойно заменяет «твою машину» («моя машина больше твоей»), поэтому русскоговорящие часто его пропускают: mi coche es más grande que tuyo. Говорите el tuyo, la mía, los nuestros, когда притяжательное заменяет существительное, и un amigo mío, когда речь об «одном из моих друзей»."
+				],
+				"examples": [
+					{
+						"id": "a2-possessive-pronouns-1",
+						"text": "¿De quién es esta chaqueta? ¿Es tuya?",
+						"translation": "Чья это куртка? Твоя?",
+						"focus": "tuya",
+						"distractors": [
+							"tuyo",
+							"tu",
+							"la tu"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-2",
+						"text": "Esta noche viene a cenar un amigo mío.",
+						"translation": "Сегодня вечером ко мне на ужин придёт один мой друг.",
+						"focus": "un amigo mío",
+						"distractors": [
+							"un amigo de mí",
+							"un mío amigo",
+							"un amigo mi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-3",
+						"text": "Mi coche es más pequeño que el tuyo.",
+						"translation": "Моя машина меньше твоей.",
+						"focus": "el tuyo",
+						"distractors": [
+							"tuyo",
+							"tu",
+							"el tu"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-4",
+						"text": "Chicos, ¿estas maletas son vuestras?",
+						"translation": "Ребята, это ваши чемоданы?",
+						"focus": "vuestras",
+						"distractors": [
+							"vuestros",
+							"vuestra",
+							"vosotras"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-5",
+						"text": "Nuestro piso tiene dos habitaciones y el vuestro tres.",
+						"translation": "В нашей квартире две комнаты, а в вашей три.",
+						"focus": "el vuestro",
+						"distractors": [
+							"vuestro",
+							"la vuestra",
+							"el vosotros"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-6",
+						"text": "Estas gafas no son mías.",
+						"translation": "Это не мои очки.",
+						"focus": "mías",
+						"distractors": [
+							"mis",
+							"míos",
+							"mía"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-7",
+						"text": "Carlos y yo somos vecinos, pero mis padres viven en Bilbao y los suyos en Sevilla.",
+						"translation": "Мы с Карлосом соседи, но мои родители живут в Бильбао, а его — в Севилье.",
+						"focus": "los suyos",
+						"distractors": [
+							"sus",
+							"los sus",
+							"las suyas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Indefinido: правильные глаголы",
+			"lesson": {
+				"id": "a2-indefinido-regular",
+				"level": "a2",
+				"title": "Pretérito indefinido: правильные глаголы",
+				"summary": "Indefinido — прошедшее время для завершённых действий в закончившийся отрезок времени: ayer, anoche, el lunes pasado, en 2019, hace dos años. Глаголы на -ar: hablé, hablaste, habló, hablamos, hablasteis, hablaron; на -er и -ir: comí, comiste, comió, comimos, comisteis, comieron.",
+				"pattern": [
+					"-ar: hablé, hablaste, habló, hablamos, hablasteis, hablaron",
+					"-er / -ir: comí, comiste, comió, comimos, comisteis, comieron; viví, viviste, vivió...",
+					"ayer, anoche, el lunes pasado, la semana pasada, en 2019, hace dos años"
+				],
+				"body": [
+					"Pretérito indefinido (его называют также pretérito perfecto simple) рассказывает о том, что произошло в уже закончившийся отрезок времени: Ayer hablé con mi madre (Вчера я поговорил с мамой), Anoche cenamos en un bar, En 2019 viví en Londres, Mis padres compraron un piso hace dos años. Типичные слова времени: ayer (вчера), anoche (вчера вечером, ночью), anteayer (позавчера), el lunes pasado, la semana pasada, el año pasado, en agosto, en 2019 и hace dos años (два года назад). В Испании уже знакомый вам perfecto охватывает сегодняшний день и опыт без даты; как два времени делят между собой прошлое — тема отдельного урока.",
+					"Окончания глаголов на -ar: -é, -aste, -ó, -amos, -asteis, -aron: hablé, hablaste, habló, hablamos, hablasteis, hablaron. У глаголов на -er и -ir окончания общие: -í, -iste, -ió, -imos, -isteis, -ieron: comí, comiste, comió, comimos, comisteis, comieron; viví, viviste, vivió, vivimos, vivisteis, vivieron. Форма nosotros у глаголов на -ar и -ir совпадает с настоящим временем (hablamos, vivimos), поэтому, какое это время, подсказывает слово времени: Ayer hablamos con Ana. У глаголов на -er формы различаются: comemos (мы едим), comimos (мы поели).",
+					"Формы yo и él ударны на окончании и всегда пишутся со знаком ударения: hablé, habló, comí, comió. Без него получается другое слово: hablo /ˈaβlo/ — «я говорю», habló /aˈβlo/ — «он или она поговорил(а)». Вы знаете по русскому, как ударение меняет смысл (за́мок и замо́к), но в испанском оно ещё и пишется. Форма vosotros оканчивается на -steis: hablasteis, comisteis, vivisteis. Вы услышите hablastes и comistes для tú, но это ошибки: форма tú — hablaste, comiste, без конечного -s, а форма vosotros — hablasteis, comisteis.",
+					"Русскоговорящие часто забывают знак ударения, а он меняет смысл (hablo, habló). Кроме того, не пытайтесь выбирать между perfecto и indefinido по виду глагола, как между «говорил» и «поговорил»: оба времени передают и то, и другое, а решает отрезок времени. С ayer, el año pasado или en 2019 в Испании нужен indefinido. Глаголы с изменениями написания, например busqué, и неправильные глаголы — в следующих двух уроках."
+				],
+				"examples": [
+					{
+						"id": "a2-indefinido-regular-1",
+						"text": "Ayer hablé con mi madre por teléfono.",
+						"reading": "/aˈʝeɾ aˈβle kom mi ˈmaðɾe poɾ teˈlefono/",
+						"translation": "Вчера я поговорил с мамой по телефону.",
+						"focus": "hablé",
+						"distractors": [
+							"hablo",
+							"hablí",
+							"hablié"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-regular-2",
+						"text": "Juan llamó a su hermana anoche.",
+						"reading": "/xwan ʝaˈmo a su eɾˈmana aˈnot͡ʃe/",
+						"translation": "Хуан позвонил сестре вчера вечером.",
+						"focus": "llamó",
+						"distractors": [
+							"llamo",
+							"llamé",
+							"llamaste"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-regular-3",
+						"text": "¿Vosotros cenasteis en casa el sábado pasado?",
+						"translation": "Вы ужинали дома в прошлую субботу?",
+						"focus": "cenasteis",
+						"distractors": [
+							"cenastes",
+							"cenáis",
+							"cenaste"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-regular-4",
+						"text": "En 2019 viví seis meses en Londres.",
+						"translation": "В 2019 году я полгода жил в Лондоне.",
+						"focus": "viví",
+						"distractors": [
+							"vivé",
+							"vivo",
+							"vivi"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-regular-5",
+						"text": "Mis padres compraron un piso hace dos años.",
+						"translation": "Мои родители купили квартиру два года назад.",
+						"focus": "compraron",
+						"distractors": [
+							"comprieron",
+							"compran",
+							"compró"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-regular-6",
+						"text": "Ayer comimos en un bar de tapas.",
+						"translation": "Вчера мы обедали в баре с тапас.",
+						"focus": "comimos",
+						"distractors": [
+							"comemos",
+							"comiemos",
+							"comímos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-regular-7",
+						"text": "¿A qué hora saliste ayer del trabajo?",
+						"translation": "Во сколько ты вчера ушёл с работы?",
+						"focus": "saliste",
+						"distractors": [
+							"salistes",
+							"saliestes",
+							"salaste"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Indefinido: неправильные глаголы",
+			"lesson": {
+				"id": "a2-indefinido-irregular",
+				"level": "a2",
+				"title": "Indefinido: неправильные глаголы (tuve, hice, dije, fui)",
+				"summary": "У многих частых глаголов в indefinido неправильная основа и окончания без знака ударения: tuve, estuve, pude, puse, supe, quise, vine, hice, dije, traje, conduje. У ser и ir общий набор форм (fui, fuiste, fue...), а у dar — di, dio.",
+				"pattern": [
+					"tener → tuv-, estar → estuv-, poder → pud-, poner → pus-, saber → sup-, querer → quis-, venir → vin-",
+					"окончания: -e, -iste, -o, -imos, -isteis, -ieron: hice, hiciste, hizo; decir, traer: dijeron, trajeron",
+					"ser / ir: fui, fuiste, fue, fuimos, fuisteis, fueron; dar: di, diste, dio, dimos, disteis, dieron"
+				],
+				"body": [
+					"Самые частые глаголы в indefinido неправильные. У них особая основа и свои окончания: -e, -iste, -o, -imos, -isteis, -ieron. Формы yo и él ударны на основе, поэтому знака ударения у них нет: tener → tuve, tuviste, tuvo, tuvimos, tuvisteis, tuvieron. По той же схеме: estar → estuve, poder → pude, poner → puse, saber → supe, querer → quise, venir → vine и hacer → hice, hiciste, hizo (с z, чтобы сохранить звук), hicimos, hicisteis, hicieron.",
+					"Глаголы, основа которых оканчивается на j, теряют i в окончании формы ellos: decir → dije, dijiste, dijo, dijimos, dijisteis, dijeron; traer → traje, trajeron; conducir → conduje, condujeron (и traducir → traduje, tradujeron). Форм dijieron и trajieron не существует.",
+					"У ser и ir совершенно одинаковые формы: fui, fuiste, fue, fuimos, fuisteis, fueron. Какой это глагол, подсказывает контекст: Fue un concierto fantástico (Это был потрясающий концерт) — ser, Fue a Granada en tren (Она поехала в Гранаду на поезде) — ir, обычно с a и местом. Dar берёт окончания глаголов на -er и -ir, но di и dio односложны и пишутся без знака ударения: di, diste, dio, dimos, disteis, dieron.",
+					"Учащиеся ставят знак ударения по аналогии с правильными глаголами (tuvé, hizó, estuvó) — эти формы неправильны. Они также «выравнивают» глаголы (tenió, hació) и говорят dijieron. Отработайте формы vosotros: они длинные, но строятся по общему правилу: estuvisteis, hicisteis, fuisteis, а не fuistes. Глаголы с изменениями основы и написания — в следующем уроке."
+				],
+				"examples": [
+					{
+						"id": "a2-indefinido-irregular-1",
+						"text": "El verano pasado estuvimos en Asturias.",
+						"translation": "Прошлым летом мы были в Астурии.",
+						"focus": "estuvimos",
+						"distractors": [
+							"estamos",
+							"estuvemos",
+							"estubimos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-2",
+						"text": "Ayer no pude ir a clase.",
+						"translation": "Вчера я не смог пойти на занятие.",
+						"focus": "pude",
+						"distractors": [
+							"pudé",
+							"podí",
+							"puedo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-3",
+						"text": "¿Qué hicisteis el fin de semana?",
+						"translation": "Что вы делали на выходных?",
+						"focus": "hicisteis",
+						"distractors": [
+							"hicistes",
+							"hacisteis",
+							"hizisteis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-4",
+						"text": "Marta hizo una tarta de chocolate.",
+						"reading": "/ˈmaɾta ˈiθo ˈuna ˈtaɾta ðe t͡ʃokoˈlate/",
+						"translation": "Марта испекла шоколадный торт.",
+						"focus": "hizo",
+						"distractors": [
+							"hizó",
+							"hició",
+							"hació"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-5",
+						"text": "Mis amigos me dijeron la verdad.",
+						"translation": "Друзья сказали мне правду.",
+						"focus": "dijeron",
+						"distractors": [
+							"dijieron",
+							"decieron",
+							"dicieron"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-6",
+						"text": "Fue un concierto fantástico.",
+						"translation": "Это был потрясающий концерт.",
+						"focus": "Fue",
+						"distractors": [
+							"Fué",
+							"Fui",
+							"Fuo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-7",
+						"text": "Anoche fuimos al cine y luego dimos un paseo.",
+						"translation": "Вчера вечером мы ходили в кино, а потом погуляли.",
+						"focus": "dimos",
+						"distractors": [
+							"diemos",
+							"dímos",
+							"dieramos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-irregular-8",
+						"text": "¿Quién trajo el vino?",
+						"translation": "Кто принёс вино?",
+						"focus": "trajo",
+						"distractors": [
+							"trajó",
+							"traió",
+							"traejo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"tener",
+					"estar",
+					"poder",
+					"poner",
+					"saber",
+					"querer",
+					"venir",
+					"hacer",
+					"decir",
+					"traer",
+					"ser",
+					"ir"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Indefinido: изменения основы и написания",
+			"lesson": {
+				"id": "a2-indefinido-stem-spelling",
+				"level": "a2",
+				"title": "Indefinido: изменения основы, y и изменения написания",
+				"summary": "Глаголы на -ir с чередованием в основе меняют e на i или o на u в формах él и ellos: pidió, pidieron, durmió. У leer, oír и construir там пишется y: leyó, oyeron. Глаголы на -car, -gar и -zar меняют написание в форме yo: busqué, llegué, empecé.",
+				"pattern": [
+					"глаголы на -ir, él / ellos: pedir → pidió, pidieron; sentir → sintió; dormir → durmió; morir → murieron",
+					"гласная + -er / -ir, él / ellos: leer → leyó, leyeron; oír → oyó, oyeron; construir → construyó",
+					"yo: buscar → busqué, llegar → llegué, empezar → empecé, cruzar → crucé"
+				],
+				"body": [
+					"Глаголы на -ir, у которых меняется основа в настоящем времени, меняют её и в indefinido, но только в формах él и ellos, и по-другому: e становится i, а o становится u. Pedir: pedí, pediste, pidió, pedimos, pedisteis, pidieron. То же происходит с sentir (sintió), preferir (prefirió), repetir (repitió), servir (sirvió), seguir (siguió), dormir (durmió, durmieron) и morir (murió, murieron). Глаголы на -ar и -er, у которых основа меняется в настоящем времени, здесь правильные: pensar → pensé, pensó; volver → volví, volvió; empezar → empezó; jugar → jugó.",
+					"Когда основа оканчивается на гласную, как в leer, creer, caer, oír и construir, i в окончаниях -ió и -ieron превращается в y: leyó, leyeron, creyó, cayó, oyó, oyeron, construyó, construyeron. Остальные формы leer, creer и oír пишутся со знаком ударения на i: leí, leíste, leímos, leísteis; oí, oíste.",
+					"Некоторые глаголы меняют написание в форме yo, чтобы сохранить звук перед é: c становится qu (buscar → busqué, sacar → saqué, tocar → toqué), g становится gu (llegar → llegué, pagar → pagué, jugar → jugué), а z становится c (empezar → empecé, cruzar → crucé). Меняется только написание, звук остаётся прежним: busqué /busˈke/, llegué /ʝeˈɣe/. Остальные формы правильные: buscó, llegó, empezó.",
+					"Эти формы постоянно встречаются в биографиях: Lorca nació en Fuente Vaqueros y murió en 1936. Учащиеся переносят чередование настоящего времени в прошедшее (piensó, empiezó, vuelvió) или забывают y (leió); другие, наоборот, оставляют неизменённую основу там, где глаголам на -ir нужно изменение (pedió, dormió). Новых случаев употребления времени здесь нет, только эти формы."
+				],
+				"examples": [
+					{
+						"id": "a2-indefinido-stem-spelling-1",
+						"text": "Federico García Lorca murió en 1936.",
+						"translation": "Федерико Гарсиа Лорка погиб в 1936 году.",
+						"focus": "murió",
+						"distractors": [
+							"morió",
+							"muerió",
+							"murío"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-2",
+						"text": "En el restaurante, Ana pidió una paella.",
+						"translation": "В ресторане Ана заказала паэлью.",
+						"focus": "pidió",
+						"distractors": [
+							"pedió",
+							"pidé",
+							"piedió"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-3",
+						"text": "Mi abuelo leyó todos los libros de Galdós.",
+						"translation": "Мой дедушка прочитал все книги Гальдоса.",
+						"focus": "leyó",
+						"distractors": [
+							"leió",
+							"leó",
+							"leyió"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-4",
+						"text": "Ayer llegué tarde al trabajo.",
+						"reading": "/aˈʝeɾ ʝeˈɣe ˈtaɾðe al tɾaˈβaxo/",
+						"translation": "Вчера я опоздал на работу.",
+						"focus": "llegué",
+						"distractors": [
+							"llegé",
+							"llegue",
+							"lleguí"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-5",
+						"text": "Los niños durmieron muy bien.",
+						"translation": "Дети очень хорошо спали.",
+						"focus": "durmieron",
+						"distractors": [
+							"dormieron",
+							"duermieron",
+							"durmeron"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-6",
+						"text": "Picasso empezó a pintar muy joven.",
+						"translation": "Пикассо начал рисовать совсем юным.",
+						"focus": "empezó",
+						"distractors": [
+							"empiezó",
+							"empecó",
+							"empecé"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-7",
+						"text": "Los vecinos oyeron un ruido muy raro.",
+						"translation": "Соседи услышали очень странный шум.",
+						"focus": "oyeron",
+						"distractors": [
+							"oieron",
+							"oyieron",
+							"oyron"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinido-stem-spelling-8",
+						"text": "Empecé a estudiar español en 2022.",
+						"translation": "Я начал учить испанский в 2022 году.",
+						"focus": "Empecé",
+						"distractors": [
+							"Empezé",
+							"Empiecé",
+							"Empecí"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Время в прошлом: hace, desde, durante",
+			"lesson": {
+				"id": "a2-past-time-markers",
+				"level": "a2",
+				"title": "Время в прошлом: hace, desde, desde hace, durante",
+				"summary": "Hace + отрезок времени значит «назад»: llegué hace tres años. С настоящим временем desde + дата и desde hace + отрезок показывают, как долго что-то длится до сих пор: vivo aquí desde 2020, desde hace seis años. Durante указывает длительность завершённого периода.",
+				"pattern": [
+					"indefinido + hace + отрезок времени: Llegué a Madrid hace tres años.",
+					"настоящее время + desde + дата / desde hace + отрезок: Vivo aquí desde 2020. Vivo aquí desde hace seis años.",
+					"durante dos años; de 2015 a 2019; al año siguiente; dos años después; ¿Cuánto tiempo hace que...?"
+				],
+				"body": [
+					"Hace + отрезок времени значит «назад»: Llegué a Madrid hace tres años (Я приехал в Мадрид три года назад), Hace un rato vi a Pablo. Обратите внимание: hace стоит перед отрезком времени, а русское «назад» — после. Эту группу можно поставить и в начало: Hace tres años llegué a Madrid. Как краткий ответ: ¿Cuándo llegaste? — Hace dos meses.",
+					"О том, что началось в прошлом и продолжается сейчас, по-испански говорят в настоящем времени — точно как по-русски: «живу здесь с 2020 года», «учу испанский уже полгода». На это можно опираться. Desde (с) употребляется с моментом времени: Vivo en este piso desde 2020, desde enero, desde el lunes. Desde hace употребляется с отрезком времени: Estudio español desde hace seis meses (Я учу испанский уже полгода). Обычный вопрос — ¿Cuánto tiempo hace que vives aquí? (Сколько ты уже здесь живёшь?) или ¿Desde cuándo vives aquí?, а один из ответов — Hace seis años que vivo aquí.",
+					"Для завершённого периода используйте durante или просто длительность: Viví en Berlín durante dos años или Viví dos años en Berlín (как в русском «два года жил»). «С... по» — это de... a: Trabajé en un banco de 2015 a 2019. Чтобы рассказать историю по порядку, используйте al año siguiente (на следующий год), dos años después или dos años más tarde (два года спустя): Se casaron en 2010 y dos años después tuvieron una hija. Por dos años для длительности распространено в Латинской Америке; в Испании говорите durante dos años.",
+					"Некоторые учащиеся ставят глагол в прошедшее время: Viví aquí desde hace dos años, хотя всё ещё живут здесь. Если это верно и сейчас, глагол стоит в настоящем: Vivo aquí desde hace dos años. Русскоговорящие часто просто опускают предлог, как в «живу здесь два года», и говорят Vivo aquí dos años; для того, что длится до сих пор, нужно desde hace. Конструкция llevar + герундий (llevo dos años viviendo aquí) будет на уровне B1."
+				],
+				"examples": [
+					{
+						"id": "a2-past-time-markers-1",
+						"text": "Llegué a Madrid hace tres años.",
+						"translation": "Я приехал в Мадрид три года назад.",
+						"focus": "hace",
+						"distractors": [
+							"desde hace",
+							"desde",
+							"durante"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-time-markers-2",
+						"text": "Vivo en este piso desde 2020.",
+						"translation": "Я живу в этой квартире с 2020 года.",
+						"focus": "desde",
+						"distractors": [
+							"desde hace",
+							"hace",
+							"durante"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-time-markers-3",
+						"text": "Estudio español desde hace seis meses.",
+						"translation": "Я учу испанский уже полгода.",
+						"focus": "Estudio",
+						"distractors": [
+							"Estudié",
+							"Estudiaré",
+							"Estudiando"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-time-markers-4",
+						"text": "Viví en Berlín durante dos años.",
+						"translation": "Я два года жил в Берлине.",
+						"focus": "durante",
+						"distractors": [
+							"desde hace",
+							"desde",
+							"en"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-time-markers-5",
+						"text": "¿Cuánto tiempo hace que trabajas aquí?",
+						"translation": "Сколько ты уже здесь работаешь?",
+						"focus": "hace que",
+						"distractors": [
+							"hace de",
+							"es que",
+							"desde hace que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-time-markers-6",
+						"text": "Trabajé en un banco de 2015 a 2019.",
+						"translation": "Я работал в банке с 2015 по 2019 год.",
+						"focus": "de 2015 a 2019",
+						"distractors": [
+							"en 2015 a 2019",
+							"hace 2015 a 2019",
+							"durante 2015 a 2019"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-past-time-markers-7",
+						"text": "Se casaron en 2010 y dos años después tuvieron una hija.",
+						"translation": "Они поженились в 2010 году, а через два года у них родилась дочь.",
+						"focus": "después",
+						"distractors": [
+							"hace",
+							"desde",
+							"durante"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"hace",
+					"desde",
+					"durante",
+					"después"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Perfecto или indefinido: норма Испании",
+			"lesson": {
+				"id": "a2-perfecto-vs-indefinido",
+				"level": "a2",
+				"title": "Perfecto или indefinido: правило Испании",
+				"summary": "В Испании решает время: perfecto — для периода, который включает настоящий момент (hoy, esta mañana, este año, últimamente), и для опыта без даты; indefinido — для закончившегося времени (ayer, el año pasado, en agosto, hace un mes).",
+				"pattern": [
+					"hoy, esta mañana, esta semana, este verano, este año, últimamente → he ido",
+					"ayer, anoche, la semana pasada, el año pasado, en agosto, hace un mes → fui",
+					"Esta semana he ido al Prado. / La semana pasada fui al Prado."
+				],
+				"body": [
+					"Теперь вы знаете два прошедших времени. В Испании выбор зависит прежде всего от того, о каком времени вы говорите. Если это период, включающий настоящий момент, например hoy, esta mañana, esta semana, este verano, este año или últimamente (в последнее время), используйте perfecto — при условии, что вы ощущаете этот период как ещё не закончившийся (в октябре este verano обычно требует indefinido): Esta semana he ido al Prado (На этой неделе я сходил в Прадо). Если период закончился, например ayer, anoche, la semana pasada, el año pasado, en agosto или hace un mes, используйте indefinido: La semana pasada fui al Prado (На прошлой неделе я ходил в Прадо). Одно и то же действие в одном и том же месте меняет время вместе со словом времени.",
+					"Если слова времени нет, подумайте, что вы хотите сказать. Для жизненного опыта до настоящего момента, с alguna vez, nunca или dos veces, используйте perfecto: ¿Has estado alguna vez en Japón? Для одного случая в известное, закончившееся время — indefinido: Estuve en Japón en 2018. Для только что случившихся новостей в Испании тоже используют perfecto, даже без слова времени: ¡Se ha roto la tele! (Телевизор сломался!), ¡Ha ganado el Madrid! Ya и todavía no обычно сочетаются с perfecto, если закончившееся время не названо: Todavía no he terminado.",
+					"Это система Мадрида и большей части Испании. В Галисии, Астурии, на Канарах и в Латинской Америке предпочитают indefinido даже для сегодняшнего дня: Esta mañana fui al médico. Там это нормально. В Мадриде для сегодняшнего дня обычен perfecto; indefinido с esta mañana звучит, когда утро ощущается как завершённое, но менее естественно, поэтому в этом курсе используйте систему Испании.",
+					"В русском одно прошедшее время, а выбор между «ходил» и «сходил» — вопрос вида. Поэтому русскоговорящие часто выбирают испанское время по виду: perfecto для «сходил», indefinido для «ходил». Это неверно: Ayer fui al cine — «вчера я сходил в кино», и всё равно indefinido, потому что вчерашний день закончился; Esta semana he ido dos veces al gimnasio — «на этой неделе я дважды ходил в спортзал», и всё равно perfecto. Ayer he ido al cine в Испании — ошибка. И о том, что длится до сих пор, говорите в настоящем, как по-русски: vivo aquí desde..., а не he vivido."
+				],
+				"examples": [
+					{
+						"id": "a2-perfecto-vs-indefinido-1",
+						"text": "La semana pasada fui al Prado con mis padres.",
+						"translation": "На прошлой неделе я ходил в Прадо с родителями.",
+						"focus": "fui",
+						"distractors": [
+							"he ido",
+							"voy",
+							"iré"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-2",
+						"text": "Esta semana he ido dos veces al gimnasio.",
+						"translation": "На этой неделе я два раза ходил в спортзал.",
+						"focus": "he ido",
+						"distractors": [
+							"he fui",
+							"he iba",
+							"hay ido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-3",
+						"text": "¡Se ha roto la tele!",
+						"translation": "Телевизор сломался!",
+						"focus": "ha roto",
+						"distractors": [
+							"ha rompido",
+							"ha rota",
+							"es roto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-4",
+						"text": "Estuve en Japón en 2018.",
+						"translation": "Я был в Японии в 2018 году.",
+						"focus": "Estuve",
+						"distractors": [
+							"He estado",
+							"Estoy",
+							"Estuvé"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-5",
+						"text": "¿Habéis probado alguna vez el pulpo a la gallega?",
+						"translation": "Вы когда-нибудь пробовали осьминога по-галисийски?",
+						"focus": "alguna vez",
+						"distractors": [
+							"ayer",
+							"el año pasado",
+							"en 2019"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-6",
+						"text": "Últimamente he dormido muy mal.",
+						"translation": "В последнее время я очень плохо сплю.",
+						"focus": "Últimamente",
+						"distractors": [
+							"Ayer",
+							"El mes pasado",
+							"Hace un año"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-7",
+						"text": "Hace un mes empecé un curso de cocina.",
+						"translation": "Месяц назад я начал ходить на кулинарные курсы.",
+						"focus": "empecé",
+						"distractors": [
+							"he empezado",
+							"empiezo",
+							"empezé"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-perfecto-vs-indefinido-8",
+						"text": "Este verano hemos estado en Menorca.",
+						"translation": "Этим летом мы съездили на Менорку.",
+						"focus": "hemos estado",
+						"distractors": [
+							"habemos estado",
+							"hemos estados",
+							"somos estado"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

@@ -653,7 +653,7 @@ func checkBundledGrammarPair(t *testing.T, language, srcID, twinID, wantLevels s
 }
 
 // TestBundledKoreanGrammarPacks checks the committed Korean packs (#209, K14): ko-grammar (explained in English) and
-// its twins ko-grammar-de (German), ko-grammar-hr (Croatian), ko-grammar-ja (Japanese) and ko-grammar-zh (Chinese) have the same four levels without a badge and the same
+// its twins ko-grammar-de (German), ko-grammar-hr (Croatian), ko-grammar-ja (Japanese), ko-grammar-zh (Chinese) and ko-grammar-es (Spanish) have the same four levels without a badge and the same
 // lessons in the same order, none naming another as sameAs; a reading, where an example has one, is the sentence's
 // pronunciation in Hangul and differs from the text; every focus is a whole-word gap that occurs once; all import, and
 // the Grammar list of Korean shows the five packs.
@@ -673,7 +673,7 @@ func TestBundledKoreanGrammarPacks(t *testing.T) {
 		}
 		return data
 	}
-	ids := []string{"ko-grammar", "ko-grammar-de", "ko-grammar-hr", "ko-grammar-ja", "ko-grammar-zh"}
+	ids := []string{"ko-grammar", "ko-grammar-de", "ko-grammar-hr", "ko-grammar-ja", "ko-grammar-zh", "ko-grammar-es"}
 	all := make([]grammar.Data, len(ids))
 	for i, id := range ids {
 		all[i] = read(id)
@@ -759,6 +759,7 @@ func TestBundledKoreanGrammarPacks(t *testing.T) {
 	checkSameExamples(t, "ko-grammar", "ko-grammar-hr")
 	checkSameExamples(t, "ko-grammar", "ko-grammar-ja")
 	checkSameExamples(t, "ko-grammar", "ko-grammar-zh")
+	checkSameExamples(t, "ko-grammar", "ko-grammar-es")
 }
 
 // The committed ms-grammar pack (#210): Malay explained in English, the
@@ -865,16 +866,16 @@ func TestBundledFrenchGrammarPacks(t *testing.T) {
 }
 
 // TestBundledChineseGrammarTwins checks the committed translations of zh-grammar: zh-grammar-de (German),
-// zh-grammar-hr (Croatian), zh-grammar-ja (Japanese) and zh-grammar-ko (Korean) have the same levels and lessons in the same order, none naming another as sameAs, the
+// zh-grammar-hr (Croatian), zh-grammar-ja (Japanese), zh-grammar-ko (Korean) and zh-grammar-es (Spanish) have the same levels and lessons in the same order, none naming another as sameAs, the
 // same examples.
 func TestBundledChineseGrammarTwins(t *testing.T) {
-	checkGrammarTwins(t, "zh-grammar", "zh-grammar-de", "zh-grammar-hr", "zh-grammar-ja", "zh-grammar-ko")
+	checkGrammarTwins(t, "zh-grammar", "zh-grammar-de", "zh-grammar-hr", "zh-grammar-ja", "zh-grammar-ko", "zh-grammar-es")
 }
 
 // TestBundledJapaneseGrammarTwins does the same for the translations of ja-grammar: ja-grammar-de (German) and
-// ja-grammar-hr (Croatian), ja-grammar-zh (Chinese) and ja-grammar-ko (Korean).
+// ja-grammar-hr (Croatian), ja-grammar-zh (Chinese), ja-grammar-ko (Korean) and ja-grammar-es (Spanish).
 func TestBundledJapaneseGrammarTwins(t *testing.T) {
-	checkGrammarTwins(t, "ja-grammar", "ja-grammar-de", "ja-grammar-hr", "ja-grammar-zh", "ja-grammar-ko")
+	checkGrammarTwins(t, "ja-grammar", "ja-grammar-de", "ja-grammar-hr", "ja-grammar-zh", "ja-grammar-ko", "ja-grammar-es")
 }
 
 // checkGrammarTwins fails unless every twin of srcID has srcID's levels and lessons in the same order, none naming

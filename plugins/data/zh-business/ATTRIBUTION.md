@@ -28,5 +28,5 @@ factory visits, CVs and interviews). Simplified characters, pinyin with tone mar
 `hsk4-coordinate-clauses`, `hsk4-decimals-fractions`, `hsk4-conditional-yaoshi-fouze`, `hsk4-sequence-clauses`,
 `hsk4-frames-emphatic`, `hsk4-adversative-clauses`, `hsk4-comparison-buru`, `hsk3-time-since-action`) are those of the
 bundled `zh-grammar` pack. The source the file is generated from lives outside the repository (`gen.py` and its
-units); edit the generator, not the JSON, when it is at hand. `grammarLanguages` names `zh-grammar-de`, `zh-grammar-hr`, `zh-grammar-ja` and `zh-grammar-ko`, the same lessons explained in German, Croatian, Japanese and Korean, which a German, Croatian, Japanese or Korean interface shows when
+units); edit the generator, not the JSON, when it is at hand. `grammarLanguages` names `zh-grammar-de`, `zh-grammar-hr`, `zh-grammar-ja`, `zh-grammar-ko` and `zh-grammar-es`, the same lessons explained in German, Croatian, Japanese, Korean and Spanish, which a German, Croatian, Japanese, Korean or Spanish interface shows when
 it is installed. This entry was added to the JSON by hand; add it to the generator too.

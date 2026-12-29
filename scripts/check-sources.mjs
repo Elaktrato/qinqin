@@ -85,11 +85,13 @@ export const PROJECT_PACKS = [
 	'zh-grammar-hr',
 	'zh-grammar-ja',
 	'zh-grammar-ko',
+	'zh-grammar-es',
 	'ja-grammar',
 	'ja-grammar-de',
 	'ja-grammar-hr',
 	'ja-grammar-zh',
 	'ja-grammar-ko',
+	'ja-grammar-es',
 	'de-grammar-hr',
 	'de-grammar-en',
 	'ru-grammar',
@@ -116,6 +118,7 @@ export const PROJECT_PACKS = [
 	'ko-grammar-hr',
 	'ko-grammar-ja',
 	'ko-grammar-zh',
+	'ko-grammar-es',
 	'ms-decks',
 	'ko-decks',
 	'ko-course',
@@ -125,18 +128,22 @@ export const PROJECT_PACKS = [
 	'es-grammar-fr',
 	'es-grammar-it',
 	'es-grammar-pt',
+	'es-grammar-ru',
 	'pt-grammar-hr',
 	'pt-grammar-es',
 	'pt-grammar-fr',
 	'pt-grammar-it',
+	'pt-grammar-ru',
 	'fr-grammar-hr',
 	'fr-grammar-es',
 	'fr-grammar-it',
 	'fr-grammar-pt',
+	'fr-grammar-ru',
 	'it-grammar-hr',
 	'it-grammar-es',
 	'it-grammar-fr',
 	'it-grammar-pt',
+	'it-grammar-ru',
 	'es-decks',
 	'ja-lemma',
 	'zh-course',
@@ -233,6 +240,8 @@ export const PROJECT_PACKS = [
 	'ru-grammar-hr',
 	'lt-grammar-de',
 	'lt-grammar-hr',
+	'lt-grammar-es',
+	'lt-grammar-fr',
 	'ms-grammar-de',
 	'ms-grammar-hr',
 	'de-grammar-ru',
@@ -243,7 +252,11 @@ export const PROJECT_PACKS = [
 	'en-grammar-ja',
 	'ru-grammar-zh',
 	'ru-grammar-lt',
+	'ru-grammar-es',
+	'ru-grammar-fr',
 	'ms-grammar-zh',
+	'ms-grammar-es',
+	'ms-grammar-fr',
 	'en-grammar-ko',
 	'de-grammar-fr',
 	'en-grammar-pt',
@@ -615,7 +628,9 @@ export const RUSSIAN_PACKS = {
 	'ru-exam-b2': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ru-grammar-hr': { kind: 'project', gloss: 'hr', licence: 'CC BY-SA 4.0' },
 	'ru-grammar-zh': { kind: 'project', gloss: 'zh', licence: 'CC BY-SA 4.0' },
-	'ru-grammar-lt': { kind: 'project', gloss: 'lt', licence: 'CC BY-SA 4.0' }
+	'ru-grammar-lt': { kind: 'project', gloss: 'lt', licence: 'CC BY-SA 4.0' },
+	'ru-grammar-es': { kind: 'project', gloss: 'es', licence: 'CC BY-SA 4.0' },
+	'ru-grammar-fr': { kind: 'project', gloss: 'fr', licence: 'CC BY-SA 4.0' }
 };
 
 /** A licence written as SPDX or in words compares alike: "CC-BY-SA-4.0" and "CC BY-SA 4.0". */
@@ -676,6 +691,7 @@ export const PORTUGUESE_PACKS = {
 	'pt-grammar-es': { kind: 'project', gloss: 'es', licence: 'CC BY-SA 4.0' },
 	'pt-grammar-fr': { kind: 'project', gloss: 'fr', licence: 'CC BY-SA 4.0' },
 	'pt-grammar-it': { kind: 'project', gloss: 'it', licence: 'CC BY-SA 4.0' },
+	'pt-grammar-ru': { kind: 'project', gloss: 'ru', licence: 'CC BY-SA 4.0' },
 	'pt-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'pt-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'pt-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
@@ -707,6 +723,7 @@ export const SPANISH_PACKS = {
 	'es-grammar-fr': { kind: 'project', gloss: 'fr', licence: 'CC BY-SA 4.0' },
 	'es-grammar-it': { kind: 'project', gloss: 'it', licence: 'CC BY-SA 4.0' },
 	'es-grammar-pt': { kind: 'project', gloss: 'pt', licence: 'CC BY-SA 4.0' },
+	'es-grammar-ru': { kind: 'project', gloss: 'ru', licence: 'CC BY-SA 4.0' },
 	'es-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'es-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'es-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
@@ -737,7 +754,9 @@ export const MALAY_PACKS = {
 	'ms-sayings': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ms-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY-SA 4.0' },
 	'ms-grammar-hr': { kind: 'project', gloss: 'hr', licence: 'CC BY-SA 4.0' },
-	'ms-grammar-zh': { kind: 'project', gloss: 'zh', licence: 'CC BY-SA 4.0' }
+	'ms-grammar-zh': { kind: 'project', gloss: 'zh', licence: 'CC BY-SA 4.0' },
+	'ms-grammar-es': { kind: 'project', gloss: 'es', licence: 'CC BY-SA 4.0' },
+	'ms-grammar-fr': { kind: 'project', gloss: 'fr', licence: 'CC BY-SA 4.0' }
 };
 
 // ---- Rule o: the Korean packs (#209, Korean plan K0) ----
@@ -767,6 +786,7 @@ export const KOREAN_PACKS = {
 	'ko-grammar-hr': { kind: 'project', gloss: 'hr', licence: 'CC BY-SA 4.0' },
 	'ko-grammar-ja': { kind: 'project', gloss: 'ja', licence: 'CC BY-SA 4.0' },
 	'ko-grammar-zh': { kind: 'project', gloss: 'zh', licence: 'CC BY-SA 4.0' },
+	'ko-grammar-es': { kind: 'project', gloss: 'es', licence: 'CC BY-SA 4.0' },
 	'ko-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ko-travel': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'ko-phrasebook': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
@@ -807,7 +827,9 @@ export const LITHUANIAN_PACKS = {
 	'lt-sayings': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'lt-collocations': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'lt-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY-SA 4.0' },
-	'lt-grammar-hr': { kind: 'project', gloss: 'hr', licence: 'CC BY-SA 4.0' }
+	'lt-grammar-hr': { kind: 'project', gloss: 'hr', licence: 'CC BY-SA 4.0' },
+	'lt-grammar-es': { kind: 'project', gloss: 'es', licence: 'CC BY-SA 4.0' },
+	'lt-grammar-fr': { kind: 'project', gloss: 'fr', licence: 'CC BY-SA 4.0' }
 };
 
 // ---- Rule s: the English packs (English plan) ----
@@ -872,6 +894,7 @@ export const FRENCH_PACKS = {
 	'fr-grammar-es': { kind: 'project', gloss: 'es', licence: 'CC BY-SA 4.0' },
 	'fr-grammar-it': { kind: 'project', gloss: 'it', licence: 'CC BY-SA 4.0' },
 	'fr-grammar-pt': { kind: 'project', gloss: 'pt', licence: 'CC BY-SA 4.0' },
+	'fr-grammar-ru': { kind: 'project', gloss: 'ru', licence: 'CC BY-SA 4.0' },
 	'fr-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'fr-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'fr-exam-a1': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
@@ -902,6 +925,7 @@ export const ITALIAN_PACKS = {
 	'it-grammar-es': { kind: 'project', gloss: 'es', licence: 'CC BY-SA 4.0' },
 	'it-grammar-fr': { kind: 'project', gloss: 'fr', licence: 'CC BY-SA 4.0' },
 	'it-grammar-pt': { kind: 'project', gloss: 'pt', licence: 'CC BY-SA 4.0' },
+	'it-grammar-ru': { kind: 'project', gloss: 'ru', licence: 'CC BY-SA 4.0' },
 	'it-decks': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'it-course': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },
 	'it-exam-a1': { kind: 'project', gloss: 'en', licence: 'CC BY-SA 4.0' },

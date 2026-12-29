@@ -1,0 +1,12 @@
+{
+	"of": "ja",
+	"heading": "# Japanese grammar explained in Spanish — coverage",
+	"source": "Japanese grammar explained in Spanish (Spain), for Spanish speakers. The JLPT publishes no grammar list. The selection and order of grammar points per level are\nqinqin’s own (docs/superpowers/specs/2026-11-21-ja-grammar-pack-design.md), not taken from JLPT\npreparation books or other published lists; the levels are estimates. Explanations, examples and\nexercises are qinqin’s own.",
+	"levels": {
+		"n5": "Nivel N5 · Primeras frases",
+		"n4": "Nivel N4 · Japonés cotidiano",
+		"n3": "Nivel N3 · Hablar con fluidez",
+		"n2": "Nivel N2 · Matices y actitud",
+		"n1": "Nivel N1 · Dominio"
+	}
+}

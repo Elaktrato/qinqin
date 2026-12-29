@@ -2884,6 +2884,8 @@
  "grammarLanguages": {
   "ru-grammar": {
    "de": "ru-grammar-de",
+   "es": "ru-grammar-es",
+   "fr": "ru-grammar-fr",
    "hr": "ru-grammar-hr",
    "lt": "ru-grammar-lt",
    "zh": "ru-grammar-zh"

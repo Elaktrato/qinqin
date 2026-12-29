@@ -1,0 +1,2155 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 16,
+      "label": "El aspecto: imperfectivo y perfectivo",
+      "lesson": {
+        "id": "a2-aspect",
+        "level": "a2",
+        "title": "El aspecto: imperfectivo y perfectivo (де́лать / сде́лать)",
+        "summary": "Casi todos los verbos rusos van en parejas. El imperfectivo (де́лать) sirve para un proceso, un hábito o la acción en sí; el perfectivo (сде́лать), para una sola acción completa con resultado, y no tiene presente.",
+        "pattern": [
+          "imperfectivo: де́лать, чита́ть, писа́ть (proceso, repetición, la acción en sí)",
+          "perfectivo: сде́лать, прочита́ть, написа́ть (una acción terminada, con resultado)",
+          "я пишу́ (escribo, estoy escribiendo) / я напишу́ (escribiré): los perfectivos no tienen presente"
+        ],
+        "body": [
+          "Casi todos los verbos rusos son imperfectivos o perfectivos, y la mayoría van en parejas con el mismo significado básico: де́лать / сде́лать (hacer), чита́ть / прочита́ть (leer), писа́ть / написа́ть (escribir), смотре́ть / посмотре́ть (ver, mirar). Muy a menudo el perfectivo es el imperfectivo con un prefijo. A veces cambia el sufijo (реша́ть / реши́ть, decidir, resolver), y algunas parejas muy frecuentes son distintas y hay que aprenderlas sin más: покупа́ть / купи́ть (comprar), говори́ть / сказа́ть (decir; говори́ть en el sentido de «hablar» no tiene esta pareja), брать / взять (coger, tomar). Los diccionarios suelen dar primero el imperfectivo. A partir de ahora, intenta aprender los verbos nuevos por parejas, porque vas a necesitar los dos.",
+          "Ojo: el aspecto ruso no es la diferencia entre el pretérito indefinido y el imperfecto del español. Existe en todos los tiempos, también en el infinitivo y en el imperativo. Usa el imperfectivo para un proceso (algo que está en curso), para algo repetido o habitual y para la acción en sí, cuando el resultado no importa: Я чита́ю (estoy leyendo), Ка́ждый ве́чер я смотрю́ но́вости, Я люблю́ писа́ть пи́сьма. Usa el perfectivo para una sola acción completa, con resultado: Я хочу́ прочита́ть э́ту кни́гу за неде́лю (hasta el final, en una semana). Después de хоте́ть, мочь, на́до o ну́жно eliges por el significado: Мне на́до ка́ждый день чита́ть (un hábito), pero Мне на́до прочита́ть э́тот текст (un texto concreto, hasta el final). Después de люби́ть, que habla de hábitos y de la actividad en sí, va el imperfectivo: Я люблю́ писа́ть, no написа́ть. Después de начина́ть / нача́ть (empezar) y конча́ть / ко́нчить (terminar) también va siempre el imperfectivo: Я на́чал чита́ть, no прочита́ть.",
+          "Los verbos perfectivos no tienen presente, porque un resultado terminado no puede estar en curso ahora mismo. Si conjugas un perfectivo con las terminaciones del presente, obtienes un futuro: я сде́лаю (lo haré), я напишу́ (escribiré), она́ прочита́ет (lo leerá). Esto explica el ejemplo de contraste. A la pregunta Что ты сейча́с де́лаешь? (¿Qué estás haciendo ahora?) se responde Я пишу́ письмо́ (Estoy escribiendo una carta), con el imperfectivo. Я напишу́ письмо́ significa «escribiré una carta», así que no responde a la pregunta. Lo mismo pasa con una acción que sigue en curso: А́нна уже́ час чита́ет кни́гу necesita el imperfectivo. El imperfectivo también tiene futuro, formado con бу́ду: я бу́ду писа́ть (estaré escribiendo, o escribiré, como proceso o hábito). Nunca pongas бу́ду delante de un perfectivo: я напишу́ o я бу́ду писа́ть, pero no я бу́ду написа́ть."
+        ],
+        "examples": [
+          {
+            "id": "a2-aspect-1",
+            "text": "Я люблю писать письма.",
+            "reading": "Я люблю́ писа́ть пи́сьма.",
+            "translation": "Me encanta escribir cartas.",
+            "focus": "писать",
+            "distractors": [
+              "написать",
+              "пишу",
+              "напишу"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-2",
+            "text": "Каждый вечер я смотрю новости.",
+            "reading": "Ка́ждый ве́чер я смотрю́ но́вости.",
+            "translation": "Todas las noches veo las noticias.",
+            "focus": "смотрю",
+            "distractors": [
+              "посмотрю",
+              "посмотреть",
+              "смотреть"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-3",
+            "text": "Анна уже час читает книгу.",
+            "reading": "А́нна уже́ час чита́ет кни́гу.",
+            "translation": "Anna lleva una hora leyendo el libro.",
+            "focus": "читает",
+            "distractors": [
+              "прочитает",
+              "прочитать",
+              "читать"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-4",
+            "text": "Я хочу прочитать эту книгу за неделю.",
+            "reading": "Я хочу́ прочита́ть э́ту кни́гу за неде́лю.",
+            "translation": "Quiero leerme este libro en una semana.",
+            "focus": "прочитать",
+            "distractors": [
+              "читать",
+              "прочитаю",
+              "прочитал"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-5",
+            "text": "Я напишу тебе завтра.",
+            "reading": "Я напишу́ тебе́ за́втра.",
+            "translation": "Te escribo mañana.",
+            "focus": "напишу",
+            "distractors": [
+              "буду написать",
+              "написал",
+              "написать"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-6",
+            "text": "— Что ты сейчас делаешь? — Я пишу письмо.",
+            "reading": "— Что ты сейча́с де́лаешь? — Я пишу́ письмо́.",
+            "translation": "—¿Qué estás haciendo ahora? —Estoy escribiendo una carta.",
+            "focus": "пишу",
+            "distractors": [
+              "напишу",
+              "написать"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "El aspecto en pasado",
+      "lesson": {
+        "id": "a2-aspect-past",
+        "level": "a2",
+        "title": "El aspecto en pasado: чита́л o прочита́л",
+        "summary": "En pasado, el imperfectivo (чита́л) nombra la acción, un proceso o un hábito, y el perfectivo (прочита́л) dice que una acción se terminó con resultado. Palabras como ка́ждый день o за час te ayudan a elegir.",
+        "pattern": [
+          "Я чита́л кни́гу. (lo estaba leyendo / lo he leído alguna vez) / Я прочита́л кни́гу. (lo terminé)",
+          "ка́ждый день, ча́сто, до́лго, весь ве́чер → imperfectivo; за час, наконе́ц → perfectivo (para una sola vez)",
+          "Она́ прочита́ла письмо́ и позвони́ла ма́ме. (un hecho tras otro: perfectivo)"
+        ],
+        "body": [
+          "Los dos aspectos forman el pasado igual, con -л, -ла, -ло, -ли: чита́л y прочита́л, де́лала y сде́лала. La diferencia está en el significado. Con Я чита́л кни́гу cuentas lo que estabas haciendo, o simplemente que has leído el libro alguna vez; no dices si llegaste al final. Я прочита́л кни́гу dice que la acción se completó: el libro está leído. Cuando preguntas por la actividad en sí, usa el imperfectivo: Что ты де́лал вчера́? (¿Qué hiciste ayer?). En la respuesta, usa el perfectivo para lo que terminaste: Я написа́л письмо́ (Escribí la carta, ya está hecha).",
+          "Algunas palabras apuntan al imperfectivo. La repetición: ка́ждый день, ча́сто, обы́чно, всегда́, иногда́ (В де́тстве я ча́сто чита́л ска́зки). La duración, cuánto tiempo duró algo: до́лго, весь ве́чер, два часа́ (Мы весь ве́чер смотре́ли фи́льмы). Otras apuntan al perfectivo: за час o за два дня (cuánto se tardó en terminar) y наконе́ц (por fin). Pero si la acción se repetía, gana la repetición, incluso con за час: Ка́ждый день он де́лал э́ту рабо́ту за час. Con una sola ocasión, como вчера́ o в суббо́ту, pregúntate si te refieres al resultado: Вчера́ я прочита́л статью́ (lo terminé), pero Вчера́ я чита́л статью́ (eso es lo que hice; quizá no lo terminé). Fíjate en que en español podrías decir «ayer leí el artículo» en los dos casos: el indefinido no te dice qué aspecto necesitas.",
+          "En un relato, una cadena de hechos que ocurren uno detrás de otro lleva perfectivos, porque cada acción termina antes de que empiece la siguiente: Макси́м поза́втракал и позвони́л дру́гу. Dos acciones que ocurren a la vez llevan imperfectivos: Ма́ма гото́вила у́жин, а па́па чита́л. El ejemplo de contraste muestra el error más frecuente. Ка́ждый день significa que la acción se repetía, y la repetición pide el imperfectivo: Ка́ждый день А́нна де́лала уро́ки. Aquí el español ayuda, porque también dirías «hacía los deberes». Pero no te fíes del todo: con un periodo cerrado el español admite el indefinido («todos los días de ese mes hizo los deberes»), y el ruso sigue pidiendo el imperfectivo. Deja el perfectivo para una vez concreta con resultado: Вчера́ А́нна сде́лала уро́ки за час."
+        ],
+        "examples": [
+          {
+            "id": "a2-aspect-past-1",
+            "text": "Вчера Иван сделал эту работу за час.",
+            "reading": "Вчера́ Ива́н сде́лал э́ту рабо́ту за час.",
+            "translation": "Ayer Iván hizo este trabajo en una hora.",
+            "focus": "сделал",
+            "distractors": [
+              "делал",
+              "сделать",
+              "сделала"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-past-2",
+            "text": "В детстве я часто читал сказки.",
+            "reading": "В де́тстве я ча́сто чита́л ска́зки.",
+            "translation": "De pequeño leía cuentos a menudo.",
+            "focus": "читал",
+            "distractors": [
+              "прочитал",
+              "прочитать",
+              "читаю"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-past-3",
+            "text": "Вчера мы весь вечер смотрели фильмы.",
+            "reading": "Вчера́ мы весь ве́чер смотре́ли фи́льмы.",
+            "translation": "Ayer estuvimos toda la tarde viendo películas.",
+            "focus": "смотрели",
+            "distractors": [
+              "посмотрели",
+              "смотреть",
+              "смотрел"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-past-4",
+            "text": "Максим позавтракал и сразу позвонил другу.",
+            "reading": "Макси́м поза́втракал и сра́зу позвони́л дру́гу.",
+            "translation": "Maxim desayunó y enseguida llamó a un amigo.",
+            "focus": "позвонил",
+            "distractors": [
+              "звонил",
+              "позвонить",
+              "позвонила"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-past-5",
+            "text": "Мария долго писала письмо и наконец его написала.",
+            "reading": "Мари́я до́лго писа́ла письмо́ и наконе́ц его́ написа́ла.",
+            "translation": "María estuvo mucho tiempo escribiendo la carta y por fin la terminó.",
+            "focus": "написала",
+            "distractors": [
+              "писала",
+              "написать",
+              "написал"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-past-6",
+            "text": "Каждый день Анна делала уроки.",
+            "reading": "Ка́ждый день А́нна де́лала уро́ки.",
+            "translation": "Anna hacía los deberes todos los días.",
+            "focus": "делала",
+            "distractors": [
+              "сделала",
+              "сделать",
+              "сделал"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "El aspecto en futuro",
+      "lesson": {
+        "id": "a2-aspect-future",
+        "level": "a2",
+        "title": "El aspecto en futuro: бу́ду чита́ть y прочита́ю",
+        "summary": "El ruso tiene dos maneras de hablar del futuro. Бу́ду + infinitivo imperfectivo significa «estaré haciendo» (un proceso o un hábito); un verbo perfectivo con terminaciones de presente significa una acción completa: прочита́ю (lo leeré entero).",
+        "pattern": [
+          "бу́ду, бу́дешь, бу́дет… + infinitivo imperfectivo: я бу́ду чита́ть",
+          "verbo perfectivo con terminaciones de presente = futuro: я прочита́ю, ты прочита́ешь",
+          "nunca бу́ду + perfectivo: прочита́ю, no бу́ду прочита́ть"
+        ],
+        "body": [
+          "Ya conoces el futuro con бу́ду: я бу́ду рабо́тать (trabajaré, estaré trabajando). Solo funciona con verbos imperfectivos. Un verbo perfectivo no tiene presente, así que las terminaciones que los otros verbos usan para el presente le dan un significado de futuro: я прочита́ю, ты прочита́ешь, они́ прочита́ют (lo leeré, lo acabaré de leer). Las terminaciones son las que ya conoces del presente: сде́лать (hacer) da я сде́лаю, мы сде́лаем; написа́ть da я напишу́, ты напи́шешь; позвони́ть da я позвоню́, ты позвони́шь; купи́ть da я куплю́, ты ку́пишь.",
+          "Elige бу́ду + imperfectivo cuando ves la acción como un proceso, como algo que va a durar un rato o como algo que harás una y otra vez: За́втра я бу́ду весь день отдыха́ть (Mañana voy a estar todo el día descansando). Ле́том я бу́ду ка́ждый день пла́вать (En verano nadaré todos los días). Úsalo también cuando simplemente dices qué vas a hacer, sin pensar en un resultado: Что ты бу́дешь де́лать ве́чером? — Бу́ду смотре́ть фильм (¿Qué vas a hacer esta noche? Voy a ver una película). Elige el perfectivo cuando prometes o planeas una acción completa, con resultado: Я позвоню́ тебе́ ве́чером (Te llamo esta noche). Я куплю́ хлеб (Compraré pan). Las preguntas sobre cuándo estará hecho algo suelen llevar el perfectivo: Когда́ ты сде́лаешь дома́шнее зада́ние? (¿Cuándo vas a terminar los deberes?)",
+          "En español, el futuro (leeré) y la perífrasis ir a + infinitivo (voy a leer) valen para los dos aspectos, y por eso es fácil decir бу́ду прочита́ть o бу́ду сказа́ть. Eso siempre está mal: бу́ду nunca va con un infinitivo perfectivo. La otra trampa: прочита́ю parece un presente, pero significa «leeré»; para lo que estás haciendo ahora necesitas el imperfectivo, я чита́ю. Compara la pareja de contraste: Весь ве́чер я бу́ду писа́ть письмо́ (Voy a estar toda la tarde escribiendo una carta: el proceso, quizá sin terminarla) y За́втра я напишу́ тебе́ письмо́ (Mañana te escribiré una carta, y estará escrita). Las dos son correctas; responden a preguntas distintas: ¿qué vas a estar haciendo? y ¿quedará hecho?"
+        ],
+        "examples": [
+          {
+            "id": "a2-aspect-future-1",
+            "text": "Я прочитаю эту книгу в субботу.",
+            "reading": "Я прочита́ю э́ту кни́гу в суббо́ту.",
+            "translation": "Me leeré este libro el sábado.",
+            "focus": "прочитаю",
+            "distractors": [
+              "прочитать",
+              "прочитаешь",
+              "буду прочитать"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-future-2",
+            "text": "Вечером я буду смотреть фильм.",
+            "reading": "Ве́чером я бу́ду смотре́ть фильм.",
+            "translation": "Esta noche voy a ver una película.",
+            "focus": "смотреть",
+            "distractors": [
+              "посмотреть",
+              "смотрю",
+              "смотрел"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-future-3",
+            "text": "Я позвоню тебе завтра.",
+            "reading": "Я позвоню́ тебе́ за́втра.",
+            "translation": "Te llamo mañana.",
+            "focus": "позвоню",
+            "distractors": [
+              "позвонить",
+              "позвонил",
+              "буду позвонить"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-future-4",
+            "text": "Когда ты сделаешь домашнее задание?",
+            "reading": "Когда́ ты сде́лаешь дома́шнее зада́ние?",
+            "translation": "¿Cuándo vas a terminar los deberes?",
+            "focus": "сделаешь",
+            "distractors": [
+              "сделаю",
+              "будешь сделать",
+              "сделать"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-future-5",
+            "text": "Летом мы будем жить на даче.",
+            "reading": "Ле́том мы бу́дем жить на да́че.",
+            "translation": "En verano vamos a vivir en la dacha.",
+            "focus": "жить",
+            "distractors": [
+              "пожить",
+              "живём",
+              "жили"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-future-6",
+            "text": "Весь вечер я буду писать письмо.",
+            "reading": "Весь ве́чер я бу́ду писа́ть письмо́.",
+            "translation": "Voy a estar toda la tarde escribiendo una carta.",
+            "focus": "писать",
+            "distractors": [
+              "написать",
+              "пишу",
+              "писал"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-future-7",
+            "text": "Завтра я напишу тебе письмо.",
+            "reading": "За́втра я напишу́ тебе́ письмо́.",
+            "translation": "Mañana te escribiré una carta.",
+            "focus": "напишу",
+            "distractors": [
+              "написать",
+              "написал",
+              "буду написать"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "Cómo se forman las parejas de aspecto",
+      "lesson": {
+        "id": "a2-aspect-pairs",
+        "level": "a2",
+        "title": "Cómo se forman las parejas de aspecto: писа́ть — написа́ть, дава́ть — дать, брать — взять",
+        "summary": "La mayoría de los verbos rusos van en parejas con un solo significado: un imperfectivo y un perfectivo. El perfectivo puede añadir un prefijo (написа́ть), la pareja puede diferir en el sufijo (дава́ть — дать) o pueden ser dos verbos distintos (брать — взять).",
+        "pattern": [
+          "prefijo: писа́ть — написа́ть, чита́ть — прочита́ть, де́лать — сде́лать",
+          "sufijo distinto: дава́ть — дать, встава́ть — встать, расска́зывать — рассказа́ть, покупа́ть — купи́ть (irregular)",
+          "verbos distintos: брать — взять, говори́ть — сказа́ть, класть — положи́ть"
+        ],
+        "body": [
+          "Una pareja de aspecto son dos verbos con un solo significado: el imperfectivo para un proceso o una acción repetida, el perfectivo para una acción completa. La forma más frecuente de hacer un perfectivo es añadir un prefijo: писа́ть — написа́ть (escribir), чита́ть — прочита́ть (leer), де́лать — сде́лать (hacer), смотре́ть — посмотре́ть (ver), звони́ть — позвони́ть (llamar), гото́вить — пригото́вить (cocinar, preparar). No hay ninguna regla que diga qué prefijo lleva cada verbo, así que aprende los dos verbos juntos, como una sola entrada del diccionario. Pero no todos los prefijos crean solo un perfectivo: переписа́ть significa «reescribir» y подписа́ть, «firmar»; son verbos nuevos, no parejas de писа́ть. Pasa como en español con escribir, reescribir y suscribir: el prefijo cambia el significado.",
+          "En el segundo tipo, los dos verbos se diferencian en la parte que va antes de -ть (el sufijo), y el imperfectivo suele ser el más largo: дава́ть — дать (dar), встава́ть — встать (levantarse), расска́зывать — рассказа́ть (contar), пока́зывать — показа́ть (enseñar, mostrar). En presente, дава́ть y встава́ть pierden -ва-: я даю́, ты даёшь, они́ даю́т; я встаю́, ты встаёшь, они́ встаю́т. A menudo el perfectivo es el verbo con и: реша́ть — реши́ть (decidir, resolver), отвеча́ть — отве́тить (responder). Покупа́ть — купи́ть (comprar) es irregular. Cuidado: покупа́ть empieza por по-, como посмотре́ть, pero aquí по- no es un prefijo de perfectivo; покупа́ть es el imperfectivo, y su perfectivo es купи́ть. Algunas parejas son simplemente dos verbos distintos: брать — взять (coger, tomar), говори́ть — сказа́ть (decir; говори́ть en el sentido de «hablar» no forma pareja con сказа́ть), класть — положи́ть (poner, dejar). Algunos perfectivos tienen formas propias: дать da я дам, ты дашь; взять da я возьму́, ты возьмёшь.",
+          "Fíjate en el acento, que puede moverse dentro de la pareja: расска́зывать pero рассказа́ть, пока́зывать pero показа́ть, отвеча́ть pero отве́тить. Luego fíjate en qué miembro eliges: los dos verbos de una pareja no son intercambiables, y con обы́чно, ча́сто o ка́ждый день necesitas el imperfectivo: Обы́чно я покупа́ю проду́кты по суббо́там (Normalmente hago la compra los sábados). Es fácil escoger aquí el verbo más corto, pero куплю́ es un futuro perfectivo, «compraré», y no sirve para un hábito. Después de начина́ть / нача́ть (empezar), зака́нчивать / зако́нчить (terminar) y перестава́ть / переста́ть (dejar de) también necesitas el infinitivo imperfectivo: Я на́чал писа́ть письмо́ (Empecé a escribir la carta), nunca на́чал написа́ть; Я зако́нчил рабо́тать в шесть (Terminé de trabajar a las seis)."
+        ],
+        "examples": [
+          {
+            "id": "a2-aspect-pairs-1",
+            "text": "Завтра я дам тебе книгу.",
+            "reading": "За́втра я дам тебе́ кни́гу.",
+            "translation": "Mañana te doy el libro.",
+            "focus": "дам",
+            "distractors": [
+              "дать",
+              "давать",
+              "дал"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-pairs-2",
+            "text": "Каждое утро я встаю в семь часов.",
+            "reading": "Ка́ждое у́тро я встаю́ в семь часо́в.",
+            "translation": "Todas las mañanas me levanto a las siete.",
+            "focus": "встаю",
+            "distractors": [
+              "встать",
+              "вставать",
+              "встал"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-pairs-3",
+            "text": "Он взял мою ручку.",
+            "reading": "Он взял мою́ ру́чку.",
+            "translation": "Ha cogido mi bolígrafo.",
+            "focus": "взял",
+            "distractors": [
+              "взять",
+              "брать",
+              "взяла"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-pairs-4",
+            "text": "Мама рассказала нам интересную историю.",
+            "reading": "Ма́ма рассказа́ла нам интере́сную исто́рию.",
+            "translation": "Mamá nos contó una historia interesante.",
+            "focus": "рассказала",
+            "distractors": [
+              "рассказать",
+              "рассказал",
+              "рассказывать"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-pairs-5",
+            "text": "Я хочу купить новый телефон.",
+            "reading": "Я хочу́ купи́ть но́вый телефо́н.",
+            "translation": "Quiero comprarme un móvil nuevo.",
+            "focus": "купить",
+            "distractors": [
+              "куплю",
+              "покупаю",
+              "купил"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-pairs-6",
+            "text": "Я начал писать письмо.",
+            "reading": "Я на́чал писа́ть письмо́.",
+            "translation": "Empecé a escribir la carta.",
+            "focus": "писать",
+            "distractors": [
+              "написать",
+              "пишу",
+              "написал"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-aspect-pairs-7",
+            "text": "Обычно я покупаю продукты по субботам.",
+            "reading": "Обы́чно я покупа́ю проду́кты по суббо́там.",
+            "translation": "Normalmente hago la compra los sábados.",
+            "focus": "покупаю",
+            "distractors": [
+              "куплю",
+              "купил",
+              "покупать"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "El imperativo",
+      "lesson": {
+        "id": "a2-imperative",
+        "level": "a2",
+        "title": "El imperativo: чита́й(те), говори́(те), сядь(те)",
+        "summary": "El imperativo es la forma de las peticiones, los consejos y las invitaciones. Se forma a partir de la forma de они́ (el presente o, en los perfectivos, el futuro simple), se añade -те para hablar de usted o a varias personas, y el aspecto se elige según el tipo de petición.",
+        "pattern": [
+          "la raíz de они́ termina en vocal + й: чита́ют → чита́й, чита́йте",
+          "consonante + и si la forma de я es aguda: говоря́т (говорю́) → говори́(те); ку́пят (куплю́) → купи́(те)",
+          "consonante + ь si la forma de я lleva el acento en la raíz: ся́дут (ся́ду) → сядь, ся́дьте"
+        ],
+        "body": [
+          "Toma la forma de они́ del verbo y quítale la terminación. Si la raíz termina en vocal, añade й: чита́ют → чита́й (lee), де́лают → де́лай (haz), отдыха́ют → отдыха́й (descansa). Si termina en consonante y la forma de я lleva el acento en la terminación, añade и: говоря́т → говори́ (habla), пи́шут (я пишу́) → пиши́ (escribe), смо́трят (я смотрю́) → смотри́ (mira), ку́пят (я куплю́) → купи́ (compra). Si termina en consonante y la forma de я lleva el acento en la raíz, añade ь: ся́дут (я ся́ду) → сядь (siéntate), гото́вят (я гото́влю) → гото́вь (cocina). Después añade -те para hablar de usted o a varias personas: чита́йте, говори́те, ся́дьте. Así, -те cubre a la vez usted, ustedes y vosotros. Cuidado: говори́те es a la vez «¡hablad!, ¡hable!» y «habláis, habla usted». A veces solo el acento los distingue: купи́те (¡comprad!) pero вы ку́пите (compraréis), смотри́те (¡mirad!) pero вы смо́трите (miráis). Los verbos con -ся terminan en -сь después de vocal: сади́сь, сади́тесь; después de й o ь conservan -ся: одева́йся (vístete), не волну́йся (no te preocupes), гото́вься (prepárate). Los verbos en -ава́ть recuperan -ва- en el imperativo, aunque el presente lo pierde: встава́ть (встаю́т) → встава́й (levántate), дава́ть (даю́т) → дава́й (da). Después de dos consonantes la terminación es и aunque el acento esté en la raíz: по́мнят (я по́мню) → по́мни (recuerda). Aprende algunos de memoria: дай (da, del perfectivo дать), ешь (come), пей (bebe, de пить), будь, бу́дьте (sé, sea), como en Бу́дьте добры́… (¿Sería tan amable de…?).",
+          "¿Qué aspecto? Para una petición concreta, o un consejo sobre una acción concreta, usa el perfectivo: Позвони́ мне, пожа́луйста, ве́чером (Llámame esta noche, por favor). Купи́те, пожа́луйста, молоко́ (Comprad leche, por favor). Посмотри́те э́тот фильм (No os perdáis esta película). Usa el imperfectivo para consejos generales sobre hábitos (Чита́йте ка́ждый день, Leed todos los días), para decir cómo debe hacer alguien lo que ya está haciendo (Говори́те, пожа́луйста, поме́дленнее) y para las invitaciones corteses: Сади́тесь! (¡Siéntese!) Проходи́те! (¡Pase, pase!) Раздева́йтесь! (¡Quítese el abrigo!). Con не se usa normalmente el imperfectivo: Не опа́здывайте! (¡No lleguéis tarde!) La excepción habitual es una advertencia contra algo que podría pasar sin querer: Не забу́дьте па́спорт! (¡No olvidéis el pasaporte!) Si añades пожа́луйста a una petición, suena cortés y no autoritaria.",
+          "Сади́тесь viene de сади́ться (imperfectivo), ся́дьте de su perfectivo сесть (я ся́ду); скажи́те viene de сказа́ть, el perfectivo de говори́ть. Es fácil pensar que el perfectivo es la forma segura y cortés y usarlo en todas partes. Pero cuando invitas a un invitado a sentarse, la acción es esperada y bienvenida, y los rusos usan el imperfectivo: Сади́тесь, пожа́луйста! (¡Siéntese, por favor!) Ся́дьте! es una instrucción puntual, normal en boca de un médico o de un profesor, pero a un invitado le suena a orden. El error contrario ocurre con una petición puntual: para preguntar algo a un desconocido, di Скажи́те, пожа́луйста, где здесь метро́? Говори́те significa «hable» o «siga hablando» y aquí no sirve."
+        ],
+        "examples": [
+          {
+            "id": "a2-imperative-1",
+            "text": "Говорите, пожалуйста, помедленнее.",
+            "reading": "Говори́те, пожа́луйста, поме́дленнее.",
+            "translation": "Hable más despacio, por favor.",
+            "focus": "Говорите",
+            "distractors": [
+              "Говорят",
+              "Говорил",
+              "Говоришь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-2",
+            "text": "Позвони мне, пожалуйста, вечером.",
+            "reading": "Позвони́ мне, пожа́луйста, ве́чером.",
+            "translation": "Llámame esta noche, por favor.",
+            "focus": "Позвони",
+            "distractors": [
+              "Позвонить",
+              "Позвоню",
+              "Позвонил"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-3",
+            "text": "Дай мне, пожалуйста, ручку.",
+            "reading": "Дай мне, пожа́луйста, ру́чку.",
+            "translation": "Dame un bolígrafo, por favor.",
+            "focus": "Дай",
+            "distractors": [
+              "Дать",
+              "Даю",
+              "Дам"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-4",
+            "text": "Купите, пожалуйста, молоко.",
+            "reading": "Купи́те, пожа́луйста, молоко́.",
+            "translation": "Comprad leche, por favor.",
+            "focus": "Купите",
+            "distractors": [
+              "Купить",
+              "Куплю",
+              "Купили"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-5",
+            "text": "Садитесь, пожалуйста!",
+            "reading": "Сади́тесь, пожа́луйста!",
+            "translation": "¡Siéntese, por favor!",
+            "focus": "Садитесь",
+            "distractors": [
+              "Садятся",
+              "Садишься",
+              "Садились"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-6",
+            "text": "Скажите, пожалуйста, где здесь метро?",
+            "reading": "Скажи́те, пожа́луйста, где здесь метро́?",
+            "translation": "Perdone, ¿me podría decir dónde hay una estación de metro por aquí?",
+            "focus": "Скажите",
+            "distractors": [
+              "Говорите",
+              "Скажу",
+              "Сказать"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "Ir a pie: идти y ходить",
+      "lesson": {
+        "id": "a2-idti-hodit",
+        "level": "a2",
+        "title": "Ir a pie: идти́ y ходи́ть",
+        "summary": "El ruso tiene dos verbos para «ir a pie». Идти́ es un solo trayecto en una dirección, normalmente ahora; ходи́ть es ir a un sitio con regularidad o andar en general, y su pasado ходи́л puede significar un viaje de ida y vuelta.",
+        "pattern": [
+          "идти́: иду́, идёшь, идёт, идём, идёте, иду́т; pasado шёл, шла, шли",
+          "ходи́ть: хожу́, хо́дишь, хо́дит, хо́дим, хо́дите, хо́дят; pasado ходи́л, ходи́ла",
+          "Я иду́ в магази́н (ahora) / Я хожу́ в спортза́л (con regularidad)"
+        ],
+        "body": [
+          "Los dos verbos significan «ir a pie» o «andar», y los dos llevan в/на + acusativo para el lugar al que vas (куда́?, ¿adónde?): в магази́н, на рабо́ту. Идти́ tiene un presente regular con terminaciones acentuadas y ё en casi todas las formas (я иду́, ты идёшь, они́ иду́т), pero un pasado irregular: он шёл, она́ шла, они́ шли. Ходи́ть es de la segunda conjugación, y la д se convierte en ж en la forma de я: я хожу́, ты хо́дишь, они́ хо́дят; pasado ходи́л, ходи́ла, ходи́ли. Fíjate en el acento: хожу́, pero хо́дишь, хо́дит. En español, ir vale para cualquier medio de transporte; en ruso, cuando hablamos de personas, estos dos verbos significan normalmente ir andando. Para un viaje en transporte se usan е́хать y е́здить, que vienen después. Hay una excepción que oirás a menudo: cuando hablas de un plan o de una visita habitual a un sitio al que vas por un acontecimiento o una actividad (в кино́, в теа́тр, в го́сти, в шко́лу, в спортза́л), los rusos suelen decir идти́ / ходи́ть aunque vayan en autobús o en metro, porque lo que importa es la visita, no cómo llegas: Сего́дня мы идём в теа́тр. Я хожу́ в шко́лу. Pero en cuanto nombras el transporte, o cuando estás ahora mismo en el autobús, usa е́хать: Я е́ду в теа́тр на метро́. Идти́ tiene además usos fijos que ya conoces: Идёт дождь (Está lloviendo), Авто́бус идёт (Viene el autobús).",
+          "Usa идти́ para un solo movimiento en una dirección, que ocurre ahora o en el momento que describes, y también para un plan cercano: Я иду́ домо́й (Voy de camino a casa). Куда́ ты идёшь? (¿Adónde vas?) Сего́дня ве́чером мы идём в кино́ (Esta noche vamos al cine). Usa ходи́ть para un movimiento que se repite y para andar como capacidad o actividad: Я хожу́ в спортза́л три ра́за в неде́лю (Voy al gimnasio tres veces por semana). Наш сын уже́ хо́дит (Nuestro hijo ya anda). Мы мно́го хо́дим (Andamos mucho). Palabras como ка́ждый день, ча́сто, обы́чно e иногда́ apuntan a ходи́ть.",
+          "El español usa el mismo «voy» para lo que estás haciendo ahora y para un hábito, pero el ruso los separa. «Voy a la tienda» (estoy de camino) es Я иду́ в магази́н. Un hábito, en cambio, necesita ходи́ть: es un error frecuente decir Я иду́ в спортза́л три ра́за в неде́лю; lo correcto es Я хожу́ в спортза́л три ра́за в неде́лю. Una pista: si en español puedes decir «estoy yendo», en ruso es идти́. En pasado, шёл y шла describen que alguien estaba de camino: Вчера́ я шла домо́й и встре́тила О́льгу (Ayer iba andando a casa y me encontré con Olga). Para un solo viaje de ida y vuelta ya terminado, los rusos usan ходи́л: Вчера́ я ходи́л в кино́ (Ayer fui al cine). Lo practicarás en una lección posterior."
+        ],
+        "examples": [
+          {
+            "id": "a2-idti-hodit-1",
+            "text": "Не могу говорить, я иду на работу.",
+            "reading": "Не могу́ говори́ть, я иду́ на рабо́ту.",
+            "translation": "No puedo hablar, voy de camino al trabajo.",
+            "focus": "иду",
+            "distractors": [
+              "хожу",
+              "идёт",
+              "идти"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-idti-hodit-2",
+            "text": "Куда ты идёшь?",
+            "reading": "Куда́ ты идёшь?",
+            "translation": "¿Adónde vas?",
+            "focus": "идёшь",
+            "distractors": [
+              "иду",
+              "идёт",
+              "идёте"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-idti-hodit-3",
+            "text": "Я хожу в спортзал три раза в неделю.",
+            "reading": "Я хожу́ в спортза́л три ра́за в неде́лю.",
+            "translation": "Voy al gimnasio tres veces por semana.",
+            "focus": "хожу",
+            "distractors": [
+              "иду",
+              "ходит",
+              "ходишь"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-idti-hodit-4",
+            "text": "Наш сын уже ходит.",
+            "reading": "Наш сын уже́ хо́дит.",
+            "translation": "Nuestro hijo ya anda.",
+            "focus": "ходит",
+            "distractors": [
+              "хожу",
+              "ходишь",
+              "ходят"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-idti-hodit-5",
+            "text": "Вчера я шла домой и встретила Ольгу.",
+            "reading": "Вчера́ я шла домо́й и встре́тила О́льгу.",
+            "translation": "Ayer iba andando a casa y me encontré con Olga.",
+            "focus": "шла",
+            "distractors": [
+              "шёл",
+              "шли",
+              "иду"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-idti-hodit-6",
+            "text": "Мы часто ходим в парк.",
+            "reading": "Мы ча́сто хо́дим в парк.",
+            "translation": "Vamos a menudo al parque.",
+            "focus": "ходим",
+            "distractors": [
+              "хожу",
+              "ходят",
+              "идём"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "идти",
+          "ходить"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "Ir en transporte: ехать y ездить",
+      "lesson": {
+        "id": "a2-ehat-ezdit",
+        "level": "a2",
+        "title": "Ir en transporte: е́хать y е́здить",
+        "summary": "е́хать y е́здить sirven para ir en autobús, en coche, en tren o en bici: е́хать es un solo trayecto en una dirección, ahora o en un momento fijado. е́здить es para viajes habituales y para viajar en general, y en pasado (е́здил) también para un viaje de ida y vuelta.",
+        "pattern": [
+          "е́хать: я е́ду, ты е́дешь, они́ е́дут — е́здить: я е́зжу, ты е́здишь, они́ е́здят",
+          "куда́? в/на + acusativo: е́ду на рабо́ту, е́здим на мо́ре",
+          "на чём? на + preposicional: на авто́бусе, на по́езде, на маши́не"
+        ],
+        "body": [
+          "El ruso tiene dos verbos para ir en transporte, igual que идти́ y ходи́ть son los dos verbos para ir a pie. е́хать (ir, un solo trayecto) tiene la raíz de presente ед-: я е́ду, ты е́дешь, он е́дет, мы е́дем, вы е́дете, они́ е́дут. е́здить (ir con regularidad, o ir y volver) es de la segunda conjugación, y la д se convierte en ж en la forma de я: я е́зжу, ты е́здишь, он е́здит, мы е́здим, вы е́здите, они́ е́здят. Usa estos verbos para viajar por tierra: en autobús, en coche, en tren, en tranvía o en bici. Un viaje a otra ciudad también los necesita, porque nadie va andando. Volar tiene su propia pareja, лете́ть y лета́ть: Я лечу́ в Москву́ (Vuelo a Moscú). Pero cuando piensas en el viaje entero y no en el vuelo en sí, los rusos también usan е́хать y е́здить, sea cual sea el transporte: Ле́том мы е́здили в Ита́лию; Ка́ждый год мы е́здим в Испа́нию; За́втра мы е́дем в о́тпуск в Ту́рцию.",
+          "Elige е́хать para un solo trayecto en una dirección. Puede ser algo que ocurre ahora (Я е́ду домо́й, Voy de camino a casa) o un viaje planeado (За́втра мы е́дем на да́чу, Mañana nos vamos a la dacha). Elige е́здить para viajes que se repiten, para hábitos y para viajar en general: Ка́ждое ле́то мы е́здим на мо́ре (Todos los veranos vamos a la playa), Она́ мно́го е́здит (Viaja mucho). En pasado, е́здил puede significar también un viaje de ida y vuelta: Вчера́ я е́здил в Москву́ (Fui a Moscú y volví). El destino responde a куда́? (¿adónde?) y lleva в/на + acusativo: в Москву́, на рабо́ту. домо́й (a casa) no lleva preposición: Я е́ду домо́й. Para ir a ver a una persona, usa к + dativo: Я е́ду к ба́бушке (Voy a casa de la abuela). El vehículo responde a на чём? y lleva на + preposicional: на авто́бусе, на по́езде, на маши́не, на велосипе́де, como el español «en autobús, en tren». метро́ y такси́ no cambian nunca: на метро́, на такси́. Si dices dónde estás en este momento y no cómo viajas, usa в: Я в авто́бусе (Estoy en el autobús).",
+          "Hay dos errores típicos. El primero: «ir» no siempre es идти́. Si viajas en autobús, en tren o en coche, di Мы е́дем в Петербу́рг на авто́бусе. No uses aquí идём ni хо́дим, porque sonaría como si todo el viaje se hiciera a pie. Pero cuando solo dices adónde vas habitualmente dentro de tu ciudad (el trabajo, la escuela, la tienda) y no nombras el vehículo, los rusos dicen a menudo ходи́ть de todos modos: Я хожу́ на рабо́ту к девяти́. En cuanto nombras el vehículo (на авто́бусе) o sales de la ciudad, necesitas е́хать o е́здить. Todo esto vale para personas. Cuando el sujeto es un autobús, un tranvía o un tren, los rusos usan a menudo идти́, sobre todo para su recorrido o su llegada: Вот идёт наш авто́бус, Э́тот авто́бус идёт в центр. También oirás е́дет. Un coche lleva е́хать: Маши́на е́дет. El segundo error: «viaja mucho» o «va allí a menudo» describe un hábito, así que necesita е́здить: Моя́ сестра́ мно́го е́здит. е́дет describiría un solo viaje que ocurre ahora mismo, y eso no encaja con мно́го. Palabras como ча́сто, обы́чно, ка́ждый год y мно́го son una buena señal de que necesitas е́здить."
+        ],
+        "examples": [
+          {
+            "id": "a2-ehat-ezdit-1",
+            "text": "Мама, я в автобусе, еду домой.",
+            "reading": "Ма́ма, я в авто́бусе, е́ду домо́й.",
+            "translation": "Mamá, estoy en el autobús, voy de camino a casa.",
+            "focus": "еду",
+            "distractors": [
+              "езжу",
+              "едет",
+              "едут"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ehat-ezdit-2",
+            "text": "Завтра мы едем на дачу.",
+            "reading": "За́втра мы е́дем на да́чу.",
+            "translation": "Mañana nos vamos a la dacha.",
+            "focus": "едем",
+            "distractors": [
+              "ездим",
+              "едут",
+              "едете"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ehat-ezdit-3",
+            "text": "Каждое лето мы ездим на море.",
+            "reading": "Ка́ждое ле́то мы е́здим на мо́ре.",
+            "translation": "Todos los veranos vamos a la playa.",
+            "focus": "ездим",
+            "distractors": [
+              "ездите",
+              "ездят",
+              "ездит"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ehat-ezdit-4",
+            "text": "Отец ездит на работу на машине.",
+            "reading": "Оте́ц е́здит на рабо́ту на маши́не.",
+            "translation": "Mi padre va al trabajo en coche.",
+            "focus": "машине",
+            "distractors": [
+              "машину",
+              "машины",
+              "машина"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ehat-ezdit-5",
+            "text": "Анна едет в Москву на поезде.",
+            "reading": "А́нна е́дет в Москву́ на по́езде.",
+            "translation": "Anna va a Moscú en tren.",
+            "focus": "поезде",
+            "distractors": [
+              "поезд",
+              "поезду",
+              "поезда"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ehat-ezdit-6",
+            "text": "Мы едем в Петербург на автобусе.",
+            "reading": "Мы е́дем в Петербу́рг на авто́бусе.",
+            "translation": "Vamos a San Petersburgo en autobús.",
+            "focus": "едем",
+            "distractors": [
+              "идём",
+              "ходим",
+              "едут"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ehat-ezdit-7",
+            "text": "Моя сестра много ездит.",
+            "reading": "Моя́ сестра́ мно́го е́здит.",
+            "translation": "Mi hermana viaja mucho.",
+            "focus": "ездит",
+            "distractors": [
+              "едет",
+              "ездят",
+              "ездишь"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ехать",
+          "ездить"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "Ir y volver: ходил y был",
+      "lesson": {
+        "id": "a2-hodil-byl",
+        "level": "a2",
+        "title": "Ir y volver: ходи́л y был",
+        "summary": "Para decir que fuiste a un sitio y volviste, usa el pasado de ходи́ть o е́здить, o simplemente был: Вчера́ я ходи́л в теа́тр = Вчера́ я был в теа́тре. Para decir que alguien estaba de camino, usa шёл o е́хал.",
+        "pattern": [
+          "Вчера́ я ходи́л в теа́тр = Вчера́ я был в теа́тре",
+          "ходи́л, е́здил + куда́? (в/на + acusativo) — был + где? (в/на + preposicional)",
+          "шёл, шла, шли; е́хал, е́хала, е́хали = iba, iban (de camino)"
+        ],
+        "body": [
+          "El pasado de ходи́ть y е́здить describe un viaje de ida y vuelta: fuiste a algún sitio y ya has vuelto. Вчера́ я ходи́л в кино́ significa «ayer fui al cine» (y volví a casa). También describe viajes que se repetían: Ра́ньше я ча́сто ходи́л в бассе́йн (Antes iba a menudo a la piscina). Las formas son regulares: ходи́л, ходи́ла, ходи́ли; е́здил, е́здила, е́здили. Usa е́здить cuando el transporte forma parte del viaje, sobre todo fuera de la ciudad (на мо́ре, на да́чу, в друго́й го́род): Ле́том мы е́здили на мо́ре (En verano fuimos a la playa). Para sitios de tu ciudad, como el cine, el teatro, el médico o la tienda, los rusos suelen decir ходи́л aunque fueran en autobús o en metro, porque lo que cuenta es la visita, no cómo llegaste: Вчера́ я ходи́л в теа́тр. El ruso dice muy a menudo lo mismo con был: Вчера́ я был в теа́тре. Es como en español «ayer fui al teatro» y «ayer estuve en el teatro»: para un solo viaje las dos frases significan lo mismo, y oirás las dos constantemente. Para un hábito, con palabras como ча́сто, ка́ждый день o ра́ньше, mantén ходи́л o е́здил, como en la frase de la piscina, y no los cambies por был. Cuando cuentas las veces, был también sirve: Я был в Москве́ два ра́за (He estado en Moscú dos veces).",
+          "Las dos maneras de decirlo piden preguntas y casos distintos, igual que en español «ir a» y «estar en». ходи́л y е́здил son verbos de movimiento, así que responden a куда́? (¿adónde?) y llevan в/на + acusativo: ходи́л в теа́тр, е́здила на да́чу. был solo dice dónde estabas, así que responde a где? (¿dónde?) y lleva в/на + preposicional: был в теа́тре, была́ на да́че. Recuerda las formas de был: он был, она́ была́, оно́ бы́ло, они́ бы́ли, y siempre вы бы́ли, también cuando tratas a una sola persona de usted. Con не, el acento salta a не en el masculino, el neutro y el plural: я не был в Москве́ se pronuncia como una sola palabra, con el acento en не, y lo mismo pasa en el neutro y en el plural. El femenino mantiene el acento en la terminación: она́ не была́ там. También puedes preguntar de las dos maneras: Где ты был? o Куда́ ты ходи́л? Con una persona, cambian también las preposiciones: ходи́л к врачу́ (к + dativo), pero был у врача́ (у + genitivo). Para la casa hay dos palabras propias: домо́й responde a куда́? (Я иду́ домо́й), до́ма responde a где? (Я был до́ма). Fíjate en que Вчера́ я был до́ма significa «ayer estuve en casa», no «fui a casa y volví».",
+          "El pasado de идти́ y е́хать funciona de otra manera. шёл, шла, шли y е́хал, е́хала, е́хали describen un trayecto que estaba en curso, a menudo como fondo de otra cosa, como el imperfecto español «iba»: Ива́н шёл домо́й и слу́шал му́зыку (Iván iba a casa escuchando música). Estas formas no dicen que la persona volviera. El español «fue» puede significar cosas distintas, así que pregúntate qué quieres decir. Un viaje de ida y vuelta terminado es ходи́л, е́здил o был, y un trayecto en curso es шёл o е́хал. Si la persona se marchó y no ha vuelto (puede que siga de camino o que ya esté allí), el ruso usa пошёл o пое́хал: Он пое́хал в Москву́ (se ha ido a Moscú, ha salido para Moscú). Aprenderás estos verbos en la próxima lección. El fallo más frecuente es mezclar los casos: Вчера́ Макси́м ходи́л в теа́тр, pero Вчера́ А́нна была́ в теа́тре. No digas nunca был в теа́тр, porque был necesita где? y el preposicional, igual que en español no dirías «estuve al teatro»."
+        ],
+        "examples": [
+          {
+            "id": "a2-hodil-byl-1",
+            "text": "Летом мы ездили на море.",
+            "reading": "Ле́том мы е́здили на мо́ре.",
+            "translation": "En verano fuimos a la playa.",
+            "focus": "ездили",
+            "distractors": [
+              "ездил",
+              "ездила",
+              "ездят"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-hodil-byl-2",
+            "text": "Вчера Ольга ездила на дачу.",
+            "reading": "Вчера́ О́льга е́здила на да́чу.",
+            "translation": "Ayer Olga fue a la dacha.",
+            "focus": "ездила",
+            "distractors": [
+              "была",
+              "ездил",
+              "ездит"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-hodil-byl-3",
+            "text": "Иван шёл домой и слушал музыку.",
+            "reading": "Ива́н шёл домо́й и слу́шал му́зыку.",
+            "translation": "Iván iba a casa escuchando música.",
+            "focus": "шёл",
+            "distractors": [
+              "шла",
+              "шли",
+              "идёт"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-hodil-byl-4",
+            "text": "Мы ехали в Москву и смотрели в окно.",
+            "reading": "Мы е́хали в Москву́ и смотре́ли в окно́.",
+            "translation": "Íbamos a Moscú mirando por la ventanilla.",
+            "focus": "ехали",
+            "distractors": [
+              "ехал",
+              "ехала",
+              "едем"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-hodil-byl-5",
+            "text": "Вчера Максим ходил в театр.",
+            "reading": "Вчера́ Макси́м ходи́л в теа́тр.",
+            "translation": "Ayer Maxim fue al teatro.",
+            "focus": "ходил",
+            "distractors": [
+              "был",
+              "ходила",
+              "ходит"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-hodil-byl-6",
+            "text": "Вчера Анна была в театре.",
+            "reading": "Вчера́ А́нна была́ в теа́тре.",
+            "translation": "Ayer Anna estuvo en el teatro.",
+            "focus": "театре",
+            "distractors": [
+              "театр",
+              "театра",
+              "театру"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "ходить",
+          "ездить"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "Salir y llegar: пойти, прийти, уйти",
+      "lesson": {
+        "id": "a2-motion-prefixes",
+        "level": "a2",
+        "title": "Salir y llegar: пойти́, прийти́, уйти́",
+        "summary": "Los prefijos de идти́ y е́хать forman verbos perfectivos para un movimiento completo: по- ponerse en camino, при- llegar, у- irse, в(о)- entrar, вы- salir. No tienen presente; sus formas conjugadas significan futuro: я пойду́, он придёт.",
+        "pattern": [
+          "пойти́ (я пойду́), пое́хать (я пое́ду): ponerse en camino, ir",
+          "прийти́ (я приду́): llegar; уйти́ (я уйду́): irse",
+          "войти́ (я войду́): entrar; вы́йти (я вы́йду): salir"
+        ],
+        "body": [
+          "Pon un prefijo delante de идти́ (que pasa a ser -йти, y в- pasa a ser во-) y obtienes un verbo perfectivo para un movimiento completo a pie: пойти́ (ponerse en camino, ir), прийти́ (llegar, venir), уйти́ (irse, marcharse), войти́ (entrar) y вы́йти (salir). Los mismos prefijos se ponen en е́хать para el transporte: пое́хать, прие́хать, уе́хать. En el habla de todos los días, прийти́ y уйти́ se usan también para llegar al trabajo, a la escuela o a casa, o para irse de allí, dentro de tu ciudad, aunque vayas en autobús o en metro: Я пришёл на рабо́ту в де́вять. Como todos los perfectivos, no tienen presente. Las formas conjugadas significan futuro: Я пойду́ домо́й (Me voy a casa), Макси́м придёт в семь (Maxim vendrá a las siete), За́втра мы пое́дем на да́чу (Mañana iremos a la dacha). Ya has visto también За́втра мы е́дем на да́чу. También es correcto: el presente de е́хать sirve para un viaje ya organizado, como el español «mañana nos vamos», mientras que пое́дем simplemente dice lo que va a pasar.",
+          "Las terminaciones son las de идти́: приду́, придёшь, придёт, приду́т; уйду́, уйдёшь; войду́, войдёшь. En el perfectivo вы́йти el acento va siempre en вы-, así que la ё pasa a е: вы́йду, вы́йдешь, вы́йдет, вы́шел. El imperfectivo выходи́ть se acentúa como ходи́ть: выхожу́, выхо́дишь. Ojo con la ortografía: прийти́ lleva й, pero приду́ no. En pasado, los verbos de идти́ se forman sobre шёл: пошёл, пошла́, пошли́; пришёл, пришла́; ушёл, ушла́; вошёл, вошла́; вы́шел, вы́шла. Los verbos de е́хать son regulares: пое́хал, прие́хала, уе́хали. Todos estos verbos pueden decir adónde (куда́?) con в/на + acusativo: пойти́ в кино́, прийти́ на рабо́ту, войти́ в класс, вы́йти на у́лицу; домо́й no lleva preposición: уйти́ домо́й. Para ir a ver a una persona, usa к + dativo: прийти́ к дру́гу. уйти́ y вы́йти dicen también a menudo de dónde (отку́да?) con из o с + genitivo: Дми́трий вы́шел из до́ма в во́семь, ушла́ с конце́рта. De una persona, usa от + genitivo: ушла́ от подру́ги. Para movimientos repetidos hay parejas imperfectivas: приходи́ть, уходи́ть, входи́ть, выходи́ть, y para el transporte приезжа́ть, уезжа́ть (se escribe -езжа́ть, nunca -е́здить). пойти́ y пое́хать no tienen pareja de este tipo.",
+          "Ir, venir, llegar y salir del español no encajan uno a uno con estos verbos, así que piensa en qué parte del trayecto quieres decir. пойти́ es el comienzo del trayecto, y прийти́ es el final. Он пошёл домо́й significa que se puso en camino hacia casa y quizá todavía no ha llegado. Он пришёл домо́й significa que llegó. Por eso Ива́н уже́ пришёл, он сейча́с до́ма necesita пришёл: con пошёл la frase diría que solo se había puesto en camino. уйти́ y вы́йти también son distintos. вы́йти es salir de una habitación o de un edificio, a menudo por poco tiempo. Es también el verbo para bajarse de un autobús o de un tren: Я вы́йду на сле́дующей остано́вке (Me bajo en la próxima parada). вы́йти из до́ма es además la manera normal de decir «salir de casa» por la mañana: Дми́трий вы́шел из до́ма в во́семь. Describe el momento de salir, no dónde está ahora. уйти́ es irse y no estar, como en А́нны нет: она́ ушла́."
+        ],
+        "examples": [
+          {
+            "id": "a2-motion-prefixes-1",
+            "text": "Уже поздно, я пойду домой.",
+            "reading": "Уже́ по́здно, я пойду́ домо́й.",
+            "translation": "Ya es tarde, me voy a casa.",
+            "focus": "пойду",
+            "distractors": [
+              "пойдёт",
+              "пойдут",
+              "пойдёшь"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-motion-prefixes-2",
+            "text": "Завтра мы поедем на дачу.",
+            "reading": "За́втра мы пое́дем на да́чу.",
+            "translation": "Mañana iremos a la dacha.",
+            "focus": "поедем",
+            "distractors": [
+              "поедут",
+              "поедешь",
+              "поедет"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-motion-prefixes-3",
+            "text": "Максим придёт в семь часов.",
+            "reading": "Макси́м придёт в семь часо́в.",
+            "translation": "Maxim vendrá a las siete.",
+            "focus": "придёт",
+            "distractors": [
+              "приду",
+              "придут",
+              "прийти"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-motion-prefixes-4",
+            "text": "Учитель вошёл в класс.",
+            "reading": "Учи́тель вошёл в класс.",
+            "translation": "El profesor entró en el aula.",
+            "focus": "вошёл",
+            "distractors": [
+              "вошли",
+              "войти",
+              "войду"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-motion-prefixes-5",
+            "text": "Дмитрий вышел из дома в восемь.",
+            "reading": "Дми́трий вы́шел из до́ма в во́семь.",
+            "translation": "Dmitri salió de casa a las ocho.",
+            "focus": "вышел",
+            "distractors": [
+              "вышла",
+              "вышли",
+              "вошёл"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-motion-prefixes-6",
+            "text": "Анны нет: она ушла.",
+            "reading": "А́нны нет: она́ ушла́.",
+            "translation": "Anna no está: se ha ido.",
+            "focus": "ушла",
+            "distractors": [
+              "пришла",
+              "ушёл",
+              "ушли"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-motion-prefixes-7",
+            "text": "Иван уже пришёл, он сейчас дома.",
+            "reading": "Ива́н уже́ пришёл, он сейча́с до́ма.",
+            "translation": "Iván ya ha llegado, ahora está en casa.",
+            "focus": "пришёл",
+            "distractors": [
+              "пошёл",
+              "пришла",
+              "пришли"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "пойти",
+          "поехать",
+          "прийти",
+          "уйти",
+          "войти",
+          "выйти"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "Adjetivos cortos: рад, готов, занят, должен",
+      "lesson": {
+        "id": "a2-short-adj",
+        "level": "a2",
+        "title": "Adjetivos cortos: рад, гото́в, за́нят, до́лжен",
+        "summary": "Los adjetivos cortos como рад, гото́в, за́нят y до́лжен solo se usan como predicado (Ма́ма занята́), nunca junto a un sustantivo. Cambian de género y número, pero no de caso.",
+        "pattern": [
+          "рад, ра́да, ра́ды; гото́в, гото́ва, гото́вы; за́нят, занята́, за́няты",
+          "бо́лен, больна́, больны́; согла́сен, согла́сна, согла́сны",
+          "до́лжен, должна́, должны́ + infinitivo: Я до́лжен рабо́тать."
+        ],
+        "body": [
+          "Los adjetivos cortos tienen terminaciones muy breves: ninguna en el masculino, -а en el femenino, -ы en el plural (-и después de к, г, х, ж, ш, ч, щ, como en хороши́) y -о en el neutro. Los más frecuentes son рад (contento, alegre), гото́в (listo, preparado), за́нят (ocupado), бо́лен (enfermo), согла́сен (de acuerdo; Я согла́сен = estoy de acuerdo) y до́лжен (deber, tener que). Aprende el acento junto con las formas, porque en algunas palabras pasa a la terminación: за́нят, занята́, за́няты; бо́лен, больна́, больны́; до́лжен, должна́, должны́. Fíjate también en que la е de бо́лен, согла́сен y до́лжен solo aparece en el masculino: больна́, согла́сна, должна́.",
+          "Un adjetivo corto concuerda con su sujeto en género y número. Con я y ты, la forma depende de quién habla o escucha, igual que en español «estoy contento» o «estoy contenta»: un hombre dice Я рад, y una mujer, Я ра́да. Con вы siempre va el plural, aunque trates de usted a una sola persona: Вы гото́вы? (en español, ¿está usted listo?, en singular). En presente no hay verbo, pero en pasado y en futuro se añade быть: Мари́я была́ больна́, За́втра я бу́ду за́нят. Muchos de estos adjetivos se traducen con estar (está ocupada, está enferma), pero el ruso no distingue entre ser y estar. до́лжен va seguido de un infinitivo: Ива́н до́лжен рабо́тать (Iván tiene que trabajar). Con до́лжен, la forma de быть suele ir detrás: Я до́лжен был рабо́тать (Tenía que trabajar), Она́ должна́ была́ позвони́ть (Tenía que llamar), Я до́лжен бу́ду рабо́тать (Tendré que trabajar). рад también va a menudo con un infinitivo: Мы ра́ды вас ви́деть (Nos alegramos de veros). También lleva dativo: Я рад тебе́ (Me alegro de verte), Мы ра́ды пода́рку (Nos ha encantado el regalo). согла́сен lleva с + instrumental: Мы согла́сны с ва́ми (Estamos de acuerdo con vosotros).",
+          "Un adjetivo corto es siempre predicado: dice cómo está o qué es el sujeto (Ма́ма больна́ = mamá está enferma). En frases hechas se suele omitir el sujeto: Рад вас ви́деть! Рад познако́миться! En español, «enferma» sirve tanto en «mamá está enferma» como en «la madre enferma», pero en ruso un adjetivo corto no puede acompañar a un sustantivo para describirlo, y no tiene terminaciones de caso. Por eso больна́ ма́ма con el sentido de «una madre enferma» está mal, y también для больна́ ма́мы. Para describir un sustantivo, y en cualquier caso que no sea el nominativo, necesitas el adjetivo completo: О́льга купи́ла лека́рство для больно́й ма́мы (Olga compró un medicamento para su madre enferma). Compara Ма́ма больна́ (mamá está enferma) con больна́я ма́ма (una madre enferma). Cuidado con за́нят: una persona atareada es занято́й челове́к; за́нятый significa «ocupado» en el sentido de no libre, como en за́нятое ме́сто (un asiento ocupado). рад y до́лжен no tienen forma completa con estos significados, así que solo aparecen como predicado."
+        ],
+        "examples": [
+          {
+            "id": "a2-short-adj-1",
+            "text": "Мы очень рады вас видеть.",
+            "reading": "Мы о́чень ра́ды вас ви́деть.",
+            "translation": "Nos alegramos mucho de veros.",
+            "focus": "рады",
+            "distractors": [
+              "рад",
+              "рада"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-short-adj-2",
+            "text": "Мама сегодня занята.",
+            "reading": "Ма́ма сего́дня занята́.",
+            "translation": "Mamá está ocupada hoy.",
+            "focus": "занята",
+            "distractors": [
+              "занят",
+              "заняты",
+              "занято"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-short-adj-3",
+            "text": "Анна, ты готова?",
+            "reading": "А́нна, ты гото́ва?",
+            "translation": "Anna, ¿estás lista?",
+            "focus": "готова",
+            "distractors": [
+              "готов",
+              "готовы",
+              "готово"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-short-adj-4",
+            "text": "Завтра Иван должен работать.",
+            "reading": "За́втра Ива́н до́лжен рабо́тать.",
+            "translation": "Mañana Iván tiene que trabajar.",
+            "focus": "должен",
+            "distractors": [
+              "должна",
+              "должны",
+              "должно"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-short-adj-5",
+            "text": "Вчера Мария была больна.",
+            "reading": "Вчера́ Мари́я была́ больна́.",
+            "translation": "Ayer María estaba enferma.",
+            "focus": "больна",
+            "distractors": [
+              "болен",
+              "больны",
+              "больно"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-short-adj-6",
+            "text": "Мы согласны с вами.",
+            "reading": "Мы согла́сны с ва́ми.",
+            "translation": "Estamos de acuerdo con vosotros.",
+            "focus": "согласны",
+            "distractors": [
+              "согласен",
+              "согласна"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-short-adj-7",
+            "text": "Ольга купила лекарство для больной мамы.",
+            "reading": "О́льга купи́ла лека́рство для больно́й ма́мы.",
+            "translation": "Olga compró un medicamento para su madre enferma.",
+            "focus": "больной",
+            "distractors": [
+              "больна",
+              "больная",
+              "болен"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "рад",
+          "готов",
+          "занят",
+          "должен",
+          "болен",
+          "согласен"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "El comparativo: больше, лучше, интереснее",
+      "lesson": {
+        "id": "a2-comparative",
+        "level": "a2",
+        "title": "El comparativo: бо́льше, лу́чше, интере́снее",
+        "summary": "El comparativo dice que algo es más grande, mejor o más interesante que otra cosa. Lo usas siempre que comparas dos personas, cosas o lugares.",
+        "pattern": [
+          "интере́сный → интере́снее, бы́стрый → быстре́е",
+          "Москва́ бо́льше, чем Петербу́рг. / Москва́ бо́льше Петербу́рга.",
+          "гора́здо лу́чше, намно́го доро́же (mucho mejor, mucho más caro)"
+        ],
+        "body": [
+          "Donde el español pone más delante del adjetivo, el ruso suele cambiar el propio adjetivo: la mayoría forman el comparativo añadiendo -ее a la raíz: интере́сный (interesante) → интере́снее, бы́стрый (rápido) → быстре́е, тёплый (cálido) → тепле́е, ме́дленный (lento) → ме́дленнее. En el habla de todos los días también se oye -ей (быстре́й), pero -ее es la forma escrita normal. En muchos adjetivos de dos sílabas el acento pasa a la terminación (быстре́е, тепле́е, нове́е). Los más largos suelen mantener el acento donde estaba (интере́снее, краси́вее), pero algunos muy frecuentes también lo mueven: холо́дный → холодне́е, весёлый → веселе́е, тяжёлый → тяжеле́е. El comparativo nunca cambia de terminación. Es el mismo para он, она́, оно́ y они́, y la misma palabra funciona también como adverbio: Он говори́т быстре́е (Habla más rápido). Este comparativo corto no va delante de un sustantivo. Úsalo para decir algo del sustantivo, normalmente detrás de él: Э́тот фильм интере́снее (Esta película es más interesante). Para decir «una película más interesante», usa бо́лее + el adjetivo normal: бо́лее интере́сный фильм.",
+          "Algunos adjetivos muy frecuentes tienen formas propias, como en español mejor, peor, mayor y menor, y simplemente hay que aprenderlas: хоро́ший → лу́чше (mejor), плохо́й → ху́же (peor), большо́й → бо́льше (más grande, más), ма́ленький → ме́ньше (más pequeño, menos), дешёвый → деше́вле (más barato), дорого́й → доро́же (más caro), ста́рый → ста́рше (mayor), молодо́й → моло́же (más joven). Otros cambian su última consonante y también terminan en -е: бли́зкий → бли́же (más cerca), далёкий → да́льше (más lejos), высо́кий → вы́ше (más alto), лёгкий → ле́гче (más fácil, más ligero), просто́й → про́ще (más sencillo), коро́ткий → коро́че (más corto). Con un sustantivo, бо́льше y ме́ньше significan «más» y «menos», y el sustantivo va en genitivo: бо́льше вре́мени (más tiempo), ме́ньше книг (menos libros). Usa ста́рше para la edad, igual que el español mayor, para personas y también para edificios o ciudades: Э́тот дом ста́рше того́. Para «menor» puedes decir моло́же o мла́дше: Оле́г мла́дше А́нны. Para cosas, «más nuevo» es нове́е, no моло́же: Мой телефо́н нове́е, чем твой. Cuando «más viejo» significa gastado o usado, no la edad, di старе́е: Э́то пальто́ старе́е, чем то. Para decir «mucho» mejor o «mucho» más barato, pon гора́здо o намно́го delante del comparativo: гора́здо лу́чше, намно́го деше́вле. No uses aquí о́чень: «о́чень лу́чше» está mal en ruso, igual que «muy mejor» en español.",
+          "Para decir «que» tienes dos opciones. La primera es чем, con una coma delante. Después de чем, el segundo elemento va en el mismo caso que el primero, así que cuando comparas dos sujetos, los dos van en nominativo: А́нна ста́рше, чем Оле́г. Del mismo modo: У А́нны бо́льше книг, чем у Оле́га. La segunda opción, que el español no tiene, es quitar чем y poner el segundo elemento en genitivo (кого́? чего́?): А́нна ста́рше Оле́га, Москва́ бо́льше Петербу́рга, мой брат ста́рше меня́. El genitivo es breve y muy frecuente cuando comparas dos cosas en nominativo. Si lo que comparas va con una preposición (у Оле́га, в Москве́), tienes que usar чем: di У А́нны бо́льше книг, чем у Оле́га, no «У А́нны бо́льше книг Оле́га» (eso suena a «Anna tiene más libros de Oleg»). También necesitas чем después de бо́лее + adjetivo: Э́то бо́лее интере́сный фильм, чем тот. Con palabras que no tienen genitivo, como вчера́ o здесь, solo puedes usar чем: Сего́дня пого́да лу́чше, чем вчера́. Es frecuente mezclar las dos y decir «чем Оле́га». No lo hagas: di ста́рше, чем Оле́г o ста́рше Оле́га."
+        ],
+        "examples": [
+          {
+            "id": "a2-comparative-1",
+            "text": "Этот фильм интереснее, чем книга.",
+            "reading": "Э́тот фильм интере́снее, чем кни́га.",
+            "translation": "Esta película es más interesante que el libro.",
+            "focus": "интереснее",
+            "distractors": [
+              "интересный",
+              "интересно"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-2",
+            "text": "Сегодня погода лучше, чем вчера.",
+            "reading": "Сего́дня пого́да лу́чше, чем вчера́.",
+            "translation": "Hoy hace mejor tiempo que ayer.",
+            "focus": "лучше",
+            "distractors": [
+              "хорошая",
+              "хороший",
+              "хорошо"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-3",
+            "text": "Мой брат старше меня.",
+            "reading": "Мой брат ста́рше меня́.",
+            "translation": "Mi hermano es mayor que yo.",
+            "focus": "меня",
+            "distractors": [
+              "я",
+              "мне",
+              "мной"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-4",
+            "text": "Такси гораздо дороже автобуса.",
+            "reading": "Такси́ гора́здо доро́же авто́буса.",
+            "translation": "El taxi es mucho más caro que el autobús.",
+            "focus": "гораздо",
+            "distractors": [
+              "очень",
+              "такой"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-5",
+            "text": "Москва больше Петербурга.",
+            "reading": "Москва́ бо́льше Петербу́рга.",
+            "translation": "Moscú es más grande que San Petersburgo.",
+            "focus": "Петербурга",
+            "distractors": [
+              "Петербург",
+              "Петербурге"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-6",
+            "text": "Говорите, пожалуйста, медленнее.",
+            "reading": "Говори́те, пожа́луйста, ме́дленнее.",
+            "translation": "Hable más despacio, por favor.",
+            "focus": "медленнее",
+            "distractors": [
+              "медленный",
+              "медленная"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-comparative-7",
+            "text": "Анна старше, чем Олег.",
+            "reading": "А́нна ста́рше, чем Оле́г.",
+            "translation": "Anna es mayor que Oleg.",
+            "focus": "Олег",
+            "distractors": [
+              "Олега",
+              "Олегу"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "чем",
+          "гораздо",
+          "намного"
+        ]
+      }
+    },
+    {
+      "row": 27,
+      "label": "El superlativo: самый",
+      "lesson": {
+        "id": "a2-superlative",
+        "level": "a2",
+        "title": "El superlativo: са́мый + adjetivo",
+        "summary": "Para decir «el más grande» o «la más bonita», pon са́мый delante del adjetivo. Las dos palabras concuerdan con el sustantivo en género, número y caso.",
+        "pattern": [
+          "са́мый большо́й го́род / са́мая краси́вая у́лица",
+          "са́мое ста́рое зда́ние / са́мые интере́сные кни́ги",
+          "… в ми́ре, в го́роде, в Росси́и"
+        ],
+        "body": [
+          "La manera más sencilla de formar el superlativo es poner са́мый (el más) delante de un adjetivo normal. El ruso no tiene artículo, así que са́мый hace a la vez el papel de «el» y de «más». Са́мый es también un adjetivo, con las mismas terminaciones que но́вый, así que concuerda con el sustantivo igual que el otro adjetivo: са́мый большо́й го́род (la ciudad más grande), са́мая краси́вая у́лица (la calle más bonita), са́мое ста́рое зда́ние (el edificio más antiguo), са́мые интере́сные кни́ги (los libros más interesantes). Fíjate en que el orden es distinto del español: са́мый y el adjetivo van delante del sustantivo. El adjetivo mantiene su forma larga normal. No hay ninguna terminación especial, solo dos adjetivos juntos en el mismo género, número y caso (la ortografía de la terminación puede variar, como en са́мый большо́й).",
+          "Las dos palabras también cambian de caso juntas, así que encontrarás са́мый en todos los casos: Мы живём в са́мом ста́ром до́ме (Vivimos en la casa más antigua), Я покажу́ тебе́ са́мую краси́вую у́лицу (Te enseñaré la calle más bonita). Para decir dónde algo es el más grande, el mejor, etc., añade в o на + preposicional, donde el español usa de: в ми́ре (del mundo), в го́роде (de la ciudad), в Росси́и (de Rusia), в на́шей семье́ (de nuestra familia), на на́шей у́лице (de nuestra calle). Por ejemplo: Байка́л — са́мое глубо́кое о́зеро в ми́ре. Para destacar a uno dentro de un grupo, también puedes usar из + genitivo: са́мый высо́кий из нас (el más alto de nosotros). El adjetivo лу́чший ya significa «mejor» por sí solo, como el español el mejor: мой лу́чший друг (mi mejor amigo). En el habla de todos los días oirás también са́мый лу́чший друг. No confundas лу́чший (el mejor, un adjetivo normal) con el comparativo лу́чше (mejor, más bien): «са́мый лу́чше» está mal.",
+          "No mezcles el superlativo con el comparativo. Cuando comparas dos cosas, usa el comparativo y чем: Мой дом бо́льше, чем твой (Mi casa es más grande que la tuya). Cuando una cosa destaca dentro de todo un grupo, usa са́мый: Мой дом са́мый большо́й на на́шей у́лице (Mi casa es la más grande de nuestra calle). Así que са́мый nunca va con чем, y tampoco con un comparativo: «са́мый бо́льше» está mal. Además, са́мый solo va con adjetivos, nunca con un verbo ni con un adverbio. Para decir que alguien hace algo mejor que nadie, usa un comparativo + всех (que todos) o всего́ (que todo): Она́ поёт лу́чше всех (Canta mejor que nadie), Я бо́льше всего́ люблю́ чай (Lo que más me gusta es el té)."
+        ],
+        "examples": [
+          {
+            "id": "a2-superlative-1",
+            "text": "Это самый большой город в стране.",
+            "reading": "Э́то са́мый большо́й го́род в стране́.",
+            "translation": "Es la ciudad más grande del país.",
+            "focus": "самый",
+            "distractors": [
+              "самая",
+              "самое",
+              "самые"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlative-2",
+            "text": "Это самая красивая улица в городе.",
+            "reading": "Э́то са́мая краси́вая у́лица в го́роде.",
+            "translation": "Es la calle más bonita de la ciudad.",
+            "focus": "красивая",
+            "distractors": [
+              "красивый",
+              "красивое",
+              "красивее"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlative-3",
+            "text": "Байкал — самое глубокое озеро в мире.",
+            "reading": "Байка́л — са́мое глубо́кое о́зеро в ми́ре.",
+            "translation": "El Baikal es el lago más profundo del mundo.",
+            "focus": "самое",
+            "distractors": [
+              "самый",
+              "самая",
+              "самые"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlative-4",
+            "text": "Мы живём в самом старом доме на нашей улице.",
+            "reading": "Мы живём в са́мом ста́ром до́ме на на́шей у́лице.",
+            "translation": "Vivimos en la casa más antigua de nuestra calle.",
+            "focus": "самом",
+            "distractors": [
+              "самый",
+              "самого",
+              "самым"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlative-5",
+            "text": "Анна — самая умная студентка в группе.",
+            "reading": "А́нна — са́мая у́мная студе́нтка в гру́ппе.",
+            "translation": "Anna es la alumna más lista del grupo.",
+            "focus": "умная",
+            "distractors": [
+              "умный",
+              "умнее",
+              "умное"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlative-6",
+            "text": "Какие самые интересные места в Москве?",
+            "reading": "Каки́е са́мые интере́сные места́ в Москве́?",
+            "translation": "¿Cuáles son los sitios más interesantes de Moscú?",
+            "focus": "самые",
+            "distractors": [
+              "самый",
+              "самая",
+              "самое"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-superlative-7",
+            "text": "Мой дом больше, чем твой.",
+            "reading": "Мой дом бо́льше, чем твой.",
+            "translation": "Mi casa es más grande que la tuya.",
+            "focus": "больше",
+            "distractors": [
+              "самый большой",
+              "большой"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "самый"
+        ]
+      }
+    },
+    {
+      "row": 28,
+      "label": "Oraciones de relativo: который",
+      "lesson": {
+        "id": "a2-kotoryi",
+        "level": "a2",
+        "title": "Oraciones de relativo: кото́рый (que, el que, el cual)",
+        "summary": "Кото́рый une dos oraciones y significa «que», «el que» o «el cual». Toma el género y el número del sustantivo al que se refiere, pero el caso de su propia oración.",
+        "pattern": [
+          "дом, кото́рый стои́т в це́нтре",
+          "де́вушка, кото́рую я ви́жу",
+          "друг, с кото́рым я рабо́таю"
+        ],
+        "body": [
+          "Кото́рый funciona como el español que, el que o el cual: introduce una oración nueva que dice algo más de un sustantivo. Tiene las terminaciones de un adjetivo normal como но́вый: кото́рый (masculino), кото́рая (femenino), кото́рое (neutro), кото́рые (plural). Como el cual y la cual, su género y su número vienen siempre del sustantivo al que se refiere: дом, кото́рый…, у́лица, кото́рая…, письмо́, кото́рое…, кни́ги, кото́рые… El ruso pone siempre una coma delante de la oración con кото́рый (delante de la preposición, si la hay: друг, с кото́рым…), y otra coma detrás de la oración si la frase sigue: Дом, кото́рый стои́т в це́нтре, о́чень ста́рый (La casa que está en el centro es muy antigua). En español no se pone coma en un caso así, así que es fácil olvidarla.",
+          "El caso de кото́рый es otra cuestión, y aquí hay que pensar. Pregúntate qué función cumple кото́рый dentro de su propia oración. Si es el sujeto, va en nominativo: де́вушка, кото́рая живёт здесь (la chica que vive aquí). Si es el complemento directo, va en acusativo: де́вушка, кото́рую я ви́жу (la chica que veo). Como en los adjetivos, el acusativo masculino y el plural son iguales que el nominativo para cosas (дом, кото́рый я купи́л; кни́ги, кото́рые ты купи́л) e iguales que el genitivo para personas y animales (друг, кото́рого я зна́ю; друзья́, кото́рых я зна́ю). Algunos verbos piden otro caso, y кото́рый lo toma: друг, кото́рому я звоню́ (el amigo al que llamo). Después de una preposición, va en el caso que pide la preposición: друг, с кото́рым я рабо́таю (el amigo con el que trabajo), го́род, в кото́ром я живу́ (la ciudad en la que vivo). Aquí el ruso funciona como el español: кото́рый no se omite nunca, y la preposición va siempre justo delante de él.",
+          "El error más frecuente es copiar el caso del sustantivo principal. En Я зна́ю де́вушку, кото́рая живёт здесь, la palabra де́вушку está en acusativo porque es el complemento directo de зна́ю. Pero dentro de la oración de relativo la chica es la que vive aquí, el sujeto, así que кото́рая va en nominativo. También funciona al revés: en Вот де́вушка, кото́рую я ви́жу, el sustantivo principal está en nominativo, pero кото́рую está en acusativo. Busca siempre el verbo de la segunda oración y vuelve a hacer la pregunta: кто? что? кого́? кому́? с кем? в чём? La respuesta te da el caso de кото́рый."
+        ],
+        "examples": [
+          {
+            "id": "a2-kotoryi-1",
+            "text": "Я живу в доме, который стоит в центре.",
+            "reading": "Я живу́ в до́ме, кото́рый стои́т в це́нтре.",
+            "translation": "Vivo en una casa que está en el centro.",
+            "focus": "который",
+            "distractors": [
+              "котором",
+              "которая",
+              "которого"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-kotoryi-2",
+            "text": "Вот девушка, которую я вижу каждый день.",
+            "reading": "Вот де́вушка, кото́рую я ви́жу ка́ждый день.",
+            "translation": "Esa es la chica a la que veo todos los días.",
+            "focus": "которую",
+            "distractors": [
+              "которая",
+              "которой",
+              "который"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-kotoryi-3",
+            "text": "Это мой друг, с которым я работаю.",
+            "reading": "Э́то мой друг, с кото́рым я рабо́таю.",
+            "translation": "Este es mi amigo, con el que trabajo.",
+            "focus": "которым",
+            "distractors": [
+              "который",
+              "которого",
+              "которой"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-kotoryi-4",
+            "text": "Город, в котором я живу, очень красивый.",
+            "reading": "Го́род, в кото́ром я живу́, о́чень краси́вый.",
+            "translation": "La ciudad en la que vivo es muy bonita.",
+            "focus": "котором",
+            "distractors": [
+              "который",
+              "которой",
+              "которым"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-kotoryi-5",
+            "text": "Где книги, которые ты купил?",
+            "reading": "Где кни́ги, кото́рые ты купи́л?",
+            "translation": "¿Dónde están los libros que compraste?",
+            "focus": "которые",
+            "distractors": [
+              "которая",
+              "которую",
+              "который"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-kotoryi-6",
+            "text": "Я знаю девушку, которая живёт здесь.",
+            "reading": "Я зна́ю де́вушку, кото́рая живёт здесь.",
+            "translation": "Conozco a la chica que vive aquí.",
+            "focus": "которая",
+            "distractors": [
+              "которую",
+              "которой"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-kotoryi-7",
+            "text": "Это письмо, которое пришло вчера.",
+            "reading": "Э́то письмо́, кото́рое пришло́ вчера́.",
+            "translation": "Esta es la carta que llegó ayer.",
+            "focus": "которое",
+            "distractors": [
+              "который",
+              "которая",
+              "которого"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "который"
+        ]
+      }
+    },
+    {
+      "row": 29,
+      "label": "Los ordinales y las fechas",
+      "lesson": {
+        "id": "a2-dates",
+        "level": "a2",
+        "title": "Los ordinales y las fechas: пе́рвое ма́я, пе́рвого ма́я",
+        "summary": "Los números ordinales (primero, segundo, tercero) son adjetivos en ruso. Los usas para las fechas: Сего́дня пе́рвое ма́я (hoy es uno de mayo), pero пе́рвого ма́я (el uno de mayo).",
+        "pattern": [
+          "пе́рвый, второ́й, тре́тий, четвёртый, пя́тый…",
+          "Како́е сего́дня число́? — Сего́дня пе́рвое ма́я.",
+          "пе́рвого ма́я (el 1 de mayo) / в две ты́сячи два́дцать четвёртом году́ (en 2024)"
+        ],
+        "body": [
+          "Los números ordinales son adjetivos y llevan las terminaciones normales de adjetivo: пе́рвый (primero), второ́й (segundo), тре́тий (tercero), четвёртый (cuarto), пя́тый (quinto), шесто́й (sexto), седьмо́й (séptimo), восьмо́й (octavo), девя́тый (noveno), деся́тый (décimo). Concuerdan con su sustantivo: второ́й день (el segundo día), пе́рвая неде́ля (la primera semana), тре́тье упражне́ние (el tercer ejercicio). Тре́тий es un poco irregular: todas sus demás formas llevan ь delante de la terminación: тре́тья, тре́тье, тре́тьи, тре́тьего, тре́тьему, тре́тьем (на тре́тьем ку́рсе, en tercero de carrera). En un número compuesto solo la última palabra es ordinal: два́дцать пе́рвый (vigésimo primero), две ты́сячи два́дцать четвёртый. Para las fechas necesitas también del 11.º al 20.º y el 30.º: оди́ннадцатый, двена́дцатый, трина́дцатый, четы́рнадцатый, пятна́дцатый, шестна́дцатый, семна́дцатый, восемна́дцатый, девятна́дцатый, двадца́тый, тридца́тый. Fíjate en el acento: два́дцать pero двадца́тый, три́дцать pero тридца́тый. Los rusos cuentan los pisos desde el suelo: пе́рвый эта́ж es la planta baja, así que тре́тий эта́ж es lo que en España llamamos el segundo piso.",
+          "En español las fechas se dicen con números cardinales (el cinco de marzo), pero en ruso con ordinales. Una fecha es un ordinal neutro (concuerda con la palabra число́, «fecha») seguido del mes en genitivo: Сего́дня пе́рвое ма́я (Hoy es uno de mayo), Сего́дня двена́дцатое ию́ня. Para preguntar la fecha, di Како́е сего́дня число́? (¿A qué día estamos?) Cuando algo ocurre en una fecha, toda la fecha va en genitivo, sin preposición: пе́рвого ма́я (el uno de mayo), Мой день рожде́ния восьмо́го ма́рта. Para preguntar en qué fecha ocurre algo, di Како́го числа́? (¿Qué día?) Los meses en genitivo son: января́, февраля́, ма́рта, апре́ля, ма́я, ию́ня, ию́ля, а́вгуста, сентября́, октября́, ноября́, декабря́. Como en español, se escriben con minúscula.",
+          "Para un año, usa в + preposicional. De nuevo solo la última palabra es ordinal, ahora en preposicional: в две ты́сячи два́дцать четвёртом году́ (en 2024). Fíjate en la forma especial году́ después de в. Los años anteriores a 2000 funcionan igual, y ты́сяча no cambia: в ты́сяча девятьсо́т девяно́сто пя́том году́ (en 1995). En una fecha completa con año, el año va en genitivo: пе́рвого ма́я две ты́сячи два́дцать четвёртого го́да. Por escrito puedes usar simplemente cifras: в 2024 году́.",
+          "En español la fecha apenas cambia («hoy es cinco», «el cinco»), pero en ruso cambia el caso. Cuando dices qué fecha es, usa el nominativo neutro: Сего́дня пя́тое ма́рта, Како́е сего́дня число́? (En el habla también oirás Сего́дня пя́того ма́рта, pero aprende el nominativo.) Cuando dices cuándo ocurre algo, usa el genitivo: Мы встре́тимся пя́того ма́рта (Nos vemos el cinco de marzo). El genitivo hace aquí el papel del artículo español (el cinco de marzo), así que no pongas ni artículo ni в ni на delante de una fecha con número de día: пя́того ма́рта sola significa «el 5 de marzo». Si solo nombras el mes, usa в + preposicional: в ма́рте (en marzo), в сентябре́ (en septiembre)."
+        ],
+        "examples": [
+          {
+            "id": "a2-dates-1",
+            "text": "Я учусь на третьем курсе.",
+            "reading": "Я учу́сь на тре́тьем ку́рсе.",
+            "translation": "Estoy en tercero de carrera.",
+            "focus": "третьем",
+            "distractors": [
+              "третий",
+              "третьего",
+              "третья"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dates-2",
+            "text": "Анна приедет восьмого марта.",
+            "reading": "А́нна прие́дет восьмо́го ма́рта.",
+            "translation": "Anna llega el ocho de marzo.",
+            "focus": "восьмого",
+            "distractors": [
+              "восьмое",
+              "восьмой",
+              "восьмом"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dates-3",
+            "text": "Сегодня пятое марта.",
+            "reading": "Сего́дня пя́тое ма́рта.",
+            "translation": "Hoy es cinco de marzo.",
+            "focus": "пятое",
+            "distractors": [
+              "пятый",
+              "пятая",
+              "пятым"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dates-4",
+            "text": "Занятия начинаются первого сентября.",
+            "reading": "Заня́тия начина́ются пе́рвого сентября́.",
+            "translation": "Las clases empiezan el uno de septiembre.",
+            "focus": "первого",
+            "distractors": [
+              "первое",
+              "первый",
+              "первом"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dates-5",
+            "text": "Мы познакомились в две тысячи двадцатом году.",
+            "reading": "Мы познако́мились в две ты́сячи двадца́том году́.",
+            "translation": "Nos conocimos en 2020.",
+            "focus": "двадцатом",
+            "distractors": [
+              "двадцатый",
+              "двадцатого",
+              "двадцать"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dates-6",
+            "text": "Это мой первый урок русского языка.",
+            "reading": "Э́то мой пе́рвый уро́к ру́сского языка́.",
+            "translation": "Esta es mi primera clase de ruso.",
+            "focus": "первый",
+            "distractors": [
+              "первая",
+              "первое",
+              "первого"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 30,
+      "label": "Expresiones de tiempo: через, назад, на, с … до",
+      "lesson": {
+        "id": "a2-time-expr",
+        "level": "a2",
+        "title": "Expresiones de tiempo: че́рез, наза́д, на, с … до",
+        "summary": "Expresiones breves que sitúan una acción en el tiempo: че́рез час (dentro de una hora), два го́да наза́д (hace dos años), на неде́лю (para una semana, previsto de antemano), с девяти́ до пяти́ (de nueve a cinco), в тече́ние дня (a lo largo del día) y ка́ждый день (todos los días).",
+        "pattern": [
+          "че́рез + acusativo: че́рез час, че́рез неде́лю; acusativo + наза́д: год наза́д",
+          "на + acusativo para un tiempo previsto: на неде́лю, на ме́сяц; ка́ждый день (acusativo, sin preposición)",
+          "с + genitivo … до + genitivo: с девяти́ до пяти́; в тече́ние + genitivo: в тече́ние дня"
+        ],
+        "body": [
+          "Че́рез con acusativo significa «dentro de» cuando cuentas hacia delante desde ahora: че́рез час (dentro de una hora), че́рез мину́ту (dentro de un minuto), че́рез неде́лю (dentro de una semana), че́рез два го́да (dentro de dos años). En un relato, че́рез puede contar también desde un momento de la historia, como el español «al cabo de» o «después»: Он уе́хал и че́рез неде́лю верну́лся (Se fue y volvió una semana después). Наза́д significa «hace», pero, al contrario que hace, va detrás de la expresión de tiempo: неде́лю наза́д (hace una semana), два го́да наза́д (hace dos años), пять лет наза́д (hace cinco años). En los dos casos la expresión de tiempo va en acusativo, que solo se nota en las palabras en -а o -я y en el adjetivo que las acompaña: мину́та pasa a мину́ту, неде́ля a неде́лю, ка́ждая неде́ля a ка́ждую неде́лю, mientras que palabras como час o год no cambian (че́рез час, че́рез год). Con números usas las formas que ya conoces: два дня, две неде́ли, пять мину́т. Cuidado con че́рез день: puede significar «al día siguiente», pero muy a menudo significa «un día sí y otro no» (Я хожу́ в бассе́йн че́рез день, Voy a la piscina un día sí y otro no). Para «dentro de un día» desde hoy, los rusos suelen decir simplemente за́втра (mañana). No traduzcas «dentro de una semana» con в: в неде́лю significa «por semana» (раз в неде́лю, una vez por semana). Y cuando «en» indica cuánto se tardó en terminar algo, el ruso usa за: Я прочита́л кни́гу за неде́лю (Me leí el libro en una semana).",
+          "На con acusativo indica cuánto tiempo se prevé o se acuerda de antemano, normalmente con verbos como е́хать, приходи́ть, брать o дава́ть: Мы е́дем на да́чу на неде́лю (Nos vamos a la dacha una semana), Да́йте мне кни́гу на ме́сяц (Déjeme el libro un mes). Para marcar un principio y un final, usa с y до, los dos con genitivo: с девяти́ до пяти́ (de nueve a cinco), с утра́ до ве́чера (de la mañana a la noche), с понеде́льника до пя́тницы (de lunes a viernes). Con días y fechas también verás a menudo по con acusativo, que incluye el último día: с понеде́льника по пя́тницу (de lunes a viernes, ambos incluidos). В тече́ние con genitivo significa «durante» o «en el plazo de» y suena algo formal, típico del trabajo, del parte meteorológico y de los textos oficiales: в тече́ние дня (a lo largo del día), в тече́ние неде́ли (en el plazo de una semana). Se escribe con -е al final, no con -и. En la conversación de todos los días, los rusos suelen decir simplemente днём (durante el día) o сего́дня (hoy) para «en algún momento del día»: Я позвоню́ вам сего́дня (Le llamo hoy). No confundas в тече́ние дня con весь день, que significa «todo el día»: Он рабо́тал весь день (Trabajó todo el día). Por último, «todos los días» se dice con ка́ждый (cada), y toda la expresión va en acusativo sin ninguna preposición: ка́ждый день (todos los días), ка́ждое у́тро (todas las mañanas), ка́ждую суббо́ту (todos los sábados).",
+          "El español suele usar la misma construcción para dos ideas distintas («vivió en Londres un año», «se va a Londres un mes»), pero el ruso las separa. Cuando dices cuánto duró o dura algo realmente, usa el acusativo solo, sin preposición: А́нна жила́ в Ло́ндоне год (Anna vivió un año en Londres), Мы жда́ли час (Esperamos una hora). На es solo para el tiempo que algo debe durar, decidido desde el principio, normalmente con un verbo de ir, dar o coger: А́нна е́дет в Ло́ндон на ме́сяц (Anna se va a Londres un mes). Así que no pongas nunca на después de жить o ждать para decir cuánto tiempo: usa solo la palabra de tiempo. Pero оста́ться (quedarse) puede llevar на cuando la estancia está prevista: Я оста́нусь у вас на неде́лю (Me quedaré en vuestra casa una semana). Una prueba rápida: si la duración es la de la acción misma, no uses preposición; suele ser un verbo imperfectivo: жил, ждал, рабо́тал. Si es la duración prevista del resultado, usa на. Con verbos como уе́хать, дать o взять siempre es на: Он уе́хал на год (Se fue por un año), nunca Он уе́хал год."
+        ],
+        "examples": [
+          {
+            "id": "a2-time-expr-1",
+            "text": "Я позвоню тебе через минуту.",
+            "reading": "Я позвоню́ тебе́ че́рез мину́ту.",
+            "translation": "Te llamo dentro de un minuto.",
+            "focus": "минуту",
+            "distractors": [
+              "минута",
+              "минуты",
+              "минутой"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-expr-2",
+            "text": "Иван приехал в Москву три года назад.",
+            "reading": "Ива́н прие́хал в Москву́ три го́да наза́д.",
+            "translation": "Iván llegó a Moscú hace tres años.",
+            "focus": "назад",
+            "distractors": [
+              "через",
+              "после",
+              "до"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-expr-3",
+            "text": "Мама дала мне машину на неделю.",
+            "reading": "Ма́ма дала́ мне маши́ну на неде́лю.",
+            "translation": "Mamá me dejó el coche una semana.",
+            "focus": "на неделю",
+            "distractors": [
+              "неделю",
+              "в неделю",
+              "неделей"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-expr-4",
+            "text": "Я работаю с девяти до пяти.",
+            "reading": "Я рабо́таю с девяти́ до пяти́.",
+            "translation": "Trabajo de nueve a cinco.",
+            "focus": "девяти",
+            "distractors": [
+              "девять",
+              "девятью",
+              "девятом"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-expr-5",
+            "text": "Я позвоню вам в течение дня.",
+            "reading": "Я позвоню́ вам в тече́ние дня.",
+            "translation": "Le llamo a lo largo del día.",
+            "focus": "дня",
+            "distractors": [
+              "день",
+              "днём",
+              "дню"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-expr-6",
+            "text": "Каждую субботу мы ходим в бассейн.",
+            "reading": "Ка́ждую суббо́ту мы хо́дим в бассе́йн.",
+            "translation": "Todos los sábados vamos a la piscina.",
+            "focus": "Каждую",
+            "distractors": [
+              "Каждая",
+              "Каждой",
+              "Каждый"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-time-expr-7",
+            "text": "Анна жила в Лондоне год.",
+            "reading": "А́нна жила́ в Ло́ндоне год.",
+            "translation": "Anna vivió un año en Londres.",
+            "focus": "год",
+            "distractors": [
+              "на год",
+              "года",
+              "годом"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "через",
+          "назад",
+          "в течение",
+          "каждый"
+        ]
+      }
+    }
+  ]
+}

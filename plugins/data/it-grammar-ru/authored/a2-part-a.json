@@ -1,0 +1,2177 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Passato prossimo с essere и согласование",
+			"lesson": {
+				"id": "a2-passato-prossimo-essere",
+				"level": "a2",
+				"title": "Passato prossimo с essere: sono andata, siamo partiti",
+				"summary": "Глаголы движения, пребывания и изменения состояния, а также сам essere образуют passato prossimo с essere: sono andato, è nata, siamo rimasti. С essere причастие согласуется с подлежащим, как прилагательное: -o, -a, -i, -e.",
+				"pattern": [
+					"sono, sei, è, siamo, siete, sono + причастие: andato, partito, venuto, stato",
+					"Marco è andato, Anna è andata, i ragazzi sono andati, le ragazze sono andate",
+					"andare, venire, arrivare, partire, uscire, entrare, tornare, restare, nascere, morire"
+				],
+				"body": [
+					"Вы уже знаете passato prossimo с avere: ho mangiato, hai visto. Но большая группа глаголов берёт вместо него essere. Чаще всего это глаголы перемещения из одного места в другое (andare, venire, arrivare, partire, uscire, entrare, tornare, salire, scendere, cadere), пребывания где-либо (restare, rimanere, stare) или изменения состояния (nascere, morire, diventare, crescere). Сам essere тоже спрягается с essere, а его причастие — stato: sono stato a Roma (я был в Риме, я бывал в Риме). У stare то же причастие, поэтому sono stata a casa значит и «я была дома», и «я оставалась дома».",
+					"С essere причастие ведёт себя как прилагательное: оно согласуется с подлежащим в роде и числе. Luca è partito, Giulia è partita, Luca e Marco sono partiti, Giulia e Sara sono partite. Смешанная группа требует мужского рода множественного числа: Giulia e Marco sono partiti. Это похоже на русское прошедшее время в единственном числе: «он уехал», «она уехала»; но во множественном числе русский род не различает («они уехали»), а итальянский различает: partiti, partite. Женщина говорит sono andata, мужчина — sono andato, а при вежливом Lei окончание выбирается по реальному собеседнику: Signora, è arrivata bene? С avere, напротив, причастие обычно остаётся на -o: Giulia ha mangiato, но никогда не ha mangiata.",
+					"Две части глагольной формы образуют единый блок. Non ставится перед вспомогательным глаголом (non sono uscito), а между вспомогательным глаголом и причастием встают только короткие наречия вроде già, appena, mai, ancora и sempre: sono già partiti, è appena arrivata, non sono mai stato a Bari. Всё остальное — время или место — идёт после причастия или в начале предложения: ieri sono andata al mare, sono andata al mare ieri.",
+					"В русском прошедшее время вообще без вспомогательного глагола, поэтому легко забыть essere или взять по аналогии avere и сказать ho andato. Это ошибка: «я пошёл» — sono andato или sono andata. При этом не каждый ожидаемый глагол берёт essere, и в следующих уроках показано, где это правило не работает. Ошибка, которую делают все, независимо от родного языка, — забытое согласование. Хотя русское прошедшее время тоже различает род, женщину, сказавшую sono andato или sono stato, поправит любой преподаватель итальянского, так что с essere проверяйте окончание каждый раз."
+				],
+				"examples": [
+					{
+						"id": "a2-passato-prossimo-essere-1",
+						"text": "Ieri sera Giulia è andata al cinema con le amiche.",
+						"translation": "Вчера вечером Джулия ходила в кино с подругами.",
+						"focus": "è andata",
+						"distractors": [
+							"ha andata",
+							"è andato",
+							"ha andato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passato-prossimo-essere-2",
+						"text": "Siamo arrivati a Napoli alle dieci di sera.",
+						"translation": "Мы приехали в Неаполь в десять вечера.",
+						"focus": "arrivati",
+						"distractors": [
+							"arrivato",
+							"arrivare",
+							"arrivando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passato-prossimo-essere-3",
+						"text": "Signora, è mai stata a Venezia?",
+						"translation": "Синьора, вы когда-нибудь бывали в Венеции?",
+						"focus": "stata",
+						"distractors": [
+							"stato",
+							"essuta",
+							"avuta"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passato-prossimo-essere-4",
+						"text": "Mia nonna è nata a Perugia.",
+						"translation": "Моя бабушка родилась в Перудже.",
+						"focus": "è nata",
+						"distractors": [
+							"ha nata",
+							"è nato",
+							"ha nato"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passato-prossimo-essere-5",
+						"text": "Sono andata a piedi, ma mio marito ha preso l'autobus.",
+						"translation": "Я пошла пешком, а мой муж поехал на автобусе.",
+						"focus": "Sono andata",
+						"distractors": [
+							"Ho andata",
+							"Ho andato",
+							"Sono andare"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passato-prossimo-essere-6",
+						"text": "I ragazzi sono usciti alle otto e sono tornati a mezzanotte.",
+						"translation": "Ребята ушли в восемь и вернулись в полночь.",
+						"focus": "sono tornati",
+						"distractors": [
+							"hanno tornato",
+							"sono tornato",
+							"sono tornate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-passato-prossimo-essere-7",
+						"text": "Le mie sorelle sono rimaste a casa tutto il giorno.",
+						"translation": "Мои сёстры весь день оставались дома.",
+						"focus": "rimaste",
+						"distractors": [
+							"rimasti",
+							"rimasto",
+							"rimanute"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Неправильные причастия",
+			"lesson": {
+				"id": "a2-irregular-participles",
+				"level": "a2",
+				"title": "Неправильные причастия: fatto, detto, preso, visto, scritto, venuto",
+				"summary": "У многих частотных глаголов, в основном на -ere, неправильное причастие: fare → fatto, dire → detto, prendere → preso, vedere → visto, scrivere → scritto, venire → venuto. Употребляются они так же, как правильные: ho fatto, è venuta.",
+				"pattern": [
+					"fare → fatto, dire → detto, leggere → letto, scrivere → scritto, rompere → rotto",
+					"prendere → preso, mettere → messo, chiudere → chiuso, decidere → deciso, spendere → speso",
+					"vedere → visto, chiedere → chiesto, rispondere → risposto, aprire → aperto, venire → venuto"
+				],
+				"body": [
+					"Правильные причастия оканчиваются на -ato (parlare → parlato), -uto (vendere → venduto) и -ito (dormire → dormito). Почти все глаголы на -are и большинство глаголов на -ire следуют правилу, но многие повседневные глаголы на -ere, особенно с ударением на основе (prèndere, lèggere, scrìvere), имеют неправильное причастие. По окончанию они делятся на несколько семейств: -tto (fatto, detto, letto, scritto, rotto, tradotto от tradurre), -so (preso, messo, chiuso, deciso, acceso, speso, perso), -sto (visto, chiesto, risposto, rimasto) и -rto (aperto, offerto, coperto, morto). Несколько форм стоит выучить отдельно: bere → bevuto, vivere → vissuto, nascere → nato, scegliere → scelto, venire → venuto, essere → stato.",
+					"Производные глаголы сохраняют причастие исходного: rifare → rifatto, riprendere → ripreso, promettere → promesso, permettere → permesso, descrivere → descritto, sorprendere → sorpreso, rivedere → rivisto. У некоторых глаголов две формы: perdere → perso или perduto, vedere → visto или veduto. В обоих случаях короткая форма — повседневная; perduto звучит книжно, veduto — старомодно, поэтому говорите perso и visto.",
+					"Неправильные причастия подчиняются тем же правилам, что и правильные. С avere они остаются на -o: Anna ha letto il libro, abbiamo preso un caffè (мы выпили кофе). С essere они согласуются с подлежащим: Anna è venuta, i ragazzi sono rimasti, Luca è nato a Bari. Помните, что двойные согласные действительно долгие: fatto, detto, letto, scritto, rotto. Fato с одним t — другое слово (судьба, рок), поэтому двойное t должно быть слышно, примерно как долгое «тт» в русском «оттуда».",
+					"Учащиеся часто «выравнивают» эти глаголы и говорят prenduto, chiuduto, mettuto, aprito или vedduto. Итальянские дети тоже так делают, но у взрослого это сразу слышится как ошибка. Учите такие формы вместе с инфинитивом, парой, как вы учили бы неправильные глаголы любого языка. Подсказок немного (scritto созвучно русскому «скрипт», aperto — «апертура»), так что в основном это работа памяти: проговаривайте пары вслух — prendere preso, mettere messo, chiedere chiesto, — пока причастие не начнёт приходить само."
+				],
+				"examples": [
+					{
+						"id": "a2-irregular-participles-1",
+						"text": "Che cosa hai fatto domenica?",
+						"translation": "Что ты делал в воскресенье?",
+						"focus": "fatto",
+						"distractors": [
+							"fatuto",
+							"faciuto",
+							"fato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-irregular-participles-2",
+						"text": "Ho chiesto un'informazione al vigile.",
+						"translation": "Я кое-что спросил у регулировщика.",
+						"focus": "chiesto",
+						"distractors": [
+							"chieduto",
+							"chiedito",
+							"chiesta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-irregular-participles-3",
+						"text": "Ieri sera abbiamo visto un film di Fellini.",
+						"translation": "Вчера вечером мы посмотрели фильм Феллини.",
+						"focus": "visto",
+						"distractors": [
+							"vedito",
+							"vedduto",
+							"visti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-irregular-participles-4",
+						"text": "Chi ha aperto la finestra?",
+						"translation": "Кто открыл окно?",
+						"focus": "aperto",
+						"distractors": [
+							"aprito",
+							"apruto",
+							"aperta"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-irregular-participles-5",
+						"text": "Luca ha preso il treno delle sette.",
+						"translation": "Лука сел на семичасовой поезд.",
+						"focus": "preso",
+						"distractors": [
+							"prenduto",
+							"presto",
+							"prendito"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-irregular-participles-6",
+						"text": "Mia sorella è venuta a trovarmi.",
+						"translation": "Моя сестра приехала ко мне в гости.",
+						"focus": "venuta",
+						"distractors": [
+							"venita",
+							"venuto",
+							"vienuta"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-irregular-participles-7",
+						"text": "Non ho ancora scritto la mail al professore.",
+						"translation": "Я ещё не написал письмо преподавателю.",
+						"focus": "scritto",
+						"distractors": [
+							"scrivuto",
+							"scrivito",
+							"scritta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Avere или essere?",
+			"lesson": {
+				"id": "a2-avere-or-essere",
+				"level": "a2",
+				"title": "Avere или essere? Движение, изменение, возвратные глаголы и глаголы с обоими вариантами",
+				"summary": "Глаголы с прямым дополнением берут avere. Essere идёт с большинством глаголов движения и изменения, с возвратными глаголами (mi sono alzato) и с costare, durare, bastare. Некоторые глаголы берут оба: ho cominciato il lavoro, но il film è cominciato.",
+				"pattern": [
+					"есть дополнение → avere: ho finito il libro; меняется само подлежащее → essere: la lezione è finita",
+					"возвратные глаголы → essere: mi sono alzato, ci siamo divertiti, si è vestita",
+					"оба варианта: cominciare, finire, cambiare, passare, aumentare, salire, scendere, correre"
+				],
+				"body": [
+					"Большинство глаголов покрывает простое практическое правило. Глагол с прямым дополнением всегда берёт avere: ho mangiato una pizza, ho visto Marco, ho comprato il pane. Многие глаголы без дополнения тоже берут avere, особенно глаголы деятельности: ho dormito, ho lavorato, ho camminato, ho viaggiato, ho telefonato, ho riso. Essere употребляется с глаголами, где подлежащее движется к месту или от него, остаётся где-то или меняется (sono andato, è rimasta, è diventato), а также с глаголами, где подлежащее — вещь, а человек лишь затронут: è costato, è durato, è bastato, è successo, mi è piaciuto. Например: Quanto è costato? (Сколько это стоило?), Il concerto è durato tre ore.",
+					"Возвратные и местоименные глаголы всегда берут essere, а причастие согласуется с подлежащим: mi sono svegliata (говорит женщина), ti sei divertito?, ci siamo sposati nel 2010, si sono seduti. Здесь можно опереться на русский: где по-русски есть «-ся» (проснуться, повеселиться, пожениться), там по-итальянски часто возвратный глагол с essere. Правило действует, даже если есть ещё и дополнение: mi sono lavato le mani. Сначала местоимение, потом форма essere: mi sono, но никогда не ho mi или mi ho.",
+					"Некоторые глаголы берут оба вспомогательных глагола с разницей в значении. Cominciare, iniziare, finire, cambiare, passare, aumentare, diminuire и migliorare берут avere, когда кто-то совершает действие над чем-то (Il professore ha cominciato la lezione, Ho cambiato casa), и essere, когда сама вещь начинается, заканчивается или меняется (La lezione è cominciata alle nove, Marco è cambiato molto). По-русски эту разницу часто передаёт «-ся»: «начал урок», но «урок начался». Salire, scendere и correre берут essere при движении к цели (Sono sceso dal treno, È corso a casa) и avere с дополнением или без цели (Ho sceso le scale, Ho corso per un'ora). Глаголы погоды допускают оба: è piovuto и ha piovuto одинаково правильны.",
+					"Типичные ошибки — ho andato и mi ho alzato. Некоторые глаголы удивляют всех учащихся: il film è cominciato, ho nuotato (цели нет, значит avere), è costato molto, mi è piaciuto. С глаголами, допускающими оба варианта, спрашивайте себя, есть ли дополнение: il film è cominciato (дополнения нет, essere), но ho cominciato il lavoro (дополнение есть, avere)."
+				],
+				"examples": [
+					{
+						"id": "a2-avere-or-essere-1",
+						"text": "Il film è cominciato con mezz'ora di ritardo.",
+						"translation": "Фильм начался с опозданием на полчаса.",
+						"focus": "è cominciato",
+						"distractors": [
+							"ha cominciato",
+							"è cominciata",
+							"ha cominciata"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-avere-or-essere-2",
+						"text": "Abbiamo cominciato il corso d'italiano a settembre.",
+						"translation": "Мы начали курс итальянского в сентябре.",
+						"focus": "Abbiamo cominciato",
+						"distractors": [
+							"Siamo cominciati",
+							"Abbiamo cominciati",
+							"Siamo cominciato"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-avere-or-essere-3",
+						"text": "Stamattina mi sono svegliata alle sei.",
+						"translation": "Сегодня утром я проснулась в шесть.",
+						"focus": "mi sono svegliata",
+						"distractors": [
+							"mi ho svegliata",
+							"ho mi svegliato",
+							"mi ho svegliato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-avere-or-essere-4",
+						"text": "Ieri ho camminato per tre ore.",
+						"translation": "Вчера я гулял три часа.",
+						"focus": "ho camminato",
+						"distractors": [
+							"sono camminato",
+							"sono camminata",
+							"ho camminata"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-avere-or-essere-5",
+						"text": "Quanto è costato il biglietto?",
+						"translation": "Сколько стоил билет?",
+						"focus": "è costato",
+						"distractors": [
+							"ha costato",
+							"è costata",
+							"ha costata"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-avere-or-essere-6",
+						"text": "Siamo scesi dal treno a Firenze.",
+						"translation": "Мы сошли с поезда во Флоренции.",
+						"focus": "Siamo scesi",
+						"distractors": [
+							"Abbiamo sceso",
+							"Siamo sceso",
+							"Abbiamo scesi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-avere-or-essere-7",
+						"text": "I prezzi sono aumentati molto quest'anno.",
+						"translation": "В этом году цены сильно выросли.",
+						"focus": "sono aumentati",
+						"distractors": [
+							"hanno aumentato",
+							"sono aumentato",
+							"hanno aumentati"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Già, ancora, non ancora, appena, mai",
+			"lesson": {
+				"id": "a2-gia-ancora",
+				"level": "a2",
+				"title": "Già, ancora, non ancora, appena, mai",
+				"summary": "Già (уже), appena (только что), mai (когда-нибудь) и non... ancora (ещё не), non... mai (никогда) стоят между вспомогательным глаголом и причастием: ho già mangiato, è appena arrivata, non sono ancora partiti. Одно ancora значит «всё ещё», «снова» или «ещё».",
+				"pattern": [
+					"avere / essere + già / appena / mai + причастие: ho già visto, è appena uscito, sei mai stato?",
+					"non + вспомогательный глагол + ancora / mai + причастие: non ho ancora finito, non sono mai stato a Bari",
+					"ancora = всё ещё / снова / ещё: abita ancora qui, hai perso ancora le chiavi?, ancora un caffè"
+				],
+				"body": [
+					"В passato prossimo эти короткие наречия стоят между вспомогательным глаголом и причастием: Ho già mangiato (я уже поел), È appena arrivata (она только что приехала), Sei mai stato in Sicilia? (ты когда-нибудь был на Сицилии?). В отрицательных предложениях non стоит перед вспомогательным глаголом, а ancora или mai — после него: Non ho ancora mangiato (я ещё не ел), Non sono mai stato in Sicilia (я никогда не был на Сицилии). Итальянское отрицание двойное — non... ancora, non... mai, — и здесь можно опереться на русский: «никогда не был» тоже содержит два отрицания. Mai в начале предложения без non употребляется только для выразительности: Mai visto una cosa del genere! (никогда такого не видел!).",
+					"У одного ancora три значения: «всё ещё» (Abiti ancora a Bologna? Ты всё ещё живёшь в Болонье?), «снова» (Hai perso ancora le chiavi? Ты опять потерял ключи?) и «ещё, больше» (Vuoi ancora un po' di pane? Хочешь ещё хлеба?). Противоположность «всё ещё» — non... più, «больше не»: Non abito più a Bologna. Già в вопросе часто выражает удивление: Sei già qui? (ты уже здесь?), а одно Già! — частый способ согласиться: «Вот именно!», «Точно!».",
+					"Особой формы для «только что» в итальянском нет: эту роль выполняет appena + passato prossimo (È appena uscito, он только что вышел). В начале придаточного appena значит «как только»: Appena arrivo, ti chiamo (как только приеду, позвоню тебе). Mai в вопросе значит «когда-нибудь»: Hai mai mangiato il lampredotto? (ты когда-нибудь ел лампредотто?), а ответ — No, mai или No, non l'ho mai mangiato.",
+					"Самая серьёзная ошибка — пропустить non: ho mai visto Roma неверно в значении «я никогда не видел Рим»; нужно non ho mai visto Roma. Русскому уху это не должно быть трудно: и по-русски без «не» не обойтись. Другая ошибка — ставить ancora в конец, как «ещё» в свободном русском порядке слов: non ho mangiato ancora. В разговорной речи это встречается, но обычное место — в середине: non ho ancora mangiato. Соответствия такие: già — уже, non... ancora — ещё не, non... mai — никогда, mai (в вопросе) — когда-нибудь, ancora — всё ещё или ещё, non... più — больше не."
+				],
+				"examples": [
+					{
+						"id": "a2-gia-ancora-1",
+						"text": "Grazie, ma ho già mangiato.",
+						"translation": "Спасибо, но я уже поел.",
+						"focus": "già",
+						"distractors": [
+							"mai",
+							"più",
+							"neanche"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gia-ancora-2",
+						"text": "Non ho ancora finito i compiti.",
+						"translation": "Я ещё не сделал домашнее задание.",
+						"focus": "Non ho ancora finito",
+						"distractors": [
+							"Ho ancora non finito",
+							"Non ho finito già",
+							"Ancora non finito ho"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gia-ancora-3",
+						"text": "Sei mai stata a Matera?",
+						"translation": "Ты когда-нибудь была в Матере?",
+						"focus": "mai",
+						"distractors": [
+							"nessuno",
+							"niente",
+							"neanche"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gia-ancora-4",
+						"text": "Il treno è appena partito.",
+						"translation": "Поезд только что ушёл.",
+						"focus": "è appena partito",
+						"distractors": [
+							"ha appena partito",
+							"è appena partita",
+							"ha appena partita"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gia-ancora-5",
+						"text": "Non abito più a Milano, ma i miei genitori abitano ancora lì.",
+						"translation": "Я больше не живу в Милане, но мои родители всё ещё живут там.",
+						"focus": "ancora",
+						"distractors": [
+							"più",
+							"mai",
+							"non ancora"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gia-ancora-6",
+						"text": "Non sono mai stato in Puglia.",
+						"translation": "Я никогда не был в Апулии.",
+						"focus": "Non sono mai stato",
+						"distractors": [
+							"Sono mai stato",
+							"Mai non sono stato",
+							"Non mai sono stato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-gia-ancora-7",
+						"text": "Vuoi ancora un po' di vino?",
+						"translation": "Хочешь ещё немного вина?",
+						"focus": "ancora",
+						"distractors": [
+							"più",
+							"altro",
+							"mai"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"già",
+					"ancora",
+					"appena",
+					"mai"
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Местоимения прямого дополнения",
+			"lesson": {
+				"id": "a2-direct-object-pronouns",
+				"level": "a2",
+				"title": "Местоимения прямого дополнения: lo, la, li, le (и l'ho vista)",
+				"summary": "Lo, la, li, le заменяют прямое дополнение: Il pane? Lo compro io. Они стоят перед спрягаемым глаголом и присоединяются к инфинитиву. В passato prossimo lo и la становятся l', а причастие согласуется: l'ho vista, li ho visti.",
+				"pattern": [
+					"mi, ti, lo, la, La, ci, vi, li, le + глагол: lo compro, la conosco, non li vedo",
+					"с инфинитивом: voglio comprarlo = lo voglio comprare",
+					"passato prossimo: l'ho visto, l'ho vista, li ho visti, le ho viste"
+				],
+				"body": [
+					"Местоимения прямого дополнения: mi, ti, lo (его), la (её), La (вас, вежливая форма), ci, vi, li (их, м. р. или смешанная группа) и le (их, ж. р.). Как и в русском, выбор зависит от рода существительного, а не от того, человек это или предмет: «хлеб — его», «пицца — её». Il libro? Lo leggo stasera. La pizza? La mangio io. I biscotti? Li compro io. Le chiavi? Le ho io. Но будьте внимательны: род итальянского слова часто не совпадает с русским. Lo может заменять и целую мысль или предложение: Lo so (я знаю), Non lo so (не знаю), Lo dico sempre (я всегда это говорю).",
+					"Местоимение стоит перед спрягаемым глаголом, после non: Non la conosco. К инфинитиву оно присоединяется в конце, а инфинитив теряет конечное -e: Devo chiamarlo. С dovere, potere, volere и sapere его можно поставить и перед всей группой: Lo devo chiamare. Оба варианта правильны и одинаково употребительны. С большинством других глаголов возможна только слитная форма: Ho deciso di comprarlo. Ecco тоже присоединяет местоимение в конце: Eccolo! (вот он!), Eccole! (вот они!).",
+					"В passato prossimo lo и la обычно теряют гласную перед формой avere: l'ho visto, l'ha chiamata, l'abbiamo vista. Li и le — никогда: li ho visti, le ho viste. Причастие согласуется с lo, la, li и le: Hai visto Maria? Sì, l'ho vista. I ragazzi? Li ho visti ieri. Le foto? Le ho già mandate. Без этого окончания было бы непонятно, кого имеют в виду в l'ho visto — его или её, так что согласование важно. С mi, ti, ci и vi оно необязательно: если говорит женщина, правильно и Mi hai visto?, и Mi hai vista?.",
+					"Русский порядок слов свободный, и хочется поставить местоимение после глагола, как в «знаю его»: conosco lo. Это ошибка: lo conosco. После глагола в итальянском стоят только ударные формы lui, lei, loro, и только для противопоставления: Vedo lui, non lei. Вторая ловушка — род: по-русски «дверь — её», и по-итальянски la porta тоже женского рода (la chiudo), но il latte («молоко») мужского, поэтому lo bevo. Наконец, забывают согласование с li и le: про ключи le ho visto — ошибка, правильно le ho viste."
+				],
+				"examples": [
+					{
+						"id": "a2-direct-object-pronouns-1",
+						"text": "Il pane? Lo compro io.",
+						"translation": "Хлеб? Его куплю я.",
+						"focus": "Lo",
+						"distractors": [
+							"La",
+							"Li",
+							"Gli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-2",
+						"text": "Conosci Chiara? No, non la conosco.",
+						"translation": "Ты знаешь Кьяру? Нет, я её не знаю.",
+						"focus": "la",
+						"distractors": [
+							"lo",
+							"le",
+							"lei"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-3",
+						"text": "Mia madre? Devo chiamarla stasera.",
+						"translation": "Мама? Мне нужно позвонить ей сегодня вечером.",
+						"focus": "chiamarla",
+						"distractors": [
+							"chiamare la",
+							"chiamarlo",
+							"chiamarle"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-4",
+						"text": "Le chiavi? Le ho lasciate sul tavolo.",
+						"translation": "Ключи? Я оставил их на столе.",
+						"focus": "lasciate",
+						"distractors": [
+							"lasciato",
+							"lasciati",
+							"lasciata"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-5",
+						"text": "Hai visto Marco? Sì, l'ho visto al bar.",
+						"translation": "Ты видел Марко? Да, я видел его в кафе.",
+						"focus": "l'ho",
+						"distractors": [
+							"gli ho",
+							"li ho",
+							"lo sono"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-6",
+						"text": "Questi biscotti sono buonissimi: li ha fatti mia nonna.",
+						"translation": "Это печенье очень вкусное: его испекла моя бабушка.",
+						"focus": "li",
+						"distractors": [
+							"le",
+							"gli",
+							"lo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-direct-object-pronouns-7",
+						"text": "Dov'è Marta? Non lo so.",
+						"translation": "Где Марта? Не знаю.",
+						"focus": "lo",
+						"distractors": [
+							"gli",
+							"si",
+							"lui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Местоимения косвенного дополнения",
+			"lesson": {
+				"id": "a2-indirect-object-pronouns",
+				"level": "a2",
+				"title": "Местоимения косвенного дополнения: mi, ti, gli, le, Le, ci, vi, gli / loro",
+				"summary": "Косвенные местоимения заменяют a + человек: a Marco → gli, a Sara → le, a Lei → Le. Mi, ti, ci, vi совпадают с прямыми. Для «им» в обычной речи говорят gli; loro после глагола звучит официально. Причастие с ними никогда не согласуется.",
+				"pattern": [
+					"mi, ti, gli (ему), le (ей), Le (вам, вежл.), ci, vi, gli (им; официально: loro после глагола)",
+					"dare, dire, scrivere, regalare, chiedere, rispondere, telefonare a: gli telefono, le scrivo",
+					"passato prossimo: le ho scritto, gli abbiamo risposto (без согласования)"
+				],
+				"body": [
+					"Косвенное дополнение — это человек, которому что-то дают, говорят или посылают; по-русски он обычно стоит в дательном падеже: «ему», «ей», «им». Многие глаголы присоединяют его через a: dare, dire, scrivere, mandare, regalare, prestare, chiedere, rispondere, telefonare, spiegare, insegnare. Местоимение заменяет a + человек: a Marco → gli (Gli scrivo una mail), a Giulia → le (Le regalo un libro), a Lei, вежливо → Le (Le posso offrire un caffè?). Для «им» говорят gli: Ho visto i ragazzi e gli ho dato le chiavi. Старое loro, которое ставится после глагола, по-прежнему правильно и звучит официально или письменно: Ho dato loro le chiavi.",
+					"Место то же, что у прямых местоимений: перед спрягаемым глаголом, слитно с инфинитивом. Gli devo telefonare = Devo telefonargli. Исключение — loro: оно всегда стоит после глагола (Devo telefonare loro). В passato prossimo причастие с косвенным местоимением не согласуется, и le не теряет гласную: Le ho telefonato (я ей позвонил), сравните с L'ho chiamata (тоже «я ей позвонил»), где la — прямое дополнение и причастие согласуется.",
+					"Главная трудность — знать, какие глаголы требуют a. Часто управление совпадает с русским: rispondere a qualcuno — «отвечать кому», telefonare a qualcuno — «звонить кому» (gli telefono); ringraziare, ascoltare и aspettare — прямые, как «благодарить, слушать, ждать кого» (lo ringrazio, li ascolto, ti aspetto). Но есть коварные расхождения: aiutare qualcuno — прямое дополнение, хотя по-русски «помогать кому» (la aiuto, а не le aiuto); chiedere и domandare — косвенное, хотя по-русски «спрашивать кого» (le chiedo, gli domando); chiamare qualcuno в значении «позвонить» — прямое (lo chiamo). Учите каждый глагол вместе с управлением, как в словаре: telefonare a qualcuno, aiutare qualcuno.",
+					"Русскому уху различать la и le нетрудно: «её» — la, «ей» — le. «Я дал ей книгу» — le ho dato un libro, «я ей позвонил» — le ho telefonato, но с chiamare — l'ho chiamata. Ошибки появляются там, где русский падеж подсказывает неверное: «помогаю ей» — la aiuto, «спрашиваю её» — le chiedo. И помните: le — только «ей»; «ему» — всегда gli."
+				],
+				"examples": [
+					{
+						"id": "a2-indirect-object-pronouns-1",
+						"text": "Domani Sara compie gli anni: le regalo un libro.",
+						"translation": "Завтра у Сары день рождения: я подарю ей книгу.",
+						"focus": "le",
+						"distractors": [
+							"la",
+							"gli",
+							"lei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-2",
+						"text": "Ho visto Paolo e gli ho dato le chiavi.",
+						"translation": "Я увидел Паоло и отдал ему ключи.",
+						"focus": "gli",
+						"distractors": [
+							"lo",
+							"le",
+							"lui"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-3",
+						"text": "Signor Rossi, Le posso offrire un caffè?",
+						"translation": "Синьор Росси, можно предложить вам кофе?",
+						"focus": "Le",
+						"distractors": [
+							"La",
+							"Lei",
+							"Gli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-4",
+						"text": "Giulia? L'ho chiamata ieri e le ho spiegato tutto.",
+						"translation": "Джулия? Я позвонил ей вчера и всё ей объяснил.",
+						"focus": "le",
+						"distractors": [
+							"la",
+							"lei",
+							"lo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-5",
+						"text": "Il professore aspetta una risposta: devo scrivergli entro stasera.",
+						"translation": "Профессор ждёт ответа: я должен написать ему до вечера.",
+						"focus": "scrivergli",
+						"distractors": [
+							"scriverlo",
+							"scriverle",
+							"scrivere gli"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-6",
+						"text": "I bambini hanno fame: gli preparo un panino.",
+						"translation": "Дети голодные: я сделаю им бутерброд.",
+						"focus": "gli",
+						"distractors": [
+							"li",
+							"le",
+							"loro"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indirect-object-pronouns-7",
+						"text": "Il direttore ha mandato loro una lettera di scuse.",
+						"translation": "Директор отправил им письмо с извинениями.",
+						"focus": "loro",
+						"distractors": [
+							"gli",
+							"li",
+							"le"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Сочетания местоимений: me lo, glielo, ce ne",
+			"lesson": {
+				"id": "a2-combined-pronouns",
+				"level": "a2",
+				"title": "Сочетания местоимений: me lo, te la, glielo, ce ne",
+				"summary": "Когда встречаются косвенное и прямое местоимения, косвенное идёт первым, а mi, ti, ci, vi становятся me, te, ce, ve: me lo dai? Gli и le оба превращаются в glie- и сливаются со следующим местоимением в одно слово: glielo, gliela, gliene. Ne сочетается так же: ce ne.",
+				"pattern": [
+					"me, te, ce, ve + lo, la, li, le, ne: me lo dai, te la presto, ce ne sono",
+					"gli / le / Le + lo, la, li, le, ne → glielo, gliela, glieli, gliele, gliene",
+					"инфинитив: posso dartelo = te lo posso dare; прошедшее: te l'ho detto, gliel'ho data"
+				],
+				"body": [
+					"Когда местоимений два, косвенное стоит первым и меняет гласную: mi, ti, ci, vi становятся me, te, ce, ve. Mi presti la penna? Sì, te la presto (да, я тебе её одолжу). Ci mandi le foto? Ve le mando domani. Возвратное si ведёт себя так же и становится se: Si mette il cappotto → Se lo mette (он его надевает). Местоимение ne присоединяется, как lo: Me ne dai un po'? (дашь мне немного?), Ce ne sono tanti (их много).",
+					"Gli (ему, им) и le (ей, вам вежл.) оба становятся glie- и сливаются со вторым местоимением в одно слово: glielo, gliela, glieli, gliele, gliene. Il libro per Marco? Glielo do domani. La lettera per Sara? Gliela scrivo stasera. Значит, glielo может означать «его ему», «его ей», «его им» или «его вам», и всё решает контекст. На практике никто не путается, а вам не нужно выбирать между gli и le.",
+					"Пара стоит там же, где одно местоимение: перед спрягаемым глаголом или слитно с инфинитивом, одним словом: Te lo posso dare = Posso dartelo; Voglio regalargliela. В passato prossimo lo и la теряют гласную, а причастие согласуется с ними: Te l'ho già detto (я тебе уже говорил), Gliel'ho data ieri (я отдал её, la chiave, ему вчера), Le foto? Te le ho mandate. Очень частое устойчивое выражение — ce l'ho, «у меня есть»: Hai la patente? Sì, ce l'ho.",
+					"По-русски можно сказать и «дай мне его», и «дай его мне», поэтому учащиеся говорят то lo mi dai, то mi lo dai. В итальянском порядок всегда один: сначала косвенное, с изменённой гласной: me lo dai. Сочетаний gli lo и le lo не существует; оба превращаются в glielo, которое пишется слитно. Хочется сохранить le, когда речь о женщине, но и «ей» тоже будет glielo или gliela. Орфография: me lo, te la, ce ne перед глаголом пишутся раздельно, glielo — всегда слитно, а при инфинитиве всё сливается в одно слово: dirglielo, dartelo."
+				],
+				"examples": [
+					{
+						"id": "a2-combined-pronouns-1",
+						"text": "Mi presti la bicicletta? Sì, te la presto volentieri.",
+						"translation": "Одолжишь мне велосипед? Да, с удовольствием тебе его одолжу.",
+						"focus": "te la",
+						"distractors": [
+							"ti la",
+							"la ti",
+							"te lo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-combined-pronouns-2",
+						"text": "Il regalo per Marco? Glielo do stasera.",
+						"translation": "Подарок для Марко? Я отдам его ему сегодня вечером.",
+						"focus": "Glielo",
+						"distractors": [
+							"Gli lo",
+							"Lo gli",
+							"Gliela"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-combined-pronouns-3",
+						"text": "Perché non mi hai detto niente? Te l'ho detto ieri!",
+						"translation": "Почему ты мне ничего не сказал? Я же тебе вчера сказал!",
+						"focus": "Te l'ho",
+						"distractors": [
+							"Ti l'ho",
+							"Ti ho lo",
+							"L'ho te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-combined-pronouns-4",
+						"text": "Questa maglietta è di Anna: gliela restituisco domani.",
+						"translation": "Это футболка Анны: я верну её ей завтра.",
+						"focus": "gliela",
+						"distractors": [
+							"le la",
+							"la le",
+							"glielo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-combined-pronouns-5",
+						"text": "Ci sono ancora biscotti? Sì, ce ne sono tanti.",
+						"translation": "Печенье ещё осталось? Да, его ещё много.",
+						"focus": "ce ne",
+						"distractors": [
+							"ci ne",
+							"ne ci",
+							"ce li"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-combined-pronouns-6",
+						"text": "Posso dartelo domani, se vuoi.",
+						"translation": "Могу отдать его тебе завтра, если хочешь.",
+						"focus": "dartelo",
+						"distractors": [
+							"darlo ti",
+							"darti lo",
+							"dartilo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-combined-pronouns-7",
+						"text": "Sara mi ha chiesto il tuo numero, ma non gliel'ho dato.",
+						"translation": "Сара попросила у меня твой номер, но я ей его не дал.",
+						"focus": "gliel'ho",
+						"distractors": [
+							"le l'ho",
+							"l'ho le",
+							"gli lo ho"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Imperfetto: привычки, описания, фон",
+			"lesson": {
+				"id": "a2-imperfetto",
+				"level": "a2",
+				"title": "Imperfetto: привычки, описания и фон",
+				"summary": "Imperfetto описывает, как всё было и что происходило регулярно: Da bambino giocavo a calcio. Окончания -avo, -evo, -ivo; essere неправильный (ero), а fare, dire, bere образуются от удлинённой основы: facevo, dicevo, bevevo.",
+				"pattern": [
+					"parlavo, parlavi, parlava, parlavamo, parlavate, parlavano; prendevo...; dormivo...",
+					"essere: ero, eri, era, eravamo, eravate, erano",
+					"fare → facevo, dire → dicevo, bere → bevevo, tradurre → traducevo"
+				],
+				"body": [
+					"Imperfetto — самое правильное время итальянского языка. Возьмите инфинитив, отбросьте -re и добавьте -vo, -vi, -va, -vamo, -vate, -vano: parlavo, prendevo, dormivo, finivo (без -isc-). Ударение в единственном числе и в 3-м лице множественного стоит на одном и том же слоге: parlàvo, parlàva, parlàvano, и смещается на слог ближе к концу слова только в parlavàmo и parlavàte. Единственный по-настоящему неправильный глагол — essere: ero, eri, era, eravamo, eravate, erano. Fare, dire, bere и глаголы на -durre используют более длинную, старую основу: facevo, dicevo, bevevo, traducevo.",
+					"У него три основных употребления. Во-первых, привычки и повторяющиеся действия в прошлом: Da piccola andavo al mare con i nonni (в детстве я ездила на море с бабушкой и дедушкой). Во-вторых, описания людей, мест, погоды, возраста, времени и чувств: Era una bella giornata, Avevo dieci anni, Erano le otto, Ero stanca. В-третьих, действие в процессе, которое часто прерывается чем-то другим: Mentre cucinavo, è suonato il telefono. С ним часто стоят слова da bambino, di solito, sempre, ogni estate, mentre и una volta (раньше, в былые времена).",
+					"Русскому учащемуся поможет вид глагола: imperfetto часто соответствует несовершенному виду в значении привычки, описания или процесса — «жил», «ходил каждое воскресенье», «готовил, когда...». Но это сходство неполное. Законченное событие, даже долгое, по-итальянски передаётся passato prossimo, хотя по-русски там часто несовершенный вид: «Я жил в Риме три года» — Ho abitato a Roma per tre anni. Для действия в процессе можно использовать и stare + герундий: stavo mangiando (я как раз ел) подчёркивает, что действие шло именно в тот момент.",
+					"Выбор между imperfetto и passato prossimo в итальянском — вопрос смысла, а не стиля. «Вчера я был в кино» как законченное событие — Ieri sono stato al cinema; ero al cinema лишь задаёт фон для чего-то другого: Ero al cinema quando mi hai chiamato. Частая ошибка — Quando ero bambino, ho giocato a calcio ogni giorno: привычка требует imperfetto, поэтому giocavo a calcio ogni giorno."
+				],
+				"examples": [
+					{
+						"id": "a2-imperfetto-1",
+						"text": "Da bambino giocavo a calcio tutti i giorni.",
+						"translation": "В детстве я каждый день играл в футбол.",
+						"focus": "giocavo",
+						"distractors": [
+							"giocevo",
+							"giocato",
+							"giochiavo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-2",
+						"text": "Quando avevo vent'anni abitavo a Bologna.",
+						"translation": "Когда мне было двадцать лет, я жил в Болонье.",
+						"focus": "avevo",
+						"distractors": [
+							"aveo",
+							"avuto",
+							"avvevo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-3",
+						"text": "Era una sera d'estate e faceva molto caldo.",
+						"translation": "Был летний вечер, и было очень жарко.",
+						"focus": "faceva",
+						"distractors": [
+							"fava",
+							"fasceva",
+							"fareva"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-4",
+						"text": "La casa dei nonni era grande e aveva un giardino.",
+						"translation": "Дом бабушки и дедушки был большим, и при нём был сад.",
+						"focus": "era",
+						"distractors": [
+							"essava",
+							"erava",
+							"stava"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-5",
+						"text": "Di solito dopo cena guardavamo la televisione.",
+						"translation": "Обычно после ужина мы смотрели телевизор.",
+						"focus": "guardavamo",
+						"distractors": [
+							"guardevamo",
+							"guardavimo",
+							"guardavammo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-6",
+						"text": "Mentre facevo la doccia, è arrivato un messaggio.",
+						"translation": "Пока я принимал душ, пришло сообщение.",
+						"focus": "facevo",
+						"distractors": [
+							"ho fatto",
+							"faccio",
+							"facivo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-7",
+						"text": "Quando ero piccola, i miei genitori dicevano sempre di no.",
+						"translation": "Когда я была маленькой, родители всегда говорили «нет».",
+						"focus": "dicevano",
+						"distractors": [
+							"dievano",
+							"dicivano",
+							"direvano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Imperfetto или passato prossimo в рассказе",
+			"lesson": {
+				"id": "a2-imperfetto-vs-passato",
+				"level": "a2",
+				"title": "Imperfetto или passato prossimo в рассказе",
+				"summary": "В рассказе passato prossimo двигает события вперёд (что было дальше?), а imperfetto рисует фон (каким всё было, что происходило?). Mentre + imperfetto, затем событие в passato prossimo: Mentre dormivo, è suonato il telefono.",
+				"pattern": [
+					"событие, законченное, посчитанное или с длительностью → passato prossimo: sono uscita, ho vissuto lì due anni",
+					"фон, описание, привычка, действие в процессе → imperfetto: pioveva, ero stanca, uscivo spesso",
+					"mentre + imperfetto ... passato prossimo: mentre aspettavo, è arrivato Luca"
+				],
+				"body": [
+					"Представьте себе фильм. Passato prossimo рассказывает, что произошло, событие за событием: Sono uscita, ho preso l'autobus e sono arrivata in centro. Imperfetto — это декорации и обстановка, пока всё это происходило: Era sera, pioveva, c'era poca gente. Быстрая проверка: если предложение отвечает на вопрос «а что было потом?», берите passato prossimo; если на вопрос «каким всё было?» или «что в это время происходило?» — imperfetto.",
+					"Действие в процессе (imperfetto) часто прерывается событием (passato prossimo): Mentre cucinavo, è andata via la luce (пока я готовил, отключили свет). Два одновременных действия оба стоят в imperfetto: Mentre io cucinavo, Luca apparecchiava la tavola. Привычка — imperfetto, единичный случай — passato prossimo: Ogni estate andavamo in montagna, ma quell'estate siamo andati in Grecia.",
+					"Завершённый отрезок времени требует passato prossimo, каким бы долгим он ни был: Ho abitato a Londra per cinque anni, Ieri ho dormito dieci ore. Некоторые глаголы меняют значение в зависимости от времени: sapevo (я знал), но ho saputo (я узнал), conoscevo Marco (я был знаком с Марко), но ho conosciuto Marco (я познакомился с Марко), dovevo partire (я должен был уехать, но, возможно, не уехал), но sono dovuto partire (мне пришлось уехать, и я уехал).",
+					"Русский вид глагола здесь хорошая, но не полная опора. Пары «знал — узнал», «был знаком — познакомился» совпадают с итальянскими, и «пока я ждал (НСВ), пришёл Лука (СВ)» тоже. Но русский несовершенный вид употребляется и для законченных отрезков: «Я пять лет жил в Лондоне» — по-итальянски ho abitato, а не abitavo, потому что пять лет закончились; «я жил в Лондоне, когда познакомился с ней» — abitavo. Учащиеся склонны ставить imperfetto для любого прошлого состояния, и часто это работает (Ero stanco), но «я две недели был в Риме» — Sono stato due settimane a Roma: период закрыт, значит passato prossimo."
+				],
+				"examples": [
+					{
+						"id": "a2-imperfetto-vs-passato-1",
+						"text": "Mentre aspettavo l'autobus, ho incontrato Paola.",
+						"translation": "Пока я ждал автобус, я встретил Паолу.",
+						"focus": "ho incontrato",
+						"distractors": [
+							"incontrando",
+							"ho incontrata",
+							"sono incontrato"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-vs-passato-2",
+						"text": "Ieri pioveva, così sono rimasta a casa.",
+						"translation": "Вчера шёл дождь, поэтому я осталась дома.",
+						"focus": "pioveva",
+						"distractors": [
+							"piovevo",
+							"piova",
+							"pioviva"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-vs-passato-3",
+						"text": "Ho abitato a Londra per cinque anni.",
+						"translation": "Я пять лет прожил в Лондоне.",
+						"focus": "Ho abitato",
+						"distractors": [
+							"Abitavo",
+							"Sono abitato",
+							"Abitato"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-vs-passato-4",
+						"text": "Da ragazzi andavamo in montagna ogni estate, ma quell'anno siamo andati al mare.",
+						"translation": "В юности мы каждое лето ездили в горы, но в тот год поехали на море.",
+						"focus": "siamo andati",
+						"distractors": [
+							"abbiamo andato",
+							"siamo andato",
+							"andiamo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-vs-passato-5",
+						"text": "Ieri sera ero stanchissima e sono andata a letto presto.",
+						"translation": "Вчера вечером я ужасно устала и рано легла спать.",
+						"focus": "ero",
+						"distractors": [
+							"sono",
+							"ho",
+							"avevo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-vs-passato-6",
+						"text": "Ho conosciuto mio marito a una festa.",
+						"translation": "Я познакомилась с мужем на вечеринке.",
+						"focus": "Ho conosciuto",
+						"distractors": [
+							"Conoscevo",
+							"Sono conosciuto",
+							"Ho conosciuta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfetto-vs-passato-7",
+						"text": "Mentre i bambini dormivano, abbiamo guardato un film.",
+						"translation": "Пока дети спали, мы посмотрели фильм.",
+						"focus": "dormivano",
+						"distractors": [
+							"dormevano",
+							"dormono",
+							"dormiscono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Выражения времени: fa, da, per, durante",
+			"lesson": {
+				"id": "a2-time-past",
+				"level": "a2",
+				"title": "Выражения времени: fa, da, per, durante (da tre anni с настоящим временем)",
+				"summary": "Fa ставится после отрезка времени и отсчитывает время назад от настоящего момента: due anni fa (два года назад). Da + настоящее время говорит, как долго что-то длится: Studio italiano da tre anni. Per обозначает законченный срок (per due ore), durante — период, в который что-то происходит.",
+				"pattern": [
+					"время + fa: sono arrivato tre giorni fa",
+					"настоящее время + da + срок или дата: abito qui da due anni, lavoro qui dal 2020",
+					"per + срок (часто опускается): ho dormito (per) otto ore; durante + существительное: durante il film"
+				],
+				"body": [
+					"Fa значит «назад» и, как и русское «назад», стоит после отрезка времени: tre giorni fa (три дня назад), un'ora fa, molto tempo fa, poco fa (только что). Вопрос — Quanto tempo fa? (как давно?). Здесь можно смело опираться на русский порядок. Перед обозначением срока fa никогда не ставится: fa tre giorni — ошибка.",
+					"Da с настоящим временем описывает то, что началось в прошлом и продолжается до сих пор: Abito a Roma da cinque anni (я живу в Риме пять лет), Ti aspetto da mezz'ora (я жду тебя уже полчаса), Da quanto tempo studi l'italiano? С моментом времени da значит «с»: dal 2019, da lunedì, da quando ero bambino. Это совпадает с русским: «живу здесь пять лет», «учу с 2019 года» — тоже настоящее время, так что прошедшее здесь не нужно. В отрицательных предложениях правильны оба времени: Non lo vedo da anni и Non l'ho visto da anni.",
+					"Per обозначает срок, который закончился или запланирован: Ho vissuto a Londra per tre anni, Vado in Spagna per due settimane. С глаголом в прошедшем времени per часто опускают: Ho dormito dieci ore. После durante (во время) стоит существительное, а не число: durante la lezione, durante l'estate, durante il viaggio; «в течение трёх лет» — per tre anni. Для будущего tra или fra + время значит «через»: Parto tra due giorni (я уезжаю через два дня).",
+					"По-русски срок обычно выражается вообще без предлога («жил три года», «учу три года»), поэтому нужно каждый раз решать, продолжается ли действие. Если да — настоящее время + da: «я учу итальянский три года» — Studio l'italiano da tre anni; ho studiato l'italiano da tre anni — ошибка, а studio l'italiano per tre anni звучит как план на будущее. Если срок закончился — прошедшее время и per. Помните, что da сливается с артиклем: dal 2018, dalla settimana scorsa."
+				],
+				"examples": [
+					{
+						"id": "a2-time-past-1",
+						"text": "Sono arrivato in Italia tre mesi fa.",
+						"translation": "Я приехал в Италию три месяца назад.",
+						"focus": "fa",
+						"distractors": [
+							"da",
+							"per",
+							"durante"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-past-2",
+						"text": "Studio l'italiano da due anni.",
+						"translation": "Я учу итальянский уже два года.",
+						"focus": "Studio",
+						"distractors": [
+							"Ho studiato",
+							"Sono studiato",
+							"Studiato"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-past-3",
+						"text": "Abito in questa casa dal 2018.",
+						"translation": "Я живу в этом доме с 2018 года.",
+						"focus": "dal",
+						"distractors": [
+							"dalla",
+							"fa",
+							"nel"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-past-4",
+						"text": "Ieri ho dormito per dieci ore.",
+						"translation": "Вчера я проспал десять часов.",
+						"focus": "per",
+						"distractors": [
+							"da",
+							"durante",
+							"fa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-past-5",
+						"text": "Durante la lezione il telefono di Marco ha squillato tre volte.",
+						"translation": "Во время урока телефон Марко звонил три раза.",
+						"focus": "Durante",
+						"distractors": [
+							"Per",
+							"Da",
+							"Fa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-past-6",
+						"text": "Da quanto tempo aspetti?",
+						"translation": "Сколько ты уже ждёшь?",
+						"focus": "Da",
+						"distractors": [
+							"Fa",
+							"Durante",
+							"Dal"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-past-7",
+						"text": "Non vedo Giorgio da molto tempo.",
+						"translation": "Я давно не видел Джорджо.",
+						"focus": "da",
+						"distractors": [
+							"fa",
+							"durante",
+							"dal"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"fa",
+					"da",
+					"per",
+					"durante"
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Сравнение: più... di/che, come, quanto",
+			"lesson": {
+				"id": "a2-comparatives",
+				"level": "a2",
+				"title": "Сравнительная степень: più... di / che, meno, (così) come, tanto quanto",
+				"summary": "Più и meno служат для сравнения: Roma è più grande di Firenze. Di ставится перед существительными и местоимениями; che — между двумя прилагательными, двумя глаголами или двумя группами с предлогом. Для равенства говорят (così)... come или (tanto)... quanto.",
+				"pattern": [
+					"più / meno + прилагательное + di + существительное или местоимение: Luca è più alto di me",
+					"che между прилагательными, глаголами или предлогами: più bello che utile, meglio a Roma che a Milano",
+					"(così) ... come / (tanto) ... quanto: è alta come te, lavora quanto me"
+				],
+				"body": [
+					"Più (более) и meno (менее) ставятся перед прилагательным, наречием или существительным, а второй член сравнения вводится через di: Milano è più grande di Bologna, Marco è meno simpatico di suo fratello, Ho più tempo di te. Di сливается с артиклем: più alto del padre, più cara della mia. После di употребляются ударные местоимения: di me, di te, di lui, di lei, di noi. Di здесь похоже на русское сравнение без «чем», с родительным падежом: «выше отца», «старше брата». Перед числом «больше» — più di: più di cento persone, meno di dieci euro.",
+					"Che заменяет di, когда сравниваются два прилагательных, два глагола, два наречия или две группы с предлогом, относящиеся к одному подлежащему: È più bello che utile (это скорее красиво, чем полезно), Mi piace più leggere che guardare la TV, Si mangia meglio a Bologna che a Milano. Che используется и для двух существительных при одном глаголе: Bevo più tè che caffè, Ho più amici che parenti.",
+					"Для равенства используйте (così)... come или (tanto)... quanto; così и tanto обычно опускаются: Anna è (così) alta come sua madre, Lavoro (tanto) quanto te. У buono и bene особые формы: migliore («лучше», прилагательное: un lavoro migliore) и meglio («лучше», наречие: parli meglio di me); так же peggiore и peggio. Più buono тоже правильно, в основном о еде и добрых людях: questa torta è più buona. Maggiore и minore значат «старший» и «младший» о братьях и сёстрах: mio fratello maggiore.",
+					"Русское «чем» соответствует то di, то che, и учащиеся злоупотребляют che: più alto che me — ошибка, нужно più alto di me. Как и «более лучше» в русском, più migliore и più meglio не существуют. Migliore относится к существительному, meglio — к глаголу: Il mio italiano è migliore, но Parlo meglio. В русском и то и другое — «лучше», поэтому проверяйте, что именно вы описываете. È meglio + инфинитив значит «лучше (сделать что-то)»: È meglio partire presto."
+				],
+				"examples": [
+					{
+						"id": "a2-comparatives-1",
+						"text": "Roma è più grande di Firenze.",
+						"translation": "Рим больше Флоренции.",
+						"focus": "di",
+						"distractors": [
+							"che",
+							"come",
+							"del"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-2",
+						"text": "Questo telefono costa meno di cento euro.",
+						"translation": "Этот телефон стоит меньше ста евро.",
+						"focus": "meno di",
+						"distractors": [
+							"meno che",
+							"più che",
+							"meno come"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-3",
+						"text": "A Bologna si mangia meglio che a Milano.",
+						"translation": "В Болонье кормят лучше, чем в Милане.",
+						"focus": "che",
+						"distractors": [
+							"di",
+							"come",
+							"del"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-4",
+						"text": "Mi piace più leggere che guardare la televisione.",
+						"translation": "Читать мне нравится больше, чем смотреть телевизор.",
+						"focus": "che",
+						"distractors": [
+							"di",
+							"come",
+							"quanto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-5",
+						"text": "Carla è simpatica come sua sorella.",
+						"translation": "Карла такая же милая, как её сестра.",
+						"focus": "come",
+						"distractors": [
+							"di",
+							"che",
+							"tanto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-6",
+						"text": "Il tuo italiano è migliore del mio.",
+						"translation": "Твой итальянский лучше моего.",
+						"focus": "migliore",
+						"distractors": [
+							"più migliore",
+							"più meglio",
+							"migliora"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-7",
+						"text": "Lavoro tanto quanto te, ma guadagno di meno.",
+						"translation": "Я работаю столько же, сколько ты, а зарабатываю меньше.",
+						"focus": "quanto",
+						"distractors": [
+							"di",
+							"che",
+							"quanta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"più",
+					"meno",
+					"come",
+					"quanto"
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Превосходная степень: il più, -issimo, migliore",
+			"lesson": {
+				"id": "a2-superlatives",
+				"level": "a2",
+				"title": "Превосходная степень: il più, -issimo, migliore, peggiore, ottimo",
+				"summary": "Относительная превосходная степень — это сравнительная с артиклем: il ristorante più caro della città, la più brava della classe. Окончание -issimo значит «очень»: buonissimo, bellissima. У buono есть также il migliore и ottimo, у cattivo — il peggiore и pessimo.",
+				"pattern": [
+					"артикль + существительное + più / meno + прилагательное + di: il ristorante più caro della città",
+					"прилагательное без последней гласной + -issimo, -issima, -issimi, -issime: bellissimo, carissime",
+					"buono → migliore, il migliore, ottimo; cattivo → peggiore, il peggiore, pessimo"
+				],
+				"body": [
+					"Относительная превосходная степень («самый», «наименее») — это сравнительная степень с определённым артиклем. Артикль ставится перед существительным и после него не повторяется: il palazzo più alto di Milano, но никогда не il palazzo il più alto. Русскому «в» или «из» после превосходной степени соответствует di, при необходимости с артиклем: la ragazza più simpatica della classe, la città più bella d'Italia. Без существительного артикль стоит перед più: È la più brava di tutti (она лучше всех).",
+					"Абсолютная превосходная степень значит «очень» и образуется с помощью -issimo, которое согласуется, как любое прилагательное: buono → buonissimo, bello → bellissima, facile → facilissimi, caro → carissime. По-русски это похоже на «красивейший», но звучит гораздо обыденнее, ближе к «очень красивый». Прилагательные на -co и -go следуют форме мужского рода множественного числа: lungo (lunghi) → lunghissimo, ricco (ricchi) → ricchissimo, но simpatico (simpatici) → simpaticissimo. С наречиями тоже работает: benissimo, malissimo, prestissimo, tantissimo. Molto + прилагательное значит то же самое: molto bello = bellissimo. В разговоре итальянцы ещё и повторяют прилагательное: un caffè caldo caldo (горячий-горячий кофе).",
+					"У некоторых прилагательных наряду с правильными есть особые формы. Buono: migliore (лучше), il migliore (лучший), ottimo (отличный). Cattivo: peggiore, il peggiore, pessimo (ужасный). Grande: maggiore, il maggiore, massimo; piccolo: minore, il minore, minimo. Правильные формы buonissimo и cattivissimo так же верны. Migliore и peggiore часто стоят перед существительным: il mio migliore amico, il peggior film dell'anno. У наречий: bene → meglio, benissimo и male → peggio, malissimo.",
+					"Русское «самый красивый город в Италии» подталкивает сказать in Italia; по-итальянски обычно di: la città più bella d'Italia. Не повторяйте артикль после существительного: la città più bella. Ottimo, pessimo, migliore и peggiore уже сами превосходные или сравнительные формы, поэтому più ottimo, più migliore и molto bellissimo — ошибки. Осторожно: по-русски «самый лучший» вполне допустимо, но il più migliore по-итальянски невозможно, говорите просто il migliore. Наречное «больше всего» — di più: Questa canzone mi piace di più (эта песня мне нравится больше всего)."
+				],
+				"examples": [
+					{
+						"id": "a2-superlatives-1",
+						"text": "È il ristorante più caro della città.",
+						"translation": "Это самый дорогой ресторан в городе.",
+						"focus": "della",
+						"distractors": [
+							"di la",
+							"che la",
+							"in la"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-2",
+						"text": "Questa pizza è buonissima!",
+						"translation": "Эта пицца просто восхитительная!",
+						"focus": "buonissima",
+						"distractors": [
+							"buonissimo",
+							"molto buonissima",
+							"più buonissima"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-3",
+						"text": "Sara è la più brava della classe.",
+						"translation": "Сара — лучшая ученица в классе.",
+						"focus": "la più brava",
+						"distractors": [
+							"la più bravissima",
+							"la brava più",
+							"la più migliore"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-4",
+						"text": "Marco è il mio migliore amico.",
+						"translation": "Марко — мой лучший друг.",
+						"focus": "migliore",
+						"distractors": [
+							"meglio",
+							"più migliore",
+							"bene"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-5",
+						"text": "Questo è il palazzo più alto di Milano.",
+						"translation": "Это самое высокое здание в Милане.",
+						"focus": "il palazzo più alto",
+						"distractors": [
+							"il palazzo il più alto",
+							"il più palazzo alto",
+							"il palazzo alto più"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-6",
+						"text": "Il tempo era pessimo e siamo rimasti in albergo.",
+						"translation": "Погода была ужасная, и мы остались в гостинице.",
+						"focus": "pessimo",
+						"distractors": [
+							"più pessimo",
+							"pessimissimo",
+							"molto pessimo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-7",
+						"text": "Oggi sto benissimo, grazie.",
+						"translation": "Сегодня я чувствую себя прекрасно, спасибо.",
+						"focus": "benissimo",
+						"distractors": [
+							"buonissimo",
+							"molto benissimo",
+							"bellissimo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"migliore",
+					"peggiore",
+					"ottimo",
+					"pessimo"
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Притяжательные местоимения: il mio, la tua, i suoi",
+			"lesson": {
+				"id": "a2-possessive-pronouns",
+				"level": "a2",
+				"title": "Притяжательные местоимения: il mio, la tua, i suoi",
+				"summary": "Притяжательное слово с артиклем может стоять само по себе вместо уже упомянутого существительного: La mia macchina è rossa, e la tua? Оно согласуется с предметом обладания, а не с владельцем: la sua — и «его», и «её». После essere артикль часто опускают: È mio.",
+				"pattern": [
+					"il mio, la mia, i miei, le mie; il tuo...; il suo, la sua, i suoi, le sue; il nostro...; il loro",
+					"La mia casa è piccola, la tua è grande. — Di chi è? È mio.",
+					"i miei (мои родители), un mio amico (один мой друг)"
+				],
+				"body": [
+					"Притяжательные местоимения имеют те же формы, что и притяжательные прилагательные, но стоят без существительного: Il mio telefono è scarico, mi presti il tuo? (у меня сел телефон, одолжишь свой?). Они употребляются с артиклем и согласуются с предметом обладания: Marco ha perso la sua penna, gli presto la mia. Loro никогда не меняется: il loro, la loro, i loro, le loro. При вежливом обращении можно писать Suo с прописной буквы: Questa è la Sua, signora?",
+					"После essere, когда вы просто говорите, кому что принадлежит, артикль обычно опускается: Di chi è questa borsa? È mia. Это совпадает с русским «Чья это сумка? Моя». С артиклем притяжательное слово выбирает один предмет из нескольких: Qual è la tua? La mia è quella rossa (какая твоя? Моя — вон та красная). Артикль, как обычно, сливается с предлогами: Ho parlato con mio padre, e tu con il tuo? Il tuo è più vecchio del mio.",
+					"Несколько устойчивых употреблений встречаются очень часто. I miei, i tuoi, i suoi значит «мои, твои, его или её родители» или «семья»: Vivo ancora con i miei (я всё ещё живу с родителями). «Один мой друг» — un mio amico, притяжательное стоит между неопределённым артиклем и существительным; un amico mio тоже правильно. Поднимая бокал, говорят Alla tua! или Alla nostra! — «За тебя!», «За нас!».",
+					"По-русски «его» и «её» зависят от владельца, поэтому хочется сказать il suo о вещах мужчины и la sua о вещах женщины. По-итальянски решает существительное: il suo libro — и «его книга», и «её книга», la sua casa — и «его дом», и «её дом». Русского «свой» в итальянском нет: «Лука забыл свою книгу» — il suo libro. Артиклей в русском нет, а итальянским местоимениям артикль нужен (posso usare la tua?), кроме как после essere. И «мой друг» в смысле «один из моих друзей» — никогда не un amico di me."
+				],
+				"examples": [
+					{
+						"id": "a2-possessive-pronouns-1",
+						"text": "La mia macchina è dal meccanico: posso usare la tua?",
+						"translation": "Моя машина в ремонте: можно я возьму твою?",
+						"focus": "la tua",
+						"distractors": [
+							"tua",
+							"la tuo",
+							"il tuo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-2",
+						"text": "Di chi è questo ombrello? È mio.",
+						"translation": "Чей это зонт? Мой.",
+						"focus": "mio",
+						"distractors": [
+							"mia",
+							"il mia",
+							"me"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-3",
+						"text": "Luca ha dimenticato il libro, ma Giulia gli presta il suo.",
+						"translation": "Лука забыл книгу, но Джулия даёт ему свою.",
+						"focus": "il suo",
+						"distractors": [
+							"la sua",
+							"il lui",
+							"il suoi"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-4",
+						"text": "Le nostre camere sono al primo piano; le vostre sono al secondo.",
+						"translation": "Наши номера на втором этаже, а ваши — на третьем.",
+						"focus": "le vostre",
+						"distractors": [
+							"le vostri",
+							"i vostri",
+							"vostre"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-5",
+						"text": "Abito ancora con i miei, ma cerco un appartamento.",
+						"translation": "Я всё ещё живу с родителями, но ищу квартиру.",
+						"focus": "i miei",
+						"distractors": [
+							"le mie",
+							"il mio",
+							"mie"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-6",
+						"text": "Stasera viene a cena un mio collega.",
+						"translation": "Сегодня вечером ко мне на ужин придёт один мой коллега.",
+						"focus": "un mio collega",
+						"distractors": [
+							"un collega di me",
+							"uno mio collega",
+							"un mio di collega"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-possessive-pronouns-7",
+						"text": "I miei figli vanno a scuola a piedi, e i loro?",
+						"translation": "Мои дети ходят в школу пешком, а их?",
+						"focus": "i loro",
+						"distractors": [
+							"i lori",
+							"il loro",
+							"le loro"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Неопределённые слова: qualche, qualcuno, ogni, nessuno",
+			"lesson": {
+				"id": "a2-indefinites",
+				"level": "a2",
+				"title": "Неопределённые местоимения: qualche, qualcuno, qualcosa, ogni, ognuno, nessuno, alcuni",
+				"summary": "После qualche и ogni существительное стоит в единственном числе, даже при множественном смысле: qualche giorno, ogni giorno. Alcuni и alcune требуют множественного. Qualcuno, qualcosa, ognuno стоят самостоятельно; nessuno — и перед существительным, а после глагола требует non: non c'è nessuno.",
+				"pattern": [
+					"qualche / ogni + ед. ч.: qualche amico, ogni settimana; alcuni / alcune + мн. ч.: alcuni amici",
+					"qualcuno, qualcosa, ognuno, nessuno, niente: c'è qualcuno? ognuno paga il suo",
+					"non + глагол + nessuno / niente; nessuno / niente + глагол без non: nessuno è venuto"
+				],
+				"body": [
+					"Qualche значит «несколько», «какие-то»; после него всегда стоит существительное в единственном числе, и само оно не меняется: qualche giorno fa (несколько дней назад), Ho qualche domanda (у меня есть пара вопросов). Alcuni и alcune значат то же, но требуют множественного числа: alcuni giorni, alcune domande. Alcuni может стоять и самостоятельно: Alcuni sono rimasti (некоторые остались). Ogni значит «каждый» и тоже требует единственного числа: ogni giorno, ogni settimana, а с числами — ogni tre ore (каждые три часа). Tutti i giorni значит то же, что ogni giorno.",
+					"Qualcuno значит «кто-то», а в вопросах «кто-нибудь»; qualcosa — «что-то», «что-нибудь»: C'è qualcuno? (есть кто-нибудь?), Vuoi qualcosa da bere? Перед прилагательным ставится di: qualcosa di buono (что-нибудь вкусное), перед инфинитивом — da: qualcosa da mangiare. Ognuno значит «каждый», «всякий» и требует глагола в единственном числе: Ognuno ha i suoi problemi (у каждого свои проблемы).",
+					"Nessuno значит «никто» или «никакой», niente или nulla — «ничего». После глагола итальянский сохраняет non: Non c'è nessuno, Non ho visto niente, Non ho nessun problema. Здесь можно опереться на русский: «никого нет», «ничего не видел» — тоже двойное отрицание. Но перед глаголом non не ставится: Nessuno mi ha chiamato, Niente è impossibile. В функции прилагательного nessuno меняет окончание, как артикль un, и бывает только в единственном числе: nessun problema, nessuno studente, nessuna idea.",
+					"Русское «несколько дней» с множественным числом толкает к qualche giorni — это ошибка: qualche giorno или alcuni giorni. Так же ошибочно ogni giorni. Вторая ловушка — обратная: по-русски «никто не пришёл» с «не», а по-итальянски nessuno перед глаголом обходится без non: Nessuno è venuto, а не nessuno non è venuto. После глагола non, наоборот, обязательно: non ho visto nessuno, а не ho visto nessuno."
+				],
+				"examples": [
+					{
+						"id": "a2-indefinites-1",
+						"text": "Sono stata a Parigi qualche anno fa.",
+						"translation": "Я была в Париже несколько лет назад.",
+						"focus": "qualche anno",
+						"distractors": [
+							"qualche anni",
+							"qualchi anni",
+							"alcuni anno"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-2",
+						"text": "Prendo l'autobus ogni mattina alle sette.",
+						"translation": "Каждое утро в семь я сажусь на автобус.",
+						"focus": "ogni",
+						"distractors": [
+							"ognuno",
+							"tutti",
+							"ogne"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-3",
+						"text": "C'è qualcuno in casa?",
+						"translation": "Дома есть кто-нибудь?",
+						"focus": "qualcuno",
+						"distractors": [
+							"qualche",
+							"qualcuni",
+							"ognuno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-4",
+						"text": "Non ho visto nessuno alla festa.",
+						"translation": "На вечеринке я никого не видел.",
+						"focus": "Non ho visto nessuno",
+						"distractors": [
+							"Ho visto nessuno",
+							"Non ho visto nessun",
+							"Nessuno non ho visto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-5",
+						"text": "Hai qualcosa da mangiare?",
+						"translation": "У тебя есть что-нибудь поесть?",
+						"focus": "qualcosa",
+						"distractors": [
+							"qualche",
+							"qualcose",
+							"ogni"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-6",
+						"text": "Alcuni studenti sono arrivati in ritardo.",
+						"translation": "Некоторые студенты опоздали.",
+						"focus": "Alcuni",
+						"distractors": [
+							"Qualche",
+							"Alcune",
+							"Ogni"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-7",
+						"text": "Ognuno paga il suo caffè.",
+						"translation": "Каждый платит за свой кофе сам.",
+						"focus": "Ognuno",
+						"distractors": [
+							"Ogni",
+							"Tutti",
+							"Qualche"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"qualche",
+					"qualcuno",
+					"qualcosa",
+					"ogni",
+					"ognuno",
+					"nessuno",
+					"alcuni"
+				]
+			}
+		},
+		{
+			"row": 15,
+			"label": "Глаголы типа piacere; mi è piaciuto",
+			"lesson": {
+				"id": "a2-piacere-type",
+				"level": "a2",
+				"title": "Другие глаголы типа piacere: mancare, servire, sembrare, bastare; mi è piaciuto",
+				"summary": "Mancare, servire, sembrare, bastare и interessare устроены как piacere: вещь — подлежащее, а человек — косвенное дополнение. Mi manchi (я скучаю по тебе), Mi serve una penna (мне нужна ручка). В прошедшем они берут essere и согласуются с вещью: mi è piaciuta la festa.",
+				"pattern": [
+					"mi / ti / gli / le / ci / vi + piace, manca, serve, basta + ед. ч.; piacciono, mancano, servono + мн. ч.",
+					"a + существительное или ударное местоимение: a Marco piace, a me serve, anche a te?",
+					"прошедшее с essere, согласование с вещью: mi è piaciuto il film, mi sono piaciute le foto"
+				],
+				"body": [
+					"С piacere то, что нравится, — подлежащее, а человек — косвенное дополнение: Mi piace il gelato, Mi piacciono le olive. Это в точности как русское «мне нравится мороженое», «мне нравятся оливки», так что здесь на родной язык можно смело положиться. Так же устроены несколько частотных глаголов: mancare (не хватать, скучать), servire (быть нужным), sembrare (казаться), bastare (хватать, быть достаточным), interessare (интересовать), dispiacere (сожалеть, быть против) и restare (оставаться). Mi manca la mia famiglia (я скучаю по семье; дословно «мне не хватает моей семьи»). Mi manchi (я по тебе скучаю). Ci servono due uova (нам нужны два яйца). Ti sembra giusto? (тебе это кажется справедливым?). Basta un'ora (хватит часа).",
+					"Поскольку подлежащее — вещь, глагол согласуется с ней: единственное число при одной вещи или инфинитиве (mi serve una penna, mi piace viaggiare), множественное — при нескольких (mi servono due penne), как в русском «нужна ручка — нужны ручки». С существительным используется a: A Paolo piace il calcio = Gli piace il calcio. Оба сразу, A Paolo gli piace, часто звучит в разговоре, но на письме этого избегают. Для противопоставления берите ударные местоимения: A me piace, e a te? Anche a me (мне тоже). Neanche a me (мне тоже нет).",
+					"В прошедшем времени эти глаголы берут essere, а причастие согласуется с подлежащим, то есть с вещью: Ti è piaciuto il film? Mi è piaciuta la cena. Ci sono piaciuti i musei. Mi è mancata molto mia madre. И тут русский помогает: «мне понравился фильм», «мне понравилась вечеринка». С инфинитивом причастие стоит в мужском роде единственного числа: Mi è piaciuto viaggiare con te. Mi dispiace — обычный способ сказать «извините», «мне жаль».",
+					"Русское «я скучаю по тебе» в итальянском переворачивается: тот, по кому скучают, — подлежащее, поэтому mi manchi, а не io manco te, что не имеет смысла. «Мне нужна ручка» — mi serve una penna (или ho bisogno di una penna). Следите за множественным числом: mi piace le olive и ci serve tre uova — частые оговорки, даже у итальянцев, но нормативно mi piacciono le olive и ci servono tre uova. В прошедшем mi ha piaciuto — ошибка для всех: mi è piaciuto."
+				],
+				"examples": [
+					{
+						"id": "a2-piacere-type-1",
+						"text": "Mi manchi tanto, quando torni?",
+						"translation": "Я так по тебе скучаю, когда ты вернёшься?",
+						"focus": "manchi",
+						"distractors": [
+							"manco",
+							"mancare",
+							"mancato"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-piacere-type-2",
+						"text": "Per la torta ci servono tre uova.",
+						"translation": "Для торта нам нужны три яйца.",
+						"focus": "servono",
+						"distractors": [
+							"serve",
+							"serviamo",
+							"servite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-piacere-type-3",
+						"text": "Ti è piaciuta la festa di ieri?",
+						"translation": "Тебе понравилась вчерашняя вечеринка?",
+						"focus": "è piaciuta",
+						"distractors": [
+							"ha piaciuto",
+							"è piaciuto",
+							"hai piaciuto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-piacere-type-4",
+						"text": "Questo esercizio mi sembra troppo difficile.",
+						"translation": "Это упражнение кажется мне слишком трудным.",
+						"focus": "sembra",
+						"distractors": [
+							"sembro",
+							"sembrano",
+							"sembri"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-piacere-type-5",
+						"text": "A Marco piacciono molto i film gialli.",
+						"translation": "Марко очень любит детективы.",
+						"focus": "piacciono",
+						"distractors": [
+							"piace",
+							"piacio",
+							"piacono"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-piacere-type-6",
+						"text": "Bastano dieci minuti per arrivare in centro.",
+						"translation": "Чтобы добраться до центра, хватит десяти минут.",
+						"focus": "Bastano",
+						"distractors": [
+							"Basta",
+							"Bastiamo",
+							"Bastate"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-piacere-type-7",
+						"text": "Ci sono piaciuti molto i musei di Firenze.",
+						"translation": "Нам очень понравились музеи Флоренции.",
+						"focus": "sono piaciuti",
+						"distractors": [
+							"è piaciuto",
+							"abbiamo piaciuto",
+							"sono piaciute"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"piacere",
+					"mancare",
+					"servire",
+					"sembrare",
+					"bastare"
+				]
+			}
+		}
+	]
+}

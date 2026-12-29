@@ -748,6 +748,9 @@ const ruManifest = (id, extra = {}) => ({
 	...extra
 });
 
+// The explanation languages a grammar twin (a project pack) may use: the interface languages (zh = Simplified).
+const TWIN_GLOSSES = ['de', 'en', 'es', 'fr', 'hr', 'it', 'ja', 'ko', 'lt', 'ms', 'pt', 'ru', 'zh'];
+
 const ruDoc = (ids) =>
 	DOC + '| Pack | Provides |\n|---|---|\n' + ids.map((id) => `| **R** (\`${id}\`) | x |`).join('\n') + '\n';
 
@@ -760,7 +763,7 @@ test('rule l: the planned Russian packs declare a kind, one meaning language and
 	for (const [id, p] of Object.entries(RUSSIAN_PACKS)) {
 		assert.ok(kinds.includes(p.kind), `${id}: kind ${p.kind}`);
 		// A project pack can explain its lessons in another interface language (the grammar twins).
-		assert.ok(['en', 'de'].includes(p.gloss) || (p.kind === 'project' && ['hr', 'lt', 'zh'].includes(p.gloss)), `${id}: gloss ${p.gloss}`);
+		assert.ok(['en', 'de'].includes(p.gloss) || (p.kind === 'project' && TWIN_GLOSSES.includes(p.gloss)), `${id}: gloss ${p.gloss}`);
 		assert.ok(typeof p.licence === 'string' && p.licence !== '', `${id}: licence`);
 		if (p.kind === 'language') assert.equal(p.gloss, 'en', `${id}: a language-only pack has no meaning language`);
 	}
@@ -872,7 +875,7 @@ test('rule m: the planned Portuguese packs declare a kind, one meaning language 
 	for (const [id, p] of Object.entries(PORTUGUESE_PACKS)) {
 		assert.ok(['language', 'meanings', 'sentences', 'project', 'local'].includes(p.kind), `${id}: kind ${p.kind}`);
 		// A project pack can explain its lessons in another interface language (the grammar twins).
-		assert.ok(['en', 'de'].includes(p.gloss) || (p.kind === 'project' && ['hr', 'es', 'fr', 'it', 'pt'].includes(p.gloss)), `${id}: gloss ${p.gloss}`);
+		assert.ok(['en', 'de'].includes(p.gloss) || (p.kind === 'project' && ['hr', 'es', 'fr', 'it', 'pt', 'ru'].includes(p.gloss)), `${id}: gloss ${p.gloss}`);
 		if (p.kind === 'language') assert.equal(p.gloss, 'en', `${id}: a language-only pack has no meaning language`);
 	}
 	assert.equal(PORTUGUESE_PACKS['enwiktionary-pt-en'].gloss, 'en');
@@ -947,7 +950,7 @@ test('rule n: the planned Malay packs declare a kind, English meanings and a lic
 	for (const [id, p] of Object.entries(MALAY_PACKS)) {
 		assert.ok(['language', 'meanings', 'sentences', 'project'].includes(p.kind), `${id}: kind ${p.kind}`);
 		// A project pack can explain its lessons in another interface language (the grammar twins).
-		if (p.kind === 'project') assert.ok(['en', 'de', 'hr', 'zh'].includes(p.gloss), `${id}: gloss ${p.gloss}`);
+		if (p.kind === 'project') assert.ok(TWIN_GLOSSES.includes(p.gloss), `${id}: gloss ${p.gloss}`);
 		else assert.equal(p.gloss, 'en', `${id}: gloss ${p.gloss}`);
 	}
 	assert.deepEqual(checkSources(repo(okPacks(), ruDoc(Object.keys(MALAY_PACKS)))), []);
@@ -1022,7 +1025,7 @@ test('rule p: the planned Spanish packs declare a kind, one meaning language and
 	for (const [id, p] of Object.entries(SPANISH_PACKS)) {
 		assert.ok(['language', 'meanings', 'sentences', 'project', 'local'].includes(p.kind), `${id}: kind ${p.kind}`);
 		// A project pack can explain its lessons in another interface language (the grammar twins).
-		assert.ok(['en', 'de'].includes(p.gloss) || (p.kind === 'project' && ['hr', 'es', 'fr', 'it', 'pt'].includes(p.gloss)), `${id}: gloss ${p.gloss}`);
+		assert.ok(['en', 'de'].includes(p.gloss) || (p.kind === 'project' && ['hr', 'es', 'fr', 'it', 'pt', 'ru'].includes(p.gloss)), `${id}: gloss ${p.gloss}`);
 	}
 	assert.equal(SPANISH_PACKS['dewiktionary-es-de'].gloss, 'de');
 	assert.equal(SPANISH_PACKS['es-words'].kind, 'language');
