@@ -154,7 +154,12 @@ describe('displayItems', () => {
 	it('uses the default layout for null and skips stats-only widgets', () => {
 		const week = widget('weekly-summary');
 		const items = displayItems(null, [...all, week], 'zh');
-		expect(items.map((item) => item.widget.id)).toEqual(['weekly-summary', 'activity-heatmap', 'flashcards-summary', 'map']);
+		expect(items.map((item) => item.widget.id)).toEqual([
+			'weekly-summary',
+			'activity-heatmap',
+			'flashcards-summary',
+			'map'
+		]);
 		expect(items.map((item) => item.on)).toEqual([true, false, false, false]);
 	});
 

@@ -79,7 +79,7 @@ describe('Progress layout (#363)', () => {
 		expect(screen.queryByRole('tab')).toBeNull();
 	});
 
-	it('shows the place's title as its h1 and names the panel region after the view', () => {
+	it('shows the title of the place as its h1 and names the panel region after the view', () => {
 		mount('/stats/characters', 'zh');
 
 		const h1 = screen.getByRole('heading', { level: 1, name: 'Progress' });
