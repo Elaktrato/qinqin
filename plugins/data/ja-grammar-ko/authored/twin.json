@@ -1,0 +1,12 @@
+{
+	"of": "ja",
+	"heading": "# Japanese grammar explained in Korean — coverage",
+	"source": "Japanese grammar explained in Korean, for Korean speakers. The JLPT publishes no grammar list. The selection and order of grammar points per level are\nqinqin’s own (docs/superpowers/specs/2026-11-21-ja-grammar-pack-design.md), not taken from JLPT\npreparation books or other published lists; the levels are estimates. Explanations, examples and\nexercises are qinqin’s own.",
+	"levels": {
+		"n5": "N5 · 첫 문장",
+		"n4": "N4 · 일상 일본어",
+		"n3": "N3 · 이어지는 말",
+		"n2": "N2 · 뉘앙스와 태도",
+		"n1": "N1 · 완성"
+	}
+}

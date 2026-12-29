@@ -1,0 +1,2736 @@
+{
+ "level": {
+  "id": "n5"
+ },
+ "rows": [
+  {
+   "row": 1,
+   "label": "AはBです / だ (the copula)",
+   "lesson": {
+    "id": "n5-desu",
+    "level": "n5",
+    "title": "です와 だ: A는 B입니다",
+    "summary": "A は B です는 ‘A는 B이다’라는 뜻입니다. です는 명사 뒤에 붙는 정중한 단정 표현이고, だ는 그 보통형입니다.",
+    "pattern": [
+     "A は N です",
+     "A は N だ (보통형)"
+    ],
+    "body": [
+     "です는 명사 뒤에 붙어 정중한 단정을 나타냅니다. 私は学生です는 ‘저는 학생입니다’라는 뜻입니다. は는 조사일 때 ‘하’가 아니라 ‘와’로 읽으며, A, 즉 문장이 무엇에 대한 이야기인지를 나타내는 주제를 표시합니다. 한국어의 ‘은/는’에 가깝습니다. です는 인칭이나 수에 따라 바뀌지 않으므로 나, 너, 그, 그들 어느 경우에도 같은 형태를 씁니다. 격식 없는 보통의 말투에서는 です가 だ가 됩니다: 明日はテストだ.",
+     "です는 잘 모르는 사람에게, 직장이나 수업에서 씁니다. だ는 가족이나 친한 친구에게 씁니다. 한국어의 ‘학생이에요’와 ‘학생이야’의 차이와 비슷합니다. 다만 일본어의 정중체(です・ます)는 하나뿐이어서 한국어의 해요체와 합니다체 양쪽에 대응합니다. 의문문은 です 뒤에 か를 붙이며(学生ですか), 이는 뒤의 과에서 다룹니다.",
+     "대조 예문에는 ます가 쓰였는데, ます는 명사가 아니라 동사 뒤에 붙습니다(食べます). です를 동사 뒤에 붙이거나(食べです) ます를 명사 뒤에 붙이는(学生ます) 것은 흔한 실수입니다. 명사에는 です, 동사에는 ます가 붙습니다."
+    ],
+    "examples": [
+     {
+      "id": "n5-desu-1",
+      "text": "私は学生です。",
+      "reading": "わたしはがくせいです。",
+      "translation": "저는 학생입니다.",
+      "focus": "です",
+      "distractors": [
+       "ます",
+       "を",
+       "が"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-desu-2",
+      "text": "山口さんは先生です。",
+      "reading": "やまぐちさんはせんせいです。",
+      "translation": "야마구치 씨는 선생님이에요.",
+      "focus": "は",
+      "distractors": [
+       "を",
+       "に",
+       "で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-desu-3",
+      "text": "これは本だ。",
+      "reading": "これはほんだ。",
+      "translation": "이건 책이야.",
+      "focus": "だ",
+      "distractors": [
+       "ます",
+       "を",
+       "に"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-desu-4",
+      "text": "中島さんは会社員です。",
+      "reading": "なかじまさんはかいしゃいんです。",
+      "translation": "나카지마 씨는 회사원이에요.",
+      "focus": "です",
+      "distractors": [
+       "ます",
+       "を",
+       "ません"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-desu-5",
+      "text": "明日はテストだ。",
+      "reading": "あしたはテストだ。",
+      "translation": "내일은 시험이야.",
+      "focus": "だ",
+      "distractors": [
+       "ます",
+       "を",
+       "が"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-desu-6",
+      "text": "私はパンを食べます。",
+      "reading": "わたしはパンをたべます。",
+      "translation": "저는 빵을 먹어요.",
+      "focus": "ます",
+      "distractors": [
+       "です",
+       "だ",
+       "を"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "です",
+     "だ"
+    ]
+   }
+  },
+  {
+   "row": 2,
+   "label": "ではありません / じゃない, でした (negative and past copula)",
+   "lesson": {
+    "id": "n5-dewa-arimasen",
+    "level": "n5",
+    "title": "ではありません과 でした: ~이 아닙니다, ~이었습니다",
+    "summary": "ではありません(격식 없는 말로는 じゃない)은 ‘A는 B가 아니다’를, でした는 ‘A는 B였다’를 나타내며, でしたか는 과거의 일을 묻습니다.",
+    "pattern": [
+     "N ではありません / じゃありません",
+     "N じゃない (보통형)",
+     "N でした / でしたか / ではありませんでした"
+    ],
+    "body": [
+     "です의 부정형은 ではありません입니다. 말할 때는 では가 흔히 じゃ로 줄어 じゃありません이 되고, 보통형에서는 じゃない가 됩니다. です의 과거형은 でした, 과거 부정형은 ではありませんでした입니다. 의문문은 か를 붙입니다: 学生でしたか.",
+     "이 형태들은 명사와 な형용사에 붙습니다(静かではありません). ではありません은 중립적이고 정중한 표현이며, じゃない는 친구 사이에서 쓰는 격식 없는 표현입니다. 한국어에서는 ‘학생이 아닙니다’처럼 ‘이/가’가 들어가지만, 일본어에서는 명사 바로 뒤에 ではありません을 붙입니다.",
+     "대조 예문에는 高い 같은 い형용사의 부정형 くない가 쓰였습니다. い형용사에는 ではありません을 붙이지 않으므로 高いではありません이 아니라 高くないです라고 합니다. でしません이라고 하거나 명사 바로 뒤에 ません을 붙이는 것은 흔한 실수입니다."
+    ],
+    "examples": [
+     {
+      "id": "n5-dewa-arimasen-1",
+      "text": "私は先生ではありません。",
+      "reading": "わたしはせんせいではありません。",
+      "translation": "저는 선생님이 아닙니다.",
+      "focus": "ではありません",
+      "distractors": [
+       "ません",
+       "くありません",
+       "がありません"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-dewa-arimasen-2",
+      "text": "これは私のかばんじゃない。",
+      "reading": "これはわたしのかばんじゃない。",
+      "translation": "이건 내 가방이 아니야.",
+      "focus": "じゃない",
+      "distractors": [
+       "くない",
+       "ません",
+       "いない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-dewa-arimasen-3",
+      "text": "昨日は雨でした。",
+      "reading": "きのうはあめでした。",
+      "translation": "어제는 비가 왔어요.",
+      "focus": "でした",
+      "distractors": [
+       "ました",
+       "かった",
+       "ません"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-dewa-arimasen-4",
+      "text": "山口さんは学生でしたか。",
+      "reading": "やまぐちさんはがくせいでしたか。",
+      "translation": "야마구치 씨는 학생이었어요?",
+      "focus": "でしたか",
+      "distractors": [
+       "ましたか",
+       "かったか",
+       "ませんか"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-dewa-arimasen-5",
+      "text": "土曜日は休みではありませんでした。",
+      "reading": "どようびはやすみではありませんでした。",
+      "translation": "토요일은 쉬는 날이 아니었어요.",
+      "focus": "ではありませんでした",
+      "distractors": [
+       "くありませんでした",
+       "ではありませんだった",
+       "ではなかったでした"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-dewa-arimasen-6",
+      "text": "この店は高くないです。",
+      "reading": "このみせはたかくないです。",
+      "translation": "이 가게는 비싸지 않아요.",
+      "focus": "くない",
+      "distractors": [
+       "じゃない",
+       "ではない",
+       "いない"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 3,
+   "label": "か and question words (何, 誰, どこ, いつ, どれ, いくら)",
+   "lesson": {
+    "id": "n5-ka-question-words",
+    "level": "n5",
+    "title": "か와 의문사: 질문하기",
+    "summary": "평서문 끝에 か를 붙이면 의문문이 됩니다. 何, どこ, いつ 같은 의문사는 대답이 들어갈 자리에 놓습니다.",
+    "pattern": [
+     "평서문 + か",
+     "A は 의문사 ですか"
+    ],
+    "body": [
+     "예/아니요로 답하는 의문문은 평서문 끝에 か를 붙인 것입니다: 学生です가 学生ですか가 됩니다. 어순은 바뀌지 않으며, 일본어 글에서는 물음표를 붙이지 않아도 됩니다. 의문사는 한국어와 마찬가지로 대답이 들어갈 자리에 놓입니다: 何(무엇), 誰(누구), どこ(어디), いつ(언제), どれ(어느 것), いくら(얼마).",
+     "何는 を와 대부분의 말 앞에서는 なに로 읽고(何を), です, の, 조수사(助数詞) 앞에서는 なん으로 읽습니다(何ですか, 何の本, 何時). 이런 의문문은 ですか나 ますか로 끝내면 정중한 표현이 됩니다. 격식 없는 말에서는 か를 생략하고 끝을 올려 말하는 경우가 많습니다. 한국어 반말에서 ‘학생이야?’라고 억양으로 묻는 것과 같습니다.",
+     "대조 예문에는 주어인 의문사 뒤에 が가 쓰였습니다: 誰が来ましたか. 의문사에는 절대로 は가 붙지 않으므로 誰は来ましたか는 틀린 문장입니다. 한국어에서도 ‘누구는 왔어요?’가 아니라 ‘누가 왔어요?’라고 묻는 것과 같습니다. 정중한 질문에서 か를 빠뜨리는 것도 흔한 실수입니다."
+    ],
+    "examples": [
+     {
+      "id": "n5-ka-question-words-1",
+      "text": "キムさんは学生ですか。",
+      "reading": "キムさんはがくせいですか。",
+      "translation": "김 씨는 학생이에요?",
+      "focus": "か",
+      "distractors": [
+       "を",
+       "に",
+       "で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ka-question-words-2",
+      "text": "トイレはどこですか。",
+      "reading": "トイレはどこですか。",
+      "translation": "화장실은 어디예요?",
+      "focus": "どこ",
+      "distractors": [
+       "誰",
+       "どなた",
+       "を"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ka-question-words-3",
+      "text": "朝ご飯に何を食べましたか。",
+      "reading": "あさごはんになにをたべましたか。",
+      "translation": "아침으로 뭘 먹었어요?",
+      "focus": "何",
+      "distractors": [
+       "誰",
+       "いつ",
+       "か"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ka-question-words-4",
+      "text": "誕生日はいつですか。",
+      "reading": "たんじょうびはいつですか。",
+      "translation": "생일이 언제예요?",
+      "focus": "いつ",
+      "distractors": [
+       "誰",
+       "いくら",
+       "を"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ka-question-words-5",
+      "text": "このりんごはいくらですか。",
+      "reading": "このりんごはいくらですか。",
+      "translation": "이 사과는 얼마예요?",
+      "focus": "いくら",
+      "distractors": [
+       "誰",
+       "いつ",
+       "を"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ka-question-words-6",
+      "text": "中島さんの傘はどれですか。",
+      "reading": "なかじまさんのかさはどれですか。",
+      "translation": "나카지마 씨 우산은 어느 거예요?",
+      "focus": "どれ",
+      "distractors": [
+       "誰",
+       "いつ",
+       "を"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ka-question-words-7",
+      "text": "誰が来ましたか。",
+      "reading": "だれがきましたか。",
+      "translation": "누가 왔어요?",
+      "focus": "が",
+      "distractors": [
+       "は",
+       "を",
+       "で"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "か"
+    ]
+   }
+  },
+  {
+   "row": 4,
+   "label": "の between nouns (possession, type, place)",
+   "lesson": {
+    "id": "n5-no",
+    "level": "n5",
+    "title": "の: 두 명사 잇기",
+    "summary": "N1 の N2에서는 N1이 N2를 꾸며 줍니다. 누구의 것인지(私の本), 어떤 종류인지(日本語の先生), 어디의 것인지(東京のホテル)를 나타냅니다.",
+    "pattern": [
+     "N1 の N2",
+     "N の です (N의 것입니다)"
+    ],
+    "body": [
+     "の는 두 명사를 이어 주며, 앞의 명사가 뒤의 명사를 꾸밉니다. 소유자(母のかばん, 어머니의 가방), 종류나 주제(日本語の先生, 일본어 선생님), 장소(東京のホテル, 도쿄의 호텔)를 나타냅니다. 중심이 되는 명사는 항상 뒤에 옵니다. 한국어 ‘의’와 비슷하지만, 한국어에서는 ‘일본어 선생님’, ‘어머니 가방’처럼 ‘의’를 자주 생략하는 반면 일본어에서는 이런 경우에도 보통 の를 넣습니다.",
+     "뒤의 명사가 무엇인지 분명할 때는 그 명사를 생략할 수 있습니다: あの車は先生のです, ‘저 차는 선생님 것입니다’. 이때 の는 한국어 ‘~의 것’에 해당합니다. 대명사도 마찬가지입니다: 私の(나의, 내 것), あなたの(당신의).",
+     "대조 예문에는 な형용사 뒤의 な가 쓰였습니다(便利な辞書). 형용사에는 の가 붙지 않으므로 便利の辞書가 아니라 便利な辞書라고 합니다. 本の私처럼 명사의 순서를 거꾸로 하는 것도 흔한 실수입니다."
+    ],
+    "examples": [
+     {
+      "id": "n5-no-1",
+      "text": "私の名前はアンナです。",
+      "reading": "わたしのなまえはアンナです。",
+      "translation": "제 이름은 안나예요.",
+      "focus": "の",
+      "distractors": [
+       "を",
+       "に",
+       "で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-no-2",
+      "text": "日本語の先生はやさしいです。",
+      "reading": "にほんごのせんせいはやさしいです。",
+      "translation": "일본어 선생님은 상냥해요.",
+      "focus": "の",
+      "distractors": [
+       "を",
+       "だ",
+       "ます"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-no-3",
+      "text": "東京のホテルは高いです。",
+      "reading": "とうきょうのホテルはたかいです。",
+      "translation": "도쿄의 호텔은 비싸요.",
+      "focus": "の",
+      "distractors": [
+       "を",
+       "です",
+       "に"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-no-4",
+      "text": "母のかばんは赤いです。",
+      "reading": "ははのかばんはあかいです。",
+      "translation": "어머니 가방은 빨간색이에요.",
+      "focus": "の",
+      "distractors": [
+       "を",
+       "が",
+       "で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-no-5",
+      "text": "あの車は先生のです。",
+      "reading": "あのくるまはせんせいのです。",
+      "translation": "저 차는 선생님 거예요.",
+      "focus": "のです",
+      "distractors": [
+       "なです",
+       "をです",
+       "がです"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-no-6",
+      "text": "これは便利な辞書です。",
+      "reading": "これはべんりなじしょです。",
+      "translation": "이건 편리한 사전이에요.",
+      "focus": "な",
+      "distractors": [
+       "の",
+       "を",
+       "に"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 5,
+   "label": "も (also, too)",
+   "lesson": {
+    "id": "n5-mo",
+    "level": "n5",
+    "title": "も: ~도",
+    "summary": "명사 뒤의 も는 ‘~도’라는 뜻으로 は, が, を 자리에 들어가며, AもBも는 ‘A도 B도’를 나타냅니다.",
+    "pattern": [
+     "N も ...",
+     "N1 も N2 も ...",
+     "N に も / N で も"
+    ],
+    "body": [
+     "も는 이미 말한 것에 명사를 더합니다: 私も学生です, ‘저도 학생입니다’. も는 は, が, を를 대신하므로 私はも가 아니라 私も, コーヒーをも가 아니라 コーヒーも飲みます라고 합니다. 한국어에서 ‘저는도’, ‘커피를도’라고 하지 않는 것과 같습니다. 그 밖의 조사는 그대로 두고 그 뒤에 も를 붙입니다: 大阪にも行きました, ‘오사카에도 갔습니다’. 한국어 ‘에도’, ‘에서도’와 같은 순서입니다.",
+     "두 명사에 각각 も를 붙이면 ‘둘 다’라는 뜻이 됩니다: 肉も魚も食べます, ‘고기도 생선도 먹습니다’. 부정 동사와 함께 쓰면 AもBも는 ‘A도 B도 아니다(~하지 않는다)’라는 뜻이 됩니다.",
+     "대조 예문에는 한 문장 안에서 명사를 나열하는 と가 쓰였습니다(パンと卵). と는 명사와 명사를 잇고, も는 그 명사가 다른 것에 더해진다는 것을 나타냅니다. も 앞에 は나 を를 남겨 두는 것은 흔한 실수입니다."
+    ],
+    "examples": [
+     {
+      "id": "n5-mo-1",
+      "text": "リンさんも中国人です。",
+      "reading": "リンさんもちゅうごくじんです。",
+      "translation": "린 씨도 중국인이에요.",
+      "focus": "も",
+      "distractors": [
+       "を",
+       "に",
+       "で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mo-2",
+      "text": "山口さんも行きます。",
+      "reading": "やまぐちさんもいきます。",
+      "translation": "야마구치 씨도 가요.",
+      "focus": "も",
+      "distractors": [
+       "を",
+       "で",
+       "の"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mo-3",
+      "text": "姉は英語も話します。",
+      "reading": "あねはえいごもはなします。",
+      "translation": "언니는 영어도 해요.",
+      "focus": "も",
+      "distractors": [
+       "の",
+       "が",
+       "へ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mo-4",
+      "text": "肉も魚も食べます。",
+      "reading": "にくもさかなもたべます。",
+      "translation": "고기도 생선도 먹어요.",
+      "focus": "肉も",
+      "distractors": [
+       "肉を",
+       "肉に",
+       "肉の"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-mo-5",
+      "text": "大阪にも行きました。",
+      "reading": "おおさかにもいきました。",
+      "translation": "오사카에도 갔어요.",
+      "focus": "にも",
+      "distractors": [
+       "もに",
+       "をも",
+       "がも"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mo-6",
+      "text": "パンと卵を食べました。",
+      "reading": "パンとたまごをたべました。",
+      "translation": "빵하고 달걀을 먹었어요.",
+      "focus": "と",
+      "distractors": [
+       "も",
+       "を",
+       "が"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ],
+    "words": [
+     "も"
+    ]
+   }
+  },
+  {
+   "row": 6,
+   "label": "こ・そ・あ・ど: これ / この (things)",
+   "lesson": {
+    "id": "n5-kore-kono",
+    "level": "n5",
+    "title": "これ와 この: 이것, 그것, 어느 것",
+    "summary": "これ, それ, あれ, どれ는 혼자서 사물을 가리키고, この, その, あの, どの는 반드시 명사 앞에 와야 합니다.",
+    "pattern": [
+     "これ / それ / あれ / どれ + は / が ...",
+     "この / その / あの / どの + N"
+    ],
+    "body": [
+     "こ로 시작하는 말은 말하는 사람 가까이, そ로 시작하는 말은 듣는 사람 가까이, あ로 시작하는 말은 두 사람 모두에게서 먼 곳을 가리키며, ど로 시작하는 말은 ‘어느’를 묻습니다. 한국어의 ‘이, 그, 저, 어느’와 거의 그대로 대응합니다. これ, それ, あれ, どれ는 대명사입니다: これはペンです. この, その, あの, どの는 혼자 쓰이지 않고 반드시 뒤에 명사가 옵니다: その人, この料理. 한국어 ‘이것’과 ‘이’의 관계와 같습니다.",
+     "どれ와 どの는 셋 이상 가운데 어느 것인지를 묻습니다. 다른 의문사와 마찬가지로 どれ에는 は가 붙지 않으므로 どれは가 아니라 どれが라고 합니다.",
+     "대조 예문에는 같은 계열의 장소를 나타내는 말(여기, 거기, 저기) 가운데 하나인 あそこ가 쓰였습니다. この 뒤의 명사를 빠뜨리거나(このはペンです) これ 뒤에 명사를 붙이는(これ本) 것은 흔한 실수입니다."
+    ],
+    "examples": [
+     {
+      "id": "n5-kore-kono-1",
+      "text": "これはペンです。",
+      "reading": "これはペンです。",
+      "translation": "이것은 펜이에요.",
+      "focus": "これ",
+      "distractors": [
+       "この",
+       "どの",
+       "あの"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kore-kono-2",
+      "text": "その人は私の兄です。",
+      "reading": "そのひとはわたしのあにです。",
+      "translation": "그 사람은 제 형이에요.",
+      "focus": "その",
+      "distractors": [
+       "それ",
+       "そこ",
+       "どれ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kore-kono-3",
+      "text": "あれは何ですか。",
+      "reading": "あれはなんですか。",
+      "translation": "저건 뭐예요?",
+      "focus": "あれ",
+      "distractors": [
+       "あの",
+       "どの",
+       "どれ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kore-kono-4",
+      "text": "どの人が山口さんですか。",
+      "reading": "どのひとがやまぐちさんですか。",
+      "translation": "어느 사람이 야마구치 씨예요?",
+      "focus": "どの",
+      "distractors": [
+       "どれ",
+       "どこ",
+       "あれ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kore-kono-5",
+      "text": "この料理はおいしいです。",
+      "reading": "このりょうりはおいしいです。",
+      "translation": "이 요리는 맛있어요.",
+      "focus": "この",
+      "distractors": [
+       "これ",
+       "ここ",
+       "どれ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kore-kono-6",
+      "text": "あそこに銀行があります。",
+      "reading": "あそこにぎんこうがあります。",
+      "translation": "저기에 은행이 있어요.",
+      "focus": "あそこ",
+      "distractors": [
+       "あの",
+       "あれ",
+       "どの"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "これ",
+     "この"
+    ]
+   }
+  },
+  {
+   "row": 6,
+   "label": "こ・そ・あ・ど: ここ / こちら (places and directions)",
+   "lesson": {
+    "id": "n5-koko-kochira",
+    "level": "n5",
+    "title": "ここ와 こちら: 여기, 거기, 어디",
+    "summary": "ここ, そこ, あそこ, どこ는 장소를 나타내고, こちら, そちら, あちら, どちら는 그 정중한 형태로 사람을 정중하게 가리킬 때도 씁니다.",
+    "pattern": [
+     "ここ / そこ / あそこ / どこ",
+     "こちら / そちら / あちら / どちら"
+    ],
+    "body": [
+     "ここ는 여기(내 가까이), そこ는 거기(상대방 가까이), あそこ는 저기(두 사람 모두에게서 먼 곳), どこ는 어디입니다. 이 말들은 명사처럼 쓰입니다: ここは私の部屋です, 駅はあそこです.",
+     "こちら, そちら, あちら, どちら는 점원이 손님에게 말할 때나 조심스럽게 말할 때 쓰는 정중한 형태입니다: エレベーターはあちらです. 한국어의 ‘이쪽, 그쪽, 저쪽, 어느 쪽’에 해당합니다. こちら는 사람을 정중하게 소개할 때도 씁니다: こちらは山口さんです. 한국어에서 ‘이쪽은 야마구치 씨입니다’라고 소개하는 것과 같습니다. 사람에게 ここ를 써서는 안 됩니다.",
+     "대조 예문에는 장소가 아니라 사물을 가리키는 これ가 쓰였습니다. 그 자리에 있는 사람을 소개할 때 こちら 대신 これ를 쓰거나(これは山口さんです), どの나 どちらの가 필요한 자리에서 どちら 바로 뒤에 명사를 붙이는(どちら国) 것은 흔한 실수입니다."
+    ],
+    "examples": [
+     {
+      "id": "n5-koko-kochira-1",
+      "text": "ここは私の部屋です。",
+      "reading": "ここはわたしのへやです。",
+      "translation": "여기는 제 방이에요.",
+      "focus": "ここ",
+      "distractors": [
+       "この",
+       "どの",
+       "どこ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-koko-kochira-2",
+      "text": "駅はあそこです。",
+      "reading": "えきはあそこです。",
+      "translation": "역은 저기예요.",
+      "focus": "あそこ",
+      "distractors": [
+       "あの",
+       "どの",
+       "この"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-koko-kochira-3",
+      "text": "そこは中島さんの席です。",
+      "reading": "そこはなかじまさんのせきです。",
+      "translation": "거기는 나카지마 씨 자리예요.",
+      "focus": "そこ",
+      "distractors": [
+       "その",
+       "どの",
+       "どこ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-koko-kochira-4",
+      "text": "こちらは山口さんです。",
+      "reading": "こちらはやまぐちさんです。",
+      "translation": "이쪽은 야마구치 씨입니다.",
+      "focus": "こちら",
+      "distractors": [
+       "この",
+       "どこ",
+       "どちら"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-koko-kochira-5",
+      "text": "お国はどちらですか。",
+      "reading": "おくにはどちらですか。",
+      "translation": "어느 나라 분이세요?",
+      "focus": "どちら",
+      "distractors": [
+       "いつ",
+       "どの",
+       "誰"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-koko-kochira-6",
+      "text": "エレベーターはあちらです。",
+      "reading": "エレベーターはあちらです。",
+      "translation": "엘리베이터는 저쪽입니다.",
+      "focus": "あちら",
+      "distractors": [
+       "あの",
+       "どの",
+       "あちらの"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-koko-kochira-7",
+      "text": "これは駅の地図です。",
+      "reading": "これはえきのちずです。",
+      "translation": "이것은 역 지도예요.",
+      "focus": "これ",
+      "distractors": [
+       "この",
+       "どこ",
+       "あの"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "ここ",
+     "こちら"
+    ]
+   }
+  },
+  {
+   "row": 7,
+   "label": "あります / います (existence)",
+   "lesson": {
+    "id": "n5-arimasu-imasu",
+    "level": "n5",
+    "title": "あります와 います: 있습니다, 가지고 있습니다",
+    "summary": "あります는 사물이나 식물이 있다는 것, 또는 그것을 가지고 있다는 것을 나타내고, います는 사람과 동물에 씁니다.",
+    "pattern": [
+     "N が あります (사물)",
+     "N が います (사람, 동물)",
+     "N が ありません / いません"
+    ],
+    "body": [
+     "한국어는 ‘있다’ 하나로 모두 나타내지만, 일본어에는 존재를 나타내는 동사가 두 개 있습니다. あります는 물건, 식물, 행사에 씁니다: 牛乳があります. います는 사람과 동물, 즉 스스로 움직이는 것에 씁니다: 犬がいます. 존재하는 것에는 が를 붙이며, 한국어 ‘이/가’와 같습니다. 두 동사 모두 ‘가지고 있다’는 뜻도 나타냅니다: 時間がありますか, ‘시간 있어요?’; 弟が一人います, ‘남동생이 한 명 있어요’. 한국어 ‘시간이 있다’, ‘동생이 있다’와 같은 구조입니다.",
+     "부정형은 ありません과 いません이며, 한국어 ‘없다’에 해당합니다. 의문문은 か를 붙입니다: ありますか, いますか. 참고로 一人(한 명), 三人(세 명)의 人처럼 수 뒤에 붙여 세는 말을 조수사(助数詞)라고 하며, 한국어의 ‘명, 개, 권’ 같은 단위 명사에 해당합니다.",
+     "대조 예문에는 무엇이 거기 있다는 것이 아니라 그것이 무엇인지를 말하는 です가 쓰였습니다(あれは私の猫です). 사람이나 반려동물에 あります를 쓰는 것(犬があります)은 흔한 실수입니다."
+    ],
+    "examples": [
+     {
+      "id": "n5-arimasu-imasu-1",
+      "text": "公園に犬がいます。",
+      "reading": "こうえんにいぬがいます。",
+      "translation": "공원에 개가 있어요.",
+      "focus": "います",
+      "distractors": [
+       "あります",
+       "です",
+       "ます"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-arimasu-imasu-2",
+      "text": "冷蔵庫に牛乳があります。",
+      "reading": "れいぞうこにぎゅうにゅうがあります。",
+      "translation": "냉장고에 우유가 있어요.",
+      "focus": "あります",
+      "distractors": [
+       "います",
+       "です",
+       "ます"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-arimasu-imasu-3",
+      "text": "教室に学生が三人います。",
+      "reading": "きょうしつにがくせいがさんにんいます。",
+      "translation": "교실에 학생이 세 명 있어요.",
+      "focus": "います",
+      "distractors": [
+       "あります",
+       "ます",
+       "いるます"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-arimasu-imasu-4",
+      "text": "明日、時間がありますか。",
+      "reading": "あした、じかんがありますか。",
+      "translation": "내일 시간 있어요?",
+      "focus": "あります",
+      "distractors": [
+       "います",
+       "です",
+       "あるます"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-arimasu-imasu-5",
+      "text": "今日はお金がありません。",
+      "reading": "きょうはおかねがありません。",
+      "translation": "오늘은 돈이 없어요.",
+      "focus": "ありません",
+      "distractors": [
+       "いません",
+       "じゃありません",
+       "ません"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-arimasu-imasu-6",
+      "text": "あれは私の猫です。",
+      "reading": "あれはわたしのねこです。",
+      "translation": "저건 제 고양이예요.",
+      "focus": "です",
+      "distractors": [
+       "います",
+       "あります",
+       "ます"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 8,
+   "label": "Place に + あります / います; Nの上 / 中 / 前 / 横",
+   "lesson": {
+    "id": "n5-ni-arimasu-position",
+    "level": "n5",
+    "title": "장소 に あります: 물건이 있는 곳",
+    "summary": "장소 に N が あります / います는 무엇이 어디에 있는지를 나타냅니다. 上, 中, 前, 横 같은 위치 명사는 の를 사이에 두고 명사 뒤에 옵니다.",
+    "pattern": [
+     "장소 に N が あります / います",
+     "N の 上 / 中 / 前 / 横 / 下 に ...",
+     "N は 장소 に あります / います"
+    ],
+    "body": [
+     "무엇이 존재하는 장소에는 に를 붙입니다: 公園に犬がいます. 한국어 ‘에’와 같습니다. 더 정확하게 말하려면 명사 뒤에 の를 넣고 위치 명사를 붙입니다: 机の上(책상 위), かばんの中(가방 안), 駅の前(역 앞), 山口さんの横(야마구치 씨 옆), いすの下(의자 밑). 그리고 그 전체에 に를 붙입니다. 어순은 한국어 ‘책상 위에’와 같지만, 일본어에서는 명사와 위치 명사 사이에 の가 들어갑니다.",
+     "두 가지 어순이 흔히 쓰입니다. 장소 に N が あります는 새로운 것을 소개합니다. N は 장소 に あります는 이미 알고 있는 것이 어디에 있는지에 답합니다: 猫はいすの下にいます. 한국어의 ‘의자 밑에 고양이가 있어요’와 ‘고양이는 의자 밑에 있어요’의 차이와 비슷합니다.",
+     "대조 예문에는 동작이 일어나는 장소를 나타내는 で가 쓰였습니다(駅の前で待ちます). 존재에는 に, 동작에는 で를 씁니다. 한국어의 ‘에’와 ‘에서’의 구별과 같습니다. 机の上であります는 흔한 실수입니다."
+    ],
+    "examples": [
+     {
+      "id": "n5-ni-arimasu-position-1",
+      "text": "机の上にかぎがあります。",
+      "reading": "つくえのうえにかぎがあります。",
+      "translation": "책상 위에 열쇠가 있어요.",
+      "focus": "上に",
+      "distractors": [
+       "上で",
+       "上を",
+       "上が"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ni-arimasu-position-2",
+      "text": "かばんの中に財布があります。",
+      "reading": "かばんのなかにさいふがあります。",
+      "translation": "가방 안에 지갑이 있어요.",
+      "focus": "中に",
+      "distractors": [
+       "中で",
+       "中へ",
+       "中を"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ni-arimasu-position-3",
+      "text": "駅の前に大きい本屋があります。",
+      "reading": "えきのまえにおおきいほんやがあります。",
+      "translation": "역 앞에 큰 서점이 있어요.",
+      "focus": "駅の",
+      "distractors": [
+       "駅が",
+       "駅を",
+       "駅で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ni-arimasu-position-4",
+      "text": "山口さんは中島さんの横にいます。",
+      "reading": "やまぐちさんはなかじまさんのよこにいます。",
+      "translation": "야마구치 씨는 나카지마 씨 옆에 있어요.",
+      "focus": "横に",
+      "distractors": [
+       "横で",
+       "横を",
+       "横が"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ni-arimasu-position-5",
+      "text": "猫はいすの下にいます。",
+      "reading": "ねこはいすのしたにいます。",
+      "translation": "고양이는 의자 밑에 있어요.",
+      "focus": "にいます",
+      "distractors": [
+       "にあります",
+       "でいます",
+       "をいます"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ni-arimasu-position-6",
+      "text": "駅の前で友だちを待ちます。",
+      "reading": "えきのまえでともだちをまちます。",
+      "translation": "역 앞에서 친구를 기다릴게요.",
+      "focus": "で",
+      "distractors": [
+       "を",
+       "が",
+       "へ"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "に"
+    ]
+   }
+  },
+  {
+   "row": 9,
+   "label": "Verb ます form: ます, ません",
+   "lesson": {
+    "id": "n5-masu",
+    "level": "n5",
+    "title": "ます와 ません: 동사의 정중형",
+    "summary": "정중한 동사는 ます(~합니다, ~할 것입니다)와 ません(~하지 않습니다, ~하지 않을 것입니다)으로 끝나며, 같은 형태로 습관과 미래를 모두 나타냅니다.",
+    "pattern": [
+     "V-ます 어간 + ます",
+     "V-ます 어간 + ません"
+    ],
+    "body": [
+     "정중한 동사는 ます 어간으로 만듭니다. 5단 동사(1그룹 동사)는 마지막 u단 소리를 i단으로 바꿉니다: 飲む는 飲みます가 되고, 働く는 働きます가 됩니다. 1단 동사(2그룹 동사)는 る를 뺍니다: 見る는 見ます가 되고, 食べる는 食べます가 됩니다. 불규칙 동사는 する(します)와 来る(来ます) 두 개입니다.",
+     "ます는 습관(毎朝コーヒーを飲みます)과 미래(明日友だちが来ます)를 모두 나타냅니다. 한국어 ‘와요’가 ‘내일 친구가 와요’처럼 미래도 나타낼 수 있는 것과 비슷합니다. 부정형은 ます를 ません으로 바꿉니다. 잘 모르는 사람과 이야기할 때 쓰는 기본적인 말투입니다. 참고로 勉強します의 勉強는 한국어 한자어 ‘면강’과 달리 ‘공부’라는 뜻입니다.",
+     "대조 예문에는 형용사 뒤의 です가 쓰였습니다(おもしろいです). 형용사와 명사는 です로, 동사는 ます로 끝납니다. 見るます나 来るます처럼 사전형에 ます를 붙이는 것은 흔한 실수입니다."
+    ],
+    "examples": [
+     {
+      "id": "n5-masu-1",
+      "text": "毎朝コーヒーを飲みます。",
+      "reading": "まいあさコーヒーをのみます。",
+      "translation": "매일 아침 커피를 마셔요.",
+      "focus": "ます",
+      "distractors": [
+       "です",
+       "だ",
+       "る"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-masu-2",
+      "text": "私は肉を食べません。",
+      "reading": "わたしはにくをたべません。",
+      "translation": "저는 고기를 안 먹어요.",
+      "focus": "ません",
+      "distractors": [
+       "くないです",
+       "じゃありません",
+       "ではない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-masu-3",
+      "text": "日曜日は働きません。",
+      "reading": "にちようびははたらきません。",
+      "translation": "일요일에는 일하지 않아요.",
+      "focus": "働きません",
+      "distractors": [
+       "働くません",
+       "働いません",
+       "働きないです"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-masu-4",
+      "text": "毎晩テレビを見ます。",
+      "reading": "まいばんテレビをみます。",
+      "translation": "매일 밤 텔레비전을 봐요.",
+      "focus": "見ます",
+      "distractors": [
+       "見ります",
+       "見るます",
+       "見きます"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-masu-5",
+      "text": "明日友だちが来ます。",
+      "reading": "あしたともだちがきます。",
+      "translation": "내일 친구가 와요.",
+      "focus": "来ます",
+      "distractors": [
+       "来ります",
+       "来るます",
+       "来ました"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-masu-6",
+      "text": "夜、日本語を勉強します。",
+      "reading": "よる、にほんごをべんきょうします。",
+      "translation": "밤에 일본어를 공부해요.",
+      "focus": "します",
+      "distractors": [
+       "すます",
+       "しるます",
+       "さます"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-masu-7",
+      "text": "日本語はおもしろいです。",
+      "reading": "にほんごはおもしろいです。",
+      "translation": "일본어는 재미있어요.",
+      "focus": "です",
+      "distractors": [
+       "ます",
+       "ません",
+       "だです"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "ます",
+     "ません"
+    ]
+   }
+  },
+  {
+   "row": 10,
+   "label": "Past polite: ました, ませんでした",
+   "lesson": {
+    "id": "n5-mashita",
+    "level": "n5",
+    "title": "ました와 ませんでした: ~했습니다, ~하지 않았습니다",
+    "summary": "정중한 과거는 ます를 ました로, 정중한 과거 부정은 ません을 ませんでした로 바꿉니다.",
+    "pattern": [
+     "V-ます 어간 + ました",
+     "V-ます 어간 + ませんでした",
+     "V-ます 어간 + ましたか"
+    ],
+    "body": [
+     "정중한 동사의 과거형은 어미만 바뀝니다: 見ます는 見ました(봤습니다), 行きます는 行きました(갔습니다), します는 しました(했습니다)가 됩니다. 부정형 ません은 ませんでした가 됩니다: 食べませんでした, ‘먹지 않았습니다’. 의문문은 か를 붙입니다: しましたか.",
+     "昨日, 先週, 去年, 今朝 같은 과거의 때를 나타내는 말이 동작이 일어난 때를 말할 때는 ます가 아니라 이 형태와 함께 씁니다. 何も(아무것도)는 부정 동사와 함께 씁니다: 何も食べませんでした. 한국어 ‘아무것도 안 먹었어요’와 같습니다. 참고로 会う는 한국어 ‘친구를 만나다’와 달리 を가 아니라 に를 씁니다: 友だちに会いました.",
+     "대조 예문에는 명사와 な형용사 뒤에 붙는 です의 과거형 でした가 쓰였습니다(学生でした). 동사에는 ました를 붙입니다. 行きでした나 食べないでした라고 하는 것은 흔한 실수입니다."
+    ],
+    "examples": [
+     {
+      "id": "n5-mashita-1",
+      "text": "昨日、友だちに会いました。",
+      "reading": "きのう、ともだちにあいました。",
+      "translation": "어제 친구를 만났어요.",
+      "focus": "ました",
+      "distractors": [
+       "ます",
+       "でした",
+       "ません"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mashita-2",
+      "text": "今朝は何も食べませんでした。",
+      "reading": "けさはなにもたべませんでした。",
+      "translation": "오늘 아침에는 아무것도 안 먹었어요.",
+      "focus": "ませんでした",
+      "distractors": [
+       "ました",
+       "ませんだった",
+       "ないでした"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mashita-3",
+      "text": "先週、京都へ行きました。",
+      "reading": "せんしゅう、きょうとへいきました。",
+      "translation": "지난주에 교토에 갔어요.",
+      "focus": "行きました",
+      "distractors": [
+       "行くました",
+       "行いました",
+       "行きでした"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mashita-4",
+      "text": "去年、日本に来ました。",
+      "reading": "きょねん、にほんにきました。",
+      "translation": "작년에 일본에 왔어요.",
+      "focus": "来ました",
+      "distractors": [
+       "来ます",
+       "来るました",
+       "来りました"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mashita-5",
+      "text": "宿題をしましたか。",
+      "reading": "しゅくだいをしましたか。",
+      "translation": "숙제했어요?",
+      "focus": "しました",
+      "distractors": [
+       "すました",
+       "しるました",
+       "しでした"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-mashita-6",
+      "text": "先月まで学生でした。",
+      "reading": "せんげつまでがくせいでした。",
+      "translation": "지난달까지 학생이었어요.",
+      "focus": "でした",
+      "distractors": [
+       "ました",
+       "ます",
+       "だでした"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "ませんでした"
+    ]
+   }
+  },
+  {
+   "row": 11,
+   "label": "を (the direct object)",
+   "lesson": {
+    "id": "n5-wo",
+    "level": "n5",
+    "title": "を: 목적어 표시",
+    "summary": "を는 동사가 작용하는 대상인 직접 목적어를 나타냅니다: 水を飲みます, ‘물을 마십니다’.",
+    "pattern": [
+     "N を V",
+     "N を V-ます / V-ました"
+    ],
+    "body": [
+     "を(‘오’로 읽습니다)는 동작을 받는 명사 바로 뒤에 오며, 한국어 ‘을/를’에 해당합니다: 新聞を読みます, ‘신문을 읽습니다’; 写真を撮りました, ‘사진을 찍었습니다’. 동사는 목적어 뒤, 문장 끝에 옵니다. 이 어순은 한국어와 같습니다.",
+     "を는 お와 소리가 같지만 お가 아니라 전용 가나로 씁니다. 때를 나타내는 말이나 장소는 목적어 앞에 올 수 있지만, を는 항상 자기 명사에 붙어 있습니다. 참고로 예문의 手紙는 한국어로 ‘편지’라는 뜻입니다.",
+     "대조 예문에서는 ほしい와 함께 が를 썼습니다(時計がほしいです). ほしい, 好き, 分かる처럼 바람, 좋아함, 능력을 나타내는 말은 を가 아니라 が를 씁니다. 한국어에서 ‘시계가 갖고 싶다’라고 하는 것과 비슷합니다. 水が飲みます처럼 일반 동사의 목적어에 が를 붙이는 것은 흔한 실수입니다."
+    ],
+    "examples": [
+     {
+      "id": "n5-wo-1",
+      "text": "水を飲みます。",
+      "reading": "みずをのみます。",
+      "translation": "물을 마셔요.",
+      "focus": "を",
+      "distractors": [
+       "が",
+       "へ",
+       "の"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-wo-2",
+      "text": "私は毎日新聞を読みます。",
+      "reading": "わたしはまいにちしんぶんをよみます。",
+      "translation": "저는 매일 신문을 읽어요.",
+      "focus": "を",
+      "distractors": [
+       "に",
+       "へ",
+       "が"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-wo-3",
+      "text": "手紙を送りました。",
+      "reading": "てがみをおくりました。",
+      "translation": "편지를 보냈어요.",
+      "focus": "を",
+      "distractors": [
+       "が",
+       "へ",
+       "の"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-wo-4",
+      "text": "写真を撮りました。",
+      "reading": "しゃしんをとりました。",
+      "translation": "사진을 찍었어요.",
+      "focus": "を",
+      "distractors": [
+       "が",
+       "へ",
+       "か"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-wo-5",
+      "text": "電車の中で音楽を聞きます。",
+      "reading": "でんしゃのなかでおんがくをききます。",
+      "translation": "전철 안에서 음악을 들어요.",
+      "focus": "音楽を",
+      "distractors": [
+       "音楽が",
+       "音楽へ",
+       "音楽に"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-wo-6",
+      "text": "新しい時計がほしいです。",
+      "reading": "あたらしいとけいがほしいです。",
+      "translation": "새 시계가 갖고 싶어요.",
+      "focus": "が",
+      "distractors": [
+       "で",
+       "へ",
+       "に"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "を"
+    ]
+   }
+  },
+  {
+   "row": 12,
+   "label": "に for time and destination; へ for direction",
+   "lesson": {
+    "id": "n5-ni-he",
+    "level": "n5",
+    "title": "に와 へ: 시간, 목적지",
+    "summary": "に는 시점(七時に)과 목적지(東京に行きます)를 나타내고, へ는 이동의 방향을 나타내며 ‘가다, 오다, 돌아가다’ 같은 동사와 함께 に처럼 쓸 수도 있습니다.",
+    "pattern": [
+     "시간 に V",
+     "장소 に / へ 行きます / 来ます / 帰ります"
+    ],
+    "body": [
+     "시각, 날짜, 월 뒤의 に는 ‘언제’를 나타냅니다: 七時に起きます, 三月に来ました. 한국어 ‘일곱 시에’, ‘3월에’의 ‘에’와 같습니다. 今日, 明日, 毎日, 来週 같은 상대적인 때를 나타내는 말에는 に를 붙이지 않습니다: 来週、東京に行きます. 한국어에서 ‘내일에’라고 하지 않는 것과 비슷합니다.",
+     "이동 동사와 함께 쓰면 に는 도착점을, へ(‘에’로 읽습니다)는 방향을 나타냅니다. へ는 한국어 ‘(으)로’에 가까운 느낌입니다. 行きます, 来ます, 帰ります, 入ります와 함께 쓸 때는 둘 다 맞습니다: 国へ帰ります와 国に帰ります는 같은 뜻입니다.",
+     "대조 예문에는 동작이 일어나는 장소를 나타내는 で가 쓰였습니다(図書館で本を読みます). 한국어의 ‘에’와 ‘에서’를 구별하듯이 に와 で를 구별해야 합니다. 동작이 일어나는 장소에 に를 쓰거나(図書館に本を読みます) 明日 뒤에 に를 붙이는 것은 흔한 실수입니다."
+    ],
+    "examples": [
+     {
+      "id": "n5-ni-he-1",
+      "text": "十時に寝ます。",
+      "reading": "じゅうじにねます。",
+      "translation": "열 시에 자요.",
+      "focus": "に",
+      "distractors": [
+       "で",
+       "を",
+       "へ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ni-he-2",
+      "text": "来週、東京に行きます。",
+      "reading": "らいしゅう、とうきょうにいきます。",
+      "translation": "다음 주에 도쿄에 가요.",
+      "focus": "に",
+      "distractors": [
+       "を",
+       "で",
+       "が"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ni-he-3",
+      "text": "三月に日本へ来ました。",
+      "reading": "さんがつににほんへきました。",
+      "translation": "3월에 일본에 왔어요.",
+      "focus": "へ",
+      "distractors": [
+       "を",
+       "で",
+       "が"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-ni-he-4",
+      "text": "夏休みに国へ帰ります。",
+      "reading": "なつやすみにくにへかえります。",
+      "translation": "여름 방학에 고국에 돌아가요.",
+      "focus": "夏休みに",
+      "distractors": [
+       "夏休みへ",
+       "夏休みを",
+       "夏休みが"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-ni-he-5",
+      "text": "山口さんは部屋へ入りました。",
+      "reading": "やまぐちさんはへやへはいりました。",
+      "translation": "야마구치 씨는 방에 들어갔어요.",
+      "focus": "へ",
+      "distractors": [
+       "の",
+       "で",
+       "が"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ni-he-6",
+      "text": "図書館で本を読みます。",
+      "reading": "としょかんでほんをよみます。",
+      "translation": "도서관에서 책을 읽어요.",
+      "focus": "で",
+      "distractors": [
+       "に",
+       "へ",
+       "が"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ],
+    "words": [
+     "に",
+     "へ"
+    ]
+   }
+  },
+  {
+   "row": 13,
+   "label": "で (place of an action, means and tool)",
+   "lesson": {
+    "id": "n5-de",
+    "level": "n5",
+    "title": "で: 어디에서, 무엇으로",
+    "summary": "で는 동작이 일어나는 장소(レストランで食べます)와 사용하는 수단이나 도구(バスで, はしで, 英語で)를 나타냅니다.",
+    "pattern": [
+     "장소 で V",
+     "수단 / 도구 で V"
+    ],
+    "body": [
+     "장소 뒤의 で는 어떤 일을 하는 곳을 나타내며, 한국어 ‘에서’에 해당합니다: レストランで昼ご飯を食べました, コンビニでパンを買いました. 탈것, 도구, 언어 뒤의 で는 방법을 나타내며, 한국어 ‘(으)로’에 해당합니다: バスで行きます(버스로), はしで食べます(젓가락으로), 英語で書きました(영어로).",
+     "동작이 일어나는 장소와 존재하는 장소는 다릅니다. 동작에는 で를 쓰고, あります와 います에는 に를 씁니다.",
+     "대조 예문에서는 あります와 함께 に를 썼습니다(駅の近くにあります). 駅の近くであります는 흔한 실수이며, バスを行きます처럼 탈것에 を를 쓰는 것도 흔한 실수입니다."
+    ],
+    "examples": [
+     {
+      "id": "n5-de-1",
+      "text": "子どもたちは公園で遊びます。",
+      "reading": "こどもたちはこうえんであそびます。",
+      "translation": "아이들은 공원에서 놀아요.",
+      "focus": "で",
+      "distractors": [
+       "に",
+       "を",
+       "へ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-de-2",
+      "text": "バスで学校へ行きます。",
+      "reading": "バスでがっこうへいきます。",
+      "translation": "버스로 학교에 가요.",
+      "focus": "で",
+      "distractors": [
+       "を",
+       "に",
+       "へ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-de-3",
+      "text": "はしでご飯を食べます。",
+      "reading": "はしでごはんをたべます。",
+      "translation": "젓가락으로 밥을 먹어요.",
+      "focus": "で",
+      "distractors": [
+       "を",
+       "に",
+       "が"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-de-4",
+      "text": "メールは英語で書きました。",
+      "reading": "メールはえいごでかきました。",
+      "translation": "메일은 영어로 썼어요.",
+      "focus": "で",
+      "distractors": [
+       "に",
+       "が",
+       "へ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-de-5",
+      "text": "コンビニでパンを買いました。",
+      "reading": "コンビニでパンをかいました。",
+      "translation": "편의점에서 빵을 샀어요.",
+      "focus": "コンビニで",
+      "distractors": [
+       "コンビニに",
+       "コンビニを",
+       "コンビニへ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-de-6",
+      "text": "銀行は駅の近くにあります。",
+      "reading": "ぎんこうはえきのちかくにあります。",
+      "translation": "은행은 역 근처에 있어요.",
+      "focus": "に",
+      "distractors": [
+       "で",
+       "を",
+       "へ"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "で"
+    ]
+   }
+  },
+  {
+   "row": 14,
+   "label": "と (and; with a partner)",
+   "lesson": {
+    "id": "n5-to",
+    "level": "n5",
+    "title": "と: ~와/과, ~하고",
+    "summary": "と는 명사를 빠짐없이 나열하고(りんごとみかん), 함께 무언가를 하는 사람을 나타냅니다(妹と行きました).",
+    "pattern": [
+     "N1 と N2",
+     "사람 と V"
+    ],
+    "body": [
+     "명사와 명사 사이의 と는 ‘~와/과’라는 뜻으로, 해당하는 것을 모두 나열합니다: りんごとみかんを買いました는 사과와 귤을 샀고 그 밖의 것은 사지 않았다는 뜻입니다. と는 명사만 잇고, 동사, 형용사, 문장은 잇지 않습니다.",
+     "사람 뒤의 と는 ‘~와 함께’라는 뜻입니다: 妹と公園へ行きました, 山口さんと話しました. 한국어 ‘동생하고 갔어요’의 ‘하고’와 같습니다. ‘혼자서’는 一人で라고 합니다.",
+     "대조 예문에는 예를 들어 나열하면서 다른 것도 있음을 암시하는 や가 쓰였습니다(本や雑誌, 책이나 잡지 등). と는 전부를 나열하고, や는 그중 일부를 예로 듭니다. 한국어 ‘그리고’나 ‘-고’처럼 と로 두 문장을 잇는 것은 흔한 실수입니다."
+    ],
+    "examples": [
+     {
+      "id": "n5-to-1",
+      "text": "りんごとみかんを買いました。",
+      "reading": "りんごとみかんをかいました。",
+      "translation": "사과와 귤을 샀어요.",
+      "focus": "と",
+      "distractors": [
+       "も",
+       "を",
+       "が"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-to-2",
+      "text": "日曜日は妹と出かけました。",
+      "reading": "にちようびはいもうととでかけました。",
+      "translation": "일요일에는 여동생하고 외출했어요.",
+      "focus": "と",
+      "distractors": [
+       "を",
+       "で",
+       "へ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-to-3",
+      "text": "山口さんと話しました。",
+      "reading": "やまぐちさんとはなしました。",
+      "translation": "야마구치 씨와 이야기했어요.",
+      "focus": "と",
+      "distractors": [
+       "を",
+       "で",
+       "の"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-to-4",
+      "text": "父と母は元気です。",
+      "reading": "ちちとはははげんきです。",
+      "translation": "아버지와 어머니는 건강하세요.",
+      "focus": "と",
+      "distractors": [
+       "を",
+       "で",
+       "に"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-to-5",
+      "text": "兄とテニスをしました。",
+      "reading": "あにとテニスをしました。",
+      "translation": "형하고 테니스를 쳤어요.",
+      "focus": "兄と",
+      "distractors": [
+       "兄を",
+       "兄で",
+       "兄へ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-to-6",
+      "text": "週末は本や雑誌を読みます。",
+      "reading": "しゅうまつはほんやざっしをよみます。",
+      "translation": "주말에는 책이나 잡지 같은 것을 읽어요.",
+      "focus": "や",
+      "distractors": [
+       "を",
+       "で",
+       "が"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ],
+    "words": [
+     "と"
+    ]
+   }
+  },
+  {
+   "row": 15,
+   "label": "から and まで (from, until)",
+   "lesson": {
+    "id": "n5-kara-made",
+    "level": "n5",
+    "title": "から와 まで: ~부터, ~까지",
+    "summary": "から는 시간이나 공간의 출발점을, まで는 끝점을 나타냅니다: 九時から五時まで, 東京から大阪まで.",
+    "pattern": [
+     "N1 から N2 まで",
+     "시간 から です / 시간 まで です"
+    ],
+    "body": [
+     "から는 시작점 뒤에, まで는 끝점 뒤에 붙습니다. 시간(月曜日から金曜日まで, 월요일부터 금요일까지)과 장소(家から駅まで, 집에서 역까지)에 모두 쓰입니다. 한국어는 시간에는 주로 ‘부터’, 장소에는 ‘에서’를 쓰지만, 일본어에서는 둘 다 から입니다. 어느 한쪽만 쓸 수도 있습니다: 授業は九時からです, ‘수업은 아홉 시부터입니다’; 銀行は三時までです, ‘은행은 세 시까지입니다’.",
+     "두 조사 모두 です와 함께 문장을 끝낼 수도 있고, 동사 앞에 올 수도 있습니다: 家から駅まで歩きます.",
+     "대조 예문에는 하나의 시점을 나타내는 に가 쓰였습니다(八時に家を出ます). に는 일이 일어나는 때를 나타내고, から와 まで는 기간의 시작과 끝을 나타냅니다. ‘다섯 시까지 일합니다’라는 뜻으로 五時に働きます라고 하는 것처럼 기간의 끝에 に를 쓰는 것은 흔한 실수입니다."
+    ],
+    "examples": [
+     {
+      "id": "n5-kara-made-1",
+      "text": "授業は九時からです。",
+      "reading": "じゅぎょうはくじからです。",
+      "translation": "수업은 아홉 시부터예요.",
+      "focus": "から",
+      "distractors": [
+       "を",
+       "が",
+       "で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kara-made-2",
+      "text": "銀行は三時までです。",
+      "reading": "ぎんこうはさんじまでです。",
+      "translation": "은행은 세 시까지예요.",
+      "focus": "まで",
+      "distractors": [
+       "を",
+       "が",
+       "で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kara-made-3",
+      "text": "駅から会社まで二十分かかります。",
+      "reading": "えきからかいしゃまでにじゅっぷんかかります。",
+      "translation": "역에서 회사까지 20분 걸려요.",
+      "focus": "会社まで",
+      "distractors": [
+       "会社から",
+       "会社を",
+       "会社が"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kara-made-4",
+      "text": "月曜日から金曜日まで働きます。",
+      "reading": "げつようびからきんようびまではたらきます。",
+      "translation": "월요일부터 금요일까지 일해요.",
+      "focus": "から",
+      "distractors": [
+       "まで",
+       "を",
+       "が"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kara-made-5",
+      "text": "家から駅まで歩きます。",
+      "reading": "いえからえきまであるきます。",
+      "translation": "집에서 역까지 걸어가요.",
+      "focus": "まで",
+      "distractors": [
+       "から",
+       "が",
+       "で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-kara-made-6",
+      "text": "八時に家を出ます。",
+      "reading": "はちじにいえをでます。",
+      "translation": "여덟 시에 집을 나서요.",
+      "focus": "八時に",
+      "distractors": [
+       "八時を",
+       "八時が",
+       "八時へ"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ],
+    "words": [
+     "から",
+     "まで"
+    ]
+   }
+  },
+  {
+   "row": 16,
+   "label": "い-adjectives: present, くない, かった, くなかった",
+   "lesson": {
+    "id": "n5-i-adjectives",
+    "level": "n5",
+    "title": "い형용사: 高い, 高くない, 高かった",
+    "summary": "い형용사는 부정과 과거를 나타낼 때 자기 어미를 바꿉니다: 高い, 高くない, 高かった, 高くなかった. です는 정중함만 더합니다.",
+    "pattern": [
+     "A-い です",
+     "A-くない です / A-かった です",
+     "A-くなかった です"
+    ],
+    "body": [
+     "い형용사는 い로 끝나며 스스로 활용합니다. 한국어 형용사가 ‘춥다, 춥지 않다, 추웠다’처럼 스스로 활용하는 것과 같습니다. 끝의 い를 빼고 부정은 くない(寒くない), 과거는 かった(暑かった), 과거 부정은 くなかった(難しくなかった)를 붙입니다. 정중하게 말하려면 끝에 です를 붙입니다: 暑かったです.",
+     "いい(좋다)는 불규칙입니다. 활용형이 よい에서 나오므로 과거는 よかった, 부정은 よくない입니다.",
+     "대조 예문에는 な형용사 静か가 쓰였는데, 그 과거형은 静かでした입니다. な형용사는 명사처럼 じゃない와 でした를 씁니다. 暑いでした나 いいでした처럼 い형용사를 명사처럼 다루는 것은 흔한 실수입니다. 과거는 형용사 자체에 나타냅니다: 暑かったです."
+    ],
+    "examples": [
+     {
+      "id": "n5-i-adjectives-1",
+      "text": "このかばんは軽いです。",
+      "reading": "このかばんはかるいです。",
+      "translation": "이 가방은 가벼워요.",
+      "focus": "軽い",
+      "distractors": [
+       "軽な",
+       "軽だ",
+       "軽く"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-i-adjectives-2",
+      "text": "今日はあまり寒くないです。",
+      "reading": "きょうはあまりさむくないです。",
+      "translation": "오늘은 별로 안 추워요.",
+      "focus": "寒くない",
+      "distractors": [
+       "寒いない",
+       "寒じゃない",
+       "寒くありない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-i-adjectives-3",
+      "text": "昨日は暑かったです。",
+      "reading": "きのうはあつかったです。",
+      "translation": "어제는 더웠어요.",
+      "focus": "暑かった",
+      "distractors": [
+       "暑いだった",
+       "暑くでした",
+       "暑くです"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-i-adjectives-4",
+      "text": "テストは難しくなかったです。",
+      "reading": "テストはむずかしくなかったです。",
+      "translation": "시험은 어렵지 않았어요.",
+      "focus": "くなかった",
+      "distractors": [
+       "くないだった",
+       "いなかった",
+       "じゃなかった"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-i-adjectives-5",
+      "text": "天気がよかったです。",
+      "reading": "てんきがよかったです。",
+      "translation": "날씨가 좋았어요.",
+      "focus": "よかった",
+      "distractors": [
+       "いいだった",
+       "よいだ",
+       "よくた"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-i-adjectives-6",
+      "text": "町は静かでした。",
+      "reading": "まちはしずかでした。",
+      "translation": "동네는 조용했어요.",
+      "focus": "でした",
+      "distractors": [
+       "かった",
+       "くなかった",
+       "いでした"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 17,
+   "label": "な-adjectives: な before nouns, じゃない, でした",
+   "lesson": {
+    "id": "n5-na-adjectives",
+    "level": "n5",
+    "title": "な형용사: きれいな, きれいじゃない, きれいでした",
+    "summary": "な형용사는 명사 앞에서 な를 붙이고(きれいな町), 서술어로 쓰일 때는 명사처럼 じゃない와 でした를 씁니다.",
+    "pattern": [
+     "A な + N",
+     "A です / A じゃないです / A でした",
+     "A じゃなかったです"
+    ],
+    "body": [
+     "きれい, 静か, 親切, 大変, 有名, にぎやか 같은 な형용사는 자기 형태가 바뀌지 않습니다. 명사 앞에서는 な를 붙입니다: 親切な人, ‘친절한 사람’. 문장 끝에서는 명사처럼 쓰입니다: 大変です, 大変じゃないです, 親切でした, にぎやかじゃなかったです. 親切(친절), 有名(유명)처럼 한국어의 ‘-하다’ 형용사와 같은 한자어가 많아 익히기 쉽습니다. 한국어 ‘친절하다’의 ‘하다’ 자리에 일본어는 명사 앞에서 な, 문장 끝에서 です를 쓴다고 생각하면 됩니다.",
+     "きれい와 嫌い는 い로 끝나지만 な형용사이므로 きれいな町, きれいじゃない라고 하며, きれくない라고는 하지 않습니다.",
+     "대조 예문에는 い형용사 古い가 쓰였는데, い형용사는 な 없이 바로 명사 앞에 옵니다(古いカメラ). 有名の歌手나 静かい町는 흔한 실수입니다. な형용사는 명사 앞에서 な만 붙이고 다른 것은 붙이지 않습니다."
+    ],
+    "examples": [
+     {
+      "id": "n5-na-adjectives-1",
+      "text": "京都はきれいな町です。",
+      "reading": "きょうとはきれいなまちです。",
+      "translation": "교토는 아름다운 도시예요.",
+      "focus": "な",
+      "distractors": [
+       "の",
+       "い",
+       "だ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-na-adjectives-2",
+      "text": "この仕事は大変じゃないです。",
+      "reading": "このしごとはたいへんじゃないです。",
+      "translation": "이 일은 힘들지 않아요.",
+      "focus": "じゃない",
+      "distractors": [
+       "くない",
+       "なじゃない",
+       "だない"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-na-adjectives-3",
+      "text": "駅の人はとても親切でした。",
+      "reading": "えきのひとはとてもしんせつでした。",
+      "translation": "역 직원은 아주 친절했어요.",
+      "focus": "でした",
+      "distractors": [
+       "かった",
+       "だでした",
+       "なでした"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-na-adjectives-4",
+      "text": "山口さんは有名な歌手です。",
+      "reading": "やまぐちさんはゆうめいなかしゅです。",
+      "translation": "야마구치 씨는 유명한 가수예요.",
+      "focus": "有名な",
+      "distractors": [
+       "有名い",
+       "有名の",
+       "有名だ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-na-adjectives-5",
+      "text": "パーティーはにぎやかじゃなかったです。",
+      "reading": "パーティーはにぎやかじゃなかったです。",
+      "translation": "파티는 북적이지 않았어요.",
+      "focus": "じゃなかった",
+      "distractors": [
+       "くなかった",
+       "なじゃなかった",
+       "じゃないかった"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-na-adjectives-6",
+      "text": "古いカメラを使います。",
+      "reading": "ふるいカメラをつかいます。",
+      "translation": "오래된 카메라를 써요.",
+      "focus": "古い",
+      "distractors": [
+       "古な",
+       "古の",
+       "古いな"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 18,
+   "label": "Adjectives before nouns and as predicates",
+   "lesson": {
+    "id": "n5-adjective-positions",
+    "level": "n5",
+    "title": "형용사의 위치: 명사 앞 또는 문장 끝",
+    "summary": "형용사는 명사를 직접 꾸미거나(赤いりんご, 静かな公園) 문장 끝에서 서술어가 됩니다(冬は寒いです, 部屋はきれいです).",
+    "pattern": [
+     "A-い + N / A な + N",
+     "N は A-い です / N は A です"
+    ],
+    "body": [
+     "명사 앞에서 い형용사는 그대로 쓰고(赤いりんご, 新しい先生), な형용사는 な를 붙입니다(静かな公園). 형용사는 항상 꾸미는 명사 앞에 옵니다. 한국어에서는 ‘빨갛다’를 ‘빨간 사과’처럼 관형형으로 바꾸어야 하지만, 일본어 い형용사는 모양을 바꾸지 않고 그대로 명사 앞에 놓습니다.",
+     "문장 끝에서는 い형용사에 です를 붙이면 정중한 표현이 되며(寒いです), 그 사이에는 아무것도 넣지 않습니다. な형용사는 な를 빼고 바로 です를 붙입니다(きれいなです가 아니라 きれいです).",
+     "대조 예문에는 두 명사를 잇는 の가 쓰였습니다(英語の本). 명사가 다른 명사 앞에 올 때는 の가 필요하지만, 형용사에는 の가 붙지 않습니다. この部屋はきれいなです처럼 문장 끝에 な를 남기는 것은 흔한 실수입니다."
+    ],
+    "examples": [
+     {
+      "id": "n5-adjective-positions-1",
+      "text": "赤いりんごを食べました。",
+      "reading": "あかいりんごをたべました。",
+      "translation": "빨간 사과를 먹었어요.",
+      "focus": "赤い",
+      "distractors": [
+       "赤いな",
+       "赤な",
+       "赤いの"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-adjective-positions-2",
+      "text": "北海道の冬は寒いです。",
+      "reading": "ほっかいどうのふゆはさむいです。",
+      "translation": "홋카이도의 겨울은 추워요.",
+      "focus": "寒いです",
+      "distractors": [
+       "寒なです",
+       "寒いだです",
+       "寒くです"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-adjective-positions-3",
+      "text": "近くに静かな公園があります。",
+      "reading": "ちかくにしずかなこうえんがあります。",
+      "translation": "근처에 조용한 공원이 있어요.",
+      "focus": "静かな",
+      "distractors": [
+       "静かの",
+       "静かい",
+       "静かだ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-adjective-positions-4",
+      "text": "この部屋はきれいです。",
+      "reading": "このへやはきれいです。",
+      "translation": "이 방은 깨끗해요.",
+      "focus": "きれいです",
+      "distractors": [
+       "きれいなです",
+       "きれくです",
+       "きれいいです"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-adjective-positions-5",
+      "text": "新しい先生はとてもやさしいです。",
+      "reading": "あたらしいせんせいはとてもやさしいです。",
+      "translation": "새 선생님은 아주 상냥해요.",
+      "focus": "新しい",
+      "distractors": [
+       "新しいな",
+       "新しな",
+       "新しいの"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-adjective-positions-6",
+      "text": "あれは英語の本です。",
+      "reading": "あれはえいごのほんです。",
+      "translation": "저건 영어책이에요.",
+      "focus": "の",
+      "distractors": [
+       "な",
+       "い",
+       "だ"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 19,
+   "label": "が好き / 嫌い / 上手 / 下手 / 分かる",
+   "lesson": {
+    "id": "n5-ga-suki",
+    "level": "n5",
+    "title": "が好き와 が分かる: 좋아함, 능숙함, 이해",
+    "summary": "好き, 嫌い, 上手, 下手는 な형용사이고 分かる는 동사입니다. 좋아하거나 잘하거나 이해하는 대상에는 を가 아니라 が를 붙입니다.",
+    "pattern": [
+     "사람 は N が 好き / 嫌い です",
+     "사람 は N が 上手 / 下手 です",
+     "N が 分かります"
+    ],
+    "body": [
+     "한국어에서는 ‘고양이를 좋아해요’, ‘일본어를 알아요’처럼 ‘을/를’을 쓰지만, 일본어에서는 그 대상에 が를 붙입니다: 猫が好きです, ‘고양이를 좋아합니다’; 日本語が少し分かります, ‘일본어를 조금 압니다’. 한국어에서 ‘고양이가 좋아요’라고 할 때와 같은 구조라고 생각하면 쉽습니다. 좋아하거나 이해하는 사람은 は를 붙여 주제로 나타냅니다.",
+     "好き(좋아함), 嫌い(싫어함), 上手(잘함), 下手(서투름)는 な형용사이므로 です, じゃない, でした를 씁니다. 上手는 남을 칭찬하는 말이어서 자기 자신에게 쓰면 자랑처럼 들립니다. 그래서 자신에 대해서는 下手です라고 하거나 다른 말을 씁니다.",
+     "대조 예문에서는 일반 동사와 함께 を를 썼습니다(歌を歌います). 동작 동사에는 を를, 이런 좋아함이나 능력을 나타내는 말에는 が를 씁니다. 分かるます라고 하거나 日本語を分かります처럼 이런 말에 を를 쓰는 것은 흔한 실수입니다."
+    ],
+    "examples": [
+     {
+      "id": "n5-ga-suki-1",
+      "text": "私は猫が好きです。",
+      "reading": "わたしはねこがすきです。",
+      "translation": "저는 고양이를 좋아해요.",
+      "focus": "が",
+      "distractors": [
+       "で",
+       "に",
+       "へ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ga-suki-2",
+      "text": "弟は野菜が嫌いです。",
+      "reading": "おとうとはやさいがきらいです。",
+      "translation": "남동생은 채소를 싫어해요.",
+      "focus": "嫌い",
+      "distractors": [
+       "嫌く",
+       "嫌いな",
+       "嫌かった"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ga-suki-3",
+      "text": "中島さんは料理が上手です。",
+      "reading": "なかじまさんはりょうりがじょうずです。",
+      "translation": "나카지마 씨는 요리를 잘해요.",
+      "focus": "上手",
+      "distractors": [
+       "上手な",
+       "上手だ",
+       "上手の"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ga-suki-4",
+      "text": "私は歌が下手です。",
+      "reading": "わたしはうたがへたです。",
+      "translation": "저는 노래를 못해요.",
+      "focus": "歌が",
+      "distractors": [
+       "歌を",
+       "歌で",
+       "歌へ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-ga-suki-5",
+      "text": "日本語が少し分かります。",
+      "reading": "にほんごがすこしわかります。",
+      "translation": "일본어를 조금 알아요.",
+      "focus": "分かります",
+      "distractors": [
+       "分かるます",
+       "分かいます",
+       "分かりです"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     },
+     {
+      "id": "n5-ga-suki-6",
+      "text": "週末、カラオケで歌を歌います。",
+      "reading": "しゅうまつ、カラオケでうたをうたいます。",
+      "translation": "주말에 노래방에서 노래를 불러요.",
+      "focus": "を",
+      "distractors": [
+       "が",
+       "へ",
+       "に"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ],
+      "noOrder": true
+     }
+    ]
+   }
+  },
+  {
+   "row": 20,
+   "label": "は and が (topic and new information)",
+   "lesson": {
+    "id": "n5-wa-ga",
+    "level": "n5",
+    "title": "は와 が: 주제와 주어",
+    "summary": "は는 문장이 무엇에 대한 이야기인지, 즉 주제를 나타냅니다. が는 새로운 정보인 주어, ‘누가’나 ‘무엇이’에 대한 대답이 되는 주어, 그리고 AはBが 문장 안의 주어를 나타냅니다.",
+    "pattern": [
+     "A は ... (주제)",
+     "N が V (새로운 정보)",
+     "A は B が A-い / A です"
+    ],
+    "body": [
+     "は는 주제를 정하고, 문장의 나머지는 그 주제에 대해 설명합니다: 東京は大きい町です. が는 주어를 새로운 정보로 제시하며, 눈앞에서 일어나는 일을 말할 때 자주 쓰입니다: あ、バスが来ました. 질문에 대한 답이 되는 주어에도 が를 씁니다: どれが山口さんのかばんですか. は는 한국어 ‘은/는’, が는 ‘이/가’와 비슷하게 쓰이는 경우가 많지만, 항상 일대일로 대응하지는 않습니다.",
+     "의문사가 주어일 때는 항상 が를 쓰고 は는 쓰지 않습니다: 誰が, どれが, 何が. 한국어에서도 ‘누가’, ‘어느 것이’, ‘무엇이’라고 하는 것과 같습니다. AはBが 문장에서는 は가 주제를, が가 설명되는 부분을 나타냅니다: 兄は背が高いです는 ‘형은 키가 커요’라는 뜻으로, 한국어와 구조가 똑같습니다.",
+     "대조 예문에는 목적어인 의문사 뒤에 を가 쓰였습니다(誰を呼びましたか). 주어인 ‘누가’는 誰が, 목적어인 ‘누구를’은 誰を입니다. 의문문에서 どれは나 誰は라고 하는 것은 흔한 실수입니다."
+    ],
+    "examples": [
+     {
+      "id": "n5-wa-ga-1",
+      "text": "あ、バスが来ました。",
+      "reading": "あ、バスがきました。",
+      "translation": "앗, 버스가 왔어요.",
+      "focus": "が",
+      "distractors": [
+       "を",
+       "で",
+       "の"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-wa-ga-2",
+      "text": "このケーキは私が作りました。",
+      "reading": "このケーキはわたしがつくりました。",
+      "translation": "이 케이크는 제가 만들었어요.",
+      "focus": "が",
+      "distractors": [
+       "を",
+       "へ",
+       "の"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-wa-ga-3",
+      "text": "東京は大きい町です。",
+      "reading": "とうきょうはおおきいまちです。",
+      "translation": "도쿄는 큰 도시예요.",
+      "focus": "は",
+      "distractors": [
+       "を",
+       "で",
+       "に"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-wa-ga-4",
+      "text": "夜、雨が降りました。",
+      "reading": "よる、あめがふりました。",
+      "translation": "밤에 비가 왔어요.",
+      "focus": "が",
+      "distractors": [
+       "を",
+       "へ",
+       "で"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-wa-ga-5",
+      "text": "どれが山口さんのかばんですか。",
+      "reading": "どれがやまぐちさんのかばんですか。",
+      "translation": "어느 게 야마구치 씨 가방이에요?",
+      "focus": "どれが",
+      "distractors": [
+       "どれは",
+       "どれを",
+       "どれで"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-wa-ga-6",
+      "text": "兄は背が高いです。",
+      "reading": "あにはせがたかいです。",
+      "translation": "형은 키가 커요.",
+      "focus": "背が",
+      "distractors": [
+       "背を",
+       "背で",
+       "背へ"
+      ],
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "n5-wa-ga-7",
+      "text": "誰を呼びましたか。",
+      "reading": "だれをよびましたか。",
+      "translation": "누구를 불렀어요?",
+      "focus": "を",
+      "distractors": [
+       "は",
+       "で",
+       "へ"
+      ],
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "は",
+     "が"
+    ]
+   }
+  }
+ ]
+}

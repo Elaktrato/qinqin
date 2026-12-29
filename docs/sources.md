@@ -150,6 +150,10 @@ unverified facts marked unverified) must stay the same in both places.
   Chinese (Simplified characters) for Chinese speakers (`translationOf` `ja-grammar`, `plugins/data/ja-grammar-zh`, with
   `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`), the Chinese text **written by an AI model and reviewed in five rounds by
   agents acting as Chinese-speaking teachers of Japanese, not by a person**; CC BY-SA 4.0, same credit.
+  **일본어 문법(한국어 해설·N5~N1)** (`ja-grammar-ko`) (type `grammar`; bundled; #766): the same lessons explained in
+  Korean for Korean speakers (`translationOf` `ja-grammar`, `plugins/data/ja-grammar-ko`, with `LICENSE`,
+  `ATTRIBUTION.md` and `REVIEW.md`), the Korean text **written by an AI model and reviewed in four rounds by agents
+  acting as Korean-speaking teachers of Japanese, not by a person**; CC BY-SA 4.0, same credit.
 - **Japanese practice exam (≈ JLPT N1)** (`ja-exam-n1`, type `exam`; bundled): practice-exam questions for
   vocabulary, grammar and reading at about JLPT N1 (#659), each tagged with its question type and the word or
   grammar lesson it tests, and the exam's layout (`paper.json`), **written for qinqin by the project and released
