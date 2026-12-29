@@ -6,10 +6,18 @@
 //	go run ./tools/collocationpacks build --language ja --input <JMdict XML, plain or .gz> --version YYYY-MM-DD --out <dir>
 //	go run ./tools/collocationpacks build --language de --input <German Wiktionary dump, pages-articles XML, plain or .bz2> \
 //	    --version YYYY-MM-DD --out <dir>
+//	go run ./tools/collocationpacks build --language es --input <kaikki.org extract of English Wiktionary's Spanish entries> \
+//	    --frequency <the es-frequency pack folder> --version YYYY-MM-DD --out <dir>     (also pt, fr, it, ru, en; lt without --frequency)
+//	go run ./tools/collocationpacks build --language ko --input <the krdict folder of the Basic Korean Dictionary's export> \
+//	    [--frequency <the ko-frequency pack folder>] --version YYYY-MM-DD --out <dir>
 //
 // Chinese: the short usage examples of English Wiktionary (zh.go). Japanese: JMdict's noun + particle + verb
-// expressions (ja.go). German: the "Charakteristische Wortkombinationen" of German Wiktionary (dewikt.go). It writes
-// the pack folder <out>/<lang>-collocations and <lang>-collocations.report.md beside it.
+// expressions (ja.go). German: the "Charakteristische Wortkombinationen" of German Wiktionary (dewikt.go). Spanish,
+// Portuguese, French, Italian, Russian, English and Lithuanian: the short usage examples of English Wiktionary, the
+// head words in the language's frequency pack (wikt.go). Korean: the phrase examples of the Basic Korean Dictionary
+// (ko.go). With --frequency, a word lists its own phrases first and then those it partners, the most frequent other
+// word first, up to the source's limit per word. It writes the pack folder <out>/<lang>-collocations and
+// <lang>-collocations.report.md beside it.
 package main
 
 import (
@@ -26,7 +34,7 @@ import (
 	"qinqin/tools/internal/packkit"
 )
 
-const usage = "usage: go run ./tools/collocationpacks build --language <code> --input <file> --version YYYY-MM-DD --out <dir>"
+const usage = "usage: go run ./tools/collocationpacks build --language <code> --input <file or folder> [--frequency <pack folder>] --version YYYY-MM-DD --out <dir>"
 
 func main() {
 	if err := run(os.Args[1:], os.Stdout); err != nil {
@@ -43,7 +51,8 @@ func run(args []string, log io.Writer) error {
 	}
 	fs := flag.NewFlagSet("build", flag.ContinueOnError)
 	language := fs.String("language", "", "the language code ("+languageList()+")")
-	input := fs.String("input", "", "the source file (see the command's doc)")
+	input := fs.String("input", "", "the source file, or for Korean the folder of its files (see the command's doc)")
+	frequency := fs.String("frequency", "", "the language's frequency pack folder (<code>-frequency)")
 	version := fs.String("version", "", "the pack version, the source's date (YYYY-MM-DD)")
 	out := fs.String("out", "", "the folder to write the pack folder and its report into")
 	if err := fs.Parse(args[1:]); err != nil {
@@ -57,20 +66,23 @@ func run(args []string, log io.Writer) error {
 		return fmt.Errorf("--language %q: want one of %s", *language, languageList())
 	case !versionRe.MatchString(*version):
 		return fmt.Errorf("--version %q: want YYYY-MM-DD", *version)
+	case src.needsFrequency && *frequency == "":
+		return fmt.Errorf("--language %s needs --frequency (the %s-frequency pack folder)", *language, *language)
 	}
-	size, sum, err := packkit.FileSHA256(*input)
+	bi, in, err := openBuildInput(*input)
 	if err != nil {
 		return err
 	}
-	f, err := openInput(*input)
-	if err != nil {
-		return err
+	if *frequency != "" {
+		if _, bi.ranks, err = packkit.ReadFrequencyRanks(*frequency, *language+"-frequency", *language); err != nil {
+			return err
+		}
 	}
-	ex, err := src.read(f)
-	f.Close()
+	ex, err := src.read(bi)
 	if err != nil {
 		return fmt.Errorf("%s: %w", *input, err)
 	}
+	ex.capPerWord(src.perWord, func(w string) int { return bi.ranks[w] })
 	if len(ex.rows) == 0 {
 		return fmt.Errorf("%s: no collocations: is this %s?", *input, src.input)
 	}
@@ -79,7 +91,6 @@ func run(args []string, log io.Writer) error {
 		return err
 	}
 	m := manifestFor(*language, *version)
-	in := inputLine{path: filepath.Base(*input), size: size, sha256: sum}
 	files := map[string][]byte{
 		collocations.File: data.Bytes(),
 		"LICENSE":         []byte(packkit.BySALicence("the collocations in this directory (" + collocations.File + "), " + src.licenceFrom + ".")),

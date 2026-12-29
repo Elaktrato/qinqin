@@ -61,7 +61,8 @@ describe('study modes (Setup step 4)', () => {
 			'drill:similar-words',
 			'drill:genders',
 			'drill:plurals',
-			'drill:verb-forms'
+			'drill:verb-forms',
+			'drill:collocations'
 		]);
 		// Malay has translation, sentence dictation and its verb prefix and counting-word drills.
 		expect(keys(['ms']).filter((k) => k.startsWith('drill:'))).toEqual([
