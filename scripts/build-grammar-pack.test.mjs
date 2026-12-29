@@ -1067,6 +1067,24 @@ test('the committed twin ko-grammar-ja resolves to ko-grammar with its own level
 	assert.match(twin.levels[0].name, /^レベル1/);
 });
 
+// ko-grammar-zh is the same kind of twin, with Chinese level names.
+test('the committed twin ko-grammar-zh resolves to ko-grammar with its own level names', async () => {
+	const { twinPack } = await import('./grammar-twins.mjs');
+	const dataDir = join(import.meta.dirname, '..', 'plugins', 'data');
+	const fail = (msg) => {
+		throw new Error(msg);
+	};
+	const twin = await twinPack(PACKS, dataDir, 'ko-grammar-zh', fail);
+	assert.equal(twin.dir, 'ko-grammar-zh');
+	assert.equal(twin.twin, 'ko-grammar');
+	assert.equal(twin.sameExamples, true);
+	assert.deepEqual(
+		twin.levels.map((l) => [l.id, l.rows]),
+		KO_LEVELS.map((l) => [l.id, l.rows])
+	);
+	assert.match(twin.levels[0].name, /^第1级/);
+});
+
 // The Chinese twins zh-grammar-de and zh-grammar-hr keep zh-grammar's readings, level ids and rows, with their own
 // level names.
 test('the committed Chinese twins resolve to zh-grammar with their own level names', async () => {

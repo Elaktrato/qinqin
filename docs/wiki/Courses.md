@@ -183,7 +183,7 @@ qinqin ships twelve courses, installed with the other bundled packs (`zh-course`
   learner levels, not TOPIK levels) once your server has it; every one of them gets a unit, so an intermediate unit has
   about 270 words. Titles, explanations and translations are in English and in German, and a German interface opens
   the German grammar lessons (`ko-grammar-de`), a Croatian one the Croatian lessons (`ko-grammar-hr`), a Japanese one the
-  Japanese lessons (`ko-grammar-ja`), when they are installed. Every unit of both levels has a reading text.
+  Japanese lessons (`ko-grammar-ja`), a Chinese one the Chinese lessons (`ko-grammar-zh`), when they are installed. Every unit of both levels has a reading text.
   The German translations render 해요체 with Sie for strangers, shops and the doctor, with du between acquaintances of
   a similar age; a note in the start section explains it. Written by an AI model and reviewed by agents acting as
   native-speaker teachers (a Seoul teacher and a German teacher of Korean), not yet by a person.

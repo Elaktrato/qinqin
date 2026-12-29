@@ -84,6 +84,7 @@ func TestCommittedPackNotices(t *testing.T) {
 		"ko-grammar-de":   {"CC BY-SA 4.0", "AI model", "not yet by a person", "native Korean teachers", "estimates", "German", "ko-grammar"},
 		"ko-grammar-hr":   {"CC BY-SA 4.0", "AI model", "not by a person", "Croatian-speaking teachers", "estimates", "Croatian", "ko-grammar"},
 		"ko-grammar-ja":   {"CC BY-SA 4.0", "AI model", "not by a person", "Japanese-speaking teachers", "estimates", "Japanese", "ko-grammar"},
+		"ko-grammar-zh":   {"CC BY-SA 4.0", "AI model", "not by a person", "Chinese-speaking teachers", "estimates", "Simplified", "ko-grammar"},
 		"es-grammar":      {"CC BY-SA 4.0", "AI model", "agents acting as native-speaker teachers", "not yet by a person", "estimates", "Spain", "Latin American", "Instituto Cervantes"},
 		"es-grammar-de":   {"CC BY-SA 4.0", "AI model", "agents acting as native-speaker teachers", "native German speakers", "not yet by a person", "estimates", "Spain", "es-grammar"},
 		"ms-grammar":      {"CC BY-SA 4.0", "AI model", "agents acting as native-speaker teachers", "not yet by a person", "estimates", "Indonesian", "Malaysia"},

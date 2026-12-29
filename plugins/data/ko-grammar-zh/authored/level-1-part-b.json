@@ -1,0 +1,1360 @@
+{
+ "level": {
+  "id": "level-1"
+ },
+ "rows": [
+  {
+   "row": 14,
+   "label": "Possessive 의; 제/내",
+   "lesson": {
+    "id": "l1-ui",
+    "level": "level-1",
+    "title": "“的”：의；“我的”：제、내",
+    "summary": "의 连接两个名词，相当于汉语的“的”：친구의 책（朋友的书）。口语里常常省略（친구 책）。저의 和 나의 缩略为 제 和 내：제 이름（我的名字）。",
+    "pattern": [
+     "所有者 + 의 + 事物：선생님의 가방",
+     "저의 → 제，나의 → 내，너의 → 네",
+     "常省略：우리 집，친구 차"
+    ],
+    "body": [
+     "의 表示事物的所有者或所属的整体：민수의 차（Minsu 的车），한국의 수도（韩国的首都）。所有者在前，语序和汉语“Minsu 的车”一样。日常口语中，只要意思清楚，의 经常省略：친구 집（朋友家），회사 이름（公司名称），就像汉语也常说“朋友家”，不一定说“朋友的家”。说出来时，助词 의 通常读作 에；读 의 也是正确的。",
+     "代词通常用缩略形式：제（我的，谦称，来自 저의），내（我的，来自 나의），네（你的，来自 너의；口语中常说成 니，以便和 내 区分）。表示“我们的”用 우리，不加 의；即使在说“我的”的场合，韩语也常用 우리：우리 엄마（我妈妈），우리 집（我家）。汉语也有“我们家”“我们学校”这样的说法，可以帮你理解。"
+    ],
+    "examples": [
+     {
+      "id": "l1-ui-1",
+      "text": "이건 민수의 차예요.",
+      "reading": "이건 민수에 차예요.",
+      "translation": "这是 Minsu 的车。",
+      "focus": "민수의",
+      "distractors": [
+       "민수가",
+       "민수를"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-ui-2",
+      "text": "제 이름은 지민이에요.",
+      "reading": "제 이르믄 지미니에요.",
+      "translation": "我的名字叫 Jimin。",
+      "focus": "제",
+      "distractors": [
+       "저",
+       "저는"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-ui-3",
+      "text": "서울은 한국의 수도예요.",
+      "reading": "서우른 한구게 수도예요.",
+      "translation": "首尔是韩国的首都。",
+      "focus": "한국의",
+      "distractors": [
+       "한국에",
+       "한국을"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-ui-4",
+      "text": "우리 엄마는 선생님이에요.",
+      "reading": "우리 엄마는 선생니미에요.",
+      "translation": "我妈妈是老师。",
+      "focus": "우리",
+      "distractors": [
+       "저는",
+       "제가"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-ui-5",
+      "text": "내 가방이 어디 있어요?",
+      "reading": "내 가방이 어디 이써요?",
+      "translation": "我的包在哪儿？",
+      "focus": "내",
+      "distractors": [
+       "나",
+       "나는"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 15,
+   "label": "Past tense: -았/었/했어요",
+   "lesson": {
+    "id": "l1-past",
+    "level": "level-1",
+    "title": "过去时：-았어요、-었어요、했어요",
+    "summary": "过去时在词干后加 -았- 或 -었-，选择方法和 -아요/-어요 相同：가다 → 갔어요，먹다 → 먹었어요，하다 → 했어요。礼貌的过去时在后面再接 -어요：-았어요、-었어요。",
+    "pattern": [
+     "ㅏ/ㅗ 词干 + 았어요：가다 → 갔어요，보다 → 봤어요",
+     "其他词干 + 었어요：먹다 → 먹었어요，마시다 → 마셨어요",
+     "하다 → 했어요；이다 → 이었어요/였어요"
+    ],
+    "body": [
+     "构成过去时，和现在时一样要看词干的最后一个元音：ㅏ 或 ㅗ 之后加 -았어요（살다 → 살았어요，좋다 → 좋았어요），其他元音之后加 -었어요（읽다 → 읽었어요，있다 → 있었어요），하다 变成 했어요（공부했어요）。元音的合并方式也和现在时相同：가 + 았 → 갔，오 + 았 → 왔，마시 + 었 → 마셨，배우 + 었 → 배웠。汉语的动词没有表示时态的词尾，过去多靠“了”“过”这类助词或“昨天”这类时间词来表达；韩语则必须在词干上加过去时词尾。",
+     "形容词同样有过去时：어제는 추웠어요（昨天很冷）。系词在辅音后用 이었어요，在元音后用 였어요：학생이었어요，의사였어요。过去时里的 ㅆ 读成紧音：갔어요（读作 가써요），먹었어요（读作 머거써요）。如果动作的结果至今仍然成立，韩语也用过去时：결혼했어요（我已婚，字面意思是“结了婚”），这和汉语说“我结婚了”的思路相近。"
+    ],
+    "examples": [
+     {
+      "id": "l1-past-1",
+      "text": "어제 친구를 만났어요.",
+      "reading": "어제 친구를 만나써요.",
+      "translation": "我昨天见了一个朋友。",
+      "focus": "만났어요",
+      "distractors": [
+       "만나었어요",
+       "만나요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-past-2",
+      "text": "아침에 빵을 먹었어요.",
+      "reading": "아치메 빵을 머거써요.",
+      "translation": "我早上吃了面包。",
+      "focus": "먹었어요",
+      "distractors": [
+       "먹았어요",
+       "먹어요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-past-3",
+      "text": "주말에 공부했어요.",
+      "reading": "주마레 공부해써요.",
+      "translation": "周末我学习了。",
+      "focus": "공부했어요",
+      "distractors": [
+       "공부하았어요",
+       "공부했다요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-past-4",
+      "text": "어제는 날씨가 좋았어요.",
+      "reading": "어제는 날씨가 조아써요.",
+      "translation": "昨天天气很好。",
+      "focus": "좋았어요",
+      "distractors": [
+       "좋었어요",
+       "좋아요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-past-5",
+      "text": "그때 저는 학생이었어요.",
+      "reading": "그때 저는 학쌩이어써요.",
+      "translation": "那时候我是学生。",
+      "focus": "학생이었어요",
+      "distractors": [
+       "학생였어요",
+       "학생이에요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-past-6",
+      "text": "동생이 집에 왔어요.",
+      "reading": "동생이 지베 와써요.",
+      "translation": "弟弟（妹妹）回家了。",
+      "focus": "왔어요",
+      "distractors": [
+       "오었어요",
+       "오았어요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 16,
+   "label": "Short negation: 안",
+   "lesson": {
+    "id": "l1-an",
+    "level": "level-1",
+    "title": "否定：动词前的 안",
+    "summary": "안 放在动词或形容词前面表示否定：안 가요（我不去），안 비싸요（不贵）。由名词加 하다 构成的动词，안 放在 하다 前面：공부 안 해요。",
+    "pattern": [
+     "안 + 动词/形容词：안 먹어요，안 추워요",
+     "名词 + 하다 动词：운동 안 해요，공부 안 했어요",
+     "不用于 있다/이다：없어요，아니에요"
+    ],
+    "body": [
+     "最简单的否定是把 안 直接放在动词或形容词前面，位置和汉语的“不”“没”一样：저는 고기를 안 먹어요（我不吃肉），오늘은 안 바빠요（我今天不忙）。안 适用于所有时态：어제 안 갔어요（我昨天没去）。汉语表示过去的否定要改用“没”，韩语则一直用 안，只改变词尾。안 表示某人不做某事，或某种情况不成立；表示“不能”要用 못（见下一课）。",
+     "由名词加 하다 构成的动词，안 放在两者之间：운동 안 해요（我不运动），숙제 안 했어요（我没做作业）。带 하다 的形容词，比如 깨끗하다，안 仍然放在最前面：안 깨끗해요。有两个词用自己专门的否定形式：있다 → 없다，이다 → 아니다；알다（知道）的否定通常用 모르다（不知道）。"
+    ],
+    "examples": [
+     {
+      "id": "l1-an-1",
+      "text": "저는 고기를 안 먹어요.",
+      "reading": "저는 고기를 안 머거요.",
+      "translation": "我不吃肉。",
+      "focus": "안",
+      "distractors": [
+       "못",
+       "아니"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-an-2",
+      "text": "오늘은 안 바빠요.",
+      "reading": "오느른 안 바빠요.",
+      "translation": "我今天不忙。",
+      "focus": "안",
+      "distractors": [
+       "못",
+       "없"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-an-3",
+      "text": "어제 학교에 안 갔어요.",
+      "reading": "어제 학꾜에 안 가써요.",
+      "translation": "我昨天没去学校。",
+      "focus": "안",
+      "distractors": [
+       "못",
+       "아니"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-an-4",
+      "text": "요즘 운동 안 해요.",
+      "translation": "我最近不运动。",
+      "focus": "운동 안 해요",
+      "distractors": [
+       "안 운동해요",
+       "운동 안 하요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-an-5",
+      "text": "저는 그 사람을 몰라요.",
+      "reading": "저는 그 사라믈 몰라요.",
+      "translation": "我不认识那个人。",
+      "focus": "몰라요",
+      "distractors": [
+       "안 알아요",
+       "안 몰라요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 17,
+   "label": "Cannot: 못",
+   "lesson": {
+    "id": "l1-mot",
+    "level": "level-1",
+    "title": "不能：动词前的 못",
+    "summary": "못 放在动词前，意思是“不能”：못 가요（我去不了）。它表示有某种原因让你做不到，而 안 表示你不做。名词 + 하다 动词，못 放在 하다 前面：수영 못 해요。",
+    "pattern": [
+     "못 + 动词：못 먹어요，못 갔어요",
+     "名词 + 못 해요：오늘은 운동 못 해요",
+     "发音：못 가요（读作 몯 까요），못 와요（读作 모 돠요）"
+    ],
+    "body": [
+     "못 是对能力或可能性的否定：오늘은 바빠서 못 가요（我今天很忙，所以去不了），매운 음식을 못 먹어요（我不能吃辣的东西）。比较 안 먹어요，它只表示你不吃，可能是自己选择不吃。这和汉语“不吃”与“吃不了”的区别很相似。못 只用于动词，不用于形容词。",
+     "和 안 一样，名词加 하다 构成的动词，못 放在中间：오늘은 수영 못 해요（我今天不能游泳），숙제를 못 했어요（我没能做作业）。如果表示缺乏某种技能，못하다 写成一个词：저는 수영을 못해요（我不会游泳，从来没学过），노래를 못해요（我唱歌唱得不好），相当于汉语的“不会”或“……得不好”。못 会改变后面的发音：못 가요（读作 몯 까요），못 해요（读作 모태요），못 먹어요（读作 몬 머거요）。意思相同的长形式 -지 못하다 以后再学。"
+    ],
+    "examples": [
+     {
+      "id": "l1-mot-1",
+      "text": "오늘은 못 가요.",
+      "reading": "오느른 몯 까요.",
+      "translation": "我今天去不了。",
+      "focus": "못",
+      "distractors": [
+       "안",
+       "없"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-mot-2",
+      "text": "저는 매운 음식을 못 먹어요.",
+      "reading": "저는 매운 음시글 몬 머거요.",
+      "translation": "我吃不了辣的东西。",
+      "focus": "못",
+      "distractors": [
+       "안",
+       "아니"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-mot-3",
+      "text": "오늘은 수영 못 해요.",
+      "reading": "오느른 수영 모태요.",
+      "translation": "我今天不能游泳。",
+      "focus": "수영 못 해요",
+      "distractors": [
+       "못 수영해요",
+       "수영 못 하요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-mot-4",
+      "text": "어제 숙제를 못 했어요.",
+      "reading": "어제 숙쩨를 모태써요.",
+      "translation": "我昨天没能做作业。",
+      "focus": "못",
+      "distractors": [
+       "안",
+       "아니"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-mot-5",
+      "text": "너무 시끄러워서 못 잤어요.",
+      "reading": "너무 시끄러워서 몯 짜써요.",
+      "translation": "太吵了，我没睡着。",
+      "focus": "못",
+      "distractors": [
+       "안",
+       "없"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 18,
+   "label": "Want to: -고 싶어요",
+   "lesson": {
+    "id": "l1-go-sipda",
+    "level": "level-1",
+    "title": "想做某事：-고 싶어요",
+    "summary": "词干 + -고 싶어요 表示你想做什么：가고 싶어요（我想去）。说别人的愿望时用 -고 싶어 해요。想要某样东西，说 갖고 싶어요（我想要）；원해요 比较正式。",
+    "pattern": [
+     "词干 + 고 싶어요：먹고 싶어요，쉬고 싶어요",
+     "过去：보고 싶었어요；疑问：뭐 하고 싶어요?",
+     "他人：동생이 가고 싶어 해요"
+    ],
+    "body": [
+     "-고 싶다 可以接在任何动词词干后面，不管词干以辅音还是元音结尾，形式都不变：한국에 가고 싶어요（我想去韩国），오늘은 집에서 쉬고 싶어요（今天我想在家休息）。它像形容词一样变化：가고 싶었어요（我当时想去），안 가고 싶어요 或 가고 싶지 않아요（我不想去）。보고 싶어요 还有“我想你”的意思。",
+     "韩语谈到别人的感受时比较谨慎，所以说第三人称时用 -고 싶어 하다，意思是“表现出想……的样子”：동생이 강아지를 키우고 싶어 해요（弟弟（妹妹）想养一只小狗）。汉语不管“我想”还是“他想”都用同一个“想”，韩语却要区分。直接问对方时用 -고 싶어요? 就可以：뭐 먹고 싶어요?"
+    ],
+    "examples": [
+     {
+      "id": "l1-go-sipda-1",
+      "text": "한국에 가고 싶어요.",
+      "reading": "한구게 가고 시퍼요.",
+      "translation": "我想去韩国。",
+      "focus": "가고 싶어요",
+      "distractors": [
+       "가고 싶어 해요",
+       "가요 싶어요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-go-sipda-2",
+      "text": "뭐 먹고 싶어요?",
+      "reading": "뭐 먹꼬 시퍼요?",
+      "translation": "你想吃什么？",
+      "focus": "먹고",
+      "distractors": [
+       "먹어",
+       "먹은"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-go-sipda-3",
+      "text": "오늘은 집에서 쉬고 싶어요.",
+      "reading": "오느른 지베서 쉬고 시퍼요.",
+      "translation": "今天我想在家休息。",
+      "focus": "쉬고",
+      "distractors": [
+       "쉬어",
+       "쉬는"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-go-sipda-4",
+      "text": "동생이 강아지를 키우고 싶어 해요.",
+      "reading": "동생이 강아지를 키우고 시퍼 해요.",
+      "translation": "弟弟（妹妹）想养一只小狗。",
+      "focus": "싶어 해요",
+      "distractors": [
+       "싶어요",
+       "싶다요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-go-sipda-5",
+      "text": "정말 보고 싶었어요.",
+      "reading": "정말 보고 시퍼써요.",
+      "translation": "我真的很想你。",
+      "focus": "싶었어요",
+      "distractors": [
+       "싶어 했어요",
+       "싶었다요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-고 싶다"
+    ]
+   }
+  },
+  {
+   "row": 19,
+   "label": "Polite requests: -(으)세요",
+   "lesson": {
+    "id": "l1-seyo",
+    "level": "level-1",
+    "title": "请做……：-(으)세요",
+    "summary": "-(으)세요 是礼貌地请别人做某事的说法：앉으세요（请坐），가세요（您去吧）。辅音后用 -으세요，元音后用 -세요。它也是敬语的现在时，用来礼貌地询问别人的情况：어디 가세요?",
+    "pattern": [
+     "词干（元音结尾）+ 세요：가세요，오세요，주세요",
+     "词干（辅音结尾）+ 으세요：앉으세요，읽으세요",
+     "疑问：어디 가세요?（您去哪儿？）"
+    ],
+    "body": [
+     "礼貌地请求或让别人做某事时，元音结尾的词干加 -세요（보세요，기다리세요），辅音结尾的词干加 -으세요（앉으세요，잡으세요）。以 ㄹ 结尾的词干要去掉 ㄹ：만들다 → 만드세요，살다 → 사세요。有些动词用专门的敬语形式：드세요（请吃，来自 드시다），주무세요（请睡，如 안녕히 주무세요，晚安、祝您睡个好觉）。",
+     "同一个形式也是敬语的现在时，用于陈述或询问听话人或长辈的情况（敬语词尾 -(으)시- 以后再学）：선생님은 어디 가세요?（老师，您去哪儿？）。汉语用“您”来表示尊敬，韩语则把敬意体现在动词上。正因为如此，안녕히 가세요（请平安地走，对离开的人说，相当于“慢走”）和 안녕히 계세요（请平安地留下，对留下的人说，相当于“再见”）都以 -세요 结尾。要说“请不要……”，用 -지 마세요：가지 마세요。"
+    ],
+    "examples": [
+     {
+      "id": "l1-seyo-1",
+      "text": "여기 앉으세요.",
+      "reading": "여기 안즈세요.",
+      "translation": "请坐这儿。",
+      "focus": "앉으세요",
+      "distractors": [
+       "앉세요",
+       "앉아세요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-seyo-2",
+      "text": "잠깐만 기다리세요.",
+      "translation": "请稍等一下。",
+      "focus": "기다리세요",
+      "distractors": [
+       "기다리으세요",
+       "기다려세요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-seyo-3",
+      "text": "어디 가세요?",
+      "translation": "您去哪儿？",
+      "focus": "가세요",
+      "distractors": [
+       "가으세요",
+       "가요세요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-seyo-4",
+      "text": "안녕히 계세요.",
+      "reading": "안녕히 게세요.",
+      "translation": "再见（对留下的人说）。",
+      "focus": "계세요",
+      "distractors": [
+       "가세요",
+       "있으세요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-seyo-5",
+      "text": "여기에서 사진을 찍지 마세요.",
+      "reading": "여기에서 사지늘 찍찌 마세요.",
+      "translation": "请不要在这里拍照。",
+      "focus": "찍지 마세요",
+      "distractors": [
+       "안 찍으세요",
+       "찍으세요 마"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ],
+    "words": [
+     "-으세요"
+    ]
+   }
+  },
+  {
+   "row": 20,
+   "label": "Give me / do for me: 주세요",
+   "lesson": {
+    "id": "l1-juseyo",
+    "level": "level-1",
+    "title": "请给我、请帮我做：주세요、-아/어 주세요",
+    "summary": "名词 + 주세요 用来要东西：물 주세요（请给我水）。动词词干 + -아/어 주세요 用来请别人为你做某事：도와주세요（请帮帮我），천천히 말해 주세요。",
+    "pattern": [
+     "名词（을/를）주세요：커피 한 잔 주세요",
+     "词干 + 아/어 주세요：열어 주세요，기다려 주세요",
+     "하다 → 해 주세요：전화해 주세요"
+    ],
+    "body": [
+     "주다 的意思是“给”，주세요 是日常点餐或要东西时最常用的说法：이거 주세요（请给我这个），김치찌개 하나 주세요（请来一份泡菜汤）。在这种简短的请求里，宾格助词通常省略。",
+     "주다 接在动词的 -아/-어 形式后面，意思是“为别人做某事”，类似汉语的“给我……”“帮我……”：문 좀 열어 주세요（请开一下门），다시 한번 말해 주세요（请再说一遍），사진 좀 찍어 주세요（能帮我拍张照吗？）。加上 좀（一点）语气更委婉，有点像汉语的“一下”。-아/-어 形式就是现在时词尾去掉 요：열어，찍어，해。有些组合写成一个词：도와주다（帮助）。"
+    ],
+    "examples": [
+     {
+      "id": "l1-juseyo-1",
+      "text": "물 좀 주세요.",
+      "translation": "请给我点水。",
+      "focus": "주세요",
+      "distractors": [
+       "줘요세요",
+       "주으세요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-juseyo-2",
+      "text": "김치찌개 하나 주세요.",
+      "translation": "请来一份泡菜汤。",
+      "focus": "하나",
+      "distractors": [
+       "한",
+       "하나가"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-juseyo-3",
+      "text": "문 좀 열어 주세요.",
+      "reading": "문 좀 여러 주세요.",
+      "translation": "请开一下门。",
+      "focus": "열어",
+      "distractors": [
+       "열고",
+       "열은"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-juseyo-4",
+      "text": "다시 한번 말해 주세요.",
+      "translation": "请再说一遍。",
+      "focus": "말해",
+      "distractors": [
+       "말하",
+       "말하고"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-juseyo-5",
+      "text": "사진 좀 찍어 주세요.",
+      "reading": "사진 좀 찌거 주세요.",
+      "translation": "能帮我拍张照吗？",
+      "focus": "찍어",
+      "distractors": [
+       "찍고",
+       "찍으"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-juseyo-6",
+      "text": "저 좀 도와주세요.",
+      "translation": "请帮帮我。",
+      "focus": "도와주세요",
+      "distractors": [
+       "도우주세요",
+       "돕아 주세요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 21,
+   "label": "Question words",
+   "lesson": {
+    "id": "l1-question-words",
+    "level": "level-1",
+    "title": "提问：뭐、누구、어디、언제、왜、어떻게、몇",
+    "summary": "疑问词放在答案所在的位置：어디에 가요?（你去哪儿？）——학교에 가요。누구 + 가 变成 누가，무엇 在口语中缩略为 뭐。",
+    "pattern": [
+     "뭐/무엇 什么，누구 谁（作主语时为 누가），어디 哪里",
+     "언제 什么时候，왜 为什么，어떻게 怎么，얼마 多少钱",
+     "몇 + 量词：几（몇 시，몇 살，몇 개）"
+    ],
+    "body": [
+     "韩语不把疑问词移到句首，这一点和汉语一样：疑问词放在答案的位置上，保留礼貌词尾，用升调说出来即可：이름이 뭐예요?（你叫什么名字？），화장실이 어디예요?（洗手间在哪儿？），언제 와요?（你什么时候来？），왜 안 먹어요?（你为什么不吃？）。",
+     "一些细节：무엇（什么）用于书面，뭐 用于口语，뭘 是 뭐를 的缩略。누구 是“谁”，但作主语时变成 누가：누가 왔어요?（谁来了？）얼마예요? 用来问价钱。몇 后面必须跟量词，就像汉语的“几”后面要加量词一样：몇 시예요?（几点了？），몇 살이에요?（你多大了？），몇 명이에요?（几个人？）。"
+    ],
+    "examples": [
+     {
+      "id": "l1-question-words-1",
+      "text": "이름이 뭐예요?",
+      "reading": "이르미 뭐예요?",
+      "translation": "你叫什么名字？",
+      "focus": "뭐예요",
+      "distractors": [
+       "누구예요",
+       "어디예요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-question-words-2",
+      "text": "화장실이 어디예요?",
+      "reading": "화장시리 어디예요?",
+      "translation": "洗手间在哪儿？",
+      "focus": "어디예요",
+      "distractors": [
+       "언제예요",
+       "뭐예요"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-question-words-3",
+      "text": "누가 전화했어요?",
+      "reading": "누가 전화해써요?",
+      "translation": "谁打的电话？",
+      "focus": "누가",
+      "distractors": [
+       "누구가",
+       "누구를"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-question-words-4",
+      "text": "이거 얼마예요?",
+      "translation": "这个多少钱？",
+      "focus": "얼마예요",
+      "distractors": [
+       "몇이에요",
+       "어떻게예요"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-question-words-5",
+      "text": "지금 몇 시예요?",
+      "reading": "지금 멷 씨예요?",
+      "translation": "现在几点了？",
+      "focus": "몇",
+      "distractors": [
+       "얼마",
+       "무슨"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-question-words-6",
+      "text": "왜 안 먹어요?",
+      "reading": "왜 안 머거요?",
+      "translation": "你为什么不吃？",
+      "focus": "왜",
+      "distractors": [
+       "어떻게",
+       "언제"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 22,
+   "label": "Native Korean numbers and counters",
+   "lesson": {
+    "id": "l1-native-numbers",
+    "level": "level-1",
+    "title": "数东西：固有数词加量词",
+    "summary": "数东西、人和钟点时，韩语用自己固有的数词（하나、둘、셋……），后面加量词。在量词前，하나、둘、셋、넷 和 스물 要缩略：한 개，두 명，세 시，네 살，스무 살。",
+    "pattern": [
+     "하나 둘 셋 넷 다섯 여섯 일곱 여덟 아홉 열（1–10）",
+     "量词前的缩略形式：한，두，세，네，스무",
+     "名词 + 数词 + 量词：사과 세 개，학생 두 명"
+    ],
+    "body": [
+     "韩语有两套数词。固有数词（하나，둘，셋，넷，다섯，여섯，일곱，여덟，아홉，열，以及 20 스물，30 서른，40 마흔）用来数东西、人、年龄和钟点，只到 99。它们放在名词之后、量词之前：커피 두 잔（两杯咖啡），친구 세 명（三个朋友）。注意语序和汉语不同：汉语说“三个朋友”，数量在名词前面；韩语的顺序是“朋友 + 三 + 个”。",
+     "常用量词：개（东西，相当于“个”），명（人；礼貌地说用 분，相当于“位”），마리（动物，相当于“只”“头”），잔（杯），병（瓶），권（书，本），장（纸、票，张），살（岁），시（点钟）。其中不少是汉字词，比如 개（个）、명（名）、잔（盏）、병（瓶）、권（卷）、장（张）。在量词前，하나 变成 한，둘 变成 두，셋 变成 세，넷 变成 네，스물 变成 스무：한 시（一点），스무 살（二十岁）。钟点里的分钟则用另一套数词：세 시 십 분（三点十分）。"
+    ],
+    "examples": [
+     {
+      "id": "l1-native-numbers-1",
+      "text": "사과 세 개 샀어요.",
+      "reading": "사과 세 개 사써요.",
+      "translation": "我买了三个苹果。",
+      "focus": "세",
+      "distractors": [
+       "셋",
+       "삼"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-native-numbers-2",
+      "text": "친구 두 명이 왔어요.",
+      "reading": "친구 두 명이 와써요.",
+      "translation": "来了两个朋友。",
+      "focus": "두",
+      "distractors": [
+       "둘",
+       "이"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-native-numbers-3",
+      "text": "저는 스무 살이에요.",
+      "reading": "저는 스무 사리에요.",
+      "translation": "我二十岁。",
+      "focus": "스무",
+      "distractors": [
+       "스물",
+       "이십"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-native-numbers-4",
+      "text": "커피 한 잔 마셨어요.",
+      "reading": "커피 한 잔 마셔써요.",
+      "translation": "我喝了一杯咖啡。",
+      "focus": "한",
+      "distractors": [
+       "하나",
+       "일"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-native-numbers-5",
+      "text": "지금 세 시 십 분이에요.",
+      "reading": "지금 세 시 십 뿌니에요.",
+      "translation": "现在三点十分。",
+      "focus": "세",
+      "distractors": [
+       "삼",
+       "셋"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-native-numbers-6",
+      "text": "고양이 네 마리가 있어요.",
+      "reading": "고양이 네 마리가 이써요.",
+      "translation": "有四只猫。",
+      "focus": "네",
+      "distractors": [
+       "넷",
+       "사"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 23,
+   "label": "Sino-Korean numbers",
+   "lesson": {
+    "id": "l1-sino-numbers",
+    "level": "level-1",
+    "title": "日期、钱和分钟：일、이、삼……",
+    "summary": "第二套数词来自汉语：일、이、삼、사、오、육、칠、팔、구、십、백、천、만，其中不少读音和汉语的“一、三、四、八、十”等相近。它们用于日期、钱、分钟、电话号码、楼层以及 99 以上的数。",
+    "pattern": [
+     "일 이 삼 사 오 육 칠 팔 구 십（1–10）；백 100，천 1,000，만 10,000",
+     "日期：2025년 3월 15일；钱：오천 원",
+     "分和秒：십 분，삼십 초；층，번，호"
+    ],
+    "body": [
+     "汉字词数词的构成方式和汉语一样：십일（11），이십（20），이십삼（23），백（100），천（1,000）。韩语的大数也和汉语一样以“万”（만）为单位：만 원（一万韩元），십만 원（十万韩元），백만（一百万）。不同的是，在 십、백、천 和 만 前面，“一”不说出来：说 백 원，而不说 일백 원，汉语却要说“一百”“一千”“一万”。",
+     "它们用于年、月、日（이천이십오 년 삼월 십오 일），价格（삼천오백 원），分钟（사십 분），电话号码（공일공，即 010，零说成 공），楼层（오 층）以及编号（삼 번 버스，3 路公交车）。有两个月份的读法有变化：6월 读作 유월，10월 读作 시월。钟点用固有数词，所以 2:30 说成 두 시 삼십 분。"
+    ],
+    "examples": [
+     {
+      "id": "l1-sino-numbers-1",
+      "text": "이거 오천 원이에요.",
+      "reading": "이거 오처눠니에요.",
+      "translation": "这个五千韩元。",
+      "focus": "오천",
+      "distractors": [
+       "다섯천",
+       "오천의"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-sino-numbers-2",
+      "text": "제 생일은 시월 이 일이에요.",
+      "reading": "제 생이른 시월 이 이리에요.",
+      "translation": "我的生日是十月二号。",
+      "focus": "시월",
+      "distractors": [
+       "십월",
+       "열월"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-sino-numbers-3",
+      "text": "사무실은 오 층에 있어요.",
+      "reading": "사무시른 오 층에 이써요.",
+      "translation": "办公室在五楼。",
+      "focus": "오",
+      "distractors": [
+       "다섯",
+       "오의"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-sino-numbers-4",
+      "text": "삼십 분 기다렸어요.",
+      "reading": "삼십 뿐 기다려써요.",
+      "translation": "我等了三十分钟。",
+      "focus": "삼십",
+      "distractors": [
+       "서른",
+       "삼십의"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-sino-numbers-5",
+      "text": "두 시 삼십 분에 만나요.",
+      "reading": "두 시 삼십 뿌네 만나요.",
+      "translation": "我们两点半见吧。",
+      "focus": "두",
+      "distractors": [
+       "이",
+       "둘"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 24,
+   "label": "This, that: 이, 그, 저",
+   "lesson": {
+    "id": "l1-this-that",
+    "level": "level-1",
+    "title": "这、那和那边的：이、그、저",
+    "summary": "이（这，靠近我），그（那，靠近你或前面提到过的）和 저（那边的，离两人都远）放在名词前：이 책，그 사람，저 건물。和 것（东西）结合构成 이것，그것，저것，口语中说 이거，그거，저거。",
+    "pattern": [
+     "이/그/저 + 名词：이 사람，그 가방，저 차",
+     "이것/그것/저것 → 口语：이거/그거/저거",
+     "地点：여기，거기，저기"
+    ],
+    "body": [
+     "韩语有三个指示词，而汉语只有“这”和“那”两个。이 指靠近说话人的东西，그 指靠近听话人或双方都已经知道的东西，저 指离两人都远的东西：이 옷（这件衣服），그 영화（那部电影，就是我们说过的那部），저 산（那边那座山）。它们后面一定要跟名词。",
+     "不带名词说“这个”“那个”时，要加 것（东西）：이것，그것，저것，口语中缩略为 이거，그거，저거。加助词时：이건（= 이것은），이게（= 이것이），이걸（= 이것을）。同样的三分法也出现在地点词里：여기（这里），거기（那里），저기（那边）。"
+    ],
+    "examples": [
+     {
+      "id": "l1-this-that-1",
+      "text": "이 책은 재미있어요.",
+      "reading": "이 채근 재미이써요.",
+      "translation": "这本书很有意思。",
+      "focus": "이",
+      "distractors": [
+       "그것",
+       "이거"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-this-that-2",
+      "text": "저 건물이 뭐예요?",
+      "reading": "저 건무리 뭐예요?",
+      "translation": "那边那栋楼是什么？",
+      "focus": "저",
+      "distractors": [
+       "저거",
+       "저것"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-this-that-3",
+      "text": "그 영화 봤어요?",
+      "reading": "그 영화 봐써요?",
+      "translation": "那部电影你看了吗？",
+      "focus": "그",
+      "distractors": [
+       "그거",
+       "거기"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-this-that-4",
+      "text": "이거 얼마예요?",
+      "translation": "这个多少钱？",
+      "focus": "이거",
+      "distractors": [
+       "이",
+       "이걸"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-this-that-5",
+      "text": "여기가 어디예요?",
+      "translation": "这里是哪儿？",
+      "focus": "여기가",
+      "distractors": [
+       "이가",
+       "이거가"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "row": 25,
+   "label": "And (verbs): -고",
+   "lesson": {
+    "id": "l1-go",
+    "level": "level-1",
+    "title": "和、然后：-고",
+    "summary": "词干 + -고 连接两个动作或状态：밥을 먹고 커피를 마셔요（我吃完饭再喝咖啡），싸고 맛있어요（又便宜又好吃）。时态只加在最后一个动词上。",
+    "pattern": [
+     "词干 + 고 + 第二个动词：먹고 마셔요",
+     "形容词：크고 예뻐요",
+     "过去时只在最后一个动词上：숙제하고 잤어요"
+    ],
+    "body": [
+     "-고 可以接在任何词干后，不管词干以辅音还是元音结尾，用来连接两个分句。它可以表示并列（이 식당은 싸고 맛있어요，这家餐厅又便宜又好吃），也可以表示先后顺序（샤워하고 아침을 먹어요，我洗完澡再吃早饭）。通常只有最后一个动词带时态和礼貌词尾：어제 숙제하고 잤어요（我昨天做完作业就睡了）。",
+     "也可以连接主语不同的两个分句：형은 회사원이고 누나는 학생이에요（我哥哥是公司职员，我姐姐是学生）；이다 在辅音后用 이고，在元音后用 고。不要把 -고 和名词助词 하고 混淆（빵하고 우유，面包和牛奶）：하고 连接的是名词，不是动词，和汉语的“和”差不多；-고 则更像“又……又……”或“……完再……”。"
+    ],
+    "examples": [
+     {
+      "id": "l1-go-1",
+      "text": "이 식당은 싸고 맛있어요.",
+      "reading": "이 식땅은 싸고 마시써요.",
+      "translation": "这家餐厅又便宜又好吃。",
+      "focus": "싸고",
+      "distractors": [
+       "싸서",
+       "싸하고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-go-2",
+      "text": "밥을 먹고 커피를 마셔요.",
+      "reading": "바블 먹꼬 커피를 마셔요.",
+      "translation": "我吃完饭再喝咖啡。",
+      "focus": "먹고",
+      "distractors": [
+       "먹어고",
+       "먹하고"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-go-3",
+      "text": "어제 숙제하고 잤어요.",
+      "reading": "어제 숙쩨하고 자써요.",
+      "translation": "我昨天做完作业就睡了。",
+      "focus": "숙제하고",
+      "distractors": [
+       "숙제했고요",
+       "숙제해서"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-go-4",
+      "text": "형은 회사원이고 누나는 학생이에요.",
+      "reading": "형은 회사워니고 누나는 학쌩이에요.",
+      "translation": "我哥哥是公司职员，我姐姐是学生。",
+      "focus": "회사원이고",
+      "distractors": [
+       "회사원고",
+       "회사원하고"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-go-5",
+      "text": "샤워하고 아침을 먹어요.",
+      "reading": "샤워하고 아치믈 머거요.",
+      "translation": "我洗完澡再吃早饭。",
+      "focus": "샤워하고",
+      "distractors": [
+       "샤워해고",
+       "샤워하는"
+      ],
+      "noOrder": true,
+      "contrast": false,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     },
+     {
+      "id": "l1-go-6",
+      "text": "빵하고 우유를 샀어요.",
+      "reading": "빵하고 우유를 사써요.",
+      "translation": "我买了面包和牛奶。",
+      "focus": "빵하고",
+      "distractors": [
+       "빵고",
+       "빵이고"
+      ],
+      "noOrder": true,
+      "contrast": true,
+      "kinds": [
+       "similar",
+       "clearly-wrong"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

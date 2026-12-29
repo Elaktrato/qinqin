@@ -960,7 +960,7 @@ const koManifest = (id, extra = {}) => ({
 test('rule o: the planned Korean packs declare a kind, one meaning language and a licence', () => {
 	for (const [id, p] of Object.entries(KOREAN_PACKS)) {
 		assert.ok(['language', 'meanings', 'sentences', 'project', 'local'].includes(p.kind), `${id}: kind ${p.kind}`);
-		assert.ok(['en', 'de', 'es', 'hr', 'ja'].includes(p.gloss), `${id}: gloss ${p.gloss}`);
+		assert.ok(['en', 'de', 'es', 'hr', 'ja', 'zh'].includes(p.gloss), `${id}: gloss ${p.gloss}`);
 		if (p.kind === 'language') assert.equal(p.gloss, 'en', `${id}: a language-only pack has no meaning language`);
 	}
 	assert.equal(KOREAN_PACKS['krdict-en'].licence, 'CC BY-SA 2.0 KR');

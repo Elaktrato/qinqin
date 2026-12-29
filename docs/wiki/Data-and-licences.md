@@ -59,6 +59,7 @@ which the image downloads and checks when it is built):
 | Koreanische Grammatik auf Deutsch (Anfänger bis Mittelstufe) (`ko-grammar-de`) | The same Korean grammar points explained in German, for German speakers; reviewed by agents acting as native Korean teachers, not yet by a person | CC BY-SA 4.0 |
 | Korejska gramatika na hrvatskom (početni do srednji stupanj) (`ko-grammar-hr`) | The same Korean grammar points explained in Croatian, for Croatian speakers; reviewed by agents acting as Croatian-speaking teachers of Korean, not by a person | CC BY-SA 4.0 |
 | 韓国語文法（日本語解説・初級〜中級） (`ko-grammar-ja`) | The same Korean grammar points explained in Japanese, for Japanese speakers; reviewed by agents acting as Japanese-speaking teachers of Korean, not by a person | CC BY-SA 4.0 |
+| 韩语语法（中文讲解·初级至中级） (`ko-grammar-zh`) | The same Korean grammar points explained in Chinese (Simplified characters), for Chinese speakers; reviewed by agents acting as Chinese-speaking teachers of Korean, not by a person | CC BY-SA 4.0 |
 | Spanish grammar (Spain, ≈ A1–B1) (`es-grammar`) | Grammar lessons for the Spanish of Spain ≈ A1 to B1 explained in English, with the sounds-and-spelling lessons and IPA where the sound matters, written for qinqin by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
 | Spanische Grammatik auf Deutsch (Spanien, ≈ A1–B1) (`es-grammar-de`) | The same Spanish grammar points explained in German, for German speakers; reviewed by agents acting as native-speaker teachers and native German speakers, not yet by a person | CC BY-SA 4.0 |
 | Malay grammar (≈ A1–B1) (`ms-grammar`) | Grammar lessons for Standard Malay of Malaysia ≈ A1 to B1 explained in English, with six sounds-and-spelling lessons in IPA, written for qinqin by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY-SA 4.0 |
@@ -733,7 +734,7 @@ go run ./tools/koreanpacks levels --words /tmp/ko-packs/ko-words --frequency /tm
 
 **What comes with the server.** The Korean content written or chosen for qinqin is committed and installed with the
 other bundled packs: the course `ko-course` ([Courses](Courses), CC BY-SA 4.0), the grammar lessons `ko-grammar`,
-`ko-grammar-de`, `ko-grammar-hr` and `ko-grammar-ja` and the theme decks `ko-decks` (the table above), the lemmatizer rules `ko-lemma` (CC BY-SA 4.0, written
+`ko-grammar-de`, `ko-grammar-hr`, `ko-grammar-ja` and `ko-grammar-zh` and the theme decks `ko-decks` (the table above), the lemmatizer rules `ko-lemma` (CC BY-SA 4.0, written
 for qinqin: the particles and endings the Reader, search and the sentence packs take off; checked against krdict's
 sample forms, their labels not yet reviewed by a teacher), the 153 Starter words
 (`server/internal/starter/sets/starter-ko.json`), the drills' sentences, verbs and counters

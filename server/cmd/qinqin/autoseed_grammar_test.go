@@ -18,7 +18,7 @@ func TestBundledPacksKeepEveryGrammarPackOfALanguage(t *testing.T) {
 		"ja": {"ja-grammar", "ja-grammar-de", "ja-grammar-hr"},
 		"ru": {"ru-grammar", "ru-grammar-de"},
 		"pt": {"pt-grammar", "pt-grammar-de"},
-		"ko": {"ko-grammar", "ko-grammar-de", "ko-grammar-hr", "ko-grammar-ja"},
+		"ko": {"ko-grammar", "ko-grammar-de", "ko-grammar-hr", "ko-grammar-ja", "ko-grammar-zh"},
 		"es": {"es-grammar", "es-grammar-de"},
 		"ms": {"ms-grammar"},
 		"lt": {"lt-grammar"},
