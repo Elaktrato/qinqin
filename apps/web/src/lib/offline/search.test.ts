@@ -41,11 +41,18 @@ describe('docs/contracts/offline/search.json cases (offlineSearchIds = lexicon.S
 		query: string;
 		kind?: string;
 		limit?: number;
+		dicts?: number[];
 		expect: ([number, string] | [number, string, string])[];
 		offline?: ([number, string] | [number, string, string])[];
 	}[]) {
 		it(c.name, async () => {
-			const got = await offlineSearchIds(await db, { lang: c.lang, text: c.query, kind: c.kind, limit: c.limit });
+			const got = await offlineSearchIds(await db, {
+				lang: c.lang,
+				text: c.query,
+				kind: c.kind,
+				limit: c.limit,
+				dicts: c.dicts
+			});
 			expect(got?.map((h) => (h.mark ? [h.id, h.source, h.mark] : [h.id, h.source]))).toEqual(
 				c.offline ?? c.expect
 			);

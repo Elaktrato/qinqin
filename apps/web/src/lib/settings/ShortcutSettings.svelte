@@ -23,6 +23,11 @@
 
 	const changed = $derived(learnerKeys(store.row));
 	const anyChanged = $derived(SHORTCUTS.some((s) => isChanged(s)));
+	/** The scopes open at the start: a card session's own keys, and any scope with a key of the person's. */
+	const OPEN_SCOPES = new Set(['global', 'study', 'study.flip', 'study.grade']);
+	function openAtStart(section: { scope: { id: string }; items: { id: string }[] }): boolean {
+		return OPEN_SCOPES.has(section.scope.id) || section.items.some((item) => Object.hasOwn(changed, item.id));
+	}
 	const sections = $derived(SCOPES.map((scope) => ({ scope, items: SHORTCUTS.filter((s) => s.scope === scope.id) })));
 	// A fine pointer usually comes with a keyboard; a touch-only device can't press a key to listen for.
 	const touchOnly = typeof matchMedia === 'function' && !matchMedia('(any-pointer: fine)').matches;
@@ -110,60 +115,61 @@
 	<p class="note">{t('settings.keyboard.intro')}</p>
 	{#if touchOnly && !store.keyboardSeen}<p class="note">{t('settings.keyboard.needsKeyboard')}</p>{/if}
 	{#each sections as section (section.scope.id)}
-		<div class="scope" data-scope={section.scope.id}>
-			<Section title={section.scope.label()} level={3} headingId="{uid}-{section.scope.id}">
-				<ul>
-					{#each section.items as item (item.id)}
-						{@const fieldKey = item.hold ? null : fieldKeyLabel(item, store.keysOf(item.id))}
-						<li data-shortcut={item.id}>
-							<div class="what">
-								<span class="label">{item.label()}</span>
-								<ShortcutKeys def={item} keys={store.keysOf(item.id)} field={false} />
-								{#if fieldKey}<span class="field">
-										{t('app.shortcuts.inField', { key: fieldKey.text })}
-									</span>{/if}
-								{#if !item.fixed && isChanged(item)}<span class="default">
-										{t('settings.keyboard.default', { keys: keysText(item.keys) })}
-									</span>{/if}
-							</div>
-							<div class="actions">
-								{#if item.fixed}
-									<span class="note">{t('settings.keyboard.fixed')}</span>
-								{:else}
+		<!-- The keys of a card session are open; the rest (tone cards, word tiles, choices, Reader, Video) fold, unless
+		     one of their keys was changed, so the screen starts short. -->
+		<details class="scope" data-scope={section.scope.id} open={openAtStart(section)}>
+			<summary><h3 id="{uid}-{section.scope.id}">{section.scope.label()}</h3></summary>
+			<ul>
+				{#each section.items as item (item.id)}
+					{@const fieldKey = item.hold ? null : fieldKeyLabel(item, store.keysOf(item.id))}
+					<li data-shortcut={item.id}>
+						<div class="what">
+							<span class="label">{item.label()}</span>
+							<ShortcutKeys def={item} keys={store.keysOf(item.id)} field={false} />
+							{#if fieldKey}<span class="field">
+									{t('app.shortcuts.inField', { key: fieldKey.text })}
+								</span>{/if}
+							{#if !item.fixed && isChanged(item)}<span class="default">
+									{t('settings.keyboard.default', { keys: keysText(item.keys) })}
+								</span>{/if}
+						</div>
+						<div class="actions">
+							{#if item.fixed}
+								<span class="note">{t('settings.keyboard.fixed')}</span>
+							{:else}
+								<Button
+									variant={listening === item.id ? 'filled' : 'plain'}
+									aria-label={listening === item.id
+										? t('settings.keyboard.listeningLabel', { action: item.label() })
+										: t('settings.keyboard.changeLabel', { action: item.label() })}
+									aria-pressed={listening === item.id ? 'true' : 'false'}
+									data-testid="shortcut-change"
+									onclick={(e: MouseEvent) => start(item, e)}
+									onkeydown={(e: KeyboardEvent) => void capture(item, e)}
+									onblur={() => {
+										if (listening === item.id && !busy) listening = null;
+									}}
+								>
+									{listening === item.id
+										? t('settings.keyboard.listening')
+										: t('settings.keyboard.change')}
+								</Button>
+								{#if Object.hasOwn(changed, item.id)}
 									<Button
-										variant={listening === item.id ? 'filled' : 'plain'}
-										aria-label={listening === item.id
-											? t('settings.keyboard.listeningLabel', { action: item.label() })
-											: t('settings.keyboard.changeLabel', { action: item.label() })}
-										aria-pressed={listening === item.id ? 'true' : 'false'}
-										data-testid="shortcut-change"
-										onclick={(e: MouseEvent) => start(item, e)}
-										onkeydown={(e: KeyboardEvent) => void capture(item, e)}
-										onblur={() => {
-											if (listening === item.id && !busy) listening = null;
-										}}
+										variant="plain"
+										aria-label={t('settings.keyboard.resetLabel', { action: item.label() })}
+										data-testid="shortcut-reset"
+										onclick={() => void reset(item)}
 									>
-										{listening === item.id
-											? t('settings.keyboard.listening')
-											: t('settings.keyboard.change')}
+										{t('settings.keyboard.reset')}
 									</Button>
-									{#if Object.hasOwn(changed, item.id)}
-										<Button
-											variant="plain"
-											aria-label={t('settings.keyboard.resetLabel', { action: item.label() })}
-											data-testid="shortcut-reset"
-											onclick={() => void reset(item)}
-										>
-											{t('settings.keyboard.reset')}
-										</Button>
-									{/if}
 								{/if}
-							</div>
-						</li>
-					{/each}
-				</ul>
-			</Section>
-		</div>
+							{/if}
+						</div>
+					</li>
+				{/each}
+			</ul>
+		</details>
 	{/each}
 	{#if error}<p class="error" role="alert">{error}</p>{/if}
 	<p class="status" role="status">{status}</p>
@@ -187,6 +193,24 @@
 	}
 	.scope {
 		margin-block-start: var(--space-3);
+	}
+	/* A scope's name reads like a level-3 section heading, with a rule; the marker says it opens and folds. */
+	.scope summary {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+		min-height: var(--hit);
+		border-bottom: 1px solid var(--line);
+		cursor: pointer;
+	}
+	.scope summary:focus-visible {
+		outline: var(--focus-ring);
+		outline-offset: var(--focus-ring-offset);
+	}
+	.scope h3 {
+		margin: 0;
+		font-size: var(--font-size-m);
+		font-weight: var(--weight-bold);
 	}
 	ul {
 		display: grid;

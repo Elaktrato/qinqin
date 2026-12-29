@@ -1,5 +1,5 @@
 <script lang="ts">
-	// The search field (design §5, §9): an underline with a magnifier at the start, the label for assistive tech
+	// The search field (design §5, §9): a box with a magnifier at the start, the label for assistive tech
 	// only (the placeholder and the screen say what it searches), 16px text. A Field with type="search", so the
 	// native clear button and Escape-to-clear stay.
 	//

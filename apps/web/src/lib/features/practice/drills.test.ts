@@ -99,7 +99,8 @@ describe('the drill registry', () => {
 			'similar-words',
 			'genders',
 			'aspect-pairs',
-			'case-endings'
+			'case-endings',
+			'collocations'
 		]);
 		expect(availableDrillIds('ru-RU', null)).toContain('case-endings');
 		for (const id of ['genders', 'aspect-pairs', 'case-endings']) expect(DRILL_LANGUAGES[id]('de')).toBe(false);
@@ -116,7 +117,8 @@ describe('the drill registry', () => {
 			'similar-words',
 			'genders',
 			'plurals',
-			'verb-forms'
+			'verb-forms',
+			'collocations'
 		]);
 		expect(availableDrillIds('pt-BR', null)).toContain('verb-forms');
 		for (const id of ['plurals', 'verb-forms']) expect(DRILL_LANGUAGES[id]('ru')).toBe(false);
@@ -148,7 +150,8 @@ describe('the drill registry', () => {
 			'similar-words',
 			'particles',
 			'polite-forms',
-			'number-readings'
+			'number-readings',
+			'collocations'
 		]);
 		expect(availableDrillIds('ko-KR', null)).toContain('particles');
 		for (const id of ['particles', 'polite-forms', 'number-readings']) {

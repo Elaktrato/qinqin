@@ -39,7 +39,7 @@ on the shipped CC-CEDICT with the shipped HSK word list (`realdict`).
 ```jsonc
 { "format": 1, "language": "ja",
   "costs": {"token": 100, "weakReading": 70, "noPriorityKana": 30, "kanjiSplit": 100, "unmatched": 250},
-  "splitWords": ["今日は", "今晩は"],               // surfaces that are never one token
+  "splitWords": ["今日は", "今晩は"],               // surfaces that are never one token (zh: 中的, 去国)
   "functionPos": ["prt", "cop", "aux", "aux-v", "aux-adj"],
   "functionWords": ["は", "が", "を", "に", ...] }  // a closed list of lemmas
 ```
@@ -68,7 +68,7 @@ refused whole.
 2. **Edges.** Each distinct matched surface at a position is one edge; its results are those with that surface, in
    ranking order. A result is **no word** when it is an exact reading match (no inflection) whose matched text is
    not the reading as written and is one code point long or mixes hiragana and katakana (はア read as はあ, ナ as
-   な); such results are dropped, and a surface left with none, or listed in `splitWords`, has no edge.
+   な); such results are dropped, and a surface left with none, or listed in `splitWords`, has no edge. Chinese lists 中的 (zhòng dì "to hit the target") and 去国 ("to leave one's country"): in running text they are 中｜的 and 去｜国外, and CC-CEDICT's rare words read 生活中的问题 as zhòngdì and 去国外 as qùguó wài.
 3. **Boundary rule.** Where the lemma contract's boundary rule would split the longest match at a position (をして
    in 仕事をしている), that longest edge is dropped.
 4. **Function words.** An edge is a function word when one of its results has a lemma in `functionWords` and a

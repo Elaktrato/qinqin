@@ -5,6 +5,7 @@
 	import {
 		STORED_HINT_KINDS,
 		HINT_MODES,
+		HINTS_SETTINGS_KEY,
 		hintApplies,
 		hintPatch,
 		readHintSettings,
@@ -56,6 +57,31 @@
 		kind === 'written' ? HINTED_CARDS.filter((card) => hintApplies(kind, card)) : HINTED_CARDS;
 	const MODE_OPTIONS = HINT_MODES.map((mode) => ({ value: mode, label: MODE_LABELS[mode] }));
 
+	/** The mode every card of `kind` shares, or '' when they differ (the "All cards" choice then says so). */
+	function commonMode(kind: StoredHintKind): HintMode | '' {
+		const modes = new Set(
+			cardsOf(kind)
+				.filter((card) => hintApplies(kind, card))
+				.map((card) => settings[kind][card])
+		);
+		return modes.size === 1 ? [...modes][0] : '';
+	}
+
+	/** Sets `kind` to one mode on every card that offers it, in one save (the per-card choices stay below to differ). */
+	async function changeAll(kind: StoredHintKind, value: string): Promise<void> {
+		if (!workspace) return;
+		const mode = HINT_MODES.find((m) => m === value);
+		if (mode === undefined) return;
+		const cards = cardsOf(kind).filter((card) => hintApplies(kind, card));
+		const patch = { [HINTS_SETTINGS_KEY]: { [kind]: Object.fromEntries(cards.map((card) => [card, mode])) } };
+		error = '';
+		try {
+			await session.workspaces.setSettings(workspace.id, patch);
+		} catch (err) {
+			error = errorText(err, t('settings.saveFailed'));
+		}
+	}
+
 	async function change(kind: StoredHintKind, card: StudyCardKind, value: string): Promise<void> {
 		if (!workspace) return;
 		const mode = HINT_MODES.find((m) => m === value);
@@ -76,27 +102,40 @@
 			<fieldset data-hint-kind={kind}>
 				<legend>{KIND_LABELS[kind]}</legend>
 				<p class="note">{KIND_NOTES[kind]}</p>
-				<ul>
-					{#each cardsOf(kind) as card (card)}
-						<li>
-							<span class="card">{CARD_LABELS[card]}</span>
-							{#if hintApplies(kind, card)}
-								<Select
-									label={t('settings.hints.rowLabel', {
-										kind: KIND_LABELS[kind],
-										card: CARD_LABELS[card]
-									})}
-									hideLabel
-									value={settings[kind][card]}
-									options={MODE_OPTIONS}
-									onchange={(e) => change(kind, card, e.currentTarget.value)}
-								/>
-							{:else}
-								<span class="note">{t('settings.hints.notOffered')}</span>
-							{/if}
-						</li>
-					{/each}
-				</ul>
+				<!-- One choice for every card first; the cards one by one only for someone who wants them to differ. -->
+				<Select
+					label={t('settings.hints.allCards')}
+					value={commonMode(kind)}
+					options={[
+						...(commonMode(kind) === '' ? [{ value: '', label: t('settings.hints.mixed') }] : []),
+						...MODE_OPTIONS
+					]}
+					onchange={(e) => changeAll(kind, e.currentTarget.value)}
+				/>
+				<details class="per-card">
+					<summary>{t('settings.hints.perCard')}</summary>
+					<ul>
+						{#each cardsOf(kind) as card (card)}
+							<li>
+								<span class="card">{CARD_LABELS[card]}</span>
+								{#if hintApplies(kind, card)}
+									<Select
+										label={t('settings.hints.rowLabel', {
+											kind: KIND_LABELS[kind],
+											card: CARD_LABELS[card]
+										})}
+										hideLabel
+										value={settings[kind][card]}
+										options={MODE_OPTIONS}
+										onchange={(e) => change(kind, card, e.currentTarget.value)}
+									/>
+								{:else}
+									<span class="note">{t('settings.hints.notOffered')}</span>
+								{/if}
+							</li>
+						{/each}
+					</ul>
+				</details>
 			</fieldset>
 		{/each}
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
@@ -112,6 +151,22 @@
 	legend {
 		font-weight: var(--weight-strong);
 		padding: 0;
+	}
+	fieldset {
+		display: grid;
+		gap: var(--space-2);
+	}
+	.per-card summary {
+		display: flex;
+		align-items: center;
+		min-height: var(--hit);
+		color: var(--reading-accent);
+		font-weight: var(--weight-strong);
+		cursor: pointer;
+	}
+	.per-card summary:focus-visible {
+		outline: var(--focus-ring);
+		outline-offset: var(--focus-ring-offset);
 	}
 	ul {
 		display: grid;

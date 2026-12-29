@@ -233,7 +233,7 @@ describe('buildLevelQueue', () => {
 		expect(queue).toEqual([{ cardId: 'level:2', entryId: 2, virtual: true, kind: 'vocab' }]);
 	});
 
-	it('skips non-word entries', () => {
+	it('studies words and one-character words, never sentences', () => {
 		const queue = buildLevelQueue({
 			ctx: UTC_CONTEXT,
 			w: DEFAULT_W,
@@ -245,22 +245,25 @@ describe('buildLevelQueue', () => {
 			now: NOW
 		});
 
-		expect(queue).toEqual([{ cardId: 'level:2', entryId: 2, virtual: true, kind: 'vocab' }]);
+		expect(queue).toEqual([
+			{ cardId: 'level:1', entryId: 1, virtual: true, kind: 'vocab' },
+			{ cardId: 'level:2', entryId: 2, virtual: true, kind: 'vocab' }
+		]);
 	});
 
-	it('skips a non-word entry even when a card matches it', () => {
+	it('a one-character word uses the vocab card a characters deck already made', () => {
 		const queue = buildLevelQueue({
 			ctx: UTC_CONTEXT,
 			w: DEFAULT_W,
 			entries: [entry(1, 'character')],
 			cards: [card('c1', 1)],
-			reviews: [review('c1', 3, '2026-01-01T00:00:00.000Z')],
+			reviews: [],
 			newLimit: 20,
 			reviewLimit: 100,
 			now: NOW
 		});
 
-		expect(queue).toEqual([]);
+		expect(queue).toEqual([{ cardId: 'c1', entryId: 1, virtual: false, kind: 'vocab' }]);
 	});
 
 	it('dedupes repeated entries and keeps the first occurrence', () => {
@@ -417,7 +420,7 @@ describe('level setup helpers', () => {
 
 	it('counts the entries a unit studies', () => {
 		const entries = [entry(1), entry(2, 'character'), entry(3, 'sentence')];
-		expect(levelEntryCount(entries, 'word')).toBe(1);
+		expect(levelEntryCount(entries, 'word')).toBe(2);
 		expect(levelEntryCount(entries, 'character')).toBe(1);
 	});
 });

@@ -231,6 +231,7 @@ German is a study language with Croatian or English meanings, built from open da
 
 - `dewiktionary-hr`: every German word German Wiktionary lists a Croatian translation for (kaikki.org's extract of the German edition, CC BY-SA 4.0), one sense per translated meaning (a slang or rude one with a Croatian note: žargon, nepristojno, vulgarno, pogrdno), with the article and plural of nouns as a reading (`das Haus, die Häuser`; a plural-only noun `die Leute`) and the IPA. A word whose noun entries differ in gender or plural gives each meaning its own entry's article line (Gehalt: `der Gehalt, die Gehalte` for the content, `das/der Gehalt, die Gehälter` for the salary; Bank: `die Bänke` for the bench, `die Banken` for the bank), and the plural's own line names the meaning of its entry. For the A1–B1 words, `server/tools/germanpacks/croatian-fixes.tsv` puts the everyday meaning first, adds it where the translations miss it (Fuß: stopalo, Glas: čaša) and writes standard Croatian for a misspelt or non-standard gloss (bioskop → kino); agents acting as teachers reviewed it (`REVIEW-meanings.md` beside it), and the build names any line that no longer matches. Irregular forms (ging, gegangen, Häuser, besser) that the rule table does not lead back to their word get a short Croatian entry of their own ("preterit glagola „gehen“ – ići").
 - `enwiktionary-de-en`: German words with English meanings from English Wiktionary (kaikki.org's extract of German entries, CC BY-SA 4.0): Wiktionary's qualifiers kept in front ("(colloquial, mildly vulgar) great"), the article and plural of nouns and the IPA, as in `dewiktionary-hr`, and each verb's conjugation table from English Wiktionary's rows in `dewiktionary-hr`'s cells (present, simple past, perfect, Konjunktiv II, imperative, participle, auxiliary; the conjugation drill reads it, so German with English meanings needs no Croatian dictionary for it) (each meaning with its own entry's article line where the noun entries differ: `der See` the lake, `die See` the sea; the genders of the entry's head template, without the regional ones). A noun Wiktionary files as derived from another word (Lehrer "agent noun of lehren", Freundin "female equivalent of Freund", diminutives) is a word of its own with its article; a meaning that is an inflected form of another word takes none (Bilder "plural of Bild"). A word's parts of speech are ordered by weight (articles first, then an entry with more meanings, or a form of a word with more; participles after the word's own meanings: bekannt "known" before "past participle of bekennen"); obsolete, archaic, dialectal, dated, rare and nonstandard meanings go last. A form's own line names its word and that word's meaning ("first/third-person singular preterite of gehen – to go, to walk"), except for pronouns, whose line says it already ("dative of ich: me, to me"). `server/tools/germanpacks/english-first.tsv` moves a reviewed meaning first for frequent words whose extract order misleads (ja "yes", bitte "please", wie "how"; for the A1–B1 words also Messer "knife", weiß "white", Uhr "clock"); the build fails if a listed word or meaning is gone, so a new extract shows what to review again.
+- `de-forms` (type `lemma-forms`, `server/tools/germanpacks forms`, from the same extract): the form index that leads an inflected form to its word, so the Reader and the lookup read *war* as *sein*, *Pläne* as *Plan*, *besser* as *gut* and *mir* as *ich*, and the Reader's known share counts them as the word (an intermediate learner's text was full of "new" words that were forms of words they knew). Its rows are every single-word form of English Wiktionary's conjugation, declension and comparison tables and of its pages of inflected forms, one row per person and case (*muss*: present 1st person singular, present 3rd person singular), with the shared grammemes (`pret`, `subj`, `1per`, `datv`, `plur`...; Konjunktiv II is `pret,subj`). Phrases (*fängt an*, *am besten*), old, dialect and colloquial forms, a form with its article, a personal pronoun table's whole paradigm and a gender alone (the gerund *Essen*) are left out.
 - `de-frequency`: Hermit Dave's FrequencyWords list for German (OpenSubtitles 2018, CC BY-SA 4.0), each form's count added to the words it is a form of, so starter decks and lookups have an order. The list writes every word in lower case, so a word that is also a capitalised noun (abendessen, klasse, ansage) shares its count with the noun by how Wiktionary's example sentences write it inside a sentence (Abendessen gets most, das Es nothing).
 - `de-sentences-tatoeba-hr` and `de-sentences-tatoeba-en`: Tatoeba's German sentences with a Croatian or an English translation (CC BY 2.0 FR), at most five per word, shortest first, each with its owners. Each states its translation language (`glossLanguage`), so a server gets the one of its meaning language and an English learner never sees Croatian translations.
 - `de-hr-ai`: Croatian meanings for the most frequent words that have no Croatian translation on Wiktionary, written by an AI model from Wiktionary's German definitions. Its notice says they are AI-written and not checked one by one (`croatian-fixes.tsv` corrects the first meaning of A1–B1 words here too); it carries Wiktionary's licence. The AI's answers are committed as `server/tools/germanpacks/ai-glosses.jsonl.gz`, and the workflow builds the pack from them.
@@ -1189,8 +1190,9 @@ pack](#refreshing-a-remote-pack)).
 
 The phrases under **Words that go together** on the entry page and in the collocation drill (*eine Entscheidung
 treffen*, 打电话, 電話を切る; `docs/contracts/collocations/`) come from the collocation packs `zh-collocations`,
-`ja-collocations` and `de-collocations` (remote packs, CC BY-SA 4.0). The `collocation-packs` workflow builds them with
-`go run ./tools/collocationpacks build --language <code> --input <file>`:
+`ja-collocations`, `de-collocations`, `es-`, `pt-`, `fr-`, `it-`, `ru-`, `en-`, `lt-` and `ko-collocations` (remote
+packs, CC BY-SA 4.0). The `collocation-packs` workflow builds them with
+`go run ./tools/collocationpacks build --language <code> --input <file> [--frequency <pack folder>]`:
 
 - **Chinese** from kaikki.org's extract of English Wiktionary's Chinese entries (https://kaikki.org/dictionary/Chinese/):
   a short usage example of a word (at most 8 characters, two pinyin words, the word at its start or end) is a phrase,
@@ -1202,11 +1204,25 @@ treffen*, 打电话, 電話を切る; `docs/contracts/collocations/`) come from 
   (https://dumps.wikimedia.org/dewiktionary/; kaikki.org's German extract does not carry them): each combination that
   holds the word (*eine Entscheidung treffen*, *Kaffee trinken*), under the word and, when the partner has a German
   entry, under the partner. Names, places and lists of function words are left out.
+- **Spanish, Portuguese, French, Italian, Russian, English and Lithuanian** from kaikki.org's extracts of English
+  Wiktionary (https://kaikki.org/dictionary/<Language>/): a usage example (not a quotation) of 2 to 4 words without
+  punctuation that holds the word (or one of its forms) once and exactly one other word that is no function word
+  (*llamar la atención*, *банковский счёт*, *lampe de poche*), under the word and under the partner. The word must be
+  in the language's frequency pack (`--frequency`; not for Lithuanian, whose list is short), which leaves out the rare
+  and technical entries; senses marked vulgar or offensive and examples with a vulgar English translation are left out.
+  Russian and Lithuanian phrases drop the stress marks, which the reading keeps.
+- **Korean** from the Basic Korean Dictionary (한국어기초사전, NIKL, CC BY-SA 2.0 KR; the export pinned by
+  `server/tools/koreanpacks/pin.json`): its phrase examples (용례 of type 구) of two words that hold the word, a noun
+  with its particle (의견을 밝히다, 손을 빌리다), under the word and under the partner. The derived pack is shared under
+  CC BY-SA 4.0, a later version with the same licence elements.
 
+The new languages list at most 30 phrases a word: its own first, then the phrases it partners, the most frequent other
+word first (by the frequency pack).
 The build of 2026-12-25 kept about 9,600 Chinese, 9,000 Japanese and 193,000 German rows (a phrase counts once under
-its word and once more under its partner when that is a word of the source).
-Each pack's report (in the workflow's log) counts what was kept and dropped and why, with a sample. Russian, Spanish
-and Portuguese have no pack yet: English Wiktionary's short examples of them are too few and too noisy.
+its word and once more under its partner when that is a word of the source); a local build on 2026-12-29 kept about
+380,000 Korean, 15,600 Russian, 10,900 English, 4,300 French, 2,000 Italian, 1,700 Spanish, 1,000 Lithuanian and 550
+Portuguese rows. English Wiktionary has few short Portuguese and Spanish examples, so those packs are small.
+Each pack's report (in the workflow's log) counts what was kept and dropped and why, with a sample.
 
 To refresh them: run the workflow (Actions, or label a pull request `collocation-packs`), read the reports and samples,
 upload the zips of `collocation-packs-release` to the data release it names and commit its pin lines ([Refreshing a

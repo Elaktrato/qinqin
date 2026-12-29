@@ -10,6 +10,7 @@
 	import { aiReady } from '#lib/features/aiReady.svelte.ts';
 	import { aiOn } from '#lib/features/index.ts';
 	import { readAiVoice } from '#lib/audio/aiVoice.ts';
+	import { languageLabel } from '#lib/languages/index.ts';
 	import { PageHead, Row, Section, StateNote } from '#lib/ui/index.ts';
 	import SettingsList from '#lib/settings/SettingsList.svelte';
 	import {
@@ -18,6 +19,8 @@
 		parseSettingsScreen,
 		screenLabel,
 		screenParentHref,
+		screenParentLabel,
+		screenSub,
 		settingsHref,
 		settingsTitleParts
 	} from '#lib/settings/tabs.ts';
@@ -36,7 +39,7 @@
 
 	// The rows that open a screen under another one (Study → What you know, Scheduling, Time off and More; Reading
 	// aids → Visual aids); Account and Appearance list their own.
-	const child = (s: SettingsScreen) => ({ label: screenLabel(s), href: settingsHref(s) });
+	const child = (s: SettingsScreen) => ({ label: screenLabel(s), sub: screenSub(s), href: settingsHref(s) });
 	const below = {
 		known: child('known'),
 		scheduling: child('scheduling'),
@@ -44,6 +47,12 @@
 		studymore: child('studymore'),
 		aids: child('aids')
 	};
+
+	/** "Chinese (Novels)", or the language alone for an unnamed workspace (the Language screen's hint names it). */
+	function workspaceName(workspace: { language: string; name?: string | null }): string {
+		const language = languageLabel(workspace.language);
+		return workspace.name ? t('settings.workspaces.labelNamed', { language, name: workspace.name }) : language;
+	}
 
 	// Home and navigation's old links (`?tab=layout`, `?tab=home`) open Home in edit mode (#493), `#bottom-bar` at the
 	// bottom bar; the old address is replaced.
@@ -69,9 +78,12 @@
 	</nav>
 
 	{#if screen !== null}
-		<div class="screen">
+		<!-- top: a screen of the list itself (not the admin area, whose pages bring their own head). On a wide screen the list
+		     stands beside it, so its back link is left out. -->
+		<div class="screen" class:top={screen !== 'admin' && screenParentLabel(screen) === undefined}>
 			<!-- The admin area brings its own head per page (#367). -->
-			{#if screen !== 'admin'}<PageHead title={screenLabel(screen)} back={screenParentHref(screen)} />{/if}
+			<!-- The screen's name in the large size, so it stands above its section headings. -->
+			{#if screen !== 'admin'}<PageHead title={screenLabel(screen)} back={screenParentHref(screen)} big />{/if}
 			{#key screen}
 				<div class="body">
 					{#if loaded?.screen === 'account'}
@@ -104,14 +116,17 @@
 						<BlockedPeople />
 					{:else if loaded?.screen === 'study'}
 						{@const [{ default: StudySettings }, { default: StudyDaySettings }] = loaded.parts}
-						<StudySettings part="study" />
-						<StudyDaySettings />
+						<!-- The screens under Study come first, so the way to them is not below the forms (the settings
+						     clean-up); Daily goals live in Progress and its row goes there. -->
 						<Section>
 							<Row {...below.known} />
 							<Row {...below.scheduling} />
 							<Row {...below.timeoff} />
 							<Row {...below.studymore} />
+							<Row label={t('settings.goal.title')} sub={t('settings.goal.moved')} href="/stats/goals" />
 						</Section>
+						<StudySettings part="study" />
+						<StudyDaySettings />
 					{:else if loaded?.screen === 'known'}
 						{@const [{ default: KnownSettings }, { default: LevelCheck }] = loaded.parts}
 						<KnownSettings fromSetup={page.url.searchParams.get('from') === 'setup'} />
@@ -195,6 +210,12 @@
 					{:else if loaded?.screen === 'ai'}
 						{@const { default: AiSettings } = loaded.parts}
 						<AiSettings />
+					{:else if loaded?.screen === 'language'}
+						{@const [{ default: InterfaceLanguage }, { default: WorkspaceLanguageSettings }] = loaded.parts}
+						<InterfaceLanguage />
+						{#if session.workspaces.current}
+							<WorkspaceLanguageSettings label={workspaceName(session.workspaces.current)} />
+						{/if}
 					{:else if loaded?.screen === 'appearance'}
 						{@const { default: AppearanceSettings } = loaded.parts}
 						<AppearanceSettings part="look" />
@@ -276,6 +297,10 @@
 			display: block;
 			position: sticky;
 			top: calc(var(--space-4) + var(--safe-top));
+		}
+
+		.screen.top :global(.page-head .bar) {
+			display: none;
 		}
 	}
 </style>

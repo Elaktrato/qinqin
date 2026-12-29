@@ -121,7 +121,7 @@ func readDe(r io.Reader) (*extraction, error) {
 	}
 	for _, row := range found {
 		if titles[row.lemma] && row.lemma != row.Word {
-			ex.add(collocations.Row{Word: row.lemma, Phrase: row.Phrase, Partner: row.headSurface}, "under the partner")
+			ex.add(collocations.Row{Word: row.lemma, Phrase: row.Phrase, Partner: row.headSurface}, underPartner)
 		}
 	}
 	return ex, nil

@@ -33,6 +33,8 @@
 	"widgets.characters.unresolved": "{count, plural, one {Nepavyko nustatyti # kortelės, todėl skaičius gali būti per mažas.} few {Nepavyko nustatyti # kortelių, todėl skaičius gali būti per mažas.} many {Nepavyko nustatyti # kortelės, todėl skaičius gali būti per mažas.} other {Nepavyko nustatyti # kortelių, todėl skaičius gali būti per mažas.}}",
 	"widgets.course.description": "Kita jūsų kurso pamoka vienu bakstelėjimu ir kiek jau nuveikėte.",
 	"widgets.course.done": "Baigėte kursą.",
+	"widgets.course.fromBeginning": "Pradėti nuo pradžių",
+	"widgets.course.fromCards": "Tavo kortelės jau moka {known} iš {total} žodžių iki dalies „{section}“.",
 	"widgets.course.progress": "Baigta skyrių: {done} iš {units} · sutikta žodžių: {met} iš {words}",
 	"widgets.course.roadmap": "Kelio žemėlapis",
 	"widgets.course.start": "Pradėkite nuo pat pradžių – po vieną trumpą pamoką.",

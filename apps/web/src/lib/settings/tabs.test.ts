@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
+	screenSub,
+	searchSettings,
 	ADMIN_SECTIONS,
 	adminSectionHref,
 	movedTabHref,
@@ -18,7 +20,7 @@ describe('the Settings list', () => {
 	it('has the board’s three sections in order; Server admin only for an admin', () => {
 		expect(SETTINGS_LIST(false).map((s) => [s.id, s.screens])).toEqual([
 			['workspace', ['study', 'display', 'sound', 'features', 'ai']],
-			['app', ['appearance', 'notifications', 'keyboard', 'workspaces']],
+			['app', ['appearance', 'language', 'notifications', 'keyboard', 'workspaces']],
 			['data', ['data', 'about']]
 		]);
 		expect(SETTINGS_LIST(true)[2].screens).toEqual(['data', 'admin', 'about']);
@@ -36,6 +38,7 @@ describe('the Settings list', () => {
 			'Features',
 			'AI',
 			'Appearance and layout',
+			'Language',
 			'Notifications',
 			'Keyboard and lookup',
 			'Workspaces',
@@ -169,5 +172,33 @@ describe('settingsTitleParts', () => {
 	it('reads a missing or unknown admin section as the admin home', () => {
 		expect(settingsTitleParts('admin', null)).toEqual(['Server admin', 'Settings']);
 		expect(settingsTitleParts('admin', 'nope')).toEqual(['Server admin', 'Settings']);
+	});
+});
+
+describe('the list lines and Search settings (the settings clean-up)', () => {
+	it('gives every row of the list a line saying what its screen holds', () => {
+		for (const section of SETTINGS_LIST(true))
+			for (const screen of section.screens) expect(screenSub(screen), screen).toBeTruthy();
+	});
+
+	it('finds a screen by its name, its line or a search word, names first, any letter case or accent', () => {
+		expect(searchSettings('', false)).toEqual([]);
+		expect(searchSettings('   ', false)).toEqual([]);
+		expect(searchSettings('time off', false)[0]).toBe('timeoff');
+		expect(searchSettings('PINYIN', false)).toContain('display');
+		expect(searchSettings('vacation', false)).toEqual(['timeoff']);
+		expect(searchSettings('vac', false)).toEqual(['timeoff']);
+		expect(searchSettings('interface language', false)).toContain('language');
+		expect(searchSettings('dark mode', false)).toContain('appearance');
+		expect(searchSettings('zzzz-nothing', false)).toEqual([]);
+	});
+
+	it('needs every word; Server admin only for an administrator; never a dictionary page (it needs an id)', () => {
+		expect(searchSettings('backup restore', false)).toContain('yourdata');
+		expect(searchSettings('backup nowhere', false)).toEqual([]);
+		expect(searchSettings('invites', false)).not.toContain('admin');
+		expect(searchSettings('invites', true)).toContain('admin');
+		const all = SETTINGS_SCREENS.flatMap((s) => searchSettings(s, true));
+		expect(all).not.toContain('dictionary');
 	});
 });

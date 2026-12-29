@@ -420,6 +420,7 @@
 	"reader.library.added": "Added \"{title}\".",
 	"reader.library.audioSub": "Audio · {name}",
 	"reader.library.bookSub": "Chapter {chapter} of {count} · {author}",
+	"reader.library.bookSubNoAuthor": "Chapter {chapter} of {count}",
 	"reader.library.booksIn": "{count, plural, one {# book in} other {# books in}}",
 	"reader.library.chapters": "{count, plural, one {# chapter} other {# chapters}}",
 	"reader.library.continue": "Continue",

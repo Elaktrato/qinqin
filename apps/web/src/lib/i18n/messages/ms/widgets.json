@@ -33,6 +33,8 @@
 	"widgets.characters.unresolved": "{count, plural, other {# kad tidak dapat dikenal pasti, jadi angka ini mungkin kurang daripada sebenar.}}",
 	"widgets.course.description": "Pelajaran seterusnya dalam kursus anda, sekali ketik sahaja, dan sejauh mana kemajuan anda.",
 	"widgets.course.done": "Anda telah menamatkan kursus ini.",
+	"widgets.course.fromBeginning": "Mula dari awal",
+	"widgets.course.fromCards": "Kad anda sudah tahu {known} daripada {total} perkataan sebelum {section}.",
 	"widgets.course.progress": "{done} daripada {units} unit selesai · {met} daripada {words} perkataan ditemui",
 	"widgets.course.roadmap": "Peta perjalanan",
 	"widgets.course.start": "Mulakan dari awal, satu pelajaran pendek pada satu masa.",

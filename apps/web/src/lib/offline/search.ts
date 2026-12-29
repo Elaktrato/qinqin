@@ -35,6 +35,8 @@ export interface OfflineSearchQuery {
 	scheme?: string;
 	level?: string;
 	limit?: number;
+	/** The person's dictionary order (ids): among words a meaning finds equally well, an earlier dictionary's first. */
+	dicts?: readonly number[];
 }
 
 /** One device hit: the entry id and why it matched ("written", "gloss" or a reading type); mark as the server's (#789). */
@@ -183,7 +185,7 @@ export async function offlineSearchIds(db: OfflineDB, q: OfflineSearchQuery): Pr
 			await db.entriesByPlainPrefix(lower, TIER_CAP),
 			(r) => r.plain.startsWith(lower) && r.type === 'bopomofo'
 		);
-	if (out.length < limit) glossRanked(await glossTier(db, lower), limit, out, seen, inScope);
+	if (out.length < limit) glossRanked(await glossTier(db, lower), limit, out, seen, inScope, q.dicts ?? []);
 	return out;
 }
 
@@ -308,28 +310,47 @@ function toneMatch(language: string, text: string): ((r: Reading, prefix: boolea
 }
 
 /**
- * glossRanked: the gloss tier's entries appended to out, by rank, those found only by rude meanings after all the
- * others (the server's rudeLast, #789), each with the strongest mark of its records; a plain match in any record makes
- * the entry plain.
+ * glossRanked: the gloss tier's entries appended to out, by fit, then by the place in `order` (the person's dictionary
+ * order) of the dictionary of their best fit, then by rank, those found only by rude meanings after all the others (the
+ * server's rudeLast, #789), each with the strongest mark of its records; a plain match in any record makes the entry
+ * plain.
  */
 function glossRanked(
 	found: readonly { entry: EntryRecord; mark: RudeMark | null; fit: number }[],
 	limit: number,
 	out: OfflineHitId[],
 	seen: Set<number>,
-	inScope: (e: EntryRecord) => boolean
+	inScope: (e: EntryRecord) => boolean,
+	order: readonly number[]
 ): void {
-	const byId = new Map<number, { entry: EntryRecord; plain: boolean; mark: RudeMark | null; fit: number }>();
+	const place = (dict: number) => {
+		const i = order.indexOf(dict);
+		return i < 0 ? order.length : i;
+	};
+	type Match = { entry: EntryRecord; plain: boolean; mark: RudeMark | null; fit: number; dict: number };
+	const byId = new Map<number, Match>();
 	for (const h of found) {
 		if (!inScope(h.entry)) continue;
-		const had = byId.get(h.entry.id) ?? { entry: h.entry, plain: false, mark: null, fit: FIT_PARTIAL };
+		const had: Match = byId.get(h.entry.id) ?? {
+			entry: h.entry,
+			plain: false,
+			mark: null,
+			fit: FIT_PARTIAL,
+			dict: order.length
+		};
 		had.plain ||= h.mark === null;
 		had.mark = stronger(had.mark, h.mark);
-		had.fit = Math.min(had.fit, h.fit);
+		if (h.mark === null) {
+			const d = place(h.entry.dict);
+			if (h.fit < had.fit || (h.fit === had.fit && d < had.dict)) {
+				had.fit = h.fit;
+				had.dict = d;
+			}
+		} else had.fit = Math.min(had.fit, h.fit);
 		byId.set(h.entry.id, had);
 	}
 	const ranked = [...byId.values()].sort((a, b) => rankCompare(a.entry, b.entry));
-	const plain = ranked.filter((r) => r.plain).sort((a, b) => a.fit - b.fit);
+	const plain = ranked.filter((r) => r.plain).sort((a, b) => a.fit - b.fit || a.dict - b.dict);
 	for (const h of [...plain, ...ranked.filter((r) => !r.plain)]) {
 		if (out.length >= limit) return;
 		if (seen.has(h.entry.id)) continue;
@@ -455,6 +476,14 @@ export async function offlineSearch(db: OfflineDB, q: OfflineSearchQuery): Promi
 						? { dictionaryId: r.dict, gloss }
 						: { dictionaryId: r.dict, gloss, glossLanguage }
 				);
+		}
+		if (q.dicts && q.dicts.length > 0) {
+			const order = q.dicts;
+			const place = (g: SearchGloss) => {
+				const i = order.indexOf(g.dictionaryId);
+				return i < 0 ? order.length : i;
+			};
+			glosses.sort((a, b) => place(a) - place(b));
 		}
 		const radical =
 			(await Promise.all(records.map((r) => db.linksFrom(r.dict, r.rev, id))))
