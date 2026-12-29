@@ -54,6 +54,8 @@
 		t('study.grade.good'),
 		t('study.grade.easy')
 	]);
+	// The grades in their own colours, as on the grade buttons and the hardest words below (Again red, not chart blue).
+	const GRADE_COLOURS = ['var(--grade-again)', 'var(--grade-hard)', 'var(--grade-good)', 'var(--grade-easy)'];
 </script>
 
 {#if moments > 0}
@@ -95,7 +97,8 @@
 			parts={review.grades.map((count, i) => ({
 				label: gradeNames[i],
 				value: count,
-				text: formatPercent(count / reviews)
+				text: formatPercent(count / reviews),
+				colour: GRADE_COLOURS[i]
 			}))}
 		/>
 		{#if recall.length > 1}

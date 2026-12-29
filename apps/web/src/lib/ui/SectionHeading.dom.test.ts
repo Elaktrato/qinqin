@@ -15,12 +15,12 @@ describe('SectionHeading', () => {
 		expect(h.textContent).toBe('In “Study all”');
 	});
 
-	it('draws sentence case in the text colour, heavier and larger than a field label, with a 1px line rule', () => {
+	it('draws sentence case in the text colour, heavier and larger than a field label, with a 1px hair rule', () => {
 		expect(css).toMatch(/font-size: var\(--font-size-section\)/);
 		expect(css).toMatch(/font-weight: var\(--weight-heavy\)/);
 		expect(css).not.toMatch(/text-transform/);
 		expect(css).toMatch(/\.text \{[^}]*color: var\(--text\)/);
-		expect(css).toMatch(/border-bottom: 1px solid var\(--line\)/);
+		expect(css).toMatch(/border-bottom: 1px solid var\(--hair\)/);
 	});
 
 	it('keeps a 1rem step from its rule to the content below; a Section does not override it (#505)', () => {

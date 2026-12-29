@@ -94,13 +94,13 @@ describe('the mistake notebook', () => {
 		const items = within(list).getAllByRole('listitem');
 		// The drill item (two days ago) before the card (three days ago).
 		expect(items[0].textContent).toContain('sample-2');
-		expect(items[0].textContent).toContain('Answered wrong');
+		// One mistake per row is the point of the page: no row repeats "Answered wrong".
+		expect(items[0].textContent).not.toContain('Answered');
 		expect(items[1].textContent).toContain('学习');
 		expect(items[1].textContent).toContain('Card: Recognise');
-		expect(items[1].textContent).toContain('Answered Again');
 		expect(
 			within(items[1])
-				.getByRole('link', { name: /^学习 Answered Again/ })
+				.getByRole('link', { name: /^学习 Card: Recognise/ })
 				.getAttribute('href')
 		).toBe('/entry/1');
 		expect(

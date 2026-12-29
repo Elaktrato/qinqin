@@ -262,8 +262,6 @@
 	"study.notebook.tab.all": "Все · {count}",
 	"study.notebook.tabs": "Тип ошибки",
 	"study.notebook.title": "Тетрадь ошибок",
-	"study.notebook.wrong.again": "Ответ «Снова»",
-	"study.notebook.wrong.drill": "Неверный ответ",
 	"study.notebook.wrong.notPassed": "Не сдано: правильно {score} из {total}",
 	"study.notebook.wrong.score": "Правильно {score} из {total}",
 	"study.offline.companion": "Сопутствующие карточки вернутся, когда появится подключение к интернету.",

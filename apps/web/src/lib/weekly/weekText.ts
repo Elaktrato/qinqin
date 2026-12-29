@@ -250,7 +250,8 @@ export function summaryLines(
 						t('weekly.term.flashcardsOnly', { time: formatDuration(flash.value) })
 					)
 				: countLine('time', t('weekly.term.studyTime'), time, s.nothingToCompare, s.inProgress);
-		return [...lines, timeLine, ...tail];
+		// Home shows the streak in its head already: the compact card leaves it out (no number twice on one screen).
+		return [...lines, timeLine, tail[0]];
 	}
 	const lines = s.rows.map((row) =>
 		countLine(row.key, rowLabel(row, sources), row, s.nothingToCompare, s.inProgress)

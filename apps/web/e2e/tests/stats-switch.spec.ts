@@ -36,7 +36,7 @@ test('switching Stats off hides its pages, section and widgets; switching it on 
 	await expect(page.getByRole('heading', { level: 1, name: 'Goals' })).toBeVisible();
 	await expect(page.getByRole('navigation', { name: 'Progress views' })).toHaveCount(0);
 	await page.goto('/stats');
-	await page.getByRole('link', { name: 'Settings → Features' }).click();
+	await page.getByRole('link', { name: 'Turn it on in Settings' }).click();
 	await expect(page).toHaveURL(/\/settings\?tab=features$/);
 	await statsSwitch.check();
 	await expect(page.getByText('Saved', { exact: true })).toBeVisible();

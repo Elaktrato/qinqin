@@ -7,7 +7,7 @@
 	import type { IconName } from '#lib/ui/icons/lucide.ts';
 	import { practiceHref } from '../route';
 	import { planMinutes, planQuestions, type ExamHistory } from './exam';
-	import { examTitle, levelLabel, scoreValue, sectionLabel, typeLabel } from './labels';
+	import { examTitle, levelLabel, levelRank, scoreValue, sectionLabel, typeLabel } from './labels';
 	import { sectionsOf, type ExamPack, type ExamPackInfo, type Section as ExamSection } from './pack';
 	import { scoreExam } from './report';
 	import type { RunningExam } from './running';
@@ -35,7 +35,12 @@
 	} = $props();
 
 	const info = $derived(packs.find((p) => p.packId === selected) ?? packs[0]);
-	const tabs = $derived(packs.map((p) => ({ id: p.packId, label: levelLabel(p.level) })));
+	// Easiest level first (N5 before N1), the order a learner climbs.
+	const tabs = $derived(
+		[...packs]
+			.sort((a, b) => levelRank(a.level) - levelRank(b.level))
+			.map((p) => ({ id: p.packId, label: levelLabel(p.level) }))
+	);
 	const latest = $derived(history.exams.filter((e) => e.pack === info?.packId).slice(0, 3));
 	const ICONS: Record<ExamSection, IconName> = {
 		vocab: 'words',
@@ -51,7 +56,7 @@
 	const questions = $derived(pack === null ? 0 : pack.items.reduce((n, it) => n + it.questions.length, 0));
 </script>
 
-<div class="page-body">
+<div class="exam-home">
 	<PageHead title={t('practice.exam.title')} back={practiceHref({ view: 'list' })} />
 	<p class="intro">{t('practice.exam.home.intro')}</p>
 
@@ -65,7 +70,7 @@
 		/>
 	{:else}
 		{#if tabs.length > 1}
-			<Tabs label={t('practice.exam.home.level')} {tabs} {selected} {onselect} />
+			<Tabs label={t('practice.exam.home.level')} {tabs} {selected} {onselect} scroll />
 		{/if}
 
 		{#if running !== null}
@@ -208,6 +213,7 @@
 	}
 	.foot {
 		margin-top: var(--space-5);
+		text-align: start;
 	}
 	.muted {
 		margin: 0;

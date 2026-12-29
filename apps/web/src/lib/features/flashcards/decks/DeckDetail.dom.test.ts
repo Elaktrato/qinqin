@@ -167,7 +167,7 @@ describe('one deck (#360, DeckMine board)', () => {
 			'/flashcards/deck/d1/settings'
 		);
 		expect(screen.getByRole('button', { name: 'Export this deck' })).toBeTruthy();
-		expect(screen.getByRole('region', { name: 'Verbs numbers' }).textContent).toContain('3');
+		expect(screen.getByRole('region', { name: 'Verbs in numbers' }).textContent).toContain('3');
 		await fireEvent.click(screen.getByRole('button', { name: 'Study this deck' }));
 		await waitFor(() => expect(goto).toHaveBeenCalledWith('/study/session'));
 		expect(JSON.parse(sessionStorage.getItem(SESSION_CONFIG_KEY) as string)).toMatchObject({

@@ -49,8 +49,8 @@ export interface NotebookRow {
 	inStudyLanguage: boolean;
 	/** Where it comes from: the card type, the drill, grammar, the course. */
 	source: string;
-	/** What went wrong the last time. */
-	wrong: string;
+	/** What went wrong the last time, when it says more than "a mistake" (a score); null for a card or a drill item. */
+	wrong: string | null;
 	/** How many mistakes since it came in. */
 	mistakes: string;
 	/** "1 of 3 right in a row", or null before the first right answer. */
@@ -143,7 +143,7 @@ export function rowOf(item: NotebookItem, ctx: NotebookContext): NotebookRow {
 				title: card?.written ?? t('study.notebook.card.noWord'),
 				inStudyLanguage: card?.written !== undefined,
 				source: t('study.notebook.source.card', { kind: t(KIND_LABELS[ref.kind]) }),
-				wrong: t('study.notebook.wrong.again'),
+				wrong: null,
 				href: `/entry/${ref.entryId}`
 			};
 		}
@@ -155,7 +155,7 @@ export function rowOf(item: NotebookItem, ctx: NotebookContext): NotebookRow {
 				title: def !== undefined && drillItem !== undefined ? def.label(drillItem) : ref.item,
 				inStudyLanguage: true,
 				source: def?.title ?? ref.drill,
-				wrong: t('study.notebook.wrong.drill'),
+				wrong: null,
 				href: def === undefined ? null : practiceHref({ view: 'drill', drill: ref.drill })
 			};
 		}

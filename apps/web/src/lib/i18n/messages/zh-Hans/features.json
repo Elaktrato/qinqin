@@ -20,5 +20,7 @@
 	"features.stats.switchedOff": "统计已关闭",
 	"features.stats.title": "统计",
 	"features.switchedOff.loadFailed": "无法加载你的设置。请刷新页面重试。",
-	"features.switchedOff.text": "此功能已关闭。可以在“<link>设置 → 功能</link>”中重新开启。"
+	"features.switchedOff.text": "此功能已关闭。可以在“<link>设置 → 功能</link>”中重新开启。",
+	"features.switchedOff.turnOn": "在设置中开启",
+	"features.switchedOff.why": "没有删除任何内容：随时可以重新开启。"
 }

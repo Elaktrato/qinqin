@@ -43,7 +43,7 @@ test('the notebook gathers mistakes, practises them and takes one out by hand', 
 	await page.goto('/notebook');
 	await expect(page.getByRole('tab', { name: 'All · 2' })).toBeVisible();
 	await page.getByRole('tab', { name: 'Words' }).click();
-	await expect(page.getByRole('link', { name: /^你好 Answered Again/ })).toBeVisible();
+	await expect(page.getByRole('link', { name: /^你好 Card:/ })).toBeVisible();
 	await page.getByRole('tab', { name: 'Tones' }).click();
 	await expect(page.getByRole('link', { name: /Tone pairs/ })).toBeVisible();
 	await expect(page.getByRole('link', { name: /^你好/ })).toHaveCount(0);

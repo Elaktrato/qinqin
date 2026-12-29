@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { creditParts } from './creditParts';
 	import { t } from '#lib/i18n/index.ts';
 	import { exampleReadingLang, exampleReadingText } from '#lib/i18n/lang.ts';
 	import PopupStackView from '#lib/features/reader/PopupStackView.svelte';
@@ -271,7 +272,14 @@
 		</nav>
 
 		<footer class="credits">
-			{data.view.pack.name} · {data.view.pack.license} · {data.view.pack.attribution}
+			{data.view.pack.name} · {data.view.pack.license} ·
+			{#each creditParts(data.view.pack.attribution) as part, i (i)}{#if 'href' in part}<a
+						href={part.href}
+						rel="noopener noreferrer"
+						target="_blank"
+					>
+						{part.label}
+					</a>{:else}{part.text}{/if}{/each}
 		</footer>
 
 		<div class="dock">

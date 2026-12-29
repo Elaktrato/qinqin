@@ -262,8 +262,6 @@
 	"study.notebook.tab.all": "全部 · {count}",
 	"study.notebook.tabs": "錯題類型",
 	"study.notebook.title": "錯題本",
-	"study.notebook.wrong.again": "評為「重來」",
-	"study.notebook.wrong.drill": "答錯",
 	"study.notebook.wrong.notPassed": "未通過：答對 {score} / {total}",
 	"study.notebook.wrong.score": "答對 {score} / {total}",
 	"study.offline.companion": "連上網路後會恢復配套卡片。",

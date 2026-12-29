@@ -10,7 +10,7 @@
 	import FriendsTab from '#lib/friends/FriendsTab.svelte';
 	import MyGroups from '#lib/groups/MyGroups.svelte';
 	import { t } from '#lib/i18n/index.ts';
-	import { Tabs } from '#lib/ui/index.ts';
+	import { PageHead, Tabs } from '#lib/ui/index.ts';
 	import ActivityTab from './ActivityTab.svelte';
 	import SharedTab from './SharedTab.svelte';
 
@@ -35,7 +35,7 @@
 </script>
 
 <div class="page-body community">
-	<h1>{t('nav.community')}</h1>
+	<PageHead title={t('nav.community')} />
 	<Tabs label={t('nav.community.tabs')} {tabs} bind:selected onselect={select} scroll>
 		{#snippet panel(id)}
 			<div class="panel">
@@ -59,9 +59,6 @@
 		/* One column that never grows past the screen (minmax(0, …): 200 % text, #369). */
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-3);
-	}
-	h1 {
-		margin: 0;
 	}
 	.panel {
 		padding-block-start: var(--space-4);

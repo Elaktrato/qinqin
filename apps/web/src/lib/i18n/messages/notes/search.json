@@ -29,7 +29,6 @@
 	"search.own.source.journal": "Filter button and group heading: matches in journal entries; a count follows on the button.",
 	"search.own.source.note": "Filter button and group heading: matches in the learner's personal notes on dictionary entries.",
 	"search.own.source.sentence": "Filter button and group heading: matches in the learner's own sentences (added, saved from the reader, kept AI examples).",
-	"search.ownLink": "Link at the bottom of the Dictionary to the My notes tab.",
 	"search.parts.greyed": "Find by parts: a small note under the parts grid explaining why some parts are greyed out (they combine with nothing already picked).",
 	"search.parts.intro": "Find by parts (Dictionary): the one line under the head (SearchParts board). The person taps radicals or parts; the matching characters above get fewer with each pick.",
 	"search.parts.radicalName": "Accessible name of a chip; {char} is the radical glyph, {n} its Kangxi number.",

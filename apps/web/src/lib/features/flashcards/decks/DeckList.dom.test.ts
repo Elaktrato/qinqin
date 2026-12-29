@@ -77,9 +77,11 @@ describe('the deck list (#360, Decks board)', () => {
 		const verbs = await deckLink('Verbs');
 		expect(primaryActions(document.body)).toHaveLength(0);
 		expect(screen.getByRole('heading', { level: 1, name: 'Decks' })).toBeTruthy();
-		expect(screen.getByRole('link', { name: 'Import' }).getAttribute('href')).toBe('/flashcards/anki');
+		// One door to the Anki import (its row below), none in the bar.
+		expect(screen.queryByRole('link', { name: 'Import' })).toBeNull();
 		expect(verbs.getAttribute('href')).toBe('/flashcards/deck/d1');
-		expect(verbs.textContent).toContain('2 words · 2 cards');
+		expect(verbs.textContent).toContain('2 words');
+		expect(verbs.textContent).not.toContain('2 cards');
 		expect(within(verbs).getByText('Nothing due')).toBeTruthy();
 		expect(within(verbs).getByRole('img').getAttribute('aria-label')).toBe('Verbs: New: 2');
 		const general = await deckLink('General');

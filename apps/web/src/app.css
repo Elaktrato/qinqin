@@ -267,6 +267,12 @@ html {
 	max-width: 48rem;
 	padding: 3rem 1.5rem;
 }
+/* On a phone the top bar is right above: 1rem of air there, not 3rem (it cost an eighth of the first screen). */
+@media (max-width: 45rem) {
+	.page-body {
+		padding-top: var(--space-4);
+	}
+}
 
 /* The signed-out and forced pages (#106): one narrow column at the panel's
    start. The frame's panel is the only box; the controls are the base

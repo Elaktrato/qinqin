@@ -482,13 +482,13 @@ describe('search page', () => {
 
 	it('links the radical and part lookup in ja and zh workspaces only', async () => {
 		render(Page, { context: ctx.context });
-		const link = await screen.findByRole('link', { name: 'By parts' });
+		const link = await screen.findByRole('link', { name: 'Radicals and parts' });
 		expect(link.getAttribute('href')).toBe('/search/parts');
 		cleanup();
 		ctx.session.workspaces.set({ list: [], current: { id: 2, language: 'es', name: 'es' } as never });
 		render(Page, { context: ctx.context });
 		await tick();
-		expect(screen.queryByRole('link', { name: 'By parts' })).toBeNull();
+		expect(screen.queryByRole('link', { name: 'Radicals and parts' })).toBeNull();
 	});
 
 	it('records no lookup event for a query (#72)', async () => {

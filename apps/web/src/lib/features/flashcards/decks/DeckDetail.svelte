@@ -497,13 +497,16 @@
 		{#if deck.source !== undefined}
 			<p class="quiet">{t('flashcards.deck.copiedFrom', { source: copiedFrom(deck.source) })}</p>
 		{/if}
-		{#if leftText !== null && !data?.ctx.vacationToday}<p class="quiet">{leftText}</p>{/if}
+		{#if leftText !== null && rows.length > 0 && !data?.ctx.vacationToday}<p class="quiet">{leftText}</p>{/if}
 		{#if numbers.suspended > 0}<p class="quiet">
 				{t('flashcards.deck.suspendedCount', { count: numbers.suspended })}
 			</p>{/if}
-		<div class="study">
-			<Button variant="primary" wide onclick={study}>{t('flashcards.deck.studyThis')}</Button>
-		</div>
+		<!-- An empty deck shows only its empty state and the way to add a card: no Study, no row of zeros. -->
+		{#if rows.length > 0}
+			<div class="study">
+				<Button variant="primary" wide onclick={study}>{t('flashcards.deck.studyThis')}</Button>
+			</div>
+		{/if}
 		{#if canPublish && workspaceId !== null}
 			<PublishDeckDialog bind:open={publishing} {workspaceId} {deckId} deckName={deck.name} />
 		{/if}
@@ -537,7 +540,7 @@
 								readingBeside(row.written, bases.get(row.entryId)?.readings ?? []),
 								session.workspaces.current?.language ?? ''
 							) || row.written}
-							sub={t('flashcards.deck.kinds', { count: kindCount(row) })}
+							sub={kindCount(row) > 1 ? t('flashcards.deck.kinds', { count: kindCount(row) }) : undefined}
 							value={dueText(row, data?.now ?? new Date())}
 							tone={rowDue(row, data?.now ?? new Date()).kind === 'now' ? 'accent' : 'muted'}
 							chevron={false}
@@ -564,13 +567,15 @@
 		{/if}
 		<Row href="/search" label={t('flashcards.deck.addCard')} chevron={false} />
 
-		<div class="numbers">
-			<DeckStatsPanel {numbers} label={t('flashcards.deck.numbersLabel', { name: deck.name })} />
-		</div>
-		<Row
-			href={`${flashcardsHref({ view: 'cards' })}?${new URLSearchParams({ deck: deckId })}`}
-			label={t('flashcards.browse.linkDeck')}
-		/>
+		{#if rows.length > 0}
+			<div class="numbers">
+				<DeckStatsPanel {numbers} label={t('flashcards.deck.numbersLabel', { name: deck.name })} />
+			</div>
+			<Row
+				href={`${flashcardsHref({ view: 'cards' })}?${new URLSearchParams({ deck: deckId })}`}
+				label={t('flashcards.browse.linkDeck')}
+			/>
+		{/if}
 
 		{#if !isGeneral}
 			<div class="deck-actions">

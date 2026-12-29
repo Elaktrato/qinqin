@@ -262,8 +262,6 @@
 	"study.notebook.tab.all": "Tout · {count}",
 	"study.notebook.tabs": "Type d’erreur",
 	"study.notebook.title": "Carnet d’erreurs",
-	"study.notebook.wrong.again": "Réponse « À revoir »",
-	"study.notebook.wrong.drill": "Mauvaise réponse",
 	"study.notebook.wrong.notPassed": "Non validé : {score} sur {total} justes",
 	"study.notebook.wrong.score": "{score} sur {total} justes",
 	"study.offline.companion": "Les cartes associées reviendront quand vous serez en ligne.",
