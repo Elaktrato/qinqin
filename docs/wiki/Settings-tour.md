@@ -33,7 +33,7 @@ No longer in Settings: the home widgets and the phone's bottom bar are edited on
 
 ## Appearance and layout
 
-Your colour theme and adjustments (`/settings?tab=appearance`), saved to your account so every device gets them: **Mode** (System, Light or Dark), a **Light theme** and a **Dark theme** with an **accent** each (qinqin Day, Night and Deep, the Neon, Pigments and Pop extras, Catppuccin, Rosé Pine, Nord, Gruvbox, Dracula, Tokyo Night, Everforest, Kanagawa and any installed theme pack), **Corners**, **Spacing** and the **Hanzi and kanji font** (Sans, Serif, Kai), and the water (**Koi in the background**, **Ripples and movement**). Changes show at once and are saved as you make them; **Reset to defaults** is text at the bottom. **Theme** in the account menu switches the theme in one click. The rows under **More**: **Make your own theme** (the theme editor), **Edit home page** (the home page's edit mode: its widgets and the phone bar) and **Easier reading** (text sizes, the Latin font, line, letter and word spacing, contrast and the reading ruler). Everything in detail: [Appearance and themes](Appearance-and-themes).
+Your colour theme and adjustments (`/settings?tab=appearance`), saved to your account so every device gets them: **Mode** (System, Light or Dark), then the themes as small colour tiles with the name under each, and the **accent** below them. With the mode on Light or Dark only that mode's themes are shown; on System there is a **Light theme** and a **Dark theme** row of tiles (qinqin Day, Night and Deep, the Neon, Pigments and Pop extras, Catppuccin, Rosé Pine, Nord, Gruvbox, Dracula, Tokyo Night, Everforest, Kanagawa and any installed theme pack), **Corners**, **Spacing** and the **Hanzi and kanji font** (Sans, Serif, Kai), and the water (**Koi in the background**, **Ripples and movement**). Changes show at once and are saved as you make them; **Reset to defaults** is text at the bottom. **Theme** in the account menu switches the theme in one click. The rows under **More**: **Make your own theme** (the theme editor), **Edit home page** (the home page's edit mode: its widgets and the phone bar) and **Easier reading** (text sizes, the Latin font, line, letter and word spacing, contrast and the reading ruler). Everything in detail: [Appearance and themes](Appearance-and-themes).
 
 ## Study
 
@@ -56,7 +56,7 @@ On **What you already know**:
 
 Under Study. Hints, Feedback, Dictation, Writing cards, Conjugation and Starter mode, each per workspace:
 
-- **Hints** (per workspace): for each kind of hint (the reading, the written form on listening cards, and the picture) and each card type, whether a flashcard shows it **Always shown**, **As a hint** (behind the Hint button or the H key) or **Never** ([Flashcards: study sessions](Flashcards-study-sessions#hints)). The choice is synced and part of your backup.
+- **Hints** (per workspace): for each kind of hint (the reading, the written form on listening cards, and the picture), whether a flashcard shows it **Always shown**, **As a hint** (behind the Hint button or the H key) or **Never**. **All cards** sets it for every card type at once (it says **Mixed** when they differ); **Choose per card type** opens the list of card types ([Flashcards: study sessions](Flashcards-study-sessions#hints)). The choice is synced and part of your backup.
 - **Feedback**: **Vibrate briefly when I grade a card**, offered only where the device can vibrate (the Android app, a phone browser).
 - **Dictation**: **Free replays** (how often a dictation card may play the word again before a replay counts as a hint) and **Play slowly (0.75×)**.
 - **Writing cards** (per workspace, Chinese and Japanese): **Draw the characters** (the default) on the writing pad, or **Type the word** with a keyboard or an input method (pinyin, kana), for example with a screen reader or when drawing is hard. A single card can still switch with **Type instead** or **Draw instead** ([Flashcards: study sessions](Flashcards-study-sessions#card-types), [Accessibility](Accessibility)).
@@ -89,6 +89,10 @@ default's value there and it follows the default again. The pages, the navigatio
 workspace you are in.
 
 **Stats** off hides the Stats pages (Overview, Week, Characters), the Stats section in the bars and the menu, and the Stats widgets on the home page and in its edit mode: Activity, Characters, Summary, Reviews per day, Review forecast and Words. Your streak, XP and daily goal stay where you study (the Flashcards widget, the study session, the Daily goal widget), and so do the **This week** widget, the weekly summary notification and the milestone cards.
+
+## Keyboard and lookup
+
+The keyboard shortcuts (`/settings?tab=keyboard`), grouped by where they work. Everywhere and Study are open; the other groups are folded and open with a tap on their name, and a group with a changed key starts open. Press **?** anywhere for the list of keys.
 
 ## Notifications
 
