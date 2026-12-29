@@ -143,7 +143,6 @@
 		"lib/ui/CheckGrid.svelte": 1,
 		"lib/ui/FaceStack.svelte": 3,
 		"lib/ui/GradeRow.svelte": 2,
-		"lib/ui/InlineChoice.svelte": 2,
 		"lib/ui/MasteryRing.svelte": 1,
 		"lib/ui/Notice.svelte": 3,
 		"lib/ui/ProgressLine.svelte": 1,

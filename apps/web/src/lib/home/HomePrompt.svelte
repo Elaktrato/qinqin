@@ -78,7 +78,7 @@
 	}
 
 	.text {
-		margin: 0.125rem 0 0;
+		margin: 0;
 		font-size: var(--font-size-s);
 		color: var(--readable-muted);
 	}

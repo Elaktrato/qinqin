@@ -113,7 +113,7 @@
 	.body {
 		display: flex;
 		flex-direction: column;
-		gap: 0.125rem;
+		gap: 0;
 		min-width: 0;
 	}
 	.more {

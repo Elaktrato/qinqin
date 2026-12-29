@@ -1,9 +1,10 @@
-// Tag contrast (#286): an outline pill on the card background (`panel`). Its text must read at 4.5:1 and its
-// outline, a graphic, at 3:1, in every built-in theme (house and extras) and every accent it offers. The tones
-// are read from Tag.svelte's <style>, so a change of token is measured here.
+// Tag contrast (#286): a softly filled pill on the card background (`panel`; design review 2026-12-29: a label has
+// a fill, outlines are for buttons). Its text must read at 4.5:1 on its own fill, in every built-in theme (house and
+// extras) and every accent it offers. The tones are read from Tag.svelte's <style>, so a change of token is measured
+// here.
 import { describe, expect, it } from 'vitest';
 import source from './Tag.svelte?raw';
-import { MIN_GRAPH, MIN_TEXT, ratio } from '#lib/theme/contrast.ts';
+import { MIN_TEXT, ratio } from '#lib/theme/contrast.ts';
 import { accentChoices, cssVariables, derive, type TokenName } from '#lib/theme/derive.ts';
 import { BUILTIN_THEMES, over } from '#lib/theme/testing/builtinThemes.ts';
 
@@ -22,16 +23,22 @@ function decls(selector: string): Record<string, string> {
 	return out;
 }
 
-/** The text colour and the outline colour of a tone, after the cascade. */
-function paint(tone: 'neutral' | 'accent'): { text: string; outline: string; background: string } {
+/** The text colour and the fill of a tone, after the cascade. */
+function paint(tone: 'neutral' | 'accent'): { text: string; background: string } {
 	const base = decls('.tag');
 	const extra = tone === 'accent' ? decls('.accent') : {};
-	const border = (extra.border ?? base.border ?? '').split(/\s+/);
-	return {
-		text: extra.color ?? base.color,
-		outline: extra['border-color'] ?? border.at(-1) ?? '',
-		background: extra.background ?? base.background
-	};
+	return { text: extra.color ?? base.color, background: extra.background ?? base.background };
+}
+
+/** The fill `color-mix(in srgb, var(--x) N%, transparent)` over the panel, as a colour. */
+function fill(value: string, vars: Record<TokenName, string>, panel: string): string {
+	const m = /^color-mix\(in srgb, var\((--[a-z0-9-]+)\) (\d+)%, transparent\)$/.exec(value);
+	expect(m, `a soft fill, not ${value}`).not.toBeNull();
+	const v = over(vars[m![1] as TokenName], panel);
+	const alpha = Math.round((Number(m![2]) / 100) * 255)
+		.toString(16)
+		.padStart(2, '0');
+	return over(`${v.slice(0, 7)}${alpha}`, panel);
 }
 
 function colour(value: string, vars: Record<TokenName, string>, panel: string): string {
@@ -43,10 +50,10 @@ function colour(value: string, vars: Record<TokenName, string>, panel: string): 
 }
 
 describe('Tag paint (pinned to the source)', () => {
-	it('an outline of 1.5px (the outline token), no fill, rounded ends, 13px (v0.11.0 design §5)', () => {
+	it('a soft fill and no visible outline, rounded ends, 13px (design review 2026-12-29)', () => {
 		const base = decls('.tag');
-		expect(base.border).toMatch(/^var\(--outline-width\) solid var\(--/);
-		expect(base.background).toBe('transparent');
+		expect(base.border).toBe('var(--outline-width) solid transparent');
+		expect(base.background).toMatch(/^color-mix\(in srgb, var\(--readable-muted\) \d+%, transparent\)$/);
 		expect(base['border-radius']).toBe('999px');
 		expect(base['font-size']).toBe('0.8125rem');
 	});
@@ -66,9 +73,9 @@ describe.each(cases)('$id', ({ theme, accent }) => {
 	const vars = cssVariables(theme, derive(theme, accent));
 	const panel = theme.colors.panel;
 
-	it.each(['neutral', 'accent'] as const)('%s: text 4.5:1, outline 3:1 on the card', (tone) => {
+	it.each(['neutral', 'accent'] as const)('%s: text 4.5:1 on its fill on the card', (tone) => {
 		const p = paint(tone);
-		expect(ratio(colour(p.text, vars, panel), panel)).toBeGreaterThanOrEqual(MIN_TEXT);
-		expect(ratio(colour(p.outline, vars, panel), panel)).toBeGreaterThanOrEqual(MIN_GRAPH);
+		const behind = fill(p.background, vars, panel);
+		expect(ratio(colour(p.text, vars, panel), behind)).toBeGreaterThanOrEqual(MIN_TEXT);
 	});
 });

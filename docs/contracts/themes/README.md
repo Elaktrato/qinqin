@@ -163,7 +163,7 @@ values. The person's adjustments scale two of them: `--radius` (corners: 4 / 10 
 | `--control-primary` | `3.25rem` — the one primary button of a view, 52px high (v0.11.0 design §5) |
 | `--control-secondary` | `3rem` — secondary buttons, 48px high |
 | `--row-min` | `2.875rem` — the lowest row (46px; rows are 46–58px with a 1px `--hair` under each) |
-| `--outline-width` | `1.5px` — secondary buttons and tag outlines |
+| `--outline-width` | `1.5px` — secondary buttons (a tag keeps a transparent edge of this width) |
 | `--radius-button` | `calc(var(--radius) + 8px)` — buttons: 18px with the default corners, following the person's corner setting |
 | `--radius-sheet` | `calc(var(--radius) + 18px)` — the top corners of a bottom sheet: 28px with the default corners |
 | `--layer-float` | `50` — menus, popups, tooltips |
@@ -194,10 +194,13 @@ the same rules to its Compose components.
   `--text`. A heading, a field's label and the field itself never look alike.
 - **Rows:** label (15px, 600), optional sub line (12px, `--readable-muted`), optional value on the right (14px), a
   chevron when it opens something; at least `--row-min`, a 1px `--hair` line under each.
-- **Tabs and small choices are underline tabs**, never pills: the selected one in the readable accent, a 2.5px
-  `--accent` underline, `--weight-bold`; the rest `--readable-muted` at 600; 44px high.
-- **Pills only for tags** (owner, #286; v0.11.0): a `Tag` is a `--outline-width` (1.5px) outline in its text colour,
-  no fill, rounded ends, 13px. Tags are ordered level, frequency, word kind, then the person's own tags (in the
+- **Tabs are underline tabs** (navigation between views): the selected one in the readable accent, a 2.5px
+  `--accent` underline, `--weight-bold`; the rest `--readable-muted` at 600; 44px high. **A small one-of choice**
+  (`InlineChoice`) is a segmented control (design review 2026-12-29): a soft `--readable-muted` track, the chosen
+  segment on `--panel` with a `--hair` edge in `--text` at `--weight-bold`.
+- **Tags are soft filled pills** (design review 2026-12-29, owner; was an outline, #286): a `Tag` has a 7%
+  `--readable-muted` fill (accent: a 14% `--reading-accent` fill with `--text` words) and no visible outline, so it
+  never looks like a secondary button; rounded ends, 13px. Tags are ordered level, frequency, word kind, then the person's own tags (in the
   readable accent); at most three are drawn, the last place becoming "+n" for the rest (`tags.json`).
 - **Colour only where it means something:** the accent (current place, the primary action, readings), grades, stages,
   semantic states, data. Neutral (`--text`, `--readable-muted`, `--hair`, `--line`, `--raised`) everywhere else.
@@ -274,7 +277,7 @@ frame's (#356).
 | `OtpField` | `label`, `bind:value`, `length?`, `clean?`, `error?`, …input attributes | one-time-code cells: one real input under the drawn cells (paste, autofill, IME), the next cell in the accent (#368) |
 | `SearchField` | `label`, `bind:value`, `placeholder?`, `id?`, `onkeydown?` | an underline with a magnifier; `type="search"` |
 | `Select` | `label`, `bind:value`, `options` (`{value, label}[]`), `hint?`, `error?`, `hideLabel?` | an underline like `Field`, the native arrow kept |
-| `Tag` | `tone?` (`neutral`/`accent`), `lang?`, `label?` | a 1.5px outline and no fill, rounded ends, 13px; outline and text in one readable colour (text 4.5:1, outline 3:1 on `panel`) |
+| `Tag` | `tone?` (`neutral`/`accent`), `lang?`, `label?` | a soft fill and no visible outline, rounded ends, 13px; text 4.5:1 on its own fill on `panel` |
 | `TagList` | `tags` (`{kind, label, lang?}[]`), `max?`, `label?` | the tag order and "+n" (`tags.json`) |
 | `StageMark` | `glyph`, `stage`, `lang?`, `href?`, `onclick?`, `size?` | a glyph over a 14×3px stage bar; New and Learning share the lighter bar; named "学, Mature" |
 | `StageKey` | `stages?`, `label?` | the stage names beside their bars |
