@@ -27,7 +27,7 @@
 	import ExamBank from './ExamBank.svelte';
 	import ExamQuestionGrid from './ExamQuestionGrid.svelte';
 	import { questionsOf } from './exam';
-	import { choiceMark, choiceStyle, instructionOf, sectionLabel, typeLabel } from './labels';
+	import { choiceMark, choiceStyle, examTitle, instructionOf, sectionLabel, typeLabel } from './labels';
 	import { SECTIONS } from './pack';
 	import { clockText, screensOf, secondsLeft, type RunningExam } from './running';
 
@@ -195,6 +195,8 @@
 			</div>
 		</div>
 	{:else}
+		<!-- The page's title (the check screen's is its result head): where a screen reader starts the outline. -->
+		<h1 class="visually-hidden">{examTitle(exam.level, exam.mode, exam.part)}</h1>
 		<div class="kind">
 			<Tag tone="accent">{sectionLabel(screen.item.section)}</Tag>
 			<span class="type">{typeLabel(screen.item.type)}</span>
@@ -465,6 +467,10 @@
 	}
 	.row {
 		display: flex;
+		/* Back and Next move to a line of their own where the screen is too narrow for one row (320 px, longer
+		   labels in other interface languages) instead of pushing the page wider (WCAG 1.4.10). */
+		flex-wrap: wrap;
+		justify-content: flex-end;
 		align-items: center;
 		gap: var(--space-2);
 		width: 100%;
