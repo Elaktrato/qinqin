@@ -12,7 +12,7 @@
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { IconButton } from '#lib/ui/index.ts';
 	import { readingTag } from '../uiText';
-	import { textIn, type Phrase } from './data';
+	import { textIn, translationIn, type Phrase } from './data';
 
 	let {
 		phrase,
@@ -48,7 +48,7 @@
 		</span>
 	</div>
 	{#if reading}<span class="reading" lang={readingTag(reading, language)}>{reading}</span>{/if}
-	<span class="translation">{textIn(phrase.translation, ui)}</span>
+	{#if translationIn(phrase, ui)}<span class="translation">{translationIn(phrase, ui)}</span>{/if}
 	{#if phrase.note}<span class="note">{textIn(phrase.note, ui)}</span>{/if}
 </li>
 
