@@ -175,7 +175,7 @@
 	"search.tabs.all": "Все",
 	"search.tabs.characters": "Иероглифы",
 	"search.tabs.label": "Показать",
-	"search.tabs.notes": "Мои заметки",
+	"search.tabs.notes": "Заметки",
 	"search.tabs.words": "Слова",
 	"search.tags.inDecks": "{count, plural, one {В # колоде} few {В # колодах} many {В # колодах} other {В # колоды}}",
 	"search.tags.note": "Заметка",
