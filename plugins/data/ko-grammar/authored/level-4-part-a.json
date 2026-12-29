@@ -500,7 +500,7 @@
       "focus": "작은",
       "distractors": [
        "작는",
-       "작을"
+       "작다"
       ],
       "noOrder": true,
       "contrast": false,
@@ -568,7 +568,7 @@
       "focus": "없는",
       "distractors": [
        "없은",
-       "없을"
+       "없다"
       ],
       "noOrder": true,
       "contrast": true,
@@ -597,7 +597,7 @@
      "past: -았/었나 봐요; noun: N인가 봐요"
     ],
     "body": [
-     "-나 보다 says \"judging by what I see, it seems that\": 사람들이 줄을 서 있네요. 여기가 맛있나 봐요 (People are queueing. This place must be good), 민수 씨가 전화를 안 받아요. 바쁜가 봐요 (Minsu is not answering. He must be busy). It is not used about yourself.",
+     "-나 보다 says \"judging by what I see, it seems that\": 사람들이 줄을 서 있네요. 여기가 맛있나 봐요 (People are queueing. This place must be good), 민수 씨가 전화를 안 받아요. 바쁜가 봐요 (Minsu is not answering. He must be busy). It is not used for what you feel or know directly yourself, only when you infer it from evidence: 제가 잘못 들었나 봐요 (I must have misheard).",
      "Many speakers now use -나 보다 after adjectives too (바쁘나 봐요). The past is -았/었나 봐요: 어제 많이 피곤했나 봐요 (You must have been very tired yesterday). Compare -는 것 같다, which is more general and can be about your own feelings."
     ],
     "examples": [
@@ -765,7 +765,7 @@
       "focus": "않기로",
       "distractors": [
        "안기로",
-       "말기로"
+       "않으기로"
       ],
       "noOrder": true,
       "contrast": false,

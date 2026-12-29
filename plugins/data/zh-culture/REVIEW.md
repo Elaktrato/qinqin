@@ -107,3 +107,11 @@ Larger additions both teachers listed (none applied; each is a new page or note)
 - **Tea culture and KTV** (盖碗茶, Jiangnan green tea, 唱K); **health habits** (喝热水, 中医); **temples** (烧香, praying for
   exam luck), neutrally; **pets and the cost of raising a child** in cu-today. Worth a sentence each when the units are
   next touched.
+
+## Second teacher review (2026-12-29)
+
+A fresh round of agents acting as native-speaker teachers (one per file, not the earlier reviewers) read every item
+again, as part of a second review of all Chinese, Japanese and Korean content. They fixed only clear errors (wrong
+answers that were also right, false "always/never" claims, wrong readings or translations, wrong facts) and left
+matters of taste and larger changes as suggestions for the owner: 1 fix applied, 4 suggestions not applied.
+Every change and suggestion is listed in [`zh/course-zh-culture.md`](../../../docs/superpowers/reviews/2026-12-29-cjk-second-review/zh/course-zh-culture.md). Still not reviewed by a person.

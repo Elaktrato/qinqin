@@ -230,7 +230,7 @@
         },
         {
          "body": {
-          "en": "People are addressed by family name + title, not by the given name: 王总 for a general manager or director (总经理, 总监, 总裁), 李经理 for a manager, 张主任 for a head of office. Use the title on the card; when unsure, a slightly higher one is safer than a lower one. A deputy general manager is also called 王总, never 王副总, and many owners of small firms are called 某总 too. Foreign surnames are often cut to their first syllable with a title: 施密特 becomes 施经理 or 施总. In media, education and the arts, 老师 is a polite title for many professionals, not only teachers. Many offices also use English names.\n\nSay 您 to clients, older people and anyone senior (领导). 贵公司 (your honourable company) is the polite way to name the other side's company; your own is 我们公司 or, in writing, 我司."
+          "en": "People are addressed by family name + title, not by the given name: 王总 for a general manager or director (总经理, 总监, 总裁), 李经理 for a manager, 张主任 for a head of office. Use the title on the card; when unsure, a slightly higher one is safer than a lower one. A deputy general manager is also called 王总, hardly ever 王副总, and many owners of small firms are called 某总 too. Foreign surnames are often cut to their first syllable with a title: 施密特 becomes 施经理 or 施总. In media, education and the arts, 老师 is a polite title for many professionals, not only teachers. Many offices also use English names.\n\nSay 您 to clients, older people and anyone senior (领导). 贵公司 (your honourable company) is the polite way to name the other side's company; your own is 我们公司 or, in writing, 我司."
          },
          "examples": [
           {
@@ -2104,7 +2104,7 @@
         },
         {
          "body": {
-          "en": "Percentages put the whole first: 百分之二十 (20%), 百分之三点五 (3.5%). Change: 增长 (grow), 增长了百分之十 (grew by 10%), 增长到 (grew to); 下降 (fall). 增长 is for good growth (sales, profit); prices and costs 上涨, or 涨价 (go up in price). 同比 compares with the same period last year, 环比 with the period before. 倍 is 'times': 增加了一倍 means it doubled.\n\nA quarter of a year is a 季度: 第一季度 (Q1)."
+          "en": "Percentages put the whole first: 百分之二十 (20%), 百分之三点五 (3.5%). Change: 增长 (grow), 增长了百分之十 (grew by 10%), 增长到 (grew to); 下降 (fall). 增长 is used most for sales, profit and the like; prices and costs usually 上涨, or 涨价 (go up in price). 同比 compares with the same period last year, 环比 with the period before. 倍 is 'times': 增加了一倍 means it doubled.\n\nA quarter of a year is a 季度: 第一季度 (Q1)."
          },
          "examples": [
           {
@@ -2624,8 +2624,8 @@
            }
           },
           {
-           "text": "合同上最好盖公章，不能只签字。",
-           "reading": "Hétong shang zuìhǎo gài gōngzhāng, bù néng zhǐ qiānzì.",
+           "text": "合同上最好盖公章，不要只签字。",
+           "reading": "Hétong shang zuìhǎo gài gōngzhāng, bú yào zhǐ qiānzì.",
            "translation": {
             "en": "The contract should carry the company seal, not just a signature."
            }

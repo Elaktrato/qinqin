@@ -112,3 +112,11 @@ server's placement of the level words is unchanged, checked with the bundled dat
 
 Not done, by design: the N5 grammar lessons stay in ≈ N5 (a section uses one grammar level fully); the start units have
 no reading texts. 曜 is for recognising only (the Scripts trainer draws kana, not kanji).
+
+## Second teacher review (2026-12-29)
+
+A fresh round of agents acting as native-speaker teachers (one per file, not the earlier reviewers) read every item
+again, as part of a second review of all Chinese, Japanese and Korean content. They fixed only clear errors (wrong
+answers that were also right, false "always/never" claims, wrong readings or translations, wrong facts) and left
+matters of taste and larger changes as suggestions for the owner: 4 fixes applied, 8 suggestions not applied.
+Every change and suggestion is listed in [`ja/course-ja-course.md`](../../../docs/superpowers/reviews/2026-12-29-cjk-second-review/ja/course-ja-course.md). Still not reviewed by a person.

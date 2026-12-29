@@ -1109,7 +1109,7 @@
           "id": "hsk1-measure-words-4",
           "text": "这件衣服很漂亮。",
           "reading": "zhè jiàn yīfu hěn piàoliang.",
-          "translation": "This dress is very pretty.",
+          "translation": "This piece of clothing is very pretty.",
           "focus": "件",
           "distractors": [
             "本",
@@ -1273,7 +1273,7 @@
       "id": "hsk1-degree-adverbs",
       "level": "hsk-1",
       "title": "Degree adverbs: 非常 很 太 真 有点儿",
-      "summary": "Put a degree adverb before an adjective; 太…了 exclamates, 有点儿 often signals a complaint.",
+      "summary": "Put a degree adverb before an adjective; 太…了 exclaims, 有点儿 often signals a complaint.",
       "pattern": [
         "subject + 非常 / 很 / 太 / 真 / 有点儿 + adjective",
         "太 + adjective + 了！"
@@ -2638,7 +2638,7 @@
       ],
       "body": [
         "喂 (wèi) is an interjection: it answers the phone or calls for attention (喂，你好！). It stands at the start, separated by a comma, and is not part of the sentence that follows. When answering the phone, many speakers say it with a rising tone, wéi; the dictionary lists wèi, and both are accepted.",
-        "The contrast example uses 请, which makes a polite request (请坐 = please sit). 喂 calls for attention; 请 asks someone politely to do something. Neither is a verb inside the sentence."
+        "The contrast example uses 请, which makes a polite request (请坐 = please sit). 喂 calls for attention; 请 asks someone politely to do something. 喂 stands apart from the sentence; 请 comes right before the verb it softens."
       ],
       "examples": [
         {
@@ -2740,7 +2740,7 @@
       ],
       "body": [
         "Four basic phrase types: coordinate (我和妹妹, joined by 和), modifier-head (我的新书, a modifier before a noun), verb-object (看电影, a verb plus its object), and subject-predicate (他很好, a subject plus a predicate). Phrases combine into sentences.",
-        "The contrast example uses a preposition-object phrase (在家), which is an other type (next lesson): a preposition plus its object, used before a verb. The four basic types build the core of a sentence; preposition-object and place phrases modify it."
+        "The contrast example uses a preposition-object phrase (在家), which is another type (next lesson): a preposition plus its object, used before a verb. The four basic types build the core of a sentence; preposition-object and place phrases modify it."
       ],
       "examples": [
         {
@@ -3023,7 +3023,7 @@
       ],
       "body": [
         "The predicate says what the subject does or is. A verb or verb phrase (吃米饭, 学习汉语), an adjective or adjective phrase (很冷), or a numeral-measure phrase (三岁) can be the predicate without 是.",
-        "The contrast example uses 是 for a noun predicate (他是医生). A noun cannot be the predicate on its own (you cannot say 他医生); it needs 是. An adjective does not take 是 (you cannot say 我是忙)."
+        "The contrast example uses 是 for a noun predicate (他是医生). A noun such as 医生 cannot be the predicate on its own (you cannot say 他医生); it needs 是. Phrases of date, time, age or price can go without 是 (今天星期三, 我三岁). An adjective does not take 是 (you cannot say 我是忙)."
       ],
       "examples": [
         {
@@ -4908,12 +4908,12 @@
       "title": "Time expressions: dates, weekdays and clock time",
       "summary": "Dates run year-month-day, weekdays are 星期 + number, and clock time is number + 点 + 分.",
       "pattern": [
-        "year + 月 + 日 / 号",
+        "年 + 月 + 日 / 号",
         "星期 + number",
         "number + 点 + number + 分"
       ],
       "body": [
-        "Dates run from big to small: year + 月 + 日 / 号 (三月五号). Weekdays are 星期 + number (星期一 to 星期六, 星期日 / 星期天). Clock time is number + 点 + number + 分 (八点十分). 号 is spoken, 日 is written.",
+        "Dates run from big to small: 年 + 月 + 日 / 号 (2025年3月5号). Weekdays are 星期 + number (星期一 to 星期六, 星期日 / 星期天). Clock time is number + 点 + number + 分 (八点十分). 号 is spoken, 日 is written.",
         "The contrast example uses 半 (half): 现在两点半 (it is half past two). 半 marks the half hour; 分 marks minutes. Both come after 点."
       ],
       "examples": [
@@ -6365,10 +6365,10 @@
       "id": "hsk2-frequency-adverbs",
       "level": "hsk-2",
       "title": "常 and 经常: often",
-      "summary": "常常 and 经常 before the verb mean often; 常 is the short written form.",
+      "summary": "常常 and 经常 before the verb mean often; 常 is a shorter form, mostly before a one-syllable verb.",
       "pattern": [
         "subject + 常常 / 经常 + verb",
-        "subject + 常 + verb (written)"
+        "subject + 常 + one-syllable verb"
       ],
       "body": [
         "常常 (chángcháng) and 经常 (jīngcháng) mean often and stand before the verb: 我经常去图书馆, 他常常迟到. 常 is a shorter form, used mostly before a one-syllable verb: 常去, 常来玩儿. They describe a habit, not a single occasion.",
@@ -7099,7 +7099,7 @@
         "verb + A 跟 B"
       ],
       "body": [
-        "跟 (gēn) can join two nouns or pronouns like 和: 老师跟学生, 爸爸跟妈妈, 我跟他. It is more spoken; 和 is the general form. The two joined words can usually swap places. Do not use 跟 or 和 to join clauses; use a clause conjunction such as 但是.",
+        "跟 (gēn) can join two nouns or pronouns like 和: 老师跟学生, 爸爸跟妈妈, 我跟他. It is more spoken; 和 is the general form. The two joined words can usually swap places. Do not use 跟 or 和 to join clauses; link clauses with an adverb such as 也 or 还 (他会唱歌，也会跳舞), or with 但是 when they contrast.",
         "Do not mix it up with the preposition 跟 (跟我来): as a conjunction, the two nouns form one subject and often take 都.",
         "The contrast example uses 和: 我家有一只猫和一只狗. 和 is neutral and common in writing; like 跟 it joins nouns, not clauses."
       ],
@@ -10584,7 +10584,7 @@
         "在 + A 和 B + 中间"
       ],
       "body": [
-        "东 (dōng, east), 南 (nán, south), 西 (xī, west) and 北 (běi, north) are bound words. After a place noun they take 边: 学校的东边, 城市的北边. With 方 they name a direction or a large region: 北方 (the north of a country), 南方, 东方 (the east; also the East), 西方 (the west; also the West, Western countries). Compound directions put east or west first: 东南, 西北.",
+        "东 (dōng, east), 南 (nán, south), 西 (xī, west) and 北 (běi, north) do not stand alone as place nouns, though they can follow 往 or 向 (往东走, 向东流). After a place noun they take 边: 学校的东边, 城市的北边. With 方 they name a direction or a large region: 北方 (the north of a country), 南方, 东方 (the east; also the East), 西方 (the west; also the West, Western countries). Compound directions put east or west first: 东南, 西北.",
         "中间 (zhōngjiān) is the middle of something or the space between two things: 在超市和书店中间. 中 alone does not work as a place word here.",
         "The contrast example uses 右 (Level 2): 往右走. 左 and 右 give direction relative to the speaker, while the compass words give a fixed direction. Common mistake: using a bare compass word or 方 for a side of a small place (中国的北, 超市东方). Use 北方 for a region and 东边 for the side of a building."
       ],
@@ -12282,7 +12282,7 @@
       "body": [
         "一边 (yìbiān) is used in pairs: 一边 + verb, 一边 + verb. It says one subject does two actions at the same time: 他一边听音乐，一边写作业. Both verbs must be actions that last for a while, such as 听, 看, 走, 唱, 聊. With one-syllable verbs and no objects, speech often shortens it to 边走边聊.",
         "The contrast example uses 着 (Level 2) between two verbs: 孩子们唱着歌回家了. With V1 + 着 + V2 the first action is only the manner of the main one; with 一边……一边…… the two actions have equal weight.",
-        "Common mistake: using 一边 with two different subjects (我一边做饭，他一边看电视) or with an action that is over in a moment (一边到, 一边开门). Use 一边……一边…… for one person and two lasting actions."
+        "Common mistake: using 一边 with an action that is over in a moment (一边到, 一边开门). Both actions must last for a while; usually one person does both, though two subjects are possible (老师一边说，我们一边写)."
       ],
       "examples": [
         {
@@ -15557,7 +15557,7 @@
           "focus": "了",
           "distractors": [
             "着",
-            "过",
+            "地",
             "得"
           ]
         },
@@ -16910,7 +16910,7 @@
           "focus": "就",
           "distractors": [
             "才",
-            "再",
+            "很",
             "又"
           ]
         },
@@ -16934,7 +16934,7 @@
           "focus": "的话",
           "distractors": [
             "吗",
-            "呢",
+            "着",
             "过"
           ]
         },
@@ -17030,7 +17030,7 @@
           "distractors": [
             "只有",
             "虽然",
-            "因为"
+            "但是"
           ]
         },
         {
@@ -18307,7 +18307,7 @@
         "重新 (chóngxīn) means start again and do it differently or from the beginning: 请重新写一遍. 往往 (wǎngwǎng) states what tends to happen under certain conditions, from experience: 年轻人往往睡得很晚; it is not used for a single future plan. 偶尔 (ǒu'ěr) means now and then: 我偶尔也会喝一点儿咖啡. 再次 (zàicì) is a formal once again: 他再次获得了第一名.",
         "老 (lǎo) before a verb means always, in a complaining tone: 你怎么老忘关灯？, 这几天老是下雨. This 老 is an adverb, not the prefix in 老王.",
         "The contrast example uses 又 (again), from HSK 2: 他昨天来了，今天又来了. 又 is for a repeat that has already happened; 再 is for one that has not, so 今天再来了 is wrong. 再次 is the formal word and works for both.",
-        "Common mistake: 我往往明天去 for a plan. 往往 is for a pattern you have seen; for a plan use 常常 or a time word."
+        "Common mistake: 以后我会往往来看你 for the future. 往往 is for a pattern you have seen; for the future use 常常: 以后我会常常来看你."
       ],
       "examples": [
         {
@@ -22080,10 +22080,10 @@
         },
         {
           "id": "hsk4-coordinate-clauses-4",
-          "text": "这个公园既大也漂亮。",
-          "reading": "zhège gōngyuán jì dà yě piàoliang.",
+          "text": "这个公园既大又漂亮。",
+          "reading": "zhège gōngyuán jì dà yòu piàoliang.",
           "translation": "This park is both big and beautiful.",
-          "focus": "也",
+          "focus": "又",
           "distractors": [
             "和",
             "就",
@@ -23402,7 +23402,7 @@
       ],
       "body": [
         "头 as a suffix is read in the neutral tone (tou) and no longer means head. It forms everyday nouns: 木头 wood, 石头 stone, 舌头 tongue. After a verb or an adjective it makes an abstract noun: 看头 something worth seeing, 念头 or 想头 an idea that comes to mind, 甜头 a benefit you have tasted, 苦头 hardship you have suffered. These nouns usually go with fixed verbs: 没什么看头, 有一个念头, 尝到甜头, 吃苦头.",
-        "The contrast example uses 子, another neutral-tone noun suffix (盘子, 桌子, 孩子). The two are not interchangeable: each word has its own suffix, so 盘子 but 石头, and 木子 or 盘头 are not words. A common mistake is to read the suffix with a full tone (mù tóu); in these words it is light: mùtou, shítou, kàntou."
+        "The contrast example uses 子, another neutral-tone noun suffix (盘子, 桌子, 孩子). The two are not interchangeable: each word has its own suffix, so 盘子 but 石头, and 木子 for wood or 盘头 for plate are wrong. A common mistake is to read the suffix with a full tone (mù tóu); in these words it is light: mùtou, shítou, kàntou."
       ],
       "examples": [
         {
@@ -24272,7 +24272,7 @@
           "distractors": [
             "老是",
             "时常",
-            "曾经"
+            "常常"
           ]
         },
         {
@@ -24524,7 +24524,7 @@
           "focus": "似乎",
           "distractors": [
             "似的",
-            "一样",
+            "的",
             "被"
           ]
         },
@@ -24536,7 +24536,7 @@
           "focus": "似乎",
           "distractors": [
             "似的",
-            "一样",
+            "的",
             "把"
           ]
         },
@@ -26160,10 +26160,10 @@
         "V + 得 (may be done; mostly in contrast or questions)"
       ],
       "body": [
-        "Putting 不得 (bu de) right after a verb says the action should not or cannot be done, because it would be harmful, dangerous or improper: 这种蘑菇有毒，吃不得 (it is poisonous, so you must not eat it). 这件事急不得 means the matter cannot be rushed. 这种话可说不得 warns that such words must not be said. The verb takes no object after 不得; the thing is named first, as a topic.",
-        "The positive form V得 (qù de) says the action is all right. It is less common and mostly appears next to the negative, in a contrast or in the question form V得V不得: 这个地方去得去不得. Several fixed words are built the same way: 舍不得 (cannot bear to part with), 怪不得 (no wonder), 恨不得 (would love to).",
+        "Putting 不得 (bu de) right after a verb says the action should not or cannot be done, because it would be harmful, dangerous or improper: 这种蘑菇有毒，吃不得 (it is poisonous, so you must not eat it). 这件事急不得 means the matter cannot be rushed. 这种话可说不得 warns that such words must not be said. The thing concerned is usually named first, as a topic, rather than put after 不得 as an object.",
+        "The positive form V得 (such as 去得, qù de) says the action is all right. It is less common and mostly appears next to the negative, in a contrast or in the question form V得V不得: 这个地方去得去不得. Several fixed words are built the same way: 舍不得 (cannot bear to part with), 怪不得 (no wonder), 恨不得 (would love to).",
         "The contrast example uses 不了: 这么多菜，我一个人吃不了. V不了 says you are not able to do it (here, too much food to finish), not that you should not. Compare 吃不了 (cannot finish) with 吃不得 (must not eat).",
-        "A common mistake is to add an object after 不得: say 这个玩笑开不得, not 开不得这个玩笑 as an ordinary statement; keep the thing in front."
+        "A common mistake is to confuse V不得 with 不得不 + V (have to): 这种药吃不得 means you must not take it, but 这种药不得不吃 means you have no choice but to take it."
       ],
       "examples": [
         {
@@ -26348,7 +26348,7 @@
       ],
       "body": [
         "下来 and 下去 also describe states, not only movement downwards. 下来 says something settles from movement or noise into stillness, slowness or darkness: 安静下来, 停了下来, 天色暗了下来. It also says something has been kept from the past until now: 爷爷年轻时的照片都保存了下来.",
-        "下去 says an action or state continues from now on: 请继续说下去, 你一定要坚持下去. With an adjective it says a bad trend goes on: 再这样瘦下去. So 下来 looks back from the past to now, and 下去 looks forward from now.",
+        "下去 says an action or state continues from now on: 请继续说下去, 你一定要坚持下去. With an adjective it says a trend goes on, often an unwelcome one: 再这样瘦下去. So 下来 looks back from the past to now, and 下去 looks forward from now.",
         "The contrast example uses 起来: 大家都笑了起来. 起来 says something starts, which is the next lesson's point; laughter that starts is 笑起来, not 笑下来.",
         "A common mistake is to use 下去 for settling down: a room becomes quiet with 安静下来, and a car comes to a stop with 停下来. Keep 下去 for going on."
       ],
@@ -27750,7 +27750,7 @@
       "body": [
         "不但不 (or 不但没有 for a past event) denies the expected result, and 反而 (fǎn'ér, on the contrary) gives the opposite one: 吃了药，他的病不但没有好，反而更重了, 我帮了他，他不但不感谢，反而生气了. 反而 is an adverb, so it goes after any subject in the second clause.",
         "不是……，还…… goes in the other direction: the first part is true but not the whole story, and the second adds more. It is most natural with 只 or 光: 她不是只会唱歌，还会跳舞. When the second part names what the person also is, it takes 还是, that is 还 plus 是 (hái shì, also is): 我爸爸不是只会工作，还是个很好的厨师.",
-        "The contrast example uses 不但……而且……: 他不但会做饭，而且做得很好吃. 而且 adds something in the same direction; 反而 is used only when the second part goes against what the first led you to expect, and only after a negative 不但不 / 不但没.",
+        "The contrast example uses 不但……而且……: 他不但会做饭，而且做得很好吃. 而且 adds something in the same direction; 反而 is used only when the second part goes against what the first led you to expect, and in a 不但 sentence only after a negative 不但不 / 不但没.",
         "A common mistake is to use 反而 after a positive 不但: 他不但会做饭，反而做得很好吃 is wrong; use 而且."
       ],
       "examples": [
@@ -27940,7 +27940,7 @@
         "A compressed sentence (紧缩复句) is a complex sentence with the comma and most linking words removed. 没有A就没有B says A is the condition for B: 没有大家的帮助，就没有我今天的成功, 没有你就没有这个家.",
         "不A不B is a double negative meaning unless A, not B, or if not A, then not B: 他不做完作业不睡觉 (he won't go to bed until his homework is done). 不V不行 means must: 这个问题不解决不行. The set phrase 不见不散 (see you there, we wait until we meet) is built the same way.",
         "再A也B means however A, still B: 工作再忙也要按时吃饭, 这件衣服再便宜我也不买. 再 here does not mean again; with an adjective it means no matter how. The contrast example uses 就 alone: 你想去就去吧, a compressed condition (if you want to go, go), where 就 joins the two verbs with no 再 or 也.",
-        "A common mistake is to replace the second 不 with 没: 他不做完作业没睡觉 is wrong; the frame is 不……不…… ."
+        "A common mistake is to replace the second 不 with 没: 他不做完作业没睡觉 is wrong; the frame is 不……不……."
       ],
       "examples": [
         {
@@ -28774,7 +28774,7 @@
       "body": [
         "一时 (yìshí) means at that moment or for a short while, and often goes with a failure: 一时想不起来, 一时不知道怎么回答. 不时 (bùshí) means every now and then: 不时看看手表. 仍旧 (réngjiù) and 依旧 (yījiù) both mean still, unchanged from before, and are formal synonyms: 这里仍旧没有变化, 他依旧每天跑步.",
         "一向 (yíxiàng) means always, consistently, from the past up to now, and describes habits or character: 他一向很准时. It is not used for one single event.",
-        "The contrast example uses 已经, already, which marks that something has happened (会议已经结束了). The adverbs here describe how long or how often, not completion. A common mistake is 他一向去了北京: 一向 cannot go with a one-off completed action; use 已经 or 一直 instead."
+        "The contrast example uses 已经, already, which marks that something has happened (会议已经结束了). The adverbs here describe how long or how often, not completion. A common mistake is 他一向去了北京: 一向 cannot go with a one-off completed action; say 他已经去了北京 instead."
       ],
       "examples": [
         {
@@ -31228,7 +31228,7 @@
         "凡是 + clause + 的 + N, 都 ..."
       ],
       "body": [
-        "凡是 (fánshì) means every, all without exception, and stands at the head of the sentence before a noun or a 的 phrase: 凡是去过那里的人, 凡是他答应的事, 凡是学生. The main clause always contains 都: 都说那里很美, 他都会做到.",
+        "凡是 (fánshì) means every, all without exception, and stands at the head of the sentence before a noun or a 的 phrase: 凡是去过那里的人, 凡是他答应的事, 凡是学生. The main clause normally contains 都 (less often 一律 or 没有不): 都说那里很美, 他都会做到.",
         "It works as a condition: if something belongs to this group, the result applies to it. The phrase after 凡是 can be long, so a comma often follows it.",
         "The contrast example uses 所有, all, which is a determiner and usually takes 的 (所有的同学都来了). 凡是 does not take 的 directly after it, so 凡是的同学 is wrong; 凡是 also sounds more like a rule with no exceptions. A common mistake is to leave out 都: 凡是学生可以免费参观 sounds incomplete."
       ],
@@ -32144,7 +32144,7 @@
           "translation": "We welcome your company to send a representative.",
           "focus": "贵",
           "distractors": [
-            "他",
+            "尊",
             "们",
             "很"
           ]
@@ -34217,8 +34217,8 @@
           "translation": "Members need not book and may go straight in.",
           "focus": "无须",
           "distractors": [
-            "无从",
-            "不见得",
+            "无可",
+            "无非",
             "绝不"
           ]
         },
@@ -35572,7 +35572,7 @@
       "body": [
         "This family describes things that alternate or are scattered. 忽A忽B and 时A时B put two opposites in alternation: 忽冷忽热 (now cold, now hot), 忽高忽低; 时好时坏 (sometimes good, sometimes bad), 时多时少. 忽 suggests sudden swings, 时 a looser on-and-off pattern. 或A或B means to some degree or one way or the other: 或多或少 (more or less), 或早或晚 (sooner or later).",
         "东A西B uses two related verbs for actions done here and there, in all directions: 东张西望 (look around everywhere), 东奔西走 (rush about). 七A八B, with two related nouns or verbs, means many and in disorder: 七嘴八舌 (everyone talking at once), 七手八脚 (many hands in a bustle), 七上八下 (a heart pounding with worry).",
-        "The contrast example uses 忽然, the ordinary adverb suddenly (灯忽然灭了). In 忽冷忽热 the syllable 忽 is a bound part of the frame and cannot stand alone before a verb, and neither can 时 or 或. A common mistake is to break the pairing: the numbers and directions are fixed (七……八……, 东……西……), so 七嘴九舌 or 东张东望 are wrong."
+        "The contrast example uses 忽然, the ordinary adverb suddenly (灯忽然灭了). In 忽冷忽热 the syllable 忽 is part of the frame; in everyday Chinese a single 忽 does not replace 忽然 before a verb (忽听, 忽见 are literary), and 时 and 或 likewise do not mean sometimes or perhaps on their own in speech. A common mistake is to break the pairing: the numbers and directions are fixed (七……八……, 东……西……), so 七嘴九舌 or 东张东望 are wrong."
       ],
       "examples": [
         {
@@ -35602,7 +35602,7 @@
         {
           "id": "hsk79-sizige-hu-shi-dong-qi-3",
           "text": "他的话或多或少有些道理。",
-          "reading": "tā de huà huò duō huò shǎo yǒu xiē dàolǐ.",
+          "reading": "tā de huà huò duō huò shǎo yǒuxiē dàolǐ.",
           "translation": "What he says makes some sense, more or less.",
           "focus": "或少",
           "distractors": [
@@ -36367,7 +36367,7 @@
       ],
       "body": [
         "These formal formats compare or ask rhetorically. 不亚于 (no less than, not inferior to) says A is at least as good as B; 仅次于 (second only to) ranks A just below B; 莫过于 (nothing surpasses) names the most extreme case, often after 最: 最大的快乐莫过于…….",
-        "何至于 (why go so far as to) says a reaction is out of proportion; 谈何 (how can one talk of), almost always in 谈何容易, says something is far from easy; 有何 + X (what X is there) is a written 有什么: 有何不可 (why not), 有何意见, 有何区别. All of them are rhetorical: 这样做有何不可？ means it is perfectly fine.",
+        "何至于 (why go so far as to) says a reaction is out of proportion; 谈何 (how can one talk of), almost always in 谈何容易, says something is far from easy; 有何 + X (what X is there) is a written 有什么: 有何不可 (why not), 有何意见, 有何区别. 何至于 and 谈何 are always rhetorical, and 有何 usually is (it can also ask a polite real question: 您有何意见？): 这样做有何不可？ means it is perfectly fine.",
         "The contrast example uses 何况 (let alone), which adds a stronger case after a first one (大人都搬不动，何况孩子呢). It does not question the degree of a reaction like 何至于. A common mistake is to drop 于 in 不亚于, 仅次于 and 莫过于: the 于 links the compared item and cannot be left out."
       ],
       "examples": [
@@ -36581,7 +36581,7 @@
       "body": [
         "These colloquial formats are built on a verb. X都不X and X都没X (not even X) repeat the verb around 都 to say someone did not even do the easiest part: 看都不看 (would not even look), 试都没试 (did not even try it on). 也 can replace 都. X就X个Y (if you're going to X, X to the full) urges doing something thoroughly: 玩就玩个痛快, 吃就吃个饱.",
         "V + 个 + X adds a lively result or state with 个: 说个不停 (talk non-stop), 玩个痛快, 问个明白. V + 得个 + ……, often with 落 or 闹, names a usually bad outcome someone ends up with: 落得个两手空空 (end up with nothing). 动不动就 + V (at the slightest thing) describes an annoying habit: 动不动就发脾气.",
-        "The contrast example uses the ordinary degree complement V + 得 + 很 + Adj (游得很快). 个 cannot take 很 after it: 说个不停 is fine, but 游个很快 is wrong. A common mistake is to use 不 for something that did not happen in X都不X: for a past non-event use 没 (试都没试)."
+        "The contrast example uses the ordinary degree complement V + 得 + 很 + Adj (游得很快). 个 cannot take 很 after it: 说个不停 is fine, but 游个很快 is wrong. A common mistake is to ignore the difference between 不 and 没 in X都不X: 不 stresses refusal or unwillingness (看都不看, would not even look), while 没 simply reports that it did not happen (试都没试)."
       ],
       "examples": [
         {
@@ -38364,7 +38364,7 @@
           "distractors": [
             "才",
             "也",
-            "不行了"
+            "不能"
           ],
           "noOrder": true
         }

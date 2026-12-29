@@ -17,7 +17,7 @@
         ],
         "body": [
           "头 as a suffix is read in the neutral tone (tou) and no longer means head. It forms everyday nouns: 木头 wood, 石头 stone, 舌头 tongue. After a verb or an adjective it makes an abstract noun: 看头 something worth seeing, 念头 or 想头 an idea that comes to mind, 甜头 a benefit you have tasted, 苦头 hardship you have suffered. These nouns usually go with fixed verbs: 没什么看头, 有一个念头, 尝到甜头, 吃苦头.",
-          "The contrast example uses 子, another neutral-tone noun suffix (盘子, 桌子, 孩子). The two are not interchangeable: each word has its own suffix, so 盘子 but 石头, and 木子 or 盘头 are not words. A common mistake is to read the suffix with a full tone (mù tóu); in these words it is light: mùtou, shítou, kàntou."
+          "The contrast example uses 子, another neutral-tone noun suffix (盘子, 桌子, 孩子). The two are not interchangeable: each word has its own suffix, so 盘子 but 石头, and 木子 for wood or 盘头 for plate are wrong. A common mistake is to read the suffix with a full tone (mù tóu); in these words it is light: mùtou, shítou, kàntou."
         ],
         "examples": [
           {
@@ -1209,7 +1209,7 @@
             "distractors": [
               "老是",
               "时常",
-              "曾经"
+              "常常"
             ],
             "contrast": false,
             "kinds": [
@@ -1553,7 +1553,7 @@
             "focus": "似乎",
             "distractors": [
               "似的",
-              "一样",
+              "的",
               "被"
             ],
             "contrast": false,
@@ -1570,7 +1570,7 @@
             "focus": "似乎",
             "distractors": [
               "似的",
-              "一样",
+              "的",
               "把"
             ],
             "contrast": false,

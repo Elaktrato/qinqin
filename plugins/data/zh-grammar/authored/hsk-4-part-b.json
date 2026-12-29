@@ -2406,10 +2406,10 @@
           },
           {
             "id": "hsk4-coordinate-clauses-4",
-            "text": "这个公园既大也漂亮。",
-            "reading": "zhège gōngyuán jì dà yě piàoliang.",
+            "text": "这个公园既大又漂亮。",
+            "reading": "zhège gōngyuán jì dà yòu piàoliang.",
             "translation": "This park is both big and beautiful.",
-            "focus": "也",
+            "focus": "又",
             "distractors": [
               "和",
               "就",

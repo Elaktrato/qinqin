@@ -1449,7 +1449,7 @@
         },
         {
          "body": {
-          "en": "To order, name the dish and add をください or をお願いします. Pointing works too: これをください. Ask what the staff recommend with おすすめは何ですか. Water or tea and a wet towel (おしぼり, oshibori) are free. Many chains now take orders on a tablet at the table (タッチパネル) or by a QR code on your phone.\n\nLocal tip: many ramen, curry and set-meal (定食, teishoku) shops have a ticket machine (食券, shokken) by the door. You buy a ticket and hand it to the staff. In a café (喫茶店, kissaten, or カフェ) you are asked whether you eat in (店内, tennai) or take away (持ち帰り, mochikaeri)."
+          "en": "To order, name the dish and add をください or をお願いします. Pointing works too: これをください. Ask what the staff recommend with おすすめは何ですか. Water or tea and a wet towel (おしぼり, oshibori) are free. Many chains now take orders on a tablet at the table (タッチパネル) or by a QR code on your phone.\n\nLocal tip: many ramen, curry and set-meal (定食, teishoku) shops have a ticket machine (食券, shokken) by the door. You buy a ticket and hand it to the staff. In a café where you order at the counter (カフェ) and in fast-food places you are asked whether you eat in (店内, tennai) or take away (持ち帰り, mochikaeri); a 喫茶店 (kissaten), an old-style coffee shop, serves you at the table."
          },
          "examples": [
           {
@@ -1842,7 +1842,7 @@
         },
         {
          "body": {
-          "en": "On price tags, 税込 (zeikomi) means tax included and 税抜 (zeinuki) without tax; the consumption tax is ten percent (eight on food and drink to take away). 割引 (waribiki) is a discount. In a department store each floor has its 売り場 (uriba), sales floors.\n\nShop staff greet you but leave you alone. To leave without buying, ちょっと考えます (I'll think about it) is the polite way out."
+          "en": "On price tags, 税込 (zeikomi) means tax included and 税抜 (zeinuki) without tax; the consumption tax is ten percent (eight on food and drink to take away, but not on alcohol). 割引 (waribiki) is a discount. In a department store each floor has its 売り場 (uriba), sales floors.\n\nShop staff greet you but leave you alone. To leave without buying, ちょっと考えます (I'll think about it) is the polite way out."
          },
          "examples": [
           {
@@ -3389,7 +3389,7 @@
            "text": "地震です！机の下に入ってください。",
            "reading": "jishin desu! tsukue no shita ni haitte kudasai.",
            "translation": {
-            "en": "It's an earthquake! Get under the table."
+            "en": "It's an earthquake! Get under the desk."
            }
           },
           {

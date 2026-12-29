@@ -512,7 +512,7 @@
         ],
         "body": [
           "おそれがある attaches to the dictionary form of a verb (上陸するおそれがある) or to a noun with の (絶滅のおそれがある). The thing that might happen is always undesirable: disasters, side effects, damage, extinction. The tone is objective and formal, as in weather warnings, medicine labels and reports. おそれ is written 恐れ or 虞 in some texts; kana is common.",
-          "The contrast example uses かもしれない, the neutral everyday \"may\" (明日は晴れるかもしれないね). Because the outcome there is good and the tone is casual, おそれがある would be wrong. A common mistake is to use the た form (あふれたおそれ) or to warn about something pleasant: おそれがある looks ahead to a bad event."
+          "The contrast example uses かもしれない, the neutral everyday \"may\" (明日は晴れるかもしれないね). Because the outcome there is good and the tone is casual, おそれがある would be wrong. A warning about the future takes the dictionary form; the た form appears only for something that may already have happened, as in news reports (情報が流出したおそれがある). A common mistake is to warn about something pleasant: おそれがある always points to a bad event."
         ],
         "examples": [
           {
@@ -573,7 +573,7 @@
             "translation": "There is a danger that the river will overflow because of the heavy rain.",
             "focus": "あふれる",
             "distractors": [
-              "あふれた",
+              "あふれ",
               "あふれて",
               "あふれよう"
             ],

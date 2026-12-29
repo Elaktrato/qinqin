@@ -1173,7 +1173,7 @@
             "id": "hsk1-measure-words-4",
             "text": "这件衣服很漂亮。",
             "reading": "zhè jiàn yīfu hěn piàoliang.",
-            "translation": "This dress is very pretty.",
+            "translation": "This piece of clothing is very pretty.",
             "focus": "件",
             "distractors": [
               "本",
@@ -1386,7 +1386,7 @@
         "id": "hsk1-degree-adverbs",
         "level": "hsk-1",
         "title": "Degree adverbs: 非常 很 太 真 有点儿",
-        "summary": "Put a degree adverb before an adjective; 太…了 exclamates, 有点儿 often signals a complaint.",
+        "summary": "Put a degree adverb before an adjective; 太…了 exclaims, 有点儿 often signals a complaint.",
         "pattern": [
           "subject + 非常 / 很 / 太 / 真 / 有点儿 + adjective",
           "太 + adjective + 了！"
@@ -2860,7 +2860,7 @@
         ],
         "body": [
           "喂 (wèi) is an interjection: it answers the phone or calls for attention (喂，你好！). It stands at the start, separated by a comma, and is not part of the sentence that follows. When answering the phone, many speakers say it with a rising tone, wéi; the dictionary lists wèi, and both are accepted.",
-          "The contrast example uses 请, which makes a polite request (请坐 = please sit). 喂 calls for attention; 请 asks someone politely to do something. Neither is a verb inside the sentence."
+          "The contrast example uses 请, which makes a polite request (请坐 = please sit). 喂 calls for attention; 请 asks someone politely to do something. 喂 stands apart from the sentence; 请 comes right before the verb it softens."
         ],
         "examples": [
           {
@@ -2965,7 +2965,7 @@
         ],
         "body": [
           "Four basic phrase types: coordinate (我和妹妹, joined by 和), modifier-head (我的新书, a modifier before a noun), verb-object (看电影, a verb plus its object), and subject-predicate (他很好, a subject plus a predicate). Phrases combine into sentences.",
-          "The contrast example uses a preposition-object phrase (在家), which is an other type (next lesson): a preposition plus its object, used before a verb. The four basic types build the core of a sentence; preposition-object and place phrases modify it."
+          "The contrast example uses a preposition-object phrase (在家), which is another type (next lesson): a preposition plus its object, used before a verb. The four basic types build the core of a sentence; preposition-object and place phrases modify it."
         ],
         "examples": [
           {
@@ -3273,7 +3273,7 @@
         ],
         "body": [
           "The predicate says what the subject does or is. A verb or verb phrase (吃米饭, 学习汉语), an adjective or adjective phrase (很冷), or a numeral-measure phrase (三岁) can be the predicate without 是.",
-          "The contrast example uses 是 for a noun predicate (他是医生). A noun cannot be the predicate on its own (you cannot say 他医生); it needs 是. An adjective does not take 是 (you cannot say 我是忙)."
+          "The contrast example uses 是 for a noun predicate (他是医生). A noun such as 医生 cannot be the predicate on its own (you cannot say 他医生); it needs 是. Phrases of date, time, age or price can go without 是 (今天星期三, 我三岁). An adjective does not take 是 (you cannot say 我是忙)."
         ],
         "examples": [
           {
@@ -5334,12 +5334,12 @@
         "title": "Time expressions: dates, weekdays and clock time",
         "summary": "Dates run year-month-day, weekdays are 星期 + number, and clock time is number + 点 + 分.",
         "pattern": [
-          "year + 月 + 日 / 号",
+          "年 + 月 + 日 / 号",
           "星期 + number",
           "number + 点 + number + 分"
         ],
         "body": [
-          "Dates run from big to small: year + 月 + 日 / 号 (三月五号). Weekdays are 星期 + number (星期一 to 星期六, 星期日 / 星期天). Clock time is number + 点 + number + 分 (八点十分). 号 is spoken, 日 is written.",
+          "Dates run from big to small: 年 + 月 + 日 / 号 (2025年3月5号). Weekdays are 星期 + number (星期一 to 星期六, 星期日 / 星期天). Clock time is number + 点 + number + 分 (八点十分). 号 is spoken, 日 is written.",
           "The contrast example uses 半 (half): 现在两点半 (it is half past two). 半 marks the half hour; 分 marks minutes. Both come after 点."
         ],
         "examples": [

@@ -857,7 +857,7 @@
             "focus": "思った",
             "distractors": [
               "思って",
-              "思い",
+              "思わ",
               "思おう"
             ],
             "contrast": false,
@@ -2163,9 +2163,9 @@
             "translation": "I read this whole book in one night.",
             "focus": "きった",
             "distractors": [
-              "きって",
+              "きりた",
               "きり",
-              "きれ"
+              "きいた"
             ],
             "contrast": false,
             "kinds": [
@@ -2280,7 +2280,7 @@
         ],
         "body": [
           "All four attach to the ます stem: 降り出す, 書き始める, 話し続ける, 読み終わる. 始める is the neutral begin; 出す is a sudden or uncontrolled start, so it often comes with 急に (急に雨が降り出した, 笑い出した). 続ける means keep on doing, also over a long time (十年間通い続けている). 終わる (or 終える) means finish doing.",
-          "Use the transitive forms 始める and 続ける in these compounds even when the subject is rain or a feeling: 書き始めた, not 書き始まった; 話し続けた, not 話し続いた.",
+          "Use the transitive forms 始める and 続ける in these compounds even when the subject is rain or a feeling: 書き始めた, not 書き始まった; 話し続けた, not 話し続いた. One exception: with natural events 続く is also standard: 雨が降り続いている is as common as 降り続けている.",
           "The contrast example uses ている for an ongoing state: 朝からずっと雨が降っている. ている follows the て form and simply says the action is in progress; 続ける follows the stem and stresses that it goes on and on."
         ],
         "examples": [
@@ -3040,7 +3040,7 @@
           "V-dict / V-た ほど 〜ない"
         ],
         "body": [
-          "ほど follows the thing you compare with (去年ほど, 父ほど) or a clause (思ったほど, 店の人が言うほど), and the predicate must be negative: 暑くない, 難しくなかった, 見ない. The meaning is A is less than B, but often only slightly. 思ったほど〜ない is a very common way to say it wasn't as … as I expected.",
+          "ほど follows the thing you compare with (去年ほど, 父ほど) or a clause (思ったほど, 店の人が言うほど), and the predicate must be negative: 暑くない, 難しくなかった, 見ない. The meaning is A is less than B. 思ったほど〜ない is a very common way to say it wasn't as … as I expected.",
           "The contrast example uses より with an affirmative predicate: 今日は昨日より寒い. より compares in either direction; ほど in this pattern needs a negative.",
           "A common mistake is ほど with a positive adjective to mean more than: 昨日ほど寒い does not mean colder than yesterday. Use より for that."
         ],

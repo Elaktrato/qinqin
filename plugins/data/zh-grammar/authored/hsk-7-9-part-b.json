@@ -160,7 +160,7 @@
         "body": [
           "This family describes things that alternate or are scattered. 忽A忽B and 时A时B put two opposites in alternation: 忽冷忽热 (now cold, now hot), 忽高忽低; 时好时坏 (sometimes good, sometimes bad), 时多时少. 忽 suggests sudden swings, 时 a looser on-and-off pattern. 或A或B means to some degree or one way or the other: 或多或少 (more or less), 或早或晚 (sooner or later).",
           "东A西B uses two related verbs for actions done here and there, in all directions: 东张西望 (look around everywhere), 东奔西走 (rush about). 七A八B, with two related nouns or verbs, means many and in disorder: 七嘴八舌 (everyone talking at once), 七手八脚 (many hands in a bustle), 七上八下 (a heart pounding with worry).",
-          "The contrast example uses 忽然, the ordinary adverb suddenly (灯忽然灭了). In 忽冷忽热 the syllable 忽 is a bound part of the frame and cannot stand alone before a verb, and neither can 时 or 或. A common mistake is to break the pairing: the numbers and directions are fixed (七……八……, 东……西……), so 七嘴九舌 or 东张东望 are wrong."
+          "The contrast example uses 忽然, the ordinary adverb suddenly (灯忽然灭了). In 忽冷忽热 the syllable 忽 is part of the frame; in everyday Chinese a single 忽 does not replace 忽然 before a verb (忽听, 忽见 are literary), and 时 and 或 likewise do not mean sometimes or perhaps on their own in speech. A common mistake is to break the pairing: the numbers and directions are fixed (七……八……, 东……西……), so 七嘴九舌 or 东张东望 are wrong."
         ],
         "examples": [
           {
@@ -200,7 +200,7 @@
           {
             "id": "hsk79-sizige-hu-shi-dong-qi-3",
             "text": "他的话或多或少有些道理。",
-            "reading": "tā de huà huò duō huò shǎo yǒu xiē dàolǐ.",
+            "reading": "tā de huà huò duō huò shǎo yǒuxiē dàolǐ.",
             "translation": "What he says makes some sense, more or less.",
             "focus": "或少",
             "distractors": [
@@ -1253,7 +1253,7 @@
         ],
         "body": [
           "These formal formats compare or ask rhetorically. 不亚于 (no less than, not inferior to) says A is at least as good as B; 仅次于 (second only to) ranks A just below B; 莫过于 (nothing surpasses) names the most extreme case, often after 最: 最大的快乐莫过于…….",
-          "何至于 (why go so far as to) says a reaction is out of proportion; 谈何 (how can one talk of), almost always in 谈何容易, says something is far from easy; 有何 + X (what X is there) is a written 有什么: 有何不可 (why not), 有何意见, 有何区别. All of them are rhetorical: 这样做有何不可？ means it is perfectly fine.",
+          "何至于 (why go so far as to) says a reaction is out of proportion; 谈何 (how can one talk of), almost always in 谈何容易, says something is far from easy; 有何 + X (what X is there) is a written 有什么: 有何不可 (why not), 有何意见, 有何区别. 何至于 and 谈何 are always rhetorical, and 有何 usually is (it can also ask a polite real question: 您有何意见？): 这样做有何不可？ means it is perfectly fine.",
           "The contrast example uses 何况 (let alone), which adds a stronger case after a first one (大人都搬不动，何况孩子呢). It does not question the degree of a reaction like 何至于. A common mistake is to drop 于 in 不亚于, 仅次于 and 莫过于: the 于 links the compared item and cannot be left out."
         ],
         "examples": [
@@ -1545,7 +1545,7 @@
         "body": [
           "These colloquial formats are built on a verb. X都不X and X都没X (not even X) repeat the verb around 都 to say someone did not even do the easiest part: 看都不看 (would not even look), 试都没试 (did not even try it on). 也 can replace 都. X就X个Y (if you're going to X, X to the full) urges doing something thoroughly: 玩就玩个痛快, 吃就吃个饱.",
           "V + 个 + X adds a lively result or state with 个: 说个不停 (talk non-stop), 玩个痛快, 问个明白. V + 得个 + ……, often with 落 or 闹, names a usually bad outcome someone ends up with: 落得个两手空空 (end up with nothing). 动不动就 + V (at the slightest thing) describes an annoying habit: 动不动就发脾气.",
-          "The contrast example uses the ordinary degree complement V + 得 + 很 + Adj (游得很快). 个 cannot take 很 after it: 说个不停 is fine, but 游个很快 is wrong. A common mistake is to use 不 for something that did not happen in X都不X: for a past non-event use 没 (试都没试)."
+          "The contrast example uses the ordinary degree complement V + 得 + 很 + Adj (游得很快). 个 cannot take 很 after it: 说个不停 is fine, but 游个很快 is wrong. A common mistake is to ignore the difference between 不 and 没 in X都不X: 不 stresses refusal or unwillingness (看都不看, would not even look), while 没 simply reports that it did not happen (试都没试)."
         ],
         "examples": [
           {
@@ -3970,7 +3970,7 @@
             "distractors": [
               "才",
               "也",
-              "不行了"
+              "不能"
             ],
             "contrast": true,
             "kinds": [
