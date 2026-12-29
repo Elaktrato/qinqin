@@ -1,10 +1,13 @@
 package explain
 
 import (
+	"context"
 	"strings"
 	"testing"
+	"time"
 
 	"qinqin/internal/ai"
+	"qinqin/internal/dbtest"
 	"qinqin/internal/grammar"
 )
 
@@ -65,5 +68,40 @@ func TestFormIndexWithinPutsUsedLessonsFirst(t *testing.T) {
 	ix := grammar.NewFormIndex("zh", []grammar.PointTitle{{Point: "p:yinwei", Title: "因为……所以……"}, {Point: "p:le", Title: "了"}})
 	if got := ix.Within("因为下雨所以我没去。"); len(got) != 1 || got[0] != "p:yinwei" {
 		t.Errorf("within = %v", got)
+	}
+}
+
+// Past maxSaved answers of a user, Save drops the oldest; another user's stay.
+func TestSaveKeepsAtMostMaxSavedPerUser(t *testing.T) {
+	old := maxSaved
+	maxSaved = 3
+	t.Cleanup(func() { maxSaved = old })
+	sqlDB := dbtest.Open(t)
+	if _, err := sqlDB.Exec(`INSERT INTO users (id, username, hash, updated_at) VALUES (1, 'u', 'x', 't'), (2, 'v', 'x', 't')`); err != nil {
+		t.Fatal(err)
+	}
+	ctx := context.Background()
+	start := time.Date(2026, 12, 29, 8, 0, 0, 0, time.UTC)
+	a := Answer{Translation: "t", Words: []Word{{Text: "x"}}, Grammar: []GrammarPoint{}}
+	save := func(user int64, sentence string, at int) {
+		t.Helper()
+		if _, err := Save(ctx, sqlDB, Key{UserID: user, Language: "zh", ExplanationLanguage: "en", Sentence: sentence}, a, "p", "m",
+			start.Add(time.Duration(at)*time.Minute)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	save(2, "other", 0)
+	for i, s := range []string{"a", "b", "c", "d", "e"} {
+		save(1, s, i+1)
+	}
+	for _, c := range []struct {
+		user     int64
+		sentence string
+		kept     bool
+	}{{1, "a", false}, {1, "b", false}, {1, "c", true}, {1, "e", true}, {2, "other", true}} {
+		_, ok, err := Get(ctx, sqlDB, Key{UserID: c.user, Language: "zh", ExplanationLanguage: "en", Sentence: c.sentence})
+		if err != nil || ok != c.kept {
+			t.Errorf("user %d %q: kept %v (%v), want %v", c.user, c.sentence, ok, err, c.kept)
+		}
 	}
 }

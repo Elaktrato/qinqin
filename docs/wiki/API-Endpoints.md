@@ -4739,7 +4739,7 @@ Answer 200: Not JSON the generator can type: a file, bytes, a stream, a redirect
 
 ### POST /api/drills/collocations/words
 
-Serves POST /api/drills/collocations/words {"ids":[...]}: the words of the collocation drill among 1 to 500 entries: each entry whose headword a collocation pack of its language lists, with its first 3 phrases, each with the partner and three wrong choices (partners of other words of the pack on the same side of their word, the most alike first; collocations.Choices). A phrase with fewer than four choices is left out, an entry with no phrase left too. Unknown ids are skipped.
+Serves POST /api/drills/collocations/words {"ids":[...]}: the words of the collocation drill among 1 to 500 entries: each entry whose headword a collocation pack of its language lists, with its first 3 phrases, each with the partner and three wrong choices (partners of other words of the pack on the same side of their word, the most alike first; collocations.Choices). A phrase with fewer than four choices is left out (only the entry's first 12 phrases are tried), an entry with no phrase left too. Unknown ids are skipped. A request spends a token of the caller's "lookup" bucket, as GET /api/lookup does: 429 rate_limited without one.
 
 Who: Signed-in user · Token: — · Owner: server
 

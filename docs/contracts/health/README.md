@@ -83,7 +83,7 @@ is logged and audited as `health_repair` with `detail.scope` = the repair and `d
   `slowCheckedAt` (RFC 3339, UTC) is when they ran, `""` in a fast answer. A running server also refreshes them in the
   background (it looks every hour and runs them when they would expire within two hours; not while the package builder
   works or in maintenance mode). A page says how old they are and offers a
-  fresh run (contract 329).
+  fresh run (contract 330).
 - `POST /api/admin/health/repair` `{"repair": "<repair>"}` → 200 `{"repair", "count", "running": false}` (checkpoint,
   at once) or 202 `{"repair", "count": 0, "running": true}` (the others, in the background); 400 `bad_request` for
   another value; 409 `repair_running` while the same repair runs.

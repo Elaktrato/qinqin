@@ -38,7 +38,7 @@ export interface HealthAnswer {
 	pending: string[];
 	/**
 	 * When the slow checks of a full answer ran (RFC 3339): the server shows those of a run of the last day again
-	 * unless `fresh` asks for a new run (contract 329); "" in a fast answer and from an older server.
+	 * unless `fresh` asks for a new run (contract 330); "" in a fast answer and from an older server.
 	 */
 	slowCheckedAt: string;
 }
@@ -60,7 +60,7 @@ export async function getHealth(
 ): Promise<HealthAnswer> {
 	const query = fast ? '?fast=1' : opts.fresh ? '?fresh=1' : '';
 	const a = await api<HealthAnswer, 'GET /api/admin/health'>(`/api/admin/health${query}`, { signal });
-	// A server before contract 300 sends no pending: it ran every check; before 329 no slowCheckedAt.
+	// A server before contract 300 sends no pending: it ran every check; before 330 no slowCheckedAt.
 	return { ...a, pending: a.pending ?? [], slowCheckedAt: a.slowCheckedAt ?? '' };
 }
 

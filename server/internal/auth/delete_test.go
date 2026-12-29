@@ -467,6 +467,12 @@ func TestExportAndRestoreDecisionsPerTable(t *testing.T) {
 			if tb.Export != auth.ExportSkip || tb.Restore != auth.RestoreDrop {
 				t.Errorf("default_marks: skip export (bookkeeping), drop on restore")
 			}
+		case tb.Name == "sentence_explanations":
+			// Saved "Explain this sentence" answers: in the export (explanations family) for information,
+			// a restore keeps this server's.
+			if tb.Export != auth.ExportRows || tb.Restore != auth.RestoreKeep {
+				t.Errorf("%s: exported for information, kept on restore", tb.Name)
+			}
 		case tb.Name == "terms_acceptances":
 			// #339: the record of the terms the person accepted, listed in the
 			// export for information; a restore never changes what this server recorded.
