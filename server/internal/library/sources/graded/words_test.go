@@ -305,8 +305,8 @@ func registerRules(t *testing.T, language string) {
 // elidedForms are the elided and cut-short words and the clitics of French, Italian and English (lowercase,
 // typewriter apostrophe) with the full word they are cut from: the dictionaries keep l', dell', bel and 's as entries
 // of their own that no level list names, so the level check counts each at its full word's level (l' at le, dell' at
-// di, bel at bello, n't at not, don't at do). en-words has no n't, 're or 'd yet, nor didn't or wasn't: those entries
-// wait for it.
+// di, bel at bello, don't at do). en-words has no n't, 're or 'd: the lookup reads those as not, are and would
+// (lookup.cliticWords), so they need no entry here.
 var elidedForms = map[string]map[string]string{
 	"fr": {"l'": "le", "j'": "je", "m'": "me", "t'": "te", "s'": "se", "n'": "ne", "qu'": "que", "c'": "ce",
 		"d'": "de", "jusqu'": "jusque", "lorsqu'": "lorsque", "puisqu'": "puisque", "quelqu'": "quelque",

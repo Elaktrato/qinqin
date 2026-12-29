@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## English clitics read as their full words (contract 338)
+
+- **Lookup and segmentation of English contractions** (`lemma/README.md`, English contractions): a clitic piece no
+  dictionary entry is written as reads as its full word, the part's offsets and `matched` still the clitic as written:
+  *n't* as *not*, *'re* as *are*, *'d* as *would* and *had* (the clitics en-words lacks). *didn't* is now *did* + *not*, *you're* *you* + *are*, *I'd* *I* + *would*; before,
+  the clitic had no part. A lookup at the clitic's offset (the web sends the apostrophe's) answers the full word. No
+  route or answer shape changes.
+
 ## Search follows the person's dictionary order (contract 337)
 
 - **`GET /api/search`** takes `dicts`: the caller's dictionary order (dictionary ids, comma separated: their own, else
