@@ -150,8 +150,9 @@ npm run e2e -- --headed --debug    # watch and step through
   the API, no network but the local server (a request to any other host fails the test);
   `tests/conventions.spec.ts` checks the sleeps and the retries. `npm run check` type-checks the suite.
 - Accessibility (#369): `tests/axe.spec.ts` audits every route as it loads, `tests/axe-states.spec.ts` the states a
-  page load never shows (both sides of the cards, the study window, the lookup popup and sheet, menus), and
-  `tests/browser-addon.spec.ts` the add-on's pages. All use `support/axe.ts`: WCAG 2.0/2.1/2.2 A and AA, axe's best
+  page load never shows (both sides of the cards, the study window, the lookup popup and sheet, menus),
+  `tests/axe-packs.spec.ts` the screens that need a real bundled pack (courses overview, phrasebook, a practice exam
+  from start to report), and `tests/browser-addon.spec.ts` the add-on's pages. All use `support/axe.ts`: WCAG 2.0/2.1/2.2 A and AA, axe's best
   practices and label-in-name; any finding fails. A new route goes into `axe.spec.ts`'s list, a new dialog, sheet or
   card side into `axe-states.spec.ts`.
 - A failure's trace holds the learner's session token and, in the sign-in tests, the password typed: they
