@@ -5,7 +5,6 @@
 	import type { Snippet } from 'svelte';
 	import { onMount } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
-	import Msg from '#lib/ui/Msg.svelte';
 	import Skeleton from '#lib/ui/Skeleton.svelte';
 	import StateNote from '#lib/ui/StateNote.svelte';
 	import { featureEnabled, switchedOffTitle } from './index';
@@ -31,11 +30,13 @@
 		{:else if session.features.status === 'error'}
 			<StateNote kind="error" level={1} title={t('features.switchedOff.loadFailed')} text="" />
 		{:else}
-			<StateNote kind="off" level={1} title={switchedOffTitle(id)}>
-				<Msg key="features.switchedOff.text">
-					{#snippet link(text: string)}<a href="/settings?tab=features">{text}</a>{/snippet}
-				</Msg>
-			</StateNote>
+			<StateNote
+				kind="off"
+				level={1}
+				title={switchedOffTitle(id)}
+				text={t('features.switchedOff.why')}
+				action={{ label: t('features.switchedOff.turnOn'), href: '/settings?tab=features' }}
+			/>
 		{/if}
 	</div>
 {/if}
