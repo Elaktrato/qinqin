@@ -38,6 +38,7 @@ func TestBuildKeepsTheDerivationsAndLeavesOutWhatIsNoFamilyLink(t *testing.T) {
 		t.Fatal(err)
 	}
 	want := []families.Link{
+		{Word: "Abseite", From: "Seite"},       // {{compound}}; not from the letter a
 		{Word: "Fahrer", From: "fahren"},       // {{ety|de|:af|fahren<t:…>|-er}}
 		{Word: "Fahrerin", From: "Fahrer"},     // "female equivalent of"
 		{Word: "Fahrt", From: "fahren"},        // fahren's Derived terms; the phrase is left out
@@ -55,7 +56,7 @@ func TestBuildKeepsTheDerivationsAndLeavesOutWhatIsNoFamilyLink(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, s := range []string{"links kept: 9", "source is a function word 1", "verb to its particle 1", "word not in the dictionary 1",
+	for _, s := range []string{"links kept: 10", "source is a function word 1", "source is a single letter 1", "verb to its particle 1", "word not in the dictionary 1",
 		"first unreadable lines", "- Fahrer: from fahren (5 words)", "- Kindergarten: from Garten (1 words)"} {
 		if !strings.Contains(string(report), s) {
 			t.Errorf("report lacks %q:\n%s", s, report)
