@@ -1,0 +1,2134 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Raccontare il passato: perfecto, indefinido, imperfecto",
+			"lesson": {
+				"id": "b1-past-narration",
+				"level": "b1",
+				"title": "Raccontare il passato: perfecto, indefinido e imperfecto insieme",
+				"summary": "Nelle conversazioni vere i tre passati si mescolano: il perfecto per oggi e questa settimana, l'indefinido per i fatti avvenuti in un tempo concluso, l'imperfecto per lo sfondo e le abitudini intorno a essi.",
+				"pattern": [
+					"hoy, esta semana, este fin de semana → he ido / ayer, el año pasado, en 2019 → fui",
+					"fatto: fui, llegamos, empezó / sfondo: hacía calor, había mucha gente, estaba cerrado",
+					"estuve estudiando toda la tarde (periodo concluso) / estaba estudiando cuando... (azione in corso)"
+				],
+				"body": [
+					"Conosci già i tre passati uno per uno; ora mettili insieme, perché una conversazione vera li usa tutti e tre. Este fin de semana he ido a Toledo. — ¿Sí? Yo fui el año pasado con mis padres y hacía un calor horrible. Ogni verbo ha il suo compito. He ido: per chi parla in Spagna, este fin de semana è un periodo che appartiene ancora al presente, quindi ci vuole il perfecto, come con hoy e con esta semana. Fui: el año pasado è finito, quindi l'indefinido racconta il fatto. Hacía: il caldo non è un fatto ma la situazione intorno, quindi lo descrive l'imperfecto, che funziona proprio come l'imperfetto italiano. Per ogni verbo fatti le stesse due domande: il tempo è ancora aperto (perfecto) o chiuso (indefinido)? Sto raccontando che cosa è successo (indefinido o perfecto) o sto descrivendo com'erano le cose (imperfecto)?",
+					"Gli spagnoli spesso aprono con la notizia al perfecto e poi raccontano la storia con l'indefinido e l'imperfecto non appena la collocano in un tempo concluso: ¿Sabes qué? Me han ofrecido el trabajo. Me llamaron el viernes: yo estaba en el supermercado y casi no lo oí. La notizia (me han ofrecido) conta adesso; la storia (me llamaron, estaba, oí) appartiene a venerdì. Fai lo stesso: la prima frase porta la notizia, l'indicazione di tempo ti fa entrare nel racconto.",
+					"Con estar + gerundio vale la stessa divisione. Estuve haciendo presenta un'attività che ha occupato un periodo di tempo concluso, spesso con la sua durata: Ayer estuve estudiando toda la tarde («ieri ho passato tutto il pomeriggio a studiare»). L'italiano qui direbbe semplicemente «ho studiato tutto il pomeriggio», mentre in spagnolo estuve + gerundio è molto comune. Estaba haciendo, come «stavo facendo», mostra un'attività in corso quando è successo qualcos'altro: Estaba estudiando cuando me llamaste. Per oggi, in Spagna si usa il perfecto: Esta mañana he estado limpiando la casa.",
+					"L'errore tipico è scegliere un solo tempo per tutto il testo, e per un italiano il rischio è preciso: nell'italiano parlato, soprattutto al Nord, il passato prossimo copre anche ieri e l'anno scorso («ieri sono andato», «l'anno scorso sono andato»). In Spagna non funziona: El año pasado he ido a Toledo è sbagliato, ci vuole «fui». Con un tempo concluso (ayer, el año pasado, en 2019) usa l'indefinido anche se in italiano diresti il passato prossimo: non è un tempo letterario come il passato remoto, ma il passato di tutti i giorni. L'errore opposto, Hoy fui al médico, suona latinoamericano, canario o del nord-ovest (Galizia, Asturie, León), non madrileno. E non usare estaba per ogni attività passata, anche per un periodo concluso. Il pluscuamperfecto, il passato prima del passato, è la prossima lezione."
+				],
+				"examples": [
+					{
+						"id": "b1-past-narration-1",
+						"text": "Este fin de semana he ido a Toledo con unos amigos.",
+						"translation": "Questo fine settimana sono andato a Toledo con degli amici.",
+						"focus": "Este fin de semana",
+						"distractors": [
+							"El año pasado",
+							"Hace un mes",
+							"En 2019"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-narration-2",
+						"text": "El año pasado fui con mis padres y hacía un calor horrible.",
+						"translation": "L'anno scorso ci sono andato con i miei genitori e faceva un caldo terribile.",
+						"focus": "fui",
+						"distractors": [
+							"he ido",
+							"voy",
+							"iré"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-narration-3",
+						"text": "Cuando llegamos al museo, estaba cerrado.",
+						"translation": "Quando siamo arrivati al museo, era chiuso.",
+						"focus": "estaba",
+						"distractors": [
+							"estuvo",
+							"ha estado",
+							"esté"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-narration-4",
+						"text": "Ayer estuve estudiando toda la tarde.",
+						"translation": "Ieri ho passato tutto il pomeriggio a studiare.",
+						"focus": "estuve estudiando",
+						"distractors": [
+							"he estado estudiando",
+							"estoy estudiando",
+							"estuve estudiar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-narration-5",
+						"text": "Estaba duchándome cuando sonó el móvil.",
+						"translation": "Stavo facendo la doccia quando ha squillato il cellulare.",
+						"focus": "Estaba duchándome",
+						"distractors": [
+							"Estuve duchándome",
+							"He estado duchándome",
+							"Estoy duchándome"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-narration-6",
+						"text": "Esta mañana he estado limpiando la casa.",
+						"translation": "Stamattina sono stato a pulire casa.",
+						"focus": "Esta mañana",
+						"distractors": [
+							"Ayer por la mañana",
+							"El lunes pasado",
+							"Hace dos semanas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-narration-7",
+						"text": "¿Sabes qué? Me han ofrecido el trabajo.",
+						"translation": "Sai una cosa? Mi hanno offerto il lavoro.",
+						"focus": "han ofrecido",
+						"distractors": [
+							"han ofrecer",
+							"han ofrecida",
+							"hemos ofrecido"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-past-narration-8",
+						"text": "Me llamaron el viernes, cuando estaba en el supermercado.",
+						"translation": "Mi hanno chiamato venerdì, mentre ero al supermercato.",
+						"focus": "llamaron",
+						"distractors": [
+							"han llamado",
+							"llamarán",
+							"llamen"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Pluscuamperfecto: il passato prima del passato",
+			"lesson": {
+				"id": "b1-pluscuamperfecto",
+				"level": "b1",
+				"title": "Pluscuamperfecto: había hecho",
+				"summary": "Il pluscuamperfecto, había + participio, ti riporta da un momento passato a qualcosa che era già successo prima: Cuando llegué, la película ya había empezado. Corrisponde al trapassato prossimo italiano, ma sempre con haber.",
+				"pattern": [
+					"había, habías, había, habíamos, habíais, habían + participio",
+					"Cuando llegué al cine, la película ya había empezado.",
+					"No fui porque había quedado con Ana. / Nunca antes había visto el mar."
+				],
+				"body": [
+					"Il pluscuamperfecto è haber all'imperfecto più il participio che conosci già dal perfecto: había, habías, había, habíamos, habíais, habían + hablado, comido, visto, hecho. Corrisponde al trapassato prossimo italiano («avevo fatto», «ero arrivato») e si usa allo stesso modo: ti riporta da un momento del passato a qualcosa che in quel momento era già concluso. Cuando llegué al cine, la película ya había empezado («quando sono arrivato al cinema, il film era già cominciato»). Prima è cominciato il film, poi sono arrivato io. Se dici ya empezó, metti i due fatti uno accanto all'altro e perdi l'ordine. Attenzione: lo spagnolo usa sempre haber, anche dove l'italiano usa essere: «ero arrivato» è había llegado, «ero andata» è había ido.",
+					"Si accompagna naturalmente a ya (già), todavía no (non ancora), nunca e nunca antes (mai prima): Nunca antes habíamos visto el mar, Todavía no habían cenado. È anche il tempo delle spiegazioni, quando dai la causa di un fatto passato: No fui a la cena porque había quedado con Ana («non sono andato alla cena perché mi ero dato appuntamento con Ana»). Occhio al falso amico: quedar con alguien vuol dire darsi appuntamento con qualcuno, non restare con lui. Quando racconti semplicemente i fatti nell'ordine in cui sono successi, basta l'indefinido: Llegué, cené y me acosté. Il pluscuamperfecto serve solo quando fai un passo indietro nel tempo.",
+					"Haber e il participio normalmente restano uniti. I pronomi complemento e riflessivi vanno prima di había, mai in mezzo, come in italiano davanti all'ausiliare: Me había prestado el libro, Se había ido. Con gli avverbi, invece, l'italiano ti porta fuori strada: diciamo «avevo già visto», «non avevo mai visto», con l'avverbio tra ausiliare e participio. In spagnolo ya, todavía, nunca e antes vanno di solito prima di había o dopo il participio: Ya habías estado en Sevilla oppure Habías estado ya en Sevilla. Ya tra le due parti (habías ya estado) si trova nello spagnolo scritto, ma nel parlato suona libresco; nunca in quella posizione (había nunca visto) è sbagliato: si dice nunca había visto. Il participio non cambia mai: la película había empezado, non empezada, e nemmeno con un pronome davanti: la había visto, anche se in italiano diresti «l'avevo vista».",
+					"Per un italiano la difficoltà non è il tempo in sé, che funziona come il trapassato prossimo, ma il tempo della frase accanto: dove l'italiano parlato usa il passato prossimo («quando sono arrivato»), lo spagnolo vuole l'indefinido per il fatto (cuando llegué) e il pluscuamperfecto per ciò che era successo prima: Cuando llegué al cine, la película ya había empezado. Non semplificare con ya empezó: quando l'ordine conta, è chiaramente sbagliato. Il pluscuamperfecto nel discorso indiretto arriva più avanti in questo livello."
+				],
+				"examples": [
+					{
+						"id": "b1-pluscuamperfecto-1",
+						"text": "Cuando llegué al cine, la película ya había empezado.",
+						"translation": "Quando sono arrivato al cinema, il film era già cominciato.",
+						"focus": "había empezado",
+						"distractors": [
+							"ha empezado",
+							"había empezada",
+							"habió empezado"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pluscuamperfecto-2",
+						"text": "No fui a la cena porque había quedado con Ana.",
+						"translation": "Non sono andato alla cena perché mi ero dato appuntamento con Ana.",
+						"focus": "había quedado",
+						"distractors": [
+							"he quedado",
+							"había quedada",
+							"hube quedado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pluscuamperfecto-3",
+						"text": "Nunca antes habíamos visto el mar.",
+						"translation": "Non avevamo mai visto il mare prima.",
+						"focus": "habíamos",
+						"distractors": [
+							"habemos",
+							"habíanos",
+							"teníamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pluscuamperfecto-4",
+						"text": "Mis padres todavía no habían cenado cuando llegué.",
+						"translation": "I miei genitori non avevano ancora cenato quando sono arrivato.",
+						"focus": "habían cenado",
+						"distractors": [
+							"han cenado",
+							"habían cenados",
+							"habéis cenado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pluscuamperfecto-5",
+						"text": "¿Ya habías estado en Sevilla antes del viaje?",
+						"translation": "Eri già stato a Siviglia prima del viaggio?",
+						"focus": "Ya habías estado",
+						"distractors": [
+							"Ya habiste estado",
+							"Ya habías estada",
+							"Ya hubiste estado"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pluscuamperfecto-6",
+						"text": "Le devolví el libro que me había prestado.",
+						"translation": "Gli ho restituito il libro che mi aveva prestato.",
+						"focus": "me había prestado",
+						"distractors": [
+							"había me prestado",
+							"había prestádome",
+							"me había prestada"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-pluscuamperfecto-7",
+						"text": "Estaba cansadísima porque había dormido muy mal.",
+						"translation": "Ero stanchissima perché avevo dormito malissimo.",
+						"focus": "había dormido",
+						"distractors": [
+							"ha dormido",
+							"había dormida",
+							"había durmido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Llevar, seguir e ir + gerundio",
+			"lesson": {
+				"id": "b1-gerund-periphrases",
+				"level": "b1",
+				"title": "Llevar, seguir e ir + gerundio",
+				"summary": "Llevar + tempo + gerundio dice da quanto dura qualcosa (llevo tres años viviendo aquí), seguir + gerundio che continua ancora (sigo trabajando allí) e ir + gerundio che avanza a poco a poco (voy entendiendo).",
+				"pattern": [
+					"llevar + tempo + gerundio: Llevo tres años viviendo en Madrid. / llevar + tempo + sin + infinito",
+					"seguir + gerundio: Sigo trabajando allí. / seguir sin + infinito: Sigo sin entenderlo.",
+					"ir + gerundio: Poco a poco voy entendiendo."
+				],
+				"body": [
+					"Per dire da quanto tempo dura qualcosa fino a ora, lo spagnolo usa llevar al presente + il tempo + il gerundio: Llevo tres años viviendo en Madrid («vivo a Madrid da tre anni»), Llevamos una hora esperándote («ti aspettiamo da un'ora»). Qui llevar non ha niente a che fare con «portare». Il tempo può anche venire dopo il gerundio: Llevo viviendo tres años en Madrid. I pronomi si attaccano alla fine del gerundio (esperándote) o vanno prima di llevar (te llevamos esperando una hora). Per una situazione più che per un'attività, llevar funziona anche senza gerundio: Llevo tres años en Madrid. In un racconto al passato usa llevaba: Cuando la conocí, llevaba cinco años trabajando en Londres. Conosci già gli altri modi di dirlo, anch'essi corretti e vicini all'italiano: Vivo en Madrid desde hace tres años («vivo a Madrid da tre anni»), Hace tres años que vivo en Madrid («sono tre anni che vivo a Madrid»).",
+					"Per qualcosa che non succede da un certo tempo, usa llevar + tempo + sin + infinito: Mi hermano lleva dos semanas sin fumar («mio fratello non fuma da due settimane»). Seguir + gerundio dice che qualcosa continua ancora: Sigo trabajando en la misma empresa («lavoro ancora nella stessa azienda»). Seguir sin + infinito dice che qualcosa non è ancora successo: ¿Seguís sin tener coche? Seguir è un verbo con cambio vocalico nella radice (e → i): sigo, sigues, sigue, seguimos, seguís, siguen.",
+					"Ir + gerundio descrive un progresso graduale, qualcosa che succede a poco a poco: Poco a poco voy entendiendo el subjuntivo, La ciudad va cambiando. Qui puoi contare sull'italiano, che ha la stessa costruzione («la città va cambiando»). Nota che non c'è nessuna «a»: voy entendiendo, non voy a entendiendo, che la confonde con ir a + infinito per i progetti.",
+					"L'errore tipico degli italiani riguarda seguir: da «continuo a lavorare» nasce sigo a trabajar, ma seguir vuole il gerundio: sigo trabajando. Attenzione anche alla durata: «da tre anni» non si traduce de tres años né desde tres años, ma desde hace tres años, oppure con llevar. Evita infine il perfecto + gerundio (he estado viviendo aquí tres años): è grammaticale, ma suona tradotto e può far pensare che i tre anni siano finiti; per qualcosa che dura ancora, usa llevo tres años viviendo aquí o vivo aquí desde hace tres años. In Spagna llevar è il modo più naturale per dire da quanto tempo: provalo."
+				],
+				"examples": [
+					{
+						"id": "b1-gerund-periphrases-1",
+						"text": "Llevo tres años viviendo en Madrid.",
+						"translation": "Vivo a Madrid da tre anni.",
+						"focus": "viviendo",
+						"distractors": [
+							"vivir",
+							"vivido",
+							"vivo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-2",
+						"text": "Llevamos una hora esperándote.",
+						"translation": "Ti aspettiamo da un'ora.",
+						"focus": "esperándote",
+						"distractors": [
+							"esperarte",
+							"esperadote",
+							"esperando a te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-3",
+						"text": "Mi hermano lleva dos semanas sin fumar.",
+						"translation": "Mio fratello non fuma da due settimane.",
+						"focus": "sin fumar",
+						"distractors": [
+							"no fumando",
+							"sin fumando",
+							"sin fumado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-4",
+						"text": "Sigo trabajando en la misma empresa.",
+						"translation": "Lavoro ancora nella stessa azienda.",
+						"focus": "Sigo trabajando",
+						"distractors": [
+							"Sigo a trabajar",
+							"Sigo trabajar",
+							"Sigo de trabajar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-5",
+						"text": "¿Seguís sin tener coche?",
+						"translation": "Non avete ancora la macchina?",
+						"focus": "Seguís",
+						"distractors": [
+							"Siguéis",
+							"Seguéis",
+							"Siguís"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-6",
+						"text": "Poco a poco voy entendiendo el subjuntivo.",
+						"translation": "A poco a poco sto capendo il congiuntivo.",
+						"focus": "voy entendiendo",
+						"distractors": [
+							"voy a entendiendo",
+							"voy entender",
+							"voy entendido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-gerund-periphrases-7",
+						"text": "Cuando la conocí, llevaba cinco años trabajando en Londres.",
+						"translation": "Quando l'ho conosciuta, lavorava a Londra da cinque anni.",
+						"focus": "llevaba",
+						"distractors": [
+							"llevo",
+							"llevé",
+							"ha llevado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Futuro e futuro perfecto di probabilità",
+			"lesson": {
+				"id": "b1-future-probability",
+				"level": "b1",
+				"title": "Estará en el atasco: il futuro per fare ipotesi",
+				"summary": "Come l'italiano, lo spagnolo usa il futuro per fare ipotesi sul presente (estará en un atasco, «sarà nel traffico») e il futuro perfecto, habré + participio, per ipotesi su ciò che è appena successo e per ciò che sarà concluso entro un momento futuro.",
+				"pattern": [
+					"ipotesi sul presente: Estará en un atasco. Tendrá unos cuarenta años.",
+					"habré, habrás, habrá, habremos, habréis, habrán + participio",
+					"ipotesi su oggi: Habrá salido ya. / concluso entro allora: Para junio habré terminado."
+				],
+				"body": [
+					"Conosci il futuro per ciò che succederà. Ha un secondo compito molto frequente: fare ipotesi sul presente, esattamente come in italiano. Juan no ha llegado todavía. Estará en un atasco significa «sarà nel traffico», cioè probabilmente è rimasto bloccato; non dice nulla sul futuro. Allo stesso modo: ¿Cuántos años tiene? — Tendrá unos cuarenta («avrà una quarantina d'anni»). ¿Qué hora es? — Serán las cinco («saranno le cinque»). Nelle domande esprime un dubbio, come in italiano: ¿Dónde estará mi móvil? («dove sarà il mio cellulare?»). Se sei sicuro, usa il presente: Está en un atasco.",
+					"Il futuro perfecto è haber al futuro + participio: habré, habrás, habrá, habremos, habréis, habrán + salido, hecho, visto. Corrisponde al futuro anteriore italiano, ma con un solo ausiliare: «sarà uscito» è habrá salido. Fa ipotesi su qualcosa che è appena successo, e in Spagna è l'ipotesi naturale su oggi, perché corrisponde al perfecto: Ha llegado ya (sicuro) diventa Habrá llegado ya (probabile). No contesta al móvil. Se habrá quedado sin batería («le si sarà scaricata la batteria»). ¿Quién habrá llamado a estas horas? («chi avrà chiamato a quest'ora?»)",
+					"Ha anche il suo significato letterale, come il futuro anteriore italiano: un'azione che sarà conclusa prima di un momento futuro. Para junio habré terminado la tesis («entro giugno avrò finito la tesi»). Para + un'indicazione di tempo (para junio, para el lunes) è il compagno tipico e qui corrisponde a «entro».",
+					"Visto che l'italiano funziona allo stesso modo, usa queste forme senza timore: probablemente + presente (probablemente está en casa) è corretto, ma gli spagnoli dicono di solito estará en casa. Attenzione solo a non leggere estará come un vero futuro quando si parla del presente, e a non mettere ser al posto di haber nel futuro perfecto: habrá llegado, mai será llegado. Le ipotesi sul passato con il condizionale (serían las tres) arrivano due lezioni più avanti, e lì l'italiano si comporta diversamente."
+				],
+				"examples": [
+					{
+						"id": "b1-future-probability-1",
+						"text": "Juan no ha llegado todavía. Estará en un atasco.",
+						"translation": "Juan non è ancora arrivato. Sarà bloccato nel traffico.",
+						"focus": "Estará",
+						"distractors": [
+							"Estaría",
+							"Estuvo",
+							"Esté"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-probability-2",
+						"text": "No sé cuántos años tiene; tendrá unos cuarenta.",
+						"translation": "Non so quanti anni abbia; avrà una quarantina d'anni.",
+						"focus": "tendrá",
+						"distractors": [
+							"tenerá",
+							"tenía",
+							"tenga"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-probability-3",
+						"text": "Son las diez. Habrá salido ya del trabajo.",
+						"translation": "Sono le dieci. Sarà già uscita dal lavoro.",
+						"focus": "Habrá salido",
+						"distractors": [
+							"Haberá salido",
+							"Habrá salida",
+							"Habrá saliendo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-probability-4",
+						"text": "No contesta al móvil. Se habrá quedado sin batería.",
+						"translation": "Non risponde al cellulare. Le si sarà scaricata la batteria.",
+						"focus": "habrá quedado",
+						"distractors": [
+							"habrá quedada",
+							"haya quedado",
+							"habrá quedando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-probability-5",
+						"text": "Para junio habré terminado la tesis.",
+						"translation": "Entro giugno avrò finito la tesi.",
+						"focus": "habré terminado",
+						"distractors": [
+							"he terminado",
+							"habré terminando",
+							"haya terminado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-probability-6",
+						"text": "¿Quién habrá llamado a estas horas?",
+						"translation": "Chi avrà chiamato a quest'ora?",
+						"focus": "habrá llamado",
+						"distractors": [
+							"habrá llamada",
+							"ha llamará",
+							"habrán llamado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-future-probability-7",
+						"text": "—¿Qué hora es? —No sé, serán las cinco.",
+						"translation": "—Che ore sono? —Non lo so, saranno le cinque.",
+						"focus": "serán",
+						"distractors": [
+							"serían",
+							"estarán",
+							"será"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Ser ed estar: passivo, risultati ed eventi",
+			"lesson": {
+				"id": "b1-ser-estar-advanced",
+				"level": "b1",
+				"title": "Ser ed estar: passivo, risultati ed eventi",
+				"summary": "Ser + participio forma il passivo formale (el puente fue construido en 1880), estar + participio lo stato risultante (está terminado); gli eventi si svolgono con ser (el concierto es en el Teatro Real) ed estar de + nome descrive lavori e stati temporanei.",
+				"pattern": [
+					"ser + participio = passivo (azione): El puente fue construido en 1880.",
+					"estar + participio = risultato (stato): El puente ya está terminado.",
+					"evento + ser + luogo/tempo: La fiesta es en mi casa. / estar de vacaciones, de camarero, de mal humor"
+				],
+				"body": [
+					"Ser + participio forma il passivo, che racconta un'azione dal punto di vista di chi la subisce: El puente fue construido en 1880 («il ponte fu costruito nel 1880»). Il participio concorda come un aggettivo (la catedral fue construida) e chi compie l'azione, se è nominato, è introdotto da por, che qui corrisponde a «da»: fue diseñado por un ingeniero francés. Fin qui è come l'italiano. Questo passivo appartiene allo spagnolo formale e scritto: notizie, storia, guide. Nella conversazione gli spagnoli preferiscono una frase attiva (construyeron el puente en 1880) o «se» (el puente se construyó en 1880), come il si passivante italiano. Lo spagnolo non ha invece un passivo con venir: vino construido è sbagliato.",
+					"Estar + participio descrive lo stato che risulta da un'azione: El puente ya está terminado («ora il ponte è finito»), La tienda está cerrada, Los deberes están hechos. Confronta: La puerta fue abierta por el portero (un'azione, formale) e La puerta está abierta (uno stato, quotidiano). L'italiano usa essere per entrambi («la porta è stata aperta», «la porta è aperta»), quindi chiediti se intendi l'azione o il risultato.",
+					"Sai che estar indica dove si trovano persone e cose. Gli eventi sono diversi: per dire dove e quando si svolge un evento, lo spagnolo usa ser. El concierto es en el Teatro Real, La reunión es a las diez, ¿Dónde es la fiesta? Ma ¿Dónde está el Teatro Real?, perché il teatro è un edificio, non un evento. In italiano è sempre essere, quindi la tentazione è applicare a un evento la regola di estar per i luoghi: el concierto está en el Teatro Real è sbagliato.",
+					"Estar de + nome descrive un lavoro o una situazione temporanea: Este verano mi primo está de camarero en Ibiza («quest'estate fa il cameriere»), Estamos de vacaciones, Hoy mi jefe está de mal humor. Confronta es camarero, la sua vera professione. Infine, non abusare del passivo con ser (fue decidido, es hablado) dove lo spagnolo dice «se decidió» o «se habla»: qui ti aiuta il si italiano («si decise», «si parla»), che corrisponde proprio a «se». Il «se» passivo torna più avanti in questo livello."
+				],
+				"examples": [
+					{
+						"id": "b1-ser-estar-advanced-1",
+						"text": "El puente fue construido en 1880.",
+						"translation": "Il ponte fu costruito nel 1880.",
+						"focus": "fue construido",
+						"distractors": [
+							"estaba construyendo",
+							"fue construida",
+							"era construyendo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-advanced-2",
+						"text": "Ahora el puente ya está terminado.",
+						"translation": "Ora il ponte è finito.",
+						"focus": "está",
+						"distractors": [
+							"es",
+							"hay",
+							"estuvo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-advanced-3",
+						"text": "El concierto es en el Teatro Real.",
+						"translation": "Il concerto è al Teatro Real.",
+						"focus": "es",
+						"distractors": [
+							"está",
+							"hay",
+							"estará"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-advanced-4",
+						"text": "¿Dónde es la boda de Marta?",
+						"translation": "Dov'è il matrimonio di Marta?",
+						"focus": "es",
+						"distractors": [
+							"está",
+							"hay",
+							"esté"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-advanced-5",
+						"text": "Este verano mi primo está de camarero en Ibiza.",
+						"translation": "Quest'estate mio cugino fa il cameriere a Ibiza.",
+						"focus": "está de camarero",
+						"distractors": [
+							"es de camarero",
+							"está camarero",
+							"es en camarero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-advanced-6",
+						"text": "Estamos de vacaciones hasta el lunes.",
+						"translation": "Siamo in vacanza fino a lunedì.",
+						"focus": "Estamos de vacaciones",
+						"distractors": [
+							"Somos de vacaciones",
+							"Estamos en vacación",
+							"Estamos vacaciones"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-ser-estar-advanced-7",
+						"text": "Hoy mi jefe está de mal humor.",
+						"translation": "Oggi il mio capo è di cattivo umore.",
+						"focus": "está",
+						"distractors": [
+							"es",
+							"tiene",
+							"hay"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Condizionale: ipotesi e supposizioni",
+			"lesson": {
+				"id": "b1-conditional",
+				"level": "b1",
+				"title": "Condizionale: ipotesi, supposizioni e futuro nel passato",
+				"summary": "Il condizionale dice che cosa succederebbe (en tu lugar, no lo haría), fa supposizioni sul passato (serían las tres) e dà il futuro visto dal passato (dijo que vendría). Habría hecho è il condizionale composto.",
+				"pattern": [
+					"-ía, -ías, -ía, -íamos, -íais, -ían sull'infinito (o sulla radice del futuro): hablaría, haríais",
+					"ipotesi: En tu lugar, no lo haría. / supposizione sul passato: Serían las tres.",
+					"futuro nel passato: Dijo que vendría. / habría + participio: Habría preferido quedarme."
+				],
+				"body": [
+					"Usi già il condizionale per chiedere con gentilezza (¿Podrías...?) e per consigliare (deberías), come in italiano. Le desinenze sono -ía, -ías, -ía, -íamos, -íais, -ían sull'infinito intero (hablaría, comeríais), e i verbi irregolari usano le radici del futuro: tendría, vendría, saldría, pondría, podría, sabría, querría, habría, haría, diría. Attenzione alla forma di vosotros: haríais, tendríais, con l'accento sulla í. E non mescolare le desinenze con quelle italiane: «parlerei» è hablaría, «faremmo» è haríamos.",
+					"Il suo compito principale sono le ipotesi, ciò che succederebbe in una situazione non reale: Yo, en tu lugar, no lo haría («io, al posto tuo, non lo farei»); Con más dinero, viajaríamos por todo el mundo; ¿Qué haríais vosotros en mi situación? Fin qui è come l'italiano. Come il futuro per il presente, il condizionale fa anche supposizioni sul passato: Serían las tres cuando llegó («saranno state le tre quando è arrivato»), rispetto a Eran las tres (lo so). Qui l'italiano usa il futuro anteriore, lo spagnolo il condizionale semplice.",
+					"Il condizionale è anche il futuro visto da un momento passato: Me dijo que vendría a la fiesta («mi ha detto che sarebbe venuto alla festa»). Attenzione: l'italiano qui vuole il condizionale composto («sarebbe venuto»), lo spagnolo il condizionale semplice, vendría; non tradurre con habría venido. Il condizionale composto, habría + participio, dice che cosa sarebbe successo; per ora impara a riconoscerlo: Habría preferido quedarme en casa («avrei preferito restare a casa»).",
+					"Per le abitudini del passato lo spagnolo usa l'imperfecto, come l'italiano: De pequeño, todos los veranos iba al pueblo de mis abuelos («da piccolo andavo...»), non iría. Le frasi con «si» (si tuviera dinero, viajaría), costruite come in italiano («se avessi soldi, viaggerei»), arrivano dopo il congiuntivo imperfetto (imperfecto de subjuntivo)."
+				],
+				"examples": [
+					{
+						"id": "b1-conditional-1",
+						"text": "Yo, en tu lugar, no lo haría.",
+						"translation": "Io, al posto tuo, non lo farei.",
+						"focus": "haría",
+						"distractors": [
+							"hacería",
+							"haré",
+							"haga"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-2",
+						"text": "Con más dinero, viajaríamos por todo el mundo, pero no lo tenemos.",
+						"translation": "Con più soldi viaggeremmo per tutto il mondo, ma non li abbiamo.",
+						"focus": "viajaríamos",
+						"distractors": [
+							"viajaremos",
+							"viajaríamo",
+							"viajeríamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-3",
+						"text": "Serían las tres cuando llegó a casa.",
+						"translation": "Saranno state le tre quando è arrivato a casa.",
+						"focus": "Serían",
+						"distractors": [
+							"Serán",
+							"Estarían",
+							"Sería"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-4",
+						"text": "Me dijo que vendría a la fiesta.",
+						"translation": "Mi ha detto che sarebbe venuto alla festa.",
+						"focus": "vendría",
+						"distractors": [
+							"venería",
+							"vinería",
+							"vendriá"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-5",
+						"text": "¿Qué haríais vosotros en mi situación?",
+						"reading": "/ke aˈɾiajs βoˈsotɾos en mi sitwaˈθjon/",
+						"translation": "Voi che cosa fareste nella mia situazione?",
+						"focus": "haríais",
+						"distractors": [
+							"hacerías",
+							"harías",
+							"haríamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-6",
+						"text": "De pequeño, todos los veranos iba al pueblo de mis abuelos.",
+						"translation": "Da piccolo, ogni estate andavo al paese dei miei nonni.",
+						"focus": "iba",
+						"distractors": [
+							"iría",
+							"voy",
+							"iré"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-conditional-7",
+						"text": "Habría preferido quedarme en casa.",
+						"translation": "Avrei preferito restare a casa.",
+						"focus": "Habría preferido",
+						"distractors": [
+							"Haría preferido",
+							"Habría preferida",
+							"Habría preferir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Relativi con preposizione: en el que",
+			"lesson": {
+				"id": "b1-relatives-extended",
+				"level": "b1",
+				"title": "Relativi con preposizione: en el que, con quien",
+				"summary": "Dopo una preposizione lo spagnolo usa el que, la que, los que, las que (la empresa en la que trabajo) o quien per le persone (la persona con quien hablé), dove l'italiano dice «in cui» o «nella quale». La preposizione viene sempre per prima e non si omette mai.",
+				"pattern": [
+					"preposizione + el/la/los/las + que: la empresa en la que trabajo, el chico con el que sale",
+					"persone: con quien, de quienes / senza sostantivo: los que vinieron, la que está allí",
+					"lo que o lo cual per un'idea intera: Llegó tarde, lo cual me molestó."
+				],
+				"body": [
+					"Conosci già «que», «donde» e «lo que». Quando la frase relativa ha bisogno di una preposizione, lo spagnolo mette prima la preposizione, poi l'articolo, poi que: la empresa en la que trabajo («l'azienda in cui lavoro»), el chico con el que sale mi hermana («il ragazzo con cui esce mia sorella»), los amigos de los que te hablé («gli amici di cui ti ho parlato»). Lo schema è quello dell'italiano «nella quale», «con il quale», «dei quali», con que al posto di «quale». L'articolo concorda con il nome a cui si riferisce: el chico → el que, la empresa → la que, los amigos → los que. Con la preposizione en puoi anche togliere l'articolo (la empresa en que trabajo) o usare donde per i luoghi (la empresa donde trabajo).",
+					"Per le persone, dopo una preposizione quien (plurale quienes) può sostituire el que, in uno stile un po' più curato: la persona con quien hablé, los vecinos de quienes te hablé. Quien non prende mai l'articolo e non segue mai direttamente un nome in una relativa senza virgole: si dice el chico que vino, non el chico quien vino (dopo una virgola, in stile curato, è possibile: Mi hermano, quien vive en Bilbao, viene mañana).",
+					"El que, la que, los que, las que funzionano anche senza sostantivo, con il senso di «quello che», «quelli che»: Los que vinieron ayer eran compañeros de Luis, La que está allí es mi jefa, Me gusta más el que compraste ayer. «Lo que» si riferisce a un'idea, non a un nome, come «ciò che»: No entiendo lo que dices. Dopo una virgola, per riprendere un'intera frase, «lo que» e «lo cual» sono entrambi corretti, come «il che» in italiano; «lo cual» è più formale: Llegó tarde, lo cual me molestó mucho.",
+					"Lo spagnolo non ha una parola come «cui»: usa sempre preposizione + articolo + que, o quien per le persone. Cuyo esiste, ma corrisponde al possessivo «il cui» (una ciudad cuyo nombre no recuerdo). Non omettere mai la preposizione, come fa a volte l'italiano colloquiale («l'azienda che ci lavoro»): la empresa que trabajo è sbagliato, si dice la empresa en la que trabajo. E scegli l'articolo secondo il genere del nome spagnolo, non di quello italiano: el equipo en el que juego, anche se «squadra» è femminile. Il congiuntivo nelle relative (busco un piso que tenga terraza) arriva dopo le lezioni sul congiuntivo."
+				],
+				"examples": [
+					{
+						"id": "b1-relatives-extended-1",
+						"text": "La empresa en la que trabajo está en Alcobendas.",
+						"translation": "L'azienda in cui lavoro è ad Alcobendas.",
+						"focus": "en la que",
+						"distractors": [
+							"que",
+							"la que",
+							"en el que"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-extended-2",
+						"text": "El chico con el que sale mi hermana es médico.",
+						"translation": "Il ragazzo con cui esce mia sorella è medico.",
+						"focus": "con el que",
+						"distractors": [
+							"con la que",
+							"que",
+							"con lo que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-extended-3",
+						"text": "Estos son los amigos de los que te hablé.",
+						"translation": "Questi sono gli amici di cui ti ho parlato.",
+						"focus": "de los que",
+						"distractors": [
+							"que",
+							"de las que",
+							"de lo que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-extended-4",
+						"text": "La persona con quien hablé no sabía nada.",
+						"translation": "La persona con cui ho parlato non sapeva niente.",
+						"focus": "quien",
+						"distractors": [
+							"el que",
+							"quienes",
+							"cual"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-extended-5",
+						"text": "Los que vinieron ayer eran compañeros de Luis.",
+						"translation": "Quelli che sono venuti ieri erano colleghi di Luis.",
+						"focus": "Los que",
+						"distractors": [
+							"Los cuales",
+							"Lo que",
+							"Que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-extended-6",
+						"text": "Llegó tarde, lo cual me molestó mucho.",
+						"translation": "È arrivato tardi, il che mi ha dato molto fastidio.",
+						"focus": "lo cual",
+						"distractors": [
+							"el cual",
+							"que",
+							"cual"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relatives-extended-7",
+						"text": "La que está allí es mi jefa.",
+						"translation": "Quella lì è il mio capo.",
+						"focus": "La que",
+						"distractors": [
+							"Lo que",
+							"La cual",
+							"Que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Congiuntivo presente: le forme",
+			"lesson": {
+				"id": "b1-subjunctive-forms",
+				"level": "b1",
+				"title": "Congiuntivo presente: le forme",
+				"summary": "Il congiuntivo presente scambia la vocale della desinenza (hable, coma, viva), forma gli irregolari sulla prima persona (tenga, haga, diga) e ha sei verbi a sé: sea, vaya, esté, dé, sepa, haya. Lo usi già nell'imperativo di usted e in quello negativo.",
+				"pattern": [
+					"-ar → -e: hable, hables, hable, hablemos, habléis, hablen / -er, -ir → -a: coma, viva, comáis",
+					"forma di yo: tengo → tenga, hago → haga, conozco → conozca / ser → sea, ir → vaya, saber → sepa",
+					"cambi nella radice: quiera, pueda; -ir: pidamos, durmáis, sintáis / ortografia: busque, llegue, empiece"
+				],
+				"body": [
+					"Come l'italiano, lo spagnolo ha una seconda serie di forme del presente, il congiuntivo (subjuntivo), usato dopo certi verbi ed espressioni; gli usi cominciano dalla prossima lezione. Prima impara le forme. Ne conosci più di quanto pensi: ogni imperativo di usted (hable, tenga, vaya) e ogni imperativo negativo (no hables, no comáis) è un congiuntivo presente. La regola è la vocale scambiata, come in italiano («parli», «legga»): i verbi in -ar prendono -e (hable, hables, hable, hablemos, habléis, hablen) e quelli in -er e -ir prendono -a (coma, comas, coma, comamos, comáis, coman; viva, vivas, viva, vivamos, viváis, vivan).",
+					"I verbi irregolari partono dalla prima persona (yo) del presente, tolgono la -o e aggiungono le desinenze, proprio come in italiano «vengo» → «venga», «faccio» → «faccia»: tengo → tenga, hago → haga, digo → diga, salgo → salga, pongo → ponga, conozco → conozca, veo → vea. Sei verbi non seguono questa regola e vanno imparati a memoria: ser → sea, ir → vaya, estar → esté, dar → dé, saber → sepa, haber → haya.",
+					"I verbi con cambio vocalico nella radice mantengono il cambio del presente nelle stesse forme (tutte tranne nosotros e vosotros): quiera, quieras, quiera, queramos, queráis, quieran; pueda, podamos. I verbi in -ir cambiano anche in nosotros e vosotros, con «e» → «i» e «o» → «u»: pedir → pida, pidamos, pidáis; dormir → duerma, durmamos, durmáis; sentir → sienta, sintamos, sintáis. I cambi ortografici conservano il suono della consonante: buscar → busque, llegar → llegue, empezar → empiece, coger → coja.",
+					"La trappola principale per un italiano è l'imperativo negativo di tú e vosotros. In italiano si dice «non parlare», «non parlate»; in spagnolo si usa il congiuntivo: no hables, no habléis, mai no habláis, e no hablar solo nei cartelli (No fumar). L'imperativo di usted funziona invece come quello di Lei: Tenga cuidado è come «Faccia attenzione». Esercitati con le forme attraverso gli imperativi che conosci; le prossime lezioni mostrano quando usarle, e vedrai che lo spagnolo usa il congiuntivo spesso, ma non sempre, dove lo usa l'italiano curato."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-forms-1",
+						"text": "No habléis tan alto, que está durmiendo el niño.",
+						"translation": "Non parlate così forte, che il bambino sta dormendo.",
+						"focus": "habléis",
+						"distractors": [
+							"hablad",
+							"hablíais",
+							"hablaseis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-forms-2",
+						"text": "No comas tanto chocolate.",
+						"translation": "Non mangiare tanta cioccolata.",
+						"focus": "comas",
+						"distractors": [
+							"comeas",
+							"comé",
+							"comis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-forms-3",
+						"text": "Tenga cuidado con el escalón, señora.",
+						"translation": "Faccia attenzione al gradino, signora.",
+						"focus": "Tenga",
+						"distractors": [
+							"Tened",
+							"Tena",
+							"Tenge"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-forms-4",
+						"text": "No le des más vueltas.",
+						"translation": "Non pensarci più.",
+						"focus": "des",
+						"distractors": [
+							"dés",
+							"dees",
+							"dad"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-forms-5",
+						"text": "No seáis tan pesados.",
+						"translation": "Non siate così pesanti.",
+						"focus": "seáis",
+						"distractors": [
+							"sed",
+							"seas",
+							"seís"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-forms-6",
+						"text": "Vaya todo recto y gire a la izquierda.",
+						"translation": "Vada sempre dritto e giri a sinistra.",
+						"focus": "Vaya",
+						"distractors": [
+							"Va",
+							"Vaye",
+							"Ida"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-forms-7",
+						"text": "No pidáis más vino, por favor.",
+						"translation": "Non ordinate altro vino, per favore.",
+						"focus": "pidáis",
+						"distractors": [
+							"pedáis",
+							"pidéis",
+							"pedid"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-forms-8",
+						"text": "No busques excusas.",
+						"reading": "/no ˈβuskes eksˈkusas/",
+						"translation": "Non cercare scuse.",
+						"focus": "busques",
+						"distractors": [
+							"buskes",
+							"busces",
+							"buscues"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Congiuntivo: desideri e ojalá",
+			"lesson": {
+				"id": "b1-subjunctive-wishes",
+				"level": "b1",
+				"title": "Congiuntivo per i desideri: quiero que vengas, ojalá",
+				"summary": "Quando vuoi, speri o preferisci qualcosa per un'altra persona usa que + congiuntivo (quiero que vengas); per te stesso l'infinito (quiero venir), come in italiano. Anche ojalá e gli auguri fissi della Spagna (¡que aproveche!) vogliono il congiuntivo.",
+				"pattern": [
+					"soggetto diverso: Quiero que vengas. / stesso soggetto: Quiero venir.",
+					"querer, esperar, preferir, desear + que + congiuntivo / Ojalá + congiuntivo",
+					"¡Que aproveche! ¡Que te mejores! ¡Que lo paséis bien! ¡Que tengas buen viaje!"
+				],
+				"body": [
+					"Il primo uso del congiuntivo sono i desideri rivolti ad altre persone. Dopo querer, esperar (sperare), preferir e desear, quando chi desidera e chi dovrebbe agire sono persone diverse, lo spagnolo usa que + congiuntivo: Quiero que vengas a mi cumpleaños («voglio che tu venga alla mia festa di compleanno»), Mis padres prefieren que cenemos en casa, Esperamos que tengáis buen viaje. Quando è la stessa persona, usa l'infinito, senza que: Quiero ir al concierto («voglio andare al concerto»), Espero aprobar. La regola è semplice e coincide con quella italiana: un soggetto, infinito; due soggetti, que + congiuntivo.",
+					"Ojalá, da un'espressione araba che significa «se Dio vuole», esprime una speranza e vuole sempre il congiuntivo: Ojalá haga buen tiempo el sábado («speriamo che sabato faccia bel tempo»), Ojalá no llueva. In italiano corrisponde a «speriamo che» o a «magari»; nota però che per un desiderio possibile ojalá prende il congiuntivo presente, mentre «magari» in italiano vuole l'imperfetto («magari facesse bel tempo»).",
+					"La Spagna usa molti auguri fissi che sono semplicemente que + congiuntivo, senza il verbo che esprime il desiderio: ¡Que aproveche! («buon appetito!», detto a chi sta mangiando), ¡Que te mejores! («guarisci presto!»), ¡Que lo paséis bien! («divertitevi!»), ¡Que tengas buen viaje! («buon viaggio!»), ¡Que descanses! Imparali come frasi fatte: sono spagnolo di tutti i giorni.",
+					"Per un italiano la struttura è naturale; il rischio viene dall'italiano parlato, dove l'indicativo prende spesso il posto del congiuntivo («voglio che vieni»): in spagnolo quiero que vienes è sempre sbagliato, si dice quiero que vengas. Attenzione anche alle preposizioni: «spero di superare l'esame» è espero aprobar el examen, senza de. Ojalá con il congiuntivo imperfetto (ojalá tuviera tiempo) aspetta la lezione su quel tempo."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-wishes-1",
+						"text": "Quiero que vengas a mi cumpleaños.",
+						"translation": "Voglio che tu venga alla mia festa di compleanno.",
+						"focus": "vengas",
+						"distractors": [
+							"vienes",
+							"venir",
+							"vendrás"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-wishes-2",
+						"text": "Quiero ir al concierto.",
+						"translation": "Voglio andare al concerto.",
+						"focus": "ir",
+						"distractors": [
+							"vaya",
+							"voy",
+							"que voy"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-wishes-3",
+						"text": "Mis padres prefieren que cenemos en casa.",
+						"translation": "I miei genitori preferiscono che ceniamo a casa.",
+						"focus": "cenemos",
+						"distractors": [
+							"cenamos",
+							"cenar",
+							"cenaremos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-wishes-4",
+						"text": "Ojalá haga buen tiempo el sábado.",
+						"translation": "Speriamo che sabato faccia bel tempo.",
+						"focus": "haga",
+						"distractors": [
+							"hace",
+							"hará",
+							"hago"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-wishes-5",
+						"text": "¡Que aproveche!",
+						"translation": "Buon appetito!",
+						"focus": "aproveche",
+						"distractors": [
+							"aprovecha",
+							"aprovechar",
+							"aprovechará"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-wishes-6",
+						"text": "¡Que te mejores pronto!",
+						"translation": "Guarisci presto!",
+						"focus": "mejores",
+						"distractors": [
+							"mejoras",
+							"mejorar",
+							"mejorarás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-wishes-7",
+						"text": "¡Que lo paséis muy bien en la boda!",
+						"translation": "Divertitevi un sacco al matrimonio!",
+						"focus": "paséis",
+						"distractors": [
+							"pasáis",
+							"pasad",
+							"pasaréis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-wishes-8",
+						"text": "Esperamos que tengáis buen viaje.",
+						"translation": "Speriamo che facciate buon viaggio.",
+						"focus": "tengáis",
+						"distractors": [
+							"tenéis",
+							"tener",
+							"tenáis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "Congiuntivo: chiedere, consigliare, permettere",
+			"lesson": {
+				"id": "b1-subjunctive-influence",
+				"level": "b1",
+				"title": "Congiuntivo per chiedere, consigliare e permettere",
+				"summary": "Quando chiedi, consigli, dici, permetti o vieti a qualcuno di fare qualcosa, l'azione va in que + congiuntivo: te pido que me ayudes, os recomiendo que probéis el cocido. Decir que + indicativo riferisce; decir que + congiuntivo dà un ordine.",
+				"pattern": [
+					"pedir, decir, aconsejar, recomendar, necesitar + que + congiuntivo: Te pido que me ayudes.",
+					"dejar, permitir, prohibir + infinito o + que + congiuntivo: Te prohíbo salir / que salgas.",
+					"Dice que está cansada (informazione). / Me dice que vaya (ordine)."
+				],
+				"body": [
+					"I verbi con cui si cerca di far agire un'altra persona vogliono que + congiuntivo: pedir (chiedere di fare qualcosa), decir (dire di fare), aconsejar (consigliare), recomendar, necesitar, rogar (pregare). Te pido que me ayudes con la mudanza («ti chiedo di aiutarmi con il trasloco»), Mi médico me ha aconsejado que haga más deporte, Os recomiendo que probéis el cocido, Necesito que me llames esta tarde. La persona che riceve la richiesta è spesso un pronome complemento indiretto (te, os, le) prima del verbo principale. Qui l'italiano preferisce «di» + infinito («ti chiedo di aiutarmi», «mi ha consigliato di fare sport»); lo spagnolo no: te pido de ayudarme è sbagliato.",
+					"Dejar (lasciare), permitir e prohibir (vietare) possono prendere anche un semplice infinito, perché la persona è già indicata dal pronome: Mis padres no me dejan salir entre semana, come «i miei non mi lasciano uscire»; Te prohíbo salir esta noche, senza de, anche se in italiano si dice «ti vieto di uscire». Entrambe le forme sono corrette: te prohíbo que salgas vuol dire la stessa cosa. Con recomendar e aconsejar è possibile anche l'infinito (te recomiendo salir), ma que + congiuntivo è la scelta più comune.",
+					"Decir ha due significati, e il modo verbale mostra quale. Con l'indicativo riferisce un'informazione: Ana dice que está cansada («Ana dice che è stanca»). Con il congiuntivo trasmette un ordine o una richiesta: Mi madre siempre me dice que me ponga el abrigo («mia madre mi dice sempre di mettermi il cappotto»). Confronta Me dice que viene («dice che viene») e Me dice que venga («mi dice di venire»).",
+					"In italiano la differenza la fa la costruzione: «dice che viene» (informazione) contro «mi dice di venire» (ordine). In spagnolo la costruzione è la stessa, decir que, e solo il modo distingue: con l'indicativo (me dice que vengo) l'ordine diventa un'informazione. Non tradurre quindi il «di» + infinito italiano: me dice de venir è sbagliato, «mi dice di venire» è me dice que venga. Le versioni al passato come me pidió que viniera richiedono il congiuntivo imperfetto, che arriva più avanti."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-influence-1",
+						"text": "Mi médico me ha aconsejado que haga más deporte.",
+						"translation": "Il mio medico mi ha consigliato di fare più sport.",
+						"focus": "haga",
+						"distractors": [
+							"hago",
+							"hacer",
+							"haré"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-influence-2",
+						"text": "Te pido que me ayudes con la mudanza.",
+						"translation": "Ti chiedo di aiutarmi con il trasloco.",
+						"focus": "ayudes",
+						"distractors": [
+							"ayudas",
+							"ayudar",
+							"ayudarás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-influence-3",
+						"text": "Mi madre siempre me dice que me ponga el abrigo.",
+						"translation": "Mia madre mi dice sempre di mettermi il cappotto.",
+						"focus": "ponga",
+						"distractors": [
+							"poner",
+							"pona",
+							"pongue"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-influence-4",
+						"text": "Ana dice que está cansada.",
+						"translation": "Ana dice che è stanca.",
+						"focus": "está",
+						"distractors": [
+							"esté",
+							"estar",
+							"estando"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-influence-5",
+						"text": "Mis padres no me dejan salir entre semana.",
+						"translation": "I miei genitori non mi lasciano uscire durante la settimana.",
+						"focus": "salir",
+						"distractors": [
+							"salgo",
+							"saliendo",
+							"que salgo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-influence-6",
+						"text": "Os recomiendo que probéis el cocido.",
+						"translation": "Vi consiglio di assaggiare il cocido.",
+						"focus": "probéis",
+						"distractors": [
+							"probáis",
+							"pruebéis",
+							"probar"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-influence-7",
+						"text": "Necesito que me llames esta tarde.",
+						"translation": "Ho bisogno che tu mi chiami oggi pomeriggio.",
+						"focus": "llames",
+						"distractors": [
+							"llamas",
+							"llamar",
+							"llamarás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-influence-8",
+						"text": "Le he pedido al camarero que nos traiga la cuenta.",
+						"translation": "Ho chiesto al cameriere di portarci il conto.",
+						"focus": "traiga",
+						"distractors": [
+							"trae",
+							"traer",
+							"trayga"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "Congiuntivo: sentimenti e reazioni",
+			"lesson": {
+				"id": "b1-subjunctive-emotion",
+				"level": "b1",
+				"title": "Congiuntivo per i sentimenti: me alegro de que estés bien",
+				"summary": "Quando reagisci con un sentimento (gioia, fastidio, tristezza, sorpresa) a ciò che fa un'altra persona, l'azione va in que + congiuntivo: me molesta que la gente hable alto. Per una tua azione usa l'infinito: me alegro de verte.",
+				"pattern": [
+					"me alegra, me encanta, me molesta, me preocupa, me extraña, me da pena + que + congiuntivo",
+					"alegrarse de que, sentir que, es una pena que, ¡qué bien que! + congiuntivo",
+					"stesso soggetto: Me alegro de verte. / soggetto diverso: Me alegro de que estés mejor."
+				],
+				"body": [
+					"I sentimenti su ciò che fanno gli altri vogliono que + congiuntivo, anche quando il fatto è certo: Me molesta que la gente hable alto en el metro («mi dà fastidio che la gente parli ad alta voce in metropolitana»). Il fatto è reale, ma la frase parla della tua reazione, non del fatto; l'italiano curato fa lo stesso («sono contento che tu sia qui»). Vale anche per «me encanta que», «me preocupa que», «me da pena que» («mi rattrista che»), «me extraña que» («mi stupisce che»), «siento que» («mi dispiace che»; con l'indicativo, siento que vuol dire «sento che»: Siento que no me escuchas), es una pena que («è un peccato che») e l'esclamazione ¡qué bien que...! (in questa esclamazione si sente anche l'indicativo: ¡Qué bien que has venido!): Es una pena que no podáis venir, Me extraña que Pablo no conteste al móvil.",
+					"Due verbi vogliono dire «essere contento». Me alegra que funziona come gustar: Me alegra que estés mejor. Alegrarse è riflessivo e vuole de: Me alegro de que estés mejor, Nos alegramos mucho de que os caséis. Omettere de (me alegro que) è frequente nel parlato, ma la forma corretta lo mantiene.",
+					"Quando chi prova il sentimento e chi agisce sono la stessa persona, usa l'infinito senza que, come in italiano: Me alegro de verte («sono contento di vederti»), Me encanta viajar, Siento llegar tarde. Confronta Me alegro de verte (sono io a vederti) e Me alegro de que vengas (sei tu a venire).",
+					"Il rischio per un italiano viene di nuovo dal parlato, dove si dice spesso «sono contento che stai bene»: me alegro que estás bien è sbagliato due volte, senza de e senza congiuntivo. Di' me alegro de que estés bien. Attenzione anche ai falsi amici: molestar vuol dire «dare fastidio», non «molestare» in senso grave, e me extraña que vuol dire «mi stupisce che». Le versioni al passato (me alegró que vinieras) seguono il congiuntivo imperfetto."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-emotion-1",
+						"text": "Me molesta que la gente hable alto en el metro.",
+						"translation": "Mi dà fastidio che la gente parli ad alta voce in metropolitana.",
+						"focus": "hable",
+						"distractors": [
+							"habla",
+							"hablar",
+							"hablen"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-emotion-2",
+						"text": "Nos alegramos mucho de que os caséis.",
+						"translation": "Siamo davvero contenti che vi sposiate.",
+						"focus": "de que",
+						"distractors": [
+							"en que",
+							"a que",
+							"que de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-emotion-3",
+						"text": "Me alegro de que estés mejor.",
+						"translation": "Sono contento che tu stia meglio.",
+						"focus": "estés",
+						"distractors": [
+							"estás",
+							"estar",
+							"eres"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-emotion-4",
+						"text": "Me alegro mucho de verte.",
+						"translation": "Sono davvero contento di vederti.",
+						"focus": "verte",
+						"distractors": [
+							"que te veo",
+							"veote",
+							"te ver"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-emotion-5",
+						"text": "Es una pena que no podáis venir.",
+						"translation": "È un peccato che non possiate venire.",
+						"focus": "podáis",
+						"distractors": [
+							"podéis",
+							"poder",
+							"puedáis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-emotion-6",
+						"text": "Me da pena que se vaya Lucía.",
+						"translation": "Mi dispiace che Lucía se ne vada.",
+						"focus": "se vaya",
+						"distractors": [
+							"se va",
+							"irse",
+							"se irá"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-emotion-7",
+						"text": "¡Qué bien que estéis aquí!",
+						"translation": "Che bello che siate qui!",
+						"focus": "estéis",
+						"distractors": [
+							"sois",
+							"estar",
+							"seáis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-emotion-8",
+						"text": "Me extraña que Pablo no conteste al móvil.",
+						"translation": "Mi stupisce che Pablo non risponda al cellulare.",
+						"focus": "conteste",
+						"distractors": [
+							"contesta",
+							"contestar",
+							"contestará"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Congiuntivo: es importante que, es verdad que",
+			"lesson": {
+				"id": "b1-subjunctive-impersonal",
+				"level": "b1",
+				"title": "Es importante que o es verdad que",
+				"summary": "Le espressioni che valutano (es importante, mejor, normal, posible que) vogliono il congiuntivo; quelle che constatano un fatto (es verdad, es evidente, está claro que) l'indicativo, come in italiano. Se non si nomina nessuno, si usa l'infinito.",
+				"pattern": [
+					"es importante, necesario, mejor, normal, lógico, raro, posible, probable + que + congiuntivo",
+					"es verdad, es cierto, es evidente, es obvio, está claro + que + indicativo",
+					"nessuna persona: Es importante descansar. / una persona: Es importante que descanses."
+				],
+				"body": [
+					"Molte frasi cominciano con es + aggettivo + que. È l'aggettivo a decidere il modo. Quando valuta o giudica l'azione (importante, necessario, meglio, normale, logico, strano, possibile, probabile), il verbo va al congiuntivo: Es importante que durmáis bien antes del examen, Es mejor que cojáis un taxi, Es normal que estés nervioso, Es posible que llueva mañana. Che l'azione sia reale o no non importa: stai dando la tua opinione su di essa. L'italiano funziona allo stesso modo («è importante che dormiate», «è meglio che prendiate un taxi») e qui puoi fidarti.",
+					"Quando l'espressione afferma che qualcosa è vero (es verdad, es cierto, es evidente, es obvio, está claro), il verbo resta all'indicativo, perché la frase presenta un fatto: Es verdad que el piso tiene poca luz, Está claro que no quiere venir, Es obvio que Carlos sabe la respuesta. Un test semplice: se puoi togliere l'espressione e affermare direttamente il fatto (El piso tiene poca luz) senza cambiare ciò che sostieni, l'indicativo è giusto. Anche questo coincide con l'italiano («è vero che», «è chiaro che» + indicativo).",
+					"Quando la frase è generale e non si nomina nessuno, usa l'infinito senza que: Es importante descansar («è importante riposare»), Es mejor no decir nada. Appena compare una persona, ci vuole que + congiuntivo: Es importante que descanses.",
+					"Per un italiano l'errore più probabile viene dal parlato, dove si sente «è importante che dormite»: es importante que dormís è sbagliato, ci vuole durmáis. Nota anche coger, che in Spagna è il verbo normale per «prendere» un mezzo (coger un taxi, coger el autobús). I fatti negati (no es verdad que...) vogliono il congiuntivo; li vedi nella prossima lezione, sul dubbio."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-impersonal-1",
+						"text": "Es importante que durmáis bien antes del examen.",
+						"translation": "È importante che dormiate bene prima dell'esame.",
+						"focus": "durmáis",
+						"distractors": [
+							"dormáis",
+							"dormís",
+							"duermáis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-2",
+						"text": "Es verdad que el piso tiene poca luz.",
+						"translation": "È vero che l'appartamento ha poca luce.",
+						"focus": "tiene",
+						"distractors": [
+							"tenga",
+							"tener",
+							"tiena"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-3",
+						"text": "Es mejor que cojáis un taxi.",
+						"reading": "/es meˈxoɾ ke koˈxajs un ˈtaksi/",
+						"translation": "È meglio che prendiate un taxi.",
+						"focus": "cojáis",
+						"distractors": [
+							"cogéis",
+							"cogáis",
+							"coger"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-4",
+						"text": "Es normal que estés nervioso.",
+						"translation": "È normale che tu sia nervoso.",
+						"focus": "estés",
+						"distractors": [
+							"estás",
+							"eres",
+							"estar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-5",
+						"text": "Está claro que no quiere venir.",
+						"translation": "È chiaro che non vuole venire.",
+						"focus": "quiere",
+						"distractors": [
+							"quiera",
+							"querer",
+							"queriendo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-6",
+						"text": "Es importante descansar.",
+						"translation": "È importante riposare.",
+						"focus": "descansar",
+						"distractors": [
+							"descansa",
+							"descanse",
+							"descansando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-7",
+						"text": "Es posible que llueva mañana.",
+						"translation": "È possibile che domani piova.",
+						"focus": "llueva",
+						"distractors": [
+							"llueve",
+							"lloverá",
+							"llover"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-impersonal-8",
+						"text": "Es obvio que Carlos sabe la respuesta.",
+						"translation": "È ovvio che Carlos sa la risposta.",
+						"focus": "sabe",
+						"distractors": [
+							"sepa",
+							"saba",
+							"saber"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 13,
+			"label": "Congiuntivo: dubbio, opinione e quizás",
+			"lesson": {
+				"id": "b1-subjunctive-doubt",
+				"level": "b1",
+				"title": "Dubbio e opinione: creo que o no creo que",
+				"summary": "I verbi di opinione vogliono l'indicativo se affermativi (creo que viene, non come l'italiano «credo che venga») e il congiuntivo se negati (no creo que venga). Dudar que vuole il congiuntivo; quizás e tal vez entrambi i modi; «a lo mejor» sempre l'indicativo.",
+				"pattern": [
+					"creo, pienso, me parece, estoy seguro de + que + indicativo: Creo que viene.",
+					"no creo, no pienso, no me parece, dudo, no es verdad + que + congiuntivo: No creo que venga.",
+					"quizás / tal vez + entrambi i modi / a lo mejor + indicativo: A lo mejor vamos."
+				],
+				"body": [
+					"Quando esprimi un'opinione con creer, pensar, parecer o estar seguro de, il verbo dopo que va all'indicativo, perché lo presenti come vero: Creo que Marta viene esta noche, Me parece que tienes razón, Estoy seguro de que vais a aprobar. Quando neghi l'opinione, non la presenti più come vera, e il verbo va al congiuntivo: No creo que Marta venga esta noche, No pienso que sea tan difícil, No me parece que esta película sea para niños.",
+					"È qui che un italiano sbaglia più spesso. L'italiano curato dice «credo che venga», «penso che sia», «mi sembra che abbia ragione», con il congiuntivo anche nella frase affermativa; in spagnolo creo que venga è sbagliato: si dice creo que viene, me parece que tienes razón. Il congiuntivo arriva solo con la negazione (no creo que venga), dove lo usa anche l'italiano. Quindi, al contrario del solito, qui non fidarti del tuo congiuntivo.",
+					"Dudar (dubitare) vuole sempre il congiuntivo, come in italiano: Dudo que sea verdad. Lo stesso vale per le forme negate delle espressioni di fatto della lezione precedente: No es verdad que..., No es cierto que los españoles cenen a las once. Nelle domande come ¿Crees que vendrá? sono possibili entrambi i modi; l'indicativo è la scelta normale.",
+					"Per dire «forse» lo spagnolo ha tre espressioni. Quizás (anche quizá) e tal vez accettano entrambi i modi: il congiuntivo rende l'idea più dubbia, l'indicativo più probabile (Quizás tengas razón, Quizás tienes razón). Dopo il verbo, quizás e tal vez vogliono l'indicativo: Tienes razón, tal vez. A lo mejor, molto comune in Spagna, vuole sempre l'indicativo, come «magari» o «forse» con l'indicativo in italiano: A lo mejor vamos al cine esta tarde, mai a lo mejor vayamos. Non ha niente a che vedere con «al meglio»: vuol dire semplicemente «forse»."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-doubt-1",
+						"text": "Creo que Marta viene esta noche.",
+						"translation": "Credo che Marta venga stasera.",
+						"focus": "viene",
+						"distractors": [
+							"venga",
+							"venir",
+							"vengo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-doubt-2",
+						"text": "No creo que Marta venga esta noche.",
+						"translation": "Non credo che Marta venga stasera.",
+						"focus": "venga",
+						"distractors": [
+							"viene",
+							"venir",
+							"vengo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-doubt-3",
+						"text": "Dudo que sea verdad.",
+						"translation": "Dubito che sia vero.",
+						"focus": "sea",
+						"distractors": [
+							"es",
+							"está",
+							"ser"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-doubt-4",
+						"text": "No es cierto que los españoles cenen a las once.",
+						"translation": "Non è vero che gli spagnoli cenino alle undici.",
+						"focus": "cenen",
+						"distractors": [
+							"cenien",
+							"cenar",
+							"cenando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-doubt-5",
+						"text": "A lo mejor vamos al cine esta tarde.",
+						"translation": "Magari oggi pomeriggio andiamo al cinema.",
+						"focus": "vamos",
+						"distractors": [
+							"vayamos",
+							"vayáis",
+							"ir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-doubt-6",
+						"text": "Tal vez tengas razón.",
+						"translation": "Forse hai ragione.",
+						"focus": "tengas",
+						"distractors": [
+							"tener",
+							"tengues",
+							"teniendo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-doubt-7",
+						"text": "Estoy seguro de que vais a aprobar.",
+						"translation": "Sono sicuro che supererete l'esame.",
+						"focus": "vais",
+						"distractors": [
+							"vayáis",
+							"vayas",
+							"ir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-doubt-8",
+						"text": "No me parece que esta película sea para niños.",
+						"translation": "Non mi sembra che questo film sia per bambini.",
+						"focus": "sea",
+						"distractors": [
+							"es",
+							"está",
+							"ser"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 14,
+			"label": "Congiuntivo: cuando con valore di futuro",
+			"lesson": {
+				"id": "b1-subjunctive-time",
+				"level": "b1",
+				"title": "Cuando tenga tiempo: frasi temporali sul futuro",
+				"summary": "Dopo cuando e altre parole di tempo, un fatto futuro va al congiuntivo (cuando tenga tiempo, te llamaré), mentre abitudini e fatti passati vogliono l'indicativo (cuando tengo tiempo, leo). Mai il futuro dopo cuando, a differenza dell'italiano; antes de que vuole sempre il congiuntivo.",
+				"pattern": [
+					"futuro: Cuando tenga tiempo, te llamaré. / Cuando llegues, avísame.",
+					"abitudine: Cuando tengo tiempo, leo. / passato: Cuando llegué, no conocía a nadie.",
+					"hasta que, en cuanto, mientras, después de que: stessa regola / antes de que + sempre congiuntivo"
+				],
+				"body": [
+					"Se la frase con cuando parla di qualcosa che non è ancora successo, il verbo va al congiuntivo presente, mentre la principale ha un futuro, un imperativo o un presente con valore di futuro: Cuando tenga tiempo, te llamaré («quando avrò tempo, ti chiamerò»); Cuando llegues a casa, avísame. Qui l'italiano usa il futuro, lo spagnolo no: cuando tendré tiempo è sbagliato. Cuándo nelle domande, con l'accento, è un'altra parola e prende normalmente il futuro: ¿Cuándo vendrás?",
+					"Se la frase con cuando parla di un'abitudine o del passato, il fatto è noto, quindi il verbo va all'indicativo, come in italiano: Normalmente, cuando tengo tiempo, leo en el parque (abitudine, presente); Cuando llegué a Madrid, no conocía a nadie (passato). Chiediti: il fatto è ancora nel futuro? Congiuntivo. È un'abitudine o il passato? Indicativo.",
+					"Hasta que («finché»), en cuanto («appena») e mientras («mentre», «finché») seguono la stessa regola. Después de que («dopo che») vuole il congiuntivo per il futuro (después de que cenemos) e, al passato, si trova spesso anch'esso con il congiuntivo, come vedrai più avanti. Espera aquí hasta que vuelva tu padre, Te mandaré un mensaje en cuanto sepa algo, Mientras estéis en Madrid, podéis quedaros en mi piso. Antes de que («prima che») è l'eccezione: vuole sempre il congiuntivo, perché ciò che viene prima non è mai ancora un fatto: Recoged la cocina antes de que lleguen los invitados. Qui puoi fidarti dell'italiano, che dice anche lui «prima che arrivino».",
+					"L'errore tipico degli italiani è tradurre il futuro parola per parola: «quando avrò tempo» diventa cuando tendré tiempo, «appena saprò qualcosa» diventa en cuanto sabré algo, «mentre sarete a Madrid» diventa mientras estaréis en Madrid. Per un fatto futuro sono tutti sbagliati: cuando tenga tiempo, en cuanto sepa algo, mientras estéis en Madrid. Non usare neppure il presente indicativo (cuando tengo tiempo, te llamaré): per un fatto futuro ci vuole il congiuntivo. Il congiuntivo imperfetto nei contesti passati (dijo que me llamaría cuando llegara) arriva più avanti."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-time-1",
+						"text": "Cuando tenga tiempo, te llamaré.",
+						"translation": "Quando avrò tempo, ti chiamerò.",
+						"focus": "tenga",
+						"distractors": [
+							"tendré",
+							"tengo",
+							"tener"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-time-2",
+						"text": "Normalmente, cuando tengo tiempo, leo en el parque.",
+						"translation": "Di solito, quando ho tempo, leggo al parco.",
+						"focus": "tengo",
+						"distractors": [
+							"tenga",
+							"tendré",
+							"tuve"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-time-3",
+						"text": "Cuando llegues a casa, avísame.",
+						"translation": "Quando arrivi a casa, avvisami.",
+						"focus": "llegues",
+						"distractors": [
+							"llegarás",
+							"llegaste",
+							"llegar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-time-4",
+						"text": "Cuando llegué a Madrid, no conocía a nadie.",
+						"translation": "Quando sono arrivato a Madrid, non conoscevo nessuno.",
+						"focus": "llegué",
+						"distractors": [
+							"llegue",
+							"llegaré",
+							"llego"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-time-5",
+						"text": "Espera aquí hasta que vuelva tu padre.",
+						"translation": "Aspetta qui finché non torna tuo padre.",
+						"focus": "vuelva",
+						"distractors": [
+							"vuelve",
+							"volverá",
+							"volver"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-time-6",
+						"text": "Te mandaré un mensaje en cuanto sepa algo.",
+						"translation": "Ti manderò un messaggio appena saprò qualcosa.",
+						"focus": "sepa",
+						"distractors": [
+							"sé",
+							"sabré",
+							"saba"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-time-7",
+						"text": "Recoged la cocina antes de que lleguen los invitados.",
+						"translation": "Sistemate la cucina prima che arrivino gli ospiti.",
+						"focus": "lleguen",
+						"distractors": [
+							"llegan",
+							"lleguan",
+							"llegarán"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-time-8",
+						"text": "Mientras estéis en Madrid, podéis quedaros en mi piso.",
+						"translation": "Finché siete a Madrid, potete stare a casa mia.",
+						"focus": "estéis",
+						"distractors": [
+							"estaréis",
+							"sois",
+							"estar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

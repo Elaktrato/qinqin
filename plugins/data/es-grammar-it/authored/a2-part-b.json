@@ -1,0 +1,2328 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 16,
+			"label": "Imperfecto: abitudini e descrizioni",
+			"lesson": {
+				"id": "a2-imperfecto",
+				"level": "a2",
+				"title": "Imperfecto: abitudini, descrizioni, età e ora nel passato",
+				"summary": "L'imperfecto racconta com'erano le cose: abitudini (de pequeño jugaba en la calle), persone, luoghi e situazioni (era alto, hacía frío, había mucha gente), età e ora (tenía diez años, eran las once). Si usa quasi come l'imperfetto italiano; solo ser, ir e ver sono irregolari.",
+				"pattern": [
+					"-ar: hablaba, hablabas, hablaba, hablábamos, hablabais, hablaban",
+					"-er/-ir: comía, comías, comía, comíamos, comíais, comían (vivía... vivíais)",
+					"ser: era, eras... erais; ir: iba, ibas... ibais; ver: veía, veías... veíais"
+				],
+				"body": [
+					"L'imperfecto è il secondo tempo passato che ti serve per raccontare, e corrisponde in gran parte all'imperfetto italiano. Le forme sono molto regolari. I verbi in -ar prendono -aba (con la b, non -ava come in italiano): hablaba, hablabas, hablaba, hablábamos, hablabais, hablaban. I verbi in -er e in -ir hanno un'unica serie di desinenze in -ía: comía, comías, comía, comíamos, comíais, comían; vivía, vivías, vivía, vivíamos, vivíais, vivían. Attento all'accento scritto: hablábamos lo porta sulla «a» prima di -bamos (ha-blá-ba-mos), e tutte le forme in -ía lo portano sulla í, perché la «i» è tonica e non forma una sola sillaba con la «a». A differenza dell'italiano (parlavo, parlava), la forma di yo e quella di él/ella/usted coincidono (yo hablaba, ella hablaba): aggiungi il soggetto quando non è chiaro. I cambi della radice del presente qui non esistono: jugar dà jugaba, querer dà quería, poder dà podía.",
+					"Solo tre verbi sono irregolari, e conviene semplicemente impararli: ser (era, eras, era, éramos, erais, eran), ir (iba, ibas, iba, íbamos, ibais, iban) e ver (veía, veías, veía, veíamos, veíais, veían). Hay diventa había, sia per una cosa sia per molte: había un bar, había mucha gente, había muchos coches. Qui l'italiano ti inganna: dove tu distingui tra c'era e c'erano, lo spagnolo usa sempre la stessa forma, quindi non dire «habían muchos coches».",
+					"Gli usi sono quelli dell'imperfetto italiano, e su questo puoi contare. Primo, abitudini e azioni ripetute nel passato, spesso con antes, de pequeño, de niña, cuando era joven, siempre o todos los días: De pequeño jugaba en la calle (Da piccolo giocavo per strada). Antes e ahora formano un contrasto naturale: Antes vivíamos en Sevilla, pero ahora vivimos en Madrid. Secondo, descrizioni di persone, luoghi e situazioni com'erano: Mi abuelo era alto y tenía los ojos azules; Hacía frío y había mucha gente. Terzo, età e ora nel passato: Tenía diez años; Eran las once de la noche. Raccontare quali fatti sono successi, uno dopo l'altro, è compito dell'indefinido; come i due tempi lavorano insieme in un racconto lo vedrai nella prossima lezione.",
+					"Gli errori tipici di chi parla italiano riguardano soprattutto la forma: scrivere -ava al posto di -aba (hablava e jugava sono sbagliati), dimenticare l'accento in -ía (comia, vivia) o in -ábamos, e mettere había al plurale. Per l'uso vale la stessa regola dell'italiano: un fatto concluso non va all'imperfecto. Ayer iba al cine non racconta un'andata al cinema conclusa: come «ieri andavo al cinema», descrive un'azione in corso o un progetto. Per il fatto compiuto di' Ayer fui al cine."
+				],
+				"examples": [
+					{
+						"id": "a2-imperfecto-1",
+						"text": "De pequeño, jugaba en la calle con mis primos.",
+						"translation": "Da piccolo giocavo per strada con i miei cugini.",
+						"focus": "jugaba",
+						"distractors": [
+							"jugía",
+							"jugava",
+							"juegaba"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-2",
+						"text": "Antes vivíamos en Sevilla, pero ahora vivimos en Madrid.",
+						"reading": "/ˈantes βiˈβiamos en seˈβiʝa ˈpeɾo aˈoɾa βiˈβimos em maˈðɾið/",
+						"translation": "Prima vivevamo a Siviglia, ma adesso viviamo a Madrid.",
+						"focus": "vivíamos",
+						"distractors": [
+							"vivábamos",
+							"viviamos",
+							"vivíbamos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-3",
+						"text": "Cuando erais niños, ¿ibais al colegio andando?",
+						"translation": "Quando eravate bambini, andavate a scuola a piedi?",
+						"focus": "ibais",
+						"distractors": [
+							"iabais",
+							"ibáis",
+							"vais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-4",
+						"text": "Mi abuelo era alto y tenía los ojos azules.",
+						"translation": "Mio nonno era alto e aveva gli occhi azzurri.",
+						"focus": "era",
+						"distractors": [
+							"ería",
+							"eraba",
+							"iba"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-5",
+						"text": "Hacía frío y había mucha gente en la plaza.",
+						"translation": "Faceva freddo e c'era molta gente in piazza.",
+						"focus": "había",
+						"distractors": [
+							"habían",
+							"estaba",
+							"habió"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-6",
+						"text": "Tenía diez años cuando aprendí a nadar.",
+						"translation": "Avevo dieci anni quando ho imparato a nuotare.",
+						"focus": "Tenía",
+						"distractors": [
+							"Tuve",
+							"Tenié",
+							"Teneba"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-7",
+						"text": "Eran las once de la noche y todos veíamos la tele.",
+						"reading": "/ˈeɾan las ˈonθe ðe la ˈnot͡ʃe i ˈtoðos βeˈiamos la ˈtele/",
+						"translation": "Erano le undici di sera e guardavamo tutti la tv.",
+						"focus": "veíamos",
+						"distractors": [
+							"víamos",
+							"veábamos",
+							"veiamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Imperfecto o indefinido nel racconto",
+			"lesson": {
+				"id": "a2-imperfecto-vs-indefinido",
+				"level": "a2",
+				"title": "Imperfecto o indefinido: sfondo e avvenimenti",
+				"summary": "In un racconto l'imperfecto dipinge lo sfondo (eran las diez, había mucha gente, estaba lloviendo) e l'indefinido racconta i fatti che fanno avanzare la storia (entonces llegó Pedro). Un'azione in corso viene interrotta da un fatto: cuando salía, me llamó.",
+				"pattern": [
+					"Sfondo, imperfecto: eran las diez, hacía sol, había mucha gente, estaba lloviendo",
+					"Fatti, indefinido: entonces llegó Pedro, cenamos, fuimos a la playa",
+					"Cuando salía de casa (in corso), me llamó (fatto). / Estuve dos horas esperando (chiuso)."
+				],
+				"body": [
+					"Pensa a un racconto come a un film. L'imperfecto è la scenografia e le luci: che ore erano, che tempo faceva, che cosa stava facendo la gente, come si sentiva. Eran las diez, hacía un calor horrible, había mucha gente en la playa, los niños estaban jugando. Non succede ancora niente. L'indefinido è l'azione: ogni verbo fa avanzare la storia di un passo. Entonces llegó Pedro con una tarta; cenamos y luego fuimos a bailar. Se dopo un verbo puoi chiedere «e poi?», probabilmente è un indefinido. La divisione dei compiti è la stessa che in italiano c'è tra l'imperfetto e il passato remoto o prossimo, quindi qui il tuo istinto ti aiuta.",
+					"Spesso i due tempi si incontrano nella stessa frase: un'azione in corso viene interrotta da un fatto. L'azione in corso va all'imperfecto, l'interruzione all'indefinido: Cuando salía de casa, me llamó mi hermana (Mentre uscivo di casa, mi ha chiamato mia sorella); Estábamos cenando cuando se fue la luz. Con estar + gerundio vale la stessa regola. Estaba lloviendo è sfondo (stava piovendo, come in italiano); estuve + gerundio, che in italiano non ha un equivalente diretto (non si dice «sono stato aspettando»), è un periodo chiuso che guardi nel suo insieme, di solito con una durata: Ayer estuve dos horas esperando el autobús (Ieri sono stato due ore ad aspettare l'autobus). Una durata come dos horas, toda la tarde o tres veces chiude l'azione, quindi vuole l'indefinido.",
+					"Quando racconti a qualcuno il tuo fine settimana o una vacanza, mescola i due tempi: El sábado fuimos a Toledo. Hacía muy buen tiempo y había muchos turistas. Comimos en una terraza y luego visitamos la catedral. Estábamos muy cansados, así que volvimos pronto. Un giudizio sull'insieme, alla fine, vuole l'indefinido, come in italiano «è stato un fine settimana bellissimo»: Fue un fin de semana muy bonito; el viaje fue estupendo.",
+					"Attento invece alla scelta tra indefinido e perfecto. In Spagna un fatto collocato in un tempo già chiuso (ayer, el sábado, el año pasado) va all'indefinido, anche dove in molte parti d'Italia si usa il passato prossimo: «ieri sono andato a Toledo» è Ayer fui a Toledo, non ayer he ido. Età e ora sono sempre sfondo, come in italiano: Cuando tenía diez años, mai cuando tuve diez años; eran las diez, mai fueron las diez. I racconti che richiedono anche il perfecto e un passato anteriore a un altro passato arrivano al livello B1."
+				],
+				"examples": [
+					{
+						"id": "a2-imperfecto-vs-indefinido-1",
+						"text": "Eran las diez cuando llegó Pedro.",
+						"translation": "Erano le dieci quando è arrivato Pedro.",
+						"focus": "Eran",
+						"distractors": [
+							"Fueron",
+							"Estaban",
+							"Son"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-vs-indefinido-2",
+						"text": "Cuando tenía diez años, me rompí un brazo.",
+						"translation": "Quando avevo dieci anni, mi sono rotto un braccio.",
+						"focus": "tenía",
+						"distractors": [
+							"tuve",
+							"tengo",
+							"tení"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-vs-indefinido-3",
+						"text": "Ayer estuve dos horas esperando el autobús.",
+						"translation": "Ieri sono stato due ore ad aspettare l'autobus.",
+						"focus": "estuve",
+						"distractors": [
+							"estaba",
+							"estuvé",
+							"estoy"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-vs-indefinido-4",
+						"text": "Había mucha gente en la playa y hacía un calor horrible.",
+						"translation": "C'era molta gente in spiaggia e faceva un caldo terribile.",
+						"focus": "hacía",
+						"distractors": [
+							"estaba",
+							"hacíba",
+							"hace"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-vs-indefinido-5",
+						"text": "Estábamos cenando cuando de repente se fue la luz.",
+						"translation": "Stavamo cenando quando all'improvviso è andata via la luce.",
+						"focus": "Estábamos",
+						"distractors": [
+							"Estuvimos",
+							"Estamos",
+							"Estábais"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-vs-indefinido-6",
+						"text": "Cuando yo salía de casa, me llamó mi hermana.",
+						"translation": "Mentre uscivo di casa, mi ha chiamato mia sorella.",
+						"focus": "salía",
+						"distractors": [
+							"salaba",
+							"saldré",
+							"salgo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperfecto-vs-indefinido-7",
+						"text": "Entonces llegó Pedro con una tarta.",
+						"translation": "Allora è arrivato Pedro con una torta.",
+						"focus": "llegó",
+						"distractors": [
+							"llegué",
+							"llegaste",
+							"lleguó"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Perifrasi: acabar de, soler, volver a",
+			"lesson": {
+				"id": "a2-periphrases",
+				"level": "a2",
+				"title": "Perifrasi verbali con l'infinito: acabar de, volver a, soler",
+				"summary": "Lo spagnolo esprime appena, di nuovo, di solito, cominciare e smettere con un verbo più un infinito: acabo de llegar, he vuelto a perder las llaves, suelo comer a las dos, empiezo a trabajar, he dejado de fumar, se puso a llorar. Non dimenticare la preposizione.",
+				"pattern": [
+					"acabar de + infinito (appena) · volver a + infinito (di nuovo) · soler + infinito (di solito)",
+					"empezar a / ponerse a + infinito (cominciare) · dejar de + infinito (smettere)",
+					"Acabo de llegar. He vuelto a perder las llaves. Suelo comer a las dos."
+				],
+				"body": [
+					"Alcune idee che l'italiano esprime con un avverbio, come appena, di nuovo o di solito, lo spagnolo le esprime con un verbo seguito da un infinito. Il primo verbo si coniuga, il secondo resta all'infinito, e quasi sempre in mezzo serve una preposizione. Acabar de + infinito significa «appena», un momento fa: Acabo de llegar (Sono appena arrivato); Acabamos de comer. Volver a + infinito significa «di nuovo», un po' come tornare a in «è tornato a piovere»: He vuelto a perder las llaves (Ho perso di nuovo le chiavi); ¿Vuelves a llamar mañana? Soler + infinito, senza preposizione, significa «di solito»: Suelo comer a las dos (Di solito pranzo alle due). È parente del solere italiano, che però è letterario, mentre soler è una parola di tutti i giorni. Soler cambia la «o» in «ue» come poder: suelo, sueles, suele, solemos, soléis, suelen, e al passato si usa all'imperfecto: solía.",
+					"Empezar a + infinito significa cominciare a fare qualcosa: Empecé a estudiar español hace un año. Anche ponerse a + infinito significa cominciare, ma all'improvviso o con decisione, proprio come mettersi a: El niño se puso a llorar (Il bambino si è messo a piangere); Me pongo a trabajar después del café. Dejar de + infinito significa smettere di fare qualcosa o rinunciarci: Mi padre ha dejado de fumar; ¡Deja de hablar! Puoi sentire anche deber de + infinito per una supposizione: Debe de estar en casa (Dev'essere a casa). Per ora basta che tu lo riconosca.",
+					"Queste perifrasi suonano più naturali degli avverbi. Otra vez e normalmente sono corretti, ma He vuelto a perder las llaves e Suelo cenar a las diez sono ciò che dice uno spagnolo. L'errore più frequente è perdere la preposizione: empiezo trabajar, he dejado fumar e acabo llegar sono sbagliati; di' empiezo a trabajar, he dejado de fumar, acabo de llegar. Esiste anche dejar senza de, con un altro significato: dejar + infinito vuol dire lasciar fare qualcosa a qualcuno, come lasciare in italiano: Mis padres no me dejan salir. A soler, invece, non aggiungere niente: suelo comer, mai suelo de comer.",
+					"Due trappole tipiche per chi parla italiano. Non tradurre appena con apenas: in spagnolo apenas vuol dire soprattutto «a malapena, quasi per niente» (Apenas duermo, cioè Non dormo quasi); per un'azione appena compiuta usa acabar de: Acabo de llegar. E attento ad acabar de al presente: acabo de comer vuol dire «ho appena mangiato», non «finisco di mangiare»; acabar de significa «finire di» in altri tempi (¿Has acabado de comer?), come terminar de. Le perifrasi con il gerundio, come llevar o seguir + gerundio, arrivano al livello B1."
+				],
+				"examples": [
+					{
+						"id": "a2-periphrases-1",
+						"text": "Acabo de llegar a casa.",
+						"translation": "Sono appena arrivato a casa.",
+						"focus": "Acabo de",
+						"distractors": [
+							"Acabo",
+							"Justo",
+							"Acabo a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-2",
+						"text": "He vuelto a perder las llaves.",
+						"translation": "Ho perso di nuovo le chiavi.",
+						"focus": "vuelto a",
+						"distractors": [
+							"vuelto",
+							"vuelto de",
+							"volvido a"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-3",
+						"text": "Los domingos suelo comer en casa de mis padres.",
+						"translation": "La domenica di solito pranzo dai miei genitori.",
+						"focus": "suelo",
+						"distractors": [
+							"soleo",
+							"suelo de",
+							"suelto"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-4",
+						"text": "Mi padre ha dejado de fumar.",
+						"translation": "Mio padre ha smesso di fumare.",
+						"focus": "dejado de",
+						"distractors": [
+							"dejando de",
+							"dejado a",
+							"terminado"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-5",
+						"text": "¿Cuándo empezaste a estudiar español?",
+						"translation": "Quando hai cominciato a studiare spagnolo?",
+						"focus": "empezaste a",
+						"distractors": [
+							"empezaste",
+							"empezaste de",
+							"empezaste en"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-6",
+						"text": "El niño se puso a llorar.",
+						"translation": "Il bambino si è messo a piangere.",
+						"focus": "se puso a",
+						"distractors": [
+							"se puso",
+							"se puso de",
+							"puso a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Indefiniti: algo, alguien, algún, ningún",
+			"lesson": {
+				"id": "a2-indefinites",
+				"level": "a2",
+				"title": "Indefiniti: algo, alguien, alguno, ninguno, otro",
+				"summary": "Algo e nada sono per le cose, alguien e nadie per le persone. Alguno e ninguno si accordano con il nome e diventano algún e ningún davanti a un maschile singolare: ¿Tienes algún libro? No, no tengo ninguno. Otro non vuole mai «un»: otro café.",
+				"pattern": [
+					"algo / nada (cose) · alguien / nadie (persone)",
+					"algún libro, alguna casa, algunos amigos · ningún libro, ninguna casa",
+					"¿Quieres otro café? (mai un otro) · No, no tengo ninguno."
+				],
+				"body": [
+					"Nada, nadie e la doppia negazione li conosci già dall'A1 (no hay nadie, no quiero nada), e funzionano come in italiano (non c'è nessuno, non voglio niente). I loro corrispondenti positivi sono algo (qualcosa) per le cose e alguien (qualcuno) per le persone: ¿Quieres algo de beber? ¿Ha llamado alguien? Nota che lo spagnolo dice algo de beber, con de, dove l'italiano dice qualcosa da bere. Né algo né alguien cambiano mai forma. In una frase negativa diventano nada e nadie: No hay nadie en la oficina, non no hay alguien.",
+					"Alguno (qualche, alcuno) e ninguno (nessuno) accompagnano un nome o lo sostituiscono, e si accordano con esso: alguna película, algunos amigos, algunas veces, ninguna idea. Al plurale algunos amigos corrisponde sia ad alcuni amici sia a qualche amico. Davanti a un nome maschile singolare perdono la «o» finale, un po' come nessun in italiano: algún libro, ningún problema. Da soli, la «o» ritorna: ¿Tienes algún libro en inglés? No, no tengo ninguno. Ninguno è quasi sempre singolare, come nessuno in italiano: No tengo ningún amigo allí (Non ho nessun amico lì). Anche la negazione funziona come in italiano: ci vuole «no» davanti al verbo quando ninguno viene dopo (no tengo ninguno), ma non quando viene prima (Ningún alumno ha hecho los deberes).",
+					"Otro (altro) si accorda come un aggettivo (otro café, otra vez, otros días) e, a differenza dell'italiano, non vuole mai «un» o «una» davanti: ¿Quieres otro café? (Vuoi un altro caffè?), mai un otro café. Con i numeri viene prima, come in italiano: otros dos cafés (altri due caffè).",
+					"Per chi parla italiano l'errore più tipico è proprio «un otro», calcato su «un altro». Il secondo è usare ninguno per ogni nessuno: l'italiano nessuno vale sia per le persone in generale sia per un nome, lo spagnolo distingue. Per le persone in generale si dice nadie: «Nessuno ha chiamato» è Nadie ha llamado; ninguno si riferisce a un nome già detto o a un gruppo preciso (ninguno de mis amigos). Per una persona senza importanza lo spagnolo dice un don nadie: Es un don nadie corrisponde a «è un signor nessuno»."
+				],
+				"examples": [
+					{
+						"id": "a2-indefinites-1",
+						"text": "¿Tienes algún libro en inglés?",
+						"translation": "Hai qualche libro in inglese?",
+						"focus": "algún",
+						"distractors": [
+							"alguno",
+							"alguien",
+							"algo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-2",
+						"text": "—¿Tienes algún libro en inglés? —No, no tengo ninguno.",
+						"translation": "«Hai qualche libro in inglese?» «No, non ne ho nessuno.»",
+						"focus": "ninguno",
+						"distractors": [
+							"ningún",
+							"ningunos",
+							"nadie"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-3",
+						"text": "¿Quieres otro café?",
+						"translation": "Vuoi un altro caffè?",
+						"focus": "otro",
+						"distractors": [
+							"un otro",
+							"otra",
+							"uno otro"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-4",
+						"text": "¿Ha llamado alguien?",
+						"translation": "Ha chiamato qualcuno?",
+						"focus": "alguien",
+						"distractors": [
+							"algo",
+							"algún",
+							"algien"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-5",
+						"text": "No hay nadie en la oficina.",
+						"translation": "Non c'è nessuno in ufficio.",
+						"focus": "nadie",
+						"distractors": [
+							"alguien",
+							"nadies",
+							"ningún"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-6",
+						"text": "Ningún alumno ha hecho los deberes.",
+						"translation": "Nessuno studente ha fatto i compiti.",
+						"focus": "Ningún",
+						"distractors": [
+							"Ninguno",
+							"Ningunos",
+							"Nadie"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-7",
+						"text": "¿Quieres algo de beber?",
+						"translation": "Vuoi qualcosa da bere?",
+						"focus": "algo",
+						"distractors": [
+							"alguien",
+							"algún",
+							"alguno"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-8",
+						"text": "Algunos amigos míos viven en Londres.",
+						"translation": "Alcuni miei amici vivono a Londra.",
+						"focus": "Algunos",
+						"distractors": [
+							"Algún",
+							"Alguien",
+							"Ningunos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Ser ed estar: aggettivi che cambiano",
+			"lesson": {
+				"id": "a2-ser-estar-meaning",
+				"level": "a2",
+				"title": "Ser ed estar: aggettivi che cambiano significato",
+				"summary": "Alcuni aggettivi cambiano senso con ser o estar: es listo (intelligente), está listo (pronto); es malo (cattivo), está malo (malato). Estar + participio indica un risultato (la tienda está cerrada); estar esprime anche un'impressione (¡qué guapa estás!). Un evento vuole ser: la fiesta es en mi casa.",
+				"pattern": [
+					"ser / estar listo, aburrido, malo, rico: intelligente / pronto, noioso / annoiato, cattivo / malato, ricco / buono",
+					"estar + participio per un risultato: la tienda está cerrada, estoy sentado",
+					"un evento vuole ser: la fiesta es en mi casa · un'impressione vuole estar: ¡qué guapa estás!"
+				],
+				"body": [
+					"All'A1 hai imparato il contrasto di base: ser per ciò che una cosa è, estar per stati e luoghi. Un gruppo di aggettivi frequenti cambia significato a seconda del verbo. Ser listo vuol dire essere intelligente, estar listo essere pronto: Tu hermana es muy lista; ¿Estás lista? Ser aburrido vuol dire essere noioso, estar aburrido essere annoiato: Esta película es aburrida; Los niños están aburridos. Ser malo vuol dire essere cattivo o di cattiva qualità, estar malo essere malato: Este café es malo; Mi abuela está mala. Ser bueno vuol dire essere buono, bravo; estar bueno avere un buon sapore, e nello spagnolo colloquiale di Spagna anche essere attraente, quindi usalo con cautela parlando di persone. Ser rico vuol dire essere ricco, estar rico essere buono, saporito: ¡Qué rica está la paella! Ser abierto vuol dire essere una persona aperta, estar abierto essere aperto (un negozio). Ser despierto vuol dire essere sveglio di mente, estar despierto essere sveglio, non addormentato.",
+					"Estar + participio descrive il risultato di un'azione, lo stato in cui si trova qualcosa: La tienda está cerrada (Il negozio è chiuso); La ventana está abierta; Estoy sentado (Sono seduto). Qui l'italiano usa essere, e per questo viene spontaneo dire la tienda es cerrada: è sbagliato, ci vuole estar. Il participio si accorda come un aggettivo, come in italiano: la puerta está cerrada, los niños están sentados. Non usare il gerundio: «essere seduto» è estar sentado, non estar sentando, che significa stare facendo sedere qualcuno.",
+					"Estar esprime anche un'impressione personale, spesso di sorpresa, su come qualcuno appare in quel momento: ¡Qué guapa estás! (Come sei bella!), Estás muy alto (Come sei cresciuto!). Ser invece constata un fatto: Es muy guapa. Al contrario, quando dici dove o quando si svolge un evento, usa ser e non estar: La fiesta es en mi casa; El concierto es el viernes. Confronta La fiesta es en mi casa con Mis padres están en casa.",
+					"In italiano questi significati si esprimono spesso con due parole diverse (intelligente e pronto, noioso e annoiato, cattivo e malato), e chi parla italiano tende a scegliere sempre ser, seguendo essere. Così dice una cosa che non voleva: Soy aburrido significa «sono una persona noiosa», non «mi annoio» (Estoy aburrido), ed Es malo non dice che qualcuno è malato, ma che è cattivo. Impara l'aggettivo insieme al suo verbo. Il passivo con ser + participio arriva al livello B1."
+				],
+				"examples": [
+					{
+						"id": "a2-ser-estar-meaning-1",
+						"text": "Tu hermana es muy lista: siempre saca buenas notas.",
+						"translation": "Tua sorella è molto intelligente: prende sempre bei voti.",
+						"focus": "es",
+						"distractors": [
+							"está",
+							"son",
+							"esta"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ser-estar-meaning-2",
+						"text": "¿Estás lista? Nos vamos ya.",
+						"translation": "Sei pronta? Andiamo via subito.",
+						"focus": "Estás",
+						"distractors": [
+							"Eres",
+							"Estas",
+							"Son"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ser-estar-meaning-3",
+						"text": "Hoy los niños están aburridos: llueve y no pueden salir.",
+						"translation": "Oggi i bambini si annoiano: piove e non possono uscire.",
+						"focus": "están",
+						"distractors": [
+							"son",
+							"estan",
+							"estamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ser-estar-meaning-4",
+						"text": "Mi abuela está mala; tiene gripe.",
+						"translation": "Mia nonna sta male; ha l'influenza.",
+						"focus": "está",
+						"distractors": [
+							"es",
+							"esta",
+							"estoy"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ser-estar-meaning-5",
+						"text": "Mi vecino es muy rico: tiene un yate.",
+						"translation": "Il mio vicino è molto ricco: ha uno yacht.",
+						"focus": "es",
+						"distractors": [
+							"está",
+							"esta",
+							"eres"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ser-estar-meaning-6",
+						"text": "La tienda está cerrada los domingos.",
+						"translation": "Il negozio è chiuso la domenica.",
+						"focus": "está",
+						"distractors": [
+							"es",
+							"esta",
+							"están"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ser-estar-meaning-7",
+						"text": "El concierto es mañana por la noche.",
+						"translation": "Il concerto è domani sera.",
+						"focus": "es",
+						"distractors": [
+							"está",
+							"hay",
+							"esta"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ser-estar-meaning-8",
+						"text": "El niño está sentado en el sofá.",
+						"translation": "Il bambino è seduto sul divano.",
+						"focus": "está sentado",
+						"distractors": [
+							"es sentado",
+							"está sentando",
+							"estado sentado"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Por e para: primi usi",
+			"lesson": {
+				"id": "a2-por-para",
+				"level": "a2",
+				"title": "Por e para: i primi usi",
+				"summary": "«Para» guarda avanti: scopo (para aprender), destinatario (es para ti), destinazione, scadenza (para el lunes), opinione (para mí). «Por» guarda alla causa o al modo: causa (por el tráfico), luogo attraversato (por el Retiro), parti del giorno (por la mañana), mezzo (por teléfono), prezzo.",
+				"pattern": [
+					"para: scopo (para + infinito), destinatario, destinazione, scadenza, opinione (para mí)",
+					"por: causa, attraverso o per un luogo, por la mañana, mezzo (por teléfono), prezzo",
+					"Gracias por la cena. · Este regalo es para ti. · Lo compré por diez euros."
+				],
+				"body": [
+					"Al per italiano corrispondono in spagnolo due parole, e la scelta tra «por» e «para» è uno degli scogli principali per chi parla italiano. «Para» guarda avanti, verso un obiettivo. Indica lo scopo, di solito + infinito: Estudio español para trabajar en Madrid (per lavorare a Madrid). Indica la persona a cui una cosa è destinata: Este regalo es para ti. Indica una destinazione: el tren para Sevilla; Salgo para la oficina. Indica una scadenza: Necesito el informe para el lunes (entro lunedì). E para mí significa secondo me: Para mí, el mejor barrio es Lavapiés.",
+					"«Por» guarda indietro, a una causa, oppure descrive il modo. Indica il motivo: Llegamos tarde por el tráfico (a causa del traffico); Gracias por la cena; Lo hago por ti (lo faccio per te, per il tuo bene). Significa attraverso, lungo o per un luogo: Paseamos por el Retiro; El tren pasa por Zaragoza. Si usa con le parti del giorno: por la mañana, por la tarde, por la noche. In America Latina sentirai en la mañana; in Spagna si dice por la mañana, e con l'ora de: a las diez de la mañana. Indica il mezzo: Te llamo por teléfono; Lo mandé por correo. Indica il prezzo o ciò che si scambia: Compré esta bici por cien euros. Compare anche in espressioni fisse: por favor, por eso (per questo), por fin (finalmente), por ejemplo.",
+					"Un test veloce: se puoi dire «allo scopo di», «entro (una data)» o «destinato a», scegli «para»; se puoi dire «a causa di», «attraverso», «a» (dieci euro al chilo) o «in cambio di», scegli «por». A volte sono giusti tutti e due, con significati diversi, quindi pensa a che cosa vuoi dire: Lo hago por ti (per il tuo bene) e Lo hago para ti (è destinato a te) sono entrambi corretti.",
+					"Chi parla italiano, abituato a un solo per, sbaglia facilmente in tutte e due le direzioni: gracias para la cena è sbagliato, e lo è anche estudio por trabajar. Attento anche alla durata: dove l'italiano dice «ho studiato per due ore», lo spagnolo non mette niente: Estudié dos horas, non estudié por dos horas. Altri usi di «por» e «para» arrivano al livello B1."
+				],
+				"examples": [
+					{
+						"id": "a2-por-para-1",
+						"text": "Este regalo es para ti.",
+						"translation": "Questo regalo è per te.",
+						"focus": "para",
+						"distractors": [
+							"con",
+							"a",
+							"en"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-2",
+						"text": "Gracias por la cena.",
+						"translation": "Grazie per la cena.",
+						"focus": "por",
+						"distractors": [
+							"para",
+							"de",
+							"en"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-3",
+						"text": "Fui a la farmacia para comprar aspirinas.",
+						"translation": "Sono andato in farmacia a comprare delle aspirine.",
+						"focus": "para",
+						"distractors": [
+							"por",
+							"de",
+							"en"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-4",
+						"text": "Por la mañana voy al gimnasio.",
+						"translation": "La mattina vado in palestra.",
+						"focus": "Por",
+						"distractors": [
+							"Para",
+							"En",
+							"Con"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-5",
+						"text": "Los domingos paseamos por el Retiro.",
+						"translation": "La domenica andiamo a passeggiare al Retiro.",
+						"focus": "por",
+						"distractors": [
+							"de",
+							"a",
+							"con"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-6",
+						"text": "Compré esta bici por cien euros.",
+						"translation": "Ho comprato questa bici per cento euro.",
+						"focus": "por",
+						"distractors": [
+							"para",
+							"hacia"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-7",
+						"text": "Necesito el informe para el lunes.",
+						"translation": "Mi serve la relazione entro lunedì.",
+						"focus": "para",
+						"distractors": [
+							"por",
+							"en",
+							"a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-8",
+						"text": "Llegamos tarde por el tráfico.",
+						"translation": "Siamo arrivati in ritardo a causa del traffico.",
+						"focus": "por",
+						"distractors": [
+							"para",
+							"a",
+							"de"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Imperativo: tú e vosotros",
+			"lesson": {
+				"id": "a2-imperative-tu-vosotros",
+				"level": "a2",
+				"title": "L'imperativo di tú e vosotros: habla, hablad",
+				"summary": "Per dire a un amico di fare qualcosa usa la forma di él del presente (habla, come, escribe); otto verbi hanno una forma breve: ven, pon, haz, di, sal, ten, ve, sé. A un gruppo di amici cambia la -r dell'infinito in -d: hablad, comed, escribid, venid, id.",
+				"pattern": [
+					"tú: habla, come, escribe (la forma di él/ella del presente)",
+					"ven, pon, haz, di, sal, ten, ve (ir), sé (ser)",
+					"vosotros: hablad, comed, escribid, venid, id (infinito -r → -d)"
+				],
+				"body": [
+					"L'imperativo affermativo di tú è facile: è uguale alla forma di él/ella del presente. Hablar → habla, comer → come, escribir → escribe, e i cambi della radice restano: cierra la puerta, vuelve pronto, pide un café. Per i verbi in -ar coincide con l'italiano (parla, habla); per quelli in -er e -ir no: l'italiano dice scrivi, lo spagnolo escribe, e non escribes, che è il presente. Otto verbi frequenti hanno una forma breve da imparare, un po' come di', fa' e va' in italiano: venir → ven, poner → pon, hacer → haz, decir → di, salir → sal, tener → ten, ir → ve, ser → sé. Ven aquí; Pon la mesa; Haz los deberes; Di la verdad; Sé bueno.",
+					"Per vosotros prendi l'infinito e cambia la -r finale in -d: hablad, comed, escribid, venid, poned, haced, decid, salid, e ir dà id. Non ci sono eccezioni. Qui l'italiano non ti aiuta: l'imperativo di voi è uguale al presente (parlate), quello di vosotros no (habláis è il presente, hablad l'imperativo). Nel parlato di tutti i giorni, in Spagna, sentirai spesso l'infinito al suo posto (¡Venir aquí!), ma è colloquiale e qui non lo insegniamo; scrivi e di' venid. In Argentina e in Uruguay sentirai le forme di vos al posto di tú (vení, decí, poné); in Spagna non si usano. In America Latina, alle Canarie e in parte dell'Andalusia occidentale vosotros non si usa, e a un gruppo di amici si dice vengan; nel resto della Spagna vengan è la forma di cortesia di ustedes, che con gli amici non useresti.",
+					"Usa l'imperativo per istruzioni, ricette e indicazioni stradali (corta las patatas; coge el metro hasta Sol, luego cambia a la línea dos), e anche per offerte e inviti amichevoli, proprio come in italiano: Pasa, pasa (Entra, entra); Siéntate; Coge otro. Tra amici non è scortese. Per addolcirlo aggiungi por favor o trasformalo in una domanda al presente: Pon la mesa, por favor; ¿Me pasas el pan?",
+					"Gli errori tipici di chi parla italiano sono due. Il primo è usare il presente di tú o di vosotros al posto dell'imperativo (escribes, venís), seguendo scrivi e venite. Il secondo è rivolgersi agli amici con le forme di usted (pase, venga), che suonano troppo formali, o dire a un gruppo di amici hablen o vengan, che in Spagna è la forma di cortesia: di' hablad, venid. Le forme negative (no hables) e gli imperativi con i pronomi (siéntate) arrivano nelle prossime lezioni."
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-tu-vosotros-1",
+						"text": "Pasa, estás en tu casa.",
+						"translation": "Entra, fai come se fossi a casa tua.",
+						"focus": "Pasa",
+						"distractors": [
+							"Pasas",
+							"Pase",
+							"Pasar"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-vosotros-2",
+						"text": "Ven aquí ahora mismo.",
+						"translation": "Vieni qui subito.",
+						"focus": "Ven",
+						"distractors": [
+							"Vien",
+							"Vení",
+							"Vene"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-vosotros-3",
+						"text": "Niños, haced los deberes antes de cenar.",
+						"translation": "Bambini, fate i compiti prima di cena.",
+						"focus": "haced",
+						"distractors": [
+							"hagan",
+							"hacen",
+							"hacé"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-vosotros-4",
+						"text": "Coge el metro hasta Sol.",
+						"translation": "Prendi la metro fino a Sol.",
+						"focus": "Coge",
+						"distractors": [
+							"Cogé",
+							"Cogue",
+							"Cojas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-vosotros-5",
+						"text": "Pon la mesa, por favor.",
+						"translation": "Apparecchia la tavola, per favore.",
+						"focus": "Pon",
+						"distractors": [
+							"Pone",
+							"Poné",
+							"Pona"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-vosotros-6",
+						"text": "Chicos, venid a cenar.",
+						"translation": "Ragazzi, venite a cena.",
+						"focus": "venid",
+						"distractors": [
+							"vengan",
+							"vienen",
+							"vened"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-vosotros-7",
+						"text": "Di la verdad.",
+						"translation": "Di' la verità.",
+						"focus": "Di",
+						"distractors": [
+							"Dici",
+							"Dí",
+							"Decí"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-tu-vosotros-8",
+						"text": "Id al supermercado y comprad leche.",
+						"translation": "Andate al supermercato e comprate del latte.",
+						"focus": "Id",
+						"distractors": [
+							"Vayan",
+							"Ved",
+							"Vais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Imperativo: usted e ustedes",
+			"lesson": {
+				"id": "a2-imperative-usted",
+				"level": "a2",
+				"title": "L'imperativo di usted e ustedes: hable, hablen",
+				"summary": "Per usted e ustedes l'imperativo scambia la vocale: i verbi in -ar prendono la «e» (hable, hablen), quelli in -er e -ir la «a» (coma, escriba). I verbi con la forma di yo irregolare ne conservano la radice: tengo → tenga, hago → haga. Impara vaya, sea, dé, esté e sepa.",
+				"pattern": [
+					"-ar → -e/-en: hable, hablen · -er/-ir → -a/-an: coma, coman, escriba, escriban",
+					"radice di yo: tengo → tenga, hago → haga, vengo → venga, pongo → ponga, digo → diga, salgo → salga",
+					"ir → vaya, ser → sea, dar → dé, estar → esté, saber → sepa"
+				],
+				"body": [
+					"Quando dai dell'usted a qualcuno, o ti rivolgi a un gruppo con ustedes, l'imperativo usa la vocale «opposta», proprio come l'imperativo di cortesia italiano (parli, prenda). I verbi in -ar prendono la «e», non la «i» come in italiano: hablar → hable, hablen; girar → gire, giren. I verbi in -er e -ir prendono la «a»: comer → coma, coman; escribir → escriba, escriban. La forma parte dalla forma di yo del presente senza la -o, come in italiano vengo e venga, quindi i verbi irregolari in yo conservano la radice irregolare: tengo → tenga, hago → haga, vengo → venga, pongo → ponga, digo → diga, salgo → salga; anche i cambi della radice restano: cierre, vuelva, pida. L'ortografia si adatta per mantenere il suono: cruzar → cruce, coger → coja, seguir → siga, buscar → busque.",
+					"Cinque verbi non seguono la regola di yo: ir → vaya, ser → sea, dar → dé, estar → esté, saber → sepa. Imparali così come sono. Al plurale aggiungi -n: vayan, sean, den, estén, sepan.",
+					"Queste forme le vedi e le senti dappertutto: sui cartelli e nelle istruzioni (Pulse el botón, Mantenga la distancia), nei negozi (Pase, pase; Dígame) e nelle indicazioni cortesi: Siga todo recto y gire a la derecha; Perdone, ¿dónde está la estación? Ustedes è anche il plurale per qualsiasi gruppo a cui ti rivolgi formalmente, e si usa molto più del Loro italiano: Señores, pasen por aquí. Haga el favor de + infinito (Haga el favor de cerrar la puerta) è deciso, spesso impaziente, come «faccia il favore di chiudere la porta»; per una richiesta neutra di' Cierre la puerta, por favor. In Spagna un gruppo di amici riceve la forma di vosotros della lezione precedente, non ustedes.",
+					"L'errore più comune è mescolare tú e usted nella stessa istruzione: Siga todo recto y gira a la derecha. Scegline uno e mantienilo, insieme ai possessivi: escriba su nombre (usted), escribe tu nombre (tú). Chi parla italiano sbaglia anche la vocale dei verbi in -ar, copiando parli e giri: si dice hable, gire. Queste forme appartengono a un modo verbale che studierai a fondo al livello B1; per ora imparale come imperativo di cortesia."
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-usted-1",
+						"text": "Siga todo recto y gire a la derecha.",
+						"translation": "Vada sempre dritto e giri a destra.",
+						"focus": "gire",
+						"distractors": [
+							"gira",
+							"giré",
+							"gíre"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-usted-2",
+						"text": "Perdone, ¿dónde está la estación?",
+						"translation": "Mi scusi, dov'è la stazione?",
+						"focus": "Perdone",
+						"distractors": [
+							"Perdono",
+							"Perdóne",
+							"Perdena"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-usted-3",
+						"text": "Señora, tenga cuidado con el escalón.",
+						"translation": "Signora, faccia attenzione al gradino.",
+						"focus": "tenga",
+						"distractors": [
+							"tiene",
+							"tena",
+							"tiena"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-usted-4",
+						"text": "Señores, pasen por aquí.",
+						"translation": "Signori, da questa parte, prego.",
+						"focus": "pasen",
+						"distractors": [
+							"pasád",
+							"pase",
+							"pasén"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-usted-5",
+						"text": "Haga el favor de cerrar la puerta.",
+						"translation": "Faccia il favore di chiudere la porta.",
+						"focus": "Haga",
+						"distractors": [
+							"Hace",
+							"Hazca",
+							"Hacga"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-usted-6",
+						"text": "Vaya por esta calle hasta la plaza.",
+						"translation": "Vada per questa strada fino alla piazza.",
+						"focus": "Vaya",
+						"distractors": [
+							"Vayas",
+							"Ira",
+							"Vaye"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-usted-7",
+						"text": "Por favor, sean puntuales.",
+						"translation": "Per favore, siate puntuali.",
+						"focus": "sean",
+						"distractors": [
+							"son",
+							"seen",
+							"sian"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-usted-8",
+						"text": "Escriba su nombre aquí, por favor.",
+						"translation": "Scriva qui il suo nome, per favore.",
+						"focus": "Escriba",
+						"distractors": [
+							"Escribas",
+							"Escribá",
+							"Escriva"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Imperativo con pronomi: dámelo, sentaos",
+			"lesson": {
+				"id": "a2-imperative-pronouns",
+				"level": "a2",
+				"title": "L'imperativo con i pronomi: dime, dámelo, sentaos",
+				"summary": "Con l'imperativo affermativo i pronomi si attaccano alla fine del verbo, come in italiano (dime, cómpralo, siéntate), ma anche con usted (dígamelo); un accento scritto tiene l'accento tonico al suo posto. Vosotros perde la -d davanti a os (sentaos) e nosotros la -s davanti a nos (vámonos).",
+				"pattern": [
+					"dime, dámelo, cómpralo, siéntate (tú) · dígamelo, siéntese (usted)",
+					"vosotros: sentad + os → sentaos, levantaos, callaos; ma idos (informale iros)",
+					"nosotros: vamos + nos → vámonos; sentemos + nos → sentémonos"
+				],
+				"body": [
+					"Sai che i pronomi complemento e riflessivi di solito vanno prima del verbo: me lo das, te sientas. Con l'imperativo affermativo vanno invece dopo, scritti in una sola parola, proprio come in italiano (dimmi, siediti): Dime la verdad (Dimmi la verità); Cómpralo tú; Siéntate aquí. La differenza è con usted: l'italiano dice «me lo dica» e «si sieda», con i pronomi davanti, lo spagnolo li attacca anche qui: Dígamelo usted; Siéntese. L'ordine di due pronomi è quello di sempre, indiretto prima del diretto: dámelo, díselo («se» al posto di «le» davanti a «lo», dove l'italiano dice glielo).",
+					"Aggiungendo sillabe, l'accento tonico si allontana dalla fine, e così compare spesso un accento scritto che lo mantiene sulla stessa sillaba di prima: da → dámelo, compra → cómpralo, sienta → siéntate, diga → dígamelo. In italiano quell'accento non si scrive (dammelo, compralo), in spagnolo sì. Un verbo breve con un solo pronome non ne ha bisogno: dime, dame, ponlo, hazlo. E non raddoppiare la consonante come in dimmi o fallo: si scrive dime, hazlo. Leggili ad alta voce: l'accento resta dove era nell'imperativo semplice.",
+					"Due forme perdono una lettera. Per vosotros la -d scompare davanti a os: sentad + os → sentaos, levantad + os → levantaos, callad + os → callaos. Sentados è un participio (seduti): sentirai ¡Todos sentados! come ordine breve, ma l'imperativo di sentarse è sentaos, senza accento scritto. L'unica eccezione è irse: idos, anche se in Spagna si sente soprattutto iros, oggi accettato come informale. Con nosotros la -s scompare davanti a nos: vamos + nos → vámonos (Andiamo!, Andiamocene!); sentemos + nos → sentémonos. Impara vámonos come espressione fissa e limitati a riconoscere le altre.",
+					"Gli errori tipici di chi parla italiano: con usted mettere i pronomi davanti, copiando «me lo dica» (me lo diga invece di dígamelo), dimenticare l'accento scritto (damelo, sientate), raddoppiare le consonanti e scrivere sentados per sentaos. Ricorda anche che Me da el libro è un'affermazione, non un ordine; per chiedere il libro di' Dame el libro. Gli imperativi negativi rimettono i pronomi davanti al verbo; è la prossima lezione."
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-pronouns-1",
+						"text": "Dime la verdad.",
+						"translation": "Dimmi la verità.",
+						"focus": "Dime",
+						"distractors": [
+							"Di me",
+							"Díme",
+							"Dice me"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-2",
+						"text": "¿El libro? Dámelo, por favor.",
+						"reading": "/el ˈliβɾo ˈdamelo poɾ faˈβoɾ/",
+						"translation": "Il libro? Dammelo, per favore.",
+						"focus": "Dámelo",
+						"distractors": [
+							"Damelo",
+							"Dalome",
+							"Me lo dá"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-3",
+						"text": "Siéntate aquí, a mi lado.",
+						"translation": "Siediti qui, accanto a me.",
+						"focus": "Siéntate",
+						"distractors": [
+							"Sientate",
+							"Siéntete",
+							"Sentate"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-4",
+						"text": "Niños, sentaos a la mesa.",
+						"translation": "Bambini, sedetevi a tavola.",
+						"focus": "sentaos",
+						"distractors": [
+							"sentáos",
+							"sentadnos",
+							"sientaos"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-5",
+						"text": "Cómpralo tú, que yo no tengo dinero.",
+						"translation": "Compralo tu, che io non ho soldi.",
+						"focus": "Cómpralo",
+						"distractors": [
+							"Compralo",
+							"Lo compra",
+							"Cómpralé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-6",
+						"text": "Dígamelo usted, por favor.",
+						"translation": "Me lo dica lei, per favore.",
+						"focus": "Dígamelo",
+						"distractors": [
+							"Me lo diga",
+							"Digamelo",
+							"Díceme"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-7",
+						"text": "¡Levantaos ya, que es tarde!",
+						"translation": "Alzatevi, che è tardi!",
+						"focus": "Levantaos",
+						"distractors": [
+							"Levantados",
+							"Levantadvos",
+							"Os levantad"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-pronouns-8",
+						"text": "Vámonos, que llegamos tarde.",
+						"translation": "Andiamo, che arriviamo tardi.",
+						"focus": "Vámonos",
+						"distractors": [
+							"Vamosnos",
+							"Vámosnos",
+							"Vamonos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Imperativo negativo: no hables, no habléis",
+			"lesson": {
+				"id": "a2-imperative-negative",
+				"level": "a2",
+				"title": "L'imperativo negativo: no hables, no habléis",
+				"summary": "L'imperativo negativo usa la vocale opposta per tutte le persone: no hables, no habléis, no hable, no hablen; no comas, no comáis. I verbi irregolari partono dalla forma di yo (no vengas, no hagáis) e i pronomi vanno prima del verbo: no me lo digas, no os sentéis, no te preocupes.",
+				"pattern": [
+					"-ar: no hables, no habléis, no hable, no hablen · -er/-ir: no comas, no comáis, no coma, no coman",
+					"radice di yo: no vengas, no hagáis, no digas, no salgas · no vayas, no seas",
+					"pronomi prima del verbo: no me lo digas, no te preocupes, no os sentéis"
+				],
+				"body": [
+					"L'imperativo negativo non è l'affermativo con «no» davanti, e non è nemmeno no + infinito come in italiano (non parlare): per un ordine a un amico, no hablar è sbagliato. Usa la stessa vocale opposta della forma di usted, per tutte le persone. Per i verbi in -ar: no hables (tú), no habléis (vosotros), no hable (usted), no hablen (ustedes). Per i verbi in -er e -ir: no comas, no comáis, no coma, no coman; no escribas, no escribáis. Metà quindi la conosci già: prendi la forma di usted e aggiungi -s per tú e -is, con l'accento, per vosotros: hable → no hables, no habléis.",
+					"La radice è la stessa della forma di usted, cioè quella della forma di yo del presente: venir → no vengas, no vengáis; hacer → no hagas, no hagáis; decir → no digas; salir → no salgas; tener → no tengas; poner → no pongas. Ir e ser sono di nuovo irregolari: no vayas, no vayáis; no seas, no seáis. Nei verbi in -ar e in -er i cambi della radice restano in tutte le forme tranne vosotros (no vuelvas, no vuelva, no vuelvan; no cierres, no cierre, no cierren), mentre vosotros li perde (no volváis, no cerréis); i verbi in -ir conservano un piccolo cambio anche con vosotros: no pidáis, no durmáis. Dar perde l'accento: no des, no deis.",
+					"I pronomi, che seguono l'imperativo affermativo, al negativo tornano davanti al verbo, come parole separate: dímelo → no me lo digas; siéntate → no te sientes; sentaos → no os sentéis; preocúpate → no te preocupes. L'italiano ammette due posizioni (non dirmelo e non me lo dire), lo spagnolo una sola: no dímelo è sbagliato. Non serve l'accento scritto, perché alla fine del verbo non si aggiunge niente. Confronta: Cómpralo / No lo compres; Levantaos / No os levantéis todavía.",
+					"Riassumendo, gli errori tipici di chi parla italiano sono tre: no + infinito per tú (no comer, no preocuparte), il presente per vosotros copiando il voi italiano (no habláis, no coméis invece di no habléis, no comáis) e i pronomi attaccati in fondo (no dímelo). Anche la forma in -d esiste solo all'affermativo: no hablad e no comed sono sbagliati. Queste forme torneranno al livello B1 con un altro uso; per ora imparale come imperativo negativo."
+				],
+				"examples": [
+					{
+						"id": "a2-imperative-negative-1",
+						"text": "No hables tan alto, por favor.",
+						"translation": "Non parlare così forte, per favore.",
+						"focus": "hables",
+						"distractors": [
+							"habla",
+							"hablas",
+							"hablad"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-negative-2",
+						"text": "Chicos, no comáis tantas patatas fritas.",
+						"translation": "Ragazzi, non mangiate tante patatine fritte.",
+						"focus": "comáis",
+						"distractors": [
+							"comed",
+							"comás",
+							"comís"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-negative-3",
+						"text": "No me lo digas.",
+						"translation": "Non dirmelo.",
+						"focus": "me lo digas",
+						"distractors": [
+							"dímelo",
+							"me lo di",
+							"lo me digas"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-negative-4",
+						"text": "No te preocupes, todo va a salir bien.",
+						"translation": "Non preoccuparti, andrà tutto bene.",
+						"focus": "te preocupes",
+						"distractors": [
+							"preocúpate",
+							"preocupes te",
+							"te preocupad"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-negative-5",
+						"text": "No vengas mañana; estoy de viaje.",
+						"translation": "Non venire domani; sono in viaggio.",
+						"focus": "vengas",
+						"distractors": [
+							"ven",
+							"venas",
+							"vengues"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-negative-6",
+						"text": "No os sentéis ahí, que está mojado.",
+						"translation": "Non sedetevi lì, che è bagnato.",
+						"focus": "os sentéis",
+						"distractors": [
+							"sentaos",
+							"os sentad",
+							"sentéisos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-negative-7",
+						"text": "No salgas sin abrigo.",
+						"translation": "Non uscire senza cappotto.",
+						"focus": "salgas",
+						"distractors": [
+							"sal",
+							"salas",
+							"salgues"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-imperative-negative-8",
+						"text": "Por favor, no hagan ruido.",
+						"translation": "Per favore, non fate rumore.",
+						"focus": "hagan",
+						"distractors": [
+							"haced",
+							"hacan",
+							"hagen"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Futuro: regolare e irregolare",
+			"lesson": {
+				"id": "a2-future",
+				"level": "a2",
+				"title": "Il futuro semplice: hablaré, tendré",
+				"summary": "Il futuro aggiunge -é, -ás, -á, -emos, -éis, -án all'infinito intero: hablaré, comerás, vivirá. Undici verbi accorciano la radice: tendré, vendré, pondré, saldré, podré, sabré, querré, habrá, haré, diré, cabré. Serve per previsioni e promesse; dopo «si» va il presente: si tengo tiempo, iré.",
+				"pattern": [
+					"infinito + -é, -ás, -á, -emos, -éis, -án: hablaré, comerás, vivirá, iremos, seréis",
+					"tendr-, vendr-, pondr-, saldr-, podr-, sabr-, querr-, habr-, har-, dir-, cabr-",
+					"Si tengo tiempo, iré. (mai si tendré)"
+				],
+				"body": [
+					"Il futuro semplice è uno dei tempi più regolari dello spagnolo. Prendi l'infinito intero, di qualsiasi coniugazione, e aggiungi -é, -ás, -á, -emos, -éis, -án: hablaré, hablarás, hablará, hablaremos, hablaréis, hablarán; comeré, viviré, iré, seré. A differenza dell'italiano, la «a» dei verbi in -ar non diventa «e» (parlerò, ma hablaré). Tutte le forme tranne nosotros hanno l'accento scritto sulla desinenza, dove cade l'accento tonico: hablaré, non hablare.",
+					"Undici verbi frequenti cambiano la radice ma mantengono le stesse desinenze. Alcuni perdono la vocale dell'infinito, come potrò e saprò in italiano: poder → podré, saber → sabré, querer → querré, haber → habrá, caber → cabré. Altri la sostituiscono con una d, che l'italiano non ha (terrò, verrò, porrò): tener → tendré, venir → vendré, poner → pondré, salir → saldré. Due sono brevi, come farò e dirò: hacer → haré, decir → diré. I verbi composti li seguono: mantener → mantendré, deshacer → desharé.",
+					"Usa il futuro per le previsioni (Mañana lloverá en el norte), le promesse (Te llamaré esta noche) e ciò che pensi che succederà (El año que viene tendremos un piso más grande). Con «si» (se), la parte con «si» resta al presente e la conseguenza va al futuro: Si tengo tiempo, iré a verte. Ora hai tre modi per parlare del futuro. Ir a + infinito serve per progetti e intenzioni (Voy a estudiar medicina); il presente, come in italiano, per impegni già fissati (Mañana trabajo hasta las ocho); il futuro è più neutro o più lontano, ed è frequente per previsioni e promesse. Nella lingua di tutti i giorni gli spagnoli preferiscono spesso «ir a» o il presente.",
+					"L'errore tipico di chi parla italiano è il futuro dopo «si»: in italiano «se avrò tempo, verrò» è normale, in spagnolo si tendré tiempo è sbagliato; dopo «si» va il presente: Si tengo tiempo, iré. Attento anche alle forme con la d (tendré, vendré, pondré, saldré), che chi parla italiano tende a rifare su terrò e verrò. Il futuro per le supposizioni sul presente (Serán las diez, come «saranno le dieci») arriva al livello B1."
+				],
+				"examples": [
+					{
+						"id": "a2-future-1",
+						"text": "Mañana lloverá en el norte.",
+						"reading": "/maˈɲana ʝoβeˈɾa en el ˈnoɾte/",
+						"translation": "Domani pioverà al nord.",
+						"focus": "lloverá",
+						"distractors": [
+							"llovará",
+							"llovirá",
+							"lluevá"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-2",
+						"text": "Te llamaré esta noche.",
+						"translation": "Ti chiamerò stasera.",
+						"focus": "llamaré",
+						"distractors": [
+							"llamare",
+							"llamaró",
+							"llamerá"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-3",
+						"text": "Si tengo tiempo, iré a verte.",
+						"translation": "Se ho tempo, verrò a trovarti.",
+						"focus": "tengo",
+						"distractors": [
+							"tendré",
+							"tenga",
+							"tendría"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-4",
+						"text": "El año que viene tendremos un piso más grande.",
+						"translation": "L'anno prossimo avremo un appartamento più grande.",
+						"focus": "tendremos",
+						"distractors": [
+							"teneremos",
+							"tenderemos",
+							"tenremos"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-5",
+						"text": "¿Qué haréis este verano?",
+						"translation": "Che cosa farete quest'estate?",
+						"focus": "haréis",
+						"distractors": [
+							"haceréis",
+							"hacéreis",
+							"haráis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-6",
+						"text": "Ana no podrá venir a la cena.",
+						"translation": "Ana non potrà venire alla cena.",
+						"focus": "podrá",
+						"distractors": [
+							"poderá",
+							"podirá",
+							"pudrá"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-7",
+						"text": "Os lo diré mañana.",
+						"translation": "Ve lo dirò domani.",
+						"focus": "diré",
+						"distractors": [
+							"deciré",
+							"diceré",
+							"dicré"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-future-8",
+						"text": "Saldremos a las ocho.",
+						"translation": "Partiremo alle otto.",
+						"focus": "Saldremos",
+						"distractors": [
+							"Saliremos",
+							"Salremos",
+							"Salderemos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Condizionale: richieste cortesi e consigli",
+			"lesson": {
+				"id": "a2-conditional-courtesy",
+				"level": "a2",
+				"title": "Il condizionale: richieste cortesi, desideri e consigli",
+				"summary": "Il condizionale aggiunge -ía alla radice del futuro: hablaría, comería, tendría, podría, haría. Si usa per chiedere con cortesia (¿Podrías pasarme la sal?), per dire che cosa ti piacerebbe (me gustaría, me encantaría) e per dare consigli (deberías descansar, yo que tú iría al médico).",
+				"pattern": [
+					"radice del futuro + -ía, -ías, -ía, -íamos, -íais, -ían: hablaría, comería, viviría",
+					"tendría, vendría, pondría, saldría, podría, sabría, querría, haría, diría",
+					"¿Podrías...? · Me gustaría... · Deberías... · Yo que tú, iría..."
+				],
+				"body": [
+					"Il condizionale si costruisce come il futuro: l'infinito intero, o la stessa radice irregolare, più le desinenze in -ía dell'imperfecto: hablaría, hablarías, hablaría, hablaríamos, hablaríais, hablarían. L'accento cade sempre sulla í. Le radici irregolari sono esattamente quelle del futuro: tendría, vendría, pondría, saldría, podría, sabría, querría, habría, haría, diría. Nota che la prima e la terza persona coincidono (yo hablaría, ella hablaría), mentre l'italiano distingue parlerei e parlerebbe.",
+					"Il primo uso quotidiano è la cortesia, come in italiano. Una domanda al condizionale suona più gentile di una al presente: ¿Podrías pasarme la sal? (Potresti passarmi il sale?); ¿Me dejarías tu bici el sábado? In un negozio o in un bar querría è molto cortese (Querría un café con leche, por favor), ma in Spagna, dove tu diresti «vorrei», la maggior parte della gente dice semplicemente Quería o Me pones un café. I desideri funzionano allo stesso modo: Me gustaría ir a Granada en primavera; Me encantaría ir con vosotros.",
+					"Il secondo uso è dare consigli. Deberías + infinito (dovresti) e tendrías que + infinito (dovresti, faresti bene a) sono i modi più comuni: Deberías descansar un poco; Tendrías que llamar a tu madre. Yo que tú (se fossi in te, io al posto tuo) + condizionale è un'espressione molto amata in Spagna: Yo que tú, iría al médico. Attento alla persona: yo que tú va con la forma di yo, iría, non irías.",
+					"Dopo «si» (se) il condizionale è sbagliato, come in italiano non diresti «se potrei»: si podría è un errore. Per ora usa il condizionale solo nella frase principale, come nelle richieste e nei consigli; frasi come «se potessi, verrei», con un tempo passato dopo «si», arrivano al livello B1, insieme al condizionale per le supposizioni. Qui chi parla italiano parte avvantaggiato: ¿Podrías...?, me gustaría e deberías corrispondono quasi parola per parola a potresti, mi piacerebbe e dovresti."
+				],
+				"examples": [
+					{
+						"id": "a2-conditional-courtesy-1",
+						"text": "¿Podrías pasarme la sal?",
+						"translation": "Potresti passarmi il sale?",
+						"focus": "Podrías",
+						"distractors": [
+							"Poderías",
+							"Puedrías",
+							"Podiarías"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-courtesy-2",
+						"text": "Me gustaría ir a Granada en primavera.",
+						"reading": "/me ɣustaˈɾia iɾ a ɣɾaˈnaða em pɾimaˈβeɾa/",
+						"translation": "Mi piacerebbe andare a Granada in primavera.",
+						"focus": "gustaría",
+						"distractors": [
+							"gustaré",
+							"gustería",
+							"gustarían"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-courtesy-3",
+						"text": "Deberías descansar un poco.",
+						"translation": "Dovresti riposarti un po'.",
+						"focus": "Deberías",
+						"distractors": [
+							"Debrías",
+							"Deberíes",
+							"Deberíos"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-courtesy-4",
+						"text": "Yo que tú, iría al médico.",
+						"translation": "Se fossi in te, andrei dal medico.",
+						"focus": "iría",
+						"distractors": [
+							"irías",
+							"iré",
+							"fuería"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-courtesy-5",
+						"text": "¿Me dejarías tu bici el sábado?",
+						"translation": "Mi presteresti la bici sabato?",
+						"focus": "dejarías",
+						"distractors": [
+							"dejaríes",
+							"dejerías",
+							"dejeras"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-courtesy-6",
+						"text": "Querría un café con leche, por favor.",
+						"translation": "Vorrei un caffellatte, per favore.",
+						"focus": "Querría",
+						"distractors": [
+							"Quereria",
+							"Quiería",
+							"Querrá"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-courtesy-7",
+						"text": "Me encantaría ir con vosotros.",
+						"translation": "Mi piacerebbe tantissimo venire con voi.",
+						"focus": "encantaría",
+						"distractors": [
+							"encantarían",
+							"encantaré",
+							"encantería"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-conditional-courtesy-8",
+						"text": "Tendrías que llamar a tu madre.",
+						"translation": "Dovresti chiamare tua madre.",
+						"focus": "Tendrías",
+						"distractors": [
+							"Tenerías",
+							"Tendríes",
+							"Tiendrías"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Frasi relative: que, donde, lo que",
+			"lesson": {
+				"id": "a2-relatives-que-donde",
+				"level": "a2",
+				"title": "Le frasi relative: que, donde e lo que",
+				"summary": "«Que» collega una descrizione a una persona o a una cosa: el chico que vive arriba, el libro que me dejaste. «Donde» è per i luoghi: el bar donde nos conocimos. «Lo que» sta per un'idea intera: lo que quiero es descansar. «Que» non si può mai omettere.",
+				"pattern": [
+					"persona o cosa + que: el chico que vive arriba, el libro que me dejaste",
+					"luogo + donde: el bar donde nos conocimos",
+					"lo que = ciò che, quello che: Lo que quiero es descansar. No entiendo lo que dices."
+				],
+				"body": [
+					"Una frase relativa descrive un nome, come un aggettivo fatto di un'intera frase. In spagnolo il collegamento più comune è «que», che funziona come il che italiano: vale per persone e cose, come soggetto o come oggetto. El chico que vive arriba es muy simpático (Il ragazzo che abita al piano di sopra è molto simpatico); ¿Dónde está el libro que me dejaste? (Dov'è il libro che mi hai prestato?). Come in italiano, non si può omettere: mai el libro me dejaste. Il «que» relativo non ha accento; «qué» con l'accento è la parola interrogativa, anche dentro una frase: No sé qué quieres.",
+					"Per un luogo usa «donde», senza accento, come dove: Este es el bar donde nos conocimos (Questo è il bar dove ci siamo conosciuti); Es el pueblo donde nació mi padre. «Dónde» con l'accento è per le domande, anche dentro una frase: ¿Dónde vives? No sé dónde vive.",
+					"«Lo que» (ciò che, quello che) si riferisce a un'idea, non a un nome che hai già nominato: Lo que quiero es descansar (Quello che voglio è riposarmi); No entiendo lo que dices (Non capisco quello che dici); Haz lo que te digo (Fai quello che ti dico). In una frase come Lo que quiero es descansar, «lo que» non si può sostituire con «que» o «qué»: mai Que quiero es descansar. Dopo verbi come entender o saber, «qué» con l'accento introduce una domanda indiretta, come che cosa in italiano: No entiendo qué dices, ed è corretto anche questo.",
+					"Chi parla italiano qui va quasi sempre sul sicuro, perché «que» e «donde» funzionano come che e dove. Gli errori tipici sono due. Il primo è l'accento: l'italiano scrive che e dove sempre allo stesso modo, lo spagnolo distingue que e qué, donde e dónde, e la differenza conta. Il secondo è usare «quien» dopo un nome come soggetto della relativa, perché si riferisce a una persona: la chica quien trabaja conmigo è sbagliato; di' la chica que trabaja conmigo. I relativi dopo una preposizione (la casa en la que vivo, la casa in cui vivo) e le relative con il congiuntivo arrivano al livello B1."
+				],
+				"examples": [
+					{
+						"id": "a2-relatives-que-donde-1",
+						"text": "El chico que vive arriba es muy simpático.",
+						"translation": "Il ragazzo che abita al piano di sopra è molto simpatico.",
+						"focus": "que",
+						"distractors": [
+							"quien",
+							"qué",
+							"cual"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-que-donde-2",
+						"text": "¿Dónde está el libro que me dejaste?",
+						"translation": "Dov'è il libro che mi hai prestato?",
+						"focus": "que",
+						"distractors": [
+							"qué",
+							"quien",
+							"cual"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-que-donde-3",
+						"text": "Este es el bar donde nos conocimos.",
+						"translation": "Questo è il bar dove ci siamo conosciuti.",
+						"focus": "donde",
+						"distractors": [
+							"dónde",
+							"que",
+							"cuando"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-que-donde-4",
+						"text": "Lo que quiero es descansar.",
+						"translation": "Quello che voglio è riposarmi.",
+						"focus": "Lo que",
+						"distractors": [
+							"Que",
+							"El que",
+							"Qué"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-que-donde-5",
+						"text": "No entiendo lo que dices.",
+						"translation": "Non capisco quello che dici.",
+						"focus": "lo que",
+						"distractors": [
+							"quien",
+							"el que",
+							"lo cual"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-que-donde-6",
+						"text": "La chica que trabaja conmigo es de Valencia.",
+						"translation": "La ragazza che lavora con me è di Valencia.",
+						"focus": "que",
+						"distractors": [
+							"quien",
+							"cual",
+							"la que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-que-donde-7",
+						"text": "Es el pueblo donde nació mi padre.",
+						"translation": "È il paese dove è nato mio padre.",
+						"focus": "donde",
+						"distractors": [
+							"dónde",
+							"que",
+							"cuando"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-que-donde-8",
+						"text": "Las fotos que hiciste en Cádiz son preciosas.",
+						"translation": "Le foto che hai fatto a Cadice sono bellissime.",
+						"focus": "que",
+						"distractors": [
+							"qué",
+							"quienes",
+							"cuales"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "Il se impersonale e passivo",
+			"lesson": {
+				"id": "a2-se-impersonal",
+				"level": "a2",
+				"title": "Il se impersonale e passivo: se cena tarde, se alquilan pisos",
+				"summary": "«Se» + verbo alla terza persona parla della gente in generale, come il si impersonale italiano: en España se cena tarde, ¿cómo se dice...? Con un nome il verbo si accorda con esso: se vende piso, se alquilan habitaciones. Dicen que... e tú sono altri modi per parlare della gente.",
+				"pattern": [
+					"se + verbo (singolare) per la gente in generale: se cena tarde, aquí se vive bien",
+					"se + verbo accordato con il nome: se vende piso, se alquilan habitaciones, se habla inglés",
+					"anche: Dicen que va a nevar. / Aquí, si llegas tarde, no te dejan entrar."
+				],
+				"body": [
+					"Per dire che cosa fa la gente in generale, senza nominare nessuno, lo spagnolo usa «se» con il verbo alla terza persona singolare, proprio come il si impersonale italiano: En España se cena muy tarde (In Spagna si cena molto tardi); Aquí se vive muy bien; ¿Cómo se dice «window» en español? (Come si dice...?). Qui «se» non è riflessivo; lascia solo aperto il soggetto. Attento alla forma: in spagnolo è sempre «se», perché in spagnolo «si» è la congiunzione condizionale (si llueve = se piove) e «sí» con l'accento significa sì.",
+					"Quando il verbo ha un nome come oggetto, il nome diventa il soggetto grammaticale e il verbo si accorda con esso, anche qui come in italiano (si vende una casa, si affittano camere): Se vende piso (Vendesi appartamento), ma Se alquilan habitaciones (Si affittano camere); Se habla inglés, ma En Madrid se comen muchos bocadillos de calamares. Lo vedi dappertutto sui cartelli. Guarda il nome: nome singolare, verbo singolare; nome plurale, verbo plurale.",
+					"Nel parlato sono molto comuni altri due modi. La terza persona plurale senza soggetto, per persone che non nomini: Dicen que mañana va a nevar (Dicono che domani nevicherà); Me han robado el móvil. E tú per la gente in generale, come il tu generico italiano: En este bar, si pides una caña, te ponen una tapa.",
+					"Chi parla italiano qui ha poco da imparare, ma due cose sì. La prima è la forma: se vende, se habla, mai si vende o si habla. La seconda è l'accordo, che anche nell'italiano parlato a volte si perde: se vende pisos e se alquila habitaciones sono sbagliati nello spagnolo standard; di' se venden pisos, se alquilan habitaciones. Esiste anche «uno» (uno nunca sabe, come «uno non sa mai»), ma «se» è molto più frequente: se dice, non uno dice. Il se con persone come oggetto (se busca a un camarero) e il passivo con ser arrivano al livello B1."
+				],
+				"examples": [
+					{
+						"id": "a2-se-impersonal-1",
+						"text": "En España se cena muy tarde.",
+						"translation": "In Spagna si cena molto tardi.",
+						"focus": "se cena",
+						"distractors": [
+							"se cenan",
+							"cena se",
+							"es cena"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-2",
+						"text": "¿Cómo se dice «window» en español?",
+						"translation": "Come si dice «window» in spagnolo?",
+						"focus": "se dice",
+						"distractors": [
+							"se dicen",
+							"dice se",
+							"es dice"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-3",
+						"text": "Se alquilan habitaciones.",
+						"translation": "Si affittano camere.",
+						"focus": "alquilan",
+						"distractors": [
+							"alquila",
+							"alquilo",
+							"alquilas"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-4",
+						"text": "Se vende piso con terraza.",
+						"translation": "Vendesi appartamento con terrazza.",
+						"focus": "vende",
+						"distractors": [
+							"venden",
+							"vendo",
+							"vendes"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-5",
+						"text": "En esta tienda se habla inglés.",
+						"translation": "In questo negozio si parla inglese.",
+						"focus": "habla",
+						"distractors": [
+							"hablan",
+							"hablo",
+							"hablas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-6",
+						"text": "Dicen que mañana va a nevar.",
+						"translation": "Dicono che domani nevicherà.",
+						"focus": "Dicen",
+						"distractors": [
+							"Se dicen",
+							"Dicen se",
+							"Decen"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-7",
+						"text": "Aquí se vive muy bien.",
+						"translation": "Qui si vive molto bene.",
+						"focus": "se vive",
+						"distractors": [
+							"se viven",
+							"uno se vive",
+							"vive se"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-8",
+						"text": "En Madrid se comen muchos bocadillos de calamares.",
+						"translation": "A Madrid si mangiano molti panini con i calamari.",
+						"focus": "comen",
+						"distractors": [
+							"come",
+							"comemos",
+							"comes"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "Connettivi per raccontare",
+			"lesson": {
+				"id": "a2-narrative-connectors",
+				"level": "a2",
+				"title": "I connettivi per raccontare: primero, luego, al final",
+				"summary": "Ordina un racconto con primero, luego, después, más tarde, entonces, al final e por fin; collega i fatti con cuando e mientras; usa antes de, después de e «al» + infinito (al llegar), e de repente per una sorpresa.",
+				"pattern": [
+					"primero → luego / después / más tarde → entonces → al final / por fin",
+					"cuando llegué... · mientras yo cocinaba... · de repente...",
+					"antes de / después de + infinito · al + infinito: al llegar (quando sono arrivato)"
+				],
+				"body": [
+					"I connettivi dicono a chi ti ascolta come si susseguono i fatti. Per elencare i passi usa primero (prima, per prima cosa), luego o después (poi, dopo), más tarde (più tardi), entonces (allora, in quel momento, quindi) e al final (alla fine). Por fin significa finalmente, dopo un'attesa o uno sforzo: Esperamos dos horas y por fin llegó el tren. De repente (all'improvviso) introduce una sorpresa, di solito con l'indefinido: De repente, se apagaron todas las luces.",
+					"Cuando e mientras collegano due azioni. Cuando (quando) funziona con tutti e due i tempi del passato: Cuando llegué, todos estaban dormidos. Mientras (mentre) di solito vuole l'imperfecto, per due azioni che si svolgono nello stesso momento, come in italiano: Mientras yo cocinaba, Pablo ponía la mesa.",
+					"Tre espressioni vogliono l'infinito invece di un verbo coniugato quando il soggetto è lo stesso. Antes de + infinito (prima di): Antes de salir, cierra la ventana. Después de + infinito (dopo): Después de cenar, vimos una película. Al + infinito significa nel momento in cui: Al llegar a casa, me di cuenta de que no tenía las llaves (Quando sono arrivato a casa, mi sono accorto che non avevo le chiavi). Si abbinano bene ai tempi di questo livello: el domingo primero fuimos al Rastro, luego comimos en La Latina y al final, como hacía calor, volvimos a casa.",
+					"Due trappole per chi parla italiano. Dove l'italiano dice dopo cena o dopo pranzo, senza preposizione, lo spagnolo vuole sempre de: después de la cena, después de cenar, mai después la cena o después cenar. E prima ha in spagnolo due traduzioni: per elencare (prima ho fatto colazione) si dice primero (Primero desayuné); davanti a un infinito o a un nome (prima di uscire) si dice antes de (Antes de salir). I connettivi per argomentare, come sin embargo e aunque, arrivano al livello B1."
+				],
+				"examples": [
+					{
+						"id": "a2-narrative-connectors-1",
+						"text": "Primero desayuné y luego fui a clase.",
+						"translation": "Prima ho fatto colazione e poi sono andato a lezione.",
+						"focus": "luego",
+						"distractors": [
+							"después que",
+							"antes",
+							"mientras"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-2",
+						"text": "Cuando llegué, todos estaban dormidos.",
+						"translation": "Quando sono arrivato, dormivano tutti.",
+						"focus": "Cuando",
+						"distractors": [
+							"Mientras",
+							"Al",
+							"Después"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-3",
+						"text": "Después de cenar, vimos una película.",
+						"translation": "Dopo cena abbiamo visto un film.",
+						"focus": "Después de",
+						"distractors": [
+							"Después que",
+							"Después",
+							"Después de que"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-4",
+						"text": "Al llegar a casa, me di cuenta de que no tenía las llaves.",
+						"translation": "Quando sono arrivato a casa, mi sono accorto che non avevo le chiavi.",
+						"focus": "Al llegar",
+						"distractors": [
+							"A llegar",
+							"El llegar",
+							"Al llegando"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-5",
+						"text": "Mientras yo cocinaba, Pablo ponía la mesa.",
+						"translation": "Mentre io cucinavo, Pablo apparecchiava la tavola.",
+						"focus": "Mientras",
+						"distractors": [
+							"Durante",
+							"Al",
+							"Después de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-6",
+						"text": "De repente, se apagaron todas las luces.",
+						"translation": "All'improvviso si sono spente tutte le luci.",
+						"focus": "De repente",
+						"distractors": [
+							"De repentes",
+							"En repente",
+							"Por repente"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-7",
+						"text": "Esperamos dos horas y por fin llegó el tren.",
+						"translation": "Abbiamo aspettato due ore e finalmente è arrivato il treno.",
+						"focus": "por fin",
+						"distractors": [
+							"por final",
+							"para fin",
+							"a fin"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-narrative-connectors-8",
+						"text": "Antes de salir, cierra la ventana.",
+						"translation": "Prima di uscire, chiudi la finestra.",
+						"focus": "Antes de",
+						"distractors": [
+							"Antes",
+							"Antes de que",
+							"Delante de"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

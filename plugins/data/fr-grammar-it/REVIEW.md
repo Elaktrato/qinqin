@@ -1,0 +1,35 @@
+# fr-grammar-it: review of the French grammar lessons explained in Italian
+
+The lessons are the reviewed lessons of `fr-grammar` (see its `REVIEW.md`, including the second teacher review of
+2026-12-29), written again in Italian for Italian speakers, with the same ids and the same French examples.
+**Reviewed by agents acting as Italian-speaking teachers of French, not yet by a person** (the manifest notice says so).
+
+## How it was made
+
+1. **Writing.** Seven agents (Claude) acting as Italian-speaking teachers of French wrote one fragment each from the
+   English-explained source, with a guide: keep every id, row, French text, gap, wrong answer and reading; explain for
+   Italian speakers, comparing with Italian where it helps instead of translating the English word for word, and leave
+   German and English comparisons out; make every translation leave only the right answer for its gap; run the build check.
+2. **Review.** Fresh agents acting as Italian-speaking teachers of French read every fragment against its English source in
+   rounds, each with the earlier rounds' logs: is the French grammar right, is every claim about Italian true, is the
+   Italian correct and natural, does a translation change the meaning or make a wrong answer right.
+3. **Sweep for bare French words.** French and Italian share many short words (articles, prepositions, conjunctions),
+   so a French word left without «» inside a Italian sentence reads as a Italian word. Once every part had a round with no
+   error, a sweep looked for such words and quoted them (the large count after the first 0), and the rounds after it
+   checked again; most fixes of the later rounds are of this kind.
+
+299 fixes in all. 0 of the 7 parts ended with a round that found no error. The other parts' last round still
+found a few such quoting slips, fixed in that round, and no round was run after it, so a few may remain.
+
+| Part | Rounds | Errors fixed per round |
+|---|---|---|
+| sounds | 6 | 3 → 1 → 2 → 0 → 24 → 7 |
+| a1-part-a | 5 | 2 → 2 → 0 → 36 → 27 |
+| a1-part-b | 5 | 1 → 1 → 0 → 34 → 14 |
+| a2-part-a | 7 | 2 → 2 → 2 → 1 → 0 → 26 → 2 |
+| a2-part-b | 4 | 4 → 0 → 23 → 7 |
+| b1-part-a | 4 | 1 → 0 → 14 → 8 |
+| b1-part-b | 5 | 4 → 1 → 0 → 38 → 10 |
+
+The review logs are kept with the project's working files (`grammar-more-languages/review/` in the project files),
+not in the repository.

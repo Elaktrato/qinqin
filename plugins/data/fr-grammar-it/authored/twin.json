@@ -1,0 +1,11 @@
+{
+	"of": "fr",
+	"heading": "# French grammar explained in Italian — coverage",
+	"source": "French grammar explained in Italian, for Italian speakers: the lessons of fr-grammar under the same ids, with the same examples. The French taught is the French of France (standard pronunciation, the spelling most French texts use, with the\n1990 corrections accepted but not required); regional forms (such as the Belgian and Swiss septante) are named as\nregional, never taught as the norm. The CEFR describes what a learner can do, not which grammar to teach, and no DELF, DALF or\nFrance Education International text is reproduced: the selection and order of grammar points per level are\nqinqin’s own, and the levels are estimates. Explanations, examples, IPA, translations and exercises were\nwritten by an AI model (Claude, Anthropic) and reviewed by agents acting as native-speaker teachers, not yet by a\nperson (REVIEW.md).",
+	"levels": {
+		"sounds": "Suoni e ortografia",
+		"a1": "Livello A1 · Prime frasi",
+		"a2": "Livello A2 · Il francese di tutti i giorni",
+		"b1": "Livello B1 · Parlare in modo scorrevole"
+	}
+}
