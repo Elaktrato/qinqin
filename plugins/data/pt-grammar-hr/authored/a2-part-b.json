@@ -1,0 +1,2139 @@
+{
+	"level": {
+		"id": "a2"
+	},
+	"rows": [
+		{
+			"row": 17,
+			"label": "Morati: ter de, precisar de, dever",
+			"lesson": {
+				"id": "a2-obligation",
+				"level": "a2",
+				"title": "Morati: ter de, precisar de, dever",
+				"summary": "Kad kažeš što moraš učiniti, upotrijebi ter de + infinitiv. Precisar de (s de ispred imenice ili infinitiva) kaže što ti treba, dever što bi trebao učiniti ili što je vjerojatno istina, a é preciso da je nešto potrebno.",
+				"pattern": [
+					"tenho de, tens de, tem de, temos de, têm de + infinitiv",
+					"precisar de + imenica ili infinitiv: preciso de ajuda, preciso de sair",
+					"dever + infinitiv (trebao bi, vjerojatno); é preciso + infinitiv"
+				],
+				"body": [
+					"Ter de + infinitiv svakodnevni je način da kažeš da nešto moraš: tenho de sair (moram ići), tens de ver isto (moraš ovo vidjeti), temos de pagar (moramo platiti), eles têm de esperar (oni moraju čekati). Têm (oni imaju; i vocês têm, vi imate) piše se s cirkumfleksom i izgovara se drukčije od tem (on, ona ili você ima): têm je /ˈtɐ̃j̃ɐ̃j̃/, s nazalnim glasom dvaput, a tem je /ˈtɐ̃j̃/. U Portugalu je ter de standardni oblik, osobito u pisanju. U govoru ćeš čuti i ter que, i to je u redu, ali piši ter de. É preciso + infinitiv kaže da je nešto općenito potrebno, a ne kaže tko to mora učiniti: é preciso comprar pão (doslovno „potrebno je kupiti kruh“, kao hrvatski „treba kupiti kruh“). Pazi: é preciso nema de: é preciso comprar pão, nikad é preciso de comprar pão. De ide samo uz glagol precisar.",
+					"Precisar de znači „trebati“, i uz njega ide de i ispred imenice i ispred infinitiva: preciso de ajuda (treba mi pomoć), preciso de falar contigo (moram razgovarati s tobom). De otpada samo ispred que + cijele rečenice (preciso que me ajudes); to ćeš upoznati poslije. De se spaja s određenim članom: preciso do carro, precisas da chave. Ispred um i uma obično se piše odvojeno: o Rui precisa de um carro novo (u govoru ćeš čuti dum, duma). U hrvatskom kažeš „treba mi pomoć“ bez ikakvog prijedloga, pa je lako izostaviti de, ali u Portugalu je preciso ajuda pogrešno. Ispred infinitiva čut ćeš i pročitati i preciso falar bez de, ponajprije u brazilskom portugalskom, ali u Portugalu govori i piši preciso de falar.",
+					"Dever + infinitiv blaže je od ter de. Njime daješ savjet, kao hrvatsko „trebao bi“: deves descansar (trebao bi se odmoriti). U Portugalu ćeš vrlo često čuti i devias (prošli oblik glagola dever, ovdje kao „trebao bi“ u prijateljskom savjetu): devias descansar (trebao bi se odmoriti). U obavijestima i pravilima dever izriče i strogu obvezu: os passageiros devem validar o bilhete (putnici moraju poništiti kartu). Dever kaže i što je vjerojatno istina, kao hrvatsko „sigurno je“ ili „mora da je“: a Ana deve estar em casa (Ana je sigurno kod kuće). Dever je pravilan glagol na -er: devo, deves, deve, devemos, devem. Slušaj samoglasnik: devo ima zatvoreno e, /ˈdevu/, a deves, deve i devem imaju otvoreno e: /ˈdɛvɨʃ/, /ˈdɛvɨ/, /ˈdɛvɐ̃j̃/.",
+					"Pazi na niječne oblike: „ne smiješ“ i „ne moraš“ znače nešto sasvim različito, pa ih ne smiješ zamijeniti ni u portugalskom. Não é preciso, não precisas de i não tens de znače „nema potrebe“, „ne moraš“: não é preciso trazer nada (ne treba ništa donositi; možeš nešto donijeti ako želiš). Za „ne smiješ“ (nije dopušteno) reci não podes: não podes fumar aqui (ovdje ne smiješ pušiti). Za „ne bi trebao“ (loša je ideja) reci não deves: tu não deves beber café à noite (ne bi trebao piti kavu navečer). U obavijestima i pravilima não deve i não devem mogu značiti i „ne smije“, „ne smiju“, kao što devem znači „moraju“: os passageiros não devem atravessar a linha (putnici ne smiju prelaziti preko pruge). Nikad ne upotrebljavaj não tens de za „ne smiješ“ ili „ne bi trebao“: to znači samo „ne moraš“."
+				],
+				"examples": [
+					{
+						"id": "a2-obligation-1",
+						"text": "Hoje tenho de trabalhar até tarde.",
+						"translation": "Danas moram raditi dokasna.",
+						"focus": "tenho de",
+						"distractors": [
+							"tenho a",
+							"tenho em",
+							"tenho"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-obligation-2",
+						"text": "Vocês têm de pagar na receção.",
+						"reading": "/vɔˈseʃ ˈtɐ̃j̃ɐ̃j̃ dɨ pɐˈɡaɾ nɐ ʁɨsɛˈsɐ̃w̃/",
+						"translation": "Morate platiti na recepciji.",
+						"focus": "têm de",
+						"distractors": [
+							"tem de",
+							"têm a",
+							"têm"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-obligation-3",
+						"text": "Preciso de falar contigo.",
+						"translation": "Moram razgovarati s tobom.",
+						"focus": "Preciso de",
+						"distractors": [
+							"Preciso que",
+							"Preciso a",
+							"Preciso em"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-obligation-4",
+						"text": "O Rui precisa de um carro novo.",
+						"translation": "Ruiju treba novi auto.",
+						"focus": "precisa de",
+						"distractors": [
+							"precisa",
+							"precisa a",
+							"tem de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-obligation-5",
+						"text": "A Ana não atende, deve estar no comboio.",
+						"translation": "Ana se ne javlja, sigurno je u vlaku.",
+						"focus": "deve",
+						"distractors": [
+							"deves",
+							"dever",
+							"devem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-obligation-6",
+						"text": "Não é preciso trazer nada.",
+						"translation": "Ne treba ništa donositi.",
+						"focus": "é preciso",
+						"distractors": [
+							"é precisa",
+							"é precisar",
+							"é preciso de"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-obligation-7",
+						"text": "Tu não deves beber café à noite.",
+						"translation": "Ne bi trebao piti kavu navečer.",
+						"focus": "deves",
+						"distractors": [
+							"deve",
+							"tens",
+							"devem"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ter",
+					"precisar",
+					"dever"
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Uspoređivanje: mais ... do que, tão ... como",
+			"lesson": {
+				"id": "a2-comparatives",
+				"level": "a2",
+				"title": "Uspoređivanje: mais ... do que, tão ... como",
+				"summary": "Kad uspoređuješ dvije stvari, upotrijebi mais ili menos + pridjev + do que (više ... nego, manje ... nego) i tão + pridjev + como (jednako ... kao). Bom, mau i grande imaju posebne oblike: melhor, pior, maior.",
+				"pattern": [
+					"mais / menos + pridjev + do que: mais rápido do que o autocarro",
+					"tão + pridjev + como; tanto / tanta / tantos / tantas + imenica + como",
+					"melhor (bolji), pior (gori), maior (veći), mais pequeno (manji)"
+				],
+				"body": [
+					"Kad kažeš da je nešto više ili manje od nečeg drugog, stavi mais (više) ili menos (manje) ispred pridjeva i do que (nego, od) iza njega: o comboio é mais rápido do que o autocarro (vlak je brži od autobusa), este hotel é menos caro do que aquele (ovaj hotel je jeftiniji od onoga, doslovno „manje skup“). Ispravno je i samo que: mais rápido que o autocarro. Portugalski nema nastavak za komparativ kao hrvatski -iji (brži, skuplji), pa sav posao obavlja riječ mais. Pridjev se kao i uvijek slaže s onim što opisuješ: a casa é mais cara, os sapatos são mais caros. Iza do que upotrebljavaj eu i tu, ne mim i ti: ele trabalha menos do que eu (on radi manje od mene; pazi, hrvatski ovdje ima genitiv, a portugalski osnovni oblik). Uz broj umjesto toga dolazi de: custa mais de cem euros (stoji više od sto eura), menos de dez pessoas (manje od deset ljudi).",
+					"Kad kažeš da su dvije stvari jednake, upotrijebi tão + pridjev + como (jednako ... kao, kao i): a Inês é tão alta como o irmão (Inês je visoka kao i njezin brat). I iza como dolaze eu i tu, kao iza do que: ela é tão alta como tu, nikad como ti. Čut ćeš ili pročitati i tão ... quanto: to je uobičajeni oblik u brazilskom portugalskom, a u Portugalu zvuči službenije ili pisano, pa upotrebljavaj tão ... como. Uz imenicu dolazi tanto, koji se slaže s imenicom: tanto trabalho, tanta gente, tantos livros, tantas pessoas. Pazi: gente (ljudi) u portugalskom je imenica ženskog roda u jednini, pa kažeš tanta gente, muita gente, nikad tantas gente. Iza glagola dolazi samo tanto como: durmo tanto como tu (spavam koliko i ti).",
+					"Nekoliko pridjeva ima posebne oblike, slično kao hrvatski dobar – bolji: bom postaje melhor (bolji), mau postaje pior (gori), a grande postaje maior (veći). Mais bom i mais grande su pogrešni, pa kažeš este bolo é melhor do que o outro, nikad mais bom. Ti su oblici jednaki za muški i ženski rod, ali u množini dobivaju -es: estes bolos são melhores, as casas são maiores. Pequeno je drukčiji: u Portugalu je mais pequeno (manji) normalan svakodnevni oblik, kao u a minha casa é mais pequena do que a tua, a menor zvuči službeno ili pisano. U Brazilu je menor uobičajena riječ, pa ćeš je često vidjeti u brazilskim tekstovima. Melhor, pior, maior i menor već znače „više“, pa ispred njih nikad ne stavljaj mais: mais melhor, mais maior i mais menor su pogrešni. Za „mnogo bolji“ reci muito melhor. I prilozi bem i mal postaju melhor i pior: hoje sinto-me melhor (danas se osjećam bolje)."
+				],
+				"examples": [
+					{
+						"id": "a2-comparatives-1",
+						"text": "O comboio é mais rápido do que o autocarro.",
+						"translation": "Vlak je brži od autobusa.",
+						"focus": "do que",
+						"distractors": [
+							"como",
+							"de",
+							"que do"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-2",
+						"text": "A Inês é tão alta como o irmão.",
+						"translation": "Inês je visoka kao i njezin brat.",
+						"focus": "tão",
+						"distractors": [
+							"tanto",
+							"tanta",
+							"mais"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-3",
+						"text": "Hoje há tanta gente como ontem.",
+						"translation": "Danas ima jednako mnogo ljudi kao i jučer.",
+						"focus": "tanta",
+						"distractors": [
+							"tão",
+							"tanto",
+							"tantas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-4",
+						"text": "O Tiago trabalha menos do que eu.",
+						"translation": "Tiago radi manje od mene.",
+						"focus": "eu",
+						"distractors": [
+							"mim",
+							"me",
+							"a mim"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-5",
+						"text": "Lisboa é maior do que Coimbra.",
+						"translation": "Lisabon je veći od Coimbre.",
+						"focus": "maior",
+						"distractors": [
+							"mais grande",
+							"mais maior",
+							"grande"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-6",
+						"text": "Este bolo é melhor do que o outro.",
+						"translation": "Ovaj kolač je bolji od onog drugog.",
+						"focus": "melhor",
+						"distractors": [
+							"mais bom",
+							"mais melhor",
+							"bom"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-comparatives-7",
+						"text": "A minha casa é mais pequena do que a tua.",
+						"translation": "Moja kuća je manja od tvoje.",
+						"focus": "mais pequena",
+						"distractors": [
+							"mais pequeno",
+							"mais pequenas",
+							"mais menor"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"mais",
+					"menos",
+					"tão",
+					"tanto",
+					"melhor",
+					"pior",
+					"maior"
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Superlativ i -íssimo",
+			"lesson": {
+				"id": "a2-superlatives",
+				"level": "a2",
+				"title": "Superlativ i -íssimo: o mais bonito, lindíssimo",
+				"summary": "Kad kažeš da je nešto naj- u nekoj skupini, upotrijebi o, a, os ili as (+ imenica) + mais (ili menos) + pridjev + de: a cidade mais bonita de Portugal. Za „vrlo“ upotrijebi muito + pridjev ili jači nastavak -íssimo: caríssimo, lindíssimo.",
+				"pattern": [
+					"o / a / os / as + imenica + mais + pridjev + de: a vila mais bonita de Portugal",
+					"o melhor, o pior, o maior: o melhor café da rua",
+					"muito caro, caríssimo; muito bom, ótimo; muito mau, péssimo"
+				],
+				"body": [
+					"Kad kažeš da je nešto naj- (ili najmanje) u nekoj skupini, upotrijebi određeni član i imenicu, zatim mais ili menos i pridjev: a cidade mais bonita (najljepši grad), o hotel menos caro (najjeftiniji hotel, doslovno „najmanje skup“). Portugalski nema predmetak kao hrvatski naj-; superlativ od komparativa razlikuje samo član. Pazi na članove: Hrvati ih nemaju, a ovdje bez člana nema superlativa. Skupina dolazi iza de, koji se spaja s članom: o mais alto da turma (najviši u razredu), o rio mais longo de Portugal. Imenicu možeš izostaviti: o Rui é o mais alto. Posebni oblici iz prošle lekcije vraćaju se s članom: o melhor (najbolji), o pior (najgori), o maior (najveći), i obično dolaze ispred imenice: o melhor café da rua.",
+					"Za „vrlo“ možeš upotrijebiti muito + pridjev: muito caro, muito bonita. Za jači učinak odbaci zadnji samoglasnik pridjeva i dodaj -íssimo: caro postaje caríssimo, lindo postaje lindíssimo, pa i muito postaje muitíssimo. Pridjevi na -r ili -al obično samo dodaju -íssimo: normal postaje normalíssimo, popular postaje popularíssimo. Naglasak se uvijek pomiče na novi nastavak, pa pridjev s naglasnim znakom gubi taj znak: rápido postaje rapidíssimo, simpático postaje simpaticíssimo. Nastavak se slaže kao kod svakog pridjeva: caríssima, lindíssimos. Oblik na -íssimo već znači „vrlo“, pa ispred njega nikad ne stavljaj muito ili mais: muito lindíssimo i mais caríssimo su pogrešni. Neki se završeci mijenjaju pravilno: -vel postaje -bilíssimo (agradável, agradabilíssimo; confortável, confortabilíssimo), a -z postaje -císsimo (feliz, felicíssimo). Pridjevi na -co mijenjaju c u qu da se zadrži glas k: rico, riquíssimo; pouco, pouquíssimo; fresco, fresquíssimo. No pridjevi na -ico s naglasnim znakom, naglašeni na trećem slogu od kraja kao simpático i prático, zadržavaju c, koji se tada izgovara kao s: simpaticíssimo, praticíssimo. Neke oblike za sada trebaš samo prepoznati: fácil daje facílimo, difícil daje dificílimo. U svakodnevnom govoru čut ćeš i facilíssimo i dificilíssimo. Ótimo (izvrstan, odličan) i péssimo (užasan) već su superlativi, pa ni ispred njih nikad ne stavljaj muito: o jantar estava ótimo, ne muito ótimo. Od pravopisnog sporazuma iz 1990. Portugal piše ótimo, bez slova p iz starijeg pravopisa óptimo.",
+					"Budući da se većina superlativa gradi s mais, učenici često pokušaju reći o mais bom. Oblik o melhor (najbolji) potpuno ga zamjenjuje: é o melhor restaurante da cidade (to je najbolji restoran u gradu), nikad o mais bom. Isto tako kažeš o maior, ne o mais grande, i o pior, ne o mais mau. Ali o mais pequeno (najmanji) u Portugalu je normalan oblik. Pazi i na mali prijedlog iza superlativa: hrvatski kaže „u razredu“ ili „u gradu“, ali portugalski obično upotrebljava de: da turma, da cidade, de Portugal."
+				],
+				"examples": [
+					{
+						"id": "a2-superlatives-1",
+						"text": "Sintra é a vila mais bonita de Portugal.",
+						"translation": "Sintra je najljepše mjesto u Portugalu.",
+						"focus": "mais bonita",
+						"distractors": [
+							"mais bonito",
+							"muito bonita",
+							"bonitíssima"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-2",
+						"text": "O Rui é o mais alto da turma.",
+						"translation": "Rui je najviši u razredu.",
+						"focus": "da turma",
+						"distractors": [
+							"do turma",
+							"das turma",
+							"de a turma"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-3",
+						"text": "Este casaco é caríssimo!",
+						"translation": "Ovaj kaput je strašno skup!",
+						"focus": "caríssimo",
+						"distractors": [
+							"caríssima",
+							"caríssimos",
+							"mais caríssimo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-4",
+						"text": "As praias do Algarve são lindíssimas.",
+						"translation": "Plaže u Algarveu su prekrasne.",
+						"focus": "lindíssimas",
+						"distractors": [
+							"lindíssimos",
+							"lindíssima",
+							"muito lindíssimas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-5",
+						"text": "O jantar estava ótimo.",
+						"translation": "Večera je bila odlična.",
+						"focus": "ótimo",
+						"distractors": [
+							"ótima",
+							"ótimos",
+							"muito ótimo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-superlatives-6",
+						"text": "É o melhor restaurante da cidade.",
+						"translation": "To je najbolji restoran u gradu.",
+						"focus": "melhor",
+						"distractors": [
+							"mais bom",
+							"mais melhor",
+							"muito bom"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Por ili para?",
+			"lesson": {
+				"id": "a2-por-para",
+				"level": "a2",
+				"title": "Por ili para? Cilj, put, uzrok i zamjena",
+				"summary": "Para pokazuje prema cilju: kamo ideš, zašto, za koga je nešto, do kada. Por pokazuje put ili uzrok (kroz neko mjesto, zbog, u zamjenu za, po, oko nekog vremena) i spaja se s članom: pelo, pela, pelos, pelas.",
+				"pattern": [
+					"para + odredište, svrha, osoba, rok: vou para casa, para aprender, para ti, para amanhã",
+					"por + put, uzrok, cijena, po, vrijeme: pelo parque, por causa de, por dez euros, por semana, pelas cinco",
+					"por + o, a, os, as: pelo, pela, pelos, pelas"
+				],
+				"body": [
+					"Para pokazuje naprijed, prema cilju. Upotrebljavaj ga za odredište: vou para casa (idem kući), o comboio para Faro (vlak za Faro). Uz ir prijedlog a obično znači kratak posjet s kojega se vraćaš: vou ao ginásio, vou a Faro amanhã. Para stavlja naglasak na odredište i često nagovješćuje dulji boravak: vou para Lisboa (da ondje provedem neko vrijeme ili da ondje živim). „Idem kući“ obično je vou para casa, a vou a casa znači „skoknuti kući na trenutak“. U svakodnevnom govoru para je vrlo čest i za obične svakodnevne odlaske: vou para o trabalho, vou para a escola. Upotrebljavaj para za svrhu, često s infinitivom: estudo português para trabalhar em Lisboa (učim portugalski da bih radio u Lisabonu), preciso de óculos para ler (trebam naočale za čitanje). Upotrebljavaj ga za osobu kojoj je nešto namijenjeno: este presente é para ti (ovaj poklon je za tebe). Upotrebljavaj ga za rok: o relatório é para sexta-feira (izvještaj mora biti gotov do petka). I upotrebljavaj para mim, para ti za mišljenje: para mim, o Porto é mais bonito do que Lisboa (po mom mišljenju, Porto je ljepši od Lisabona). Iza para i por dolaze mim i ti, ne eu i tu: para mim, para ti, por ti. (Iza do que i como je obrnuto: mais alto do que eu, tão alto como tu.) Jedna iznimka: kad je zamjenica vršitelj sljedećeg glagola, upotrijebi eu: este livro é para eu ler (ova knjiga je za mene da je čitam), explica outra vez para eu perceber (objasni još jednom da shvatim), nikad para mim ler. S tu glagol tada dobiva nastavak, para tu leres, što ćeš upoznati poslije.",
+					"Por govori o putu, razlogu ili zamjeni. Upotrebljavaj ga za kretanje kroz neko mjesto ili duž njega: o gato entrou pela janela (mačka je ušla kroz prozor), passeamos pelo parque (šećemo po parku). Upotrebljavaj ga za uzrok: por causa da chuva (zbog kiše), por isso (zato). Upotrebljavaj ga za zamjenu ili cijenu: comprei o bilhete por dez euros (kupio sam kartu za deset eura). Upotrebljavaj ga za „po“, „na“: duas vezes por semana (dvaput tjedno), cem quilómetros por hora (sto kilometara na sat). Ne miješaj to s para a semana i para o ano, koji u Portugalu znače „idući tjedan“ i „iduće godine“: vou ao Porto para a semana (idući tjedan idem u Porto). Uz vrijeme znači „oko“: chegamos pelas cinco (stići ćemo oko pet). U svakodnevnom govoru još češće ćeš čuti por volta das cinco. Može značiti i „u ime“: falo por todos (govorim u ime svih). Por se uvijek spaja s određenim članom: pelo, pela, pelos, pelas.",
+					"Hrvatski „za“ može odgovarati i jednom i drugom, pa svaki put razmisli što „za“ znači. „Hvala na“ ili „hvala za“ uvijek je obrigado (kad kaže muškarac) ili obrigada (kad kaže žena) + por, jer zahvaljuješ u zamjenu za nešto: obrigada pela ajuda, nikad para a ajuda. Usporedi comprei um livro para ti (kupio sam knjigu za tebe, dobit ćeš je) s paguei dez euros pelo livro (platio sam deset eura za knjigu, u zamjenu za nju). Ako možeš reći „da bi“, „namijenjeno“, „prema“ ili „do (roka)“, izaberi para. Ako možeš reći „kroz“, „zbog“, „u zamjenu za“, „po“, „oko (vremena)“ ili „u ime“, izaberi por. Trajanje obično nije ni por ni para, baš kao što hrvatski kaže „bio sam ondje dva tjedna“ bez prijedloga. Reci estive lá duas semanas ili estive lá durante duas semanas (bio sam ondje dva tjedna). Ako još traje, upotrijebi há: estou cá há duas semanas (ovdje sam već dva tjedna). Za planirani boravak u Portugalu je normalan i por: vou a Londres por uma semana (idem u London na tjedan dana). Za završeni boravak estive lá por duas semanas tipičnije je za brazilski portugalski; u Portugalu reci estive lá duas semanas. Drži ova tri izraza odvojeno: duas vezes por semana (dvaput tjedno), vou ao Porto para a semana (idući tjedan idem u Porto), vou a Londres por uma semana (idem u London na tjedan dana)."
+				],
+				"examples": [
+					{
+						"id": "a2-por-para-1",
+						"text": "Vou para casa às seis.",
+						"translation": "U šest idem kući.",
+						"focus": "para",
+						"distractors": [
+							"por",
+							"pelo",
+							"em"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-2",
+						"text": "Preciso de óculos para ler.",
+						"translation": "Trebam naočale za čitanje.",
+						"focus": "para",
+						"distractors": [
+							"por",
+							"pelo",
+							"a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-3",
+						"text": "Este presente é para ti.",
+						"translation": "Ovaj poklon je za tebe.",
+						"focus": "para ti",
+						"distractors": [
+							"para tu",
+							"para te",
+							"por tu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-4",
+						"text": "O relatório é para sexta-feira.",
+						"translation": "Izvještaj mora biti gotov do petka.",
+						"focus": "para",
+						"distractors": [
+							"por",
+							"pela",
+							"em"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-5",
+						"text": "O gato entrou pela janela.",
+						"translation": "Mačka je ušla kroz prozor.",
+						"focus": "pela",
+						"distractors": [
+							"pelo",
+							"para a",
+							"por a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-6",
+						"text": "Ficámos em casa por causa da chuva.",
+						"translation": "Ostali smo kod kuće zbog kiše.",
+						"focus": "por",
+						"distractors": [
+							"para",
+							"pela",
+							"pelo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-7",
+						"text": "Vou ao ginásio duas vezes por semana.",
+						"translation": "U teretanu idem dvaput tjedno.",
+						"focus": "por",
+						"distractors": [
+							"para",
+							"pela",
+							"em"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-por-para-8",
+						"text": "Obrigada pela ajuda.",
+						"translation": "Hvala na pomoći.",
+						"focus": "pela",
+						"distractors": [
+							"para a",
+							"pelo",
+							"por a"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"por",
+					"para"
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Há, desde, durante, daqui a",
+			"lesson": {
+				"id": "a2-time-expressions",
+				"level": "a2",
+				"title": "Há, desde, durante, daqui a: prije, od, tijekom i za",
+				"summary": "Há uz trajanje znači „prije“ s prošlim vremenom, a „već“ (koliko dugo) s prezentom. Desde znači „od“ (od nekog trenutka), durante „tijekom“ zatvorenog razdoblja, daqui a „za“ (od sada) i dentro de „u roku od“.",
+				"pattern": [
+					"pretérito perfeito + há + vrijeme = prije: Cheguei há dois dias.",
+					"prezent + há + vrijeme = već (koliko dugo): Moro aqui há dois anos. = Há dois anos que moro aqui.",
+					"desde + početna točka; durante + razdoblje; daqui a + vrijeme (od sada); dentro de + vrijeme (u roku od)"
+				],
+				"body": [
+					"Há je riječ koju poznaješ iz há um café aqui perto (ovdje blizu ima kafić), ali ispred trajanja gleda unatrag. S pretérito perfeito (jednostavnim prošlim vremenom) znači „prije“: Cheguei há dois dias (stigao sam prije dva dana). Red riječi je kao u hrvatskom: há dolazi ispred vremena, kao „prije“. S prezentom isti izraz znači da je nešto počelo u prošlosti i još traje: Moro em Lisboa há três anos (živim u Lisabonu već tri godine). To ti je blisko jer i hrvatski ovdje upotrebljava prezent. Možeš početi i s há i dodati que: Há três anos que moro em Lisboa. Obje rečenice znače isto. Tako kažeš i „nisam … već dugo“: Não vejo a Rita há muito tempo (već dugo nisam vidio Ritu). Za pitanje reci Há quanto tempo moras em Lisboa? (Koliko dugo već živiš u Lisabonu?)",
+					"Desde znači „od“ i treba početnu točku, a ne trajanje: desde janeiro, desde segunda-feira, desde as oito, desde 2020. Kad stanje još traje, i ovdje upotrijebi prezent: Trabalho nesta loja desde março (radim u ovoj trgovini od ožujka). Durante znači „tijekom“, ili trajanje promatrano kao cjelina: durante o jantar, durante a viagem, durante uma semana. S prošlim vremenom često označuje razdoblje koje je završilo: Morei em Faro durante dois anos (a sada živim negdje drugdje). Daqui a gleda naprijed od sada: daqui a uma hora (za sat vremena), daqui a dois dias. Dentro de znači „u roku od“, najkasnije za: dentro de trinta dias. U govoru se često upotrebljava i kao daqui a: Volto dentro de uma hora (vraćam se za sat vremena).",
+					"Najviše se griješi kod trajanja i budućnosti. Moro no Porto há cinco anos znači da ondje još živiš, pa upotrijebi há s prezentom: ne durante (zatvoreno razdoblje) i ne samo desde, koji treba datum ili trenutak: desde cinco anos je pogrešno, kao što ni hrvatski ne kaže „od pet godina“, nego „već pet godina“. (Možeš čuti i desde há cinco anos, doslovno „od prije pet godina“, što znači isto; na ovoj razini upotrebljavaj samo há.) Ne upotrebljavaj ni pretérito perfeito: Morei no Porto há cinco anos znači „živio sam u Portu prije pet godina“. Ni tenho morado no Porto ne izriče trajanje: znači „u posljednje vrijeme živim u Portu“; za „već pet godina“ upotrijebi prezent s há. Za budućnost reci O comboio parte daqui a dez minutos: „za deset minuta“ od sada je daqui a, ne há, koji gleda unatrag. Há /a/ i prijedlog a /ɐ/ različiti su samoglasnici, ali iza daqui se u brzom govoru stapaju i teško ih je razlikovati, pa pazi na pisanje: daqui a dez minutos, nikad daqui há. A em dez minutos uglavnom kaže koliko nešto traje: Faço o jantar em vinte minutos (večeru napravim za dvadeset minuta). Čut ćeš i Chego aí em dez minutos (stižem za deset minuta), ali za „za … od sada“ daqui a je uvijek ispravno."
+				],
+				"examples": [
+					{
+						"id": "a2-time-expressions-1",
+						"text": "Cheguei a Lisboa há dois dias.",
+						"translation": "U Lisabon sam stigao prije dva dana.",
+						"focus": "há",
+						"distractors": [
+							"desde",
+							"durante",
+							"daqui a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-2",
+						"text": "Há dois anos que a Ana estuda português.",
+						"translation": "Ana uči portugalski već dvije godine.",
+						"focus": "Há",
+						"distractors": [
+							"Desde",
+							"Durante",
+							"Daqui a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-3",
+						"text": "Trabalho nesta loja desde o ano passado.",
+						"translation": "U ovoj trgovini radim od prošle godine.",
+						"focus": "desde",
+						"distractors": [
+							"há",
+							"durante",
+							"daqui a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-4",
+						"text": "A Rita dormiu durante a viagem.",
+						"translation": "Rita je spavala tijekom putovanja.",
+						"focus": "durante",
+						"distractors": [
+							"há",
+							"daqui a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-5",
+						"text": "O comboio parte daqui a dez minutos.",
+						"translation": "Vlak polazi za deset minuta.",
+						"focus": "daqui a",
+						"distractors": [
+							"há",
+							"desde",
+							"durante"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-6",
+						"text": "O senhor tem de pagar a fatura dentro de trinta dias.",
+						"translation": "Gospodine, morate platiti račun u roku od trideset dana.",
+						"focus": "dentro de",
+						"distractors": [
+							"desde",
+							"há"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-time-expressions-7",
+						"text": "Moro no Porto há cinco anos.",
+						"translation": "U Portu živim već pet godina.",
+						"focus": "há",
+						"distractors": [
+							"desde",
+							"durante"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"haver",
+					"desde",
+					"durante",
+					"daqui a",
+					"dentro de"
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Acabar de, começar a, voltar a, deixar de",
+			"lesson": {
+				"id": "a2-periphrases",
+				"level": "a2",
+				"title": "Acabar de, começar a, voltar a, deixar de: glagol + infinitiv",
+				"summary": "Neki se glagoli spajaju s infinitivom da kažu gdje je radnja u vremenu: acabar de (upravo), começar a (početi), continuar a (nastaviti, još uvijek), voltar a (opet), deixar de (prestati), costumar (obično) i estar para (samo što nije, upravo htjeti).",
+				"pattern": [
+					"acabar de + infinitiv = upravo: Acabei de chegar.",
+					"começar a, continuar a, voltar a (opet), deixar de (prestati) + infinitiv",
+					"costumar + infinitiv (obično); estar para + infinitiv (upravo htjeti, samo što nije)"
+				],
+				"body": [
+					"Portugalski često dodaje drugi glagol u infinitivu da kaže gdje je radnja u vremenu: upravo završena, na početku, u tijeku, ponovljena ili prekinuta. Prvi se glagol mijenja po licu i vremenu, a drugi ostaje u infinitivu. Mala riječ između njih (a, de ili para; costumar nema nijednu) pripada prvom glagolu, pa ih uči zajedno. Acabar de znači „upravo“ (nešto se upravo dogodilo): Acabei de chegar (upravo sam stigao), O Pedro acabou de sair (Pedro je upravo otišao). Može značiti i „završiti nešto raditi“: Já acabaste de comer? (Jesi li već pojeo?), Ainda não acabei de ler o livro (još nisam pročitao knjigu do kraja). Iz konteksta vidiš što znači: Acabei de jantar može biti „upravo sam večerao“ ili „završio sam s večerom“. S imenicom acabar znači „završiti“ bez de: Acabei o trabalho (završio sam posao). Hrvatski ovdje često ima svršeni vid (pojesti, pročitati); portugalski to izriče ovakvim glagolskim spojevima.",
+					"Começar a znači „početi“: A Inês começou a trabalhar aqui em maio. Continuar a znači „nastaviti“ ili „još uvijek“: Continuo a viver em Coimbra (još uvijek živim u Coimbri). U Brazilu se kaže continuo vivendo, s gerundom; u Portugalu upotrebljavaš a i infinitiv, continuo a viver, kao kod estar a. Voltar a vrlo je čest način da se uz glagol kaže „opet“: Voltei a ligar à Rita (opet sam nazvao Ritu). Možeš reći i outra vez ili de novo: Liguei outra vez à Rita. Deixar de znači „prestati“ ili „ostaviti se nečega“: Deixei de fumar. Costumar znači „obično nešto raditi“ i uzima infinitiv izravno, bez male riječi: Costumo almoçar em casa. Estar para znači „upravo htjeti“, „samo što nije“: Está para chover (samo što nije počela kiša). Vrlo je čest u prošlosti: Estava para te ligar (upravo sam te htio nazvati). (Iza para zamjenica obično dolazi ispred infinitiva, para te ligar; ispravno je i estava para ligar-te.) Za nešto što će se upravo dogoditi kaže se i estar quase a ili estar prestes a: O autocarro está quase a partir (autobus samo što nije krenuo).",
+					"Uobičajene pogreške tiču se male riječi. Uz deixar „prestati“ uvijek ide de, nikad a: Deixei de fumar há dois anos (prestao sam pušiti prije dvije godine). Bez de deixar znači „pustiti“ ili „ostaviti“, pa je de zaista važan. Čut ćeš i parar de, osobito za nešto što se upravo događa: Parou de chover (prestala je kiša). Costumar je obrnut slučaj: ne uzima ništa, pa reci Costumo almoçar em casa, ne costumo de almoçar ni costumo a almoçar. Hrvatski ovdje ima prilog (obično ručam kod kuće), ali costumar je svakodnevni portugalski način da se to kaže. U prošlosti pretérito imperfeito (imperfekt) glagola costumar daje „prije sam obično“: Costumava jantar tarde (prije sam obično večerao kasno)."
+				],
+				"examples": [
+					{
+						"id": "a2-periphrases-1",
+						"text": "O Pedro acabou de sair.",
+						"translation": "Pedro je upravo otišao.",
+						"focus": "acabou de",
+						"distractors": [
+							"acabou",
+							"começou de",
+							"deixou a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-2",
+						"text": "A Inês começou a trabalhar aqui em maio.",
+						"translation": "Inês je ovdje počela raditi u svibnju.",
+						"focus": "começou a",
+						"distractors": [
+							"começou de",
+							"começou",
+							"começou em"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-3",
+						"text": "Continuo a viver em Coimbra.",
+						"translation": "Još uvijek živim u Coimbri.",
+						"focus": "Continuo a",
+						"distractors": [
+							"Continuo de",
+							"Continuo",
+							"Continuo em"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-4",
+						"text": "Voltei a ligar à Rita.",
+						"translation": "Opet sam nazvao Ritu.",
+						"focus": "Voltei a",
+						"distractors": [
+							"Voltei de",
+							"Voltei"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-5",
+						"text": "Deixei de fumar há dois anos.",
+						"translation": "Prestao sam pušiti prije dvije godine.",
+						"focus": "Deixei de",
+						"distractors": [
+							"Deixei a",
+							"Deixei em"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-6",
+						"text": "Costumo almoçar em casa.",
+						"translation": "Obično ručam kod kuće.",
+						"focus": "Costumo almoçar",
+						"distractors": [
+							"Costumo de almoçar",
+							"Costumo a almoçar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-periphrases-7",
+						"text": "Que coincidência! Estava mesmo para te ligar.",
+						"translation": "Kakva slučajnost! Baš sam te htio nazvati.",
+						"focus": "para",
+						"distractors": [
+							"de",
+							"em"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"acabar",
+					"começar",
+					"continuar",
+					"voltar",
+					"deixar",
+					"costumar"
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "A gente: svakodnevni „mi“",
+			"lesson": {
+				"id": "a2-a-gente",
+				"level": "a2",
+				"title": "A gente: neformalni „mi“",
+				"summary": "U opuštenom razgovoru a gente je neformalan način da se kaže „mi“, s glagolom u trećem licu jednine, kao iza ele ili ela (a gente vai = nós vamos). Nós je uvijek ispravan i to je oblik za pisanje i njegovani govor.",
+				"pattern": [
+					"a gente + glagol kao uz ele/ela: a gente vai, a gente fala, a gente levanta-se",
+					"a gente vai = nós vamos (isto značenje, neformalnije)",
+					"„naš“ je i dalje o nosso, a nossa: A gente gosta da nossa rua."
+				],
+				"body": [
+					"Gente znači „ljudi“ (muita gente, mnogo ljudi; gente simpática, dragi ljudi), ali u neformalnom razgovoru a gente sam po sebi često znači „mi“. Gramatički je u jednini, pa glagol ima isti oblik kao iza ele ili ela: A gente vai à praia amanhã (sutra idemo na plažu), A gente fala português em casa (kod kuće govorimo portugalski). A gente vai znači točno isto što i nós vamos. Sve što pripada glagolu također ostaje u trećem licu jednine, uključujući povratnu zamjenicu se: a gente levanta-se. Pridjevi iza a gente slažu se s ljudima na koje se misli i tu nema čvrstog pravila: čut ćeš i a gente está cansado i a gente está cansados (umorni smo), a žene kažu cansada ili cansadas. Ako nisi siguran, upotrijebi nós: Nós estamos cansados (ili cansadas, ako ste sve žene).",
+					"U Portugalu je a gente razgovorni oblik, a nós (ili samo glagolski nastavak: vamos, temos) i dalje je uobičajen, čak i u razgovoru; u Brazilu je a gente mnogo rašireniji. A gente možeš upotrebljavati u razgovoru s prijateljima, obitelji i ljudima koje dobro poznaješ. Često ćeš ga čuti u opuštenim pozdravima: A gente vê-se! (Vidimo se!). Nós nikad nije pogrešan i pravi je izbor za pisanje i njegovani govor: u e-poruci, na poslu ili u službenom razgovoru reci Nós temos uma reunião com o diretor. A gente nema vlastitu posvojnu zamjenicu: „naš“ je i dalje o nosso, a nossa, os nossos, as nossas, kao uz nós: A gente gosta muito da nossa rua (jako volimo našu ulicu). Za „nas“ kao objekt Portugal zadržava nos: Ele conhece-nos (on nas poznaje); ele conhece a gente zvuči brazilski. Standardni način da se kaže „s nama“ je connosco, a „za nas“ para nós; u opuštenom govoru u Portugalu čut ćeš i com a gente (s nama) i para a gente (za nas).",
+					"Budući da a gente znači „mi“, privlačno je upotrijebiti nastavak za nós: a gente falamos, a gente vamos. To ćeš čuti u vrlo opuštenom govoru, ali nije standardno i smatra se pogreškom; glagol neka ostane u jednini: A gente fala português em casa. Isto vrijedi za povratnu zamjenicu: Ao sábado, a gente levanta-se tarde (subotom ustajemo kasno), ne a gente levantamo-nos. Levantamo-nos je oblik za nós: Ao sábado, nós levantamo-nos tarde."
+				],
+				"examples": [
+					{
+						"id": "a2-a-gente-1",
+						"text": "A gente vai à praia amanhã.",
+						"translation": "Sutra idemo na plažu.",
+						"focus": "A gente",
+						"distractors": [
+							"Nós",
+							"Eu",
+							"Vocês"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-a-gente-2",
+						"text": "A gente fala português em casa.",
+						"translation": "Kod kuće govorimo portugalski.",
+						"focus": "fala",
+						"distractors": [
+							"falamos",
+							"falam",
+							"falo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-a-gente-3",
+						"text": "Nós temos uma reunião com o diretor.",
+						"translation": "Imamo sastanak s direktorom.",
+						"focus": "Nós",
+						"distractors": [
+							"A gente",
+							"Eles",
+							"Vocês"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-a-gente-4",
+						"text": "A gente gosta muito da nossa rua.",
+						"translation": "Jako volimo našu ulicu.",
+						"focus": "nossa",
+						"distractors": [
+							"nosso",
+							"nossas",
+							"seu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-a-gente-5",
+						"text": "Ao sábado, a gente levanta-se tarde.",
+						"translation": "Subotom ustajemo kasno.",
+						"focus": "levanta-se",
+						"distractors": [
+							"levantamo-nos",
+							"levanta-nos",
+							"levantam-se"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-a-gente-6",
+						"text": "A gente ainda não sabe a resposta.",
+						"translation": "Još ne znamo odgovor.",
+						"focus": "sabe",
+						"distractors": [
+							"sabemos",
+							"sabem",
+							"sei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"gente"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Umanjenice: -inho i -zinho",
+			"lesson": {
+				"id": "a2-diminutives",
+				"level": "a2",
+				"title": "Umanjenice: -inho i -zinho (casinha, cafezinho)",
+				"summary": "Dodaj riječi -inho ili -inha (ili -zinho, -zinha) kad želiš da nešto zvuči malo, drago ili pristojno: casa postaje casinha, café postaje cafezinho. Portugalski stalno upotrebljava umanjenice, vrlo često samo da zvuči toplo, kao hrvatski kavica ili bakica.",
+				"pattern": [
+					"odbaci zadnji nenaglašeni samoglasnik + -inho/-inha: casa → casinha, livro → livrinho, pouco → pouquinho",
+					"iza naglašenog samoglasnika, nazala ili diftonga dodaj -zinho/-zinha: café → cafezinho, pão → pãozinho, mãe → mãezinha",
+					"za prepoznavanje: uvećanica -ão (velik): carro → carrão"
+				],
+				"body": [
+					"Da napraviš umanjenicu, uzmi imenicu (ili pridjev ili prilog). Ako završava nenaglašenim -o ili -a, odbaci taj samoglasnik i dodaj -inho umjesto -o, a -inha umjesto -a: livro, livrinho; casa, casinha. I riječ muškog roda na -a dobiva -inha: o problema, o probleminha. Ako završava nenaglašenim -e, odbaci ga i biraj prema rodu: o leite, o leitinho; a noite, a noitinha. Neke riječi na -e umjesto toga dobivaju -zinho: o nome, o nomezinho; a ponte, a pontezinha. Rod se nikad ne mijenja: o livrinho, a casinha, o probleminha. Pravopis se ponekad mijenja da se zadrži izgovor: pouco postaje pouquinho, amigo postaje amiguinho, braço postaje bracinho. Iza naglašenog samoglasnika, nazalnog glasa ili diftonga dodaj -zinho ili -zinha (prema rodu) cijeloj riječi: café, cafezinho; avó, avozinha; pão, pãozinho; mãe, mãezinha. Mnoge riječi na -r ili -l rade isto: flor, florzinha; papel, papelzinho. Riječi na -s ili -z samo dodaju -inho ili -inha: rapaz, rapazinho. Završno -m ispred -zinho postaje -n: bom, bonzinho; jardim, jardinzinho. Akut nestaje (cafezinho, avozinha) jer se glavni naglasak pomiče na -zi-, ali samoglasnik zadržava otvoren izgovor: cafezinho /kɐfɛˈziɲu/, avozinha /ɐvɔˈziɲɐ/. Tilda ostaje (pãozinho, mãezinha) jer označuje nazalni glas, a ne naglasak. Za množinu riječi na -zinho uzmi množinu osnovne riječi, odbaci njezin završni -s (i akut, ako ga ima) i dodaj -zinhos ili -zinhas: pão, pães, pãezinhos; café, cafés, cafezinhos; flor, flores, florezinhas.",
+					"Umanjenica može značiti „malen“ (uma casinha, kućica), ali vrlo često izražava nježnost ili ljubaznost: o meu filhinho, a avozinha. Ovdje se portugalski slaže s hrvatskim, koji isto tako kaže sinčić, bakica, kavica. Umanjenica ublažava i molbu ili zahvalu: Espere só um minutinho (samo trenutak, pristojno rečeno), obrigadinho, ili obrigadinha ako si žena (hvala, toplo rečeno). U Portugalu ćeš stalno čuti um bocadinho (malo, malčice): Espera um bocadinho (pričekaj malo, nekome s kim si na ti), Pode falar um bocadinho mais devagar? (Možete li govoriti malo sporije?). U Portugalu ćeš čuti i nastavak -ito ili -ita (-zito ili -zita gdje se upotrebljava -zinho), istoga značenja: um bocadito (malo), um cafezito (jedna brza kava), um rapazito (dječačić). Dovoljno je da ga prepoznaješ; -inho je uvijek dobar. Uz pridjeve i priloge umanjenica često pojačava značenje: pertinho (sasvim blizu), cedinho (baš rano). Izgovorena krivim tonom može zvučati ironično ili omalovažavajuće: um ordenadinho (bijedna plaćica). Suprotan nastavak, uvećanica -ão, čini stvari velikima ili dojmljivima: um carrão (veliki, upadljivi auto), um calorão (velika vrućina: Está um calorão!). Uglavnom je trebaš prepoznati, iako su carrão i calorão dovoljno česti da ih i sam upotrebljavaš; pazi: riječi ženskog roda s tim nastavkom često postaju muškog roda: uma casa, um casarão.",
+					"Pazi na dvije stvari. Prvo, na izbor nastavka: -inho zamjenjuje zadnji samoglasnik, a -zinho se dodaje cijeloj riječi. Tako pão daje pãozinho, nikad pãoinho, i riječ ostaje muškog roda: Queres um pãozinho com manteiga? Čuješ da nazalni diftong iz pão ostaje u /pɐ̃w̃ˈziɲu/. Drugo, umanjenica često uopće nema veze s veličinom. U Espere só um minutinho, por favor minuta nije kratka: -inho samo čini molbu blažom i ljubaznijom. Zadrži rod i broj imenice: um minutinho, ne minutinha ni minutinhos."
+				],
+				"examples": [
+					{
+						"id": "a2-diminutives-1",
+						"text": "Moramos numa casinha perto do mar.",
+						"translation": "Živimo u kućici blizu mora.",
+						"focus": "casinha",
+						"distractors": [
+							"casinho",
+							"casinhas",
+							"casarão"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-diminutives-2",
+						"text": "O meu filho tem um livrinho de animais.",
+						"translation": "Moj sin ima knjižicu o životinjama.",
+						"focus": "livrinho",
+						"distractors": [
+							"livrinha",
+							"livrinhos",
+							"livroinho"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-diminutives-3",
+						"text": "Bebo só um pouquinho de vinho.",
+						"translation": "Popit ću samo malčice vina.",
+						"focus": "pouquinho",
+						"distractors": [
+							"poucinho",
+							"pouquinha",
+							"pouquinhos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-diminutives-4",
+						"text": "Vamos tomar um cafezinho?",
+						"translation": "Hoćemo li na kavicu?",
+						"focus": "cafezinho",
+						"distractors": [
+							"cafeinho",
+							"cafézinho",
+							"cafezinha"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-diminutives-5",
+						"text": "Queres um pãozinho com manteiga?",
+						"reading": "/ˈkɛɾɨz‿ũ pɐ̃w̃ˈziɲu kõ mɐ̃ˈtɐjɡɐ/",
+						"translation": "Hoćeš li pecivo s maslacem?",
+						"focus": "pãozinho",
+						"distractors": [
+							"pãoinho",
+							"pãozinha",
+							"pãezinhos"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-diminutives-6",
+						"text": "Espere só um minutinho, por favor.",
+						"translation": "Samo trenutak, molim vas.",
+						"focus": "minutinho",
+						"distractors": [
+							"minutinha",
+							"minutinhos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-diminutives-7",
+						"text": "O Rui comprou um carrão novo.",
+						"translation": "Rui je kupio novi upadljivi auto.",
+						"focus": "carrão",
+						"distractors": [
+							"carrões",
+							"carroão",
+							"carrona"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Algum, nenhum, alguém, ninguém, tudo, nada",
+			"lesson": {
+				"id": "a2-indefinites",
+				"level": "a2",
+				"title": "Algum, nenhum, alguém, ninguém, tudo, nada: neki, nijedan, sve",
+				"summary": "Riječi za ljude i stvari koje ne imenuješ: algum (neki), nenhum (nijedan), alguém (netko), ninguém (nitko), alguma coisa (nešto), nada (ništa) i tudo (sve). Kad ninguém, nada ili nenhum dolaze iza glagola, não stoji ispred glagola, kao u hrvatskom.",
+				"pattern": [
+					"algum, alguma, alguns, algumas · nenhum, nenhuma + imenica · alguém / ninguém (ljudi) · alguma coisa / nada (stvari)",
+					"não + glagol + ninguém / nada / nenhum: Não vi ninguém.",
+					"tudo (sve) · todo o dia (cijeli dan) · todos os dias (svaki dan)"
+				],
+				"body": [
+					"Algum se ponaša kao pridjev i slaže se sa svojom imenicom: algum livro, alguma pergunta, alguns amigos, algumas lojas. U jednini znači „neki“ ili „ikakav“ (Tens alguma pergunta? Imaš li kakvo pitanje?). U množini znači „neki, nekoliko“. Njegov niječni par je nenhum, nenhuma (nijedan, nikakav), gotovo samo u jednini: Não há nenhuma farmácia aqui perto. Za ljude upotrebljavaš alguém (netko, itko) i ninguém (nitko). Za stvari upotrebljavaš alguma coisa (nešto, išta) i nada (ništa). Algo također znači „nešto“, ali zvuči više pisano; u svakodnevnom govoru ljudi kažu alguma coisa. Alguém, ninguém, algo, nada i tudo nikad ne mijenjaju završetak (za razliku od hrvatskih netko, nikoga, ničega, nemaju padeže).",
+					"Sjeti se dvostruke negacije iz lekcije o não: kad ninguém, nada ili nenhum dolaze iza glagola, não stoji ispred glagola. Não vi ninguém (nisam vidio nikoga), Não comprei nada (nisam kupio ništa), Não tenho nenhum irmão (nemam nijednog brata). Ovdje se možeš osloniti na hrvatski, koji isto tako kaže „ne znam ništa“: O Rui sabe nada je pogrešno, reci O Rui não sabe nada. Razlika je u tome što portugalski ne ponavlja não kad niječna riječ stoji prva: Ninguém sabe (nitko ne zna), Nada mudou (ništa se nije promijenilo). Hrvatski tu ima „ne“, portugalski nema. U pitanju ili u jesnoj rečenici upotrijebi alguém ili alguma coisa: Alguém quer café? Queres comer alguma coisa? Tudo znači „sve“ i stoji samostalno: Está tudo bem? O Rui sabe tudo sobre o Porto.",
+					"Učenici često miješaju tudo i todo. Tudo stoji samostalno, a todo, toda, todos, todas idu uz imenicu i slažu se s njom. U jednini, s članom iza sebe, todo znači „cijeli“: todo o dia (cijeli dan), toda a semana (cijeli tjedan). U množini znači „svaki“: todos os dias (svaki dan), todas as semanas (svaki tjedan). Dakle Ontem choveu todo o dia znači „jučer je kišilo cijeli dan“, a Vou ao ginásio todos os dias „svaki dan idem u teretanu“. U Portugalu zadržavaš član: todo o dia. Jednako je čest u govoru i todo iza imenice: o dia todo, a semana toda. Po istom obrascu nastaje toda a gente (svi), uobičajeni portugalski način da se kaže „svi ljudi“, s glagolom u jednini: Toda a gente sabe (svi znaju). U Brazilu todo dia (bez člana) znači „svaki dan“, a todo mundo „svi“; u Portugalu kažeš todos os dias i toda a gente (u Portugalu todo o mundo znači „cijeli svijet“)."
+				],
+				"examples": [
+					{
+						"id": "a2-indefinites-1",
+						"text": "Tenho alguns amigos em Coimbra.",
+						"translation": "Imam nekoliko prijatelja u Coimbri.",
+						"focus": "alguns",
+						"distractors": [
+							"algumas",
+							"algum",
+							"nenhuns"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-2",
+						"text": "Queres comer alguma coisa?",
+						"translation": "Hoćeš li nešto pojesti?",
+						"focus": "alguma coisa",
+						"distractors": [
+							"algum coisa",
+							"alguém",
+							"nenhuma coisa"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-3",
+						"text": "Não falei com ninguém.",
+						"translation": "Nisam razgovarao ni s kim.",
+						"focus": "ninguém",
+						"distractors": [
+							"nada",
+							"tudo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-4",
+						"text": "Não há nenhuma farmácia aqui perto.",
+						"translation": "Ovdje blizu nema nijedne ljekarne.",
+						"focus": "nenhuma",
+						"distractors": [
+							"nenhum",
+							"nenhumas",
+							"ninguém"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-5",
+						"text": "O Rui sabe tudo sobre o Porto.",
+						"translation": "Rui zna sve o Portu.",
+						"focus": "tudo",
+						"distractors": [
+							"todo",
+							"todos",
+							"nada"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-6",
+						"text": "Vou ao ginásio todos os dias.",
+						"translation": "Svaki dan idem u teretanu.",
+						"focus": "todos",
+						"distractors": [
+							"todo",
+							"tudo",
+							"todas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-indefinites-7",
+						"text": "Ontem choveu todo o dia.",
+						"translation": "Jučer je kišilo cijeli dan.",
+						"focus": "todo",
+						"distractors": [
+							"todos",
+							"tudo",
+							"toda"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"algum",
+					"nenhum",
+					"alguém",
+					"ninguém",
+					"algo",
+					"nada",
+					"tudo",
+					"todo"
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Odnosne riječi: que, quem, onde, o que",
+			"lesson": {
+				"id": "a2-relatives",
+				"level": "a2",
+				"title": "Odnosne riječi: que, quem, onde, o que",
+				"summary": "Que, quem i onde spajaju dvije misli o istoj osobi, stvari ili mjestu: o homem que mora aqui, a pessoa com quem falei, a cidade onde nasci. O que znači „ono što“ ili se odnosi na cijelu rečenicu („što“).",
+				"pattern": [
+					"imenica + que + glagol: o livro que li, a senhora que trabalha aqui",
+					"prijedlog + quem (ljudi): a pessoa com quem falei · mjesto + onde: a cidade onde nasci",
+					"o que = ono što, što: Não sei o que queres. · Chegou tarde, o que é normal."
+				],
+				"body": [
+					"Odnosna riječ spaja dvije misli o istoj osobi ili stvari. Najčešća je que, i ona vrijedi i za ljude i za stvari, bez obzira na rod i broj: o homem que mora aqui (čovjek koji ovdje živi), a casa que comprámos (kuća koju smo kupili), os livros que li (knjige koje sam pročitao). Za razliku od hrvatskog „koji, koja, koje“, que se nikad ne mijenja ni po rodu, ni po broju, ni po padežu. Que može biti subjekt (o homem que mora aqui) ili objekt (o livro que li). I za ljude upotrijebi que, a ne quem, odmah iza imenice: o homem que mora aqui, nikad o homem quem mora aqui. Iza imenice quem dolazi samo iza prijedloga (vidi dolje). Que se nikad ne izostavlja, kao što ni hrvatski ne izostavlja „koji“: „knjiga koju si mi dao“ uvijek je o livro que me deste. Primijeti i da que povlači nenaglašenu zamjenicu ispred glagola, kao što si vidio u lekciji o mjestu zamjenica: que me deste, que te disse.",
+					"Iza prijedloga (com, de, para, a) za ljude upotrijebi quem: a pessoa com quem falei (osoba s kojom sam razgovarao), o amigo de quem te falei (prijatelj o kojem sam ti pričao), a senhora para quem trabalho (gospođa za koju radim). Prijedlog uvijek stoji ispred odnosne riječi, kao i u hrvatskom („s kojom“, „o kojem“). Za stvari iza kratkog prijedloga (a, com, de, em) upotrijebi que i zadrži prijedlog: a caneta com que escrevo (olovka kojom pišem), o filme de que te falei (film o kojem sam ti pričao), ne o filme que te falei. Čut ćeš i o qual, a qual, os quais, as quais (o filme do qual te falei); iza duljih prijedloga kao sobre ili entre oni su normalan izbor. Za mjesta upotrijebi onde ili em que: a cidade onde nasci (grad u kojem sam rođen), a cidade em que nasci, o café onde trabalho. Onde se nikad ne mijenja.",
+					"Učenici često pišu que ondje gdje portugalski treba o que. Kad ispred odnosne riječi nema imenice i misliš „ono što“, upotrijebi o que: Não percebi o que disseste (nisam shvatio što si rekao), Não sei o que queres, O que disseste não é verdade (to što si rekao nije istina). O que se može odnositi i na cijelu rečenicu, kao hrvatsko „što“ iza zareza: O comboio chegou atrasado, o que é normal (vlak je kasnio, što je normalno). Ovdje je que bez o pogrešno: que se odnosi na imenicu neposredno ispred sebe, a ovdje se odnosiš na cijelu misao, pa ispred njega trebaš o („ono, to“): o que. (U izravnom pitanju kažeš O que queres?, ali čut ćeš i samo que, Que queres?, i najčešće u svakodnevnom govoru O que é que queres? Sva tri znače „Što želiš?“. Ova lekcija govori o que i o que kao odnosnim riječima.)"
+				],
+				"examples": [
+					{
+						"id": "a2-relatives-1",
+						"text": "O homem que mora aqui é médico.",
+						"translation": "Čovjek koji ovdje živi je liječnik.",
+						"focus": "que",
+						"distractors": [
+							"quem",
+							"onde",
+							"o que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-2",
+						"text": "Gostei muito do livro que me deste.",
+						"translation": "Jako mi se svidjela knjiga koju si mi dao.",
+						"focus": "que",
+						"distractors": [
+							"quem",
+							"onde",
+							"o que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-3",
+						"text": "O João é o amigo de quem te falei.",
+						"translation": "João je prijatelj o kojem sam ti pričao.",
+						"focus": "quem",
+						"distractors": [
+							"onde",
+							"o que",
+							"qual"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-4",
+						"text": "Vivo numa rua onde há muitas lojas.",
+						"translation": "Živim u ulici u kojoj ima mnogo trgovina.",
+						"focus": "onde",
+						"distractors": [
+							"quem",
+							"o que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-5",
+						"text": "O que disseste não é verdade.",
+						"translation": "To što si rekao nije istina.",
+						"focus": "O que",
+						"distractors": [
+							"Que",
+							"Quem",
+							"Onde"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-relatives-6",
+						"text": "O comboio chegou atrasado, o que é normal.",
+						"translation": "Vlak je kasnio, što je normalno.",
+						"focus": "o que",
+						"distractors": [
+							"que",
+							"quem",
+							"onde"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Saber, conhecer, poder, conseguir",
+			"lesson": {
+				"id": "a2-saber-conhecer",
+				"level": "a2",
+				"title": "Saber, conhecer, poder, conseguir: znati i moći",
+				"summary": "Saber znači znati činjenicu ili znati nešto raditi; conhecer znači poznavati osobu ili mjesto. Poder je „moći“ u smislu smjeti ili biti moguće; conseguir je „moći“ u smislu uspjeti.",
+				"pattern": [
+					"saber + činjenica / + infinitiv: Sei onde ela mora. Sei nadar.",
+					"conhecer + osoba ili mjesto: Conheço o Porto. Conheci-a ontem (upoznao sam je jučer).",
+					"poder + infinitiv (smjeti, biti moguće): Posso entrar? · conseguir + infinitiv (uspjeti): Não consigo abrir a porta."
+				],
+				"body": [
+					"Portugalski razlikuje „znati“ i „poznavati“, baš kao hrvatski, pa se tu možeš osloniti na svoj jezik. Saber (sei, sabes, sabe, sabemos, sabem) znači znati činjenicu ili podatak: Sei onde ela mora, Sabes a que horas abre? S infinitivom saber znači „znati (kako)“, i tako portugalski govori o vještinama: Sei nadar (znam plivati), A Inês sabe tocar piano. Conhecer (conheço, conheces, conhece, conhecemos, conhecem) znači poznavati osobu ili mjesto: Conheces a minha irmã? Não conheço o Porto. U pretérito perfeito (jednostavnom prošlom vremenu) conhecer znači „upoznati“ (prvi put): Conheci-a ontem (upoznao sam je jučer). Saber u pretérito perfeito znači „saznati, čuti“: Soube a notícia ontem (jučer sam čuo vijest). Dakle „upoznao sam Tiaga“ je Conheci o Tiago, nikad Soube o Tiago. Ako se nađeš s nekim koga već poznaješ, upotrijebi encontrar ili estar com: Encontrei o Tiago no café (naletio sam na Tiaga u kafiću), Ontem estive com o Tiago (jučer sam se vidio s Tiagom).",
+					"I „moći“ se dijeli. Poder (posso, podes, pode, podemos, podem) znači „smjeti“ ili „biti moguće“: njime se traži ili daje dopuštenje (Posso entrar? Smijem li ući?) i kaže da je nešto moguće ili nije (Hoje não posso, tenho de trabalhar). Conseguir (consigo, consegues, consegue, conseguimos, conseguem) znači „uspjeti, uspijevati“: riječ je o trudu, često s não: Não consigo abrir a porta (ne uspijevam otvoriti vrata). Pazi na samoglasnik: u običnom prezentu (presente do indicativo) consigo je jedini oblik s i; consegues, consegue, conseguimos, conseguem imaju e (seguir ide isto tako: sigo, segues).",
+					"Dakle „mogu plivati“ ima tri portugalske inačice s različitim značenjem, a učenici za svaki „moći“ obično izaberu poder. Sei nadar znači „znam plivati“ (vještina koju si naučio). Posso nadar znači „smijem plivati“ ili „sada mogu plivati“ (moguće je). Consigo nadar znači „u stanju sam plivati (fizički)“, na primjer nakon ozljede. U Sei nadar, mas hoje não posso prvi glagol kaže da imaš vještinu, a drugi da danas to nije moguće. Isto tako ispred osobe ili mjesta upotrijebi conhecer, nikad saber: Conheces a minha irmã?"
+				],
+				"examples": [
+					{
+						"id": "a2-saber-conhecer-1",
+						"text": "Sabes onde é a estação?",
+						"translation": "Znaš li gdje je kolodvor?",
+						"focus": "Sabes",
+						"distractors": [
+							"Conheces",
+							"Podes",
+							"Consegues"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-saber-conhecer-2",
+						"text": "Conheces a minha irmã?",
+						"translation": "Poznaješ li moju sestru?",
+						"focus": "Conheces",
+						"distractors": [
+							"Sabes",
+							"Podes",
+							"Consegues"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-saber-conhecer-3",
+						"text": "Conheci o Tiago numa festa em Faro.",
+						"translation": "Tiaga sam upoznao na jednoj zabavi u Farou.",
+						"focus": "Conheci",
+						"distractors": [
+							"Soube",
+							"Sabia",
+							"Conhecia"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-saber-conhecer-4",
+						"text": "Posso entrar?",
+						"translation": "Smijem li ući?",
+						"focus": "Posso",
+						"distractors": [
+							"Conheço",
+							"Sei"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-saber-conhecer-5",
+						"text": "Eu não consigo abrir a porta.",
+						"translation": "Ne mogu otvoriti vrata.",
+						"focus": "consigo",
+						"distractors": [
+							"consegue",
+							"consegues",
+							"consego",
+							"conheço"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-saber-conhecer-6",
+						"text": "Sei nadar, mas hoje não posso, tenho de trabalhar.",
+						"translation": "Znam plivati, ali danas ne mogu, moram raditi.",
+						"focus": "posso",
+						"distractors": [
+							"sei",
+							"conheço"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"saber",
+					"conhecer",
+					"poder",
+					"conseguir"
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Ficar: ostati, nalaziti se, postati",
+			"lesson": {
+				"id": "a2-ficar",
+				"level": "a2",
+				"title": "Ficar: ostati, nalaziti se, postati, zadržati, pristajati",
+				"summary": "Ficar je u Portugalu ključan glagol: kaže gdje se nešto nalazi (Onde fica o museu?), da ostaješ (Fico em casa), da postaješ nešto (Fiquei contente), da nešto zadržavaš (Fique com o troco) i da ti odjeća pristaje.",
+				"pattern": [
+					"fico, ficas, fica, ficamos, ficam · fiquei, ficaste, ficou, ficámos, ficaram",
+					"ficar (nalaziti se): Onde fica o museu? · ficar (ostati): Fico em casa. · ficar + pridjev (postati): Fiquei contente.",
+					"ficar com (zadržati, uzeti): Fique com o troco. · ficar bem a (pristajati): Esse casaco fica-te bem."
+				],
+				"body": [
+					"Ficar je pravilan glagol na -ar: fico, ficas, fica, ficamos, ficam; u pretérito perfeito (jednostavnom prošlom vremenu) fiquei, ficaste, ficou, ficámos, ficaram. Pazi na naglasni znak: ficamos /fiˈkɐmuʃ/ znači „ostajemo“ (prezent), a ficámos /fiˈkamuʃ/ „ostali smo“ (prošlo vrijeme); u Portugalu je a u prošlom obliku otvoreno. Ispred e c postaje qu: fiquei, fique. Prvo mu je značenje „nalaziti se“, za zgrade i mjesta koja se ne miču: Onde fica o museu? A farmácia fica ao lado do banco. To ćeš u Portugalu stalno čuti kad pitaš za put. Uz mjesta čut ćeš i ser: Onde é a estação? znači isto što i Onde fica a estação? Drugo mu je značenje „ostati“: Hoje fico em casa, Ficámos num hotel em Faro, Fica mais um bocado! (Ostani još malo!)",
+					"Ficar + pridjev znači „postati“, promjenu stanja, često kao reakciju na nešto: Fiquei contente (obradovao sam se), O Pedro ficou doente (Pedro se razbolio), A Rita ficou cansada depois da viagem. Hrvatski to često izriče povratnim glagolom ili svršenim vidom (obradovati se, razboljeti se, umoriti se). Ficar com znači „zadržati“ ili „uzeti“: Pode ficar com o troco (možete zadržati ostatak), ili, kao uljudna zapovijed nekome koga oslovljavaš s o senhor ili a senhora, Fique com o troco (zadržite ostatak). U trgovini Fico com este znači „uzet ću ovaj“. Ficar com + imenica znači i „dobiti“ neki osjećaj ili stanje: Fiquei com fome (ogladnio sam), O Pedro ficou com medo (Pedro se uplašio). Napokon, ficar bem ili mal a alguém portugalski je način da se kaže da nekome odjeća (ne) pristaje: Esse casaco fica-te bem (taj ti kaput dobro stoji), O vermelho não me fica bem. Osoba je neizravni objekt, zamjenica u dativu (kao hrvatsko „ti“, „mi“): u običnoj izjavnoj rečenici dolazi iza glagola sa spojnicom, a iza não ispred glagola.",
+					"Učenici često upotrebljavaju ser ili estar za osjećaj u nekom trenutku u prošlosti. Estou contente opisuje kako si sada. Ali kad te nešto u nekom trenutku u prošlosti natjeralo da se osjećaš na određeni način, portugalski upotrebljava ficar u pretérito perfeito: Quando ouvi a notícia, fiquei muito contente (kad sam čuo vijest, jako sam se obradovao). Fui contente je ovdje pogrešno, a sou ili estou ne odgovaraju trenutku u prošlosti. Estava contente ispravan je portugalski, ali opisuje kako si se već osjećao u to vrijeme, a ne tvoju reakciju na vijest. Ovdje ficar shvati kao „postao sam“, „obradovao sam se“: vijest je promijenila kako se osjećaš. Pomoći će ti hrvatski svršeni vid: „obradovao sam se“ odgovara izrazu fiquei contente, a „bio sam zadovoljan“ izrazu estava contente."
+				],
+				"examples": [
+					{
+						"id": "a2-ficar-1",
+						"text": "Onde fica o museu?",
+						"translation": "Gdje se nalazi muzej?",
+						"focus": "fica",
+						"distractors": [
+							"ficam",
+							"fico",
+							"ficas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ficar-2",
+						"text": "Eu fico em casa e tu vais à praia.",
+						"translation": "Ja ostajem kod kuće, a ti ideš na plažu.",
+						"focus": "fico",
+						"distractors": [
+							"fica",
+							"ficas",
+							"fique"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ficar-3",
+						"text": "Ontem o Pedro ficou doente.",
+						"translation": "Pedro se jučer razbolio.",
+						"focus": "ficou",
+						"distractors": [
+							"fiquei",
+							"ficaste",
+							"fica"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ficar-4",
+						"text": "Obrigado, pode ficar com o troco.",
+						"translation": "Hvala, možete zadržati ostatak.",
+						"focus": "com",
+						"distractors": [
+							"para",
+							"de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ficar-5",
+						"text": "Esse casaco fica-te muito bem.",
+						"translation": "Taj ti kaput jako dobro stoji.",
+						"focus": "fica-te",
+						"distractors": [
+							"fica-o",
+							"fico-te",
+							"te fica"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-ficar-6",
+						"text": "Quando ouvi a notícia, fiquei muito contente.",
+						"translation": "Kad sam čuo vijest, jako sam se obradovao.",
+						"focus": "fiquei",
+						"distractors": [
+							"fui",
+							"sou",
+							"estou"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ficar"
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "Se: općenito „se“ i „prodaje se“",
+			"lesson": {
+				"id": "a2-se-impersonal",
+				"level": "a2",
+				"title": "Bezlično se: fala-se, vende-se, como se diz?",
+				"summary": "Se s glagolom u trećem licu upotrebljava se za ono što ljudi općenito rade (Aqui fala-se português) i na natpisima (Vende-se casa, Vendem-se casas). Obično dolazi iza glagola sa spojnicom, a ispred njega iza não ili upitne riječi (Não se pode fumar, Como se diz?).",
+				"pattern": [
+					"glagol + -se: fala-se, janta-se, aluga-se",
+					"jedna stvar: Vende-se casa. / više stvari: Vendem-se casas.",
+					"upitna riječ / que / não / também + se + glagol: Como se diz...? Aqui não se pode..."
+				],
+				"body": [
+					"U portugalskom se često ne kaže tko vrši radnju: misli se na ljude općenito. Tada se upotrebljava se s glagolom u trećem licu: Aqui fala-se português (ovdje se govori portugalski), Em Portugal janta-se tarde (u Portugalu se kasno večera). To dobro poznaješ iz hrvatskog, koji isto tako kaže „ovdje se govori“, „kasno se večera“. Razlika je u mjestu riječi se. U običnoj izjavnoj rečenici se dolazi iza glagola sa spojnicom, kao u Chamo-me. Ispred glagola prelazi na istim mjestima kao i druge nenaglašene zamjenice: iza upitne riječi (Como se diz \"fork\" em português? Onde se compra o bilhete?), iza que (Acho que se janta tarde), iza não (Aqui não se pode fumar) i iza riječi kao também, já i só (Aqui também se fala inglês). Riječi kao aqui, hoje ili em Portugal na početku rečenice ne povlače zamjenicu se ispred glagola: Aqui fala-se português, Hoje janta-se tarde, Em Portugal janta-se tarde. U pitanju na koje se odgovara s da ili ne, bez upitne riječi, zamjenica se ostaje iza glagola: Pode-se pagar com cartão? Nikad ne stavljaj se na početak rečenice: Se fala português razgovorni je brazilski izraz, a u Portugalu zvuči pogrešno. Na početku rečenice portugalski slušatelj riječ se čuje kao „ako“: Se fala português... zvuči kao „Ako govorite portugalski...“ ili „Ako on/ona govori portugalski...“.",
+					"Na natpisima i u oglasima vidiš isti se: Vende-se (prodaje se), Aluga-se quarto (iznajmljuje se soba). Za stanove i kuće vrlo ćeš često vidjeti i Arrenda-se (iznajmljuje se): Arrenda-se apartamento. Ovdje je imenica ono što se prodaje ili iznajmljuje, i glagol se slaže s njom, kao u hrvatskom „prodaje se kuća“, „prodaju se kuće“. Jedna stvar, glagol u jednini: Vende-se casa, Aluga-se apartamento. Više stvari, glagol u množini: Vendem-se casas, Alugam-se quartos. Ponekad ćeš na zidu vidjeti Vende-se casas, ali ispravan oblik, i onaj koji trebaš naučiti, jest množina. Imenica može doći i ispred glagola, a glagol se i dalje slaže s njom: Estas casas vendem-se depressa (ove se kuće brzo prodaju). Kad takve imenice uopće nema (Janta-se tarde, Não se pode fumar), glagol je uvijek u jednini. Kad imenica dolazi iza de, glagol također ostaje u jednini, čak i ispred imenice u množini: Precisa-se de empregados (traže se djelatnici).",
+					"Ne miješaj ovo sa se povratnih glagola kao levantar-se ili chamar-se. U O Pedro levanta-se às sete (Pedro ustaje u sedam) postoji pravi subjekt, Pedro, i se se odnosi na Pedra. Taj se mijenja po licu, za razliku od hrvatskog se, koji je isti za sva lica: levanto-me, levantas-te, levanta-se. Kod bezličnog se vršitelj radnje nije imenovan: ne kažemo tko prodaje kuću ili tko kasno večera, i to je uvijek se, nikad me ili te. Brza provjera: stavi rečenicu u oblik za eu. Ako to ide (levanta-se → levanto-me), riječ je o povratnom glagolu, čak i kad je subjekt izostavljen: Levanta-se às sete može jednostavno značiti „on/ona ustaje u sedam“. Ako ne ide (Fala-se português → Falo-me português nema smisla), riječ je o bezličnom se, i možeš ga prevesti hrvatskim bezličnim „se“ ili s „ljudi“."
+				],
+				"examples": [
+					{
+						"id": "a2-se-impersonal-1",
+						"text": "Aqui fala-se português.",
+						"translation": "Ovdje se govori portugalski.",
+						"focus": "fala-se",
+						"distractors": [
+							"falam-se",
+							"falas-te",
+							"falo-me"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-2",
+						"text": "Como se diz \"fork\" em português?",
+						"translation": "Kako se kaže „fork“ na portugalskom?",
+						"focus": "se diz",
+						"distractors": [
+							"diz-se",
+							"se dizem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-3",
+						"text": "Vende-se casa com jardim.",
+						"translation": "Prodaje se kuća s vrtom.",
+						"focus": "Vende-se",
+						"distractors": [
+							"Vendem-se",
+							"Se vende",
+							"Vendes-te"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-4",
+						"text": "Alugam-se quartos perto da praia.",
+						"translation": "Iznajmljuju se sobe blizu plaže.",
+						"focus": "Alugam-se",
+						"distractors": [
+							"Aluga-se",
+							"Se alugam",
+							"Alugo-me"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-5",
+						"text": "Em Portugal janta-se tarde.",
+						"translation": "U Portugalu se kasno večera.",
+						"focus": "janta-se",
+						"distractors": [
+							"jantam-se",
+							"janta-me",
+							"se janta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-6",
+						"text": "Aqui não se pode fumar.",
+						"translation": "Ovdje se ne smije pušiti.",
+						"focus": "se pode",
+						"distractors": [
+							"pode-se",
+							"se podem"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-se-impersonal-7",
+						"text": "O Pedro levanta-se às sete.",
+						"translation": "Pedro ustaje u sedam.",
+						"focus": "levanta-se",
+						"distractors": [
+							"levantam-se",
+							"se levanta",
+							"levanto-me"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "Prilozi: -mente, bem i mal",
+			"lesson": {
+				"id": "a2-adverbs",
+				"level": "a2",
+				"title": "Prilozi: rapidamente, bem i mal",
+				"summary": "Prilozi kažu kako se nešto radi, a mnogi su ženski oblik pridjeva + -mente (rápida → rapidamente). Bem i mal kažu kako se nešto radi; bom i mau opisuju imenicu, uz nju ili iza ser i estar (um bom livro, O livro é bom).",
+				"pattern": [
+					"pridjev u ženskom rodu + -mente: lenta → lentamente, fácil → facilmente",
+					"dva zajedno: lenta e claramente (obično samo zadnji dobiva -mente)",
+					"falar bem / mal (glagol), ali um bom / mau livro, o livro é bom (imenica)"
+				],
+				"body": [
+					"Prilog kaže kako se nešto radi. Mnogi portugalski prilozi završavaju na -mente, kao što mnogi hrvatski prilozi završavaju na -o (brzo, mirno). Uzmi ženski oblik pridjeva i dodaj -mente: lento, lenta → lentamente (polako); calmo, calma → calmamente (mirno); rápido, rápida → rapidamente (brzo). Pridjevi s jednim oblikom za oba roda samo dodaju -mente: fácil → facilmente, feliz → felizmente (obično „srećom“: Felizmente, não choveu), normal → normalmente, simples → simplesmente. Naglasni znak nestaje jer se naglasak pomiče na -men-: rápida, ali rapidamente; fácil, ali facilmente. Nekadašnji naglašeni samoglasnik ipak zadržava svoj puni izgovor: prvo a u rapidamente zvuči kao a u rápida. Prilog obično dolazi iza glagola (A Sofia fala calmamente); riječi kao normalmente i felizmente često stoje i na početku rečenice. U svakodnevnom govoru devagar (polako) i depressa (brzo) mnogo su češći od lentamente i rapidamente: Fale mais devagar, por favor (molim vas, govorite sporije).",
+					"Kad dva priloga na -mente dolaze zajedno s e, obično samo zadnji zadržava -mente; prvi ostaje u ženskom obliku: O Rui fala lenta e claramente (Rui govori polako i jasno). Lentamente e claramente također je ispravno, ali zvuči nezgrapnije. Muito se upotrebljava na dva načina. Kao prilog, uz glagol, pridjev ili drugi prilog, nikad se ne mijenja: Ela trabalha muito, As ruas são muito bonitas, Falas muito bem. Ispred imenice znači „mnogo“ i slaže se kao pridjev: muito tempo, muita gente, muitos amigos, muitas casas (kao hrvatski „mnogi prijatelji“, „mnoge kuće“).",
+					"Par koji učenici najčešće miješaju je bem i bom (i mal i mau). Bem (dobro) i mal (loše) su prilozi: idu uz glagol i nikad se ne mijenjaju: Falas português muito bem, Dormi mal esta noite (loše sam spavao noćas: uz prošlo vrijeme esta noite je noć koja je upravo prošla). Bom (dobar) i mau (loš) su pridjevi: idu uz imenicu i slažu se s njom: um bom restaurante, uma boa ideia, um mau dia, uma má notícia. Zamka je u tome što hrvatski „dobro“ može biti i prilog i pridjev u srednjem rodu („vino je dobro“, „dobro govoriš“), a portugalski ih strogo razlikuje. To vrijedi i iza ser, gdje pridjev opisuje subjekt: O livro é bom, nikad O livro é bem. U Portugalu mal i mau ne zvuče isto: mal završava tamnim l, dubljim od hrvatskog l, a mau završava kliznim glasom u (poluvokalom), slično hrvatskom au u riječi auto. U Brazilu zvuče isto, što je jedan od razloga zašto ih učenici miješaju. Falas bom je jednostavno pogrešno. Bem i bom imaju i zajednički komparativ, melhor: Falas melhor do que eu, Este restaurante é melhor. Isto tako mal i mau imaju zajednički pior: Dormi pior, um dia pior. Ne govori mais bom.",
+					"Koristan par uz estar: Está bem (u redu, dobro), ali A sopa está boa (juha je dobra). Kad pitaš nekoga kako je, u Portugalu je oboje uobičajeno: Estás bem? i Estás bom? (Estás boa? ženi). Ovdje se bom i boa slažu s osobom: Estou boa, obrigada. Ipak pazi: rečeno o izgledu žene, boa može značiti „privlačna, zgodna“ (Ela é boa, Ela está mesmo boa!). Razliku čine situacija i ton, pa je kao pozdrav Estás boa? u redu. S imenicom nema problema: Ela é boa pessoa, Ela é uma boa professora. Ako nisi siguran, upotrijebi bem: Estás bem? s tu, a Está bem? ili Como está? s ljudima koje ne poznaješ dobro (o senhor, a senhora)."
+				],
+				"examples": [
+					{
+						"id": "a2-adverbs-1",
+						"text": "A Sofia fala calmamente.",
+						"translation": "Sofia govori mirno.",
+						"focus": "calmamente",
+						"distractors": [
+							"calmomente",
+							"calmo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-2",
+						"text": "Resolvi o problema facilmente.",
+						"translation": "Lako sam riješio problem.",
+						"focus": "facilmente",
+						"distractors": [
+							"fácilmente",
+							"facilamente"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-3",
+						"text": "O Rui fala lenta e claramente.",
+						"translation": "Rui govori polako i jasno.",
+						"focus": "lenta e claramente",
+						"distractors": [
+							"lenta e clara",
+							"lento e claramente",
+							"lentamente e clara"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-4",
+						"text": "Falas português muito bem.",
+						"translation": "Jako dobro govoriš portugalski.",
+						"focus": "bem",
+						"distractors": [
+							"bom",
+							"boa",
+							"boas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-5",
+						"text": "Este é um bom restaurante.",
+						"translation": "Ovo je dobar restoran.",
+						"focus": "bom",
+						"distractors": [
+							"bem",
+							"boa",
+							"bons"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-6",
+						"text": "Dormi mal esta noite.",
+						"translation": "Noćas sam loše spavao.",
+						"focus": "mal",
+						"distractors": [
+							"mau",
+							"má",
+							"maus"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-7",
+						"text": "A Inês tem muitos amigos.",
+						"translation": "Inês ima mnogo prijatelja.",
+						"focus": "muitos",
+						"distractors": [
+							"muito",
+							"muitas",
+							"muita"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-adverbs-8",
+						"text": "As ruas de Lisboa são muito bonitas.",
+						"translation": "Ulice Lisabona su jako lijepe.",
+						"focus": "muito",
+						"distractors": [
+							"muitas",
+							"muitos",
+							"muita"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"bem",
+					"mal",
+					"bom",
+					"mau",
+					"muito"
+				]
+			}
+		},
+		{
+			"row": 31,
+			"label": "Odgovori da i ne na portugalski način",
+			"lesson": {
+				"id": "a2-answers",
+				"level": "a2",
+				"title": "Kratki odgovori: Gosto. Posso. Pois é.",
+				"summary": "Na pitanje da ili ne portugalski obično odgovara ponavljanjem glagola (Gostas? Gosto.), a ne samo sa sim. Slaganje izražavaš s Pois é ili É verdade, „ne“ kažeš s Não, não posso, a provjeravaš s não é? i pois não?",
+				"pattern": [
+					"Gostas? Gosto. / Podes vir? Posso. / Não, não posso.",
+					"Já jantaste? Já. / Ainda não.",
+					"dodaci: ..., não é? (iza bilo koje rečenice) / ..., pois não? (samo iza niječne)"
+				],
+				"body": [
+					"Na pitanje na koje se odgovara s da ili ne portugalski odgovara ponavljanjem glagola, u tvom licu. Ovdje ti hrvatski pomaže, jer i on često odgovara glagolom („Voliš li ribu? Volim.“, „Možeš li doći? Mogu.“): Gostas de peixe? Gosto. Tens tempo? Tenho. Podes vir? Posso. Estás cansado? Estou. Ako pitanje upotrebljava o senhor ili a senhora, glagol je u trećem licu, ali tvoj se odgovor odnosi na tebe: O senhor é de Lisboa? Sou, sim. Kad pitanje ima já, možeš odgovoriti samo s Já (da, već) ili Ainda não (još ne). Odgovor samo sa sim razumljiv je, ali često zvuči kratko ili pomalo hladno; Sim, gosto ili Gosto, sim ljubaznije je.",
+					"Za „ne“ portugalski obično kaže não dvaput: prvi je odgovor, a drugi ide uz glagol: Não, não posso (ne, ne mogu), Não, não gosto (ne, ne volim). Hrvatski radi isto, pa ti to neće biti teško. Da se složiš s onim što netko kaže, upotrijebi Pois é (baš tako, da): Hoje está frio. Pois é. Samo Pois također izražava slaganje, ali može zvučati kao neodređeno „aha“. É verdade (istina je) ima istu ulogu kao Pois é. Da zamoliš nekoga da potvrdi nešto, dodaj na kraj mali dodatak: não é? iza jesne rečenice (O comboio sai às dez, não é?) i pois não? iza niječne (Não tens carro, pois não?). To je kao hrvatsko „zar ne?“ ili „je li?“. Iza niječne rečenice često ćeš čuti i não é: Não tens carro, não é? Vrlo često dodatak samo ponavlja glagol: O comboio sai às dez, não sai? Na dodatak odgovaraš opet glagolom: Sai. / Não tenho. Da potvrdiš niječnu rečenicu, možeš reći i samo Pois não: Não tens carro, pois não? Pois não. Da proturječiš niječnoj rečenici, odgovori glagolom i sim: Não tens carro, pois não? Tenho, sim. (Ipak imam.)",
+					"Ne odgovaraj glagolom fazer umjesto glagola iz pitanja (kao da preslikavaš englesko „Yes, I do“): fazer znači „raditi“ ili „činiti“ i ne može poslužiti kao kratki odgovor umjesto drugog glagola, pa Gostas de peixe? Faço ne ide. Ponovi glagol iz pitanja, u pravom licu: Gostas? Gosto. Comes carne? Como. Pazi i na lice: ako te netko pita Gostas?, odgovor Gostas samo ponavlja pitanje, a Gosta znači „on/ona voli“ (to je i oblik za o senhor ili a senhora). Odgovori svojim oblikom: Gosto."
+				],
+				"examples": [
+					{
+						"id": "a2-answers-1",
+						"text": "— Gostas de peixe? — Gosto muito.",
+						"translation": "— Voliš li ribu? — Jako volim.",
+						"focus": "Gosto",
+						"distractors": [
+							"Faço",
+							"Gostas",
+							"Gosta"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-answers-2",
+						"text": "— Podes vir amanhã? — Não, não posso.",
+						"translation": "— Možeš li doći sutra? — Ne, ne mogu.",
+						"focus": "não posso",
+						"distractors": [
+							"não podes",
+							"não pode",
+							"não poder"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-answers-3",
+						"text": "— O senhor é de Lisboa? — Sou, sim.",
+						"translation": "— Jeste li vi iz Lisabona, gospodine? — Jesam.",
+						"focus": "Sou",
+						"distractors": [
+							"É",
+							"És",
+							"Estou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-answers-4",
+						"text": "— Já jantaste? — Ainda não.",
+						"translation": "— Jesi li već večerao? — Još nisam.",
+						"focus": "Ainda não",
+						"distractors": [
+							"Já não",
+							"Não ainda"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-answers-5",
+						"text": "— Hoje está frio. — Pois é.",
+						"translation": "— Danas je hladno. — Baš je hladno.",
+						"focus": "Pois é",
+						"distractors": [
+							"Pois não",
+							"Pois és",
+							"Pois sou"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-answers-6",
+						"text": "— O Porto é muito bonito. — É verdade.",
+						"translation": "— Porto je jako lijep. — Istina je.",
+						"focus": "É verdade",
+						"distractors": [
+							"Está verdade",
+							"És verdade",
+							"Tem verdade"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-answers-7",
+						"text": "O comboio sai às dez, não é?",
+						"translation": "Vlak polazi u deset, zar ne?",
+						"focus": "não é",
+						"distractors": [
+							"pois não",
+							"não está",
+							"não és"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a2-answers-8",
+						"text": "Não tens carro, pois não?",
+						"translation": "Nemaš auto, je li tako?",
+						"focus": "pois não",
+						"distractors": [
+							"pois é",
+							"pois sim"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"pois"
+				]
+			}
+		}
+	]
+}

@@ -25,7 +25,8 @@
  },
  "grammarLanguages": {
   "fr-grammar": {
-   "de": "fr-grammar-de"
+   "de": "fr-grammar-de",
+   "hr": "fr-grammar-hr"
   }
  },
  "sections": [

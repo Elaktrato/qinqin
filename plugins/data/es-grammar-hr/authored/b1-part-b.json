@@ -1,0 +1,2152 @@
+{
+	"level": {
+		"id": "b1"
+	},
+	"rows": [
+		{
+			"row": 15,
+			"label": "Para que i namjera",
+			"lesson": {
+				"id": "b1-subjunctive-purpose",
+				"level": "b1",
+				"title": "Namjera: para aprobar, para que lo entiendas",
+				"summary": "Para + infinitiv kad ista osoba radi obje radnje (estudio para aprobar); para que + subjunktiv kad se osoba mijenja (te lo explico para que lo entiendas). Isto vrijedi za a que nakon glagola kretanja te za sin i sin que.",
+				"pattern": [
+					"isti subjekt: para + infinitiv: Estudio para aprobar.",
+					"različit subjekt: para que + subjunktiv: Te lo explico para que lo entiendas.",
+					"Vengo a que me ayudes. · sin decir nada / sin que nadie lo sepa · ¿Para qué...?"
+				],
+				"body": [
+					"Kad kažeš zašto nešto radiš, upotrijebi para. Ako je onaj koji radi isti kao onaj na koga se namjera odnosi, iza para dolazi infinitiv: Estudio para aprobar (učim da bih položio: ja učim i ja polažem). Ahorro para comprarme un coche. Kad se namjera odnosi na nekog drugog, upotrijebi para que, a glagol iza njega uvijek ide u subjunktiv: Te lo explico para que lo entiendas (objašnjavam ti da bi razumio). Os lo digo para que no os preocupéis. Para que nikad ne ide s indikativom jer namjera još nije činjenica: to je nešto što želiš da se dogodi. Usporedi Hablo despacio para no equivocarme (ne želim pogriješiti) i Hablo despacio para que me entiendan (želim da me razumiju). Hrvatski ovdje razliku obično ne pokazuje: kažemo „da bih“ i „da bi oni“ s istim veznikom, a španjolski mijenja cijelu konstrukciju.",
+					"Nakon glagola kretanja kao što su venir, ir, salir, bajar i subir španjolski često umjesto para upotrebljava a: Vengo a recoger las llaves (isti subjekt, infinitiv), Vengo a que me ayudes con la mudanza (različit subjekt, a que + subjunktiv), Bajo a comprar el pan. To dobro odgovara hrvatskom „došao sam po ključeve“, „silazim kupiti kruh“. Za pitanje o namjeri služi ¿para qué? (čemu, za što): ¿Para qué quieres el coche? — Para ir a Toledo. ¿Por qué? (zašto) pita za uzrok: ¿Por qué no vienes? — Porque estoy cansado. Sin radi jednako kao para: sin + infinitiv kad je subjekt isti (Se fue sin decir nada, otišao je ne rekavši ništa) i sin que + subjunktiv kad je različit (Siempre sale sin que nadie lo oiga, uvijek izlazi a da ga nitko ne čuje).",
+					"Hrvatski govornici često prevode „da razumiješ“ doslovno i kažu para que entiendes ili čak para tú entiendes; glagol mora biti u subjunktivu: para que entiendas. Česta je pogreška i para que kad subjekt ostaje isti (estudio para que yo apruebe), što je pogrešno: estudio para aprobar. Ne pomaže ni hrvatski „da“, koji ide s prezentom u oba slučaja. Namjera u prošlosti traži drugi oblik, imperfekt subjunktiva (Te lo expliqué para que lo entendieras); on dolazi u jednoj od sljedećih lekcija."
+				],
+				"examples": [
+					{
+						"id": "b1-subjunctive-purpose-1",
+						"text": "Estudio todos los días para aprobar el examen.",
+						"translation": "Učim svaki dan da bih položio ispit.",
+						"focus": "para aprobar",
+						"distractors": [
+							"para que yo apruebe",
+							"para apruebo",
+							"por aprobar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-purpose-2",
+						"text": "Te lo explico otra vez para que lo entiendas.",
+						"translation": "Objasnit ću ti to još jednom da bi razumio.",
+						"focus": "entiendas",
+						"distractors": [
+							"entiendes",
+							"entender",
+							"entenderás"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-purpose-3",
+						"text": "Os lo digo para que no os preocupéis.",
+						"translation": "Kažem vam to da se ne biste brinuli.",
+						"focus": "preocupéis",
+						"distractors": [
+							"preocupáis",
+							"preocuparéis",
+							"preocupar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-purpose-4",
+						"text": "Vengo a que me ayudes con la mudanza.",
+						"translation": "Došao sam da mi pomogneš oko selidbe.",
+						"focus": "a que me ayudes",
+						"distractors": [
+							"a me ayudar",
+							"para me ayudas",
+							"a que me ayudas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-purpose-5",
+						"text": "—¿Para qué quieres el coche? —Para ir a Toledo.",
+						"translation": "„Za što ti treba auto?“ „Da odem u Toledo.“",
+						"focus": "Para qué",
+						"distractors": [
+							"Para que",
+							"Qué para",
+							"Para cuál"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-purpose-6",
+						"text": "Se fue de la fiesta sin decir nada.",
+						"translation": "Otišao je sa zabave ne rekavši ništa.",
+						"focus": "sin decir",
+						"distractors": [
+							"sin que diga",
+							"sin dice",
+							"sin diciendo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-subjunctive-purpose-7",
+						"text": "Mi hermano siempre sale de casa sin que nadie lo oiga.",
+						"translation": "Moj brat uvijek izlazi iz kuće a da ga nitko ne čuje.",
+						"focus": "oiga",
+						"distractors": [
+							"oye",
+							"oír",
+							"oirá"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 16,
+			"label": "Odnosne rečenice sa subjunktivom",
+			"lesson": {
+				"id": "b1-relative-subjunctive",
+				"level": "b1",
+				"title": "Odnosne rečenice sa subjunktivom: busco un piso que tenga terraza",
+				"summary": "Iza imenice indikativ opisuje nešto poznato i stvarno (vivo en un piso que tiene terraza); subjunktiv opisuje nešto što tražiš, ne poznaješ ili misliš da ne postoji (busco un piso que tenga terraza, no conozco a nadie que hable ruso).",
+				"pattern": [
+					"poznato: indikativ: Vivo en un piso que tiene terraza.",
+					"nepoznato ili nepostojeće: subjunktiv: Busco un piso que tenga terraza. No hay nadie que lo sepa.",
+					"otvoren izbor: lo que + subjunktiv: Haz lo que quieras."
+				],
+				"body": [
+					"Odnosna rečenica s que opisuje imenicu, kao hrvatska rečenica s „koji“. Glagol joj je u indikativu kad govoriš o nečemu stvarnom i poznatom: Vivo en un piso que tiene terraza (stan postoji, u njemu živim). Trabajo en una empresa que está en Chamartín. U subjunktiv ide kad stvar nije određena: nešto što tražiš, želiš ili trebaš, ali još nisi našao, pa ne znaš postoji li uopće: Busco un piso que tenga terraza y que no sea muy caro. Necesitamos a alguien que hable inglés. Quiero un trabajo que me guste. Oglasi za stanove i poslove u Španjolskoj puni su toga: Se busca camarero que tenga experiencia. Se alquila habitación a chica que no fume. Ista rečenica može ići na oba načina: Busco un piso que tiene terraza (češće busco el piso que tiene terraza) znači da si taj određeni stan već vidio i opet ga tražiš.",
+					"Subjunktiv se upotrebljava i za ono što ne postoji, nakon nadie, nada, ninguno i no hay: No conozco a nadie que hable ruso. No hay nada que me guste en esta tienda. En mi barrio no hay ningún bar que abra los lunes. Isto vrijedi za pitanja postoji li takvo što: ¿Hay alguien que sepa arreglar la lavadora? ¿Conocéis algún restaurante que esté abierto ahora? Usporedi s tvrdnjom o nečemu što postoji: En mi clase hay un chico que habla ruso. S lo que subjunktiv ostavlja izbor otvorenim, što je u Španjolskoj vrlo često: Haz lo que quieras (radi što god želiš), Pide lo que te apetezca. S indikativom je lo que nešto poznato: Siempre hago lo que dice mi madre.",
+					"Hrvatski u svim tim rečenicama ima isti prezent („stan koji ima terasu“), pa hrvatski govornici posvuda stavljaju indikativ; u španjolskom stan koji još nisi našao traži tenga. Pazi i na osobni a: s određenom osobom za koju znaš da postoji upotrijebi a i indikativ: Busco a una chica que vive aquí (određenu djevojku; znam da živi ovdje). S osobom koja još nije određena obično nema a, a glagol je u subjunktivu: Busco una chica que hable inglés para cuidar a los niños. Nakon alguien i nadie a ipak uvijek stoji: Necesito a alguien que me ayude. No conozco a nadie que viva en Sevilla."
+				],
+				"examples": [
+					{
+						"id": "b1-relative-subjunctive-1",
+						"text": "Busco un piso que tenga terraza, pero no encuentro ninguno.",
+						"translation": "Tražim stan s terasom, ali ne mogu nijedan naći.",
+						"focus": "tenga",
+						"distractors": [
+							"tiene",
+							"tener",
+							"tengo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-subjunctive-2",
+						"text": "No conozco a nadie que hable ruso.",
+						"translation": "Ne poznajem nikoga tko govori ruski.",
+						"focus": "hable",
+						"distractors": [
+							"habla",
+							"hablar",
+							"hablo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-subjunctive-3",
+						"text": "Vivimos en un piso que tiene una terraza enorme.",
+						"translation": "Živimo u stanu koji ima ogromnu terasu.",
+						"focus": "tiene",
+						"distractors": [
+							"tenga",
+							"tener",
+							"tienen"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-subjunctive-4",
+						"text": "¿Hay alguien aquí que sepa arreglar la lavadora?",
+						"translation": "Ima li ovdje netko tko zna popraviti perilicu rublja?",
+						"focus": "sepa",
+						"distractors": [
+							"saber",
+							"sepas",
+							"sé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-subjunctive-5",
+						"text": "Se busca dependiente que hable inglés y alemán.",
+						"translation": "Traži se prodavač koji govori engleski i njemački.",
+						"focus": "hable",
+						"distractors": [
+							"habla",
+							"hablar",
+							"hablando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-subjunctive-6",
+						"text": "Haz lo que quieras, a mí me da igual.",
+						"translation": "Radi što god želiš, meni je svejedno.",
+						"focus": "quieras",
+						"distractors": [
+							"querer",
+							"querrás",
+							"queriendo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-subjunctive-7",
+						"text": "Busco a una chica que vive en este edificio; se llama Lucía.",
+						"translation": "Tražim jednu djevojku koja živi u ovoj zgradi; zove se Lucía.",
+						"focus": "vive",
+						"distractors": [
+							"viva",
+							"vivir",
+							"vivo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-relative-subjunctive-8",
+						"text": "No hay nada que me guste en esta tienda.",
+						"translation": "U ovoj trgovini nema ničega što mi se sviđa.",
+						"focus": "guste",
+						"distractors": [
+							"gusta",
+							"gustar",
+							"gusten"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 17,
+			"label": "Perfekt subjunktiva: haya hecho",
+			"lesson": {
+				"id": "b1-perfect-subjunctive",
+				"level": "b1",
+				"title": "Perfekt subjunktiva: me alegra que hayas venido",
+				"summary": "Haya, hayas, haya, hayamos, hayáis, hayan + particip čine perfekt subjunktiva: Me alegra que hayas venido. No creo que haya llegado todavía. S cuando označava buduću radnju koja će biti završena: Cuando hayas terminado, llámame.",
+				"pattern": [
+					"haya, hayas, haya, hayamos, hayáis, hayan + particip",
+					"Has venido. → Me alegra que hayas venido. Ha llegado. → No creo que haya llegado.",
+					"završeno prije nekog budućeg trenutka: Cuando hayas terminado, llámame."
+				],
+				"body": [
+					"Perfekt subjunktiva tvori se od prezenta subjunktiva glagola haber i participa: haya, hayas, haya, hayamos, hayáis, hayan + hablado, comido, vivido. Participi su isti kao u perfectu, uključujući nepravilne: haya hecho, hayas dicho, hayamos visto, hayáis puesto, hayan vuelto. Kao i u perfectu, između haber i participa ne dolazi ništa, a zamjenice za objekt stoje ispred haya: No creo que lo haya visto. Me extraña que no te lo hayan dicho.",
+					"Upotrebljavaš ga kad neki okidač iz prethodnih lekcija traži subjunktiv (osjećaj, sumnja, želja, bezlični izrazi), a događaj pripada vremenu perfecta: danas, ovaj tjedan, nedavno, ikad, s ya ili todavía no. Ha llegado bien → Espero que haya llegado bien. Habéis venido → Me alegra que hayáis venido. No ha llamado todavía → Es raro que no haya llamado todavía. Ojalá haya aprobado (nadam se da je položila; ispit je gotov, rezultat se još ne zna). Prezent subjunktiva govori o sadašnjosti ili budućnosti, a perfekt o nečemu što je već učinjeno: Me alegra que vengas (dolaziš) prema Me alegra que hayas venido (došao si, ovdje si).",
+					"S cuando, hasta que, en cuanto i después de que perfekt subjunktiva označava buduću radnju koja će biti završena prije neke druge: Cuando hayas terminado, llámame (kad završiš). No me voy hasta que hayáis recogido la cocina. Često je moguć i prezent subjunktiva (Cuando termines, llámame); perfekt naglašava da je radnja dovršena, iako hrvatski u oba slučaja kaže „kad završiš“. Hrvatski govornici za „drago mi je da si došao“ često stavljaju indikativ iza okidača (me alegra que has venido ✗), jer hrvatski ondje ima obični perfekt, ili prezent subjunktiva (me alegra que vengas), koji znači da tek dolaziš. Pluskvamperfekt subjunktiva (hubiera hecho) pripada višoj razini."
+				],
+				"examples": [
+					{
+						"id": "b1-perfect-subjunctive-1",
+						"text": "Me alegra mucho que hayas venido a la fiesta.",
+						"translation": "Jako mi je drago što si došao na zabavu.",
+						"focus": "hayas venido",
+						"distractors": [
+							"has venido",
+							"hayas venir",
+							"habías venido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-subjunctive-2",
+						"text": "No creo que Marta haya llegado todavía.",
+						"translation": "Ne vjerujem da je Marta već stigla.",
+						"focus": "haya llegado",
+						"distractors": [
+							"ha llegado",
+							"haya llegada",
+							"hay llegado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-subjunctive-3",
+						"text": "Cuando hayas terminado los deberes, llámame.",
+						"translation": "Kad završiš zadaću, nazovi me.",
+						"focus": "hayas terminado",
+						"distractors": [
+							"has terminado",
+							"habrás terminado",
+							"hayas terminada"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-subjunctive-4",
+						"text": "Es raro que Pablo no nos haya llamado esta mañana.",
+						"translation": "Čudno je što nas Pablo jutros nije nazvao.",
+						"focus": "haya llamado",
+						"distractors": [
+							"ha llamado",
+							"haya llamando",
+							"hay llamado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-subjunctive-5",
+						"text": "Espero que lo hayáis pasado bien en Granada.",
+						"translation": "Nadam se da vam je bilo lijepo u Granadi.",
+						"focus": "hayáis",
+						"distractors": [
+							"habéis",
+							"habíais",
+							"haber"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-subjunctive-6",
+						"text": "Ojalá Lucía haya aprobado el examen de conducir.",
+						"translation": "Nadam se da je Lucía položila vozački ispit.",
+						"focus": "haya aprobado",
+						"distractors": [
+							"ha aprobado",
+							"hay aprobado",
+							"haber aprobado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-subjunctive-7",
+						"text": "Me alegra que vengas a cenar mañana.",
+						"translation": "Drago mi je što sutra dolaziš na večeru.",
+						"focus": "vengas",
+						"distractors": [
+							"hayas venido",
+							"vienes",
+							"vendrás"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-perfect-subjunctive-8",
+						"text": "No me voy hasta que hayáis recogido la cocina.",
+						"translation": "Ne idem dok ne pospremite kuhinju.",
+						"focus": "hayáis recogido",
+						"distractors": [
+							"habéis recogido",
+							"hayáis recogida",
+							"habréis recogido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 18,
+			"label": "Imperfekt subjunktiva: oblici",
+			"lesson": {
+				"id": "b1-imperfect-subjunctive-forms",
+				"level": "b1",
+				"title": "Imperfekt subjunktiva: hablara, comiera, tuviera, fuera",
+				"summary": "Uzmi oblik za ellos iz indefinida, ukloni -ron i dodaj -ra, -ras, -ra, -ramos, -rais, -ran: hablaron → hablara, tuvieron → tuviera, fueron → fuera. Nosotros ima naglasni znak: habláramos. Oblici na -se (hablase, tuviese) znače isto.",
+				"pattern": [
+					"oblik za ellos iz indefinida − ron + -ra, -ras, -ra, -ramos, -rais, -ran",
+					"hablaron → hablara, habláramos, hablarais · tuvieron → tuviera · fueron → fuera",
+					"za prepoznavanje: hablase, hablases, hablase, hablásemos, hablaseis, hablasen"
+				],
+				"body": [
+					"Imperfekt subjunktiva gradi se od jednog oblika koji već znaš: oblika za ellos u indefinidu. Ukloni -ron i dodaj -ra, -ras, -ra, -ramos, -rais, -ran. Hablaron → hablara, hablaras, hablara, habláramos, hablarais, hablaran. Comieron → comiera, comieras, comiera, comiéramos, comierais, comieran. Vivieron → viviera. Oblik za yo i za él isti je, kao u prezentu subjunktiva, pa tko je u pitanju otkriva subjekt ili kontekst. Nosotros ima naglasni znak na samoglasniku ispred -ramos: habláramos, comiéramos, tuviéramos, fuéramos. Oblik za vosotros ga nema: hablarais, comierais, fuerais.",
+					"Pravilo vrijedi za sve glagole, pa nepravilne glagole dobivaš bez dodatnog učenja ako znaš indefinido: tuvieron → tuviera, estuvieron → estuviera, hicieron → hiciera, dijeron → dijera, trajeron → trajera, pudieron → pudiera, quisieron → quisiera, supieron → supiera, vinieron → viniera, dieron → diera, a fueron → fuera i za ser i za ir. Glagoli na -ir zadržavaju promjenu samoglasnika iz indefinida: pidieron → pidiera, sirvieron → sirviera, durmieron → durmiera, sintieron → sintiera. Isto vrijedi za y kod leer i oír: leyeron → leyera, oyeron → oyera, construyeron → construyera.",
+					"Postoji i drugi niz nastavaka, -se, -ses, -se, -semos, -seis, -sen: hablase, comiese, tuviese, fuese, s istim naglasnim znakom u nosotros (hablásemos). Znači potpuno isto i čest je u Španjolskoj, u pisanom jeziku i u govoru mnogih ljudi, pa ga nauči prepoznavati; sam upotrebljavaj oblike na -ra. Tipična je pogreška graditi oblik od infinitiva (tenera, hacera, decira) ili od oblika za yo u indefinidu; uvijek kreni od oblika za ellos: tuvieron → tuviera, hicieron → hiciera, dijeron → dijera. Za prenošenje tuđih riječi ne služi (dijo que estuviera cansado ✗); španjolski, kao i hrvatski, prenosi indikativom: dijo que estaba cansado. Upotreba slijedi u sljedećim lekcijama."
+				],
+				"examples": [
+					{
+						"id": "b1-imperfect-subjunctive-forms-1",
+						"text": "Mis padres querían que estudiara Medicina.",
+						"translation": "Roditelji su htjeli da studiram medicinu.",
+						"focus": "estudiara",
+						"distractors": [
+							"estudiera",
+							"estudiaría",
+							"estudiaba"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-forms-2",
+						"text": "Ojalá tuviéramos más vacaciones.",
+						"translation": "Kad bismo barem imali više godišnjeg odmora.",
+						"focus": "tuviéramos",
+						"distractors": [
+							"teneramos",
+							"tuvéramos",
+							"tuvimos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-forms-3",
+						"text": "Me pidió que le trajera un café.",
+						"translation": "Zamolio me da mu donesem kavu.",
+						"focus": "trajera",
+						"distractors": [
+							"trayera",
+							"traera",
+							"traje"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-forms-4",
+						"text": "Nos sorprendió que fuerais los primeros en llegar.",
+						"translation": "Iznenadilo nas je što ste vi stigli prvi.",
+						"focus": "fuerais",
+						"distractors": [
+							"fuérais",
+							"serais",
+							"fuisteis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-forms-5",
+						"text": "El profesor nos pidió que leyéramos el capítulo entero.",
+						"translation": "Profesor nas je zamolio da pročitamo cijelo poglavlje.",
+						"focus": "leyéramos",
+						"distractors": [
+							"leéramos",
+							"leíamos",
+							"leeríamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-forms-6",
+						"text": "Quería que me lo dijeras tú.",
+						"translation": "Htio sam da mi to ti kažeš.",
+						"focus": "dijeras",
+						"distractors": [
+							"decieras",
+							"dijieras",
+							"dirías"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-forms-7",
+						"text": "Le pedí al camarero que nos sirviera otra ronda.",
+						"translation": "Zamolio sam konobara da nam donese još jednu rundu.",
+						"focus": "sirviera",
+						"distractors": [
+							"serviera",
+							"sirvía",
+							"servía"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-forms-8",
+						"text": "Ayer mis compañeros hablaron con el jefe.",
+						"translation": "Jučer su moji kolege razgovarali sa šefom.",
+						"focus": "hablaron",
+						"distractors": [
+							"hablara",
+							"hablaran",
+							"hablaría"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Imperfekt subjunktiva u prošlosti",
+			"lesson": {
+				"id": "b1-imperfect-subjunctive-uses",
+				"level": "b1",
+				"title": "Imperfekt subjunktiva u prošlosti: quería que vinieras",
+				"summary": "Kad je glavni glagol u prošlom vremenu ili u kondicionalu, subjunktiv iza que ide u imperfekt subjunktiva: Quiero que vengas → Quería que vinieras. Obrađuju se i uljudno quisiera te ojalá + imperfekt subjunktiva za želje koje se teško mogu ispuniti.",
+				"pattern": [
+					"glavni glagol u prošlosti ili kondicionalu + que + imperfekt subjunktiva",
+					"Quiero que vengas. → Quería que vinieras. Me pide que lo llame. → Me pidió que lo llamara.",
+					"Quisiera una habitación doble. · Ojalá tuviera más tiempo."
+				],
+				"body": [
+					"Svi okidači iz prethodnih lekcija vrijede i u prošlosti: želje, utjecaj, osjećaji, bezlični izrazi, sumnja i namjera. Mijenja se samo vrijeme. Nakon glavnog glagola u prezentu, futuru, perfectu ili imperativu subjunktiv je u prezentu: Quiero que vengas. Nakon indefinida, imperfecta, pluskvamperfekta ili kondicionala u imperfektu je: Quería que vinieras a la fiesta. Mi jefe me pidió que lo llamara. Me molestó que no me avisaran. Era importante que llegáramos pronto. No creía que fuera verdad. Lo hice para que lo vieras. Me gustaría que vinierais a mi boda. Infinitiv s istim subjektom ostaje nepromijenjen: Quería venir.",
+					"Quisiera je vrlo uljudan način da nešto zatražiš, u trgovinama, hotelima i u službenim situacijama, kao hrvatsko „želio bih“: Quisiera una habitación doble para dos noches. Quisiera hablar con la directora. Quería i me gustaría također su uljudni i češći u svakodnevnom govoru. Ojalá + imperfekt subjunktiva izražava želju koja je malo vjerojatna ili nemoguća, kao „kad bih barem“: Ojalá tuviera más tiempo (ali nemam ga). Ojalá viviera cerca de la playa. Ojalá + prezent subjunktiva služi za želje koje se doista mogu ostvariti: Ojalá haga sol mañana.",
+					"Hrvatski u „htio sam da dođeš“ zadržava prezent, pa hrvatski govornici i u španjolskom nakon prošlog glagola ostavljaju prezent subjunktiva. U Španjolskoj glavni glagol u prošlosti traži imperfekt: me pidió que lo llamara. Prezent (me pidió que lo llame) moguć je samo kad je radnja još pred nama (ayer me pidió que lo llame mañana); imperfekt je uvijek siguran. Česta je pogreška i indikativ (me pidió que lo llamaba ✗, quería que venías ✗). Nakon perfecta, kojim se u Španjolskoj govori o današnjem danu, uobičajen je prezent, a čuje se i imperfekt: Esta mañana me ha pedido que lo llame (ili que lo llamara). Glagol okidač u prezentu može se i osvrnuti na završen događaj: Me alegra que vinieras ayer. Pogodbene rečenice sa si dolaze u sljedećoj lekciji."
+				],
+				"examples": [
+					{
+						"id": "b1-imperfect-subjunctive-uses-1",
+						"text": "Quería que vinieras a la cena de anoche.",
+						"translation": "Htio sam da dođeš na sinoćnju večeru.",
+						"focus": "vinieras",
+						"distractors": [
+							"vengas",
+							"venías",
+							"vendrías"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-uses-2",
+						"text": "Ayer mi jefe me pidió que lo llamara antes de las cinco, pero se me olvidó.",
+						"translation": "Jučer me šef zamolio da ga nazovem prije pet, ali sam zaboravio.",
+						"focus": "llamara",
+						"distractors": [
+							"llame",
+							"llamaba",
+							"llamaría"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-uses-3",
+						"text": "Me molestó mucho que no me avisarais.",
+						"translation": "Jako mi je smetalo što mi niste javili.",
+						"focus": "avisarais",
+						"distractors": [
+							"avisáis",
+							"avisasteis",
+							"aviséis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-uses-4",
+						"text": "Era importante que llegáramos pronto al aeropuerto.",
+						"translation": "Bilo je važno da rano stignemo u zračnu luku.",
+						"focus": "llegáramos",
+						"distractors": [
+							"llegamos",
+							"lleguemos",
+							"llegábamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-uses-5",
+						"text": "Al principio no creía que fuera verdad.",
+						"translation": "Isprva nisam vjerovao da je to istina.",
+						"focus": "fuera",
+						"distractors": [
+							"será",
+							"sea",
+							"fue"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-uses-6",
+						"text": "Buenos días, quisiera una habitación doble para dos noches.",
+						"translation": "Dobar dan, želio bih dvokrevetnu sobu za dvije noći.",
+						"focus": "quisiera",
+						"distractors": [
+							"quiera",
+							"quiso",
+							"quisieras"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-uses-7",
+						"text": "Ojalá tuviera más tiempo para leer.",
+						"translation": "Kad bih barem imao više vremena za čitanje.",
+						"focus": "tuviera",
+						"distractors": [
+							"tenía",
+							"tendría",
+							"tuve"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-imperfect-subjunctive-uses-8",
+						"text": "Mi jefe me pide que lo llame antes de las cinco.",
+						"translation": "Šef me moli da ga nazovem prije pet.",
+						"focus": "llame",
+						"distractors": [
+							"llamara",
+							"llamo",
+							"llamar"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Pogodbene rečenice sa si",
+			"lesson": {
+				"id": "b1-si-clauses",
+				"level": "b1",
+				"title": "Pogodbene rečenice: si llueve, si tuviera dinero",
+				"summary": "Stvarni uvjet: si + prezent, zatim prezent, futur ili imperativ (si llueve, nos quedamos en casa). Zamišljeni: si + imperfekt subjunktiva, zatim kondicional (si tuviera dinero, me compraría un piso). Iza si u uvjetu nikad kondicional, futur ni prezent subjunktiva.",
+				"pattern": [
+					"stvarno: si + prezent → prezent, futur ili imperativ: Si vienes, avísame.",
+					"zamišljeno: si + imperfekt subjunktiva → kondicional: Si tuviera dinero, viajaría.",
+					"como si + imperfekt subjunktiva: Habla como si fuera el jefe."
+				],
+				"body": [
+					"Stvarni uvjet je onaj koji se doista može ostvariti. Glagol iza si je u prezentu, a drugi dio u prezentu, futuru ili imperativu: Si llueve, nos quedamos en casa. Si tengo tiempo, te llamo (ili te llamaré). Si vienes a Madrid, avísame. Si queréis, os llevo en coche. Rečenica sa si može doći i na drugo mjesto: Avísame si vienes. To odgovara hrvatskom „ako“ s prezentom: „ako dođeš, javi mi“.",
+					"Zamišljeni uvjet je onaj koji je malo vjerojatan ili nemoguć sada ili u budućnosti, kao hrvatski „kad bih“ ili „da imam“. Glagol iza si ide u imperfekt subjunktiva, a drugi dio u kondicional: Si tuviera dinero, me compraría un piso en Madrid (nemam novca). Si viviera cerca de la playa, iría a nadar todos los días. Si yo fuera tú, no lo haría (u Španjolskoj je vrlo često i yo que tú). Usporedi: Si tengo tiempo, voy (moguće je) i Si tuviera tiempo, iría (nemam vremena). Oblik izgleda prošlo, ali govori o sadašnjosti. Como si (kao da) uvijek ide s imperfektom subjunktiva, i kad je riječ o sadašnjosti: Habla como si fuera el jefe. Me tratas como si tuviera cinco años.",
+					"Tri oblika nikad ne stoje iza si u uvjetu: kondicional (si tendría ✗), prezent subjunktiva (si tenga ✗) i futur (si vendrás ✗). Hrvatski govornici kažu si tendría jer prevode „kad bih imao“, u kojem je kondicional, a si vendrás jer budućnost osjećaju i u „ako budeš došao“ ili razgovornom „ako ćeš doći“. Reci si tuviera i si vienes. Si tendría čut ćeš u govoru u dijelovima sjeverne Španjolske, ali to nije standard. U svakodnevnom govoru u Španjolskoj čut ćeš i imperfecto u drugom dijelu (Si tuviera dinero, me compraba un piso); prepoznaj ga, ali sam upotrebljavaj kondicional. Si u značenju „li“ (u neizravnom pitanju), nakon glagola kao što su saber ili preguntar, druga je riječ i može ići s futurom: No sé si vendrá. Pretpostavke o prošlosti (si hubiera sabido...) dolaze na sljedećoj razini."
+				],
+				"examples": [
+					{
+						"id": "b1-si-clauses-1",
+						"text": "Si llueve mañana, nos quedamos en casa.",
+						"translation": "Ako sutra bude padala kiša, ostat ćemo kod kuće.",
+						"focus": "llueve",
+						"distractors": [
+							"llueva",
+							"lloverá",
+							"llovería"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-clauses-2",
+						"text": "Si vienes a Madrid, avísame.",
+						"translation": "Ako dođeš u Madrid, javi mi.",
+						"focus": "vienes",
+						"distractors": [
+							"vengas",
+							"vendrás",
+							"vendrías"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-clauses-3",
+						"text": "Si tuviera dinero, me compraría un piso en Madrid.",
+						"translation": "Kad bih imao novca, kupio bih stan u Madridu.",
+						"focus": "tuviera",
+						"distractors": [
+							"tendría",
+							"tenga",
+							"tendré"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-clauses-4",
+						"text": "Si yo fuera tú, no aceptaría ese trabajo.",
+						"translation": "Da sam na tvom mjestu, ne bih prihvatio taj posao.",
+						"focus": "fuera",
+						"distractors": [
+							"sería",
+							"sea",
+							"era"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-clauses-5",
+						"text": "Si vivierais más cerca, os veríamos más a menudo.",
+						"translation": "Da živite bliže, viđali bismo vas češće.",
+						"focus": "veríamos",
+						"distractors": [
+							"vimos",
+							"veamos",
+							"veremos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-clauses-6",
+						"text": "Habla como si fuera el dueño del bar.",
+						"translation": "Govori kao da je on vlasnik kafića.",
+						"focus": "fuera",
+						"distractors": [
+							"es",
+							"sea",
+							"sería"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-clauses-7",
+						"text": "Si tengo tiempo esta tarde, te llamo.",
+						"translation": "Ako budem imao vremena poslijepodne, nazvat ću te.",
+						"focus": "tengo",
+						"distractors": [
+							"tenga",
+							"tendría",
+							"tendré"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-si-clauses-8",
+						"text": "Si me tocara la lotería, dejaría de trabajar.",
+						"translation": "Kad bih dobio na lotu, prestao bih raditi.",
+						"focus": "dejaría",
+						"distractors": [
+							"dejé",
+							"deje",
+							"dejaré"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Neupravni govor: dice que, pregunta si",
+			"lesson": {
+				"id": "b1-reported-speech-present",
+				"level": "b1",
+				"title": "Neupravni govor: dice que, pregunta si",
+				"summary": "Kad je glagol prenošenja u prezentu, vremena se ne mijenjaju: «Vengo mañana» → Dice que viene mañana. Pitanja da/ne idu sa si (me pregunta si quiero ir), ostala zadržavaju upitnu riječ (pregunta dónde está la estación), a naredbe que + subjunktiv (dice que vengas).",
+				"pattern": [
+					"izjava: dice que + isto vrijeme: Dice que viene mañana. Dice que ha llegado.",
+					"pitanje: pregunta si... / pregunta dónde, qué, cuándo...: Me pregunta si quiero ir.",
+					"naredba: dice que + subjunktiv: «Ven» → Dice que vengas."
+				],
+				"body": [
+					"Kad prenosiš ono što netko govori sada, na telefonu, u poruci ili maloprije, upotrebljavaš glagol prenošenja u prezentu: dice que, cuenta que, explica que. Vremena ostaju kakva su bila, baš kao u hrvatskom: «Estoy en el tren» → Dice que está en el tren. «He perdido el autobús» → Dice que ha perdido el autobús. «Llegaré tarde» → Dice que llegará tarde. Isto vrijedi nakon perfecta, koji se računa kao sadašnjost: Me ha dicho que viene. Veznik que nikad se ne izostavlja, kao ni hrvatsko „da“: dice que viene, a ne dice viene.",
+					"Pitanja se prenose glagolom preguntar. Pitanje da/ne ide sa si, kao hrvatsko „li“: «¿Quieres venir?» → Me pregunta si quiero ir. Pitanje s upitnom riječi zadržava je, zajedno s naglasnim znakom: «¿Dónde está la estación?» → Pregunta dónde está la estación. Pregunta qué hora es. U svakodnevnom govoru u Španjolskoj čut ćeš i que ispred nje: Pregunta que dónde está, Me pregunta que si quiero ir. Naredba ili molba prenosi se s que + prezent subjunktiva, kao hrvatsko „kaže da dođeš“: «Ven a las ocho» → Dice que vengas a las ocho. «No toques nada» → Dice que no toques nada. Pide que le llaméis.",
+					"Kad se govornik promijeni, s njim se mijenjaju osobe i mjesta: Juan kaže «Mi coche está aquí» → Juan dice que su coche está allí. Yo postaje él ili ella, mi postaje su, aquí postaje allí, a venir i traer mogu postati ir i llevar: «¿Vienes a mi casa?» → Me pregunta si voy a su casa. Pitanje se ne prenosi glagolom decir (dice si quiero ✗); upotrijebi preguntar. Pazi i na razliku koju hrvatski izražava drukčije: „kaže da dolazi“ i „kaže da dođe“ u hrvatskom se razlikuju samo glagolom, a u španjolskom načinom. Dice que venga ne znači da kaže kako dolazi, nego da kaže da netko treba doći. Za prenošenje činjenice upotrijebi indikativ: dice que viene. Prenošenje s glagolom u prošlosti dolazi u sljedećoj lekciji."
+				],
+				"examples": [
+					{
+						"id": "b1-reported-speech-present-1",
+						"text": "Laura dice que viene mañana a comer.",
+						"translation": "Laura kaže da sutra dolazi na ručak.",
+						"focus": "dice que",
+						"distractors": [
+							"dice a que",
+							"dice de que",
+							"dice"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-2",
+						"text": "Me pregunta si quiero ir al cine con ella.",
+						"translation": "Pita me želim li ići s njom u kino.",
+						"focus": "si",
+						"distractors": [
+							"que",
+							"qué",
+							"de que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-3",
+						"text": "Un turista me pregunta dónde está la estación de Atocha.",
+						"translation": "Jedan me turist pita gdje je kolodvor Atocha.",
+						"focus": "dónde",
+						"distractors": [
+							"donde",
+							"si dónde",
+							"que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-4",
+						"text": "Mamá dice que vengas a cenar ya.",
+						"translation": "Mama kaže da odmah dođeš na večeru.",
+						"focus": "vengas",
+						"distractors": [
+							"venir",
+							"vinieras",
+							"ven"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-5",
+						"text": "Juan dice que ha perdido el autobús y que llega tarde.",
+						"translation": "Juan kaže da mu je pobjegao autobus i da će zakasniti.",
+						"focus": "ha perdido",
+						"distractors": [
+							"haya perdido",
+							"ha perdida",
+							"ha perder"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-6",
+						"text": "Pablo: «Mi móvil está en la mesa». Pablo dice que su móvil está en la mesa.",
+						"translation": "Pablo: „Mobitel mi je na stolu.“ Pablo kaže da mu je mobitel na stolu.",
+						"focus": "su móvil",
+						"distractors": [
+							"mi móvil",
+							"tu móvil",
+							"sus móvil"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-present-7",
+						"text": "Mis padres preguntan qué queréis cenar esta noche.",
+						"translation": "Moji roditelji pitaju što želite za večeru.",
+						"focus": "qué",
+						"distractors": [
+							"que",
+							"si qué",
+							"lo qué"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Neupravni govor u prošlosti: dijo que",
+			"lesson": {
+				"id": "b1-reported-speech-past",
+				"level": "b1",
+				"title": "Neupravni govor u prošlosti: dijo que estaba cansado",
+				"summary": "Kad je glagol prenošenja u prošlosti (dijo, preguntó, contó, explicó, pidió), vremena se pomiču unatrag: estoy → estaba, he llegado ili llegué → había llegado, vendré → vendría, ven → que viniera. Mijenjaju se i vremenski izrazi: mañana → al día siguiente, ayer → el día anterior.",
+				"pattern": [
+					"prezent → imperfecto · perfecto, indefinido → pluskvamperfekt · futur → kondicional",
+					"imperativ, prezent subjunktiva → imperfekt subjunktiva: «Llámame» → Me dijo que lo llamara.",
+					"hoy → aquel día · mañana → al día siguiente · ayer → el día anterior"
+				],
+				"body": [
+					"Kad prenosiš poslije, glagolom u prošlosti kao što su dijo, contó, explicó ili preguntó, glagoli se obično pomiču jedan korak unatrag. Prezent → imperfecto: «Estoy cansado» → Dijo que estaba cansado. Perfecto ili indefinido → pluskvamperfekt: «He llegado», «Llegué ayer» → Dijo que había llegado. Uz izraz za prošlo vrijeme indefinido može i ostati: Dijo que llegó el lunes. Futur → kondicional: «Vendré» → Dijo que vendría. Ir a + infinitiv → iba a: «Voy a llamar» → Dijo que iba a llamar. Imperfecto, pluskvamperfekt i kondicional ostaju kakvi jesu. Pitanja se ponašaju jednako: «¿Tienes hambre?» → Me preguntó si tenía hambre. «¿Dónde vives?» → Me preguntó dónde vivía.",
+					"Naredbe i molbe, u imperativu ili prezentu subjunktiva, idu u imperfekt subjunktiva: «Llámame» → Me dijo que lo llamara. «No llegues tarde» → Me pidió que no llegara tarde. «Venid» → Nos dijo que fuéramos. Riječi za vrijeme i mjesto mijenjaju se kad dan i mjesto više nisu isti: hoy → aquel día ili ese día, mañana → al día siguiente, ayer → el día anterior, la semana que viene → la semana siguiente, aquí → allí. Ako prenosiš istoga dana perfectom (Esta mañana Ana me ha dicho que viene), ništa se ne pomiče, jer se perfecto računa kao sadašnjost.",
+					"Ovo je glavna zamka za hrvatske govornike: hrvatski ne pomiče vremena („rekao je da je umoran“, „rekao je da će doći“), pa se u španjolskom lako zadrže izvorna vremena (dijo que viene mañana ✗ o prošlom tjednu); kad je trenutak prošao, reci dijo que vendría al día siguiente. Činjenica koja još vrijedi može zadržati svoje vrijeme: Me dijo que es de Bilbao i Me dijo que era de Bilbao obje su ispravne; prva naglašava da je to još uvijek tako. Česte su pogreške i pomicanje u jednom glagolu, a ne u sljedećem, te kondicional umjesto prezenta (dijo que estaría cansado ✗ za «estoy cansado»). U ovoj lekciji glagoli prenošenja su decir, preguntar, contar, explicar i pedir; ostali dolaze na sljedećoj razini."
+				],
+				"examples": [
+					{
+						"id": "b1-reported-speech-past-1",
+						"text": "Ayer Carlos me dijo que estaba muy cansado.",
+						"translation": "Jučer mi je Carlos rekao da je jako umoran.",
+						"focus": "estaba",
+						"distractors": [
+							"estuviera",
+							"esté",
+							"estaban"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-2",
+						"text": "Me dijo que había llegado a Madrid el día anterior.",
+						"translation": "Rekla mi je da je u Madrid stigla dan prije.",
+						"focus": "había llegado",
+						"distractors": [
+							"ha llegado",
+							"haya llegado",
+							"hubo llegado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-3",
+						"text": "Lucía nos dijo que vendría a la fiesta, pero al final no vino.",
+						"translation": "Lucía nam je rekla da će doći na zabavu, ali na kraju nije došla.",
+						"focus": "vendría",
+						"distractors": [
+							"vendrá",
+							"venga",
+							"vino"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-4",
+						"text": "Mi madre me dijo que la llamara al llegar.",
+						"translation": "Mama mi je rekla da je nazovem kad stignem.",
+						"focus": "llamara",
+						"distractors": [
+							"llamaré",
+							"llamar",
+							"llamiera"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-5",
+						"text": "El médico me preguntó si tenía fiebre.",
+						"translation": "Liječnik me pitao imam li temperaturu.",
+						"focus": "si tenía",
+						"distractors": [
+							"que tenía",
+							"si tenga",
+							"si tuviera"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-6",
+						"text": "En marzo, Ana me explicó que empezaba un trabajo nuevo al día siguiente.",
+						"translation": "U ožujku mi je Ana objasnila da sutradan počinje na novom poslu.",
+						"focus": "al día siguiente",
+						"distractors": [
+							"mañana",
+							"el día anterior",
+							"ayer"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-7",
+						"text": "Mi compañera me dijo que es de Bilbao.",
+						"translation": "Kolegica mi je rekla da je iz Bilbaa.",
+						"focus": "es",
+						"distractors": [
+							"sea",
+							"será",
+							"fuera"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-reported-speech-past-8",
+						"text": "Nos pidió que no hiciéramos ruido después de las once.",
+						"translation": "Zamolio nas je da ne dižemo buku nakon jedanaest.",
+						"focus": "hiciéramos",
+						"distractors": [
+							"hacíamos",
+							"hacemos",
+							"haceríamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Por i para: još značenja",
+			"lesson": {
+				"id": "b1-por-para-extended",
+				"level": "b1",
+				"title": "Por i para: još značenja",
+				"summary": "Para izražava i usporedbu (para ser extranjero, hablas muy bien) i rok (para el viernes); por vršitelja radnje (escrito por Cervantes), „umjesto, zbog“ (lo hago por ti), približno vrijeme i mjesto (por aquí, por Navidad), učestalost (dos veces por semana) i, u Španjolskoj, ir a por (voy a por pan).",
+				"pattern": [
+					"para: para ser extranjero... · ¿para cuándo? · no estoy para bromas",
+					"por: escrito por · lo hago por ti · por aquí, por Navidad · dos veces por semana",
+					"Španjolska: ir a por = otići po: Voy a por pan."
+				],
+				"body": [
+					"Para ne izražava samo namjeru i odredište. Uspoređuje s onim što bi se očekivalo: Para ser extranjero, hablas muy bien español (za stranca govoriš jako dobro). Para enero, hace mucho calor. Para su edad, es muy alto. Izražava rok, kao hrvatsko „do“: ¿Para cuándo lo necesitas? — Para el viernes. Estar para + infinitiv znači „upravo se spremati“ (El tren está para salir; u Španjolskoj je češće a punto de), a u niječnom obliku „nije mi do toga“: No estoy para bromas.",
+					"Por uvodi vršitelja radnje u pasivu: El Quijote fue escrito por Cervantes (hrvatski ovdje radije kaže aktivom „napisao ga je Cervantes“). Znači i „umjesto nekoga“ ili „zbog, radi nekoga“: Lo hago por ti. Hoy trabajo yo por Marta. Izražava približno mjesto ili vrijeme: ¿Hay una farmacia por aquí? Paseamos por el Retiro. Nos vemos por Navidad. Izražava učestalost i omjer: dos veces por semana (jednako je često dos veces a la semana), cien euros por persona. Estar por + infinitiv znači da nešto tek treba napraviti (La cocina está por limpiar) ili da si u napasti nešto učiniti (Estoy por quedarme en casa).",
+					"U Španjolskoj ir a por znači „otići po nešto“: Voy a por pan. Ve a por el coche. To je posve standardno i svi tako govore; u Latinskoj Americi kaže se ir por ili ir a buscar. Hrvatsko „idem po kruh“ lako te navede na doslovno voy por pan, što zvuči latinoamerički; u Španjolskoj reci voy a por pan. Neki parovi mijenjaju značenje s prijedlogom: Este regalo es para ti (ti ga dobivaš) prema Lo hago por ti (zbog tebe ili umjesto tebe). Compro flores para mi madre (ona ih dobiva) prema Te cambio mi bocadillo por tu zumo (zamjena). Hrvatsko „za“ pokriva oba značenja, pa hrvatski govornici lako stave para i za zamjenu, plaćanje ili zahvalu (gracias para ✗, pagué diez euros para el libro ✗); ondje dolazi por: gracias por, pagué diez euros por el libro."
+				],
+				"examples": [
+					{
+						"id": "b1-por-para-extended-1",
+						"text": "Para ser extranjero, hablas muy bien español.",
+						"translation": "Za stranca govoriš jako dobro španjolski.",
+						"focus": "Para ser",
+						"distractors": [
+							"Para estar",
+							"Por estar",
+							"Ser para"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-por-para-extended-2",
+						"text": "El Quijote fue escrito por Cervantes.",
+						"translation": "Don Quijotea napisao je Cervantes.",
+						"focus": "por",
+						"distractors": [
+							"para",
+							"de",
+							"con"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-por-para-extended-3",
+						"text": "Hoy no puedes ir a la reunión, así que voy yo por ti.",
+						"translation": "Danas ne možeš ići na sastanak, pa idem ja umjesto tebe.",
+						"focus": "por ti",
+						"distractors": [
+							"para ti",
+							"por tú",
+							"para tú"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-por-para-extended-4",
+						"text": "Este regalo es para ti, por tu cumpleaños.",
+						"translation": "Ovaj poklon je za tebe, za rođendan.",
+						"focus": "para ti",
+						"distractors": [
+							"por ti",
+							"para tú",
+							"a ti"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-por-para-extended-5",
+						"text": "¿Hay una farmacia por aquí?",
+						"translation": "Ima li ovdje negdje ljekarna?",
+						"focus": "por aquí",
+						"distractors": [
+							"para aquí",
+							"a aquí",
+							"en por aquí"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-por-para-extended-6",
+						"text": "Voy al gimnasio dos veces por semana.",
+						"translation": "U teretanu idem dvaput tjedno.",
+						"focus": "por semana",
+						"distractors": [
+							"para semana",
+							"en semana",
+							"de semana"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-por-para-extended-7",
+						"text": "Espera, que voy a por pan y vuelvo.",
+						"translation": "Čekaj, skoknut ću po kruh i odmah se vraćam.",
+						"focus": "a por",
+						"distractors": [
+							"a para",
+							"para",
+							"de por"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-por-para-extended-8",
+						"text": "¿Para cuándo necesitas el informe?",
+						"translation": "Do kada ti treba izvješće?",
+						"focus": "Para cuándo",
+						"distractors": [
+							"Por cuándo",
+							"Cuándo para",
+							"Para cuando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Konstrukcije sa se: pasiv i bezlično",
+			"lesson": {
+				"id": "b1-passive-se-extended",
+				"level": "b1",
+				"title": "Konstrukcije sa se: se venden pisos, se busca a los responsables",
+				"summary": "Sa stvarima se + glagol slaže se sa stvari: se vende piso, se venden pisos, se ha cancelado el vuelo. S određenim osobama se + glagol u jednini + a: se busca a los responsables. Španjolski radije bira se ili aktivnu rečenicu nego pasiv sa ser.",
+				"pattern": [
+					"se + glagol koji se slaže sa stvari: Se vende piso. Se venden pisos. Se han cancelado dos vuelos.",
+					"se + glagol u jednini + a + osoba: Se busca a los responsables. Se contrató a dos personas.",
+					"se + glagol bez objekta: Aquí se está muy bien. Se vive bien en Valencia."
+				],
+				"body": [
+					"Već poznaješ se + glagol za ono što ne radi nitko određen. To je vrlo slično hrvatskom „prodaje se stan“, „prodaju se stanovi“: glagol se slaže sa stvari. Se vende piso, Se venden pisos. Se ha cancelado el vuelo, Se han cancelado los vuelos. Se alquilan habitaciones. Se necesitan camareros. Na natpisima i u govoru naići ćeš i na se vende pisos, ali standardni je oblik množina, pa piši se venden pisos.",
+					"Kad je objekt određena osoba ili skupina, dobiva osobni a, i tada je glagol uvijek u jednini: Se busca a los responsables del robo. Se contrató a dos personas nuevas. Se detuvo a tres sospechosos. Ovdje te hrvatski može zavarati („traže se odgovorni“): ne piši se buscan a los responsables. S glagolima bez izravnog objekta se + glagol u jednini znači „ljudi općenito“, kao hrvatsko „ovdje se dobro živi“: Aquí se está muy bien. Se vive bien en Valencia. En este bar se come de maravilla. En esta empresa se trabaja mucho.",
+					"Pasiv sa ser (El museo fue inaugurado por el rey) pripada službenom pisanom jeziku i vijestima, uglavnom kad se navodi vršitelj radnje. U svakodnevnom španjolskom, kad nije riječ ni o kome određenom, upotrijebi se (El museo se inauguró en 1992) ili aktivni glagol u trećem licu množine, kao hrvatsko „otvorili su novi kafić“ (Han abierto un bar nuevo, Me han robado la cartera); kad je vršitelj važan, upotrijebi aktivnu rečenicu (Cervantes escribió el Quijote). Tko svaki pasiv prevede sa ser (la cartera fue robada, el bar fue abierto), govori gramatički ispravno, ali ukočeno. Postoji i uno (aquí uno come bien), ali normalan je izbor se. Nehotični se (se me ha olvidado) dolazi u sljedećoj lekciji."
+				],
+				"examples": [
+					{
+						"id": "b1-passive-se-extended-1",
+						"text": "Se venden pisos nuevos en el centro.",
+						"translation": "Prodaju se novi stanovi u centru.",
+						"focus": "Se venden",
+						"distractors": [
+							"Se vende",
+							"Se venda",
+							"Se vendan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-se-extended-2",
+						"text": "Esta mañana se ha cancelado el vuelo a Roma.",
+						"translation": "Jutros je otkazan let za Rim.",
+						"focus": "se ha cancelado",
+						"distractors": [
+							"se han cancelado",
+							"se ha cancelada",
+							"se es cancelado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-se-extended-3",
+						"text": "Se busca a los responsables del robo.",
+						"translation": "Traže se odgovorni za pljačku.",
+						"focus": "Se busca",
+						"distractors": [
+							"Se buscan",
+							"Se busque",
+							"Busca se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-se-extended-4",
+						"text": "El año pasado se contrató a dos personas nuevas en mi oficina.",
+						"translation": "Prošle su godine u mom uredu zaposlene dvije nove osobe.",
+						"focus": "a dos personas",
+						"distractors": [
+							"dos personas",
+							"de dos personas",
+							"en dos personas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-se-extended-5",
+						"text": "En este pueblo se vive muy bien.",
+						"translation": "U ovom se selu jako dobro živi.",
+						"focus": "se vive",
+						"distractors": [
+							"se viven",
+							"uno se vive",
+							"vive se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-se-extended-6",
+						"text": "Han abierto un bar nuevo en mi calle.",
+						"translation": "Otvorili su novi kafić u mojoj ulici.",
+						"focus": "Han abierto",
+						"distractors": [
+							"Han abrido",
+							"Se han abierto",
+							"Han abiertos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-passive-se-extended-7",
+						"text": "Aquí se está muy bien en verano.",
+						"translation": "Ljeti je ovdje jako ugodno.",
+						"focus": "se está",
+						"distractors": [
+							"se es",
+							"se están",
+							"está se"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Nehotični se: se me ha olvidado",
+			"lesson": {
+				"id": "b1-accidental-se",
+				"level": "b1",
+				"title": "Nehotični se: se me ha olvidado, se me cayó el móvil",
+				"summary": "Za nezgode španjolski stvar čini subjektom, a osobu izražava zamjenicom neizravnog objekta: se me ha olvidado, se me cayó el móvil, se nos ha roto la lavadora. Glagol se slaže sa stvari: se me han olvidado las llaves.",
+				"pattern": [
+					"se + me, te, le, nos, os, les + glagol koji se slaže sa stvari",
+					"Se me ha roto el móvil. Se me han roto las gafas.",
+					"a + osoba da kažeš kome: A Pablo se le ha olvidado la cartera."
+				],
+				"body": [
+					"Kad kažeš da ti se nešto dogodilo a da nisi htio, španjolski upotrebljava se + zamjenicu neizravnog objekta + glagol: Se me ha olvidado (zaboravio sam; doslovno, zaboravilo mi se). Se me cayó el móvil. Se nos ha roto la lavadora. ¿Se te ha acabado la leche? Se le ha perdido la cartera. Ovdje ti hrvatski jako pomaže: „pao mi je mobitel“, „pokvarila nam se perilica“, „izgubio mu se novčanik“ grade se na isti način. Red riječi je stalan: najprije se, zatim zamjenica, pa glagol. Česti glagoli: olvidar, caer, romper, perder, acabar, estropear, quemar, escapar (se me ha escapado el tren) i ocurrir (se me ha ocurrido una idea).",
+					"Glagol se slaže sa stvari, a ne s osobom, kao i u hrvatskom („pale su mi čaše“): Se me ha olvidado la contraseña, Se me han olvidado las llaves. Se me cayó el vaso, Se me cayeron los vasos. Zamjenica kaže kome se to dogodilo: me, te, le, nos, os, les. Za imenovanje osobe dodaj a + imenicu: A mi hermano se le ha estropeado el coche. A los niños se les ha caído el helado. Kao i inače u Španjolskoj, današnje nezgode idu u perfecto (Esta mañana se me ha roto el móvil), a jučerašnje i ranije u indefinido (Ayer se me cayó el móvil).",
+					"Tko preuzima krivnju, kaže olvidé las llaves, perdí la cartera, rompí el vaso. To je gramatički ispravno, ali te prikazuje kao onoga tko je to učinio, a rompí el vaso može zvučati namjerno; za nezgodu je prirodan izbor se me ha roto el vaso. Učenici također slažu glagol s osobom (se me he olvidado ✗), zaborave množinu (se me ha olvidado las llaves ✗) ili zamijene zamjenice (me se ha olvidado ✗, čuje se u ponekom govoru, ali nije standard). Hrvatski red „mi se“ ovdje navodi na pogrešku: u španjolskom na prvom mjestu uvijek stoji se."
+				],
+				"examples": [
+					{
+						"id": "b1-accidental-se-1",
+						"text": "¡Vaya! Se me ha olvidado el paraguas en el bar.",
+						"translation": "Joj! Zaboravio sam kišobran u kafiću.",
+						"focus": "Se me ha olvidado",
+						"distractors": [
+							"Me se ha olvidado",
+							"Se me he olvidado",
+							"Se me han olvidado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-accidental-se-2",
+						"text": "Esta mañana se me han olvidado las llaves en casa.",
+						"translation": "Jutros sam zaboravio ključeve kod kuće.",
+						"focus": "se me han olvidado",
+						"distractors": [
+							"se me ha olvidado",
+							"me se han olvidado",
+							"se me he olvidado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-accidental-se-3",
+						"text": "Ayer se me cayó el móvil al suelo y se rompió la pantalla.",
+						"translation": "Jučer mi je mobitel pao na pod i razbio se zaslon.",
+						"focus": "se me cayó",
+						"distractors": [
+							"me se cayó",
+							"se me caí",
+							"se me cayeron"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-accidental-se-4",
+						"text": "¡Se nos ha roto la lavadora otra vez!",
+						"translation": "Opet nam se pokvarila perilica rublja!",
+						"focus": "Se nos ha roto",
+						"distractors": [
+							"Nos se ha roto",
+							"Se nos hemos roto",
+							"Se nos han roto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-accidental-se-5",
+						"text": "¿Se te ha acabado la leche? Te compro un cartón.",
+						"translation": "Nestalo ti je mlijeka? Kupit ću ti jedan tetrapak.",
+						"focus": "Se te ha acabado",
+						"distractors": [
+							"Te se ha acabado",
+							"Se te has acabado",
+							"Se te han acabado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-accidental-se-6",
+						"text": "A Pablo se le ha perdido la cartera en el metro.",
+						"translation": "Pablu se izgubio novčanik u metrou.",
+						"focus": "se le",
+						"distractors": [
+							"le se",
+							"se lo",
+							"se la"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-accidental-se-7",
+						"text": "Rompí la carta a propósito porque no quería leerla.",
+						"translation": "Namjerno sam poderao pismo jer ga nisam htio čitati.",
+						"focus": "Rompí",
+						"distractors": [
+							"Se me rompió",
+							"Rompió me",
+							"Se rompí"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Glagoli promjene: ponerse, quedarse, hacerse",
+			"lesson": {
+				"id": "b1-change-verbs",
+				"level": "b1",
+				"title": "Glagoli promjene: ponerse, quedarse, hacerse, volverse",
+				"summary": "Španjolski nema jedan glagol za „postati“: ponerse + pridjev za nagle, prolazne promjene (se puso rojo), quedarse za posljedice (me quedé sin batería), hacerse za postupne ili odabrane promjene (se hizo famoso), volverse za karakter (se ha vuelto muy raro) i convertirse en + imenica.",
+				"pattern": [
+					"ponerse + pridjev: me pongo nervioso · quedarse + pridjev ili sin: se quedó ciego, me quedé sin batería",
+					"hacerse + imenica ili pridjev: se hizo famoso, hacerse vegetariano",
+					"volverse + pridjev: se ha vuelto muy raro · convertirse en + imenica: se convirtió en un problema"
+				],
+				"body": [
+					"Ponerse + pridjev služi za nagle, obično privremene promjene raspoloženja, zdravlja ili izgleda: Me pongo nervioso en los exámenes. Se puso rojo. Se ha puesto enfermo. Se pone muy contenta cuando la llamas. Quedarse služi za posljedicu nečega što se dogodilo, često gubitak ili trajno stanje: Se quedó embarazada. Me quedé sin batería. Nos hemos quedado sin dinero. Mi abuelo se quedó ciego. Quedarse calvo, quedarse sordo, quedarse dormido (zaspati). Hrvatski ovdje često ima jedan glagol s prefiksom (pocrvenjeti, oslijepiti, ogluhnuti) ili izraz poput „ostati bez“, pa se zapitaj kakva je promjena.",
+					"Hacerse služi za postupne promjene ili one do kojih se dolazi trudom ili izborom, s imenicama i nekim pridjevima: Se hizo famoso con su primera película. Me he hecho vegetariana. Se hizo rico. Hacerse mayor (odrasti, ostarjeti). Volverse + pridjev služi za duboku promjenu nečijeg karaktera, često neočekivanu i nagore: Desde que trabaja en el banco, se ha vuelto muy raro. Se volvió loco. Convertirse en + imenica služi za preobrazbu, kao hrvatsko „pretvoriti se u“: El pueblo se convirtió en una ciudad. Susrest ćeš i llegar a ser za dolazak do nekog položaja nakon dugog truda (llegó a ser ministra); prepoznaj ga, ali ga ne upotrebljavaj za svakodnevne promjene.",
+					"Hrvatski govornici traže jedan glagol za „postati“ i uzimaju llegar a ser ili hacerse svaki put: llegó a ser nervioso ✗, me hago nervioso ✗ (me pongo nervioso), se hizo ciego ✗ (se quedó ciego). Zapitaj se je li promjena nagla (ponerse), posljedica (quedarse), postupna ili odabrana (hacerse), promjena karaktera (volverse) ili preobrazba u nešto drugo (convertirse en). Svi ti glagoli trebaju zamjenicu, kao povratni glagoli u hrvatskom: me puse nervioso, a ne puse nervioso."
+				],
+				"examples": [
+					{
+						"id": "b1-change-verbs-1",
+						"text": "Siempre me pongo nervioso antes de un examen.",
+						"translation": "Uvijek postanem nervozan prije ispita.",
+						"focus": "me pongo",
+						"distractors": [
+							"me hago",
+							"me vuelvo",
+							"me quedo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-change-verbs-2",
+						"text": "Cuando vio a Lucía, se puso rojo como un tomate.",
+						"translation": "Kad je ugledao Lucíju, pocrvenio je kao rak.",
+						"focus": "se puso",
+						"distractors": [
+							"se hizo",
+							"se convirtió",
+							"se llegó"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-change-verbs-3",
+						"text": "Me he quedado sin batería y no puedo llamarte.",
+						"translation": "Ispraznila mi se baterija i ne mogu te nazvati.",
+						"focus": "quedado",
+						"distractors": [
+							"puesto",
+							"hecho",
+							"vuelto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-change-verbs-4",
+						"text": "Con su primera novela, se hizo famosa en toda España.",
+						"translation": "Prvim je romanom postala slavna u cijeloj Španjolskoj.",
+						"focus": "se hizo",
+						"distractors": [
+							"se convirtió",
+							"se quedó",
+							"llegó"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-change-verbs-5",
+						"text": "Mi hermana se ha hecho vegetariana este año.",
+						"translation": "Moja je sestra ove godine postala vegetarijanka.",
+						"focus": "hecho",
+						"distractors": [
+							"puesto",
+							"quedado",
+							"convertido"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-change-verbs-6",
+						"text": "Desde que es jefe, Álvaro se ha vuelto muy antipático.",
+						"translation": "Otkako je šef, Álvaro je postao jako neugodan.",
+						"focus": "vuelto",
+						"distractors": [
+							"quedado",
+							"convertido",
+							"llegado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-change-verbs-7",
+						"text": "En pocos años, el pueblo se convirtió en una ciudad turística.",
+						"translation": "Za nekoliko se godina selo pretvorilo u turistički grad.",
+						"focus": "se convirtió en",
+						"distractors": [
+							"se hizo en",
+							"se puso en",
+							"se volvió en"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-change-verbs-8",
+						"text": "Mi abuelo se quedó ciego a los setenta años.",
+						"translation": "Djed mi je oslijepio sa sedamdeset godina.",
+						"focus": "se quedó",
+						"distractors": [
+							"se hizo",
+							"se convirtió",
+							"llegó a ser"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Neutralni lo: lo bueno, lo que",
+			"lesson": {
+				"id": "b1-neuter-lo",
+				"level": "b1",
+				"title": "Neutralni lo: lo bueno, lo de ayer, lo que",
+				"summary": "Lo + pridjev pretvara osobinu u pojam: lo bueno, lo mejor, lo importante. Lo de znači „ono s, ona stvar oko“ (lo de ayer), lo que znači „ono što“ (lo que más me gusta), a lo + pridjev + que izražava stupanj (no sabes lo cansada que estoy).",
+				"pattern": [
+					"lo + pridjev u muškom rodu jednine: Lo bueno es que... Lo mejor de Madrid es...",
+					"lo de + imenica ili prilog: lo de ayer · lo que: Lo que más me gusta es...",
+					"lo + pridjev ili prilog + que: No sabes lo cansada que estoy."
+				],
+				"body": [
+					"Lo + pridjev u muškom rodu jednine znači „ono dobro, dobra strana“, slično hrvatskom pridjevu u srednjem rodu („dobro je to što...“, „najbolje je bilo...“): Lo bueno es que el piso está cerca del metro. Lo malo de vivir en Madrid es el alquiler. Lo importante es la salud. Lo mejor del viaje fue la comida; lo peor, el calor. Nikad nije el ili la: el bueno znači „onaj dobri“, osoba ili imenica muškog roda (el bueno de la película, pozitivac u filmu), a la buena je žena ili imenica ženskog roda. Lo je član, a hrvatski članove ne poznaje, pa ga je lako izostaviti: za „dobro je to što“ reci lo bueno es que.",
+					"Lo de + imenica ili prilog znači „ono s, ona stvar oko“, bez imenovanja: ¿Qué ha pasado con lo de ayer? Lo de tu hermano es increíble. Lo que znači „ono što“ ili „što“: Lo que más me gusta de Madrid es la gente. No me creo lo que me cuentas. Lo que pasa es que... (stvar je u tome da...) vrlo je često u španjolskom razgovoru: Lo que pasa es que no tengo tiempo.",
+					"Lo + pridjev ili prilog + que izražava stupanj, nakon glagola kao što su saber, ver ili imaginar i u uskličnim rečenicama, kao hrvatsko „koliko“: No sabes lo cansada que estoy (ne znaš koliko sam umorna). Ya verás lo bien que lo pasamos. ¡Lo caros que están los pisos! Ovdje lo ostaje isti, ali se pridjev slaže s osobom ili stvari: lo cansada za ženu, lo caros za los pisos. Za „dobra stvar“ nemoj reći la cosa buena; španjolski kaže lo bueno. Za pojam je uvijek lo, nikad el (el bueno es que ✗). Lo kao zamjenica za izravni objekt (lo veo) druga je riječ, obrađena ranije."
+				],
+				"examples": [
+					{
+						"id": "b1-neuter-lo-1",
+						"text": "Lo bueno de este piso es que tiene mucha luz.",
+						"translation": "Dobra strana ovog stana je to što ima puno svjetla.",
+						"focus": "Lo bueno",
+						"distractors": [
+							"El bueno",
+							"La buena",
+							"Lo buena"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-neuter-lo-2",
+						"text": "Lo malo de vivir en Madrid es el precio del alquiler.",
+						"translation": "Loša strana života u Madridu je cijena najma.",
+						"focus": "Lo malo",
+						"distractors": [
+							"El malo",
+							"Los malos",
+							"Lo mala"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-neuter-lo-3",
+						"text": "Lo mejor del viaje fue la comida.",
+						"translation": "Najbolja stvar na putovanju bila je hrana.",
+						"focus": "Lo mejor",
+						"distractors": [
+							"El mejor",
+							"Lo más mejor",
+							"Lo mejores"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-neuter-lo-4",
+						"text": "¿Qué ha pasado al final con lo de tu hermano?",
+						"translation": "Pa što je na kraju bilo s onom stvari s tvojim bratom?",
+						"focus": "lo de",
+						"distractors": [
+							"lo que de",
+							"de lo",
+							"lo del"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-neuter-lo-5",
+						"text": "Lo que más me gusta de Madrid es la gente.",
+						"translation": "Ono što mi se najviše sviđa u Madridu su ljudi.",
+						"focus": "Lo que",
+						"distractors": [
+							"El que",
+							"Que",
+							"Lo cual"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-neuter-lo-6",
+						"text": "No sabes lo cansada que está mi madre.",
+						"translation": "Ne znaš koliko je moja mama umorna.",
+						"focus": "lo cansada",
+						"distractors": [
+							"lo cansado",
+							"la cansada",
+							"el cansado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-neuter-lo-7",
+						"text": "Lo que pasa es que no tengo tiempo.",
+						"translation": "Stvar je u tome što nemam vremena.",
+						"focus": "Lo que pasa",
+						"distractors": [
+							"Que pasa",
+							"El que pasa",
+							"Lo cual pasa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-neuter-lo-8",
+						"text": "El bueno de la película muere al final.",
+						"translation": "Pozitivac iz filma na kraju umire.",
+						"focus": "El bueno",
+						"distractors": [
+							"Lo bueno",
+							"Los bueno",
+							"El buena"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Veznici za mišljenja i argumente",
+			"lesson": {
+				"id": "b1-connectors-argument",
+				"level": "b1",
+				"title": "Veznici za mišljenja: aunque, sin embargo, como, sino",
+				"summary": "Aunque + indikativ za poznatu činjenicu (aunque llueve, salimos), sin embargo i en cambio za suprotnost, por eso i así que za posljedicu, como na početku za uzrok, ya que, además, en primer lugar, en resumen, sino nakon niječnice i španjolski razgovorni vale, o sea, es que, pues.",
+				"pattern": [
+					"suprotnost: aunque + činjenica, sin embargo, en cambio · no es X, sino Y",
+					"uzrok i posljedica: como... (na početku), ya que, por eso, así que",
+					"redoslijed: en primer lugar, además, por un lado... por otro, en resumen · govor: vale, o sea, es que, pues"
+				],
+				"body": [
+					"Za suprotnost aunque + indikativ uvodi činjenicu koja ne sprječava ostalo, kao hrvatsko „iako“: Aunque llueve, vamos a dar un paseo (kiša pada). Aunque + subjunktiv (aunque llueva) znači „čak i ako“; zasad ga samo prepoznaj. Sin embargo (ipak, međutim) povezuje dvije rečenice i stoji na početku druge, između zareza ili nakon točke sa zarezom: El piso es pequeño; sin embargo, tiene mucha luz. En cambio stavlja dvije različite stvari jednu uz drugu, kao „a ja, s druge strane“: Mi hermano es muy ordenado; yo, en cambio, soy un desastre. Sino ispravlja nakon niječnice (ne ovo, nego ono), kao hrvatsko „nego“: No vivo en Madrid, sino en Alcalá. No es caro, sino barato. Pero nakon niječnice umjesto toga nešto dodaje, kao „ali“: No es caro, pero es pequeño.",
+					"Za uzrok i posljedicu como + uzrok stoji na početku rečenice, kao hrvatsko „budući da“: Como no venías, me fui a casa. Como es tarde, cojo un taxi. U sredini upotrijebi porque: Me fui a casa porque no venías. Ya que (budući da, s obzirom na to da) može stajati na oba mjesta: Ya que estás aquí, ayúdame. Por eso (zato) i así que (pa, tako da) uvode posljedicu: Estaba cansado; por eso me fui pronto. No tengo coche, así que voy en metro. Da mišljenje izložiš uredno, upotrijebi en primer lugar, en segundo lugar, además, por un lado... por otro (lado), a en resumen za sažetak.",
+					"Razgovorni španjolski u Španjolskoj pun je malih riječi. Vale znači „može, u redu“ i izražava slaganje: —¿Quedamos a las ocho? —Vale. O sea znači „mislim, dakle“: O sea, que no vienes. Es que uvodi ispriku ili objašnjenje, kao hrvatsko „pa znaš, stvar je u tome“: —¿Vienes? —Es que tengo que trabajar. Pues znači „pa, onda“: Pues yo no estoy de acuerdo. —No tengo hambre. —Pues no comas.",
+					"Como u sredini rečenice ne znači „jer“ (me fui como no venías ✗); ondje como znači „kao“, pa upotrijebi porque. Nakon niječnice drži se hrvatske razlike: „nego“ je sino, „ali“ je pero (no vivo en Madrid pero en Alcalá ✗; ispravno je sino). Hrvatsko „ipak“ može stajati i na kraju rečenice („idem ipak“), ali sin embargo ne može (voy sin embargo ✗); ondje španjolski kaže voy de todas formas ili aun así. Sin embargo stoji na početku druge rečenice ili, između zareza, unutar nje (El piso, sin embargo, tiene mucha luz); nikad na samom kraju. Službeni pisani veznici kao što su no obstante i por consiguiente dolaze na sljedećoj razini."
+				],
+				"examples": [
+					{
+						"id": "b1-connectors-argument-1",
+						"text": "Aunque llueve, vamos a dar un paseo.",
+						"translation": "Iako pada kiša, idemo u šetnju.",
+						"focus": "Aunque",
+						"distractors": [
+							"Sino",
+							"Sin embargo",
+							"Así que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-2",
+						"text": "El piso es pequeño; sin embargo, tiene mucha luz.",
+						"translation": "Stan je malen; međutim, ima puno svjetla.",
+						"focus": "sin embargo",
+						"distractors": [
+							"sino",
+							"como",
+							"ya que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-3",
+						"text": "Como no venías, me fui a casa.",
+						"translation": "Budući da nisi dolazio, otišao sam kući.",
+						"focus": "Como",
+						"distractors": [
+							"Sino",
+							"Sin embargo",
+							"En cambio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-4",
+						"text": "Me fui a casa porque no venías.",
+						"translation": "Otišao sam kući jer nisi dolazio.",
+						"focus": "porque",
+						"distractors": [
+							"como",
+							"sino",
+							"por qué"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-5",
+						"text": "No vivo en Madrid, sino en Alcalá de Henares.",
+						"translation": "Ne živim u Madridu, nego u Alcali de Henares.",
+						"focus": "sino",
+						"distractors": [
+							"pero",
+							"si no",
+							"sin embargo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-6",
+						"text": "No tengo coche, así que voy al trabajo en metro.",
+						"translation": "Nemam auto, pa na posao idem metroom.",
+						"focus": "así que",
+						"distractors": [
+							"aunque",
+							"sino",
+							"como"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-7",
+						"text": "—¿Vienes al cine esta noche? —Es que tengo que trabajar.",
+						"translation": "„Ideš večeras u kino?“ „Pa znaš, moram raditi.“",
+						"focus": "Es que",
+						"distractors": [
+							"Es",
+							"Que es",
+							"Ya que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "b1-connectors-argument-8",
+						"text": "Mi hermano es muy ordenado; yo, en cambio, soy un desastre.",
+						"translation": "Moj brat je jako uredan; ja sam, s druge strane, katastrofa.",
+						"focus": "en cambio",
+						"distractors": [
+							"sino",
+							"así que",
+							"como"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}

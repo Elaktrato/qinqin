@@ -1,0 +1,2365 @@
+{
+	"level": {
+		"id": "a1"
+	},
+	"rows": [
+		{
+			"row": 18,
+			"label": "Dani, mjeseci, datumi i veliki brojevi",
+			"lesson": {
+				"id": "a1-days-dates",
+				"level": "a1",
+				"title": "Dani, mjeseci, datumi i brojevi do milijun",
+				"summary": "Dani i mjeseci pišu se malim slovom, kao u hrvatskom. U ponedjeljak je el lunes, ponedjeljkom los lunes. Datum je el 3 de mayo, godine se čitaju kao cijeli glavni broj (dos mil veintiséis), a stotice se slažu s imenicom: doscientas personas.",
+				"pattern": [
+					"el lunes (u ponedjeljak), los lunes (ponedjeljkom); hoy es lunes, tres de mayo",
+					"el + broj + de + mjesec + de + godina: el doce de octubre de 2026; el uno (ili el primero) de enero",
+					"cien, ciento uno, doscientos/as, quinientos/as, setecientos/as, novecientos/as, mil, un millón de"
+				],
+				"body": [
+					"Dani u tjednu su lunes, martes, miércoles, jueves, viernes, sábado i domingo. Muškog su roda i, kao i mjeseci, pišu se malim slovom, baš kao u hrvatskom: enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre. Za „u ponedjeljak“ španjolski uzima član, bez prijedloga: El lunes tengo un examen (U ponedjeljak imam ispit). Član u množini znači svaki tjedan, kao naš oblik „ponedjeljkom“: Los lunes tengo clase de inglés (Ponedjeljkom imam sat engleskog). Dani koji završavaju na -s u množini se ne mijenjaju (el martes, los martes), a sábado i domingo dobivaju -s (los sábados, los domingos). Kad kažeš koji je dan, upotrijebi ser bez člana: Hoy es viernes. Vikend je el fin de semana, u Španjolskoj često samo el finde.",
+					"Datum se kaže el + broj + de + mjesec: el tres de mayo, el veinticinco de diciembre. Pitaš ¿Qué día es hoy?, a odgovaraš Hoy es tres de mayo ili, u Španjolskoj vrlo često, Estamos a tres de mayo. Pazi: mi u datumu kažemo redni broj („treći svibnja“), a španjolski uzima glavni broj. Samo prvi dan u mjesecu može imati redni broj: el uno de enero ili el primero de enero; u Španjolskoj je el uno češći, a primero se čuje, češće u Latinskoj Americi. Za sve ostale dane reci običan broj: el dos, el tres, nikad el tercero de mayo. Godine se čitaju kao jedan cijeli glavni broj: 1970. je mil novecientos setenta, 2026. je dos mil veintiséis, a ne redni broj kao u hrvatskom „tisuću devetsto sedamdesete“. Godinu nikad ne dijeli na dva dijela: diecinueve setenta na španjolskom ne znači ništa. Godina se piše bez točke, ni unutar broja ni iza njega (2026), a puni datum s dva de: el doce de octubre de 2026.",
+					"Cien je sto, samostalno i ispred imenice ili mil: cien euros, cien mil personas. Od 101 do 199 postaje ciento: ciento uno, ciento veinte euros (nikad cien veinte). Stotice od 200 do 900 slažu se s imenicom u rodu: doscientos libros, ali doscientas personas, trescientas casas. Nauči tri nepravilne: quinientos (500, ne cincocientos), setecientos (700, ne sietecientos) i novecientos (900, ne nuevecientos). Mil (tisuću) kao broj nema un ni množinu: mil euros, dos mil, tres mil quinientos (miles de, tisuće, imenica je: miles de personas). Millón je imenica: un millón, dos millones, i ispred imenice traži de: un millón de euros, tres millones de habitantes. To je slično hrvatskom „milijun eura“ s genitivom. Y spaja samo desetice i jedinice: ciento treinta y dos, nikad ciento y treinta. Za decimale Španjolska koristi zarez, kao i mi: 2,5 kilos. Za tisuće ćeš često vidjeti točku (1.500 euros), no RAE danas preporučuje da se četveroznamenkasti brojevi pišu bez razmaka i točke, a dulji s razmakom: 1500 euros, 25 000 habitantes.",
+					"Hrvatski govornici često prevode „u ponedjeljak“ doslovno kao en lunes; primjer za usporedbu, El lunes tengo un examen, pokazuje španjolski način, samo s članom. Druga je česta pogreška redni broj u datumu (el tercero de mayo) i u godini. Drugi primjer za usporedbu, doscientas personas, pokazuje još jednu zamku: u hrvatskom se „dvjesto“ ne mijenja po rodu, a španjolske stotice su pridjevi i slažu se s imenicom ženskog roda, pa je doscientos personas pogrešno."
+				],
+				"examples": [
+					{
+						"id": "a1-days-dates-1",
+						"text": "El lunes tengo un examen.",
+						"translation": "U ponedjeljak imam ispit.",
+						"focus": "El lunes",
+						"distractors": [
+							"En lunes",
+							"En el lunes",
+							"A lunes"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-2",
+						"text": "Los sábados trabajo en un bar.",
+						"translation": "Subotom radim u jednom baru.",
+						"focus": "Los sábados",
+						"distractors": [
+							"En sábados",
+							"Los sábado",
+							"En los sábados"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-3",
+						"text": "Hoy es jueves, tres de mayo.",
+						"translation": "Danas je četvrtak, treći svibnja.",
+						"focus": "tres de mayo",
+						"distractors": [
+							"tres mayo",
+							"tercero de mayo",
+							"tres de Mayo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-4",
+						"text": "Mi cumpleaños es el uno de enero.",
+						"translation": "Rođendan mi je prvog siječnja.",
+						"focus": "el uno de enero",
+						"distractors": [
+							"el un de enero",
+							"el uno enero",
+							"la una de enero"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-5",
+						"text": "Mi piso es de mil novecientos setenta.",
+						"translation": "Moj je stan izgrađen 1970.",
+						"focus": "mil novecientos setenta",
+						"distractors": [
+							"diecinueve setenta",
+							"mil nuevecientos setenta",
+							"un mil novecientos setenta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-6",
+						"text": "En la boda hay doscientas personas.",
+						"translation": "Na vjenčanju je dvjesto ljudi.",
+						"focus": "doscientas",
+						"distractors": [
+							"doscientos",
+							"dos cientas",
+							"doscientes"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-7",
+						"text": "Son ciento veinte euros.",
+						"translation": "To je sto dvadeset eura.",
+						"focus": "ciento",
+						"distractors": [
+							"cien",
+							"cientos",
+							"un ciento"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-days-dates-8",
+						"text": "Madrid tiene más de tres millones de habitantes.",
+						"translation": "Madrid ima više od tri milijuna stanovnika.",
+						"focus": "millones de",
+						"distractors": [
+							"millón de",
+							"millones",
+							"millón"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 19,
+			"label": "Glagoli s promjenom osnove: e u ie",
+			"lesson": {
+				"id": "a1-stem-e-ie",
+				"level": "a1",
+				"title": "Glagoli s promjenom osnove: e > ie (quiero, queremos)",
+				"summary": "U nekim glagolima naglašeni e u osnovi postaje ie: quiero, quieres, quiere, quieren. Nosotros i vosotros zadržavaju e jer je naglasak na nastavku: queremos, queréis. Sami nastavci ostaju pravilni.",
+				"pattern": [
+					"querer: quiero, quieres, quiere, queremos, queréis, quieren",
+					"isto: pensar (pienso), empezar (empiezo), cerrar (cierro), entender (entiendo), preferir (prefiero)",
+					"querer / preferir + infinitiv: quiero aprender español, prefiero ir en metro"
+				],
+				"body": [
+					"U skupini čestih glagola posljednji e osnove pretvara se u ie kad god je na njemu naglasak. U prezentu se to događa u četiri oblika: yo, tú, él ili ella ili usted, kao i ellos ili ustedes. U nosotros i vosotros naglasak prelazi na nastavak pa e ostaje: quiero, quieres, quiere, queremos, queréis, quieren. Napiši šest oblika u dva stupca (yo, tú, él lijevo, nosotros, vosotros, ellos desno) i zaokruži četiri oblika koji se mijenjaju: crta ima oblik čizme, a nosotros i vosotros ostaju izvan nje. Zato se ti glagoli zovu i „glagoli čizme“. Nastavci su pravilni nastavci za -ar, -er i -ir: pensar daje pienso, piensas, piensa, pensamos, pensáis, piensan; empezar daje empiezo, empezamos; cerrar daje cierro, cerramos; entender daje entiendo, entendemos; preferir daje prefiero, preferimos, preferís, prefieren.",
+					"Ništa u infinitivu ne pokazuje da se glagol mijenja, pa ih uči zajedno s oblikom za yo ili s oznakom (ie), kako ih označavaju mnogi rječnici. I hrvatski ima glagole kojima se osnova mijenja u prezentu (moći: mogu, možeš), pa ti sama pojava neće biti strana. Querer znači htjeti, a uz osobu voljeti: Te quiero (Volim te). Querer i preferir uzimaju infinitiv izravno, bez prijedloga, kao i naši „htjeti“ i „više voljeti“: Quiero aprender español. Prefiero ir en metro. Pensar + infinitiv znači namjeravati, planirati: Pensamos ir a Sevilla en abril. Empezar ispred infinitiva traži a: Empiezo a trabajar a las nueve. Cerrar čuješ svaki dan u trgovinama: ¿A qué hora cierra la farmacia?",
+					"Česte su dvije suprotne pogreške. Neki prenose promjenu i u vosotros ili nosotros: quieréis, empiezáis, piensamos. Drugi je zaborave u jednini pa kažu quero ili penso. Neka odluči naglasak: u que-RÉIS i pen-SA-mos naglasak je na nastavku, pa e ostaje. Primjer za usporedbu, ¿Queréis tomar algo? (Hoćete li nešto popiti?), upućen društvu prijatelja, pokazuje oblik za vosotros bez ie. U Latinskoj Americi vosotros se ne koristi; tamo se skupini kaže ¿Quieren tomar algo?, s ustedes."
+				],
+				"examples": [
+					{
+						"id": "a1-stem-e-ie-1",
+						"text": "¿Queréis tomar algo?",
+						"translation": "Hoćete li nešto popiti? (društvu prijatelja)",
+						"focus": "Queréis",
+						"distractors": [
+							"Quieréis",
+							"Quierís",
+							"Querís"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-ie-2",
+						"text": "Mi hermana quiere estudiar Medicina.",
+						"translation": "Moja sestra želi studirati medicinu.",
+						"focus": "quiere",
+						"distractors": [
+							"quere",
+							"quiero",
+							"quieres"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-ie-3",
+						"text": "Pensamos ir a Sevilla en abril.",
+						"translation": "U travnju namjeravamo ići u Sevillu.",
+						"focus": "Pensamos",
+						"distractors": [
+							"Piensamos",
+							"Piensáis",
+							"Pensimos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-ie-4",
+						"text": "La farmacia cierra a las nueve.",
+						"translation": "Ljekarna se zatvara u devet.",
+						"focus": "cierra",
+						"distractors": [
+							"cerra",
+							"cierran",
+							"cierro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-ie-5",
+						"text": "¿Empezáis a trabajar a las ocho?",
+						"translation": "Počinjete li raditi u osam? (društvu prijatelja)",
+						"focus": "Empezáis",
+						"distractors": [
+							"Empiezáis",
+							"Empiezís",
+							"Empezan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-ie-6",
+						"text": "Yo no entiendo la pregunta.",
+						"translation": "Ne razumijem pitanje.",
+						"focus": "entiendo",
+						"distractors": [
+							"entendo",
+							"entiendes",
+							"entiende"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-ie-7",
+						"text": "Prefiero ir en metro.",
+						"translation": "Radije bih išao metroom.",
+						"focus": "Prefiero ir",
+						"distractors": [
+							"Prefiero a ir",
+							"Prefero ir",
+							"Prefiero que ir"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 20,
+			"label": "Glagoli s promjenom osnove: o u ue",
+			"lesson": {
+				"id": "a1-stem-o-ue",
+				"level": "a1",
+				"title": "Glagoli s promjenom osnove: o > ue (puedo, podemos)",
+				"summary": "U glagolima kao poder, volver, dormir i costar naglašeni o postaje ue: puedo, puedes, puede, pueden. Kao kod e > ie, nosotros i vosotros zadržavaju o: podemos, podéis. Jugar je jedini glagol u kojem u postaje ue: juego.",
+				"pattern": [
+					"poder: puedo, puedes, puede, podemos, podéis, pueden",
+					"isto: volver, dormir, costar (cuesta, cuestan), encontrar, recordar; jugar: juego, jugamos",
+					"poder + infinitiv: ¿Puedo pagar con tarjeta? No puedo venir el sábado."
+				],
+				"body": [
+					"Ovi glagoli slijede istu čizmu kao quiero i queremos, ali naglašeni o osnove postaje ue: puedo, puedes, puede, podemos, podéis, pueden. Isto se događa u volver (vuelvo, volvemos), dormir (duermo, dormimos, dormís), encontrar (encuentro, encontramos) i recordar (recuerdo, recordamos). Costar (stajati, koštati) koristi se gotovo samo u trećem licu: ¿Cuánto cuesta? (Koliko košta?) ¿Cuánto cuestan las patatas? Jugar je jedini glagol u kojem se u mijenja u ue: juego, juegas, juega, jugamos, jugáis, juegan. Ne mijenja se svaki o: comer, comprar, tomar i tocar su pravilni (como, compro, tomo, toco), pa glagole čizme uči jedan po jedan ili u rječniku traži oznaku (ue).",
+					"Poder + infinitiv kaže što možeš ili smiješ učiniti, bez prijedloga između, kao hrvatski „moći“: No puedo venir el sábado (Ne mogu doći u subotu). ¿Puedo pagar con tarjeta? (Mogu li platiti karticom?) ¿Podéis venir el sábado? tipičan je poziv društvu prijatelja. U Španjolskoj jugar ispred sporta ili igre traži a i član, pri čemu se a + el spaja u al: Juego al fútbol, Mi hijo juega al tenis, Jugamos a las cartas. Ne prenosi hrvatski „igram nogomet“ bez prijedloga: u velikom dijelu Latinske Amerike a i član često otpadaju (juego fútbol), ali u Španjolskoj ih zadrži.",
+					"Dvije su pogreške tipične. Prva je promjena i u vosotros ili nosotros: puedéis, puedemos, duermís. U po-DÉIS i dor-MÍS naglasak je na nastavku, pa o ostaje. Druga je ue u svakom glagolu s o, kao u cuempro ili cuemo; drugi primjer za usporedbu, Compro el pan en esta panadería, podsjeća da je comprar pravilan. Prvi primjer za usporedbu, ¿Podéis venir el sábado?, pokazuje oblik za vosotros bez ue."
+				],
+				"examples": [
+					{
+						"id": "a1-stem-o-ue-1",
+						"text": "¿Puedo pagar con tarjeta?",
+						"translation": "Mogu li platiti karticom?",
+						"focus": "Puedo",
+						"distractors": [
+							"Podo",
+							"Puedio",
+							"Podio"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-2",
+						"text": "¿Podéis venir el sábado?",
+						"translation": "Možete li doći u subotu? (društvu prijatelja)",
+						"focus": "Podéis",
+						"distractors": [
+							"Puedéis",
+							"Puedís",
+							"Podís"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-3",
+						"text": "¿Cuánto cuestan estas patatas?",
+						"translation": "Koliko koštaju ovi krumpiri?",
+						"focus": "cuestan",
+						"distractors": [
+							"costan",
+							"cuesta",
+							"cuestas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-4",
+						"text": "Los niños duermen ocho horas.",
+						"translation": "Djeca spavaju osam sati.",
+						"focus": "duermen",
+						"distractors": [
+							"dormen",
+							"duermon",
+							"durmen"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-5",
+						"text": "Vuelvo a casa a las siete.",
+						"translation": "Vraćam se kući u sedam.",
+						"focus": "Vuelvo",
+						"distractors": [
+							"Volvo",
+							"Vuelvio",
+							"Vuelbo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-6",
+						"text": "Mi hijo juega al fútbol los sábados.",
+						"translation": "Moj sin subotom igra nogomet.",
+						"focus": "juega al",
+						"distractors": [
+							"juga al",
+							"juega el",
+							"jugue al"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-7",
+						"text": "No recuerdo su nombre.",
+						"translation": "Ne sjećam se njegova imena.",
+						"focus": "recuerdo",
+						"distractors": [
+							"recordo",
+							"ricuerdo",
+							"recuerdio"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-o-ue-8",
+						"text": "Compro el pan en esta panadería.",
+						"translation": "Kruh kupujem u ovoj pekarnici.",
+						"focus": "Compro",
+						"distractors": [
+							"Cuempro",
+							"Compruo",
+							"Cumpro"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 21,
+			"label": "Glagoli s promjenom osnove: e u i",
+			"lesson": {
+				"id": "a1-stem-e-i",
+				"level": "a1",
+				"title": "Glagoli s promjenom osnove: e > i (pido, pedimos)",
+				"summary": "Nekoliko glagola na -ir mijenja naglašeni e u i: pedir (pido, pides, pide, piden), repetir, servir i seguir (sigo). Nosotros i vosotros zadržavaju e: pedimos, pedís. Pedir znači tražiti, naručiti nešto; preguntar znači pitati.",
+				"pattern": [
+					"pedir: pido, pides, pide, pedimos, pedís, piden",
+					"isto: repetir (repito), servir (sirvo), seguir (sigo, sigues, seguimos)",
+					"pedir algo (tražiti, naručiti) ≠ preguntar (pitati): pido la cuenta, pregunto dónde está"
+				],
+				"body": [
+					"Treći uzorak čizme imaju samo glagoli na -ir: naglašeni e osnove postaje i, a nosotros i vosotros zadržavaju e. Pedir (tražiti, naručiti) ide pido, pides, pide, pedimos, pedís, piden. Repetir mijenja samo posljednji e: repito, repites, repite, repetimos, repetís, repiten. Servir daje sirvo, sirves, sirve. Seguir (slijediti, nastaviti, još uvijek biti) ima i pravopisnu promjenu: u sigo otpada u iz gu, jer g ispred o ionako zvuči kao naš g, pa je sigo, sigues, sigue, seguimos, seguís, siguen. Vestirse (me visto) ide isto; upoznat ćeš ga kod povratnih glagola. Zapamti da preferir mijenja e u ie (prefiero), pa ti sam infinitiv ne govori koju promjenu glagol ima.",
+					"Pedir je glagol za naručivanje u baru ili restoranu. Među prijateljima pitaš ¿Qué pedís? (Što ćete uzeti?), a netko kaže Pedimos unas cañas y unas bravas (naručit ćemo nekoliko malih piva i patatas bravas). Pedir la cuenta je tražiti račun, pedir ayuda tražiti pomoć, pedir un taxi naručiti taksi, uvijek bez prijedloga: pido un café, ne pido por un café. Preguntar znači postaviti pitanje: Pregunto dónde está el baño. Pregunto el precio. Pitati za nekoga je preguntar por: Mi madre pregunta por ti.",
+					"Ovdje hrvatski pomaže: kao što razlikujemo „tražiti, naručiti“ i „pitati“, i španjolski razlikuje pedir i preguntar. Zato ne kaži pregunto la cuenta kad misliš pido la cuenta; primjer za usporedbu, Cuando terminamos, pido la cuenta, pokazuje pravi glagol. Pazi na oblik za vosotros u drugom primjeru za usporedbu, ¿Qué pedís?: e ostaje (pedís, ne pidís). I nikad ne zaboravi i u pido: oblik pedo, koji izgleda pravilno, postoji u španjolskom i znači prdež."
+				],
+				"examples": [
+					{
+						"id": "a1-stem-e-i-1",
+						"text": "¿Qué pedís?",
+						"translation": "Što ćete uzeti? (društvu prijatelja)",
+						"focus": "pedís",
+						"distractors": [
+							"pidís",
+							"pedéis",
+							"pidéis"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-2",
+						"text": "Pedimos unas cañas y unas bravas.",
+						"translation": "Naručit ćemo nekoliko malih piva i patatas bravas.",
+						"focus": "Pedimos",
+						"distractors": [
+							"Pidimos",
+							"Pidemos",
+							"Pedemos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-3",
+						"text": "El profesor repite la pregunta.",
+						"translation": "Profesor ponavlja pitanje.",
+						"focus": "repite",
+						"distractors": [
+							"repete",
+							"repiti",
+							"ripite"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-4",
+						"text": "Cuando terminamos, pido la cuenta.",
+						"translation": "Kad završimo, tražim račun.",
+						"focus": "pido",
+						"distractors": [
+							"pregunto",
+							"pedo",
+							"pidio"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-5",
+						"text": "Pregunto dónde está el baño.",
+						"translation": "Pitam gdje je zahod.",
+						"focus": "Pregunto",
+						"distractors": [
+							"Pido",
+							"Pido por",
+							"Pidio"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-6",
+						"text": "¿Sigues en Madrid?",
+						"translation": "Jesi li još u Madridu?",
+						"focus": "Sigues",
+						"distractors": [
+							"Siges",
+							"Segues",
+							"Siguis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-7",
+						"text": "Yo sigo la receta de mi abuela.",
+						"reading": "/ʝo ˈsiɣo la reˈθeta ðe mi aˈβwela/",
+						"translation": "Držim se bakina recepta.",
+						"focus": "sigo",
+						"distractors": [
+							"siguo",
+							"sego",
+							"seguo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-stem-e-i-8",
+						"text": "Este bar sirve tapas gratis.",
+						"translation": "Ovaj bar služi besplatne tapas.",
+						"focus": "sirve",
+						"distractors": [
+							"serve",
+							"sierve",
+							"servi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 22,
+			"label": "Glagoli nepravilni u obliku za yo",
+			"lesson": {
+				"id": "a1-yo-irregulars",
+				"level": "a1",
+				"title": "Glagoli nepravilni u obliku za yo: hago, pongo, salgo, conozco",
+				"summary": "Mnogi česti glagoli pravilni su osim u obliku za yo: hago, pongo, salgo, traigo, veo, doy, sé, conozco. Tener, venir i decir mijenjaju i osnovu (tengo, vienes; digo, dices), a oír daje oigo, oyes. Saber je za činjenice i vještine, conocer za ljude i mjesta.",
+				"pattern": [
+					"-go: hago, pongo, salgo, traigo; i s promjenom osnove: tengo, vengo, digo; oír: oigo, oyes",
+					"-zco: conozco, conduzco, traduzco, parezco; uz to veo, doy, sé",
+					"saber + činjenica ili infinitiv (sé nadar); conocer + mjesto ili a + osoba (conozco a Ana)"
+				],
+				"body": [
+					"Nekoliko vrlo čestih glagola nepravilno je samo u obliku za yo, a ostalih pet oblika je pravilno. Hacer (raditi, činiti, praviti): hago, haces, hace, hacemos, hacéis, hacen. Poner (staviti): pongo, pones. Salir (izaći, otići): salgo, sales. Traer (donijeti): traigo, traes. Ver (vidjeti): veo, ves, ve, vemos, veis, ven. Dar (dati): doy, das, da, damos, dais, dan. Saber (znati): sé, sabes, sabe; sé ima naglasni znak da se razlikuje od zamjenice se. Većina glagola na -cer i -cir iza samoglasnika dobiva -zco (iznimke su hacer i decir): conocer (conozco, conoces), conducir (conduzco), traducir (traduzco), parecer (parezco). Tri glagola imaju yo na -go i k tome promjenu osnove u čizmi: tener (tengo, tienes), venir (vengo, vienes, viene, venimos, venís, vienen) i decir (digo, dices, dice, decimos, decís, dicen). Oír (čuti) daje oigo, a između samoglasnika y u oyes, oye, oyen, uz oímos i oís.",
+					"Saber i conocer razlikuju se gotovo kao naši „znati“ i „poznavati“, pa se ovdje možeš osloniti na hrvatski. Saber je za činjenice i podatke (No sé dónde vive Marta, ¿Sabes a qué hora cierra?) i, s infinitivom, za vještine, kao „znam plivati“: Sé nadar, ¿Sabes conducir? Conocer znači poznavati mjesto ili osobu: Conozco Barcelona. Uz osobu traži a, takozvani osobni a koji španjolski stavlja ispred osoba u službi objekta: Conozco a tu hermano. Hrvatski to izriče akuzativom, a španjolski tim malim a. Hacer se koristi i za vrijeme: hace frío (hladno je), hace calor, hace sol, hace viento, hace buen tiempo; ¿Qué tiempo hace? Kiša i snijeg imaju svoje glagole: llueve, nieva.",
+					"Učenici često ove glagole „ispravljaju“ u pravilne: hacio, poneo, salo, conoco. Nauči oblike za yo kao popis, jer su među riječima koje najčešće izgovaraš. Kod saber i conocer pazi da conocer ne upotrijebiš za činjenicu; u primjeru za usporedbu, No sé dónde vive Marta, odgovara samo saber, jer je riječ o činjenici. I ne zaboravi osobni a: Conozco a tu hermano, ne conozco tu hermano. Još je jedna zamka vrijeme: hrvatsko „hladno je“ navodi na es frío ili está frío, ali vrijeme traži hacer, kao što pokazuje drugi primjer za usporedbu, Hoy hace mucho frío."
+				],
+				"examples": [
+					{
+						"id": "a1-yo-irregulars-1",
+						"text": "Los sábados hago la compra.",
+						"translation": "Subotom kupujem namirnice.",
+						"focus": "hago",
+						"distractors": [
+							"hacio",
+							"hazo",
+							"haco"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-2",
+						"text": "¿Dónde pongo las llaves?",
+						"translation": "Gdje da stavim ključeve?",
+						"focus": "pongo",
+						"distractors": [
+							"poneo",
+							"pono",
+							"puengo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-3",
+						"text": "Salgo de casa a las ocho.",
+						"translation": "Izlazim iz kuće u osam.",
+						"focus": "Salgo",
+						"distractors": [
+							"Salo",
+							"Salgio",
+							"Saligo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-4",
+						"text": "No sé dónde vive Marta.",
+						"translation": "Ne znam gdje Marta živi.",
+						"focus": "sé",
+						"distractors": [
+							"conozco",
+							"sabo",
+							"se"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-5",
+						"text": "Conozco a tu hermano.",
+						"reading": "/koˈnoθko a tu eɾˈmano/",
+						"translation": "Poznajem tvog brata.",
+						"focus": "Conozco a",
+						"distractors": [
+							"Sé a",
+							"Conozco",
+							"Conoco a"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-6",
+						"text": "Hoy hace mucho frío.",
+						"translation": "Danas je jako hladno.",
+						"focus": "hace",
+						"distractors": [
+							"es",
+							"está",
+							"hacen"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-7",
+						"text": "¿Oyes la música?",
+						"reading": "/ˈoʝes la ˈmusika/",
+						"translation": "Čuješ li glazbu?",
+						"focus": "Oyes",
+						"distractors": [
+							"Oigues",
+							"Oies",
+							"Oyés"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-yo-irregulars-8",
+						"text": "Yo traigo el vino y tú traes el postre.",
+						"translation": "Ja donosim vino, a ti donosiš desert.",
+						"focus": "traigo",
+						"distractors": [
+							"traio",
+							"traego",
+							"traygo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 23,
+			"label": "Ir, a/al i de/del",
+			"lesson": {
+				"id": "a1-ir-contractions",
+				"level": "a1",
+				"title": "Ir, a/al i de/del: voy al cine, vengo del trabajo",
+				"summary": "Ir je nepravilan: voy, vas, va, vamos, vais, van. Uz odredište ide a, a spoj a + el uvijek postaje al, kao što de + el postaje del: voy al cine, vengo del trabajo. Prijevoz ide s en (en metro, en coche), ali pješice je a pie.",
+				"pattern": [
+					"ir: voy, vas, va, vamos, vais, van; ir a + mjesto: voy a Madrid, vamos a la playa",
+					"a + el = al (voy al cine); de + el = del (vengo del trabajo); a la, a los, de la, de los ostaju odvojeni",
+					"en coche, en metro, en tren, en autobús, en bici; ali a pie"
+				],
+				"body": [
+					"Ir (ići) u prezentu je potpuno nepravilan: voy, vas, va, vamos, vais, van. Mjesto u koje ideš dolazi iza a: Voy a Madrid. Vamos a la playa. Van a casa (kući, bez člana). Pitanje je ¿Adónde vas? ili ¿A dónde vas? Odakle dolaziš izriče se s de: Vengo de Sevilla. ¿De dónde venís?",
+					"Kad se a ili de susretne s članom el, uvijek se spajaju, u govoru i u pismu: a + el = al, de + el = del. Voy al cine, al médico, al trabajo; vengo del trabajo, del centro; la casa del vecino. Spaja se samo el, pa a la, a los, a las, de la, de los i de las ostaju dvije riječi: voy a la oficina, vengo de los Pirineos. Zamjenica él se ne spaja (un regalo de él), kao ni El u imenu: Vamos a El Escorial. Za prijevozno sredstvo koristi en, gdje hrvatski ima instrumental (autom, metroom, vlakom): en coche, en metro, en tren, en autobús, en avión, en bici. Iznimka je a pie (pješice); u svakodnevnom govoru kaže se i andando.",
+					"Vamos znači i „idemo“: ¡Vamos! Na kraju večeri netko pita ¿Vamos? (Idemo li?), a u Španjolskoj se odgovara Vale (Dobro, može). ¿Vamos al cine? Vale. Najveća zamka za hrvatske govornike je naš prijedlog „u“, koji služi i za smjer (idem u kino) i za mjesto (u kinu sam). Španjolski ih razdvaja: smjer je a, mjesto je en. Zato voy en Madrid ili voy en el cine nije dobro; prvi primjer za usporedbu, Esta tarde voy al cine, pokazuje a i spojeni al. Drugi primjer za usporedbu, Mis padres van a Madrid en tren, pokazuje a za odredište i en za prijevoz. En je za mjesto gdje jesi: Estoy en Madrid. Ir a + infinitiv, za planove, dolazi dvije lekcije kasnije."
+				],
+				"examples": [
+					{
+						"id": "a1-ir-contractions-1",
+						"text": "Esta tarde voy al cine.",
+						"translation": "Danas poslijepodne idem u kino.",
+						"focus": "al",
+						"distractors": [
+							"a el",
+							"en el",
+							"el"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-contractions-2",
+						"text": "Vengo del trabajo.",
+						"translation": "Dolazim s posla.",
+						"focus": "del",
+						"distractors": [
+							"de el",
+							"de lo",
+							"dal"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-contractions-3",
+						"text": "¿Vais a la playa este fin de semana?",
+						"translation": "Idete li ovaj vikend na plažu? (društvu prijatelja)",
+						"focus": "Vais",
+						"distractors": [
+							"Váis",
+							"Vayáis",
+							"Vaes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-contractions-4",
+						"text": "Mis padres van a Madrid en tren.",
+						"translation": "Moji roditelji idu vlakom u Madrid.",
+						"focus": "a Madrid",
+						"distractors": [
+							"en Madrid",
+							"al Madrid",
+							"a la Madrid"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-contractions-5",
+						"text": "Voy a la oficina a pie.",
+						"translation": "U ured idem pješice.",
+						"focus": "a pie",
+						"distractors": [
+							"en pie",
+							"con pie",
+							"por pie"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-contractions-6",
+						"text": "Vamos al centro en metro.",
+						"translation": "Idemo metroom u centar.",
+						"focus": "en metro",
+						"distractors": [
+							"con metro",
+							"con el metro",
+							"a metro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-contractions-7",
+						"text": "Es tarde. ¿Vamos?",
+						"translation": "Kasno je. Idemo li?",
+						"focus": "Vamos",
+						"distractors": [
+							"Imos",
+							"Vayamos",
+							"Vamosnos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"ir",
+					"al",
+					"del"
+				]
+			}
+		},
+		{
+			"row": 24,
+			"label": "Prijedlozi i prilozi mjesta",
+			"lesson": {
+				"id": "a1-prepositions-place",
+				"level": "a1",
+				"title": "Gdje se što nalazi: en, al lado de, enfrente de, entre",
+				"summary": "Estar koristiš za mjesto poznate stvari, a hay za ono što postoji negdje. Većina izraza mjesta završava na de, koji se s el spaja u del: al lado del banco. En pokriva i naše „u“ i „na“: en la mesa, en la pared.",
+				"pattern": [
+					"estar / hay + en, entre, encima de, debajo de, delante de, detrás de, al lado de, enfrente de",
+					"cerca de, lejos de, a la derecha de, a la izquierda de; de + el = del: al lado del cine",
+					"aquí (ovdje), ahí (tu, kod tebe), allí (ondje)"
+				],
+				"body": [
+					"Kad kažeš gdje se nešto nalazi, za poznatu stvar upotrijebi estar, a za ono što negdje ima hay: El metro está cerca de mi piso (Stanica metroa je blizu mog stana). Hay un bar enfrente de mi casa (Preko puta moje kuće je jedan bar). Većina riječi za mjesto su izrazi koji završavaju na de: encima de (na, iznad), debajo de (ispod), delante de (ispred), detrás de (iza), al lado de (pokraj, do), enfrente de (nasuprot, preko puta), cerca de (blizu), lejos de (daleko od), a la derecha de (desno od), a la izquierda de (lijevo od). Taj de radi otprilike kao genitiv iza naših prijedloga pokraj, ispred, iza ili blizu (pokraj banke). Entre (između) nema de: entre el banco y el bar. Bez imenice iza, de otpada: El metro está cerca. El baño está a la derecha. Vivo lejos.",
+					"De iz tih izraza spaja se s el u del, kao uvijek: al lado del banco, detrás del autobús, enfrente del ayuntamiento; ali al lado de la farmacia, cerca de los bares. Jednostavni prijedlog en pokriva i hrvatsko „u“ i „na“: Las llaves están en la mesa (na stolu), El cuadro está en la pared (na zidu), Estoy en casa, en el trabajo, en el centro (kod kuće, na poslu, u centru). Sobre la mesa također je ispravno za „na stolu“, ali en je svakodnevna riječ, a encima de naglašava „odozgo, na vrhu“. Delante de je samo ispred; enfrente de znači nasuprot, često preko ulice: Hay una panadería enfrente de mi piso. U Latinskoj Americi čuje se i adelante de i atrás de; u Španjolskoj reci delante de i detrás de.",
+					"Aquí, ahí i allí odgovaraju zamjenicama este, ese i aquel, kao što naši prilozi ovdje, tu i ondje odgovaraju zamjenicama ovaj, taj i onaj: aquí je ovdje, kod mene; ahí je tu, kod tebe; allí je ondje, daleko i od mene i od tebe: Mi coche está allí. Lako je izostaviti de ili član i reći al lado banco; prvi primjer za usporedbu, La farmacia está al lado del banco, pokazuje i de i spajanje. Hrvatski govornici često traže poseban prijedlog za „na“ i biraju sobre ili a; drugi primjer za usporedbu, Las llaves están en la mesa, pokazuje da je en u Španjolskoj uobičajen izbor za „na stolu“ ili „na zidu“."
+				],
+				"examples": [
+					{
+						"id": "a1-prepositions-place-1",
+						"text": "La farmacia está al lado del banco.",
+						"translation": "Ljekarna je pokraj banke.",
+						"focus": "al lado del",
+						"distractors": [
+							"al lado el",
+							"al lado de el",
+							"a lado del"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-2",
+						"text": "Hay un bar enfrente de mi piso.",
+						"translation": "Preko puta mog stana je jedan bar.",
+						"focus": "enfrente de",
+						"distractors": [
+							"enfrente",
+							"frente de",
+							"en frente del"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-3",
+						"text": "Las llaves están en la mesa.",
+						"translation": "Ključevi su na stolu.",
+						"focus": "en la mesa",
+						"distractors": [
+							"a la mesa",
+							"de la mesa",
+							"entre la mesa"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-4",
+						"text": "El gato duerme debajo de la cama.",
+						"translation": "Mačka spava ispod kreveta.",
+						"focus": "debajo de",
+						"distractors": [
+							"debajo",
+							"bajo de",
+							"debajo a"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-5",
+						"text": "El metro está muy cerca de aquí.",
+						"translation": "Metro je vrlo blizu odavde.",
+						"focus": "cerca de",
+						"distractors": [
+							"cerca",
+							"cercano de",
+							"en cerca de"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-6",
+						"text": "El baño está entre la cocina y el salón.",
+						"translation": "Kupaonica je između kuhinje i dnevnog boravka.",
+						"focus": "entre",
+						"distractors": [
+							"entre de",
+							"en entre",
+							"dentro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-prepositions-place-7",
+						"text": "Mi coche está allí, detrás del autobús.",
+						"translation": "Moj auto je ondje, iza autobusa.",
+						"focus": "detrás del",
+						"distractors": [
+							"detrás el",
+							"detrás de el",
+							"delante el"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 25,
+			"label": "Ir a + infinitiv: planovi",
+			"lesson": {
+				"id": "a1-ir-a-infinitive",
+				"level": "a1",
+				"title": "Planovi: ir a + infinitiv (voy a estudiar)",
+				"summary": "Ir a + infinitiv govori o planovima i o onome što će se uskoro dogoditi: esta tarde voy a estudiar (danas poslijepodne ću učiti). Mijenja se samo ir, a prijedlog a nikad ne otpada. Običan prezent izriče i dogovorene stvari: mañana trabajo.",
+				"pattern": [
+					"voy, vas, va, vamos, vais, van + a + infinitiv: voy a estudiar",
+					"mañana, esta tarde, esta noche, el fin de semana, la semana que viene, el próximo verano",
+					"dogovoreno u prezentu: mañana trabajo hasta las tres"
+				],
+				"body": [
+					"Ir a + infinitiv je u Španjolskoj svakodnevni način govorenja o budućnosti. Mijenja se samo ir, prijedlog a nikad ne otpada, a infinitiv ostaje kakav jest: voy a estudiar, vas a comer, vamos a salir, vais a ver. Izriče planove i namjere (Esta tarde voy a estudiar), blisku budućnost i predviđanja za koja već vidiš znakove: Creo que va a llover. Tipično pitanje u petak je ¿Qué vais a hacer el finde? (Što ćete raditi za vikend?). Kad planiraš nekamo otići, ir može doći dvaput, Mañana vamos a ir a la playa, iako je Mañana vamos a la playa jednako prirodno. U niječnoj rečenici no dolazi ispred ir: No voy a salir esta noche.",
+					"Korisne vremenske riječi: mañana (sutra), esta tarde (danas poslijepodne ili navečer), esta noche (večeras), el fin de semana (za vikend), la semana que viene i el mes que viene (sljedeći tjedan, sljedeći mjesec), el próximo verano ili el verano que viene (sljedeće ljeto). Zapamti da i običan prezent govori o budućnosti kad je nešto utvrđeno, poput voznog reda ili termina: Mañana trabajo hasta las tres. El tren sale a las ocho. ¿Qué haces esta noche? To ti je poznato iz hrvatskog („sutra radim do tri“). Španjolski ima i jednostavni futur, ali on dolazi kasnije, a u govoru su ir a i prezent mnogo češći.",
+					"Hrvatski govornici budućnost obično izriču futurom („učit ću“) pa lako izostave a ili cijeli oblik: voy estudiar nije ispravno; prvi primjer za usporedbu, Esta tarde voy a estudiar, zadržava a. Prezent je dobar za utvrđene dogovore, kao što pokazuje drugi primjer za usporedbu, Mañana trabajo hasta las tres, ali za planove i namjere Španjolci posežu za ir a."
+				],
+				"examples": [
+					{
+						"id": "a1-ir-a-infinitive-1",
+						"text": "Esta tarde voy a estudiar.",
+						"translation": "Danas poslijepodne ću učiti.",
+						"focus": "voy a estudiar",
+						"distractors": [
+							"voy estudiar",
+							"voy a estudio",
+							"voy de estudiar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-a-infinitive-2",
+						"text": "¿Qué vais a hacer el finde?",
+						"translation": "Što ćete raditi za vikend? (društvu prijatelja)",
+						"focus": "a hacer",
+						"distractors": [
+							"hacer",
+							"de hacer",
+							"a hacemos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-a-infinitive-3",
+						"text": "Mañana vamos a ir a la playa.",
+						"translation": "Sutra ćemo ići na plažu.",
+						"focus": "a ir",
+						"distractors": [
+							"ir",
+							"a vamos",
+							"a va"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-a-infinitive-4",
+						"text": "Creo que va a llover.",
+						"translation": "Mislim da će padati kiša.",
+						"focus": "va a llover",
+						"distractors": [
+							"va llover",
+							"va a llueve",
+							"van a llover"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-a-infinitive-5",
+						"text": "La semana que viene mis padres van a visitar Toledo.",
+						"translation": "Moji će roditelji sljedeći tjedan posjetiti Toledo.",
+						"focus": "van a visitar",
+						"distractors": [
+							"van visitar",
+							"va a visitar",
+							"van a visitan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-a-infinitive-6",
+						"text": "El próximo verano voy a trabajar en un hotel.",
+						"translation": "Sljedeće ljeto radit ću u jednom hotelu.",
+						"focus": "El próximo verano",
+						"distractors": [
+							"Próximo verano",
+							"Al próximo verano",
+							"Para próximo verano"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-ir-a-infinitive-7",
+						"text": "Mañana trabajo hasta las tres.",
+						"translation": "Sutra radim do tri.",
+						"focus": "trabajo",
+						"distractors": [
+							"trabajar",
+							"trabajado",
+							"voy trabajar"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 26,
+			"label": "Obveza: tener que i hay que",
+			"lesson": {
+				"id": "a1-tener-que-hay-que",
+				"level": "a1",
+				"title": "Obveza: tener que i hay que",
+				"summary": "Tener que + infinitiv kaže što netko mora učiniti: tengo que trabajar el sábado. Hay que + infinitiv opće je pravilo bez osobe, kao naše „treba“: hay que reservar. No tener que znači da ne moraš; za „ne smiješ“ reci no se puede.",
+				"pattern": [
+					"tener que + infinitiv: tengo que trabajar, ¿tenéis que madrugar?",
+					"hay que + infinitiv (jedan oblik, bez subjekta): hay que reservar mesa",
+					"necesitar + infinitiv; no tener que (ne treba, ne moraš) ≠ no se puede (ne smije se)"
+				],
+				"body": [
+					"Tener que + infinitiv izriče osobnu obvezu: netko mora nešto učiniti, kao naš „morati“. Tener se mijenja kao inače (tengo, tienes, tiene, tenemos, tenéis, tienen), a que nikad ne izostaje: Tengo que trabajar el sábado. ¿Tenéis que madrugar mañana? (Morate li sutra rano ustati?) Los niños tienen que hacer los deberes (Djeca moraju napisati zadaću). Necesitar + infinitiv po značenju je blizu, „trebati“: Necesito dormir más.",
+					"Hay que + infinitiv izriče opću, bezličnu obvezu: ono što se mora, što općenito treba učiniti, vrlo slično hrvatskom „treba“ ili „mora se“. To je isti hay kao u hay un bar, nikad se ne mijenja i nema subjekt: Para este restaurante hay que reservar. Hay que llevar el DNI (Treba imati osobnu iskaznicu kod sebe). Koristi ga za pravila, savjete za sve i upute; tener que koristi kad kažeš tko mora.",
+					"U niječnom obliku no tener que znači da nema potrebe: Mañana es fiesta, así que no tienes que ir a clase (ne moraš ići na nastavu). To ništa ne zabranjuje. Za zabranu reci no se puede: Aquí no se puede fumar. Ovdje se možeš osloniti na hrvatski, koji jednako jasno razlikuje „ne moraš“ i „ne smiješ“; drugi primjer za usporedbu pokazuje no tener que u značenju „nema potrebe“. Česta je pogreška izostaviti que i reći tengo trabajar; prvi primjer za usporedbu, Tengo que trabajar el sábado, zadržava que. Deber, za savjete, dolazi na razini A2."
+				],
+				"examples": [
+					{
+						"id": "a1-tener-que-hay-que-1",
+						"text": "Tengo que trabajar el sábado.",
+						"translation": "U subotu moram raditi.",
+						"focus": "Tengo que",
+						"distractors": [
+							"Tengo",
+							"Tengo de",
+							"Tengo a"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-que-hay-que-2",
+						"text": "Para este restaurante hay que reservar.",
+						"translation": "Za ovaj restoran treba rezervirati.",
+						"focus": "hay que",
+						"distractors": [
+							"hay",
+							"hay de",
+							"hayan que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-que-hay-que-3",
+						"text": "¿Tenéis que madrugar mañana?",
+						"translation": "Morate li sutra rano ustati? (društvu prijatelja)",
+						"focus": "Tenéis",
+						"distractors": [
+							"Tienéis",
+							"Tenís",
+							"Teneís"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-que-hay-que-4",
+						"text": "Mañana es fiesta, así que no tienes que ir a clase.",
+						"translation": "Sutra je praznik, pa ne moraš ići na nastavu.",
+						"focus": "no tienes que ir",
+						"distractors": [
+							"no tienes ir",
+							"no tienes que vas",
+							"tienes no que ir"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-que-hay-que-5",
+						"text": "Aquí no se puede fumar.",
+						"translation": "Ovdje se ne smije pušiti.",
+						"focus": "se puede",
+						"distractors": [
+							"se pueden",
+							"puede se",
+							"se puedo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-que-hay-que-6",
+						"text": "Necesito dormir más.",
+						"translation": "Trebam više spavati.",
+						"focus": "Necesito dormir",
+						"distractors": [
+							"Necesito que dormir",
+							"Necesito a dormir",
+							"Necesito dormo"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-tener-que-hay-que-7",
+						"text": "Los niños tienen que hacer los deberes.",
+						"translation": "Djeca moraju napisati zadaću.",
+						"focus": "tienen que",
+						"distractors": [
+							"tienen",
+							"tiene que",
+							"tenen que"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 27,
+			"label": "Povratni glagoli i dnevna rutina",
+			"lesson": {
+				"id": "a1-reflexive-verbs",
+				"level": "a1",
+				"title": "Povratni glagoli i dnevna rutina: me levanto, os acostáis",
+				"summary": "Povratni glagoli imaju zamjenicu koja se slaže sa subjektom: me levanto, te duchas, se viste, nos acostamos, os acostáis, se llaman. Za razliku od našeg „se“, mijenja se po osobi. Stoji ispred konjugiranog glagola ili je prilijepljena uz infinitiv: voy a ducharme.",
+				"pattern": [
+					"me levanto, te levantas, se levanta, nos levantamos, os levantáis, se levantan",
+					"ispred konjugiranog glagola (me ducho) ili prilijepljena uz infinitiv (voy a ducharme)",
+					"dijelovi tijela imaju član: me lavo los dientes, ne mis dientes"
+				],
+				"body": [
+					"Povratni glagol ima -se na kraju infinitiva i zamjenicu koja upućuje natrag na subjekt: levantarse (ustati, dići se), ducharse (tuširati se), vestirse (obući se), acostarse (leći, ići spavati), llamarse (zvati se) i irse (otići). Velika razlika prema hrvatskom: naš „se“ isti je za sve osobe (dižem se, dižeš se, dižemo se), a španjolska se zamjenica mijenja po osobi: me levanto, te levantas, se levanta, nos levantamos, os levantáis, se levantan. Glagol zadržava svoje promjene, pa vestirse daje me visto, a acostarse daje me acuesto, ali nos acostamos i os acostáis. Llamarse služi za predstavljanje: Me llamo Lucía. ¿Cómo te llamas? Irse znači otići, krenuti: Es tarde, nos vamos. Uz vosotros zamjenica je uvijek os: ¿A qué hora os acostáis? U Latinskoj Americi, gdje ustedes zamjenjuje vosotros, oblik je se acuestan.",
+					"Ispred konjugiranog glagola zamjenica je zasebna riječ i stoji odmah ispred njega, a no dolazi ispred nje: Me levanto a las siete. No me levanto pronto. To nije kao naš „se“, koji traži drugo mjesto u rečenici (Ja se dižem, Dižem se); u španjolskom je zamjenica uvijek neposredno ispred glagola, pa i na početku rečenice. Uz infinitiv se lijepi na kraj: Voy a ducharme. Tengo que levantarme pronto. Može stajati i ispred cijele skupine, Me voy a duchar, što znači isto.",
+					"Mnogi glagoli postoje sa zamjenicom i bez nje, kao i u hrvatskom. Lavo el coche (perem auto) ima objekt; me lavo (perem se) znači da se radnja vraća na mene. Isto tako, levanto la mano (dižem ruku), ali me levanto (ustajem). Uz dijelove tijela i odjeću španjolski uzima član, jer zamjenica već kaže čiji su: Me lavo los dientes (perem zube), me pongo la chaqueta. Hrvatski ovdje nema ni posvojne zamjenice ni člana, pa je česta pogreška me lavo dientes bez člana, ili mis dientes. Česta je i pogreška izostaviti zamjenicu ili je staviti iza glagola, levanto a las siete ili levanto me; prvi primjer za usporedbu, Me levanto a las siete, zadržava je na pravom mjestu. Drugi primjer za usporedbu, Me lavo los dientes después de comer, pokazuje član umjesto mis."
+				],
+				"examples": [
+					{
+						"id": "a1-reflexive-verbs-1",
+						"text": "Me levanto a las siete.",
+						"translation": "Ustajem u sedam.",
+						"focus": "Me levanto",
+						"distractors": [
+							"Levanto",
+							"Levanto me",
+							"Yo levanto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-2",
+						"text": "¿A qué hora os acostáis?",
+						"translation": "U koliko sati idete spavati? (društvu prijatelja)",
+						"focus": "os acostáis",
+						"distractors": [
+							"se acostáis",
+							"os acuestáis",
+							"nos acostáis"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-3",
+						"text": "Mi hermano se ducha por la noche.",
+						"translation": "Moj brat se tušira navečer.",
+						"focus": "se ducha",
+						"distractors": [
+							"ducha",
+							"ducha se",
+							"se ducho"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-4",
+						"text": "Voy a ducharme.",
+						"translation": "Idem se istuširati.",
+						"focus": "ducharme",
+						"distractors": [
+							"duchar",
+							"me duchar",
+							"ducharse"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-5",
+						"text": "Me lavo los dientes después de comer.",
+						"translation": "Perem zube nakon ručka.",
+						"focus": "los",
+						"distractors": [
+							"mis",
+							"mi",
+							"míos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-6",
+						"text": "¿Cómo te llamas?",
+						"translation": "Kako se zoveš?",
+						"focus": "te llamas",
+						"distractors": [
+							"llamas",
+							"se llamas",
+							"tú llamas"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-reflexive-verbs-7",
+						"text": "Es tarde, nos vamos.",
+						"translation": "Kasno je, idemo.",
+						"focus": "nos vamos",
+						"distractors": [
+							"vamos nos",
+							"se vamos",
+							"os vamos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 28,
+			"label": "Koliko često: izrazi učestalosti",
+			"lesson": {
+				"id": "a1-frequency-adverbs",
+				"level": "a1",
+				"title": "Koliko često: siempre, a veces, todos los días",
+				"summary": "Riječi učestalosti kažu koliko se često nešto događa: siempre, normalmente, a menudo, a veces, de vez en cuando, casi nunca. Obično stoje na početku ili iza glagola, nikad između zamjenice poput me i njezina glagola: siempre me levanto pronto.",
+				"pattern": [
+					"siempre, normalmente, a menudo, muchas veces, a veces, de vez en cuando, casi nunca",
+					"todos los días, los fines de semana, una vez a la semana, dos veces al mes",
+					"na početku ili iza glagola: siempre me levanto pronto, me levanto siempre pronto"
+				],
+				"body": [
+					"Od najčešćeg prema najrjeđem: siempre (uvijek), normalmente (obično, u Španjolskoj vrlo često), a menudo i muchas veces (često), a veces (ponekad), de vez en cuando (s vremena na vrijeme), casi nunca (gotovo nikad). Dulji izrazi kažu točno koliko često: todos los días (svaki dan), todas las semanas (svaki tjedan), los fines de semana (vikendom), los lunes (ponedjeljkom), una vez a la semana (jednom tjedno), dos veces al mes (dvaput mjesečno), tres veces al año (triput godišnje). Pazi na a la i al tamo gdje hrvatski ima prilog: dos veces a la semana. Todos se slaže s imenicom: todos los días, todas las semanas.",
+					"Kratki prilozi poput siempre, normalmente i a menudo stoje ispred glagola ili odmah iza njega: Siempre desayuno en casa ili Desayuno siempre en casa. Dulji izrazi obično stoje na početku ili na kraju rečenice: Los fines de semana me acuesto tarde. Voy al gimnasio dos veces a la semana. Bez obzira na položaj, zamjenica poput me, te ili se ostaje prilijepljena uz svoj glagol, pa prilog dolazi ispred zamjenice ili iza glagola: Siempre me levanto a las siete, nikad me siempre levanto.",
+					"Hrvatski redoslijed „ja se uvijek dižem u sedam“ navodi na me siempre levanto, s prilogom između zamjenice i glagola; prvi primjer za usporedbu, Siempre me levanto a las siete, pokazuje španjolski red. Druga je česta pogreška todo los días, bez slaganja; drugi primjer za usporedbu, Todos los días desayuno en casa, pokazuje todos u množini. Casi nunca se ovdje koristi ispred glagola; nunca kao niječna riječ, sa svojim pravilima, tema je sljedeće lekcije."
+				],
+				"examples": [
+					{
+						"id": "a1-frequency-adverbs-1",
+						"text": "Siempre me levanto a las siete.",
+						"translation": "Uvijek ustajem u sedam.",
+						"focus": "Siempre me levanto",
+						"distractors": [
+							"Me siempre levanto",
+							"Siempre levanto me",
+							"Siempre levanto"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-2",
+						"text": "Voy al gimnasio dos veces a la semana.",
+						"translation": "U teretanu idem dvaput tjedno.",
+						"focus": "a la semana",
+						"distractors": [
+							"a semana",
+							"al semana",
+							"de la semana"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-3",
+						"text": "Todos los días desayuno en casa.",
+						"translation": "Svaki dan doručkujem kod kuće.",
+						"focus": "Todos los días",
+						"distractors": [
+							"Todo los días",
+							"Todos días",
+							"Todo el días"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-4",
+						"text": "De vez en cuando comemos en un restaurante.",
+						"translation": "S vremena na vrijeme jedemo u restoranu.",
+						"focus": "De vez en cuando",
+						"distractors": [
+							"De vez a cuando",
+							"De una vez en cuando",
+							"De vez en cuanto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-5",
+						"text": "Los fines de semana me acuesto tarde.",
+						"translation": "Vikendom idem kasno spavati.",
+						"focus": "me acuesto",
+						"distractors": [
+							"me acosto",
+							"acuesto me",
+							"me acuestas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-6",
+						"text": "A veces voy al trabajo en bici.",
+						"translation": "Ponekad idem na posao biciklom.",
+						"focus": "A veces",
+						"distractors": [
+							"En veces",
+							"Algunas vez",
+							"A vez"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-7",
+						"text": "Casi nunca veo la tele.",
+						"translation": "Gotovo nikad ne gledam televiziju.",
+						"focus": "Casi nunca",
+						"distractors": [
+							"Casi no nunca",
+							"Casi ningún",
+							"Casi nunca no"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-frequency-adverbs-8",
+						"text": "Mis padres van a menudo al teatro.",
+						"translation": "Moji roditelji često idu u kazalište.",
+						"focus": "a menudo",
+						"distractors": [
+							"a menudos",
+							"de menudo",
+							"en menudo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 29,
+			"label": "Negacija: nunca, nada, nadie, tampoco",
+			"lesson": {
+				"id": "a1-negative-words",
+				"level": "a1",
+				"title": "Negacija: nada, nadie, nunca, tampoco",
+				"summary": "Španjolski ima dvostruku negaciju, kao hrvatski: kad nada, nadie i nunca stoje iza glagola, ispred glagola treba no (no veo nada, no viene nadie). Ali ispred glagola stoje sami, bez no: nunca voy, nadie sabe. Tampoco je niječni parnjak riječi también.",
+				"pattern": [
+					"no + glagol + nada / nadie / nunca: no veo nada, no viene nadie, no voy nunca",
+					"nada / nadie / nunca / tampoco + glagol, bez no: nadie sabe, nunca voy, tampoco tengo coche",
+					"ni... ni: no bebo ni café ni té; yo también (i ja), yo tampoco (ni ja)"
+				],
+				"body": [
+					"Niječne riječi su nada (ništa), nadie (nitko), nunca (nikad), tampoco (ni, također ne) i ni... ni (ni... ni). Kad jedna od njih dođe iza glagola, glagol i dalje treba no ispred sebe: No veo nada (Ne vidim ništa). No viene nadie (Ne dolazi nitko). No voy nunca a la playa. No bebo ni café ni té. Dvije se negacije ne poništavaju, nego rade zajedno i rečenica ostaje niječna, baš kao u hrvatskom „ne vidim ništa“. Ovdje se možeš osloniti na svoj jezik. Kao kratak odgovor riječ može stajati sama: ¿Quieres algo? No, nada, gracias.",
+					"Kad niječna riječ stoji ispred glagola, sama obavlja posao riječi no: Nadie sabe la respuesta. Nunca voy al gimnasio. Tampoco tengo coche. Ni Ana ni Luis vienen. U tom je slučaju dodati no pogrešno: nadie no sabe i nunca no voy su pogreške. Upravo ovdje hrvatski vodi na krivi put, jer mi kažemo „nitko ne zna“ i „nikad ne idem“, s ne i kad je niječna riječ na početku. U španjolskom postoje dva ispravna obrasca istog značenja: No voy nunca al gimnasio i Nunca voy al gimnasio.",
+					"Kad reagiraš na tuđu rečenicu, también se slaže s potvrdnom, a tampoco s niječnom: Tengo hambre. Yo también. No tengo coche. Yo tampoco. Za neslaganje reci yo sí ili yo no. Primjer za usporedbu, No veo nada, pokazuje da španjolski iza glagola treba obje negacije, kao i hrvatski. Drugi primjer za usporedbu, Yo tampoco, pokazuje reakciju na niječnu rečenicu, kao naše „ni ja“; yo también dolazi samo iza potvrdne, a ako želiš reći da ti imaš auto, odgovaraš yo sí. Algún i ningún ispred imenica dolaze na razini A2."
+				],
+				"examples": [
+					{
+						"id": "a1-negative-words-1",
+						"text": "No veo nada.",
+						"translation": "Ne vidim ništa.",
+						"focus": "No veo nada",
+						"distractors": [
+							"Veo nada",
+							"Nada no veo",
+							"No veo nadie"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negative-words-2",
+						"text": "Nadie sabe la respuesta.",
+						"translation": "Nitko ne zna odgovor.",
+						"focus": "Nadie sabe",
+						"distractors": [
+							"Nadie no sabe",
+							"No nadie sabe",
+							"Ningún sabe"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negative-words-3",
+						"text": "Los domingos no viene nadie a la tienda.",
+						"translation": "Nedjeljom nitko ne dolazi u trgovinu.",
+						"focus": "nadie",
+						"distractors": [
+							"alguien",
+							"nadies",
+							"ningunos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negative-words-4",
+						"text": "Nunca voy al gimnasio.",
+						"translation": "Nikad ne idem u teretanu.",
+						"focus": "Nunca voy",
+						"distractors": [
+							"Nunca no voy",
+							"No nunca voy",
+							"Voy nunca"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negative-words-5",
+						"text": "—No tengo coche. —Yo tampoco.",
+						"translation": "„Nemam auto.“ „Ni ja.“",
+						"focus": "tampoco",
+						"distractors": [
+							"también",
+							"también no",
+							"no también"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negative-words-6",
+						"text": "No bebo ni café ni té.",
+						"translation": "Ne pijem ni kavu ni čaj.",
+						"focus": "ni café ni té",
+						"distractors": [
+							"o café o té",
+							"ni café o té",
+							"no café no té"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-negative-words-7",
+						"text": "—¿Quieres algo? —No, nada, gracias.",
+						"translation": "„Želiš li nešto?“ „Ne, ništa, hvala.“",
+						"focus": "nada",
+						"distractors": [
+							"nadie",
+							"algo",
+							"ningún"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"nada",
+					"nadie",
+					"nunca",
+					"tampoco",
+					"ni"
+				]
+			}
+		},
+		{
+			"row": 30,
+			"label": "Gustar i encantar",
+			"lesson": {
+				"id": "a1-gustar",
+				"level": "a1",
+				"title": "Gustar i encantar: me gusta, me gustan",
+				"summary": "Uz gustar je ono što ti se sviđa subjekt, a osoba kojoj se sviđa je me, te, le, nos, os ili les, kao u hrvatskom „sviđa mi se“: me gusta el café, me gustan las tapas. Gusta ide uz jednu stvar ili infinitiv, gustan uz množinu. Encantar radi isto.",
+				"pattern": [
+					"me, te, le, nos, os, les + gusta + imenica u jednini ili infinitiv: me gusta el café, nos gusta bailar",
+					"me, te, le, nos, os, les + gustan + imenica u množini: me gustan las tapas",
+					"a mí me gusta, a ti te gusta, a ella le gusta, a Pedro le gusta; a mí también, a mí tampoco"
+				],
+				"body": [
+					"Gustar radi kao hrvatski „sviđati se“: me gusta el café doslovno je „kava mi se sviđa“. Glagol se dakle slaže sa stvari koja ti se sviđa, a ne s tobom: gusta za jednu stvar ili infinitiv, gustan za više stvari, kao „sviđa mi se“ i „sviđaju mi se“. Me gusta el fútbol. Me gusta leer y bailar (dva infinitiva, i dalje gusta). Me gustan las tapas. Osobu kojoj se sviđa pokazuju me, te, le, nos, os, les, koje odgovaraju našem dativu (mi, ti, mu, joj, nam, vam, im): ¿Os gusta Madrid? A mis padres les gusta el cine. Le je za njega, nju i usted; les za njih i ustedes. Kad govoriš o stvarima općenito, imenica dobiva član, koji hrvatski nema: Me gustan los perros, ne me gustan perros.",
+					"Za naglasak ili da bude jasno tko je le ili les, dodaj a + zamjenicu ili a + ime: a mí me gusta, a ti te gusta, a él, a ella ili a usted le gusta, a nosotros nos gusta, a vosotros os gusta, a ellos les gusta; A mi hermana le gusta bailar. Kratka zamjenica ostaje i tada: a mí me gusta, nikad a mí gusta. Encantar (jako voljeti, obožavati, za stvari i aktivnosti) gradi se isto: Me encanta el jamón. A mis padres les encantan los perros. Već je sam jak, pa nikad ne dobiva muy: me encanta muy je pogrešno.",
+					"Za reakciju zadrži oblik s a mí: Me gusta el café. A mí también. No me gustan las aceitunas. A mí tampoco. Za neslaganje: A mí sí. A mí no. Česta je pogreška zaboraviti množinu i reći me gusta los churros; primjer za usporedbu, Me gustan las tapas, traži gustan jer je tapas u množini. Hrvatski govornici ovaj obrazac znaju iz „sviđa mi se“, ali u hrvatskom naglašeni oblik zamjenjuje kratki („meni se sviđa“, ne „meni mi se sviđa“), pa lako izostave kratku zamjenicu iza a mí. Drugi primjer za usporedbu, A mí me encanta el jamón, zadržava obje. Slični glagoli poput doler, apetecer i parecer dolaze na razini A2."
+				],
+				"examples": [
+					{
+						"id": "a1-gustar-1",
+						"text": "Me gustan las tapas.",
+						"translation": "Sviđaju mi se tapas.",
+						"focus": "gustan",
+						"distractors": [
+							"gusta",
+							"gusto",
+							"gustas"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gustar-2",
+						"text": "¿Os gusta Madrid?",
+						"translation": "Sviđa li vam se Madrid? (društvu prijatelja)",
+						"focus": "Os gusta",
+						"distractors": [
+							"Vosotros gustáis",
+							"Os gustan",
+							"Os gustáis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gustar-3",
+						"text": "A mi hermana le gusta bailar.",
+						"translation": "Moja sestra voli plesati.",
+						"focus": "le gusta",
+						"distractors": [
+							"gusta",
+							"le gustan",
+							"se gusta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gustar-4",
+						"text": "A mí me encanta el jamón.",
+						"translation": "Ja obožavam pršut.",
+						"focus": "A mí me encanta",
+						"distractors": [
+							"A mí encanta",
+							"Yo encanto",
+							"A me encanta"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gustar-5",
+						"text": "—No me gustan las aceitunas. —A mí tampoco.",
+						"translation": "„Ne volim masline.“ „Ni ja.“",
+						"focus": "A mí tampoco",
+						"distractors": [
+							"A mí también no",
+							"Me tampoco",
+							"A mí no tampoco"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gustar-6",
+						"text": "A mis padres les encantan los perros.",
+						"translation": "Moji roditelji obožavaju pse.",
+						"focus": "les encantan",
+						"distractors": [
+							"les encanta",
+							"encantan",
+							"les encantas"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-gustar-7",
+						"text": "Nos gusta mucho cocinar.",
+						"translation": "Jako volimo kuhati.",
+						"focus": "gusta",
+						"distractors": [
+							"gustan",
+							"gustamos",
+							"gusto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"gustar",
+					"encantar"
+				]
+			}
+		},
+		{
+			"row": 31,
+			"label": "Povezivanje misli: y, o, pero, porque",
+			"lesson": {
+				"id": "a1-connectors-basic",
+				"level": "a1",
+				"title": "Povezivanje misli: y, o, pero, porque",
+				"summary": "Y (i) postaje e ispred glasa i, a o (ili) postaje u ispred glasa o: padre e hijo, siete u ocho. Pero znači ali, a porque jer, zato što; pitanje ¿por qué? (zašto?) piše se kao dvije riječi s naglasnim znakom.",
+				"pattern": [
+					"y (i), ali e ispred i-, hi-: padre e hijo; o (ili), ali u ispred o-, ho-: siete u ocho",
+					"pero (ali), también (također, i), entonces (onda, dakle), bueno (pa, dobro)",
+					"¿Por qué...? (zašto) Porque... (jer, zato što): ¿Por qué estudias español? Porque vivo en Madrid."
+				],
+				"body": [
+					"Y (i) i o (ili) mijenjaju se ispred određenih glasova, da se dva ista samoglasnika ne stope. Y se izgovara kao naš glas i, a postaje e ispred riječi koja počinje glasom i, napisanim i- ili hi-: Juan e Isabel, padre e hijo, geografía e historia. Ostaje y ispred hie- i hia-, koji počinju drugim glasom: agua y hielo. O postaje u ispred riječi koja počinje glasom o, napisanim o- ili ho-: siete u ocho, mujeres u hombres. Mijenja se samo ta mala riječ, i to samo zbog glasa kojim počinje sljedeća riječ.",
+					"Pero (ali) spaja dvije suprotstavljene misli: El piso es pequeño, pero es muy bonito. También znači također, i: Hablo inglés y también un poco de francés. Za pitanje „zašto“ upotrijebi ¿por qué?, dvije riječi s naglasnim znakom na qué; za odgovor porque, jednu riječ bez naglasnog znaka: ¿Por qué estudias español? Porque vivo en Madrid. To je kao naš par „zašto“ i „zato što“, samo što su španjolske riječi gotovo iste, a u pismu ih razlikuju razmak i naglasni znak. U govoru Španjolci rečenicu često počinju s bueno (pa, dobro), a entonces koriste za „onda, dakle“: Bueno, entonces nos vemos a las ocho.",
+					"Por qué i porque lako je napisati jednako; primjer za usporedbu, ¿Por qué estudias español? Porque vivo en Madrid, pokazuje oba. Drugi primjer za usporedbu, Juan e Isabel son hermanos, pokazuje kako y postaje e. Pero odgovara našem „ali“. Iza niječne rečenice, gdje hrvatski kaže „nego“ (nije crveno, nego plavo), španjolski koristi sino (no es rojo, sino azul), a ne pero. Sino dolazi u jednoj od kasnijih lekcija; zasad koristi pero samo tamo gdje bi rekao „ali“. Aunque i sin embargo također dolaze kasnije."
+				],
+				"examples": [
+					{
+						"id": "a1-connectors-basic-1",
+						"text": "Juan e Isabel son hermanos.",
+						"reading": "/xwan e iˈsaβel son eɾˈmanos/",
+						"translation": "Juan i Isabel su brat i sestra.",
+						"focus": "e Isabel",
+						"distractors": [
+							"y Isabel",
+							"i Isabel",
+							"u Isabel"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-2",
+						"text": "¿Quieres siete u ocho?",
+						"reading": "/ˈkjeɾes ˈsjete u ˈot͡ʃo/",
+						"translation": "Želiš li sedam ili osam?",
+						"focus": "u ocho",
+						"distractors": [
+							"o ocho",
+							"e ocho",
+							"ou ocho"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-3",
+						"text": "El piso es pequeño, pero es muy bonito.",
+						"translation": "Stan je malen, ali je vrlo lijep.",
+						"focus": "pero",
+						"distractors": [
+							"sino",
+							"si no"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-4",
+						"text": "—¿Por qué estudias español? —Porque vivo en Madrid.",
+						"translation": "„Zašto učiš španjolski?“ „Zato što živim u Madridu.“",
+						"focus": "Porque",
+						"distractors": [
+							"Por qué",
+							"Porqué",
+							"Por que"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-5",
+						"text": "¿Por qué no vienes a la fiesta?",
+						"translation": "Zašto ne dolaziš na zabavu?",
+						"focus": "Por qué",
+						"distractors": [
+							"Porqué",
+							"Por que"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-connectors-basic-6",
+						"text": "Hablo inglés y también un poco de francés.",
+						"translation": "Govorim engleski i također malo francuskog.",
+						"focus": "también",
+						"distractors": [
+							"tampoco",
+							"tan bien",
+							"también no"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"y",
+					"e",
+					"o",
+					"u",
+					"pero",
+					"porque",
+					"también",
+					"entonces"
+				]
+			}
+		},
+		{
+			"row": 32,
+			"label": "Estar + gerundij: ono što se upravo događa",
+			"lesson": {
+				"id": "a1-estar-gerund",
+				"level": "a1",
+				"title": "Estar + gerundij: estoy leyendo",
+				"summary": "Estar + gerundij opisuje ono što se događa upravo sada ili u ovom razdoblju: estoy leyendo, estamos viviendo en Madrid este año. Gerundij završava na -ando kod glagola na -ar i na -iendo kod glagola na -er i -ir, i nikad se ne mijenja.",
+				"pattern": [
+					"estoy, estás, está, estamos, estáis, están + -ando / -iendo: estoy hablando, estás comiendo",
+					"leyendo, oyendo; durmiendo, pidiendo, diciendo",
+					"zamjenice: me estoy duchando = estoy duchándome"
+				],
+				"body": [
+					"Gerundij je nepromjenjiv glagolski oblik, po obliku blizak našem glagolskom prilogu sadašnjem (čitajući), ali se ovdje koristi drukčije. Glagoli na -ar dobivaju -ando (hablar, hablando; trabajar, trabajando), a glagoli na -er i -ir -iendo (comer, comiendo; vivir, viviendo). Samo se estar mijenja po osobi: estoy, estás, está, estamos, estáis, están; gerundij uvijek ostaje isti. Kad osnova završava samoglasnikom, i iz -iendo postaje y: leer, leyendo; oír, oyendo; traer, trayendo. Glagoli na -ir s promjenom osnove imaju malu promjenu i u gerundiju: dormir, durmiendo; pedir, pidiendo; decir, diciendo; repetir, repitiendo.",
+					"Estar + gerundij opisuje radnju koja je u tijeku upravo sada: ¿Qué estáis haciendo? Estoy cocinando. Pokriva i privremeno stanje u ovom razdoblju: Este año estamos viviendo en Madrid. Estoy aprendiendo español. Zamjenice stoje ispred estar ili se lijepe na kraj gerundija, koji tada treba naglasni znak da zadrži naglasak: Me estoy duchando ili Estoy duchándome.",
+					"Hrvatski nema poseban oblik za radnju u tijeku; tu službu obavlja prezent nesvršenog glagola („čitam knjigu“). Zato hrvatski govornici ovaj oblik često zanemaruju. Običan prezent često je i u španjolskom dobar (¿Qué haces? Što radiš?), ali estar + gerundij naglašava da se radnja upravo odvija. S druge strane, ne pretjeruj: za budućnost španjolski koristi prezent ili ir a, a ne estar + gerundij: mañana trabajo, voy a cenar con Ana. Glagoli stanja, poput tener, querer, saber ili conocer, ostaju u običnom prezentu: Tengo dos hermanos, ne estoy teniendo, kao što pokazuje prvi primjer za usporedbu. Drugi primjer za usporedbu, Los niños están durmiendo, pokazuje gerundij glagola s promjenom osnove: durmiendo, ne dormiendo."
+				],
+				"examples": [
+					{
+						"id": "a1-estar-gerund-1",
+						"text": "Ahora estoy leyendo un libro muy bueno.",
+						"reading": "/aˈoɾa esˈtoj leˈʝendo un ˈliβɾo muj ˈβweno/",
+						"translation": "Upravo čitam jednu jako dobru knjigu.",
+						"focus": "leyendo",
+						"distractors": [
+							"leiendo",
+							"leendo",
+							"leído"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-gerund-2",
+						"text": "¿Qué estáis haciendo?",
+						"translation": "Što radite? (društvu prijatelja)",
+						"focus": "estáis haciendo",
+						"distractors": [
+							"estáis haciando",
+							"sois haciendo",
+							"estáis hacer"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-gerund-3",
+						"text": "Los niños están durmiendo.",
+						"translation": "Djeca spavaju.",
+						"focus": "durmiendo",
+						"distractors": [
+							"dormiendo",
+							"duermiendo",
+							"dormindo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-gerund-4",
+						"text": "Este año estamos viviendo en Madrid.",
+						"translation": "Ove godine živimo u Madridu.",
+						"focus": "estamos viviendo",
+						"distractors": [
+							"somos viviendo",
+							"estamos vivando",
+							"estamos vivir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-gerund-5",
+						"text": "Ahora no puedo, estoy duchándome.",
+						"translation": "Sad ne mogu, tuširam se.",
+						"focus": "duchándome",
+						"distractors": [
+							"duchandome",
+							"duchándose",
+							"me duchando"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-gerund-6",
+						"text": "Tengo dos hermanos.",
+						"translation": "Imam dva brata.",
+						"focus": "Tengo",
+						"distractors": [
+							"Estoy teniendo",
+							"Estoy tengo",
+							"Teniendo"
+						],
+						"noOrder": false,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-estar-gerund-7",
+						"text": "¿Qué está diciendo el profesor?",
+						"translation": "Što to profesor govori?",
+						"focus": "diciendo",
+						"distractors": [
+							"deciendo",
+							"diziendo",
+							"dicendo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 33,
+			"label": "Pretérito perfecto: što si danas napravio",
+			"lesson": {
+				"id": "a1-preterito-perfecto",
+				"level": "a1",
+				"title": "Pretérito perfecto: hoy me he levantado a las siete",
+				"summary": "U Španjolskoj se haber + particip koristi za prošlost u razdoblju koje uključuje sadašnjost: hoy, esta mañana, esta semana, este año, ya, todavía no. Hoy me he levantado a las siete. Particip završava na -ado ili -ido; hecho, visto i dicho su nepravilni.",
+				"pattern": [
+					"he, has, ha, hemos, habéis, han + particip: he hablado, has comido, hemos vivido",
+					"hoy, esta mañana, esta semana, este año, ya, todavía no",
+					"nepravilni: hecho (hacer), visto (ver), dicho (decir); između haber i participa ne dolazi ništa"
+				],
+				"body": [
+					"Pretérito perfecto čine prezent glagola haber i particip: he, has, ha, hemos, habéis, han. Glagoli na -ar tvore particip na -ado (hablar, hablado; trabajar, trabajado), glagoli na -er i -ir na -ido (comer, comido; vivir, vivido; ir, ido). Ovdje se particip nikad ne mijenja, za razliku od hrvatskog glagolskog pridjeva radnog (došao, došla, došli): Ana ha llegado, las chicas han llegado. Tri česta glagola imaju nepravilan particip koji ti treba već sada: hacer, hecho; ver, visto; decir, dicho. Ostali nepravilni participi dolaze na razini A2.",
+					"U Španjolskoj, osobito u Madridu i središnjem dijelu, ovo je vrijeme za prošlost unutar razdoblja koje uključuje danas ili sada: hoy, esta mañana (i kad je jutro već prošlo), esta tarde, esta semana, este mes, este año. Hoy me he levantado a las siete. Esta semana hemos trabajado mucho. Ide i uz ya (već) i todavía no (još ne): ¿Habéis comido ya? Todavía no he hecho los deberes. U većem dijelu Latinske Amerike, te u dijelovima Španjolske poput Kanarskih otoka i sjeverozapada, ovdje se koristi jednostavna prošlost (hoy me levanté); to vrijeme, indefinido, učit ćeš na razini A2, za završena razdoblja poput ayer.",
+					"Haber i particip čine blok koji se ne smije razbiti. Zamjenice i no stoje ispred haber: me he levantado, no se ha levantado. Nikad he me levantado ili ha no comido. U hrvatskom pomoćni glagol i „se“ mogu stajati na različitim mjestima (digao sam se, još se nisam digao), a u španjolskom je red uvijek isti. Hrvatski govornici, naviknuti da perfekt koriste za svaku prošlu radnju, lako ga prošire i na ayer, za što u Španjolskoj treba indefinido. Prvi primjer za usporedbu, Hoy me he levantado a las siete, pokazuje izbor uobičajen u Španjolskoj za razdoblje koje uključuje danas. Drugi primjer za usporedbu, Mi hijo no se ha levantado todavía, pokazuje no i se ispred ha."
+				],
+				"examples": [
+					{
+						"id": "a1-preterito-perfecto-1",
+						"text": "Hoy me he levantado a las siete.",
+						"translation": "Danas sam ustao u sedam.",
+						"focus": "me he levantado",
+						"distractors": [
+							"he me levantado",
+							"me he levantar",
+							"me levantado"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-preterito-perfecto-2",
+						"text": "¿Habéis comido ya?",
+						"translation": "Jeste li već jeli? (društvu prijatelja)",
+						"focus": "Habéis",
+						"distractors": [
+							"Habís",
+							"Hais",
+							"Hayáis"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-preterito-perfecto-3",
+						"text": "Esta semana hemos trabajado mucho.",
+						"translation": "Ovaj tjedan smo puno radili.",
+						"focus": "hemos trabajado",
+						"distractors": [
+							"habemos trabajado",
+							"hemos trabajando",
+							"hemos trabajada"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-preterito-perfecto-4",
+						"text": "Todavía no he hecho los deberes.",
+						"translation": "Još nisam napisao zadaću.",
+						"focus": "hecho",
+						"distractors": [
+							"hacido",
+							"hechado",
+							"hecha"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-preterito-perfecto-5",
+						"text": "Esta mañana he visto a tu hermano en el metro.",
+						"translation": "Jutros sam vidio tvog brata u metrou.",
+						"focus": "visto",
+						"distractors": [
+							"vido",
+							"veído",
+							"vista"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-preterito-perfecto-6",
+						"text": "Mi hijo no se ha levantado todavía.",
+						"translation": "Moj sin još nije ustao.",
+						"focus": "no se ha levantado",
+						"distractors": [
+							"no ha se levantado",
+							"se no ha levantado",
+							"no ha levantado se"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "a1-preterito-perfecto-7",
+						"text": "¿Qué has dicho?",
+						"translation": "Što si rekao?",
+						"focus": "dicho",
+						"distractors": [
+							"decido",
+							"dicido",
+							"dichado"
+						],
+						"noOrder": false,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				],
+				"words": [
+					"haber"
+				]
+			}
+		}
+	]
+}

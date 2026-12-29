@@ -1,0 +1,1910 @@
+{
+	"level": {
+		"id": "sounds"
+	},
+	"rows": [
+		{
+			"row": 1,
+			"label": "Čitanje IPA-e u ovoj aplikaciji",
+			"lesson": {
+				"id": "sounds-ipa",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Čitanje IPA-e: simboli koje ćeš susretati",
+				"summary": "Mnogi primjeri u ovoj aplikaciji prikazuju lisabonski izgovor u IPA-i, između kosih crta. Ovdje upoznaješ desetak posebnih simbola, poput /ɐ/, /ɨ/, /ʃ/, /ʎ/ i tilde za nosne glasove, i učiš ih koristiti zajedno s gumbom za glas.",
+				"pattern": [
+					"slabo a → /ɐ/: casa; slabo e → /ɨ/: nome; slabo o → /u/: filho; otvoreno e, o → /ɛ/, /ɔ/: janela, porta",
+					"ch, često x → /ʃ/: chá, peixe; j, g + e/i → /ʒ/: janela, gente; lh → /ʎ/: filho; nh → /ɲ/: vinho",
+					"r → /ɾ/: caro, porta; rr, početno r, r iza n/l/s → /ʁ/: carro, rua, honra; ão → /ɐ̃w̃/: pão; ˈ = naglasak"
+				],
+				"body": [
+					"Mnogi primjeri u ovoj aplikaciji imaju izgovor zapisan u IPA-i, međunarodnoj fonetskoj abecedi, između kosih crta: o pão (kruh) je /u ˈpɐ̃w̃/. Riječ o ispred pão je određeni član; hrvatski nema članova, ali u portugalskom vrlo često stoje ispred imenice, pa ih uči zajedno s riječju. IPA prikazuje izgovor Portugala, onakav kakav se čuje u Lisabonu. Europski portugalski zvuči vrlo različito od većine brazilskog. Mnogi nenaglašeni samoglasnici skraćuju se ili nestaju. S ili z na kraju sloga zvuči blizu hrvatskog š, kao i u Rio de Janeiru: três (tri) /ˈtɾeʃ/. Ispred b, d, g, j, l, m, n, r, v ili z zvuči blizu hrvatskog ž, kao u mesmo (isti) /ˈmeʒmu/. Kad sljedeća riječ počinje samoglasnikom, zvuči kao z, kao u os amigos (prijatelji) /uz ɐˈmiɡuʃ/. A l na kraju sloga ostaje „tamno“ l, izgovoreno s podignutim stražnjim dijelom jezika, dublje od uobičajenog hrvatskog l, dok većina Brazilaca ondje izgovara u: Portugal /puɾtuˈɡal/. Zato se ovdašnja čitanja neće uvijek podudarati s brazilskim rječnikom ili videom. IPA je smjernica preuzeta iz rječnika; gumb za glas omogućuje ti da čuješ pravu riječ. Koristi oboje zajedno.",
+					"Mnogi simboli su obična slova, ali susrest ćeš i desetak novih. /ɐ/ je slabo a: kratak, opušten glas, izgovoren manje otvorenih usta od hrvatskog a; hrvatski takvog glasa nema. Vidjet ćeš ga i za naglašeno a ispred m, n ili nh kojim počinje sljedeći slog, kao u cama (krevet) /ˈkɐmɐ/, te s tildom u pão. U Lisabonu se /ɐ/ često piše i za naglašeno e ispred lh, nh, ch ili j, kao u tenho (imam) /ˈtɐɲu/; mnogi govornici dodaju lagano j, pa možeš čuti nešto poput /ˈtɐjɲu/. Ne čine to sve riječi: velho (star) je /ˈvɛʎu/. Vidjet ćeš i /ɐj/ za ei, kao u primeiro (prvi) /pɾiˈmɐjɾu/. /ɨ/ je slabo e, vrlo kratko i često gotovo nečujno, kao na kraju riječi nome (ime) /ˈnomɨ/; ni njega hrvatski nema. /ɛ/ i /ɔ/ su otvoreno e i o, izgovoreni otvorenijih usta od hrvatskog e i o: janela (prozor), porta (vrata). /e/ i /o/ su zatvoreno e i o: čisti, mirni samoglasnici, nešto zatvoreniji od hrvatskog e i o, bez ikakvog klizanja na kraju, kao o u nome. Hrvatski ima samo jedno e i jedno o, pa razliku između otvorenog i zatvorenog treba vježbati na sluh. Pazi i na neka slova koja izgledaju obično. /u/ je hrvatsko u, i tako obično zvuči nenaglašeno o, uključujući član o i svako završno -o: o filho (sin) /u ˈfiʎu/. /i/ je hrvatsko i.",
+					"I ostali simboli kriju pokoje iznenađenje. /j/ je hrvatsko j, a /w/ vrlo kratko u; oba su klizni glasovi koji se vežu uz drugi samoglasnik u istom slogu: pai (otac) /ˈpaj/, pão /ˈpɐ̃w̃/. /ʃ/ je blizu hrvatskog š, kao u chá (čaj); često se piše x, kao u peixe (riba) /ˈpɐjʃɨ/. /ʒ/ je blizu hrvatskog ž, a piše se j, ili g ispred e i i: janela, gente (ljudi) /ˈʒẽtɨ/. Pazi: portugalsko slovo j nikad nije hrvatsko j. /z/ je hrvatsko z, a tako zvuči i jedno s između samoglasnika: casa (kuća) /ˈkazɐ/. /ʎ/ je lh, vrlo blizu hrvatskog lj: filho (sin). /ɲ/ je nh, vrlo blizu hrvatskog nj: vinho (vino). Tilda nad samoglasnikom znači da je nosni, izgovoren dijelom kroz nos: pão /ˈpɐ̃w̃/, mãe (majka) /ˈmɐ̃j̃/. Hrvatski nosnih samoglasnika nema. IPA pokazuje tildu i ondje gdje se u pismu nalazi m ili n kojim završava slog: campo (polje) /ˈkɐ̃pu/, bom (dobar) /ˈbõ/; to m ili n ne izgovara se kao suglasnik. Mala oznaka ˈ stoji neposredno ispred naglašenog sloga: /ʒɐˈnɛlɐ/.",
+					"Portugalski ima dva glasa r, a IPA ih razlikuje. /ɾ/ je jedan brz dodir vrha jezika, blizu hrvatskog r između samoglasnika, kao u riječi more; piše se jednim r između samoglasnika, iza suglasnika u istom slogu i na kraju sloga: caro (skup) /ˈkaɾu/, três (tri) /ˈtɾeʃ/, porta /ˈpɔɾtɐ/. /ʁ/ je grleni glas, stvoren u stražnjem dijelu usta, pomalo poput francuskog r; hrvatski ga nema. Piše se rr između samoglasnika te r na početku riječi ili iza n, l ili s: carro (automobil) /ˈkaʁu/, rua (ulica) /ˈʁuɐ/, honra (čast) /ˈõʁɐ/. Neki govornici, uglavnom stariji ljudi na sjeveru i na selu, to r umjesto toga izgovaraju vrhom jezika, kao snažno, višestruko r; oboje je ispravno. Caro i carro razlikuju se samo tim jednim glasom, zato slušaj je li to dodir jezikom ili glas iz grla i provjeri piše li u čitanju /ɾ/ ili /ʁ/."
+				],
+				"examples": [
+					{
+						"id": "sounds-ipa-1",
+						"text": "a porta",
+						"reading": "/ɐ ˈpɔɾtɐ/",
+						"translation": "vrata",
+						"focus": "porta",
+						"distractors": [
+							"pórta",
+							"porda"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ipa-2",
+						"text": "o chá",
+						"reading": "/u ˈʃa/",
+						"translation": "čaj",
+						"focus": "chá",
+						"distractors": [
+							"cha",
+							"shá"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ipa-3",
+						"text": "a janela",
+						"reading": "/ɐ ʒɐˈnɛlɐ/",
+						"translation": "prozor",
+						"focus": "janela",
+						"distractors": [
+							"janella",
+							"xanela"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ipa-4",
+						"text": "o filho",
+						"reading": "/u ˈfiʎu/",
+						"translation": "sin",
+						"focus": "filho",
+						"distractors": [
+							"filio",
+							"fillo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ipa-5",
+						"text": "o vinho",
+						"reading": "/u ˈviɲu/",
+						"translation": "vino",
+						"focus": "vinho",
+						"distractors": [
+							"vino",
+							"vinio"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ipa-6",
+						"text": "o pão",
+						"reading": "/u ˈpɐ̃w̃/",
+						"translation": "kruh",
+						"focus": "pão",
+						"distractors": [
+							"pao",
+							"pãu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ipa-7",
+						"text": "o nome",
+						"reading": "/u ˈnomɨ/",
+						"translation": "ime",
+						"focus": "nome",
+						"distractors": [
+							"nom",
+							"nomi"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-ipa-8",
+						"text": "o carro",
+						"reading": "/u ˈkaʁu/",
+						"translation": "automobil",
+						"focus": "carro",
+						"distractors": [
+							"caro",
+							"carru"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 2,
+			"label": "Naglasak i pisani naglasni znakovi",
+			"lesson": {
+				"id": "sounds-stress",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Gdje pada naglasak i pisani naglasni znakovi",
+				"summary": "Gotovo svaka portugalska riječ od dva ili više slogova ima jedan naglašeni slog, a pravopis ti govori koji. Učiš dva osnovna pravila i kako pisani naglasni znak označava naglasak koji ih krši, kao u café i médico.",
+				"pattern": [
+					"završetak -a, -e, -o (+ -s), -am, -em, -ens → naglasak na predzadnjem slogu: casa, livros, falam, homens",
+					"završetak -i, -u, -im, -um, -om, -ã, -ão (i množine) ili -r, -l, -z → zadnji slog: falar, aqui, aviões",
+					"znak → naglašeni samoglasnik, obično protiv pravila: café, médico, ténis; á é ó otvoreni (osim -ém), â ê ô zatvoreni"
+				],
+				"body": [
+					"Gotovo svaka portugalska riječ od dva ili više slogova ima jedan naglašeni slog, izgovoren glasnije i dulje od ostalih; samo nekoliko malih gramatičkih riječi, poput para (za), nema naglaska. U europskom portugalskom naglasak je još važniji nego u hrvatskom, jer samoglasnici oko njega slabe ili gotovo nestaju. Pazi i na jednu veliku razliku: u hrvatskom standardnom jeziku naglasak ne pada na zadnji slog višesložne riječi, a u portugalskom vrlo često pada, pa ga hrvatski govornici lako pomaknu prema početku riječi. Dobra vijest: pravopis ti govori gdje je naglasak. Riječi koje završavaju na a, e ili o, sa s ili bez njega, te riječi na -am, -em ili -ens naglašene su na predzadnjem slogu: casa (kuća) /ˈkazɐ/, livros (knjige) /ˈlivɾuʃ/, falam (oni govore) /ˈfalɐ̃w̃/, homens (muškarci) /ˈɔmɐ̃j̃ʃ/. Primijeti da -am na kraju falam zvuči kao ão, ali nije naglašeno.",
+					"Riječi koje završavaju na r, l ili z, na i ili u sa s ili bez njega, ili na -im, -um, -om, -ã ili -ão i njihove množine poput -ins, -uns, -ons, -ãs, -ãos, -ães ili -ões naglašene su na zadnjem slogu (-am, -em i -ens, gore, nosni su završeci koji to nisu): falar (govoriti) /fɐˈlaɾ/, papel (papir) /pɐˈpɛl/, feliz (sretan) /fɨˈliʃ/, aqui (ovdje) /ɐˈki/, irmã (sestra) /iɾˈmɐ̃/, avião (zrakoplov) /ɐviˈɐ̃w̃/, aviões (zrakoplovi) /ɐviˈõj̃ʃ/. Riječi na r ili z tvore množinu s -es, pa množina slijedi prvo pravilo: flores (cvjetovi) /ˈfloɾɨʃ/, felizes (sretni) /fɨˈlizɨʃ/. Kad riječ krši ta pravila, dobiva pisani naglasni znak na naglašenom samoglasniku: café (kava) /kɐˈfɛ/, médico (liječnik) /ˈmɛdiku/, lâmpada (žarulja) /ˈlɐ̃pɐdɐ/ i ténis (tenis) /ˈtɛniʃ/, koji završava na -is i inače bi bio naglašen na zadnjem slogu. Svaka riječ naglašena na trećem slogu od kraja nosi pisani znak, kao što pokazuju médico i lâmpada. Akut (á, é, ó) uz to pokazuje otvoreni samoglasnik, a cirkumfleks (â, ê, ô) zatvoreni. U Portugalu se ténis piše s akutom jer je e otvoreno; u Brazilu se piše s cirkumfleksom.",
+					"Postoji jedna česta iznimka od otvorenog akuta: u završecima -ém i -éns akut samo označava naglasak, a glas je nosni /ɐ̃j̃/: também (također) /tɐ̃ˈbɐ̃j̃/, parabéns (čestitam) /pɐɾɐˈbɐ̃j̃ʃ/. Kratke jednosložne riječi koje završavaju na a, e ili o (sa s ili bez njega) i izgovaraju se s naglaskom također dobivaju znak: chá (čaj), pé (stopalo), só (samo), nós (mi), é (je). Akut na i ili u pokazuje da je to zaseban slog, a ne dio dvoglasa: país (zemlja) /pɐˈiʃ/, ali pais (roditelji) /ˈpajʃ/; saúde (zdravlje) /sɐˈudɨ/. Znak može označiti otvoreni samoglasnik čak i ondje gdje naglasak slijedi pravilo, kao u falámos (govorili smo) u sljedećoj lekciji. Tilda pokazuje nosni samoglasnik. Riječ na -ã ili -ão slijedi gornje pravilo i naglašena je na tom zadnjem slogu, kao irmã i avião. Zato órfão (siroče) i órgão (organ), naglašeni na prvom slogu, trebaju još i akut.",
+					"Izostavljen znak može promijeniti riječ. Esta (ova) nema znaka, pa slijedi pravilo: naglasak je na prvom slogu, /ˈɛʃtɐ/. Está (je, nalazi se) nosi znak jer mu je naglasak na zadnjem slogu, /ɨʃˈta/, kao u o livro está aqui (knjiga je ovdje). Dakle, za ovaj par: kad čuješ naglasak na kraju, piši está; kad pada na prvi slog, piši esta. Slušaj i samoglasnike: u esta je naglašeno e otvoreno, /ɛ/; u está je prvo e slabo /ɨ/ i gotovo nestaje, pa está može zvučati kao „šta“."
+				],
+				"examples": [
+					{
+						"id": "sounds-stress-1",
+						"text": "Os alunos falam.",
+						"reading": "/uz ɐˈlunuʃ ˈfalɐ̃w̃/",
+						"translation": "Učenici govore.",
+						"focus": "falam",
+						"distractors": [
+							"falão",
+							"fálam"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-2",
+						"text": "falar",
+						"reading": "/fɐˈlaɾ/",
+						"translation": "govoriti",
+						"focus": "falar",
+						"distractors": [
+							"falár",
+							"falá"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-3",
+						"text": "o papel",
+						"reading": "/u pɐˈpɛl/",
+						"translation": "papir",
+						"focus": "papel",
+						"distractors": [
+							"papél",
+							"papeu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-4",
+						"text": "o café",
+						"reading": "/u kɐˈfɛ/",
+						"translation": "kava",
+						"focus": "café",
+						"distractors": [
+							"cafe",
+							"cafê"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-5",
+						"text": "o médico",
+						"reading": "/u ˈmɛdiku/",
+						"translation": "liječnik",
+						"focus": "médico",
+						"distractors": [
+							"medíco",
+							"médicu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-6",
+						"text": "o avião",
+						"reading": "/u ɐviˈɐ̃w̃/",
+						"translation": "zrakoplov",
+						"focus": "avião",
+						"distractors": [
+							"aviao",
+							"aviãu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-stress-7",
+						"text": "esta casa",
+						"reading": "/ˈɛʃtɐ ˈkazɐ/",
+						"translation": "ova kuća",
+						"focus": "esta",
+						"distractors": [
+							"está",
+							"ésta"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 3,
+			"label": "Naglašeno i slabo a: /a/ i /ɐ/",
+			"lesson": {
+				"id": "sounds-weak-a",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Naglašeno i slabo a: /a/ i /ɐ/",
+				"summary": "Naglašeno a je otvoreno, blizu hrvatskog a; nenaglašeno a je slabo /ɐ/, kratak i opušten glas kakav hrvatski nema. U casa čuješ oba, a ispred m, n ili nh kojim počinje sljedeći slog čak i naglašeno a postaje /ɐ/.",
+				"pattern": [
+					"naglašeno a → /a/: casa, batata, falar",
+					"nenaglašeno a i član a → /ɐ/: casa, a mesa (ali /a/ u almoço, ação)",
+					"naglašeno a ispred m, n ili nh + samoglasnik → /ɐ/: cama, ano, banho; à → /a/: à porta"
+				],
+				"body": [
+					"U hrvatskom a zvuči jednako punim, jasnim glasom bez obzira na naglasak, pa ga hrvatski govornici tako izgovaraju i u portugalskom. U portugalskom je a pravilno, ali ovisi o naglasku. Kad je a naglašeno, otvoreno je i jasno, blizu hrvatskog a: /a/. Kad nije naglašeno, obično postaje slabo /ɐ/, kratak, opušten glas izgovoren manje otvorenih usta, nešto između a i mutnog poluglasa; hrvatski takvog glasa nema. Casa (kuća) /ˈkazɐ/ ima oba: otvoreno a, pa slabo. Batata (krumpir) /bɐˈtatɐ/ ima tri a, ali je samo srednje otvoreno. Član a (određeni član ženskog roda; hrvatski nema članova) uvijek je slab: a casa /ɐ ˈkazɐ/. Nekoliko nenaglašenih a ostaje otvoreno, a IPA ih pokazuje: ispred l kojim završava slog, kao u almoço (ručak) /alˈmosu/, i u nekim riječima koje su pravopisom iz 1990. izgubile nijemo c ili p, poput ação (radnja, djelovanje) /aˈsɐ̃w̃/.",
+					"Kad m, n ili nh počinje sljedeći slog, čak se i naglašeno a zatvara u /ɐ/: cama (krevet) /ˈkɐmɐ/, ano (godina) /ˈɐnu/, banana /bɐˈnɐnɐ/, banho (kupka) /ˈbɐɲu/. Na sjeveru Portugala mnogi govornici ovdje zadržavaju otvoreno /a/; čitanja u ovoj aplikaciji slijede Lisabon. Ispred m ili n kojim završava slog a je umjesto toga nosno: campo (polje) /ˈkɐ̃pu/. Kad naglašeno a ispred m, n ili nh treba pisani znak, dobiva cirkumfleks, jer je to isto /ɐ/: câmara (kamera; i gradsko vijeće) /ˈkɐmɐɾɐ/. Akut na tom mjestu govori ti da je a otvoreno, kao u prošlom vremenu na -ámos niže. Gravis na à označava a koje ostaje otvoreno bez naglaska. Pojavljuje se kad se spoje prijedlog a (k, na, u) i član a: à porta (na vratima) /a ˈpɔɾtɐ/. Ako znaš i španjolski, pazi: i on, kao hrvatski, ima jedno jasno a posvuda, a prenošenje tog a čini tvoj portugalski preteškim. Brazilski portugalski, kao i španjolski, često zadržava nenaglašeno a ispred naglaska otvorenim; u Portugalu je slabo.",
+					"Ta razlika može promijeniti značenje glagola. U prezentu falamos (govorimo) ima zatvoreno /ɐ/ ispred m: /fɐˈlɐmuʃ/. U prošlom vremenu (pretérito perfeito) falámos (govorili smo) ima otvoreno /a/: /fɐˈlamuʃ/, a u Portugalu se piše akut da se to pokaže (u Brazilu se oba oblika pišu falamos). Svaki pravilni glagol na -ar ima isti par, poput moramos (živimo, stanujemo) i morámos (živjeli smo). Slušaj zatvoreno /ɐ/ ili otvoreno /a/ u sredini i dodaj znak samo kad je otvoreno. Mnogi govornici na sjeveru Portugala izgovaraju otvoreno /a/ u oba oblika, kao i u cama; razliku čuješ uglavnom u Lisabonu i na jugu, ali svi je pišu jednako."
+				],
+				"examples": [
+					{
+						"id": "sounds-weak-a-1",
+						"text": "a casa",
+						"reading": "/ɐ ˈkazɐ/",
+						"translation": "kuća",
+						"focus": "casa",
+						"distractors": [
+							"caza",
+							"cása"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-a-2",
+						"text": "a batata",
+						"reading": "/ɐ bɐˈtatɐ/",
+						"translation": "krumpir",
+						"focus": "batata",
+						"distractors": [
+							"bátata",
+							"batáta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-a-3",
+						"text": "a cama",
+						"reading": "/ɐ ˈkɐmɐ/",
+						"translation": "krevet",
+						"focus": "cama",
+						"distractors": [
+							"câma",
+							"cáma"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-a-4",
+						"text": "o ano",
+						"reading": "/u ˈɐnu/",
+						"translation": "godina",
+						"focus": "ano",
+						"distractors": [
+							"âno",
+							"anno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-a-5",
+						"text": "Estou à porta.",
+						"reading": "/ɨʃˈto a ˈpɔɾtɐ/",
+						"translation": "Na vratima sam.",
+						"focus": "à",
+						"distractors": [
+							"a",
+							"á"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-a-6",
+						"text": "Hoje em dia falamos português.",
+						"reading": "/ˈoʒɨ ɐ̃j̃ ˈdiɐ fɐˈlɐmuʃ puɾtuˈɡeʃ/",
+						"translation": "U današnje vrijeme govorimo portugalski.",
+						"focus": "falamos",
+						"distractors": [
+							"falámos",
+							"falâmos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-a-7",
+						"text": "Ontem falámos muito.",
+						"reading": "/ˈõtɐ̃j̃ fɐˈlamuʒ ˈmũj̃tu/",
+						"translation": "Jučer smo puno razgovarali.",
+						"focus": "falámos",
+						"distractors": [
+							"falâmos",
+							"fálamos"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 4,
+			"label": "Slabo e: /ɨ/ ili ništa",
+			"lesson": {
+				"id": "sounds-weak-e",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Slabo e: /ɨ/ ili ništa",
+				"summary": "U Portugalu je nenaglašeno e vrlo kratko /ɨ/ koje često gotovo nestaje, pa pequeno može zvučati kao „pkenu“. Mala riječ e (i) drukčija je: zvuči kao /i/.",
+				"pattern": [
+					"nenaglašeno e → /ɨ/ ili ništa: pequeno, telefone, semana, de, que; ispred samoglasnika → /i/: teatro",
+					"slabo početno e: es- → /ɨ/: estar; ex- + suglasnik → /ɐjʃ/: explicar; en-, em- + suglasnik → /ẽ/: entrar; inače /i/",
+					"e (i) → /i/: pai e mãe; é (je) → /ɛ/: a Rita é fixe"
+				],
+				"body": [
+					"To je glas zbog kojeg je europski portugalski u početku teško pratiti. Kad e nije naglašeno, ne zvuči kao hrvatsko e. Postaje /ɨ/, vrlo kratak samoglasnik s jezikom podignutim u sredini usta i raširenim usnama; hrvatski ga nema, a najbliže mu je mutno, jedva čujno e. Često gotovo nestaje, osobito na kraju riječi i između suglasnika: pequeno (malen) /pɨˈkenu/ često zvuči kao „pkenu“, a telefone (telefon) /tɨlɨˈfɔnɨ/ kao „tlfon“. Skupine suglasnika na koje tako nailaziš hrvatskom govorniku nisu strane (tko, pčela, škrt), pa ih nemoj razbijati punim samoglasnikom. Male riječi de (od), que (da, što) i se (ako) glase /dɨ/, /kɨ/ i /sɨ/ i izgovaraju se tako lagano da se čini kao da se lijepe uz sljedeću riječ.",
+					"Budući da se toliko samoglasnika skraćuje, portugalska riječ može zvučati mnogo kraće nego što izgleda, i to je glavni razlog zašto europski portugalski zvuči tako različito od brazilskog. U Brazilu je nenaglašeno e jasno /i/ ili /e/, pa pequeno zadržava sve samoglasnike. U Portugalu vjeruj pismu: e se piše i kad ga jedva čuješ. Hrvatski govornici, naviknuti da se svaki samoglasnik izgovara punim glasom, ovdje lako izgovore puno e (kao i oni koji znaju španjolski); neka umjesto toga bude kratko i meko. Na početku riječi slabo e ispred s blijedo je /ɨ/: estar (biti) /ɨʃˈtaɾ/ zvuči gotovo kao „štar“, a escola (škola) /ɨʃˈkɔlɐ/ kao „škola“ (naglašeno e zadržava puni glas: esta /ˈɛʃtɐ/, este /ˈeʃtɨ/). Kad riječ počinje s ex iza kojeg slijedi suglasnik, Lisabonci izgovaraju /ɐjʃ/: explicar (objasniti) /ɐjʃpliˈkaɾ/. Svako drugo slabo e na samom početku riječi je /i/: educado (pristojan) /iduˈkadu/, osim ispred m ili n kojim završava slog, gdje je nosno /ẽ/: entrar (ući) /ẽˈtɾaɾ/. Slabo e ispred drugog samoglasnika također je /i/: teatro (kazalište) /tiˈatɾu/. I nekoliko riječi koje su pravopisom iz 1990. izgubile nijemo c ili p zadržavaju otvoreno /ɛ/: receção (recepcija) /ʁɨsɛˈsɐ̃w̃/.",
+					"Dvije kratke riječi izgledaju gotovo jednako, ali zvuče prilično različito. Riječ e (i) se ne skraćuje: kao slabo e na početku educado, ona je /i/, kratko hrvatsko i: pai e mãe (otac i majka) /ˈpaj i ˈmɐ̃j̃/. Zgodno je što se i hrvatski veznik izgovara i. Riječ é (je) ima akut i otvoreno je, naglašeno /ɛ/, otvorenije od hrvatskog e: a Rita é fixe (Rita je super) /ɐ ˈʁitɐ ˈɛ ˈfiʃɨ/. Ako između dviju riječi čuješ /i/, piši e; ako čuješ otvoreno /ɛ/, piši é. I primijeti slabo e na kraju fixe."
+				],
+				"examples": [
+					{
+						"id": "sounds-weak-e-1",
+						"text": "pequeno",
+						"reading": "/pɨˈkenu/",
+						"translation": "malen",
+						"focus": "pequeno",
+						"distractors": [
+							"piqueno",
+							"pqueno"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-e-2",
+						"text": "o telefone",
+						"reading": "/u tɨlɨˈfɔnɨ/",
+						"translation": "telefon",
+						"focus": "telefone",
+						"distractors": [
+							"telefon",
+							"telifone"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-e-3",
+						"text": "a semana",
+						"reading": "/ɐ sɨˈmɐnɐ/",
+						"translation": "tjedan",
+						"focus": "semana",
+						"distractors": [
+							"simana",
+							"smana"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-e-4",
+						"text": "Que bom!",
+						"reading": "/kɨ ˈbõ/",
+						"translation": "Baš lijepo!",
+						"focus": "Que",
+						"distractors": [
+							"Qui",
+							"Ke"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-e-5",
+						"text": "estar",
+						"reading": "/ɨʃˈtaɾ/",
+						"translation": "biti",
+						"focus": "estar",
+						"distractors": [
+							"star",
+							"istar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-e-6",
+						"text": "pai e filho",
+						"reading": "/ˈpaj i ˈfiʎu/",
+						"translation": "otac i sin",
+						"focus": "e",
+						"distractors": [
+							"i",
+							"é"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-e-7",
+						"text": "A Rita é fixe.",
+						"reading": "/ɐ ˈʁitɐ ˈɛ ˈfiʃɨ/",
+						"translation": "Rita je super.",
+						"focus": "é",
+						"distractors": [
+							"e",
+							"ê"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 5,
+			"label": "Nenaglašeno o: /u/",
+			"lesson": {
+				"id": "sounds-weak-o",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Nenaglašeno o: kratko /u/",
+				"summary": "Kad o nije naglašeno, obično čuješ kratko /u/, kao hrvatsko u, samo brže. Najviše ga čuješ na kraju riječi (livro, obrigado) i u maloj riječi o (član), ali uvijek pišeš o.",
+				"pattern": [
+					"završno nenaglašeno o → /u/: livro, gato, Porto, obrigado (naglašeno završno o ostaje: avô, avó, só)",
+					"o, os, do, no (male riječi) → /u/, /uʃ/, /du/, /nu/",
+					"nenaglašeno o unutar riječi → najčešće /u/: comer, bonito, dormir"
+				],
+				"body": [
+					"U europskom portugalskom o koje nije naglašeno obično postaje kratko, slabo /u/, kao hrvatsko u, ali brže. Najjasnije ga čuješ na kraju riječi: livro (knjiga) /ˈlivɾu/, gato (mačka) /ˈɡatu/, Porto /ˈpoɾtu/. Male riječi o (član muškog roda), os (član u množini), do (od, iz + član) i no (u, na + član) izgovaraju se /u/, /uʃ/, /du/ i /nu/, pa o livro zvuči otprilike kao „u livru“. Ispred samoglasnika s od os veže se uz sljedeću riječ kao /z/: os amigos /uz‿ɐˈmiɡuʃ/. Ispred b, d, g, j, l, m, n, r, v ili z zvuči /ʒ/, blizu hrvatskog ž: os livros /uʒ ˈlivɾuʃ/. Ispred p, t, f ili c izgovorenog /k/ ostaje /ʃ/. Isto vrijedi za s u as i za svako s na kraju riječi. Hrvatski govornici ovdje lako izgovore puno, okruglo o, onako kako je napisano, i to odmah zvuči strano. Kad pišeš, slovo ipak ostaje o: nikad ne piši livru ili gatu. U Brazilu i završno o zvuči kao /u/, ali unutar riječi Brazilci zadržavaju više od o; u Portugalu se samoglasnici mnogo više skraćuju, a ova aplikacija uči izgovor Portugala.",
+					"I unutar riječi nenaglašeno o većinom je /u/: comer (jesti) /kuˈmeɾ/, bonito (lijep) /buˈnitu/, dormir (spavati) /duɾˈmiɾ/. Neke riječi i bez naglaska zadržavaju puniji, otvoreni /ɔ/ (otvoreniji od hrvatskog o). To se događa ponajprije na samom početku riječi, gdje nenaglašeno o gotovo nikad nije /u/: hotel /ɔˈtɛl/ (h se ne izgovara), ocupado (zauzet) /ɔkuˈpadu/, olhar (gledati) /ɔˈʎaɾ/, obrigado (hvala). Često se to događa i ispred l kojim završava slog, kao u voltar (vratiti se) /vɔlˈtaɾ/. U Lisabonu je obrigado obično /ɔbɾiˈɡadu/, a u brzom, opuštenom govoru prvi samoglasnik može gotovo nestati. Nenaglašeno zatvoreno /o/ dolazi uglavnom u spojevima ou i oi. U ou je to zatvoreno /o/, a ne /u/: ouvir (čuti) /oˈviɾ/, outubro (listopad) /oˈtubɾu/; i u oi o ostaje zatvoreno: oitenta (osamdeset) /ojˈtẽtɐ/. Kad je o naglašeno, može biti zatvoreno /o/ (avô, todo) ili otvoreno /ɔ/ (avó, porta): o tome govori sljedeća lekcija.",
+					"Riječ za hvala slaže se s osobom koja je izgovara. Muškarac kaže obrigado /ɔbɾiˈɡadu/, a žena obrigada /ɔbɾiˈɡadɐ/; riječ doslovno znači otprilike „obvezan“, „obvezna“, pa se u rodu slaže kao hrvatski pridjev. Budući da je završno o /u/, a završno a slabo /ɐ/ (iz lekcije o glasu a), cijela je razlika u zadnjem samoglasniku: kratko u ili opušteno, mutno a. Slušaj kraj riječi i piši o za glas /u/. Primijeti i prvo o: obje riječi počinju otvorenim /ɔ/ spomenutim gore, a ne s /u/, ali slovo je obično o bez znaka, pa nikad ne piši ubrigado ni óbrigado."
+				],
+				"examples": [
+					{
+						"id": "sounds-weak-o-1",
+						"text": "o livro",
+						"reading": "/u ˈlivɾu/",
+						"translation": "knjiga",
+						"focus": "livro",
+						"distractors": [
+							"livru",
+							"libro"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-o-2",
+						"text": "os amigos",
+						"reading": "/uz‿ɐˈmiɡuʃ/",
+						"translation": "prijatelji",
+						"focus": "amigos",
+						"distractors": [
+							"amigus",
+							"amigosh"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-o-3",
+						"text": "do Porto",
+						"reading": "/du ˈpoɾtu/",
+						"translation": "iz Porta",
+						"focus": "Porto",
+						"distractors": [
+							"Portu",
+							"Purto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-o-4",
+						"text": "bonito",
+						"reading": "/buˈnitu/",
+						"translation": "lijep, zgodan",
+						"focus": "bonito",
+						"distractors": [
+							"bunito",
+							"bonitu",
+							"boneeto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-o-5",
+						"text": "comer",
+						"reading": "/kuˈmeɾ/",
+						"translation": "jesti",
+						"focus": "comer",
+						"distractors": [
+							"cumer",
+							"kumer"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-o-8",
+						"text": "dormir",
+						"reading": "/duɾˈmiɾ/",
+						"translation": "spavati",
+						"focus": "dormir",
+						"distractors": [
+							"durmir",
+							"dormer",
+							"dorrmir"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-o-7",
+						"text": "obrigado",
+						"reading": "/ɔbɾiˈɡadu/",
+						"translation": "hvala (kad govori muškarac)",
+						"focus": "obrigado",
+						"distractors": [
+							"obrigadu",
+							"obrigada",
+							"óbrigado",
+							"ubrigado"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-weak-o-9",
+						"text": "obrigada",
+						"reading": "/ɔbɾiˈɡadɐ/",
+						"translation": "hvala (kad govori žena)",
+						"focus": "obrigada",
+						"distractors": [
+							"obrigado",
+							"ubrigada",
+							"obrigadã"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 6,
+			"label": "Otvoreno i zatvoreno e i o",
+			"lesson": {
+				"id": "sounds-open-closed",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Otvoreno i zatvoreno e i o",
+				"summary": "Naglašeno e ili o može biti otvoreno (/ɛ/, /ɔ/) ili zatvoreno (/e/, /o/). Akut (é, ó) pokazuje otvoreni, a cirkumfleks (ê, ô) zatvoreni samoglasnik, osim ispred završnog m ili ns (também); bez znaka samoglasnik učiš uz riječ.",
+				"pattern": [
+					"é, ó → otvoreno /ɛ/, /ɔ/: pé, café, avó, só (ali završno -ém, -éns je nosno: também, parabéns)",
+					"ê, ô → zatvoreno /e/, /o/: três, avô, pôr, português (ali završno -êm je nosno: têm)",
+					"bez znaka → uči uz riječ: porta /ɔ/, todo /o/; novo /o/, ali nova /ɔ/"
+				],
+				"body": [
+					"U naglašenom slogu e i o imaju po dva glavna glasa. Otvoreni se izgovaraju šire otvorenih usta: /ɛ/ je otvorenije od hrvatskog e, a /ɔ/ otvorenije od hrvatskog o, ali usne pritom ostaju zaobljene. Zatvoreni se izgovaraju manje otvorenih usta: /e/ je nešto zatvorenije od hrvatskog e, a /o/ nešto zatvorenije od hrvatskog o. Zatvoreni neka budu čisti i mirni, bez klizanja prema j ili u na kraju. Hrvatski ima samo jedno e i jedno o, negdje između tih dvaju glasova, pa hrvatski govornici u početku često ne čuju razliku; vježbaj je na sluh. Zapamti da se sve to odnosi na naglašene slogove: nenaglašeno e i o obično slabe (/ɨ/ i /u/), kao što pokazuju prethodne dvije lekcije. Još jedan lisabonski glas koji treba znati: ispred lh, nh, ch ili j (te x ili g kad zvuče kao š ili ž) naglašeno zatvoreno e obično zvuči kao /ɐ/, slabo a iz lekcije o glasu a, često s laganim j iza sebe: tenho (imam) /ˈtɐɲu/, espelho (ogledalo) /ɨʃˈpɐʎu/, vejo (vidim) /ˈvɐʒu/. Otvoreno e ostaje otvoreno: velho (star) /ˈvɛʎu/. U većem dijelu sjevera, uključujući Porto, u tim riječima čuješ /e/.",
+					"Znakovi pomažu. Akut (é, ó) označava naglašeni otvoreni samoglasnik: pé (stopalo) /ˈpɛ/, café (kava) /kɐˈfɛ/, avó (baka) /ɐˈvɔ/, só (samo) /ˈsɔ/. Cirkumfleks (ê, ô) označava naglašeni zatvoreni samoglasnik: três (tri) /ˈtɾeʃ/, avô (djed) /ɐˈvo/, pôr (staviti) /ˈpoɾ/ (cirkumfleks ga razlikuje i od por, „po, za“, koje se izgovara /puɾ/), português (portugalski) /puɾtuˈɡeʃ/. Jedna iznimka: ispred završnog m ili ns znak ne pokazuje otvoreni ni zatvoreni samoglasnik, jer je ondje samoglasnik nosni dvoglas. U também i parabéns znak označava naglasak; u têm (oni imaju) cirkumfleks razlikuje množinu od tem (ima) (vidi lekciju o nosnim dvoglasima). Većina riječi nema znaka, pa samoglasnik učiš zajedno s riječju: porta (vrata) /ˈpɔɾtɐ/ i festa (zabava) /ˈfɛʃtɐ/ imaju otvoreni, a todo (sav, cijeli) /ˈtodu/ i mesa (stol) /ˈmezɐ/ zatvoreni samoglasnik. Dvije riječi mogu se čak jednako pisati: sede /ˈsedɨ/ (žeđ) i sede /ˈsɛdɨ/ (sjedište, središnjica). Samoglasnik se može mijenjati i unutar jedne obitelji riječi: novo (nov) /ˈnovu/ ima zatvoreni, ali nova i novos /ˈnɔvɐ/, /ˈnɔvuʃ/ otvoreni samoglasnik; o olho (oko) /u ˈoʎu/ ima zatvoreni, a eu olho (gledam) /ˈew ˈɔʎu/ otvoreni. Portugal i Brazil ponekad različito pišu znak na istoj riječi jer je samoglasnik u Portugalu otvoren: ténis, género, António (u Brazilu tênis, gênero, Antônio). Piši portugalske oblike.",
+					"Par koji treba znati jest avô i avó. Avô (djed) /ɐˈvo/ završava zatvorenim, zaobljenim /o/; avó (baka) /ɐˈvɔ/ završava otvorenim /ɔ/, šire otvorenih usta. Zamisli cirkumfleks kao krović koji zatvara samoglasnik, a akut kao crticu koja ga otvara. Pomaže i član: o avô, a avó. U normalnom govoru dva a u a avó stapaju se u jedno otvoreno a, kao u spoju à, pa čuješ /aˈvɔ/. U množini pak os avós znači „djedovi i bake“ (os avôs su samo „djedovi“). U vježbi slušaj zadnji samoglasnik: usko, zaobljeno o znači ô, a široko, otvoreno o znači ó."
+				],
+				"examples": [
+					{
+						"id": "sounds-open-closed-1",
+						"text": "o café",
+						"reading": "/u kɐˈfɛ/",
+						"translation": "kava; kafić",
+						"focus": "café",
+						"distractors": [
+							"cafe",
+							"cafê",
+							"kafé"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-open-closed-2",
+						"text": "a avó",
+						"reading": "/ɐ ɐˈvɔ/",
+						"translation": "baka",
+						"focus": "avó",
+						"distractors": [
+							"avô",
+							"ávo",
+							"abó"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-open-closed-3",
+						"text": "o avô",
+						"reading": "/u ɐˈvo/",
+						"translation": "djed",
+						"focus": "avô",
+						"distractors": [
+							"avó",
+							"avou",
+							"abô"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-open-closed-4",
+						"text": "três",
+						"reading": "/ˈtɾeʃ/",
+						"translation": "tri",
+						"focus": "três",
+						"distractors": [
+							"tres",
+							"trés",
+							"tresh"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-open-closed-5",
+						"text": "a porta",
+						"reading": "/ɐ ˈpɔɾtɐ/",
+						"translation": "vrata",
+						"focus": "porta",
+						"distractors": [
+							"pórta",
+							"purta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-open-closed-6",
+						"text": "a casa nova",
+						"reading": "/ɐ ˈkazɐ ˈnɔvɐ/",
+						"translation": "nova kuća",
+						"focus": "nova",
+						"distractors": [
+							"nóva",
+							"nouva"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-open-closed-7",
+						"text": "o português",
+						"reading": "/u puɾtuˈɡeʃ/",
+						"translation": "portugalski (jezik); Portugalac",
+						"focus": "português",
+						"distractors": [
+							"portugues",
+							"portugués",
+							"portuguêsh"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-open-closed-8",
+						"text": "a mesa",
+						"reading": "/ɐ ˈmezɐ/",
+						"translation": "stol",
+						"focus": "mesa",
+						"distractors": [
+							"mésa",
+							"mêsa",
+							"meza"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 7,
+			"label": "Nosni samoglasnici",
+			"lesson": {
+				"id": "sounds-nasal",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Nosni samoglasnici: am, em, im, om, um i ã",
+				"summary": "Kad m ili n završava slog, samoglasnik ispred njega izgovara se kroz nos, a m ili n se ne izgovara kao pravi suglasnik: campo, tempo, sim, bom, um. Tilda u ã također označava nosni samoglasnik; završno -am, -em i -ens drukčiji su (sljedeća lekcija).",
+				"pattern": [
+					"am, an ispred suglasnika te ã → /ɐ̃/: campo, branco, irmã, lã",
+					"em, en → /ẽ/ i im, in → /ĩ/ ispred suglasnika; završno -im → /ĩ/: tempo, cinco, sim (-em, -ens: idući put)",
+					"om, on, um, un ispred suglasnika te završno -om, -um → /õ/, /ũ/: onde, mundo, bom, um"
+				],
+				"body": [
+					"Nosni samoglasnik izgovara se tako da zrak izlazi kroz nos kao i kroz usta. Hrvatski takvih samoglasnika nema; možda ih znaš iz francuskog (bon), ali portugalski se nosni samoglasnici izgovaraju malo zatvorenijih usta. Portugalski piše nosni samoglasnik s m ili n iza njega u istom slogu: campo (selo, polje) /ˈkɐ̃pu/, tempo (vrijeme) /ˈtẽpu/, sim (da) /ˈsĩ/, bom (dobar) /ˈbõ/, um (jedan; i neodređeni član) /ˈũ/. U IPA-i mala valovita crtica iznad samoglasnika (tilda) pokazuje da je nosni: /ɐ̃ ẽ ĩ õ ũ/. Pravopisno pravilo je jednostavno: m ispred p i b te na kraju riječi (campo, sim), n ispred ostalih suglasnika (branco (bijel), cinco (pet), onde (gdje), mundo (svijet)), pa je množina od bom bons, a od um uns. Dva su završetka drukčija: završno -am, -em ili -ens nosni je dvoglas (falam, bem, homens), o kojem govori sljedeća lekcija; a nosno a na kraju riječi piše se ã, a ne am: irmã, lã.",
+					"Najvažnije: m ili n ne izgovara se kao pravi suglasnik. Hrvatski govornici skloni su zatvoriti usne na kraju sim i bom ili izgovoriti jasno n u riječima poput pensar (misliti) i inverno (zima), kako bi to učinili u hrvatskom, i to zvuči pogrešno. Umjesto toga drži usta otvorena i pusti samoglasnik u nos: sim je samo jedan nosni /ĩ/, bez m na kraju. Ispred p, b, t, d ili c ili g izgovorenih /k/ ili /ɡ/ (campo, onde, cinco) može se provući vrlo kratak glas m ili n dok usta prelaze na sljedeći suglasnik; to je normalno, samo neka je sam samoglasnik već nosni. Primijeti i da am i an zvuče /ɐ̃/, kratko, opušteno a kroz nos, a ne otvoreno a. Slovo ã s tildom isti je glas /ɐ̃/: irmã (sestra) /iɾˈmɐ̃/, lã (vuna) /ˈlɐ̃/, amanhã (sutra). Između dvaju samoglasnika m i n ipak počinju sljedeći slog i obični su suglasnici: cama (krevet) /ˈkɐmɐ/, ano (godina) /ˈɐnu/. U Lisabonu je naglašeno a ispred njih zatvoreno /ɐ/, možda malo nosno, ali iza njega jasno čuješ pravo m ili n. Usporedi campo /ˈkɐ̃pu/ i cama /ˈkɐmɐ/. Jedna iznimka koju treba rano znati: Portugal piše prošlo vrijeme falámos (govorili smo) sa znakom i otvorenim a, /fɐˈlamuʃ/, da ga razlikuje od prezenta falamos (govorimo), /fɐˈlɐmuʃ/. U Brazilu se oba pišu falamos.",
+					"Pazi na mali znak na završnom a. Lá (ondje, tamo) /ˈla/ ima akut: otvoreno, jasno a, izgovoreno samo kroz usta. Lã (vuna) /ˈlɐ̃/ ima tildu: zatvoreno, opušteno a izgovoreno kroz nos. Kad riječ završava naglašenim a, piši ã ako čuješ nos, a á ako čuješ široko, jasno a. Unutar riječi, ispred suglasnika, nosno a obično se piše am ili an, a ne ã: campo, branco. Množina zadržava tildu: irmã → irmãs, maçã (jabuka) → maçãs."
+				],
+				"examples": [
+					{
+						"id": "sounds-nasal-1",
+						"text": "o campo",
+						"reading": "/u ˈkɐ̃pu/",
+						"translation": "selo (izvan grada); polje",
+						"focus": "campo",
+						"distractors": [
+							"canpo",
+							"campu",
+							"cãpo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-2",
+						"text": "o tempo",
+						"reading": "/u ˈtẽpu/",
+						"translation": "vrijeme",
+						"focus": "tempo",
+						"distractors": [
+							"tenpo",
+							"tempu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-3",
+						"text": "sim",
+						"reading": "/ˈsĩ/",
+						"translation": "da",
+						"focus": "sim",
+						"distractors": [
+							"sin",
+							"cim"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-4",
+						"text": "bom dia",
+						"reading": "/bõ ˈdiɐ/",
+						"translation": "dobro jutro",
+						"focus": "bom",
+						"distractors": [
+							"bon",
+							"bõ"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-5",
+						"text": "cinco",
+						"reading": "/ˈsĩku/",
+						"translation": "pet",
+						"focus": "cinco",
+						"distractors": [
+							"cimco",
+							"sinco",
+							"cinko"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-6",
+						"text": "a irmã",
+						"reading": "/ɐ iɾˈmɐ̃/",
+						"translation": "sestra",
+						"focus": "irmã",
+						"distractors": [
+							"irman",
+							"irma"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-7",
+						"text": "a cama",
+						"reading": "/ɐ ˈkɐmɐ/",
+						"translation": "krevet",
+						"focus": "cama",
+						"distractors": [
+							"cãma",
+							"kama"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-8",
+						"text": "a lã",
+						"reading": "/ɐ ˈlɐ̃/",
+						"translation": "vuna",
+						"focus": "lã",
+						"distractors": [
+							"lá",
+							"lan",
+							"la"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 8,
+			"label": "Nosni dvoglasi: ão, ãe, õe, -em, -am",
+			"lesson": {
+				"id": "sounds-nasal-diphthongs",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Nosni dvoglasi: ão, ãe, õe, -em, -am",
+				"summary": "Neki nosni samoglasnici klize u kratko nosno u ili j: ão i završno -am zvuče /ɐ̃w̃/, ãe i završno -em /ɐ̃j̃/, a õe /õj̃/. U Lisabonu se mãe i bem rimuju.",
+				"pattern": [
+					"ão, završno -am → /ɐ̃w̃/: pão, não, mão, falam",
+					"ãe, završno -em, -ém → /ɐ̃j̃/: mãe, pães, bem, também",
+					"õe → /õj̃/: põe, lições"
+				],
+				"body": [
+					"Nosni dvoglas je nosni samoglasnik koji klizi u kratko u ili j, sve u jednom slogu i sve kroz nos. Hrvatski ništa slično nema. Najpoznatiji je ão /ɐ̃w̃/: pão (kruh) /ˈpɐ̃w̃/, não (ne) /ˈnɐ̃w̃/, mão (ruka) /ˈmɐ̃w̃/. Počni slabim, opuštenim /ɐ/ (iz lekcije o glasu a), pusti ga kroz nos i zaobli usne u lagano u. Ne izgovaraj otvoreno „pau“ i ne dijeli riječ na dva sloga, pa-o. Isti glas, bez naglaska, završava glagole koji se pišu s -am: falam (oni govore) /ˈfalɐ̃w̃/, moram (oni žive, stanuju) /ˈmɔɾɐ̃w̃/. Tako se u glagolima naglašeni završetak piše ão, a nenaglašeni -am: falaram (govorili su) /fɐˈlaɾɐ̃w̃/, ali falarão (govorit će) /fɐlɐˈɾɐ̃w̃/, isti završni glas s drukčijim naglaskom i pisanjem. Nekoliko imenica ima nenaglašeno ão, uvijek sa znakom na naglašenom slogu: órgão (organ), sótão (tavan).",
+					"Kod ãe /ɐ̃j̃/ nosno, opušteno a umjesto toga klizi u lagano j: mãe (majka) /ˈmɐ̃j̃/, pães (kruhovi, peciva; množina od pão) /ˈpɐ̃j̃ʃ/. Kod õe /õj̃/ nosno o klizi u j: põe (stavlja) /ˈpõj̃/, lições (lekcije) /liˈsõj̃ʃ/. Pazi: množina riječi na -ão može završavati na -ães, -ões ili -ãos, i učiš je uz riječ: pão → pães, lição → lições, mão → mãos /ˈmɐ̃w̃ʃ/. Evo iznenađenja: u Lisabonu -em ili -ém na kraju riječi ima isti glas kao ãe: bem (dobro) /ˈbɐ̃j̃/, também (također) /tɐ̃ˈbɐ̃j̃/, tem (ima) /ˈtɐ̃j̃/, homem (muškarac) /ˈɔmɐ̃j̃/. Množinski -ens zvuči isto, uz /ʃ/: homens /ˈɔmɐ̃j̃ʃ/. Tako se mãe i bem rimuju. Hrvatski govornik bem lako pročita kako je napisano, s jasnim e i m (ili n) na kraju, a to zvuči pogrešno. U Brazilu i u dijelovima sjevernog Portugala -em zvuči više kao /ẽj̃/, ali ova aplikacija uči lisabonski izgovor. Primijeti têm (oni imaju) /ˈtɐ̃j̃ɐ̃j̃/: cirkumfleks označava množinu, a u njegovanom govoru dvoglas čuješ dvaput (u brzom govoru često zvuči baš kao tem); tem (on ili ona ima) je /ˈtɐ̃j̃/. Jedna vrlo česta riječ ima nosni dvoglas koji pismo ne pokazuje: muito (vrlo, mnogo) /ˈmũj̃tu/.",
+					"Par koji treba znati jest mão i mãe. Mão (ruka) /ˈmɐ̃w̃/ i mãe (majka) /ˈmɐ̃j̃/ počinju jednako; razlikuje se samo klizni glas na kraju. Za mão usne se zaobljuju u u; za mãe jezik se diže prema j, a usne su raširene. Obje su riječi ženskog roda (a mão, a mãe), pa član ne pomaže: slušaj kraj. U pismu o pokazuje klizanje prema u, a e klizanje prema j."
+				],
+				"examples": [
+					{
+						"id": "sounds-nasal-diphthongs-1",
+						"text": "o pão",
+						"reading": "/u ˈpɐ̃w̃/",
+						"translation": "kruh",
+						"focus": "pão",
+						"distractors": [
+							"pao",
+							"pãu",
+							"pan"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-diphthongs-2",
+						"text": "não",
+						"reading": "/ˈnɐ̃w̃/",
+						"translation": "ne",
+						"focus": "não",
+						"distractors": [
+							"nao",
+							"naum",
+							"nãu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-diphthongs-3",
+						"text": "a mão",
+						"reading": "/ɐ ˈmɐ̃w̃/",
+						"translation": "ruka",
+						"focus": "mão",
+						"distractors": [
+							"mãe",
+							"mao",
+							"mãu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-diphthongs-4",
+						"text": "a mãe",
+						"reading": "/ɐ ˈmɐ̃j̃/",
+						"translation": "majka",
+						"focus": "mãe",
+						"distractors": [
+							"mão",
+							"mãi",
+							"mae"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-diphthongs-5",
+						"text": "as lições",
+						"reading": "/ɐʒ liˈsõj̃ʃ/",
+						"translation": "lekcije",
+						"focus": "lições",
+						"distractors": [
+							"licões",
+							"lissões",
+							"liçoes"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-diphthongs-6",
+						"text": "também",
+						"reading": "/tɐ̃ˈbɐ̃j̃/",
+						"translation": "također, i",
+						"focus": "também",
+						"distractors": [
+							"tambem",
+							"tambãe",
+							"tanbém"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-nasal-diphthongs-7",
+						"text": "eles falam",
+						"reading": "/ˈelɨʃ ˈfalɐ̃w̃/",
+						"translation": "oni govore",
+						"focus": "falam",
+						"distractors": [
+							"falão",
+							"falan",
+							"falaum"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 9,
+			"label": "Slova s, z i x",
+			"lesson": {
+				"id": "sounds-s-z-x",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Slova s, z i x: /s/, /z/, /ʃ/ i /ʒ/",
+				"summary": "U Portugalu slovo s može zvučati kao s, z, š ili ž, ovisno o mjestu u riječi. Naučit ćeš jednostavna pravila za s i z i vidjeti da se x uglavnom uči od riječi do riječi.",
+				"pattern": [
+					"početno s, s iza suglasnika pred samoglasnikom, ss → /s/: sopa, pensar, passar; s među samoglasnicima → /z/: casa",
+					"s, z na kraju sloga → /ʃ/: festa, luz; /ʒ/ ispred zvučnih suglasnika: mesmo; /z/ ispred samoglasnika: os amigos",
+					"x → /ʃ/: caixa, peixe; /z/: exame; /ks/: táxi; /s/: próximo (x uči uz riječ)"
+				],
+				"body": [
+					"Slovo s ima u europskom portugalskom nekoliko glasova, a glas ovisi o tome gdje stoji. Na početku riječi, iza suglasnika kad slijedi samoglasnik i kad je udvostručeno (ss), s je jasno /s/, kao hrvatsko s: sopa (juha), pensar (misliti), passar (proći). Jedna česta iznimka: u trânsito (promet) /ˈtɾɐ̃zitu/ i drugim riječima u kojima trans- stoji ispred samoglasnika, s je /z/. A kad s zatvara slog iza suglasnika, kao u constante (stalan) /kõʃˈtɐ̃tɨ/, vrijede pravila iz sljedećeg odlomka. Jedno s između dvaju samoglasnika je /z/, kao hrvatsko z: casa (kuća), mesa (stol). Slovo z na početku sloga također je /z/: zero (nula), fazer (raditi, činiti).",
+					"Na kraju sloga s i z se mijenjaju. Ispred bezvučnog suglasnika poput p, t, c ili f i na kraju izričaja čuješ /ʃ/, blizu hrvatskog š: festa (zabava), gosto (sviđa mi se), pais (roditelji), luz (svjetlo), três (tri). Budući da završno s i z zvuče jednako, pisanje uči uz riječ; često ga pokazuje množina: luz, luzes; mês (mjesec), meses. Ispred zvučnog suglasnika poput b, d, g, l, m, n, r ili v postaje /ʒ/, blizu hrvatskog ž: mesmo (isti), Lisboa /liʒˈboɐ/. Načelo ti je poznato iz hrvatskog jednačenja po zvučnosti (s bratom izgovaraš kao „zbratom“), samo što ovdje š postaje ž, i to i ispred l, m, n, r i v, koji u hrvatskom ne mijenjaju susjedni suglasnik. To se događa i preko granice riječi: os dias (dani) /uʒ ˈdiɐʃ/, ali os pais (roditelji) /uʃ ˈpajʃ/. Kad sljedeća riječ počinje samoglasnikom, završno s ili z veže se uz nju kao /z/: os amigos (prijatelji) /uz‿ɐˈmiɡuʃ/. Taj glas š jedna je od najjasnijih oznaka Portugala: u većem dijelu Brazila završno s je obično /s/, ali ova aplikacija uči izgovor Portugala, pa izgovaraj festa kao /ˈfɛʃtɐ/.",
+					"Slovo x nema jednog pravila, pa ga uči uz svaku riječ. Najčešće je /ʃ/: caixa (kutija), xadrez (šah), peixe (riba) /ˈpɐjʃɨ/; o ei govori lekcija o dvoglasima. Iza ai, ei i ou glas š gotovo se uvijek piše x: caixa, peixe, baixo (nizak). Ispred suglasnika x je također /ʃ/, a u Lisabonu e ispred njega zvuči kao ei u peixe: texto (tekst) /ˈtɐjʃtu/. U ex- ispred samoglasnika x je /z/: exame (ispit) /iˈzɐmɨ/, gdje nenaglašeno e na početku zvuči kao /i/. U nekoliko riječi x je /ks/, kao u táxi (taksi), a u nekoliko /s/, kao u próximo (sljedeći). Dakle, nemoj x automatski čitati kao ks, kako ga hrvatski čita u stranim riječima.",
+					"Slušaj razliku između casa (kuća) /ˈkazɐ/ i caça (lov) /ˈkasɐ/. Jedno s između dvaju samoglasnika unutar riječi gotovo uvijek zvuči kao z, pa kad između samoglasnika u riječi čuješ /s/, portugalski piše ss ili ç (ili c ispred e i i), ili x u nekoliko riječi poput próximo: passo (korak), caça. Kad između samoglasnika čuješ /z/, piši jedno s, z u riječima poput fazer ili x u nekoliko riječi poput exame. Hrvatski govornici, naviknuti da se piše kako se govori, lako napišu caza umjesto casa ili casa izgovore sa s: zapamti da jedno s između samoglasnika već zvuči kao z. Ako znaš španjolski, pazi i ondje: casa izgovaraj sa /z/, a ne sa /s/, i zapamti da je španjolsko caza (lov) na portugalskom caça."
+				],
+				"examples": [
+					{
+						"id": "sounds-s-z-x-1",
+						"text": "pensar",
+						"reading": "/pẽˈsaɾ/",
+						"translation": "misliti",
+						"focus": "pensar",
+						"distractors": [
+							"pençar",
+							"penssar",
+							"penzar"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-x-2",
+						"text": "a casa",
+						"reading": "/ɐ ˈkazɐ/",
+						"translation": "kuća",
+						"focus": "casa",
+						"distractors": [
+							"caza",
+							"cassa",
+							"caça"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-x-3",
+						"text": "a festa",
+						"reading": "/ɐ ˈfɛʃtɐ/",
+						"translation": "zabava",
+						"focus": "festa",
+						"distractors": [
+							"fexta",
+							"fechta",
+							"fezta"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-x-4",
+						"text": "a luz",
+						"reading": "/ɐ ˈluʃ/",
+						"translation": "svjetlo",
+						"focus": "luz",
+						"distractors": [
+							"lus",
+							"luch",
+							"luj"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-x-5",
+						"text": "em Lisboa",
+						"reading": "/ɐ̃j̃ liʒˈboɐ/",
+						"translation": "u Lisabonu",
+						"focus": "Lisboa",
+						"distractors": [
+							"Lijboa",
+							"Lizboa",
+							"Lisbôa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-x-6",
+						"text": "os amigos",
+						"reading": "/uz‿ɐˈmiɡuʃ/",
+						"translation": "prijatelji",
+						"focus": "os amigos",
+						"distractors": [
+							"oz amigos",
+							"us amigos",
+							"uz amigos"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-x-7",
+						"text": "o peixe",
+						"reading": "/u ˈpɐjʃɨ/",
+						"translation": "riba",
+						"focus": "peixe",
+						"distractors": [
+							"peiche",
+							"peishe",
+							"pexe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-s-z-x-8",
+						"text": "o exame",
+						"reading": "/u iˈzɐmɨ/",
+						"translation": "ispit",
+						"focus": "exame",
+						"distractors": [
+							"ezame",
+							"esame",
+							"exami"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 10,
+			"label": "lh, nh, ch, j i g",
+			"lesson": {
+				"id": "sounds-lh-nh-ch",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "lh, nh, ch, j i g: posebni suglasnici",
+				"summary": "Portugalski neke pojedinačne glasove piše dvama slovima: lh, nh i ch. Naučit ćeš i glas slova j, kad c i g mijenjaju glas, kako se ponašaju qu, gu i ç te da se h samo za sebe ne izgovara.",
+				"pattern": [
+					"lh → /ʎ/: filho, trabalho; nh → /ɲ/: vinho, senhor; ch → /ʃ/: chave, chá",
+					"j te g ispred e ili i → /ʒ/: janela, gente; g ispred a, o, u → /ɡ/: gato; gu ispred e ili i → /ɡ/: guerra",
+					"c ispred e ili i te ç → /s/: cidade, praça; qu ispred e ili i → /k/: aqui; h samo za sebe je nijemo: hoje, hotel"
+				],
+				"body": [
+					"Tri para slova označavaju po jedan glas. Par lh je /ʎ/, vrlo blizu hrvatskog lj: filho (sin), olhar (gledati), trabalho (posao, rad). Par nh je /ɲ/, vrlo blizu hrvatskog nj: vinho (vino), amanhã (sutra), senhor (gospodin). Ovdje se možeš osloniti na hrvatski; samo pazi da ne pišeš lj ni nj, nego lh i nh. Par ch je /ʃ/, blizu hrvatskog š, nikad č i nikad c pa h: chave (ključ), chá (čaj).",
+					"Slovo j je /ʒ/, blizu hrvatskog ž, nikad hrvatsko j: janela (prozor), hoje (danas). Slovo g ima isti glas ispred e i i: gente (ljudi), girafa (žirafa), gelado (sladoled). Ispred a, o i u g je tvrdo /ɡ/, kao hrvatsko g: gato (mačka), gosto (sviđa mi se). Da g ostane tvrdo ispred e ili i, portugalski piše gu, a u se obično ne izgovara: guerra (rat), guitarra (portugalska gitara iz fada; obična gitara u Portugalu se obično zove viola). U nekoliko riječi, poput pinguim (pingvin) i aguentar (podnijeti, izdržati), u se ipak čuje; uči ih uz riječ. Dakle, ispred e i i glas /ʒ/ može se pisati j ili g (hoje, gente), a glas /ʃ/ na početku sloga može se pisati ch ili x ispred bilo kojeg samoglasnika (chave, xadrez, peixe). Osim iza ai, ei i ou, gdje je gotovo uvijek x (caixa, peixe), pravila nema, pa pisanje uči uz svaku riječ. Ako znaš španjolski, pazi: j i g ovdje nikad nisu grleni španjolski glas jota.",
+					"Slovo c ponaša se kao g: /k/ ispred a, o i u (casa, kuća), ali /s/ ispred e i i (cidade, grad). Nikad nije hrvatsko c. Da ostane /k/ ispred e ili i, portugalski piše qu, a u se obično ne izgovara: quero (želim), aqui (ovdje); u nekoliko riječi, poput cinquenta (pedeset), čuje se. Ispred a u se u qu i gu uvijek čuje: quando (kada) /ˈkwɐ̃du/, quatro (četiri), água (voda) /ˈaɡwɐ/, guarda (čuvar). Slovo ç je /s/ ispred a, o i u (praça, trg; almoço, ručak) i nikad se ne piše ispred e ili i ni na početku riječi. Na kraju, h samo za sebe, za razliku od hrvatskog h, uvijek je nijemo: hoje zvuči kao /ˈoʒɨ/, a hotel počinje s o. H je važno samo unutar lh, nh i ch.",
+					"Slušaj razliku između sono (san, spavanje) /ˈsonu/ i sonho (san, ono što sanjaš) /ˈsoɲu/. U sono čuješ obično n, izgovoreno vrhom jezika; u sonho srednji dio jezika pritišće nepce za /ɲ/, kao kod hrvatskog nj. Ista mala promjena razlikuje fila (red) /ˈfilɐ/ i filha (kći) /ˈfiʎɐ/, kao razlika između hrvatskog l i lj. Kad čuješ taj meki glas, piši nh ili lh."
+				],
+				"examples": [
+					{
+						"id": "sounds-lh-nh-ch-1",
+						"text": "o filho",
+						"reading": "/u ˈfiʎu/",
+						"translation": "sin",
+						"focus": "filho",
+						"distractors": [
+							"filio",
+							"filyo",
+							"fillo"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-lh-nh-ch-2",
+						"text": "a chave",
+						"reading": "/ɐ ˈʃavɨ/",
+						"translation": "ključ",
+						"focus": "chave",
+						"distractors": [
+							"xave",
+							"shave",
+							"chabe"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-lh-nh-ch-3",
+						"text": "hoje",
+						"reading": "/ˈoʒɨ/",
+						"translation": "danas",
+						"focus": "hoje",
+						"distractors": [
+							"oje",
+							"hoge",
+							"oge"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-lh-nh-ch-4",
+						"text": "o gelado",
+						"reading": "/u ʒɨˈladu/",
+						"translation": "sladoled",
+						"focus": "gelado",
+						"distractors": [
+							"jelado",
+							"guelado",
+							"helado"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-lh-nh-ch-8",
+						"text": "a guerra",
+						"reading": "/ɐ ˈɡɛʁɐ/",
+						"translation": "rat",
+						"focus": "guerra",
+						"distractors": [
+							"gerra",
+							"gherra",
+							"guera"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-lh-nh-ch-5",
+						"text": "aqui",
+						"reading": "/ɐˈki/",
+						"translation": "ovdje",
+						"focus": "aqui",
+						"distractors": [
+							"aki",
+							"acui",
+							"aquí"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-lh-nh-ch-6",
+						"text": "a praça",
+						"reading": "/ɐ ˈpɾasɐ/",
+						"translation": "trg",
+						"focus": "praça",
+						"distractors": [
+							"praca",
+							"prassa",
+							"prasa"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-lh-nh-ch-7",
+						"text": "o sonho",
+						"reading": "/u ˈsoɲu/",
+						"translation": "san (ono što sanjaš)",
+						"focus": "sonho",
+						"distractors": [
+							"sono",
+							"sonio",
+							"sonyo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 11,
+			"label": "l i dva glasa r",
+			"lesson": {
+				"id": "sounds-l-r",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Tamno l i dva glasa r: /ɾ/ i /ʁ/",
+				"summary": "Na kraju sloga l je duboko, tamno l. Slovo r ima dva glasa: brz dodir jezika, kao u caro, i glas iz stražnjeg dijela grla, kao u rua i carro.",
+				"pattern": [
+					"l na kraju sloga → tamno /l/: mal, Portugal, alto",
+					"jedno r između samoglasnika, iza suglasnika u istom slogu, na kraju sloga → dodir /ɾ/: caro, prato, porta, falar",
+					"r na početku riječi, iza n, l ili s te rr → grleno /ʁ/: rua, carro, Henrique, honra, Israel"
+				],
+				"body": [
+					"Na početku sloga l je blizu hrvatskog l: lua (mjesec), mala (kovčeg). Na kraju sloga postaje tamno l, izgovoreno s podignutim stražnjim dijelom jezika, dublje nego u hrvatskom: mal (loše), Portugal, alto (visok), papel (papir). To je prava razlika prema Brazilu, gdje ovo l zvuči kao u, pa Portugal zvuči kao „Portugau“. Hrvatskom govorniku ta pojava nije posve strana: i hrvatski je nekoć l na kraju sloga pretvorio u o (dao, pepeo, kotao). U Portugalu ipak uvijek zadržavaš l, a ova aplikacija uči izgovor Portugala. U IPA-i ove aplikacije obje vrste l pišu se /l/.",
+					"Portugalski ima dva glasa r. Prvi je dodir, /ɾ/: jedan brz udarac vrha jezika o greben odmah iza gornjih zubi, blizu hrvatskog r između samoglasnika, kao u more. Čuješ ga za jedno r između samoglasnika i iza suglasnika u istom slogu (pr, br, tr, dr, cr, gr, fr, vr): caro (skup), prato (tanjur), três (tri), livro (knjiga). Na kraju sloga ili riječi r je također /ɾ/: porta (vrata), Portugal, falar (govoriti), comer (jesti). U Portugalu to r uvijek izgovaraš, a na kraju izričaja mnogi govornici iza njega dodaju vrlo kratak, slab samoglasnik. Ispuštanje završnog r u govoru, kao u „falá“, brazilsko je, a ne europsko. (Kasnije ćeš vidjeti oblike poput falá-lo, „govoriti ga“, gdje r otpada ispred -lo i -la; to je gramatičko pravilo, a ne navika u izgovoru.) Drugi r je /ʁ/, izgovoren u stražnjem dijelu usta, blizu francuskog r, pomalo kao kad tiho pročišćavaš grlo; hrvatski ga nema, a nije ni hrvatsko h, jer je zvučan i mekši. Čuješ ga za r na početku riječi (rua, ulica; rio, rijeka), za rr između samoglasnika (carro, automobil; terra, zemlja) i za r iza n, l ili s (Henrique, honra, čast; melro, kos /ˈmɛlʁu/; Israel /iʒʁɐˈɛl/). Pazi: hrvatski govornici ovdje rado izgovore svoje snažno r vrhom jezika. U Lisabonu se ovaj r obično izgovara u grlu; neki govornici, uglavnom stariji ili sa sela, ipak ga izgovaraju vrhom jezika, i to je također ispravno.",
+					"Najvažniji par je caro (skup, drag) /ˈkaɾu/ i carro (automobil) /ˈkaʁu/. S jednim r između samoglasnika čuješ lagani dodir; s rr čuješ grleno /ʁ/. Izgovori ih zajedno: O carro é caro (Automobil je skup) /u ˈkaʁu ˈɛ ˈkaɾu/. Ako napišeš caro kad misliš na automobil, portugalski čitatelj pročitat će „skup“, zato slušaj grleni glas i piši rr. U hrvatskom se udvostručena slova gotovo ne pišu, pa se drugo r lako zaboravi, a ovdje ono mijenja i glas i značenje."
+				],
+				"examples": [
+					{
+						"id": "sounds-l-r-1",
+						"text": "Portugal",
+						"reading": "/puɾtuˈɡal/",
+						"translation": "Portugal",
+						"focus": "Portugal",
+						"distractors": [
+							"Portugau",
+							"Purtugal",
+							"Portogal"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-l-r-2",
+						"text": "alto",
+						"reading": "/ˈaltu/",
+						"translation": "visok",
+						"focus": "alto",
+						"distractors": [
+							"autu",
+							"altu",
+							"aulto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-l-r-3",
+						"text": "o prato",
+						"reading": "/u ˈpɾatu/",
+						"translation": "tanjur",
+						"focus": "prato",
+						"distractors": [
+							"prrato",
+							"plato",
+							"pratu"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-l-r-4",
+						"text": "a rua",
+						"reading": "/ɐ ˈʁuɐ/",
+						"translation": "ulica",
+						"focus": "rua",
+						"distractors": [
+							"rrua",
+							"hrua",
+							"ruha"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-l-r-5",
+						"text": "o carro",
+						"reading": "/u ˈkaʁu/",
+						"translation": "automobil",
+						"focus": "carro",
+						"distractors": [
+							"caro",
+							"caru",
+							"cahro"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-l-r-6",
+						"text": "é caro",
+						"reading": "/ˈɛ ˈkaɾu/",
+						"translation": "skupo je",
+						"focus": "caro",
+						"distractors": [
+							"carro",
+							"caru",
+							"karo"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-l-r-7",
+						"text": "falar",
+						"reading": "/fɐˈlaɾ/",
+						"translation": "govoriti",
+						"focus": "falar",
+						"distractors": [
+							"falá",
+							"fallar",
+							"falarr"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-l-r-8",
+						"text": "Henrique",
+						"reading": "/ẽˈʁikɨ/",
+						"translation": "Henrique (muško ime)",
+						"focus": "Henrique",
+						"distractors": [
+							"Henrrique",
+							"Enrique",
+							"Henrike"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		},
+		{
+			"row": 12,
+			"label": "Oralni dvoglasi: ei, ou, ai, oi, eu",
+			"lesson": {
+				"id": "sounds-diphthongs",
+				"level": "sounds",
+				"tags": [
+					"pronunciation"
+				],
+				"title": "Oralni dvoglasi: ei, ou, ai, oi, eu",
+				"summary": "Dva samoglasnika koja u istom slogu klize jedan u drugi čine dvoglas. Većina zvuči kako se piše, ali u Lisabonu ei zvuči kao /ɐj/, a ou je obično samo /o/.",
+				"pattern": [
+					"ei → /ɐj/: primeiro, leite, sei; ou → /o/: pouco, ouro, falou",
+					"ai → /aj/: pai, mais; au → /aw/: mau, Paulo; oi → /oj/: oito, noite; ui → /uj/: fui; muito /ˈmũj̃tu/ je nosno",
+					"eu → /ew/: eu, meu; éu → /ɛw/: céu, chapéu; iu → /iw/: partiu; ói → /ɔj/: dói, herói; također joia, dezoito"
+				],
+				"body": [
+					"Dvoglas (diftong) čine dva samoglasnika koja u istom slogu klize jedan u drugi; zvuči slično kao aj u hrvatskom kraj ili oj u moj. Dva portugalska dvoglasa traže posebnu pažnju, jer u Lisabonu ne zvuče onako kako izgledaju. Spoj ei je /ɐj/: počinje kratkim, tamnim, opuštenim /ɐ/ iz lekcije o glasu a i klizi prema i, pa zvuči pomalo kao hrvatsko aj s tamnijim početkom: primeiro (prvi), leite (mlijeko), sei (znam). U Brazilu i u većem dijelu Portugala izvan lisabonskog područja čuješ /ej/, slično ej u hrvatskom hej, ili samo /e/, ali ova aplikacija uči lisabonski izgovor. Spoj ou obično je samo /o/, zatvoreno o bez klizanja na kraju: pouco (malo), ouro (zlato), falou (govorio je, govorila je). Čuješ jedan samoglasnik, ali i dalje pišeš ou. Na sjeveru ćeš ou čuti i kao /ow/, s klizanjem.",
+					"Ostali dvoglasi zvuče otprilike kako se pišu. Spoj ai je /aj/, kao aj u kraj: pai (otac), mais (više). Spoj au je /aw/, au izgovoreno u jednom slogu: mau (loš), Paulo. U Portugalu mau (loš) /ˈmaw/ i mal (loše) /ˈmal/ zvuče različito, jer l ostaje l; u Brazilu zvuče jednako. Spoj oi obično je /oj/, zatvoreno o koje klizi prema i, slično hrvatskom moj, ali s užim o: oito (osam), noite (noć). Sa znakom, ói je uvijek /ɔj/, s otvorenim o: dói (boli), herói (junak); na isti način éi je /ɛj/: papéis (papiri). No od pravopisne reforme 1990. neke riječi s otvorenim /ɔj/ nemaju znaka, pa ih uči uz riječ: joia (dragulj) /ˈʒɔjɐ/, heroico (junački). I svakodnevna riječ comboio (vlak) /kõˈbɔju/ ima otvoreno o bez znaka. Pazi na dezoito (osamnaest) /dɨˈzɔjtu/: za razliku od oito ima otvoreno o. Spoj ui je /uj/: fui (otišao sam ili otišla sam; bio sam ili bila sam). Vrlo česta riječ muito (mnogo, vrlo) posebna je: nosna je, /ˈmũj̃tu/, iako nema tilde ni m ili n iza samoglasnika. Spoj eu je /ew/, zatvoreno e koje klizi prema u: eu (ja), meu (moj). Sa znakom, éu je /ɛw/, s otvorenim e: céu (nebo), chapéu (šešir). Spoj iu je /iw/: partiu (otišao je, otišla je). Hrvatski govornici takve spojeve lako rastave na dva sloga, kao u riječima Europa ili auto; izgovori ih u jednom slogu, s kratkim u na kraju.",
+					"Dva para lako je pomiješati. Budući da je lisabonsko ei /ɐj/, sei (znam) /ˈsɐj/ zvuči blizu sai (izlazi) /ˈsaj/; u sei je prvi samoglasnik kraći, tamniji i zatvoreniji, a piše se e. Dakle eu sei znači „znam“, a eu sai je pogrešno (sa znakom, eu saí /sɐˈi/, dva sloga s naglaskom na í, znači „izašao sam“ ili „izašla sam“, a to je druga riječ). Drugi par je céu (nebo) /ˈsɛw/ i seu (vaš, kad nekoga oslovljavaš službeno; i njegov, njezin, njihov, iako su za to uobičajeniji dele i dela) /ˈsew/: otvoreno e u céu otvorenije je od hrvatskog e, zatvoreno e u seu uže je, a akut na é pokazuje ti otvoreni glas."
+				],
+				"examples": [
+					{
+						"id": "sounds-diphthongs-1",
+						"text": "o leite",
+						"reading": "/u ˈlɐjtɨ/",
+						"translation": "mlijeko",
+						"focus": "leite",
+						"distractors": [
+							"laite",
+							"lete",
+							"leiti"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-2",
+						"text": "pouco",
+						"reading": "/ˈpoku/",
+						"translation": "malo",
+						"focus": "pouco",
+						"distractors": [
+							"poco",
+							"pouko",
+							"puco"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-3",
+						"text": "o pai",
+						"reading": "/u ˈpaj/",
+						"translation": "otac",
+						"focus": "pai",
+						"distractors": [
+							"pay",
+							"pae",
+							"pái"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-4",
+						"text": "oito",
+						"reading": "/ˈojtu/",
+						"translation": "osam",
+						"focus": "oito",
+						"distractors": [
+							"oyto",
+							"oitu",
+							"oto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-5",
+						"text": "muito",
+						"reading": "/ˈmũj̃tu/",
+						"translation": "mnogo, vrlo",
+						"focus": "muito",
+						"distractors": [
+							"muinto",
+							"munto",
+							"muyto"
+						],
+						"noOrder": true,
+						"contrast": false,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-6",
+						"text": "o céu",
+						"reading": "/u ˈsɛw/",
+						"translation": "nebo",
+						"focus": "céu",
+						"distractors": [
+							"ceu",
+							"seu",
+							"séu"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					},
+					{
+						"id": "sounds-diphthongs-7",
+						"text": "eu sei",
+						"reading": "/ˈew ˈsɐj/",
+						"translation": "znam",
+						"focus": "sei",
+						"distractors": [
+							"sai",
+							"sey",
+							"sêi"
+						],
+						"noOrder": true,
+						"contrast": true,
+						"kinds": [
+							"similar",
+							"clearly-wrong"
+						]
+					}
+				]
+			}
+		}
+	]
+}
