@@ -1503,15 +1503,16 @@
       },
       {
        "tiles": [
-        "Вечером",
+        "Летом",
         "мы",
-        "ужинаем",
-        "дома."
+        "часто",
+        "едим",
+        "окрошку."
        ],
-       "reading": "Ве́чером мы у́жинаем до́ма.",
+       "reading": "Ле́том мы ча́сто еди́м окро́шку.",
        "translation": {
-        "en": "In the evening we have dinner at home.",
-        "de": "Abends essen wir zu Hause."
+        "en": "In summer we often eat okroshka.",
+        "de": "Im Sommer essen wir oft Okroschka."
        }
       },
       {
@@ -1887,15 +1888,12 @@
        "tiles": [
         "Брат",
         "старше",
-        "сестры",
-        "на",
-        "три",
-        "года."
+        "сестры."
        ],
-       "reading": "Брат ста́рше сестры́ на три го́да.",
+       "reading": "Брат ста́рше сестры́.",
        "translation": {
-        "en": "My brother is three years older than my sister.",
-        "de": "Mein Bruder ist drei Jahre älter als meine Schwester."
+        "en": "My brother is older than my sister.",
+        "de": "Mein Bruder ist älter als meine Schwester."
        }
       },
       {
@@ -2265,18 +2263,16 @@
       },
       {
        "tiles": [
-        "Я",
-        "иду",
-        "в",
-        "отпуск",
-        "на",
-        "две",
-        "недели."
+        "Сегодня",
+        "у",
+        "коллеги",
+        "день",
+        "рождения."
        ],
-       "reading": "Я иду́ в о́тпуск на две неде́ли.",
+       "reading": "Сего́дня у колле́ги день рожде́ния.",
        "translation": {
-        "en": "I'm going on leave for two weeks.",
-        "de": "Ich gehe für zwei Wochen in Urlaub."
+        "en": "It's a colleague's birthday today.",
+        "de": "Heute hat eine Kollegin Geburtstag."
        }
       },
       {
@@ -2322,17 +2318,16 @@
       },
       {
        "tiles": [
-        "Он",
-        "ушёл",
-        "в",
-        "отпуск",
-        "неделю",
-        "назад."
+        "Михаил",
+        "Борисович,",
+        "можно",
+        "к",
+        "вам?"
        ],
-       "reading": "Он ушёл в о́тпуск неде́лю наза́д.",
+       "reading": "Михаи́л Бори́сович, мо́жно к вам?",
        "translation": {
-        "en": "He went on leave a week ago.",
-        "de": "Er ist vor einer Woche in Urlaub gegangen."
+        "en": "Mikhail Borisovich, may I come in?",
+        "de": "Michail Borissowitsch, darf ich reinkommen?"
        }
       }
      ],
@@ -3064,16 +3059,16 @@
       },
       {
        "tiles": [
-        "Пойдём",
-        "в",
-        "пятницу",
-        "на",
-        "концерт?"
+        "После",
+        "ужина",
+        "все",
+        "пели",
+        "песни."
        ],
-       "reading": "Пойдём в пя́тницу на конце́рт?",
+       "reading": "По́сле у́жина все пе́ли пе́сни.",
        "translation": {
-        "en": "Shall we go to a concert on Friday?",
-        "de": "Gehen wir am Freitag ins Konzert?"
+        "en": "After dinner everyone sang songs.",
+        "de": "Nach dem Abendessen haben alle Lieder gesungen."
        }
       }
      ],
@@ -3805,14 +3800,12 @@
         "—",
         "самое",
         "глубокое",
-        "озеро",
-        "в",
-        "мире."
+        "озеро."
        ],
-       "reading": "Байка́л — са́мое глубо́кое о́зеро в ми́ре.",
+       "reading": "Байка́л — са́мое глубо́кое о́зеро.",
        "translation": {
-        "en": "Baikal is the deepest lake in the world.",
-        "de": "Der Baikal ist der tiefste See der Welt."
+        "en": "Baikal is the deepest lake.",
+        "de": "Der Baikal ist der tiefste See."
        }
       },
       {
@@ -4204,16 +4197,17 @@
       },
       {
        "tiles": [
-        "Эти",
-        "стихи",
-        "я",
-        "знаю",
-        "наизусть."
+        "Роман",
+        "«Война",
+        "и",
+        "мир»",
+        "написан",
+        "Толстым."
        ],
-       "reading": "Э́ти стихи́ я зна́ю наизу́сть.",
+       "reading": "Рома́н «Война́ и мир» напи́сан Толсты́м.",
        "translation": {
-        "en": "I know these verses by heart.",
-        "de": "Ich kenne diese Verse auswendig."
+        "en": "War and Peace was written by Tolstoy.",
+        "de": "„Krieg und Frieden“ wurde von Tolstoi geschrieben."
        }
       },
       {
