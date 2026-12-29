@@ -10,4 +10,6 @@
 	<title>{pageTitle(t('search.sayings.title'))}</title>
 </svelte:head>
 
-<SayingsPage initialQuery={page.url.searchParams.get('q') ?? ''} />
+<div class="page-body">
+	<SayingsPage initialQuery={page.url.searchParams.get('q') ?? ''} />
+</div>
