@@ -123,7 +123,7 @@ linked and a button to the drill.
 In a Japanese workspace, **Conjugation** drills the verbs and adjectives of the words you study (a word counts once
 you have reviewed one of its cards), then up to 500 words you marked known without a card (Setup's "I know up to
 N4"). Each word has an item per **form family**: polite (〜ます, 〜ません, 〜ましょう),
-polite past, plain negative, plain past, て-form, and, when you switch them on in Settings → Study → More study options → Conjugation,
+polite past, plain negative, plain past, て-form, and, when you switch them on in Settings → Cards and hints → Conjugation,
 potential, volitional, the conditionals (〜ば, 〜たら), passive and causative. Within a family the questions take turns
 through its forms.
 
@@ -173,7 +173,7 @@ workspace with only English meanings gets few or no items.
 
 In a Korean workspace **Conjugation** drills the verbs and adjectives you study that the polite-form drill knows (68
 common ones, regular and irregular) and every word in -하다, conjugated by rule; other words are not asked. Each word
-has an item per family you switch on in Settings → Study → More study options → Conjugation:
+has an item per family you switch on in Settings → Cards and hints → Conjugation:
 
 | Family | Asks | On at the start |
 | --- | --- | --- |
@@ -243,7 +243,7 @@ are there from the start. A traditional-Chinese workspace (zh-Hant) gets the tra
   upper stroke is the shorter one") and the strokes that make the difference drawn in colour (from the installed stroke
   data; the other strokes faded).
 - Pinyin, bopomofo and romaji show only while Settings → Reading aids → Romanisation shows them; kana always shows.
-- The characters are set large in your hanzi font (Settings → Appearance and layout) for your workspace's script, at a regular
+- The characters are set large in your hanzi font (Settings → Look and feel) for your workspace's script, at a regular
   weight, so the small differences stay visible on a phone.
 - **Word pages** name the look-alikes of their characters: "Easily confused with: 末", each a link.
 
@@ -604,7 +604,7 @@ offline. It counts for:
 - **XP**: 5 per answer, 5 more for a right answer (Good) and 10 for an Easy one;
 - your **streak**, and the streak and days-active [milestones](Milestones): a day with a drill answer is a study day.
 
-Practice is a feature you can switch off in Settings → Features; switching it off hides it and deletes nothing. Single drills can be hidden in a workspace too (Settings → Features → Practice drills, or the goals picked in Setup); a hidden drill leaves the list and the weakest round, and its answers stay.
+Practice is a feature you can switch off in Settings → Parts of the app; switching it off hides it and deletes nothing. Single drills can be hidden in a workspace too (Settings → Parts of the app → Practice drills, or the goals picked in Setup); a hidden drill leaves the list and the weakest round, and its answers stay.
 
 For developers: the conjugation rules are in `docs/contracts/conjugation/`, the measure-word and counter rules in
 `docs/contracts/counters/` (the table and its review notes: `server/internal/counters/table/`), the look-alike rules in

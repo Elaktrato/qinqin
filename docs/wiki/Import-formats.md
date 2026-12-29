@@ -42,7 +42,7 @@ without it ([Accounts and registration](Admin-users-and-registration)).
 | What | Formats | Limits | Where | Details |
 |---|---|---|---|---|
 | A dictionary for everyone (administrators) | CC-CEDICT (`cedict`), Unihan (`unihan`), JMdict (`jmdict`), KANJIDIC2 (`kanjidic2`), qinqin's own `json`, short meanings (`glosses-json`), and a Yomitan term and kanji dictionary (`yomitan`: the zip as downloaded, no manifest needed) | upload 128 MiB (a pack zip at most 2,000 files and 512 MiB unpacked; a Yomitan zip at most 50,000 files, 256 MiB per bank, 2 GiB in all); larger ones with `qinqin seed` | Server admin → Packs → **Upload a pack** (**Pack zip**), licence review, **Install**; `POST /api/admin/packs`; `qinqin seed --packs <dir>` | [Data packs on the server](Admin-data-packs#installing-a-pack-from-the-web), [Data pack format](Data-pack-format#types-formats-and-data-files), [A Yomitan dictionary](Data-pack-format#a-yomitan-dictionary-local) |
-| A dictionary for yourself or for a group | a Yomitan zip only | upload 128 MiB, at most 256 MiB unpacked, counted towards your storage; needs the group permission **Add own dictionaries** (for a group: its group admins) | Settings → Dictionaries and packs → **Add a dictionary**; a group's **Manage** → **Group dictionaries**; `POST /api/account/dictionaries`, `POST /api/groups/{id}/dictionaries` | [For everyone, for a group or just for yourself](Data-pack-format#for-everyone-for-a-group-or-just-for-yourself-318) |
+| A dictionary for yourself or for a group | a Yomitan zip only | upload 128 MiB, at most 256 MiB unpacked, counted towards your storage; needs the group permission **Add own dictionaries** (for a group: its group admins) | Settings → Dictionaries → **Add a dictionary**; a group's **Manage** → **Group dictionaries**; `POST /api/account/dictionaries`, `POST /api/groups/{id}/dictionaries` | [For everyone, for a group or just for yourself](Data-pack-format#for-everyone-for-a-group-or-just-for-yourself-318) |
 
 A Yomitan dictionary that holds only frequency or pitch rows is a frequency pack (below), not a dictionary.
 
@@ -70,7 +70,7 @@ Cards also go out to Anki and spreadsheets: **Export…** in the card browser, a
 
 | What | Formats | Limits | Where | Details |
 |---|---|---|---|---|
-| Your personal backup | the zip of **Download my data** (format 2; one made before the plugins were retired, #199, is refused), from this server or another | 128 MiB (2 GiB unpacked, 64 MiB per book), at most 2,000,000 study events, five restore uploads per hour; replaces **all** your data | Settings → Account → **Your data** → **Restore from a backup**; `POST /api/account/restore` | [Restore from a backup](Your-data#restore-from-a-backup) |
+| Your personal backup | the zip of **Download my data** (format 2; one made before the plugins were retired, #199, is refused), from this server or another | 128 MiB (2 GiB unpacked, 64 MiB per book), at most 2,000,000 study events, five restore uploads per hour; replaces **all** your data | Settings → Profile and sign-in → **Your data** → **Restore from a backup**; `POST /api/account/restore` | [Restore from a backup](Your-data#restore-from-a-backup) |
 | A whole-server backup (administrators) | the `tar.gz` of **Create server backup** or `qinqin backup` | restored offline: stop, extract into the data volume, start with the same `QINQIN_SECRET` | the server's shell, not the app | [Restoring a server backup](Admin-backup-and-recovery#restoring-a-server-backup-offline) |
 | An off-site backup (administrators) | `qinqin-backup-….tar.gz.age` and its key file `qinqin-backup-key-<id>.age` | decrypted with `qinqin backup-decrypt` (or `age`), then restored as a server backup | any machine with the qinqin binary or image | [Restoring an off-site backup](Admin-backup-and-recovery#restoring-an-off-site-backup) |
 
@@ -78,7 +78,7 @@ Cards also go out to Anki and spreadsheets: **Export…** in the card browser, a
 
 | What | Formats | Limits | Where | Details |
 |---|---|---|---|---|
-| A theme file | the `.json` of **Download theme file** (colours only, `#rrggbb`) | 256 KiB; opens as a draft, nothing is stored until you save (up to 32 themes) | Settings → Appearance and layout → **Make your own theme** (`/settings/themes`); `POST /api/themes/own/import` | [Your own themes](Appearance-and-themes#your-own-themes) |
+| A theme file | the `.json` of **Download theme file** (colours only, `#rrggbb`) | 256 KiB; opens as a draft, nothing is stored until you save (up to 32 themes) | Settings → Look and feel → **Make your own theme** (`/settings/themes`); `POST /api/themes/own/import` | [Your own themes](Appearance-and-themes#your-own-themes) |
 | A theme pack for everyone (administrators) | the zip of **Download as a theme pack** | as any data pack | Server admin → Packs | [Data packs on the server](Admin-data-packs) |
 
 ## Pictures
@@ -86,4 +86,4 @@ Cards also go out to Anki and spreadsheets: **Export…** in the card browser, a
 | What | Formats | Limits | Where | Details |
 |---|---|---|---|---|
 | A photo of a page, read into a journal entry | JPEG, PNG or WebP | 10 MiB, 25 megapixels; stripped of metadata, kept only while the draft is open | Journal → **From a photo of a page**; `POST /api/journal/photos` | [Photo to entry](Journal-and-AI#photo-to-entry) |
-| Your profile picture | JPEG, PNG or WebP | 5 MiB, 25 megapixels; stored again as a fresh JPEG | Settings → Account → **Name and profile** → **Profile picture** | [Upload limits](Admin-upload-limits) |
+| Your profile picture | JPEG, PNG or WebP | 5 MiB, 25 megapixels; stored again as a fresh JPEG | Settings → Profile and sign-in → **Name and profile** → **Profile picture** | [Upload limits](Admin-upload-limits) |

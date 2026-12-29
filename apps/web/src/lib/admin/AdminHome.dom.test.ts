@@ -45,7 +45,7 @@ describe('AdminHome', () => {
 		// Each place says what its page holds (the designer review).
 		expect(screen.getByRole('link', { name: /^Email/ }).textContent).toContain('SMTP');
 		expect(screen.getByRole('link', { name: /^Sign-up and invites/ }).textContent).toContain('2');
-		expect(screen.getByRole('link', { name: /^Reports about people/ }).getAttribute('href')).toBe(
+		expect(screen.getByRole('link', { name: /^Reports and reviews/ }).getAttribute('href')).toBe(
 			'/settings?tab=admin&section=reports'
 		);
 		expect(screen.getByRole('link', { name: /^Packs/ }).getAttribute('href')).toBe(
