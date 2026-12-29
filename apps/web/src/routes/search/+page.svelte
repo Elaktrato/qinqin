@@ -98,8 +98,7 @@
 	// The person's dictionary order, derived once for every row's meaning (rowGloss).
 	const glossOrder = $derived(session.dictionaries.prefs(session.workspaces.current).order);
 	const urlQuery = $derived(page.url.searchParams.get('q') ?? '');
-	// The URL is the source of truth for the query: the input mirrors it, except when the URL took the text from the
-	// field (live search as you type), so letters typed meanwhile stay.
+	// The URL is the query's source of truth; the field mirrors it unless the field sent it (live search, keeps typing).
 	let query = $state(page.url.searchParams.get('q') ?? '');
 	let liveSent: string | null = null;
 	$effect(() => {
