@@ -21,7 +21,6 @@
 		LATIN_FONTS,
 		LINE_SPACINGS,
 		MODES,
-		SLOTS,
 		SPACINGS,
 		STUDY_SIZES,
 		TEXT_SPACINGS,
@@ -294,7 +293,6 @@
 						{#each slotThemes(store.themes, slot, draft[slot].theme) as theme (theme.id)}
 							<label class="tile">
 								<input
-									class="visually-hidden"
 									type="radio"
 									name="appearance-theme-{slot}"
 									value={theme.id}
@@ -534,6 +532,7 @@
 		margin-top: var(--space-4);
 	}
 	.tile {
+		position: relative;
 		display: grid;
 		justify-items: center;
 		gap: var(--space-1);
@@ -543,6 +542,14 @@
 		color: var(--readable-muted);
 		font-size: var(--font-size-s);
 		text-align: center;
+		cursor: pointer;
+	}
+	/* The radio covers the whole tile, unseen, so a tap anywhere on it picks the theme. */
+	.tile input {
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+		margin: 0;
 		cursor: pointer;
 	}
 	.square {
