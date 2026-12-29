@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/sv
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { testContext, type TestContext } from '#lib/testing/context.ts';
 
+vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
 vi.mock('#lib/api/schemes.ts', () => ({ getSchemes: vi.fn(), getSchemeEntries: vi.fn() }));
 vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
@@ -12,6 +13,7 @@ vi.mock('#lib/studycore/commands/keyed.ts', async (importOriginal) => ({
 	setKnownMarks: vi.fn(() => Promise.resolve())
 }));
 
+import { goto } from '$app/navigation';
 import { getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
 import { setKnownMarks } from '#lib/studycore/commands/keyed.ts';
 import { getStudyData } from '#lib/studycore/data.ts';
@@ -183,11 +185,41 @@ describe('KnownSettings', () => {
 			await fireEvent.click(screen.getByTestId('placement-unsure'));
 		}
 		await screen.findByText('You are at the start: no level passed.');
+		// "Nothing" chosen: nothing would be marked, not "everything is already marked".
+		expect(screen.getByText('Nothing is marked as known: you start from the beginning.')).toBeTruthy();
 		const confirm = screen.getByTestId('placement-confirm') as HTMLButtonElement;
 		expect(confirm.disabled).toBe(true);
 		await fireEvent.click(screen.getByRole('button', { name: "Don't mark anything" }));
 		expect(setKnownMarks).not.toHaveBeenCalled();
 		expect(screen.getByTestId('known-mark')).toBeTruthy();
+		expect(goto).not.toHaveBeenCalled();
+	});
+
+	it('from Setup\'s "Find my level": the test starts by itself, and its end goes on to Home', async () => {
+		study();
+		render(KnownSettings, { context: ctx.context, props: { fromSetup: true } });
+		await screen.findByTestId('placement-question');
+		expect(screen.queryByTestId('known-mark')).toBeNull();
+		for (let i = 0; i < 12 && screen.queryByTestId('placement-question'); i++) {
+			await fireEvent.click(screen.getByTestId('placement-unsure'));
+		}
+		await screen.findByText('You are at the start: no level passed.');
+		await fireEvent.click(screen.getByRole('button', { name: "Don't mark anything" }));
+		expect(goto).toHaveBeenCalledWith('/');
+		expect(setKnownMarks).not.toHaveBeenCalled();
+	});
+
+	it('from Setup: a level marked from the test goes on to Home once it is written', async () => {
+		study();
+		render(KnownSettings, { context: ctx.context, props: { fromSetup: true } });
+		await screen.findByTestId('placement-question');
+		for (let i = 0; i < 20 && screen.queryByTestId('placement-question'); i++) {
+			await fireEvent.click(screen.getByTestId('placement-know'));
+		}
+		await screen.findByTestId('placement-result');
+		await fireEvent.click(screen.getByTestId('placement-confirm'));
+		await waitFor(() => expect(setKnownMarks).toHaveBeenCalledTimes(1));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/'));
 	});
 
 	it('a double tap on confirm writes one batch', async () => {

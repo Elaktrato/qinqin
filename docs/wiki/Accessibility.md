@@ -9,7 +9,9 @@ Every page of the web app is checked against WCAG 2.2 level AA in CI with axe: i
 width, in Night at phone width and, on the core screens, in Deep and both high-contrast themes. The check also covers states a page
 load never shows: both sides of the Vocab, Reverse and writing cards (drawn and typed), a Word Salad card with a
 tile placed, the study window, the reader's lookup popup and phone sheet, the account menu, the shortcuts overlay and
-the browser add-on's pages. Any finding fails the build, best-practice rules included. The answer side of the other
+the browser add-on's pages. With the real Japanese packs installed it also covers the courses overview, a
+phrasebook situation and its Show this screen, and a practice exam from its start screen to its report and print
+view. Any finding fails the build, best-practice rules included. The answer side of the other
 card types is not audited yet.
 
 No one has yet gone through qinqin with a real screen reader (NVDA, VoiceOver or TalkBack) from start to finish. Reports
