@@ -11,6 +11,8 @@
 	"widgets.activity.week.link": "Accessible name of the heatmap's This week block, a link to the Week tab of Stats.",
 	"widgets.activity.week.toGo": "{amount} is an activity amount such as \"29 flashcard reviews\" (the activity's count wording).",
 	"widgets.characters.stale": "<code> wraps the command name; keep it untranslated.",
+	"widgets.course.fromBeginning": "Button beside \"Start at {section}\": start the course at its first lesson instead.",
+	"widgets.course.fromCards": "Home's course card, for a learner who already knows many words from flashcards: {known} of {total} is how many of the words of the sections before the section {section} (a section's title) their cards already know.",
 	"widgets.forecast.open": "Link on the Home forecast strip to Progress → Forecast.",
 	"widgets.forecast.title": "Heading of the Stats widget (#304) that shows how many flashcard reviews fall due on each of the coming days; also its name in the Home widget editor.",
 	"widgets.words.inDecks": "Follows the bold total (\"12 words in your decks ·\"); the number itself is shown before it, outside the message."

@@ -402,10 +402,17 @@ export class OfflineDictionaries {
 	async search(
 		lang: string,
 		text: string,
-		opts: { kind?: string; scheme?: string; level?: string } = {}
+		opts: { kind?: string; scheme?: string; level?: string; dicts?: readonly number[] } = {}
 	): Promise<SearchHit[] | null> {
 		if (this.#db === null || this.#disposed || !(await this.keepsLanguage(lang))) return null;
-		return offlineSearch(this.#db, { lang, text, kind: opts.kind, scheme: opts.scheme, level: opts.level });
+		return offlineSearch(this.#db, {
+			lang,
+			text,
+			kind: opts.kind,
+			scheme: opts.scheme,
+			level: opts.level,
+			dicts: opts.dicts
+		});
 	}
 
 	/** entry: an entry from the kept dictionaries with the person's overlay, marked offline; null when none keeps it. */

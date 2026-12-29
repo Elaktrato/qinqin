@@ -486,7 +486,7 @@ describe('loadMilestones', () => {
 		);
 		expect(view.titles.get(hsk1)).toBe('HSK Words · HSK 1 complete');
 		expect(view.titles.get(level1)).toBe('TGH · Level 1 complete');
-		expect(getSchemeEntries).toHaveBeenCalledWith(1, 'HSK 1');
+		expect(getSchemeEntries).toHaveBeenCalledWith(1, 'HSK 1', 'word');
 		expect(fetchSchemeCharacters).toHaveBeenCalledWith(expect.anything(), 2);
 		expect(view.history.filter((i) => i.isNew).length).toBe(view.reached.length);
 	});

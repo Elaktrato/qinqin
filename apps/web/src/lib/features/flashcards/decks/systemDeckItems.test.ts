@@ -35,8 +35,10 @@ beforeEach(() => {
 });
 
 describe('loadLevelItems', () => {
-	it('runs at most two requests at once and applies the unit filter', async () => {
-		const results = ['A', 'B', 'C', 'D'].map((l) => loadLevelItems(cache, deck(l)));
+	it('runs at most two requests at once and asks for the deck unit', async () => {
+		const results = ['A', 'B', 'C', 'D'].map((l) =>
+			loadLevelItems(cache, deck(l, l === 'D' ? 'character' : 'word'))
+		);
 		await Promise.resolve();
 		expect(pending.map((p) => p.level)).toEqual(['A', 'B']);
 		pending[0].resolve([entry(1), entry(2, 'character')]);
@@ -44,9 +46,16 @@ describe('loadLevelItems', () => {
 		pending[1].resolve([entry(3)]);
 		await vi.waitFor(() => expect(pending).toHaveLength(4));
 		pending[2].resolve([]);
-		pending[3].resolve([]);
-		const [a] = await Promise.all(results);
-		expect(a.map((e) => e.id)).toEqual([1]);
+		pending[3].resolve([entry(4), entry(5, 'character')]);
+		const [a, , , d] = await Promise.all(results);
+		expect(a.map((e) => e.id)).toEqual([1, 2]);
+		expect(d.map((e) => e.id)).toEqual([5]);
+		expect(vi.mocked(getSchemeEntries).mock.calls.map((call) => call[2])).toEqual([
+			'word',
+			'word',
+			'word',
+			'character'
+		]);
 	});
 
 	it('caches a loaded level and shares an in-flight request', async () => {

@@ -33,6 +33,8 @@
 	"widgets.characters.unresolved": "{count, plural, other {カード#枚を特定できなかったため、実際より少なく表示されている可能性があります。}}",
 	"widgets.course.description": "コースの次のレッスンにワンタップで進めます。進み具合も表示します。",
 	"widgets.course.done": "コースを修了しました。",
+	"widgets.course.fromBeginning": "最初から始める",
+	"widgets.course.fromCards": "{section}より前の{total}語のうち、{known}語はもうカードで覚えています。",
 	"widgets.course.progress": "{units}ユニット中{done}ユニット完了・{words}語中{met}語が既習",
 	"widgets.course.roadmap": "ロードマップ",
 	"widgets.course.start": "最初から始めて、短いレッスンを1つずつ進めましょう。",

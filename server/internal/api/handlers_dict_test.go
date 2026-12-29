@@ -316,3 +316,22 @@ func TestDictionaryDefaultOrder(t *testing.T) {
 		t.Errorf("GET /api/dictionaries = %+v, want HanDeDict first", got)
 	}
 }
+
+// TestSearchDictsParam: GET /api/search takes the caller's dictionary order
+// as dicts (ids, comma separated); anything else is a 400.
+func TestSearchDictsParam(t *testing.T) {
+	ts, _, _ := newServerWithDir(t)
+	admin := registerUser(t, ts.URL, "admin", "")
+	for path, want := range map[string]int{
+		"/api/search?q=x&lang=zh&dicts=3,1":  http.StatusOK,
+		"/api/search?q=x&lang=zh&dicts=":     http.StatusOK,
+		"/api/search?q=x&lang=zh&dicts=a":    http.StatusBadRequest,
+		"/api/search?q=x&lang=zh&dicts=0":    http.StatusBadRequest,
+		"/api/search?q=x&lang=zh&dicts=1,,2": http.StatusBadRequest,
+		"/api/search?q=x&lang=zh&dicts=-1,2": http.StatusBadRequest,
+	} {
+		if resp := doJSON(t, http.MethodGet, ts.URL, path, admin, nil); resp.StatusCode != want {
+			t.Errorf("GET %s: status = %d, want %d", path, resp.StatusCode, want)
+		}
+	}
+}

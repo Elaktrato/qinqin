@@ -213,13 +213,13 @@ export function createSetupData(session: Session, opts: { fresh: boolean }) {
 		},
 
 		/** loadLevel reads the entries of one level; a newer request wins. */
-		async loadLevel(schemeId: number, levelName: string): Promise<void> {
+		async loadLevel(schemeId: number, levelName: string, unit: string): Promise<void> {
 			const mine = ++levelSeq;
 			levelLoading = true;
 			levelError = '';
 			levelEntries = [];
 			try {
-				const list = await getSchemeEntries(schemeId, levelName);
+				const list = await getSchemeEntries(schemeId, levelName, unit);
 				if (mine !== levelSeq) return;
 				levelEntries = list;
 			} catch (err) {

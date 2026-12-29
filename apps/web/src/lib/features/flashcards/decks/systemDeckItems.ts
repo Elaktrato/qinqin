@@ -32,7 +32,7 @@ export function loadLevelItems(cache: LevelItemsCache, deck: LevelDeck): Promise
 	return cache.load(keyOf(deck), async () => {
 		await slot(cache);
 		try {
-			return levelItems(deck, await getSchemeEntries(deck.schemeId, deck.level));
+			return levelItems(deck, await getSchemeEntries(deck.schemeId, deck.level, deck.unit));
 		} finally {
 			release(cache);
 		}

@@ -144,7 +144,7 @@ through its forms.
 
 In these workspaces **Conjugation** drills the verbs you study, read from their conjugation tables (the ones the word
 page shows; a verb without a table is not asked), then up to 500 verbs you marked known without a card. Each verb has an item per **tense** you switch on in Settings →
-Study → More study options → Conjugation; at the start these are on:
+Cards and hints → Conjugation; at the start these are on:
 
 | Language | On at the start | Off until you switch them on |
 | --- | --- | --- |

@@ -33,4 +33,4 @@ type: every declared member, plus the members a fixture test names as sent but n
 | `characters.json` | `GET /api/characters` (public): the compact character rows of a language (`i`, `c` always; the other keys only when the character has them) and `stale` only while a re-seed is needed | `characters.ts` |
 | `entry-bases.json` | `POST /api/entries/bases` (signed in): the entry bases of up to 500 ids, the overlay applied; `glosses` (strings) and `levels` only when `with` names them | `entryBases.ts` |
 | `homophones.json` | `GET /api/entries/{id}/homophones` (signed in): `{homophones}`, each an entry base with `glosses` as in search | `homophones.ts` |
-| `schemes.json` | `GET /api/schemes`, `GET /api/schemes/{id}/characters`, `GET /api/schemes/{id}/entries?level=` (public) | `schemes.ts` |
+| `schemes.json` | `GET /api/schemes`, `GET /api/schemes/{id}/characters`, `GET /api/schemes/{id}/entries?level=` (public; `&direct=1`, contract 336: only the entries the pack lists, no derived characters, as a words deck studies them, `levels/README.md`) | `schemes.ts` |

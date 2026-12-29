@@ -19,8 +19,10 @@ import (
 
 // handleSchemeEntries serves GET /api/schemes/{id}/entries: the scheme's
 // member entries — words and derived characters — across all its active
-// levels, or only one level's when ?level names it, for a signed-in caller; an
-// unknown scheme or level name is 404.
+// levels, or only one level's when ?level names it, for a signed-in caller;
+// with ?level and direct=1 only the entries the pack lists, without the
+// derived characters (a words deck's members). An unknown scheme or level name
+// is 404.
 func (s *dictAPI) handleSchemeEntries(w http.ResponseWriter, r *http.Request) {
 	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
 	if err != nil {
@@ -28,9 +30,12 @@ func (s *dictAPI) handleSchemeEntries(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var ids []int64
-	if q := r.URL.Query(); q.Has("level") {
+	switch q := r.URL.Query(); {
+	case q.Has("level") && q.Get("direct") == "1":
+		ids, err = levels.DirectEntryIDs(r.Context(), s.db, id, q.Get("level"))
+	case q.Has("level"):
 		ids, err = levels.EntryIDs(r.Context(), s.db, id, q.Get("level"))
-	} else {
+	default:
 		ids, err = levels.SchemeEntryIDs(r.Context(), s.db, id)
 	}
 	if errors.Is(err, levels.ErrNotFound) {
