@@ -15,6 +15,7 @@ var bundled = map[string][]string{
 	"ja": {"en"}, "zh": {"en"}, "lt": {"en"}, "ms": {"en"},
 	"es": {"en", "de"}, "ko": {"en", "de"}, "pt": {"en", "de"}, "ru": {"en", "de"},
 	"de": {"en", "hr"},
+	"fr": {"en", "de"}, "it": {"en", "de"}, "en": {"en", "de", "hr"},
 }
 
 // Every committed phrasebook imports and covers every situation, with phrases to say and phrases to hear in each;

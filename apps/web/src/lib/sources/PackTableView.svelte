@@ -2,7 +2,8 @@
 	// A table of the Sources page: one row per pack, with its name, the note link, the language (or the columns
 	// `head` and `cells` give instead), version, licence and attribution, then the columns `tailHead` and `tailCell`
 	// give. It scrolls inside its own region, named by the section heading `labelledBy` and the word "table" (the
-	// section is already a region with the heading's name, and two regions may not share one).
+	// section is already a region with the heading's name, and two regions may not share one). On a phone each row
+	// stacks into a block (name, then "Licence: …" lines), so no column is cut off at the screen's edge.
 	import type { Snippet } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import { languageLabel } from '#lib/languages/index.ts';
@@ -54,8 +55,12 @@
 				<th scope="col">{t('sources.col.name')}</th>
 				<!-- The note link sits in a cell of its own, so the row header (announced
 				     with every cell) holds only the pack name. -->
-				{#if noteColumn}<th scope="col"><span class="visually-hidden">{t('sources.note')}</span></th>{/if}
-				{#if head}{@render head()}{:else if language}<th scope="col">{t('sources.col.language')}</th>{/if}
+				{#if noteColumn}<th scope="col">
+						<span class="visually-hidden">{t('sources.note')}</span>
+					</th>{/if}
+				{#if head}{@render head()}{:else if language}<th scope="col">
+						{t('sources.col.language')}
+					</th>{/if}
 				<th scope="col">{t('sources.col.version')}</th>
 				<th scope="col">{t('sources.license')}</th>
 				<th scope="col">{t('sources.attribution')}</th>
@@ -75,11 +80,15 @@
 								</a>{/if}
 						</td>
 					{/if}
-					{#if cells}{@render cells(row)}{:else if language}<td title={row.language}>
+					{#if cells}{@render cells(row)}{:else if language}<td
+							role="cell"
+							title={row.language}
+							data-label={t('sources.col.language')}
+						>
 							{languageLabel(row.language)}
 						</td>{/if}
-					<td>{row.version}</td>
-					<td class="licence">
+					<td data-label={t('sources.col.version')}>{row.version}</td>
+					<td class="licence" data-label={t('sources.license')}>
 						{#if licenseHref[row.key]}
 							<a
 								href={licenseHref[row.key]}
@@ -92,7 +101,9 @@
 							{@render cell(row.license, row.language)}
 						{/if}
 					</td>
-					<td class="attribution">{@render cell(row.attribution, row.language)}</td>
+					<td class="attribution" data-label={t('sources.attribution')}>
+						{@render cell(row.attribution, row.language)}
+					</td>
 					{@render tailCell?.(row)}
 				</tr>
 			{/each}
@@ -140,6 +151,48 @@
 	.note-cell {
 		font-size: 0.85rem;
 		white-space: nowrap;
+	}
+
+	/* A phone: one block per row instead of columns past the screen's edge (the Licence and Attribution columns were
+	   out of sight). The column headers are left to screen readers; each cell says its column before its value. */
+	@media (max-width: 719.98px) {
+		/* :global, scoped under the region: a page's own columns (head, cells, tailHead, tailCell) stack too. */
+		.ui-table-scroll :global(thead tr) {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
+
+		.ui-table-scroll :global(:is(table, tbody, tr, th, td)) {
+			display: block;
+		}
+
+		.ui-table-scroll :global(tbody tr) {
+			display: grid;
+			gap: var(--space-1);
+			padding: var(--space-2) 0;
+			border-bottom: 1px solid var(--hair);
+		}
+
+		.ui-table-scroll :global(:is(tbody th, tbody td)) {
+			min-inline-size: 0;
+			padding: 0;
+			border-bottom: none;
+		}
+
+		.ui-table-scroll :global(td[data-label]::before) {
+			content: attr(data-label) ': ';
+			/* Screen readers have the column header already. */
+			content: attr(data-label) ': ' / '';
+			color: var(--readable-muted);
+		}
+
+		.note-cell:empty {
+			display: none;
+		}
 	}
 
 	/* Text links stay recognisable without colour (#106): accent text and an

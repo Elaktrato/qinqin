@@ -79,6 +79,8 @@ export class Auth {
 	readonly #deps: AuthDeps;
 	readonly #listener: AuthListener;
 	#state = $state.raw<AuthState>(SIGNED_OUT);
+	// True while the user is the saved `me` restore() took, until `me` itself (or any other state) replaces it.
+	#restored = $state(false);
 
 	constructor(deps: AuthDeps, listener: AuthListener) {
 		this.#deps = deps;
@@ -97,6 +99,15 @@ export class Auth {
 		return this.#state.user;
 	}
 
+	/**
+	 * Whether the user is still the saved copy of `me` the start took (restore, #485), not the server's answer: its
+	 * settings may be older than a change made just before a reload (the interface language), so nothing that reloads
+	 * the page decides on it.
+	 */
+	get restored(): boolean {
+		return this.#restored;
+	}
+
 	/** The restriction of the current session (from `me`), or null. */
 	get restriction(): Restriction | null {
 		return this.#state.user?.restriction || null;
@@ -108,6 +119,7 @@ export class Auth {
 	 */
 	set(next: AuthState, reason?: SessionEndReason): void {
 		this.#state = next;
+		this.#restored = false;
 		this.#listener(next, reason);
 	}
 
@@ -172,6 +184,7 @@ export class Auth {
 		const me = await saved.read<User>('/api/auth/me');
 		if (!isUser(me) || getToken() !== stored || this.#state.user !== null) return false;
 		this.set({ token: stored, user: me });
+		this.#restored = true;
 		return true;
 	}
 

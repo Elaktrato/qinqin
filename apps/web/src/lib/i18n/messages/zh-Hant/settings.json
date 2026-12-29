@@ -645,6 +645,7 @@
 	"settings.placement.know": "我認識",
 	"settings.placement.noneKnown": "你剛剛起步：尚未通過任何級別。",
 	"settings.placement.nothing": "無",
+	"settings.placement.nothingMarked": "不會標記任何熟詞：你將從頭開始。",
 	"settings.placement.progress": "第 {n} 題",
 	"settings.placement.promptChar": "你認識這個字嗎？",
 	"settings.placement.promptWord": "你認識這個詞嗎？",
