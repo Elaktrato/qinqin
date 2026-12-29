@@ -71,7 +71,9 @@ function history(ids: number[], events: StudyEvent[]) {
 }
 
 function open(ids: number[], settings: Record<string, unknown> = {}, events: StudyEvent[] = []) {
-	ctx = testContext({ routes: { 'GET /api/sentences/saved': { sentences: [] } } });
+	ctx = testContext({
+		routes: { 'GET /api/sentences/saved': { sentences: [] }, 'POST /api/drills/collocations/words': { words: [] } }
+	});
 	const ws = { id: 1, language: 'ko', name: 'ko', settings, updatedAt: 't' } as Workspace;
 	ctx.session.workspaces.set({ list: [ws], current: ws });
 	vi.mocked(loadStudyHistory).mockResolvedValue(history(ids, events) as never);
