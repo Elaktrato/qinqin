@@ -77,13 +77,16 @@ describe('what each step writes', () => {
 					{ workspace: 12, choice: 'some', upTo: 2 },
 					{ workspace: 13, choice: 'new', upTo: 0 },
 					{ workspace: 14, choice: 'check', upTo: 0 },
-					{ workspace: 15, choice: 'some', upTo: 0 }
+					{ workspace: 15, choice: 'some', upTo: 0 },
+					{ workspace: 16, choice: 'check', upTo: 0 }
 				]
 			})
 		).toEqual([
 			{ kind: 'known', workspace: 12, upTo: 2 },
 			{ kind: 'startAsked', workspace: 12 },
-			{ kind: 'startAsked', workspace: 13 }
+			{ kind: 'startAsked', workspace: 13 },
+			// The first check's placement test opens at the end of Setup; the second stays offered on Home.
+			{ kind: 'startAsked', workspace: 14 }
 		]);
 	});
 
@@ -140,7 +143,7 @@ describe('the end', () => {
 			workspace: null
 		});
 		expect(endTarget({ ...base, step: 5, workspaces: [12, 13], check: [13] })).toEqual({
-			href: '/settings?tab=known#known',
+			href: '/settings?tab=known&from=setup#known',
 			workspace: 13
 		});
 	});

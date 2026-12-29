@@ -230,6 +230,17 @@ func scanSentence(row interface{ Scan(...any) error }) (model.Sentence, error) {
 // so a sentence the learner adds is practised, even past eight. Other users' sentences are
 // private; viewerID 0 (an anonymous caller) sees pack sentences only.
 func ForEntry(ctx context.Context, sqlDB *sql.DB, entryID, viewerID int64) ([]model.Sentence, error) {
+	return ForEntryIn(ctx, sqlDB, entryID, viewerID, "")
+}
+
+// ForEntryIn is ForEntry for a viewer who reads meanings in glossLanguage
+// (the entry page's gloss preference): the pack sentences translated into
+// that language come before the others, in their own order, and of a
+// Tatoeba sentence two packs give, the copy in that language is the one
+// kept. A French sentence filed by fr-sentences-tatoeba-de and -en shows
+// its English translation to a learner who chose English meanings, whatever
+// order the packs were installed in. An empty glossLanguage is ForEntry.
+func ForEntryIn(ctx context.Context, sqlDB *sql.DB, entryID, viewerID int64, glossLanguage string) ([]model.Sentence, error) {
 	rows, err := sqlDB.QueryContext(ctx, `
 		SELECT `+sentenceColumns+`
 		FROM sentences
@@ -251,6 +262,11 @@ func ForEntry(ctx context.Context, sqlDB *sql.DB, entryID, viewerID int64) ([]mo
 	if err := rows.Err(); err != nil {
 		return nil, fmt.Errorf("sentences of entry %d: %w", entryID, err)
 	}
+	if glossLanguage != "" {
+		if list, err = preferGloss(ctx, sqlDB, list, glossLanguage); err != nil {
+			return nil, fmt.Errorf("sentences of entry %d: %w", entryID, err)
+		}
+	}
 	keep := onceEach(len(list), func(i int) (int64, bool, bool) {
 		s := list[i]
 		if s.UserID != nil || s.Credit == nil {
@@ -263,6 +279,67 @@ func ForEntry(ctx context.Context, sqlDB *sql.DB, entryID, viewerID int64) ([]mo
 		out = append(out, list[i])
 	}
 	return out, nil
+}
+
+// preferGloss moves the pack sentences whose pack translates into
+// glossLanguage (sentence_packs.gloss_language; a pack that names none
+// translates into English, as pack.Manifest.Gloss reads it) in front of the
+// other pack sentences, each group in its own order; the viewer's own
+// sentences stay first. Languages compare by their primary subtag.
+func preferGloss(ctx context.Context, sqlDB *sql.DB, list []model.Sentence, glossLanguage string) ([]model.Sentence, error) {
+	rows, err := sqlDB.QueryContext(ctx, `SELECT pack_id, gloss_language FROM sentence_packs WHERE deleted_at IS NULL`)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	gloss := map[string]string{}
+	for rows.Next() {
+		var id, g string
+		if err := rows.Scan(&id, &g); err != nil {
+			return nil, err
+		}
+		gloss[id] = g
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	want := primarySubtag(glossLanguage)
+	in := func(s model.Sentence) bool {
+		g, ok := gloss[s.SourcePack]
+		if !ok {
+			return false
+		}
+		if g == "" {
+			g = pack.DefaultGlossLanguage
+		}
+		return primarySubtag(g) == want
+	}
+	out := make([]model.Sentence, 0, len(list))
+	for _, s := range list {
+		if s.UserID != nil {
+			out = append(out, s)
+		}
+	}
+	for _, s := range list {
+		if s.UserID == nil && in(s) {
+			out = append(out, s)
+		}
+	}
+	for _, s := range list {
+		if s.UserID == nil && !in(s) {
+			out = append(out, s)
+		}
+	}
+	return out, nil
+}
+
+// primarySubtag is a language code's first subtag in lower case (pt-BR: pt).
+func primarySubtag(code string) string {
+	code = strings.ToLower(strings.TrimSpace(code))
+	if i := strings.IndexAny(code, "-_"); i >= 0 {
+		return code[:i]
+	}
+	return code
 }
 
 // onceEach is the same-sentence rule (#373): of the pack sentences of one
@@ -442,7 +519,8 @@ func Uninstall(ctx context.Context, sqlDB *sql.DB, pk string) error {
 // restamped, so an identical re-import writes nothing.
 func upsertRegistry(ctx context.Context, tx *sql.Tx, m pack.Manifest, stamp string) error {
 	if _, _, err := pack.UpsertRegistry(ctx, tx, pack.Registry{Table: "sentence_packs", PackID: m.ID, Stamp: stamp,
-		Columns: pack.ManifestColumns(m, pack.Column{Name: "language", Value: m.Language})}); err != nil {
+		Columns: pack.ManifestColumns(m, pack.Column{Name: "language", Value: m.Language},
+			pack.Column{Name: "gloss_language", Value: m.Gloss()})}); err != nil {
 		return fmt.Errorf("register sentence pack %s: %w", m.ID, err)
 	}
 	return nil

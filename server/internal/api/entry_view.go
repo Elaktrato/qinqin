@@ -217,7 +217,7 @@ func buildEntryResponse(ctx context.Context, sqlDB *sql.DB, e *lexicon.Entry, vi
 	if resp.Badges, err = levels.ForEntry(ctx, sqlDB, e.ID); err != nil {
 		return nil, err
 	}
-	if resp.Sentences, err = sentences.ForEntry(ctx, sqlDB, e.ID, viewerID); err != nil {
+	if resp.Sentences, err = sentences.ForEntryIn(ctx, sqlDB, e.ID, viewerID, glossLanguage); err != nil {
 		return nil, err
 	}
 	if resp.Characters, err = entryCharacters(ctx, sqlDB, e, glossLanguage); err != nil {
