@@ -170,6 +170,26 @@ func TestToNumberedErhua(t *testing.T) {
 	}
 }
 
+// CC-CEDICT writes erhua as a token of its own (hao3 wan2 r5): the marked and bopomofo readings join it to the
+// syllable before it instead of keeping the line numbered (learner test 2026-12-29: 好玩儿 showed "hao3 wan2 r5").
+func TestErhuaMarkedAndBopomofo(t *testing.T) {
+	for _, c := range []struct{ in, marked, bopomofo string }{
+		{"hao3 wan2 r5", "hǎo wánr", "ㄏㄠˇ ㄨㄢˊㄦ"},
+		{"yi1 dian3 r5", "yī diǎnr", "ㄧ ㄉㄧㄢˇㄦ"},
+		{"na3 r5", "nǎr", "ㄋㄚˇㄦ"},
+		{"r5", "er", "ㄦ"},
+	} {
+		m, err := ToMarked(c.in)
+		if err != nil || m != c.marked {
+			t.Errorf("ToMarked(%q) = %q, %v; want %q", c.in, m, err, c.marked)
+		}
+		b, err := ToBopomofo(c.in)
+		if err != nil || b != c.bopomofo {
+			t.Errorf("ToBopomofo(%q) = %q, %v; want %q", c.in, b, err, c.bopomofo)
+		}
+	}
+}
+
 func TestSyllableTableCorrections(t *testing.T) {
 	for _, in := range []string{"pou", "zhei", "nen", "lun", "tun", "zei", "sen", "nun", "nun2"} { // 黁 [nun2] is attested in CC-CEDICT
 		if _, err := ToBopomofo(in); err != nil {

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onDestroy, onMount } from 'svelte';
+	import { onDestroy, onMount, untrack } from 'svelte';
 	import { afterNavigate, beforeNavigate, goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { APP_NAME } from '#lib/frame/app.ts';
@@ -40,6 +40,8 @@
 	import { browserDeps } from '#lib/context/deps.ts';
 	import { useSessionFeeds, useShellServices } from '#lib/context/shellEffects.svelte.ts';
 	import { loadShellWorkspaces } from '#lib/context/shellServices.ts';
+	import { restoreReloadScroll, takeReloadScroll } from '#lib/i18n/reloadScroll.ts';
+	import { SETTLE_WAIT_MS, shellKnown } from '#lib/frame/settle.ts';
 
 	// The tab's app context (record 0009): a test may provide one; otherwise
 	// the root layout creates it and disposes it when it unmounts.
@@ -127,6 +129,38 @@
 	);
 	$effect(() => {
 		if (appReady) incoming?.poke();
+	});
+	// The shell's first paint waits until what it draws is known (lib/frame/settle.ts): the workspace list and the
+	// feature switches, so the bar and the header never show a half state (a bar of two sections, no workspace) that
+	// changes a moment later, as after every language reload. Never longer than SETTLE_WAIT_MS.
+	let settleWaitOver = $state(false);
+	const known = $derived(
+		shellKnown({
+			signedIn,
+			restricted,
+			workspacesLoaded: session?.workspaces.loaded ?? false,
+			workspaceError,
+			featuresStatus: session?.features.status ?? null
+		})
+	);
+	$effect(() => {
+		if (known || !booted || settleWaitOver) return;
+		const timer = setTimeout(() => (settleWaitOver = true), SETTLE_WAIT_MS);
+		return () => clearTimeout(timer);
+	});
+	// Once settled, a session stays drawn: a later reload of the switches (Settings → Features) never hides the shell.
+	let settledFor = $state<object | null | undefined>(undefined);
+	$effect.pre(() => {
+		if (known || settleWaitOver) settledFor = app.session;
+	});
+	const settled = $derived(known || settleWaitOver || (settledFor !== undefined && settledFor === app.session));
+	// A language reload opens where the person was (lib/i18n/reloadScroll.ts), once the page is drawn.
+	let scrollTaken = false;
+	$effect(() => {
+		if (!allowed || !settled || scrollTaken) return;
+		scrollTaken = true;
+		const y = untrack(() => takeReloadScroll(app.deps.session(), location));
+		if (y !== null) return restoreReloadScroll(y);
 	});
 	const noWorkspaces = $derived(
 		session !== null && session.workspaces.loaded && !workspaceError && session.workspaces.list.length === 0
@@ -249,7 +283,7 @@
 <!-- A new session mounts a new page tree: nothing a page held of the
      previous user survives a switch (record 0009). -->
 {#key app.session}
-	{#if allowed}
+	{#if allowed && settled}
 		<!-- First focusable element on every page: jumps past the bar. -->
 		<a class="skip-link" href="#main-content" onclick={skipToContent}>{t('nav.skipToContent')}</a>
 		<div class="frame" class:framed>
@@ -344,6 +378,8 @@
 			{/if}
 		</div>
 	{:else}
+		<!-- Shown only after a moment (the fade below): a quick start, a language reload above all, paints nothing
+		     before the app, so the browser keeps the page it leaves on screen until then instead of a flash of text. -->
 		<p class="booting">{t('app.loading')}</p>
 	{/if}
 {/key}
@@ -545,5 +581,21 @@
 		margin: 0 auto;
 		max-width: 48rem;
 		padding: 3rem 1.5rem;
+		animation: booting-shows 0.2s ease-out 0.6s both;
+	}
+
+	@keyframes booting-shows {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.booting {
+			animation-duration: 0s;
+		}
 	}
 </style>

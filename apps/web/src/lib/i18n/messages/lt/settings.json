@@ -410,6 +410,7 @@
 	"settings.dictionaryList.off": "išjungtas",
 	"settings.dictionaryList.position": "Nr. {position}",
 	"settings.dictionaryList.title": "Žodynai – kalba: {language}",
+	"settings.dictionaryList.useDefault": "Naudoti numatytąją tvarką",
 	"settings.features.drills.hint": "Rodykite arba slėpkite kiekvieną pratimą darbo srities „{workspace}“ pratybose (visada tik šioje darbo srityje). Paslėpus niekas neištrinama.",
 	"settings.features.drills.title": "Pratybų pratimai",
 	"settings.features.hint": "Kaladės, Skaityklė, Dienoraštis, Gramatika, Raštai ir Statistika yra programėlės dalys. Išjungus kurią nors, jums paslepiamas jos puslapis, navigacijos nuoroda ir valdikliai; niekas neištrinama, o kartojimai, skaitymas ir dienoraščio įrašai iš kitų jūsų įrenginių vis tiek įskaičiuojami į statistiką ir tikslus. Išjungus statistiką, jūsų serija, XP, dienos tikslas ir savaitės suvestinė lieka ten, kur mokotės.",

@@ -36,6 +36,11 @@ export interface HealthAnswer {
 	repairing: HealthRepair[];
 	/** The slow checks a fast run left out (`?fast=1`); empty after a full run. */
 	pending: string[];
+	/**
+	 * When the slow checks of a full answer ran (RFC 3339): the server shows those of a run of the last day again
+	 * unless `fresh` asks for a new run (contract 330); "" in a fast answer and from an older server.
+	 */
+	slowCheckedAt: string;
 }
 
 export interface RepairAnswer {
@@ -44,13 +49,19 @@ export interface RepairAnswer {
 	running: boolean;
 }
 
-/** GET /api/admin/health: the server's health checks; `fast` leaves out the slow ones (seconds on a large server). */
-export async function getHealth(fast = false, signal?: AbortSignal): Promise<HealthAnswer> {
-	const a = await api<HealthAnswer, 'GET /api/admin/health'>(`/api/admin/health${fast ? '?fast=1' : ''}`, {
-		signal
-	});
-	// A server before contract 300 sends no pending: it ran every check.
-	return { ...a, pending: a.pending ?? [] };
+/**
+ * GET /api/admin/health: the server's health checks; `fast` leaves out the slow ones (seconds on a large server),
+ * `fresh` runs them even when the server kept those of a recent run.
+ */
+export async function getHealth(
+	fast = false,
+	signal?: AbortSignal,
+	opts: { fresh?: boolean } = {}
+): Promise<HealthAnswer> {
+	const query = fast ? '?fast=1' : opts.fresh ? '?fresh=1' : '';
+	const a = await api<HealthAnswer, 'GET /api/admin/health'>(`/api/admin/health${query}`, { signal });
+	// A server before contract 300 sends no pending: it ran every check; before 330 no slowCheckedAt.
+	return { ...a, pending: a.pending ?? [], slowCheckedAt: a.slowCheckedAt ?? '' };
 }
 
 /** POST /api/admin/health/repair: runs one of the offered repairs. */

@@ -87,14 +87,17 @@ func (s *studyAPI) handleExplainSentence(w http.ResponseWriter, r *http.Request)
 			return
 		}
 	}
-	lessons, err := explain.LessonsFor(r.Context(), s.db, in.Language, key.ExplanationLanguage, sentence)
-	if err != nil {
-		writeInternal(w, r, err)
-		return
-	}
 	var answer explain.Answer
 	var modelID string
+	var lessonsErr error
 	run, err := s.runAI(r, u.ID, "explain", func(ctx context.Context, p ai.Provider, spec ai.ProviderSpec, cr ai.Credentials) (ai.CallResult, error) {
+		// The lessons are read only once a call may run (key, budget and slot checked): a caller who cannot ask the
+		// provider costs no grammar-index work.
+		lessons, err := explain.LessonsFor(ctx, s.db, in.Language, key.ExplanationLanguage, sentence)
+		if err != nil {
+			lessonsErr = err
+			return ai.CallResult{}, errNoProviderCall
+		}
 		reply, err := p.Explain(ctx, cr, ai.ExplainRequest{Language: in.Language, ExplanationLanguage: in.ExplanationLanguage,
 			Sentence: sentence, Lessons: lessons.List})
 		call := ai.CallResult{Model: reply.Model, Usage: reply.Usage, Calls: reply.Calls}
@@ -108,6 +111,10 @@ func (s *studyAPI) handleExplainSentence(w http.ResponseWriter, r *http.Request)
 		answer, modelID = a, firstNonEmpty(reply.Model, cr.Model)
 		return call, nil
 	})
+	if lessonsErr != nil {
+		writeInternal(w, r, lessonsErr)
+		return
+	}
 	if err != nil {
 		writeAIError(w, r, err)
 		return

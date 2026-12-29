@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { defaultExamPack, levelRank } from './level';
+import { defaultExamPack, levelRank, studiedLevels } from './level';
 
 const JLPT = ['N1', 'N2', 'N3', 'N4', 'N5'].map((l) => ({ packId: `ja-exam-${l.toLowerCase()}`, level: l }));
 const HSK = [1, 2, 3, 4, 5, 6].map((n) => ({ packId: `zh-exam-hsk${n}`, level: `HSK ${n}` }));
@@ -56,5 +56,51 @@ describe('defaultExamPack', () => {
 	it('keeps the first pack when no level has a number, and null without packs', () => {
 		expect(defaultExamPack([{ packId: 'a', level: 'Beginner' }], none)).toBe('a');
 		expect(defaultExamPack([], none)).toBeNull();
+	});
+});
+
+describe('studied level decks (learner test 2026-12-29)', () => {
+	const decks = [
+		{ id: 'd1', source: { type: 'level', packId: 'hsk-words', level: 'HSK 1' } },
+		{ id: 'd3', source: { type: 'level', packId: 'hsk-words', level: 'HSK 3' } },
+		{ id: 'd4', source: { type: 'level', packId: 'hsk-words', level: 'HSK 4' } },
+		{
+			id: 'gone',
+			source: { type: 'level', packId: 'hsk-words', level: 'HSK 6' },
+			deletedAt: '2026-12-01T00:00:00Z'
+		},
+		{ id: 'general', source: null }
+	];
+	const cards = [
+		{ id: 'a', deckIds: ['d1'] },
+		{ id: 'b', deckIds: ['d3'] },
+		{ id: 'c', deckIds: ['d3'] },
+		{ id: 'd', deckIds: ['d4'] },
+		{ id: 'e', deckIds: ['d4'] },
+		{ id: 'f', deckIds: ['d4'] },
+		{ id: 'g', deckIds: ['gone', 'general'] }
+	];
+
+	it('names the live level decks with at least half their cards reviewed', () => {
+		expect(studiedLevels(decks, cards, new Set(['a', 'b', 'd', 'g']))).toEqual(['HSK 1', 'HSK 3']);
+		expect(studiedLevels(decks, cards, new Set())).toEqual([]);
+	});
+
+	it('opens on the highest studied level, not the one after it', () => {
+		expect(defaultExamPack(HSK, { ...none, studied: ['HSK 1', 'HSK 3'] })).toBe('zh-exam-hsk3');
+	});
+
+	it('the level after a declared one wins when it is higher', () => {
+		expect(defaultExamPack(HSK, { lastPack: null, declared: ['HSK words · HSK 4'], studied: ['HSK 2'] })).toBe(
+			'zh-exam-hsk5'
+		);
+	});
+
+	it('a studied level of another scale or above every pack falls back sensibly', () => {
+		expect(defaultExamPack(HSK, { ...none, studied: ['≈ N3'] })).toBe('zh-exam-hsk1');
+		expect(defaultExamPack(HSK, { ...none, studied: ['HSK 7–9'] })).toBe('zh-exam-hsk6');
+		expect(defaultExamPack(HSK, { lastPack: 'zh-exam-hsk2', declared: [], studied: ['HSK 3'] })).toBe(
+			'zh-exam-hsk2'
+		);
 	});
 });

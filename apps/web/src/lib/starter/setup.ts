@@ -11,7 +11,7 @@
 
 import type { AppearanceChange } from '#lib/theme/appearance.ts';
 import type { OptInKind } from '#lib/studycore/types.ts';
-import { defaultDictionaryOrder, glossLanguageOf, sameLanguage } from '#lib/workspace/dictionaryPrefs.ts';
+import { defaultDictionaryOrder, glossLanguageOf, glossOrder, sameLanguage } from '#lib/workspace/dictionaryPrefs.ts';
 
 export type StartChoice = 'new' | 'some' | 'check';
 
@@ -197,6 +197,8 @@ export interface SetupDictionary {
 	id: number;
 	language: string;
 	glossLanguage?: string;
+	/** Its place in the administrator's default order (1 first); absent: not placed. */
+	defaultRank?: number;
 }
 
 function ofLanguage<D extends SetupDictionary>(dictionaries: readonly D[], language: string): D[] {
@@ -222,13 +224,29 @@ export function defaultGlossChoice(choices: readonly string[], interfaceLanguage
 }
 
 /**
- * meaningOrder: the dictionary order a meaning choice writes: the study language's dictionaries ranked as the default
- * order ranks them for an interface in `gloss` (`defaultDictionaryOrder`): those glossed in `gloss` first, then those
- * in English, then the rest (still shown, after them), each part in the server's order. So keeping the default
- * choice gives the default order, and writes nothing.
+ * defaultMeaning: the meaning choice Setup starts on for a study language: the meaning language of the first
+ * dictionary of the default order (`defaultDictionaryOrder`: the administrator's order when there is one), else
+ * defaultGlossChoice. So keeping it keeps the order the workspace shows anyway.
+ */
+export function defaultMeaning(
+	dictionaries: readonly SetupDictionary[],
+	language: string,
+	interfaceLanguage: string
+): string {
+	const own = ofLanguage(dictionaries, language);
+	const choices = glossChoices(dictionaries, language);
+	if (!own.some((d) => (d.defaultRank ?? 0) > 0)) return defaultGlossChoice(choices, interfaceLanguage);
+	const first = own.find((d) => d.id === defaultDictionaryOrder(own, interfaceLanguage)[0]);
+	return first === undefined ? defaultGlossChoice(choices, interfaceLanguage) : glossLanguageOf(first);
+}
+
+/**
+ * meaningOrder: the dictionary order a meaning choice writes: the study language's dictionaries glossed in `gloss`
+ * first, then those in English, then the rest (still shown, after them), each part in the server's order (the
+ * administrator's default order first) (`glossOrder`). Keeping the default choice (defaultMeaning) writes nothing.
  */
 export function meaningOrder(dictionaries: readonly SetupDictionary[], language: string, gloss: string): number[] {
-	return defaultDictionaryOrder(ofLanguage(dictionaries, language), gloss);
+	return glossOrder(ofLanguage(dictionaries, language), gloss);
 }
 
 /** A workspace as the meaning choice reads it: its language and its stored dictionary order (ids, may be empty). */
@@ -247,7 +265,7 @@ export function asksMeaning(dictionaries: readonly SetupDictionary[], ws: Meanin
 
 /**
  * meaningWrite: the dictionary order to store for a meaning choice, or null when there is nothing to write: nothing
- * stored and the choice is the default one (`defaultGlossChoice`, even when neither the interface language nor English
+ * stored and the choice is the default one (`defaultMeaning`, even when neither the interface language nor English
  * is offered and its order differs from the one shown), or the choice gives the order the workspace shows anyway
  * (`defaultDictionaryOrder` of its dictionaries for the interface language), so keeping the default leaves the order
  * following the interface language. Otherwise the chosen order
@@ -264,7 +282,7 @@ export function meaningWrite(
 	const shown = defaultDictionaryOrder(ofLanguage(dictionaries, ws.language), interfaceLanguage);
 	if (chosen.length === 0) return null;
 	if (ws.storedOrder.length === 0) {
-		const keptDefault = gloss === defaultGlossChoice(glossChoices(dictionaries, ws.language), interfaceLanguage);
+		const keptDefault = gloss === defaultMeaning(dictionaries, ws.language, interfaceLanguage);
 		return keptDefault || chosen.join() === shown.join() ? null : chosen;
 	}
 	const merged = [...chosen, ...ws.storedOrder.filter((id) => !chosen.includes(id))];

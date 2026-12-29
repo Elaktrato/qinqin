@@ -300,6 +300,7 @@ var maintenanceClasses = map[string]maintClass{
 	"GET /api/stats/activity":                                      mRead,
 	"GET /api/dictionaries":                                        mRead,
 	"POST /api/admin/dictionaries":                                 mWrite,
+	"PUT /api/admin/dictionaries/default-order":                    mWrite,
 	"GET /api/dictionaries/{id}/media":                             mRead,
 	"DELETE /api/admin/dictionaries/{id}":                          mWrite,
 	// Group and personal dictionaries (#318).
@@ -458,6 +459,9 @@ var maintenanceClasses = map[string]maintClass{
 	"GET /api/library/sources/{source}/browse":              mRead,
 	"POST /api/library/sources/{source}/import":             mWrite,
 	"GET /api/library/graded":                               mRead,
+	"GET /api/library/audiobooks":                           mRead,
+	"GET /api/library/audiobooks/{id}/timing":               mRead,
+	"GET /api/library/audiobooks/{id}/chapters/{n}/audio":   mRead,
 	"GET /api/library/feeds/suggested":                      mRead,
 	"POST /api/library/feeds/read":                          mRead, // fetches a feed into memory, stores nothing
 	"POST /api/library/feeds/import":                        mWrite,

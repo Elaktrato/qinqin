@@ -564,6 +564,7 @@
 	"admin.health.repairStarted": "已开始。修复在后台运行，请稍后再检查。",
 	"admin.health.run": "重新检查",
 	"admin.health.slowFailed": "{count, plural, other {有 # 项较慢的检查未能运行。请再检查一次。}}",
+	"admin.health.slowKept": "较慢的数据库检查运行于{when}。点“重新检查”立即再运行。",
 	"admin.health.slowPending": "{count, plural, other {还有 # 项较慢的检查正在运行…}}",
 	"admin.health.summary": "{passed}，{warnings}，{problems}",
 	"admin.health.title": "健康检查",

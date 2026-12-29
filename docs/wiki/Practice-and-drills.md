@@ -1,13 +1,13 @@
 # Practice and drills
 
 **Practice** (`/practice`) is the home of the drills: short exercises that train one thing at a time, apart from your
-flashcards, and of the [practice exams](#practice-exams-japanese-chinese-german-and-korean). Practice shows in the
+flashcards, and of the [practice exams](#practice-exams-japanese-chinese-german-korean-spanish-french-italian-english-and-russian). Practice shows in the
 navigation once a drill applies to your workspace's language; until then `/practice` says "No drills for this language
 yet". Today:
 
 | Language | Drills of its own | Shared drills |
 |---|---|---|
-| Chinese | [tone pairs](#tone-pairs-chinese), [hear the tones](#hear-the-tones-chinese-and-hear-the-pitch-japanese), [measure words](#measure-words-chinese), [look-alike characters](#look-alike-characters-chinese-and-japanese) | translation, dictation, similar words, words that go together; [practice exams](#practice-exams-japanese-chinese-german-and-korean) (HSK 1–6) |
+| Chinese | [tone pairs](#tone-pairs-chinese), [hear the tones](#hear-the-tones-chinese-and-hear-the-pitch-japanese), [measure words](#measure-words-chinese), [look-alike characters](#look-alike-characters-chinese-and-japanese) | translation, dictation, similar words, words that go together; [practice exams](#practice-exams-japanese-chinese-german-korean-spanish-french-italian-english-and-russian) (HSK 1–6) |
 | Japanese | [conjugation](#the-conjugation-drill), [counters and counter readings](#counters-and-counter-readings-japanese), hear the pitch, look-alike characters | translation, dictation, sound pairs, similar words, words that go together; practice exams (JLPT N5–N1) |
 | German | [der, die or das](#der-die-or-das-german), [cases, plurals, adjective endings, separable verbs, word order](#german-grammar-drills), [conjugation](#conjugation-in-german-spanish-portuguese-russian-lithuanian-italian-and-french) | translation, dictation, sound pairs, similar words, words that go together; practice exams (A1–B2) |
 | Russian | [noun gender, aspect pairs, case endings](#russian-grammar-drills), conjugation | translation, dictation, sound pairs, similar words |

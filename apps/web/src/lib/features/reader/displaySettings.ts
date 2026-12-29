@@ -4,6 +4,7 @@
 // survive an older one saving.
 import { hanziStack, installedFaces, studyScript, type InstalledFaces } from '#lib/fonts/hanzi.ts';
 import { hasInWordReadings } from '#lib/languages/profiles.ts';
+import { KNOWN_THRESHOLD } from '#lib/studycore/mastery.ts';
 
 /** The reader's font setting; the stacks are the app-wide hanzi font's ($lib/fonts/hanzi, #97). */
 export type ReaderFont = 'default' | 'sans' | 'serif' | 'kai';
@@ -62,7 +63,7 @@ export interface ReaderDisplay {
 export const DEFAULT_DISPLAY: ReaderDisplay = {
 	bookRuby: true,
 	readings: 'never',
-	smartThreshold: 80,
+	smartThreshold: KNOWN_THRESHOLD,
 	rubyScale: 0.55,
 	font: 'default',
 	highlightWords: false,

@@ -154,7 +154,7 @@ export class ReadAloudPlayer {
 		this.#set('speaking');
 		this.#show();
 		const started = this.#deps.now();
-		void voice.speak(u.text, this.#lang, this.rate).then((end) => {
+		void voice.speak(u.text, this.#lang, this.rate, u).then((end) => {
 			if (mine !== this.#token) return;
 			if (end === 'ended') this.#afterSentence(this.#deps.now() - started);
 			else if (end === 'interrupted')

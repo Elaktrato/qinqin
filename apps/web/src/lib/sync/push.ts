@@ -8,6 +8,7 @@ import { errorText } from '../api/apiErrors';
 import { ShownError } from '../api/userError';
 import { api } from '../api/client';
 import { t } from '../i18n';
+import { isUnreachable } from '../offline/fallback';
 
 /** One row a push did not apply (#455): `rows` with the key for a keyed row, the family and identity of a typed one. */
 export interface SkippedRow {
@@ -103,7 +104,9 @@ export async function pushChunks(
 			result = await sendPush(bodyOf(i, i + count, nowMs));
 		} catch (err) {
 			opts.after?.(i, i + count, false, nowMs);
-			throw new PartialPushError(errorText(err, t('study.store.writeFailed')), done, 0, err);
+			// No answer (offline, or the server's proxy says it is down): say that it needs a connection.
+			const fallback = isUnreachable(err) ? t('study.store.writeOffline') : t('study.store.writeFailed');
+			throw new PartialPushError(errorText(err, fallback), done, 0, err);
 		}
 		const skipped = skippedOf(result);
 		opts.after?.(i, i + count, skipped === 0, nowMs);

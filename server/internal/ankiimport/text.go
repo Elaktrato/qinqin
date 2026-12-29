@@ -91,9 +91,11 @@ type Mapping struct {
 // The field names a guess recognises, most specific first (fields.json).
 var (
 	writtenNames = []string{"word", "expression", "vocab", "vocabulary", "kanji", "hanzi", "simplified", "traditional",
-		"written", "term", "headword", "japanese", "chinese", "単語", "語彙", "漢字", "词", "单词", "詞", "單詞", "front"}
+		"written", "term", "headword", "japanese", "chinese", "単語", "語彙", "漢字", "词", "单词", "詞", "單詞", "front",
+		"vorderseite", "wort", "begriff", "vokabel", "riječ", "palabra", "mot", "parola", "palavra", "слово", "단어", "žodis", "perkataan"}
 	readingNames = []string{"reading", "pinyin", "kana", "furigana", "hiragana", "yomi", "pronunciation", "zhuyin",
-		"読み", "よみ", "かな", "拼音", "注音"}
+		"読み", "よみ", "かな", "拼音", "注音",
+		"aussprache", "izgovor", "pronunciación", "prononciation", "pronuncia", "pronúncia", "произношение", "발음", "tarimas", "sebutan", "ipa"}
 )
 
 func fieldKey(name string) string {

@@ -202,7 +202,11 @@ word in a window of 12 code points, every prefix deinflected by the `ko-lemma` t
 - **A whole match**: the prefixes of the word from its start are probed longest first, each as written, then in
   lower case, then capitalised (`Der` → `der`, `ZIMMER` → `Zimmer`), each spelling followed by its deinflections. The
   word matches only by a probe of its full length — never `Kinder` inside `Kindergarten`. A spelling other than the
-  written one ranks after the written one right after the matched length (`Essen` the noun before `essen`).
+  written one ranks after the written one right after the matched length (`Essen` the noun before `essen`), except
+  at the **start of a sentence**, where the capital says nothing and the lower-case spelling ranks first and the
+  written one after it (`Ich esse` → `ich` before the noun `Ich`; `Dort` → `dort`, not `Dorn` read as a present of
+  `dornen`). A word starts a sentence when only white space, quotes, brackets or dashes stand between it and the
+  start of the text, a line break, `.`, `!`, `?`, `…` or `:` (a compound's parts never do).
 - **A compound**: a word of at most **32** code points (`MaxCoverRunes`) that matches nothing whole is read as the
   fewest parts of at least **3** code points (`MinPartRunes`), each a whole match of its text (so a part's
   deinflection drops a linking element: `Hunde|hütte` → `Hund`, `Hütte`; `Arbeits|zimmer` → `Arbeit`), hyphens between

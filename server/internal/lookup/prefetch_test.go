@@ -32,7 +32,10 @@ func lookupEach(t *testing.T, s lookup.Service, language, text string, budget in
 	runes := []rune(text)
 	out = make([][]lookup.Result, len(runes))
 	for i := range runes {
-		rs, err := s.LookupIn(ctx, l, string(runes[i:min(i+lookup.MaxWindowRunes, len(runes))]), 0, nil)
+		// The window is cut out of the text: whether it starts a sentence is the text's.
+		at := l
+		at.StartKnown, at.SentenceStart = true, lookup.AtSentenceStart(runes, i)
+		rs, err := s.LookupIn(ctx, at, string(runes[i:min(i+lookup.MaxWindowRunes, len(runes))]), 0, nil)
 		if err != nil {
 			t.Fatal(err)
 		}
