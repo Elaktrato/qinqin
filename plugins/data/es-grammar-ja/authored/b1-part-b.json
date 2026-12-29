@@ -1199,7 +1199,7 @@
 					{
 						"id": "b1-reported-speech-past-7",
 						"text": "Mi compañera me dijo que es de Bilbao.",
-						"translation": "同僚の彼女は、ビルバオ出身だと私に言った。",
+						"translation": "同僚の女性は、自分はビルバオ出身だと私に言った。",
 						"focus": "es",
 						"distractors": [
 							"sea",
@@ -1996,7 +1996,7 @@
 				"id": "b1-connectors-argument",
 				"level": "b1",
 				"title": "意見を述べるつなぎ言葉：aunque, sin embargo, como, sino",
-				"summary": "既知の事実には aunque + 直説法（aunque llueve, salimos）、対比に sin embargo と en cambio、結果に por eso と así que、文頭で原因を表す como、ya que、además、en primer lugar、en resumen、否定のあとの sino、スペインの話し言葉の vale, o sea, es que, pues。",
+				"summary": "既知の事実には aunque + 直説法（aunque llueve, salimos）、対比に sin embargo と en cambio、結果に por eso と así que、文頭で原因を表す como、ya que、además、en primer lugar、en resumen、否定のあとの sino、スペインの話し言葉の vale, o sea, es que, pues を学びます。",
 				"pattern": [
 					"対比：aunque + 事実, sin embargo, en cambio · no es X, sino Y",
 					"原因と結果：como...（文頭で）, ya que, por eso, así que",
@@ -2012,7 +2012,7 @@
 					{
 						"id": "b1-connectors-argument-1",
 						"text": "Aunque llueve, vamos a dar un paseo.",
-						"translation": "雨は降っているけど、散歩に行こう。",
+						"translation": "雨は降っているけど、私たちは散歩に行くよ。",
 						"focus": "Aunque",
 						"distractors": [
 							"Sino",

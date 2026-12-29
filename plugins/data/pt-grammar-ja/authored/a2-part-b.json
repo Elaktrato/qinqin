@@ -601,7 +601,7 @@
 					"desde + 起点；durante + 期間；daqui a + 期間（今から〜後）；dentro de + 期間（〜以内）"
 				],
 				"body": [
-					"há は há um café aqui perto（この近くにカフェがあります）で知っている語ですが、期間の前に置くと過去を振り返る意味になります。完全過去（pretérito perfeito）と使うと「〜前」です。Cheguei há dois dias（2日前に着きました）。há は期間の前に置かれ、日本語の「前」とは語順が逆になることに注意してください。直説法現在（presente）と使うと、同じ句が「〜前からずっと」の意味になり、過去に始まって今も続いていることを表します。Moro em Lisboa há três anos（3年前からリスボンに住んでいます）。há を文頭に出して que を加えることもできます。Há três anos que moro em Lisboa。どちらも同じ意味です。日本語では「住んでいる」と「〜ている」の形を使いますが、ポルトガル語ではふつうの現在形で表します。「〜の間ずっと…していない」もこの形で言います。Não vejo a Rita há muito tempo（もう長いことリタに会っていません）。尋ねるときは Há quanto tempo moras em Lisboa?（リスボンに住んでどのくらいになるの？）と言います。",
+					"há は há um café aqui perto（この近くにカフェがあります）で知っている語ですが、期間の前に置くと過去を振り返る意味になります。完全過去（pretérito perfeito）と使うと「〜前」です。Cheguei há dois dias（2日前に着きました）。há は期間の前に置かれ、日本語の「前」とは語順が逆になることに注意してください。直説法現在（presente）と使うと、同じ句が「〜前からずっと」の意味になり、過去に始まって今も続いていることを表します。Moro em Lisboa há três anos（3年前からリスボンに住んでいます）。há を文頭に出して que を加えることもできます。Há três anos que moro em Lisboa。どちらも同じ意味です。日本語では「住んでいる」のように「〜ている」の形を使いますが、ポルトガル語ではふつうの現在形で表します。「〜の間ずっと…していない」もこの形で言います。Não vejo a Rita há muito tempo（もう長いことリタに会っていません）。尋ねるときは Há quanto tempo moras em Lisboa?（リスボンに住んでどのくらいになるの？）と言います。",
 					"desde は「〜から、〜以来」で、期間の長さではなく起点が必要です。desde janeiro、desde segunda-feira、desde as oito、desde 2020。状況が今も続いているなら、ここでも直説法現在を使います。Trabalho nesta loja desde março（3月からこの店で働いています）。durante は「〜の間」で、ひとまとまりとして見た期間にも使います。durante o jantar、durante a viagem、durante uma semana。過去形と一緒だと、もう終わった期間を表すことがよくあります。Morei em Faro durante dois anos（2年間ファーロに住んでいました。今は別の場所に住んでいる）。daqui a は今から先を見ます。daqui a uma hora（1時間後に）、daqui a dois dias。dentro de は「〜以内に」、遅くともその時までに、という意味です。dentro de trinta dias。話し言葉では daqui a と同じ意味でもよく使います。Volto dentro de uma hora（1時間後に戻ります）。",
 					"間違いが多いのは「〜前から（ずっと）」と「〜後」です。Moro no Porto há cinco anos は今も住んでいるという意味なので、há と直説法現在を使います。durante（終わった期間）は使えず、desde だけも使えません。desde には日付や時点が必要なので、desde cinco anos は誤りです。（desde há cinco anos という形も聞かれ、同じ意味ですが、このレベルでは há だけを使えば十分です。）完全過去も使えません。Morei no Porto há cinco anos は「5年前にポルトに住んでいた」という意味になります。また、tenho morado no Porto（複合完全過去）は「最近ずっとポルトに住んでいる」という意味で、期間の長さは表しません。「5年前から」には há と直説法現在を使ってください。未来については O comboio parte daqui a dez minutos と言います。今から「10分後」は daqui a で、過去を振り返る há ではありません。há /a/ と前置詞 a /ɐ/ は違う母音ですが、daqui のあとでは速い話し言葉で溶け合って聞き分けにくいので、つづりに気をつけましょう。daqui a dez minutos が正しく、daqui há とは書きません。em dez minutos はたいてい、何かにかかる時間を表します。Faço o jantar em vinte minutos（20分で夕食を作ります）。日本語の「20分で」と同じ使い方です。Chego aí em dez minutos（10分でそっちに着くよ）も聞きますが、「今から〜後」には daqui a がいつでも正しい言い方です。"
 				],
@@ -1586,7 +1586,7 @@
 					{
 						"id": "a2-ficar-2",
 						"text": "Eu fico em casa e tu vais à praia.",
-						"translation": "私は家にいて、君はビーチに行くんだね。",
+						"translation": "私は家にいて、君はビーチに行く。",
 						"focus": "fico",
 						"distractors": [
 							"fica",
@@ -1992,7 +1992,7 @@
 				"body": [
 					"はい・いいえで答える疑問文には、疑問文の動詞を自分の人称にして繰り返して答えます：Gostas de peixe? Gosto. Tens tempo? Tenho. Podes vir? Posso. Estás cansado? Estou. 日本語でも「魚、好き？」「好き。」のように動詞や形容詞を繰り返して答えることが多いので、この感覚はそのまま使えます。違うのは、ポルトガル語では動詞の形を自分の人称に変える必要があることです。疑問文が o senhor や a senhora を使っていれば動詞は三人称ですが、答えは自分のことなので一人称になります：O senhor é de Lisboa? Sou, sim. 疑問文に já があれば、Já（はい、もう）か Ainda não（まだです）だけで答えられます。sim だけでも通じますが、短くてやや冷たく聞こえることがよくあります。Sim, gosto や Gosto, sim のほうが感じがよいです。",
 					"「いいえ」と言うときは、ふつう não を二回言います。一つ目は答えで、二つ目は動詞を否定します：Não, não posso（いいえ、できません）、Não, não gosto（いいえ、好きじゃありません）。相手の言ったことに同意するには Pois é（そうですね）を使います：Hoje está frio. Pois é. Pois だけでも同意を表せますが、気のない「うん」のように聞こえることがあります。É verdade（本当ですね、そのとおり）も Pois é と同じ働きをします。相手に確認を求めるには、文末に短い付加疑問を付けます。日本語の「〜よね？」「〜でしょう？」に当たるもので、肯定文のあとには não é?（O comboio sai às dez, não é?）、否定文のあとには pois não?（Não tens carro, pois não?）を使います。否定文のあとでも não é をよく聞きます：Não tens carro, não é? 付加疑問が動詞を繰り返すこともよくあります：O comboio sai às dez, não sai? 付加疑問にも動詞で答えます：Sai. / Não tenho. 否定文の内容をそのとおりだと認めるなら、Pois não とだけ答えることもできます：Não tens carro, pois não? Pois não. 否定文に反論するには、動詞と sim で答えます：Não tens carro, pois não? Tenho, sim.（いや、持ってるよ。）",
-					"日本語では「車、持ってないよね？」に「うん」と答えれば「持っていない」という意味になります。その「うん」のつもりで sim と言うと、「持っている」と受け取られかねないので、動詞を繰り返して答えましょう：持っていないなら Não tenho（または Pois não）、持っているなら Tenho, sim。また、日本語の「そうです」をそのまま É と訳して、どんな疑問文にも答えることはできません。É が答えになるのは ser を使った文に対してだけで（O Porto é bonito, não é? É.）、同じく fazer（する）でほかの動詞の代わりをすることもできません。Gostas de peixe? に É や Faço とは答えず、疑問文の動詞を正しい人称で繰り返します：Gostas? Gosto. Comes carne? Como. 人称にも注意しましょう。Gostas? と聞かれて Gostas と答えると質問を繰り返しているだけで、Gosta は「彼・彼女が好きだ」の意味です（o senhor、a senhora に対する形でもあります）。自分の形で Gosto と答えましょう。"
+					"日本語では「車、持ってないよね？」に「うん」と答えれば「持っていない」という意味になります。その「うん」のつもりで sim と言うと、「持っている」と受け取られかねないので、動詞を繰り返して答えましょう：持っていないなら Não tenho（または Pois não）、持っているなら Tenho, sim。また、日本語の「そうです」のつもりで、どんな疑問文にも É と答えることはできません。同じく fazer（する）でほかの動詞の代わりをすることもできません。Gostas de peixe? に É や Faço とは答えず、疑問文の動詞を正しい人称で繰り返します：Gostas? Gosto. Comes carne? Como. 人称にも注意しましょう。Gostas? と聞かれて Gostas と答えると質問を繰り返しているだけで、Gosta は「彼・彼女が好きだ」の意味です（o senhor、a senhora に対する形でもあります）。自分の形で Gosto と答えましょう。"
 				],
 				"examples": [
 					{

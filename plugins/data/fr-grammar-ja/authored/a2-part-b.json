@@ -679,7 +679,7 @@
 					"quelque chose は「何か」の意味です：Tu veux quelque chose ? quelqu'un は「誰か」です：Quelqu'un a appelé ? どちらも男性単数扱いで、後に形容詞を続けるときは de でつなぎます：quelque chose de bon, quelque chose d'important, quelqu'un de sympathique, quelqu'un d'intelligent. これらの否定の相手は、否定の課で学んだ ne... rien と ne... personne です。日本語の「何か」と「何も」、「誰か」と「誰も」の関係と同じです：Tu as vu quelqu'un ? Non, je n'ai vu personne.",
 					"chaque は「それぞれの、毎〜」の意味です。単数名詞の前に置き、形は変わりません：chaque jour, chaque semaine, chaque élève. 複数形はないので、chaques という形は存在しません。名詞を省くときは代名詞 chacun（女性名詞なら chacune）を使います：Chacun apporte quelque chose（みんなそれぞれ何かを持ってくる）、Les chambres ont chacune une salle de bains. chacun の後の動詞は単数形です。",
 					"tout は名詞と一致し、後に冠詞が続きます：tout le temps, toute la journée, tous les jours, toutes les semaines. tous les jours と chaque jour はどちらも「毎日」ですが、toute la journée は「一日中」です。tout le monde は「みんな」の意味で、動詞は単数形です：Tout le monde est là. 単独の tout は「すべて」です：J'ai tout compris. tous と toutes は代名詞として「みんな、全部」の意味にもなります：Mes amis sont tous venus. 代名詞の tous は s を発音して /tus/、名詞の前の tous は /tu/ です：tous les jours /tu le ʒuʁ/, ils sont tous là /il sɔ̃ tus la/.",
-					"日本語では「何かおいしいもの」「誰か面白い人」のように形容詞を使いますが、フランス語では形容詞を quelque chose や quelqu'un の後に置き、間に de が必要です：quelque chose d'intéressant であり、quelque chose intéressant とは言いません。「みんな」は tout le monde で、動詞は単数です（tout le monde sont は誤り）。意味が「みんな」なので複数の動詞を使いたくなりますが、tout le monde も chacun も単数扱いです。「毎日」は複数名詞の tous les jours か、単数名詞の chaque jour です。"
+					"日本語では「何かおいしいもの」「誰か面白い人」のように形容詞を「もの」「人」の前に置きますが、フランス語では形容詞を quelque chose や quelqu'un の後に置き、間に de が必要です：quelque chose d'intéressant であり、quelque chose intéressant とは言いません。「みんな」は tout le monde で、動詞は単数です（tout le monde sont は誤り）。意味が「みんな」なので複数の動詞を使いたくなりますが、tout le monde も chacun も単数扱いです。「毎日」は複数名詞の tous les jours か、単数名詞の chaque jour です。"
 				],
 				"examples": [
 					{
@@ -1301,7 +1301,7 @@
 					{
 						"id": "a2-conditionnel-politeness-8",
 						"text": "Il faudrait réserver avant vendredi.",
-						"translation": "金曜日までに予約したほうがよさそうです。",
+						"translation": "金曜日より前に予約したほうがよさそうです。",
 						"focus": "faudrait",
 						"distractors": [
 							"faudrais",
@@ -1382,7 +1382,7 @@
 					{
 						"id": "a2-il-faut-3",
 						"text": "Nous devons finir ce projet avant lundi.",
-						"translation": "私たちは月曜日までにこのプロジェクトを終えなければなりません。",
+						"translation": "私たちは月曜日より前にこのプロジェクトを終えなければなりません。",
 						"focus": "devons",
 						"distractors": [
 							"doivons",
@@ -1671,7 +1671,7 @@
 				],
 				"body": [
 					"フランス語では、動詞の後に続く動詞は不定詞になりますが、2つのつなぎ方は1つ目の動詞によって決まります。第一のグループは不定詞を直接とります：aimer, adorer, préférer, vouloir, pouvoir, devoir, savoir, aller, venir, espérer, détester. Elle préfère rester à la maison、Nous espérons venir. 第二のグループは à を加えます：commencer à, apprendre à, continuer à, réussir à, hésiter à, penser à, s'habituer à. Les enfants apprennent à nager. 第三の、いちばん大きなグループは de を加えます：essayer de, décider de, finir de, oublier de, arrêter de, accepter de, refuser de, choisir de, avoir envie de.",
-					"de は母音や無音の h の前で d' になります（Il a décidé d'acheter, Elle a refusé d'habiter là）が、à はエリジョンしません。目的語の代名詞は前置詞と不定詞の間に置きます：J'ai oublié de le faire、Il commence à la comprendre. 不定詞を否定するときは、ne pas を2つ並べて不定詞の前に置きます：J'ai décidé de ne pas partir. 両方をとる動詞もいくつかあります。continuer à と continuer de はどちらもよく使われますが、commencer de はまれで文語的で、ふつうは commencer à です。",
+					"de は母音や無音の h の前で d' になります（Il a décidé d'acheter, Elle a refusé d'habiter là）が、à はエリジョンしません。目的語の代名詞は前置詞と不定詞の間に置きます：J'ai oublié de le faire、Il commence à la comprendre. 不定詞を否定するときは、ne と pas を並べて不定詞の前に置きます：J'ai décidé de ne pas partir. 両方をとる動詞もいくつかあります。continuer à と continuer de はどちらもよく使われますが、commencer de はまれで文語的で、ふつうは commencer à です。",
 					"他人に何かをするよう言う動詞の多くは、人の前に à、不定詞の前に de を置きます：demander à quelqu'un de faire, dire à quelqu'un de faire, conseiller à quelqu'un de faire, permettre à quelqu'un de faire. J'ai demandé à Léa de m'aider、Le médecin m'a conseillé d'arrêter de fumer. aider はその逆で、aider quelqu'un à faire と言い、人は直接目的語です：J'aide ma mère à préparer le repas. 日本語の「レアに頼む」の「に」が à に、「母を手伝う」の「を」が直接目的語にあたると考えると覚えやすいでしょう。",
 					"前置詞を教えてくれる規則はないので、辞書に載っている形のまま、動詞ごとに前置詞と一緒に覚えましょう：essayer de, commencer à. 日本語訳も手がかりになりません。「〜しようとする」は essayer de、「〜し始める」は commencer à、「〜したい」は何も付けない vouloir なので、je veux de partir は誤りです。また「やめる」「終える」のような動詞にも前置詞が必要です：Il a arrêté de fumer（彼はタバコをやめた）、J'ai fini de manger（食べ終わった）。"
 				],
@@ -2342,7 +2342,7 @@
 				"body": [
 					"ne... que は否定のように見えますが、「〜しか…ない」「〜だけ」という意味です：Je n'ai que dix euros（10ユーロしか持っていない）、Il ne travaille que le matin（彼は午前中しか働かない）。ne（n'）は否定と同じく動詞の前に置き、que は限定される語句の直前に置きます。que は動詞からかなり離れることもあります：Je ne l'ai dit qu'à toi（君にしか言っていない）、Nous n'avons visité qu'un musée à Rome. que は母音の前では qu' になります。日本語の「〜しか…ない」も否定の形で「だけ」を表すので、感覚はつかみやすいでしょう。「しか」が限定する語のすぐ後に付くように、que は限定する語のすぐ前に置きます。",
 					"本当の否定文ではないので、冠詞は de に変わりません：Il ne mange que des légumes、Je ne bois que de l'eau. Je ne bois pas de vin（本当の否定なので de）と Je ne bois que du vin（ワインしか飲まない、du はそのまま）を比べてみましょう。複合過去では、限定される語が過去分詞の後に来るので、que はふつう過去分詞の後に置きます：Je n'ai mangé qu'une pomme.",
-					"ne... que は他の語と組み合わせられます。ne... plus que は「もう〜しか残っていない」の意味です：Il ne reste plus que deux places. ne... pas que は「〜だけではない」です：Ce n'est pas qu'une question d'argent. 副詞 seulement も同じ意味で、ne なしで代わりに使えます：J'ai seulement cinq minutes. 話し言葉では、他の否定と同じく ne がよく落ちます（J'ai que dix euros）。その場合、動詞の後の que だけで「〜しか」を表します。書くときは ne を書きましょう。",
+					"ne... que は他の語と組み合わせられます。ne... plus que は「もう〜しか…ない」（たとえば「もう〜しか残っていない」）の意味です：Il ne reste plus que deux places. ne... pas que は「〜だけではない」です：Ce n'est pas qu'une question d'argent. 副詞 seulement も同じ意味で、ne なしで代わりに使えます：J'ai seulement cinq minutes. 話し言葉では、他の否定と同じく ne がよく落ちます（J'ai que dix euros）。その場合、動詞の後の que だけで「〜しか」を表します。書くときは ne を書きましょう。",
 					"日本語の「〜しか…ない」の「ない」につられて、pas を足してしまうことがあります。je n'ai pas que dix euros は「10ユーロだけではない（もっと持っている）」という意味で、「10ユーロしかない」ではありません。ne と seulement を一緒に使わないこと（je n'ai seulement dix euros は誤り）、que の後で des を de に変えないことにも注意しましょう。ne... que は2つの部分からなる「〜だけ」と考え、que を限定する語の直前に置きます：Je n'ai que dix euros（10ユーロしか持っていない）。"
 				],
 				"examples": [

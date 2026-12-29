@@ -1818,7 +1818,7 @@
 					{
 						"id": "a1-likes-8",
 						"text": "Il aime mieux rester à la maison.",
-						"translation": "彼はどちらかというと家にいるほうがいいようです。",
+						"translation": "彼はどちらかというと家にいるほうが好きです。",
 						"focus": "aime mieux",
 						"distractors": [
 							"aime meilleur",
@@ -2489,7 +2489,7 @@
 					{
 						"id": "a1-connectors-basic-8",
 						"text": "Il fait beau, alors on va à la plage.",
-						"translation": "天気がいいから、海に行こうよ。",
+						"translation": "天気がいいから、海に行くんだ。",
 						"focus": "alors",
 						"distractors": [
 							"lors",

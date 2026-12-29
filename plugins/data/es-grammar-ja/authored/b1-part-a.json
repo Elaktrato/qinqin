@@ -26,7 +26,7 @@
 					{
 						"id": "b1-past-narration-1",
 						"text": "Este fin de semana he ido a Toledo con unos amigos.",
-						"translation": "今週末、友達と何人かでトレドに行ったんだ。",
+						"translation": "今週末、友達何人かとトレドに行ったんだ。",
 						"focus": "Este fin de semana",
 						"distractors": [
 							"El año pasado",
@@ -287,7 +287,7 @@
 					{
 						"id": "b1-pluscuamperfecto-7",
 						"text": "Estaba cansadísima porque había dormido muy mal.",
-						"translation": "とてもよく眠れなかったので、くたくただった。",
+						"translation": "ひどく眠りが浅かったので、くたくただった。",
 						"focus": "había dormido",
 						"distractors": [
 							"ha dormido",
@@ -503,7 +503,7 @@
 					{
 						"id": "b1-future-probability-3",
 						"text": "Son las diez. Habrá salido ya del trabajo.",
-						"translation": "10時だ。もう仕事を終えて出ただろう。",
+						"translation": "10時だ。もう職場を出ただろう。",
 						"focus": "Habrá salido",
 						"distractors": [
 							"Haberá salido",
@@ -822,7 +822,7 @@
 						"id": "b1-conditional-5",
 						"text": "¿Qué haríais vosotros en mi situación?",
 						"reading": "/ke aˈɾiajs βoˈsotɾos en mi sitwaˈθjon/",
-						"translation": "君たちなら、私の立場でどうする？",
+						"translation": "君たちが私の立場だったら、どうする？",
 						"focus": "haríais",
 						"distractors": [
 							"hacerías",

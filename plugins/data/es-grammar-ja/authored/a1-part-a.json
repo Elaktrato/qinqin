@@ -19,7 +19,7 @@
 				"body": [
 					"主語人称代名詞は yo（私）、tú（君、あなた）、él（彼）、ella（彼女）、nosotros（私たち）、vosotros（君たち）、ellos と ellas（彼ら、彼女ら）、それに丁寧な usted と ustedes（あなた、あなた方）です。tú と él にはアクセント記号が付きます。これで tu（君の）や el（定冠詞）と区別します。nosotros、vosotros、ellos には女性形 nosotras、vosotras、ellas があり、グループ全員が女性のときだけ使います。男女が混ざったグループは男性形です。Ana と Pedro は ellos で、女性9人と男性1人のグループでもやはり ellos です。書き言葉では usted と ustedes はよく Ud.、Uds.、または Vd.、Vds. と略されます。",
 					"スペインには「あなた」の言い方が4つあります。tú は知り合いや対等な1人の相手に使います。友人、家族、同僚、クラスメート、バルの店員、そして実際には50歳くらいまでのたいていの人です。vosotros（女性だけのグループなら vosotras）は tú の複数形で、友人たち、両親、同僚たちに向かって使います。usted（1人）と ustedes（複数）は丁寧な形で、年配の見知らぬ人、とても改まった場面、公式の手紙などに使います。スペインでは中南米よりずっと usted を使う機会が少なく、若い人や同僚に usted を使うと冷たく、少し皮肉にさえ聞こえます。日本語では初対面や職場でまず「です・ます」を使うのが普通なので、その感覚で usted を選びがちですが、スペインでは同僚にも tú が普通です。迷ったら年配の人にはまず usted で話し始め、相手に合わせましょう。相手が tú で話してきたら、こちらも tú にします。中南米では vosotros は使わず、友人同士でも複数には ustedes を使います。また国によっては tú の代わりに vos を使います。スペインでは vosotros が必要で、いつも耳にします。",
-					"usted と ustedes は vuestra merced（「閣下、あなた様」にあたる古い敬称）から来ているので、tú や vosotros の形ではなく、él や ellos と同じ動詞の形をとります。友人には ¿Cómo estás?（元気？）、年配の見知らぬ人には ¿Cómo está usted?、友人たちには ¿Cómo estáis?、見知らぬ人たちには ¿Cómo están ustedes? と言います。同様に ¿Cómo te llamas?（tú）に対して ¿Cómo se llama usted?（お名前は何ですか）です。動詞の形はこれからの課で一つずつ学びます。今は usted が él や ella と同じ形をとることに注意しておきましょう。",
+					"usted と ustedes は vuestra merced（直訳すると「あなた様のご恩寵」。昔の敬称）から来ているので、tú や vosotros の形ではなく、él や ellos と同じ動詞の形をとります。友人には ¿Cómo estás?（元気？）、年配の見知らぬ人には ¿Cómo está usted?、友人たちには ¿Cómo estáis?、見知らぬ人たちには ¿Cómo están ustedes? と言います。同様に ¿Cómo te llamas?（tú）に対して ¿Cómo se llama usted?（お名前は何ですか）です。動詞の形はこれからの課で一つずつ学びます。今は usted が él や ella と同じ形をとることに注意しておきましょう。",
 					"スペイン語の動詞は人称ごとに語尾が変わるので、語尾だけで誰のことかわかり、主語の代名詞はふつう省略されます。日本語でも「私は」を毎回言わないのと同じで、この点は日本語の感覚がそのまま役に立ちます。毎回 yo を付けると、いちいち「この私が」と強調しているように聞こえます。主語の代名詞を使うのは、対比や強調のとき、短い答えで単独のとき（¿Quién? Yo. 誰？ 私。）、短い質問で y の後（Bien, ¿y tú? 元気だよ、君は？）、そして usted の場合です。usted は丁寧さを出すため、また él や ella との混同を避けるために、よく省略せずに言います。"
 				],
 				"examples": [
@@ -1815,14 +1815,14 @@
 				"id": "a1-ser-estar-basics",
 				"level": "a1",
 				"title": "ser か estar か：基本の対比",
-				"summary": "ser は人や物が何であるか（正体、出身、職業、性格、材料、時刻）を言います。estar はどこにあるか、今どんな状態かを言います：Carlos es guapo、でも hoy Carlos está muy guapo。",
+				"summary": "ser は人や物が何であるか（誰・何であるか、出身、職業、性格、材料、時刻）を言います。estar はどこにあるか、今どんな状態かを言います：Carlos es guapo、でも hoy Carlos está muy guapo。",
 				"pattern": [
-					"ser：正体、出身、職業、特徴、材料、時刻：Es de Granada. Son las tres.",
+					"ser：誰・何であるか、出身、職業、特徴、材料、時刻：Es de Granada. Son las tres.",
 					"estar：場所と状態：Estamos en Toledo. Estoy enfadada.",
 					"es guapo（いつも）／está guapo hoy（今日は素敵に見える）"
 				],
 				"body": [
-					"スペイン語には「～である」を表す動詞が2つあり、日本語の「です」はその両方にあたるので、訳して考えても選べません。ser は人や物が何であるかを表します。正体（Soy Ana）、出身（Lucía es de Granada）、職業（Marta y yo somos profesoras）、その人や物を特徴づける性質（Carlos es alto、La casa es grande）、材料（La mesa es de madera そのテーブルは木製です）、そして時刻（Son las tres 3時です）です。",
+					"スペイン語には「～である」を表す動詞が2つあり、日本語の「です」はその両方にあたるので、訳して考えても選べません。ser は人や物が何であるかを表します。誰・何であるか（Soy Ana）、出身（Lucía es de Granada）、職業（Marta y yo somos profesoras）、その人や物を特徴づける性質（Carlos es alto、La casa es grande）、材料（La mesa es de madera そのテーブルは木製です）、そして時刻（Son las tres 3時です）です。",
 					"estar は、物がどこにあるかと、今どんな状態にあるかを表します。場所（Marta y yo estamos en Toledo マルタと私はトレドにいます）、そして変わりうる状態や気持ち（Hoy estoy enfadada con Luis 今日はルイスに腹を立てています、El café está frío コーヒーが冷めています）です。「疲れています」「マドリードにいます」を「です」から考えて soy cansado や es en Madrid と言う誤りがよく見られます。疲れは状態、マドリードは場所なので、どちらも estar です。",
 					"形容詞によってはどちらの動詞も使え、動詞によって意味が変わります。Carlos es guapo は「カルロスはハンサムだ」という意味で、彼を描写しています。¡Hoy estás muy guapa! は「今日はとても素敵だね」で、今の見た目についての言葉です。同じように La película es aburrida（その映画は退屈だ）は映画を描写し、Estoy aburrido（私は退屈している）は自分の気持ちを表します。迷ったら、「これがどんなものかを言っているのか、今どうなっているかを言っているのか」と自問してみましょう。ser と estar で意味がまったく変わる形容詞もあり、それは A2 で学びます。"
 				],

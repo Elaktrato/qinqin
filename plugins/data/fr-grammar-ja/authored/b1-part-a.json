@@ -192,7 +192,7 @@
 					"接続法は、内容を事実として述べるのではなく、必要・意志・感情を通して見るときの節の法です。第1のグループは必要です：il faut que, il est nécessaire que, il est important que, il vaut mieux que。Il faut que je parte は「私は行かなければならない」で、特定の人について言う言い方です。一般的な決まりとして言うときは不定詞を使います：il faut partir（もう行かなくては）。第2のグループは意志です：vouloir, souhaiter, aimer（j'aimerais que）, préférer, demander, exiger, accepter, refuser, attendre que。Je voudrais que tu m'aides；le directeur exige que tout soit prêt lundi。",
 					"第3のグループは感情で、どんな感情でもかまいません：être content, heureux, ravi, triste, désolé, surpris que、avoir peur que、regretter que、c'est dommage que、ça m'étonne que。Je suis désolé que tu sois malade。内容がまったくの事実（相手が病気なのは本当）であっても、話し手の感情を通して示されているので、それだけで接続法になります。avoir peur que と craindre que のあとには、改まった書きことばで、何も否定しない ne が入ります：j'ai peur qu'il ne pleuve。これは読んでわかれば十分で、話しことばでは省かれます。",
 					"接続法を使うには、2つの節の主語が違っている必要があります。望んだり感じたりする人と行動する人が同じなら、不定詞を使います：je veux partir（je veux que je parte とは決して言いません）、je suis content d'être ici、j'ai peur de me tromper、je regrette de ne pas être venu。感情の表現は不定詞の前に de をとり（content de, avoir peur de, regretter de）、vouloir, aimer, préférer, souhaiter は不定詞を直接続けます。espérer には注意してください。これは直説法、ふつうは単純未来をとります：j'espère que tu viendras, j'espère qu'il fera beau。",
-					"日本語では「君に来てほしい」「手伝ってほしい」のように、相手を「に」で示して動詞を続けるだけで言えます。フランス語ではこれをまねることはできず（je veux toi venir は誤り）、que + 接続法が必要です：je veux que tu viennes。「〜してもらいたい」「彼に〜してもらう必要がある」「彼らが〜するのを待っている」なども同じです。学習者がいちばんよくする誤りは、il faut que のあとで接続法を忘れることです。フランス語の話し手はこの表現を1日に何度も使います。"
+					"日本語では「君に来てほしい」「手伝ってほしい」のように、相手を「に」で示して動詞を続けるだけで言えます。フランス語では「相手 + 不定詞」の形は使えず（英語の I want you to come をまねた je veux toi venir は誤り）、que + 接続法が必要です：je veux que tu viennes。「〜してもらいたい」「彼に〜してもらう必要がある」「彼らが〜するのを待っている」なども同じです。学習者がいちばんよくする誤りは、il faut que のあとで接続法を忘れることです。フランス語の話し手はこの表現を1日に何度も使います。"
 				],
 				"examples": [
 					{
@@ -532,7 +532,7 @@
 					"条件法は単純未来と同じように作りますが、語尾は単純未来ではなく半過去のものを使います。不定詞（-re の動詞は語末の e を取る）に -ais, -ais, -ait, -ions, -iez, -aient をつけます：je parlerais, tu finirais, il prendrait, nous parlerions, vous finiriez, ils prendraient。不規則動詞は単純未来の語幹を使います：être ser-, avoir aur-, aller ir-, faire fer-, pouvoir pourr-, vouloir voudr-, devoir devr-, savoir saur-, venir viendr-, voir verr-, falloir faudr-。したがって je serais, j'irais, il faudrait, nous viendrions となります。je parlerai と je parlerais を同じに発音する人も多いので、違いはつづりと文脈で区別します。",
 					"まず日常的な用法です。丁寧さ：je voudrais, j'aimerais, pourriez-vous, auriez-vous, ça vous dérangerait de... ? 日本語の「〜したいのですが」「〜していただけますか」にあたる、柔らかい言い方です。助言：tu devrais, vous pourriez, à ta place je + 条件法。願望：j'aimerais bien vivre au bord de la mer；on irait bien au restaurant ce soir。想像上の状況：avec plus d'argent, nous achèterions une maison。完全な仮定文 si + 半過去 + 条件法は次の課で扱いますが、条件を表す si のあとに条件法は決して来ないということを、今から覚えておきましょう。",
 					"わかりにくい用法が2つあります。報道では、条件法は伝えられたがまだ確認されていない情報を示します：selon la presse, le ministre serait sur le point de démissionner（大臣は辞任寸前だと言われている）。日本語の「〜とみられる」「〜もようだ」に近い働きです。また過去の動詞のあとでは、その過去から見た未来を表します：elle dit qu'elle viendra は elle a dit qu'elle viendrait（彼女は来ると言った）になります。日本語では「来ると言った」と「来る」のままですが、フランス語では動詞の形が変わります。",
-					"条件法は過去の習慣には使いません。「子どものころは毎日サッカーをしたものだ」は quand j'étais petit, je jouais au foot tous les jours で、半過去を使います。英語を知っている人は、would につられて条件法にしないよう注意してください。報道の用法は過去のことにも使えます：le ministre aurait démissionné（大臣は辞任したもようだ）。"
+					"条件法は過去の習慣には使いません。「子どものころは毎日サッカーをしたものだ」は quand j'étais petit, je jouais au foot tous les jours で、半過去を使います。英語を知っている人は、would につられて条件法にしないよう注意してください。報道の用法は過去のことにも使えますが、そのときは条件法過去になります：le ministre aurait démissionné（大臣は辞任したもようだ）。"
 				],
 				"examples": [
 					{

@@ -267,7 +267,7 @@
 					{
 						"id": "a1-essere-6",
 						"text": "Lei è di qui, signora?",
-						"translation": "こちらのご出身ですか、奥さん。",
+						"translation": "こちらのご出身ですか、奥さま。",
 						"focus": "è",
 						"distractors": [
 							"sei",
@@ -490,7 +490,7 @@
 				],
 				"body": [
 					"男性名詞では il がふつうの形で（il libro, il treno, il caffè）、その複数は i です（i libri, i treni）。lo は s + 子音の前（lo studente, lo sport, lo zucchero）、z の前（lo zaino, lo zio）、そして比較的まれな gn, ps, y の前（lo gnocco, lo psicologo, lo yogurt）で使います。母音の前では lo は l' になります（l'amico, l'albero）。lo と l' の複数はどちらも gli です：gli studenti, gli zii, gli amici. 女性名詞では、子音の前は la（la casa, la scuola）、母音の前は l'（l'amica, l'acqua）で、複数は常に le、アポストロフィはつきません：le case, le amiche.",
-					"冠詞の形は名詞そのものではなく、すぐ後に来る語の音で決まります。ですから lo zio でも il vecchio zio、gli amici でも i miei amici、l'altro giorno でも il giorno となります。アポストロフィの後には空白を入れずに書きます：l'acqua, l'italiano. 日本語には冠詞がないので、まず名詞ごとに性と冠詞を一緒に覚え、つねに冠詞をつけて言う習慣をつけましょう。",
+					"冠詞の形は名詞そのものではなく、すぐ後に来る語の音で決まります。ですから lo zio ですが il vecchio zio、gli amici ですが i miei amici、il giorno ですが l'altro giorno となります。アポストロフィの後には空白を入れずに書きます：l'acqua, l'italiano. 日本語には冠詞がないので、まず名詞ごとに性と冠詞を一緒に覚え、つねに冠詞をつけて言う習慣をつけましょう。",
 					"イタリア語では、日本語なら何もつけない多くの場面で定冠詞を使います。物事を一般的に言うとき：Il vino italiano è famoso（イタリアのワインは有名です）、Gli italiani mangiano tardi. 人について話すときの肩書き：Il signor Rossi abita qui, La dottoressa Neri è in ufficio. ただし本人に呼びかけるときは冠詞をつけません：Buongiorno, signor Rossi. 国名や州名：l'Italia, la Germania, la Toscana. このほか、所有形容詞（il mio libro）や時刻（sono le tre）でも定冠詞の用法を学びます。"
 				],
 				"examples": [
@@ -648,8 +648,8 @@
 				],
 				"body": [
 					"男性名詞の不定冠詞は un で（un libro, un caffè）、母音の前でも un です（un amico, un albero）。uno は lo をとるのと同じ音の前に使います。s + 子音（uno studente, uno spritz）、z（uno zaino, uno zio）、gn, ps, y（uno psicologo, uno yogurt）です。女性名詞では、子音の前は una（una casa, una birra）、母音の前は un'（un'amica, un'ora, un'arancia）です。",
-					"アポストロフィは典型的な落とし穴で、イタリア人でもよく間違えます。un はそれだけで完結した男性形なので、アポストロフィはつきません：un amico, un uomo, un albero. un' は una の語末の a が落ちた形なので、女性名詞にしか使いません：un'amica, un'idea. un' の後に名詞が来ていれば、その名詞は女性です。un'insegnante は女性の先生、un insegnante は男性の先生です。定冠詞と同じく、すぐ後の語が形を決めます：uno zaino でも un grande zaino です。",
-					"un, uno, una は数字の「1」でもあるので、un caffè は「コーヒー（1杯）」とも「コーヒー1杯」とも言えます：Un caffè e due cornetti, per favore. 単独で数字として言うときは uno です：Quanti? Uno. un には複数形がありません。「いくつかの」には dei, degli, delle を使いますが（後で学びます）、何もつけないこともあります：Ho amici a Roma（ローマに友だちがいます）。che を使った感嘆文には冠詞をつけません：Che bella giornata!（なんていい天気！）。また、essere で職業を言うときもふつう冠詞をつけません：Sono insegnante."
+					"アポストロフィは典型的な落とし穴で、イタリア人でもよく間違えます。un はそれだけで完結した男性形なので、アポストロフィはつきません：un amico, un uomo, un albero. un' は una の語末の a が落ちた形なので、女性名詞にしか使いません：un'amica, un'idea. un' の後に名詞が来ていれば、その名詞は女性です。un'insegnante は女性の先生、un insegnante は男性の先生です。定冠詞と同じく、すぐ後の語が形を決めます：uno zaino ですが、un grande zaino となります。",
+					"un, uno, una は数字の「1」でもあるので、un caffè は単に「コーヒー」を頼む言い方にも、数をはっきり言う「コーヒー1杯」にもなります：Un caffè e due cornetti, per favore. 単独で数字として言うときは uno です：Quanti? Uno. un には複数形がありません。「いくつかの」には dei, degli, delle を使いますが（後で学びます）、何もつけないこともあります：Ho amici a Roma（ローマに友だちがいます）。che を使った感嘆文には冠詞をつけません：Che bella giornata!（なんていい天気！）。また、essere で職業を言うときもふつう冠詞をつけません：Sono insegnante."
 				],
 				"examples": [
 					{
@@ -801,7 +801,7 @@
 					"変化なし：la città, le città；il caffè, i caffè；il film, i film；la foto, le foto"
 				],
 				"body": [
-					"日本語では名詞の複数をふつう形に表しませんが、イタリア語では1つか2つ以上かで名詞の形が必ず変わり、語末の母音を変えて複数形を作ります。-o で終わる名詞は -i に（il libro, i libri）、-a で終わる女性名詞は -e に（la casa, le case）、-e で終わる名詞は男性でも女性でも -i になります（il fiore, i fiori；la chiave, le chiavi）。-a で終わる男性名詞は -i になります：il problema, i problemi；il turista, i turisti. ただし女性なら la turista, le turiste です。冠詞も名詞と一緒に変わります。il は i に、lo と l' は gli に、la と l' は le になります。",
+					"日本語では名詞の複数をふつう形に表しませんが、イタリア語では1つか2つ以上かでふつう名詞の形が変わり、語末の母音を変えて複数形を作ります。-o で終わる名詞は -i に（il libro, i libri）、-a で終わる女性名詞は -e に（la casa, le case）、-e で終わる名詞は男性でも女性でも -i になります（il fiore, i fiori；la chiave, le chiavi）。-a で終わる男性名詞は -i になります：il problema, i problemi；il turista, i turisti. ただし女性なら la turista, le turiste です。冠詞も名詞と一緒に変わります。il は i に、lo と l' は gli に、la と l' は le になります。",
 					"形が変わらず、冠詞だけで複数とわかる名詞もあります。アクセントのある母音で終わる名詞（la città, le città；il caffè, i caffè；l'università, le università）、1音節の名詞（il re, i re）、短縮語（la foto, le foto；la moto, le moto；il cinema, i cinema）、-i で終わる名詞（la crisi, le crisi）、そして子音で終わる外来語（il film, i film；il bar, i bar；lo sport, gli sport；il computer, i computer）です。英語を知っていると -s をつけたくなりますが、i films や due computers はイタリア語では誤りです。",
 					"つづりは音に合わせます。-ca, -ga で終わる女性名詞は、硬い音（カ、ガ）を保つために h を加えます：l'amica, le amiche；la collega, le colleghe. -co, -go で終わる男性名詞もそうなることが多いですが（il gioco, i giochi；il lago, i laghi）、そうならない語も多く、個別に覚える必要があります：l'amico, gli amici；il medico, i medici. いくつかのよく使う名詞は不規則です：l'uomo, gli uomini；la mano, le mani；l'uovo, le uova（複数では女性）；il dito, le dita."
 				],
@@ -954,7 +954,7 @@
 				],
 				"body": [
 					"形容詞は名詞の性と数に一致します。-o で終わる形容詞には rosso, rossa, rossi, rosse の4つの形があります（un libro rosso, una borsa rossa, i libri rossi, le borse rosse）。-e で終わる形容詞は単数と複数の2つの形だけです：grande, grandi（un parco grande, una piazza grande, i parchi grandi, le piazze grandi）。そのため、形容詞と名詞の語尾がいつも同じになるとは限りません：una casa grande, le chiavi nuove, il problema serio. 男女混合のグループには男性複数を使います：Marco e Anna sono stanchi. -co, -go で終わる形容詞は名詞と同じように変化します：tedesco, tedeschi；simpatico, simpatici.",
-					"日本語の形容詞は「疲れた」「小さい」と誰について言っても形が変わりませんが、イタリア語では essere の後の形容詞も主語に一致します：Le case sono piccole. 女性なら Sono stanca、男性なら Sono stanco と言います。国籍や色も、ほかの形容詞とまったく同じです：due ragazze inglesi, gli occhi verdi.",
+					"日本語の「小さい」「疲れている」は誰について言っても形が変わりませんが、イタリア語では essere の後の形容詞も主語に一致します：Le case sono piccole. 女性なら Sono stanca、男性なら Sono stanco と言います。国籍や色も、ほかの形容詞とまったく同じです：due ragazze inglesi, gli occhi verdi.",
 					"日本語では「赤い車」のように形容詞が名詞の前に来ますが、イタリア語ではほとんどの形容詞が名詞の後に来ます：una macchina rossa, un ragazzo inglese, un esercizio difficile. 色、国籍、形は必ず後に置き、長い形容詞も原則として後です。ただし、短くよく使う形容詞のいくつかは名詞の前に置くことがよくあります：bello, buono, brutto, grande, piccolo, nuovo, vecchio, bravo（una bella giornata, un piccolo problema, un bravo insegnante）。名詞の前では buono は buon に短くなり（un buon vino）、bello は冠詞のように形を変えます（un bel film, un bell'albero, dei bei posti）。位置によって意味が変わる形容詞もあります。un vecchio amico は長年の友人、un amico vecchio は年老いた友人です。un grande uomo は偉大な人、un uomo grande は体の大きな人です。迷ったら名詞の後に置きましょう。"
 				],
 				"examples": [

@@ -17,7 +17,7 @@
 					"Je suis anglais.（代名詞は決して省略しない）"
 				],
 				"body": [
-					"主語人称代名詞は je（私）、tu（君）、il（彼）、elle（彼女）、on（人は、人々、私たち）、nous（私たち）、vous（あなた、あなたたち）、ils と elles（彼ら、彼女ら）です。je は母音または無音の h の前で j' になります：j'aime, j'habite。日本語では「パリに住んでいます」のように主語を言わないのが普通ですが、フランス語では主語代名詞を省略しません。多くの動詞の形が同じ発音だからです。je parle, tu parles, il parle, ils parlent はどれも /paʁl/ で、誰が話しているかを示すのは代名詞だけです。il と elle は物も指し、その名詞の性で選びます：le livre → il est sur la table、la voiture → elle est rouge。「それ」にあたる別の語はありません。",
+					"主語人称代名詞は je（私）、tu（君）、il（彼）、elle（彼女）、on（人は、人々、私たち）、nous（私たち）、vous（あなた、あなたたち）、ils と elles（彼ら、彼女ら）です。je は母音または無音の h の前で j' になります：j'aime, j'habite。日本語では「パリに住んでいます」のように主語を言わないのが普通ですが、フランス語では主語代名詞を省略しません。多くの動詞の形が同じ発音だからです。je parle, tu parles, il parle, ils parlent はどれも /paʁl/ で、誰が話しているかを示すのは代名詞だけです。il と elle は物も指し、その名詞の性で選びます：le livre → il est sur la table、la voiture → elle est rouge。物だけを指す中性の人称代名詞はなく、物も il か elle で受けます。",
 					"ils は男性、男女混合のグループ（女性十人の中に男性が一人いるだけでも ils）、男性名詞の物に使います。elles は全員が女性のグループと女性名詞の物だけに使います：Marie et Sophie? Elles sont au travail. 速い会話では、子音の前の il と ils はしばしば /i/ のように聞こえます（il vient /i vjɛ̃/）が、書くときは省略せずに書きます。",
 					"相手が一人のときは、tu と vous のどちらかを選びます。tu は家族、友人、子ども、動物、若者同士、そして多くの同僚に使います。vous は知らない大人、店員、役所の人、医者、年上の隣人、大学の先生などに使います。相手が複数なら、改まった場面でもそうでなくても vous が正しい形です：Vous venez, les enfants? vous は一人に対して使っても動詞は複数の形ですが（vous êtes）、形容詞は実際の相手に一致させます：Vous êtes prêt, monsieur? Vous êtes prête, madame? tu で話すことを tutoyer、vous で話すことを vouvoyer と言い、切り替えは普通、年上の人や上司のほうから持ちかけます：On se tutoie? 日本語の丁寧語とくだけた話し方の使い分けに似ていますが、日本語のように名前や肩書きで呼んで代名詞を避けることはできず、相手に向けた文ではほぼ必ず tu か vous のどちらかを選ぶことになります。",
 					"on は動詞の il の形をとります。一般論では「人は」「人々は」の意味です：En France, on dîne tard. 日常会話では、ほとんどの場面で nous の代わりに使われます：On va au cinéma ce soir?（今夜、映画に行く？）動詞は単数のままで、on est と言い、on sommes とは決して言いません。書き言葉や改まった話し方では、今も nous が標準です。代名詞を単独で使うときや強調するときは moi, toi, lui を使います：Qui parle allemand? Moi! 「私です」は C'est moi で、C'est je とは言いません（強勢形の人称代名詞の課を参照）。"
@@ -1625,7 +1625,7 @@
 				"id": "a1-negation",
 				"level": "a1",
 				"title": "否定：ne... pas と、un, une, des の代わりの pas de",
-				"summary": "フランス語の否定は動詞を二つの語ではさみます。動詞の前に ne、あとに pas です：je ne parle pas。ne は母音の前で n' になります。否定のあとでは un, une, des や du, de la は de (d') になります：je n'ai pas de voiture。日常会話では ne がよく落ちます：je sais pas。",
+				"summary": "フランス語の否定は動詞を二つの語ではさみます。動詞の前に ne、あとに pas です：je ne parle pas。ne は母音の前で n' になります。否定のあとでは un, une, des や du, de la は de（d'）になります：je n'ai pas de voiture。日常会話では ne がよく落ちます：je sais pas。",
 				"pattern": [
 					"Je ne travaille pas. Il n'aime pas le café.",
 					"J'ai une voiture. → Je n'ai pas de voiture.",
@@ -2109,7 +2109,7 @@
 					"0から16までは、それぞれ独自の名前があります：zéro, un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix, onze, douze, treize, quatorze, quinze, seize。続いて dix-sept, dix-huit, dix-neuf, vingt です。日本語の「十一」「十二」のように組み立てられるのは17からなので、11から16は一つずつ覚えましょう。語末の子音に注意が必要です：six と dix は単独では /sis/, /dis/、子音の前では /si/, /di/（six livres）、母音の前では /siz/, /diz/（six‿amis）です。huit は /ɥit/ ですが子音の前では /ɥi/（huit jours）、vingt は単独では /vɛ̃/、vingt-deux では /vɛ̃t/ です。neuf ans は /nœv‿ɑ̃/ になります。",
 					"十の位は vingt, trente, quarante, cinquante, soixante です。各十の位で、1は et で、それ以外はハイフンでつなぎます：vingt et un, vingt-deux, trente et un, trente-cinq。70からは20ずつ数えます：soixante-dix（70）、soixante et onze（71）、soixante-douze（72）から soixante-dix-neuf まで。quatre-vingts（80、s がつく）、quatre-vingt-un（81、s も et もつかない）、quatre-vingt-dix（90）、quatre-vingt-onze（91）から quatre-vingt-dix-neuf まで。ベルギーとスイスでは septante（70）、nonante（90）、スイスの一部では huitante（80）と言いますが、フランスではこれらは地方の言い方なので、soixante-dix と言いましょう。1990年のつづり改革以降、複合数詞はすべてハイフンでつないで書いてもかまいません（vingt-et-un）。",
 					"cent は100で、掛けられて数の最後に来るときだけ s がつきます：deux cents、ただし deux cent trois。mille（1000）には決して s がつきません：deux mille, trois mille。un million と un milliard は名詞で、名詞の前では de をとります：un million d'habitants。年号はふつうの数として読みます：deux mille vingt-cinq。un は女性名詞の前で une になります：vingt et une personnes。日本語は「万」を単位に数えますが、フランス語には「万」にあたる語がなく、10 000 は dix mille（10の千）と言います。",
-					"書くときは、小数点にコンマを使い、千の位の区切りにスペースを入れます：2,5（deux virgule cinq）、10 000。日本語の 2.5 や 10,000 とは記号の使い方が逆なので注意しましょう。電話番号は二桁ずつ読みます：06 12 34 56 78 は zéro six, douze, trente-quatre, cinquante-six, soixante-dix-huit です。"
+					"書くときは、小数点にコンマを使い、千の位の区切りにスペースを入れます：2,5（deux virgule cinq）、10 000。日本語の 2.5 や 10,000 とは違い、コンマは小数点を表すので注意しましょう。電話番号は二桁ずつ読みます：06 12 34 56 78 は zéro six, douze, trente-quatre, cinquante-six, soixante-dix-huit です。"
 				],
 				"examples": [
 					{
@@ -2147,7 +2147,7 @@
 					{
 						"id": "a1-numbers-3",
 						"text": "Ça fait soixante-dix euros, s'il vous plaît.",
-						"translation": "70ユーロになります。お願いします。",
+						"translation": "全部で70ユーロになります。",
 						"focus": "soixante-dix",
 						"distractors": [
 							"sept-dix",
