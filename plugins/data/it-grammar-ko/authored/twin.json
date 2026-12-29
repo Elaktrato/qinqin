@@ -1,0 +1,11 @@
+{
+	"of": "it",
+	"heading": "# Italian grammar explained in Korean — coverage",
+	"source": "Italian grammar explained in Korean, for Korean speakers: the lessons of it-grammar under the same ids, with the same examples. The Italian taught is standard Italian (italiano standard, the pronunciation of the neo-standard with open and\nclosed e and o); regional forms are named as regional, never taught as the norm. The CEFR describes what a learner\ncan do, not which grammar to teach, and no CILS, CELI or PLIDA text is reproduced: the selection and order of\ngrammar points per level are qinqin’s own, and the levels are estimates. Explanations, examples, IPA,\ntranslations and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents acting as\nnative-speaker teachers, not yet by a person (REVIEW.md).",
+	"levels": {
+		"sounds": "소리와 철자",
+		"a1": "레벨 A1 · 첫 문장",
+		"a2": "레벨 A2 · 매일 쓰는 이탈리아어",
+		"b1": "레벨 B1 · 자연스럽게 말하기"
+	}
+}
