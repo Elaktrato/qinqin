@@ -46,6 +46,24 @@
       }
     },
     {
+      "name": "a first row naming a field in another interface language is a header (German: word, meaning)",
+      "input": "Wort;Bedeutung\nHund;dog\n",
+      "expect": {
+        "html": false,
+        "fields": ["Wort", "Bedeutung"],
+        "notes": [{ "fields": ["Hund", "dog"], "deck": "", "tags": [], "guid": "" }]
+      }
+    },
+    {
+      "name": "a first row of language names is a header (German, Croatian)",
+      "input": "Deutsch\tKroatisch\nHund\tpas\n",
+      "expect": {
+        "html": false,
+        "fields": ["Deutsch", "Kroatisch"],
+        "notes": [{ "fields": ["Hund", "pas"], "deck": "", "tags": [], "guid": "" }]
+      }
+    },
+    {
       "name": "qinqin's own export: its decks and tags columns are read",
       "input": "card_id,entry_id,kind,written,reading,meaning,decks,tags\nc-vocab-1,1,vocab,水,shuǐ,water,HSK 1,hsk1 noun\n",
       "expect": {

@@ -670,6 +670,7 @@
 	"study.store.unreadableRow": "Item ini disimpan oleh versi qinqin yang lebih baharu dan tidak boleh diubah di sini. Kemas kini aplikasi untuk mengubahnya.",
 	"study.store.updateFailed": "Tidak dapat mengemas kini perkataan.",
 	"study.store.writeFailed": "Tidak dapat menulis kad.",
+	"study.store.writeOffline": "Kad tidak dapat disimpan: ini memerlukan sambungan ke pelayan anda. Cuba lagi apabila anda dalam talian.",
 	"study.summary.cardsIn": "{count, plural, other {kad dalam}}",
 	"study.summary.companions": "Sehingga {count} daripada kad baharu ialah kad Salad Perkataan, tulisan atau nada yang dibuat kali pertama anda mempelajarinya; perkataan tanpa ayat, data strok atau pinyin akan dilangkau.",
 	"study.summary.decksDot": "{count, plural, other {dek ·}}",

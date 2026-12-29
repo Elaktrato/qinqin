@@ -25,8 +25,11 @@ type textHeader struct {
 var separators = map[string]rune{"tab": '\t', "comma": ',', "semicolon": ';', "space": ' ', "pipe": '|', "colon": ':'}
 
 // headerNames are the names that make a first row a header (besides the
-// written and reading names).
-var headerNames = []string{"meaning", "meanings", "back", "english", "definition", "translation", "tags", "deck", "decks", "guid"}
+// written and reading names): a meaning column, qinqin's own columns, and
+// the same in the interface languages, with the names of the languages a
+// meaning column is often named after.
+var headerNames = []string{"meaning", "meanings", "back", "english", "definition", "translation", "tags", "deck", "decks", "guid",
+	"rückseite", "bedeutung", "übersetzung", "značenje", "prijevod", "significado", "traducción", "sens", "signification", "traduction", "significato", "traduzione", "tradução", "значение", "перевод", "뜻", "의미", "reikšmė", "vertimas", "makna", "maksud", "terjemahan", "englisch", "german", "deutsch", "croatian", "kroatisch", "hrvatski", "spanish", "spanisch", "español", "french", "französisch", "français", "italian", "italienisch", "italiano", "portuguese", "portugiesisch", "português", "russian", "russisch", "русский", "korean", "koreanisch", "한국어", "lithuanian", "litauisch", "lietuvių", "malay", "malaiisch", "melayu"}
 
 // ReadText reads a text file (csv.json): Anki's "Notes in Plain Text"
 // export with its '#' headers (separator, html, columns, deck, tags and the
