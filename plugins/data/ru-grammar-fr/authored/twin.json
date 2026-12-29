@@ -1,0 +1,10 @@
+{
+  "of": "ru",
+  "heading": "# Russian grammar explained in French — coverage",
+  "source": "Russian grammar explained in French, for French speakers: the lessons of ru-grammar under the same ids, with the same Russian examples. The CEFR describes what a learner can do, not which grammar to teach: the selection and order of grammar points per level are qinqin’s own, and the levels are estimates. Explanations, translations and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents acting as French-speaking teachers of Russian, not yet by a person (REVIEW.md).",
+  "levels": {
+    "a1": "Niveau A1 · Premiers pas",
+    "a2": "Niveau A2 · Le russe au quotidien",
+    "b1": "Niveau B1 · S’exprimer avec aisance"
+  }
+}
