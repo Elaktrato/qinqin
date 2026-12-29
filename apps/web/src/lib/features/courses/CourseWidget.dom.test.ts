@@ -162,4 +162,26 @@ describe('Continue course on Home (#225)', () => {
 		);
 		expect(screen.getByText('2 of 3 units done · 0 of 5 words met')).toBeTruthy();
 	});
+
+	it('a learner who knows the first level from their cards may start at the next one, or at the beginning', async () => {
+		vi.mocked(loadStudyHistory).mockResolvedValue(history({ known: [101, 102, 103] }));
+		vi.spyOn(ctx.session.outbox, 'recordEvent').mockImplementation(async (event) => ({ ...event, seq: 1 }) as never);
+		render(CourseWidget, { context: ctx.context });
+		await screen.findByText('Your cards already know 3 of the 3 words before Level 2.');
+		expect(screen.getByRole('link', { name: 'Start at the beginning' }).getAttribute('href')).toBe(
+			'/courses/play/zh-test/hello/script'
+		);
+		screen.getByRole('button', { name: 'Start at Level 2' }).click();
+		await waitFor(() => expect(ctx.session.outbox.recordEvent).toHaveBeenCalledOnce());
+		const recorded = vi.mocked(ctx.session.outbox.recordEvent).mock.calls[0]![0];
+		expect(recorded.type).toBe('course');
+		expect(recorded.payload).toMatchObject({ kind: 'placement', course: 'zh-test', section: 'level-2' });
+	});
+
+	it('knowing a few words of the first level suggests nothing', async () => {
+		vi.mocked(loadStudyHistory).mockResolvedValue(history({ known: [101] }));
+		render(CourseWidget, { context: ctx.context });
+		await screen.findByText('Start at the very beginning, one short lesson at a time.');
+		expect(screen.queryByRole('button', { name: /^Start at/ })).toBeNull();
+	});
 });
