@@ -8780,11 +8780,11 @@ Uses [EntryBase](API-Types#entrybase).
 
 ### GET /api/search
 
-Serves GET /api/search?q=&lang=&kind=&scheme=&level=&limit= with the ranked lexicon hits, each an entry's base fields plus the source of its match, for a signed-in caller. lang is required; a non-numeric or negative limit is a 400, as is a level without a scheme. A query the lookup reads, whole, as an inflected form also finds the words it is a form of, right after the entries written as typed (withFormHits: comí finds comer, 먹었어요 finds 먹다).
+Serves GET /api/search?q=&lang=&kind=&scheme=&level=&limit=&dicts= with the ranked lexicon hits, each an entry's base fields plus the source of its match, for a signed-in caller. lang is required; a non-numeric or negative limit is a 400, as is a level without a scheme. dicts is the caller's dictionary order (ids, comma separated; their own, else the server's default): among the words found equally well by a meaning, those of an earlier dictionary come first, and each hit's glosses follow it; a malformed list is a 400. A query the lookup reads, whole, as an inflected form also finds the words it is a form of, right after the entries written as typed (withFormHits: comí finds comer, 먹었어요 finds 먹다).
 
 Who: Signed-in user · Token: read · Owner: server
 
-Parameters: query `q`, `lang`, `kind`, `scheme`, `level`, `limit`
+Parameters: query `q`, `lang`, `kind`, `scheme`, `level`, `limit`, `dicts`
 
 Answer 200:
 

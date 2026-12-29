@@ -5,6 +5,16 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Search follows the person's dictionary order (contract 337)
+
+- **`GET /api/search`** takes `dicts`: the caller's dictionary order (dictionary ids, comma separated: their own, else
+  the server's default). Among the words a meaning finds equally well (the same gloss fit), those found in an earlier
+  dictionary come first, the dictionaries it leaves out after; a better fit still comes first, and the other tiers
+  (written forms, readings) are unchanged. Each hit's `glosses` follow the order. A malformed list (not positive
+  integers, more than 100) is 400 `bad_request`.
+- **`offline/search.json`**: a case may carry `dicts`; the device's search (`OfflineSearchQuery.dicts`) ranks its
+  gloss tier the same way. Three new `cash` cases over two Russian dictionaries.
+
 ## Intermediate learner fixes: known words, month intervals, erhua pinyin, sentence starts (contract 335)
 
 - **Known words** (`frequency/known.json`, `reader/word-states.json`, `reader/display-settings.json`,
