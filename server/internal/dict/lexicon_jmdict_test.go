@@ -47,7 +47,7 @@ const lexiconJMdict = `<?xml version="1.0" encoding="UTF-8"?>
 <k_ele><keb>居る</keb><ke_inf>&rK;</ke_inf></k_ele>
 <r_ele><reb>いる</reb><re_pri>ichi1</re_pri></r_ele>
 <sense><pos>&v1;</pos><pos>&vi;</pos><xref>ある・1</xref><misc>&uk;</misc><gloss>to be</gloss></sense>
-<sense><ant>居ない</ant><misc>&uk;</misc><gloss>to stay</gloss></sense>
+<sense><ant>居ない</ant><misc>&uk;</misc><dial>&ksb;</dial><gloss>to stay</gloss></sense>
 </entry>
 <entry>
 <ent_seq>1528300</ent_seq>
@@ -181,8 +181,9 @@ func TestLexiconJMdictSensesFormsAndReadings(t *testing.T) {
 		!reflect.DeepEqual(iru.Senses[0].Xrefs, []string{"ある・1"}) {
 		t.Errorf("iru senses = %+v", iru.Senses)
 	}
-	// An antonym (<ant>) is an "ant:" tag after the misc tags (#276).
-	if !reflect.DeepEqual(iru.Senses[1].Tags, []string{"uk", lexicon.TagAntonym + "居ない"}) {
+	// An antonym (<ant>) is an "ant:" tag after the misc tags (#276), a
+	// dialect (<dial>) a "dial:" tag after it (#1041).
+	if !reflect.DeepEqual(iru.Senses[1].Tags, []string{"uk", lexicon.TagAntonym + "居ない", lexicon.TagDialect + "ksb"}) {
 		t.Errorf("iru sense 2 tags = %v", iru.Senses[1].Tags)
 	}
 	if !iru.UK {

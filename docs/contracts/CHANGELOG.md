@@ -28,6 +28,18 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `слово;Wort` or `Deutsch;njemački` stays a note. English, Chinese and Japanese names make a header from one cell as
   before. The answers' shape is unchanged.
 
+## Kansai-ben: dialect tags, course and decks (contract 331)
+
+- **`senses/`** (`README.md`, "Dialect tags"): the JMdict import tags each sense with its `<dial>` entities as
+  `dial:<code>` (`dial:ksb` Kansai, `dial:kyb` Kyoto, `dial:osb` Osaka…), after the misc, reading and antonym tags; a
+  client shows each as a dialect label in the interface language ("Kansai dialect") on the word page and in the
+  lookup popup, never as a raw chip. A database imported before has none until JMdict is imported again.
+- **A bundled `ja-kansai` course** (`kind: "special"`, #1041): ten units on Kansai-ben, its words named by JMdict
+  entry key with course meanings. The course format is unchanged.
+- **A bundled deck pack, `ja-decks`**: two theme decks (Kansai-ben everyday words, Kyoto speech) in the `decks-json`
+  format of `deck-packs/`, each word a JMdict entry key (`j:<ent_seq>`) whose first sense JMdict tags as Kansai,
+  Osaka or Kyoto dialect. No change to the routes or the format.
+
 ## Faster grammar list and Health page (contract 330)
 
 - **`GET /api/grammar`**: `lessons=0` leaves the lesson summaries out (the credits, levels and explanation language

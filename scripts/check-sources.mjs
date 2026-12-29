@@ -127,6 +127,8 @@ export const PROJECT_PACKS = [
 	'ja-culture',
 	'ja-yakuwarigo',
 	'ja-goroawase',
+	'ja-kansai',
+	'ja-decks',
 	'zh-culture',
 	'zh-business',
 	'es-culture',
