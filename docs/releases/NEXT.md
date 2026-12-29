@@ -3,13 +3,19 @@
 Notes collected for the next release; they move into its `vX.Y.Z.md` when it is cut. v0.15.0's are in
 [`v0.15.0.md`](v0.15.0.md).
 
+## Fixes
+
+- An entry's example sentences show the translations in your interface language first: a French learner reading
+  English saw the German translations of maison's examples, because the German sentence pack was installed first.
+  The same held for every language with sentence packs in two languages (German, Russian, Portuguese, Spanish,
+  Italian, English and more).
+- Setup's "Find my level" now starts the placement test by itself and goes on to Home when it is answered; Home no
+  longer asks again whether you want to find your level. With "Nothing" picked, the result says nothing is marked
+  instead of "everything is already marked".
+- A course's grammar lesson names its grammar point on its start page ("The four nasal vowels: an/en, in/ain/un, on")
+  instead of only "The grammar point".
+- Setup's "Use AI features" switch shows only when you have an AI key, like every other AI feature.
+
 ## Upgrading
 
 (nothing yet)
-
-## What's new
-
-- **Audiobooks in the Reader**: a new Audiobooks tab on the Sources page lists short public-domain books in German,
-  English, French and Spanish recorded by LibriVox volunteers. Add one to your library and Read aloud plays the real
-  recording, marking each sentence as it is read; tap a word to look it up as usual. The recording is fetched from
-  archive.org by your server the first time a chapter is played.

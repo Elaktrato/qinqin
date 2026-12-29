@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## LibriVox audiobooks shelf (contract 329)
+## LibriVox audiobooks shelf (contract 333)
 
 - **A new contract, [`audiobooks/`](audiobooks/README.md)**: the shelf's book files (LibriVox recording, Project
   Gutenberg text, one `[paragraph, start, end, startMs, endMs]` per word), the rights rule (authors dead over 70 years)
