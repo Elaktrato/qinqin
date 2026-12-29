@@ -30,8 +30,8 @@ var separators = map[string]rune{"tab": '\t', "comma": ',', "semicolon": ';', "s
 // names, is enough.
 var headerNames = []string{"meaning", "meanings", "back", "english", "definition", "translation", "tags", "deck", "decks", "guid"}
 
-// localNames are names in the other interface languages, by language:
-// meaning words, language names and the written and reading names text.go
+// localNames are names in German, Croatian, Spanish, French, Italian,
+// Portuguese, Russian, Korean, Lithuanian and Malay, by language: meaning words, language names and the written and reading names text.go
 // added for them ("" for a name of every language). Many are everyday words
 // a deck may start with ("Wort", "Deutsch", "makna") or pair as a note
 // ("слово;Wort", "Deutsch;German"), so they make a header only when the

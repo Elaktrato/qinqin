@@ -76,7 +76,7 @@ a written form.
   fields). Without a separator header it is sniffed from the first line: a tab, else `;` when there are more `;` than
   `,`, else `,`. Without `columns`, a first row that names a known field (a written or reading name, `meaning`,
   `back`, `english`, `definition`, `translation`, `tags`, `deck`, `decks`, `guid`, `card_id`) is the header; a name in
-  another interface language (a written, reading or meaning word or a language name: `Wort`, `Bedeutung`, `Deutsch`;
+  German, Croatian, Spanish, French, Italian, Portuguese, Russian, Korean, Lithuanian or Malay (a written, reading or meaning word or a language name: `Wort`, `Bedeutung`, `Deutsch`;
   `localNames` in `csvread.go`) makes it the header only when it has two non-empty cells or more and each is a name of one
   same language (`Wort;Bedeutung`, `Deutsch;Kroatisch`; `слово;Wort` is a note), and its
   `deck`/`decks`, `tags` and `guid` columns are read as such (`decks`: the first name before `;`). Blank rows are

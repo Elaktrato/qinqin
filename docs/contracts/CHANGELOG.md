@@ -5,10 +5,10 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Anki text import: column names in every interface language (contract 334)
+## Anki text import: column names in more languages (contract 334)
 
 - **`anki-import/`** (`csv.json`, `fields.json`, `README.md`): `writtenNames` and `readingNames` gain the word and
-  pronunciation names of the other interface languages (`wort`, `palabra`, `слово`, `aussprache`, `ipa`...). In a text
+  pronunciation names of German, Croatian, Spanish, French, Italian, Portuguese, Russian, Korean, Lithuanian and Malay (`wort`, `palabra`, `слово`, `aussprache`, `ipa`...). In a text
   export without `#columns`, a first row of such names, or of meaning words and language names (`Wort;Bedeutung`,
   `Deutsch\tKroatisch`), is the header when it has two non-empty cells or more, each a name of one same language;
   `слово;Wort` or `Deutsch;njemački` stays a note. English, Chinese and Japanese names make a header from one cell as
