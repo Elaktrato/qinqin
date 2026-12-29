@@ -313,3 +313,145 @@ func TestDashboardHealthCountsFollowPackChanges(t *testing.T) {
 		t.Errorf("after a pack change: %+v, want none recent", got)
 	}
 }
+
+// healthRun asks the full Health route (fresh adds ?fresh=1) and returns the report and slowCheckedAt.
+func healthRun(t *testing.T, base, owner string, fresh bool) (doctor.Report, string) {
+	t.Helper()
+	path := "/api/admin/health"
+	if fresh {
+		path += "?fresh=1"
+	}
+	r := doJSON(t, "GET", base, path, owner, nil)
+	if r.StatusCode != 200 {
+		t.Fatalf("health = %d", r.StatusCode)
+	}
+	var out struct {
+		Report        doctor.Report `json:"report"`
+		Pending       []string      `json:"pending"`
+		SlowCheckedAt string        `json:"slowCheckedAt"`
+	}
+	decodeJSON(t, r, &out)
+	if len(out.Pending) != 0 {
+		t.Errorf("a full answer left %v pending", out.Pending)
+	}
+	return out.Report, out.SlowCheckedAt
+}
+
+// The slow checks' findings of a full run are shown again for a day (with the time they ran), the other checks run
+// at every visit; fresh=1, a repair or a day's age runs them again (#1050).
+func TestHealthKeepsTheSlowChecksForADay(t *testing.T) {
+	db := dbtest.Open(t)
+	var mu sync.Mutex
+	now := time.Date(2026, 12, 29, 8, 0, 0, 0, time.UTC)
+	clock := func() time.Time { mu.Lock(); defer mu.Unlock(); return now }
+	advance := func(d time.Duration) { mu.Lock(); now = now.Add(d); mu.Unlock() }
+	ts := newTestServer(db, api.New(db, t.TempDir(), nil, api.WithClock(clock), api.WithHealthDial(offlineDial), api.WithPackRoots([]string{t.TempDir()})))
+	t.Cleanup(ts.Close)
+	owner := registerUser(t, ts.URL, "owner", "")
+
+	first, at := healthRun(t, ts.URL, owner, false)
+	if at != "2026-12-29T08:00:00Z" {
+		t.Errorf("first run: slowCheckedAt %q, want now", at)
+	}
+	if healthCode(first, doctor.CheckDBIntegrity) != "ok" || healthCode(first, doctor.CheckDBForeignKeys) != "ok" {
+		t.Fatalf("first run: %+v", first.Findings)
+	}
+	// A dangling row: the foreign key check would find it, but the kept findings are shown for a day.
+	// (qinqin keeps foreign keys declarative: SQLite does not enforce them.)
+	if _, err := db.Exec(`INSERT INTO grammar_lessons (pack_id, lesson_id, level_id, ord, title, summary, content_json, updated_at)
+		VALUES (9999, 'x', 'a', 0, 't', 's', '{}', 't')`); err != nil {
+		t.Fatal(err)
+	}
+	// And a fast check's change (a public address the request does not reach): seen at once.
+	if _, err := db.Exec(`INSERT INTO smtp_settings (id, host, port, tls_mode, from_address, public_url, updated_at)
+		VALUES (1, 'smtp.example.org', 587, 'starttls', 'qq@example.org', 'https://qq.example.org', 't')`); err != nil {
+		t.Fatal(err)
+	}
+	advance(3 * time.Hour)
+	kept, at := healthRun(t, ts.URL, owner, false)
+	if at != "2026-12-29T08:00:00Z" {
+		t.Errorf("within the day: slowCheckedAt %q, want the first run's", at)
+	}
+	if healthCode(kept, doctor.CheckDBForeignKeys) != "ok" {
+		t.Errorf("within the day: foreign keys %q, want the kept ok", healthCode(kept, doctor.CheckDBForeignKeys))
+	}
+	if healthCode(kept, doctor.CheckPublicURL) == healthCode(first, doctor.CheckPublicURL) {
+		t.Errorf("within the day: the public URL check did not run again (%q)", healthCode(kept, doctor.CheckPublicURL))
+	}
+	// The findings keep check order and the summary counts them.
+	order := map[string]int{}
+	for i, c := range doctor.Checks {
+		order[c] = i
+	}
+	for i, f := range kept.Findings {
+		if i > 0 && order[kept.Findings[i-1].Check] > order[f.Check] {
+			t.Errorf("finding %d (%s) out of check order", i, f.Check)
+		}
+	}
+	total := kept.Summary.OK + kept.Summary.Warning + kept.Summary.Problem
+	if total != len(kept.Findings) {
+		t.Errorf("summary %+v counts %d findings, report has %d", kept.Summary, total, len(kept.Findings))
+	}
+	if got := dashboardHealth(t, ts.URL, owner); got == nil || *got != kept.Summary {
+		t.Errorf("dashboard after a kept run: %+v, want %+v", got, kept.Summary)
+	}
+
+	fresh, at := healthRun(t, ts.URL, owner, true)
+	if at != "2026-12-29T11:00:00Z" || healthCode(fresh, doctor.CheckDBForeignKeys) != "violations" {
+		t.Errorf("fresh=1: slowCheckedAt %q, foreign keys %q, want now and violations", at, healthCode(fresh, doctor.CheckDBForeignKeys))
+	}
+	// That run is kept in turn.
+	advance(time.Hour)
+	if r, at := healthRun(t, ts.URL, owner, false); at != "2026-12-29T11:00:00Z" || healthCode(r, doctor.CheckDBForeignKeys) != "violations" {
+		t.Errorf("after fresh: slowCheckedAt %q, foreign keys %q", at, healthCode(r, doctor.CheckDBForeignKeys))
+	}
+	// A day later the slow checks run again.
+	if _, err := db.Exec(`DELETE FROM grammar_lessons WHERE pack_id = 9999`); err != nil {
+		t.Fatal(err)
+	}
+	advance(24 * time.Hour)
+	if r, at := healthRun(t, ts.URL, owner, false); at != "2026-12-30T12:00:00Z" || healthCode(r, doctor.CheckDBForeignKeys) != "ok" {
+		t.Errorf("a day later: slowCheckedAt %q, foreign keys %q, want now and ok", at, healthCode(r, doctor.CheckDBForeignKeys))
+	}
+	// A repair drops the kept findings.
+	if r := doJSON(t, "POST", ts.URL, "/api/admin/health/repair", owner, map[string]string{"repair": doctor.RepairCheckpoint}); r.StatusCode != 200 {
+		t.Fatalf("checkpoint = %d", r.StatusCode)
+	}
+	advance(time.Minute)
+	if _, at := healthRun(t, ts.URL, owner, false); at != "2026-12-30T12:01:00Z" {
+		t.Errorf("after a repair: slowCheckedAt %q, want now", at)
+	}
+}
+
+// The background pass runs the slow checks when none are kept or the kept ones would expire before its next look,
+// and the page then shows them without running them (#1050).
+func TestHealthRefreshesTheSlowChecksInTheBackground(t *testing.T) {
+	db := dbtest.Open(t)
+	var mu sync.Mutex
+	now := time.Date(2026, 12, 29, 8, 0, 0, 0, time.UTC)
+	clock := func() time.Time { mu.Lock(); defer mu.Unlock(); return now }
+	advance := func(d time.Duration) { mu.Lock(); now = now.Add(d); mu.Unlock() }
+	h, refresh := api.NewWithHealthRefreshForTest(db, t.TempDir(), api.WithClock(clock), api.WithHealthDial(offlineDial), api.WithPackRoots([]string{t.TempDir()}))
+	ts := newTestServer(db, h)
+	t.Cleanup(ts.Close)
+	owner := registerUser(t, ts.URL, "owner", "")
+
+	if !refresh(time.Hour) {
+		t.Fatal("nothing kept: the pass did not run the slow checks")
+	}
+	advance(10 * time.Minute)
+	if rep, at := healthRun(t, ts.URL, owner, false); at != "2026-12-29T08:00:00Z" || healthCode(rep, doctor.CheckDBIntegrity) != "ok" {
+		t.Errorf("after the pass: slowCheckedAt %q, integrity %q, want the pass's run", at, healthCode(rep, doctor.CheckDBIntegrity))
+	}
+	advance(20 * time.Hour)
+	if refresh(time.Hour) {
+		t.Error("kept 20 hours: the pass ran again")
+	}
+	advance(2 * time.Hour)
+	if !refresh(time.Hour) {
+		t.Error("kept 22 hours: the pass did not run before they expire")
+	}
+	if _, at := healthRun(t, ts.URL, owner, false); at != "2026-12-30T06:10:00Z" {
+		t.Errorf("after the second pass: slowCheckedAt %q", at)
+	}
+}

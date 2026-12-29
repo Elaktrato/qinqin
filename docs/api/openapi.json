@@ -22998,12 +22998,19 @@
 		},
 		"/api/admin/health": {
 			"get": {
-				"description": "Serves GET /api/admin/health (and ?fast=1): the quick checks, run now with this request's view (docs/contracts/health/), and the repairs still running; with fast=1 all but the slow checks, which pending names (a page shows that at once and asks again without fast). Administrators only (anonymous 401, others 403), no tokens.",
+				"description": "Serves GET /api/admin/health (and ?fast=1, ?fresh=1): the quick checks, run now with this request's view (docs/contracts/health/), and the repairs still running; with fast=1 all but the slow checks, which pending names (a page shows that at once and asks again without fast). Without fast, the slow checks' findings of a run in the last slowChecksFresh are shown again unless fresh=1; slowCheckedAt says when they ran. Administrators only (anonymous 401, others 403), no tokens.",
 				"operationId": "get_api_admin_health",
 				"parameters": [
 					{
 						"in": "query",
 						"name": "fast",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "fresh",
 						"schema": {
 							"type": "string"
 						}
@@ -23029,12 +23036,16 @@
 												"type": "string"
 											},
 											"type": "array"
+										},
+										"slowCheckedAt": {
+											"type": "string"
 										}
 									},
 									"required": [
 										"report",
 										"repairing",
-										"pending"
+										"pending",
+										"slowCheckedAt"
 									],
 									"type": "object"
 								}
@@ -35995,7 +36006,7 @@
 		},
 		"/api/grammar": {
 			"get": {
-				"description": "Serves GET /api/grammar?language=<code>: the installed grammar packs of the language (every language when omitted) with credits, levels and lesson summaries. Public, like GET /api/schemes.",
+				"description": "Serves GET /api/grammar?language=<code>&lessons=0: the installed grammar packs of the language (every language when omitted) with credits, levels and lesson summaries; lessons=0 leaves the summaries out (the Sources page lists only the credits). Public, like GET /api/schemes.\n\nThe body is gzip-compressed when Accept-Encoding allows and carries a weak ETag with `Cache-Control: private, max-age=0, must-revalidate`, as GET /api/characters: a revalidation over unchanged packs gets a bodyless 304.",
 				"operationId": "get_api_grammar",
 				"parameters": [
 					{
@@ -36004,21 +36015,18 @@
 						"schema": {
 							"type": "string"
 						}
+					},
+					{
+						"in": "query",
+						"name": "lessons",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
 					"200": {
-						"content": {
-							"application/json": {
-								"schema": {
-									"items": {
-										"$ref": "#/components/schemas/PackInfo"
-									},
-									"type": "array"
-								}
-							}
-						},
-						"description": "OK"
+						"description": "Not JSON the generator can type: a file, bytes, a stream, a redirect or JSON written ahead of time (see the description)."
 					},
 					"4XX": {
 						"$ref": "#/components/responses/Error"

@@ -246,3 +246,10 @@ func WithSocialTestRoutes() Option {
 
 // WithFirstSeedDone runs fn when a first-start seed or a per-language install ends.
 func WithFirstSeedDone(fn func()) Option { return func(s *server) { s.test.firstSeedDone = fn } }
+
+// NewWithHealthRefreshForTest is New plus the background refresh pass of the slow health checks (one look with
+// the given interval); it reports whether the pass ran them.
+func NewWithHealthRefreshForTest(sqlDB *sql.DB, dataDir string, opts ...Option) (http.Handler, func(every time.Duration) bool) {
+	s := newServer(sqlDB, dataDir, nil, opts...)
+	return s.handler(), func(every time.Duration) bool { return s.adminArea.refreshSlowHealth(context.Background(), every) }
+}

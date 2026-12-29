@@ -1,10 +1,14 @@
 package api_test
 
 import (
+	"bytes"
+	"compress/gzip"
 	"context"
 	"encoding/json"
 	"io"
 	"net/http"
+	"os"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"testing"
@@ -171,5 +175,128 @@ func TestGrammarKeyWordLinks(t *testing.T) {
 	}
 	if len(entry.Grammar) != 1 || entry.Grammar[0] != (grammar.WordLesson{Point: "g:xuexi", Pack: "g", Lesson: "xuexi", Title: "学习", Level: "l1", GlossLanguage: "en"}) {
 		t.Errorf("entry grammar = %+v", entry.Grammar)
+	}
+}
+
+// getGrammarList requests GET /api/grammar with query and headers, without
+// the transport's own decompression.
+func getGrammarList(t *testing.T, tsURL, query string, header map[string]string) (*http.Response, []byte) {
+	t.Helper()
+	req, err := http.NewRequest(http.MethodGet, tsURL+"/api/grammar"+query, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for k, v := range header {
+		req.Header.Set(k, v)
+	}
+	client := &http.Client{Transport: &http.Transport{DisableCompression: true}}
+	resp, err := client.Do(req)
+	if err != nil {
+		t.Fatalf("GET /api/grammar%s: %v", query, err)
+	}
+	defer resp.Body.Close()
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return resp, body
+}
+
+// TestGrammarListCachedAndCompact: lessons=0 leaves the summaries out, the
+// list is revalidated with its ETag (304 while the packs are unchanged),
+// gzip-compressed on request, and a re-import that changes a lesson gives a
+// new ETag and the new title (#1050).
+func TestGrammarListCachedAndCompact(t *testing.T) {
+	ts, sqlDB := newServer(t)
+	pk, err := pack.LoadPack(grammarFixture)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := grammar.Import(context.Background(), sqlDB, pk); err != nil {
+		t.Fatal(err)
+	}
+
+	resp, body := getGrammarList(t, ts.URL, "?lessons=0", nil)
+	var credits []map[string]any
+	if resp.StatusCode != http.StatusOK || json.Unmarshal(body, &credits) != nil || len(credits) != 1 {
+		t.Fatalf("lessons=0: %d %s", resp.StatusCode, body)
+	}
+	if _, ok := credits[0]["lessons"]; ok {
+		t.Errorf("lessons=0 still lists lessons: %v", credits[0])
+	}
+	for _, k := range []string{"packId", "name", "license", "attribution", "levels", "glossLanguage"} {
+		if _, ok := credits[0][k]; !ok {
+			t.Errorf("lessons=0 pack lacks %q: %v", k, credits[0])
+		}
+	}
+
+	resp, body = getGrammarList(t, ts.URL, "?language=zh", nil)
+	etag := resp.Header.Get("ETag")
+	if resp.StatusCode != http.StatusOK || !strings.HasPrefix(etag, `W/"grammar`) {
+		t.Fatalf("language=zh: %d etag %q", resp.StatusCode, etag)
+	}
+	if cc := resp.Header.Get("Cache-Control"); cc != "private, max-age=0, must-revalidate" {
+		t.Errorf("Cache-Control = %q", cc)
+	}
+	if !strings.Contains(string(body), `"lessons"`) {
+		t.Errorf("language=zh has no lessons: %s", body)
+	}
+	_, credBody := getGrammarList(t, ts.URL, "?language=zh&lessons=0", nil)
+	if credResp, _ := getGrammarList(t, ts.URL, "?language=zh&lessons=0", nil); credResp.Header.Get("ETag") == etag {
+		t.Errorf("the two forms share the ETag %q", etag)
+	}
+	if strings.Contains(string(credBody), `"lessons"`) {
+		t.Errorf("language=zh&lessons=0 lists lessons: %s", credBody)
+	}
+
+	resp, b := getGrammarList(t, ts.URL, "?language=zh", map[string]string{"If-None-Match": etag})
+	if resp.StatusCode != http.StatusNotModified || len(b) != 0 {
+		t.Errorf("If-None-Match: %d %q, want a bodyless 304", resp.StatusCode, b)
+	}
+	resp, b = getGrammarList(t, ts.URL, "?language=zh", map[string]string{"Accept-Encoding": "gzip"})
+	if resp.Header.Get("Content-Encoding") != "gzip" {
+		t.Fatalf("Accept-Encoding gzip: encoding %q", resp.Header.Get("Content-Encoding"))
+	}
+	zr, err := gzip.NewReader(bytes.NewReader(b))
+	if err != nil {
+		t.Fatal(err)
+	}
+	unzipped, _ := io.ReadAll(zr)
+	if !bytes.Equal(unzipped, body) {
+		t.Errorf("gzip body differs from the plain one")
+	}
+
+	// A changed lesson: a copy of the fixture with another title.
+	dir := t.TempDir()
+	for _, name := range []string{"manifest.json", "lessons.json"} {
+		data, err := os.ReadFile(filepath.Join(grammarFixture, name))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if name == "lessons.json" {
+			data = bytes.Replace(data, []byte(`"是: A is B"`), []byte(`"是: A is B (new)"`), 1)
+		}
+		if err := os.WriteFile(filepath.Join(dir, name), data, 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	changed, err := pack.LoadPack(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := grammar.Import(context.Background(), sqlDB, changed); err != nil {
+		t.Fatal(err)
+	}
+	resp, b = getGrammarList(t, ts.URL, "?language=zh", map[string]string{"If-None-Match": etag})
+	if resp.StatusCode != http.StatusOK || resp.Header.Get("ETag") == etag || !strings.Contains(string(b), "(new)") {
+		t.Errorf("after the re-import: %d etag %q (was %q), body %s", resp.StatusCode, resp.Header.Get("ETag"), etag, b)
+	}
+
+	// Uninstalling empties the list at once.
+	if err := grammar.Uninstall(context.Background(), sqlDB, pk.Manifest.ID); err != nil {
+		t.Fatal(err)
+	}
+	if _, b := getGrammarList(t, ts.URL, "?language=zh", nil); string(b) != "[]" {
+		t.Errorf("after the uninstall: %s, want []", b)
 	}
 }

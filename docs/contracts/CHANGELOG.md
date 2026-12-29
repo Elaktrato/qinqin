@@ -28,6 +28,17 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `слово;Wort` or `Deutsch;njemački` stays a note. English, Chinese and Japanese names make a header from one cell as
   before. The answers' shape is unchanged.
 
+## Faster grammar list and Health page (contract 330)
+
+- **`GET /api/grammar`**: `lessons=0` leaves the lesson summaries out (the credits, levels and explanation language
+  stay), for a page that lists only who made the packs. The answer is gzip-compressed when the request allows it and
+  carries a weak `ETag` with `Cache-Control: private, max-age=0, must-revalidate`, like `GET /api/characters`: a
+  revalidation over unchanged packs gets a bodyless 304.
+- **`GET /api/admin/health`** (`health/README.md`): a full answer shows the slow checks' findings of a full run of the
+  last 24 hours again instead of reading the whole database at every visit (not after a repair or a pack change; the
+  server refreshes them in the background about once a day);
+  `?fresh=1` runs them now. The answer has a new key, `slowCheckedAt` (RFC 3339, UTC; `""` in a fast answer): when
+  the slow checks ran.
 ## Collocation, word family and saved explanation limits (contract 329)
 
 - **`collocations/`**: a pack with more than 1,000 phrases of one word is refused, and a lookup by key reads at most
