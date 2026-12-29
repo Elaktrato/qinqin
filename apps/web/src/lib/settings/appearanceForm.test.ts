@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { ListedTheme } from '#lib/api/themes.ts';
 import { DEFAULT_APPEARANCE, parseAppearance } from '#lib/theme/appearance.ts';
 import { FALLBACK_THEMES } from '#lib/theme/fallback.ts';
-import { accentOptions, changeFrom, isDirty, previewOf, slotThemeGroups } from './appearanceForm';
+import { accentOptions, changeFrom, isDirty, previewOf, slotThemes, visibleSlotsFor } from './appearanceForm';
 
 const t = (id: string, scheme: 'light' | 'dark', family: string, name = id): ListedTheme => ({
 	...FALLBACK_THEMES[scheme === 'light' ? 0 : 1],
@@ -22,49 +22,42 @@ const themes = [
 	t('rose-pine', 'dark', 'Rosé Pine', 'Rosé Pine')
 ];
 
-describe('slotThemeGroups', () => {
-	it('lists the themes of the slot scheme grouped by family, in list order', () => {
-		expect(slotThemeGroups(themes, 'dark', 'nord')).toEqual([
-			{ family: 'Catppuccin', themes: [themes[1]] },
-			{ family: '', themes: [themes[2]] },
-			{ family: 'Rosé Pine', themes: [themes[4]] }
-		]);
-		expect(slotThemeGroups(themes, 'light', 'catppuccin-latte').map((g) => g.family)).toEqual([
-			'Catppuccin',
-			'Rosé Pine'
-		]);
+describe('slotThemes', () => {
+	const ids = (list: ListedTheme[]) => list.map((x) => x.id);
+
+	it('lists the themes of the slot scheme in list order', () => {
+		expect(ids(slotThemes(themes, 'dark', 'nord'))).toEqual(['catppuccin-mocha', 'nord', 'rose-pine']);
+		expect(ids(slotThemes(themes, 'light', 'catppuccin-latte'))).toEqual(['catppuccin-latte', 'rose-pine-dawn']);
 	});
 
-	it('puts your themes in a group of their own, whatever family they name (#311)', () => {
+	it('puts your themes last, wherever the list has them (#311)', () => {
 		const mine = { ...t('own-sunset', 'dark', 'Catppuccin', 'Sunset'), packId: '', builtin: false, own: true };
-		const groups = slotThemeGroups([...themes, mine], 'dark', 'nord');
-		expect(groups.map((g) => [g.family, g.own === true, g.themes.map((x) => x.id)])).toEqual([
-			['Catppuccin', false, ['catppuccin-mocha']],
-			['', false, ['nord']],
-			['Rosé Pine', false, ['rose-pine']],
-			['', true, ['own-sunset']]
+		expect(ids(slotThemes([mine, ...themes], 'dark', 'nord'))).toEqual([
+			'catppuccin-mocha',
+			'nord',
+			'rose-pine',
+			'own-sunset'
 		]);
 	});
 
 	it('keeps a chosen theme of the other scheme so the choice stays visible', () => {
-		const groups = slotThemeGroups(themes, 'light', 'nord');
-		expect(groups.flatMap((g) => g.themes.map((x) => x.id))).toEqual([
-			'catppuccin-latte',
-			'nord',
-			'rose-pine-dawn'
-		]);
+		expect(ids(slotThemes(themes, 'light', 'nord'))).toEqual(['catppuccin-latte', 'nord', 'rose-pine-dawn']);
 	});
 
-	it('keeps the server list order, so the house family leads the picker', () => {
+	it('keeps the server list order, so the house themes lead the picker', () => {
 		const house = [
 			{ ...FALLBACK_THEMES[0], family: FALLBACK_THEMES[0].family ?? '', packId: 'qinqin', builtin: true },
 			{ ...FALLBACK_THEMES[1], family: FALLBACK_THEMES[1].family ?? '', packId: 'qinqin', builtin: true }
 		];
-		expect(slotThemeGroups([...house, ...themes], 'light', 'qinqin-day').map((g) => g.family)).toEqual([
-			'qinqin',
-			'Catppuccin',
-			'Rosé Pine'
-		]);
+		expect(slotThemes([...house, ...themes], 'light', 'qinqin-day')[0].id).toBe('qinqin-day');
+	});
+});
+
+describe('visibleSlotsFor', () => {
+	it('shows only the slot the mode uses; System shows both, light first', () => {
+		expect(visibleSlotsFor('light')).toEqual(['light']);
+		expect(visibleSlotsFor('dark')).toEqual(['dark']);
+		expect(visibleSlotsFor('system')).toEqual(['light', 'dark']);
 	});
 });
 
