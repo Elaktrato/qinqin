@@ -319,6 +319,7 @@
 	"reader.groupHighlights.title": "小组高亮",
 	"reader.highlights.added": "已添加高亮：{text}",
 	"reader.highlights.bar": "高亮选中内容",
+	"reader.highlights.caption": "高亮",
 	"reader.highlights.clamp": "高亮只能在一个段落内：只使用所选内容的第一段。",
 	"reader.highlights.color.blue": "蓝色",
 	"reader.highlights.color.green": "绿色",
