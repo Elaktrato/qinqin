@@ -18,5 +18,5 @@
 	"features.stats.switchedOff": "Stats are switched off",
 	"features.stats.title": "Stats",
 	"features.switchedOff.loadFailed": "Could not load your settings. Reload the page to try again.",
-	"features.switchedOff.text": "You switched this off for yourself. Turn it back on in <link>Settings → Features</link>."
+	"features.switchedOff.text": "It is switched off for you. Turn it back on in <link>Settings → Features</link>."
 }

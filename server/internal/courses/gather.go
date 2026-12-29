@@ -402,6 +402,25 @@ type cacheEntry struct {
 	served      Served
 }
 
+// Warm fills every live course pack once, so the first learner to open Home after a start does not wait for the
+// fill (a large course such as ko-course takes seconds, and one fill holds every other course's request). Errors are
+// logged and skipped; ctx ends the run early (shutdown).
+func (c *Cache) Warm(ctx context.Context, sqlDB *sql.DB) {
+	packs, err := List(ctx, sqlDB, "")
+	if err != nil {
+		log.Printf("courses: warm: %v", err)
+		return
+	}
+	for _, p := range packs {
+		if ctx.Err() != nil {
+			return
+		}
+		if _, err := c.Get(ctx, sqlDB, p.ID); err != nil && ctx.Err() == nil {
+			log.Printf("courses: warm %s: %v", p.ID, err)
+		}
+	}
+}
+
 // Get returns the filled course packID: from the cache when nothing it was filled from changed, else filled anew
 // (and its unplaced words logged). An unknown or uninstalled course is ErrNotFound.
 func (c *Cache) Get(ctx context.Context, sqlDB *sql.DB, packID string) (Served, error) {

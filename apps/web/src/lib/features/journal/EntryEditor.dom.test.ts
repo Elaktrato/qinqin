@@ -127,6 +127,9 @@ describe('EntryEditor in three columns (#103)', () => {
 		expect(document.querySelectorAll('#review-hint')).toHaveLength(0);
 		expect(screen.queryByRole('link', { name: /AI settings/ })).toBeNull();
 		expect(screen.getByLabelText('Entry').getAttribute('lang')).toBe('zh-Hans');
+		// Nor the review's character limit, which means nothing without Review.
+		expect(document.getElementById('entry-count')).toBeNull();
+		expect(screen.getByLabelText('Entry').getAttribute('aria-describedby')).toBeNull();
 	});
 
 	it('with nothing saved yet the save line is empty: the count shows once, above it', async () => {

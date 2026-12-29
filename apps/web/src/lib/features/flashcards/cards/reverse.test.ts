@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
 import type { Entry } from '#lib/api/types.ts';
+import { entrySenses, unitsOf } from '#lib/entry/entrySenses.ts';
 import { dictionaryPrefs } from '#lib/workspace/dictionaryPrefs.ts';
+import { shownGlossesLang } from './cardView';
 import { acceptedReverseAnswers, buildReverseFront, suggestReverseGrade } from './reverse';
 
 function sense(gloss: string, dictionaryName = 'CC-CEDICT') {
@@ -32,7 +34,7 @@ describe('buildReverseFront', () => {
 			glossLanguages: new Map(langs)
 		});
 		const mixed = entry({ senses: [of(2, 'escuela'), of(1, 'school')] });
-		// One Spanish gloss and an English one: no lang of their own.
+		// A Spanish gloss and an English one: the card keeps the first dictionary's language alone, so es.
 		expect(
 			buildReverseFront(
 				mixed,
@@ -41,8 +43,13 @@ describe('buildReverseFront', () => {
 					[1, 'en'],
 					[2, 'es']
 				])
-			).lang
-		).toBeUndefined();
+			)
+		).toEqual({ pos: [], glosses: ['escuela'], lang: 'es' });
+		// Mixed languages (a sense whose own language differs from its dictionary's): no lang of their own.
+		const units = unitsOf(
+			entrySenses(entry({ senses: [of(2, 'escuela'), { ...of(2, 'school'), glossLanguage: 'en' }] }))
+		);
+		expect(shownGlossesLang(units, 3, dicts([[2, 'es']]))).toBeUndefined();
 		// Both Spanish: es.
 		const spanish = entry({ senses: [of(2, 'escuela'), of(2, 'colegio')] });
 		expect(buildReverseFront(spanish, undefined, dicts([[2, 'es']])).lang).toBe('es');
