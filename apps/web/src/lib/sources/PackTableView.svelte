@@ -171,13 +171,15 @@
 		}
 
 		.ui-table-scroll :global(tbody tr) {
+			display: grid;
+			gap: var(--space-1);
 			padding: var(--space-2) 0;
 			border-bottom: 1px solid var(--hair);
 		}
 
 		.ui-table-scroll :global(:is(tbody th, tbody td)) {
 			min-inline-size: 0;
-			padding: 0.1rem 0;
+			padding: 0;
 			border-bottom: none;
 		}
 
